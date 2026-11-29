@@ -1,0 +1,227 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 113 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== GaussianProbe ===
+/tmp/tmp.kqFvrpv1Ze/GaussianProbe.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.kqFvrpv1Ze/GaussianProbe.lean:26:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.kqFvrpv1Ze/GaussianProbe.lean:53:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit GaussianProbe: 0
+3def261b82a3bfd4e95e3c196e570e1b80c02a7265d25203e88e0498fb60c46b  /tmp/tmp.kqFvrpv1Ze/GaussianProbe.olean
+
+=== Geometry ===
+'SensingGeometry.max_volume_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.coordinate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.gaussian_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.reconstruct_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.transcript_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.decision_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.raw_call_budget' depends on axioms: [propext]
+'SensingGeometry.expected_design_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.precision_trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.precision_trace_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Geometry: 0
+1b3fc84dbab64476cd1e46ef6166b5308144b692275c63cd2d392471e08142a2  /tmp/tmp.kqFvrpv1Ze/Geometry.olean
+
+=== Comparison ===
+/tmp/tmp.kqFvrpv1Ze/Comparison.lean:22:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.kqFvrpv1Ze/Comparison.lean:35:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.kqFvrpv1Ze/Comparison.lean:37:39: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Comparison.lean:64:35: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Comparison.lean:98:52: warning: unused variable `htv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Comparison.lean:132:5: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ResolvableComparison.gaussian_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.gaussian_relative_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.one_step_kl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.overlap_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.overlap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.real_history_affinity_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.affinity_tv_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.kl_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.two_comparison_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.replay_mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.missing_length_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Comparison: 0
+389699ae61d756633b5cae479a1c7730203c30b3a0f8f857b1e64fc84a404834  /tmp/tmp.kqFvrpv1Ze/Comparison.olean
+
+=== Approximation ===
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:21:17: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  simp [Feature,̵ ̵F̵i̵n̵t̵y̵p̵e̵.̵c̵a̵r̵d̵_̵f̵u̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:85:40: warning: unused variable `hg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:112:5: warning: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:112:16: warning: unused variable `hB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:113:16: warning: unused variable `hth`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:145:27: warning: unused variable `hB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:158:46: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:158:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.kqFvrpv1Ze/Approximation.lean:162:16: warning: unused variable `hH`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ResolvableApproximation.feature_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.cell_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.cell_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.tensor_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.patched_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.ray_taylor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.order_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.mesh_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.rank_error_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.call_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.log_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Approximation: 0
+9e06355ec01484d733e4f4b7654749125a13a4be56ffe6ac23a5cef7d8ee5b18  /tmp/tmp.kqFvrpv1Ze/Approximation.olean
+
+=== Boundary ===
+/tmp/tmp.kqFvrpv1Ze/Boundary.lean:74:42: warning: unused variable `he1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ResolvableBoundary.power_amplitude_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.power_amplitude_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.log_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.power_noise_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.normalized_two_read_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.normalized_preselected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.escaping_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.moment_transfer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Boundary: 0
+963fdd84ba2f0c2e7ee46bb608fb8d9f3ccac1e1c5e9c565bf3ab7bb9285934d  /tmp/tmp.kqFvrpv1Ze/Boundary.olean

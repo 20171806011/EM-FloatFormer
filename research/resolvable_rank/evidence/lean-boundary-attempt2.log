@@ -1,0 +1,34 @@
+/tmp/tmp.8iezPjW5BP/Boundary.lean:16:38: error: Function expected at
+  pow_le_one₀ hh h1
+but this term has type
+  h ^ ?m.75 ≤ 1
+
+Note: Expected a function because this term is being applied to the argument
+  k
+/tmp/tmp.8iezPjW5BP/Boundary.lean:47:49: error: linarith failed to find a contradiction
+case h
+eta : ℝ
+m : ℕ
+he : 0 < eta
+hs : eta ≤ 1 / 32
+hc : eta ≤ 1 / (16 * 128 ^ m)
+hlog : 0 < log (32 / eta)
+hsqrt : √(log (32 / eta)) ≤ 1 / eta
+hd : 0 < 16 * √(log (32 / eta))
+a✝ : 16 / eta < 16 * √(log (32 / eta))
+⊢ False
+failed
+/tmp/tmp.8iezPjW5BP/Boundary.lean:77:2: error: unsolved goals
+case right
+e : ℝ
+he : 0 < e
+he1 : e ≤ 1
+⊢ (1 - e) * 0 + 1 = 1
+'ResolvableBoundary.power_amplitude_width' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableBoundary.power_amplitude_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.log_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.power_noise_floor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableBoundary.normalized_two_read_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.normalized_preselected_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableBoundary.escaping_mass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableBoundary.moment_transfer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

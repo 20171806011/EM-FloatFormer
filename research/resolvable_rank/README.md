@@ -3,7 +3,7 @@
 Baseline: [70eac1cf](https://github.com/20171806011/EM-FloatFormer/commit/70eac1cf6e7fd0f55c09561b0a6e4a275080b6a8).
 Independent branch: `research/phase2-resolvable-rank`.
 
-**现在多知道了什么？** 固定有限维紧致动作域、一致 C-infinity 传感器、
+**现在多知道了什么？** 固定有限维紧致动作域（边界有固定邻域扩展）、一致 C-infinity 传感器、
 多项式噪声下界和有界损失下，任意多项式预算的主动实验可以由真实预选
 采样以任意小幂开销重放。完整转录 TV 可控；同一缓存、原随机种子、
 任意历史依赖动作和输出都包括在内。主动风险 eta/2 加重放误差 eta/2，
@@ -37,7 +37,21 @@ Read [PROOF.md](PROOF.md) for all quantifiers and boundary handling,
 forgetting the long physical transcript. Main operational/analytic assembly
 is written and independently checked, not claimed fully formalized.
 
-The stage has 25 new checked declarations and reruns 20 inherited declarations;
+The main stage has 25 new checked declarations. The boundary extension adds
+eight, for 33 new declarations and 20 inherited declarations in the final entry;
 accepted log and version/axiom evidence accompany this folder. Tests preserve
 the whole Gaussian distribution. No paper or changes to main/older research
 branches are part of this work.
+
+A separate [boundary result](BOUNDARIES.md) replaces the localized amplitude by
+h^(s+1). For every fixed s it gives a fixed C^s sensor and the SAME uniform source
+with two adaptive calls versus Omega(1/eta) preselected calls, now at a polynomial
+noise floor. Thus arbitrary fixed finite smoothness cannot replace all-order
+smoothness in the every-rho statement. The proof and its Lean boundary are
+explicit. An unbounded-loss example isolates why TV alone is insufficient.
+
+The next bold conjecture is **not established here**: a fixed C-infinity sensor
+and polynomial noise might still admit a superpolylogarithmic, subpolynomial
+advantage. [NEXT_TASK.md](NEXT_TASK.md) specifies a fixed nonuniform width prior,
+a concrete flat amplitude, and a stop condition; it does not claim the same
+result for the previous uniform prior.

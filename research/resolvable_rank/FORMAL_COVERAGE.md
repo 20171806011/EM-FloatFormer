@@ -52,3 +52,17 @@ baseline 70eac1cf. They are inherited, not twenty new results. Their original
 operational boundaries remain in research/noise_geometry/FORMAL_COVERAGE.md.
 Only the accepted final log and matching source hashes determine the counts.
 Numerical regressions are separately labeled and never replace these proofs.
+
+## Boundary extension
+
+Boundary.lean adds eight component declarations: width/monotonicity of the
+power amplitude, an actual logarithm/square-root bound, the explicit polynomial
+noise floor, normalized two-read risk and preselected cost, the two-atom
+unbounded-loss arithmetic, and the conditional truncation risk budget.
+The joint C^s gluing/non-C^(s+1) proof and the full-source covering/conditioning
+are written in BOUNDARIES.md, with baseline guard and miss lemmas inherited;
+we do not claim a newly formalized smoothness or probability model here.
+Thus this extension brings new declarations to 33; the final entry has 53
+axiom outputs including the same 20 inherited. Numerical boundary checks remain
+finite tests with an explicit subtraction-precision limit. The all-scale noise
+floor is audited logarithmically when actual doubles cannot resolve the signal.

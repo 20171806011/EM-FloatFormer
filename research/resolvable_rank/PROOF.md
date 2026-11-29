@@ -14,8 +14,12 @@ independent standard Gaussian Z. The state stays fixed. All a in A are legal.
 An arbitrary policy pi has a deterministic maximum K raw calls. Its next action
 is a measurable function of the original random seed R, the same prior message
 M, the revealed query, and earlier observations. M may depend arbitrarily on x
-and may be randomized; its law is held identical in both experiments. The
-independent policy/output seed can be fixed first. Stopping before K is padded
+and may be randomized. The joint law of the original seed, source, message and
+query is identical in both experiments; fresh observation noise is independent
+of this initial information. A seed initially independent of the source need
+not remain independent after conditioning on a randomized message. The proof
+works pointwise in x,m,R and then mixes their common law, so it does not assume
+that false conditional independence. Stopping before K is padded
 with ignored legal reads. Policies may depend on the target accuracy and noise.
 We do not restrict them to linear estimators or a grid of query actions.
 
@@ -266,6 +270,6 @@ The explicit finite-order upper has extra exponent arbitrarily close to
 
 The baseline's fixed C-infinity locality example violates the polynomial
 noise floor, so it is consistent with this theorem. Fixed finite smoothness
-and unbounded-loss issues remain a separate follow-up; none is
+and unbounded-loss issues are treated separately in BOUNDARIES.md; none is
 smuggled into the main bounded-loss result. A smaller rank overhead via optimal
 design/matrix concentration is optional and not required for (5.3).

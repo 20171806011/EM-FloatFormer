@@ -8,6 +8,7 @@ export PATH="/workspace/scratch/942faac06ec6/tooling/bin:$ELAN_HOME/bin:$PATH"
 bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4
 python research/resolvable_rank/check_experiment.py
 python research/resolvable_rank/check_approximation.py
+python research/resolvable_rank/check_boundaries.py
 ```
 
 Portable prerequisite: Lean 4.24.0 (commit
@@ -31,3 +32,13 @@ listed in evidence/build-history.json. They are development attempts, not the
 acceptance entry. Full failed axiom/error output is preserved transparently.
 Publication uses a new branch only, exact tested Git-tree equivalence, then
 independent git fetch. Baseline and protected old-head snapshots are in evidence.
+
+Boundary extension final acceptance uses the same entry:
+
+```bash
+bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4 > research/resolvable_rank/evidence/lean-final-accepted.log 2>&1
+python research/resolvable_rank/check_boundaries.py > research/resolvable_rank/evidence/boundaries.json
+```
+
+`lean-main-accepted.log` remains the actual first-stage acceptance; the later
+log includes Boundary.lean as well. The source version of check.sh is unchanged.

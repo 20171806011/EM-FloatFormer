@@ -28,5 +28,23 @@
     "command": "bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
     "exit": 0,
     "status": "ACCEPTED clean entry, 45 declarations; 25 new"
+  },
+  {
+    "log": "lean-boundary-attempt1.log",
+    "command": "lake exe cache get Mathlib/Analysis/Real/Sqrt.lean; lake env lean --root=/tmp/tmp.8iezPjW5BP -o /tmp/tmp.8iezPjW5BP/Boundary.olean /tmp/tmp.8iezPjW5BP/Boundary.lean",
+    "exit": 1,
+    "status": "REJECTED: invalid dependency path; snapshot retained"
+  },
+  {
+    "log": "lean-boundary-attempt2.log",
+    "command": "lake env lean --root=/tmp/tmp.8iezPjW5BP -o /tmp/tmp.8iezPjW5BP/Boundary.olean /tmp/tmp.8iezPjW5BP/Boundary.lean",
+    "exit": 1,
+    "status": "REJECTED: three scalar tactic failures; snapshot retained"
+  },
+  {
+    "log": "lean-final-accepted.log",
+    "command": "bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+    "exit": 0,
+    "status": "ACCEPTED clean entry; 53 declarations including 33 new"
   }
 ]
