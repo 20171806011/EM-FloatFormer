@@ -1,0 +1,19 @@
+{
+  "stage1_commit": "861ec701a144cb52a91d59fa042bddb443239bbc",
+  "stage1_tree": "85dbd9aea68361f9bb85a63eb0bd32932dfac7a6",
+  "fixed_parent": "e25b65b0d7ef6ad8fb277a0178f993a153f079dd",
+  "remote_commit_ref_and_raw_log_verified": true,
+  "stage1_log_exact_git_blob_match": true,
+  "git_fetch_tree_and_parent_match": true,
+  "protected_old_refs": 12,
+  "protected_refs_unchanged": true,
+  "stage2_final_axiom_outputs": 43,
+  "stage2_new_theorems": 30,
+  "stage2_successful_log_no_error_or_sorryAx": true,
+  "final_axiom_outputs": 52,
+  "final_new_theorems": 39,
+  "final_successful_log_no_error_or_sorryAx": true,
+  "final_build_exit_code": 0,
+  "final_log": "evidence/lean-final.log",
+  "fixed_continuum_rate_interval": "[7/8,1]; no limit asserted"
+}

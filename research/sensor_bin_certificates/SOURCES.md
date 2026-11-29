@@ -38,3 +38,11 @@ identities; `Measure/Map.lean` supplies map monotonicity and scaling.
 These are used through actual kernel compilation, not recalled theorem
 names or unexecuted pseudocode. The complete dependency revisions are in
 the build log's lake manifest.
+
+Follow-up source check: `cache_observation_computation/CELL_EXPERIMENTS.md`
+already gives the exact whole-cell risk-profile characterization and warns
+against unproved measurable minimizing selectors. POSTERIOR_AND_LIMITS
+credits that earlier result; the explicit Gaussian replica formula and
+new kernel coverage do not claim the characterization is new. The
+probability identities used are standard variance/conditional-variance
+expansions, with their proofs made explicit and executed here.

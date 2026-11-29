@@ -60,6 +60,11 @@
       "path": "research/cache_observation_computation/SOURCE_AUDIT.md",
       "blob": "787f7b85af73c2f2e9e1f7f4b6ddea1b5666276f",
       "sha256": "5d6d13a204108199dc2234660b4c1e1fcd8c33be3d10eb96b54d291bba912de5"
+    },
+    {
+      "path": "research/cache_observation_computation/CELL_EXPERIMENTS.md",
+      "blob": "f62e480d592d83691098be65bc134c78cbb889d5",
+      "sha256": "51ebb4427b9604fe35568d01602f743dae13b2b37d021122c4674b85b9879e91"
     }
   ]
 }

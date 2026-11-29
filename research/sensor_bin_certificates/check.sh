@@ -17,7 +17,7 @@ printf 'Mathlib %s\n' "$(git rev-parse HEAD)"
 cat lake-manifest.json
 export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
 failed=0
-for name in GaussianPair PairBudget ProductCoupling BinCertificates GridConcentration; do
+for name in GaussianPair PairBudget ProductCoupling BinCertificates GridConcentration PosteriorRisk AverageQueries; do
   test -f "$stage/$name.lean" || continue
   printf '\n=== %s ===\n' "$name"
   if ! lake env lean --root="$stage" -o "$stage/$name.olean" "$stage/$name.lean" >"$stage/$name.log" 2>&1; then failed=1; fi

@@ -109,3 +109,90 @@ budget. Decimal evaluations are diagnostics, not certified interval
 arithmetic. Gaussian-tail and all-real-query guarantees are inherited
 written proofs, not inferred from sampled Z or sampled queries. No new
 neural host, real-IQ recording or GPU training was tested.
+
+## Stage 2: boundary counterexample and exact posterior identities
+
+Successful entry-point run `lean-stage2-attempt2.log`, copied exactly to
+`lean-stage2-final.log`, exited 0. The checker now also compiles PosteriorRisk
+AFTER the previous modules. It contains 9 new theorem declarations: loss
+expansion, actual probability-measure replica energy, exact reader
+decomposition, its nonnegative energy and optimal mean, positive-width
+boundary geometry and target gap, the two-mechanism three-term identity
+and mechanism-term nonnegativity. Total: **30 new theorems + 13 inherited
+ones = 43 complete axiom outputs**, all using only `propext`,
+`Classical.choice`, `Quot.sound`. No `sorryAx` or compiler error appears
+in this successful log. `lean-stage2-attempt1.log` is a rejected earlier
+rewrite attempt, kept explicitly as failed development evidence.
+
+Commands actually run in the same environment:
+
+```bash
+bash research/sensor_bin_certificates/check.sh \
+  /workspace/scratch/942faac06ec6/tooling/mathlib4 \
+  > research/sensor_bin_certificates/evidence/lean-stage2-attempt2.log 2>&1
+python3 research/sensor_bin_certificates/check_boundary.py \
+  > research/sensor_bin_certificates/evidence/boundary.json
+```
+
+The posterior identities in Lean are for arbitrary actual probability
+measures, not finite atoms. Still written: constructing the Gaussian
+posterior kernel and posterior-replica measure, the complete Tonelli/
+parameterized integration argument, measurable nearly minimizing action
+selection, and the concrete feedback-model conditioning. The positive-
+volume boundary source assembly and its conditional risk lower bound
+also combine checked kernels in written prose. They are NOT presented
+as end-to-end machine-checked operational theorems.
+
+`boundary.json` records the original-source box masses and true-bin
+geometry with Decimal 110, NumPy 2.3.5 quadrature and SciPy 1.17.0 adaptive
+integration. Two within-box quadrature orders agree on approximately
+0.0094107209705652 conditional Bayes risk. The analytic lower bound is
+positive independently of that numerical calculation; the quadrature is
+not interval certified. The cell has small but genuine positive original
+source measure and is not asserted to be an all-source code.
+
+The fixed-degree polynomial-reader argument in NEXT_TASK is explicitly
+an UNVERIFIED candidate for the next milestone. No such converse or
+Gaussian moment calculation is counted among these 30 checked results.
+
+## Stage 3: added non-grid action-net/average-query certificate
+
+The parent's last follow-up was incorporated AFTER the stage-1 push.
+`AverageQueries.lean` adds 9 checked declarations. The successful full
+build `lean-average-attempt3.log` (exit 0) is copied byte-for-byte to the
+current **`lean-final.log`**. Total: **39 new declarations + 13 inherited
+= 52 complete axiom outputs**. The only axioms are `propext`,
+`Classical.choice`, `Quot.sound`; no `sorryAx` or compiler errors occur.
+The two earlier average-query attempts are retained as explicitly FAILED
+parser/rewrite development logs, not proof evidence.
+
+The same `check.sh` command was run with output redirected to
+`evidence/lean-average-attempt3.log`; it now includes AverageQueries after
+PosteriorRisk. The additional reproduction command actually run is:
+
+```bash
+python3 research/sensor_bin_certificates/check_average.py \
+  > research/sensor_bin_certificates/evidence/average.json
+```
+
+The nine kernels check: pair-mean action approximation with cancellation
+of the anchor offset; sensor-bin count; near-mass removal; target-window
+time diameter and empty-window alternative; action-net union arithmetic;
+remaining good mass; integrated risk constant; and the resulting
+structural source-mass bound. The actual normalized-product marginals and
+Gaussian pair integral are compiled inherited/new kernels already listed.
+
+Still written: construction of the ceil action net, actual near-ball
+restriction and measurable pair family, affine-window length, Tonelli,
+Markov/finite union, query integration and source/seed summation, as well
+as the original-source Jacobian and weak density-to-bit conversion.
+`AVERAGE_QUERIES.md` states these boundaries and does NOT label the full
+operational theorem machine-checked.
+
+The new continuous, non-grid positive-volume source fixtures use
+sigma=2^-32 and 2^-40. Their radii are respectively >5.65 sigma and
+>22.62 sigma. Exact exponential mass formulas satisfy the conservative
+near-mass cap. Each fixture runs 2,000 action-net and 2,000 far-pair/time
+checks. The finite checks do not replace the arbitrary-action proof.
+The direct full-source conversion yields only a weak 3/8 coefficient;
+this does not improve, or change, the inherited [7/8,1] interval.
