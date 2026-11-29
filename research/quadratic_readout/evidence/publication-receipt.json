@@ -1,0 +1,15 @@
+{
+  "baseline": "fa76ca6b2f8dceac4d497c18bcf35fd5ef7f9e22",
+  "branch": "research/phase2-quadratic-readout",
+  "quadratic_commit": "be17be51b1f21782fbb939d94caac947f28a0bf3",
+  "degree_commit": "a1ef68a754cc5c2fbcf36696a7ce01b6c096cb3e",
+  "quadratic_tree": "8c1a2ecdd1d670b2b1d8871cbb704d1ae7864a1a",
+  "degree_tree": "62317919a2aa7db3c7934c381231e397ca8f9e46",
+  "api_commits_verified": true,
+  "cli_commits_parents_trees_verified": true,
+  "raw_capacity_source_verified": true,
+  "raw_fixed_degree_proof_verified": true,
+  "raw_final_axiom_lines_verified": 63,
+  "protected_refs_unchanged": 13,
+  "metadata_commit_purpose": "publication receipts and checksums only"
+}
