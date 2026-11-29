@@ -1,0 +1,9 @@
+{
+  "sha": "8e9f49031db24b4c5e651517990bc22566fc42c8",
+  "tree": "b1ae2b3f5e94b330b48bc1c8d10cbde8e65a5a13",
+  "parent": "775a1bad0e55849bb3e729f8924e6d50f6dd868b",
+  "old_heads_unchanged": 53,
+  "remote_heads": 54,
+  "all_source_bytes_match": true,
+  "branch": "research/phase2-noise-geometry"
+}

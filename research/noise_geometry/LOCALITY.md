@@ -49,7 +49,7 @@ This controls the entire Gaussian distribution by bounded loss on the
 complement, not a conditional-on-a-truncated-noise risk.
 
 For the fixed smooth sensor A=h=1/64, nu=h/16 and q=1, TWO physical calls give
-worst-state risk <=16 exp(-8), about 0.005368. Lean also certifies the looser
+worst-state risk <=16 exp(-8), approximately 0.0053674. Lean also certifies the looser
 strict bound 16 exp(-8)<=1/16<7/8. No asymptotic argument is needed here.
 
 **Every preselected two-point policy.** Put x uniform on [1/4,3/4], b uniform
