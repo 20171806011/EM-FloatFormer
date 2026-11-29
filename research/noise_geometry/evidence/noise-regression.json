@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "seed": 2026112903,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "schedule_cases": 105,
+  "all_state_checks": 6680,
+  "max_floating_bad_probability": 1.5417257914762672e-08,
+  "trials": [
+    {
+      "m": 1,
+      "tau": "1/100",
+      "delta": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "q": 1,
+      "T": 3,
+      "raw_calls_each": 3,
+      "trials": 100,
+      "failures": 0,
+      "actual_calls": 300
+    },
+    {
+      "m": 8,
+      "tau": "1/20",
+      "delta": "1/1000000",
+      "q": 1,
+      "T": 16,
+      "raw_calls_each": 16,
+      "trials": 100,
+      "failures": 0,
+      "actual_calls": 1600
+    },
+    {
+      "m": 8,
+      "tau": "1",
+      "delta": "1/100",
+      "q": 128,
+      "T": 16,
+      "raw_calls_each": 2048,
+      "trials": 60,
+      "failures": 0,
+      "actual_calls": 122880
+    },
+    {
+      "m": 3,
+      "tau": "3",
+      "delta": "1/4",
+      "q": 1152,
+      "T": 6,
+      "raw_calls_each": 6912,
+      "trials": 30,
+      "failures": 0,
+      "actual_calls": 207360
+    }
+  ],
+  "scope": "Full physical feedback controller; all raw Gaussian calls counted. Decimal ceilings/float transition checks/Monte Carlo are reproducibility diagnostics, not the analytic proof."
+}

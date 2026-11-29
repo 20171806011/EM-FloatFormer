@@ -1,0 +1,20 @@
+/tmp/tmp.5tbVv2qB4c/NoiseScale.lean:49:36: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵m̵e̵n̵t̵_̵c̵o̵n̵s̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵o̵n̵e̵_̵m̵u̵l̵]̵[̲m̲o̲m̲e̲n̲t̲_̲c̲o̲n̲s̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'NoiseScale.score_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.moment_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.avg_mono_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.conditional_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.local_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.failure_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.pointwise_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.batch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.schedule_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.fano_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.combine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.scheduled_confidence' depends on axioms: [propext, Classical.choice, Quot.sound]
