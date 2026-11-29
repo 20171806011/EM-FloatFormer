@@ -55,3 +55,5 @@ and polynomial noise might still admit a superpolylogarithmic, subpolynomial
 advantage. [NEXT_TASK.md](NEXT_TASK.md) specifies a fixed nonuniform width prior,
 a concrete flat amplitude, and a stop condition; it does not claim the same
 result for the previous uniform prior.
+
+Publication receipts and stage links: [PUBLICATION.md](PUBLICATION.md).
