@@ -1,0 +1,419 @@
+{
+  "five_eighths": [
+    {
+      "k": 8,
+      "normalized_formula": 0.6277332137890731
+    },
+    {
+      "k": 16,
+      "normalized_formula": 0.6250878835811544
+    },
+    {
+      "k": 32,
+      "normalized_formula": 0.6250001719813387
+    },
+    {
+      "k": 64,
+      "normalized_formula": 0.6250000000013121
+    },
+    {
+      "k": 128,
+      "normalized_formula": 0.625
+    },
+    {
+      "k": 256,
+      "normalized_formula": 0.625
+    }
+  ],
+  "minimum_mixed_ratio": 1.014415597446069,
+  "mixed_trials": 10000,
+  "rows": [
+    {
+      "bit_overhead": 3.0,
+      "bits": 7,
+      "delta": 0,
+      "delta_case": "zero",
+      "formula": 4.0,
+      "k": 4,
+      "max_error_over_r": 0.4985151590177903,
+      "messages": 100,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 7,
+      "delta": 0.00390625,
+      "delta_case": "r2",
+      "formula": 4.0437314206251695,
+      "k": 4,
+      "max_error_over_r": 0.5069082202553554,
+      "messages": 100,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 7,
+      "delta": 0.00390625,
+      "delta_case": "r/16",
+      "formula": 4.0437314206251695,
+      "k": 4,
+      "max_error_over_r": 0.5069082202553554,
+      "messages": 100,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.5,
+      "bits": 7,
+      "delta": 0.0625,
+      "delta_case": "r",
+      "formula": 4.5,
+      "k": 4,
+      "max_error_over_r": 0.6072834729705239,
+      "messages": 100,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 9,
+      "delta": 1,
+      "delta_case": "16r",
+      "formula": 6.0437314206251695,
+      "k": 4,
+      "max_error_over_r": 0.62118328931032,
+      "messages": 300,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.839035952556319,
+      "bits": 8,
+      "delta": 0.25,
+      "delta_case": "sqrt_r",
+      "formula": 5.160964047443681,
+      "k": 4,
+      "max_error_over_r": 0.6081320943738877,
+      "messages": 150,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 9,
+      "delta": 1,
+      "delta_case": "one",
+      "formula": 6.0437314206251695,
+      "k": 4,
+      "max_error_over_r": 0.62118328931032,
+      "messages": 300,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 3.0,
+      "bits": 11,
+      "delta": 0,
+      "delta_case": "zero",
+      "formula": 8.0,
+      "k": 8,
+      "max_error_over_r": 0.49629866329541983,
+      "messages": 1578,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9971877254030606,
+      "bits": 11,
+      "delta": 1.52587890625e-05,
+      "delta_case": "r2",
+      "formula": 8.00281227459694,
+      "k": 8,
+      "max_error_over_r": 0.49733803478181926,
+      "messages": 1578,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 11,
+      "delta": 0.000244140625,
+      "delta_case": "r/16",
+      "formula": 8.04373142062517,
+      "k": 8,
+      "max_error_over_r": 0.5152590318783865,
+      "messages": 1578,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.5,
+      "bits": 11,
+      "delta": 0.00390625,
+      "delta_case": "r",
+      "formula": 8.5,
+      "k": 8,
+      "max_error_over_r": 0.6200996672502868,
+      "messages": 1578,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 13,
+      "delta": 0.0625,
+      "delta_case": "16r",
+      "formula": 10.04373142062517,
+      "k": 8,
+      "max_error_over_r": 0.6502779545589874,
+      "messages": 4734,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 13,
+      "delta": 0.0625,
+      "delta_case": "sqrt_r",
+      "formula": 10.04373142062517,
+      "k": 8,
+      "max_error_over_r": 0.6502779545589874,
+      "messages": 4734,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9971877254030606,
+      "bits": 15,
+      "delta": 1,
+      "delta_case": "one",
+      "formula": 12.00281227459694,
+      "k": 8,
+      "max_error_over_r": 0.6731607334048704,
+      "messages": 18147,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 3.0,
+      "bits": 15,
+      "delta": 0,
+      "delta_case": "zero",
+      "formula": 12.0,
+      "k": 12,
+      "max_error_over_r": 0.49363662992846,
+      "messages": 25228,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.999823911259849,
+      "bits": 15,
+      "delta": 5.960464477539063e-08,
+      "delta_case": "r2",
+      "formula": 12.000176088740151,
+      "k": 12,
+      "max_error_over_r": 0.4934886475539315,
+      "messages": 25228,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 15,
+      "delta": 1.52587890625e-05,
+      "delta_case": "r/16",
+      "formula": 12.04373142062517,
+      "k": 12,
+      "max_error_over_r": 0.4977567701589578,
+      "messages": 25228,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.5,
+      "bits": 15,
+      "delta": 0.000244140625,
+      "delta_case": "r",
+      "formula": 12.5,
+      "k": 12,
+      "max_error_over_r": 0.6018664134837763,
+      "messages": 25228,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748305,
+      "bits": 17,
+      "delta": 0.00390625,
+      "delta_case": "16r",
+      "formula": 14.04373142062517,
+      "k": 12,
+      "max_error_over_r": 0.6499265378049586,
+      "messages": 75684,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9888160934857737,
+      "bits": 18,
+      "delta": 0.015625,
+      "delta_case": "sqrt_r",
+      "formula": 15.011183906514226,
+      "k": 12,
+      "max_error_over_r": 0.6668543860923819,
+      "messages": 151368,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.999823911259849,
+      "bits": 21,
+      "delta": 1,
+      "delta_case": "one",
+      "formula": 18.00017608874015,
+      "k": 12,
+      "max_error_over_r": 0.6473867660542965,
+      "messages": 1122646,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 3.0,
+      "bits": 19,
+      "delta": 0,
+      "delta_case": "zero",
+      "formula": 16.0,
+      "k": 16,
+      "max_error_over_r": 0.4882367316749878,
+      "messages": 403630,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9999889931943216,
+      "bits": 19,
+      "delta": 2.3283064365386963e-10,
+      "delta_case": "r2",
+      "formula": 16.00001100680568,
+      "k": 16,
+      "max_error_over_r": 0.4882441966146871,
+      "messages": 403630,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748287,
+      "bits": 19,
+      "delta": 9.5367431640625e-07,
+      "delta_case": "r/16",
+      "formula": 16.04373142062517,
+      "k": 16,
+      "max_error_over_r": 0.5164840966463089,
+      "messages": 403630,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.5,
+      "bits": 19,
+      "delta": 1.52587890625e-05,
+      "delta_case": "r",
+      "formula": 16.5,
+      "k": 16,
+      "max_error_over_r": 0.5826959799342148,
+      "messages": 403630,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748287,
+      "bits": 21,
+      "delta": 0.000244140625,
+      "delta_case": "16r",
+      "formula": 18.04373142062517,
+      "k": 16,
+      "max_error_over_r": 0.6498613671974454,
+      "messages": 1210890,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9971877254030588,
+      "bits": 23,
+      "delta": 0.00390625,
+      "delta_case": "sqrt_r",
+      "formula": 20.00281227459694,
+      "k": 16,
+      "max_error_over_r": 0.6693093705107458,
+      "messages": 4641745,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9999889931943216,
+      "bits": 27,
+      "delta": 1,
+      "delta_case": "one",
+      "formula": 24.00001100680568,
+      "k": 16,
+      "max_error_over_r": 0.6926053542993031,
+      "messages": 71644325,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 3.0,
+      "bits": 23,
+      "delta": 0,
+      "delta_case": "zero",
+      "formula": 20.0,
+      "k": 20,
+      "max_error_over_r": 0.49600565037690103,
+      "messages": 6458058,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9999993120697255,
+      "bits": 23,
+      "delta": 9.094947017729282e-13,
+      "delta_case": "r2",
+      "formula": 20.000000687930275,
+      "k": 20,
+      "max_error_over_r": 0.4960049892542884,
+      "messages": 6458058,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748287,
+      "bits": 23,
+      "delta": 5.960464477539063e-08,
+      "delta_case": "r/16",
+      "formula": 20.04373142062517,
+      "k": 20,
+      "max_error_over_r": 0.4997604404343292,
+      "messages": 6458058,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.5,
+      "bits": 23,
+      "delta": 9.5367431640625e-07,
+      "delta_case": "r",
+      "formula": 20.5,
+      "k": 20,
+      "max_error_over_r": 0.6214674498187378,
+      "messages": 6458058,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9562685793748287,
+      "bits": 25,
+      "delta": 1.52587890625e-05,
+      "delta_case": "16r",
+      "formula": 22.04373142062517,
+      "k": 20,
+      "max_error_over_r": 0.6095443127560429,
+      "messages": 19374174,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9992959028035955,
+      "bits": 28,
+      "delta": 0.0009765625,
+      "delta_case": "sqrt_r",
+      "formula": 25.000704097196405,
+      "k": 20,
+      "max_error_over_r": 0.6653044617269188,
+      "messages": 145306305,
+      "source_question_pairs": 10985
+    },
+    {
+      "bit_overhead": 2.9999993120697255,
+      "bits": 33,
+      "delta": 1,
+      "delta_case": "one",
+      "formula": 30.000000687930275,
+      "k": 20,
+      "max_error_over_r": 0.6221131074707955,
+      "messages": 4585221180,
+      "source_question_pairs": 10985
+    }
+  ],
+  "scope": "finite upper-code and algebra checks, not proof of converse",
+  "seed": 20261129
+}

@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/20171806011/EM-FloatFormer",
+  "branch": "research/phase2-noisy-index",
+  "commit": "97017ee62ab93e4910fa0b2fc934fc60224d752f",
+  "main_at_start": "a16f6e6ee58db81d6ed9eefe3a81b1fb295f9cd9",
+  "work_branch": "research/phase2-a2-curvature-gaussian",
+  "source_blobs": {
+    "docs/LONG_TERM_RESEARCH_PLAN.md": "ce9784de5aca497fb1062bedc1b3deea5a25a8cf",
+    "research/late_query_cache/PHASE2_NOISY_INDEX.md": "14a9777d13e10dec849df3265fa4c350efe55146",
+    "research/late_query_cache/PHASE2_MATRICES.md": "6919179ef6eba8c023dfccd9127a38cf79290dc8",
+    "research/late_query_cache/PHASE2_FIBERS.md": "eef5e7a0f67c12901b9b831035d1dd971f012f1a",
+    "research/late_query_cache/PHASE2_VERIFICATION.md": "b31682ec753dbf6377fe6460f6cbbf93cf80c705",
+    "research/stage4_real_and_surgical/STAGE5_6_COLAB_SCALING_REPORT.md": "cdbcd2eea569ffbc3c859cbabe4f31d2dc657cf4",
+    "research/stage4_real_and_surgical/ROUTE_A_CN_SFT_REPORT.md": "26b767e18a11a1401001470cb02549e21f301776"
+  }
+}
