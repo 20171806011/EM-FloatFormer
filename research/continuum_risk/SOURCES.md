@@ -38,3 +38,14 @@ The original A1 graph/matrix and A2 results, past Antigravity source audit,
 recording/active-window evidence and previous branches are inherited,
 not rerun or upgraded by this mathematical checkpoint. No host-model,
 GPU training or real-waveform experiment was run here.
+
+
+Dense/sparse follow-up: the parent supplied the candidate on2026-11-29
+while the first checkpoint was completing publication. Independent audit
+replaces the unnecessary hDQ remainder by the actual same-anchor bound,
+fixes rho<=r/64 and all Gaussian constants, treats normalized actual cell
+measures, and distinguishes the sparse conditional-cell decoder from an
+all-source rate construction. `action_approx` and `quadratic_gap` in
+ZGridCells.lean reuse the already-checked AliasPair proofs with explicit
+attribution. Finite-set surviving-edge counts, continuous fine-box error,
+balanced coupling mass and sparse sensor/readout bounds are the new kernels.

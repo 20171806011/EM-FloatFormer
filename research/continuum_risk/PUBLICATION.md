@@ -48,3 +48,13 @@ creating the remote commit and previously absent branch.
 See[VERIFICATION](VERIFICATION.md) for exact Lean and codec commands,
 versions, results and unformalized operational steps. The mathematical
 checkpoint narrows mechanisms, not the unrestricted[7/8,1] interval.
+
+## Dense/sparse follow-up
+
+The parent sent the actual-cell dense/sparse candidate while the first
+checkpoint was finishing. It is independently audited inDENSE_SPARSE.md,
+with24 additional checked declarations and the continuous-cell regression.
+The latest successful build is`evidence/lean-grid-final.log`(74 axiom
+outputs), not the historical50-output first log. The next research commit
+continues only this own new branch from the verified da89a37c metadata
+checkpoint. A subsequent read-back record will fix its exact remote SHA.

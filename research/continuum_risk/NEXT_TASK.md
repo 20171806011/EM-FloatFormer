@@ -1,73 +1,73 @@
-# Next discriminating task: an action-uniform fractional matching certificate
+# Next task: remove lower mass balance before claiming a general converse
 
-Start from this checkpoint. Do not repeat the projection-guard architecture
-bound, the fixed Liouville code, or the exact equal-action coefficient1 result.
-Do not assume all codes have balanced rectangular cells. The unrestricted
-continuum interval[7/8,1] has not been narrowed here.
+Start from the dense/sparse follow-up inDENSE_SPARSE.md. Do not repeat the
+solved balanced-grid theorem, the tangent-action counterexample, the
+fixed Liouville code or the inherited equal-action result. The general
+continuum coefficient still lies only in[7/8,1].
 
-## Bold conjecture, not a result
+## Bold conjecture, explicitly not a result
 
-For a finite fixed task list, the cache can be an address whose geometry
-is selected by tomorrow's question. For the full interval of directions,
-avoiding every noisy collision may require enough state-dependent
-nuisance information to erase that saving: the optimal coefficient is1.
-A single reusable global arithmetic program cannot supply missing sample
-information. But an action-changing address with coefficient<1 would
-refute the conjecture; the9/8 example here does not come close to doing so.
+A finite fixed task list may use the cache as an address selected by a
+future experiment. Over the full continuum of directions, avoiding every
+useful noisy pairing may force enough sample-dependent information back
+into the cache that the coefficient is1. Global reusable arithmetic can
+choose and execute an experiment; it cannot manufacture lost old-state
+information. A genuine all-continuum code below1 would refute this idea.
 
-## One concrete technical task
+## One precise, falsifiable extension
 
-Try an action-uniform fractional matching certificate on ACTUAL message
-cells that refine one inherited tangent anchor. Permit completely arbitrary
-readers and a single freely selected action per complete message/query.
-For a fixed candidate query t and an action net in[0,1] of spacing at most
-sigma/(12h), form a weighted graph on positive-mass source subcells. An edge
-is certified when throughout its continuous product cells:
+Keep the same actual-cell/anchor/W/fine-grid geometry, t*=sqrt(2)-1,
+Q=ceil(D/sigma), and all timing/risk assumptions. Replace BOTH the lower
+mass balance and the at-most-one-eighth holes condition by only
 
-1. the answer difference is at least a specified noise-scale d;
-2. the mean observation difference at that net action is bounded by a
-   fixed multiple of sigma;
-3. edge weights have row/column totals no larger than the actual source
-   masses, using the real encoder's assignment, not all dictionary points.
+    max_ij P(C intersect B_ij) <= C0 * P(C)/m^2,
 
-Since same-anchor s differences are<=h, moving from the net action to an
-arbitrary selected action changes the pair mean difference by at most
-sigma/12. A valid certificate for EVERY net action therefore bounds the
-risk of the actual chosen action without assuming continuity of its policy.
-This continuity is in the physical sensor, not in the decoder or selector.
-Use PairBudget.lean and GaussianPair.lean as the certified aggregation
-kernels; write and run the new action-net transfer and finite-certificate
-lemmas rather than re-proving those files.
+where C0>=1 is fixed independently of precision; zero-mass boxes are
+allowed. This is a measurable diffuse-mass condition, not a dictionary
+occupancy count or Shannon-entropy assertion.
 
-The first target is a CLEAR cell family with genuinely two-dimensional
-positive-mass support and growing candidate count, e.g. a Cartesian grid
-of equal occupied fine boxes with its actual measurable grouping. Seek a
-lower bound on the MINIMUM-over-action matching weight at ONE common query,
-or a rigorous construction with large candidate count where it tends to
-zero. The positive-mass two-branch cache in PROOF section6 is a mandatory
-negative control: the a=0 graph is deliberately not obstructed. Any method
-that falsely certifies it has used unused candidates, wrong marginals,
-or a state-dependent action.
+Question: do constants K(C0),c(C0)>0 exist such that m>=K(C0)Q forces
+EVERY action and reader at the same global t* to incur at least
+c(C0)sigma^2 times the total qualifying source mass? Prove it with explicit
+constants, or give a genuine counterexample within this exact family.
+A result for C0 depending on precision must expose all constant losses.
 
-Do not substitute a finite point source for the continuous theorem.
-A finite LP can discover a rational weighted certificate, but certify
-continuous boxes and exact inequalities, and account for the total source
-mass of the used messages. One per-cell or per-state choice of t cannot
-be relabeled a common revealed query.
+Try the shortest route first. For each actual action obtain ONE Dirichlet
+step(k,N). Examine bounded positive multiples of this SAME step. A step
+alone can miss occupied rows; do not assume the first short matching has
+positive mass. A finite layer-cake threshold on actual box masses may
+produce a positive-density occupied subset; translations by a bounded
+number of these multiples may then force weighted overlap. On a multiple
+ell(k,N), the true-query center difference scales byell, and the sensor
+mean gap is O(ell sigma); the Gaussian overlap constant must retain that
+ell dependence. This is a route to test, not an archived proof.
 
-## Alternative constructive test and stopping rule
+Couple each surviving edge using min(actual endpoint masses) times the
+product of normalized ACTUAL restrictions. Check row and column budgets;
+never sum all pairs without controlling marginal mass. Prove any finite
+translation-overlap lemma and its continuous-box transfer inLean, then
+run the original conditional-cell fixture with unequal masses and many
+holes. A comb of occupied rows is a useful negative control against a
+method that silently assumes every first Dirichlet shift survives.
 
-An equally good outcome is a same-cache-budget nonlinear address that
-allows medium collisions but uses different actions, with coefficient
-strictly below1 uniformly over every real t. Count every sample-dependent
-weight/label and nuisance quantizer. The9/8 example demonstrates a mechanism
-only, not a useful storage trade.
+## Why this is useful, and what it would not settle
 
-Stop and archive the first nontrivial action-uniform continuous-cell risk
-certificate OR a rigorous counterexample to this certificate route OR a
-strict all-continuum upper coefficient below1. If only unassigned finite
-candidate plots or the already-known tangent failure remain, state the
-missing mass/assignment condition and move to the previously authorized
-cache/computation exchange rather than repeating the same pair argument.
-Retain actual Lean build, full axioms, original-interface reproduction,
-and publish only a new independent research branch.
+It would remove a real obstruction in applying the theorem to measurable
+encoder cells: their occupied components need not all have comparable
+mass. It still would not show every cheap encoder has diffuse-grid cells,
+or settle the all-continuum coefficient. After the first extension or
+counterexample, ask whether a bit-budget bound forces enough such diffuse
+mass, or whether a non-grid/multiscale code avoids it economically.
+
+The sparse successful reader fromDENSE_SPARSE and the complete9/8 action
+escape fromPROOF are mandatory controls. Any general converse that also
+rules out their stated successful regimes has lost an action, mass or
+storage-budget condition. Finite LP/enumeration may discover certificates,
+but cannot replace positive-volume source and common-query proofs.
+
+Stop and archive the first proof or counterexample to the precise
+C0-diffuse proposition. If it yields only the already-known balanced case,
+record the missing weighted-overlap step and switch to a genuinely different
+route, such as an all-continuum nonlinear address below1 or the previously
+authorized cache/computation exchange. Keep actual Lean builds, full axioms,
+original-interface tests and a new independent branch for the next round.

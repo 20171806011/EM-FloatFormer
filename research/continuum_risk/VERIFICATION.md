@@ -101,3 +101,77 @@ can evade the tangent crossing windows. The complete unrestricted interval
 is still[7/8,1]. A meaningful next certificate task and its negative control
 are specified inNEXT_TASK. There were no unresolved permission or build
 blockers in this checkpoint.
+
+## Latest follow-up: dense/sparse actual cells
+
+The first checkpoint above was already remotely verified atda89a37c before
+this follow-up. Its original logs/manifests remain immutable historical
+evidence. The saved `evidence/SHA256SUMS-stage1` refers to that old tree;
+the root SHA256SUMS is regenerated for the current checkpoint.
+
+Actual successful follow-up commands:
+
+```bash
+export ELAN_HOME=/workspace/scratch/942faac06ec6/tooling/elan
+export PATH="/workspace/scratch/942faac06ec6/tooling/bin:$ELAN_HOME/bin:$PATH"
+bash research/continuum_risk/check.sh \
+  /workspace/scratch/942faac06ec6/tooling/mathlib4 \
+  > research/continuum_risk/evidence/lean-grid-attempt3.log 2>&1
+python3 -B research/continuum_risk/check_grid_cells.py \
+  > research/continuum_risk/evidence/grid-cells.json
+```
+
+Both exited0. `lean-grid-final.log` is a byte-identical copy of that successful
+run. It compiled ALL60 declarations in the checkpoint files plus14 inherited
+ones, printing74 full axiom outputs in`AXIOMS-grid.txt`. The axiom union is
+exactly{propext,Classical.choice,Quot.sound}; shift_injective needs only a
+subset. No sorryAx or compiler error appears in the successful log.
+Grid attempts1 and2 failed and are retained as failed development evidence.
+All Lean/dependency versions are unchanged, with the full manifest and
+.olean hashes in the log and source hashes in`build-grid-manifest.json`.
+
+ZGridCells.lean adds24 declarations. Three arithmetic ingredients are
+explicitly credited to the earlier irrational-query/Dirichlet proof.
+New checked kernels include actual finite-set lost-edge and surviving-edge
+counts, translation injectivity and grid containment, the real ceil Q,
+half-grid bound, original fine-box projection/sensor error, perturbed
+irrational target gap, balanced coupling mass and risk constants, sparse
+integer and curvature-perturbed sensor spacing, box uncertainty, guard
+and risk budgets. It uses the actually integrated Gaussian theorem and
+measure-marginal budget already checked in this checkpoint.
+
+Still written: forming the finite sum of normalized products of ACTUAL
+restricted source measures, verifying their marginals and summing across
+all messages/seeds; the sparse inverse-F/nearest-center decoder assembly;
+the Gaussian tail and asymptotic threshold interpretation. In contrast to
+the generic crossing argument, the new dense lower bound needs neither a
+query-averaging step nor a Jacobian transport: the query is fixed, and
+both states are drawn from actual positive-mass assigned regions.
+The full operational theorem is not yet an end-to-end Lean declaration.
+
+The new fixture uses actual positive-volume product boxes in(u,z,W), with
+original source mass integrated as
+
+    [integral exp(s) ds] * [integral exp(z/c) dz]
+       * [integral exp(-W/c) dW] / c.
+
+The dense case hasm=128,Q=16, exactly2048 zero-mass boxes, and actual mass
+ratio below1.000079. It checks43 selected actions; every selected shift
+retains at least9408 actual directed edges, exceeding8192=m^2/2. Each
+endpoint's multiplicity is1. The extrema over the FULL continuous boxes
+have mean gap below0.841sigma and true target gap above0.47099sigma.
+These finite calculations are decimal diagnostics, not interval-certified
+proofs or a replacement for the all-action theorem.
+
+For sparse m=4,8,16 cells, all9720 single-read cases pass, including ALL
+8 box corners, interior points, endpoints/irrational/generic real queries,
+and both Gaussian guard extremes. Both hidden indices are recovered and
+the maximum checked error isr/32. This is a conditional-cell fixture:
+its parameters are codebook/message-determined, but it constructs no
+all-source cover and proves no global bit rate. The earlier complete
+all-source9/8-code tests(15,624) remain valid; their source was unchanged.
+
+DENSE_SPARSE.md states the exact mass balance and occupancy assumptions.
+The arbitrary-action theorem cannot be transferred to general encoder
+cells unless those assumptions(or a proved replacement) hold for their
+ACTUAL source mass. The unrestricted continuous coefficient remains[7/8,1].

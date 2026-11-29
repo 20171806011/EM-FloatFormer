@@ -1,0 +1,272 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3230 file(s)
+Unpacked in 70 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.asp5Msj0du/Curvature.olean
+
+=== Escape.lean ===
+/tmp/tmp.asp5Msj0du/Escape.lean:16:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.asp5Msj0du/Escape.lean:26:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.asp5Msj0du/Escape.lean:30:40: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ContinuumRisk.branch_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.branch_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.zero_action_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.nearest_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.target_quantized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.synchronized_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+32f7c024a4cef76e016f006139fcdb5358c8117795fa5e013c1ec0984aeee47b  /tmp/tmp.asp5Msj0du/Escape.olean
+
+=== GaussianPair.lean ===
+/tmp/tmp.asp5Msj0du/GaussianPair.lean:124:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.asp5Msj0du/GaussianPair.lean:124:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ContinuumRisk.overlapConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.weighted_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_gap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.common_subdensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+540d4eafb66c1a90d2ea35f3dcc31be24eaaa0319afe29fe10038e783b69376e  /tmp/tmp.asp5Msj0du/GaussianPair.olean
+
+=== Geometry.lean ===
+/tmp/tmp.asp5Msj0du/Geometry.lean:22:43: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.asp5Msj0du/Geometry.lean:72:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.asp5Msj0du/Geometry.lean:80:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.asp5Msj0du/Geometry.lean:80:55: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.asp5Msj0du/Geometry.lean:93:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ContinuumRisk.sensor_target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.local_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.sensor_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.rectangle_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.critical_crossing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+cff2850be060497a90e6e5c7a2ab1a4c11a1e25483704babfbb548938bc23700  /tmp/tmp.asp5Msj0du/Geometry.olean
+
+=== PairBudget.lean ===
+/tmp/tmp.asp5Msj0du/PairBudget.lean:44:5: warning: unused variable `hw`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.asp5Msj0du/PairBudget.lean:75:43: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ContinuumRisk.pair_marginal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_energy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.finite_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.some_common_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+315a78e7c8b0c65c60a51dcb5d2d39ab6c64805fe1622a7356b180130369a28f  /tmp/tmp.asp5Msj0du/PairBudget.olean
+
+=== SharedAction.lean ===
+/tmp/tmp.asp5Msj0du/SharedAction.lean:66:59: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.asp5Msj0du/SharedAction.lean:66:59: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.asp5Msj0du/SharedAction.lean:82:5: warning: unused variable `hN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.asp5Msj0du/SharedAction.lean:82:16: warning: unused variable `hJ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.asp5Msj0du/SharedAction.lean:90:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ContinuumRisk.endpoint_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.endpoint_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.nuisance_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.nuisance_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.bounded_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.shared_action_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.overlap_good_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.action_mean_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.small_spread_mass_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2cf2627b32ce2ac6b1463385e972978155c02a70c283b848a9e8b26761e0ace3  /tmp/tmp.asp5Msj0du/SharedAction.olean
+
+=== ZGridCells.lean ===
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:146:17: error: Tactic `rcases` failed: `hp : Quot.lift (fun l => (i, j) ∈ l) ⋯
+  ((Finset.range (m - Q)).product (Finset.range (m - Q))).val` is not an inductive datatype
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:145:24: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  simp only [̵g̵r̵i̵d̵,̵s̵h̵i̵f̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵p̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵r̵a̵n̵g̵e̵]̵[̲g̲r̲i̲d̲,̲ ̲s̲h̲i̲f̲t̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲r̲a̲n̲g̲e̲]̲ at hp ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:145:43: warning: This simp argument is unused:
+  Finset.mem_range
+
+Hint: Omit it from the simp argument list.
+  simp only [̵g̵r̵i̵d̵,̵s̵h̵i̵f̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵p̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵s̵e̵t̵.̵m̵e̵m̵_̵r̵a̵n̵g̵e̵]̵[̲g̲r̲i̲d̲,̲ ̲s̲h̲i̲f̲t̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲m̲e̲m̲_̲p̲r̲o̲d̲u̲c̲t̲]̲ at hp ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:229:16: warning: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:256:19: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:256:19: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:279:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:279:67: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.asp5Msj0du/ZGridCells.lean:286:46: warning: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ContinuumGrid.tau_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.action_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.quadratic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.ceil_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.lost_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.surviving_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.shift_injective' depends on axioms: [propext, Quot.sound]
+'ContinuumGrid.translated_grid_inside' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumGrid.grid_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.half_survivors_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.dense_grid_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.projection_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.dense_center_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.perturbed_dense_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.dense_sensor_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.dense_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.sparse_integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.sparse_sensor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.sparse_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.sparse_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.tau_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.balanced_matching_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.dense_pair_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumGrid.sparse_box_error' depends on axioms: [propext, Classical.choice, Quot.sound]

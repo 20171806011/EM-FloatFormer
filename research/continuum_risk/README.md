@@ -5,7 +5,32 @@ Independent branch: `research/phase2-continuum-risk`.
 No prior branch or main is changed. This directory is a research checkpoint,
 not a paper or a claim that the unrestricted continuum problem is solved.
 
-## Now known
+## New follow-up: arbitrary actions on balanced actual grids
+
+[DENSE_SPARSE](DENSE_SPARSE.md) closes the action quantifier for a specified
+actual-cell family. In one anchor/W-band, an almost filledm x m grid of
+positive-mass fine boxes with balanced masses andm>=8ceil(D/sigma) has
+risk at the SAMEt*=sqrt(2)-1 at leastc sigma^2 times its source mass, for
+EVERY message-dependent action and arbitrary reader. Thus successful
+critical-scale codes can put onlyO(r) source mass in this class.
+The proof pairs actual restricted measures and checks the finite translation
+matching, so unused dictionary points do not contribute.
+
+Conversely, ifD/m>=96sigma(1+U), a=1/(2m) and nearest actual sensor centers
+recover both indices with true low risk uniformly for all real queries.
+Under comparable mD andh, the two sufficient regimes meet in the power
+D aboutsigma^(3/4), with a logarithmic gap. No global covering or bit-rate
+claim follows from that conditional-cell construction. The unrestricted
+coefficient remains[7/8,1].
+
+The new follow-up adds24 checked declarations (including credited reused
+arithmetic kernels). Final compilation checks60 declarations in this
+checkpoint plus14 inherited ones, with74 full axiom outputs and no
+sorryAx. The new regression uses a128 x128 actual grid with2048 empty boxes
+and43 tested actions, and9720 sparse-cell one-read tests; universality
+comes from the proof, not this finite list.
+
+## First published checkpoint
 
 - **A real-risk crossing criterion.** For actual same-message state pairs
   whose two marginals are dominated by the source, crossing mass beta
@@ -40,9 +65,10 @@ extra cache for the nuisance coordinate.
 The original unrestricted continuum coefficient is still only bounded
 between7/8 and1. No new limit theorem is claimed. We have not proved the
 crossing criterion for arbitrary first-cover assignments or general codes.
-The next question is whether avoiding ALL useful fractional pair matchings
-necessarily costs the missing memory. [NEXT_TASK](NEXT_TASK.md) specifies a
-finite-action certificate route and its stopping condition.
+The next question is whether actual cells with only an upper bound on each
+box mass still force useful pairings, allowing arbitrary holes and unequal
+masses. [NEXT_TASK](NEXT_TASK.md) gives that precise falsifiable proposition,
+a bounded-multiple translation route and its stopping condition.
 
 ## Reproduce and audit
 
@@ -51,6 +77,7 @@ export ELAN_HOME=/workspace/scratch/942faac06ec6/tooling/elan
 export PATH="/workspace/scratch/942faac06ec6/tooling/bin:$ELAN_HOME/bin:$PATH"
 bash research/continuum_risk/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4
 python3 -B research/continuum_risk/check_codec.py
+python3 -B research/continuum_risk/check_grid_cells.py
 ```
 
 Use Lean4.24.0 and the pinned Mathlib revision in[VERIFICATION](VERIFICATION.md).
