@@ -1,0 +1,20 @@
+{
+  "baseline": "2851c353784853215a826609f4ba44516aa5a640",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "lean_exit": 0,
+  "cubic_exit": 0,
+  "new_declarations": 32,
+  "inherited_declarations": 14,
+  "axiom_reports": 46,
+  "successful_log_has_sorryAx": false,
+  "source_sha256": {
+    "research/a2_curvature_gaussian/Curvature.lean": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8",
+    "research/algebraic_query_fields/AField.lean": "d3fae1b28c2eb6964e24721b7497ae8fcdd8fec1bbd878a754b6e432385776e0",
+    "research/algebraic_query_fields/Cubic.lean": "cad0e2a2091498d65e30a88f47cde551279374743293f335812ffc70c1120b28",
+    "research/algebraic_query_fields/Transfer.lean": "bc80e9129be3cf28bed71faf3e11384d75ec09e96da10c2e508dc6a70922f788",
+    "research/algebraic_query_fields/check.sh": "0d1d9a28ecf570bed80ac388da98713e73f91eff3f4c174d55e9d533565fd9c4",
+    "research/algebraic_query_fields/check_cubic.py": "5dbe25391561f0290f979313ee719585f61125b45fab8f2b0c6de49476ae6c21"
+  }
+}
