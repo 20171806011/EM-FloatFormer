@@ -1,0 +1,64 @@
+{
+  "baseline": "c5c94e8264a34f6fa885c315123a34efd2ef3df3",
+  "baseline_tree": "eb1416863dff4ccd6fad478f1adb1b4c2f7b7a1a",
+  "branch": "research/phase2-transcendental-query",
+  "worktree": "/workspace/scratch/942faac06ec6/em-floatformer-transcendental",
+  "checked_utc": "2026-11-29T07:14:27.906099+00:00",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "python": "3.12.14",
+  "lean_exit_code": 0,
+  "lean_log": "evidence/lean-final.log",
+  "axiom_output": "evidence/AXIOMS.txt",
+  "theorem_counts": {
+    "Approximation.lean": 7,
+    "PolynomialAddresses.lean": 13,
+    "RationalFiber.lean": 10,
+    "TranslationCover.lean": 21,
+    "ZExpCertificates.lean": 15
+  },
+  "total_this_directory": 66,
+  "total_axiom_lines": 80,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scripts": {
+    "make_certificates.py --check": {
+      "exit_code": 0,
+      "output": "evidence/exp-certificates.json"
+    },
+    "check_translated_codec.py": {
+      "exit_code": 0,
+      "output": "evidence/translated-codec.json"
+    },
+    "check_rational_codec.py": {
+      "exit_code": 0,
+      "output": "evidence/rational-codec.json"
+    }
+  },
+  "source_sha256": {
+    "Approximation.lean": "cf44a25f77102f5a2482166894af8ce341199ef1a744cebe8ab27c10b62345bd",
+    "PolynomialAddresses.lean": "5b0a0d94dc841895031d73a7dd15215b88e267d737fe8745d57fada111109a41",
+    "RationalFiber.lean": "f6026ed28c73c3e67b1cde537e3f8099e9762ee0504475d4240ae6e018242c38",
+    "TranslationCover.lean": "e5b64509c7fd7ee0a2cf9450a55a06da60269cea887bcd0f78165c960d96e3b6",
+    "ZExpCertificates.lean": "e2a366ad4f2ee002b9707f366c5dd9b209d7fb21938ab28337b789d6d18799a3",
+    "check.sh": "a973477ee251231f163d940321fd77b78bf1c8ee7208a40de418f54087b26191",
+    "check_rational_codec.py": "c6fddd78ddf9b7df9bb27fa59539f00c5346c991f4a127a9babf062297c1544c",
+    "check_translated_codec.py": "a54aeb7f12ed82bff37997df19e8f85fc3a4d1d91e83350f63f07dcc28f0f5cf",
+    "make_certificates.py": "013417e88c637721982ae177f24b3618c47ad4672eb37c09860c8d800a68b4a7"
+  },
+  "lean_full_dependency_manifest": "in evidence/lean-final.log",
+  "failed_logs": [
+    "evidence/lean-attempt1.log",
+    "evidence/lean-attempt2.log",
+    "evidence/lean-attempt3.log",
+    "evidence/lean-positive-attempt1.log",
+    "evidence/lean-positive-attempt2.log",
+    "evidence/lean-positive-attempt3.log",
+    "evidence/lean-stage1.log"
+  ],
+  "scope": "written operational e-2/Q(e) upper theorem with primary Mahler input; executed finite/decoding Lean kernels; no end-to-end formalization"
+}
