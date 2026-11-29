@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-11-29T08:35:34.322490+00:00",
+  "repository": "20171806011/EM-FloatFormer",
+  "branch": "research/phase2-continuum-risk",
+  "baseline": "acf03eacdabb4c5337b425031281f5820259e715",
+  "baseline_tree": "cb901df12ce0448eb03c22ba65903dab57e9e075",
+  "research_commit": "daf844877a5480ac1910f82115e6556f8cbe342f",
+  "research_tree": "2b3476e5ea18956b9aaeb44a5cee51da1d9284d9",
+  "commit_parent_verified": true,
+  "api_branch_verified": true,
+  "git_fetch_verified": true,
+  "raw_proof_matches_tested_blob": true,
+  "raw_lean_final_matches_tested_blob": true,
+  "remote_axiom_outputs": 50,
+  "remote_sorryAx": false,
+  "protected_heads_unchanged": {
+    "refs/heads/main": "a16f6e6ee58db81d6ed9eefe3a81b1fb295f9cd9",
+    "refs/heads/research/phase2-a2-curvature-gaussian": "351a81fa0d52368e49cdbe429cf47b0cb2b4d0f4",
+    "refs/heads/research/phase2-algebraic-query-fields": "c5c94e8264a34f6fa885c315123a34efd2ef3df3",
+    "refs/heads/research/phase2-cache-observation-computation": "c1cac030e44977b923accfd86cb7fd83c2b573c2",
+    "refs/heads/research/phase2-four-query-repair-cost": "f761f5c8e0ecb15fd78fe7bd715b94434355c1f5",
+    "refs/heads/research/phase2-four-query-rigidity": "3637bf1bb6d3f6bf412e171023f99cbec2c6d4ff",
+    "refs/heads/research/phase2-liouville-clusters": "acf03eacdabb4c5337b425031281f5820259e715",
+    "refs/heads/research/phase2-noisy-index": "97017ee62ab93e4910fa0b2fc934fc60224d752f",
+    "refs/heads/research/phase2-one-read-continuum": "5396999567076eea25ea9a7e5d99c20fbb5f5cf9",
+    "refs/heads/research/phase2-redesigned-addresses": "2851c353784853215a826609f4ba44516aa5a640",
+    "refs/heads/research/phase2-transcendental-query": "71fca9910c2b3f2a334958a638591d076bc7ae4e"
+  },
+  "all_24_worktree_files_equal_git_blobs": true,
+  "transport": "authorized GitHub create_tree, create_commit, create_branch; local fetch verifies exact tree",
+  "metadata_followup": "PUBLICATION.md, SHA256SUMS and these verification records only; expected-head non-force update"
+}
