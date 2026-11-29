@@ -1,0 +1,378 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 111 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.Mi6I1syL1U/Curvature.olean
+
+=== QuadraticGaussian ===
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:21:65: warning: This simp argument is unused:
+  Quad.eval
+
+Hint: Omit it from the simp argument list.
+  simp [Quad.e̵v̵a̵l̵,̵Q̵u̵a̵d̵.̵slope]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:21:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:21:87: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:38:90: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵p̵o̵w̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵i̵d̵_̵e̵q̵]̵[̲P̲i̲.̲p̲o̲w̲_̲a̲p̲p̲l̲y̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:38:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:38:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:43:66: warning: This simp argument is unused:
+  Pi.pow_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵p̵o̵w̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵i̵d̵_̵e̵q̵]̵[̲P̲i̲.̲a̲d̲d̲_̲a̲p̲p̲l̲y̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:43:79: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵p̵o̵w̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵i̵d̵_̵e̵q̵]̵[̲P̲i̲.̲p̲o̲w̲_̲a̲p̲p̲l̲y̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:43:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:43:99: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:49:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:49:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:55:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:55:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/QuadraticGaussian.lean:107:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'QuadraticReadout.eval_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.smooth_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_pow_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.integral_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.hermite_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.conditional_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.conditional_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mean_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.slope_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+27ffeeb75bc10f3087ede51f90202166fd4760f303d3eda4fb9d0e9d4bc33e5e  /tmp/tmp.Mi6I1syL1U/QuadraticGaussian.olean
+
+=== QuadraticCapacity ===
+/tmp/tmp.Mi6I1syL1U/QuadraticCapacity.lean:114:27: warning: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QuadraticReadout.secant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.secant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.prediction_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_slab_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.source_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.markov_noise_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_event_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.message_capacity_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.message_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.nearest_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.target_from_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+56f0fc73155a6af39a07c7047f2d77b564d483487004c7eb7cfa62eee6582497  /tmp/tmp.Mi6I1syL1U/QuadraticCapacity.olean
+
+=== DegreeCost ===
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:22:54: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:22:56: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:22:37: error: unsolved goals
+f : ℝ → ℝ
+hf : Integrable f (gaussianReal 0 1)
+⊢ ¬sorry () = 0
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:32:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:33:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:51:4: error: Type mismatch: After simplification, term
+  hp
+ has type
+  Integrable (fun z => eval z p * gaussianPDFReal 0 1 z) ℙ
+but is expected to have type
+  Integrable (gaussianPDFReal 0 1 * fun z => eval z p) ℙ
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:56:65: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:56:67: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:56:48: error: unsolved goals
+p : ℝ[X]
+hp : Integrable (fun z => gaussianPDFReal 0 1 z * eval z p) ℙ
+hd : Integrable (fun z => gaussianPDFReal 0 1 z * eval z (derivative p)) ℙ
+hx : Integrable (fun z => gaussianPDFReal 0 1 z * (z * eval z p)) ℙ
+hleft : Integrable ((fun z => eval z p) * fun z => -z * gaussianPDFReal 0 1 z) ℙ
+hright : Integrable ((fun z => eval z (derivative p)) * gaussianPDFReal 0 1) ℙ
+hprod : Integrable ((fun z => eval z p) * gaussianPDFReal 0 1) ℙ
+hibp : ∫ (x : ℝ), eval x p * (-x * gaussianPDFReal 0 1 x) = -∫ (x : ℝ), eval x (derivative p) * gaussianPDFReal 0 1 x
+⊢ ¬sorry () = 0
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:61:65: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:61:67: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:61:48: error: unsolved goals
+p : ℝ[X]
+hp : Integrable (fun z => gaussianPDFReal 0 1 z * eval z p) ℙ
+hd : Integrable (fun z => gaussianPDFReal 0 1 z * eval z (derivative p)) ℙ
+hx : Integrable (fun z => gaussianPDFReal 0 1 z * (z * eval z p)) ℙ
+hleft : Integrable ((fun z => eval z p) * fun z => -z * gaussianPDFReal 0 1 z) ℙ
+hright : Integrable ((fun z => eval z (derivative p)) * gaussianPDFReal 0 1) ℙ
+hprod : Integrable ((fun z => eval z p) * gaussianPDFReal 0 1) ℙ
+hibp : ∫ (x : ℝ), eval x p * (-x * gaussianPDFReal 0 1 x) = -∫ (x : ℝ), eval x (derivative p) * gaussianPDFReal 0 1 x
+hL : ∫ (z : ℝ), eval z p * (-z * gaussianPDFReal 0 1 z) = -∫ (z : ℝ), z * eval z p ∂gaussianReal 0 1
+⊢ ¬sorry () = 0
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:93:13: error: unsolved goals
+f : ℝ → ℝ
+A B : ℝ
+hf : Integrable f (gaussianReal 0 1)
+hf2 : Integrable (fun z => f z ^ 2) (gaussianReal 0 1)
+hzf : Integrable (fun z => z * f z) (gaussianReal 0 1)
+hA : ∫ (z : ℝ), f z ∂gaussianReal 0 1 = A
+hB : ∫ (z : ℝ), z * f z ∂gaussianReal 0 1 = B
+h1 : Integrable (fun x => 2 * A * f x) (gaussianReal 0 1)
+h2 : Integrable (fun x => 2 * B * (x * f x)) (gaussianReal 0 1)
+hc : Integrable (fun x => A ^ 2) (gaussianReal 0 1)
+h3 : Integrable (fun z => 2 * A * B * z) (gaussianReal 0 1)
+h4 : Integrable (fun x => B ^ 2 * x ^ 2) (gaussianReal 0 1)
+hs1 :
+  ∫ (a : ℝ), f a ^ 2 - 2 * A * f a ∂gaussianReal 0 1 =
+    ∫ (a : ℝ), f a ^ 2 ∂gaussianReal 0 1 - ∫ (a : ℝ), 2 * A * f a ∂gaussianReal 0 1
+hs2 :
+  ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) ∂gaussianReal 0 1 =
+    ∫ (a : ℝ), f a ^ 2 - 2 * A * f a ∂gaussianReal 0 1 - ∫ (a : ℝ), 2 * B * (a * f a) ∂gaussianReal 0 1
+hs3 :
+  ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) + A ^ 2 ∂gaussianReal 0 1 =
+    ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) ∂gaussianReal 0 1 + ∫ (a : ℝ), A ^ 2 ∂gaussianReal 0 1
+hs4 :
+  ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) + A ^ 2 + 2 * A * B * a ∂gaussianReal 0 1 =
+    ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) + A ^ 2 ∂gaussianReal 0 1 +
+      ∫ (a : ℝ), 2 * A * B * a ∂gaussianReal 0 1
+hs5 :
+  ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) + A ^ 2 + 2 * A * B * a + B ^ 2 * a ^ 2 ∂gaussianReal 0 1 =
+    ∫ (a : ℝ), f a ^ 2 - 2 * A * f a - 2 * B * (a * f a) + A ^ 2 + 2 * A * B * a ∂gaussianReal 0 1 +
+      ∫ (a : ℝ), B ^ 2 * a ^ 2 ∂gaussianReal 0 1
+⊢ ∫ (a : ℝ), f a ^ 2 ∂gaussianReal 0 1 + (-A ^ 2 - B ^ 2) + ∫ (a : ℝ), A * B * a * 2 ∂gaussianReal 0 1 =
+    ∫ (a : ℝ), f a ^ 2 ∂gaussianReal 0 1 + (-A ^ 2 - B ^ 2)
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:95:56: warning: This simp argument is unused:
+  integral_id_gaussianReal
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵n̵t̵e̵g̵r̵a̵l̵_̵c̵o̵n̵s̵t̵_̵m̵u̵l̵,̵h̵A̵,̵h̵B̵,̵n̵o̵r̵m̵a̵l̵_̵s̵e̵c̵o̵n̵d̵,̵i̵n̵t̵e̵g̵r̵a̵l̵_̵i̵d̵_̵g̵a̵u̵s̵s̵i̵a̵n̵R̵e̵a̵l̵]̵[̲i̲n̲t̲e̲g̲r̲a̲l̲_̲c̲o̲n̲s̲t̲_̲m̲u̲l̲,̲ ̲h̲A̲,̲ ̲h̲B̲,̲ ̲n̲o̲r̲m̲a̲l̲_̲s̲e̲c̲o̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Mi6I1syL1U/DegreeCost.lean:145:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  k ≥ 0
+  j ≥ 0
+  j + k - l ≥ 0
+  i ≥ 0
+  h ≥ 0
+  h + i - j ≥ 0
+  g ≥ 0
+  f ≥ 0
+  f + g - h ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - c ≥ 0
+  a - d ≥ 0
+  a - e ≥ 0
+  4*a - l ≤ -1
+where
+ a := ↑n
+ b := ↑p0.natDegree
+ c := ↑p1.natDegree
+ d := ↑p2.natDegree
+ e := ↑p3.natDegree
+ f := ↑p0.roots.toFinset.card
+ g := ↑p1.roots.toFinset.card
+ h := ↑(p0.roots.toFinset ∪ p1.roots.toFinset).card
+ i := ↑p2.roots.toFinset.card
+ j := ↑(p0.roots.toFinset ∪ p1.roots.toFinset ∪ p2.roots.toFinset).card
+ k := ↑p3.roots.toFinset.card
+ l := ↑(p0.roots.toFinset ∪ p1.roots.toFinset ∪ p2.roots.toFinset ∪ p3.roots.toFinset).card
+'PolynomialReadout.polynomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.pdf_weight_integrable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PolynomialReadout.normal_pdf_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.polynomial_stein' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PolynomialReadout.gaussian_projection_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PolynomialReadout.gaussian_projection_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PolynomialReadout.level_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.level_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.four_root_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PolynomialReadout.zero_or_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.component_count' depends on axioms: [propext, Quot.sound]
+'PolynomialReadout.interval_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.component_diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.degree_message_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.degree_memory_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.cubic_endpoint_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+{
+  "parent_milestone": "be17be51b1f21782fbb939d94caac947f28a0bf3",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/quadratic_readout/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "axiom_outputs": 63,
+  "new_quadratic_declarations": 30,
+  "new_degree_declarations": 19,
+  "inherited_declarations": 14,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rejected_attempt_logs": [
+    "degree-attempt1.log",
+    "degree-attempt2.log"
+  ],
+  "successful_log": "lean-degree.log",
+  "python_command": "python3 research/quadratic_readout/check_degree.py",
+  "python_exit_code": 0,
+  "sources_sha256": {
+    "DegreeCost.lean": "f22b4c363ed047300f1e1d36dc7bb3b22c27ef04b45ec99b4884d313ce72f922",
+    "QuadraticCapacity.lean": "07fdedc096f91f877ce8f047b848befda765968e57040b5509f48b074f2835f1",
+    "QuadraticGaussian.lean": "d9292028a57737dddb4c6cbae0e69e2dc6b09953a5fa80b09da7c47c16a2367f"
+  }
+}

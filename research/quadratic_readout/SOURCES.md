@@ -35,7 +35,14 @@ Lebesgue measure lemmas supply actual product volume. No external theorem
 about polynomial-reader optimality is assumed.
 
 The Antigravity source audit and multiplication/filter assumptions were
-already archived in `cache_observation_computation/SOURCE_AUDIT.md`.
+already archived in `research/cache_observation_computation/SOURCE_AUDIT.md`.
 This theorem neither tests a neural host nor equates polynomial degree
 with SiLU width or general circuit complexity. No missing recording or
 historical raw result is supplied by conjecture.
+
+For the degree follow-up, the same pinned Mathlib supplies
+`MeasureTheory/Integral/IntegralEqImproper.lean` (integrable-product
+integration by parts), `Algebra/Polynomial/Roots.lean`, polynomial degree
+and derivative lemmas, and `Analysis/Calculus/MeanValue.lean`. The Gaussian
+Stein identity is proved from these and the actual Gaussian density, not
+imported as an unverified external optimality assertion.

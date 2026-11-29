@@ -70,3 +70,44 @@ All new files lie under research/quadratic_readout. Protected branches
 were recorded before work; publication verifies them again. No new claim
 about unrestricted continuous-query cost, neural networks, real recordings,
 or a formalized full protocol is made.
+
+## Fixed-degree follow-up (after the first publication)
+
+The SAME full Lean entry point was run again with DegreeCost.lean, exiting
+0. Its final exact output is evidence/lean-degree.log and its complete
+63-line axiom output is evidence/AXIOMS-all.txt: the previous 44 plus 19
+new degree declarations. Thus 49 declarations in new modules and 14
+inherited declarations were checked in the final build. All use only the
+same three standard axioms; there is no sorryAx in the successful output.
+Lean and all dependency versions are unchanged. Source SHA-256 hashes and
+commands are in degree-build-receipt.json. Two earlier failed degree logs
+are retained and explicitly rejected, exactly as for the quadratic attempts.
+
+New actual kernel coverage includes polynomial integrability under the
+actual Gaussian, conversion to its real density, its actual derivative,
+and polynomial Stein integration by parts. The projection identity and
+lower bound are integrals under gaussianReal 0 1. Polynomial level degrees,
+root counts, the zero-polynomial dichotomy, a real mean-value secant lemma,
+component coordinate diameters, actual component and finite-union Lebesgue
+areas, message/degree arithmetic and the exact cubic shortcut counterexample
+are also checked. No empirical distribution replaces any of these measures.
+
+Remaining written boundaries are identified in FIXED_DEGREE.md: finite
+binomial construction/differentiation of the smoothed polynomial; construction
+and sign-constancy/coverage of root-complement intervals; null cut fibres
+and the v integration of that covering; full protocol Markov/density/message/
+seed assembly; asymptotic statements. In particular, the source-capacity
+and bit claims are complete written results with these checked core lemmas,
+not a single compiled operational theorem. The cubic's inverse Gaussian
+smoothing identification is written algebra plus a separate exact diagnostic;
+the formal counterexample checks the displayed smoothed cubic itself.
+
+`python3 research/quadratic_readout/check_degree.py` exited 0 and produced
+252 exact-rational diagnostics for degrees 0,1,2,3,4,8,16, plus two cubic
+counterexamples at different noise scales. It checks the moment recurrence,
+finite polynomial smoothing, Stein and the nonnegative residual exactly
+in those cases. This is diagnostic evidence, not a theorem for all degrees
+and not a full-source code below coefficient 1. The original encoder/one-read
+interface was already exercised by check_quadratic.py; it was not changed
+by this follow-up. There is no new restricted-reader upper-bound construction
+at a 7/8 budget in this checkpoint.
