@@ -1,0 +1,13 @@
+/workspace/scratch/942faac06ec6/tooling/ProbeGaussian.lean:19:63: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/tooling/ProbeGaussian.lean:19:65: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'A2Gaussian.normal_second_moment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=1

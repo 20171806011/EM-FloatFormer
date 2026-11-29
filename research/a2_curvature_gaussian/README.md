@@ -28,10 +28,31 @@ equal-action diameter, curvature-scaled four-corner bound for every
 positive action gap, Lebesgue slice conversion and the logarithmic 5/8
 identity. [Verification and limits](VERIFICATION.md).
 
-The first stage is committed independently, before the Gaussian extension.
-The Gaussian stage will distinguish exact-state encoding from noisy
-observation, specify a single-read protocol, and report only established
-regimes or bounds.
+The first stage was published independently as
+[`e7efadf44edb`](https://github.com/20171806011/EM-FloatFormer/commit/e7efadf44edbeb4931859decf608432a3a6baf2d)
+before the Gaussian extension.
+
+## Stage 2 — one fresh Gaussian observation
+
+[Model, written proofs and remaining gap](GAUSSIAN_STAGE.md) adds
+Y_a=v-a s+sigma Z after the cache and action, with fresh independent
+standard-normal Z. The encoder still knows the exact source.
+
+* For 0<=sigma<=r/6, the same uniform curvature formula holds.
+* For each fixed positive sigma, b_sigma=log2(1/epsilon)+O_sigma(1).
+* For all sigma>0, b_sigma is at least the maximum of the noiseless
+  curvature main term and 2 log2(1/r)+log2(min(sigma,1)), up to an absolute
+  constant; direct two-target coding gives an upper bound 2 log2(1/r)+C.
+* The intermediate r<<sigma<<1 regime, and some large-constant sigma~r
+  regimes, remain unresolved. No interpolated formula is asserted.
+* There is no cache-independent positive error floor in this exact-state
+  encoder model. The noise cost of the tangent decoder is separated from
+  its deterministic cache error by an exact Gaussian expectation identity.
+
+[Gaussian.lean](Gaussian.lean) adds 10 compiled declarations. The combined
+entry point compiles all 24 new declarations, prints their full axiom
+lists, and produces `.olean` objects. The full continuum coding theorems
+remain written proofs with these checked kernels, not complete formalizations.
 
 ## Reproduce
 
@@ -40,13 +61,17 @@ With Lean 4.24.0 installed and Mathlib checked out at the pinned commit:
 ```bash
 bash research/a2_curvature_gaussian/check.sh /path/to/mathlib4
 python3 research/a2_curvature_gaussian/check_numeric.py
+python3 research/a2_curvature_gaussian/check_gaussian.py
+sha256sum -c research/a2_curvature_gaussian/SHA256SUMS
 ```
 
 The first command actually compiles `.olean` objects and prints axiom
 requirements; it exits nonzero on compiler failure or `sorryAx`. The second
 uses only Python's standard library and produces deterministic JSON.
 It checks 384,475 state/question pairs and 10,000 stable mixed increments.
-It does not prove a continuum lower bound.
+It does not prove a continuum lower bound. The Gaussian check uses 16,000
+seeded continuous sources and 60 parameter/question configurations.
+[Publication transport and remote verification](PUBLICATION.md).
 
 ## Prior-work map at the baseline
 

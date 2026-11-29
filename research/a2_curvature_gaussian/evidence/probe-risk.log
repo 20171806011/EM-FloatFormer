@@ -1,0 +1,10 @@
+/workspace/scratch/942faac06ec6/tooling/Probe_risk.lean:33:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ), ((fun x => ?m.332) + fun x => ?m.349 * x) a + ?m.356 * a ^ 2 ∂gaussianReal 0 1
+in the target expression
+  ∫ (n : ℝ), e ^ 2 + 2 * e * c * σ * n + σ ^ 2 * c ^ 2 * n ^ 2 ∂gaussianReal 0 1 = e ^ 2 + σ ^ 2 * c ^ 2
+
+e c σ : ℝ
+hi : Integrable (fun n => n) (gaussianReal 0 1)
+hsq : Integrable (fun n => n ^ 2) (gaussianReal 0 1)
+hid : (fun n => (e + c * σ * n) ^ 2) = fun n => e ^ 2 + 2 * e * c * σ * n + σ ^ 2 * c ^ 2 * n ^ 2
+⊢ ∫ (n : ℝ), e ^ 2 + 2 * e * c * σ * n + σ ^ 2 * c ^ 2 * n ^ 2 ∂gaussianReal 0 1 = e ^ 2 + σ ^ 2 * c ^ 2

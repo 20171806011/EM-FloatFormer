@@ -96,3 +96,75 @@ kernels**, not a fully formalized theorem. The original A1 graph/matrix
 and A2 all-code theorems have analogous documented formalization boundaries.
 No new GPU experiment, raw-I/Q replay, or empirical validation of the
 Gaussian extension is claimed by the stage-1 receipt.
+
+
+## Stage 2: actual Gaussian builds
+
+The same pinned Lean/Mathlib environment and unmodified dependency tree
+were used. The final command was:
+
+```bash
+export ELAN_HOME=/workspace/scratch/942faac06ec6/tooling/elan
+export PATH="/workspace/scratch/942faac06ec6/tooling/bin:$ELAN_HOME/bin:$PATH"
+cd /workspace/scratch/942faac06ec6/em-floatformer-a2
+bash research/a2_curvature_gaussian/check.sh \
+  /workspace/scratch/942faac06ec6/tooling/mathlib4
+python3 research/a2_curvature_gaussian/check_gaussian.py
+```
+
+The final full entry-point build exited **0** and compiled both new files,
+14 curvature plus 10 Gaussian declarations. All 24 printed axiom lists
+are exactly `[propext, Classical.choice, Quot.sound]`; no `sorryAx` occurs
+in that successful log. `Gaussian.lean` uses a deterministic 20,000-heartbeat
+tactic limit, not an untrusted solver or an added axiom.
+
+| Attempt | Observed result | Transcript |
+|---|---|---|
+| Gaussian 1, full entry point | slow elaboration; explicitly interrupted, exit 130; no Gaussian certification | [interrupted build](evidence/gaussian-attempt1-interrupted.log) |
+| Diagnostic, 20,000 heartbeats and `timeout 90 lake env lean .../Gaussian.lean` | exit 124; not a proof | [timeout](evidence/gaussian-diagnostic-timeout.log) |
+| Isolated first declaration | exit 1; revealed missing `open scoped NNReal`, so `ℝ≥0` had parsed as an order expression on types | [first diagnostic](evidence/gaussian-prefix-failed.log) |
+| Gaussian 2, full entry point | exit 1; notation fixed; three remaining errors in integral function elaboration, triangle-inequality selection and density-bound simplification | [compile errors](evidence/gaussian-attempt2-failed.log) |
+| Corrected-notation prefix probes | moment exit 0; conditional/risk prefixes exit 1, isolating the integral rewrite | [moment](evidence/probe-moment.log), [conditional](evidence/probe-conditional.log), [risk](evidence/probe-risk.log) |
+| Gaussian 3, full entry point | exit 1; only the centered first-moment integral remained | [remaining goal](evidence/gaussian-attempt3-failed.log) |
+| Gaussian 4, full entry point | exit 0; all 24 declarations; two `.olean` objects; no `sorryAx` | [complete successful output](evidence/gaussian-build.log) |
+| `check_gaussian.py` | exit 0; deterministic seed 20261130 | [numeric JSON](evidence/gaussian_numeric.json) |
+
+The isolated prefix probes used `timeout 20 lake env lean Probe_NAME.lean`
+with the same imports and the original file prefix through the named
+lemma. They were diagnostics, not substitutes for the final full build.
+Failed transcripts may contain Lean's error-recovery `sorryAx`; only the
+last successful full build certifies this source state. Source grep also
+found no `sorry`, `admit`, custom `axiom` or `native_decide` in either new
+Lean source file.
+
+### Gaussian formalization coverage
+
+| Mathematical result | Actually checked declarations | Remaining written steps |
+|---|---|---|
+| True Gaussian moments and cache/noise decomposition | `normal_second_moment`, `conditional_mse`, `risk_decomposition` | Instantiation with the fully defined finite A2 encoder and all questions |
+| Small-noise regime | `small_noise_budget`, curvature reconstruction lemmas | Anchor/quantizer cardinality and comparison to the operational optimum |
+| Decoder noise cost versus a universal error floor | `tangent_noise_cost`, `ignore_sensor_error` | Explicit finite two-target quantizer cardinality; no claim of Bayes optimality for the tangent decoder |
+| Continuous noisy lower-bound kernels | `gaussian_pdf_bound`, `likelihood_overlap`, `demand_band_area`, `noisy_cover_budget` | Endpoint Markov coupling, clipping/noise monotonicity, source and likelihood Tonelli assembly, randomized protocol quantifiers and minimum code length |
+| Fixed-positive-noise slope | The above density, area and direct-code kernels | Full end-to-end operational asymptotic theorem |
+
+The Gaussian checks used 16,000 independent continuously sampled source
+points, with four curvature values, five sigma/r values and three queries
+(960,000 source/parameter/query evaluations). The maximum discrepancy in
+the exact signed error decomposition was `7.554720737878995e-16`.
+For the tested sigma/r<=1/6 cases, the maximum conditional risk/epsilon
+was `0.19629489528777896`; the proved upper budget is 1/2. The direct
+sensor-ignoring quantizer's maximum error/r was `0.9984272276757622`.
+Finite simulations do not certify any rate converse or resolve the
+intermediate-noise gap.
+
+Successful object SHA256s (from the final log):
+
+```text
+Curvature.olean 5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6
+Gaussian.olean  8ed7797d65d62beaa0d7675bc4eb012f823dc191a582e9929f8e7fe9b1a97bad
+```
+
+The build script deletes its temporary object directory after checking;
+these hashes are receipts, and the objects can be rebuilt through the
+same entry point. The uploaded source tree is compared byte-for-byte by
+Git tree SHA with the locally checked tree. No remote CI run is claimed.
