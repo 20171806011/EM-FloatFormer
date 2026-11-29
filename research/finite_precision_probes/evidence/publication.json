@@ -1,0 +1,228 @@
+{
+  "baseline": "802b9ea3e34f0f433cbeb0c99989f2fe8b7cd996",
+  "branch": "research/phase2-finite-precision-probes",
+  "stage1": {
+    "sha": "9def08f2d98f300b03bb2409f65a792165cfd12e",
+    "tree": "755ad8f68809a4c1478ee80d643fc002dff1eadb",
+    "parent": [
+      "802b9ea3e34f0f433cbeb0c99989f2fe8b7cd996"
+    ],
+    "files": [
+      {
+        "path": "research/finite_precision_probes/.gitattributes",
+        "blob": "df11d3709e74a85ccc681de72f70d101fb565c1f"
+      },
+      {
+        "path": "research/finite_precision_probes/FORMAL_COVERAGE.md",
+        "blob": "890d59e36158be4863793a691033482a684d1e9f"
+      },
+      {
+        "path": "research/finite_precision_probes/MACHINE.md",
+        "blob": "5aba2758c589f0d92184f55af82fd94f41552ede"
+      },
+      {
+        "path": "research/finite_precision_probes/Machine.lean",
+        "blob": "cb0c84959bc08ee582b7fa04e83f73362a65e13a"
+      },
+      {
+        "path": "research/finite_precision_probes/NEXT_TASK.md",
+        "blob": "2e87283978bf5ec30bae501079dc82b3681e3470"
+      },
+      {
+        "path": "research/finite_precision_probes/Precision.lean",
+        "blob": "63bdd18683d5425ef91a7563cff6e19a660e5cb8"
+      },
+      {
+        "path": "research/finite_precision_probes/README.md",
+        "blob": "490ec0c1efd9324dc188397b4f4185a6b7a32ffd"
+      },
+      {
+        "path": "research/finite_precision_probes/REPRESENTATION.md",
+        "blob": "4a2286be4c8e8da6882ff069fca7c3899e3bffce"
+      },
+      {
+        "path": "research/finite_precision_probes/VERIFICATION.md",
+        "blob": "0ed5b43d174631e7d18c20b09b38a044a1a9b078"
+      },
+      {
+        "path": "research/finite_precision_probes/check.sh",
+        "blob": "486fe1c9abc2d931758fa0bb527fec31374cb55a"
+      },
+      {
+        "path": "research/finite_precision_probes/check_precision.py",
+        "blob": "a8f3a15c75e30cd564113510bc9663bd9c83ee5d"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/AXIOMS-representation.txt",
+        "blob": "207977147e807fb15073bf8b7b433e2eeeb85ced"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/certificate.json",
+        "blob": "bc5c44f7bdc89fb0fa5813153d407d5f04c91583"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-machine1.log",
+        "blob": "6562941c625649b69452c585442b0a61dd7b4fa2"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-precision1.log",
+        "blob": "3ee9579dd0850a9425178c126611c2b1d1608672"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/highprecision-progress.log",
+        "blob": "bdb7dad6b53413faf8f418072e67a4e40944df5b"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/highprecision.json",
+        "blob": "1d4f4bb03141e4cc1a0596aa22ce806762e23b0c"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/lean-attempt1.log",
+        "blob": "e4e7b8c6551dcb73968d30ace7f3859df17d1ec8"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/lean-attempt2.log",
+        "blob": "44692b00998c5a6b1843a28ead401f6d122d0174"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/lean-representation.log",
+        "blob": "0e49a862c739ce051a056726342b0d7b1e019899"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/precision-final-progress.log",
+        "blob": "3b83cb7808bdeb32537966cfa5a3cb99f33b9cc7"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/precision-final.json",
+        "blob": "6da89d24262966edd69f5908ac752782a14fb0fd"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/precision-progress.log",
+        "blob": "3b83cb7808bdeb32537966cfa5a3cb99f33b9cc7"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/precision.json",
+        "blob": "9cd4493856ea6e6ee29ac23c194f5d39d19ec4ab"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/refs-before.txt",
+        "blob": "8010674f0478e3f8756ff0b491313e2108b9974f"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/representation-build.json",
+        "blob": "230bf65fed49be5bc100d5dcc9baa81af322578e"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/unrounded-comparison.json",
+        "blob": "0cdc854785b6fdb0e6f3ffccbdbf0f9fcc4f44b2"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/unrounded-progress.log",
+        "blob": "fff94f8f534b2a7d692c0bdf20162c118ad1d359"
+      }
+    ]
+  },
+  "stage2": {
+    "sha": "80c8c37f4941be17b3ac1ad6023ac179f66bd7e6",
+    "tree": "631116ec825183b8a7e33efbe8aae182c4087c97",
+    "parent": [
+      "9def08f2d98f300b03bb2409f65a792165cfd12e"
+    ],
+    "files": [
+      {
+        "path": "research/finite_precision_probes/FORMAL_COVERAGE.md",
+        "sha": "00ca8a3c84e548119e849e4becf5fa0492e2a975"
+      },
+      {
+        "path": "research/finite_precision_probes/MACHINE.md",
+        "sha": "041f1dfd13c0b67625be19c8bda35ae42da7e1b5"
+      },
+      {
+        "path": "research/finite_precision_probes/NEXT_TASK.md",
+        "sha": "ea5bbaa7ef35ebc4e527481da4b2c2dc2d7119f6"
+      },
+      {
+        "path": "research/finite_precision_probes/PROBES.md",
+        "sha": "04e750e371c04bfce5aee00c970af2c0e8859e01"
+      },
+      {
+        "path": "research/finite_precision_probes/PROBLEM_MAP.md",
+        "sha": "7ced0107630ad08bd0f0ab6d4681afb3a66cde0c"
+      },
+      {
+        "path": "research/finite_precision_probes/Probe.lean",
+        "sha": "bf92d98610f5691f60fbb56148f5edc29efd45c6"
+      },
+      {
+        "path": "research/finite_precision_probes/README.md",
+        "sha": "84213493b7b97e0b90758874a4db2dab28e3f024"
+      },
+      {
+        "path": "research/finite_precision_probes/VERIFICATION.md",
+        "sha": "ea53c84c5b7df9cb9d84acc8674c8e89edf43035"
+      },
+      {
+        "path": "research/finite_precision_probes/check_precision.py",
+        "sha": "dc7f1ad7249adacdb7f4262a0b3ecda0041bae30"
+      },
+      {
+        "path": "research/finite_precision_probes/check_tree_probes.py",
+        "sha": "e801d0b8a393c3df45c7a3b1f59e11bae99c1db8"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/AXIOMS-final.txt",
+        "sha": "032d2263088aee07bd1987a6d1c6902ef78f9892"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-probe1.log",
+        "sha": "d1b77d008e61b3516c835a191b2d3c20f8d1021d"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-probe2.log",
+        "sha": "43d0079433eaf83c27400312f21ea5281e2abe5c"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-probe3.log",
+        "sha": "2067a1c606c10480690bed360d93aec284ea6ae0"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-probe4.log",
+        "sha": "26dc7efb640d9e7519b43c3e6f8af2294230e6e5"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/debug-probe5.log",
+        "sha": "d652d506a4e47080712d2554ce04c5a6e950036d"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/final-build.json",
+        "sha": "9c074c36855df1adce223792b7949ccf4abb71c4"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/lean-final.log",
+        "sha": "f4863bfba9606bdc2fa61652b4f93635b778806f"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/precision-registers-final.json",
+        "sha": "182d038c0ba1a8c46e1a6590e34caa1c997a4577"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/precision-registers-progress.log",
+        "sha": "3b83cb7808bdeb32537966cfa5a3cb99f33b9cc7"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/refs-stage1-verified.txt",
+        "sha": "bbaee06c5c441ad398151d592f5e7f209267ade6"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/tree-probes-final.json",
+        "sha": "af4708a076e31c9b4cdcdebd7e57875de302989b"
+      },
+      {
+        "path": "research/finite_precision_probes/evidence/tree-probes.json",
+        "sha": "f7a2298dbbce951ca7861b0606f038b50c949c9e"
+      }
+    ]
+  },
+  "verification": "Each published commit checked through GitHub API: expected parent, tested tree, and every changed path/blob. Re-fetched through Git CLI. Old heads compared exactly. Receipt/checksum commit follows stage 2.",
+  "old_heads_verified_unchanged": 51
+}
