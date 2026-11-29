@@ -1,0 +1,491 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 2700 file(s)
+Unpacked in 119 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.LdbTjrdPGr/Curvature.olean
+
+=== Gaussian.lean ===
+'A2Gaussian.normal_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.conditional_mse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.risk_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.small_noise_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.tangent_noise_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.ignore_sensor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.gaussian_pdf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.likelihood_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.demand_band_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.noisy_cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ed7797d65d62beaa0d7675bc4eb012f823dc191a582e9929f8e7fe9b1a97bad  /tmp/tmp.LdbTjrdPGr/Gaussian.olean
+
+=== TwoReads.lean ===
+/tmp/tmp.LdbTjrdPGr/TwoReads.lean:42:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.LdbTjrdPGr/TwoReads.lean:42:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'TwoReads.endpoint_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.same_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.lattice_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.nearest_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.guard_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.decoder_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.good_bad_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.bounded_gain_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.information_budget_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.three_quarters_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.noisy_encoder_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.noisy_encoder_floor_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5ad1a99107f494faab78cb3e5c1e6772a9976a158e46b51d7a009a4614b93e5  /tmp/tmp.LdbTjrdPGr/TwoReads.olean
+
+=== Grid.lean ===
+/tmp/tmp.LdbTjrdPGr/Grid.lean:25:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RationalGrid.residue_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.lattice_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.target_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.coarse_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.tail_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.bit_count_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.selected_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+dd062241d38fee7a322924ef302cef9a091cb8d54ece828a0526051804fefb97  /tmp/tmp.LdbTjrdPGr/Grid.olean
+
+=== QueryArithmetic.lean ===
+'QueryArithmetic.three_query_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.endpoint_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.common_period_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.scaled_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.three_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.scaled_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.irrational_no_common_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryArithmetic.explicit_irrational_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+148206d552d70a4a3c3bb92975c91e2743725ab396ecc64443c4b196c2b5e206  /tmp/tmp.LdbTjrdPGr/QueryArithmetic.olean
+
+=== AliasPair.lean ===
+/tmp/tmp.LdbTjrdPGr/AliasPair.lean:88:21: warning: This simp argument is unused:
+  Int.mul_emod
+
+Hint: Omit it from the simp argument list.
+  simp [Int.add_emod,̵I̵n̵t̵.̵m̵u̵l̵_̵e̵m̵o̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LdbTjrdPGr/AliasPair.lean:86:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.LdbTjrdPGr/AliasPair.lean:86:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.LdbTjrdPGr/AliasPair.lean:101:46: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.LdbTjrdPGr/AliasPair.lean:111:30: warning: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.LdbTjrdPGr/AliasPair.lean:123:45: warning: unused variable `hN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'AliasPair.action_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.quadratic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.quotient_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.coarse_coordinate_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.target_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.remainder_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.sensor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.sensor_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.gaussian_pdf_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.pair_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.weighted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AliasPair.integrated_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+52754d2759671cc0388955f1b90c92163527d2f4ee87a3bb4b87f3e470a755a7  /tmp/tmp.LdbTjrdPGr/AliasPair.olean
+
+=== Repair.lean ===
+'CacheRepair.unroll_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.anchor_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.convex_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.repaired_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.two_read_coordinate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.two_read_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.two_read_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.storage_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheRepair.F_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+5c8002816beb33664e6ce8ad80aa728d3c25dc1b9f598040ce0b6f8752d444db  /tmp/tmp.LdbTjrdPGr/Repair.olean
+
+=== Address.lean ===
+/tmp/tmp.LdbTjrdPGr/Address.lean:8:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.sqrt', which is 'noncomputable'
+/tmp/tmp.LdbTjrdPGr/Address.lean:9:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.sqrt', which is 'noncomputable'
+/tmp/tmp.LdbTjrdPGr/Address.lean:51:31: warning: unused variable `hq`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.LdbTjrdPGr/Address.lean:63:31: error: unexpected token '|*'; expected '|' or '|ₘ'
+/tmp/tmp.LdbTjrdPGr/Address.lean:63:16: error: Type mismatch
+  p - √2 * q
+has type
+  ℝ
+but is expected to have type
+  Prop
+/tmp/tmp.LdbTjrdPGr/Address.lean:63:15: error: failed to synthesize
+  AddGroup Prop
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.LdbTjrdPGr/Address.lean:63:7: error: Missing cases:
+/tmp/tmp.LdbTjrdPGr/Address.lean:56:56: error: unsolved goals
+p q : ℝ
+hq : 0 < q
+hp : 0 ≤ p
+hn : |p - √2 * q| * (p + √2 * q) ≤ 1
+hs : √2 ^ 2 = 2
+hid : (p - √2 * q) * (p + √2 * q) = p ^ 2 - 2 * q ^ 2
+hf : q ≤ p + √2 * q
+hfp : 0 < p + √2 * q
+hprod : sorry
+⊢ |√2 - p / q| ≤ 1 / q ^ 2
+/tmp/tmp.LdbTjrdPGr/Address.lean:80:45: warning: This simp argument is unused:
+  Int.mul_emod
+
+Hint: Omit it from the simp argument list.
+  simp [Int.add_emod,̵I̵n̵t̵.̵m̵u̵l̵_̵e̵m̵o̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.LdbTjrdPGr/Address.lean:96:6: error: Tactic `apply` failed: could not unify the conclusion of `(div_le_iff₀ hqr).mpr`
+  ?m.195 / ↑q ≤ ?m.194
+with the goal
+  -(1 / ↑q) ≤ x - ↑⌊↑q * x⌋ / ↑q
+
+Note: The full type of `(div_le_iff₀ hqr).mpr` is
+  ?m.195 ≤ ?m.194 * ↑q → ?m.195 / ↑q ≤ ?m.194
+
+case left
+x : ℝ
+p q m n : ℤ
+hq : 0 < q
+hn : 0 ≤ n
+hnq : n ≤ q
+he : |√2 - ↑p / ↑q| ≤ 1 / ↑q ^ 2
+hj : q * m + p * n = ⌊↑q * x⌋
+hqr : 0 < ↑q
+hnr : 0 ≤ ↑n
+hnqr : ↑n ≤ ↑q
+hjr : ↑q * ↑m + ↑p * ↑n = ↑⌊↑q * x⌋
+hlo : ↑⌊↑q * x⌋ ≤ ↑q * x
+hhi : ↑q * x < ↑⌊↑q * x⌋ + 1
+⊢ -(1 / ↑q) ≤ x - ↑⌊↑q * x⌋ / ↑q
+/tmp/tmp.LdbTjrdPGr/Address.lean:100:6: error: linarith failed to find a contradiction
+case right.h
+x : ℝ
+p q m n : ℤ
+hq : 0 < q
+hn : 0 ≤ n
+hnq : n ≤ q
+he : |√2 - ↑p / ↑q| ≤ 1 / ↑q ^ 2
+hj : q * m + p * n = ⌊↑q * x⌋
+hqr : 0 < ↑q
+hnr : 0 ≤ ↑n
+hnqr : ↑n ≤ ↑q
+hjr : ↑q * ↑m + ↑p * ↑n = ↑⌊↑q * x⌋
+hlo : ↑⌊↑q * x⌋ ≤ ↑q * x
+hhi : ↑q * x < ↑⌊↑q * x⌋ + 1
+a✝ : 1 < (x - ↑⌊↑q * x⌋ / ↑q) * ↑q
+⊢ False
+failed
+/tmp/tmp.LdbTjrdPGr/Address.lean:105:4: error: linarith failed to find a contradiction
+case h1.h
+x : ℝ
+p q m n : ℤ
+hq : 0 < q
+hn : 0 ≤ n
+hnq : n ≤ q
+he : |√2 - ↑p / ↑q| ≤ 1 / ↑q ^ 2
+hj : q * m + p * n = ⌊↑q * x⌋
+hqr : 0 < ↑q
+hnr : 0 ≤ ↑n
+hnqr : ↑n ≤ ↑q
+hjr : ↑q * ↑m + ↑p * ↑n = ↑⌊↑q * x⌋
+hlo : ↑⌊↑q * x⌋ ≤ ↑q * x
+hhi : ↑q * x < ↑⌊↑q * x⌋ + 1
+herr : |x - ↑⌊↑q * x⌋ / ↑q| ≤ 1 / ↑q
+a✝ : (x - (↑m + ↑n * √2)) * ↑q < x * ↑q - ↑⌊x * ↑q⌋ + ↑n * (↑p - √2 * ↑q)
+⊢ False
+failed
+/tmp/tmp.LdbTjrdPGr/Address.lean:113:35: error: linarith failed to find a contradiction
+case h
+x : ℝ
+p q m n : ℤ
+hq : 0 < q
+hn : 0 ≤ n
+hnq : n ≤ q
+he : |√2 - ↑p / ↑q| ≤ 1 / ↑q ^ 2
+hj : q * m + p * n = ⌊↑q * x⌋
+hqr : 0 < ↑q
+hnr : 0 ≤ ↑n
+hnqr : ↑n ≤ ↑q
+hjr : ↑q * ↑m + ↑p * ↑n = ↑⌊↑q * x⌋
+hlo : ↑⌊↑q * x⌋ ≤ ↑q * x
+hhi : ↑q * x < ↑⌊↑q * x⌋ + 1
+herr : |x - ↑⌊↑q * x⌋ / ↑q| ≤ 1 / ↑q
+hid : x - val m n = x - ↑⌊↑q * x⌋ / ↑q + ↑n * (↑p / ↑q - √2)
+hterm : |↑n * (↑p / ↑q - √2)| ≤ 1 / ↑q
+a✝ : 2 / ↑q < |x - ↑⌊↑q * x⌋ / ↑q| + |↑n * (↑p / ↑q - √2)|
+⊢ False
+failed
+/tmp/tmp.LdbTjrdPGr/Address.lean:135:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+/tmp/tmp.LdbTjrdPGr/Address.lean:146:2: error: Tactic `constructor` failed: target is not an inductive datatype
+
+case «1»
+⊢ 2⁻¹ ≤ 1
+/tmp/tmp.LdbTjrdPGr/Address.lean:158:35: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≤ 4
+  e ≥ 0
+  d ≥ 0
+  c ≥ 2
+  c - d ≥ 1
+  c - e ≥ 1
+  2*c + f ≥ 0
+  4*c - g ≤ -1
+where
+ c := q
+ d := n
+ e := b
+ f := a
+ g := |n|
+/tmp/tmp.LdbTjrdPGr/Address.lean:158:35: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≤ 4
+  e ≥ 0
+  d ≥ 0
+  c ≥ 2
+  c - d ≥ 1
+  c - e ≥ 1
+  2*c + f ≥ 0
+  8*c - g ≤ -1
+where
+ c := q
+ d := n
+ e := b
+ f := a
+ g := |2 * n - b|
+/tmp/tmp.LdbTjrdPGr/Address.lean:158:35: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≤ 4
+  e ≥ 0
+  d ≥ 0
+  c ≥ 2
+  c - d ≥ 1
+  c - e ≥ 1
+  2*c + f ≥ 0
+  4*c - g ≤ -1
+where
+ c := q
+ d := n
+ e := b
+ f := a
+ g := |n - b|
+/tmp/tmp.LdbTjrdPGr/Address.lean:158:35: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≤ 4
+  e ≥ 0
+  d ≥ 0
+  c ≥ 2
+  c - d ≥ 1
+  c - e ≥ 1
+  2*c + f ≥ 0
+  4*c - g ≤ -1
+where
+ c := q
+ d := n
+ e := b
+ f := a
+ g := |n - a + b|
+/tmp/tmp.LdbTjrdPGr/Address.lean:165:4: error: linarith failed to find a contradiction
+case h
+i : Fin 4
+x y : ℝ
+hx : |x| ≤ 4
+hy : |y| ≤ 4
+ht : query i ∈ Set.Icc 0 1
+a✝ : 4 < query i * |y|
+⊢ False
+failed
+/tmp/tmp.LdbTjrdPGr/Address.lean:194:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 / (160 * q)
+in the target expression
+  q⁻¹ * (1 / 160) ≤ |val a b - val a' b'| / 2
+
+a b a' b' : ℤ
+q : ℝ
+hq : 2 ≤ q
+hv : |val a b| ≤ 16
+hv' : |val a' b'| ≤ 16
+hb : |↑b| ≤ 8 * q
+hb' : |↑b'| ≤ 8 * q
+hne : val a b / 2 ≠ val a' b' / 2
+hc : ∀ (A B : ℤ), |val A B| ≤ 16 → |↑B| ≤ 8 * q → |star A B| ≤ 40 * q
+hd : val (a - a') (b - b') = val a b - val a' b'
+hcd : star (a - a') (b - b') = star a b - star a' b'
+hn : val (a - a') (b - b') ≠ 0
+hC : |star (a - a') (b - b')| ≤ 80 * q
+hg : 1 / (80 * q) ≤ |val a b - val a' b'|
+hid : val a b / 2 - val a' b' / 2 = (val a b - val a' b') / 2
+he : 1 / (160 * q) = 1 / (80 * q) / 2
+⊢ q⁻¹ * (1 / 160) ≤ |val a b - val a' b'| / 2
+/tmp/tmp.LdbTjrdPGr/Address.lean:205:4: error: linarith failed to find a contradiction
+case h
+x f az af dz df t Δ : ℝ
+ht : t ∈ Set.Icc 0 1
+hΔ : 0 ≤ Δ
+hz : |x - az - dz| ≤ Δ
+hf : |f - af - df| ≤ Δ
+hid : az - t * af + dz - t * df - (x - t * f) = -(x - az - dz) + t * (f - af - df)
+a✝ : Δ < t * |f - af - df|
+⊢ False
+failed
+/tmp/tmp.LdbTjrdPGr/Address.lean:219:53: error: unexpected token ':='; expected term
+/tmp/tmp.LdbTjrdPGr/Address.lean:219:41: error: Function expected at
+  |y - P|
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  y - P'
+/tmp/tmp.LdbTjrdPGr/Address.lean:237:14: error: unexpected token '|*'; expected '|' or '|ₘ'
+/tmp/tmp.LdbTjrdPGr/Address.lean:236:4: error: Unexpected syntax
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/tmp/tmp.LdbTjrdPGr/Address.lean:228:27: error: unsolved goals
+a b p q y E : ℝ
+hq : 0 < q
+hp : |√2 - p / q| ≤ 1 / q ^ 2
+hb : |b| ≤ 8 * q
+he : |y - (a + b * √2) / 2| ≤ E
+hE : 2 * q * E ≤ 1
+hid : 2 * q * y - (q * a + p * b) = 2 * q * (y - (a + b * √2) / 2) + q * b * (√2 - p / q)
+h1 : |2 * q * (y - (a + b * √2) / 2)| ≤ 1
+h2 : |q * b * (√2 - p / q)| ≤ 8
+⊢ |2 * q * y - (q * a + p * b)| ≤ 9
+'QuadraticAddress.sqrt_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.star_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.norm_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.pell_step' depends on axioms: [propext, Quot.sound]
+'QuadraticAddress.pell_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.pell_error' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.modular_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.address_cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.address_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.query_range' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.query_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.query_coefficient_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.query_value_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.projection_spacing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.quantized_target_error' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.unique_nearest' does not depend on any axioms
+'QuadraticAddress.reconstruction_band' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QuadraticAddress.risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticAddress.critical_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

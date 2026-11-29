@@ -1,0 +1,53 @@
+{
+  "baseline": "f761f5c8e0ecb15fd78fe7bd715b94434355c1f5",
+  "baseline_tree": "d2c7da51fe7b43a203b2f46f9dae4186e888871f",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "lean_exit_observed": 0,
+  "main_codec_exit_observed": 0,
+  "matrix_probe_exit_observed": 0,
+  "quotient_check_exit_observed": 0,
+  "new_declarations": 30,
+  "inherited_declarations": 73,
+  "axiom_outputs": 103,
+  "allowed_axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sorryAx_in_successful_build": false,
+  "source_sha256": {
+    "research/a2_curvature_gaussian/Curvature.lean": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8",
+    "research/a2_curvature_gaussian/Gaussian.lean": "cd3154ea324ab6830085735d0eb52aa76387a4566065f415628cf4131a441123",
+    "research/cache_observation_computation/TwoReads.lean": "cdbbfd2897ee281c77f1d6e272a8f0a5b2bbc90afd3506d55ba099e86f131d3c",
+    "research/one_read_continuum/Grid.lean": "9474fe244ede0291739272fb244d3016e19187443ee28834023345fea0acaaff",
+    "research/one_read_continuum/QueryArithmetic.lean": "ea920c547a171e0d1d99335df8efb8fab0dc11714375a3a235ee021760cd4829",
+    "research/four_query_rigidity/AliasPair.lean": "cbc838d9658b186ad8401f71cb49df28ba3ca44e8f62f07c24e3e538045f4bde",
+    "research/four_query_rigidity/Repair.lean": "3ca7447edbdcf24dff665681839054d5ef8b702c205b673bda53c4dea2ba39af",
+    "research/redesigned_addresses/Address.lean": "4acfb2d59ce2adbd1f48bebbfd4b559bb7021c63d0987a7a96ae5616cd243363",
+    "research/redesigned_addresses/ZQuotient.lean": "0d86c00312ccdc3532da02b95e42dcde5816fa54d32d32122b89565c54fbc637"
+  },
+  "log_sha256": "70503020b3e926efa1cf053c18ceaabaa8b5f6530595f52b8a0fe7eb1485d1e7",
+  "manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "entry_points_sha256": {
+    "research/redesigned_addresses/check.sh": "e7f01e9f8fe08483e37c9c1a4e1ce231d80461824a677e34fb9468cbc1e84d98",
+    "research/redesigned_addresses/check_code.py": "552dfb525ed1b1b33778797ac39231897788c39ddbafd141d956d1e7930ed398",
+    "research/redesigned_addresses/check_quotient.py": "9d406b01825b14434f3dbd424883d7396de65dd62430058c24b65e78488519bd",
+    "research/redesigned_addresses/probe_matrices.py": "7b5a9a4b987f7d150ec5c21d181315a23dd03d3ed079bef5828869f9937432f9"
+  },
+  "command": "./research/redesigned_addresses/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "original_success_log_name": "evidence/lean-attempt4.log",
+  "retained_success_log_name": "evidence/lean-final.log",
+  "failed_attempt_exits": [
+    1,
+    1,
+    1
+  ],
+  "end_to_end_coding_theorem_formalized": false,
+  "quotient_cardinality_formalized": false,
+  "main_codec_precision": 200,
+  "main_codec_states": 344,
+  "main_codec_outputs": 5504,
+  "inherited_endpoint_converse": "written analytic theorem with previously recorded partial formalization; no reproof in this stage"
+}
