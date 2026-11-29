@@ -1,0 +1,29 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "precision": 100,
+  "seed": 2026112907,
+  "rows": [
+    {
+      "r_power": 20,
+      "states": 386,
+      "query_outputs": 2316,
+      "recovered_all_anchors": true,
+      "maximum_error_over_r": "0.2486095886051700649412137869229781196988036327160736233823704890931718629540337365318234284458246144"
+    },
+    {
+      "r_power": 80,
+      "states": 386,
+      "query_outputs": 2316,
+      "recovered_all_anchors": true,
+      "maximum_error_over_r": "0.249829880959738838829806204357074818964044961255989344881340962077373822415119909828165223172800512"
+    },
+    {
+      "r_power": 120,
+      "states": 386,
+      "query_outputs": 2316,
+      "recovered_all_anchors": true,
+      "maximum_error_over_r": "0.2499703841992455984573469440737218826043164769244746137387941821336067065341362939941103884174360576"
+    }
+  ],
+  "scope": "explicit core-retaining upper code; no observation used and no numerical lower-bound inference"
+}

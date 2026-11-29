@@ -69,3 +69,48 @@ only the new research branch, and use an expected-SHA lease with force=false
 for later updates. Fetch and compare complete trees and protected heads.
 Git CLI read access is available; prior turns established absent CLI push
 credentials, so no repeated credential changes are attempted.
+
+
+## Stage 2: actual broader-retention extension
+
+After the first milestone was remotely verified, the same environment ran:
+
+```bash
+set -o pipefail
+./research/four_query_repair_cost/check.sh \
+  /workspace/scratch/942faac06ec6/tooling/mathlib4 2>&1 | \
+  tee research/four_query_repair_cost/evidence/lean-extension-attempt1.log
+python3 -B research/four_query_repair_cost/check_core_code.py > \
+  research/four_query_repair_cost/evidence/core-code-check.json
+```
+
+Both exited 0. The extension passed on its first build; its successful log
+is retained as `lean-extension-final.log` without another unnecessary run.
+There are now **20 new declarations**, FiberCost 13 and ZCoreRetention 7,
+plus 73 inherited declarations. All 93 axiom lists contain only
+propext, Classical.choice and Quot.sound; no sorryAx occurs in the
+successful logs. Full outputs are in `evidence/AXIOMS-final.txt` and the
+build log. `evidence/build-final.json` records source hashes and versions.
+
+The seven additional kernels prove the actual reflected Gaussian density
+identity and full nuisance integral equal to one, one-message and total
+count arithmetic, nearby-anchor parity uniqueness, closeness of s from
+the two full fine indices, and exact anchor recovery using those indices
+plus one parity bit. The new upper-code source was run through its actual
+entry point at r=2^-20,2^-80,2^-120: 1,158 states and 6,948 real-query
+outputs, including exact and nearby anchor boundaries and signed B bins.
+All anchors were recovered and all checked errors were <=r/4. Decimal
+precision was 100 digits, seed 2026112907, Python 3.12.14.
+
+Still written in the broader theorem: source-density domination before
+extending the v integral, Fubini/Tonelli with the complete message cells,
+conversion of the fiber diameter to the complete success mass, Markov
+and seed averaging, finite alphabet counts and the operational O(1)
+upper/lower theorem. The integral identity and upper-code kernels are
+real Lean theorems; the assembled coding theorem is not represented as
+an end-to-end checked declaration. The unrestricted four-query conjecture
+and the next matrix/period-family experiment are unproved.
+
+No source files from previous research directories were changed. The
+inherited upper check is an implementation reproduction, not a rerun of
+the old cache-failure research or new lower-bound numerical evidence.

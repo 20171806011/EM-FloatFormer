@@ -1,0 +1,44 @@
+{
+  "baseline": "3637bf1bb6d3f6bf412e171023f99cbec2c6d4ff",
+  "stage1_remote_commit": "ad685f4ee280428c5d6fe52356644c8ff42a1b19",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "lean_exit_observed": 0,
+  "core_code_exit_observed": 0,
+  "inherited_upper_exit_observed": 0,
+  "new_declarations": 20,
+  "inherited_declarations": 73,
+  "axiom_outputs": 93,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sorryAx_present": false,
+  "source_sha256": {
+    "research/a2_curvature_gaussian/Curvature.lean": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8",
+    "research/a2_curvature_gaussian/Gaussian.lean": "cd3154ea324ab6830085735d0eb52aa76387a4566065f415628cf4131a441123",
+    "research/cache_observation_computation/TwoReads.lean": "cdbbfd2897ee281c77f1d6e272a8f0a5b2bbc90afd3506d55ba099e86f131d3c",
+    "research/one_read_continuum/Grid.lean": "9474fe244ede0291739272fb244d3016e19187443ee28834023345fea0acaaff",
+    "research/one_read_continuum/QueryArithmetic.lean": "ea920c547a171e0d1d99335df8efb8fab0dc11714375a3a235ee021760cd4829",
+    "research/four_query_rigidity/AliasPair.lean": "cbc838d9658b186ad8401f71cb49df28ba3ca44e8f62f07c24e3e538045f4bde",
+    "research/four_query_rigidity/Repair.lean": "3ca7447edbdcf24dff665681839054d5ef8b702c205b673bda53c4dea2ba39af",
+    "research/four_query_repair_cost/FiberCost.lean": "ed56a520f54c9c455acd6fc801f035b2e3081ec4953cd729bf2161c7d19f056d",
+    "research/four_query_repair_cost/ZCoreRetention.lean": "ac519d4548ad1b30803d1734e130cb34982d86e5dffd2b8ed8edef1ae8f46a71"
+  },
+  "log_sha256": "945df020a42ed342cd7ba3b7fea6cc807ed963e21fd1306521ce43807cb3e124",
+  "manifest_sha256": "d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8",
+  "upper_code_evidence_sha256": "6d6572c0f0c56c59a1ac77398b1338cb09362bc9da65b4015972d9677e5905e3",
+  "command": "./research/four_query_repair_cost/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "original_log_name": "evidence/lean-extension-attempt1.log",
+  "retained_log_name": "evidence/lean-extension-final.log",
+  "end_to_end_coding_theorem_formalized": false,
+  "written_steps": [
+    "Borel fiber construction and diameter-to-volume conversion",
+    "source-density domination and extension of nonnegative nuisance integral",
+    "Fubini/Tonelli and z-to-target change of variables on coding cells",
+    "Markov/seed-averaged success mass assembly",
+    "finite code cardinalities and asymptotic operational cost bounds"
+  ]
+}
