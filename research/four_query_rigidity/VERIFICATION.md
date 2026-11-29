@@ -65,3 +65,53 @@ Git-object tools as in the parent stage. Commit locally, create exactly
 the same tree and check its SHA, then create only the new branch. Later
 updates use an expected-head lease and force=false. Verify remote refs,
 fetch and compare complete trees before aligning this own worktree.
+
+
+## Follow-up stage: repairs, actual commands and results
+
+After remotely verifying the first checkpoint, the same environment ran:
+
+```bash
+set -o pipefail
+./research/four_query_rigidity/check.sh \
+  /workspace/scratch/942faac06ec6/tooling/mathlib4 2>&1 | \
+  tee research/four_query_rigidity/evidence/lean-final.log
+python3 -B research/four_query_rigidity/check_repairs.py > \
+  research/four_query_rigidity/evidence/repair-check.json
+```
+
+Both exited 0. The final entry point compiled **22 new declarations**
+(AliasPair 13, Repair 9), plus 51 inherited declarations. All 73 printed
+axiom lists are `[propext, Classical.choice, Quot.sound]`, with no sorryAx
+in the successful final log. `evidence/AXIOMS-final.txt` preserves every
+list, and `evidence/build-final.json` records the exact source hashes,
+versions, observed exit codes, command and full-log hash. All dependency
+versions and .olean output hashes are also in the full log.
+
+Two unsuccessful follow-up attempts are preserved separately. Attempt 1
+failed on an absolute-value rewrite inside convex quantization. Attempt 2
+failed on function equality between F 1 and id+exp in the actual Lipschitz
+proof. Both were corrected explicitly, with full entry-point reruns.
+The final two-read guard includes the r/8 coordinate quantization error;
+there is no omitted rounding allowance in that checked guard. Failed
+sorryAx outputs are never counted as verified declarations.
+
+| Module | Kernel-checked part | Written steps still outside complete formalization |
+|---|---|---|
+| AliasPair / 13 | Actual Dirichlet theorem with range bounds, quantitative quadratic irrationality, signed floor residues, cache/target/sensor identities, exponential remainder, Gaussian density, pair-risk and integration-budget algebra | Inverse F map, positive source mass, piecewise measurability and injectivity, Jacobian/change of variables, overlap integration, seeds and operational fixed-cache risk theorem |
+| Repair / 9 | Actual F 3-Lipschitz theorem using the derivative and mean value theorem, alias unrolling, anchor guard, convex quantization, two-read coordinate/guard estimates, both risk budgets and storage algebra | Projection, finite quantizer assembly, Gaussian tails, full operational decoders, bit counts and asymptotic slopes |
+
+The repair check uses standard-library Decimal at 100 digits, seed
+2026112906 and r=2^-20,2^-80,2^-120. It checks 7,200 one-read refined-label
+outputs and 18,000 two-read old-cache outputs. Six real questions include
+0,1/2,1,sqrt(2)-1 and two further fractions. Tests include both one-noise
+guard endpoints, all nine two-noise guard corners, and sampled Gaussian
+values. Every guarded alias was recovered; largest checked absolute
+error/r was below 1/4. These checks are not proofs of tail probabilities,
+minimal repair bits, or an unrestricted four-query rate.
+
+The returned .olean objects are produced in an isolated temporary build
+directory; their hashes are preserved and the reproducible source/entry
+point is the deliverable. The original A2 and joint 7/8 operational results
+retain their parent's partial formalization status. No GPU, host training,
+feedback-learned patch or real-recording experiment was run.
