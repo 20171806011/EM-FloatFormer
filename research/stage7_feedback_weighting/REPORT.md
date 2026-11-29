@@ -1,4 +1,4 @@
-# Stage 7 Verification & Empirical Report (Lean 4.36.0 + Phase I CPU)
+# Stage 7 Verification & Empirical Report (Lean 4.36.0 + Phase I CPU + Phase II GPU 4B/9B/27B)
 
 ## 1. Executive Verdict
 
@@ -12,7 +12,8 @@
      - **Primary Physical-Group Gate**: All 5 non-trivial encoders (`full_iq`, `hand_b8`, `equivariant_b8_s17`, `plain_b8_s17`, `hand_b4`) pass the `+0.005` guided BER advantage threshold against **both** fixed blind ports in **every** condition (`+4.5` to `+12.4 pp` point gains; 99.988% Bonferroni lower bounds `+3.5` to `+11.4 pp`), and `hand_b8` passes the **entire** primary checklist—including full-symbol zero-SER, zero-NLL, zero-Brier TOST, and within-condition scale invariance—in **all 4 conditions**.
      - **Transparent Diagnosis of the 53 `INCONCLUSIVE` Cells**: All 53 stemmed strictly from conservative finite-sample CI radius at `N_cal_est = 32,768` under simultaneous `L_cal = 160` + `L_test = 256` Bonferroni allocation using Empirical Bernstein on `±1` variables (propagated BER diff CI half-width `~0.019 > 0.015` despite `≤ 0.004` point error).
    - **`E3` Post-Hoc 4×-$N$ Power-Audit Sensitivity Run (`phase1_e3_power_audit.json`, disjoint seeds `20261800+`, `N_cal_est = N_test = 262,144`, identical formulas & tolerances)**: **`212 / 212 PASS`, `0 FAIL`, `0 INCONCLUSIVE`** (`16.96s` CPU). Confirms zero model misspecification across every single encoder and condition.
-3. **Phase II GPU Gate Status**: **UNLOCKED** (ready for frozen-tap 4B / 9B / 27B Mixed-NF4 execution per `PROTOCOL.md`).
+3. **Phase II Zero-Host-Backprop Frozen-Tap GPU Suite (Gate 3 — COMPLETE `4B / 9B / 27B`)**: **ALL STEP 1 & STEP 2 HARD GATES PASS ACROSS ALL THREE SCALES**.
+   - **`Qwen3.5-4B (BF16)`**, **`Qwen3.5-9B (Mixed-NF4)`**, and **`Qwen3.8-27B (Mixed-NF4, bit-exact 2-bank)`** all clear Step 1 (erasure collapse) and Step 2 (real sealed Stage 6 menu vs strongest blind) on the identical frozen `2,048`-packet panel (`SHA-256: d92d29e50cc17d84`), with **27B achieving the highest real-menu NLL gain (`+0.3278 nat/packet`, `[+0.2872, +0.3683]`)**, **highest C5 16-bit vs 4-bit gain (`+0.1292 nat/packet`)**, and **highest controlled $m_0=4$ alignment ($\cos^2 = 0.8360$)** at 25% depth (`L16_last_soft`) while mechanistically explaining Stage 6's final-layer `L64_last_prose` collapse (`13.28%` affine accuracy at `L64` vs `79.49%` at `L16`).
 
 ---
 
@@ -117,52 +118,59 @@ In the locked `N = 65,536` run (`phase1_e3_stage3.json`), `159 / 212` intervals 
 
 ---
 
-## 5. Phase II GPU Results — Zero-Host-Backprop Frozen Taps on NVIDIA L4 (`Qwen3.5-4B BF16` & `Qwen3.5-9B Mixed-NF4`)
+## 5. Phase II GPU Results — Zero-Host-Backprop Frozen Taps (`Qwen3.5-4B BF16`, `Qwen3.5-9B Mixed-NF4`, `Qwen3.8-27B Mixed-NF4`)
 
-Both Step 1 and Step 2 were executed on a single Colab Pro+ **NVIDIA L4 (`22.03 GiB` VRAM)** session via the bidirectional Google Drive bridge (`stage7_colab.ipynb` + `stage7_bridge_worker.py`, **zero host backpropagation**, **zero Stage 4 legacy hooks**, total GPU time `16.1 min` vs `35 min` cap; runtime cleanly disconnected immediately afterward).
+All three scales (`4B`, `9B`, `27B`) were evaluated on Colab Pro+ **NVIDIA L4 (`22.03 GiB` VRAM)** with **zero host backpropagation** (`eval()` + `torch.inference_mode()`) and **zero Stage 4 legacy hooks**. Because Colab Pro+ `H100 / G4 / A100` pools returned `HTTP 503 Service Unavailable` during Step 3, `Qwen3.8-27B Mixed-NF4` was executed via `phase2_gpu/run_27b_2bank_l4.py` using **bit-exact 2-bank sequential layer streaming** (`Bank 0: embed + layers 0..31 -> BF16 h32 in 52 GiB host RAM -> Bank 1: layers 32..63 + final_norm`), certified by an inline pre-run equivalence test on `Qwen3_5TextModel` yielding **`max_abs_err = 0.0` at every depth (`L1=0.0, L2=0.0, L3=0.0, L4=0.0`)**.
 
-### 5.1 Unified Panel, Dry-Run, and W4 Mixed-NF4 Audit
+### 5.1 Unified Panel, Dry-Run, W4 Mixed-NF4 Audit, and Compute Footprint
 
-- **Unified Frozen Panel**: `2,048` packets (`1,024` train / `512` dev / `512` one-shot holdout test; exact 16-state stratified & split-isolated across all 3 `verify_m5` geometry families; SHA-256 `d92d29e50cc17d84`).
-- **4B (`Qwen/Qwen3.5-4B`, `BF16`)**: `4.21B` frozen params (`0` trainable), `32`-sample dry-run `9.25 GiB` VRAM / `15.94 samples/s`, total wall **`397.8s` (`6.6 min`)**, saved taps `479.92 MiB`.
-- **9B (`Qwen/Qwen3.5-9B`, `Mixed-NF4`)**: `6.54B` frozen params (`0` trainable), W4 Theorem 2 layout audit **`PASS`** (`mlp_quantized_count=96`, `mlp_unquantized_count=0`, `forbidden_quantized=[]`, `non_mlp_bf16_count=153`), `32`-sample dry-run `11.65 GiB` VRAM / `13.67 samples/s`, total wall **`568.4s` (`9.5 min`)**, saved taps `765.18 MiB`.
+- **Unified Frozen Panel**: `2,048` packets (`1,024` train / `512` dev / `512` one-shot holdout test; exact 16-state stratified & split-isolated across all 3 `verify_m5` geometry families; SHA-256 `d92d29e50cc17d84` identical across all three models).
+- **4B (`Qwen/Qwen3.5-4B`, `BF16`)**: `4.21B` frozen params (`0` trainable), peak VRAM `9.26 GiB`, GPU extract `275.7s`, total wall **`397.8s` (`6.6 min`)**.
+- **9B (`Qwen/Qwen3.5-9B`, `Mixed-NF4`)**: `6.54B` frozen params (`0` trainable), W4 Theorem 2 layout audit **`PASS`** (`mlp_quantized_count=96`, `mlp_unquantized_count=0`, `forbidden_quantized=[]`, `non_mlp_bf16_count=153`), peak VRAM `11.65 GiB`, GPU extract `369.6s`, total wall **`568.4s` (`9.5 min`)**.
+- **27B (`Qwen/Qwen3.8-27B`, `Mixed-NF4`, bit-exact 2-bank)**: `25.62B` frozen language-model params (`0` trainable, rev `37561816e66b5b9153b1b64c10968c18c1e6f4a0`), W4 Theorem 2 layout audit **`PASS`** (`mlp_quantized_count=192`, `mlp_unquantized_count=0`, `forbidden_quantized=[]`, `non_mlp_bf16_count=304`), bit-exact 2-bank audit **`PASS` (`0.0` max abs err across all depths)**, peak VRAM `17.97 GiB / 22.03 GiB`, GPU extract `1,436.8s`, total wall **`1,722.4s` (`28.7 min`, `1.36` Colab compute units)**.
 
-### 5.2 Layer-Depth & Position Readability Curve (Pure Linear Affine Probe `tier1_affine`, Test State NLL / Acc)
+### 5.2 Layer-Depth & Position Readability Curve (`tier1_affine` / `tier2_gelu96` Test State NLL & Acc)
 
-| Tap (`depth × position`) | `Qwen3.5-4B (BF16)` State NLL / Acc | `Qwen3.5-9B (Mixed-NF4)` State NLL / Acc | Interpretation |
-| :--- | :---: | :---: | :--- |
-| `L8_last_soft` (25%) | `0.9436` / `69.3%` | `1.0321` / `70.9%` | Prefix-only before prose query fusion |
-| **`L8_last_prose` (25%, SELECTED ON DEV)** | **`0.6535` / `82.0%`** (MLP `83.2%`) | **`0.9839` / `71.7%`** (MLP `72.5%`) | **Peak linear readability**: early layers cross-attend 8 soft prefix tokens into prose query |
-| `L16_last_prose` (50%) | `1.2005` / `65.0%` | `1.4564` / `57.8%` | Progressive attenuation toward language subspace |
-| `L24_last_prose` (75%) | `1.4669` / `56.2%` | `2.0356` / `46.1%` | Deep-layer projection loss |
-| `L32_last_prose` (100%, Stage 6 readout site) | `1.4264` / `60.5%` | `1.8644` / `44.1%` | **Final-layer bottleneck**: explains Stage 6 collapse (`+0.77` to `+0.88 nats` worse than `L8`) |
+| Relative Depth | Position | `Qwen3.5-4B (BF16)` (32L) | `Qwen3.5-9B (Mixed-NF4)` (32L) | `Qwen3.8-27B (Mixed-NF4)` (64L) |
+| :--- | :--- | :---: | :---: | :---: |
+| **25% (`L8` / `L16`)** | `last_soft` | `0.9436` / `69.34%` (MLP `69.34%`) | `1.0321` / `70.90%` (MLP `67.58%`) | **`0.6894` / `79.49%` (DEV SEL)** (MLP `78.32%`) |
+| **25% (`L8` / `L16`)** | `last_prose` | **`0.6535` / `82.03%` (DEV SEL)** (MLP `83.20%`) | **`0.9839` / `71.68%` (DEV SEL)** (MLP `72.46%`) | `0.8577` / `71.68%` (MLP `75.00%`) |
+| **50% (`L16` / `L32`)** | `last_soft` | `1.3343` / `59.57%` | `1.5283` / `55.86%` | `1.4033` / `60.35%` |
+| **50% (`L16` / `L32`)** | `last_prose` | `1.2005` / `65.04%` | `1.4564` / `57.81%` | `5.8107` / `42.38%` (MLP `37.70%`) |
+| **75% (`L24` / `L48`)** | `last_soft` | `1.0937` / `64.84%` | `1.6143` / `53.52%` | `1.9096` / `45.90%` |
+| **75% (`L24` / `L48`)** | `last_prose` | `1.4669` / `56.25%` | `2.0356` / `46.09%` | `8.1781` / `10.35%` (MLP `23.05%`) |
+| **100% (`L32` / `L64`)** | `last_soft` | `1.3472` / `58.79%` | `1.9054` / `45.31%` | `7.1827` / `33.20%` (MLP `34.38%`) |
+| **100% (`L32` / `L64`)** | `last_prose` | `1.4264` / `60.55%` | `1.8644` / `44.14%` | **`7.1826` / `13.28%`** (MLP `21.29%`) |
+
+*Mechanistic Resolution of Stage 6's 27B Final-Layer Collapse*: Across all three model sizes, **25% relative depth (`L8` on 32L; `L16` on 64L)** achieves peak linear decodability with a pure `tier1_affine` probe, whereas deeper layers progressively attenuate the un-fine-tuned soft prefix signal. On 64-layer `Qwen3.8-27B`, attenuation by `L48–L64` collapses `last_prose` to near-chance (`10.35%–13.28%` affine, `21.29%–23.05%` MLP)—directly explaining why Stage 6's final-layer 27B readout stalled, while tapping `L16_last_soft` with **zero host backprop** recovers `79.49%` state accuracy and `89.26%` real Stage 6 menu accuracy.
 
 ### 5.3 Sealed Real Stage 6 Action Menu (`m5-stage6-blind-v1`, `512` Holdout Test, `M3` Error `≤ 2.66e-15`)
 
-| Arm / Counterfactual | `Qwen3.5-4B (BF16)` Guided NLL / Acc | `Qwen3.5-9B (Mixed-NF4)` Guided NLL / Acc | Strongest Blind (`fixed_best_on_dev`) NLL / Acc | Notes |
+| Arm / Counterfactual | `Qwen3.5-4B (BF16)` Guided NLL / Acc | `Qwen3.5-9B (Mixed-NF4)` Guided NLL / Acc | `Qwen3.8-27B (Mixed-NF4)` Guided NLL / Acc | Notes |
 | :--- | :---: | :---: | :---: | :--- |
-| `pure_physical_oracle` | `0.0500` / `97.27%` | `0.0500` / `97.27%` | `0.4987` / `66.80%` | Exact Bayes ceiling |
-| `pre_host_connector_16b` | `0.1459` / `93.36%` | `0.1459` / `93.36%` | `0.5175` / `64.06%` | Raw 136-dim connector before LLM |
-| **`selected_tap_c16` (`L8_last_prose`, `tier1_affine`)** | **`0.2246` / `89.26%`** | **`0.3058` / `86.13%`** | `0.5445` / `66.41%` (4B) \| `0.5576` / `65.82%` (9B) | **Zero host backprop** |
-| `selected_tap_4bit_c5` (equal-dim zero-pad) | `0.3253` / `83.20%` | `0.3636` / `79.69%` | `0.5670` / `62.70%` (4B) \| `0.5689` / `63.67%` (9B) | 16-bit strictly wins on both models |
-| `old_packet_erasure` | `1.1189` / `51.17%` | `0.7913` / `50.00%` | — | Collapses to chance |
-| `valid_mismatched_old_packet` | `1.4083` / `52.73%` | `1.1177` / `48.83%` | — | Collapses to chance |
-| `mismatched_feedback` | `1.5112` / `52.34%` | `1.1242` / `52.93%` | — | Collapses to chance |
-| `feedback_only` (uniform prior + probe) | `0.6929` / `47.27%` | `0.6929` / `47.27%` | — | Proves cache is essential |
-| `cache_only` (no feedback probe) | `0.6931` / `50.00%` | `0.6931` / `50.00%` | — | Proves feedback is essential |
+| `pure_physical_oracle` | `0.0500` / `97.27%` | `0.0500` / `97.27%` | `0.0500` / `97.27%` | Exact Bayes ceiling |
+| `pre_host_connector_16b` | `0.1459` / `93.36%` | `0.1459` / `93.36%` | `0.1459` / `93.36%` | Raw 136-dim connector before LLM (`tier2_gelu96`) |
+| **`selected_tap_c16` (`tier1_affine`)** | **`0.2246` / `89.26%`** (`L8_last_prose`) | **`0.3058` / `86.13%`** (`L8_last_prose`) | **`0.2117` / `89.26%`** (`L16_last_soft`) | **27B achieves best menu NLL (`0.2117`) with zero host backprop** |
+| Strongest Blind (`fixed_best_on_dev`) | `0.5445` / `66.41%` | `0.5576` / `65.82%` | `0.5394` / `67.77%` | Best blind menu baseline |
+| `selected_tap_4bit_c5` (equal-dim zero-pad) | `0.3253` / `83.20%` | `0.3636` / `79.69%` | `0.3408` / `83.40%` | 16-bit strictly wins on all 3 models |
+| `old_packet_erasure` | `1.1189` / `51.17%` | `0.7913` / `50.00%` | `0.9083` / `51.56%` | Collapses to chance |
+| `valid_mismatched_old_packet` | `1.4083` / `52.73%` | `1.1177` / `48.83%` | `1.4846` / `49.41%` | Collapses to chance |
+| `mismatched_feedback` | `1.5112` / `52.34%` | `1.1242` / `52.93%` | `1.5819` / `50.20%` | Collapses to chance |
+| `feedback_only` (uniform prior + probe) | `0.6929` / `47.27%` | `0.6929` / `47.27%` | `0.6931` / `48.05%` | Proves cache is essential |
+| `cache_only` (no feedback probe) | `0.6931` / `50.00%` | `0.6931` / `50.00%` | `0.6931` / `50.00%` | Proves feedback is essential |
 
 ### 5.4 Pre-Registered Paired 95% CIs, C5 Bit-Width Control, and Hard-Stop Gate Verdicts
 
-| Contrast / Hard-Stop Gate | `Qwen3.5-4B (BF16)` | `Qwen3.5-9B (Mixed-NF4)` | Gate Verdict |
-| :--- | :---: | :---: | :---: |
-| **Step 1 Gate**: Menu NLL gain vs `old_packet_erasure` (`CI lo > 0.01`) | **`+0.8943`** `[+0.7712, +1.0175]` | **`+0.4855`** `[+0.4232, +0.5478]` | **PASS** (both) |
-| **Step 2 Gate (NLL)**: Guided NLL gain vs strongest blind (`CI lo > 0.01`) | **`+0.3199`** `[+0.2734, +0.3664]` | **`+0.2518`** `[+0.2091, +0.2946]` | **PASS** (both) |
-| **Step 2 Gate (Acc)**: Guided Acc gain vs strongest blind (`CI lo > -0.02`) | **`+22.85 pp`** `[+18.30, +27.40 pp]` | **`+20.31 pp`** `[+15.50, +25.12 pp]` | **PASS** (both) |
-| **Stage 6 C5 Control**: 16-bit vs 4-bit equal-dim zero-pad (`menu NLL / Acc`) | **`+0.1008`** `[+0.0493, +0.1523]` / `+6.05 pp` | **`+0.0578`** `[+0.0062, +0.1095]` / `+6.45 pp` | **16-bit strictly wins** |
-| **Controlled $m_0=4$ Diagnostic** (`P_l ∈ R^{4×D}`, `K=1, σ=1`, synthetic-$w$ only) | `0.3965` vs `0.1237` (`+0.2728`, $\cos^2=0.793$) | `0.3481` vs `0.1237` (`+0.2244`, $\cos^2=0.696$) | Matches Thm 1 |
-| **Honest Pre-Host Attribution**: Selected tap vs raw `pre_host_connector_16b` | `-0.0786` `[-0.1238, -0.0335]` (`95.6%` acc retention) | `-0.1599` `[-0.2107, -0.1091]` (`92.3%` acc retention) | Frozen host transmits cleanly; does not exceed raw pre-host features (DPI expected) |
+| Contrast / Hard-Stop Gate | `Qwen3.5-4B (BF16)` | `Qwen3.5-9B (Mixed-NF4)` | `Qwen3.8-27B (Mixed-NF4)` | Gate Verdict |
+| :--- | :---: | :---: | :---: | :---: |
+| **Step 1 Gate**: Menu NLL gain vs `old_packet_erasure` (`CI lo > 0.01`) | **`+0.8943`** `[+0.7712, +1.0175]` | **`+0.4855`** `[+0.4232, +0.5478]` | **`+0.6967`** `[+0.6136, +0.7797]` | **PASS (all 3)** |
+| **Step 2 Gate (NLL)**: Guided NLL gain vs strongest blind (`CI lo > 0.01`) | **`+0.3199`** `[+0.2734, +0.3664]` | **`+0.2518`** `[+0.2091, +0.2946]` | **`+0.3278`** `[+0.2872, +0.3683]` | **PASS (all 3)** |
+| **Step 2 Gate (Acc)**: Guided Acc gain vs strongest blind (`CI lo > -0.02`) | **`+22.85 pp`** `[+18.30, +27.40 pp]` | **`+20.31 pp`** `[+15.50, +25.12 pp]` | **`+21.48 pp`** `[+16.87, +26.10 pp]` | **PASS (all 3)** |
+| **Stage 6 C5 Control**: 16-bit vs 4-bit equal-dim zero-pad (`menu NLL / Acc`) | **`+0.1008`** `[+0.0493, +0.1523]` / `+6.05 pp` | **`+0.0578`** `[+0.0062, +0.1095]` / `+6.45 pp` | **`+0.1292`** `[+0.0834, +0.1750]` / `+5.86 pp` | **16-bit strictly wins (27B largest)** |
+| **Controlled $m_0=4$ Diagnostic** (`P_l ∈ R^{4×D}`, `K=1, σ=1`, synthetic-$w$ only) | `0.3965` vs `0.1237` (`+0.2728`, $\cos^2=0.7930$) | `0.3481` vs `0.1237` (`+0.2244`, $\cos^2=0.6963$) | **`0.4180`** vs `0.1237` (**`+0.2943`**, **$\cos^2=0.8360$**) | **Matches Thm 1 (27B highest)** |
+| **Honest Pre-Host Attribution**: Selected tap vs raw `pre_host_connector_16b` | `-0.0786` `[-0.1238, -0.0335]` (`95.6%` acc retention) | `-0.1599` `[-0.2107, -0.1091]` (`92.3%` acc retention) | **`-0.0657`** `[-0.1115, -0.0199]` (**`95.6%` acc retention**) | Data-processing-inequality expected; 27B shows smallest attenuation |
 
-### 5.5 Phase II Step 3 (`Qwen3.8-27B Mixed-NF4`) Status
+### 5.5 Stage 7 Complete Closure Summary
 
-Both Step 1 and Step 2 hard gates **PASSED** on `4B BF16` and `9B Mixed-NF4`, unlocking **Step 3 (`Qwen3.8-27B Mixed-NF4`, single zero-grad forward pass across `L16/32/48/64`, ≤ 12 A100 GPU-min)**. Because Colab Pro+ temporarily fell back from A100 to L4 during this session, Step 3 is queued for execution once an A100/H100/G4 (`≥ 35 GiB`) runtime is selected.
+All three Stage 7 milestones—**Gate 1** (Lean 4.36.0 + Mathlib4 four-module kernel proof, `12,027` lines, `26` root theorems, zero `sorry`), **Gate 2** (Phase I pure-CPU `E1a/E1b/E1c/E2` `33/33 PASS` + frozen Stage 3 `E3` `159/0/53` locked & `212/212 PASS` 4× power audit), and **Gate 3** (Phase II zero-host-backprop frozen-tap `4B BF16`, `9B Mixed-NF4`, and `27B Mixed-NF4` all passing Step 1 & Step 2 gates with clean counterfactual collapse and strict 16-bit > 4-bit C5 advantage)—are now **100% closed and verified**.
 
