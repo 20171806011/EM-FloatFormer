@@ -157,8 +157,8 @@ identical means and therefore identical Gaussian distributions. But
 
 using exp(sigma)-1>=sigma and exp(s1)>=1+s1. Thus their target separation
 is at least sigma H/4, larger than r by the factor n/4. The exact sensor
-and target identities are checked in Lean. The stated exponential lower
-inequality is a written application of exp(u)>=1+u.
+and target identities are checked in Lean. The exponential lower inequality is also kernel-checked as
+`alias_curvature_gap`, using the actual exp(u)>=1+u theorem.
 
 This point-pair collision disproves a uniform pointwise reconstruction
 argument for that particular cache/action proposal. By itself it is not
@@ -170,7 +170,7 @@ construction, not as a second proof of (7).
 
 Kernel-checked: bounded-noise difference; endpoint residual; actual
 exponential Lipschitz bound; residual transfer; action-gap square and
-square-root bounds; covering algebra; 7/8 identity; alias identities.
+square-root bounds; covering algebra; 7/8 identity; alias identities and the actual exponential alias gap.
 Written but not fully formalized: measurable protocol and seed handling,
 Markov coupling, boundary-band area, Fourier incidence estimate,
 Tonelli assembly, and the operational bit lower bound. No custom axiom
@@ -221,3 +221,8 @@ condition, sum and average as above. This route does not establish a
 matching upper bound. Its Fourier and operational parts are also outside
 the present Lean coverage. The area proof gives the stronger uniform
 bound (6) without this logarithm throughout r<=sigma<=1.
+
+The joint lower bound does not require an encoder to allocate separate
+curvature and noise bit fields. It rules out the old maximum-of-two-bounds
+rate at the critical path, while leaving joint coding and the exact amount
+of possible bit sharing unresolved.

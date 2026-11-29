@@ -114,6 +114,15 @@ theorem alias_identity {c : ℝ} (hc : c ≠ 0) (s v z h : ℝ) :
   · unfold target
     field_simp
     <;> ring
+/-- Actual exponential lower bound behind the failed residue codec's alias
+separation; this is not merely a sensor identity. -/
+theorem alias_curvature_gap {s h : ℝ} (hh : 0 ≤ h) :
+    h/2-Real.exp s*(Real.exp h-1)/2 ≤ -h*s/2 := by
+  have hs : 1+s ≤ Real.exp s := by linarith [Real.add_one_le_exp s]
+  have he : h ≤ Real.exp h-1 := by linarith [Real.add_one_le_exp h]
+  have hm : (1+s)*h ≤ Real.exp s*(Real.exp h-1) :=
+    mul_le_mul hs he hh (Real.exp_pos s).le
+  nlinarith
 end JointNoiseCurvature
 
 #print axioms JointNoiseCurvature.observation_band
@@ -125,3 +134,5 @@ end JointNoiseCurvature
 #print axioms JointNoiseCurvature.cover_budget
 #print axioms JointNoiseCurvature.seven_eighths_identity
 #print axioms JointNoiseCurvature.alias_identity
+
+#print axioms JointNoiseCurvature.alias_curvature_gap

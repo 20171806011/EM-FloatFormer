@@ -1,0 +1,76 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "seed": 2026112902,
+  "two_read_code": [
+    {
+      "r": 0.000244140625,
+      "sigma": 0.015625,
+      "K": 18683,
+      "period": 0.2850799560546875,
+      "message_bits": 30,
+      "normalized_bits": 1.25,
+      "max_empirical_mse_over_r2": 0.005296618722095271,
+      "samples": 12000,
+      "guarded": 12000,
+      "unguarded": 0,
+      "theoretical_tail_bound_over_r2": 0.031050661260123437
+    },
+    {
+      "r": 9.5367431640625e-07,
+      "sigma": 0.0009765625,
+      "K": 370064,
+      "period": 0.022057533264160156,
+      "message_bits": 42,
+      "normalized_bits": 1.05,
+      "max_empirical_mse_over_r2": 0.005199487889271941,
+      "samples": 12000,
+      "guarded": 12000,
+      "unguarded": 0,
+      "theoretical_tail_bound_over_r2": 0.031236628630603176
+    },
+    {
+      "r": 3.725290298461914e-09,
+      "sigma": 6.103515625e-05,
+      "K": 6873988,
+      "period": 0.001600475050508976,
+      "message_bits": 54,
+      "normalized_bits": 0.9642857142857143,
+      "max_empirical_mse_over_r2": 0.005160137707620933,
+      "samples": 12000,
+      "guarded": 12000,
+      "unguarded": 0,
+      "theoretical_tail_bound_over_r2": 0.031249043013753544
+    }
+  ],
+  "tangent_residue_aliases": [
+    {
+      "n": 8,
+      "separation_over_r": 2.331337791857095,
+      "proved_lower_ratio": 2.0
+    },
+    {
+      "n": 16,
+      "separation_over_r": 4.321428193972679,
+      "proved_lower_ratio": 4.0
+    },
+    {
+      "n": 32,
+      "separation_over_r": 8.316846405505203,
+      "proved_lower_ratio": 8.0
+    },
+    {
+      "n": 64,
+      "separation_over_r": 16.31464435905218,
+      "proved_lower_ratio": 16.0
+    },
+    {
+      "n": 128,
+      "separation_over_r": 32.31356504559517,
+      "proved_lower_ratio": 32.0
+    }
+  ],
+  "circle_recovery_max_error": 9.848892534858322e-15,
+  "silu_product_max_error": 2.220446049250313e-16,
+  "finite_cell_and_feedback_checks": "pass",
+  "scope": "numerical construction checks, not optimal-rate evidence"
+}

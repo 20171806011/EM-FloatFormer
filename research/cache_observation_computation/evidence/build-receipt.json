@@ -1,0 +1,26 @@
+{
+  "baseline": "351a81fa0d52368e49cdbe429cf47b0cb2b4d0f4",
+  "stage1_remote": "65ef48a38abdbcfe70727b3e72a4e4adfc3db7b1",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "checked_new_counts": {
+    "CellExperiment.lean": 9,
+    "FeedbackComputation.lean": 12,
+    "JointNoiseCurvature.lean": 10,
+    "TwoReads.lean": 12
+  },
+  "inherited_dependency_count": 14,
+  "lean_exit_code": 0,
+  "numeric_exit_code": 0,
+  "source_transport_exit_code": 0,
+  "source_readout_exit_code": 0,
+  "successful_log": "evidence/lean-final.log",
+  "source_sha256": {
+    "CellExperiment.lean": "b62dd7a9f3a14d982f58074749eb06847c1f4c34cce2b71d13e8e3d5d70bd8c8",
+    "FeedbackComputation.lean": "1bcbf1285defc6a3d576e60d3f4f1916f956f2cf6d3dc2762112265ed483e95d",
+    "JointNoiseCurvature.lean": "c1ca6a00d824ccf30e88cf5e8b4620d88602610e96345c61d374c05c517268f7",
+    "TwoReads.lean": "cdbbfd2897ee281c77f1d6e272a8f0a5b2bbc90afd3506d55ba099e86f131d3c"
+  },
+  "scope": "Kernel-checked lemmas; operational analytic theorem coverage is partial and itemized in VERIFICATION.md."
+}
