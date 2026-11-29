@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-29T07:19:24.355754+00:00",
+  "research_commit": "3c6881ad8a677adb22a6b4ca4e546d15bca9c41e",
+  "parent": "c5c94e8264a34f6fa885c315123a34efd2ef3df3",
+  "tree": "1fc8bcc1cb7b786119b8f887db763a062b123481",
+  "branch": "research/phase2-transcendental-query",
+  "commit_api_verified": true,
+  "branch_ref_api_verified": true,
+  "git_fetch_verified": true,
+  "raw_proof_verified": true,
+  "raw_successful_lean_log_verified": true,
+  "remote_axiom_lines": 80,
+  "pre_existing_selected_refs_unchanged": true,
+  "pre_existing_selected_ref_count": 9,
+  "publication_transport": "authorized GitHub Git-object connector; actual Git blob bytes and modes"
+}
