@@ -1,0 +1,203 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 224 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Backtracking ===
+'ProbeBacktracking.common_le_length' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.common_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.wrong_parent_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.progress_certifies_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.signed_validator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.two_tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.tilt_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.conditional_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.failure_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.fixed_time_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_append_off' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.wrong_chain_progress' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.true_chain_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.dyadic_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.accumulated_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Backtracking: 0
+817de02273ce8a2053a4afec6c0781e2a20a0bdcc1617b9181be3a716ac07c50  /tmp/tmp.1EnfE9Cuz1/Backtracking.olean
+
+=== GaussianProbe ===
+/tmp/tmp.1EnfE9Cuz1/GaussianProbe.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.1EnfE9Cuz1/GaussianProbe.lean:26:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.1EnfE9Cuz1/GaussianProbe.lean:53:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit GaussianProbe: 0
+3def261b82a3bfd4e95e3c196e570e1b80c02a7265d25203e88e0498fb60c46b  /tmp/tmp.1EnfE9Cuz1/GaussianProbe.olean
+
+=== ProbeLower ===
+/tmp/tmp.1EnfE9Cuz1/ProbeLower.lean:39:46: warning: unused variable `hp0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.1EnfE9Cuz1/ProbeLower.lean:40:17: warning: unused variable `hq1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ProbeLower.ternary_success_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.fixed_budget_count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.affinity_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.test_partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.confidence_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.wrong_support_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.propagate_submass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit ProbeLower: 0
+fab826149572ee2017bc269b3533f5a897938451000de2e0ea7c8819c30fdcfb  /tmp/tmp.1EnfE9Cuz1/ProbeLower.olean
+
+=== Fixture ===
+/tmp/tmp.1EnfE9Cuz1/Fixture.lean:201:9: warning: `mul_le_mul_right` has been deprecated: Use `mul_le_mul_iff_left₀` instead
+/tmp/tmp.1EnfE9Cuz1/Fixture.lean:196:19: warning: unused variable `hp`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ProbeFixture.checked_edges0' does not depend on any axioms
+'ProbeFixture.checked_round0' does not depend on any axioms
+'ProbeFixture.checked_edges1' does not depend on any axioms
+'ProbeFixture.checked_round1' does not depend on any axioms
+'ProbeFixture.checked_edges2' does not depend on any axioms
+'ProbeFixture.checked_round2' does not depend on any axioms
+'ProbeFixture.checked_edges3' does not depend on any axioms
+'ProbeFixture.checked_round3' does not depend on any axioms
+'ProbeFixture.checked_edges4' does not depend on any axioms
+'ProbeFixture.checked_round4' does not depend on any axioms
+'ProbeFixture.checked_edges5' does not depend on any axioms
+'ProbeFixture.checked_round5' does not depend on any axioms
+'ProbeFixture.checked_edges6' does not depend on any axioms
+'ProbeFixture.checked_round6' does not depend on any axioms
+'ProbeFixture.checked_edges7' does not depend on any axioms
+'ProbeFixture.checked_round7' does not depend on any axioms
+'ProbeFixture.checked_edges8' does not depend on any axioms
+'ProbeFixture.checked_round8' does not depend on any axioms
+'ProbeFixture.checked_edges9' does not depend on any axioms
+'ProbeFixture.checked_round9' does not depend on any axioms
+'ProbeFixture.checked_edges10' does not depend on any axioms
+'ProbeFixture.checked_round10' does not depend on any axioms
+'ProbeFixture.checked_edges11' does not depend on any axioms
+'ProbeFixture.checked_round11' does not depend on any axioms
+'ProbeFixture.checked_edges12' does not depend on any axioms
+'ProbeFixture.checked_round12' does not depend on any axioms
+'ProbeFixture.checked_edges13' does not depend on any axioms
+'ProbeFixture.checked_round13' does not depend on any axioms
+'ProbeFixture.checked_edges14' does not depend on any axioms
+'ProbeFixture.checked_round14' does not depend on any axioms
+'ProbeFixture.checked_edges15' does not depend on any axioms
+'ProbeFixture.checked_round15' does not depend on any axioms
+'ProbeFixture.checked_edges16' does not depend on any axioms
+'ProbeFixture.checked_round16' does not depend on any axioms
+'ProbeFixture.checked_edges17' does not depend on any axioms
+'ProbeFixture.checked_round17' does not depend on any axioms
+'ProbeFixture.initial_mass' does not depend on any axioms
+'ProbeFixture.fixture_integer_identity' does not depend on any axioms
+'ProbeFixture.floor_edge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFixture.fixture_risk_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFixture.cdf_term_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Fixture: 0
+3be5cec5e3e3261a1c243c69ceb72053e44835e3e23ca77e926bf435792ba215  /tmp/tmp.1EnfE9Cuz1/Fixture.olean

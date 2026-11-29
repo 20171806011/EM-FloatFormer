@@ -1,0 +1,12 @@
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/ProbeLower.lean:39:46: warning: unused variable `hp0`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/ProbeLower.lean:40:17: warning: unused variable `hq1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ProbeLower.ternary_success_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.fixed_budget_count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.affinity_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.test_partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.confidence_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeLower.wrong_support_half' depends on axioms: [propext, Classical.choice, Quot.sound]

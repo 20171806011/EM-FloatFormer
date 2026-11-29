@@ -1,0 +1,45 @@
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Fixture.lean:201:9: warning: `mul_le_mul_right` has been deprecated: Use `mul_le_mul_iff_left₀` instead
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Fixture.lean:196:19: warning: unused variable `hp`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ProbeFixture.checked_edges0' does not depend on any axioms
+'ProbeFixture.checked_round0' does not depend on any axioms
+'ProbeFixture.checked_edges1' does not depend on any axioms
+'ProbeFixture.checked_round1' does not depend on any axioms
+'ProbeFixture.checked_edges2' does not depend on any axioms
+'ProbeFixture.checked_round2' does not depend on any axioms
+'ProbeFixture.checked_edges3' does not depend on any axioms
+'ProbeFixture.checked_round3' does not depend on any axioms
+'ProbeFixture.checked_edges4' does not depend on any axioms
+'ProbeFixture.checked_round4' does not depend on any axioms
+'ProbeFixture.checked_edges5' does not depend on any axioms
+'ProbeFixture.checked_round5' does not depend on any axioms
+'ProbeFixture.checked_edges6' does not depend on any axioms
+'ProbeFixture.checked_round6' does not depend on any axioms
+'ProbeFixture.checked_edges7' does not depend on any axioms
+'ProbeFixture.checked_round7' does not depend on any axioms
+'ProbeFixture.checked_edges8' does not depend on any axioms
+'ProbeFixture.checked_round8' does not depend on any axioms
+'ProbeFixture.checked_edges9' does not depend on any axioms
+'ProbeFixture.checked_round9' does not depend on any axioms
+'ProbeFixture.checked_edges10' does not depend on any axioms
+'ProbeFixture.checked_round10' does not depend on any axioms
+'ProbeFixture.checked_edges11' does not depend on any axioms
+'ProbeFixture.checked_round11' does not depend on any axioms
+'ProbeFixture.checked_edges12' does not depend on any axioms
+'ProbeFixture.checked_round12' does not depend on any axioms
+'ProbeFixture.checked_edges13' does not depend on any axioms
+'ProbeFixture.checked_round13' does not depend on any axioms
+'ProbeFixture.checked_edges14' does not depend on any axioms
+'ProbeFixture.checked_round14' does not depend on any axioms
+'ProbeFixture.checked_edges15' does not depend on any axioms
+'ProbeFixture.checked_round15' does not depend on any axioms
+'ProbeFixture.checked_edges16' does not depend on any axioms
+'ProbeFixture.checked_round16' does not depend on any axioms
+'ProbeFixture.checked_edges17' does not depend on any axioms
+'ProbeFixture.checked_round17' does not depend on any axioms
+'ProbeFixture.initial_mass' does not depend on any axioms
+'ProbeFixture.fixture_integer_identity' does not depend on any axioms
+'ProbeFixture.floor_edge_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFixture.fixture_risk_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFixture.cdf_term_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

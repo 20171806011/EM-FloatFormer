@@ -1,0 +1,75 @@
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:11:3: error: unexpected token 'prefix'; expected identifier
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:13:21: error: unexpected token 'prefix'; expected term
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:13:28: error: unexpected token '('; expected ':'
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:23:18: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  a ≥ 0
+  a - c ≥ 1
+where
+ a := ↑(common (fun i => theta (i + 1)) w)
+ c := ↑w.length
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:69:42: error: unexpected token 'prefix'; expected term
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:69:49: error: unexpected identifier; expected ':'
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:71:24: error: unexpected token ']'; expected ':'
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:79:41: error: unexpected token ','; expected ':'
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:85:29: error: unexpected token 'prefix'; expected term
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:85:36: error: unexpected identifier; expected ':'
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:143:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:146:57: error: unsolved goals
+case false
+w : List Bool
+⊢ (2 ^ score w)⁻¹ * 2 =
+    (2 ^
+          match w with
+          | [] => 0
+          | b :: w => (if b = true then 1 else -1) + score w)⁻¹ *
+      2
+
+case true
+w : List Bool
+⊢ (2 ^ score w)⁻¹ * (1 / 2) =
+    (2 ^
+          match w with
+          | [] => 0
+          | b :: w => (if b = true then 1 else -1) + score w)⁻¹ *
+      (1 / 2)
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:148:20: warning: This simp argument is unused:
+  neg_add
+
+Hint: Omit it from the simp argument list.
+  simp [n̵e̵g̵_̵a̵d̵d̵,̵ ̵zpow_add₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:158:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'ProbeBacktracking.common_le_length' depends on axioms: [propext, sorryAx]
+'ProbeBacktracking.common_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.wrong_parent_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_prefix' depends on axioms: [sorryAx]
+'ProbeBacktracking.progress_certifies_leaf' depends on axioms: [sorryAx]
+'ProbeBacktracking.signed_validator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.two_test_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.tilt_cons' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProbeBacktracking.conditional_mgf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProbeBacktracking.failure_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.fixed_time_error' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,90 @@
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:9:33: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:9:35: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:25:29: error: Type mismatch: After simplification, term
+  add_one_le_exp 1
+ has type
+  1 + 1 ≤ rexp 1
+but is expected to have type
+  2 ≤ rexp 1
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:30:9: error(lean.unknownIdentifier): Unknown identifier `inv_le_iff₀`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:33:34: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:33:36: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:37:27: error: failed to prove positivity/nonnegativity/nonzeroness
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:38:4: error: linarith failed to find a contradiction
+case h
+v : sorry
+hv : sorry
+hsmall : sorry ≤ 1 / 32
+hv' : sorry
+a✝ : -4 * (2 * sorry) < -(1 / 2) ^ 2
+⊢ False
+failed
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:43:51: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:43:53: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:46:24: error(lean.unknownIdentifier): Unknown identifier `pi`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:62:50: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:62:52: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:65:11: error(lean.unknownIdentifier): Unknown identifier `gaussian_affinity_density`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:65:11: error: `simp` made no progress
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:69:45: error: failed to synthesize
+  LE Type
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:69:47: error: failed to synthesize
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:73:6: error(lean.unknownIdentifier): Unknown identifier `gaussian_affinity_integral`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:71:88: error: unsolved goals
+a b : ℝ
+v : sorry
+hv : sorry
+ha : |a| ≤ 1
+hb : |b| ≤ 1
+hv' : sorry
+⊢ rexp (-1 / (2 * sorry)) ≤ ∫ (x : ℝ), √(gaussianPDFReal a sorry x * gaussianPDFReal b sorry x)
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:87:14: error(lean.unknownIdentifier): Unknown constant `ProbeGaussian.gaussian_affinity_density`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/GaussianProbe.lean:88:14: error(lean.unknownIdentifier): Unknown constant `ProbeGaussian.gaussian_affinity_integral`
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

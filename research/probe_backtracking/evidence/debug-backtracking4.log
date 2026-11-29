@@ -1,0 +1,27 @@
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:92:8: error: Type mismatch: After simplification, term
+  hoff
+ has type
+  1 + common (fun i => theta (i + 1)) w < w.length + 1
+but is expected to have type
+  common (fun i => theta (i + 1)) w < w.length
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:108:29: error: unexpected token '→'; expected term
+'ProbeBacktracking.common_le_length' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.common_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.wrong_parent_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.progress_certifies_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.signed_validator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.two_test_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.tilt_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.conditional_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.failure_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.fixed_time_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_append_off' depends on axioms: [propext, sorryAx]
+'ProbeBacktracking.wrong_chain_progress' depends on axioms: [propext, sorryAx, Quot.sound]
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:282:14: error(lean.unknownIdentifier): Unknown constant `ProbeBacktracking.true_chain_common`
+'ProbeBacktracking.dyadic_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
