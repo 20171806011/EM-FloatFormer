@@ -1,0 +1,211 @@
+{
+  "baseline": "468a5379bf9cf2fbaa841360d5e42398ec82e0d2",
+  "branch": "research/phase2-probe-backtracking",
+  "verified_content": {
+    "sha": "73a51f5310e0d617d5039e365e6f894c18eb5958",
+    "tree": "38a30f7c4b732c9f8647be31dff4d93e27276bfb",
+    "parent": [
+      "468a5379bf9cf2fbaa841360d5e42398ec82e0d2"
+    ],
+    "files": [
+      {
+        "path": "research/probe_backtracking/.gitattributes",
+        "sha": "df11d3709e74a85ccc681de72f70d101fb565c1f"
+      },
+      {
+        "path": "research/probe_backtracking/Backtracking.lean",
+        "sha": "48900dc467e9c1e2e82afde0eb18f966cef755b2"
+      },
+      {
+        "path": "research/probe_backtracking/FIXTURE.md",
+        "sha": "d193a46aee8e3489be4259d83eeb1a63f09c9059"
+      },
+      {
+        "path": "research/probe_backtracking/FORMAL_COVERAGE.md",
+        "sha": "7a468f0b0f78b5b009e7940d0deda3616145d9be"
+      },
+      {
+        "path": "research/probe_backtracking/Fixture.lean",
+        "sha": "7553d252ff9844956456b7f25fd69518e48a627a"
+      },
+      {
+        "path": "research/probe_backtracking/GaussianProbe.lean",
+        "sha": "53162c7df8b368b2ff732085357cac857a39113d"
+      },
+      {
+        "path": "research/probe_backtracking/LOWER.md",
+        "sha": "92f60e0229d244ebc6a8aa5199ff9783ccc160ef"
+      },
+      {
+        "path": "research/probe_backtracking/NEXT_TASK.md",
+        "sha": "53b898677834ef78ea9cb5071a9f9e4cc9eaaa63"
+      },
+      {
+        "path": "research/probe_backtracking/ProbeLower.lean",
+        "sha": "c7237993a5f57cd40b61a538a3a0c44f0025f892"
+      },
+      {
+        "path": "research/probe_backtracking/README.md",
+        "sha": "99647cab889913385d2ce2fe0f91a23354d7280d"
+      },
+      {
+        "path": "research/probe_backtracking/RecoveryTrace.lean",
+        "sha": "65545f0a10dc46c8c95e6b85f7b1ad289b28374e"
+      },
+      {
+        "path": "research/probe_backtracking/THEOREM.md",
+        "sha": "578308b6da37e6683cc5398f4dea6a95cf0394d7"
+      },
+      {
+        "path": "research/probe_backtracking/VERIFICATION.md",
+        "sha": "9ec6295f49be3985952603ef0e0e5e47c2f695b7"
+      },
+      {
+        "path": "research/probe_backtracking/certify_fixture.py",
+        "sha": "689dbc9132c69a5d2f70ece6cc7ca843976d951e"
+      },
+      {
+        "path": "research/probe_backtracking/check.sh",
+        "sha": "68c42c87487d6a980b271e48c566b12755214cfc"
+      },
+      {
+        "path": "research/probe_backtracking/check_backtracking.py",
+        "sha": "17a9ee2e389cb30d60bd65acc70739243336c8ee"
+      },
+      {
+        "path": "research/probe_backtracking/check_two_test.py",
+        "sha": "297d3d8bb322da93477b2696d75b2029d64d3665"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/AXIOMS.txt",
+        "sha": "fef75983cf4b36065372a8968e7242621dc7b357"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/FixtureArrayWitnessAttempt.lean",
+        "sha": "e3e93400ecc00c7252ca3e9407032bffeae78ecc"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/FixtureDirectAttempt.lean",
+        "sha": "af79ca930cb86c007a3e02a4102c8597896b4365"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/FixtureSmoke.lean",
+        "sha": "1e3ab42ec667fbbfe563a4b36ca7a8f3fbce57f9"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/backtracking-progress.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-backtracking1.log",
+        "sha": "f155bc14e431a9269e4a87e24b66aa6c50cea4b2"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-backtracking2.log",
+        "sha": "4c3fc377e7494f08088799b3cc89eb1bccafc978"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-backtracking3.log",
+        "sha": "6c613eec1371ce7db8ee3421e790732e2b80d7a5"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-backtracking4.log",
+        "sha": "a6d5d62ea97d9cfb1612b388b28d3850b95ca904"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-backtracking5.log",
+        "sha": "a8b4010b81e15267fb4351b76675e17c612df5d1"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture-smoke-norm.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture-smoke.log",
+        "sha": "d1744b05389e5ee4b630f76e24cd6ce14f4570fb"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture1.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture2.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture3.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture4.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-fixture5.log",
+        "sha": "d5399fe36ea1ecf2a84eb862f31209cf7f59b679"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-gaussian1.log",
+        "sha": "e711deff0c15971416639ab26656c4f1b704298b"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-gaussian2.log",
+        "sha": "c533b8976c215f048b2c0e30402295242a54cb1c"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/debug-lower1.log",
+        "sha": "819d2474d9e10e1146278f602da1781909c6abbf"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/final-build.json",
+        "sha": "4a7edf8611d1063744b6ea48d484ddd42c54caa2"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/fixture-certificate.json",
+        "sha": "0cdd88e4f05a763f642128509bf753bd3c95b743"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/fixture-final.json",
+        "sha": "f11919485b9da1de56ea3a1a71c8941fc3396a48"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/lean-core.log",
+        "sha": "36313694e327507e878770522b7fbd6ef0421aee"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/lean-final.log",
+        "sha": "e8fff54fea68141d8f778991b131a9f6b7a5447c"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/one-test-final-progress.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/one-test-final.json",
+        "sha": "1b56823bea6fcbc5e601117efbb9559335c8bc76"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/one-test-progress.log",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/one-test.json",
+        "sha": "ed278d9822bf17c71950331212f10fe75a09bb33"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/refs-before.txt",
+        "sha": "1a4c7b4c6cb79a22dd775026a1b33d1606a291e4"
+      },
+      {
+        "path": "research/probe_backtracking/evidence/two-test.json",
+        "sha": "aa92c57773e87fb3932d0a2bb79586b571a73d98"
+      },
+      {
+        "path": "research/probe_backtracking/generate_fixture_lean.py",
+        "sha": "00dd8513b25e4c1c4e483527cb40b6f3a465125e"
+      }
+    ]
+  },
+  "verification": "GitHub commit parent/tree and all 49 blob identities matched the tested local tree; independently fetched with git. Publication metadata commit follows this content commit.",
+  "old_heads_verified_unchanged": 52
+}
