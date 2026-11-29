@@ -55,6 +55,13 @@ The parent sent the actual-cell dense/sparse candidate while the first
 checkpoint was finishing. It is independently audited inDENSE_SPARSE.md,
 with24 additional checked declarations and the continuous-cell regression.
 The latest successful build is`evidence/lean-grid-final.log`(74 axiom
-outputs), not the historical50-output first log. The next research commit
-continues only this own new branch from the verified da89a37c metadata
-checkpoint. A subsequent read-back record will fix its exact remote SHA.
+outputs), not the historical50-output first log. The verified follow-up research commit is
+[`5dd7dca1532e12ebe740ba6a6182528a0c0a7cf2`](https://github.com/20171806011/EM-FloatFormer/commit/5dd7dca1532e12ebe740ba6a6182528a0c0a7cf2),
+tree`11a1a1257a3d1758132158fdb2d6752190f8a497`, with exactlyda89a37c as its
+parent. It continues only this own new branch. The remote commit/ref APIs,
+raw DENSE_SPARSE.md and full74-output Lean log were read back and matched;
+Git fetch then independently verified parent/tree and all38 artifact
+checksums and bytes. All11 original protected heads remain unchanged.
+`evidence/publication-grid.json` and`remote-after-grid.txt` preserve those
+checks. The final metadata commit only adds this record, those snapshots
+and the updated checksum list, under an expected-head lease andforce=false.
