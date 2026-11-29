@@ -1,0 +1,77 @@
+{
+  "accepted_log_sha256": "d9d4d22f8459f2577010d62b14d84a52d76ac7be53e564410ce3adac12b897de",
+  "axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "baseline": "4cb53b06884b4f37e94c91902df390a8c65ffbca",
+  "experiment_sha256": "7f32130701a287ee8652402c81a62cc0abfde19a807653334863e7b1755a9bc8",
+  "finite_encoder_path_pairs": 36864,
+  "inherited_axiom_outputs": 6,
+  "integer_budget_cases": 108,
+  "lean": "4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "module_exit_codes": {
+    "Core": "0",
+    "GaussianProbe": "0",
+    "RandomAccess": "0",
+    "Search": "0"
+  },
+  "new_axiom_outputs": 39,
+  "rejected_attempts": [
+    {
+      "attempt": 1,
+      "errors": [
+        "/tmp/tmp.JSLXwwftml/Core.lean:38:4: error: mod_cast has type",
+        "/tmp/tmp.JSLXwwftml/Core.lean:92:4: error: Type mismatch: After simplification, term",
+        "/tmp/tmp.JSLXwwftml/Core.lean:110:14: error: failed to synthesize",
+        "/tmp/tmp.JSLXwwftml/Core.lean:110:19: error: failed to synthesize",
+        "/tmp/tmp.JSLXwwftml/Core.lean:110:14: error: failed to synthesize",
+        "/tmp/tmp.JSLXwwftml/Core.lean:111:36: error: linarith failed to find a contradiction",
+        "/tmp/tmp.JSLXwwftml/RandomAccess.lean:68:4: error: Type mismatch",
+        "/tmp/tmp.JSLXwwftml/RandomAccess.lean:149:4: error: linarith failed to find a contradiction"
+      ],
+      "generated_sorryAx_present": true,
+      "log": "research/evidence_address/evidence/lean-attempt1.log",
+      "sha256": "7d15f1f9ef3b40391d301fc93bf2e7775bda3405fd257bd8dd46dae686d5fa0f",
+      "status": "REJECTED"
+    },
+    {
+      "attempt": 2,
+      "errors": [
+        "/tmp/tmp.O3B5dr5pAy/RandomAccess.lean:144:56: error: No goals to be solved",
+        "/tmp/tmp.O3B5dr5pAy/RandomAccess.lean:155:91: error: unsolved goals",
+        "/tmp/tmp.O3B5dr5pAy/Search.lean:90:56: error: unsolved goals"
+      ],
+      "generated_sorryAx_present": true,
+      "log": "research/evidence_address/evidence/lean-attempt2.log",
+      "sha256": "9b6fb267d9bb812e04e2e999bdc4bb295eb0064ab069504d9f40876072805e3d",
+      "status": "REJECTED"
+    },
+    {
+      "attempt": 3,
+      "errors": [
+        "/tmp/tmp.dIVvMEuwqt/Search.lean:90:56: error: unsolved goals"
+      ],
+      "generated_sorryAx_present": true,
+      "log": "research/evidence_address/evidence/lean-attempt3.log",
+      "sha256": "ed2546866aa11faed6c9b16bdb34b3b0a7378b482a8ad5a43980a1083a074245",
+      "status": "REJECTED"
+    }
+  ],
+  "round_status": "Freeze after publication; no follow-up task.",
+  "scope": "Kernel-checked components plus written operational proof; synthetic controls only.",
+  "source_sha256": {
+    "research/evidence_address/Core.lean": "4d6e20c16e2393bbd47f0a1499c9f21fbc3ebfa2c1d4780aff6bc87da6fb4b9c",
+    "research/evidence_address/RandomAccess.lean": "bd58753ad91bce3df63adf5b1c3e68a7dea6d177796be519fce980d71fac51bb",
+    "research/evidence_address/Search.lean": "df73677aa2331dc29bd8be7e1e8d60ad9b98d1013dcc1c12b2a62ad754e1657f",
+    "research/evidence_address/check.sh": "8bc3bcdd974fe8a21957adfe0a4378388f90a986e407ee4e9becfe94035e4338",
+    "research/evidence_address/experiment.py": "489b1e42e62e9aff7e2a0034928a589b87763052fe36612ac6c946af78be2686",
+    "research/evidence_address/requirements.txt": "7bd6b8946940b79948c548c8048e545684b91c8edc9444d8dfc0c8f76a97c0a7",
+    "research/evidence_address/verify.py": "41a949be1a34a3d7ba688aff02a054b596b3903b44eed56518591ee34d1b9ec2",
+    "research/probe_backtracking/GaussianProbe.lean": "2852e80a9f30ba481b46469cd86bafdcc33ffbecef3a234368602024b1a94bda"
+  },
+  "status": "PASS",
+  "total_axiom_outputs": 45
+}

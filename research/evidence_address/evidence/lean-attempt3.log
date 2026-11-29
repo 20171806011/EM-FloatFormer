@@ -1,0 +1,191 @@
+Preserved stage: /tmp/tmp.dIVvMEuwqt
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3229 file(s)
+Unpacked in 128 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== GaussianProbe ===
+/tmp/tmp.dIVvMEuwqt/GaussianProbe.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.dIVvMEuwqt/GaussianProbe.lean:26:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.dIVvMEuwqt/GaussianProbe.lean:53:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit GaussianProbe: 0
+3def261b82a3bfd4e95e3c196e570e1b80c02a7265d25203e88e0498fb60c46b  /tmp/tmp.dIVvMEuwqt/GaussianProbe.olean
+
+=== Core ===
+/tmp/tmp.dIVvMEuwqt/Core.lean:94:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'EvidenceAddress.joint_code_hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.hit_fraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.histories_equal_without_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.coupled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.xor_miss_determines_content' does not depend on any axioms
+'EvidenceAddress.exchange_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.small_memory_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.constant_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.leakage_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Core: 0
+b314b9f44c9fd9a866896f03250f490f1d404d23140a82e9bf4e70fbbcc4f403  /tmp/tmp.dIVvMEuwqt/Core.olean
+
+=== RandomAccess ===
+/tmp/tmp.dIVvMEuwqt/RandomAccess.lean:140:57: warning: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.dIVvMEuwqt/RandomAccess.lean:144:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.dIVvMEuwqt/RandomAccess.lean:144:60: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.dIVvMEuwqt/RandomAccess.lean:162:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.dIVvMEuwqt/RandomAccess.lean:162:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'EvidenceRAC.bit_score_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.score_error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.spin_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.codeword_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.codeword_mgf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.selected_mgf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.jensen_average_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.average_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.selected_log_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.subgaussian_selection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.random_access_score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.error_from_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.average_score_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.random_access_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.capacity_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.bits_random_access_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.zero_read_linear_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit RandomAccess: 0
+d77c58711a8972b62a5f8f9366622019c81e6dedfe232104b24aba8e69477b8d  /tmp/tmp.dIVvMEuwqt/RandomAccess.olean
+
+=== Search ===
+/tmp/tmp.dIVvMEuwqt/Search.lean:32:37: warning: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.dIVvMEuwqt/Search.lean:54:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.dIVvMEuwqt/Search.lean:90:56: error: unsolved goals
+delta : ℝ
+hd : 0 ≤ delta
+s l : ℕ
+⊢ 4 = 2 ^ 2 ∨ delta = 0
+'EvidenceSearch.matched_eight_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.elimination_requires_false_highs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.markov_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.phase_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.phase_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.final_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.half_sum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.weighted_half_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.half_sums_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.total_phase_allowance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EvidenceSearch.deterministic_call_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSearch.confidence_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Search: 1
