@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-29T08:01:45.359529+00:00",
+  "research_commit": "913087250f7cc2f6d250d3692f65caba345d6110",
+  "parent": "71fca9910c2b3f2a334958a638591d076bc7ae4e",
+  "tree": "d8dd4d3e782879e6a8cf351d84bf35740868eb0b",
+  "branch": "research/phase2-liouville-clusters",
+  "commit_api_verified": true,
+  "branch_ref_api_verified": true,
+  "raw_proof_verified": true,
+  "raw_lean_log_verified": true,
+  "remote_axiom_outputs": 72,
+  "git_fetch_verified": true,
+  "previous_selected_refs": 10,
+  "previous_selected_refs_unchanged": true,
+  "publication_transport": "authorized GitHub connector with exact Git blob bytes and tree equality"
+}
