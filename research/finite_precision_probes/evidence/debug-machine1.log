@@ -1,0 +1,5 @@
+'FinitePrecision.clenshaw_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.clenshaw_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.integer_cheb_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.list_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.clenshaw_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
