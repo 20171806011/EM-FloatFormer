@@ -1,0 +1,70 @@
+{
+  "baseline": "71fca9910c2b3f2a334958a638591d076bc7ae4e",
+  "baseline_tree": "62d400bb1106effe17367b530b4284b32c82cefb",
+  "branch": "research/phase2-liouville-clusters",
+  "worktree": "/workspace/scratch/942faac06ec6/em-floatformer-liouville",
+  "checked_utc": "2026-11-29T07:58:12.395909+00:00",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "python_version": "3.12.14",
+  "lean_exit_code": 0,
+  "lean_log": "evidence/lean-final.log",
+  "axiom_file": "evidence/AXIOMS.txt",
+  "theorem_counts": {
+    "LiouvilleTail.lean": 14,
+    "SmallBase.lean": 10,
+    "Uniformity.lean": 2,
+    "YParameters.lean": 7,
+    "ZProjection.lean": 18
+  },
+  "new_declarations": 51,
+  "inherited_declarations": 21,
+  "complete_axiom_outputs": 72,
+  "axiom_union": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "intermediate_runs": {
+    "lean-attempt1.log": {
+      "exit_code": 1,
+      "role": "failed attempt; not proof evidence"
+    },
+    "lean-attempt2.log": {
+      "exit_code": 1,
+      "role": "failed attempt; not proof evidence"
+    },
+    "lean-attempt3.log": {
+      "exit_code": 0,
+      "role": "successful earlier subset"
+    },
+    "lean-attempt4.log": {
+      "exit_code": 1,
+      "role": "failed attempt; not proof evidence"
+    },
+    "lean-attempt5.log": {
+      "exit_code": 1,
+      "role": "failed attempt; not proof evidence"
+    },
+    "lean-attempt6.log": {
+      "exit_code": 1,
+      "role": "failed attempt; not proof evidence"
+    }
+  },
+  "codec_exit_code": 0,
+  "codec_cases": 540,
+  "codec_output": "evidence/codec.json",
+  "codec_scope": "actual one-read variable-length decoder; full-translation fixture, not optimal table materialization",
+  "finite_budget_scope": "exact Python integer/Fraction certificate for a finite code-existence upper bound; full operational assembly written",
+  "source_sha256": {
+    "LiouvilleTail.lean": "311f2cafcbbcd5abc22db6b2a4f6a156ddb835c08977fcdfb2245b20d3b81061",
+    "SmallBase.lean": "71bf38ff3a5d563bb6c29ef5c17edba3dffde58b0f646c611760d6f0017a388a",
+    "Uniformity.lean": "9acc1119685edafaccd0512d5eb8df646b9fbacbbf07efda456cca5be3ca9782",
+    "YParameters.lean": "dd33e69b035bf971d374d7a8d46ae42f6d6c8070cdcea487d8ccf89687fe4e4b",
+    "ZProjection.lean": "09654585a9ca73a78c0206b03729fab87704913a03450ab89ab775117d60b690",
+    "check.sh": "a6c6da11b96fb4d403aa47265fd2e70fc1818509c7a6b7e7edc0cfbc8a889384",
+    "check_codec.py": "15002ef99f5eb91d1cab1383826bb30a958aab65e777362438da6526d047df24"
+  },
+  "formalization_scope": "actual infinite-series tails, all-length bounded-digit and true-query projection gaps, exact parameters and dimension/rate kernels; no end-to-end coding theorem"
+}

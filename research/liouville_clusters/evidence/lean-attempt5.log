@@ -1,0 +1,262 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3076 file(s)
+Unpacked in 75 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== TranslationCover.lean ===
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:54:37: warning: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:70:39: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:70:90: warning: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:70:90: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:111:24: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵e̵m̵a̵i̵n̵i̵n̵g̵,̵W̵,̵a̵n̵d̵_̵a̵s̵s̵o̵c̵,̵a̵n̵d̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵a̵n̵d̵_̵c̵o̵m̵m̵]̵[̲r̲e̲m̲a̲i̲n̲i̲n̲g̲,̲ ̲W̲,̲ ̲a̲n̲d̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ ̲a̲n̲d̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:144:2: warning: Try `simp at hm` instead of `simpa using hm`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:210:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.G3478AsTDt/TranslationCover.lean:235:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'TranslatedPatterns.translation_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.greedy_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.greedy_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.geometric_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.geometric_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.exponential_cover_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.integral_remainder_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.rounded_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.same_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.separated_clusters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.nearest_stays_in_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.reconstruction_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.remote_block_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.gaussian_guard_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.fixed_degree_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.degree_two_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.degree_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.rational_function_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.finite_greedy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedPatterns.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+20d80316da2d548f5f6a46dedc1448a59ee32796a4b85d58b9ef18399d5c19cf  /tmp/tmp.G3478AsTDt/TranslationCover.olean
+
+=== LiouvilleTail.lean ===
+/tmp/tmp.G3478AsTDt/LiouvilleTail.lean:39:13: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  simp only [̵o̵n̵e̵_̵d̵i̵v̵,̵d̵i̵v̵_̵e̵q̵_̵m̵u̵l̵_̵i̵n̵v̵]̵[̲d̲i̲v̲_̲e̲q̲_̲m̲u̲l̲_̲i̲n̲v̲]̲ at hp ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FixedLiouville.actual_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.exact_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.denominator_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.scaled_tail_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.alpha_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.beta_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.alphabet_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.alphabet_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.third_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.third_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedLiouville.third_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+67e520f8267629fba44f21eb87746227f5cc9f4cf1550706cea84e294b0c1593  /tmp/tmp.G3478AsTDt/LiouvilleTail.olean
+
+=== SmallBase.lean ===
+/tmp/tmp.G3478AsTDt/SmallBase.lean:44:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.G3478AsTDt/SmallBase.lean:103:40: warning: unused variable `C`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.G3478AsTDt/SmallBase.lean:107:18: warning: unused variable `hN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.G3478AsTDt/SmallBase.lean:119:5: warning: unused variable `hq`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.G3478AsTDt/SmallBase.lean:119:16: warning: unused variable `hN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'SmallBase.value_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.leading_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.nonzero_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.value_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.digit_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.exact_query_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.coefficient_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.safe_digit_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallBase.clustered_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+666a37999cad76221940619eed890a05f10f3b8738d0373a229cda38636e70bf  /tmp/tmp.G3478AsTDt/SmallBase.olean
+
+=== Uniformity.lean ===
+/tmp/tmp.G3478AsTDt/Uniformity.lean:7:39: error: unexpected token '∧'; expected term
+/tmp/tmp.G3478AsTDt/Uniformity.lean:7:27: error: Function expected at
+  lo
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  (1 - t) * d
+/tmp/tmp.G3478AsTDt/Uniformity.lean:23:8: warning: declaration uses 'sorry'
+/tmp/tmp.G3478AsTDt/Uniformity.lean:23:57: warning: unused variable `hlo`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.G3478AsTDt/Uniformity.lean:23:70: warning: unused variable `hgap`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.G3478AsTDt/Uniformity.lean:29:4: warning: 'rcases hguard t ht with h | h <;> linarith' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.G3478AsTDt/Uniformity.lean:29:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'QueryUniformity.continuum_spoiler' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'QueryUniformity.uniform_guard_diameter' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+=== YParameters.lean ===
+/tmp/tmp.G3478AsTDt/YParameters.lean:28:2: error: 'change' tactic failed, pattern
+  ↑p / ↑(denominator j) - 1 / 10 = (↑p - ↑c) / ↑(denominator j)
+is not definitionally equal to target
+  ↑p / ↑(10 ^ j.factorial) - 1 / 10 = ↑(↑p - ↑c) / ↑(denominator j)
+'LiouvilleParameters.denominator_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiouvilleParameters.truncation_rational' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LiouvilleParameters.truncation_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiouvilleParameters.bounded_numerator' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'LiouvilleParameters.alphabet_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiouvilleParameters.actual_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiouvilleParameters.actual_reader_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== ZProjection.lean ===
+/tmp/tmp.G3478AsTDt/ZProjection.lean:1:0: error: unknown module prefix 'YParameters'
+
+No directory 'YParameters' or file 'YParameters.olean' in the search path entries:
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
+/tmp/tmp.G3478AsTDt
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
+/workspace/scratch/942faac06ec6/tooling/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
