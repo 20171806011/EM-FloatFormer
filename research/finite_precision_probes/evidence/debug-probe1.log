@@ -1,0 +1,89 @@
+/tmp/tmp.OOkkLOInJ7/Probe.lean:27:40: warning: This simp argument is unused:
+  mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵u̵m̵_̵a̵d̵d̵_̵d̵i̵s̵t̵r̵i̵b̵,̵s̵u̵m̵_̵s̵u̵b̵_̵d̵i̵s̵t̵r̵i̵b̵,̵m̵u̵l̵_̵s̵u̵m̵]̵[̲s̲u̲m̲_̲a̲d̲d̲_̲d̲i̲s̲t̲r̲i̲b̲,̲ ̲s̲u̲m̲_̲s̲u̲b̲_̲d̲i̲s̲t̲r̲i̲b̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:25:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.OOkkLOInJ7/Probe.lean:32:39: error: unsolved goals
+N : ℕ
+w p : Fin N → ℝ
+hp : ∑ i, p i = 1
+⊢ 1 + (∑ x, ∑ x_1, p x * w x_1 ^ 2 - ∑ x, p x * w x * 2) = 1 + (∑ x, w x ^ 2 - ∑ x, w x * p x * 2)
+/tmp/tmp.OOkkLOInJ7/Probe.lean:34:45: warning: This simp argument is unused:
+  sum_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [sum_add_distrib, ̲sum_sub_distrib,s̵u̵ ̲m_̵m̵ul,̵m̵u̵l̵_sum, ̲hp, ̲mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:51:10: warning: This simp argument is unused:
+  sum_ite
+
+Hint: Omit it from the simp argument list.
+  simp [s̵u̵m̵_̵i̵t̵e̵,̵hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:55:10: warning: This simp argument is unused:
+  sum_ite
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵s̵u̵m̵_̵i̵t̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.OOkkLOInJ7/Probe.lean:66:24: error: unsolved goals
+C : ℕ
+n loss : Fin C → ℝ
+N : ℝ
+hN : 0 < N
+hn : ∀ (i : Fin C), 0 < n i
+hs : ∑ i, n i = N
+hl : ∀ (i : Fin C), 1 - 1 / n i ≤ loss i
+he : ∀ (i : Fin C), n i / N * (1 - 1 / n i) = (n i - 1) / N
+⊢ 1 - ↑C * N⁻¹ = -(↑C * N⁻¹) + N * N⁻¹
+/tmp/tmp.OOkkLOInJ7/Probe.lean:83:62: error: No goals to be solved
+/tmp/tmp.OOkkLOInJ7/Probe.lean:81:53: error: unsolved goals
+case pos
+N : ℕ
+i j : Fin N
+he : ∀ (k : Fin N), hot i k ^ 2 = hot i k
+hij : i = j
+⊢ 0 = 1 - 2 + 1
+
+case neg
+N : ℕ
+i j : Fin N
+he : ∀ (k : Fin N), hot i k ^ 2 = hot i k
+hij : ¬i = j
+⊢ 1 + 1 = 2
+/tmp/tmp.OOkkLOInJ7/Probe.lean:88:57: warning: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'MechanismProbe.transcript_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.onehot_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.posterior_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MechanismProbe.posterior_floor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MechanismProbe.uniform_cell_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.weighted_cell_floor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MechanismProbe.transcript_risk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.onehot_distance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MechanismProbe.adaptive_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.concrete_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.no_harm_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.supported_gain_improves' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,69 @@
+{
+  "baseline": "802b9ea3e34f0f433cbeb0c99989f2fe8b7cd996",
+  "published_representation": "9def08f2d98f300b03bb2409f65a792165cfd12e",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "export ELAN_HOME=/workspace/scratch/942faac06ec6/tooling/elan; export PATH=\"/workspace/scratch/942faac06ec6/tooling/bin:$ELAN_HOME/bin:$PATH\"; bash research/finite_precision_probes/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4 > research/finite_precision_probes/evidence/lean-final.log 2>&1",
+  "exit_code": 0,
+  "total_axiom_outputs": 171,
+  "new_declarations": 38,
+  "new_by_file": {
+    "Precision.lean": 16,
+    "Machine.lean": 5,
+    "Probe.lean": 17
+  },
+  "inherited_declarations": 133,
+  "end_to_end_operational_theorem": false,
+  "axioms_observed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_sha256": {
+    "research/a2_curvature_gaussian/Curvature.lean": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8",
+    "research/quadratic_readout/DegreeCost.lean": "f22b4c363ed047300f1e1d36dc7bb3b22c27ef04b45ec99b4884d313ce72f922",
+    "research/quadratic_readout/QuadraticCapacity.lean": "07fdedc096f91f877ce8f047b848befda765968e57040b5509f48b074f2835f1",
+    "research/quadratic_readout/QuadraticGaussian.lean": "d9292028a57737dddb4c6cbae0e69e2dc6b09953a5fa80b09da7c47c16a2367f",
+    "research/polynomial_address_degree/AddressUpper.lean": "fb428d1f7d91c2521f2152ec6cc97a8d6eddd0e903723f153024a75837b1c903",
+    "research/polynomial_address_degree/GaussianApproximation.lean": "31b22e8cda2deacaa47a7a43eb89b0b498d9533087ef04fb77e88a55c139a12d",
+    "research/polynomial_address_degree/OrbitLower.lean": "ec04602fdec706ece8a23f61d651d1b0b428adeac3e0b496279ccb8d9f2bae6b",
+    "research/joint_cache_degree/JointDegree.lean": "f0609a285bcfe2fa2e302f9bc9027c4672a95b88ac3693c382e1d7f191b3ef63",
+    "research/joint_cache_degree/TiltedCapacity.lean": "0e50ca98fd020f9cddacfbd0d8df73823618fd623ff75fb3a42c66b98de3e50f",
+    "research/joint_cache_degree/UniversalDegree.lean": "81d2ed958e2cb11ca81235cfce4b0ad7748ecc1fee3abef4e54284a402542dc7",
+    "research/finite_precision_probes/Machine.lean": "42db6740fc98f03410a6021b8ef480bbbace210a90d15cd713c326709953cb2f",
+    "research/finite_precision_probes/Precision.lean": "6d46a16c003d763936692faeb38448d99ccc923a2974b30eba46273b86c6dc02",
+    "research/finite_precision_probes/Probe.lean": "ede1124959006e0d277b0c491991e60fa9e0f614a5db18b02fe3dd28f63c11d7",
+    "research/finite_precision_probes/check.sh": "1004a890aad124d6e7478e1354396fae95eab700736fa403583f5fdee9131c03",
+    "research/finite_precision_probes/check_precision.py": "cb67fd816e23980459d55ed454201bbac1eeb08a7c15dfd8ed3e528dd622635e",
+    "research/finite_precision_probes/check_tree_probes.py": "fa03a29df528892df6d20545cee13221d078dc84830abfe6c157d4d3808510c4"
+  },
+  "olean_sha256": {
+    "Curvature.olean": "5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6",
+    "QuadraticGaussian.olean": "27ffeeb75bc10f3087ede51f90202166fd4760f303d3eda4fb9d0e9d4bc33e5e",
+    "QuadraticCapacity.olean": "56f0fc73155a6af39a07c7047f2d77b564d483487004c7eb7cfa62eee6582497",
+    "DegreeCost.olean": "a320232d2c1d92765bdea89607691d8fd053f0c7b23547f8c180e57c6ceb394c",
+    "GaussianApproximation.olean": "6803b513007c19a8f21e583e645b6839e449e3b65f74f48a936abcb1a5760fb2",
+    "AddressUpper.olean": "ecbacdfdc72e233f3db44e6f7e3642726834b25395a50774311b8273c7a596f4",
+    "OrbitLower.olean": "2acb3e023cfb12c2ad8d0c420cfea439a377bab84d10fb658edacd6ffa771c4e",
+    "JointDegree.olean": "9a08a08c7087734ccfdd4cdeb51d26af0ec0f37eca2bccd7ac3556e274d5a426",
+    "TiltedCapacity.olean": "0d909f1977ef92f2bc951bf12e868fc465df98541a5afd4bbe19d712dca6c715",
+    "UniversalDegree.olean": "13ba8e92315b1e6c44acafd142809df8ef208c30615f5e19966d3a4650e5f2a4",
+    "Precision.olean": "2f9c5e05b6b8522c3571b70c56430e68526fe0edca3c29331c2d637a52eb6284",
+    "Machine.olean": "846a4dd90767cfb1ef5b7ceec8cf9ae1b494c3fabd0f3d6f8e928426b3f88b3a",
+    "Probe.olean": "99a1c0aa8a1d638e162b3d0d4c58d35d40e65b3487211659f4eba3da74117410"
+  },
+  "accepted_logs": [
+    "lean-representation.log",
+    "debug-probe3.log",
+    "debug-probe5.log",
+    "lean-final.log"
+  ],
+  "rejected_logs": [
+    "lean-attempt1.log",
+    "lean-attempt2.log",
+    "debug-probe1.log",
+    "debug-probe2.log",
+    "debug-probe4.log"
+  ]
+}

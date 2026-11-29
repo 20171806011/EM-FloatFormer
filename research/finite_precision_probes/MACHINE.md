@@ -62,7 +62,10 @@ Its Python integers only emulate the specified finite registers.
    Input quantization changes its output by at most 65n^3 u.
 3. Each backward state is a sum c_k U_(k-j). With |U_l|<=l+1 and the
    small rounding coefficient errors included, |b_j|<=66n(n+1)/2<=66n^2.
-   Therefore the chosen 128n^2 envelope and guards prevent overflow. A
+   Before subtraction, an addition can reach 132n^2+65, still below
+   the 512n^2 capacity supplied by the 128n^2 envelope and two guard
+   bits for n>=2. The emulator checks shifts, each add/subtract and both
+   operand/product widths separately. A
    product of two W-bit operands fits the explicitly declared 2W-bit
    register; the input factor 2X also fits the selected W-bit range.
 4. On |Y|<=8 total evaluation error relative to the RAW dyadic polynomial

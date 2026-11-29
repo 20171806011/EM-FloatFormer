@@ -36,6 +36,35 @@ python3 research/finite_precision_probes/check_precision.py --case 3 --unrounded
 
 [VERIFICATION.md](VERIFICATION.md) records actual versions, full Gaussian
 Hermite-energy tests, the independent whole-array MP coefficient audit,
-and the limits of numerical versus kernel evidence. The next mechanism-
-probe experiment is specified in [NEXT_TASK.md](NEXT_TASK.md); no proposed
-probe/circuit mechanism is assumed proved by the representation theorem.
+and the limits of numerical versus kernel evidence. The following mechanism result is separate from that representation theorem.
+
+## Second milestone: the right operation can still need a different probe
+
+[PROBES.md](PROBES.md) proves a quantitative separation in a SPECIFIED
+restricted tree-probe dictionary with smooth linear mechanisms and a full
+continuous task law. With N=1024 mechanisms, unit Gaussian calibration
+noise and 100 probes on both sides, every preselected policy has patch
+risk at least 823/1024, while adaptive probing has risk at most 0.2. Both
+retain the same per-sample cache and deployed reader capacity, and the
+adaptive correct patch uses 10 separately counted global mechanism bits.
+The dictionary restriction and growing task dimension are essential scope.
+
+A four-mechanism example identifies an indistinguishable pair and one
+legal probe whose likelihoods differ. Average transfer is carefully
+separated from safe improvement in EVERY unseen direction: the latter
+forces the correct support, and finite positive-noise Gaussian feedback
+cannot promise it with certainty for all mechanisms. The actual scalar
+integrals, isotropic-risk identity, posterior algebra and zero-loss
+transfer lemma are included in the new Lean coverage; the full tree and
+sequential Gaussian assembly remain written.
+
+```bash
+python3 research/finite_precision_probes/check_tree_probes.py
+```
+
+The finite experiment reports exact small-tree regressions and noisy
+Monte Carlo results separately. [PROBLEM_MAP.md](PROBLEM_MAP.md) connects
+these results to state loss, readout limits and mechanism identification.
+[NEXT_TASK.md](NEXT_TASK.md) now asks whether noisy backtracking can remove
+the extra log log N probe factor. The logarithmic arithmetic-circuit
+candidate is preserved separately and remains unverified.

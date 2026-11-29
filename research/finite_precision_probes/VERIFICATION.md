@@ -91,3 +91,51 @@ lean-attempt1/2.log are rejected attempts; their error/sorryAx output is
 kept as failure evidence and is not counted as a proof. New-file debug
 runs passed before the final fresh build; the final source removed a
 noisy conversion tactic, with no weakening of the mathematical claim.
+
+## Probe experiment entry point
+
+```bash
+python3 research/finite_precision_probes/check_tree_probes.py
+```
+
+The final entry point uses seed 2026112909, exhaustively checks every
+internal-node subset through N=16 plus 100 seeded N=32 designs, and checks
+an explicit N=4 pair with a one-probe separation. There are 33,006 design
+regressions, an exact rational noiseless risk 823/1024 at the chosen large
+design, and 4,000 Gaussian trials at N=1024. Both controllers make 100
+calls, with an explicit counter: 800,000 trial calls total. The adaptive
+patch loss mean is 0.018 (SE 0.002987), the same-10-bit preselected MAP
+control 1.98 (SE 0.003147), and the more powerful unbudgeted posterior
+oracle 0.998706 (SE 0.0000545). The latter is openly a relaxed control.
+The all-design converse and continuous source-risk statement are the
+separate written proof; Monte Carlo is not used to prove either bound.
+
+The calibration Gaussian oracle is a new explicitly modeled feedback
+channel, not an additional hidden deployment sensor read. The finite-word
+ADC/Clenshaw interface from stage one does not purport to implement this
+calibration oracle. No universal host-transfer, arbitrary-probe or fixed-
+dimensional adaptive lower bound is inferred.
+
+The final emulator additionally range-checks every individual shift and
+addition/subtraction (not only the completed recurrence step), and records
+separate ordinary-register and double-width-product peaks. The numerical
+source risk and coefficients are unchanged. precision-registers-final.json
+is the final nine-case rerun of that exact code. The earlier representation
+receipt refers to the already published first-stage source; final-build.json
+records the final source hashes after this audit refinement.
+
+## Final combined accepted build
+
+lean-final.log exited 0 in a fresh directory, with 171 complete axiom
+outputs: 133 inherited and 38 new (16 Precision, 5 Machine, 17 Probe).
+Only propext, Classical.choice and Quot.sound occur. AXIOMS-final.txt
+contains the complete list; final-build.json records all 13 olean hashes,
+pinned source hashes, exact command and rejected development logs.
+There is no sorryAx or error in the accepted log. Probe debug attempts
+1, 2 and 4 failed and are retained as failures, not proofs; debug 5
+passed before the fresh final combined build.
+
+The final nine-case machine rerun passed every individual integer range
+check. Peak magnitudes used 78 register bits and 151 product bits, below
+the declared signed 128/256-bit interface. These are observed peaks, not
+replacements for the written uniform overflow envelope.

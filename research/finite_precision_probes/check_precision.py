@@ -104,21 +104,28 @@ class Reader:
     def machine(self,y):
         F=self.cert['machine_fraction_bits'];W=self.cert['machine_word_bits'];b=self.cert['coefficient_fraction_bits']
         # Analog front-end contract: ONE sample, range flag and dyadic ADC value.
-        if abs(y)>8:return dict(value=mp.mpf(0),integer=0,flag='OUT_OF_RANGE',max_intermediate_bits=0)
+        if abs(y)>8:return dict(value=mp.mpf(0),integer=0,flag='OUT_OF_RANGE',max_intermediate_bits=0,max_product_bits=0)
         X=int(mp.floor(mp.mpf(y)/8*2**F+mp.mpf('.5')))
         assert abs(X)<=2**F
+        peak=product_peak=0
         def fit(v,w):
+            nonlocal peak,product_peak
+            if w==W:peak=max(peak,abs(v).bit_length())
+            else:product_peak=max(product_peak,abs(v).bit_length())
             assert -(2**(w-1))<=v<2**(w-1),(v.bit_length(),w)
             return v
         def mul_round(a,c):
             v=fit(a*c,2*W)
             return fit((v+2**(F-1))>>F,W)
-        a=c=0;peak=0
+        a=c=0
         for q in reversed(self.q[1:]):
-            nxt=fit((q<<(F-b))+mul_round(2*X,a)-c,W)
+            cq=fit(q<<(F-b),W)
+            product=mul_round(fit(2*X,W),a)
+            nxt=fit(fit(cq+product,W)-c,W)
             a,c=nxt,a;peak=max(peak,abs(a).bit_length())
-        ans=fit((self.q[0]<<(F-b))+mul_round(X,a)-c,W)
-        return dict(value=mp.mpf(ans)/2**F,integer=ans,flag='CENTRAL',max_intermediate_bits=max(peak,abs(ans).bit_length()))
+        cq=fit(self.q[0]<<(F-b),W)
+        ans=fit(fit(cq+mul_round(X,a),W)-c,W)
+        return dict(value=mp.mpf(ans)/2**F,integer=ans,flag='CENTRAL',max_intermediate_bits=max(peak,abs(ans).bit_length()),max_product_bits=product_peak)
 
 def mp_fft(a):
     """Radix-two complex FFT; used only for an independent high-precision audit."""
@@ -175,13 +182,13 @@ def main():
                 raw=P(y);mach=P.machine(y);delta=abs(mach['value']-raw)
                 assert delta<=C.r/128
                 tests.append(dict(Z=mp.nstr(Z,16),raw_error_over_r=mp.nstr((raw-T)/C.r,22),
-                    machine_difference_over_r=mp.nstr(delta/C.r,22),flag=mach['flag'],max_intermediate_bits=mach['max_intermediate_bits']))
+                    machine_difference_over_r=mp.nstr(delta/C.r,22),flag=mach['flag'],max_intermediate_bits=mach['max_intermediate_bits'],max_product_bits=mach['max_product_bits']))
             extremes=[]
             for y in map(mp.mpf,['-9','-8','0','8','9']):
                 m=P.machine(y)
                 if abs(y)<=8:assert abs(m['value']-P(y))<=C.r/128
                 else:assert m['flag']=='OUT_OF_RANGE' and m['integer']==0
-                extremes.append(dict(y=str(y),flag=m['flag'],max_intermediate_bits=m['max_intermediate_bits']))
+                extremes.append(dict(y=str(y),flag=m['flag'],max_intermediate_bits=m['max_intermediate_bits'],max_product_bits=m['max_product_bits']))
             row=dict(case=count,source=xyz,query=str(t),message=M.__dict__,degree=len(P.q)-1,
                 coefficient_fraction_bits=cert['coefficient_fraction_bits'],coefficient_hash=P.coefficient_hash,
                 full_gaussian_risk_over_r2=mp.nstr(rr,32),hermite_energies=energies,one_read_tests=tests,

@@ -1,53 +1,65 @@
-# Next falsifiable problem: can probe feedback choose a transferable patch?
+# Next falsifiable task: noisy probe backtracking
 
-Preserve the now-established finite dyadic representation and its distinct
-engineering interface. Do not spend another stage tuning its last digits.
-The next issue is identifying a useful update, not whether its operation
-can be represented once the mechanism is known.
+Continue from this branch's final verified commit. Do not repeat the
+dyadic coefficient theorem, bounded-word interface, or the already proved
+preselected/adaptive restricted-dictionary separation. Full formalization
+boundaries remain in FORMAL_COVERAGE.md.
 
-Test a precisely restricted dictionary: N=2^m possible mechanisms
-f_theta(x)=x_theta on a compact continuous cube. The same linear reader
-class can express every correct patch e_theta, with an m-bit global index
-and a fixed public expansion rule. Every allowed calibration probe is an
-internal binary-tree node: -1 on its left subtree, +1 on its right,
-zero outside. Compare k probes selected in advance with probes chosen
-from earlier feedback. Count global mechanism storage separately from the
-unchanged per-sample A2 cache; use the same deployed reader capacity.
+## What changed, what was excluded, what deserves reconsideration
 
-Candidate, NOT YET A RESULT OF THIS FIRST MILESTONE: k preselected nodes
-have at most 2k+1 noiseless transcripts, giving uniform-prior squared patch
-risk at least 1-(2k+1)/N. A noiseless oracle can simulate the corresponding
-Gaussian experiment, so noise cannot improve that bound. Adaptive descent
-uses m noiseless probes, or O(m log(m/delta)) repeated Gaussian probes to
-obtain an error probability <=delta. Verify full-source/query risk, the
-same dictionary, independent noise, all storage, and the first-error
-quantifiers. Do not use a point representative in place of a continuous
-positive-mass query/source result.
+A short cache can be computationally usable with modest per-coefficient
+precision, while the correct shared weight patch still has to be identified
+from feedback. In the specified tree dictionary, 100 adaptive noisy probes
+already have a strict risk upper below the universal 100-preselected lower
+at N=1024. More computation on an indistinguishable transcript does not
+replace a new likelihood. Average task gains are not certainty-level safe
+improvement of every direction.
 
-A clean proof of the transcript bound may use the deepest queried node
-containing the unknown leaf: its index and left/right sign determine the
-entire transcript, with one extra all-zero case. Confirm that all other
-queried nodes are ancestors with determined signs or give zero; this is
-where the dictionary's nested/disjoint geometry matters. Arbitrary coded
-probes are OUTSIDE this converse. Shared weights are an operation, while
-the stored leaf index is genuine mechanism information.
+## Bold conjecture, still unproved
 
-The stringent claim 'strictly improves every direction with x_theta!=0
-and does not harm any direction with x_theta=0' must be separated from
-average improvement. It appears to force a patch c e_theta, 0<c<2; a
-posterior-average patch can help average risk without identifying theta.
-This distinction is a useful prediction to test, not wording to gloss over.
+A reusable patch may be found by a navigator that can notice a wrong turn
+and return, instead of requiring almost every individual turn to be right.
+Under the SAME internal-node dictionary and fixed Gaussian noise tau>0,
+perhaps O(log N+log(1/delta)) probes suffice to identify the correct leaf
+with error <=delta. The current proven policy uses
+O(log N log(log N/delta)); the extra log log N is not a lower bound.
 
-Success: a written quantitative separation with a continuous task law,
-actual Lean core checks and a reproducible finite dictionary experiment,
-or a counterexample to its stated bound. Stop if the claimed advantage
-uses an uncounted new probe, a different dictionary, additional reader
-power or hidden mechanism weights. Preserve failure evidence instead of
-turning a restricted dictionary result into a universal learning claim.
+## Smallest meaningful test
 
-Optional subsequent conjectures, not requirements for this stage:
-(1) Gaussian tree search with a parent-check and backtracking may remove
-the extra log m factor. (2) Scaling and squaring the smooth reader's
-exponential may give O(log(1/epsilon)) arithmetic gates at the optimal
-polynomial degree. Both need independent full-risk/quantization proofs;
-Chebyshev expansion size is not itself an arithmetic circuit lower bound.
+At a node, its response has mean +/-1 if theta is inside the subtree,
+and mean zero if it is outside. Use a CONSTANT-size local test to decide
+whether to move down or back to the parent; at a candidate leaf use a
+parent/sign check or an explicitly permitted validation construction.
+Every actual call, including validation and backtracking, must use a legal
+internal node and be counted. A leaf oracle is NOT in the dictionary.
+The controller must have a rule at the root and at leaves, a fixed or
+properly bounded stopping budget, and an explicit final leaf index.
+
+First falsifiable milestone: give a uniform drift/potential lemma that
+also covers WRONG subtrees, together with a stopping-time tail bound.
+A proof only conditional on staying on the right path repeats the old
+policy and cannot remove its union-bound logarithm. Then implement the
+exact policy with call counters, independently run finite Gaussian
+regressions, and prove the full all-leaf confidence bound. Keep the m-bit
+persistent mechanism index, unchanged per-sample cache/read count and
+same patch class. Temporary search state and arithmetic are a separate
+reported cost.
+
+Stop or revise the conjecture if the claimed drift requires an illegal
+query, if leaf validation costs an uncounted logarithmic factor, or if
+only favorable-noise paths were analyzed. A precise counterexample to a
+candidate controller is useful. Do not call a finite Monte Carlo slope
+an all-scale theorem, or a failure of one controller a general lower bound.
+
+## Optional independent circuit candidate — unverified here
+
+There is a separate proposal to realize the existing smooth sawtooth
+reader using O(log(1/epsilon)) arithmetic gates by Taylor approximation of
+a scaled fundamental complex exponential followed by repeated squaring
+and O(log(1/epsilon)) harmonic recurrences. Its degree could still be
+optimal even though its expanded Chebyshev representation is large.
+Degree <=2^(multiplication depth) would give a corresponding lower bound
+inside the specified arithmetic-circuit model. Coefficient/affine rounding,
+power-error amplification, full Gaussian tails and the exact gate model
+ALL need independent verification. No circuit code, Lean proof or verified
+gate/word-width theorem for that proposal is delivered in this stage.
