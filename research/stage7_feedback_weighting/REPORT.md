@@ -117,6 +117,52 @@ In the locked `N = 65,536` run (`phase1_e3_stage3.json`), `159 / 212` intervals 
 
 ---
 
-## 5. Phase II Readiness Verdict
+## 5. Phase II GPU Results — Zero-Host-Backprop Frozen Taps on NVIDIA L4 (`Qwen3.5-4B BF16` & `Qwen3.5-9B Mixed-NF4`)
 
-With **4/4 Lean 4.36.0 modules (`26` root theorems) verified clean** and **Phase I CPU verification confirming zero model discrepancies across all 5 pre-registered experiments**, Stage 7 has cleared both pre-GPU gates and is ready to execute **Phase II Step 1** (4B single zero-grad frozen-tap pass, $\le 20$ GPU-min on T4/L4) on demand.
+Both Step 1 and Step 2 were executed on a single Colab Pro+ **NVIDIA L4 (`22.03 GiB` VRAM)** session via the bidirectional Google Drive bridge (`stage7_colab.ipynb` + `stage7_bridge_worker.py`, **zero host backpropagation**, **zero Stage 4 legacy hooks**, total GPU time `16.1 min` vs `35 min` cap; runtime cleanly disconnected immediately afterward).
+
+### 5.1 Unified Panel, Dry-Run, and W4 Mixed-NF4 Audit
+
+- **Unified Frozen Panel**: `2,048` packets (`1,024` train / `512` dev / `512` one-shot holdout test; exact 16-state stratified & split-isolated across all 3 `verify_m5` geometry families; SHA-256 `d92d29e50cc17d84`).
+- **4B (`Qwen/Qwen3.5-4B`, `BF16`)**: `4.21B` frozen params (`0` trainable), `32`-sample dry-run `9.25 GiB` VRAM / `15.94 samples/s`, total wall **`397.8s` (`6.6 min`)**, saved taps `479.92 MiB`.
+- **9B (`Qwen/Qwen3.5-9B`, `Mixed-NF4`)**: `6.54B` frozen params (`0` trainable), W4 Theorem 2 layout audit **`PASS`** (`mlp_quantized_count=96`, `mlp_unquantized_count=0`, `forbidden_quantized=[]`, `non_mlp_bf16_count=153`), `32`-sample dry-run `11.65 GiB` VRAM / `13.67 samples/s`, total wall **`568.4s` (`9.5 min`)**, saved taps `765.18 MiB`.
+
+### 5.2 Layer-Depth & Position Readability Curve (Pure Linear Affine Probe `tier1_affine`, Test State NLL / Acc)
+
+| Tap (`depth × position`) | `Qwen3.5-4B (BF16)` State NLL / Acc | `Qwen3.5-9B (Mixed-NF4)` State NLL / Acc | Interpretation |
+| :--- | :---: | :---: | :--- |
+| `L8_last_soft` (25%) | `0.9436` / `69.3%` | `1.0321` / `70.9%` | Prefix-only before prose query fusion |
+| **`L8_last_prose` (25%, SELECTED ON DEV)** | **`0.6535` / `82.0%`** (MLP `83.2%`) | **`0.9839` / `71.7%`** (MLP `72.5%`) | **Peak linear readability**: early layers cross-attend 8 soft prefix tokens into prose query |
+| `L16_last_prose` (50%) | `1.2005` / `65.0%` | `1.4564` / `57.8%` | Progressive attenuation toward language subspace |
+| `L24_last_prose` (75%) | `1.4669` / `56.2%` | `2.0356` / `46.1%` | Deep-layer projection loss |
+| `L32_last_prose` (100%, Stage 6 readout site) | `1.4264` / `60.5%` | `1.8644` / `44.1%` | **Final-layer bottleneck**: explains Stage 6 collapse (`+0.77` to `+0.88 nats` worse than `L8`) |
+
+### 5.3 Sealed Real Stage 6 Action Menu (`m5-stage6-blind-v1`, `512` Holdout Test, `M3` Error `≤ 2.66e-15`)
+
+| Arm / Counterfactual | `Qwen3.5-4B (BF16)` Guided NLL / Acc | `Qwen3.5-9B (Mixed-NF4)` Guided NLL / Acc | Strongest Blind (`fixed_best_on_dev`) NLL / Acc | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| `pure_physical_oracle` | `0.0500` / `97.27%` | `0.0500` / `97.27%` | `0.4987` / `66.80%` | Exact Bayes ceiling |
+| `pre_host_connector_16b` | `0.1459` / `93.36%` | `0.1459` / `93.36%` | `0.5175` / `64.06%` | Raw 136-dim connector before LLM |
+| **`selected_tap_c16` (`L8_last_prose`, `tier1_affine`)** | **`0.2246` / `89.26%`** | **`0.3058` / `86.13%`** | `0.5445` / `66.41%` (4B) \| `0.5576` / `65.82%` (9B) | **Zero host backprop** |
+| `selected_tap_4bit_c5` (equal-dim zero-pad) | `0.3253` / `83.20%` | `0.3636` / `79.69%` | `0.5670` / `62.70%` (4B) \| `0.5689` / `63.67%` (9B) | 16-bit strictly wins on both models |
+| `old_packet_erasure` | `1.1189` / `51.17%` | `0.7913` / `50.00%` | — | Collapses to chance |
+| `valid_mismatched_old_packet` | `1.4083` / `52.73%` | `1.1177` / `48.83%` | — | Collapses to chance |
+| `mismatched_feedback` | `1.5112` / `52.34%` | `1.1242` / `52.93%` | — | Collapses to chance |
+| `feedback_only` (uniform prior + probe) | `0.6929` / `47.27%` | `0.6929` / `47.27%` | — | Proves cache is essential |
+| `cache_only` (no feedback probe) | `0.6931` / `50.00%` | `0.6931` / `50.00%` | — | Proves feedback is essential |
+
+### 5.4 Pre-Registered Paired 95% CIs, C5 Bit-Width Control, and Hard-Stop Gate Verdicts
+
+| Contrast / Hard-Stop Gate | `Qwen3.5-4B (BF16)` | `Qwen3.5-9B (Mixed-NF4)` | Gate Verdict |
+| :--- | :---: | :---: | :---: |
+| **Step 1 Gate**: Menu NLL gain vs `old_packet_erasure` (`CI lo > 0.01`) | **`+0.8943`** `[+0.7712, +1.0175]` | **`+0.4855`** `[+0.4232, +0.5478]` | **PASS** (both) |
+| **Step 2 Gate (NLL)**: Guided NLL gain vs strongest blind (`CI lo > 0.01`) | **`+0.3199`** `[+0.2734, +0.3664]` | **`+0.2518`** `[+0.2091, +0.2946]` | **PASS** (both) |
+| **Step 2 Gate (Acc)**: Guided Acc gain vs strongest blind (`CI lo > -0.02`) | **`+22.85 pp`** `[+18.30, +27.40 pp]` | **`+20.31 pp`** `[+15.50, +25.12 pp]` | **PASS** (both) |
+| **Stage 6 C5 Control**: 16-bit vs 4-bit equal-dim zero-pad (`menu NLL / Acc`) | **`+0.1008`** `[+0.0493, +0.1523]` / `+6.05 pp` | **`+0.0578`** `[+0.0062, +0.1095]` / `+6.45 pp` | **16-bit strictly wins** |
+| **Controlled $m_0=4$ Diagnostic** (`P_l ∈ R^{4×D}`, `K=1, σ=1`, synthetic-$w$ only) | `0.3965` vs `0.1237` (`+0.2728`, $\cos^2=0.793$) | `0.3481` vs `0.1237` (`+0.2244`, $\cos^2=0.696$) | Matches Thm 1 |
+| **Honest Pre-Host Attribution**: Selected tap vs raw `pre_host_connector_16b` | `-0.0786` `[-0.1238, -0.0335]` (`95.6%` acc retention) | `-0.1599` `[-0.2107, -0.1091]` (`92.3%` acc retention) | Frozen host transmits cleanly; does not exceed raw pre-host features (DPI expected) |
+
+### 5.5 Phase II Step 3 (`Qwen3.8-27B Mixed-NF4`) Status
+
+Both Step 1 and Step 2 hard gates **PASSED** on `4B BF16` and `9B Mixed-NF4`, unlocking **Step 3 (`Qwen3.8-27B Mixed-NF4`, single zero-grad forward pass across `L16/32/48/64`, ≤ 12 A100 GPU-min)**. Because Colab Pro+ temporarily fell back from A100 to L4 during this session, Step 3 is queued for execution once an A100/H100/G4 (`≥ 35 GiB`) runtime is selected.
+

@@ -12,7 +12,9 @@ Building directly on Stage 3–6 findings (`research/matched_cache`, `research/s
 | **Phase I — E1a / E1b / E1c / E2** | Pre-registered CPU suite (`N=32,768` / `6,561` kernels / `65,536` batches / `1,048,576` blocks) | **33 / 33 PASS** | `0 FAIL`, `0 INCONCLUSIVE` (`19.61s` CPU) |
 | **Phase I — E3 (Locked `N=65,536`)** | Frozen Stage 3 6-encoder $C_4$ bridge × 4 conditions (`C1`, `C2`, `C5_0dB`, `C5_6dB`) | **159 PASS / 0 FAIL / 53 INCONCLUSIVE** | `max\|BER-pred\|=0.00406`, `max\|MSE-pred\|=0.00102`; all 5 physical/learned encoders pass `+0.005` BER gate (`+4.5` to `+12.4 pp`); `hand_b8` passes full primary checklist incl. zero-SER TOST in all 4 conditions |
 | **Phase I — E3 (4× Power Audit)** | Disjoint fresh seeds, `N_cal_est=N_test=262,144`, identical formulas & tolerances | **212 / 212 PASS** | `0 FAIL`, `0 INCONCLUSIVE` (`16.96s` CPU); confirms the 53 locked `INCONCLUSIVE` cells were conservative Bonferroni/Bernstein CI-radius power deficits, not model bias |
-| **Phase II — Open-Source LLM Taps** | Frozen-tap 4B / 9B / 27B Mixed-NF4 (0 host backprop, 3 hard-stop gates) | **PROTOCOL LOCKED** | Unlocked by Lean 4 + Phase I; ready for GPU execution |
+| **Phase II — Step 1 (`Qwen3.5-4B BF16`)** | Zero-host-backprop frozen taps on L4 (`6.6 min`), `L8_last_prose` linear probe | **STEP 1 & 2 GATES PASS** | Real Stage 6 menu Guided **`0.2246 / 89.26%`** vs strongest blind `0.5445 / 66.41%` (**`+0.3199 nat`**, **`+22.85 pp`**); 16-bit beats 4-bit zero-pad by `+0.1008 nat` |
+| **Phase II — Step 2 (`Qwen3.5-9B Mixed-NF4`)** | Zero-host-backprop frozen taps on L4 (`9.5 min`), W4 NF4 audit PASS | **STEP 1 & 2 GATES PASS** | Real Stage 6 menu Guided **`0.3058 / 86.13%`** vs strongest blind `0.5576 / 65.82%` (**`+0.2518 nat`**, **`+20.31 pp`**); 16-bit beats 4-bit zero-pad by `+0.0578 nat` |
+| **Phase II — Step 3 (`Qwen3.8-27B Mixed-NF4`)** | Single zero-grad pass (`L16/32/48/64`, `≤ 12 min` on A100/H100/G4) | **UNLOCKED (AWAITING ≥35 GiB GPU)** | Ready for one-pass execution via `phase2_gpu/stage7_colab.ipynb` |
 
 ## Directory Structure
 
