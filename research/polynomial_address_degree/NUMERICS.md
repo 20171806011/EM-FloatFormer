@@ -94,3 +94,20 @@ the all-source guarantee, not extrapolation from these nine cases.
 No real RF recording, learned host, hardware timing, finite-precision weight
 storage or minimal arithmetic-operation count is tested. Polynomial degree
 is the sole new reader complexity budget in this stage.
+
+## Repeated-cache orbit regression (lower-bound follow-up)
+
+check_orbits.py imports the actual encode and World implementations, fixes
+(s,W) in the proof's positive-volume box and enumerates the admissible
+z-translations by 2H. At r=2^-32 and 2^-40, 36 distinct orbit examples
+contained 37,152 aliases; every complete message was unchanged. Five
+actions, including both endpoints, gave 185,760 separate one-read runs.
+At 100 decimal digits the largest sensor-difference residual was about
+6.26e-102, with all tested signed-floor coordinates away from ties.
+Each test world is a separate protocol run; the reader is not given five
+observations. No polynomial or risk is estimated in this diagnostic.
+
+These finite high-precision checks target formula/sign/endpoint errors.
+They do not establish positive source mass or the degree lower bound;
+the three-dimensional integral and root argument are in ORBIT_LOWER.md,
+with the compiled-core boundary stated there and in VERIFICATION.md.

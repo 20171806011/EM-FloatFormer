@@ -72,3 +72,47 @@ The old cache and observation interface are preserved. No finite-precision
 coefficient storage, practical runtime guarantee, learned host or real RF
 recording was verified. No claim about the unrestricted continuous-query
 rate or a general encoder's optimal degree follows from this upper bound.
+
+## Follow-up: matching degree exponent for the preserved cache
+
+After first publishing the upper milestone 7d33f8454083c996d727430b4202b43741ec0e8c,
+we ran the SAME complete build entry point with OrbitLower.lean added. It
+exited 0. evidence/lean-final.log contains the entire manifest and output;
+AXIOMS-final.txt contains all 92 axiom lines, 29 new declarations this turn
+and 63 inherited. Only propext, Classical.choice and Quot.sound appear.
+evidence/final-build-receipt.json records source and generated olean hashes.
+The failed lower-attempt1.log is explicitly rejected; lower-attempt2.log
+is the accepted run, copied byte-for-byte as lean-final.log.
+
+The 14 new lower lemmas include actual signed-floor residue invariance,
+coordinate/density bounds, actual three-dimensional box volume, actual
+MVT/IVT root construction, root injection and polynomial degree count,
+and the displayed risk/mass arithmetic. The permitted action cancels
+algebraically from orbit differences and is not assumed to equal the query.
+
+Still written: Gaussian smoothing/derivative assembly using the inherited
+Stein law, complete encoder-tuple invariance assembled from the coordinate
+and floor lemmas, per-s affine source change, Markov, measurable half-open
+phase disintegration and finite Fubini sum, independent seed averaging,
+and the asymptotic squeeze. The mass-capacity lemma explicitly ASSUMES
+the bound delivered by that written Fubini step; it is not misrepresented
+as a formal proof of the operational integration. ORBIT_LOWER.md states
+all these assumptions and boundaries.
+
+Additional actual successful command:
+
+```bash
+python3 research/polynomial_address_degree/check_orbits.py --bits 32 40 --dps 100
+```
+
+It imports the SAME encode and World interfaces as the upper entry point,
+checks complete cache equality on all enumerated aliases, uses five actions
+including 0 and 1, and performs one observation in every separate test run.
+See evidence/orbits.json for every orbit, floor margin and maximum residual.
+This is a finite high-precision regression; the positive-source-mass and
+degree claims come from the written proof and compiled core, not sampling.
+
+PROBLEM_MAP.md reuses the previously archived probability decomposition;
+it does not claim new formal verification of an unknown-mechanism extension
+or new historical Antigravity/real-recording evidence. The new mathematical
+claim is the known-mechanism fixed-cache polynomial degree exponent.

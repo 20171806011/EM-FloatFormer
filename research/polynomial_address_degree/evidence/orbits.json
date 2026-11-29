@@ -1,0 +1,632 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "mpmath": "1.3.0",
+  "dps": 100,
+  "actions": [
+    "0.0",
+    "0.01",
+    "0.5",
+    "0.999",
+    "1.0"
+  ],
+  "orbits": 36,
+  "aliases_checked": 37152,
+  "actual_one_read_calls": 185760,
+  "maximum_sensor_difference_error": "6.250712296074941309e-102",
+  "scope": "Finite high-precision cache and one-read regressions, not a lower-bound proof, source integral or polynomial-risk test.",
+  "rows": [
+    {
+      "bits": 32,
+      "s_fraction": ".25",
+      "w": "-.2",
+      "phase_fraction": ".1",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 134,
+      "cache": {
+        "anchor": 88,
+        "w_index": 123171,
+        "residue_a": 43433553,
+        "residue_b": 54885209
+      },
+      "last_z": "0.74982551090950336087096",
+      "minimum_signed_floor_margin": "0.0786686863774726002"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".25",
+      "w": "-.2",
+      "phase_fraction": ".4",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 88,
+        "w_index": 123171,
+        "residue_a": 62788031,
+        "residue_b": 9724760
+      },
+      "last_z": "0.747196826780001840565854",
+      "minimum_signed_floor_margin": "0.080875529727393903173"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".25",
+      "w": "-.2",
+      "phase_fraction": ".9",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 88,
+        "w_index": 123171,
+        "residue_a": 30530567,
+        "residue_b": 41982224
+      },
+      "last_z": "0.749074458301074355069501",
+      "minimum_signed_floor_margin": "0.080875529727393903173"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".25",
+      "w": "-.1",
+      "phase_fraction": ".1",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 134,
+      "cache": {
+        "anchor": 88,
+        "w_index": 129724,
+        "residue_a": 43433553,
+        "residue_b": 54885209
+      },
+      "last_z": "0.74982551090950336087096",
+      "minimum_signed_floor_margin": "0.0786686863774726002"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".25",
+      "w": "-.1",
+      "phase_fraction": ".4",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 88,
+        "w_index": 129724,
+        "residue_a": 62788031,
+        "residue_b": 9724760
+      },
+      "last_z": "0.747196826780001840565854",
+      "minimum_signed_floor_margin": "0.31185964523722128247"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".25",
+      "w": "-.1",
+      "phase_fraction": ".9",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 88,
+        "w_index": 129724,
+        "residue_a": 30530567,
+        "residue_b": 41982224
+      },
+      "last_z": "0.749074458301074355069501",
+      "minimum_signed_floor_margin": "0.31185964523722128247"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".5",
+      "w": "-.2",
+      "phase_fraction": ".1",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 134,
+      "cache": {
+        "anchor": 177,
+        "w_index": 123171,
+        "residue_a": 43433553,
+        "residue_b": 50841755
+      },
+      "last_z": "0.74982551090950336087096",
+      "minimum_signed_floor_margin": "0.0786686863774726002"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".5",
+      "w": "-.2",
+      "phase_fraction": ".4",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 177,
+        "w_index": 123171,
+        "residue_a": 62788031,
+        "residue_b": 5681305
+      },
+      "last_z": "0.747196826780001840565854",
+      "minimum_signed_floor_margin": "0.080875529727393903173"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".5",
+      "w": "-.2",
+      "phase_fraction": ".9",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 177,
+        "w_index": 123171,
+        "residue_a": 30530567,
+        "residue_b": 37938769
+      },
+      "last_z": "0.749074458301074355069501",
+      "minimum_signed_floor_margin": "0.080875529727393903173"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".5",
+      "w": "-.1",
+      "phase_fraction": ".1",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 134,
+      "cache": {
+        "anchor": 177,
+        "w_index": 129724,
+        "residue_a": 43433553,
+        "residue_b": 50841755
+      },
+      "last_z": "0.74982551090950336087096",
+      "minimum_signed_floor_margin": "0.0786686863774726002"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".5",
+      "w": "-.1",
+      "phase_fraction": ".4",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 177,
+        "w_index": 129724,
+        "residue_a": 62788031,
+        "residue_b": 5681305
+      },
+      "last_z": "0.747196826780001840565854",
+      "minimum_signed_floor_margin": "0.31912447027260609683"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".5",
+      "w": "-.1",
+      "phase_fraction": ".9",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 177,
+        "w_index": 129724,
+        "residue_a": 30530567,
+        "residue_b": 37938769
+      },
+      "last_z": "0.749074458301074355069501",
+      "minimum_signed_floor_margin": "0.31912447027260609683"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".75",
+      "w": "-.2",
+      "phase_fraction": ".1",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 134,
+      "cache": {
+        "anchor": 266,
+        "w_index": 123171,
+        "residue_a": 43433553,
+        "residue_b": 25067014
+      },
+      "last_z": "0.74982551090950336087096",
+      "minimum_signed_floor_margin": "0.0786686863774726002"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".75",
+      "w": "-.2",
+      "phase_fraction": ".4",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 266,
+        "w_index": 123171,
+        "residue_a": 62788031,
+        "residue_b": 44421493
+      },
+      "last_z": "0.747196826780001840565854",
+      "minimum_signed_floor_margin": "0.080875529727393903173"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".75",
+      "w": "-.2",
+      "phase_fraction": ".9",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 266,
+        "w_index": 123171,
+        "residue_a": 30530567,
+        "residue_b": 12164029
+      },
+      "last_z": "0.749074458301074355069501",
+      "minimum_signed_floor_margin": "0.080875529727393903173"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".75",
+      "w": "-.1",
+      "phase_fraction": ".1",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 134,
+      "cache": {
+        "anchor": 266,
+        "w_index": 129724,
+        "residue_a": 43433553,
+        "residue_b": 25067014
+      },
+      "last_z": "0.74982551090950336087096",
+      "minimum_signed_floor_margin": "0.0786686863774726002"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".75",
+      "w": "-.1",
+      "phase_fraction": ".4",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 266,
+        "w_index": 129724,
+        "residue_a": 62788031,
+        "residue_b": 44421493
+      },
+      "last_z": "0.747196826780001840565854",
+      "minimum_signed_floor_margin": "0.17975483050496487068"
+    },
+    {
+      "bits": 32,
+      "s_fraction": ".75",
+      "w": "-.1",
+      "phase_fraction": ".9",
+      "H": "0.00187763152107251450364748308815",
+      "K": 64514928,
+      "aliases": 133,
+      "cache": {
+        "anchor": 266,
+        "w_index": 129724,
+        "residue_a": 30530567,
+        "residue_b": 12164029
+      },
+      "last_z": "0.749074458301074355069501",
+      "minimum_signed_floor_margin": "0.17975483050496487068"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".25",
+      "w": "-.2",
+      "phase_fraction": ".1",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 354,
+        "w_index": 1970737,
+        "residue_a": 438579509,
+        "residue_b": 689233214
+      },
+      "last_z": "0.749878254387027529299302",
+      "minimum_signed_floor_margin": "0.10721125823570926136"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".25",
+      "w": "-.2",
+      "phase_fraction": ".4",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 354,
+        "w_index": 1970737,
+        "residue_a": 780295661,
+        "residue_b": 1030949366
+      },
+      "last_z": "0.749955951644328243386028",
+      "minimum_signed_floor_margin": "0.20644630175426659364"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".25",
+      "w": "-.2",
+      "phase_fraction": ".9",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1930,
+      "cache": {
+        "anchor": 354,
+        "w_index": 1970737,
+        "residue_a": 210768742,
+        "residue_b": 461422447
+      },
+      "last_z": "0.749826456215493719908152",
+      "minimum_signed_floor_margin": "0.20644630175426659364"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".25",
+      "w": "-.1",
+      "phase_fraction": ".1",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 354,
+        "w_index": 2075594,
+        "residue_a": 438579509,
+        "residue_b": 689233214
+      },
+      "last_z": "0.749878254387027529299302",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".25",
+      "w": "-.1",
+      "phase_fraction": ".4",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 354,
+        "w_index": 2075594,
+        "residue_a": 780295661,
+        "residue_b": 1030949366
+      },
+      "last_z": "0.749955951644328243386028",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".25",
+      "w": "-.1",
+      "phase_fraction": ".9",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1930,
+      "cache": {
+        "anchor": 354,
+        "w_index": 2075594,
+        "residue_a": 210768742,
+        "residue_b": 461422447
+      },
+      "last_z": "0.749826456215493719908152",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".5",
+      "w": "-.2",
+      "phase_fraction": ".1",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 709,
+        "w_index": 1970737,
+        "residue_a": 438579509,
+        "residue_b": 841830407
+      },
+      "last_z": "0.749878254387027529299302",
+      "minimum_signed_floor_margin": "0.10721125823570926136"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".5",
+      "w": "-.2",
+      "phase_fraction": ".4",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 709,
+        "w_index": 1970737,
+        "residue_a": 780295661,
+        "residue_b": 44492721
+      },
+      "last_z": "0.749955951644328243386028",
+      "minimum_signed_floor_margin": "0.20562088568379624416"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".5",
+      "w": "-.2",
+      "phase_fraction": ".9",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1930,
+      "cache": {
+        "anchor": 709,
+        "w_index": 1970737,
+        "residue_a": 210768742,
+        "residue_b": 614019640
+      },
+      "last_z": "0.749826456215493719908152",
+      "minimum_signed_floor_margin": "0.20562088568379624416"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".5",
+      "w": "-.1",
+      "phase_fraction": ".1",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 709,
+        "w_index": 2075594,
+        "residue_a": 438579509,
+        "residue_b": 841830407
+      },
+      "last_z": "0.749878254387027529299302",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".5",
+      "w": "-.1",
+      "phase_fraction": ".4",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 709,
+        "w_index": 2075594,
+        "residue_a": 780295661,
+        "residue_b": 44492721
+      },
+      "last_z": "0.749955951644328243386028",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".5",
+      "w": "-.1",
+      "phase_fraction": ".9",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1930,
+      "cache": {
+        "anchor": 709,
+        "w_index": 2075594,
+        "residue_a": 210768742,
+        "residue_b": 614019640
+      },
+      "last_z": "0.749826456215493719908152",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".75",
+      "w": "-.2",
+      "phase_fraction": ".1",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 1064,
+        "w_index": 1970737,
+        "residue_a": 438579509,
+        "residue_b": 562011200
+      },
+      "last_z": "0.749878254387027529299302",
+      "minimum_signed_floor_margin": "0.10721125823570926136"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".75",
+      "w": "-.2",
+      "phase_fraction": ".4",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 1064,
+        "w_index": 1970737,
+        "residue_a": 780295661,
+        "residue_b": 903727351
+      },
+      "last_z": "0.749955951644328243386028",
+      "minimum_signed_floor_margin": "0.0072798766603519855607"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".75",
+      "w": "-.2",
+      "phase_fraction": ".9",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1930,
+      "cache": {
+        "anchor": 1064,
+        "w_index": 1970737,
+        "residue_a": 210768742,
+        "residue_b": 334200432
+      },
+      "last_z": "0.749826456215493719908152",
+      "minimum_signed_floor_margin": "0.0072798766603519855607"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".75",
+      "w": "-.1",
+      "phase_fraction": ".1",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 1064,
+        "w_index": 2075594,
+        "residue_a": 438579509,
+        "residue_b": 562011200
+      },
+      "last_z": "0.749878254387027529299302",
+      "minimum_signed_floor_margin": "0.10599152436169754923"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".75",
+      "w": "-.1",
+      "phase_fraction": ".4",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1931,
+      "cache": {
+        "anchor": 1064,
+        "w_index": 2075594,
+        "residue_a": 780295661,
+        "residue_b": 903727351
+      },
+      "last_z": "0.749955951644328243386028",
+      "minimum_signed_floor_margin": "0.0072798766603519855607"
+    },
+    {
+      "bits": 40,
+      "s_fraction": ".75",
+      "w": "-.1",
+      "phase_fraction": ".9",
+      "H": "0.000129495428834523477876613240146",
+      "K": 1139053838,
+      "aliases": 1930,
+      "cache": {
+        "anchor": 1064,
+        "w_index": 2075594,
+        "residue_a": 210768742,
+        "residue_b": 334200432
+      },
+      "last_z": "0.749826456215493719908152",
+      "minimum_signed_floor_margin": "0.0072798766603519855607"
+    }
+  ]
+}
