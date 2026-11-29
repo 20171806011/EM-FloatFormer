@@ -1,0 +1,10 @@
+{
+  "baseline": "3637bf1bb6d3f6bf412e171023f99cbec2c6d4ff",
+  "lean_exit": 0,
+  "upper_check_exit": 0,
+  "new_declarations": 13,
+  "inherited_declarations": 73,
+  "source_sha256": "ed56a520f54c9c455acd6fc801f035b2e3081ec4953cd729bf2161c7d19f056d",
+  "log_sha256": "5c257dc753f61ecb57f2e305451d81b6e3b3b56fb67f6c737bea792419dc444f",
+  "upper_evidence_matches_parent": true
+}
