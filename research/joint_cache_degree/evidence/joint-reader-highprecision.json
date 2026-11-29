@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "mpmath": "1.3.0",
+  "dps": 700,
+  "certificates": [
+    {
+      "bits": 16,
+      "tau_bits": 8,
+      "block_bits": 0,
+      "M_bound": "289/1024",
+      "J": 26,
+      "n": 2096,
+      "degree": 2095,
+      "omega_integer": 2102,
+      "A0": 24,
+      "H_upper": "7169/16384",
+      "mean_integer": 289,
+      "noise_integer": 4,
+      "common_denominator": 1024,
+      "lhs_sha256": "d919374ef8f141b60681de8a571cd636d51b5fffeb8f5375807a92eb117902a2",
+      "rhs_sha256": "c84eca82724854f0eccc606cd5cdbdaf2c7f29f6d1c36566311668d9e3c5cf80",
+      "lhs_bits": 82102,
+      "rhs_bits": 82139,
+      "inequality": "256 A0^2 rden^2 Omega^(2n) moment_integer_(2n) <= common_denominator^(2n) (n!)^2"
+    },
+    {
+      "bits": 16,
+      "tau_bits": 4,
+      "block_bits": 0,
+      "M_bound": "25/64",
+      "J": 27,
+      "n": 1472,
+      "degree": 1471,
+      "omega_integer": 1220,
+      "A0": 38,
+      "H_upper": "11009/16384",
+      "mean_integer": 100,
+      "noise_integer": 1,
+      "common_denominator": 256,
+      "lhs_sha256": "2a62659fb1a87e6b120b12adbf2dadb0cbf094590a1378ed205e7d8f396b4898",
+      "rhs_sha256": "93d0c495b52b9733995d5b2ac47866026dfecd2a02663329d3b72a5d891e799c",
+      "lhs_bits": 50292,
+      "rhs_bits": 50300,
+      "inequality": "256 A0^2 rden^2 Omega^(2n) moment_integer_(2n) <= common_denominator^(2n) (n!)^2"
+    },
+    {
+      "bits": 16,
+      "tau_bits": 4,
+      "block_bits": 2,
+      "M_bound": "13/64",
+      "J": 27,
+      "n": 848,
+      "degree": 847,
+      "omega_integer": 1220,
+      "A0": 38,
+      "H_upper": "11009/16384",
+      "mean_integer": 52,
+      "noise_integer": 1,
+      "common_denominator": 256,
+      "lhs_sha256": "5048a345e7f35da9375aef01dcf0f4c838d6a37743a448c1eeb5da89f99342f0",
+      "rhs_sha256": "767faca34ba653280c9ce6afb0f1bd23175e48e2353963c9ae22921f6507f1f1",
+      "lhs_bits": 27622,
+      "rhs_bits": 27633,
+      "inequality": "256 A0^2 rden^2 Omega^(2n) moment_integer_(2n) <= common_denominator^(2n) (n!)^2"
+    }
+  ],
+  "source_query_cases": 1,
+  "actual_observation_calls": 3,
+  "elapsed_seconds": 9.769773050000367,
+  "scope": "Finite-source high-precision diagnostics; entire Gaussian risk with ALL Hermite energies, no cutoff. Uniform written risk and counted family exponents are separate proofs.",
+  "rows": [
+    {
+      "case": 0,
+      "config": [
+        16,
+        8,
+        0
+      ],
+      "source": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "0.0",
+      "message": {
+        "anchor": 0,
+        "w_index": 532,
+        "residue_a": 0,
+        "residue_b": 115715,
+        "block": 0
+      },
+      "degree": 2095,
+      "center": "0.2496817083399179641258482",
+      "mean_minus_center": "-0.2496817083399179641258482",
+      "full_gaussian_risk_over_r2": "8.987137362135955755036249369256643035292e-66",
+      "all_hermite_terms": 2096,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "7.997276267734078900140183e-133"
+        },
+        {
+          "Z": "7.3529232339033524099",
+          "error_over_r": "3.628099170425878025816151e-29"
+        },
+        {
+          "Z": "-7.3529232339033524099",
+          "error_over_r": "-1.147164602057571050161561e-29"
+        }
+      ]
+    }
+  ]
+}
