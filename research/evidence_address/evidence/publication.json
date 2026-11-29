@@ -1,0 +1,28 @@
+{
+  "api_verified_parent": true,
+  "baseline": "4cb53b06884b4f37e94c91902df390a8c65ffbca",
+  "exact_tree_match": true,
+  "existing_branch_count": 56,
+  "existing_branches_unchanged_count": 55,
+  "github_api_readback": [
+    "README.md",
+    "evidence/lean-final.log",
+    "evidence/acceptance.json"
+  ],
+  "independent_git_fetch_verified": true,
+  "local_test_commit": "cbab59cb64d8f1b01edcb8c8d1c717fd738f4a8d",
+  "main_unchanged": true,
+  "observed_other_head_changes": {
+    "refs/heads/research/stage7-feedback-weighting-lean4": {
+      "after": "03e3b68ecb278c2a1860c0b345ea0d4868974537",
+      "before": "2035ea3268f61313e22c001d4be7dbe8e660afb0"
+    }
+  },
+  "only_ref_written_by_this_round": "refs/heads/research/phase2-evidence-address",
+  "other_head_change_handling": "Recorded concurrent motion; no write or rewind to any old ref.",
+  "primary_commit": "c693c2b9cc96b6f5c3cd02c3c6748c4e81ec2942",
+  "publication_method": "new branch; GitHub exact Git tree; expected-head lease; no force",
+  "remote_branch_count": 57,
+  "round": "one newly authorized round, frozen on delivery; no NEXT_TASK or automation",
+  "tested_tree": "c3f45cc8a76ce06be2402ada7f2fc75e3424bb48"
+}

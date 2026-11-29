@@ -57,7 +57,8 @@ GitHub publication uses an isolated new ref based on the fixed commit, an exact
 Git tree matched against the locally tested tree, and an expected-head lease.
 The publication record names its tested commit/tree. A second evidence-only
 commit may archive that remote check. Independent git fetch verifies the final
-head; all 56 pre-existing refs are compared to the initial snapshot.
+head; all 56 pre-existing refs are compared to the initial snapshot. Concurrent
+changes to other research heads are recorded rather than reverted; see PUBLICATION.md.
 
 No command edits main or any prior research branch. No automatic follow-up is
 created. The completed round is frozen after the final remote verification.
