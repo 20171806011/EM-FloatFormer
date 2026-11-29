@@ -1,0 +1,170 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 166 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== GaussianPair ===
+/tmp/tmp.c5OBfvYTGw/GaussianPair.lean:124:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.c5OBfvYTGw/GaussianPair.lean:124:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ContinuumRisk.overlapConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.weighted_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_gap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.common_subdensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+540d4eafb66c1a90d2ea35f3dcc31be24eaaa0319afe29fe10038e783b69376e  /tmp/tmp.c5OBfvYTGw/GaussianPair.olean
+
+=== PairBudget ===
+/tmp/tmp.c5OBfvYTGw/PairBudget.lean:44:5: warning: unused variable `hw`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.c5OBfvYTGw/PairBudget.lean:75:43: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ContinuumRisk.pair_marginal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_energy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.finite_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.some_common_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+315a78e7c8b0c65c60a51dcb5d2d39ab6c64805fe1622a7356b180130369a28f  /tmp/tmp.c5OBfvYTGw/PairBudget.olean
+
+=== ProductCoupling ===
+/tmp/tmp.c5OBfvYTGw/ProductCoupling.lean:37:16: error: failed to prove positivity/nonnegativity/nonzeroness
+/tmp/tmp.c5OBfvYTGw/ProductCoupling.lean:44:16: error: not a positivity goal
+/tmp/tmp.c5OBfvYTGw/ProductCoupling.lean:44:16: error: failed to prove positivity/nonnegativity/nonzeroness
+/tmp/tmp.c5OBfvYTGw/ProductCoupling.lean:102:2: error: Type mismatch: After simplification, term
+  hmax i
+ has type
+  w i ≤ wmax
+but is expected to have type
+  (∑ x, if i = x then w x else 0) ≤ wmax
+'SensorBins.normalized_product_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.zero_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.weight_nonneg' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensorBins.weight_le_product' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensorBins.weight_row' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensorBins.weight_col' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensorBins.weight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.unequal_components' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+=== BinCertificates ===
+/tmp/tmp.c5OBfvYTGw/BinCertificates.lean:1:0: error: unknown module prefix 'ProductCoupling'
+
+No directory 'ProductCoupling' or file 'ProductCoupling.olean' in the search path entries:
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
+/tmp/tmp.c5OBfvYTGw
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Cli/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/batteries/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/Qq/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/aesop/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/proofwidgets/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/importGraph/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/packages/plausible/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/mathlib4/.lake/build/lib/lean
+/workspace/scratch/942faac06ec6/tooling/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean
+/workspace/scratch/942faac06ec6/tooling/elan/toolchains/leanprover--lean4---v4.24.0/lib/lean

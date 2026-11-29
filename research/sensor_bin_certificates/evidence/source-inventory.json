@@ -1,0 +1,65 @@
+{
+  "baseline": "e25b65b0d7ef6ad8fb277a0178f993a153f079dd",
+  "sources": [
+    {
+      "path": "docs/LONG_TERM_RESEARCH_PLAN.md",
+      "blob": "ce9784de5aca497fb1062bedc1b3deea5a25a8cf",
+      "sha256": "2f9293e3920a6157f8e21bf5407425fedb30c5efc75202fe548024beb3674c1f"
+    },
+    {
+      "path": "research/continuum_risk/NEXT_TASK.md",
+      "blob": "b78296e1786ea1fcaf957fb4a0e75dc6ec7e70d5",
+      "sha256": "ac192505d62866f5b735fc230b42c3b5d32fcc86e47736ab67272c6b1c274e27"
+    },
+    {
+      "path": "research/continuum_risk/DENSE_SPARSE.md",
+      "blob": "54e7f5f51636338060a2d2e111093385ea4ba7f0",
+      "sha256": "a0d5de90d59bf9d2c6bcff09e1dcd71a3492d382e8aacdf797b06fa1eabf2b05"
+    },
+    {
+      "path": "research/continuum_risk/PROOF.md",
+      "blob": "5742cbf4c6566c74ee5605cd70a63265e7c7fc9b",
+      "sha256": "f1865cc8e1ea507d3fbaed8d751a5befd7be6ebe95f9b7e00c0468c06205940e"
+    },
+    {
+      "path": "research/continuum_risk/Geometry.lean",
+      "blob": "f976bddaec4e72371f586c225fe90dd73163c17b",
+      "sha256": "a93db44e35eb74feb2815f92476e4d9f5debedafa8a99b243fa5b27d200e5f12"
+    },
+    {
+      "path": "research/continuum_risk/GaussianPair.lean",
+      "blob": "1a1da33550ffce428eed81a5e2e5b0f4105f651b",
+      "sha256": "61d1962b0f67e76309a23c0d9d6654e6081bdfa4b9df11e3b42ce0a02d931a30"
+    },
+    {
+      "path": "research/continuum_risk/PairBudget.lean",
+      "blob": "de669439d7b870cfdf00af2d8eb796329d624c74",
+      "sha256": "53cc8fda74aa4922d20078425cadc4f1afd2e7a0036293e28d4fa72972a6d932"
+    },
+    {
+      "path": "research/continuum_risk/ZGridCells.lean",
+      "blob": "a1c2443b00cc0e4292489b30c7279e6ea88c23ae",
+      "sha256": "ecc719aea89b3812ab3875804ef0b6209b8d9108d1dd8458d49c0868153794cb"
+    },
+    {
+      "path": "research/continuum_risk/check_codec.py",
+      "blob": "972da1f3755bca0ecf3e32ca5a106e4a995804f0",
+      "sha256": "ff9c0fdd6d5a8831c6d57f82ae73355f736479d9d1af0a3065ce22cd096afd53"
+    },
+    {
+      "path": "research/continuum_risk/check_grid_cells.py",
+      "blob": "c81d8aff9854b173730843e46f8b1945867978db",
+      "sha256": "d2ff4b980b4d62a6729da532200006d4a1d10cd82566b96255624866be2e6dd4"
+    },
+    {
+      "path": "research/cache_observation_computation/FEEDBACK_AND_COMPUTATION.md",
+      "blob": "27a3e48ca3d8034ddc2b774d25f61deac3d2a369",
+      "sha256": "45224f3f574b784287cb0399010fdff8a900232b02fba5301f1c8439a704ebfb"
+    },
+    {
+      "path": "research/cache_observation_computation/SOURCE_AUDIT.md",
+      "blob": "787f7b85af73c2f2e9e1f7f4b6ddea1b5666276f",
+      "sha256": "5d6d13a204108199dc2234660b4c1e1fcd8c33be3d10eb96b54d291bba912de5"
+    }
+  ]
+}
