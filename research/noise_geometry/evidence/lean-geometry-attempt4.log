@@ -1,0 +1,34 @@
+/tmp/tmp.5tbVv2qB4c/Geometry.lean:77:4: error: linarith failed to find a contradiction
+case a.h1.h
+Ω : Type
+mΩ : MeasurableSpace Ω
+P : Measure Ω
+X Y : Ω → ℝ
+a x : ℝ
+v : ℝ≥0
+hXY : IndepFun X Y P
+hX : Measure.map X P = gaussianReal (cos x) v
+hY : Measure.map Y P = gaussianReal (sin x) v
+this : MeasureSpace Ω := { toMeasurableSpace := mΩ, volume := P }
+hi : IndepFun (fun w => cos a * X w) (fun w => sin a * Y w) P
+hx : Measure.map (fun ω => cos a * X ω) ℙ = gaussianReal (cos a * cos x) (⟨cos a ^ 2, ⋯⟩ * v)
+hy : Measure.map (fun ω => sin a * Y ω) ℙ = gaussianReal (sin a * sin x) (⟨sin a ^ 2, ⋯⟩ * v)
+hh :
+  Measure.map ((fun w => cos a * X w) + fun w => sin a * Y w) P =
+    gaussianReal (cos a * cos x + sin a * sin x) (⟨cos a ^ 2, ⋯⟩ * v + ⟨sin a ^ 2, ⋯⟩ * v)
+c2 : ℝ≥0 := ⟨cos a ^ 2, ⋯⟩
+s2 : ℝ≥0 := ⟨sin a ^ 2, ⋯⟩
+a✝ : cos a ^ 2 * ↑v + sin a ^ 2 * ↑v < ↑v
+⊢ False
+failed
+'SensingGeometry.max_volume_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.coordinate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.gaussian_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_one_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensingGeometry.reconstruct_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.transcript_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.decision_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.raw_call_budget' depends on axioms: [propext]

@@ -16,7 +16,7 @@ cat lake-manifest.json
 export LEAN_PATH="$stage:$(lake env printenv LEAN_PATH)"
 failed=0
 names=(Backtracking GaussianProbe NoiseScale)
-if [ "${NOISE_ONLY:-0}" != 1 ]; then names+=(Geometry); fi
+if [ "${NOISE_ONLY:-0}" != 1 ]; then names+=(Geometry Locality); fi
 for name in "${names[@]}"; do
   if [ ! -f "$stage/$name.lean" ]; then continue; fi
   printf '\n=== %s ===\n' "$name"
