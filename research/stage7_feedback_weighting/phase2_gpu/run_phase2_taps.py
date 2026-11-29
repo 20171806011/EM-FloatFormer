@@ -1129,6 +1129,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = ap.parse_args(argv)
 
     t0 = time.perf_counter()
+    # Avoid Google Drive FUSE symlink corruption in HuggingFace hub cache: use local NVMe /content/hf_cache on Colab
+    hf_home = os.environ.get("HF_HOME", "")
+    if not args.mock_tiny and ("/content/drive" in hf_home or not hf_home) and Path("/content").is_dir():
+        local_hf = Path("/content/hf_cache")
+        local_hf.mkdir(parents=True, exist_ok=True)
+        os.environ["HF_HOME"] = str(local_hf)
+        print(f"[HF_HOME_FIX] Switched HF_HOME from Drive FUSE to local NVMe: {local_hf}", flush=True)
     spec = MODEL_SPECS[args.model]
     quant = args.quant or spec["default_quant"]
     if args.mock_tiny:
