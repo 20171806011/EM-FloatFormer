@@ -1,7 +1,8 @@
 # Resolvable observation directions: a full-experiment comparison
 
 Fixed baseline: `70eac1cf6e7fd0f55c09561b0a6e4a275080b6a8`.
-We inherit its exact finite-rank Gaussian replacement. We do not redo the tree
+A later true-node strengthening for full cubes is in CHEBYSHEV.md; the general
+compact-domain result below remains valid. We inherit its exact finite-rank Gaussian replacement. We do not redo the tree
 noise law or its fixed smooth localized counterexample.
 
 ## 1. Quantifiers, information and the object compared

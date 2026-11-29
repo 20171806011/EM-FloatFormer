@@ -62,7 +62,30 @@ unbounded-loss arithmetic, and the conditional truncation risk budget.
 The joint C^s gluing/non-C^(s+1) proof and the full-source covering/conditioning
 are written in BOUNDARIES.md, with baseline guard and miss lemmas inherited;
 we do not claim a newly formalized smoothness or probability model here.
-Thus this extension brings new declarations to 33; the final entry has 53
+Thus this extension brings new declarations to 33; the original combined entry has 53
 axiom outputs including the same 20 inherited. Numerical boundary checks remain
 finite tests with an explicit subtraction-precision limit. The all-scale noise
 floor is audited logarithmically when actual doubles cannot resolve the signal.
+
+## Subsequent true-node Chebyshev appendix
+
+`check_chebyshev.sh` is a SECOND independent clean entry using the same Lean and
+Mathlib pins. It adds 13 declarations, so the union is 46 new declarations plus
+20 inherited (66 distinct accepted axiom outputs). The original 53-output entry
+and its source hashes remain unchanged.
+
+Chebyshev.lean proves legal node actions, a finite sine-telescoping identity,
+ACTUAL root-grid cosine sums, diagonal and off-diagonal DCT Gram identities,
+finite frame energy, the actual interpolation-weight energy equality and bound,
+tensor energy, Gaussian variance-room arithmetic, and bounded-mode/finite-tail
+inequalities. The DCT grid identities are proved from real trigonometry; they
+are not assumed frame hypotheses in the final weight theorem.
+
+Remaining written connections: uniqueness/interpolation and the full integer
+alias reduction; uniform Fourier representation and integration by parts;
+infinite-tail limits and multidimensional shell counts; analytic contour shift;
+and the operational Gaussian construction already described in the main
+coverage. The Gaussian no-clipping argument uses the previously checked core;
+it is not a new end-to-end probability-kernel Lean theorem. The dK+d-1 exact
+universal pool and its adaptive Gaussian projection induction are DEFERRED and
+neither formalized nor used by any reported theorem.

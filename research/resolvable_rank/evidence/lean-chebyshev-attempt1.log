@@ -1,0 +1,202 @@
+Preserved stage: /tmp/tmp.cBMidaNio9
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3071 file(s)
+Unpacked in 224 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:36:20: error(lean.unknownIdentifier): Unknown identifier `pi`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:36:33: error: failed to prove positivity/nonnegativity/nonzeroness
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:37:19: error(lean.unknownIdentifier): Unknown identifier `pi`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:37:26: error(lean.unknownIdentifier): Unknown identifier `pi`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:40:4: error: linarith failed to find a contradiction
+case h
+d m : ℕ
+hd : 0 < d
+hm : 0 < m
+hm2 : m < 2 * d
+hd' : 0 < ↑d
+hm' : 0 < ↑m
+hm2' : ↑m < 2 * ↑d
+hx : 0 < ↑m * sorry / ↑d / 2
+a✝ : sorry * 2 * ↑d ≤ ↑m * sorry
+⊢ False
+failed
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:42:41: error(lean.unknownIdentifier): Unknown identifier `pi`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:43:27: error(lean.unknownIdentifier): Unknown identifier `pi`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:43:39: error(lean.unknownIdentifier): Unknown identifier `pi`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:59:46: error: `simp` made no progress
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:73:18: error: `simp` made no progress
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:116:4: error: `simp` made no progress
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:136:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) = 0
+
+q : ℕ
+theta : ℝ
+k : Fin q
+⊢ ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) = 0
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:142:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) * cos (↑(↑l + 1) * angle (q + 1) ↑j) = if k = l then ↑(q + 1) / 2 else 0
+
+q : ℕ
+theta : ℝ
+hz : ∀ (k : Fin q), ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) = 0
+k l : Fin q
+⊢ ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) * cos (↑(↑l + 1) * angle (q + 1) ↑j) = if k = l then ↑(q + 1) / 2 else 0
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:133:64: error: unsolved goals
+q : ℕ
+theta : ℝ
+hz : ∀ (k : Fin q), ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) = 0
+hg :
+  ∀ (k l : Fin q),
+    ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) * cos (↑(↑l + 1) * angle (q + 1) ↑j) = if k = l then ↑(q + 1) / 2 else 0
+he :
+  ∑ j, (1 + 2 * ∑ k, (fun k => cos (↑(↑k + 1) * theta)) k * (fun k j => cos (↑(↑k + 1) * angle (q + 1) ↑j)) k j) ^ 2 =
+    ↑(q + 1) + 2 * ↑(q + 1) * ∑ k, (fun k => cos (↑(↑k + 1) * theta)) k ^ 2
+hq : ↑(q + 1) ≠ 0
+⊢ 1 + (∑ x, cos (↑(1 + ↑x) * theta) ^ 2) * 2 = 1 + (∑ x, cos (theta * ↑(1 + ↑x)) ^ 2) * 2
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:158:38: error: failed to synthesize
+  Fintype ℕ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:159:18: error: failed to synthesize
+  Fintype ℕ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:158:4: error: Type mismatch: After simplification, term
+  Finset.sum_le_sum fun k x => cos_sq_le_one (↑(k + 1) * theta)
+ has type
+  ∑ x ∈ @Finset.univ ℕ ?m.98, cos ((↑x + 1) * theta) ^ 2 ≤ ↑(Fintype.card ℕ)
+but is expected to have type
+  ∑ x ∈ @Finset.univ (Fin q) (Fin.fintype q), cos ((↑↑x + 1) * theta) ^ 2 ≤ ↑q
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:163:2: error: linarith failed to find a contradiction
+case h
+q : ℕ
+theta : ℝ
+hs : ∑ k, cos (↑(↑k + 1) * theta) ^ 2 ≤ ↑q
+hq : 0 < ↑(q + 1)
+hc : 1 / ↑(q + 1) * ↑(q + 1) = 1
+a✝ : (2 - 1 / ↑(q + 1)) * ↑(q + 1) < 1 + 2 * ∑ k, cos (↑(↑k + 1) * theta) ^ 2
+⊢ False
+failed
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:172:37: error: Type mismatch: After simplification, term
+  add_le_add ho ha
+ has type
+  |original| + |aliased| ≤ 1 + 1
+but is expected to have type
+  |original - ?m.32| + |?m.32 - aliased| ≤ 2
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:171:28: error: unsolved goals
+original aliased : ℝ
+ho : |original| ≤ 1
+ha : |aliased| ≤ 1
+⊢ |original - aliased| ≤ 2
+'ResolvableChebyshev.action_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.cosine_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_sum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_square' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_cross_lt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_dct_gram' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.frame_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.alias_error_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.finite_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Chebyshev: 1

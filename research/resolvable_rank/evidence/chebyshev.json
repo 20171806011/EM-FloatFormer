@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "scope": "finite numerical checks; infinite Fourier/operational connections in CHEBYSHEV.md",
+  "seed": 2026112911,
+  "DCT_and_alias": [
+    {
+      "nodes": 1,
+      "energy_max": 1.0,
+      "energy_upper": 1.0,
+      "DCT_identity_max_roundoff": 0.0,
+      "alias_max_roundoff": 4.286263797015736e-16,
+      "frequencies_tested": 9
+    },
+    {
+      "nodes": 2,
+      "energy_max": 1.5,
+      "energy_upper": 1.5,
+      "DCT_identity_max_roundoff": 6.661338147750939e-16,
+      "alias_max_roundoff": 3.3163701426694764e-15,
+      "frequencies_tested": 17
+    },
+    {
+      "nodes": 3,
+      "energy_max": 1.666666666666667,
+      "energy_upper": 1.6666666666666667,
+      "DCT_identity_max_roundoff": 8.881784197001252e-16,
+      "alias_max_roundoff": 4.088570802163172e-15,
+      "frequencies_tested": 25
+    },
+    {
+      "nodes": 4,
+      "energy_max": 1.7500000000000004,
+      "energy_upper": 1.75,
+      "DCT_identity_max_roundoff": 6.661338147750939e-16,
+      "alias_max_roundoff": 1.187461518820227e-14,
+      "frequencies_tested": 33
+    },
+    {
+      "nodes": 7,
+      "energy_max": 1.8571428571428616,
+      "energy_upper": 1.8571428571428572,
+      "DCT_identity_max_roundoff": 5.10702591327572e-15,
+      "alias_max_roundoff": 3.52113079064419e-14,
+      "frequencies_tested": 57
+    },
+    {
+      "nodes": 16,
+      "energy_max": 1.9375,
+      "energy_upper": 1.9375,
+      "DCT_identity_max_roundoff": 9.547918011776346e-15,
+      "alias_max_roundoff": 7.061018436615996e-14,
+      "frequencies_tested": 129
+    },
+    {
+      "nodes": 32,
+      "energy_max": 1.9687500000000044,
+      "energy_upper": 1.96875,
+      "DCT_identity_max_roundoff": 5.995204332975845e-15,
+      "alias_max_roundoff": 1.2437273433363316e-13,
+      "frequencies_tested": 257
+    }
+  ],
+  "true_sensor_replay": {
+    "sensor": "exp(t*x)",
+    "source": "x uniform [-1,1]",
+    "trials": 32768,
+    "original_calls": 6,
+    "physical_calls": 96,
+    "noise": 0.35,
+    "nodes": 8,
+    "max_sampled_uniform_mean_error": 1.3195680104161056e-09,
+    "energy_max": 1.8729353620327638,
+    "mean_bounded_output": 0.7385965861280499,
+    "note": "sampled mean error is not a proof of the uniform interpolation bound"
+  }
+}

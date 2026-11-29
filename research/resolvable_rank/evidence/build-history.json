@@ -46,5 +46,29 @@
     "command": "bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
     "exit": 0,
     "status": "ACCEPTED clean entry; 53 declarations including 33 new"
+  },
+  {
+    "log": "lean-chebyshev-attempt1.log",
+    "command": "KEEP_STAGE=1 bash research/resolvable_rank/check_chebyshev.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+    "exit": 1,
+    "status": "REJECTED: namespace, sum direction and finite coercion issues; source snapshot kept"
+  },
+  {
+    "log": "lean-chebyshev-attempt2.log",
+    "command": "lake env lean --root=/tmp/tmp.cBMidaNio9 -o /tmp/tmp.cBMidaNio9/Chebyshev.olean /tmp/tmp.cBMidaNio9/Chebyshev.lean",
+    "exit": 1,
+    "status": "REJECTED: four finite-index/scalar proof issues; source snapshot kept"
+  },
+  {
+    "log": "lean-chebyshev-attempt3.log",
+    "command": "lake env lean --root=/tmp/tmp.cBMidaNio9 -o /tmp/tmp.cBMidaNio9/Chebyshev.olean /tmp/tmp.cBMidaNio9/Chebyshev.lean",
+    "exit": 1,
+    "status": "REJECTED: final tensor inequality tactic; source snapshot kept"
+  },
+  {
+    "log": "lean-chebyshev-accepted.log",
+    "command": "bash research/resolvable_rank/check_chebyshev.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+    "exit": 0,
+    "status": "ACCEPTED clean entry; 13 additional declarations"
   }
 ]

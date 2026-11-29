@@ -39,3 +39,15 @@ not a lower bound on every approximate-rank simulator. A direct replay may
 have cancellations; the safe uniform bound retains the coefficient/rank cost.
 `missing_length_counter` checks the rational constants. The Gaussian sample
 mean and Chebyshev specialization here are written, not newly formalized.
+
+## Actual Chebyshev root-node regression
+
+`check_chebyshev.py` verifies the energy identity and signed aliases at d=1,2,3,4,
+7,16,32, including action endpoints and random interior actions, up to 8d modes.
+It then runs a six-step history-dependent policy using 96 preselected true
+samples (eight roots, two independent samples per root per step), with private
+variance completion and the nonpolynomial true sensor exp(t*x), x in [-1,1].
+All Gaussian observations are retained. Numerical innovations are not truncated.
+The sampled mean residual is about 1.32e-9, but that observed maximum is NOT a
+universal interpolation theorem. The formal/written uniform guarantee is in
+CHEBYSHEV.md; evidence/chebyshev.json contains the complete seeded finite output.

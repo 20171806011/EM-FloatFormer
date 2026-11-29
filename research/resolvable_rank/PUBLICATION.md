@@ -20,8 +20,9 @@ publication. Only the new local branch was aligned to the identical-tree API
 commit. The 54 pre-existing remote heads (including main and earlier research
 branches) match the before snapshot byte for byte. There are now 55 heads.
 Receipts are evidence/stage1-publication.json and stage2-publication.json.
-The final small evidence commit records these receipts and SHA256SUMS; it makes
-no mathematical/source change, and its final ref is checked after publication.
+The initial evidence commit 64bb6748b6fefb78b86281513cb9b892a8bf5447 recorded
+these receipts and 40 checksummed payloads. The later Chebyshev suggestion is
+archived separately with its own clean entry, without rewriting those commits.
 
 `evidence/final-acceptance.json` binds all six Lean/entry source files to their
 accepted hashes. `evidence/lean-final-accepted.log` records Lean 4.24.0,

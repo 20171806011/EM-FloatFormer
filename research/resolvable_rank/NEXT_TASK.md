@@ -67,3 +67,9 @@ explicit rank and noise budgets instead of repeating fixed-query examples.
 Maintain independent branch/worktree, exact version/axiom output, complete
 reproduction commands, and separate written probability/smoothness connections
 from end-to-end Lean claims. Do not change main or old research branches.
+
+The subsequent CHEBYSHEV.md appendix proves a written polylogarithmic upper under
+a UNIFORM analytic strip and gives actual true-node sampling costs. Thus the
+suggested superpolylogarithmic counterexample must exploit C-infinity beyond
+that analytic class. The exact universal-pool proposal is a separate alternative
+follow-up, still requiring its conditional Gaussian information restriction.

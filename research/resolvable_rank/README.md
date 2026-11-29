@@ -38,7 +38,8 @@ forgetting the long physical transcript. Main operational/analytic assembly
 is written and independently checked, not claimed fully formalized.
 
 The main stage has 25 new checked declarations. The boundary extension adds
-eight, for 33 new declarations and 20 inherited declarations in the final entry;
+eight; the separate Chebyshev entry adds thirteen. Across both entries there are
+46 new declarations and 20 inherited declarations;
 accepted log and version/axiom evidence accompany this folder. Tests preserve
 the whole Gaussian distribution. No paper or changes to main/older research
 branches are part of this work.
@@ -57,3 +58,11 @@ a concrete flat amplitude, and a stop condition; it does not claim the same
 result for the previous uniform prior.
 
 Publication receipts and stage links: [PUBLICATION.md](PUBLICATION.md).
+
+The subsequent [Chebyshev appendix](CHEBYSHEV.md) strengthens the result on the
+full interval/cube: actual root-node readings need only ONE conditional Gaussian
+comparison, TV <= sqrt(K)e_d/(2nu), with 2dK physical calls in one dimension and
+2^p d^p K on a p-dimensional cube. The actual DCT root identities, energy bound
+and tensorization are kernel checked. Infinite Fourier/analytic connections
+remain written. Uniform analytic strips give a written polylogarithmic upper.
+The exact universal-pool proposal is explicitly deferred, not reported as proved.

@@ -42,3 +42,15 @@ python research/resolvable_rank/check_boundaries.py > research/resolvable_rank/e
 
 `lean-main-accepted.log` remains the actual first-stage acceptance; the later
 log includes Boundary.lean as well. The source version of check.sh is unchanged.
+
+Subsequent Chebyshev suggestion, independent additional entry (the preceding
+entry and its accepted source hashes are unchanged):
+
+```bash
+bash research/resolvable_rank/check_chebyshev.sh /workspace/scratch/942faac06ec6/tooling/mathlib4 > research/resolvable_rank/evidence/lean-chebyshev-accepted.log 2>&1
+python research/resolvable_rank/check_chebyshev.py > research/resolvable_rank/evidence/chebyshev.json
+```
+
+It prints the same complete dependency manifest and 13 additional axiom outputs.
+Together with the earlier 53 outputs, 46 are new and 20 inherited. Failed
+Chebyshev development snapshots/logs are retained and not counted as proofs.

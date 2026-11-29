@@ -1,0 +1,29 @@
+{
+  "entry": "check_chebyshev.sh",
+  "entry_exit": 0,
+  "lean": "4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "new_declarations": 13,
+  "all_axioms": {
+    "ResolvableChebyshev.action_legal": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.cosine_progression": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.node_cos_sum": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.node_cos_square": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.node_cos_cross_lt": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.node_dct_gram": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.frame_energy": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.weight_energy": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.weight_energy_upper": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.tensor_energy": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.variance_room": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.alias_error_bound": "propext, Classical.choice, Quot.sound",
+    "ResolvableChebyshev.finite_tail_bound": "propext, Classical.choice, Quot.sound"
+  },
+  "source_sha256": {
+    "research/resolvable_rank/Chebyshev.lean": "2c2f87d93e38125d7e2775c589ad7680878866b43ef0cc2d304d285c0835ef87",
+    "research/resolvable_rank/check_chebyshev.sh": "d379b30a0130a8b48ecac701852a23706f73ee54e578f4cd8973ff328388af2e"
+  },
+  "accepted_log_sha256": "04213e0eb780b06b633f9b53000938e5cf30895d08cae40835a3cd1ab302b59e",
+  "numeric_regression": "PASS",
+  "boundary": "Actual DCT roots/energy are checked. Fourier/infinite alias/operational links are written; universal pool deferred."
+}
