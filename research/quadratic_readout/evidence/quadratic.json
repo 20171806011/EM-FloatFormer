@@ -1,0 +1,905 @@
+{
+  "python": "3.12.14",
+  "decimal_precision": 110,
+  "gaussian_identity": {
+    "random_coefficient_cases": 216,
+    "one_read_calls": 684,
+    "max_scaled_identity_error": "9.0142992589028507247479192080321439101861886194321449325514672465862446839059024989357573035988335996475623314E-110",
+    "vertex_controls": [
+      {
+        "sigma_power": -8,
+        "gamma": "0",
+        "risk_over_sigma_fourth": "0E-78",
+        "predicted_ratio": "0"
+      },
+      {
+        "sigma_power": -8,
+        "gamma": "0.25",
+        "risk_over_sigma_fourth": "0.12500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "predicted_ratio": "0.1250"
+      },
+      {
+        "sigma_power": -8,
+        "gamma": "1",
+        "risk_over_sigma_fourth": "2.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "predicted_ratio": "2"
+      },
+      {
+        "sigma_power": -8,
+        "gamma": "1E+8",
+        "risk_over_sigma_fourth": "20000000000000000.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "predicted_ratio": "2E+16"
+      },
+      {
+        "sigma_power": -24,
+        "gamma": "0",
+        "risk_over_sigma_fourth": "0E-14",
+        "predicted_ratio": "0"
+      },
+      {
+        "sigma_power": -24,
+        "gamma": "0.25",
+        "risk_over_sigma_fourth": "0.12500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "predicted_ratio": "0.1250"
+      },
+      {
+        "sigma_power": -24,
+        "gamma": "1",
+        "risk_over_sigma_fourth": "2.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "predicted_ratio": "2"
+      },
+      {
+        "sigma_power": -24,
+        "gamma": "1E+8",
+        "risk_over_sigma_fourth": "20000000000000000.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "predicted_ratio": "2E+16"
+      },
+      {
+        "sigma_power": -64,
+        "gamma": "0",
+        "risk_over_sigma_fourth": "0E+77",
+        "predicted_ratio": "0"
+      },
+      {
+        "sigma_power": -64,
+        "gamma": "0.25",
+        "risk_over_sigma_fourth": "0.12500000000000000000000000000000000000000000000000000000000000000000000039953534425062084370210631014606525781",
+        "predicted_ratio": "0.1250"
+      },
+      {
+        "sigma_power": -64,
+        "gamma": "1",
+        "risk_over_sigma_fourth": "2.0000000000000000000000000000000000000000000000000000000000000000000000018554672823974206530553728632468013057",
+        "predicted_ratio": "2"
+      },
+      {
+        "sigma_power": -64,
+        "gamma": "1E+8",
+        "risk_over_sigma_fourth": "20000000000000000.000000000000000000000000000000000000000000000000000000000406279921524155145840416236107041779",
+        "predicted_ratio": "2E+16"
+      }
+    ],
+    "scope": "3-node standard-normal quadrature is algebraically exact through degree 5; Decimal evaluations are diagnostics, not interval-certified proofs"
+  },
+  "positive_boxes": {
+    "positive_volume_fixtures": 60,
+    "point_checks": 3240,
+    "fixtures": [
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "4.9262013643198335121149273251719081067536204744226909361816746662376886870454569988828612173484696703848889270E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "1.2315503410799512094622666865860929511400518690539070207228815829165382064279693914206073437892046098241548348E-20",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -8,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "4.9262013643197942945201736894726237501212253239124025027771024732497650501057015978250829002680726952992553772E-52",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "0",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "0",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "6.2177402680932753138505478774079367045437117153815140565337420147657271130650322551733966657078321739481991127E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "1.5544350670233188284626369693519836856427062971255994410532156359959401421570780227788229996802977953009472458E-49",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0",
+          "1"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "1E-30",
+          "0"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      },
+      {
+        "sigma_power": -24,
+        "delta": "1",
+        "gamma_magnitude": "1E+16",
+        "actions": [
+          "0.4",
+          "0.400000000000000000001"
+        ],
+        "actual_source_mass": "6.2177402680932740703024942587530578506783303295237525061639159517537000699024485070250207628045118908026383874E-81",
+        "full_box_slope_and_bias_guard": true,
+        "scope": "necessary-good-event box; large gamma may violate the separate curvature risk budget"
+      }
+    ]
+  },
+  "upper_code": {
+    "scope": "full-source direct-coordinate code; all-real-query error is proved, finite entry-point executions are diagnostics",
+    "runs": [
+      {
+        "r_power": -8,
+        "delta": "0",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "790532",
+        "fixed_length_bits_upper_bound": 20,
+        "log2_inverse_epsilon": 16,
+        "max_error_over_r": "0.33958225970991922265832600034208480107605559440292205475891761377588331421865454392037812906019929870812962816"
+      },
+      {
+        "r_power": -8,
+        "delta": "0.125",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "790532",
+        "fixed_length_bits_upper_bound": 20,
+        "log2_inverse_epsilon": 16,
+        "max_error_over_r": "0.40221614680122232595125413995337595144427758204966647024225345996090036704336463973701095080299208634697319424"
+      },
+      {
+        "r_power": -8,
+        "delta": "1",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "790532",
+        "fixed_length_bits_upper_bound": 20,
+        "log2_inverse_epsilon": 16,
+        "max_error_over_r": "0.4375804248207468753549210326709494897909307660801256285647278031553670978328619332728147042913618610171154688"
+      },
+      {
+        "r_power": -24,
+        "delta": "0",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "3377699988963332",
+        "fixed_length_bits_upper_bound": 52,
+        "log2_inverse_epsilon": 48,
+        "max_error_over_r": "0.39771324365196375708337893741233607665587261378148827228247619945046514453813444059407997500620824773505581056"
+      },
+      {
+        "r_power": -24,
+        "delta": "0.125",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "3377699988963332",
+        "fixed_length_bits_upper_bound": 52,
+        "log2_inverse_epsilon": 48,
+        "max_error_over_r": "0.4819492047116026496858873810105764416786908204215272003460213963956114328994439398244426663762569132263866368"
+      },
+      {
+        "r_power": -24,
+        "delta": "1",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "3377699988963332",
+        "fixed_length_bits_upper_bound": 52,
+        "log2_inverse_epsilon": 48,
+        "max_error_over_r": "0.4623962773081375863626339377445437861180919295046260325592672276638133826659020659041948356093351646711513088"
+      },
+      {
+        "r_power": -64,
+        "delta": "0",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "4083388403051261561855643194360571363332",
+        "fixed_length_bits_upper_bound": 132,
+        "log2_inverse_epsilon": 128,
+        "max_error_over_r": "0.44697278137968138327141415991261592706364643127513299167173018080322937396177144201469038045839854210545352704"
+      },
+      {
+        "r_power": -64,
+        "delta": "0.125",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "4083388403051261561855643194360571363332",
+        "fixed_length_bits_upper_bound": 132,
+        "log2_inverse_epsilon": 128,
+        "max_error_over_r": "0.40963039750485911891582066647734955517006920237722945657789350028300808293090514661996696836684000042615308288"
+      },
+      {
+        "r_power": -64,
+        "delta": "1",
+        "one_read_calls": 2010,
+        "tested_messages": 49,
+        "certified_message_alphabet_upper_bound": "4083388403051261561855643194360571363332",
+        "fixed_length_bits_upper_bound": 132,
+        "log2_inverse_epsilon": 128,
+        "max_error_over_r": "0.42595992609686488904207551239420458085238356736312884383550451684780556949598689704020823153137302963748864"
+      }
+    ]
+  }
+}

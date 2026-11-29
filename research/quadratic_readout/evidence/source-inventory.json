@@ -1,0 +1,50 @@
+{
+  "baseline": "fa76ca6b2f8dceac4d497c18bcf35fd5ef7f9e22",
+  "sources": [
+    {
+      "path": "docs/LONG_TERM_RESEARCH_PLAN.md",
+      "git_blob": "ce9784de5aca497fb1062bedc1b3deea5a25a8cf",
+      "sha256": "2f9293e3920a6157f8e21bf5407425fedb30c5efc75202fe548024beb3674c1f"
+    },
+    {
+      "path": "research/sensor_bin_certificates/NEXT_TASK.md",
+      "git_blob": "04fd515fe7c8bb69999a3ab7e484eaf0d0131a29",
+      "sha256": "3acfb3be7aee52453e3b6f1b7e4d9f03506af8d4f03d947bfd44305012768097"
+    },
+    {
+      "path": "research/one_read_continuum/AFFINE_OBSTRUCTION.md",
+      "git_blob": "715c7ce81e298801e4f0c1e1f532d713e227ef66",
+      "sha256": "b1e2388169eec9af6e1fa63d4d38da0d140e8e4de00bdfa7c7e2c3d873edd029"
+    },
+    {
+      "path": "research/one_read_continuum/Affine.lean",
+      "git_blob": "a4224ca9a4bb479dc1ec3934dfefa4636f3097b8",
+      "sha256": "7a0aef8b2c3269b77c1592c55fbcd4a2f9363584bdf2cd0c17ea8383d50fabf3"
+    },
+    {
+      "path": "research/a2_curvature_gaussian/Curvature.lean",
+      "git_blob": "925488e70faf74213f1f3ee1b4f3ecf335fdb710",
+      "sha256": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8"
+    },
+    {
+      "path": "research/a2_curvature_gaussian/Gaussian.lean",
+      "git_blob": "68c300087d0918d1705a7e55429b08d751f2833b",
+      "sha256": "cd3154ea324ab6830085735d0eb52aa76387a4566065f415628cf4131a441123"
+    },
+    {
+      "path": "research/one_read_continuum/RATIONAL_GRID.md",
+      "git_blob": "60fc493c66b97cc435b6f3d2f69ea88dad1f091e",
+      "sha256": "6192ef94631e9f7421854e8adb772fa4db4f27f20be90a2180230fd13a0e1a1f"
+    },
+    {
+      "path": "research/sensor_bin_certificates/POSTERIOR_AND_LIMITS.md",
+      "git_blob": "beb98590bc88932691d1287b417bfc3c2cb05769",
+      "sha256": "8a562bb3ee378770730c0bf25256f5db8be43c7496674ccff4dfa6fd7b7caf4b"
+    },
+    {
+      "path": "research/cache_observation_computation/SOURCE_AUDIT.md",
+      "git_blob": "787f7b85af73c2f2e9e1f7f4b6ddea1b5666276f",
+      "sha256": "5d6d13a204108199dc2234660b4c1e1fcd8c33be3d10eb96b54d291bba912de5"
+    }
+  ]
+}
