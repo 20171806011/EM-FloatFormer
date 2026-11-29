@@ -1,0 +1,64 @@
+# Stage 7: Feedback-Driven Weight Calibration — Lean 4 Formalization & Pre-Registered Phase I CPU Suite
+
+This directory contains the complete mathematical theory, machine-checked **Lean 4.36.0 + Mathlib4** formalization (`12,027` lines, `26` root theorems, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only), and pre-registered pure-CPU (`$0` GPU) empirical verification for **Stage 7: Cache-Guided Feedback-Driven Weight Calibration** in `EM-FloatFormer`.
+
+Building directly on Stage 3–6 findings (`research/matched_cache`, `research/stage4_math_and_design/STAGE6_MATH_CONJECTURES_AND_PROOFS.md`), Stage 7 establishes the exact mathematical laws governing how low-bit cache summaries guide active feedback probes to calibrate unknown receiver/channel weights—and defines a zero-host-backprop frozen-tap protocol for evaluating open-source LLMs (4B / 9B / 27B Mixed-NF4) under scarce GPU budgets.
+
+## Summary Status
+
+| Component | Scope | Verdict | Key Metric / Evidence |
+| :--- | :--- | :--- | :--- |
+| **Lean 4.36.0 Kernel Proof** | 4 modules (`12,027` lines, 26 root theorems) | **VERIFIED** | `0` warnings, `0` `sorry`/`admit`/`native_decide`, strictly `[propext, Classical.choice, Quot.sound]`, `101.85s` cold audit |
+| **Phase I — E1a / E1b / E1c / E2** | Pre-registered CPU suite (`N=32,768` / `6,561` kernels / `65,536` batches / `1,048,576` blocks) | **33 / 33 PASS** | `0 FAIL`, `0 INCONCLUSIVE` (`19.61s` CPU) |
+| **Phase I — E3 (Locked `N=65,536`)** | Frozen Stage 3 6-encoder $C_4$ bridge × 4 conditions (`C1`, `C2`, `C5_0dB`, `C5_6dB`) | **159 PASS / 0 FAIL / 53 INCONCLUSIVE** | `max\|BER-pred\|=0.00406`, `max\|MSE-pred\|=0.00102`; all 5 physical/learned encoders pass `+0.005` BER gate (`+4.5` to `+12.4 pp`); `hand_b8` passes full primary checklist incl. zero-SER TOST in all 4 conditions |
+| **Phase I — E3 (4× Power Audit)** | Disjoint fresh seeds, `N_cal_est=N_test=262,144`, identical formulas & tolerances | **212 / 212 PASS** | `0 FAIL`, `0 INCONCLUSIVE` (`16.96s` CPU); confirms the 53 locked `INCONCLUSIVE` cells were conservative Bonferroni/Bernstein CI-radius power deficits, not model bias |
+| **Phase II — Open-Source LLM Taps** | Frozen-tap 4B / 9B / 27B Mixed-NF4 (0 host backprop, 3 hard-stop gates) | **PROTOCOL LOCKED** | Unlocked by Lean 4 + Phase I; ready for GPU execution |
+
+## Directory Structure
+
+```text
+research/stage7_feedback_weighting/
+├── README.md                          # Overview and reproducibility commands
+├── THEORY.md                          # Theorems 1-4 (with S1/S2/S3 & E2) + Lean 4 theorem map
+├── PROTOCOL.md                        # Locked Phase I (CPU) & Phase II (GPU) pre-registration contract
+├── REPORT.md                          # Full Lean 4 audit + Phase I empirical report & diagnostics
+├── MANIFEST.sha256                    # SHA-256 checksums for all Stage 7 deliverables
+├── lean4/
+│   ├── verify_stage7.ps1              # Portable Lean 4.36.0 audit runner
+│   └── Stage7/
+│       ├── TriangularGaussian.lean    # 3,578 lines — Borel triangular pushforward & adaptive risk split (4 theorems)
+│       ├── RankTraceBatch.lean        # 4,953 lines — Equal-diagonalization, water-filling, S1/S2 bounds (8 theorems)
+│       ├── BinaryCache.lean           #   723 lines — All-randomized 1-bit Bessel envelope & phase transition (6 theorems)
+│       └── QuarterTurnLeak.lean       # 2,773 lines — C4 Gray-bit bridge, Blackwell garbling & E2 mirror witness (8 theorems)
+└── phase1_cpu/
+    ├── stats_contract.py              # Exact Clopper-Pearson, Empirical Bernstein, TOST, certified F(s)
+    ├── test_phase1_invariants.py      # Algebraic & statistical self-tests
+    ├── run_e1_e2.py                   # Locked pre-registered E1a / E1b / E1c / E2 runner
+    ├── run_e3_stage3.py               # Locked pre-registered E3 frozen Stage 3 6-encoder runner
+    ├── run_e3_power_audit.py          # Disjoint-seed 4x-N sensitivity power audit for E3
+    └── results/
+        ├── phase1_e1_e2.json          # Formal pre-registered E1a/E1b/E1c/E2 results (33/33 PASS)
+        ├── phase1_e3_stage3.json      # Formal pre-registered E3 results (159 PASS / 0 FAIL / 53 INCONCLUSIVE)
+        └── phase1_e3_power_audit.json # Disjoint-seed 4x-N power audit results (212/212 PASS)
+```
+
+## Reproducibility
+
+### 1. Lean 4.36.0 + Mathlib4 Verification
+
+Requires `leanprover/lean4:v4.36.0` with a pre-built Mathlib4 cache (`verify.ps1` / `lake env lean`):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File research\stage7_feedback_weighting\lean4\verify_stage7.ps1 -LabRoot C:\lean4\math_lab
+```
+
+### 2. Phase I Pure-CPU Verification (`$0` GPU)
+
+Requires Python 3.10+ with `numpy` and `scipy`:
+
+```bash
+python research/stage7_feedback_weighting/phase1_cpu/test_phase1_invariants.py
+python research/stage7_feedback_weighting/phase1_cpu/run_e1_e2.py --out research/stage7_feedback_weighting/phase1_cpu/results/phase1_e1_e2.json
+python research/stage7_feedback_weighting/phase1_cpu/run_e3_stage3.py --out research/stage7_feedback_weighting/phase1_cpu/results/phase1_e3_stage3.json
+python research/stage7_feedback_weighting/phase1_cpu/run_e3_power_audit.py
+```
