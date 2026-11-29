@@ -1,10 +1,12 @@
 # Joint cache/reader redesign: a continuous, family-specific frontier
 
-Baseline 26ad918a6271e9748bd0c623c00ce19a00f9e77a. This is NOT a solution
-of the unrestricted 7/8-budget endpoint. It changes the cache as well as
-the reader, and counts every new label. The general-encoder degree lower
-exponent remains 1/8. The new conclusion is a matching degree exponent
-and exact leading bit accounting for the family defined below.
+Baseline 26ad918a6271e9748bd0c623c00ce19a00f9e77a. This first milestone
+was independently published at d990eb376e45fe096c40c8fbcaa8180dea787523.
+It changes the cache as well as the reader, counts every new label and
+proves a matching frontier WITHIN its stated family. Its proof alone
+is not an arbitrary-encoder converse. The subsequent, independent
+UNIVERSAL_DEGREE.md removes that restriction and matches this family's
+untagged frontier. Both scopes are retained explicitly.
 
 ## Model and budgets
 
@@ -178,8 +180,9 @@ scale rather than adding block tags. In particular beta<=7/8 forces
 of r without compensating elsewhere violates the fixed leading budget;
 within this family the compensation cannot work. With beta=15/16 the
 untagged choice a=1/4 achieves gamma=1/8, but it uses MORE THAN 7/8 bits.
-This clean continuous tradeoff alone does not answer the unrestricted
-endpoint and does not improve the universal 1/8 lower bound.
+This family calculation alone does not answer the unrestricted endpoint.
+The separate off-band argument in UNIVERSAL_DEGREE.md now provides the
+arbitrary-encoder converse and improves the inherited 1/8 exponent.
 
 ## 5. Precision-varying parameters and sublogarithmic tags
 

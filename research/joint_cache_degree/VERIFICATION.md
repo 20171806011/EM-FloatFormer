@@ -78,3 +78,53 @@ They neither establish an asymptotic exponent nor a source average. The
 written continuous-source proof supplies those claims. Coefficient bit
 precision, finite-word hardware, practical runtime, neural host transfer
 and real RF recordings have not been newly verified.
+
+## Second milestone: arbitrary encoder lower bound
+
+The SAME command above was executed again after adding TiltedCapacity.lean
+and UniversalDegree.lean. Accepted universal-attempt4.log exited 0;
+lean-final.log is its byte copy. AXIOMS-final.txt contains all 133 outputs:
+41 new declarations (13+14+14), 92 inherited. Only propext,
+Classical.choice and Quot.sound occur; no sorryAx or compile errors.
+final-build.json records source SHA256, all ten emitted olean hashes,
+Lean/mathlib pins and the actual command. The full dependency manifest
+and harmless linter warnings are preserved in the log.
+
+Rejected tilted-attempt1.log and universal-attempt1/2/3.log are preserved.
+They include elaboration/syntax failures and MUST NOT be cited as successful
+builds, even if #print axioms also emitted a theorem name. The final
+accepted source is hashed independently. No successful test was repeated
+without a relevant edit: attempt4 fixes the final redundant tactic that
+Lean reported after a closed goal.
+
+FORMAL_COVERAGE.md lists the exact mathematical boundary. In particular
+U1 is a complete WRITTEN theorem, not a single end-to-end Lean result.
+The kernel compiled actual FTC, Lebesgue union/area, Fubini, integrability,
+weighted-integral and phase-gap components as well as consequence algebra;
+the explicit kernel Fourier identity, phase-shift/Tonelli assembly,
+Plancherel/oscillatory estimates and full protocol probability argument
+remain written. No special-purpose axiom was added to conceal them.
+
+Actual independent off-band stress diagnostic:
+
+```bash
+python3 research/joint_cache_degree/check_spectral_tail.py --powers 18 19
+```
+
+Python 3.12.14, NumPy 2.3.5. evidence/spectral-tail.json records 126 finite
+cases: 21 polynomial families, R in {64,256,1024}, grids 2^18 and 2^19.
+Families include a large constant offset, derivatives exactly +/-1/4,
+Chebyshev degrees through 16 at three scales, and seeded random Chebyshev
+polynomials. The fixed seed is 2026112908. Discrete Parseval and the
+low-pass defect comparison passed. The largest sampled R*tail/d was
+10.74376992971157; this observed value is NOT asserted to be a universal
+constant. The grids truncate frequency and sample low-slope sets. This
+is neither an exact continuum Fourier calculation, a Gaussian-risk test,
+nor evidence establishing an asymptotic exponent.
+
+The earlier full-Gaussian encoder/reader entry-point tests remain valid:
+those sources were not changed after their recorded runs. Their entire
+Hermite energies, as opposed to only a protected observation interval,
+are included. The arbitrary-encoder converse is not inferred from any
+finite test. No neural training, hardware execution, 4B/9B/27B RF replay,
+or missing Antigravity source receipt was produced in this stage.
