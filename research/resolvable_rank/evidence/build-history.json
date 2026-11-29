@@ -1,0 +1,32 @@
+[
+  {
+    "log": "lean-comparison-attempt1.log",
+    "command": "KEEP_STAGE=1 bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+    "exit": 1,
+    "status": "REJECTED; algebraic tactic failures; draft snapshot retained"
+  },
+  {
+    "log": "lean-comparison-attempt2.log",
+    "command": "lake env lean --root=/tmp/tmp.34iEhfeXLE -o /tmp/tmp.34iEhfeXLE/Comparison.olean /tmp/tmp.34iEhfeXLE/Comparison.lean",
+    "exit": 0,
+    "status": "development component only; superseded by clean entry"
+  },
+  {
+    "log": "lean-main-attempt1.log",
+    "command": "KEEP_STAGE=1 bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+    "exit": 1,
+    "status": "REJECTED; Approximation parser/factorial issues; draft snapshot retained"
+  },
+  {
+    "log": "lean-approximation-attempt2.log",
+    "command": "lake env lean --root=/tmp/tmp.8iezPjW5BP -o /tmp/tmp.8iezPjW5BP/Approximation.olean /tmp/tmp.8iezPjW5BP/Approximation.lean",
+    "exit": 0,
+    "status": "development component only; superseded by clean entry"
+  },
+  {
+    "log": "lean-main-accepted.log",
+    "command": "bash research/resolvable_rank/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+    "exit": 0,
+    "status": "ACCEPTED clean entry, 45 declarations; 25 new"
+  }
+]

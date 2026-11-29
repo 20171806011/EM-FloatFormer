@@ -1,0 +1,185 @@
+Preserved stage: /tmp/tmp.34iEhfeXLE
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 158 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== GaussianProbe ===
+/tmp/tmp.34iEhfeXLE/GaussianProbe.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.34iEhfeXLE/GaussianProbe.lean:26:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.34iEhfeXLE/GaussianProbe.lean:53:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit GaussianProbe: 0
+3def261b82a3bfd4e95e3c196e570e1b80c02a7265d25203e88e0498fb60c46b  /tmp/tmp.34iEhfeXLE/GaussianProbe.olean
+
+=== Geometry ===
+'SensingGeometry.max_volume_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.coordinate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.gaussian_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.reconstruct_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.transcript_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.decision_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.raw_call_budget' depends on axioms: [propext]
+'SensingGeometry.expected_design_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.precision_trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.precision_trace_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Geometry: 0
+1b3fc84dbab64476cd1e46ef6166b5308144b692275c63cd2d392471e08142a2  /tmp/tmp.34iEhfeXLE/Geometry.olean
+
+=== Comparison ===
+/tmp/tmp.34iEhfeXLE/Comparison.lean:22:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:35:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:37:39: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:64:35: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:98:52: warning: unused variable `htv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:123:35: error: linarith failed to find a contradiction
+case h
+tv first second K d e nu : ℝ
+htri : tv ≤ first + second
+hfirst : first ≤ √K * e / (2 * nu)
+hsecond : second ≤ d * √K * e / (2 * nu)
+a✝ : (1 + d) * √K * e / (2 * nu) < tv
+⊢ False
+failed
+/tmp/tmp.34iEhfeXLE/Comparison.lean:132:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.115, (?f x - ?g x)
+in the target expression
+  ∑ j, c j * ef j - target = ∑ j, c j * (ef j - eg j) + (approx - target)
+
+r : ℕ
+c ef eg : Fin r → ℝ
+target approx e : ℝ
+he : 0 ≤ e
+hc : ∀ (j : Fin r), |c j| ≤ 1
+hb : ∀ (j : Fin r), |ef j - eg j| ≤ e
+ha : |target - approx| ≤ e
+hrep : ∑ j, c j * eg j = approx
+⊢ ∑ j, c j * ef j - target = ∑ j, c j * (ef j - eg j) + (approx - target)
+/tmp/tmp.34iEhfeXLE/Comparison.lean:138:48: error(lean.unknownIdentifier): Unknown identifier `abs_add`
+'ResolvableComparison.gaussian_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.gaussian_relative_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.one_step_kl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.overlap_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.overlap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.real_history_affinity_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.affinity_tv_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.kl_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.two_comparison_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableComparison.replay_mean_error' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableComparison.risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.missing_length_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Comparison: 1

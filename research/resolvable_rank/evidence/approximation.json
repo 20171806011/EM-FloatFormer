@@ -1,0 +1,218 @@
+{
+  "all_scale_budget_samples": [
+    {
+      "C": 2,
+      "c": 1,
+      "eta": 0.25,
+      "fixed_order_s": 8,
+      "log_TV_bound": -29.56820965002214,
+      "log_half_risk": -2.0794415416798357,
+      "log_physical_overhead_bound": 15.863288042908621,
+      "log_theorem_budget": 17.249237972318795,
+      "p": 1,
+      "rho": 1
+    },
+    {
+      "C": 2,
+      "c": 1,
+      "eta": 0.071,
+      "fixed_order_s": 8,
+      "log_TV_bound": -31.46698167015935,
+      "log_half_risk": -3.338222582500767,
+      "log_physical_overhead_bound": 17.12509778627407,
+      "log_theorem_budget": 18.508019013139727,
+      "p": 1,
+      "rho": 1
+    },
+    {
+      "C": 2,
+      "c": 1,
+      "eta": 0.001,
+      "fixed_order_s": 8,
+      "log_TV_bound": -37.84993904626797,
+      "log_half_risk": -7.600902459542082,
+      "log_physical_overhead_bound": 21.38461696632871,
+      "log_theorem_budget": 22.77069889018104,
+      "p": 1,
+      "rho": 1
+    },
+    {
+      "C": 2,
+      "c": 1,
+      "eta": 1e-09,
+      "fixed_order_s": 8,
+      "log_TV_bound": -58.57246184123472,
+      "log_half_risk": -21.416413017506358,
+      "log_physical_overhead_bound": 35.19991522658451,
+      "log_theorem_budget": 36.58620944814531,
+      "p": 1,
+      "rho": 1
+    },
+    {
+      "C": 2,
+      "c": 1,
+      "eta": 1e-27,
+      "fixed_order_s": 8,
+      "log_TV_bound": -120.74225886361717,
+      "log_half_risk": -62.86294469139918,
+      "log_physical_overhead_bound": 76.64644676091825,
+      "log_theorem_budget": 78.03274112203813,
+      "p": 1,
+      "rho": 1
+    },
+    {
+      "C": 3,
+      "c": 2,
+      "eta": 0.25,
+      "fixed_order_s": 29,
+      "log_TV_bound": -806.1891951581033,
+      "log_half_risk": -2.0794415416798357,
+      "log_physical_overhead_bound": 140.87338384653447,
+      "log_theorem_budget": 143.64597256877417,
+      "p": 2,
+      "rho": 0.7
+    },
+    {
+      "C": 3,
+      "c": 2,
+      "eta": 0.071,
+      "fixed_order_s": 29,
+      "log_TV_bound": -807.7312019331088,
+      "log_half_risk": -3.338222582500767,
+      "log_physical_overhead_bound": 141.75453057510907,
+      "log_theorem_budget": 144.52711929734883,
+      "p": 2,
+      "rho": 0.7
+    },
+    {
+      "C": 3,
+      "c": 2,
+      "eta": 0.001,
+      "fixed_order_s": 29,
+      "log_TV_bound": -812.9529847824844,
+      "log_half_risk": -7.600902459542082,
+      "log_physical_overhead_bound": 144.738406489038,
+      "log_theorem_budget": 147.51099521127776,
+      "p": 2,
+      "rho": 0.7
+    },
+    {
+      "C": 3,
+      "c": 2,
+      "eta": 1e-09,
+      "fixed_order_s": 29,
+      "log_TV_bound": -829.8769852159905,
+      "log_half_risk": -21.416413017506358,
+      "log_physical_overhead_bound": 154.40926387961298,
+      "log_theorem_budget": 157.18185260185274,
+      "p": 2,
+      "rho": 0.7
+    },
+    {
+      "C": 3,
+      "c": 2,
+      "eta": 1e-27,
+      "fixed_order_s": 29,
+      "log_TV_bound": -880.6489865165092,
+      "log_half_risk": -62.86294469139918,
+      "log_physical_overhead_bound": 183.42183605133795,
+      "log_theorem_budget": 186.1944247735777,
+      "p": 2,
+      "rho": 0.7
+    },
+    {
+      "C": 1,
+      "c": 1,
+      "eta": 0.25,
+      "fixed_order_s": 34,
+      "log_TV_bound": -1613.329609395893,
+      "log_half_risk": -2.0794415416798357,
+      "log_physical_overhead_bound": 348.2371220764405,
+      "log_theorem_budget": 352.3960051598002,
+      "p": 3,
+      "rho": 0.5
+    },
+    {
+      "C": 1,
+      "c": 1,
+      "eta": 0.071,
+      "fixed_order_s": 34,
+      "log_TV_bound": -1614.6932888567821,
+      "log_half_risk": -3.338222582500767,
+      "log_physical_overhead_bound": 348.866512596851,
+      "log_theorem_budget": 353.0253956802107,
+      "p": 3,
+      "rho": 0.5
+    },
+    {
+      "C": 1,
+      "c": 1,
+      "eta": 0.001,
+      "fixed_order_s": 34,
+      "log_TV_bound": -1619.3111920569106,
+      "log_half_risk": -7.600902459542082,
+      "log_physical_overhead_bound": 350.9978525353717,
+      "log_theorem_budget": 355.1567356187313,
+      "p": 3,
+      "rho": 0.5
+    },
+    {
+      "C": 1,
+      "c": 1,
+      "eta": 1e-09,
+      "fixed_order_s": 34,
+      "log_TV_bound": -1634.2779951613716,
+      "log_half_risk": -21.416413017506358,
+      "log_physical_overhead_bound": 357.9056078143538,
+      "log_theorem_budget": 362.0644908977135,
+      "p": 3,
+      "rho": 0.5
+    },
+    {
+      "C": 1,
+      "c": 1,
+      "eta": 1e-27,
+      "fixed_order_s": 34,
+      "log_TV_bound": -1679.1784044747556,
+      "log_half_risk": -62.86294469139918,
+      "log_physical_overhead_bound": 378.6288736513002,
+      "log_theorem_budget": 382.78775673465987,
+      "p": 3,
+      "rho": 0.5
+    }
+  ],
+  "approximation": [
+    {
+      "bound_D_n_power": 24,
+      "explicit_coordinate_count": 16,
+      "max_error": 0.00010147943076876942,
+      "mesh_n": 3,
+      "order_s": 4,
+      "p": 1,
+      "partition_max_roundoff": 1.1102230246251565e-16,
+      "proved_error_upper": 0.03355903491924747
+    },
+    {
+      "bound_D_n_power": 900,
+      "explicit_coordinate_count": 400,
+      "max_error": 6.414065233073529e-05,
+      "mesh_n": 3,
+      "order_s": 5,
+      "p": 2,
+      "partition_max_roundoff": 2.220446049250313e-16,
+      "proved_error_upper": 0.9730444245505383
+    },
+    {
+      "bound_D_n_power": 8000,
+      "explicit_coordinate_count": 3375,
+      "max_error": 0.0006734487651494092,
+      "mesh_n": 2,
+      "order_s": 5,
+      "p": 3,
+      "partition_max_roundoff": 2.220446049250313e-16,
+      "proved_error_upper": 152.52454601045636
+    }
+  ],
+  "scope": "finite regressions, not universal proof",
+  "status": "PASS"
+}
