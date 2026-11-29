@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "mpmath": "1.3.0",
+  "dps": 1100,
+  "baseline": "e835381d3d012ca1179c471c65778d40841b7f26",
+  "cache": "unchanged tau=1/2 tangent plus two signed-floor residues",
+  "bits_precision": 14,
+  "H": "0.6845239809958747079122329000358247646343",
+  "J": 25,
+  "degree_certificate": {
+    "bits": 14,
+    "J": 25,
+    "omega_integer": 1280,
+    "A0": 45,
+    "n": 4192,
+    "degree": 4191,
+    "inequality": "256 A0^2 D^2 Omega^(2n) a_(2n) <= D^n (n!)^2",
+    "lhs_sha256": "ef0d1b9c5f9ab07348e1fa6bafd3b90eb538aca1d20414053f6b4ceab2a5e0c9",
+    "rhs_sha256": "dba92a16a74d5067c77533e40fd0d1f885e120b90787b5624653856a5d8cf952",
+    "lhs_bits": 147464,
+    "rhs_bits": 147496,
+    "upper_risk_bound_over_r2": "21/64",
+    "H_upper": "3585/4096",
+    "U_lower": 5,
+    "U_upper": 9
+  },
+  "source_query_cases": 1,
+  "actual_observation_calls": 3,
+  "conditional_risk": "complete Gaussian via finite polynomial Hermite energies; NO cutoff or Monte Carlo",
+  "scope": "MP numerical diagnostics at finite source points. Uniform source/all-scale guarantee is the separate written proof; no finite-precision coefficient storage guarantee.",
+  "elapsed_seconds": 29.914837288000854,
+  "rows": [
+    {
+      "source_xyz": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "0.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "full_gaussian_mse_over_r2": "0.0001765477106275395629674439112387257022787",
+      "mean_bias_over_r": "-0.013287125747412024961860028172",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.01328712574741202496186"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.0132871257474120249165752"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.0132871257474120249780767"
+        }
+      ]
+    }
+  ]
+}

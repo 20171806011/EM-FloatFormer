@@ -1,0 +1,2 @@
+Exact degree certificate: {"bits": 14, "J": 25, "omega_integer": 1280, "A0": 45, "n": 4192, "degree": 4191, "inequality": "256 A0^2 D^2 Omega^(2n) a_(2n) <= D^n (n!)^2", "lhs_sha256": "ef0d1b9c5f9ab07348e1fa6bafd3b90eb538aca1d20414053f6b4ceab2a5e0c9", "rhs_sha256": "dba92a16a74d5067c77533e40fd0d1f885e120b90787b5624653856a5d8cf952", "lhs_bits": 147464, "rhs_bits": 147496, "upper_risk_bound_over_r2": "21/64", "H_upper": "3585/4096", "U_lower": 5, "U_upper": 9}
+{"finished": 1, "risk_over_r2": "0.0001765477106275395629674439112387257022787"}

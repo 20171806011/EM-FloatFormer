@@ -1,0 +1,50 @@
+{
+  "baseline": "e835381d3d012ca1179c471c65778d40841b7f26",
+  "sources": [
+    {
+      "path": "docs/LONG_TERM_RESEARCH_PLAN.md",
+      "git_blob": "ce9784de5aca497fb1062bedc1b3deea5a25a8cf",
+      "sha256": "2f9293e3920a6157f8e21bf5407425fedb30c5efc75202fe548024beb3674c1f"
+    },
+    {
+      "path": "research/quadratic_readout/NEXT_TASK.md",
+      "git_blob": "9a6a2095102c40c40a6cc3ea28d1a691a183a080",
+      "sha256": "1852501f9bf31c8847cd263a97d69370c0d371e3357bfb8b611345ade5322b44"
+    },
+    {
+      "path": "research/quadratic_readout/FIXED_DEGREE.md",
+      "git_blob": "05fdfafcf429ec306682cec7367b158e5d899432",
+      "sha256": "18c483e7c52b1ee2ee2984dd8a4d62678b8587f6f1aed02aaf686dc117214541"
+    },
+    {
+      "path": "research/quadratic_readout/DegreeCost.lean",
+      "git_blob": "043bffd5ba18b94d8b5b482d4c2d451c9c274a14",
+      "sha256": "f22b4c363ed047300f1e1d36dc7bb3b22c27ef04b45ec99b4884d313ce72f922"
+    },
+    {
+      "path": "research/one_read_continuum/THREE_AND_FOUR_QUERIES.md",
+      "git_blob": "657c9623f23932e8ea5eeb311ed40bdff132f1e2",
+      "sha256": "3338943a4387ffe2e1616d347e1e49ca675a31dd8a8279550402fde786a22188"
+    },
+    {
+      "path": "research/one_read_continuum/check_three_queries.py",
+      "git_blob": "1d9af4b7f1140444e17be122ab74d14666d38bd2",
+      "sha256": "5d556da263d5b28de51fac1242f1875d2c5a9feabcd156be28b7bc3ff7b5ace7"
+    },
+    {
+      "path": "research/a2_curvature_gaussian/Curvature.lean",
+      "git_blob": "925488e70faf74213f1f3ee1b4f3ecf335fdb710",
+      "sha256": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8"
+    },
+    {
+      "path": "research/cache_observation_computation/SOURCE_AUDIT.md",
+      "git_blob": "787f7b85af73c2f2e9e1f7f4b6ddea1b5666276f",
+      "sha256": "5d6d13a204108199dc2234660b4c1e1fcd8c33be3d10eb96b54d291bba912de5"
+    },
+    {
+      "path": "research/sensor_bin_certificates/POSTERIOR_AND_LIMITS.md",
+      "git_blob": "beb98590bc88932691d1287b417bfc3c2cb05769",
+      "sha256": "8a562bb3ee378770730c0bf25256f5db8be43c7496674ccff4dfa6fd7b7caf4b"
+    }
+  ]
+}
