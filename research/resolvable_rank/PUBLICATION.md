@@ -46,3 +46,30 @@ checksum list excludes itself to avoid a self-reference; all other research
 payload/evidence files are covered. Tests are complete; remaining limitations
 are analytic/formalization/resource-model boundaries in FORMAL_COVERAGE.md,
 not unresolved authentication or environment blockers.
+
+## Subsequent Chebyshev suggestion
+
+[6ede193fc373f0839786292278b1c05837683d30](https://github.com/20171806011/EM-FloatFormer/commit/6ede193fc373f0839786292278b1c05837683d30)
+archives the independent true-root interpolation improvement. Its tested tree
+is 4ccb7429c472086ced4aa2a4626a0db1d1122045; its parent is the initial evidence
+commit 64bb6748b6fefb78b86281513cb9b892a8bf5447. The new receipt is
+`evidence/chebyshev-publication.json`. No prior commit was rewritten.
+
+`evidence/overall-acceptance.json` binds the eight Lean/entry sources to both
+accepted runs. There are now 66 DISTINCT accepted axiom outputs: 46 new and 20
+inherited. `lean-chebyshev-accepted.log` supplies the 13 new actual DCT/root and
+energy proofs; the older 53-output log stays unchanged. Four seeded numerical
+entry points pass, with the analytic/operational boundaries kept explicit.
+The exact universal pool is deferred, not counted as a proven enhancement.
+
+Additional reproduction:
+
+```bash
+bash research/resolvable_rank/check_chebyshev.sh /path/to/pinned/mathlib4
+python research/resolvable_rank/check_chebyshev.py
+```
+
+The following final evidence-only commit records this receipt and the updated
+checksum manifest. It changes no tested mathematical source. The final remote
+ref, exact tree, source bytes, all payload checksums and 54 old remote heads are
+independently checked again after its publication.
