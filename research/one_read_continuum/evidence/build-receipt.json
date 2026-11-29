@@ -1,0 +1,35 @@
+{
+  "baseline": "c1cac030e44977b923accfd86cb7fd83c2b573c2",
+  "first_checkpoint": "e4e057ad4c6039553322b74312703419ccdb8542",
+  "branch": "research/phase2-one-read-continuum",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "entry_point": "./research/one_read_continuum/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "observed_process_exit": 0,
+  "new_axiom_prints": {
+    "Affine.lean": 8,
+    "Grid.lean": 7,
+    "Piecewise.lean": 10,
+    "QueryArithmetic.lean": 8
+  },
+  "inherited_axiom_prints": 36,
+  "total_axiom_prints": 69,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_log_sha256": "1c9ad340686553ef278740835109149c0871d7aa0f2e29600254fbab032e9c1d",
+  "sources_sha256": {
+    "research/one_read_continuum/Affine.lean": "7a0aef8b2c3269b77c1592c55fbcd4a2f9363584bdf2cd0c17ea8383d50fabf3",
+    "research/one_read_continuum/Grid.lean": "9474fe244ede0291739272fb244d3016e19187443ee28834023345fea0acaaff",
+    "research/one_read_continuum/Piecewise.lean": "0039276bf4b7ba0902826799b97001be51fe9fb5b67bdc008b35e6900627b7dd",
+    "research/one_read_continuum/QueryArithmetic.lean": "ea920c547a171e0d1d99335df8efb8fab0dc11714375a3a235ee021760cd4829",
+    "research/a2_curvature_gaussian/Curvature.lean": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8",
+    "research/a2_curvature_gaussian/Gaussian.lean": "cd3154ea324ab6830085735d0eb52aa76387a4566065f415628cf4131a441123",
+    "research/cache_observation_computation/TwoReads.lean": "cdbbfd2897ee281c77f1d6e272a8f0a5b2bbc90afd3506d55ba099e86f131d3c"
+  },
+  "formalization": "Checked kernels only; operational probability and bit-count assemblies remain written.",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+}

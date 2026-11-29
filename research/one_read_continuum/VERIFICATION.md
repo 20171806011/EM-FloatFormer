@@ -65,3 +65,70 @@ Verify via `git ls-remote`, fetch, and identical-tree checks. API commit
 metadata may differ from the local commit, but the delivered tree must
 match. Full remote receipts are reported after each stage; main and all
 prior research heads are checked without modification.
+
+
+## Stage 2 commands actually executed, 2026-11-29 UTC
+
+The same environment exports above were retained. The final full entry
+point was executed as follows (the status line is also observed by the
+calling process):
+
+```bash
+set -o pipefail
+./research/one_read_continuum/check.sh \
+  /workspace/scratch/942faac06ec6/tooling/mathlib4 2>&1 | \
+  tee research/one_read_continuum/evidence/lean-final.log
+lean_exit=$?
+printf 'Lean entry point exit: %s\n' "$lean_exit"
+exit "$lean_exit"
+```
+
+The numeric entry point was separately executed:
+
+```bash
+python3 -B research/one_read_continuum/check_three_queries.py > \
+  research/one_read_continuum/evidence/three-query-check.json
+```
+
+Final results: exit 0, **33 new declarations** (Affine 8, Grid 7,
+Piecewise 10, QueryArithmetic 8), plus 36 inherited declarations. All 69
+printed axiom lists are exactly `[propext, Classical.choice, Quot.sound]`.
+The complete lists are in `evidence/AXIOMS.txt`; the full manifest,
+compiler output and .olean SHA256 hashes are in `evidence/lean-final.log`.
+`evidence/build-receipt.json` ties the successful run to source hashes.
+There is no sorryAx in that final log and no custom axiom in the new source.
+
+Stage 2 attempt 1 failed only because adjacent `|beta|*` was parsed as
+an unintended token after importing measure notation. Its log is kept as
+`lean-stage2-attempt1.log`; declarations carrying sorryAx there are failed
+attempts, not proof evidence. Spaces fixed that parser error. Attempt 2
+passed all declarations, including the subsequently added actual Gaussian
+band lemma; its full output is also retained. The final run above provides
+a fresh explicit exit-status receipt for the exact archived sources.
+Remaining messages are style or unused-hypothesis linter warnings.
+
+| File / count | Actually kernel checked | Still written, not end-to-end formalized |
+|---|---|---|
+| Affine.lean / 8 | Actual Gaussian squared-risk integral; action coefficient bound; uniform F_delta expansion under small affine perturbation; endpoint/s/z strip geometry; probability arithmetic | Conditional Markov, full source measure, arbitrary coding cells and seed averaging, message counting, operational coefficient 1 |
+| Grid.lean / 7 | Exact integer residue and real lattice identities; target error; strict guard; nearest-candidate implication; risk and count algebra | Explicit quantizer cardinality, tail application, clipping, complete measurable encoder/decoder and asymptotic limit |
+| Piecewise.lean / 10 | Continuous line-band diameter and Lebesgue volume; bounded-density integral and actual Gaussian band bound; slope threshold, transfer to mean, remaining-mass arithmetic, K^4 algebra; finite cache-times-weight count | Variance substitution and density simplification, conditional-risk Markov, finite unions, existence of a low-slope active formula, source integration, full K-dependent bit bound and ReLU corollary |
+| QueryArithmetic.lean / 8 | Exact three-target coordinate identities; common and scaled periods; three quantization bounds; spacing; no common period at an irrational fourth query; actual irrationality and interval membership of sqrt(2)-1 | Finite code assembly and counts, risk and clipping, three-query operational 7/8 theorem; any positive-mass risk consequence at a fourth query |
+
+The existing joint 7/8 converse is inherited as a written theorem with
+its parent's explicitly partial formalization. This stage does not
+upgrade its Fourier/measure steps to a complete kernel proof.
+
+The three-query implementation uses seed 2026112904, Python 3.12.14,
+r=2^-12,2^-20,2^-28 and tau=0.001,sqrt(2)-1,0.5,0.999. It checks 72,000
+sampled source/query readings and 864 source-corner/guard-endpoint readings.
+All guarded decodes selected the intended alias, including signed B and
+near-endpoint tau. The largest sampled per-query MSE/r^2 was
+0.02133389564386159. Floating arithmetic is used only for this check;
+the exact irrationality and coordinate identities are Lean statements.
+Neither this simulation nor the lattice obstruction proves the bold
+four-query conjecture. No fourth-query risk simulation is claimed.
+
+No GPU, new recording experiment, learned weight-patch experiment, general
+SiLU-reader theorem, or end-to-end formal coding theorem was completed.
+The finite-alias fourth-query task and unrestricted continuum rate remain
+open as specified in NEXT_EXPERIMENT.md.
