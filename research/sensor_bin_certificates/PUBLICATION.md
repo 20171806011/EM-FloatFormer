@@ -32,3 +32,22 @@ are deliberately retained and labeled; only named successful logs count
 as verification. The final publishing receipt records the later research
 commit and tree after remote validation, without requiring a self-
 referential commit SHA inside its own tree.
+
+Follow-up research is published at
+`4ee15ba6df100cb8f02760049e5c9eb701442096`, parent
+`861ec701a144cb52a91d59fa042bddb443239bbc`, exact tested tree
+`e0e4fa8c49605dfc4dd6d4e01d8c263f10c699a4`. GitHub commit/ref API and
+Git fetch matched all three identifiers. The remote final Lean log,
+AVERAGE_QUERIES.md and NEXT_TASK.md matched the tested Git blobs exactly.
+The final log contains 52 complete axiom outputs and no errors/sorryAx.
+All 37 non-manifest research artifacts passed SHA-256 and Git-blob byte
+comparison; all 38 changed paths are inside the new research directory.
+The 12 protected old refs remained unchanged in
+`evidence/protected-after-research.txt`. These are content/parent checks,
+not a claim that GitHub has signed or cryptographically verified the
+API-created commit's author signature.
+
+The last metadata-only commit adds this receipt and refreshed checksums.
+No code/proof changed after the successful full build. Its HEAD is
+reported in the final response; its research content is pinned by the
+immutable follow-up commit above.
