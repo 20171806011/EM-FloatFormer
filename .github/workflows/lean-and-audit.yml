@@ -1,0 +1,116 @@
+name: Lean 4.36.0 & Audit CI
+
+on:
+  push:
+    branches:
+      - research/stage9-cloud-integrated
+      - "research/stage9b*"
+  pull_request:
+    branches:
+      - research/stage9-cloud-integrated
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned mathlib4 (fc4f59e5)
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache elan and Mathlib olean cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: lean4.36.0-fc4f59e5-${{ runner.os }}-${{ hashFiles('scripts/ci/verify_lean.py', 'research/stage9b*/**/*.lean') }}
+
+      - name: Install elan and fetch Mathlib olean cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          MODULES=$(python scripts/ci/verify_lean.py --repo-root "$GITHUB_WORKSPACE" --print-cache-modules)
+          echo "Fetching Mathlib cache for modules: $MODULES"
+          pushd mathlib > /dev/null
+          lake exe cache get $MODULES
+          elan default "$(tr -d '\r\n' < lean-toolchain)"
+          lean --version
+          popd > /dev/null
+
+      - name: Verify all Lean 4.36.0 packages and Stage 9B theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u scripts/ci/verify_lean.py \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --mathlib-dir "$GITHUB_WORKSPACE/mathlib" \
+            --out "$RUNNER_TEMP/lean_verification.json"
+
+  blind-score-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: research/u1_shared_evidence/requirements.txt
+
+      - name: Install verification dependencies
+        run: python -m pip install -r research/u1_shared_evidence/requirements.txt
+
+      - name: Verify Stage 9A audit, Stage 8/9B manifests, and repo hygiene
+        run: |
+          python -m unittest discover -s scripts/ci -p "test_*.py" -v
+          python scripts/ci/verify_manifests_and_hygiene.py --out "$RUNNER_TEMP/hygiene_summary.json"
+
+      - name: Run Q1, Q2, Q3, and Stage 9A CPU verification suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/one_bit_evidence_routing/check_routing.py
+          python research/u1_shared_evidence/verify.py --output "$RUNNER_TEMP/u1_verification.json"
+          python research/m2_m3_exact_frontier/ray_overlap_certificate.py
+          python research/m2_m3_exact_frontier/finite_falsifier.py --output "$RUNNER_TEMP/finite_results.json"
+          cp -r research/prefix_routing_dynamics "$RUNNER_TEMP/prefix_routing_dynamics"
+          python "$RUNNER_TEMP/prefix_routing_dynamics/verify.py"
+          python research/prefix_routing_dynamics/full_query.py
+          python research/stage9a/check_theory.py > "$RUNNER_TEMP/stage9a_theory.json"
+          python research/stage9a/check_attribution.py research/stage9a/routing_results.json "$RUNNER_TEMP/stage9a_attribution.json"
+          python research/stage9a/host_replay.py smoke --public research/stage9a/routing_host.json --truth research/stage9a/routing_truth.json --out "$RUNNER_TEMP/stage9a_host_smoke.json"
+
+      - name: Conditional Stage 9B isolation check and independent blind scoring
+        run: python scripts/ci/blind_score_stage9b.py --out "$RUNNER_TEMP/stage9b_blind_score.json"
+
+      - name: Confirm workspace remains clean after verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          git status --porcelain
+          test -z "$(git status --porcelain)"

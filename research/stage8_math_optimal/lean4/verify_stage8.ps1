@@ -1,7 +1,10 @@
 param(
-    [string]$MathLabRoot = "C:\lean4\math_lab"
+    [string]$MathLabRoot = $env:MATH_LAB_ROOT
 )
 $ErrorActionPreference = "Stop"
+if ([string]::IsNullOrWhiteSpace($MathLabRoot)) {
+    throw "MATH_LAB_ROOT is not set. Pass -MathLabRoot or set env:MATH_LAB_ROOT."
+}
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $srcDir = Join-Path $scriptDir "Stage8Math"
 $verifyScript = Join-Path $MathLabRoot "verify.ps1"

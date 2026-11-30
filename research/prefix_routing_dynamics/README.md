@@ -54,7 +54,7 @@ lake env lean /absolute/path/to/EM-FloatFormer/research/prefix_routing_dynamics/
 | 无损标量题码，14 条指令 | 穷举 16,384 个词，物理读数相对目标的最大误差为 $1.665\times10^{-15}$；按码值排序后至少有 8,192 对不重叠的异号相邻样本 |
 | 4 个未知信道约定，6 个独立标签 | II 期望错误率 0，III 为 0.0889892578125 |
 
-[Python](verify.py) · [完整题目对照](full_query.py) · [原始输出](results.json) · [Lean 核](Routing.lean) · [核验工作流](../../.github/workflows/prefix-routing.yml)
+[Python](verify.py) · [完整题目对照](full_query.py) · [原始输出](results.json) · [Lean 核](Routing.lean) · [核验工作流](../../.github/workflows/lean-and-audit.yml)
 
 [Lean 4.36.0 与 11 条声明的公理输出](LEAN_CHECK.txt) · [含两套 Python 实验的 Actions 实跑](https://github.com/20171806011/EM-FloatFormer/actions/runs/46439571041)。主实验在 Windows 生成的结果与 Linux 运行输出对齐全部 101 个数值字段，最大绝对差为 $1.78\times10^{-15}$。
 

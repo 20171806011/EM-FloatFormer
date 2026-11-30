@@ -71,7 +71,7 @@ All occupied rectangles and their shifted arguments fit in fixed bounded interva
 
 For any real measurable $f,g$ on $K,K'$, any $d\in[-1,1]$ and any $0<\eta\le1$,
 $$
-|\{(s,w)\in J\times K:\ w-ds\in K',\ |F(s)-f(w)+g(w-ds)|\le\eta\}|
+|\{(s,w)\in J\times K\colon w-ds\in K',\ |F(s)-f(w)+g(w-ds)|\le\eta\}|
  \le C\sqrt\eta .
 $$
 Only $J,K,K'$ and $F$ determine $C$. For the Fourier convention $\widehat u(\xi)=\int u(w)e^{-i\xi w}\,dw$, take $u_\lambda(w)=1_K(w)e^{-i\lambda f(w)}$, $v_\lambda(w)=1_{K'}(w)e^{i\lambda g(w)}$, with value zero outside the respective intervals. The Fourier transform of the correlation $C_\lambda(x)=\int u_\lambda(w)v_\lambda(w-x)\,dw$ is $\widehat u_\lambda(\xi)\widehat v_\lambda(-\xi)$. By Plancherel this product has $L^1$ norm at most $2\pi\sqrt{|K|\,|K'|}$. The correlation is continuous (translation is continuous in $L^2$), so the inversion formula is valid also when $d=0$. After substituting $x=ds$ one may integrate over $s$ by Fubini.

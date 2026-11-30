@@ -2,10 +2,10 @@ Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6
 Mathlib v4.36.0 / fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Source SHA256 (UTF-8, LF): 94cbe7825ce977188e5e0177857c3b3d2bec60be9ade8e3edbd645d43e4c4c45
 
-PowerShell, from research/u1_shared_evidence using the installed Mathlib cache:
-$pk = "C:\lean4\math_lab\.lake\packages"
+PowerShell, from research/u1_shared_evidence using the installed Mathlib cache ($env:MATH_LAB_ROOT):
+$pk = Join-Path $env:MATH_LAB_ROOT ".lake\packages"
 $env:LEAN_PATH = ((Get-ChildItem $pk -Directory | Sort-Object Name | ForEach-Object { Join-Path $_.FullName ".lake\build\lib\lean" }) -join ";")
-& "C:\lean4\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe" -j4 -DwarningAsError=true U1Routing.lean
+& lean -j4 -DwarningAsError=true U1Routing.lean
 
 'EMFloatFormer.U1Routing.score_le_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EMFloatFormer.U1Routing.encode_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
