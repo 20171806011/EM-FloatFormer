@@ -65,14 +65,15 @@ theorem strict_witness_noncommutes :
     retain 1 0 (retain (3/5) (4/5) (1,0)) ≠
     retain (3/5) (4/5) (retain 1 0 (1,0)) ∧
     retain 1 0 (retain (4/5) (3/5) (1,0)) ≠
-    retain (4/5) (3/5) (retain 1 0 (1,0)) := by decide
+    retain (4/5) (3/5) (retain 1 0 (1,0)) := by
+  constructor <;> intro h <;> have hs := congrArg Prod.snd h <;> norm_num [retain] at hs
 
 def axis (x : Row) : Row := (x.1, 0)
 def diagonal (x : Row) : Row := ((x.1+x.2)/2, (x.1+x.2)/2)
 
 theorem order_reads_a_bit :
     (diagonal (axis (1,-2))).1 = 1/2 ∧
-    (axis (diagonal (1,-2))).1 = -(1/2) := by decide
+    (axis (diagonal (1,-2))).1 = -(1/2) := by norm_num [axis, diagonal]
 
 /-- A deterministic target factors through the joint terminal observations
 exactly when it is constant on their fibers. -/
@@ -88,7 +89,7 @@ theorem replay_iff {D Z Y : Type*} [Inhabited Y] (obs : D → Z) (f : D → Y) :
     refine ⟨g, fun x => ?_⟩
     have p : ∃ y, obs y = obs x := ⟨x,rfl⟩
     change (if h : ∃ y, obs y = obs x then f h.choose else default) = f x
-    rw [dif_pos p]
+    rw [dite_eq_left p]
     exact h p.choose x p.choose_spec
 
 /-- Even given the selected physical coordinate, a zero-error late query
