@@ -1,11 +1,8 @@
-Source commit 9512732ed8295527c3e488d8ea098aee81f64f90
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Job https://github.com/20171806011/EM-FloatFormer/actions/runs/46439135970/job/141919101950
-Work directory is the pinned Mathlib checkout.
-Command: lake env lean "$GITHUB_WORKSPACE/research/prefix_routing_dynamics/Routing.lean"
-Job conclusion: success
+Command (from the pinned Mathlib environment): lake env lean -DwarningAsError=true <repo>/research/prefix_routing_dynamics/Routing.lean
+Local exit code: 0
 
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 'PrefixRouting.erase_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrefixRouting.erase_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrefixRouting.erase_key_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -17,3 +14,14 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'PrefixRouting.order_reads_a_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrefixRouting.replay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PrefixRouting.index_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.signed_frame_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.shifted_fourth_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.quadratic_flux_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.normalized_block_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.hasDerivAt_writeGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.hasDerivAt_readGain_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.full_mse_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.gated_mse_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.readGain_overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.gated_write_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixRouting.lr_0025_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
