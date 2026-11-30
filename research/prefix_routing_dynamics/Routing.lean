@@ -1,7 +1,3 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fintype.Pi
@@ -163,37 +159,130 @@ theorem normalized_block_iterate (s x : ℝ) (m : ℕ) :
     field_simp
     ring
 
+/-- One-dimensional derivative at `0`, stated directly via the punctured-neighborhood
+difference-quotient limit `lim_{z → 0, z ≠ 0} (f z - f 0) / z = f'`. -/
+def HasDerivAtZero (f : ℝ → ℝ) (f' : ℝ) : Prop :=
+  Filter.Tendsto (fun z : ℝ => (f z - f 0) / z) (nhdsWithin 0 ({0}ᶜ)) (nhds f')
+
+private theorem tendsto_at_zero {f : ℝ → ℝ} {f' : ℝ} (hf : HasDerivAtZero f f') :
+    Filter.Tendsto f (nhdsWithin 0 ({0}ᶜ)) (nhds (f 0)) := by
+  have hid : Filter.Tendsto (fun z : ℝ => z) (nhdsWithin 0 ({0}ᶜ)) (nhds 0) :=
+    continuousAt_id.tendsto.mono_left nhdsWithin_le_nhds
+  have hmul := (Filter.Tendsto.mul hid hf).const_add (f 0)
+  simp only [zero_mul, add_zero] at hmul
+  refine hmul.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with z hz
+  have hz0 : z ≠ 0 := hz
+  field_simp [hz0]
+  ring
+
+private theorem derivZero_const (c : ℝ) : HasDerivAtZero (fun _ => c) 0 := by
+  unfold HasDerivAtZero
+  simp
+
+private theorem derivZero_id : HasDerivAtZero (fun z => z) 1 := by
+  unfold HasDerivAtZero
+  refine tendsto_const_nhds.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with z hz
+  have hz0 : z ≠ 0 := hz
+  simp [hz0]
+
+private theorem derivZero_add {f g : ℝ → ℝ} {f' g' : ℝ}
+    (hf : HasDerivAtZero f f') (hg : HasDerivAtZero g g') :
+    HasDerivAtZero (fun z => f z + g z) (f' + g') := by
+  refine (Filter.Tendsto.add hf hg).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with z _
+  ring
+
+private theorem derivZero_sub {f g : ℝ → ℝ} {f' g' : ℝ}
+    (hf : HasDerivAtZero f f') (hg : HasDerivAtZero g g') :
+    HasDerivAtZero (fun z => f z - g z) (f' - g') := by
+  refine (Filter.Tendsto.sub hf hg).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with z _
+  ring
+
+private theorem derivZero_mul {f g : ℝ → ℝ} {f' g' : ℝ}
+    (hf : HasDerivAtZero f f') (hg : HasDerivAtZero g g') :
+    HasDerivAtZero (fun z => f z * g z) (f' * g 0 + f 0 * g') := by
+  have hgc := tendsto_at_zero hg
+  have hcomb := Filter.Tendsto.add (Filter.Tendsto.mul hf hgc)
+    (Filter.Tendsto.const_mul (f 0) hg)
+  refine hcomb.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with z hz
+  have hz0 : z ≠ 0 := hz
+  field_simp [hz0]
+  ring
+
+private theorem derivZero_pow {f : ℝ → ℝ} {f' : ℝ} (hf : HasDerivAtZero f f') :
+    ∀ m : ℕ, HasDerivAtZero (fun z => f z ^ m) ((m : ℝ) * f 0 ^ (m - 1) * f')
+  | 0 => by simpa using derivZero_const 1
+  | m + 1 => by
+    have hmul := derivZero_mul (derivZero_pow hf m) hf
+    simp only [pow_succ]
+    convert hmul using 1
+    cases m with
+    | zero => simp
+    | succ k => simp [pow_succ]; ring
+
+private theorem derivZero_div {f g : ℝ → ℝ} {f' g' : ℝ}
+    (hf : HasDerivAtZero f f') (hg : HasDerivAtZero g g') (hg0 : g 0 ≠ 0) :
+    HasDerivAtZero (fun z => f z / g z) ((f' * g 0 - f 0 * g') / g 0 ^ 2) := by
+  have hgc := tendsto_at_zero hg
+  have hnum := Filter.Tendsto.sub (Filter.Tendsto.mul_const (g 0) hf)
+    (Filter.Tendsto.const_mul (f 0) hg)
+  have hden := Filter.Tendsto.mul_const (g 0) hgc
+  have hdiv := Filter.Tendsto.div hnum hden (mul_ne_zero hg0 hg0)
+  have hne : ∀ᶠ z in nhdsWithin 0 ({0}ᶜ), g z ≠ 0 := hgc.eventually_ne hg0
+  rw [show (f' * g 0 - f 0 * g') / g 0 ^ 2 = (f' * g 0 - f 0 * g') / (g 0 * g 0) by ring]
+  unfold HasDerivAtZero
+  refine hdiv.congr' ?_
+  filter_upwards [self_mem_nhdsWithin, hne] with z hz hgz
+  have hz0 : z ≠ 0 := hz
+  change (((f z - f 0) / z * g 0 - f 0 * ((g z - g 0) / z)) / (g z * g 0)) =
+    (f z / g z - f 0 / g 0) / z
+  field_simp [hz0, hgz, hg0]
+  ring
+
 noncomputable def writeGain (z : ℝ) : ℝ := (1 + z / (1 + z ^ 2)) / 2
 
 noncomputable def readGain (κ : ℝ) (m : ℕ) (z : ℝ) : ℝ :=
   writeGain z / (1 + (κ * z) ^ 2) ^ m
 
 theorem hasDerivAt_writeGain :
-    HasDerivAt writeGain (1 / 2) 0 := by
-  have hz := hasDerivAt_id (0 : ℝ)
-  have hd := (hasDerivAt_const (0 : ℝ) 1).add (hz.pow 2)
-  have hh := hz.div hd (by norm_num : (1 : ℝ) + id 0 ^ 2 ≠ 0)
-  convert ((hasDerivAt_const (0 : ℝ) 1).add hh).div_const 2 using 1
-  all_goals first | rfl | norm_num
+    HasDerivAtZero writeGain (1 / 2) := by
+  unfold writeGain
+  have hz := derivZero_id
+  have hd := derivZero_add (derivZero_const 1) (derivZero_pow hz 2)
+  have hh := derivZero_div hz hd (by norm_num)
+  have hsum := derivZero_add (derivZero_const 1) hh
+  have hhalf := derivZero_div hsum (derivZero_const 2) (by norm_num)
+  convert hhalf using 1
+  norm_num
 
 theorem hasDerivAt_readGain_zero (κ : ℝ) (m : ℕ) :
-    HasDerivAt (readGain κ m) (1 / 2) 0 := by
-  have hk := (hasDerivAt_id (0 : ℝ)).const_mul κ
-  have hd := ((hasDerivAt_const (0 : ℝ) 1).add (hk.pow 2)).pow m
-  have h := hasDerivAt_writeGain.div hd (by simp)
+    HasDerivAtZero (readGain κ m) (1 / 2) := by
+  unfold readGain
+  have hk := derivZero_mul (derivZero_const κ) derivZero_id
+  have hd := derivZero_pow (derivZero_add (derivZero_const 1) (derivZero_pow hk 2)) m
+  have h := derivZero_div hasDerivAt_writeGain hd (by simp)
   convert h using 1
-  all_goals first | rfl | simp
+  have hm0 : (1 + (κ * 0) ^ 2) ^ m = (1 : ℝ) := by simp
+  norm_num [writeGain, hm0]
 
 theorem full_mse_deriv_zero (κ variance : ℝ) (m : ℕ) :
-    HasDerivAt (fun z => (1 - readGain κ m z) ^ 2 + variance) (-(1 / 2)) 0 := by
-  have h := ((hasDerivAt_const (0 : ℝ) 1).sub (hasDerivAt_readGain_zero κ m)).pow 2
-  convert h.add_const variance using 1
+    HasDerivAtZero (fun z => (1 - readGain κ m z) ^ 2 + variance) (-(1 / 2)) := by
+  have h := derivZero_add
+    (derivZero_pow (derivZero_sub (derivZero_const 1) (hasDerivAt_readGain_zero κ m)) 2)
+    (derivZero_const variance)
+  convert h using 1
   norm_num [readGain, writeGain]
 
 theorem gated_mse_deriv_zero (variance : ℝ) :
-    HasDerivAt (fun z => (1 - writeGain z) ^ 2 + variance) (-(1 / 2)) 0 := by
-  have h := ((hasDerivAt_const (0 : ℝ) 1).sub hasDerivAt_writeGain).pow 2
-  convert h.add_const variance using 1
+    HasDerivAtZero (fun z => (1 - writeGain z) ^ 2 + variance) (-(1 / 2)) := by
+  have h := derivZero_add
+    (derivZero_pow (derivZero_sub (derivZero_const 1) hasDerivAt_writeGain) 2)
+    (derivZero_const variance)
+  convert h using 1
   norm_num [writeGain]
 
 /-- A sufficient overshoot condition uniform over positive steps. -/
