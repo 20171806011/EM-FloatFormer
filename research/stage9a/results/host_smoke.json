@@ -1,0 +1,330 @@
+{
+  "implementation": "cpu_frozen_table_lookup",
+  "language_model_runs": 0,
+  "protocol_version": 1,
+  "public_rows": 352,
+  "widths": {
+    "1": {
+      "matched": {
+        "accuracy": 0.884469696969697,
+        "agreement_with_trained_lookup": 1.0,
+        "counts": {
+          "agree": 1056,
+          "correct": 934,
+          "lookup_correct": 934,
+          "trials": 1056
+        },
+        "fold_counts": {
+          "f2450_snr0_QPSK": {
+            "agree": 96,
+            "correct": 64,
+            "lookup_correct": 64,
+            "trials": 96
+          },
+          "f2450_snr10_QPSK": {
+            "agree": 96,
+            "correct": 80,
+            "lookup_correct": 80,
+            "trials": 96
+          },
+          "f2450_snr20_QPSK": {
+            "agree": 96,
+            "correct": 82,
+            "lookup_correct": 82,
+            "trials": 96
+          },
+          "f433_snr0_QPSK": {
+            "agree": 96,
+            "correct": 82,
+            "lookup_correct": 82,
+            "trials": 96
+          },
+          "f433_snr10_QPSK": {
+            "agree": 96,
+            "correct": 95,
+            "lookup_correct": 95,
+            "trials": 96
+          },
+          "f433_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "f708_snr0_QPSK": {
+            "agree": 96,
+            "correct": 56,
+            "lookup_correct": 56,
+            "trials": 96
+          },
+          "f708_snr10_QPSK": {
+            "agree": 96,
+            "correct": 93,
+            "lookup_correct": 93,
+            "trials": 96
+          },
+          "f708_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "ofdm": {
+            "agree": 96,
+            "correct": 94,
+            "lookup_correct": 94,
+            "trials": 96
+          },
+          "pluto": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          }
+        },
+        "gain_over_trained_lookup": 0.0
+      },
+      "matched_minus_swap": 0.0037878787878787845,
+      "swap": {
+        "accuracy": 0.8806818181818182,
+        "agreement_with_trained_lookup": 1.0,
+        "counts": {
+          "agree": 1056,
+          "correct": 930,
+          "lookup_correct": 930,
+          "trials": 1056
+        },
+        "fold_counts": {
+          "f2450_snr0_QPSK": {
+            "agree": 96,
+            "correct": 62,
+            "lookup_correct": 62,
+            "trials": 96
+          },
+          "f2450_snr10_QPSK": {
+            "agree": 96,
+            "correct": 81,
+            "lookup_correct": 81,
+            "trials": 96
+          },
+          "f2450_snr20_QPSK": {
+            "agree": 96,
+            "correct": 83,
+            "lookup_correct": 83,
+            "trials": 96
+          },
+          "f433_snr0_QPSK": {
+            "agree": 96,
+            "correct": 83,
+            "lookup_correct": 83,
+            "trials": 96
+          },
+          "f433_snr10_QPSK": {
+            "agree": 96,
+            "correct": 95,
+            "lookup_correct": 95,
+            "trials": 96
+          },
+          "f433_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "f708_snr0_QPSK": {
+            "agree": 96,
+            "correct": 55,
+            "lookup_correct": 55,
+            "trials": 96
+          },
+          "f708_snr10_QPSK": {
+            "agree": 96,
+            "correct": 91,
+            "lookup_correct": 91,
+            "trials": 96
+          },
+          "f708_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "ofdm": {
+            "agree": 96,
+            "correct": 92,
+            "lookup_correct": 92,
+            "trials": 96
+          },
+          "pluto": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          }
+        },
+        "gain_over_trained_lookup": 0.0
+      }
+    },
+    "2": {
+      "matched": {
+        "accuracy": 0.884469696969697,
+        "agreement_with_trained_lookup": 1.0,
+        "counts": {
+          "agree": 1056,
+          "correct": 934,
+          "lookup_correct": 934,
+          "trials": 1056
+        },
+        "fold_counts": {
+          "f2450_snr0_QPSK": {
+            "agree": 96,
+            "correct": 62,
+            "lookup_correct": 62,
+            "trials": 96
+          },
+          "f2450_snr10_QPSK": {
+            "agree": 96,
+            "correct": 81,
+            "lookup_correct": 81,
+            "trials": 96
+          },
+          "f2450_snr20_QPSK": {
+            "agree": 96,
+            "correct": 82,
+            "lookup_correct": 82,
+            "trials": 96
+          },
+          "f433_snr0_QPSK": {
+            "agree": 96,
+            "correct": 83,
+            "lookup_correct": 83,
+            "trials": 96
+          },
+          "f433_snr10_QPSK": {
+            "agree": 96,
+            "correct": 95,
+            "lookup_correct": 95,
+            "trials": 96
+          },
+          "f433_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "f708_snr0_QPSK": {
+            "agree": 96,
+            "correct": 57,
+            "lookup_correct": 57,
+            "trials": 96
+          },
+          "f708_snr10_QPSK": {
+            "agree": 96,
+            "correct": 93,
+            "lookup_correct": 93,
+            "trials": 96
+          },
+          "f708_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "ofdm": {
+            "agree": 96,
+            "correct": 93,
+            "lookup_correct": 93,
+            "trials": 96
+          },
+          "pluto": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          }
+        },
+        "gain_over_trained_lookup": 0.0
+      },
+      "matched_minus_swap": 0.0018939393939394478,
+      "swap": {
+        "accuracy": 0.8825757575757576,
+        "agreement_with_trained_lookup": 1.0,
+        "counts": {
+          "agree": 1056,
+          "correct": 932,
+          "lookup_correct": 932,
+          "trials": 1056
+        },
+        "fold_counts": {
+          "f2450_snr0_QPSK": {
+            "agree": 96,
+            "correct": 62,
+            "lookup_correct": 62,
+            "trials": 96
+          },
+          "f2450_snr10_QPSK": {
+            "agree": 96,
+            "correct": 83,
+            "lookup_correct": 83,
+            "trials": 96
+          },
+          "f2450_snr20_QPSK": {
+            "agree": 96,
+            "correct": 83,
+            "lookup_correct": 83,
+            "trials": 96
+          },
+          "f433_snr0_QPSK": {
+            "agree": 96,
+            "correct": 82,
+            "lookup_correct": 82,
+            "trials": 96
+          },
+          "f433_snr10_QPSK": {
+            "agree": 96,
+            "correct": 95,
+            "lookup_correct": 95,
+            "trials": 96
+          },
+          "f433_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "f708_snr0_QPSK": {
+            "agree": 96,
+            "correct": 56,
+            "lookup_correct": 56,
+            "trials": 96
+          },
+          "f708_snr10_QPSK": {
+            "agree": 96,
+            "correct": 91,
+            "lookup_correct": 91,
+            "trials": 96
+          },
+          "f708_snr20_QPSK": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          },
+          "ofdm": {
+            "agree": 96,
+            "correct": 92,
+            "lookup_correct": 92,
+            "trials": 96
+          },
+          "pluto": {
+            "agree": 96,
+            "correct": 96,
+            "lookup_correct": 96,
+            "trials": 96
+          }
+        },
+        "gain_over_trained_lookup": 0.0
+      }
+    }
+  }
+}

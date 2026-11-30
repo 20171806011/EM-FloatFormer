@@ -1,0 +1,14 @@
+{
+  "sha256_pinned_PyTorch_reader": "d33a9969761b57dfd3b65f22c90b3c3810a6614953ee9aa5234b76fc7555b673",
+  "sha256_direct_NumPy_reader": "2be989eb8b5c24331436680667a20b652504147c9377d6ebd699e838ce6197e6",
+  "byte_identical": false,
+  "numeric_entries": 4932,
+  "numeric_entries_differing": 0,
+  "max_abs_diff": 0,
+  "reference_seconds": 413.2140907,
+  "direct_seconds": 256.6620217,
+  "scope": "Entire recovery and transfer output; externally timed CPU runs under concurrent load.",
+  "canonical_utf8_lf_byte_identical": true,
+  "canonical_sha256": "2be989eb8b5c24331436680667a20b652504147c9377d6ebd699e838ce6197e6",
+  "raw_byte_difference": "CRLF vs LF only"
+}
