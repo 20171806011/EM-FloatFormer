@@ -4,6 +4,7 @@ on:
     branches: [research/noncommutative-prefix-routing]
     paths:
       - research/prefix_routing_dynamics/Routing.lean
+      - research/prefix_routing_dynamics/full_query.py
       - research/prefix_routing_dynamics/verify.py
       - .github/workflows/prefix-routing.yml
 permissions:
@@ -42,3 +43,4 @@ jobs:
           sparse-checkout: research/prefix_routing_dynamics
       - run: python -m pip install numpy
       - run: python research/prefix_routing_dynamics/verify.py
+      - run: python research/prefix_routing_dynamics/full_query.py
