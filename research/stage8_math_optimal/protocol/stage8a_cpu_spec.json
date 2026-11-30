@@ -1,0 +1,348 @@
+{
+  "protocol_id": "stage8a-cpu-realsdr-optimal-v1.0",
+  "hardware_budget": {
+    "gpu_cu": 0.0,
+    "threads": 1,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TORCH_NUM_THREADS": "1"
+    },
+    "max_ram_gb": 2.5,
+    "max_wall_minutes": 12
+  },
+  "statistical_contract": {
+    "master_seed": 20260801,
+    "alpha_cal": 0.02,
+    "alpha_test": 0.03,
+    "L_cal_max": 64,
+    "L_test": 128,
+    "n_binary_tost_d015": 131072,
+    "n_bounded_cont_tost_d020": 262144,
+    "n_trials_search": 16384,
+    "real_sdr_fwer_alpha": 0.05,
+    "real_sdr_fwer_method": "holm_bonferroni_exact_cluster_sign_flip",
+    "bootstrap_resamples": 10000,
+    "unbounded_bernstein_forbidden": true,
+    "three_way_verdict": ["PASS", "FAIL", "INCONCLUSIVE"],
+    "unlock_rule_for_stage8b": {
+      "require_fail_count": 0,
+      "require_primary_inconclusive_count": 0,
+      "require_negative_control_trigger_rate": 1.0,
+      "require_lean4_modules_verified": [
+        "research/stage8_math_optimal/lean4/Stage8Math/M8MemoryTradeoff.lean",
+        "research/stage8_math_optimal/lean4/Stage8Math/M6M7HostFrontier.lean",
+        "research/stage8_math_optimal/lean4/Stage8Math/M9M5FeedbackIdent.lean"
+      ]
+    }
+  },
+  "real_sdr_corpora_readonly": {
+    "PLUTO_850": {
+      "worktree_path": "research/realdata_pluto_qpsk",
+      "doi": "10.17632/k72b4pnc5g.1",
+      "file": "QPSKlink.mat",
+      "size_bytes": 822762822,
+      "sha256": "c029532908f9702fea4be3ce37d0e1de9138019e12dd06e228abb1b83525f2b7",
+      "test_slice": [4800, 7040],
+      "n_test_frames": 2240,
+      "clusters_G": 16,
+      "exact_sign_flip_states": 65536
+    },
+    "CTTC_X310": {
+      "worktree_path": "research/realdata_cttc_qpsk",
+      "doi": "10.5281/zenodo.4895133",
+      "manifest_file": "data_manifest.json",
+      "sessions": [
+        "f2450_snr20_QPSK", "f2450_snr10_QPSK", "f2450_snr0_QPSK",
+        "f708_snr20_QPSK", "f708_snr10_QPSK", "f708_snr0_QPSK",
+        "f433_snr20_QPSK", "f433_snr10_QPSK", "f433_snr0_QPSK"
+      ],
+      "n_test_packets": 1440,
+      "clusters_G": 72,
+      "sessions_G": 9
+    },
+    "OFDM_435": {
+      "worktree_path": "research/realdata_ofdm_stress_and_theory",
+      "source_commit": "6f9821d6390d212884fea3d6621267ebe70c7246",
+      "file": "ofdm_valset_4_8_sdr.pth",
+      "size_bytes": 27684430,
+      "sha256": "e760079a888f37d8c33b21f327646930b4f2cb4511e8a309bcde22c6b1332058",
+      "test_slice": [502, 742],
+      "n_test_ttis": 240,
+      "clusters_G": 12,
+      "exact_sign_flip_states": 4096,
+      "sync_loss_burst_ttis": [655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665]
+    }
+  },
+  "modules": {
+    "8A_1_m8_memory_provenance": {
+      "lean_module": "M8MemoryTradeoff.lean",
+      "lean_verified_theorems": 27,
+      "submodules": {
+        "8A_1a_three_region_bit_split": {
+          "synthetic_gaussian": {
+            "M": 10,
+            "alpha": 0.5,
+            "c_addr": 10,
+            "b_grid": [10, 14, 16, 18, 20, 24, 30],
+            "locked_targets": {
+              "b_min": 15.0,
+              "c_over_alpha": 20.0,
+              "rho_star_I_b16": 0.985813,
+              "rho_star_I_b18": 0.971535,
+              "rho_star_II_real": 0.968246,
+              "rho_star_II_complex": 0.866025
+            },
+            "n_mc": 131072,
+            "tost_delta_rho": 0.005
+          },
+          "sign_cache_vs_linear_fusion": {
+            "alpha": 1.0,
+            "r_bits": 1.0,
+            "s_grid": [0.2, 0.1, 0.05, 0.02, 0.01, 0.005],
+            "n_mc": 262144,
+            "expected_slope_interval": [1.42, 1.58]
+          },
+          "binary_4tier_and_u_shaped_leakage": {
+            "p": 0.15,
+            "q_star": 0.010447,
+            "D_mid": 0.080223,
+            "R_twosided": 0.206875,
+            "R_ra": 0.458130,
+            "R_arch": 0.597034,
+            "llr_cutoff_pc": 0.12,
+            "llr_cutoff_mu_grid": [0.5, 2.0, 10.0],
+            "u_shape_N": 64,
+            "u_shape_b": 4,
+            "u_shape_eta_grid": [0.0, 0.05, 0.15, 0.30, 0.50, 0.80]
+          },
+          "real_sdr": {
+            "corpora": ["OFDM_435", "PLUTO_850"],
+            "buffer_N": 64,
+            "alpha_grid": [0.25, 0.5, 0.75],
+            "ofdm_lags": [1, 2, 5, 10, 15, 20],
+            "gate": "3-region policy beats rigid archival & rigid address, p_Holm < 0.01"
+          }
+        },
+        "8A_1b_alternating_sign_localization": {
+          "nu": 1.0,
+          "delta_target": 0.05,
+          "n_trials": 16384,
+          "same_sign_nondivisible": {"N": 64, "W": 9, "b_grid": [0, 2, 4, 6], "gate_fail_ci_hi": 0.055},
+          "accessible_edge": {
+            "N": 64,
+            "W": 9,
+            "eta_grid": [0.50, 0.80, 0.90, 0.95, 0.98],
+            "pilot_bits_m": 16,
+            "gate_max_ratio_K98_over_K50": 1.25
+          },
+          "full_circle_barrier": {
+            "N": 16,
+            "W": 16,
+            "eta_grid": [0.50, 0.70, 0.80, 0.85, 0.90],
+            "gate_loglog_slope_interval": [-2.10, -1.90],
+            "require_all_ge_lean_lb": true
+          },
+          "real_sdr": {
+            "corpus": "PLUTO_850",
+            "kernel": "barker13_sync_sidelobes",
+            "gate": "lock_rate >= 0.99 and 16/0/0 clusters beat linear scan (p_Holm < 0.001)"
+          }
+        },
+        "8A_1c_t7_hidden_provenance": {
+          "gamma": 2.0,
+          "sigma_s2": 2.0,
+          "sigma_n2": 1.0,
+          "n_mc": 131072,
+          "n_sym_per_block": 64,
+          "hypotheses": {
+            "H_dup": {"rho": 1.0, "kappa": 0.99},
+            "H_fresh": {"rho": 1.0, "kappa": 0.0},
+            "H_stale": {"rho": 0.6, "kappa": 0.0},
+            "H_mis": {"rho": 0.0, "kappa": 0.0},
+            "H_conf": {"rho": 0.6, "kappa": 0.8},
+            "H_neg_weight": {"rho": 0.55, "kappa": 0.90, "c2_opt": -0.14}
+          },
+          "locked_targets": {
+            "dnll_dup": 0.144587,
+            "dnll_dup_ceil": 0.153426,
+            "dnll_stale_06": 0.274629,
+            "dnll_mis": 0.944587,
+            "cum4_bpsk_fresh": -8.0,
+            "cum4_bpsk_conf": -4.8,
+            "cum4_qpsk_axis_fresh": -2.0,
+            "cum4_qpsk_axis_conf": -1.2,
+            "L8_r1_pe_sandwich": [0.002255, 0.047432],
+            "qpsk_L1_kl_nats_per_sym": 0.7977
+          },
+          "negative_controls": [
+            {"name": "gauss_L1_confounding", "expected_auc_tost": [0.485, 0.515]},
+            {"name": "qpsk_L1_cov_only_confounding", "expected_auc_tost": [0.485, 0.515]}
+          ],
+          "real_sdr": {
+            "corpora": ["PLUTO_850", "CTTC_X310"],
+            "pair_construction": "Pluto Copy1-vs-Copy2 (H_fresh) + CTTC silent-prefix correlated noise (H_conf_real)",
+            "gate_cov_only_auc_range": [0.47, 0.53],
+            "gate_cum4_auc_min": 0.90,
+            "gate_qpsk_llr_auc_min": 0.97,
+            "gate_pluto_sign_flip": "16/0/0 (p = 3.05e-5)"
+          }
+        }
+      }
+    },
+    "8A_2_m9_m5_feedback_revision": {
+      "certified_draft_version": "M9_M5_DRAFT.md v2.1 (#62 12/12 PASS)",
+      "lean_module": "M9M5FeedbackIdent.lean",
+      "lean_verified_theorems": 20,
+      "submodules": {
+        "8A_2a_nonlinear_ambiguity_and_probes": {
+          "sigma": 0.5,
+          "n_mc": 131072,
+          "qpsk_k4_curve": {
+            "g_grid": [-0.6, -0.4, 0.0, 0.4, 0.6],
+            "g04_alpha_agc": 0.248563,
+            "g04_arctan_g": 0.380506,
+            "max_noiseless_err": 1e-14,
+            "negative_control_noisy_err_tost": [0.485, 0.515]
+          },
+          "disambiguation_factor4": {
+            "designs": ["qpsk_k5", "pi4_diverse_k4"],
+            "dO_norm": 0.5,
+            "delta": 0.05,
+            "exact_N_cal": 11,
+            "exact_err_at_N_cal": 0.048627,
+            "tost_delta": 0.005
+          },
+          "single_pilot_crlb_blowup": {
+            "df_Twin_grid": [0.2, 0.1, 0.05, 0.02, 0.01],
+            "expected_sigma5_slope": [1.90, 2.10]
+          },
+          "rank1_k_probe": {
+            "k_grid": [1, 2, 4, 8],
+            "rel_err_tost": 0.015
+          },
+          "real_sdr": {
+            "corpus": "CTTC_X310",
+            "injected_gamma_i": 0.3,
+            "gate": "K=5 QPSK & K=4 pi/4 cut joint RMSE > 70% vs K=4 QPSK (p_Holm < 0.001)"
+          }
+        },
+        "8A_2b_transfer_cone_and_3tier": {
+          "synthetic_cone": {
+            "b": 0.5,
+            "V": 4.0,
+            "u_undamped_boundary": 2.561553,
+            "u0": 2.0,
+            "t_soft": 1.0,
+            "eta_opt": 0.1875,
+            "undamped_gain_at_u0": -2.0,
+            "soft_thresh_lb_at_u0": 0.28125,
+            "noise_laws": ["gaussian", "skewed_two_point_p005", "student_t_df2p5"],
+            "n_mc": 262144,
+            "gate_soft_ci_lo": 0.25,
+            "gate_undamped_ci_hi": -1.80,
+            "all_eta_grid": [0.5, 1.0, 2.0, 4.0],
+            "all_eta_alpha": 0.05,
+            "all_eta_max_viol_ci_hi": 0.055
+          },
+          "real_sdr_3tier_deconfounding": {
+            "train_sessions": [
+              "f2450_snr20_QPSK", "f2450_snr10_QPSK", "f2450_snr0_QPSK",
+              "f708_snr20_QPSK", "f708_snr10_QPSK", "f708_snr0_QPSK"
+            ],
+            "cross_band_test_sessions": ["f433_snr20_QPSK", "f433_snr10_QPSK", "f433_snr0_QPSK"],
+            "cross_device_test_corpus": "PLUTO_850",
+            "arms": ["tier1_raw_unprojected", "tier2_same_dev_proj", "tier3_cross_dev_proj_soft_thresh"],
+            "gate": "tier3 strictly beats tier1 & tier2 on cross-band & PLUTO_850 (16/0/0, p_Holm < 0.001)"
+          }
+        },
+        "8A_2c_surgical_revision_and_anticollapse": {
+          "surgical_revision": {
+            "dim": 6,
+            "n_mc": 65536,
+            "cov_orth_max_drift": 1e-12,
+            "euc_orth_negative_control_min_rel_var_drift": 0.05,
+            "prerevision_coverage_band": [0.945, 0.955]
+          },
+          "huber_chernoff_and_map_stability": {
+            "voronoi_d_m": 100.0,
+            "voronoi_Delta_m": 100.0,
+            "voronoi_s_star": 0.005,
+            "voronoi_Psi": 0.25,
+            "prior_ratios": [0.01, 1.0, 100.0],
+            "map_tv_below_half_gamma0_max_flips": 0
+          },
+          "real_sdr_conflict_detection": {
+            "corpora": ["OFDM_435", "CTTC_X310"],
+            "targets": ["OFDM TTIs 655-665 sync-loss burst", "CTTC f708_snr10 26% spur"],
+            "gate_burst_auroc_min": 0.95,
+            "gate_burst_nll_gain_ci_lo": 0.05
+          }
+        },
+        "8A_2d_m5_one_shot_and_fold_floor": {
+          "n_mc": 131072,
+          "class1_b_grid": [1, 2, 3, 4, 5, 6],
+          "class1_sigma_grid": [0.01, 0.05, 0.2, 1.0],
+          "class2_fold_exact_targets": {"K1_N1": 0.02083333, "K075_N1": 0.00617284},
+          "class2_fold_tost_delta": 0.001,
+          "class2_cycle_slip_K0_grid": [2, 4, 6]
+        }
+      }
+    },
+    "8A_3_m6_m7_replay_relu": {
+      "lean_module": "M6M7HostFrontier.lean",
+      "lean_verified_theorems": 22,
+      "submodules": {
+        "8A_3a_bss_nonadaptive_replay": {
+          "rk_grid": [
+            {"r": 4, "K": 1, "L_opt": 15, "L_old": 16},
+            {"r": 4, "K": 4, "L_opt": 27, "L_old": 64},
+            {"r": 4, "K": 16, "L_opt": 75, "L_old": 256},
+            {"r": 8, "K": 1, "L_opt": 32, "L_old": 64},
+            {"r": 8, "K": 4, "L_opt": 69, "L_old": 256},
+            {"r": 8, "K": 16, "L_opt": 165, "L_old": 1024},
+            {"r": 16, "K": 4, "L_opt": 144, "L_old": 1024}
+          ],
+          "n_mc": 131072,
+          "branching_ks_p_min": 0.05,
+          "neon_pool_tv_factor_formula": "1 + sqrt(2*L/(pi*K))",
+          "negative_control_leaked_H0_min_bias": 0.08,
+          "m7_3_lb_test": {"r": 8, "K": 4, "eta": 0.05, "L_lb_threshold": 20.14},
+          "real_sdr": {
+            "corpus": "OFDM_435",
+            "svd_ranks": [4, 8],
+            "gate": "BSS pool beats equal-L random subsampling (12/0/0 blocks, p_Holm < 0.01)"
+          }
+        },
+        "8A_3b_deep_binary_modular_relu": {
+          "eps_grid": [1e-3, 1e-4, 1e-6, 1e-8],
+          "ladder_k_grid": [4, 6, 8, 10],
+          "n_mc_mse": 262144,
+          "n_adv_residual": 1000000,
+          "exact_margin": 0.3125,
+          "global_u0_interval": [-0.375, 0.375],
+          "gate_index_errors_on_margin": 0,
+          "gate_u0_bound_violations": 0,
+          "gate_mse_ratio_ci_hi": 1.05,
+          "compare_arms": [
+            "deep_binary_modular_relu_m6_4",
+            "shallow_trapezoidal_relu_m6_3",
+            "clamped_poly_clenshaw_m6_2",
+            "contiguous_bin_lut",
+            "exact_real_squaring_m6_5",
+            "fixed_point_unclipped_squaring_neg_ctrl"
+          ],
+          "endpoint_obstruction_eps": 1e-6,
+          "endpoint_surcharge_bits": 0.697
+        },
+        "8A_3c_carleman_uniform_2cue": {
+          "kappa": 2.0,
+          "eta_grid": [1e-2, 1e-3],
+          "n_mc": 65536,
+          "gate_adaptive_risk_ci_hi_mult": 0.30
+        }
+      }
+    }
+  }
+}

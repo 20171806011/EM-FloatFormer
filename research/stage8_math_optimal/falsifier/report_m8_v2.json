@@ -1,0 +1,70 @@
+{
+  "target": "M8_DRAFT.md v2.1 (#48)",
+  "verdict": "CERTIFIED_PASS_ZERO_COUNTEREXAMPLES",
+  "violations": [],
+  "thm1": {
+    "q_shift_le_Q_violations": 0,
+    "gauss_max2_mc_vs_1p2overpi_err": 0.004405262850879055,
+    "laurent_massart_mgf_violations": 0,
+    "gauss_max_chi2_ub_violations": 0,
+    "thm1b_i_rho_bound_violations": 0
+  },
+  "thm2": {
+    "multi_active_markov_3pl_violations": 0,
+    "pilot_bit_hoeffding_violations": 0,
+    "full_circle_alternating_kl_max_err": 0.0
+  },
+  "thm3_4b": {
+    "binary_4tier_hierarchy_violations": 0,
+    "min_gap_R_WZ_minus_twosided": 0.0006366394719281576,
+    "min_gap_R_RA_minus_R_WZ": 0.00012985698598693036,
+    "three_bin_hit_converse_violations": 0,
+    "three_bin_strictly_tighter_than_2bin": true,
+    "binary_blind_llr_cutoff_violations": 0
+  },
+  "thm4a": {
+    "three_region_violations_200_trials": 0,
+    "region_counts": {
+      "A": 62,
+      "B": 65,
+      "C": 73
+    },
+    "sign_cache_beats_D_fusion_violations": 0,
+    "sign_cache_scaling_rows": [
+      {
+        "s": 0.03,
+        "delta_sign": 0.003732116880057186,
+        "delta_fusion": 0.002477064220183486,
+        "ratio_sign_over_fusion": 1.5066694071341975,
+        "delta_sign_over_s_3_2": 0.7182462284493876
+      },
+      {
+        "s": 0.01,
+        "delta_sign": 0.0007198477551298293,
+        "delta_fusion": 0.0002912621359223301,
+        "ratio_sign_over_fusion": 2.471477292612414,
+        "delta_sign_over_s_3_2": 0.7198477551298293
+      },
+      {
+        "s": 0.003,
+        "delta_sign": 0.00011837502157554482,
+        "delta_fusion": 2.67591674925669e-05,
+        "ratio_sign_over_fusion": 4.423718398878693,
+        "delta_sign_over_s_3_2": 0.7204074395787403
+      },
+      {
+        "s": 0.001,
+        "delta_sign": 2.2786337758980776e-05,
+        "delta_fusion": 2.9910269192422736e-06,
+        "ratio_sign_over_fusion": 7.618232257419239,
+        "delta_sign_over_s_3_2": 0.7205672685227612
+      }
+    ]
+  },
+  "thm5": {
+    "bpsk_4th_cumulant_exact_err": 3.885780586188048e-15,
+    "bhattacharyya_small_1mrho_rel_err_at_1e-4": 0.001995287902075638,
+    "stale_nll_positivity_violations": 0,
+    "confounding_negative_weight_violations": 0
+  }
+}
