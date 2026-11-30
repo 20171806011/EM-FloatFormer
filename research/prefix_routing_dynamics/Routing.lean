@@ -44,6 +44,17 @@ abbrev Row := ℚ × ℚ
 def retain (a b : ℚ) (x : Row) : Row :=
   ((x.1*a + x.2*b)*a, (x.1*a + x.2*b)*b)
 
+/-- In a rational unit frame the retained-ray projector is exactly the
+Gated-DeltaNet erase with beta=1 and perpendicular key (-b,a). -/
+theorem retain_is_erase (a b s t : ℚ) (h : a*a+b*b=1) :
+    retain a b (s,t) =
+    (s - (s*(-b)+t*a)*(-b), t - (s*(-b)+t*a)*a) := by
+  apply Prod.ext
+  · change (s*a+t*b)*a = s - (s*(-b)+t*a)*(-b)
+    linear_combination s * h
+  · change (s*a+t*b)*b = t - (s*(-b)+t*a)*a
+    linear_combination t * h
+
 def pair (a b : ℚ) (x : Row) : Row := retain 1 0 (retain a b x)
 
 theorem pair_iterate (a b x : ℚ) (n : ℕ) :
@@ -108,6 +119,7 @@ theorem index_cardinality {n : ℕ} {M : Type*} [Fintype M]
 #print axioms erase_nonexpansive
 #print axioms erase_key_increment
 #print axioms update_difference
+#print axioms retain_is_erase
 #print axioms pair_iterate
 #print axioms strict_erasure
 #print axioms strict_witness_noncommutes
