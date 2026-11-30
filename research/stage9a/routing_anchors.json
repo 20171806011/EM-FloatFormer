@@ -1,0 +1,74 @@
+[
+  {
+    "capture_id": "f2450_snr20_QPSK",
+    "anchor_rx_pos": 4000000.717744379,
+    "anchor_src_sym": 492892,
+    "sps_eff": 4.000002029292535,
+    "bit_alignment": 0,
+    "sha256": "20c521344958acda0cd30dcd0449a41ab16d472e6942bee0d5e539c788c7a4db"
+  },
+  {
+    "capture_id": "f2450_snr10_QPSK",
+    "anchor_rx_pos": 4000003.273988869,
+    "anchor_src_sym": 492871,
+    "sps_eff": 4.000001923272496,
+    "bit_alignment": 0,
+    "sha256": "b91aba4447771e7dfd149515067ee64e1303ae44c6669d65504f17899070f331"
+  },
+  {
+    "capture_id": "f2450_snr0_QPSK",
+    "anchor_rx_pos": 4000001.4816942867,
+    "anchor_src_sym": 493763,
+    "sps_eff": 4.000002092946086,
+    "bit_alignment": 0,
+    "sha256": "7c390cdf2a55f800c2a1ad46e0cdf732630cc9cc3a48ab763d6f39184c3ff615"
+  },
+  {
+    "capture_id": "f708_snr20_QPSK",
+    "anchor_rx_pos": 4000001.7397749024,
+    "anchor_src_sym": 493601,
+    "sps_eff": 4.000002218034584,
+    "bit_alignment": 0,
+    "sha256": "8d05494ec48bae4456f4f96cbfb3a648fc81c9bf161388432e82d05f89b8a361"
+  },
+  {
+    "capture_id": "f708_snr10_QPSK",
+    "anchor_rx_pos": 4000000.456007515,
+    "anchor_src_sym": 493414,
+    "sps_eff": 4.0000021036173665,
+    "bit_alignment": 0,
+    "sha256": "6a7cd6c531d9125a2baa66c391de06d83d1079deebb4cf240a6bf2755051c1d9"
+  },
+  {
+    "capture_id": "f708_snr0_QPSK",
+    "anchor_rx_pos": 4000000.960871691,
+    "anchor_src_sym": 492771,
+    "sps_eff": 4.00000209393422,
+    "bit_alignment": 0,
+    "sha256": "1b7815e226e3ececc50f9a9027a5e15f3fbd09514bb86889b912ba51596c4b85"
+  },
+  {
+    "capture_id": "f433_snr20_QPSK",
+    "anchor_rx_pos": 4000002.3574077785,
+    "anchor_src_sym": 235640,
+    "sps_eff": 4.000001561883662,
+    "bit_alignment": 1,
+    "sha256": "379753c9b2f1d151d3228b7d8661a9d79e2ac182116ceb22f5b26275483b3e17"
+  },
+  {
+    "capture_id": "f433_snr10_QPSK",
+    "anchor_rx_pos": 4000003.2122689085,
+    "anchor_src_sym": 492790,
+    "sps_eff": 4.000002020701151,
+    "bit_alignment": 0,
+    "sha256": "103d64391bd4dd85ac249bc6f75a5503c92a365e99e7d43bbe4a7d8774786b00"
+  },
+  {
+    "capture_id": "f433_snr0_QPSK",
+    "anchor_rx_pos": 4000003.3067990313,
+    "anchor_src_sym": 235845,
+    "sps_eff": 4.000001454072232,
+    "bit_alignment": 1,
+    "sha256": "98d19a36fbc990d9fd7214eb7855482703f76650b5fca7ef1d513730e9541d54"
+  }
+]

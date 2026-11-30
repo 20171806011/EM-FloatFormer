@@ -1,0 +1,2519 @@
+{
+  "codebooks": {
+    "f2450_snr0_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "f2450_snr10_QPSK": {
+      "1": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "2": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "f2450_snr20_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "f433_snr0_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "f433_snr10_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "f433_snr20_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "f708_snr0_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "f708_snr10_QPSK": {
+      "1": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "f708_snr20_QPSK": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "ofdm": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "pluto": {
+      "1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "2": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "query_ids": [
+    0,
+    1,
+    2
+  ],
+  "rows": [
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "efee804c410a2825"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "66e3aa7f3db342ad"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "8fe2389ebae8d172"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "c7429423dcd1aa96"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "f417d7a2e51fbe74"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "91a79bcae51ae317"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "ofdm",
+      "id": "62f97d96394f9055"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "88aa2706b2649174"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "ofdm",
+      "id": "9fefeacd6c7b9db3"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "aecb34f51ab74461"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "ofdm",
+      "id": "100cd9c371f53139"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "def8af1cbc6c8bbd"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "ofdm",
+      "id": "6a1e2a0d1e7077e8"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "7883989b60501acf"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "d1fe4fde84e1dafc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "878e479f10f2fb7b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "85d74bfc281933b4"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "ofdm",
+      "id": "710206c4d55f51d0"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "031bc97c466de6c8"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "c3c8eb2d3fe92e16"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "49bf75b186b97833"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "ofdm",
+      "id": "d598b13581727bd0"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "28e08a2c1997cb79"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "e84d81d114e2c33d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "ofdm",
+      "id": "f9a7851908d76744"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "19b434906e433082"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "ofdm",
+      "id": "337a856691038566"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "feb7b5883ce7084f"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "52075901c06be748"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "984268f405feac9d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "ofdm",
+      "id": "147316b54dd5bcf5"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "ofdm",
+      "id": "52c1c76f92e27cf6"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "d5c611f857829b51"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "06eb54788d249a7e"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "d25c320a185c8014"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "714034d04244155f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "b7013c33b2d2f722"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "193423cd265c0a0f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "85424f211550e06e"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr20_QPSK",
+      "id": "3be0e5c2e0547b09"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr20_QPSK",
+      "id": "d0a58891b0d7675a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "b64774f8e717a679"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "e844a0c5ad636773"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr20_QPSK",
+      "id": "ff3e1320c2bb9a7f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "33a547b3c42439c6"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "056de3c0db8c129e"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr20_QPSK",
+      "id": "de44ae0f258bd0b8"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "b37ed97c73a074be"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "af59c99b2c5ff5ac"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "4bdda8a10338e872"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "1580799738e83332"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "f1d9b20dc1b3fd70"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "2dad62dcdbb726aa"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "8f584f00818c3960"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "5e0e3e31c9ec0e44"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "4943cde969e756cc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr20_QPSK",
+      "id": "6b8072adb7175076"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "cfa7aad0290983c1"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "35b3863038930563"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "ff1fe9e40747fa6a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "bd56e8f5a860ecac"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "65422a3cf035e725"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "dd521afb3c24e431"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr20_QPSK",
+      "id": "4affcde8831785a7"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "189c8336328d7d6f"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "545b725d6117334a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr10_QPSK",
+      "id": "cb15eef22014e96a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "b1f9009aad76b4dc"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "a194a2bebf94f8ea"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "2af6047bb9568aef"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr10_QPSK",
+      "id": "054188f38c12a2c6"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "42a91dd8c7a0b9e5"
+    },
+    {
+      "cache1": 0,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "b526c6877e981321"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "7e494395c9147540"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr10_QPSK",
+      "id": "20c298271280513f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "2f5531548c05033a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "aacca463ad7cef1d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr10_QPSK",
+      "id": "5e9818d05253bde1"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "e406131331e051ed"
+    },
+    {
+      "cache1": 0,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "de4dd4cd454f424d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr10_QPSK",
+      "id": "02f90df49a2bc146"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr10_QPSK",
+      "id": "5c7108b5e05b537b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "1a9f2b2b67ed4530"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr10_QPSK",
+      "id": "85e45135091b19c7"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "eeedd443e0d78c0b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "33994a288c883a73"
+    },
+    {
+      "cache1": 0,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "be5c8e44521c7ae4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr10_QPSK",
+      "id": "c8cac704efbcaadf"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "0c64512f09e8e076"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr10_QPSK",
+      "id": "e60547b9a27ac6bb"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr10_QPSK",
+      "id": "0c3422a7575602f8"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "21fb161c9cf1ae27"
+    },
+    {
+      "cache1": 0,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "c07e342bad5294ea"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr10_QPSK",
+      "id": "1ba8d39f07d51c95"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f2450_snr10_QPSK",
+      "id": "95eb870ba6e4f8da"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr10_QPSK",
+      "id": "30c4c88e5563ec5d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "6dd4ae1288ef2bed"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr0_QPSK",
+      "id": "9e0327bd6de51279"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "446dd12a9f081b65"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "2bc47ebace8611c7"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "568eef6f9ec6eab1"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "d9c625c0737130d7"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "c3e8cf6c12e98e3b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "aebc7152bd2a58df"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "e97f71a563824d96"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "e99ca4ab9a47993b"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "e8a209c3df81efc8"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "a5700aae370fe25a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "e4f77f00b7c0f33b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "b93b2cdcff61ffd4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "7dd5c92d5a07b19d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "3f442f5acebd11bf"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr0_QPSK",
+      "id": "3315c0cae666246f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "0e11bcf02c078e22"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "4a383e99d8799887"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr0_QPSK",
+      "id": "45463e23e31f9fee"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr0_QPSK",
+      "id": "62474dbc848c1bdf"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "ae71342b81a5fd3f"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "5106500ec86ebfda"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "6854db41cf5cb678"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "e18f1460394fea4f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "97b75c62d7354e39"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f2450_snr0_QPSK",
+      "id": "f055dea15f87e466"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "657fcb60f7a9b855"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f2450_snr0_QPSK",
+      "id": "1cf37784f2da462e"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr0_QPSK",
+      "id": "8f1d472b38b75694"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f2450_snr0_QPSK",
+      "id": "fe6b007b7d06d5d9"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f2450_snr0_QPSK",
+      "id": "7fbb7284c50e055a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "de1bacf6a1052f80"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "1692f92c324817c6"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "ec066485207e166c"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "ccb72b8cd24f8f5a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "dcf1dcf3c8b48b8b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "5f7d93d65928a098"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "6529f34d103ced52"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "0bf087b2a0c73050"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "c671c88a1091f571"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "f975b371bb8262e4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "1b3d5c44553940c4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "4aa4668794f99ccc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "c10ca4e9eb3cdf42"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "a1a504f5aeebb32a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "41557460e123c3d1"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "12ff3ba5b3ca79b3"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "23a81e47a5efc63a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "e9546d7ed57397ed"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "4b775962b5e1c12a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "484dceab3288009e"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "f9ad3b7955dafa48"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "2e9cb44e685867db"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "c6f52f0447a9fa36"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "4145ac8fd6da25b0"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "59d969d49b27137b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "19d1d1a37c18097f"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "fc46c5aff3c0023a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "bdef5e3e7ed095a9"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "4f440a66ddfdb717"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "28bf9252af21b52d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "600a27749837c0be"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr20_QPSK",
+      "id": "b20292affe64b323"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "3674edc2c99ee5e7"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "11222c9ca4cf582d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "12db2512fa87e0dc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr10_QPSK",
+      "id": "fb8b4273ff2ec78d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr10_QPSK",
+      "id": "e52bf5c662c8b620"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr10_QPSK",
+      "id": "5e81e03dc2ad9400"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "dca221312a581dd3"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "3a127778f7d8f4c6"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "8dc6e9645efaa303"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr10_QPSK",
+      "id": "89ad95c4abe6d282"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "7b45bc5bf4ee4cf5"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f708_snr10_QPSK",
+      "id": "6987c4c168c3d1f4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f708_snr10_QPSK",
+      "id": "31e507f3dbd21a18"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "2d7b3cf1b3cf8e5a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "3d708d13ae447efc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "c5bbba722c657ac7"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "48ae795f0ce29a40"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "6b3ac0bf9dee19fb"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "db181248be747fa2"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "4b0ba7214f2b8dbf"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "bda1e691935ecc6d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "4bdcdb13aebcc8c3"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr10_QPSK",
+      "id": "4f8ae0ef944af999"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "911a549b3799f483"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "874fba77f4bca7dc"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "4054a78d2ba616df"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr10_QPSK",
+      "id": "6909e5d1a2660e16"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f708_snr10_QPSK",
+      "id": "d35cf510abf2097d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "6cb8ff8e188e7677"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr10_QPSK",
+      "id": "fb5861e852d440bc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr10_QPSK",
+      "id": "bd5d39001d9f4646"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f708_snr10_QPSK",
+      "id": "3f5c648db9d0d993"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "f96453ce996c458d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr0_QPSK",
+      "id": "cbc8964b2eb44a11"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "3fdd0ab6119c543e"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "6edae8a3731fa7a0"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "c9127ae6b7034e4e"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr0_QPSK",
+      "id": "a8083834a9743c01"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "4ca5b35aed2b5e10"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "86b8e9610503bc83"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "dccd677fbf13343b"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "fd6bd0ed91396380"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "001887ffa0d12533"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "dd64aa2af905a588"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "1bd3fba81d14cc08"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "5cc9d0ef10945e19"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr0_QPSK",
+      "id": "c5225aa572e032c0"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "5a8f90e450ada269"
+    },
+    {
+      "cache1": 0,
+      "cache2": 3,
+      "fold": "f708_snr0_QPSK",
+      "id": "67905ef6f94af4f4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "544a412f57a21add"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "991a19752d279314"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "3fa7400b16be46a5"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f708_snr0_QPSK",
+      "id": "dfa7e516c5368ecb"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "a780efd21ae52e77"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "04b8898b4428e972"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr0_QPSK",
+      "id": "334e3bc1603b3e02"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "89d86e9d5c78f311"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "983151254f918921"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "7f0a0288832276fa"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "83486a0f5a60cb5b"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f708_snr0_QPSK",
+      "id": "c76a768790a7854a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "9f0ed12cfa2aad53"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f708_snr0_QPSK",
+      "id": "71c256ebf831d659"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f708_snr0_QPSK",
+      "id": "ab8705c0773ea2b3"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "39de8075af0efc27"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "2a01256f4412c03b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "ebe3311d17bf07dd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "79d181ced273c004"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "ce62a5f66e473175"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "d30c335b14afe1f7"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "b3dbd621753bec75"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "fdc55537a6259734"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "e82e0d1c77fb72d1"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "d8e3854bf2828025"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "91a71cd49e7f904d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "01bfc7ca6324658d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "e7339db6d6fe6dc6"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "c0ae41ab1eafd879"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "c97a9a10eb346cb9"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "9b67fe2a8e1efafc"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "92506d84b43f5697"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "fd3a9a12967664fd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "51de76a3b6b0e5df"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "83b11785dd1b3398"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "eeb5d95e61924748"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "5580a0f5b33b9820"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "ad6df04f426630fd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "755a1558113320d9"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "ec130f5016055fb9"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "d05846ce5b0d77c7"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "cadc5c0787056ded"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "55120cd2527e3360"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "ef8019de1142eaa3"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "c488018e700758de"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "bd36b9f93cb4a6cd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr20_QPSK",
+      "id": "e6c93c2404aef69f"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "c03c6374dbb961e9"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "d456deb768435fd8"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "2fda3e236f69a3da"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "2cba890bc6fee92a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "0d7024dc36be0512"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "66ee6fdbb9d61731"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "d18f754e63979056"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "0f75193a1f16849a"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "3a054e8dbd99d914"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "6293332f1205317f"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "1a052078af44d44b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "58882186938af770"
+    },
+    {
+      "cache1": 1,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "f97659ef44815080"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "8e12c97714e5bd76"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "2030fb6ed9c4fcc0"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "8cc79af0b0831a53"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "40fa841724683d15"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "bf8932708279618a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "85286a1c562a3543"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "190646e8259caf42"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "959f24bfa01f6d7d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "94c6ff64df2cfbc8"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "72e63574870d06bd"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "3db009602f2c8116"
+    },
+    {
+      "cache1": 0,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "a3616ee53280e3b5"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr10_QPSK",
+      "id": "cb08e77349e91654"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "bbe29afe972dfdd1"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr10_QPSK",
+      "id": "60e54d9caf333b25"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "6f350178135ea06d"
+    },
+    {
+      "cache1": 1,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "9b825c78521035dd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 2,
+      "fold": "f433_snr10_QPSK",
+      "id": "68c1ea917f1658c6"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr10_QPSK",
+      "id": "05cf996665104c96"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "ccc922d9dc92db40"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "fab299814e5cd891"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "9a1953998ff716f4"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "36145eef6ee58361"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "97a0209b6f724404"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "f6b5c6aa584aed79"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "8960b252cb2db1e7"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "d6a03283ffed306e"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "309a3076dfbcd729"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "284f9d9e76944d07"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "37cd4d33c50d3ac2"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "2ba12dd506db40cb"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr0_QPSK",
+      "id": "835f9d711e459031"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "c7637d1c911a1f60"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "d4eedafbeab1be23"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "b430581507dbd8d3"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "50bc50701ccc9baa"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr0_QPSK",
+      "id": "317f830088f31d1c"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "4f205f57290fa783"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "ca1834f1920ea672"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "96e0f81da645ba30"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr0_QPSK",
+      "id": "fb4f246fa54970f7"
+    },
+    {
+      "cache1": 1,
+      "cache2": 1,
+      "fold": "f433_snr0_QPSK",
+      "id": "3c406ce4afe4f8af"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr0_QPSK",
+      "id": "d58cc51bada7bc0d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "f433_snr0_QPSK",
+      "id": "82fc50c9e97cbdd3"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "66d1acdcd7c986bc"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "223b042d4d2ff2f8"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "7e175feee97e0346"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "b2b57746f4f3d108"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "8e8e3929f67b06f1"
+    },
+    {
+      "cache1": 1,
+      "cache2": 2,
+      "fold": "f433_snr0_QPSK",
+      "id": "d8682a20351931b4"
+    },
+    {
+      "cache1": 1,
+      "cache2": 3,
+      "fold": "f433_snr0_QPSK",
+      "id": "ac4fd46552c2b23d"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "a090f50d74178fea"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "1a5c2f82ebed248c"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "4b751e9620567111"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "ab43e2a4a7575b44"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "861830bf12a28525"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "fcdc25e616b658f4"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "5ad5435f7c788e3c"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "ae69f2d4b4216336"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "e2d5d27a60f0dc92"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "5ed3a89204b209c9"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "318fcbf44fdf1b99"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "59f05f3d55e612cd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "9d43a6fac0aafc6a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "9a94354a94fc6904"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "1944834b8194bb82"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "e49cba0fd1f806f5"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "8e2b594aa8f3f3dd"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "212ba67eaed0c699"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "c04d3bcb8e07681b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "633c4a9da4253771"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "b3d3df55740debc5"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "a48aaa5a53e96a35"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "7d6cdface79e37da"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "3bd3632f7344d258"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "c98dde4b7c24d87b"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "feff32e626744470"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "7a9989cccb68d806"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "af9133f739254c0a"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "5cebc97e6931f1a8"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "a16883d56efd5f37"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "02544a6d9cc8bf17"
+    },
+    {
+      "cache1": 0,
+      "cache2": 0,
+      "fold": "pluto",
+      "id": "59bc647739bfaaaf"
+    }
+  ]
+}

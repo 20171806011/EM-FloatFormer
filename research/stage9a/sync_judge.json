@@ -1,0 +1,78 @@
+{
+  "source_commit": "1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77",
+  "original_path": "research/realdata_cttc_qpsk/results/capture_anchors.json",
+  "sessions": {
+    "f2450_snr20_QPSK": {
+      "anchor_rx_pos": 4000000.717744379,
+      "anchor_src_sym": 492892,
+      "sps_eff": 4.000002029292535,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -1230.2398681640625,
+      "raw_sha256": "c6596f98fd9705c475b8b07340facb6ad7dbc4906e6f196ac2f207a275544ab1"
+    },
+    "f2450_snr10_QPSK": {
+      "anchor_rx_pos": 4000003.273988869,
+      "anchor_src_sym": 492871,
+      "sps_eff": 4.000001923272496,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -1173.0194091796875,
+      "raw_sha256": "3d56b0f14b97755ecdfae2011f011165a6837c2caa363a9cbfaedc0dfcd53d0c"
+    },
+    "f2450_snr0_QPSK": {
+      "anchor_rx_pos": 4000001.4816942867,
+      "anchor_src_sym": 493763,
+      "sps_eff": 4.000002092946086,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -1283.6456298828125,
+      "raw_sha256": "14cdb93e54351c5d9b2ac254a4f670863dd4a83bfa7ed48695186d64bf2460d2"
+    },
+    "f708_snr20_QPSK": {
+      "anchor_rx_pos": 4000001.7397749024,
+      "anchor_src_sym": 493601,
+      "sps_eff": 4.000002218034584,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -391.0064697265625,
+      "raw_sha256": "1f2b2b22c2345df8b2e67f0a7a44e525a65615723cf878eb63f231dc302e2436"
+    },
+    "f708_snr10_QPSK": {
+      "anchor_rx_pos": 4000000.456007515,
+      "anchor_src_sym": 493414,
+      "sps_eff": 4.0000021036173665,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -373.84033203125,
+      "raw_sha256": "962c8e5a41d8d4b6827dc8c6ef09bb7a931d1ae4c19c89203794bf1b482cb21e"
+    },
+    "f708_snr0_QPSK": {
+      "anchor_rx_pos": 4000000.960871691,
+      "anchor_src_sym": 492771,
+      "sps_eff": 4.00000209393422,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -371.9329833984375,
+      "raw_sha256": "6f67ca836a315aafa5e00328a54fae5a0e350dac96d4e9070012205fb24062dd"
+    },
+    "f433_snr20_QPSK": {
+      "anchor_rx_pos": 4000002.3574077785,
+      "anchor_src_sym": 235640,
+      "sps_eff": 4.000001561883662,
+      "bit_alignment": 1,
+      "offline_cfo_med_hz": -167.8466796875,
+      "raw_sha256": "058e3fa662941648faac9512e2b0695a81fd5d9cdcab62bfb6c245d394c4a01c"
+    },
+    "f433_snr10_QPSK": {
+      "anchor_rx_pos": 4000003.2122689085,
+      "anchor_src_sym": 492790,
+      "sps_eff": 4.000002020701151,
+      "bit_alignment": 0,
+      "offline_cfo_med_hz": -219.3450927734375,
+      "raw_sha256": "d635beed43c87efd7cbf6988157296d8259c556c34c6c3594d345eec539bf085"
+    },
+    "f433_snr0_QPSK": {
+      "anchor_rx_pos": 4000003.3067990313,
+      "anchor_src_sym": 235845,
+      "sps_eff": 4.000001454072232,
+      "bit_alignment": 1,
+      "offline_cfo_med_hz": -158.3099365234375,
+      "raw_sha256": "84f47c34c7daac92412742af7133ac984b2e713408b8b6e57665708c07a64e43"
+    }
+  }
+}

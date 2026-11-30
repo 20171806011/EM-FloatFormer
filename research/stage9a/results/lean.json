@@ -1,0 +1,55 @@
+{
+  "build_arguments": [
+    "-j1",
+    "-DwarningAsError=true",
+    "SharedRouting.lean"
+  ],
+  "lean_version": "4.36.0",
+  "public_theorems": {
+    "EMFloatFormer.Stage9A.antipodalFibreZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.binaryPilotReliability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.codebookMonotone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.codewordMarginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.optimalSharedEncoder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.oracleWordRegret": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.relativeUnitRotation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.winnerDominates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EMFloatFormer.Stage9A.winnerMember": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

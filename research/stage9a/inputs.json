@@ -1,0 +1,159 @@
+{
+  "sources": {
+    "pluto": "https://doi.org/10.17632/k72b4pnc5g.1",
+    "cttc": "https://doi.org/10.5281/zenodo.4895133",
+    "ofdm": "https://github.com/rikluost/sdr_ofdm_dataset_v1/tree/6f9821d6390d212884fea3d6621267ebe70c7246"
+  },
+  "files": [
+    {
+      "name": "cttc/work/data/f2450_snr0_QPSK/config.txt",
+      "bytes": 287,
+      "sha256": "111e8a12b35d5529e8e49c781de80d2ad05172e73ef2e65f747229ad0f63bf07"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr0_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "14cdb93e54351c5d9b2ac254a4f670863dd4a83bfa7ed48695186d64bf2460d2"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr0_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "7c390cdf2a55f800c2a1ad46e0cdf732630cc9cc3a48ab763d6f39184c3ff615"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr10_QPSK/config.txt",
+      "bytes": 287,
+      "sha256": "b9dde9083a6b228929913b577f2bfc2e2e9e50a61638a0dbe68bc7fccf6cd221"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr10_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "3d56b0f14b97755ecdfae2011f011165a6837c2caa363a9cbfaedc0dfcd53d0c"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr10_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "b91aba4447771e7dfd149515067ee64e1303ae44c6669d65504f17899070f331"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr20_QPSK/config.txt",
+      "bytes": 287,
+      "sha256": "7e9e6ff2af0f10f2cf0a47679394a6443a1fb8051c6e0c61acacd29c55a5389e"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr20_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "c6596f98fd9705c475b8b07340facb6ad7dbc4906e6f196ac2f207a275544ab1"
+    },
+    {
+      "name": "cttc/work/data/f2450_snr20_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "20c521344958acda0cd30dcd0449a41ab16d472e6942bee0d5e539c788c7a4db"
+    },
+    {
+      "name": "cttc/work/data/f433_snr0_QPSK/config.txt",
+      "bytes": 285,
+      "sha256": "8f9b54ba0153ae3f9e53a6ba6e231708934c7a1b42957120ee122ebe5ec9aeca"
+    },
+    {
+      "name": "cttc/work/data/f433_snr0_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "84f47c34c7daac92412742af7133ac984b2e713408b8b6e57665708c07a64e43"
+    },
+    {
+      "name": "cttc/work/data/f433_snr0_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "98d19a36fbc990d9fd7214eb7855482703f76650b5fca7ef1d513730e9541d54"
+    },
+    {
+      "name": "cttc/work/data/f433_snr10_QPSK/config.txt",
+      "bytes": 285,
+      "sha256": "a68edb1cd13814063a1c2036722cc57209f60868a4517dfe884eefd31cf51c42"
+    },
+    {
+      "name": "cttc/work/data/f433_snr10_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "d635beed43c87efd7cbf6988157296d8259c556c34c6c3594d345eec539bf085"
+    },
+    {
+      "name": "cttc/work/data/f433_snr10_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "103d64391bd4dd85ac249bc6f75a5503c92a365e99e7d43bbe4a7d8774786b00"
+    },
+    {
+      "name": "cttc/work/data/f433_snr20_QPSK/config.txt",
+      "bytes": 285,
+      "sha256": "8c9a105246bcb27949fd1717029edaa1079264868316248fbab8825fa1087ab2"
+    },
+    {
+      "name": "cttc/work/data/f433_snr20_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "058e3fa662941648faac9512e2b0695a81fd5d9cdcab62bfb6c245d394c4a01c"
+    },
+    {
+      "name": "cttc/work/data/f433_snr20_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "379753c9b2f1d151d3228b7d8661a9d79e2ac182116ceb22f5b26275483b3e17"
+    },
+    {
+      "name": "cttc/work/data/f708_snr0_QPSK/config.txt",
+      "bytes": 285,
+      "sha256": "4312bb95378d0d9c4fe67f57267a256de9834459a59e6d636e58edcd8ab52a6d"
+    },
+    {
+      "name": "cttc/work/data/f708_snr0_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "6f67ca836a315aafa5e00328a54fae5a0e350dac96d4e9070012205fb24062dd"
+    },
+    {
+      "name": "cttc/work/data/f708_snr0_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "1b7815e226e3ececc50f9a9027a5e15f3fbd09514bb86889b912ba51596c4b85"
+    },
+    {
+      "name": "cttc/work/data/f708_snr10_QPSK/config.txt",
+      "bytes": 285,
+      "sha256": "e9133b9cf31bcee6c36eb5f10e4da78cf60129f2fce22de1f0d9e4cd3917b0c3"
+    },
+    {
+      "name": "cttc/work/data/f708_snr10_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "962c8e5a41d8d4b6827dc8c6ef09bb7a931d1ae4c19c89203794bf1b482cb21e"
+    },
+    {
+      "name": "cttc/work/data/f708_snr10_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "6a7cd6c531d9125a2baa66c391de06d83d1079deebb4cf240a6bf2755051c1d9"
+    },
+    {
+      "name": "cttc/work/data/f708_snr20_QPSK/config.txt",
+      "bytes": 285,
+      "sha256": "a4569e6bce65a47dc227470f36b7d1607db32a1049011bda3440d296cc1b21e5"
+    },
+    {
+      "name": "cttc/work/data/f708_snr20_QPSK/file_1.dat",
+      "bytes": 176015264,
+      "sha256": "1f2b2b22c2345df8b2e67f0a7a44e525a65615723cf878eb63f231dc302e2436"
+    },
+    {
+      "name": "cttc/work/data/f708_snr20_QPSK/file_2.dat",
+      "bytes": 176015264,
+      "sha256": "8d05494ec48bae4456f4f96cbfb3a648fc81c9bf161388432e82d05f89b8a361"
+    },
+    {
+      "name": "cttc/work/sources/source_QPSK.dat",
+      "bytes": 1000000,
+      "sha256": "6dc9635b72b34f2d792f7ec6522a0450181397fb616262b629ee593e35f3f1cb"
+    },
+    {
+      "name": "ofdm/ofdm_valset_4_8_sdr.pth",
+      "bytes": 27684430,
+      "sha256": "e760079a888f37d8c33b21f327646930b4f2cb4511e8a309bcde22c6b1332058"
+    },
+    {
+      "name": "pluto/QPSKlink.mat",
+      "bytes": 822762822,
+      "sha256": "c029532908f9702fea4be3ce37d0e1de9138019e12dd06e228abb1b83525f2b7"
+    }
+  ]
+}
