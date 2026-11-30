@@ -1,0 +1,164 @@
+{
+  "erasure": {
+    "angle_rad": [
+      0.6435011087932844,
+      0.9272952180016122
+    ],
+    "key_commutator_spectral_norm": [
+      0.48,
+      0.48000000000000004
+    ],
+    "read_noise_std": 0.1,
+    "curves": [
+      {
+        "cycles": 1,
+        "physical_question_steps": 2,
+        "text_steps": 3,
+        "base_snr": 40.959999999999994,
+        "ungated_snr": 12.960000000000006,
+        "text_joint_kl_nat": 0.004481454216732961,
+        "prefix_only_text_kl_nat": 0,
+        "prefix_only_snr": 40.959999999999994
+      },
+      {
+        "cycles": 2,
+        "physical_question_steps": 4,
+        "text_steps": 6,
+        "base_snr": 16.777216,
+        "ungated_snr": 1.6796160000000018,
+        "text_joint_kl_nat": 0.008962908433465921,
+        "prefix_only_text_kl_nat": 0,
+        "prefix_only_snr": 16.777216
+      },
+      {
+        "cycles": 4,
+        "physical_question_steps": 8,
+        "text_steps": 12,
+        "base_snr": 2.8147497671065604,
+        "ungated_snr": 0.02821109907456007,
+        "text_joint_kl_nat": 0.017925816866931843,
+        "prefix_only_text_kl_nat": 0,
+        "prefix_only_snr": 2.8147497671065604
+      },
+      {
+        "cycles": 8,
+        "physical_question_steps": 16,
+        "text_steps": 24,
+        "base_snr": 0.07922816251426434,
+        "ungated_snr": 0.00000795866110994644,
+        "text_joint_kl_nat": 0.035851633733863686,
+        "prefix_only_text_kl_nat": 0,
+        "prefix_only_snr": 0.07922816251426434
+      },
+      {
+        "cycles": 16,
+        "physical_question_steps": 32,
+        "text_steps": 48,
+        "base_snr": 0.0000627710173538669,
+        "ungated_snr": 6.334028666297399e-13,
+        "text_joint_kl_nat": 0.07170326746772737,
+        "prefix_only_text_kl_nat": 0,
+        "prefix_only_snr": 0.0000627710173538669
+      },
+      {
+        "cycles": 32,
+        "physical_question_steps": 64,
+        "text_steps": 96,
+        "base_snr": 3.9402006196394593e-11,
+        "ungated_snr": 4.011991914547717e-27,
+        "text_joint_kl_nat": 0.14340653493545474,
+        "prefix_only_text_kl_nat": 0,
+        "prefix_only_snr": 3.9402006196394593e-11
+      }
+    ]
+  },
+  "static": {
+    "n": 6,
+    "train_cases": 48,
+    "test_cases": 24,
+    "target": "ternary signed coordinate s*1[i=j]",
+    "methods": {
+      "prefix": {
+        "fitted_gain": 1,
+        "max_test_error": 0,
+        "test_accuracy": 1
+      },
+      "terminal": {
+        "fitted_gain": 1,
+        "max_test_error": 0,
+        "test_accuracy": 1
+      }
+    }
+  },
+  "order": {
+    "n": 6,
+    "state_coordinates": 13,
+    "test_split": "odd Hamming parity of complete word",
+    "train_words": 32,
+    "test_words": 32,
+    "train_cases": 384,
+    "test_cases": 384,
+    "fitted_parameters_per_method": 1,
+    "methods": {
+      "prefix": {
+        "fitted_gain": 2,
+        "test_accuracy": 1
+      },
+      "terminal": {
+        "fitted_gain": 0,
+        "test_accuracy": 0.5
+      },
+      "terminal_full_question_control": {
+        "fitted_gain": 1,
+        "test_accuracy": 1
+      }
+    },
+    "terminal_test_oracle_accuracy": 0.5,
+    "terminal_test_oracle_with_first_two_word_bits": 0.6666666666666666,
+    "query_steps": 13,
+    "block_commutator_spectral_norm": 0.5
+  },
+  "samples": {
+    "channels": 4,
+    "risk": "uniform prior and independent uniform train/test channels",
+    "terminal_observation": "channel and order bit XOR fixed unknown channel mask",
+    "prefix_observation": "order-sensitive routed state",
+    "curves": [
+      {
+        "labels": 0,
+        "prefix_error": 0.5,
+        "terminal_error": 0.5
+      },
+      {
+        "labels": 1,
+        "prefix_error": 0,
+        "terminal_error": 0.375
+      },
+      {
+        "labels": 2,
+        "prefix_error": 0,
+        "terminal_error": 0.28125
+      },
+      {
+        "labels": 3,
+        "prefix_error": 0,
+        "terminal_error": 0.2109375
+      },
+      {
+        "labels": 4,
+        "prefix_error": 0,
+        "terminal_error": 0.158203125
+      },
+      {
+        "labels": 5,
+        "prefix_error": 0,
+        "terminal_error": 0.11865234375
+      },
+      {
+        "labels": 6,
+        "prefix_error": 0,
+        "terminal_error": 0.0889892578125
+      }
+    ]
+  }
+}
