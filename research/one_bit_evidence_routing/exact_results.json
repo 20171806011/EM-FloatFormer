@@ -1,0 +1,43 @@
+{
+  "accuracy_order": [
+    "blind",
+    "one_bit",
+    "full"
+  ],
+  "codebook_checks": {
+    "biased_antipodal": "55/9",
+    "biased_optimum": "25/3",
+    "equal_weight_ratio": {
+      "1": "1",
+      "2": "1/2",
+      "3": "1/2",
+      "4": "3/8"
+    },
+    "instances": 9
+  },
+  "erasure_routing_hits": {
+    "best": "11/16",
+    "encoders": 512,
+    "first_only": "5/8"
+  },
+  "paired_control": {
+    "aligned": {
+      "accuracy_gain": "1/5",
+      "switch": "1"
+    },
+    "reversed": {
+      "accuracy_gain": "-1/5",
+      "switch": "1"
+    }
+  },
+  "with_pilot": [
+    "7/10",
+    "19/25",
+    "41/50"
+  ],
+  "without_pilot": [
+    "7/10",
+    "7/10",
+    "7/10"
+  ]
+}
