@@ -116,6 +116,14 @@ jobs:
             python research/stage9b_sdr_soft_routing/verify_protocol.py --out "$RUNNER_TEMP/stage9b_sdr_protocol.json"
           fi
 
+      - name: Run Stage 9B 4B dissection CPU verification (if present)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d research/stage9b_4b_dissection ]; then
+            python -B research/stage9b_4b_dissection/test_stage9b_4b.py
+          fi
+
       - name: Conditional Stage 9B isolation check and independent blind scoring
         shell: bash
         run: |
