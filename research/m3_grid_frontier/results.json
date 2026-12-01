@@ -1,0 +1,224 @@
+{
+  "arithmetic": {
+    "gap_parameters_e_B_D_tau": [
+      1,
+      32,
+      128,
+      "1/8"
+    ],
+    "residue_lifts_tested": 60852,
+    "robust_gap_counts": {
+      "after_far": 9,
+      "after_near": 51
+    },
+    "smaller_denominators_tested": 2016
+  },
+  "full_action_interval_finite_source": {
+    "distinct_graphs": 7,
+    "endpoint_and_midpoint_samples": 13,
+    "inclusion_minimal_graphs": 5,
+    "middle_times_in_sixteenths_with_endpoints": {
+      "1": {
+        "actions": [
+          "1/12",
+          "1/12",
+          "7/12"
+        ],
+        "optimum": "26701271/3200000000"
+      },
+      "4": {
+        "actions": [
+          "1/12",
+          "1/4",
+          "7/12"
+        ],
+        "optimum": "8309473/400000000"
+      },
+      "8": {
+        "actions": [
+          "1/12",
+          "7/12",
+          "3/4"
+        ],
+        "gaussian_perturbation_radius": "1/1000",
+        "gaussian_pointwise_mse_floor": "548254779055281/6400000000000000000",
+        "optimum": "5162969/160000000"
+      }
+    },
+    "sensor_bin_width": "1/12",
+    "source_grid": "s=i/8, v=j/8, i,j=0..2",
+    "undominated_schedules_per_triple": 125
+  },
+  "geometry": {
+    "action_schedules_per_family": 243,
+    "finite_action_menu_in_sixteenths": [
+      0,
+      8,
+      16
+    ],
+    "five_point_sets": {
+      "dyadic": {
+        "finite_menu_minimum": "7148037/200000000",
+        "identity_all": "16284129/800000000",
+        "identity_best_pair": "7148037/400000000",
+        "minimizing_actions_in_sixteenths": [
+          16,
+          16,
+          16,
+          8,
+          0
+        ],
+        "times_in_sixteenths": [
+          0,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "near_zero": {
+        "finite_menu_minimum": "21444111/800000000",
+        "identity_all": "278408689/9600000000",
+        "identity_best_pair": "361708711/19200000000",
+        "minimizing_actions_in_sixteenths": [
+          8,
+          8,
+          8,
+          8,
+          0
+        ],
+        "times_in_sixteenths": [
+          0,
+          1,
+          2,
+          3,
+          16
+        ]
+      },
+      "uneven": {
+        "finite_menu_minimum": "248997423/6400000000",
+        "identity_all": "41695389/1600000000",
+        "identity_best_pair": "361708711/19200000000",
+        "minimizing_actions_in_sixteenths": [
+          0,
+          0,
+          8,
+          16,
+          16
+        ],
+        "times_in_sixteenths": [
+          0,
+          3,
+          7,
+          12,
+          16
+        ]
+      },
+      "uniform": {
+        "finite_menu_minimum": "7148037/200000000",
+        "identity_all": "7871869/400000000",
+        "identity_best_pair": "29596599/1600000000",
+        "minimizing_actions_in_sixteenths": [
+          0,
+          8,
+          8,
+          16,
+          16
+        ],
+        "times_in_sixteenths": [
+          0,
+          4,
+          8,
+          12,
+          16
+        ]
+      }
+    },
+    "four_point_identity_max": "7148037/200000000",
+    "four_point_mesh_sets_tested": 21,
+    "maximizing_interior_pairs_in_sixteenths": [
+      [
+        6,
+        10
+      ]
+    ],
+    "sensor_bin_width": "1/16",
+    "source_grid": "s=i/8, i=0..3; v=j/8, j=0..2"
+  },
+  "model": "Free-height, finite sensor-bin LP; not Gaussian risk or message counts",
+  "nested_lifts": {
+    "curvature": "F(s)=s+Taylor_25(exp,s) at zero; rational arithmetic",
+    "nonzero_coarse_lifts": 528,
+    "nonzero_target_lifts": 528,
+    "r_sigma_B": [
+      "1/281474976710656",
+      "1/16777216",
+      "1/16384"
+    ],
+    "tested": 528
+  },
+  "ordinate_scale": 100000000,
+  "query_denominator": 16,
+  "scalar_ridge_sublevels": {
+    "counts": [
+      {
+        "three_ridge": 3395,
+        "tolerance": "1/4096",
+        "two_ridge": 637
+      },
+      {
+        "three_ridge": 855,
+        "tolerance": "1/262144",
+        "two_ridge": 80
+      },
+      {
+        "three_ridge": 214,
+        "tolerance": "1/16777216",
+        "two_ridge": 10
+      },
+      {
+        "three_ridge": 54,
+        "tolerance": "1/1073741824",
+        "two_ridge": 2
+      }
+    ],
+    "horizontal_mesh": "1/4+i/32768, 0<=i<=8192"
+  },
+  "triangle": {
+    "all_actions_one_quarter_optimum": "0",
+    "cycle_drift_mod_101": 71,
+    "fourier_modulus": 101,
+    "maximizing_walk_i_j_query": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        16
+      ],
+      [
+        2,
+        0,
+        8
+      ]
+    ],
+    "pair_and_triple_mean_character_energies": [
+      0,
+      2
+    ],
+    "three_query_optimum": "8067043/1200000000",
+    "times_in_sixteenths": [
+      0,
+      8,
+      16
+    ],
+    "two_query_optima": [
+      "0",
+      "0",
+      "0"
+    ]
+  }
+}
