@@ -1,0 +1,207 @@
+{
+  "track": "U4_multisource_spatial_polarimetry",
+  "exp_a_birth_death_association": {
+    "degenerate_S2_birth_death": {
+      "calibrated_marginal_matrix": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "degenerate_likelihood_difference": 0.0,
+      "hard_matcher_S2_pair_error_rate": 0.483,
+      "theoretical_pair_error_floor": 0.5,
+      "calibrated_brier_risk": 0.5,
+      "hard_matcher_brier_risk": 0.966,
+      "brier_doubling_ratio": 1.932,
+      "calibrated_marginal_cross_entropy_nats": 0.693147,
+      "theoretical_ln2_nats": 0.693147,
+      "overconfident_eps1e3_cross_entropy_nats": 3.337,
+      "isolated_source_link_accuracy": 1.0,
+      "death_detection_accuracy": 1.0,
+      "birth_detection_accuracy": 1.0
+    },
+    "distinct_CFO_hungarian_birth_death": {
+      "n_trials": 400,
+      "delta_omega_min_rad_per_sample": 0.006,
+      "mahalanobis_separation": 11.217,
+      "pair_assignment_error_rate": 0.0,
+      "full_scene_birth_death_error_rate": 0.0
+    },
+    "pairwise_swap_and_single_link_law": [
+      {
+        "delta": 1.0,
+        "empirical_single_link_error": 0.3615,
+        "theoretical_single_link_phi_delta_over_2sqrt2": 0.36184,
+        "empirical_lsa_2source_swap": 0.36852,
+        "theoretical_lsa_2source_swap": 0.36454
+      },
+      {
+        "delta": 2.0,
+        "empirical_single_link_error": 0.24218,
+        "theoretical_single_link_phi_delta_over_2sqrt2": 0.23975,
+        "empirical_lsa_2source_swap": 0.14075,
+        "theoretical_lsa_2source_swap": 0.14493
+      },
+      {
+        "delta": 3.0,
+        "empirical_single_link_error": 0.14263,
+        "theoretical_single_link_phi_delta_over_2sqrt2": 0.14442,
+        "empirical_lsa_2source_swap": 0.03255,
+        "theoretical_lsa_2source_swap": 0.03332
+      },
+      {
+        "delta": 4.0,
+        "empirical_single_link_error": 0.07942,
+        "theoretical_single_link_phi_delta_over_2sqrt2": 0.07865,
+        "empirical_lsa_2source_swap": 0.00532,
+        "theoretical_lsa_2source_swap": 0.00467
+      }
+    ],
+    "crlb_window_length_scaling": {
+      "window_lengths": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "cfo_var_empirical": [
+        9.774309e-06,
+        1.103957e-06,
+        1.34449e-07,
+        1.8463e-08
+      ],
+      "cfo_var_rife_boorstyn_crlb": [
+        9.164223e-06,
+        1.144689e-06,
+        1.4306e-07,
+        1.7882e-08
+      ],
+      "cfo_loglog_slope": -3.0182,
+      "amplitude_var_empirical": [
+        0.0007711869,
+        0.0003684714,
+        0.0001945108,
+        0.0001055515
+      ],
+      "amplitude_var_crlb": [
+        0.00078125,
+        0.000390625,
+        0.0001953125,
+        9.76563e-05
+      ],
+      "amplitude_loglog_slope": -0.9529
+    }
+  },
+  "exp_b_codirectional_dualpol_music": {
+    "true_codirectional_doa_deg": 25.0,
+    "jones_orthogonality_abs_inner": 0.0,
+    "scalar_16_ula": {
+      "steering_singular_values": [
+        4.0,
+        0.0
+      ],
+      "steering_rank": 1,
+      "separation_success_rate": 0.0
+    },
+    "colocated_single_dualpol_M1": {
+      "steering_diff_between_minus40deg_and_plus60deg": 0.0,
+      "doa_aperture_zero": true
+    },
+    "dualpol_2pair_ula_M2": {
+      "steering_singular_values": [
+        1.414213562373,
+        1.414213562373
+      ],
+      "steering_rank": 2,
+      "condition_number": 1.0,
+      "separation_success_rate": 1.0,
+      "doa_rmse_deg": 0.0938,
+      "min_polarization_alignment_mean": 0.99907,
+      "min_zf_output_sinr_db_mean": 16.961
+    },
+    "capacity_jacobian_audit": {
+      "ula_M2_K3_2M_minus_1": {
+        "steering_rank": 3,
+        "cov_jacobian_rank": 11,
+        "num_params": 12
+      },
+      "ula_M3_K4_2M_minus_2": {
+        "steering_rank": 4,
+        "cov_jacobian_rank": 16,
+        "num_params": 16
+      },
+      "non_ula_M3_K5_2M_minus_1": {
+        "steering_rank": 5,
+        "cov_jacobian_rank": 20,
+        "num_params": 20
+      }
+    }
+  },
+  "exp_c_coherent_multipath_smoothing": {
+    "true_multipath_doas_deg": [
+      -35.0,
+      5.0,
+      40.0
+    ],
+    "noiseless_exact_ranks": {
+      "raw_M6_rank": 1,
+      "raw_M5_rank": 1,
+      "forward_M5_rank_insufficient": 2,
+      "forward_M6_rank_restored": 3,
+      "fb_M4_rank_insufficient": 2,
+      "fb_M5_rank_restored": 3,
+      "fb_M5_phase_resonant_boundary_rank": 2
+    },
+    "noisy_music_resolution": {
+      "n_trials": 50,
+      "raw_M6_success_rate": 0.0,
+      "forward_M5_success_rate": 0.0,
+      "forward_M6_success_rate": 1.0,
+      "forward_M6_max_doa_rmse_deg": 0.02,
+      "fb_M5_success_rate": 1.0,
+      "fb_M5_max_doa_rmse_deg": 0.0374
+    }
+  },
+  "exp_d_gain_phase_calibration_nullspace": {
+    "true_spatial_freqs_rad": [
+      -0.6,
+      0.85
+    ],
+    "true_doas_deg": [
+      -11.0103,
+      15.6978
+    ],
+    "blind_gauge_invariance": {
+      "injected_phase_slope_shift_rad": 0.42,
+      "shifted_spatial_freqs_rad": [
+        -1.02,
+        0.43
+      ],
+      "waveform_frobenius_diff": 3.070195962671302e-14,
+      "covariance_frobenius_diff": 6.019193501650358e-15,
+      "relative_freq_spacing_diff": 0.0
+    },
+    "one_beacon_resolution": {
+      "beacon_spatial_freq_rad": 0.15,
+      "noiseless_max_freq_error_rad": 4.440892098500626e-16,
+      "snr20db_max_freq_rmse_rad": 0.00171
+    },
+    "two_anchor_spacing_audit": {
+      "q2_shift_pi_anchor0_err": 0.0,
+      "q2_shift_pi_anchor2_err": 2.482534153247273e-16,
+      "q2_shift_pi_anchor1_violation": 2.0
+    },
+    "polarimetric_hv_calibration": {
+      "beacon_45deg_gain_ratio_err": 2.220446049250313e-16,
+      "beacon_45deg_phase_offset_err": 0.0,
+      "beacon_H_only_V_channel_amplitude": 0.0
+    }
+  },
+  "verification_status": "PASS",
+  "failed_assertions": []
+}

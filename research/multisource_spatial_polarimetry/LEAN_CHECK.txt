@@ -1,0 +1,39 @@
+Lean 4 Formal Verification Report — Track U4 (`MultisourcePolarimetry.lean`)
+============================================================================
+
+Toolchain : Lean 4.36.0 + Mathlib4 v4.36.0
+Command   : lake env lean -DwarningAsError=true <module>
+Imports   : Mathlib.Analysis.InnerProductSpace.Basic
+            Mathlib.Data.Matrix.Mul
+            Mathlib.Data.Fintype.Pi
+            Mathlib.Tactic
+Exit Code : 0
+Warnings  : 0
+Sorrys    : 0
+Theorems  : 18 / 18 verified
+Verdict   : VERIFIED BY LEAN 4 KERNEL (standard axioms only)
+
+#print axioms Output (verbatim from Lean 4.36.0 kernel)
+-------------------------------------------------------
+'MultisourcePolarimetry.sr_uniform_perm_error_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.sr_minimax_pair_error_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.uniform_entropy_optimal_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.brier_risk_hard_vs_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.profile_ml_quadratic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.lsa_two_source_swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.lsa_ball_separation_guarantees_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.rife_boorstyn_centered_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.colocated_dualpol_zero_doa_aperture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.scalar_codirectional_rank_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.dualpol_kronecker_inner_and_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.dualpol_music_spurious_null_at_dperp_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultisourcePolarimetry.coherent_outer_product_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.hankel_subarray_vandermonde_restoration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MultisourcePolarimetry.smoothing_min_array_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.fb_rank3_exact_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.ula_phase_slope_gauge_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultisourcePolarimetry.ula_anchors_and_polarimetric_hv_cal' depends on axioms: [propext, Classical.choice, Quot.sound]
