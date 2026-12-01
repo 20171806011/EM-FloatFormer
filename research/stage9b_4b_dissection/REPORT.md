@@ -14,7 +14,7 @@
    - Prefix hard-gating (`m_EM in {0, 1}`, active only on `[0:n_soft]`, strictly `0` on post-prefix and pure-text sequences) enforces **exact `KL == 0.000000 nat`**, `max_abs_logit_diff == 0.0`, `max_abs_h_diff == 0.0`, and `W_pure_nl == 0.0` across all `256` NL guard sequences (`21,768` tokens).
 
 2. **Causal Dissociation Between EM Signal Transfer and Pure-Text Intrusion (Stage 9B-0)**:
-   - FP64 transport-key dissipation analysis ($\bar{W}_{a:b} - W_{a:b}$ with Gram-vs-telescoping discrepancy $\le 6.31 \times 10^{-14}$) shows strong prefix-window dissipation amplification inside the physical discriminant subspace $E^\top (\bar{W}_{a:b} - W_{a:b}) E$: `W_prefix` `accelerated_erasure_fraction = 0.8666` (`subspace_mean_lambda_max = 0.2924`) for prefix hard-gated `S3` and `0.8789` (`0.3517`) for un-gated `S3`, continuing downstream across `W_post_prefix` (`+0.0454` gated vs `-0.0670` ungated) and `W_post_conv` (`+0.0289` gated vs `-0.3835` ungated).
+   - FP64 transport-key dissipation analysis ($\bar{W}_{a:b} - W_{a:b}$ with Gram-vs-telescoping discrepancy $\le 6.31 \times 10^{-14}$) shows strong prefix-window dissipation amplification inside the physical discriminant subspace $E^\top (\bar{W}_{a:b} - W_{a:b}) E$: `W_prefix` `accelerated_erasure_fraction = 0.8666` (`subspace_mean_lambda_max = 0.2924`) for prefix hard-gated `S3` and `0.8789` (`0.3517`) for un-gated `S3`, continuing downstream across `W_post_prefix` (`+0.0454` gated vs `-0.0670` ungated) and `W_post_conv` (`+0.0289` gated vs `-0.0835` ungated).
    - Closed-loop single-factor counterfactual injection (`S0 -> S3` across all tail GDN layers `L24, 25, 26, 28, 29, 30`) reveals a clean mechanistic dissociation:
      - **EM State Readout (`S7` test, frozen `S0` probe)**: injecting `alpha_t` alone recovers **`47.66%`** (`NLL = 1.8646`) and `beta_t` alone recovers **`44.73%`** (`NLL = 1.9050`), whereas `z_t` (`6.45%`) stays at random `1/16` (`6.25%`) chance. Leave-one-out restoration (`S3 -> S0`) collapses every single-factor restoration back to `6.25%–8.59%`, showing multi-factor co-dependence on the `S3` manifold.
      - **Pure-Text KL Intrusion (`21,768` NL tokens)**: `z_t` (**`0.302610 nat`**) and `v_t` (**`0.123809 nat`**) are the dominant single-factor drivers of pure-NL KL divergence under `S0 -> S3` injection, whereas `alpha_t` (`0.010011 nat`) and `beta_t` (`0.013043 nat`) cause minimal standalone NL KL.
@@ -51,7 +51,7 @@ Across all 6 tail Gated-DeltaNet layers (`L24, L25, L26, L28, L29, L30`), telesc
 |---|---|---|---|---|
 | `W_prefix` (`[0, n_soft-1]`) | `0.498982` | `+0.351665` (`0.8789`) | `0.495177` | `+0.292358` (`0.8666`) |
 | `W_post_prefix` (`[n_soft, T-1]`) | `0.242742` | `-0.066951` (`0.2582`) | `0.114071` | `+0.045407` (`0.5774`) |
-| `W_post_conv` (`[n_soft+3, T-1]`) | `0.252339` | `-0.383516` (`0.2470`) | `0.068298` | `+0.028895` (`0.4602`) |
+| `W_post_conv` (`[n_soft+3, T-1]`) | `0.252339` | `-0.083516` (`0.2470`) | `0.068298` | `+0.028895` (`0.4602`) |
 | `W_full_em` (`[0, T-1]`) | `0.238113` | `+0.102663` (`0.3948`) | `0.231862` | `+0.109648` (`0.5717`) |
 | `W_pure_nl` (`[0, T-1]`) | `0.067601` | — | **`0.000000`** | — |
 
@@ -84,6 +84,8 @@ Across all 6 tail Gated-DeltaNet layers (`L24, L25, L26, L28, L29, L30`), telesc
 | `A3_fixed_rule_linear` *(leading)* | `426` | `0` | **`0.520313`** | **`0.692799`** | `0.517188` | `0.537109` | `0.523438` | `0.147888` | `0.578906` |
 | `A3_fixed_rule_bilinear_order_blind` | `14,648` | `0` | `0.514063` | `0.693096` | `0.521875` | `0.523438` | `0.506250` | `0.146029` | `0.592969` |
 
+Test packets (`1,280`) comprise `512` `k=2` order-swapped packets (`swap_pair_id 0..3`, shared `group_id`, 100% `AB != BA` flip; reported in `` `k=2` Swapped Acc ``), `384` `unseen_k3`, and `384` `unseen_k4` packets (non-gating `k=3`/`k=4` `swap_pair_id 10,11,20,21` are excluded from `` `k=2` Swapped Acc `` and increment `group_id` sequentially, with pairs `11` and `20` canceling under trailing `OP_SWAP`).
+
 Real Host `A5` Waveform Counterfactuals (`S3_prefix_hard_gated`):
 - `A5_erased`: `unseen_acc = 0.499219`, `unseen_nll = 0.693236`, `routing_cos2 = 0.116627`
 - `A5_mismatched`: `unseen_acc = 0.495313`, `unseen_nll = 0.693181`, `routing_cos2 = 0.116648`
@@ -112,6 +114,7 @@ Real Host `A5` Waveform Counterfactuals (`S3_prefix_hard_gated`):
   - `L8_last_prose`: `arm1_cttc_diff_vs_0bit = +0.0075` (`95% CI [-0.0136, +0.0286]`, `p = 0.3804`, `INCONCLUSIVE`), `cttc = 0.8517`, `ofdm = 0.9292`, `pluto = 1.0`
   - `S2_F3_multitap`: `arm1_cttc_diff_vs_0bit = -0.00083` (`p = 0.8662`, `INCONCLUSIVE`), `cttc = 0.8433`, `ofdm = 0.9333`, `pluto = 1.0`
   - `S3_prefix_hard_gated`: `arm1_cttc_diff_vs_0bit = +0.0075` (`95% CI [-0.0136, +0.0286]`, `p = 0.3804`, `INCONCLUSIVE`), `cttc = 0.8517`, `ofdm = 0.9292`, `pluto = 1.0`
+  - *Sampling & split note*: `_prepare_task_c_pack(max_rows=1140)` subsamples `60` rows per stratum (`1,140` of `8,940` M1 rows; `4,560` queries across `19` strata). Primary `arm1_natural` `cttc` uses a strict capture-group/acquisition-disjoint split (`4` train groups / `960` queries vs `5` held-out groups / `1,200` queries, `loop_04` only, `n = 5` acquisitions); secondary `arm1_natural` controls (`ofdm`, `pluto`, `240` queries each) are evaluated `100%` in test (`0` train queries, cross-corpus), whereas `arm2_cfo_ramp` (`cttc_cfo_ramp_a/b`, `480` rows / `1,920` queries) uses `is_tr = (i % 4) == 0` (`q0` train vs `q1..q3` test on the same `480` rows with shared `soft_x`). Task C is non-gating.
 - **Exploratory Task B** (`exploratory_only: true`, `excluded_from_gate: true`): terminal active-label minimax error over `m_labels = 0..6` drops `0.5000 -> 0.3750 -> 0.2813 -> 0.2109 -> 0.1582 -> 0.1187 -> 0.0890` vs `prefix_1shot_empirical_acc = 0.498438` (`err = 0.501563`).
 
 ---
