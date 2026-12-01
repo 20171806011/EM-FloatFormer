@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Compiler invocation: lake env lean -DwarningAsError=true (isolated scratch copy)
+Exit code: 0
+
+'UncutDiscovery.geom_sum_phasor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.coherent_null_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.two_tap_destructive_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.dirichlet_kernel_exact_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.coherent_le_segmented_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.segmented_noncentrality_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.chi2_chernoff_exponent_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.laurent_massart_rate_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.md_hellinger_chernoff_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.minimax_second_moment_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.two_stage_error_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.two_stage_expected_macs_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.two_stage_strict_speedup_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UncutDiscovery.coherent_crlb_dominates_segmented' depends on axioms: [propext, Classical.choice, Quot.sound]
