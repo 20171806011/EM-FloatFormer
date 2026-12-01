@@ -1,0 +1,25 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Compiler invocation: lake env lean -DwarningAsError=true (isolated scratch copy)
+Exit code: 0
+
+'LayerSelection.rounded_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.compensate_preprojection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.incompatible_shared_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.coherent_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.quadratic_risk_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.fitted_gain_le_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.exact_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.shifted_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.zero_jitter_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.bias_loses_at_white_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.pure_text_trajectory' depends on axioms: [propext]
+'LayerSelection.equal_sequence_KL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.frame_projection_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.frame_projection_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.frame_projection_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.isotropic_projection_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.split_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.null_split_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.argmax_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerSelection.oracle_regret' depends on axioms: [propext, Classical.choice, Quot.sound]

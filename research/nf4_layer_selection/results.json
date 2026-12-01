@@ -1,0 +1,310 @@
+{
+  "phase": {
+    "read_variance": 0.5,
+    "cycles": 3,
+    "v_grid": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25
+    ],
+    "rows": [
+      {
+        "angle_degrees": 0,
+        "squared_gain": 1.0,
+        "critical_v": 1.0,
+        "early_gains": [
+          0.5,
+          0.444444444,
+          0.4,
+          0.363636364,
+          0.333333333,
+          0.307692308
+        ],
+        "winners": [
+          "early",
+          "early",
+          "early",
+          "early",
+          "tie",
+          "late"
+        ]
+      },
+      {
+        "angle_degrees": 5,
+        "squared_gain": 0.955280059,
+        "critical_v": 0.976775896,
+        "early_gains": [
+          0.494282157,
+          0.439915132,
+          0.396323764,
+          0.360593067,
+          0.330772547,
+          0.305507754
+        ],
+        "winners": [
+          "early",
+          "early",
+          "early",
+          "early",
+          "late",
+          "late"
+        ]
+      },
+      {
+        "angle_degrees": 15,
+        "squared_gain": 0.659667878,
+        "critical_v": 0.764061849,
+        "early_gains": [
+          0.448734906,
+          0.40299427,
+          0.365787202,
+          0.334914665,
+          0.308877185,
+          0.286616035
+        ],
+        "winners": [
+          "early",
+          "early",
+          "early",
+          "early",
+          "late",
+          "late"
+        ]
+      },
+      {
+        "angle_degrees": 30,
+        "squared_gain": 0.177978516,
+        "critical_v": -0.055603985,
+        "early_gains": [
+          0.325544041,
+          0.29501667,
+          0.270237981,
+          0.249673164,
+          0.232295043,
+          0.217389409
+        ],
+        "winners": [
+          "late",
+          "late",
+          "late",
+          "late",
+          "late",
+          "late"
+        ]
+      },
+      {
+        "angle_degrees": 45,
+        "squared_gain": 0.015625,
+        "critical_v": -0.464305938,
+        "early_gains": [
+          0.257692308,
+          0.229885057,
+          0.207633588,
+          0.189422745,
+          0.174242424,
+          0.161393324
+        ],
+        "winners": [
+          "late",
+          "late",
+          "late",
+          "late",
+          "late",
+          "late"
+        ]
+      }
+    ],
+    "late_gain": 0.333333333,
+    "q_critical_at_v_zero": 0.2,
+    "critical_angle_degrees": 29.015883818,
+    "first_strictly_late_cycle_at_30_degrees_v_zero": 3,
+    "matrix_formula_check": "absolute error < 1e-12"
+  },
+  "prefix_gate": {
+    "angle_degrees": 30,
+    "cycles": 6,
+    "text_length": 3,
+    "question_length": 3,
+    "question_state_decay": 0.8,
+    "sites": {
+      "early": {
+        "pure_text_sequence_kl_max_over_words": {
+          "identity": 0.0,
+          "zero": 0.0,
+          "quarter_turn": 0.0
+        },
+        "prefix_disabled_to_identity_logodds_mse": 0.176210321,
+        "full_precision_to_rounded_identity_logodds_mse": 0.11541286
+      },
+      "late": {
+        "pure_text_sequence_kl_max_over_words": {
+          "identity": 0.0,
+          "zero": 0.0,
+          "quarter_turn": 0.0
+        },
+        "prefix_disabled_to_identity_logodds_mse": 0.6832,
+        "full_precision_to_rounded_identity_logodds_mse": 0.0
+      }
+    },
+    "cross_validation": {
+      "seed": 45200,
+      "fold_size": 16384,
+      "sites": {
+        "early": {
+          "twofold_risk": 0.744600438,
+          "optimal_linear_risk": 0.734648116
+        },
+        "late": {
+          "twofold_risk": 0.67877468,
+          "optimal_linear_risk": 0.666666667
+        }
+      }
+    }
+  },
+  "projection_inflation": {
+    "seed": 81300,
+    "n_dev": 128,
+    "shared_rademacher_label_draws": 1024,
+    "fixed_gaussian_designs": 3,
+    "absolute_tolerance": 0.01,
+    "rows": [
+      {
+        "pair": [
+          1,
+          4
+        ],
+        "p": 64,
+        "rank": 64,
+        "projection_trace": 64.0,
+        "expected_gain": 0.5,
+        "empirical_mean_gain": 0.501810833
+      },
+      {
+        "pair": [
+          2,
+          4
+        ],
+        "p": 512,
+        "rank": 128,
+        "projection_trace": 128.0,
+        "expected_gain": 1.0,
+        "empirical_mean_gain": 1.0
+      },
+      {
+        "pair": [
+          3,
+          4
+        ],
+        "p": 2048,
+        "rank": 128,
+        "projection_trace": 128.0,
+        "expected_gain": 1.0,
+        "empirical_mean_gain": 1.0
+      }
+    ]
+  },
+  "split_selection": {
+    "n_dev": 64,
+    "n_fit": 8,
+    "n_eval": 56,
+    "ridge_lambda": 0.25,
+    "alpha": 0.05,
+    "signal_amplitude": 0.2,
+    "target_variance": 1.0,
+    "true_optimal_pair": [
+      0,
+      1
+    ],
+    "null_widths": [
+      64,
+      512,
+      2048
+    ],
+    "plugin_tie_rule": "first pair within 1e-10 of maximum",
+    "split_tie_rule": "first maximizer",
+    "seed_start": 39100,
+    "trials": 24,
+    "plugin_selected_noise_count": 24,
+    "split_selected_signal_count": 24,
+    "simultaneous_site_bound_count": 24,
+    "first_trial": {
+      "seed": 39100,
+      "candidates": [
+        {
+          "pair": [
+            0,
+            1
+          ],
+          "site": "signal",
+          "p": 1,
+          "oracle_gain": 0.961538462,
+          "plugin_gain": 0.965386771,
+          "split_gain": 0.901649102,
+          "conditional_gain": 0.895766955,
+          "epsilon": 0.035059874,
+          "coefficient_norm": 0.710059172
+        },
+        {
+          "pair": [
+            1,
+            4
+          ],
+          "site": "noise",
+          "p": 64,
+          "oracle_gain": 0.0,
+          "plugin_gain": 1.0,
+          "split_gain": -0.140522095,
+          "conditional_gain": -0.163338134,
+          "epsilon": 0.387510782,
+          "coefficient_norm": 0.404151127
+        },
+        {
+          "pair": [
+            2,
+            4
+          ],
+          "site": "noise",
+          "p": 512,
+          "oracle_gain": 0.0,
+          "plugin_gain": 1.0,
+          "split_gain": -0.007377226,
+          "conditional_gain": -0.01486362,
+          "epsilon": 0.106889047,
+          "coefficient_norm": 0.121916446
+        },
+        {
+          "pair": [
+            3,
+            4
+          ],
+          "site": "noise",
+          "p": 2048,
+          "oracle_gain": 0.0,
+          "plugin_gain": 1.0,
+          "split_gain": 0.011167154,
+          "conditional_gain": -0.004029003,
+          "epsilon": 0.054832145,
+          "coefficient_norm": 0.063474425
+        }
+      ],
+      "plugin_choice": [
+        1,
+        4
+      ],
+      "split_choice": [
+        0,
+        1
+      ],
+      "plugin_oracle_regret": 0.961538462,
+      "split_oracle_regret": 0.0,
+      "uniform_epsilon": 0.387510782,
+      "max_abs_split_to_conditional_error": 0.022816039,
+      "clean_fit_gap": 0.065771507,
+      "oracle_regret_upper_bound": 0.840793071,
+      "all_site_confidence_events": true
+    }
+  }
+}
