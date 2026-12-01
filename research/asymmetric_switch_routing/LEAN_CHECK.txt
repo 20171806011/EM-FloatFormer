@@ -1,0 +1,17 @@
+'EMFloatFormer.AsymmetricSwitch.cell_gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.sign_bit_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.two_cell_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.positive_gain_iff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.mismatched_switch_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.median_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.correlated_difference_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.two_extreme_assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.flip_count_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.flip_max_assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.holm_resolution_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.nine_cluster_counts' depends on axioms: [propext]
+'EMFloatFormer.AsymmetricSwitch.nine_cluster_first_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.weighted_signal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMFloatFormer.AsymmetricSwitch.inverse_variance_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
