@@ -120,6 +120,35 @@ class TestHygiene(unittest.TestCase):
             with self.assertRaises(ValueError):
                 hygiene.scan_file_hygiene(root, "bad.json")
 
+    def test_stage9a_windows_collation_matches_immutable_manifest_and_detects_tamper(self) -> None:
+        repo_root = CI_DIR.parent.parent
+        msg = hygiene.verify_stage9a_with_windows_collation(repo_root)
+        self.assertIn("Verified 50 files", msg)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = Path(tmp)
+            s9a = fake_root / "research/stage9a"
+            s9a.mkdir(parents=True)
+            (s9a / "audit.py").write_bytes(
+                (repo_root / "research/stage9a/audit.py").read_bytes()
+            )
+            (s9a / "DATA.md").write_bytes(b"# Data\n")
+            # PureWindowsPath order puts audit.py before DATA.md
+            entries = []
+            for fname in ["audit.py", "DATA.md"]:
+                digest = hashlib.sha256((s9a / fname).read_bytes()).hexdigest()
+                entries.append(f"{digest}  {fname}\n")
+            (s9a / "SHA256SUMS").write_bytes("".join(entries).encode("utf-8"))
+            self.assertIn(
+                "Verified 2 files",
+                hygiene.verify_stage9a_with_windows_collation(fake_root, expected_count=2),
+            )
+
+            # Tampering DATA.md must fail checksum verification
+            (s9a / "DATA.md").write_bytes(b"# Tampered\n")
+            with self.assertRaises(RuntimeError):
+                hygiene.verify_stage9a_with_windows_collation(fake_root, expected_count=2)
+
 
 if __name__ == "__main__":
     unittest.main()

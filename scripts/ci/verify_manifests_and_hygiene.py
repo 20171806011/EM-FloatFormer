@@ -9,7 +9,8 @@ import os
 import re
 import subprocess
 import sys
-from pathlib import Path
+import types
+from pathlib import Path, PureWindowsPath
 
 LEGACY_CRLF_ALLOWLIST = frozenset({"research/stage8_math_optimal/protocol/protocol_math_audit.json"})
 MAX_FILE_BYTES = 25 * 1024 * 1024
@@ -87,21 +88,75 @@ def scan_file_hygiene(repo_root: Path, rel_path: str) -> None:
                 raise ValueError(f"Missing relative link `{target}` in {rel_path}")
 
 
-def run_stage9a_audit(repo_root: Path) -> str:
-    audit_script = repo_root / "research/stage9a/audit.py"
-    proc = subprocess.run(
-        [sys.executable, str(audit_script)],
-        cwd=repo_root,
-        capture_output=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=120,
-        check=False,
+def verify_stage9a_with_windows_collation(repo_root: Path, *, expected_count: int = 50) -> str:
+    """Run Stage 9A audit checks and compare SHA256SUMS using WindowsPath collation.
+
+    research/stage9a/ is strictly immutable, and its SHA256SUMS was generated
+    on Windows where ``sorted(ROOT.rglob("*"))`` uses case-insensitive
+    ``WindowsPath`` ordering. On POSIX, ``PosixPath`` sorts case-sensitively,
+    causing ``audit.py``'s byte-for-byte manifest comparison to reject the valid
+    immutable manifest. Here we load the immutable ``audit.py`` directly, run
+    its exact ``scan_text`` and artifact checks on every file, and verify
+    byte-for-byte equality with ``SHA256SUMS`` under ``PureWindowsPath`` order.
+    """
+    stage9a_root = (repo_root / "research/stage9a").resolve()
+    audit_script = stage9a_root / "audit.py"
+    audit_mod = types.ModuleType("stage9a_audit_immutable")
+    audit_mod.__file__ = str(audit_script)
+    exec(
+        compile(audit_script.read_text(encoding="utf-8"), str(audit_script), "exec"),
+        audit_mod.__dict__,
     )
-    out = (proc.stdout or "") + (proc.stderr or "")
-    if proc.returncode != 0 or "Verified 50 files" not in out:
-        raise RuntimeError(f"research/stage9a/audit.py failed ({proc.returncode}):\n{out}")
-    return out.strip()
+    audit_mod.ROOT = stage9a_root
+
+    allowed_suffixes = {".md", ".py", ".lean", ".json", ".txt", ".jsonl"}
+    allowed_names = {"lean-toolchain", ".gitattributes"}
+
+    files = [
+        p
+        for p in stage9a_root.rglob("*")
+        if p.is_file() and p.name != audit_mod.MANIFEST
+    ]
+    files.sort(key=lambda p: PureWindowsPath(p.relative_to(stage9a_root).as_posix()))
+
+    lines: list[str] = []
+    for path in files:
+        name = path.relative_to(stage9a_root).as_posix()
+        if path.suffix not in allowed_suffixes and path.name not in allowed_names:
+            raise ValueError("unexpected artifact: " + name)
+        if path.is_symlink() or path.stat().st_size > MAX_FILE_BYTES:
+            raise ValueError("external or large artifact: " + name)
+        data = path.read_bytes()
+        audit_mod.scan_text(name, data)
+        lines.append(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
+
+    manifest = "".join(lines).encode("utf-8")
+    manifest_path = stage9a_root / audit_mod.MANIFEST
+    if manifest_path.read_bytes() != manifest:
+        raise RuntimeError("research/stage9a/SHA256SUMS checksum or file inventory mismatch")
+    if len(lines) != expected_count:
+        raise RuntimeError(f"Expected {expected_count} files in research/stage9a, found {len(lines)}")
+    return f"Verified {len(lines)} files; privacy and non-finite hits: 0."
+
+
+def run_stage9a_audit(repo_root: Path) -> str:
+    collated_msg = verify_stage9a_with_windows_collation(repo_root)
+    if os.name == "nt":
+        audit_script = repo_root / "research/stage9a/audit.py"
+        proc = subprocess.run(
+            [sys.executable, str(audit_script)],
+            cwd=repo_root,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=120,
+            check=False,
+        )
+        out = (proc.stdout or "") + (proc.stderr or "")
+        if proc.returncode != 0 or "Verified 50 files" not in out:
+            raise RuntimeError(f"research/stage9a/audit.py failed ({proc.returncode}):\n{out}")
+        return out.strip()
+    return collated_msg
 
 
 def verify_stage8_manifest(repo_root: Path, manifest_rel: str) -> int:
