@@ -14,6 +14,7 @@ from pathlib import Path, PureWindowsPath
 
 LEGACY_CRLF_ALLOWLIST = frozenset({"research/stage8_math_optimal/protocol/protocol_math_audit.json"})
 MAX_FILE_BYTES = 25 * 1024 * 1024
+BINARY_SUFFIXES = frozenset({".png", ".npz", ".npy", ".pt", ".pth", ".pdf"})
 SCAN_PREFIXES = ("research/", ".github/", "docs/", "scripts/")
 
 HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
@@ -52,6 +53,8 @@ def scan_file_hygiene(repo_root: Path, rel_path: str) -> None:
         raise ValueError(f"Symlink not allowed: {rel_path}")
     if path.stat().st_size > MAX_FILE_BYTES:
         raise ValueError(f"Artifact exceeds 25 MiB limit: {rel_path}")
+    if path.suffix.lower() in BINARY_SUFFIXES:
+        return
 
     raw = path.read_bytes()
     text = raw.decode("utf-8")

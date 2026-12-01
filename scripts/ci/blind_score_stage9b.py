@@ -5,12 +5,33 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-FORBIDDEN_HOST_KEYS = frozenset({"table", "codebooks", "truth"})
+FORBIDDEN_HOST_KEYS = frozenset(
+    {
+        "table",
+        "codebooks",
+        "truth",
+        "correct",
+        "target_positive_I",
+        "label",
+        "capture",
+        "capture_id",
+        "capture_group",
+        "acquisition_id",
+        "fold",
+        "session",
+        "corpus",
+        "device",
+    }
+)
+FORBIDDEN_EMIT_KEYS = FORBIDDEN_HOST_KEYS | frozenset(
+    {"arm", "arm_label", "condition", "stratum", "donor", "donor_id"}
+)
 
 
 def check_finite_json(obj: object, context: str) -> None:
@@ -136,23 +157,34 @@ def score_prediction_stream(
 
     correct = 0
     total = 0
+    seen_keys: set[tuple[str, str]] = set()
+    matched_truth_keys: set[tuple[str, str]] = set()
     for idx, pred in enumerate(pred_rows):
         if not isinstance(pred, dict) or "action" not in pred:
             raise ValueError(f"Prediction row {idx} missing `action`")
-        if "truth" in pred or "correct" in pred:
-            raise ValueError(f"Prediction row {idx} leaked truth fields")
+        hits = find_forbidden_keys(pred, FORBIDDEN_EMIT_KEYS)
+        if hits:
+            raise ValueError(f"Prediction row {idx} leaked forbidden fields: {hits}")
         action = pred["action"]
         if type(action) is not int or action not in (0, 1):
             raise ValueError(f"Prediction row {idx} invalid binary action: {action!r}")
 
         rid = str(pred.get("id", pred.get("query_id", "")))
         q_name = str(pred.get("query", "default"))
-        if (rid, q_name) in truth_map:
-            target = truth_map[(rid, q_name)]
+        key = (rid, q_name)
+        if key in seen_keys:
+            raise ValueError(f"Duplicate prediction key {key!r} at row {idx}")
+        seen_keys.add(key)
+
+        if key in truth_map:
+            truth_key = key
+            target = truth_map[truth_key]
         elif (rid, "default") in truth_map:
-            target = truth_map[(rid, "default")]
+            truth_key = (rid, "default")
+            target = truth_map[truth_key]
         else:
             raise ValueError(f"Prediction row {idx} key ({rid!r}, {q_name!r}) absent from truth")
+        matched_truth_keys.add(truth_key)
 
         if isinstance(target, list):
             if len(target) != 2 or type(target[action]) is not int or target[action] not in (0, 1):
@@ -163,6 +195,10 @@ def score_prediction_stream(
         else:
             raise ValueError(f"Invalid truth target value for ({rid}, {q_name})")
         total += 1
+
+    if matched_truth_keys != set(truth_map):
+        missing = sorted(set(truth_map) - matched_truth_keys)
+        raise ValueError(f"Incomplete predictions: missing {len(missing)} truth key(s), e.g. {missing[:5]}")
 
     lo, hi = wilson_interval(correct, total)
     return {
@@ -192,9 +228,9 @@ def inspect_stage9b_dir(directory: Path) -> dict[str, object]:
     for ef in emit_files:
         rows = load_jsonl_strict(ef)
         for idx, row in enumerate(rows):
-            hits = find_forbidden_keys(row, FORBIDDEN_HOST_KEYS)
+            hits = find_forbidden_keys(row, FORBIDDEN_EMIT_KEYS)
             if hits:
-                raise ValueError(f"Forbidden static table/codebook/truth key(s) in {ef}:{idx + 1}: {hits}")
+                raise ValueError(f"Forbidden static table/codebook/truth/leak key(s) in {ef}:{idx + 1}: {hits}")
 
     truth_files = sorted(p for p in directory.rglob("*truth*.json") if p.is_file())
     pred_files = sorted(
@@ -203,6 +239,12 @@ def inspect_stage9b_dir(directory: Path) -> dict[str, object]:
         for p in directory.rglob(pattern)
         if p.is_file()
     )
+    for pf in pred_files:
+        rows = load_jsonl_strict(pf)
+        for idx, row in enumerate(rows):
+            hits = find_forbidden_keys(row, FORBIDDEN_EMIT_KEYS)
+            if hits:
+                raise ValueError(f"Forbidden leak key(s) in {pf}:{idx + 1}: {hits}")
 
     scored: dict[str, object] = {}
     scorer_script = next(
@@ -215,6 +257,7 @@ def inspect_stage9b_dir(directory: Path) -> dict[str, object]:
             proc = subprocess.run(
                 [sys.executable, str(scorer_script), "--out", str(out_file)],
                 cwd=directory,
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
                 capture_output=True,
                 encoding="utf-8",
                 errors="replace",
@@ -223,8 +266,12 @@ def inspect_stage9b_dir(directory: Path) -> dict[str, object]:
             )
             if proc.returncode != 0:
                 raise RuntimeError(f"{scorer_script} failed ({proc.returncode}):\n{proc.stdout}{proc.stderr}")
-            if out_file.is_file():
-                scored["package_scorer"] = load_json_strict(out_file)
+            if not out_file.is_file():
+                raise RuntimeError(f"{scorer_script} did not write output JSON to {out_file}")
+            pkg_score = load_json_strict(out_file)
+            if not isinstance(pkg_score, dict) or pkg_score.get("status") != "ok":
+                raise RuntimeError(f"{scorer_script} returned non-ok status: {pkg_score!r}")
+            scored["package_scorer"] = pkg_score
     elif truth_files and pred_files:
         truth_obj = load_json_strict(truth_files[0])
         for pf in pred_files:

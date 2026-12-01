@@ -105,6 +105,66 @@ class TestBlindScoreStage9B(unittest.TestCase):
             self.assertEqual(score["total"], 2)
             self.assertAlmostEqual(score["accuracy"], 0.5)
 
+    def test_rejects_emit_leak_keys(self) -> None:
+        for bad_key in ("capture_id", "fold", "arm", "stratum", "donor_id"):
+            with tempfile.TemporaryDirectory() as tmp:
+                d = Path(tmp)
+                host = d / "routing_host.json"
+                host.write_text(json.dumps({"rows": [{"id": "r1"}]}), encoding="utf-8")
+                emit = d / "s00_emit.jsonl"
+                emit.write_text(
+                    json.dumps({"id": "r1", "query_id": "q0", "soft": [0.1], bad_key: "leak"}) + "\n",
+                    encoding="utf-8",
+                )
+                lines = [
+                    f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+                    for p in sorted(d.iterdir())
+                ]
+                (d / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    blind.inspect_stage9b_dir(d)
+
+    def test_rejects_duplicate_and_incomplete_predictions(self) -> None:
+        truth_obj = {
+            "questions": ["q0", "q1"],
+            "rows": [{"id": "r1", "correct": [[1, 0], [0, 1]]}],
+        }
+        dup_preds = [
+            {"id": "r1", "query": "q0", "action": 0},
+            {"id": "r1", "query": "q0", "action": 0},
+        ]
+        with self.assertRaises(ValueError):
+            blind.score_prediction_stream(truth_obj, dup_preds)
+
+        incomplete_preds = [{"id": "r1", "query": "q0", "action": 0}]
+        with self.assertRaises(ValueError):
+            blind.score_prediction_stream(truth_obj, incomplete_preds)
+
+    def test_rejects_bool_action_and_invokes_package_scorer(self) -> None:
+        truth_obj = {"questions": ["q0"], "rows": [{"id": "r1", "correct": [[1, 0]]}]}
+        with self.assertRaises(ValueError):
+            blind.score_prediction_stream(truth_obj, [{"id": "r1", "query": "q0", "action": True}])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "routing_host.json").write_text(json.dumps({"rows": [{"id": "r1"}]}), encoding="utf-8")
+            (d / "blind_score.py").write_text(
+                "import argparse, json\n"
+                "from pathlib import Path\n"
+                "ap = argparse.ArgumentParser()\n"
+                "ap.add_argument('--out', type=Path, required=True)\n"
+                "args = ap.parse_args()\n"
+                "args.out.write_text(json.dumps({'status': 'ok', 'checked': 1}), encoding='utf-8')\n",
+                encoding="utf-8",
+            )
+            lines = [
+                f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
+                for p in sorted(d.iterdir())
+            ]
+            (d / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
+            report = blind.inspect_stage9b_dir(d)
+            self.assertEqual(report["scores"]["package_scorer"]["status"], "ok")
+
 
 class TestHygiene(unittest.TestCase):
     def test_hygiene_rejects_drive_path_and_non_finite_json(self) -> None:
@@ -148,6 +208,13 @@ class TestHygiene(unittest.TestCase):
             (s9a / "DATA.md").write_bytes(b"# Tampered\n")
             with self.assertRaises(RuntimeError):
                 hygiene.verify_stage9a_with_windows_collation(fake_root, expected_count=2)
+
+    def test_hygiene_allows_valid_binary_suffixes_and_checks_size(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            png = root / "plot.png"
+            png.write_bytes(b"\x89PNG\r\n\x1a\n\xff\xfe\xfd")
+            hygiene.scan_file_hygiene(root, "plot.png")
 
 
 if __name__ == "__main__":

@@ -69,6 +69,8 @@ jobs:
 
   blind-score-and-audit:
     runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -105,8 +107,24 @@ jobs:
           python research/stage9a/check_attribution.py research/stage9a/routing_results.json "$RUNNER_TEMP/stage9a_attribution.json"
           python research/stage9a/host_replay.py smoke --public research/stage9a/routing_host.json --truth research/stage9a/routing_truth.json --out "$RUNNER_TEMP/stage9a_host_smoke.json"
 
+      - name: Run Stage 9B SDR unit and protocol checks (if present)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d research/stage9b_sdr_soft_routing ]; then
+            python -m unittest discover -s research/stage9b_sdr_soft_routing -p "test_*.py" -v
+            python research/stage9b_sdr_soft_routing/verify_protocol.py --out "$RUNNER_TEMP/stage9b_sdr_protocol.json"
+          fi
+
       - name: Conditional Stage 9B isolation check and independent blind scoring
-        run: python scripts/ci/blind_score_stage9b.py --out "$RUNNER_TEMP/stage9b_blind_score.json"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ci/blind_score_stage9b.py --out "$RUNNER_TEMP/stage9b_blind_score.json"
+          if [ -f "$RUNNER_TEMP/stage9b_blind_score.json" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            echo "## Stage 9B Blind Scoring Summary" >> "$GITHUB_STEP_SUMMARY"
+            python -c 'import json, os, pathlib; d=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "stage9b_blind_score.json").read_text()); print("status:", d.get("status"))' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Confirm workspace remains clean after verification
         shell: bash
