@@ -1,0 +1,20 @@
+Lean 4.36.0
+-DwarningAsError=true
+Exit code 0
+
+'EquivariantM5.action_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.hermitian_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.anchor_classifies_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.local_ratio_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.continuous_antipodal_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.decoded_chart_noise_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.scalar_jump_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.clock_homogeneity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.gaussian_expected_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.same_fiber_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.adaptive_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.two_point_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.indistinguishable_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.posterior_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.pairwise_posterior_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquivariantM5.branch_decoder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
