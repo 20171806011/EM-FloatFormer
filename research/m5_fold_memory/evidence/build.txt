@@ -1,0 +1,41 @@
+M5 local verification, 2026-12-02 UTC
+Working directory: research/m5_fold_memory
+Lean 4.19.0, Linux x86_64, compiler commit 6caaee842e94
+Lake 5.0.0-6caaee8
+Python 3.12.14
+Toolchain: leanprover/lean4:v4.19.0
+Upstream lean-4.19.0-linux.tar.zst sha256:
+6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe
+Mathlib: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Dependencies are the exact commits in lake-manifest.json.
+
+Local setup used /tmp/m5-lean/bin on PATH. Mathlib .olean dependencies were
+compiled locally from pinned sources. Because this run's source clones were
+shallow, we fetched the pinned ProofWidgets release tag in its package and
+ran "lake build proofwidgets:release" from the project, which obtained its
+official archive. A normal clone with the tag can use the same build.
+
+Primary invocation (repo root):
+  cd research/m5_fold_memory
+  ./reproduce.sh
+
+The default invocation first runs:
+  lake build FoldMemory
+It then runs the same command used for the unabridged evidence/kernel.txt:
+  lake env bash ./reproduce.sh --kernel-all
+The script invokes lean -DwarningAsError=true -o <temp>/MODULE.olean
+MODULE.lean on every project module, then runs python3 check.py and compares
+the complete emitted JSON against evidence/checks.json. The temp directory is
+removed on exit. Dependency resolution is provided by the pinned Lake project.
+
+Std-only invocation (also tested):
+  ./reproduce.sh --std
+
+Recorded results, complete project run:
+  lake build FoldMemory: Build completed successfully.
+  Second direct Lean pass: exit 0; 176 declarations, 12 modules.
+  Every theorem (including private auxiliary theorems) has a matched
+  #print axioms result. The union of dependencies displayed by Lean is
+  propext, Classical.choice, Quot.sound.
+  Python cross-check: bytewise equality with evidence/checks.json, exit 0.
+  Std-only run: 127 declarations in 9 modules, exit 0.
