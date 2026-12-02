@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!48!black,urlcolor=blue!48!black,citecolor=blue!48!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={What Should a Receiver Remember Before It Knows the Question?},pdfauthor={EM-FloatFormer Project}}
+\title{\bfseries What Should a Receiver Remember Before It Knows the Question?\\[4pt]\large Decision loss, a shared phase reference, and the order of measurement}
+\author{EM-FloatFormer Project}
+\date{Research manuscript \enspace$\cdot$\enspace 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A receiver must summarize an observation before learning what it will be asked. The same compressed record may preserve the best label, lose a predictive probability, or select the wrong next measurement. We organize four results around a single choice: which future decision rules can share one stored message? For finite experiments we give the exact constrained Bayes risk as a weighted quantization problem over tables of query-dependent plans. For zero excess risk this yields a covering criterion that accounts for ties. We use it to connect an explicit four-label threshold to a one-bit code under an uncertain phase reference. Our main additional result sharpens a prior observation-order counterexample. With no stored bit, two orders of the same pair of noisy wrapped measurements have optimal mean squared errors asymptotic to $s/\sqrt{\pi}$ and $s^2$. A single bit restores order $s^2$ in both directions. A previously proved uniform-grid law shows how the number and placement of late queries change the required memory in a distinct Gaussian model. The numerical checks distinguish exact enumeration, continuous integration, and prior waveform counts.
+\end{abstract}
+
+\section{The receiver's commitment}
+At the end of a recording session a receiver can save a phase estimate, a few reliability flags, or some raw samples. Which choice is sensible depends on tomorrow's question. Guessing the most likely symbol and reporting its probability are different decisions. Choosing where to measure next changes the evidence that will be available. We study what can be merged in memory without paying for the merge at decision time.
+
+The four project results concern different probability models. Table~\ref{tab:map} identifies the point of contact and the place where each comparison changes the experiment. The first two use finite decision tables even when the observed signal is continuous. The last two use squared error and continuous estimates. For the wrapped measurements we derive the exact zero-bit asymptotics and prove the one-bit result here. For the query grid we explain the earlier theorem and use it as a boundary case. Each performance figure belongs to the experiment that produced it.
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+Question & What varies & What is measured\\\midrule
+Should the label change? & The probability that a late reading is fresh & Bayes accuracy and log loss\\
+Which window should be read? & The strengths of the pilot and window evidence & Error reduction from one shared bit\\
+Which reading comes first? & The order of two instruments across a memory limit & Estimation error with zero or one bit\\
+How many queries must be served? & The spacing of the query grid & Minimum alphabet for a per-query error budget\\\bottomrule
+\end{tabularx}
+\caption{Four ways the same design choice acquires an operational cost.}\label{tab:map}
+\end{table}
+
+\section{One message selects a table of future decisions}\label{sec:profile}
+Let $H$ be the signal history seen by the encoder, $X$ the hidden state, and $q$ a query drawn independently with positive weights $\pi_q$ on a finite set. An early observation may itself be noisy. For each $q$ let $\mathcal D_q$ be a finite set of complete plans. A plan $d$ chooses a measurement action and specifies a response for each possible return; direct answers are plans with no measurement. Its conditional expected loss is $L_q(d,h)$. This quantity integrates over $X$ given $h$, the chosen measurement, and its noise. Assume finite expected losses. The response and its measurement may use $q$ and the message but have no further access to $h$.
+
+Let $L_q^*(h)=\min_d L_q(d,h)$. A decision table $u=(u_q)_q$ chooses one plan per query. Define its conditional excess loss
+\[
+ D(h,u)=\sum_q\pi_q\,[L_q(u_q,h)-L_q^*(h)].
+\]
+Write $\mathcal U=\prod_q\mathcal D_q$ and $R_\infty=\mathbb E\sum_q\pi_q L_q^*(H)$ for the risk with full early history. The message budget $N$ counts distinct messages; a one-message alphabet costs zero bits.
+\begin{theorem}[Optimal risk at a fixed message budget]\label{thm:table}
+The minimum average risk with at most $N$ messages satisfies
+\[
+ R_N-R_\infty
+ =\min_{\substack{\mathcal C\subseteq\mathcal U\\1\le|\mathcal C|\le N}}
+      \mathbb E\min_{u\in\mathcal C} D(H,u).
+\]
+If $H$ has finite support, zero excess risk is attainable exactly when that support can be covered by at most $N$ sets, each of whose histories admits a common optimal plan for every query.
+\end{theorem}
+\begin{proof}
+A deterministic decoder assigns a table to each message. Given these tables, the encoder can choose the least-loss one at each history; selecting the first minimizing index gives a measurable rule. No other assignment to the given tables has smaller conditional loss. Minimizing over the finitely many codebooks proves the formula. Independent shared or private randomness cannot improve the average optimum: fix all seeds in advance and average the resulting deterministic risks. Every summand in $D$ is nonnegative and each query weight is positive. Zero risk difference on finite support therefore requires every positive-mass history to be assigned a table with all entries optimal. Conversely, select one table per covering set and allocate overlaps to any covering table. This proves sufficiency.
+\end{proof}
+
+The identity is the finite, decision-dependent form of codebook quantization. We use it as an organizing tool. Classical comparisons of experiments ask when one observation dominates another over decision problems; indirect source coding and coding for computing likewise connect compression to the required reconstruction or function \cite{blackwell,oroche,permuter}. Here the admissible continuation plans and loss are specified before optimizing the early message. Section~\ref{sec:grid} instead imposes a separate tolerance at every query; an average-risk guarantee alone cannot imply that constraint.
+
+\paragraph{Why compatible pairs can still require two messages.}
+Take one classification query, three equally likely histories, and posterior label probabilities $(1/2,1/2,0)$, $(0,1/2,1/2)$ and $(1/2,0,1/2)$. Every pair of histories has a common optimal label. All three have none. A single message yields accuracy $1/3$; two messages reach the full-history value $1/2$. Under log loss the three posterior vectors are distinct, so retaining the optimal forecast requires three messages. The loss changes the memory requirement even though the data, prior and possible questions stay fixed. The log-loss conclusion follows separately from the strict propriety of the logarithmic score \cite{gneiting}.
+
+\section{When a better posterior changes the answer}
+\label{sec:loss}
+
+An observation can improve a probability forecast while preserving its most
+likely answer. Let $p_k=P(T=k\mid C)$ and $q_k=P(T=k\mid C,J)$ be the true
+posteriors for a finite target, before and after receiving $J$. Under natural
+logarithms, the expected reduction in log loss is the conditional mutual
+information $I(T;J\mid C)$. Under zero--one loss, take a maximizer $d$ of $p$,
+with a fixed rule for ties. The expected gain in accuracy is
+$E[\max_k q_k-q_d]$, since $E[q_d\mid C]=p_d$. Hence the old action must
+be strictly suboptimal with positive probability for accuracy to increase.
+For a finite cache, this gives a test one can apply cell by cell. A coarse
+cell can merge several fine cells without losing Bayes accuracy exactly when
+some label is optimal in every positive-probability fine cell it contains.
+Different probabilities with the same maximizing label can therefore matter
+for a forecast even when the merge preserves classification accuracy.
+
+\paragraph{A four-state threshold.}
+Let $T$ be uniform on four labels. The first reading $Y$ reports $T$ with
+probability $0.70$ and each other label with probability $0.10$. The source
+of a second reading $Z$ is hidden and chosen independently of $(T,Y)$. With
+probability $1/4$, $Z$ copies $Y$. With probability $u=3/4-f$, it is an
+independent uniform label. With probability $f$, it is a fresh reading,
+independent of $Y$ given $T$, reporting $T$ with probability $0.85$ and
+each wrong label with probability $0.05$.
+
+Fix $Y=y$ and a conflicting report $z\ne y$. Conditional on $Y=y$, the
+joint masses of $Z=z$ with targets $z$ and $y$ differ by
+\[
+  0.10(0.85 f+u/4)-0.70(0.05 f+u/4)=f/5-9/80 .
+\]
+Each remaining target has mass $0.10(0.05 f+u/4)$ and cannot beat $y$.
+Agreement always favors $y$. Summing the gain over the three conflicting
+reports gives Bayes accuracy $0.70+3\max(0,f/5-9/80)$, which first exceeds
+$0.70$ when $f>9/16$. For every $f>0$, seeing $z$ is more likely when
+$T=z$ than when $T$ is a third label, even after conditioning on $Y=y$.
+The posterior therefore changes with positive probability, and the expected
+log loss strictly decreases. At $f=9/16$ the two conflicting actions tie,
+yet log loss has fallen from $0.940448$ to $0.765407$ nats.
+
+\paragraph{Two bits in a frozen waveform cache.}
+A separate simulation asks how the value of a stored feature changes with
+the question. A frozen QPSK encoder assigns two quadrant bits and two
+within-quadrant bits to each of two noisy windows. Erasing the second
+window's within-quadrant bits preserves both quadrants. The six- and
+eight-bit readouts were each fitted to the same $4{,}194{,}304$ simulated
+records and scored on the same $16{,}777{,}216$ held-out records. Restoring
+the two bits raised relative-symbol accuracy from $48.3182\%$ to
+$60.6121\%$. On a second question, predicting the quadrant of a noisy third
+window that repeated the first symbol, the two readouts returned identical
+labels on every test record and both attained $63.3978\%$ accuracy. These
+are paired results at the frozen waveform condition. The enumeration above
+uses a separate observation law whose fresh fraction was set analytically.
+The waveform counts and the fitted readouts are available with their
+fixed versions.\footnote{\ifdefined\href
+\href{https://github.com/20171806011/EM-FloatFormer-Evidence-and-Decisions/tree/69383b142ac30e969a895290b975d95a8262a619}{Exact enumeration and two-bit reanalysis} and
+\href{https://github.com/20171806011/EM-FloatFormer/blob/bbc76e3813a24840b9821c59cb8047cb85652575/research/stage3c/D/results.json}{upstream waveform counts}.
+\else GitHub repositories of 20171806011: EM-FloatFormer-Evidence-and-Decisions,
+commit \texttt{69383b1}, and EM-FloatFormer, commit \texttt{bbc76e3},
+file \texttt{research/stage3c/D/results.json}.\fi}
+
+\section{One bit shared across an unknown window query}
+\label{sec:phase}
+
+A receiver sees a pilot and \(m\) data windows before it learns which
+window the next decision concerns. Let the common phase \(\Theta\) be
+uniform on the circle and \(S_1,\ldots,S_m\) independent fair signs,
+independent of \(\Theta\). With zero frequency offset the observations are
+\[
+ Z_0=\sqrt{\gamma_0}e^{i\Theta}+W_0,\qquad
+ Z_j=\sqrt{\gamma_j}S_j e^{i\Theta}+W_j .
+\]
+The independent noises have density \(\pi^{-1}e^{-|w|^2}\) and are
+independent of the source. An independent query selects \(j\) with
+probability \(\pi_j\). The sign \(S_j\) specifies which of two follow-up
+windows is more reliable. Conditional on the source and old observations,
+the respective error probabilities for the correct and incorrect choices
+are \(p_{g,j}\) and \(p_{b,j}\ge p_{g,j}\). Write
+\(w_j=\pi_j(p_{b,j}-p_{g,j})/2\) and
+\(\mu_j(z)=\mathbb E[S_j\mid Z=z]\).
+The sender stores one bit. Later the reader knows that bit and \(j\).
+
+\begin{proposition}
+The largest reduction in error probability relative to a reader with
+no stored message is
+\[
+ G_1=\mathbb E\left|\sum_{j=1}^m w_j\mu_j(Z)\right|.
+\]
+An optimal sender stores the sign of the sum, with either choice at
+zero. For every query the reader chooses the follow-up window indicated
+by that stored sign.
+\end{proposition}
+
+\begin{proof}
+A decoder assigns two rows \(c_1,c_2\in\{-1,1\}^m\) of possible
+actions. Given \(z\), row \(k\) improves the conditional success
+probability over a fair guess by \(\sum_j w_jc_{kj}\mu_j(z)\).
+Taking the larger score optimizes the sender for these rows. Maximizing
+its expectation over \emph{both} rows allows different actions for each
+query. The identity \(\max(x,y)=(x+y+|x-y|)/2\) eliminates the mean
+term since \(\mathbb E\mu_j=0\). Flipping any subset of the observed
+data windows preserves their joint law with the pilot and flips exactly
+the corresponding posterior means. Conditional on their magnitudes,
+the means therefore have the law of those magnitudes times independent
+fair signs. The two rows yield the expected absolute sum over the
+coordinates on which they disagree. Adding another coordinate can only
+increase that expectation, since averaging its sign changes \(|x|\) to
+\((|x+y|+|x-y|)/2=\max(|x|,|y|)\). Opposite rows attain the maximum,
+and sign symmetry allows the first row to be all positive.
+\end{proof}
+
+The common pilot matters even with independent window noises. Set
+\(t_j=\sqrt{\gamma_j}z_j\), including \(j=0\). Integrating out the
+single shared phase gives a likelihood proportional to
+\[
+ L_s=I_0\!\left(2\left|t_0+\sum_{j=1}^m s_jt_j\right|\right),\qquad
+ \mu_j=\frac{\sum_{s\in\{-1,1\}^m}s_j L_s}
+                  {\sum_{s\in\{-1,1\}^m} L_s},
+\]
+where \(I_0\) is the modified Bessel function of order zero. Each
+candidate sign vector uses the same phase for all windows. For example,
+at \(t_0=0,\ t_1=t_2=u>0\) both marginal means vanish, yet the
+posterior odds for equal versus unequal signs are \(I_0(4u):1\).
+Relative sign information survives when absolute polarity is unresolved.
+
+For a numerical illustration take three equally weighted queries with
+equal positive error gaps and equal positive data-window energies. Fix
+\(t_0=1\) and consider the following real observations. The eight
+likelihood terms above give posterior means rounded to three decimals.
+\[
+\begin{array}{c|rrr|r}
+ (t_1,t_2,t_3)&\mu_1&\mu_2&\mu_3&\sum_j\mu_j\\ \hline
+ (0.05,0.05,-1)&0.079&0.079&-0.838&-0.680\\
+ (1,1,-0.05)&0.877&0.877&-0.085&1.669
+\end{array}
+\]
+Both vectors of hard posterior signs read \((+,+,-)\). The optimal bit reverses.
+All signs are strict and the likelihood is continuous, so both outcomes
+persist on open sets of positive probability under positive pilot and
+data energies. Even a reader redesigned for the three hard decisions
+loses information here. Writing \(H\) for their sign vector, the same
+symmetry argument gives its optimum as
+\(\mathbb E|\mathbb E[\sum_j w_j\mu_j\mid H]|\). Conditional averaging
+strictly reduces the absolute moment on \(H=(+,+,-)\) because both
+signs of the sum occur there. The use of posterior strength thus
+changes an attainable routing decision in this model. Measuring the
+gain on a captured waveform additionally requires recorded outcomes
+for both follow-up choices or an acquisition design that identifies
+their error probabilities.
+\footnote{The \href{https://github.com/20171806011/EM-FloatFormer/blob/296a3a54b2e646453a1802708ed951feca926f75/research/u1_shared_evidence/MODEL_B.md}{pinned binary-window derivation}
+and its \href{https://github.com/20171806011/EM-FloatFormer/blob/296a3a54b2e646453a1802708ed951feca926f75/research/u1_shared_evidence/VERIFICATION.md}{verification record}
+document the model and checks. The numerical rows evaluate its displayed
+likelihood directly.}
+
+\section{What changes when the first reading must be compressed?}
+\label{sec:order}
+
+Let $X$ be uniform on $[0,1]$, with target $X$ itself under squared
+error. Write $r_a(x)=x+a-\lfloor x+a\rfloor$. Each of two instruments
+returns its channel value plus independent $N(0,s^2)$ noise, where
+$0<s\leq 1/8$. The channels are $r_c$ and $r_{1/2}$ with $c=s^3$.
+The encoder sees the first noisy reading and sends a message. The decoder
+sees this message and the second noisy reading. With zero bits there
+is one possible message, and the decoder sees only the second reading.
+With one bit the encoder may send either of two messages. At each $s$
+the comparison uses the same two instruments. As $s$ decreases, the
+small shift $c$ decreases with it.
+
+If both raw readings were retained, changing their order would just
+permute the coordinates of the observation. Every pairwise distance
+between joint channel means would be preserved. The project note's
+order example shows that compression between the readings can still
+produce a divergent ratio of optimal risks. We calculate the leading
+constants and determine how much memory restores the smaller error order.
+
+\begin{proposition}\label{prop:order-zero}
+Let $R_a(s)$ denote optimal zero-bit mean squared error when $r_a$ is
+read second. As $s\downarrow0$,
+\[
+ R_{1/2}(s)\sim \frac{s}{\sqrt\pi},
+ \qquad R_{s^3}(s)\sim s^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Set $U=r_a(X)$, $Y=U+sG$ with $G$ standard normal, and
+$I_a=\mathbf 1_{\{U<a\}}$. Then $U$ is uniform and
+$X=U-a+I_a$ almost surely. For any square-integrable $W$, write
+$e(W)=\|W-\mathbb E[W\mid Y]\|_2$. This is the optimal root mean squared
+error from $Y$. Linearity and the triangle inequality give
+$|e(X)-e(U)|\leq e(I_a)$ and $|e(X)-e(I_a)|\leq e(U)$.
+
+First, $e(U)^2/s^2=\mathbb E\operatorname{Var}(G\mid Y)\to1$.
+Indeed, conditional on $Y=y$, $G$ is standard normal truncated to
+$[(y-1)/s,y/s]$. Couple all noise levels using the same $U,G$.
+Almost surely $0<U<1$, so both ends of the truncation interval go
+to their respective infinities. The conditional variance tends to one.
+Fatou's lemma gives the lower limit, and the estimator $Y$ itself gives
+$e(U)^2\leq s^2$. For $a=s^3$, $e(I_a)\leq\sqrt a=o(s)$,
+which proves the small-shift result.
+
+For $a=1/2$, let $p_L(y)$ and $p_R(y)$ be the joint densities of $Y$
+with $U<a$ and $U\geq a$, respectively. Conditional Bernoulli variance
+gives
+\[
+ e(I_a)^2=\int_{\mathbb R}\frac{p_L(y)p_R(y)}{p_L(y)+p_R(y)}\,dy .
+\]
+At $y=a+sv$, integrating the noise density over the two half intervals
+gives $p_L\to\Phi(-v)$ and $p_R\to\Phi(v)$, where $\Phi$ is the
+standard normal distribution function. The integrand is bounded by
+$\min(p_L,p_R)\leq\Phi(-|v|)$. Dominated convergence yields
+\[
+ \lim_{s\downarrow0} e(I_a)^2/s
+ =\int_{\mathbb R}\Phi(v)\Phi(-v)\,dv
+ =\mathbb E[(G_2-G_1)_+]=1/\sqrt\pi ,
+\]
+where $G_1,G_2$ are independent standard normals. The expectation
+identity follows by integrating the indicator of $G_1\leq v<G_2$.
+Now $e(U)\leq s=o(e(I_a))$, proving the first equivalence.
+\end{proof}
+
+At $s=1/32$, integrating the continuous posterior gives
+$R_{1/2}=0.0165992$ and $R_c=0.000950204$, a factor of $17.47$.
+The corresponding factors at $s=1/8$ and $1/16$ are $3.79$ and $8.40$.
+These are the three noise levels reported for the original example in
+project revision \texttt{06534bc}. The proposition explains the growth
+of that ratio. The second reading carries an ordinary Gaussian
+estimation error in both orders. In the half-shift order it must also
+identify which side of a discontinuity contains the source, and that
+second error has a different dependence on the noise level.
+
+\begin{proposition}\label{prop:order-bit}
+With one bit between the readings, both orders have optimal mean squared
+error $\Theta(s^2)$ as $s\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+The order ending in $r_c$ can ignore the bit. For the other order, let
+$Y_0=r_c(X)+sG_0$ and $Y_1=r_{1/2}(X)+sG_1$. Send
+$M=\mathbf 1_{\{Y_0>1/2\}}$. Project $Y_1$ onto $[0,1]$ to obtain
+$\widehat U$. If $|\widehat U-1/2|>1/4$, set
+$J=\mathbf 1_{\{\widehat U<1/2\}}$. Otherwise set $J=M$.
+Return $\widehat U-1/2+J$, projected onto $[0,1]$.
+
+Consider $X<1-c$ and $|sG_i|\leq1/16$ for both readings. The projection
+error $|\widehat U-U|$ is at most $|sG_1|$. In the first decoding case,
+$\widehat U$ and $U$ are on the same side of $1/2$. In the second,
+$U\in[3/16,13/16]$, placing $X$ in $[0,5/16]\cup[11/16,1]$.
+Since $r_c(X)=X+c$ on this event, the first bit distinguishes those
+intervals. Thus $J=I_{1/2}$ in both cases, up to null endpoints.
+Clipping bounds squared loss by one everywhere, giving risk at most
+$s^2+s^3+4\exp[-1/(512s^2)]$.
+
+For the reverse bound, grant the decoder both raw observations. For
+$x\in[1/8,1/4]$, neither channel wraps between $x$ and $x+s$.
+The two joint Gaussian means differ by $(s,s)$, and their density
+overlap (the integral of the pointwise minimum) is
+$2\Phi(-1/\sqrt2)$ by projection onto the line of the means.
+For any estimate $b$, $(b-x)^2+(b-x-s)^2\geq s^2/2$.
+Weighting by the smaller density shows that the two statewise risks
+sum to at least $s^2\Phi(-1/\sqrt2)$. Integrating over the indicated
+interval counts any state's risk at most twice, so the uniform-prior
+risk is at least $s^2\Phi(-1/\sqrt2)/16$. This lower bound applies
+to either order and any one-bit encoder.
+\end{proof}
+
+The difficult zero-bit order incurs errors of order one for a fraction
+of states of order $s$. Near the middle of the wrapped reading, source
+values close to zero and one are hard to distinguish. One bit resolves
+that ambiguity precisely where the second reading needs help.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$s$ & $r_c$ last, 0 bits & $r_{1/2}$ last, 0 bits & Ratio & $r_{1/2}$ last, 1 bit\\\midrule
+$1/8$ & 0.013584 & 0.051510 & 3.79 & 0.018408\\
+$1/16$ & 0.003681 & 0.030915 & 8.40 & 0.003664\\
+$1/32$ & 0.000950 & 0.016599 & 17.47 & 0.000941\\\bottomrule
+\end{tabular}
+\caption{Mean squared errors in the wrap example. The two zero-bit columns are Bayes optimal and reproduce the original branch values. The last column evaluates the specified one-bit decoder. The ratio uses unrounded zero-bit values (half-shift last divided by small-shift last).}\label{tab:order}
+\end{table}
+
+\section{From a finite action profile to a continuum of queries}
+\label{sec:grid}
+
+For a finite menu, the receiver can associate each message with a table of
+actions, one entry for each question that might arrive. Counting entries
+alone says little about the memory needed to serve a larger menu. Nearby
+questions may ask for almost the same quantity. An earlier result of this
+project measures that effect in an experiment with a scalar estimate and a
+single noisy observation. We restate its grid law and the two arguments
+that determine its rate.
+
+Let $L=\log 2$. The independent variables $S,V,Z$ have, respectively,
+density $e^s$ on $[0,L]$, a bounded density on a fixed bounded interval,
+and the uniform law on $[0,1]$. The encoder sees all three before learning
+$t$. Given its message and $t$, the receiver chooses $a\in[0,1]$ and
+observes $V-aS+\sigma G$, where $G$ is an independent standard normal.
+Write $N_Q(r,\sigma)$ for the smallest message alphabet attaining mean
+squared error at most $r^2$ for $Z-tS$ at every fixed $t\in Q$. Measurable
+protocols may share randomness independent of the source and noise.
+
+For fixed $\kappa>2.289981080$ and $Q_P=\{j/P:0\le j\le P\}$, the
+earlier theorem gives, uniformly over integers $P\ge1$ as $r\downarrow0$,
+\[
+ N_{Q_P}(r,\kappa r)
+   =\Theta_\kappa\!\left(\min\{P/r,r^{-2}\}\right).
+\]
+For $2P\le 1/r$, doubling $P$ adds one bit to the leading expression $\log_2(1/r)+\log_2 P$ for memory, up to its bounded additive remainder. At finer spacings the
+order already matches that of the full interval.
+\href{https://github.com/20171806011/EM-FloatFormer/blob/0b977be114b9a0c3be791788ff930c436d065798/papers/finite_continuum_memory/paper.pdf}{Prior grid theorem and proof.}
+
+For the upper bound, save a coarse estimate of $Z-V$ and choose $a=t$.
+Adding the observation gives a noisy prediction of the answer. Round $Z$
+and $S$ in units of $r/8$. Their integer residues modulo $B$ and $PB$
+specify, for each grid query, a translated lattice containing a fine
+approximation to its answer. The receiver chooses the lattice point nearest to
+the prediction. A fixed $B$ depending on $\kappa$ controls the Gaussian
+tail, giving $O_\kappa(P/r)$ messages. Directly quantizing both coordinates
+gives the other upper bound.
+
+Conversely, append a quantization of $S$ into $M$ equal bins to any grid
+message. For arbitrary $t$, reuse the estimate at the nearest grid point
+$q$ and subtract $(t-q)$ times the bin midpoint. The extra root mean
+squared error is at most $L/(4PM)$. Choose $\eta>0$ with
+$\kappa/(1+\eta)>2.289981080$ and $M=\max\{1,\lceil L/(4P\eta r)\rceil\}$.
+The interval decoder now has tolerance $(1+\eta)r$ at the original
+physical noise $\kappa r$. The continuum converse thus forces
+$M N_{Q_P}\ge c_\kappa r^{-2}$ for some $c_\kappa>0$. Placement
+also affects the cost of equally large menus. With $P=\lceil1/r\rceil$,
+keeping the two endpoints and
+clustering the other queries within a sufficiently small multiple of $r$ of zero requires only
+$\Theta_\kappa(r^{-1})$ messages, because the answer near zero can be
+recovered at the required precision from the endpoint estimate.
+\href{https://github.com/20171806011/EM-FloatFormer/blob/a5de4085c5e3e9613225421c58bed5d60c198231/research/m2_stein_closure/THEORY.md}{Continuum converse and sufficient noise threshold.}
+
+\section{What the four comparisons establish}
+The finite decision table specifies what would be lost in a merge. In the four-label example, fine posterior distributions can differ while their optimal labels agree. In the phase example, a hard-sign vector merges observations that require opposite routing choices once reliability is accounted for. In the wrap example, a single stored bit identifies the correct inverse branch when the later observation falls in the ambiguous region and the early read resolves the branch. The grid experiment then lets the set of future questions grow. The arithmetic of those questions permits an encoder to reuse a single description many times.
+
+Two distinctions matter when using these results. First, attaining a correct label, attaining the optimal probability forecast, and preserving a risk \emph{order} are different levels of success. Proposition~\ref{prop:order-bit} restores $O(s^2)$ risk. The proof leaves open whether the displayed decoder attains the best one-bit leading constant. Second, the four experiments have different access to the hidden state. The grid encoder sees the state exactly. The routing and wrap encoders see only noisy evidence. A hardware test of either mechanism must specify what the receiver can observe before and after compression, together with the reference that relates the two recordings.
+
+\paragraph{Provenance and reproducibility.}
+Sections~\ref{sec:loss} and~\ref{sec:phase} use the earlier decision manuscript and shared-phase branch cited there. Section~\ref{sec:order} starts from the
+\href{https://github.com/20171806011/EM-FloatFormer/blob/06534bc69d8c572365115a8b5085e1bcd0845cf3/research/equivariant_and_m5_quotient/THEORY.md}{December 1 order counterexample}, which established a divergent risk ratio at zero bits. The exact asymptotic constants, one-bit recovery proof, and one-bit numerical column are the additions in this synthesis. Section~\ref{sec:grid} draws on the December 2 grid preprint. The finite-table formulation and three-history example make the comparison explicit. No additional radio captures enter these calculations. The companion \texttt{verify.py} enumerates the discrete examples, evaluates the two sign patterns, and computes the risks in Table~\ref{tab:order} by deterministic integration at two resolutions. Its finite evaluations complement the analytic limits proved above.
+
+\begin{thebibliography}{9}
+\bibitem{blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics}, 24(2), 265--272, 1953. \href{https://doi.org/10.1214/aoms/1177729032}{DOI}.
+\bibitem{oroche} A. Orlitsky and J. R. Roche. Coding for computing. \emph{IEEE Transactions on Information Theory}, 47(3), 903--917, 2001. \href{https://doi.org/10.1109/18.915643}{DOI}.
+\bibitem{permuter} H. H. Permuter and T. Weissman. Source coding with a side information “vending machine.” \emph{IEEE Transactions on Information Theory}, 57(7), 4530--4544, 2011. \href{https://doi.org/10.1109/TIT.2011.2145510}{DOI}.
+\bibitem{gneiting} T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association}, 102(477), 359--378, 2007. \href{https://doi.org/10.1198/016214506000001437}{DOI}.
+\end{thebibliography}
+\end{document}
