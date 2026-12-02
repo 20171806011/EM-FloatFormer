@@ -1,0 +1,8 @@
+'M7.Assignment.enumerate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M7.Assignment.scores_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M7.Assignment.bounds_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M7.Assignment.bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M7.Assignment.robust_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M7.Assignment.score_mono' depends on axioms: [propext]
+'M7.Assignment.drift_bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M7.Assignment.drift_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

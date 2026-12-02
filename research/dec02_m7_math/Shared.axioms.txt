@@ -1,0 +1,8 @@
+'M7.Shared.swap_identity' depends on axioms: [propext, Quot.sound]
+'M7.Shared.loss_bound' depends on axioms: [propext, Quot.sound]
+'M7.Shared.witness_legal' does not depend on any axioms
+'M7.Shared.witness_loss' depends on axioms: [propext, Quot.sound]
+'M7.Shared.sharp' depends on axioms: [propext, Quot.sound]
+'M7.Shared.matched_gain_identity' depends on axioms: [propext, Quot.sound]
+'M7.Shared.panel_sharp' depends on axioms: [propext, Quot.sound]
+'M7.Shared.panel_positive_iff' depends on axioms: [propext, Quot.sound]

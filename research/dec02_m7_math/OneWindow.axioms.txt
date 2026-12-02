@@ -1,0 +1,7 @@
+'M7.OneWindow.fair_wins' depends on axioms: [propext]
+'M7.OneWindow.fair_signal' depends on axioms: [propext, Quot.sound]
+'M7.OneWindow.panel_unbiased' depends on axioms: [propext, Quot.sound]
+'M7.OneWindow.eight_states' does not depend on any axioms
+'M7.OneWindow.unlabelled_law' does not depend on any axioms
+'M7.OneWindow.same_fixed_values' does not depend on any axioms
+'M7.OneWindow.opposite_gains' does not depend on any axioms

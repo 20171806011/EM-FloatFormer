@@ -1,0 +1,83 @@
+{
+  "retained_old_bits": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+  ],
+  "library_pilot": [
+    -6,
+    -4,
+    -1,
+    1,
+    4,
+    6
+  ],
+  "utilities": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "frozen_fixed": 0,
+  "gain_denominator": 6,
+  "checks": [
+    {
+      "radius": 0,
+      "observable_exchange_cap": 0,
+      "low": 3,
+      "high": 3,
+      "matchings": 36
+    },
+    {
+      "radius": 2,
+      "observable_exchange_cap": 1,
+      "low": 1,
+      "high": 3,
+      "matchings": 72
+    },
+    {
+      "radius": 4,
+      "observable_exchange_cap": 1,
+      "low": 1,
+      "high": 3,
+      "matchings": 108
+    },
+    {
+      "radius": 5,
+      "observable_exchange_cap": 2,
+      "low": -1,
+      "high": 3,
+      "matchings": 216
+    },
+    {
+      "radius": 12,
+      "observable_exchange_cap": 3,
+      "low": -3,
+      "high": 3,
+      "matchings": 720
+    }
+  ]
+}
