@@ -1,0 +1,20 @@
+Unreviewed panels, exhaustive S,T=0..3, q=0..S+1, k=0..S: 12818 comparisons
+All 2x2 proxy panels and all independent row audit outcomes: 4800 comparisons
+k=1 critical-row rule versus every audit set, S,T=0..3: 24858 comparisons
+Without-replacement audits, S=0..8: 285 counts and 240 worst-case comparisons
+No mismatches, S=30,k=3,alpha=1/20: r=14 false-pass bound=52/783, r=15 bound=13/261, minimum r=15
+aligned: rows=('100', '100', '111', '111'), counts=(4, 2, 2), H=[1, 2, 3]
+disjoint: rows=('101', '101', '110', '110'), counts=(4, 2, 2), H=[1, 2]
+hole: rows=('000', '011', '101', '111'), counts=(2, 2, 3), H=[0, 1, 3]
+aligned audit {0: '100'}: H=[1, 2, 3]
+aligned audit {0: '100', 1: '100'}: H=[1]
+aligned audit {0: '110'}: H=[2]
+aligned audit {0: '110', 1: '110'}: H=[]
+aligned minimum preselected independent whole-row audits (0-based): [(0, 1)]
+4 copies per lineage: physical rows H=[1, 2, 3], counting copies as new rows at the same k gives H=[1]
+uniform row audits with replacement: S=4,r=3,d=0, missed=64/64, probability=1
+uniform row audits with replacement: S=4,r=3,d=1, missed=27/64, probability=27/64
+uniform row audits with replacement: S=4,r=3,d=2, missed=8/64, probability=1/8
+uniform row audits with replacement: S=4,r=3,d=3, missed=1/64, probability=1/64
+uniform row audits with replacement: S=4,r=3,d=4, missed=0/64, probability=0
+All checks passed.

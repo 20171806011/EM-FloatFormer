@@ -1,0 +1,70 @@
+$ lean -DwarningAsError=true -o "$build/Sharp.olean" Sharp.lean
+'M8Lifetime.lifetime_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.lifetime_unique' does not depend on any axioms
+'M8Lifetime.column_bounds' depends on axioms: [propext]
+'M8Lifetime.completion_fits' depends on axioms: [propext]
+'M8Lifetime.completion_before' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.completion_at' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.fixed_mask_iff' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.sharp_lifetime' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o "$build/Solver.olean" Solver.lean
+'M8Lifetime.mem_allMasks' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.candidateCheck_iff' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.mem_candidates_iff' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.aligned_values' depends on axioms: [propext]
+'M8Lifetime.disjoint_values' depends on axioms: [propext]
+'M8Lifetime.hole_values' depends on axioms: [propext]
+
+$ lean -DwarningAsError=true -o "$build/PivotColumns.olean" PivotColumns.lean
+'M8Lifetime.writeCell_fits' depends on axioms: [propext]
+'M8Lifetime.single_row_count' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.countRows_onlyRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.budget_one_iff_empty_or_onlyRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.pivot_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.pivot_one_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.single_row_pivot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -DwarningAsError=true -o "$build/Audit.olean" Audit.lean
+'M8Audit.distance_split' depends on axioms: [propext, Quot.sound]
+'M8Audit.audit_budget_iff' depends on axioms: [propext, Quot.sound]
+'M8Audit.audit_consistent_iff' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o "$build/Sampling.olean" Sampling.lean
+'M8Sampling.length_extendDraws' depends on axioms: [propext]
+'M8Sampling.total_draws' depends on axioms: [propext]
+'M8Sampling.all_clean_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.all_clean_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.clean_count' depends on axioms: [propext, Quot.sound]
+'M8Sampling.zero_findings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.false_certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.total_samples' depends on axioms: [propext]
+'M8Sampling.all_clean_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.choose_mono' depends on axioms: [propext]
+'M8Sampling.zero_findings_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.distinct_false_certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.distinct_bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.first_d_bad' depends on axioms: [propext, Quot.sound]
+'M8Sampling.choose_pos' depends on axioms: [propext, Quot.sound]
+'M8Sampling.distinct_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -DwarningAsError=true -o "$build/TruthDesign.olean" TruthDesign.lean
+'M8Design.distance_count' depends on axioms: [propext, Quot.sound]
+'M8Design.distance_iff_mask' depends on axioms: [propext, Quot.sound]
+'M8Design.decoder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.identifies_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.lock_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.one_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.outside_iff' depends on axioms: [propext, Quot.sound]
+'M8Design.one_eq_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.minimal_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.true_horizon_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.unrestricted_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.audited_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.omission_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -DwarningAsError=true -o "$build/Estimate.olean" Estimate.lean
+'M8Lifetime.proxy_lifetime_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.candidate_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.minimax_grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
