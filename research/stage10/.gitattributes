@@ -1,0 +1,7 @@
+* text eol=lf
+*.png binary
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.bin binary

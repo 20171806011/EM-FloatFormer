@@ -1,0 +1,28 @@
+{
+  "schema_version": "stage10.lockfile.v1",
+  "branch": "research/stage10-obs-to-operator-v2",
+  "stage9_base": "9a5e05c5da2464c98fa47371024408b27bb398bc",
+  "stage9a_immutable_path": "research/stage9a",
+  "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+  "observation_to_operator": "330c452f9d0c7e4f237b981796f853c7df2bf5af",
+  "u5": "67d3ff766277cc1e664b1a362955fb010e974b7b",
+  "u3": "06534bc69d8c572365115a8b5085e1bcd0845cf3",
+  "p3": "ba4113269fd99ec1b9e9b62990af301597d69f64",
+  "p1": "b63af7879fb6505fb156d69ec41b5a7850ae6b2f",
+  "papers_main_ref": "26174d029899674a6e0844bcbc3f8ab0b060073e",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "packet_contract": {
+    "packet_bytes": 34,
+    "num_complex_coords": 8,
+    "quant_scale": 32.0,
+    "quant_int8_min": -127,
+    "quant_int8_max": 127,
+    "default_eps_anchor": 0.001
+  }
+}
