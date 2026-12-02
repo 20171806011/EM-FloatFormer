@@ -1,0 +1,108 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BUILD is a fresh temporary directory. LEAN_PATH=$BUILD.
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Envelope.olean Envelope.lean
+'M9.Points.le_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Points.minimum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Points.maximum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Points.minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.near_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.near_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.budget_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.extremal_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Fiber.olean Fiber.lean
+'M9.fiber_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_lower_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_upper_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_consistency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_endpoints_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_budget_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.fiber_peak_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.squaredBudget_monotone' depends on axioms: [propext, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Grid.olean Grid.lean
+'M9.Grid.zero_mem_marks' depends on axioms: [propext, Quot.sound]
+'M9.Grid.endpoint_mem_marks' depends on axioms: [propext, Quot.sound]
+'M9.Grid.gap_maximum' depends on axioms: [propext, Quot.sound]
+'M9.Grid.covers_cons_iff' depends on axioms: [propext, Quot.sound]
+'M9.Grid.covers_iff_gaps' depends on axioms: [propext, Quot.sound]
+'M9.Grid.covers_iff_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.bounded_sum' depends on axioms: [propext, Quot.sound]
+'M9.Grid.split_capacity' depends on axioms: [propext, Quot.sound]
+'M9.Grid.design_iff_capacity' depends on axioms: [propext, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Bridge.olean Bridge.lean
+'M9.Grid.mark_bound' depends on axioms: [propext, Quot.sound]
+'M9.Grid.radius_le_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.grid_radius_le_iff_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.grid_radius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.design_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Refinement.olean Refinement.lean
+'M9.Grid.shifted_mark_mem' depends on axioms: [propext, Quot.sound]
+'M9.Grid.Refines.retains' depends on axioms: [propext, Quot.sound]
+'M9.Grid.Refines.size_span' depends on axioms: [propext, Quot.sound]
+'M9.Grid.single_cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.refinement_cost_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.refinement_cost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Grid.refinement_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Adaptive.olean Adaptive.lean
+'M9.Adaptive.run_length_le' depends on axioms: [propext]
+'M9.Adaptive.replay' depends on axioms: [propext]
+'M9.Adaptive.adaptive_radius_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Adaptive.mem_ball' depends on axioms: [propext, Quot.sound]
+'M9.Adaptive.mem_balls' depends on axioms: [propext, Quot.sound]
+'M9.Adaptive.balls_length' depends on axioms: [propext]
+'M9.Adaptive.capacity_from_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Adaptive.adaptive_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Adaptive.scheduled_visits' depends on axioms: [propext]
+'M9.Adaptive.reading_on_path' depends on axioms: [propext, Quot.sound]
+'M9.Adaptive.width_of_path_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Adaptive.interior_marks' depends on axioms: [propext]
+'M9.Adaptive.adaptive_width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Limits.olean Limits.lean
+'M9.Limits.realized_source' depends on axioms: [propext, Quot.sound]
+'M9.Limits.passive_pair' depends on axioms: [propext, Quot.sound]
+'M9.Limits.passive_gate_impossible' depends on axioms: [propext, Quot.sound]
+'M9.Limits.passive_upper' depends on axioms: [propext, Quot.sound]
+'M9.Limits.source_only_any_amplitude' depends on axioms: [propext, Quot.sound]
+'M9.Limits.spike_lipschitz' depends on axioms: [propext, Quot.sound]
+'M9.Limits.spike_same_readings' depends on axioms: [propext, Quot.sound]
+'M9.Limits.unknown_rate_iff_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Statistical.olean Statistical.lean
+'M9.Statistical.count_event_le' depends on axioms: [propext, Quot.sound]
+'M9.Statistical.count_or_le' depends on axioms: [propext, Quot.sound]
+'M9.Statistical.count_any_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Statistical.miss_implies_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Statistical.sum_marginal_le' depends on axioms: [propext, Quot.sound]
+'M9.Statistical.coverage_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Readout.olean Readout.lean
+'M9.envelope_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.next_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.energy_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/GateExample.olean GateExample.lean
+'M9.GateExample.energy_gate_iff' depends on axioms: [propext, Quot.sound]
+'M9.GateExample.indistinguishable_off_middle' depends on axioms: [propext]
+'M9.GateExample.unique_single_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Envelope
+replaying Envelope
+$ leanchecker -v Fiber
+replaying Fiber
+$ leanchecker -v Grid
+replaying Grid
+$ leanchecker -v Bridge
+replaying Bridge
+$ leanchecker -v Refinement
+replaying Refinement
+$ leanchecker -v Adaptive
+replaying Adaptive
+$ leanchecker -v Limits
+replaying Limits
+$ leanchecker -v Statistical
+replaying Statistical
+$ leanchecker -v Readout
+replaying Readout
+$ leanchecker -v GateExample
+replaying GateExample
+Kernel compilation, replay, and axiom audit passed for 72 named theorems.
+$ python3 -B verify.py --check verification.json
+PASS: exhaustive report matches verification.json

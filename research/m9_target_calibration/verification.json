@@ -1,0 +1,143 @@
+{
+  "design_check": {
+    "H_k_pairs": 105,
+    "H_k_r_triples": 1120,
+    "H_max": 14,
+    "H_min": 1,
+    "designs": 16383
+  },
+  "refinement_check": {
+    "H_max": 9,
+    "base_designs": 511,
+    "nested_design_pairs": 9841
+  },
+  "threshold_example": {
+    "H": 4,
+    "after_midpoint": [
+      {
+        "Q_lt_4_for_all_worlds": true,
+        "energy_values": [
+          0,
+          1,
+          2
+        ],
+        "peak_values": [
+          0,
+          1
+        ],
+        "reports": [
+          0,
+          0,
+          0
+        ],
+        "sites": [
+          0,
+          2,
+          4
+        ],
+        "worlds": 4
+      },
+      {
+        "Q_lt_4_for_all_worlds": true,
+        "energy_values": [
+          1,
+          2,
+          3
+        ],
+        "peak_values": [
+          1
+        ],
+        "reports": [
+          0,
+          1,
+          0
+        ],
+        "sites": [
+          0,
+          2,
+          4
+        ],
+        "worlds": 4
+      },
+      {
+        "Q_lt_4_for_all_worlds": false,
+        "energy_values": [
+          6
+        ],
+        "peak_values": [
+          2
+        ],
+        "reports": [
+          0,
+          2,
+          0
+        ],
+        "sites": [
+          0,
+          2,
+          4
+        ],
+        "worlds": 1
+      }
+    ],
+    "e": 0,
+    "endpoints_only": {
+      "Q_lt_4_for_all_worlds": false,
+      "energy_values": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "peak_values": [
+        0,
+        1,
+        2
+      ],
+      "reports": [
+        0,
+        0
+      ],
+      "sites": [
+        0,
+        4
+      ],
+      "worlds": 9
+    }
+  },
+  "transcript_check": {
+    "H_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "consistent_transcript_extrema_sha256": "41419b83ca3b7e47d6fa2f1bfea9691a3168e477b7e974f893cec575bb159dfa",
+    "counts": {
+      "compatible_worlds_summed_over_transcripts": 292160,
+      "consistent": 12878,
+      "design_noise_pairs": 64,
+      "infeasible": 12122,
+      "transcripts": 25000
+    },
+    "counts_with_a_repeated_site": {
+      "compatible_worlds_summed_over_transcripts": 213305,
+      "consistent": 9564,
+      "design_noise_pairs": 32,
+      "infeasible": 10436,
+      "transcripts": 20000
+    },
+    "e_values": [
+      0,
+      1
+    ],
+    "report_alphabet": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}
