@@ -13,7 +13,7 @@ The following commands use Python 3 and NumPy. The script checks the SHA-256 dig
 ```sh
 curl -fL https://raw.githubusercontent.com/bbycroft/llm-viz/9da93742382f1bf36c020c38a1ace454e82c4490/public/gpt-nano-sort-model.json -o /tmp/gpt-nano-sort-model.json
 OPENBLAS_NUM_THREADS=1 python run_pretrained_sorter.py --checkpoint /tmp/gpt-nano-sort-model.json --output /tmp/pretrained_results.json
-diff -u pretrained_results.json /tmp/pretrained_results.json
+python -c "import json; assert json.load(open('pretrained_results.json')) == json.load(open('/tmp/pretrained_results.json'))"
 ```
 
 ## Held-out questions

@@ -56,5 +56,5 @@ jobs:
           python pretrained/run_pretrained_sorter.py --checkpoint "$RUNNER_TEMP/model.json" --output "$RUNNER_TEMP/synthetic.json"
           python real_replay/replay_csi.py --data "$RUNNER_TEMP/intel5300.dat" --output "$RUNNER_TEMP/complex.json"
           python real_replay/run_csi_gpt.py --data "$RUNNER_TEMP/intel5300.dat" --checkpoint "$RUNNER_TEMP/model.json" --output "$RUNNER_TEMP/measured.json"
-          diff -u pretrained/pretrained_results.json "$RUNNER_TEMP/synthetic.json"
-          diff -u real_replay/csi_gpt_results.json "$RUNNER_TEMP/measured.json"
+          diff --strip-trailing-cr -u pretrained/pretrained_results.json "$RUNNER_TEMP/synthetic.json"
+          diff --strip-trailing-cr -u real_replay/csi_gpt_results.json "$RUNNER_TEMP/measured.json"
