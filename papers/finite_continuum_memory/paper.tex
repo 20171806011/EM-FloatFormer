@@ -1,0 +1,849 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,needspace,amsmath,amsthm,amssymb,booktabs,tikz}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!48!black,citecolor=blue!48!black,urlcolor=blue!48!black]{hyperref}
+\hypersetup{pdftitle={How Much Memory Does a Continuum of Queries Require?},pdfauthor={EM-FloatFormer Project},pdfkeywords={functional quantization, decoder side information, query grids, Gaussian observation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\pin}[2]{\href{https://github.com/20171806011/EM-FloatFormer/blob/a5de4085c5e3e9613225421c58bed5d60c198231/#1}{#2}}
+\DeclareMathOperator{\sech}{sech}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries How Much Memory Does a Continuum of Queries Require?\\[3pt]
+\large Sparse menus, uniform grids, and a single noisy measurement}
+\author{EM-FloatFormer Project}
+\date{Research preprint \enspace$\cdot$\enspace 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An encoder observes three real coordinates and keeps a finite message. After a query is revealed, the decoder chooses one noisy scalar measurement and estimates the corresponding linear combination of two target coordinates. We determine how the memory for an affine target grows as a regular query grid approaches an interval. Write $r$ for the required root mean squared error, $\kappa r$ for the observation noise standard deviation, and $P$ for the number of grid intervals. For fixed $\kappa>2.289981080$, the minimum message count is
+$\Theta_\kappa(\min\{P/r,r^{-2}\})$, uniformly over integers $P\ge1$, including under randomized encoders and arbitrary measurable readouts. The lower bound follows by converting any finite-menu code into an interval code with a quantized slope correction. Two modular indices give the matching construction. The law persists under perturbations of the grid of order $r$. For a curved target we prove the finite-menu and continuum endpoints and give bounds between them. An interval of noise ratios and the intermediate curved-grid exponent remain open.
+\end{abstract}
+
+\section{The question arrives after compression}
+Imagine a receiver that retains a short message from a measurement session. A later request specifies which quantity to estimate and permits one additional measurement. Testing on two requests may suggest that the retained message is adequate. What if the next request can fall anywhere between them? Here that distinction can cost half the leading memory budget. Even for a completely linear target we can say how the cost builds up, query by query, as the allowed grid becomes finer.
+
+\paragraph{Experiment.}
+Let $L=\log 2$ (natural logarithm), $S$ have density $e^s$ on $[0,L]$, $Z$ be uniform on $[0,1]$, and $V$ have a bounded density on a fixed bounded interval. The three coordinates are independent. Write $F(s)=F_\delta(s)=s+\delta e^s$, where $\delta=0$ gives the affine target and $\delta=1$ the curved target. Before learning $t$, the encoder maps $(S,V,Z)$ to one of $N$ messages. The query set $A\subset[0,1]$ is known when designing the code. Given the message $M$ and query $t\in A$, the decoder chooses $a(M,t)\in[0,1]$, then receives
+\[
+ Y_t=V-a(M,t)S+\sigma G,\qquad T_t=Z-tF(S),\qquad G\sim\mathcal N(0,1).
+\]
+The Gaussian $G$ is independent of the source and all protocol seeds. The decoder's estimate of $T_t$ may depend on $(M,t,Y_t)$. All maps are measurable. Protocols may use independent-of-source-and-noise random seeds, including shared randomness. No encoder information travels through the choice of query. We write $N_A(r,\sigma)$ for the smallest alphabet meeting $\mathbb E(\widehat T_t-T_t)^2\le r^2$ for each fixed $t\in A$. The expectation is over the source, random seeds and measurement noise. This order of quantifiers also permits a different realization of the noise on every use. Fixed-length storage in bits is $\lceil\log_2 N_A\rceil$.
+
+\paragraph{Three scales.}
+We study $r\downarrow0$ along $\sigma=\kappa r$ with fixed $\kappa$. At $\delta=0$, the action $a=t$ gives the decomposition $T_t=(Z-V)+(V-tS)$. Saving a rounded $Z-V$ and adding the readout works as long as measurement noise fits in the error budget. When the noise is stronger, a finite list can be protected by storing a coarse congruence for each answer. A continuum cannot be protected this way at the same leading cost. The missing case is a growing grid $Q_P=\{j/P:0\le j\le P\}$, for which treating every query as an independent congruence can grossly overcount the memory.
+\Needspace{8\baselineskip}
+\begin{theorem}[Memory on an affine query grid]\label{thm:main}
+Let $\delta=0$ and fix $\kappa>2.289981080$. There are constants $0<c<C$ and $r_0>0$, independent of $P$, such that for all $0<r<r_0$ and all integers $P\ge1$,
+\begin{equation}\label{eq:main}
+ c\min\{P/r,r^{-2}\}\ \le\ N_{Q_P}(r,\kappa r)\ \le\ C\min\{P/r,r^{-2}\}.
+\end{equation}
+If $\varepsilon=r^2$ and $P=\lceil\varepsilon^{-\alpha}\rceil$ for fixed $\alpha\ge0$, the bit count divided by $\log_2(1/\varepsilon)$ tends to $\min\{1,\tfrac12+\alpha\}$.
+\end{theorem}
+
+For example, $P=\lceil\varepsilon^{-1/4}\rceil$ costs three quarters of a leading bit per unit of $\log_2(1/\varepsilon)$, halfway between the two-endpoint coefficient and the interval coefficient. More generally the excess over the two-endpoint bit count is $\log_2\min\{P,1/r\}+O_\kappa(1)$. The change at $P\asymp1/r$ occurs at the target's error resolution. It has no dependence on a smoothness restriction imposed on the \emph{decoder}.
+
+\paragraph{Provenance of the results.}
+The project notes developed the endpoint curvature bound, the finite-menu residue code, and the interval converse with a certified sufficient noise ratio. They also analyzed growing grids on the distinct ray $\sigma=\sqrt r$. Here we prove a transfer inequality in terms of the distance to the nearest query and combine it with common-denominator residues at fixed $\sigma/r$. This gives \eqref{eq:main}, its stability under grid perturbations, and a comparison of menus of equal size. Section~\ref{sec:provenance} identifies the earlier constructions and the verification scope. We give the endpoint and interval arguments explicitly so that the two bounds used to obtain the grid law can be checked in the same model.
+
+\section{Relation to source coding and functional quantization}
+
+The order of compression and measurement matters in this problem. In a
+remote source coding model, Kipnis et al.\ reconstruct a Gaussian process
+from an encoded sequence of noisy samples and separate the sampling error
+from the loss due to finite rate~\cite{kipnis}. Here the encoder observes
+the source triple directly. The Gaussian perturbation enters after the
+message is fixed, when the decoder takes its single measurement.
+Wyner and Ziv analyze source coding with correlated observations at the
+decoder~\cite{wynerziv}. Permuter and Weissman allow the decoder to choose
+an action that changes the law of its side information and characterize
+rate, distortion, and action cost in memoryless block models~\cite{permuter}.
+Our decoder also chooses an action. Its choice depends on both the message
+and a subsequently revealed query, and the same finite message alphabet
+must meet the error budget separately for every query in an interval.
+
+Functional quantization provides a second comparison. Misra, Goyal, and
+Varshney show how derivatives of a specified function determine the local
+resolution of high-rate scalar quantizers for distributed inputs~\cite{misra}.
+In our construction, each message records a local linear approximation
+that is useful across queries. The decoder then chooses a projection
+using the query. The resolution needed to control the Taylor remainder
+accounts for the difference between the affine and curved targets below
+the critical noise level.
+
+The finite-query construction also has a classical ingredient. Nested
+codes use coset indices for structured binning with side information
+at the decoder~\cite{zamir}. Here a residue identifies a class of
+quantization points, and the noisy read helps select a representative.
+The claim specific to this model concerns the number of messages required
+at fixed noise-to-error ratio and how that number changes when a fixed finite list grows to fill an interval. Binning, derivative-guided
+quantization, and action-dependent side information all have the earlier
+uses described above.
+
+\section{Endpoint geometry and finite-menu codes}
+\label{sec:endpoint-geometry}
+
+We write $d_\delta=F_\delta'$ and $D_\delta^2=\mathbb E[d_\delta(S)^2]$.
+Since $e^S$ is uniform on $[1,2]$, $D_0=1$ and $D_1^2=\int_1^2(1+u)^2\,du=19/3$.
+The argument below uses both endpoints on the same source, although any single use of the decoder still receives just one query.
+
+\subsection{A uniform two-query converse}
+
+\begin{lemma}[Curved sublevel sets under two shears]
+\label{lem:finite-curvature}
+Let $I$ be a fixed bounded interval. If $0<\eta\le1$, $b\in[-1,1]$,
+and $g_0,g_1$ are real measurable functions, the area of the set
+\[
+ \{(s,y): 0\le s\le L,\ y,y-bs\in I,\
+       |F_1(s)-g_0(y)+g_1(y-bs)|\le\eta\}
+\]
+is at most $C_I\sqrt{\eta}$, uniformly in $g_0,g_1,b$.
+\end{lemma}
+
+\begin{proof}
+For $\lambda\in\mathbb R$, take
+$u(y)=\mathbf 1_I(y)e^{-i\lambda g_0(y)}$ and
+$v(y)=\mathbf 1_I(y)e^{i\lambda g_1(y)}$.
+For the convention $\widehat u(\xi)=\int u(y)e^{-i\xi y}\,dy$,
+the correlation $C_\lambda(x)=\int u(y)v(y-x)\,dy$ has transform
+$\widehat u(\xi)\widehat v(-\xi)$. By Cauchy--Schwarz and Plancherel,
+the $L^1$ norm of this product is at most $2\pi |I|$.
+Translation continuity in $L^2$ makes $C_\lambda$ continuous, so its
+inverse Fourier integral agrees everywhere, including at $x=0$.
+
+For every $\xi$ the integral of
+$e^{i\phi(s)}$ on $[0,L]$ with
+$\phi(s)=\lambda F_1(s)+\xi bs$ has absolute value at most
+$C\min(1,|\lambda|^{-1/2})$ (take the bound $C$ at zero).
+Indeed, when $|\lambda|\ge1$, $\phi'$ is monotone and
+$|\phi''(s)|=|\lambda|e^s\ge|\lambda|$. The interval on which
+$|\phi'|\le\sqrt{|\lambda|}$ has length at most $2/\sqrt{|\lambda|}$.
+On each of the at most two complementary intervals, integration by
+parts bounds the integral by two endpoint terms of size at most
+$|\lambda|^{-1/2}$ and the variation of $1/\phi'$, at most
+$|\lambda|^{-1/2}$. For smaller frequencies use the interval length.
+Fourier inversion of $C_\lambda(bs)$ and its uniform spectral $L^1$ bound
+therefore give
+\[
+ \left|\int_0^L e^{i\lambda F_1(s)}C_\lambda(bs)\,ds\right|
+ \le C_I\min(1,|\lambda|^{-1/2}).
+\]
+Majorize $\mathbf 1_{\{|w|\le\eta\}}$ by
+$e^{1/2}e^{-w^2/(2\eta^2)}$. The Fourier representation of this Gaussian
+bounds the requested area by
+\[
+ C_I\eta\int_{\mathbb R}e^{-\eta^2\lambda^2/2}
+           \min(1,|\lambda|^{-1/2})\,d\lambda
+ \le C'_I\sqrt{\eta},
+\]
+by substituting $x=\eta\lambda$ and integrating
+$|x|^{-1/2}e^{-x^2/2}$. All changes of integration order follow from
+the uniform spectral $L^1$ bound and the integrable Gaussian weight.
+\end{proof}
+
+\begin{theorem}[Endpoint lower bound]
+\label{thm:finite-converse}
+For either target, any protocol satisfying the risk budget at $0$ and
+$1$ requires $N\ge c r^{-1-\delta/2}$ for all sufficiently small $r$.
+This bound holds with a noiseless sensor and with any independent
+Gaussian sensor noise.
+\end{theorem}
+
+\begin{proof}
+Run the two endpoint decoders on the same source and cache.
+For a noisy protocol, draw both noises independently in this
+thought experiment. The two marginal risks stay unchanged.
+By Markov's inequality and a union bound, both output errors have
+absolute value at most $2r$ with probability at least $1/2$.
+
+Freeze all source-independent seeds, including the two noise draws.
+For message $m$, the endpoint actions $a_0,a_1$ are now fixed and
+the reconstructions have the form $g_0(v-a_0s),g_1(v-a_1s)$ for some
+measurable functions (the fixed noise shifts are absorbed into them).
+Set $y=v-a_0s$, $b=a_1-a_0$. The map $(s,v,z)\mapsto(s,y,z)$ has
+unit Jacobian. A fixed bounded interval $I$ contains $y,y-bs$ for
+all permissible actions and sources. If both errors are at most $2r$,
+\[
+ |z-g_0(y)|\le 2r,\qquad
+ |F_\delta(s)-g_0(y)+g_1(y-bs)|\le 4r.
+\]
+For each $(s,y)$ the first condition leaves length at most $4r$ in
+$z$. For $\delta=1$ the second leaves area at most $C\sqrt r$ in
+$(s,y)$ by Lemma~\ref{lem:finite-curvature}. For $\delta=0$ the
+source rectangle already gives area at most $L|I|$. The bounded
+joint density and Fubini's theorem bound the probability of good
+source states assigned to $m$ by $C r^{1+\delta/2}$ in either case.
+Summing over messages and averaging over seeds gives
+$1/2\le C N r^{1+\delta/2}$.
+\end{proof}
+
+\subsection{Tangent encoding at weak noise}
+
+\begin{theorem}[Weak-noise upper bound]
+\label{thm:finite-weak}
+Suppose $\sigma=\kappa r$ and $\kappa D_\delta<1$. There is a
+deterministic protocol with $a(M,t)=t$ and $N\le C_\kappa
+r^{-1-\delta/2}$ satisfying the risk budget for every $t\in[0,1]$.
+Together with Theorem~\ref{thm:finite-converse}, this gives the exact
+message-count order for every menu containing the two endpoints,
+including the whole interval.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\alpha\le1$ sufficiently small that
+$(3\alpha/2)^2 + \kappa^2 D_\delta^2\le1$.
+For $\delta=1$, partition $[0,L]$ into intervals of width at most
+$\sqrt{\alpha r}$ using a regular grid (shortening the final interval).
+For $\delta=0$, use one interval. If $s_i$ is its left endpoint,
+write $d_i=d_\delta(s_i)$ and $c_i=F_\delta(s_i)-s_i d_i$.
+The local remainder $E_i(s)=F_\delta(s)-d_i s-c_i$ belongs to
+$[0,\alpha r]$ by Taylor's theorem since $0\le F_\delta''\le2$;
+it vanishes identically in the affine case.
+Cache the interval index and the nearest multiple $Q$ of $\alpha r$
+to $z-d_i v$, with ties assigned to the smaller grid index. All
+these values have uniformly bounded range. The number of messages is
+thus at most $C_\kappa r^{-1-\delta/2}$ for $0<r\le1$.
+At query $t$ return $U=Q+d_iY-tc_i$. Its error is
+\[
+ U-T_t = Q-(z-d_i v)+tE_i(s)+\kappa r d_iG .
+\]
+The deterministic term has magnitude at most $3\alpha r/2$. Given
+the source the noise is centered, and $0<d_i\le d_\delta(s)$ since
+the slope is nondecreasing. Thus the mean squared error for each
+$t$ is at most $r^2[(3\alpha/2)^2+\kappa^2D_\delta^2]\le r^2$.
+\end{proof}
+
+\subsection{A modulo code for finite query menus}
+
+\begin{theorem}[Finite known menu at any fixed noise ratio]
+\label{thm:finite-modulo}
+Let $\sigma=\kappa r$ with $\kappa\ge0$ fixed. For each $r$, let
+$\mathcal T_r\subset[0,1]$ be a known finite menu of cardinality $J_r$.
+There is an integer $B_\kappa$ independent of $r,J_r$ and the menu
+locations such that a deterministic protocol with $a(M,t)=t$ attains
+conditional mean squared error at most $r^2$ at every source state
+and every allowed query with
+\[
+ N\le C r^{-1-\delta/2} B_\kappa^{J_r}\qquad(0<r\le 1).
+\]
+If the menus contain $0,1$ and $J_r=o(\log(1/r))$, their optimal
+message counts $N_*(r)$ satisfy
+\[
+ \lim_{r\downarrow0}\frac{\log_2 N_*(r)}{\log_2(1/\varepsilon)}
+ =\frac12+\frac{\delta}{4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the preceding tangent construction with $\alpha=1$ for its index,
+coarse value $Q$, and proxy $U$. It gives, pointwise,
+$|U-T_t|\le(3/2+3\kappa |G|)r$, since $d_i\le3$.
+Fix a positive integer $B$ and put $h=r/4$, $H=Bh$.
+For each menu point the encoder adds the residue modulo $B$ of the
+integer nearest to $T_t/h$. These fields multiply the message count
+by at most $B^{J_r}$. Given its residue, the decoder knows a translated
+lattice of spacing $H$ that contains a point $T_t^*$ satisfying
+$|T_t^*-T_t|\le r/8$. It returns the lattice point $\widehat T$ nearest
+to $U$. Use the smaller index for every tie.
+From $|\widehat T-U|\le |T_t^*-U|$ it follows that
+$|\widehat T-T_t|\le 2|U-T_t|+r/8$. When
+$13/8+3\kappa |G|< B/8$, the proxy is strictly within $H/2$ of
+$T_t^*$, so the returned point is $T_t^*$. The conditional mean squared
+error, divided by $r^2$, is consequently at most
+\[
+ \frac1{64}+\mathbb E\!\left[
+ (25/8+6\kappa |G|)^2
+ \mathbf 1_{\{13/8+3\kappa |G|\ge B/8\}}\right].
+\]
+The expectation tends to zero by dominated convergence. Choosing a
+finite $B=B_\kappa$ makes the bound smaller than one, uniformly in the
+source, query, and $r$. For the claimed limit, take logarithms of the
+message upper bound and Theorem~\ref{thm:finite-converse}. The residue
+cost $J_r\log B_\kappa$ is $o(\log(1/r))$, and
+$\log(1/\varepsilon)=2\log(1/r)$.
+\end{proof}
+
+\subsection{A common denominator reduces the cost of the residues}
+
+\begin{proposition}[Uniform-grid achievability]\label{prop:rational}
+Let $0<r\leq 1$, $\sigma=\kappa r$ with fixed $\kappa>0$, and let
+$P\geq1$ be an integer. For every query set contained in
+$\{0,1/P,\ldots,1\}$ there is a deterministic code with action $a=t$
+and mean squared error at most $r^2$ conditional on every source state,
+for each allowed query. Its number of messages satisfies
+\[
+ N\leq C_\kappa\min\{r^{-2},\,P r^{-1-\delta/2}\}.
+\]
+The constant may depend on the fixed source support and is independent
+of $P$ and $r$.
+\end{proposition}
+
+\begin{proof}
+For $\delta=1$, partition the support of $s$ into intervals of length
+at most $\sqrt r$, using $O(r^{-1/2})$ intervals. On each interval
+take the tangent $d_i s+c_i$ to $F$ at the left endpoint. For
+$\delta=0$ use a single interval with $d_i=1,c_i=0$. In either case
+$d_i\leq3$ and $|F(s)-d_i s-c_i|\leq r$, since $|F''|\leq2$.
+Store the interval index $i$ and the nearest multiple $Q$ of $r$ to
+$z-d_i v$. The bounded support gives $O(r^{-1})$ possible values of
+$Q$ per interval.
+
+Let $h=r/8$. Round $z/h$ and $F(s)/h$ to integers $n_z$ and $n_F$.
+For a positive integer $B$ chosen below, store just
+\[
+ n_z\bmod B,\qquad n_F\bmod(PB).
+\]
+These fields have at most $P B^2$ joint values. For $t=j/P$ the stored
+residues specify the coset
+\[
+ h(n_z-t n_F)+H\mathbb Z,\qquad H=Bh .
+\]
+Indeed, adding $PB$ to $n_F$ translates the displayed representative
+by $-jH$. The particular representative $W=h(n_z-t n_F)$ before
+reduction is within $h$ of $T=z-tF(s)$ for every $0\leq t\leq1$.
+
+Take the observation $Y=v-ts+\kappa rG$, set
+$X=Q+d_iY-tc_i$, and return the member $\widehat T$ of the known
+coset nearest to $X$. Fix deterministic tie rules throughout.
+Writing $A(G)=3/2+3\kappa|G|$, we have
+$|X-T|\leq rA(G)$. If $A(G)+1/8<B/16$, then
+$|X-W|<H/2$ and the returned representative is $W$.
+In all cases, $|\widehat T-X|\leq|W-X|$, giving
+$|\widehat T-T|\leq r(2A(G)+1/8)$. Consequently the risk divided
+by $r^2$ conditional on any source state is bounded by
+\[
+ \frac{1}{64}
+ +\mathbb E\!\left[(2A(G)+1/8)^2
+     \mathbf 1_{\{A(G)+1/8\geq B/16\}}\right].
+\]
+The expectation tends to zero as $B$ increases, by dominated
+convergence. Choose $B$ once for this $\kappa$ so the display is at
+most one. Multiplying the alphabet sizes proves the second bound.
+Alternatively, round $z$ and $F(s)$ separately to the nearest
+multiple of $r$. Their rounded linear combination differs from $T$
+by at most $r$, using $O(r^{-2})$ messages. Both codes permit $a=t$.
+\end{proof}
+
+The earlier growing-grid construction used these same two source residues (see Section~\ref{sec:provenance}) at $\sigma=\sqrt r$, with a growing ratio between its period
+and the quantization step. Here the fixed ratio $H/h=B$ suffices
+because the squared error on a decoding failure is controlled by the
+squared prediction error, whose scale is $r^2$. This gives a cost of at
+most $\log_2 P+O_\kappa(1)$ extra bits on the critical ray.
+
+\section{Transferring a continuum converse to a finite query set}
+\label{sec:mesh}
+
+For any nonempty finite
+$Q\subset[0,1]$, let
+\[
+ h_Q=\max_{t\in[0,1]}\min_{q\in Q}|t-q|.
+\]
+For the target $T_t=Z-tF(S)$, write $W=\sup F-\inf F$, with extrema
+taken over the source support. In the models here $W=\log 2+\delta$.
+
+\begin{proposition}[Transfer by quantizing the target slope]
+\label{prop:mesh}
+For every integer $M\ge1$ and every $r,\sigma>0$,
+\begin{equation}
+ N_{[0,1]}\!\left(r+\frac{h_Q W}{2M},\sigma\right)
+ \ \le\ M N_Q(r,\sigma).
+ \label{eq:mesh-transfer}
+\end{equation}
+In the Gaussian model on a ray $\sigma=\kappa r$, suppose there exists
+$\eta>0$ such that the continuum converse
+$N_{[0,1]}(u,\kappa u/(1+\eta))\ge c u^{-2}$
+holds for all sufficiently small $u$.
+Then, uniformly over $Q$, for all sufficiently small $r$,
+\begin{equation}
+ N_Q(r,\kappa r)\ \ge\ c'\frac{r^{-2}}{1+h_Q/r}.
+ \label{eq:mesh-lower}
+\end{equation}
+In particular the hypothesis holds on every fixed ray with
+$\kappa D>2.289981080$ by Theorem~\ref{hi:theorem}.
+\end{proposition}
+
+\begin{proof}
+Partition the range interval of $F(S)$ into $M$ equal intervals. Append
+to the old message the index of the interval containing $F(S)$ and
+denote its midpoint by $U$. For a new query $t$, choose a nearest
+$q\in Q$, breaking ties by the smaller value. Use the original action
+at $q$ and apply its decoder to that single observation. Return
+$\widehat T_q-(t-q)U$. The old decoder ignores the new index, so the
+joint law of its output and the source is exactly that of the original
+protocol at the fixed query $q$. Any random seeds retain their original
+joint distribution. Since
+\[
+ \widehat T_q-(t-q)U-T_t
+   =(\widehat T_q-T_q)+(t-q)(F(S)-U),
+\]
+the $L^2$ triangle inequality gives the claimed error bound. The joint
+alphabet has at most $M N_Q(r,\sigma)$ messages. This proves
+\eqref{eq:mesh-transfer} for arbitrary measurable actions and readouts.
+
+Choose $M=\max\{1,\lceil h_QW/(2\eta r)\rceil\}$. Monotonicity of
+the required message count in the risk tolerance gives
+\[
+ M N_Q(r,\kappa r)
+ \ \ge\ N_{[0,1]}((1+\eta)r,\kappa r)
+ \ \ge\ c(1+\eta)^{-2}r^{-2}.
+\]
+The choice of $M$ gives $M\le 1+h_QW/(2\eta r)$, proving
+\eqref{eq:mesh-lower}. For the certified range choose $\eta>0$ small
+enough that $\kappa D/(1+\eta)>2.289981080$. Enlarging the risk
+tolerance leaves the noise standard deviation at its physical value
+$\kappa r$, which accounts for the smaller ray parameter in the
+hypothesis.
+\end{proof}
+
+On the uniform mesh $Q_P=\{j/P:0\le j\le P\}$, $h_{Q_P}=1/(2P)$.
+Consequently \eqref{eq:mesh-lower} gives, uniformly in all integers
+$P\ge1$,
+\begin{equation}
+ N_{Q_P}(r,\kappa r)\ \ge\ c_\kappa
+       \min\{r^{-2},P/r\}.
+ \label{eq:mesh-uniform}
+\end{equation}
+It applies to both source targets. On any mesh with $h_Q=O(r)$, the
+lower bound already matches the two-coordinate quantizer of $Z,F(S)$.
+Large cardinality alone need not give small $h_Q$: an arbitrarily
+large number of queries may lie in a small neighborhood of one
+endpoint.
+
+\section{What a growing menu costs}\label{sec:gridlaw}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In the affine case the encoder in Proposition~\ref{prop:rational} needs a single tangent interval. Its upper bound is $C_\kappa\min\{P/r,r^{-2}\}$. On a uniform grid $h_{Q_P}=1/(2P)$, so \eqref{eq:mesh-uniform} gives the same lower order. The continuum theorem is applied at the slightly smaller noise ratio $\kappa/(1+\eta)$, with $\eta>0$ chosen using the strict hypothesis on $\kappa$. Neither the guard radix in the upper bound nor the constants in the transfer argument depend on $P$. Taking logarithms gives
+\[
+ \lceil\log_2 N_{Q_P}\rceil
+ =\log_2(1/r)+\log_2\min\{P,1/r\}+O_\kappa(1).
+\]
+Substitute $P=\lceil\varepsilon^{-\alpha}\rceil$ and $r=\sqrt\varepsilon$ to obtain the limiting coefficient.
+\end{proof}
+
+\paragraph{Curvature changes the floor.}
+Fix $\kappa D_1>2.289981080$ and $P=\lceil\varepsilon^{-\alpha}\rceil$ for fixed $\alpha\ge0$. If $b=\lceil\log_2 N_{Q_P}\rceil$ and $L_\varepsilon=\log_2(1/\varepsilon)$, Theorem~\ref{thm:finite-converse}, Proposition~\ref{prop:rational} and \eqref{eq:mesh-uniform} give
+\begin{align}
+ \max\{\tfrac34,\min(1,\tfrac12+\alpha)\}
+ &\ \le\ \liminf b/L_\varepsilon
+ \ \le\ \limsup b/L_\varepsilon
+ \ \le\ \min\{1,\tfrac34+\alpha\}. \label{eq:curved-range}
+\end{align}
+In particular, subpolynomial common denominators $P=r^{-o(1)}$ cost the same leading fraction as two queries, even when the number of grid points grows faster than $\log(1/r)$. A mesh with $P\gtrsim1/r$ already has the interval cost. The two bounds need not meet at intermediate powers. Figure~\ref{fig:grid} shows exactly where this argument leaves room.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=10.1cm,y=5.0cm,font=\small]
+\fill[blue!14] (0,.75)--(.25,1)--(.5,1)--(.25,.75)--cycle;
+\foreach \x/\l in {0/0,.25/{1/4},.5/{1/2},.625/{5/8}}
+ {\draw[gray!32] (\x,.46)--(\x,1.025);\node[below] at (\x,.46){$\l$};}
+\foreach \y/\l in {.5/{1/2},.75/{3/4},1/{1}}
+ {\draw[gray!32] (0,\y)--(.65,\y);\node[left] at (0,\y){$\l$};}
+\draw[->] (0,.46)--(.68,.46) node[right] {$\alpha$};
+\draw[->] (0,.46)--(0,1.055);
+\node[above right] at (0,1.04) {bits $/\,\log_2(1/\varepsilon)$};
+\draw[blue!63!black,dashed,thick] (0,.75)--(.25,1)--(.64,1);
+\draw[blue!63!black,dashed,thick] (0,.75)--(.25,.75)--(.5,1);
+\draw[black,line width=1.05pt] (0,.5)--(.5,1)--(.64,1);
+\node[above,rotate=26,fill=white,inner sep=1.0pt] at (.13,.625){affine};
+\node[blue!55!black,fill=blue!8,inner sep=2pt] at (.253,.866){curved};
+\end{tikzpicture}
+\caption{The leading memory coefficient for $P=\lceil\varepsilon^{-\alpha}\rceil$ on a fixed strong-noise ray satisfying the hypothesis for both targets. The solid line is exact for the affine target. The shaded band is bounded by \eqref{eq:curved-range}; its interior represents uncertainty in the exponent. The axes show theorem bounds, with no fitted parameters.}\label{fig:grid}
+\end{figure}
+
+\begin{corollary}[Stability under grid perturbations]\label{cor:jitter}
+In the affine model of Theorem~\ref{thm:main}, let $T\subset[0,1]$ be finite and nonempty, and fix $K\ge0$. If its Hausdorff distance from $Q_P$ is at most $Kr$, then
+$N_T(r,\kappa r)=\Theta_{\kappa,K}(\min\{P/r,r^{-2}\})$,
+uniformly over $T$ and $P$.
+\end{corollary}
+\begin{proof}
+Every point of the interval lies within $1/(2P)+Kr$ of $T$, so \eqref{eq:mesh-lower} gives the lower bound. For the upper bound use Proposition~\ref{prop:rational} on $Q_P$ with target tolerance $r/2$ and the \emph{same} $\sigma=\kappa r$ (ratio $2\kappa$). For each $t\in T$ select a nearest $q\in Q_P$. Append a quantization of $F(S)$ to $M=\max\{1,\lceil KW\rceil\}$ equal-width bins. The correction in Proposition~\ref{prop:mesh} increases the root mean squared risk by at most $KrW/(2M)\le r/2$. This multiplies the message count by a constant independent of $P$ and $r$.
+\end{proof}
+
+\begin{corollary}[Equal cardinality, different leading costs]\label{cor:clusters}
+Let $P=\lceil1/r\rceil$ and fix $\kappa D_\delta>2.289981080$ for the target under consideration. There are two menus with the same $P+1$ distinct points and with both endpoints included. On one the optimal count is $\Theta_\kappa(r^{-2})$; on the other it is $\Theta_\kappa(r^{-1-\delta/2})$.
+\end{corollary}
+\begin{proof}
+Take $Q_P$ for the first menu, using \eqref{eq:mesh-uniform} and direct quantization. For the second take $0,1$ and $P-1$ distinct points in $(0,\min\{r/(2W),1/2\})$. Use Theorem~\ref{thm:finite-modulo} on the two endpoints at tolerance $r/2$ and physical noise $\kappa r$. At a new point $t$ reuse the estimate for zero and subtract $t$ times the midpoint of the range of $F$. The extra root mean squared error is at most $tW/2\le r/4$. The original two-point lower bound remains applicable. The constants in both counts are independent of the number of added points.
+\end{proof}
+
+\paragraph{Interpreting a finite evaluation.}
+A test designer who reports only the number of distinct queries cannot distinguish the menus in Corollary~\ref{cor:clusters}. The covering radius measures the part of the interval left untested. For the affine uniform grid, reducing that radius below the error scale exhausts the possible leading increase in memory. Even infinitely fine testing at fixed resolution, however, is a statement about the optimal protocol for the specified source and permitted measurement. It does not by itself certify how a particular trained receiver will interpolate.
+
+\section{Discussion and verification}\label{sec:provenance}
+\paragraph{Two open exponents.}
+The results use the derivative scale $D_\delta=(\mathbb E F_\delta'(S)^2)^{1/2}$. For $\kappa D_\delta<1$ the tangent code meets the continuum budget at the endpoint count. At $\kappa D_\delta\ge2.289981080$ the continuum needs $\Theta(r^{-2})$ messages. The supplied certificate makes the second condition sufficient. It leaves open the optimal continuum coefficient for arbitrary measurable readers between those regimes, including the exact boundary at $\kappa D_\delta=1$. With fixed strong noise, curvature also leaves the interval \eqref{eq:curved-range} for intermediate grids. Closing it would determine how a single message can reuse both a local tangent and the arithmetic of many possible queries.
+
+\paragraph{A reproducible guard size.}
+In Proposition~\ref{prop:rational} take $\kappa=3$ and $B=602$. The nearest-lattice guarantee holds on $|G|<4$. With $a=25/8$, $b=18$, standard normal density $\phi$ and upper tail $\overline\Phi$, an upper bound on the conditional mean squared error in units of $r^2$ is
+\[
+ \tfrac1{64}+2\big[(a^2+b^2)\overline\Phi(4)+(2ab+4b^2)\phi(4)\big]
+ <0.414 .
+\]
+This follows by integrating $(a+b|G|)^2$ on $|G|\ge4$. An independent rational bound of $0.53$ already suffices for the budget. The accompanying \texttt{verify\_grid.py} evaluates both and compares exact nearest-coset decoding with direct enumeration in 1,650 small cases, including negative representatives and ties. These checks exercise the code and constants. The uniformity in $P,r$ follows from the proofs.
+
+\paragraph{Development and scope.}
+The project developed the
+\pin{research/m2_m3_exact_frontier/NO_LOG_PROOF.md}{curved two-shear sublevel estimate},
+\pin{research/m2_stein_closure/THEORY.md}{finite-menu coding and continuous-query converse}, and
+\pin{research/m2_m3_sharp_closure/M3_SHARP.md}{common-denominator construction} in earlier research notes.
+The \pin{research/stage8_math_optimal/theory/M1_M2_M3_M4_FRONTIER.md}{earlier growing-grid theorems} include an affine grid law for $\sigma=\sqrt r$, where the ratio of noise to tolerated error diverges. The present grid theorem treats a fixed ratio, uniformly through saturation. The mesh transfer, its combination with the fixed-ratio congruence bound, and the grid perturbation and same-cardinality consequences are the additional analysis in this manuscript. We give these attributions within the project and compare the constructions with published work above. Our Gaussian read and specified source law define a mathematical experiment. Testing a different acquisition model requires deriving the matching observation and target laws.
+
+The \pin{research/m2_stein_closure/verify.py}{pinned certificate implementation}
+and \pin{research/m2_stein_closure/results.json}{reference values} reproduce the sufficient constant in Appendix~\ref{sec:tent-converse}. The earlier \pin{research/m2_stein_closure/M2SteinClosure.lean}{Lean file} covers selected algebraic and Gaussian lemmas. The continuous source arguments and the new grid law are mathematical proofs in this paper. The accompanying README gives the commands and the frozen revision for replay.
+
+\appendix
+
+\section{A continuous-query converse on the high-noise ray}\label{sec:tent-converse}
+
+We write $X=(S,V,Z)$ and $D^2=\mathbb E F'(S)^2$.
+The proof uses two states with a common message and close sensor means.
+If their targets differ, overlapping Gaussian observations impose a risk on at least one of them.
+The main task is to find enough such queries even when the action map is discontinuous.
+
+Let $\phi$ denote the standard normal density. For $x\ge0$ define
+\[
+ H(x)=\int_{\mathbb R}
+ \frac{\phi(y-x/2)\phi(y+x/2)}{\phi(y-x/2)+\phi(y+x/2)}\,dy
+ =\tfrac12 e^{-x^2/8}\mathbb E[\operatorname{sech}(xG/2)].
+\]
+The second expression shows that $H$ is positive and decreasing;
+differentiation on compact intervals is justified by the Gaussian
+moments. Given two states with the same message and a common query,
+write $R,R'$ for their respective squared-error risks and $T,T'$ for
+their targets, with all protocol seeds fixed. If the means of their
+observations differ by $x\sigma$, then
+\begin{equation}\label{hi:pair}
+ R+R'\ \ge\ H(x)(T-T')^2 .
+\end{equation}
+Indeed, at each possible observation the sum of the two integrands
+has the form $p(g-T)^2+q(g-T')^2$. Completing the square gives
+the lower bound $pq(T-T')^2/(p+q)$. Centering at the midpoint of
+the two means and scaling by $\sigma$ gives the stated integral.
+
+\begin{theorem}\label{hi:theorem}
+Suppose the mean squared error is at most $r^2$ for every $t\in[0,1]$.
+Take $d>0$, a continuous piecewise linear $w$ with $w(d)=0$ and
+$B=-w'>0$ on the open pieces of $[0,d]$. Suppose for some $\eta>0$,
+\[
+  w(x)\ \le\ (d-x)H(x+\eta)\qquad(0\le x\le d).
+\]
+One may set $\widetilde B=B$, or replace $B$ on an initial interval
+$[0,b]$ by its mean there, provided
+$\int_0^x(B-\widetilde B)\le0$ for $0\le x\le b$. If
+\begin{equation}\label{hi:criterion}
+ \kappa D>\frac{\sqrt{24}}{d^2}\int_0^d \widetilde B(x)^{-1/2}\,dx ,
+\end{equation}
+the minimum number $N_*(r)$ of messages satisfies
+$N_*(r)=\Theta_\kappa(r^{-2})$ as $r\downarrow0$. In particular
+$\lim_{r\downarrow0}\log_2 N_*(r)/\log_2(1/\varepsilon)=1$.
+Condition \eqref{hi:criterion} holds for every
+$\kappa D\ge 2.289981080$ with the certificate below.
+\end{theorem}
+
+\begin{lemma}[Simultaneous screening of triangular windows]\label{hi:screen}
+Let $\mu$ be a probability measure supported on finitely many atoms in
+$[0,1]$, and let $\nu$ be a finite nonnegative measure on these atoms.
+Fix $0<A,\beta<1$ and $\ell>0$. Call an atom $\alpha$ good if, for
+all $0<h\le\ell$, with $K_{\alpha,h}(a)=(1-|a-\alpha|/h)_+$,
+\begin{equation}\label{hi:good}
+ \int K_{\alpha,h}\,d\mu
+ \ \ge\ A\left(\beta h+(1-\beta)\int K_{\alpha,h}\,d\nu\right).
+\end{equation}
+The good atoms carry $\mu$-mass at least
+$1-A[\beta(1+2\ell)+(1-\beta)\nu(\mathbb R)]$.
+\end{lemma}
+\begin{proof}
+Put $\rho=\mu-A[\beta\,\mathbf1_{[-\ell,1+\ell]}\,da+(1-\beta)\nu]$
+and $s_\rho=\rho(\mathbb R)$. The assertion is immediate if
+$s_\rho\le0$. Otherwise put $U(y)=\int(y-a)_+\,d\rho(a)$.
+For $0<q<s_\rho$, $U(y)-qy$ tends to $+\infty$ at either end of the
+line. Inside the enlarged interval it is strictly concave between
+atoms since its second derivative there is $-A\beta$. Outside the
+interval it is affine with slopes $-q$ and $s_\rho-q$; the enlarged
+endpoints carry no atoms and its derivative is continuous there.
+A global minimizer is therefore an atom $\alpha$. The supporting line
+of slope $q$ at $\alpha$ gives
+\[
+ 0\le U(\alpha+h)+U(\alpha-h)-2U(\alpha)
+     =h\int K_{\alpha,h}\,d\rho .
+\]
+The integral of this triangular window over the enlarged interval
+is $h$, including when $\alpha=0$ or $1$. Hence $\alpha$ is good.
+Moreover $q\in[U'_-(\alpha),U'_+(\alpha)]$. As $q$ varies, these
+intervals at good atoms cover $(0,s_\rho)$, and each nonempty interval
+has length $\rho\{\alpha\}\le\mu\{\alpha\}$. Summing lengths proves
+the bound. When $\nu$ varies measurably with a state, goodness is a
+measurable event: the tests at rational radii in $(0,\ell)$ suffice
+by continuity at every positive radius, including $\ell$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hi:theorem} under \eqref{hi:criterion}]
+Set $\beta=2/3$. Partition the support of $S$ into finitely many
+intervals of positive probabilities $\pi_i$. Put
+$d_i=\inf_{s\in i}F'(s)$ and $D_*^2=\sum_i\pi_i d_i^2$.
+Continuity allows $D_*$ to approach $D$ from below. First make
+this partition sufficiently fine and then take $A<1$ sufficiently
+close to one that \eqref{hi:criterion} still holds with
+$A^{3/2}\kappa D_*$ on the left. Fix $\ell>0$ so small that
+$c_0=1-A(1+2\beta\ell)>0$. These choices are independent of $r$.
+
+\smallskip\noindent\emph{A principal action with controlled risk at every radius.}
+Take $P=\lceil r^{-2}\rceil$ queries $t_j=j/P$, $0\le j<P$.
+Clip all reader outputs to a fixed interval containing every target,
+which can only improve squared risk. There exist a source interval
+$i$ and a realization of all independent-of-source protocol seeds
+for which the conditional mean risk, averaged over the grid, is at
+most $\tau^2=r^2d_i^2/D_*^2$. Otherwise averaging over the seeds
+and summing over intervals would exceed
+$\sum_i\pi_i r^2d_i^2/D_*^2=r^2$. Fix these choices and use the
+source law conditional on $i$. The message now depends only on the
+source. Let $\langle\cdot\rangle$ denote the uniform grid average.
+For each message let $\mu_m$ be the pushforward of the uniform grid
+to $a_j=a(m,t_j)$. For state $X$ of that message put mass
+$R_j(X)/(P\tau^2)$ at each $a_j$ to define $\nu_X$, where $R_j$
+averages only its measurement noise. Then
+$\mathbb E[\nu_X(\mathbb R)\mid i]\le1$. Lemma~\ref{hi:screen}
+implies that the joint probability of a good state--action pair
+for a uniform grid query is at least $c_0$. Consequently one
+fixed query $t_0$ has good conditional source mass at least $c_0$.
+For each $m$ use its principal action $\alpha=a(m,t_0)$, and retain
+only states for which this action satisfies \eqref{hi:good}.
+
+\smallskip\noindent\emph{Excluding separated states in one observation bin.}
+Within each message bin $Y_0=v-\alpha s$ into half-open intervals
+of width $\eta\sigma$. Take two retained states in the same bin.
+Suppose $u=|s-s'|\ge d\sigma/\ell$. Put $\lambda=u/\sigma$,
+$h=d/\lambda\le\ell$, and $x_j=\lambda|a_j-\alpha|$. The two
+sensor means at $j$ differ by at most $(\eta+x_j)\sigma$.
+Write $p(x)=P^{-1}\#\{j:x_j\le x\}$ and $M(x)=\lambda p(x)$.
+Set $w=0$ beyond $d$. For $K_j=K_{\alpha,h}(a_j)$ we have
+\[
+ K_j=(1-x_j/d)_+,\qquad
+ \langle K_j\rangle=\frac1{d\lambda}\int_0^dM(x)\,dx,\qquad
+ w(x_j)=\int_0^d B(x)\mathbf1_{\{x_j\le x\}}\,dx .
+\]
+For any $k=Pp(x)>0$ grid points in this sublevel set, their sum of
+squared distances to any $t_*$ is minimized at their mean. Ordered,
+the $b$th and $a$th points are at least $(b-a)/P$ apart for $b>a$.
+The pairwise identity for variance therefore bounds the sum below by
+$k(k^2-1)/(12P^2)$, the value for $k$ consecutive grid points.
+After division by $P$ this gives $(p^3-p/P^2)/12$, valid also at
+$k=0$. Write $\Delta F=F(s)-F(s')$ and $\Delta z=z-z'$. Since
+$|\Delta F|\ge d_i u>0$, apply this bound with $t_*=\Delta z/\Delta F$.
+Using \eqref{hi:pair} and $K_jH(x_j+\eta)\ge w(x_j)/d$, and
+integrating the sublevel-set bound against $B$, yields
+\begin{equation}\label{hi:lower}
+ \left\langle K_j(R_j+R'_j)\right\rangle
+ \ \ge\ \frac{d_i^2u^2}{12d\lambda^3}
+ \int_0^d B(x)\left(M(x)^3-\frac{\lambda^2M(x)}{P^2}\right)dx .
+\end{equation}
+On each of the two states \eqref{hi:good} bounds the same weighted
+risk from above. Their sum is at most
+\[
+ \frac{2\tau^2}{(1-\beta)d\lambda}
+ \left(\frac1A\int_0^d M(x)\,dx-\beta d^2\right).
+\]
+Substituting $\beta=2/3$, $u/\lambda=\kappa r$ and
+$\tau^2=r^2d_i^2/D_*^2$ into these two bounds gives
+\begin{equation}\label{hi:cubic}
+ \frac{2d^2}{3}
+ \ \le\ \int_0^d\left(\frac{M}{A}
+       -\frac{(\kappa D_*)^2}{72}B M^3\right)\,dx+O_\kappa(r).
+\end{equation}
+The error is uniform over the candidate state pair since
+$M\le\lambda\le(\log 2)/(\kappa r)$, $P\ge r^{-2}$ and
+$\int B=w(0)$. To allow the stated pooling, integrate by parts
+on $[0,b]$. The primitive $E(x)=\int_0^x(B-\widetilde B)$ has
+zero endpoint values and is nonpositive. Since $M^3$ is increasing,
+$\int(B-\widetilde B)M^3=-\int E\,d(M^3)\ge0$.
+Thus \eqref{hi:cubic} still holds with $\widetilde B$.
+For a constant $b'>0$, the maximum over $y\ge0$ of
+$y/A-(\kappa D_*)^2b'y^3/72$ occurs at
+$y=\sqrt{24/(A b')}/(\kappa D_*)$ and equals
+$2\sqrt{24}/(3A^{3/2}\kappa D_*\sqrt{b'})$. Integrating this
+pointwise bound in \eqref{hi:cubic} contradicts our strict choice
+of $A,D_*$ for all small enough $r$. Hence every pair retained in
+one bin satisfies $u<d\sigma/\ell$.
+
+\smallskip\noindent\emph{The mass of a bin.}
+Apply \eqref{hi:good} to these same two states at radius $\ell$.
+The weight $\langle K_{\alpha,\ell}(a_j)\rangle$ is at least
+$A\beta\ell$. Dividing their summed weighted risk by this weight
+gives at most $2\tau^2/[A(1-\beta)]$. On its support the sensor
+means differ by at most $(d+\eta)\sigma$, because
+$|a_j-\alpha|<\ell$. Equation~\eqref{hi:pair} and positivity of
+$H(d+\eta)$ imply that at least one such $j$ satisfies
+\[
+ |\Delta z-t_j\Delta F|
+ \le \sqrt{\frac{2}{A(1-\beta)H(d+\eta)}}\,\tau .
+\]
+As $F'\le3$ and $0\le t_j\le1$, $|\Delta z|=O_\kappa(r)$;
+also $|\Delta v|\le\eta\sigma+u=O_\kappa(r)$. In endpoint
+observation coordinates, $Y_1=v-a(m,1)s$ satisfies
+$|\Delta Y_1|\le\eta\sigma+|a(m,1)-\alpha|u=O_\kappa(r)$ as
+well. Only $Y_0$ is binned in this counting argument, so even
+coincident principal and endpoint actions pose no singularity.
+
+Thus all retained states of one message and one $Y_0$ bin fit in
+a box with side lengths $O_\kappa(r)$ in the original
+$(s,v,z)$ coordinates. This uses pairwise diameter bounds and
+makes no connectedness assumption. By bounded support, each
+message meets $O_\kappa(1/\sigma)$ bins. The unconditional source
+density is bounded, and the retained mass in the chosen interval
+is at least $c_0\min_i\pi_i$ before conditioning. Consequently
+$c_0\min_i\pi_i\le C_\kappa N r^3/\sigma$, proving
+$N\gtrsim_\kappa r^{-2}$. For the reverse bound, cache $z$ and
+$F(s)$ rounded to a mesh of spacing $r/2$ on their bounded ranges.
+The reader uses the corresponding rounded target for every $t$,
+with absolute error at most $r/2$. This costs $O(r^{-2})$ possible
+messages, which finishes the two-sided count.
+\end{proof}
+
+\paragraph{A sufficient constant by hand.}
+There is a direct way to read the scale of the converse before evaluating the sharper certificate. Since $\cosh u\le e^{u^2/2}$ (integrate $\tanh u\le u$ for $u\ge0$), Gaussian integration gives
+\[
+ H(x)\ge\frac{e^{-x^2/8}}{2\sqrt{1+x^2/4}} .
+\]
+Take $d=2$ and $w(x)=(2-x)H(2+\eta)$. Monotonicity of $H$ verifies the envelope. As $\eta\downarrow0$ the right side of \eqref{hi:criterion} tends to $\sqrt{6/H(2)}$, at most $\sqrt{12\sqrt2\, e^{1/2}}<5.290$. Thus even the pencil-and-paper choice $\kappa D>5.290$ gives the interval separation and, with strict slack, the transfer to finite grids. The numerical certificate sharpens only this sufficient noise ratio.
+
+\subsection{A rational certificate for the threshold}\label{hi:certificate}
+
+We give the witness for the numerical claim of Theorem~\ref{hi:theorem}.
+Take $d=21/5$, $L=1536$, $\Delta=d/L$, $x_j=j\Delta$.
+Let $h^-_j\le H(x_j)\le h^+_j$ be the rational enclosures described
+below. Form the linear interpolant with nodal values
+\[
+ w_j=(d-x_j)h^-_j-\Delta^2\quad(0\le j<L),\qquad
+ w_L=0,\qquad B_j=(w_{j-1}-w_j)/\Delta\quad(1\le j\le L).
+\]
+All $B_j$ are checked to be strictly positive in rational arithmetic.
+To justify the envelope between nodes, put $W(x)=(d-x)H(x)$.
+Differentiating the expectation for $H$ and using
+$|\operatorname{sech}'|,|\operatorname{sech}''|\le1$,
+$\mathbb E|G|\le1$ and $\mathbb E G^2=1$ gives, for $0\le x\le d$,
+\[
+ |H'(x)|\le\tfrac12(x/4+1/2)<0.78,\qquad
+ |H''(x)|\le\tfrac12(x^2/16+1/4+x/4+1/4)<1.33 .
+\]
+Hence $\sup|W''|<8$. On all but the last cell, the error of ordinary
+linear interpolation of $W$ is bounded by $\Delta^2\sup|W''|/8$
+by the two-point interpolation remainder. Lowering both nodes by
+at least $\Delta^2$ puts $w$ strictly below $W$ throughout.
+On the final cell $w(x)/(d-x)=h^-_{L-1}-\Delta<H(d)$, since
+$\sup |H'|<1$. The ratio extends continuously to $d$, leaving a
+strict positive gap below $H$ on the compact interval. Uniform
+continuity of $H$ then gives one $\eta>0$ with
+$w(x)\le(d-x)H(x+\eta)$ everywhere.
+
+Let $n$ be the first index maximizing
+$(w_0-w_n)/(n\Delta)$. Replace $B_1,\ldots,B_n$ by this mean.
+At every node up to $x_n$ the primitive
+$\int_0^x(B-\widetilde B)$ is nonpositive by the maximizing
+property; linear interpolation gives the sign between nodes.
+The quantity to be bounded is now the finite sum
+\[
+ C_{\rm cert}=\frac{\Delta}{d^2}\sum_{j=1}^L
+             \sqrt{24/\widetilde B_j}.
+\]
+
+For reproducibility, the following directed-rounding specification
+determines the enclosure used to compute that sum. All quantities
+prior to a prescribed rounding are rational. Set $Q=10^{18}$,
+and round each lower or upper endpoint to the adjacent multiple of
+$1/Q$ in the indicated direction. For $e^{-b}$, take the alternating
+Taylor polynomials of degrees 9 and 10 for $e^{-b/256}$ as lower
+and upper endpoints. Every needed $b/256$ lies in $[0,1]$.
+Round the initial endpoints, then square eight times, rounding
+outward after each squaring. For the normalizing factor use
+$\pi=16\arctan(1/5)-4\arctan(1/239)$. For $\arctan(x)$ at each
+of these arguments the first twelve alternating terms
+$\sum_{k=0}^{11}(-1)^k x^{2k+1}/(2k+1)$ give a lower bound;
+adding $x^{25}/25$ gives an upper bound. Propagate the two
+intervals with their indicated signs and use integer square roots
+to enclose $1/\sqrt{2\pi}$ at precision $1/Q$.
+
+At node $x$ evaluate the identity
+\[
+ H(x)=\frac{e^{-x^2/8}}{\sqrt{2\pi}}
+       \int_0^\infty e^{-y^2/2}\operatorname{sech}(xy/2)\,dy .
+\]
+Use the composite trapezoid rule on $[0,8]$ with step $1/384$.
+The discarded tail is between zero and $e^{-32}/8$, by comparison
+with $(y/8)e^{-y^2/2}$ there. The absolute trapezoid error is at
+most $8(1+x+x^2/4)/(12\cdot384^2)$, because the second derivative
+of the integrand has absolute value at most $1+x+x^2/4$:
+$|(y^2-1)e^{-y^2/2}|$, $|ye^{-y^2/2}|$, and the absolute
+first and second derivatives of $\operatorname{sech}$ are all at
+most one. At grid node $y=k/384$ enclose $e^{-y^2/2}$ directly.
+Starting at $u=1$, propagate an enclosure of $u=e^{-xy/2}$ by
+multiplying it by the enclosure of $e^{-x/(2\cdot384)}$ once per
+step, rounding outward and capping the upper endpoint at one.
+Evaluate the product $e^{-y^2/2}\,2u/(1+u^2)$ at the lower and
+upper endpoints, rounding each outward; the rational factor is
+increasing for $0\le u\le1$. Sum with trapezoid weights in exact
+arithmetic, subtract the stated quadrature error from the lower
+bound, and add that error and the tail bound to the upper bound.
+Multiply by enclosures of $e^{-x^2/8}$ and $1/\sqrt{2\pi}$ and
+round outward to obtain $h^-_j,h^+_j$. Positivity of the resulting
+lower endpoint is checked at every node.
+
+For each square root in $C_{\rm cert}$, use the strict upper enclosure
+\[
+ U(b)=\bigl(1+\lfloor\sqrt{\lfloor Q^2 b\rfloor}\rfloor\bigr)/Q .
+\]
+The integer computation returns
+\[
+ n=495,\qquad
+ \left\lceil 10^9\frac{\Delta}{d^2}\sum_{j=1}^L
+                 U(24/\widetilde B_j)\right\rceil
+     =2\,289\,981\,080 .
+\]
+Since each $U$ is strict, $C_{\rm cert}<2.289981080$. This strict
+inequality includes equality at the printed sufficient threshold.
+The strict rational upper enclosure of the sum equals
+\[
+ \frac{923320371072429930289}{403200000000000000000}
+ =2.289981080-\frac{383570069711}{403200000000000000000}.
+\]
+The accompanying \texttt{verify\_converse.py} recomputes this fraction from the quadrature nodes.
+The pinned implementation is linked in Section~\ref{sec:provenance}.
+
+\begin{thebibliography}{9}
+
+\bibitem{kipnis}
+A. Kipnis, A. J. Goldsmith, Y. C. Eldar, and T. Weissman.
+Distortion rate function of sub-Nyquist sampled Gaussian sources.
+\emph{IEEE Transactions on Information Theory}, 62(1), 401--429, 2016.
+\href{https://doi.org/10.1109/TIT.2015.2485271}{doi:10.1109/TIT.2015.2485271}.
+
+\bibitem{wynerziv}
+A. D. Wyner and J. Ziv.
+The rate-distortion function for source coding with side information at the decoder.
+\emph{IEEE Transactions on Information Theory}, 22(1), 1--10, 1976.
+\href{https://doi.org/10.1109/TIT.1976.1055508}{doi:10.1109/TIT.1976.1055508}.
+
+\bibitem{permuter}
+H. H. Permuter and T. Weissman.
+Source coding with a side information ``vending machine.''
+\emph{IEEE Transactions on Information Theory}, 57(7), 4530--4544, 2011.
+\href{https://doi.org/10.1109/TIT.2011.2145510}{doi:10.1109/TIT.2011.2145510}.
+
+\bibitem{misra}
+V. Misra, V. K. Goyal, and L. R. Varshney.
+Distributed scalar quantization for computing: high-resolution analysis and extensions.
+\emph{IEEE Transactions on Information Theory}, 57(8), 5298--5325, 2011.
+\href{https://doi.org/10.1109/TIT.2011.2158882}{doi:10.1109/TIT.2011.2158882}.
+
+\bibitem{zamir}
+R. Zamir, S. Shamai (Shitz), and U. Erez.
+Nested linear/lattice codes for structured multiterminal binning.
+\emph{IEEE Transactions on Information Theory}, 48(6), 1250--1276, 2002.
+\href{https://doi.org/10.1109/TIT.2002.1003821}{doi:10.1109/TIT.2002.1003821}.
+
+\end{thebibliography}
+
+\end{document}
