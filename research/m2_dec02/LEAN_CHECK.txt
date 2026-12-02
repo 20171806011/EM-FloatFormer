@@ -1,0 +1,78 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+building Geometry
+'M2Geometry.shift_phase' depends on axioms: [propext, Quot.sound]
+'M2Geometry.shift_other_phase' depends on axioms: [propext, Quot.sound]
+'M2Geometry.adjacent_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Geometry.absorb_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Geometry.coarse_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Geometry
+building FlatEnergy
+'M2Flat.tally_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.energy_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.quadratic_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.expand_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.tally_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.jensen_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.variance_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.weighted_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.interval_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Flat.partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FlatEnergy
+building ShellWeight
+'M2ShellWeight.summation_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.shell_error_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.shell_error_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.certified_margin' does not depend on any axioms
+replaying ShellWeight
+building Shell
+'M2Shell.bounded_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.cube_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.finite_shell_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.finite_shell_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.rational_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_index_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.pairwise_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.sum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.rank_spacing' depends on axioms: [propext, Quot.sound]
+'M2Shell.variance_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.grid_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.screen_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.two_risks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.shell_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.shell_margin_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shell.shell_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Shell
+building FlatTent
+'M2FlatTent.certified_tent_margin' does not depend on any axioms
+'M2FlatTent.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FlatTent.surplus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FlatTent.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FlatTent.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FlatTent
+building Packing
+'Dec02.Packing.slot_pos' depends on axioms: [propext, Quot.sound]
+'Dec02.Packing.slot_lt' depends on axioms: [propext, Quot.sound]
+'Dec02.Packing.slot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Packing.code_lt' depends on axioms: [propext, Quot.sound]
+'Dec02.Packing.code_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Packing
+building Signature
+'M2Signature.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Signature.find_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Signature.separation_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Signature.bad_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Signature.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Signature.separated_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Signature.packing_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Signature
+PASS: all seven modules built and replayed
