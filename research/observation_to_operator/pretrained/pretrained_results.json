@@ -1,0 +1,322 @@
+{
+  "checkpoint_repo": "bbycroft/llm-viz",
+  "checkpoint_revision": "9da93742382f1bf36c020c38a1ace454e82c4490",
+  "checkpoint_sha256": "a38d5f450e0c808305973c587cdd389ca4de92bbf60fa6a4482bf9a03f0a6051",
+  "source_url": "https://raw.githubusercontent.com/bbycroft/llm-viz/9da93742382f1bf36c020c38a1ace454e82c4490/public/gpt-nano-sort-model.json",
+  "checkpoint_trainable_scalars": 85728,
+  "layers_heads_width": [
+    3,
+    3,
+    48
+  ],
+  "write_seed": 41809,
+  "query_seed": 72021,
+  "calibration_channels": 48,
+  "probe_queries_per_channel": 12,
+  "query_panels": 576,
+  "rank_positions_per_query": 6,
+  "thresholds": [
+    0.65,
+    1.1
+  ],
+  "physical_truth_class_counts": [
+    1072,
+    1241,
+    1143
+  ],
+  "input_order_baseline": {
+    "full_six_correct": 24,
+    "correct_by_ascending_rank": [
+      218,
+      255,
+      291,
+      301,
+      248,
+      216
+    ],
+    "correct": 1529,
+    "total": 3456,
+    "accuracy": 0.442419
+  },
+  "arms": {
+    "matched": {
+      "pretrained_gpt": {
+        "full_six_correct": 576,
+        "correct_by_ascending_rank": [
+          576,
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "correct": 3456,
+        "total": 3456,
+        "accuracy": 1.0
+      },
+      "exact_sort": {
+        "full_six_correct": 576,
+        "correct_by_ascending_rank": [
+          576,
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "correct": 3456,
+        "total": 3456,
+        "accuracy": 1.0
+      }
+    },
+    "swapped": {
+      "pretrained_gpt": {
+        "full_six_correct": 46,
+        "correct_by_ascending_rank": [
+          463,
+          307,
+          287,
+          311,
+          343,
+          487
+        ],
+        "correct": 2198,
+        "total": 3456,
+        "accuracy": 0.635995
+      },
+      "exact_sort": {
+        "full_six_correct": 46,
+        "correct_by_ascending_rank": [
+          463,
+          307,
+          287,
+          311,
+          343,
+          487
+        ],
+        "correct": 2198,
+        "total": 3456,
+        "accuracy": 0.635995
+      }
+    },
+    "erased": {
+      "pretrained_gpt": {
+        "full_six_correct": 0,
+        "correct_by_ascending_rank": [
+          505,
+          357,
+          160,
+          44,
+          6,
+          0
+        ],
+        "correct": 1072,
+        "total": 3456,
+        "accuracy": 0.310185
+      },
+      "exact_sort": {
+        "full_six_correct": 0,
+        "correct_by_ascending_rank": [
+          505,
+          357,
+          160,
+          44,
+          6,
+          0
+        ],
+        "correct": 1072,
+        "total": 3456,
+        "accuracy": 0.310185
+      }
+    },
+    "unit_channel": {
+      "pretrained_gpt": {
+        "full_six_correct": 23,
+        "correct_by_ascending_rank": [
+          212,
+          215,
+          321,
+          343,
+          378,
+          516
+        ],
+        "correct": 1985,
+        "total": 3456,
+        "accuracy": 0.574363
+      },
+      "exact_sort": {
+        "full_six_correct": 23,
+        "correct_by_ascending_rank": [
+          212,
+          215,
+          321,
+          343,
+          378,
+          516
+        ],
+        "correct": 1985,
+        "total": 3456,
+        "accuracy": 0.574363
+      }
+    }
+  },
+  "written_gpt_embedding": {
+    "query_seed": 72164,
+    "discrete_transmit_levels": [
+      0.7,
+      1.0,
+      1.3
+    ],
+    "expanded_prompt_token_count": 192,
+    "writable_embedding_shape": [
+      192,
+      48
+    ],
+    "dense_fp32_embedding_bytes_per_record": 36864,
+    "two_bit_dictionary_bytes_per_record": 48,
+    "arms": {
+      "matched": {
+        "full_six_correct": 576,
+        "correct_by_ascending_rank": [
+          576,
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "correct": 3456,
+        "total": 3456,
+        "accuracy": 1.0
+      },
+      "swapped": {
+        "full_six_correct": 39,
+        "correct_by_ascending_rank": [
+          478,
+          306,
+          290,
+          295,
+          342,
+          483
+        ],
+        "correct": 2194,
+        "total": 3456,
+        "accuracy": 0.634838
+      },
+      "erased": {
+        "full_six_correct": 0,
+        "correct_by_ascending_rank": [
+          518,
+          354,
+          167,
+          35,
+          6,
+          0
+        ],
+        "correct": 1080,
+        "total": 3456,
+        "accuracy": 0.3125
+      },
+      "unit_channel": {
+        "full_six_correct": 17,
+        "correct_by_ascending_rank": [
+          57,
+          209,
+          353,
+          365,
+          370,
+          497
+        ],
+        "correct": 1851,
+        "total": 3456,
+        "accuracy": 0.53559
+      }
+    },
+    "exact_sort_from_same_embeddings": {
+      "matched": {
+        "full_six_correct": 576,
+        "correct_by_ascending_rank": [
+          576,
+          576,
+          576,
+          576,
+          576,
+          576
+        ],
+        "correct": 3456,
+        "total": 3456,
+        "accuracy": 1.0
+      },
+      "swapped": {
+        "full_six_correct": 39,
+        "correct_by_ascending_rank": [
+          478,
+          306,
+          290,
+          295,
+          342,
+          483
+        ],
+        "correct": 2194,
+        "total": 3456,
+        "accuracy": 0.634838
+      },
+      "erased": {
+        "full_six_correct": 0,
+        "correct_by_ascending_rank": [
+          518,
+          354,
+          167,
+          35,
+          6,
+          0
+        ],
+        "correct": 1080,
+        "total": 3456,
+        "accuracy": 0.3125
+      },
+      "unit_channel": {
+        "full_six_correct": 17,
+        "correct_by_ascending_rank": [
+          57,
+          209,
+          353,
+          365,
+          370,
+          497
+        ],
+        "correct": 1851,
+        "total": 3456,
+        "accuracy": 0.53559
+      }
+    },
+    "oracle_unsorted": {
+      "full_six_correct": 13,
+      "correct_by_ascending_rank": [
+        200,
+        255,
+        288,
+        277,
+        274,
+        230
+      ],
+      "correct": 1524,
+      "total": 3456,
+      "accuracy": 0.440972
+    },
+    "algorithmic_sort_oracle": {
+      "full_six_correct": 576,
+      "correct_by_ascending_rank": [
+        576,
+        576,
+        576,
+        576,
+        576,
+        576
+      ],
+      "correct": 3456,
+      "total": 3456,
+      "accuracy": 1.0
+    }
+  }
+}
