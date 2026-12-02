@@ -1,0 +1,61 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+$ lean -DwarningAsError=true -o <build>/ThresholdLower.olean ThresholdLower.lean
+'M6.ThresholdLower.cuts_length' depends on axioms: [propext, Quot.sound]
+'M6.ThresholdLower.read_eq' depends on axioms: [propext, Quot.sound]
+'M6.ThresholdLower.grid_jumps_le' depends on axioms: [propext, Quot.sound]
+'M6.ThresholdLower.ordered_capacity' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/Capacity.olean Capacity.lean
+'M6.Capacity.closedForm' depends on axioms: [propext, Quot.sound]
+'M6.Capacity.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Capacity.noSlowdown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Capacity.eightBitExamples' does not depend on any axioms
+'M6.Capacity.zeroState' depends on axioms: [propext]
+'M6.Capacity.finitePort' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/ThresholdUpper.olean ThresholdUpper.lean
+'M6Upper.Machine.latency' depends on axioms: [propext, Quot.sound]
+'M6Upper.state_val' depends on axioms: [propext]
+'M6Upper.scan_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.bisect_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.converter_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.attain' depends on axioms: [propext, Quot.sound]
+'M6Upper.toReader_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.reader_attain' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/OrderedADC.olean OrderedADC.lean
+'M6.OrderedADC.exactRanks' depends on axioms: [propext, Quot.sound]
+'M6.OrderedADC.exactLatency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OrderedADC.read_physical' depends on axioms: [propext, Quot.sound]
+'M6.OrderedADC.physicalAttainment' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/PairCacheLower.olean PairCacheLower.lean
+'M6.PairCacheLower.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.PairCacheLower.two_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/PairCacheUpper.olean PairCacheUpper.lean
+'M6.PairCacheUpper.selected_encode' depends on axioms: [propext, Quot.sound]
+'M6.PairCacheUpper.shared_exact' depends on axioms: [propext, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/PairFrontier.olean PairFrontier.lean
+'M6.PairFrontier.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.PairFrontier.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.PairFrontier.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/FourCodes.olean FourCodes.lean
+'M6.FourCodes.threeMessages' depends on axioms: [propext]
+'M6.FourCodes.notTwoMessages' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lean -DwarningAsError=true -o <build>/OutputWord.olean OutputWord.lean
+'M6.OutputWord.nearest_le_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.nearest_le_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.interval_cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.cube_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.cell_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.sum_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.partition_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.midpoint_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OutputWord.midpoint_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS. Checked 9 modules from source.
