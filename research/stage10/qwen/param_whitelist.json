@@ -1,0 +1,146 @@
+{
+  "actual_trainable_params": 43136,
+  "carrier_slot_count": 8,
+  "carrier_token_ids": [
+    9342,
+    1528,
+    7784,
+    3728,
+    21059,
+    3899,
+    9167,
+    12443
+  ],
+  "expected_trainable_formula": "16*2560 + 34*(32 + 32)",
+  "expected_trainable_params": 43136,
+  "gdn_layer_indices": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30
+  ],
+  "isolation_audit": {
+    "backbone_total_params": 4205751296,
+    "backbone_trainable_params": 0,
+    "embed_tokens_trainable": 0,
+    "in_proj_qkv_trainable": 0,
+    "in_proj_z_trainable": 0,
+    "lm_head_trainable": 0,
+    "other_layers_trainable": 0
+  },
+  "layer_types": [
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention"
+  ],
+  "model_meta": {
+    "cuda_version": "13.0",
+    "dtype": "bfloat16",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "hidden_size": 2560,
+    "is_mrope": true,
+    "load_wall_s": 38.343,
+    "model_id": "Qwen/Qwen3.5-4B",
+    "num_layers": 32,
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "torch_version": "2.14.1+cu130",
+    "transformers_version": "5.23.0",
+    "vram_gb": 39.49
+  },
+  "prompt_wrapper_suffix": "\nReply ONLY two tokens: S1:value ANS:value (HI LO A B SAFE OLD; YES NO A B).<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n",
+  "schema_version": "stage10.qwen.param_whitelist.v1",
+  "strict_isolation_passed": true,
+  "target_gdn_layer_idx": 14,
+  "target_gdn_spec": {
+    "dtype": "torch.bfloat16",
+    "h_alpha": 32,
+    "h_beta": 32,
+    "head_k_dim": 128,
+    "head_v_dim": 128,
+    "in_features": 2560,
+    "layout": "separate_a_b",
+    "num_k_heads": 16,
+    "num_v_heads": 32
+  },
+  "trainable_whitelist": [
+    {
+      "dtype": "torch.float32",
+      "name": "bridge.P",
+      "numel": 40960,
+      "requires_grad": true,
+      "shape": [
+        16,
+        2560
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "name": "bridge.M_alpha",
+      "numel": 1088,
+      "requires_grad": true,
+      "shape": [
+        32,
+        34
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "name": "bridge.M_beta",
+      "numel": 1088,
+      "requires_grad": true,
+      "shape": [
+        32,
+        34
+      ]
+    }
+  ]
+}

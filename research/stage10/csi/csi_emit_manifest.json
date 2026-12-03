@@ -1,0 +1,63 @@
+{
+  "schema_version": "stage10.emit.v1",
+  "stage": "stage10",
+  "track": "csi",
+  "run_id": "stage10_csi_step1a_v1",
+  "created_utc": "2026-12-02T19:50:52Z",
+  "git_commit": "a2f665f2eed0fc1735e5d210b6b3b1c7583613f8",
+  "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+  "stage9a_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+  "artifacts": [
+    {
+      "path": "research/stage10/csi/csi_emit_predictions.json",
+      "sha256": "3b4a3776cc34763bed0dfbf5edeb7fdaafea893a176e3830b360d3210a0bfac2",
+      "bytes": 5922886,
+      "role": "emit_predictions"
+    },
+    {
+      "path": "research/stage10/csi/csi_results.json",
+      "sha256": "1d98bcc6fd8e3378d1c5f525f50feceba33c63f548995378cbb353176b875413",
+      "bytes": 3996685,
+      "role": "dual_evaluation_report"
+    },
+    {
+      "path": "research/stage10/csi/predictor.py",
+      "sha256": "85a4f5b2f46d3ef753519cf18ed3b6fee552f281c9045e473e6ae89bc8cb8b22",
+      "bytes": 35652,
+      "role": "shared_predictor_code"
+    },
+    {
+      "path": "research/stage10/csi/eval_dual.py",
+      "sha256": "439d2451b7c9dd7f03fb5e0780e285fe51909a5cd7cfd0f6e216c66d005ea8e2",
+      "bytes": 45370,
+      "role": "dual_evaluator_code"
+    },
+    {
+      "path": "research/stage10/csi/verify.py",
+      "sha256": "46c1ade0f13aac4c118c9fd763c56f90449a7e2e49c4eee5e87686afb65055b3",
+      "bytes": 18194,
+      "role": "verification_suite"
+    },
+    {
+      "path": "research/stage10/csi/README.md",
+      "sha256": "5b0a1a05f56bb45e7ca1ba901d84e0efca209b9f58e1c0f484db0813e9f5395a",
+      "bytes": 20977,
+      "role": "scientific_report"
+    }
+  ],
+  "metadata": {
+    "source_commit": "08ea7cc082c2eb903c0a6fecb0af92d545734673",
+    "source_sha256": "a0f9b73e7532d10a87113f2d276572925ef6070da200742d2a9c61355ccd0e88",
+    "checkpoint_commit": "9da93742382f1bf36c020c38a1ace454e82c4490",
+    "checkpoint_sha256": "a38d5f450e0c808305973c587cdd389ca4de92bbf60fa6a4482bf9a03f0a6051",
+    "anchors_frozen_order": [
+      15,
+      4,
+      25,
+      9
+    ],
+    "common_blind_domain_size": 26,
+    "arm_count": 17
+  },
+  "emit_digest_sha256": "b195d820d6ae6309e80e7ecd43f8c409d3e732de6a2d0855cf1d34633f5ca117"
+}

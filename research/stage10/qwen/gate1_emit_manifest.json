@@ -1,0 +1,131 @@
+{
+  "artifacts": [
+    {
+      "arm": "S0",
+      "bytes": 17849,
+      "path": "research/stage10/qwen/gate1_emit/S0.jsonl",
+      "role": "gate1_blind_pred_S0",
+      "sha256": "4d613d7be1ac6a310163d837763dd9053433293a337a4fe4e6bbf420939d84ac"
+    },
+    {
+      "arm": "A5_erased",
+      "bytes": 18242,
+      "path": "research/stage10/qwen/gate1_emit/A5_erased.jsonl",
+      "role": "gate1_blind_pred_A5_erased",
+      "sha256": "a05d21ca91bb79b0d88496120d9afa3560442be0a3b99397c8e8f67daff1793c"
+    },
+    {
+      "arm": "A5_erased_keep_flags",
+      "bytes": 18154,
+      "path": "research/stage10/qwen/gate1_emit/A5_erased_keep_flags.jsonl",
+      "role": "gate1_blind_pred_A5_erased_keep_flags",
+      "sha256": "c57eb02e93a4e3d8398efb842faaf23758930d4f91a65f0ecdb38cfa593e2f88"
+    },
+    {
+      "arm": "A5_swapped",
+      "bytes": 17609,
+      "path": "research/stage10/qwen/gate1_emit/A5_swapped.jsonl",
+      "role": "gate1_blind_pred_A5_swapped",
+      "sha256": "08422348ffe13f88fe8802f0ac417ff64762066435cffc6105deb47728665490"
+    },
+    {
+      "arm": "S3",
+      "bytes": 17583,
+      "path": "research/stage10/qwen/gate1_emit/S3.jsonl",
+      "role": "gate1_blind_pred_S3",
+      "sha256": "537de5c65101ea5c38086813438826f5b713cada620aa0f2f726f3f65c8c50aa"
+    },
+    {
+      "arm": "S3_static_prefix_only",
+      "bytes": 18280,
+      "path": "research/stage10/qwen/gate1_emit/S3_static_prefix_only.jsonl",
+      "role": "gate1_blind_pred_S3_static_prefix_only",
+      "sha256": "0a2eed3566f5a0e0ed534878080fcfab180084389ecb08d6ec956bfedaba11ae"
+    },
+    {
+      "arm": "S3_no_dynamic_read",
+      "bytes": 18272,
+      "path": "research/stage10/qwen/gate1_emit/S3_no_dynamic_read.jsonl",
+      "role": "gate1_blind_pred_S3_no_dynamic_read",
+      "sha256": "9685bc8a569757c61ae6868b60e4188f232c1868d39eada1a5625dc6d4cdab75"
+    },
+    {
+      "arm": "S3_fixed_qt",
+      "bytes": 18355,
+      "path": "research/stage10/qwen/gate1_emit/S3_fixed_qt.jsonl",
+      "role": "gate1_blind_pred_S3_fixed_qt",
+      "sha256": "d3a4a7fc1b3c0371f8ae07c57a1b0e4a9cb05245886422048c90a0df508c9525"
+    },
+    {
+      "arm": "S3_alpha_only",
+      "bytes": 17946,
+      "path": "research/stage10/qwen/gate1_emit/S3_alpha_only.jsonl",
+      "role": "gate1_blind_pred_S3_alpha_only",
+      "sha256": "239dbf153e71d0759f0a9d0cb2543149cd529331e711e340f1710a442800adf7"
+    },
+    {
+      "arm": "S3_beta_only",
+      "bytes": 17950,
+      "path": "research/stage10/qwen/gate1_emit/S3_beta_only.jsonl",
+      "role": "gate1_blind_pred_S3_beta_only",
+      "sha256": "e66a568ec301b59e675b49eaaabb701f06ff21634086286cd4c39204ca95487d"
+    },
+    {
+      "arm": "S3_both_gates_off",
+      "bytes": 18242,
+      "path": "research/stage10/qwen/gate1_emit/S3_both_gates_off.jsonl",
+      "role": "gate1_blind_pred_S3_both_gates_off",
+      "sha256": "a05d21ca91bb79b0d88496120d9afa3560442be0a3b99397c8e8f67daff1793c"
+    },
+    {
+      "arm": "A3",
+      "bytes": 16941,
+      "path": "research/stage10/qwen/gate1_emit/A3.jsonl",
+      "role": "gate1_blind_pred_A3",
+      "sha256": "e0fc40a22f5260d07bd4a33c204c167763765173c93982468a65dde2e5099b12"
+    },
+    {
+      "arm": "S2",
+      "bytes": 16967,
+      "path": "research/stage10/qwen/gate1_emit/S2.jsonl",
+      "role": "gate1_blind_pred_S2",
+      "sha256": "537b66d9b2bf27115adda69063ccbda57130bbbe5dc40908fb298bc9234cac66"
+    },
+    {
+      "bytes": 846,
+      "path": "research/stage10/qwen/gate1_emit/gate0_report.json",
+      "role": "gate0_invariance_report",
+      "sha256": "faaff56d3e0b4673bf8b42cca2a13eaba9d5233157c1d61e1335ff519919efab"
+    },
+    {
+      "bytes": 924400,
+      "path": "research/stage10/qwen/gate1_emit/kernel_audit.jsonl",
+      "role": "internal_kernel_audit",
+      "sha256": "1afb4742383caa7b0b198792b4ffb91c0354e03ce87268278111774bc3101323"
+    },
+    {
+      "bytes": 3003,
+      "path": "research/stage10/qwen/gate1_emit/param_whitelist.json",
+      "role": "param_whitelist_audit",
+      "sha256": "60694000bc363b0dd1cc10248cbc1307295af7a749a9a86fa05fc767b9bbde3f"
+    }
+  ],
+  "created_utc": "2026-12-02T23:57:54Z",
+  "emit_digest_sha256": "8d759c997ffcb78996fa617684237bdc4e5294bb6b681526d8a6538d6fd2f7d0",
+  "git_commit": "a2f665f2eed0fc1735e5d210b6b3b1c7583613f8",
+  "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+  "metadata": {
+    "gate0_pass": true,
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "model_id": "Qwen/Qwen3.5-4B",
+    "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "phase": "phase2a_gate0_gate1",
+    "target_gdn_layer_idx": 14,
+    "trainable_params": 43136
+  },
+  "run_id": "stage10_qwen4b_phase2a_gate0_gate1_v1",
+  "schema_version": "stage10.emit.v1",
+  "stage": "stage10",
+  "stage9a_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+  "track": "qwen"
+}

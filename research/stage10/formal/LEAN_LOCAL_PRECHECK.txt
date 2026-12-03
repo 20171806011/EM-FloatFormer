@@ -1,0 +1,34 @@
+# Stage 10 Local Lean 4.36.0 Pre-Check Log (Sanitized)
+
+target_file: research/stage10/formal/Stage10TheoremSuite.lean
+target_sha256: 027b566d0eb09e3cd99d5c29447dcc1f4b81a4c3c482befa7f16c0c413f7b6b5
+lean_toolchain: leanprover/lean4:v4.36.0
+lean_version: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib4_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+compiler_flags: -DwarningAsError=true
+exit_code: 0
+warnings: 0
+errors: 0
+elapsed_seconds: 51.74
+static_anti_cheat: PASS (0 sorry, 0 admit, 0 native_decide, 0 implemented_by, 0 unsafe, 0 custom axiom, 0 UTF-8 BOM)
+allowed_axioms_whitelist: [Classical.choice, Quot.sound, propext]
+prohibited_axioms_detected: NONE (0 sorryAx, 0 Lean.ofReduceBool)
+
+## Exact Transitive `#print axioms` Output
+
+'Stage10.TheoremSuite.single_anchor_unidentifiability_and_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Stage10.TheoremSuite.projection_visibility_and_collinear_blindspot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Stage10.TheoremSuite.collinear_phase_jump_blindspot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage10.TheoremSuite.robust_shrinkage_relative_to_fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage10.TheoremSuite.operator_error_to_discrete_decision_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Stage10.TheoremSuite.gated_state_operator_rank_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stage10.TheoremSuite.gated_state_matrix_factorization_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## Note
+Final authoritative Lean 4.36.0 + pinned Mathlib4 (`fc4f59e5`) verification and axiom audit will also execute on GitHub Actions via `.github/workflows/stage10-lean-and-audit.yml`.

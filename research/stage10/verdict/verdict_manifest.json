@@ -1,0 +1,62 @@
+{
+  "created_utc": "2026-12-03T00:06:55Z",
+  "lean_suite_sha256": "027b566d0eb09e3cd99d5c29447dcc1f4b81a4c3c482befa7f16c0c413f7b6b5",
+  "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+  "public_blind_manifest_sha256": "05577ffc8e1ca6a1b999a33a4bff19b9901066dafa517ea4fc805ad282862f4f",
+  "schema_version": "stage10.verdict.manifest.v1",
+  "sealed_holdouts_status": {
+    "gate1_final_recheck_256": "REMAINS_SEALED",
+    "gate2_blind_512_batch1": "REMAINS_SEALED",
+    "gate2_blind_512_batch2_GRAY": "REMAINS_SEALED_PRIVATE_ONLY",
+    "gate2_causal_multi_query_128": "REMAINS_SEALED",
+    "gray_retest_batch2_unlocked": false
+  },
+  "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+  "verdict_artifacts": [
+    {
+      "bytes": 26408,
+      "path": "research/stage10/verdict/qwen_gate1_adjudication.json",
+      "sha256": "7443dbdb2549efd1ac0b033bc4f4e700065c5999309e8f1222f13cb36e3f465c"
+    },
+    {
+      "bytes": 31702,
+      "path": "research/stage10/verdict/STAGE10_VERDICT.json",
+      "sha256": "f443f8e9c36ef131514b913ea751cc4817e6cf38147a8bfd1f265e72b8618cdd"
+    },
+    {
+      "bytes": 10020,
+      "path": "research/stage10/verdict/README.md",
+      "sha256": "07680d2913333ed7ea3e1f157b20e564515fbedf1e28d3da4c6590bf1fe639fc"
+    }
+  ],
+  "verdict_digest_sha256": "8b6d2a5bbcbd318ffc5a53dddb89c8b664ca641c48ada049805e090da8ca0280",
+  "verified_emit_manifests": {
+    "csi": {
+      "artifact_count": 6,
+      "emit_digest_sha256": "b195d820d6ae6309e80e7ecd43f8c409d3e732de6a2d0855cf1d34633f5ca117",
+      "hashes_checked": true,
+      "manifest_file_sha256": "ab3aaf1461fe13f10fc69e5cc649f29e46148168eb6241039b6169c82d6f6c4a",
+      "manifest_path": "research/stage10/csi/csi_emit_manifest.json",
+      "ok": true,
+      "run_id": "stage10_csi_step1a_v1"
+    },
+    "qwen": {
+      "artifact_count": 16,
+      "emit_digest_sha256": "8d759c997ffcb78996fa617684237bdc4e5294bb6b681526d8a6538d6fd2f7d0",
+      "hashes_checked": true,
+      "manifest_file_sha256": "c3a1572949f95143ac215450ea623cb3fe9cdabbd427cc36da9942c2880514d9",
+      "manifest_path": "research/stage10/qwen/gate1_emit_manifest.json",
+      "ok": true,
+      "run_id": "stage10_qwen4b_phase2a_gate0_gate1_v1"
+    },
+    "sdr": {
+      "artifact_count": 5,
+      "emit_digest_sha256": "792d0ca9bf39ab726ffdcd509ee117bfd855666c5fb8916b84a035b031d5c74a",
+      "hashes_checked": true,
+      "manifest_file_sha256": "a4b11ba62be3d2546f3017cd4633ce13780de17bc4cd9591ff180657f075b4b6",
+      "manifest_path": "research/stage10/sdr/sdr_emit_manifest.json",
+      "ok": true,
+      "run_id": "stage10-step1b-sdr-causal-v1"
+    }
+  }
+}

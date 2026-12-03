@@ -1,0 +1,29 @@
+{
+  "cache_resets": 112,
+  "decode_logits_bitwise_equal": true,
+  "gate0_pass": true,
+  "max_abs_logit_diff": 0.0,
+  "max_kl_nat": 0.0,
+  "mean_kl_nat": 0.0,
+  "multiturn_continuations": 16,
+  "num_pure_text_rows": 128,
+  "prefill_logits_bitwise_equal": true,
+  "schema_version": "stage10.qwen.gate0_report.v1",
+  "slotted_conditional_kl_matched_vs_neutral_erased": {
+    "max": 0.33203446865081787,
+    "mean": 0.12872590241022408,
+    "p50": 0.11818773299455643,
+    "p95": 0.2546549245715141
+  },
+  "slotted_conditional_kl_matched_vs_neutral_gates_off": {
+    "max": 0.33203446865081787,
+    "mean": 0.12872590241022408,
+    "p50": 0.11818773299455643,
+    "p95": 0.2546549245715141
+  },
+  "slotted_conditional_kl_rows": 128,
+  "tokens_exact_equal": true,
+  "total_decode_steps": 1920,
+  "total_prefill_positions": 3568,
+  "wall_s": 295.973
+}

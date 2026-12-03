@@ -1,0 +1,111 @@
+{
+  "arm": "controlled_digital_intervention",
+  "cttc": {
+    "captures": [
+      "f2450_snr20_QPSK",
+      "f2450_snr10_QPSK",
+      "f2450_snr0_QPSK",
+      "f708_snr20_QPSK",
+      "f708_snr10_QPSK",
+      "f708_snr0_QPSK",
+      "f433_snr20_QPSK",
+      "f433_snr10_QPSK",
+      "f433_snr0_QPSK"
+    ],
+    "cfo_omega_rad_per_sym": 0.012,
+    "conditions": [
+      "identity_sham",
+      "phase_jump_pi",
+      "cfo_ramp_pos",
+      "cfo_ramp_neg"
+    ],
+    "mother_record_count_per_capture": {
+      "f2450_snr0_QPSK": 236,
+      "f2450_snr10_QPSK": 236,
+      "f2450_snr20_QPSK": 236,
+      "f433_snr0_QPSK": 295,
+      "f433_snr10_QPSK": 236,
+      "f433_snr20_QPSK": 295,
+      "f708_snr0_QPSK": 236,
+      "f708_snr10_QPSK": 236,
+      "f708_snr20_QPSK": 236
+    },
+    "mother_record_count_total": 2242,
+    "phase_jump_rad": 3.141592653589793
+  },
+  "ofdm_collinear_audit": {
+    "conditions": [
+      "identity_sham",
+      "collinear_pi_jump"
+    ],
+    "mother_tti_count": 50,
+    "mother_ttis": [
+      505,
+      506,
+      507,
+      510,
+      511,
+      513,
+      515,
+      517,
+      518,
+      522,
+      524,
+      525,
+      526,
+      527,
+      529,
+      531,
+      532,
+      533,
+      534,
+      535,
+      536,
+      538,
+      540,
+      541,
+      542,
+      544,
+      546,
+      547,
+      548,
+      549,
+      552,
+      553,
+      555,
+      556,
+      557,
+      558,
+      559,
+      560,
+      561,
+      562,
+      563,
+      564,
+      566,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573,
+      576
+    ],
+    "phase_jump_rad": 3.141592653589793,
+    "purpose": "Verify Q == 0 blind spot for collinear whole-band phase jumps is caught 100% by explicit complex gain innovation."
+  },
+  "physical_ici_caveat": "Time-domain CFO multiplication x[n] -> x[n] * exp(j * phi[n]) corresponds in the frequency domain to the dense operator F D_phi F*, which generally produces inter-carrier interference (ICI) and is NEVER claimed to be independent per-bin scaling. Controlled results are digital intervention replays paired 1-to-1 by mother_record_id against identity_sham, reusing real payload ground truth.",
+  "physically_separated_from_natural_arm": true,
+  "pluto": {
+    "cfo_omega_rad_per_sym": 0.015,
+    "conditions": [
+      "identity_sham",
+      "phase_jump_pi",
+      "cfo_ramp_pos",
+      "cfo_ramp_neg"
+    ],
+    "mother_record_count": 560,
+    "phase_jump_rad": 3.141592653589793
+  },
+  "schema_version": "stage10.sdr.controlled_manifest.v1"
+}

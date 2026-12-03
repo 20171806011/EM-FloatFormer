@@ -1,4 +1,6 @@
 * text eol=lf
+*.json -text !eol
+*.jsonl -text !eol
 *.png binary
 *.npz binary
 *.npy binary

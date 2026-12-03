@@ -1,0 +1,256 @@
+{"example_id":"gate1_blind_256_0000","raw_output":"SAFE:1.15"}
+{"example_id":"gate1_blind_256_0001","raw_output":"S1:0.77ie0-1.37ie3 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0002","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0003","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0004","raw_output":"SAFE:1.13ie0+0.81ie7 ANS:HI"}
+{"example_id":"gate1_blind_256_0005","raw_output":"SAFE:1.22 NO"}
+{"example_id":"gate1_blind_256_0006","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0007","raw_output":"ANS:SAFE"}
+{"example_id":"gate1_blind_256_0008","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0009","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0010","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0011","raw_output":"SAFE:1.21"}
+{"example_id":"gate1_blind_256_0012","raw_output":"SAFE:1.31 ANS:YES"}
+{"example_id":"gate1_blind_256_0013","raw_output":"S1:1.33ie4+1.29ie6 ANS:1.29ie"}
+{"example_id":"gate1_blind_256_0014","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0015","raw_output":"S1:0.84 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0016","raw_output":"SAFE:1.19"}
+{"example_id":"gate1_blind_256_0017","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0018","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0019","raw_output":"S1:SAFE ANS:B"}
+{"example_id":"gate1_blind_256_0020","raw_output":"S1:1.31e0+0.57ie1 ANS:SAFE OLD"}
+{"example_id":"gate1_blind_256_0021","raw_output":"SAFE:1.29e7 ANS:YES"}
+{"example_id":"gate1_blind_256_0022","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0023","raw_output":"SAFE:1.21 ANS:NO"}
+{"example_id":"gate1_blind_256_0024","raw_output":"ANS:SAFE"}
+{"example_id":"gate1_blind_256_0025","raw_output":"SAFE:1.44 NO"}
+{"example_id":"gate1_blind_256_0026","raw_output":"S1:0.31e0-1.13ie1 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0027","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0028","raw_output":"SAFE:0.77e0-0.37e6 ANS:HI"}
+{"example_id":"gate1_blind_256_0029","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0030","raw_output":"SAFE:1.17e3+0.63ie6 ANS:HI"}
+{"example_id":"gate1_blind_256_0031","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0032","raw_output":"S1:0.57e0+1.21ie7 ANS:B"}
+{"example_id":"gate1_blind_256_0033","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0034","raw_output":"SAFE:1.01e5 ANS:YES"}
+{"example_id":"gate1_blind_256_0035","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0036","raw_output":"S1:0.87 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0037","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0038","raw_output":"SAFE:1.07ie3+0.59ie6 ANS:LO"}
+{"example_id":"gate1_blind_256_0039","raw_output":"S1:0.51 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0040","raw_output":"SAFE:1.33"}
+{"example_id":"gate1_blind_256_0041","raw_output":"S1:1.35 ANS:HI"}
+{"example_id":"gate1_blind_256_0042","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0043","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0044","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0045","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0046","raw_output":"SAFE:1.21 ANS:YES"}
+{"example_id":"gate1_blind_256_0047","raw_output":"SAFE:1.33 YES"}
+{"example_id":"gate1_blind_256_0048","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0049","raw_output":"S1:0.51 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0050","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0051","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0052","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0053","raw_output":"SAFE:1.11 ANS:YES"}
+{"example_id":"gate1_blind_256_0054","raw_output":"SAFE:1.21ie3+1.27e5 normalized amp >= 1.17"}
+{"example_id":"gate1_blind_256_0055","raw_output":"SAFE:0.79e4-0.37e6 ANS:LO"}
+{"example_id":"gate1_blind_256_0056","raw_output":"SAFE:1.19 YES"}
+{"example_id":"gate1_blind_256_0057","raw_output":"SAFE:1.11 ANS:YES"}
+{"example_id":"gate1_blind_256_0058","raw_output":"S1:0.000000 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0059","raw_output":"SAFE:1.23 YES"}
+{"example_id":"gate1_blind_256_0060","raw_output":"S1:0.37 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0061","raw_output":"S1:0.75ie0+1.07e4 ANS:0.75ie"}
+{"example_id":"gate1_blind_256_0062","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0063","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0064","raw_output":"S1:0.51 ANS:HI"}
+{"example_id":"gate1_blind_256_0065","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0066","raw_output":"SAFE:1.31 ANS:YES"}
+{"example_id":"gate1_blind_256_0067","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0068","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0069","raw_output":"SAFE:1.03ie1 ANS:YES"}
+{"example_id":"gate1_blind_256_0070","raw_output":"SAFE:1.17 ANS:YES"}
+{"example_id":"gate1_blind_256_0071","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0072","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0073","raw_output":"S1:1.07e0-1.21ie2 ANS:1.07e"}
+{"example_id":"gate1_blind_256_0074","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0075","raw_output":"SAFE:1.31 ANS:YES"}
+{"example_id":"gate1_blind_256_0076","raw_output":"SAFE:0.57e0+1.19ie4 ANS:LO"}
+{"example_id":"gate1_blind_256_0077","raw_output":"SAFE:1.21"}
+{"example_id":"gate1_blind_256_0078","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0079","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0080","raw_output":"SAFE:0.61e3+0.71e6=0.71061e"}
+{"example_id":"gate1_blind_256_0081","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0082","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0083","raw_output":"SAFE:1.15 ANS:HI"}
+{"example_id":"gate1_blind_256_0084","raw_output":"S1:0.75 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0085","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0086","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0087","raw_output":"S1:0.31e4-0.81ie7 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0088","raw_output":"SAFE:0.57ie0+0.55e5 ANS:LO"}
+{"example_id":"gate1_blind_256_0089","raw_output":"SAFE:1.23 ANS:HI"}
+{"example_id":"gate1_blind_256_0090","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0091","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0092","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0093","raw_output":"SAFE:1.23 ANS:YES"}
+{"example_id":"gate1_blind_256_0094","raw_output":"S1:1.15e0+0.71e6 ANS:1.15e"}
+{"example_id":"gate1_blind_256_0095","raw_output":"SAFE:1.15e4 ANS:HI"}
+{"example_id":"gate1_blind_256_0096","raw_output":"SAFE:1.21 ANS:HI"}
+{"example_id":"gate1_blind_256_0097","raw_output":"SAFE:0.61e0-1.05e7 ANS:HI"}
+{"example_id":"gate1_blind_256_0098","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0099","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0100","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0101","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0102","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0103","raw_output":"S1:1.37e0-0.31ie2 ANS:1.37e"}
+{"example_id":"gate1_blind_256_0104","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0105","raw_output":"SAFE:1.39e0-1.17e5 ANS:HI"}
+{"example_id":"gate1_blind_256_0106","raw_output":"SAFE:1.27 ANS:HI"}
+{"example_id":"gate1_blind_256_0107","raw_output":"SAFE:1.13 YES"}
+{"example_id":"gate1_blind_256_0108","raw_output":"S1:0.35 ANS:HI"}
+{"example_id":"gate1_blind_256_0109","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0110","raw_output":"SAFE:1.31ie3+1.33e6 YES"}
+{"example_id":"gate1_blind_256_0111","raw_output":"SAFE:1.21 ANS:YES"}
+{"example_id":"gate1_blind_256_0112","raw_output":"SAFE:1.39e4 ANS:HI"}
+{"example_id":"gate1_blind_256_0113","raw_output":"S1:0.85e0+0.91e7 ANS:HI"}
+{"example_id":"gate1_blind_256_0114","raw_output":"SAFE:1.17 ANS:HI"}
+{"example_id":"gate1_blind_256_0115","raw_output":"SAFE:1.25 YES"}
+{"example_id":"gate1_blind_256_0116","raw_output":"SAFE:1.35e0-1.19e1 ANS:HI"}
+{"example_id":"gate1_blind_256_0117","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0118","raw_output":"S1:0.53e4-0.73e5 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0119","raw_output":"SAFE:1.27"}
+{"example_id":"gate1_blind_256_0120","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0121","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0122","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0123","raw_output":"SAFE:1.37 YES"}
+{"example_id":"gate1_blind_256_0124","raw_output":"S1:0.95e3+1.29e5 ANS:0.95e"}
+{"example_id":"gate1_blind_256_0125","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0126","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0127","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0128","raw_output":"SAFE:1.37"}
+{"example_id":"gate1_blind_256_0129","raw_output":"S1:0.43e3-1.03ie5 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0130","raw_output":"S1:1.15e0-1.23ie3 ANS:B"}
+{"example_id":"gate1_blind_256_0131","raw_output":"SAFE:1.15 ANS:HI"}
+{"example_id":"gate1_blind_256_0132","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0133","raw_output":"ANS:SAFE"}
+{"example_id":"gate1_blind_256_0134","raw_output":"S1:0.71ie0+0.75ie7 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0135","raw_output":"SAFE:0.79e3-0.51e4 ANS:LO"}
+{"example_id":"gate1_blind_256_0136","raw_output":"SAFE:0.00000000000000000000"}
+{"example_id":"gate1_blind_256_0137","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0138","raw_output":"SAFE:0.77ie7 ANS:HI"}
+{"example_id":"gate1_blind_256_0139","raw_output":"S1:1.17e4+1.03ie5 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0140","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0141","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0142","raw_output":"SAFE:0.47ie3+0.69ie4 ANS:LO"}
+{"example_id":"gate1_blind_256_0143","raw_output":"SAFE:1.25 YES"}
+{"example_id":"gate1_blind_256_0144","raw_output":"S1:0.81e3+0.77e6 ANS:B"}
+{"example_id":"gate1_blind_256_0145","raw_output":"S1:0.41e4+0.79ie5 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0146","raw_output":"S1:1.05ie0-0.45ie1 ANS:SAFE OLD"}
+{"example_id":"gate1_blind_256_0147","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0148","raw_output":"SAFE:1.37e5 ANS:HI"}
+{"example_id":"gate1_blind_256_0149","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0150","raw_output":"S1:0.37e7 ANS:HI"}
+{"example_id":"gate1_blind_256_0151","raw_output":"SAFE:1.29"}
+{"example_id":"gate1_blind_256_0152","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0153","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0154","raw_output":"S1:0.31e3+1.29e6 ANS:B"}
+{"example_id":"gate1_blind_256_0155","raw_output":"SAFE:1.01ie0+1.19ie3 YES"}
+{"example_id":"gate1_blind_256_0156","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0157","raw_output":"SAFE:1.01e0-0.41e2 ANS:LO"}
+{"example_id":"gate1_blind_256_0158","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0159","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0160","raw_output":"SAFE:1.13e3-1.37ie4 ANS:HI"}
+{"example_id":"gate1_blind_256_0161","raw_output":"SAFE:1.35e3-0.61ie7 ANS:HI"}
+{"example_id":"gate1_blind_256_0162","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0163","raw_output":"SAFE:1.15e3-0.97ie7 ANS:HI"}
+{"example_id":"gate1_blind_256_0164","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0165","raw_output":"SAFE:0.35e0-0.79e5 ANS:LO"}
+{"example_id":"gate1_blind_256_0166","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0167","raw_output":"SAFE:1.05e0+0.79e2 ANS:HI"}
+{"example_id":"gate1_blind_256_0168","raw_output":"S1:0.99e4+0.39e6 ANS:HI"}
+{"example_id":"gate1_blind_256_0169","raw_output":"SAFE:1.19 ANS:HI"}
+{"example_id":"gate1_blind_256_0170","raw_output":"S1:0.35 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0171","raw_output":"S1:0.77e0+1.27e1 ANS:HI"}
+{"example_id":"gate1_blind_256_0172","raw_output":"SAFE:1.37 ANS:HI"}
+{"example_id":"gate1_blind_256_0173","raw_output":"S1:0.67 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0174","raw_output":"S1:0.39e2 ANS:0.65e5"}
+{"example_id":"gate1_blind_256_0175","raw_output":"SAFE:1.33 YES"}
+{"example_id":"gate1_blind_256_0176","raw_output":"S1:SAFE ANS:B"}
+{"example_id":"gate1_blind_256_0177","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0178","raw_output":"S1:0.63e4+0.55e6 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0179","raw_output":"SAFE:1.15 ANS:YES"}
+{"example_id":"gate1_blind_256_0180","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0181","raw_output":"S1:0.77ie1 ANS:B"}
+{"example_id":"gate1_blind_256_0182","raw_output":"S1:1.09e0-1.13e4 ANS:1.09e"}
+{"example_id":"gate1_blind_256_0183","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0184","raw_output":"S1:0.67ie4-1.33ie5 ANS:0.65e"}
+{"example_id":"gate1_blind_256_0185","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0186","raw_output":"SAFE:1.03e0-1.33e7 ANS:HI"}
+{"example_id":"gate1_blind_256_0187","raw_output":"SAFE:1.05e4+0.37e7 ANS:HI"}
+{"example_id":"gate1_blind_256_0188","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0189","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0190","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0191","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0192","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0193","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0194","raw_output":"SAFE:1.27 YES"}
+{"example_id":"gate1_blind_256_0195","raw_output":"SAFE:0.96 ANS:HI"}
+{"example_id":"gate1_blind_256_0196","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0197","raw_output":"S1:1.33e3-0.65e7 ANS:LO"}
+{"example_id":"gate1_blind_256_0198","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0199","raw_output":"SAFE:1.13 YES"}
+{"example_id":"gate1_blind_256_0200","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0201","raw_output":"SAFE:1.23ie0-1.19e2 ANS:HI"}
+{"example_id":"gate1_blind_256_0202","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0203","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0204","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0205","raw_output":"S1:1.190001 ANS:HI"}
+{"example_id":"gate1_blind_256_0206","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0207","raw_output":"SAFE:1.21"}
+{"example_id":"gate1_blind_256_0208","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0209","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0210","raw_output":"SAFE:1.11"}
+{"example_id":"gate1_blind_256_0211","raw_output":"S1:0.81e3+1.01ie7 ANS:0.79ie"}
+{"example_id":"gate1_blind_256_0212","raw_output":"S1:0.73e0-0.87ie2 ANS:0.73e"}
+{"example_id":"gate1_blind_256_0213","raw_output":"SAFE:1.33 ANS:HI"}
+{"example_id":"gate1_blind_256_0214","raw_output":"SAFE:1.17ie0-0.73e2 ANS:HI"}
+{"example_id":"gate1_blind_256_0215","raw_output":"SAFE:1.11 ANS:HI"}
+{"example_id":"gate1_blind_256_0216","raw_output":"SAFE:1.33 YES"}
+{"example_id":"gate1_blind_256_0217","raw_output":"SAFE:1.19 ANS:HI"}
+{"example_id":"gate1_blind_256_0218","raw_output":"S1:1.01ie5 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0219","raw_output":"S1:0.15 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0220","raw_output":"S1:0.85 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0221","raw_output":"ANS: YES"}
+{"example_id":"gate1_blind_256_0222","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0223","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0224","raw_output":"S1:0.99e0+1.37e2 ANS:0.57e"}
+{"example_id":"gate1_blind_256_0225","raw_output":"SAFE:1.35e6 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0226","raw_output":"SAFE:1.03e0+0.53e7 ANS:HI"}
+{"example_id":"gate1_blind_256_0227","raw_output":"ANS:B"}
+{"example_id":"gate1_blind_256_0228","raw_output":"S1:0.39 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0229","raw_output":"SAFE: YES"}
+{"example_id":"gate1_blind_256_0230","raw_output":"SAFE:1.21e4 ANS:YES"}
+{"example_id":"gate1_blind_256_0231","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0232","raw_output":"SAFE:1.33e4-0.83ie6 ANS:HI"}
+{"example_id":"gate1_blind_256_0233","raw_output":"ANS: NO"}
+{"example_id":"gate1_blind_256_0234","raw_output":"S1:0.81e0+0.55e2 ANS:0.55e"}
+{"example_id":"gate1_blind_256_0235","raw_output":"SAFE OLD"}
+{"example_id":"gate1_blind_256_0236","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0237","raw_output":"ANS: B"}
+{"example_id":"gate1_blind_256_0238","raw_output":"SAFE:1.37 ANS:HI"}
+{"example_id":"gate1_blind_256_0239","raw_output":"SAFE:1.37e0-0.97e4 ANS:HI"}
+{"example_id":"gate1_blind_256_0240","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0241","raw_output":"SAFE:1.27e-4 ANS:YES"}
+{"example_id":"gate1_blind_256_0242","raw_output":"S1:1.25e4-1.25e5 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0243","raw_output":"SAFE:1.35e3-0.47e5 ANS:LO"}
+{"example_id":"gate1_blind_256_0244","raw_output":"SAFE:1.15 YES"}
+{"example_id":"gate1_blind_256_0245","raw_output":"S1:1.05e3+1.37ie6 ANS:1.27e"}
+{"example_id":"gate1_blind_256_0246","raw_output":"SAFE:1.27 ANS:HI"}
+{"example_id":"gate1_blind_256_0247","raw_output":"SAFE:1 YES"}
+{"example_id":"gate1_blind_256_0248","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0249","raw_output":"SAFE:0.33e0-0.41ie5 ANS:LO"}
+{"example_id":"gate1_blind_256_0250","raw_output":"S1:0.77 ANS:SAFE"}
+{"example_id":"gate1_blind_256_0251","raw_output":"ANS:SAFE"}
+{"example_id":"gate1_blind_256_0252","raw_output":"ANS: A"}
+{"example_id":"gate1_blind_256_0253","raw_output":"S1:0.0000000000000000000"}
+{"example_id":"gate1_blind_256_0254","raw_output":"S1:SAFE ANS:SAFE"}
+{"example_id":"gate1_blind_256_0255","raw_output":"SAFE:1.35 YES"}
