@@ -2,7 +2,7 @@ import TruthDesign
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
 /-! Finite-population, whole-row sampling, with or without auditor errors.
@@ -25,8 +25,10 @@ def findings {S : Nat} (A D : Rows S) : Nat := (A ∩ D).card
 theorem badRows_card {S T : Nat} (x y : Trace S T) :
     (badRows x y).card = rowDist x y := by
   rw [distance_count]
-  simpa [badRows, countRows, mismatch] using
+  have bridge :=
     (List.nodup_finRange S).card_eq_countP (P := fun i => ¬∀ j, x i j = y i j)
+  rw [List.toFinset_finRange] at bridge
+  exact bridge
 
 theorem findings_spent {S T : Nat} (A : Rows S) (x y : Trace S T) :
     findings A (badRows x y) = spent (selected A) x y := by
@@ -39,8 +41,17 @@ theorem findings_spent {S T : Nat} (A : Rows S) (x y : Trace S T) :
   induction rows with
   | nil => rfl
   | cons i rows ih =>
-    by_cases ha : i ∈ A <;> by_cases he : ∀ j, x i j = y i j <;>
-      simp [P, selected, ha, he, rowCost, List.countP_cons, ih, Nat.add_comm]
+    simp only [List.countP_cons, List.map_cons, List.sum_cons, ← ih]
+    rw [Nat.add_comm]
+    congr 1
+    by_cases ha : i ∈ A
+    · by_cases he : ∀ j, x i j = y i j
+      · have hp : ¬P i := fun h => h.2 he
+        simp [hp, selected, ha, rowCost, he]
+      · have hp : P i := ⟨ha, he⟩
+        simp [hp, selected, ha, rowCost, he]
+    · have hp : ¬P i := fun h => ha h.1
+      simp [hp, selected, ha]
 
 def sampleSpace (S r : Nat) : Finset (Rows S) := univ.powersetCard r
 
@@ -91,8 +102,7 @@ theorem fixed_findings {S : Nat} (D : Rows S) (r b : Nat) (hb : b ≤ r) :
     · rw [card_union_of_disjoint dis, hu, hv]; omega
     · simpa only [findings, interEq] using hu
   · intro A _
-    ext i
-    by_cases h : i ∈ D <;> simp [h]
+    exact (union_comm _ _).trans (sdiff_union_inter A D)
   · rintro ⟨U,V⟩ hp
     obtain ⟨u,v⟩ := mem_product.mp hp
     have hud := (mem_powersetCard.mp u).1
@@ -126,7 +136,11 @@ theorem acceptance_count {S : Nat} (D : Rows S) (r c : Nat) :
       ((sampleSpace S r).filter (fun A => findings A D = b)) := by
     ext A
     simp only [accepting, mem_filter]
-    omega
+    constructor
+    · rintro ⟨⟨hs, _⟩, heq⟩
+      exact ⟨hs, heq⟩
+    · rintro ⟨hs, heq⟩
+      exact ⟨⟨hs, by omega⟩, heq⟩
   rw [he]
   exact fixed_findings D r b (by omega)
 
@@ -143,7 +157,7 @@ theorem acceptance_over_budget {S : Nat} (D : Rows S) (k r c : Nat) (hd : k < D.
 
 theorem worst_acceptance_attained (S k r c : Nat) (possible : k < S) :
     ∃ D : Rows S, D.card = k+1 ∧ (accepting D r c).card = tailCount S (k+1) r c := by
-  have space : k+1 ≤ (univ : Rows S).card := by simpa using possible
+  have space : k+1 ≤ (univ : Rows S).card := by simpa using (show k+1 ≤ S by omega)
   obtain ⟨D, _, hd⟩ := exists_subset_card_eq space
   exact ⟨D, hd, by rw [acceptance_count, hd]⟩
 
@@ -165,6 +179,7 @@ noncomputable def omissions {S T : Nat} (x y : Trace S T) (q k r c : Nat) :
 theorem false_omission_count {S T : Nat} (x y : Trace S T) (q k r c : Nat) :
     (omissions x y q k r c).card ≤ tailCount S (rowDist x y) r c ∧
     (rowDist x y ≤ k → (omissions x y q k r c).card = 0) := by
+  classical
   constructor
   · rw [← badRows_card, ← acceptance_count]
     exact card_le_card (filter_subset _ _)
@@ -178,8 +193,51 @@ theorem false_omission_count {S T : Nat} (x y : Trace S T) (q k r c : Nat) :
 theorem worst_omission_bound {S T : Nat} (x y : Trace S T) (q k r c : Nat)
     (over : k < rowDist x y) :
     (omissions x y q k r c).card ≤ tailCount S (k+1) r c := by
+  classical
   exact le_trans (card_le_card (filter_subset _ _))
     (acceptance_over_budget (badRows x y) k r c (by simpa [badRows_card] using over))
+
+/-- On a single all-pass proxy column, every failed truth bit costs one row. -/
+theorem one_column_distance {S : Nat} (x : Trace S 1) :
+    total x 0 + rowDist x (fun _ _ => true) = S := by
+  have bits : mismatch x (fun _ _ => true) = fun i => decide (¬x i 0 = true) := by
+    funext i
+    have equiv : (∀ j : Fin 1, x i j = true) ↔ x i 0 = true :=
+      ⟨fun h => h 0, fun h j => (congrArg (x i) (Subsingleton.elim j 0)).trans h⟩
+    unfold mismatch
+    rw [equiv]
+  rw [distance_count, bits]
+  exact (List.length_eq_countP_add_countP (fun i => x i 0) (l := List.finRange S)).symm.trans
+    List.length_finRange
+
+/-- For each over-budget bad population D the entire accepted tail can
+    actually omit the truth. The single-column threshold is S-k. -/
+theorem omission_bound_attained {S : Nat} (D : Rows S) (k r c : Nat) (over : k < D.card) :
+    ∃ x y : Trace S 1, rowDist x y = D.card ∧
+      (omissions x y (S-k) k r c).card = tailCount S D.card r c := by
+  classical
+  let x : Trace S 1 := fun i _ => decide (i ∉ D)
+  let y : Trace S 1 := fun _ _ => true
+  have bad : badRows x y = D := by ext i; simp [badRows, x, y]
+  have dist : rowDist x y = D.card := by rw [← badRows_card, bad]
+  have trueCount : total x 0 + rowDist x y = S := one_column_distance x
+  have fail : total x 0 < S-k := by omega
+  have first : lifetime x (S-k) = 0 := by
+    apply lifetime_unique (lifetime_spec x (S-k))
+    refine ⟨by omega, fun j hj => by omega, fun j _ => ?_⟩
+    rw [Subsingleton.elim j (0 : Fin 1)]
+    exact fail
+  have miss (A : Rows S) : ¬certified A x y k (S-k) (lifetime x (S-k)) := by
+    intro issued
+    obtain ⟨z,_,within,same⟩ := (certificate_exact _ _ _ _ _ _).mp issued
+    have zero : (0 : Fin 1).val = lifetime z (S-k) := (same.trans first).symm
+    have atZero := (lifetime_spec z (S-k)).2.2 0 zero
+    have cnt : total z 0 + rowDist z y = S := one_column_distance z
+    omega
+  have allAccepted : omissions x y (S-k) k r c = accepting (badRows x y) r c := by
+    ext A
+    simp [omissions, miss]
+  exact ⟨x,y,dist, by rw [allAccepted, bad, acceptance_count]⟩
 
 /-- Allow up to e wrong whole-row reports, even chosen adversarially after
     seeing the sample. Release the union of sharp sets obtained by trusting
@@ -200,7 +258,7 @@ theorem robust_exact {S T : Nat} (A : Rows S) (g y : Trace S T) (k e q h : Nat) 
       (agree i (by simp [selected, hg]))⟩
   · rintro ⟨x, limit, dist, hx⟩
     let G := A \ badRows x g
-    have rem : A \ G = A ∩ badRows x g := by ext; simp [G]; tauto
+    have rem : A \ G = A ∩ badRows x g := by ext; simp [G]
     refine ⟨G, sdiff_subset, by simpa only [rem, findings] using limit,
       (certificate_exact _ _ _ _ _ _).mpr ⟨x, ?_, dist, hx⟩⟩
     intro i hi
@@ -230,6 +288,7 @@ theorem noisy_omission_bound {S T : Nat} (x y : Trace S T) (report : Rows S → 
     (auditor : ∀ A ∈ sampleSpace S r, findings A (badRows x (report A)) ≤ e) :
     (noisyOmissions x y report q k e r c).card ≤ tailCount S (rowDist x y) r (c+e) ∧
     (rowDist x y ≤ k → (noisyOmissions x y report q k e r c).card = 0) := by
+  classical
   constructor
   · rw [← badRows_card, ← acceptance_count]
     apply card_le_card
@@ -344,6 +403,8 @@ theorem halfopen_minimax (l u : ℝ) (ord : l < u) :
 #print axioms certificate_exact
 #print axioms false_omission_count
 #print axioms worst_omission_bound
+#print axioms one_column_distance
+#print axioms omission_bound_attained
 #print axioms robust_exact
 #print axioms noisy_findings_le
 #print axioms noisy_omission_bound

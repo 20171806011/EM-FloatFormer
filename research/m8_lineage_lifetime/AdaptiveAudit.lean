@@ -49,6 +49,25 @@ theorem path_certificate {S T d} {p : AdaptivePolicy S T d} {V : Trace S T → P
   intro z hz ag
   exact (hp z hz).symm.trans ((same_transcript p x z ag).trans (hp x hx))
 
+/-- After observed discrepancies exhaust the budget, every compatible
+completion equals the patch, so a policy may return its lifetime immediately.
+At radius one this applies after the first discrepancy. -/
+theorem spent_all_stop {S T} (A : Mask S) (g y : Trace S T) (k q : Nat)
+    (used : M8Audit.spent A g y = k) :
+    Correct (.stop (d := 0) (lifetime (M8Audit.patch A g y) q))
+      (fun x => M8Audit.agrees A x g ∧ M8Audit.rowDist x y ≤ k) q := by
+  rintro x ⟨ag, valid⟩
+  have residual := ((M8Audit.audit_budget_iff A x g y k).mp ⟨ag, valid⟩).2.2
+  have zero : M8Audit.rowDist x (M8Audit.patch A g y) = 0 := by omega
+  rw [distance_count] at zero
+  have eq : x = M8Audit.patch A g y := by
+    funext i j
+    have present : i ∈ List.finRange S := by simp [List.finRange, List.mem_ofFn]
+    have unchanged := List.countP_eq_zero.mp zero i present
+    have hs : ∀ t, x i t = M8Audit.patch A g y i t := by simpa [mismatch] using unchanged
+    exact hs j
+  exact congrArg (fun u => lifetime u q) eq.symm
+
 /-- Bellman recursion on the remaining inspections. A leaf is allowed on an
 empty version space. The next row must work for every reply to that row. -/
 def Bellman {S T} (q : Nat) (V : Trace S T → Prop) : Nat → Prop
@@ -127,7 +146,7 @@ theorem pivot_depth_lower {S T d} (y : Trace S T) (q : Nat)
     {p : AdaptivePolicy S T d} (hp : Correct p (fun x => M8Audit.rowDist x y ≤ 1) q) :
     (pivotRows y q).length ≤ d := by
   apply Nat.le_trans _ (visits_le_depth p y)
-  have uniqueRows : (pivotRows y q).Nodup := List.Nodup.filter _ (List.nodup_finRange S)
+  have uniqueRows : (pivotRows y q).Nodup := List.Pairwise.filter _ (List.nodup_finRange S)
   apply uniqueRows.length_le_of_subset
   intro i hi
   obtain ⟨x, fits, diff⟩ := (single_row_pivot_iff y i q).mpr ((mem_pivotRows y q i).mp hi)
@@ -159,14 +178,14 @@ structure Twin (S k : Nat) where
 
 namespace Twin
 
-private def col (b : Bool) : Fin 2 := if b then 1 else 0
+def col (b : Bool) : Fin 2 := if b then 1 else 0
 
 def proxy {S k} (G : Twin S k) : Trace S 2 :=
   fun i j => decide (j = col (G.side i))
 
 def InBall {S k} (G : Twin S k) (x : Trace S 2) := M8Audit.rowDist x G.proxy ≤ k
 
-private def lost {S k} (G : Twin S k) (x : Trace S 2) (b : Bool) : Bool :=
+def lost {S k} (G : Twin S k) (x : Trace S 2) (b : Bool) : Bool :=
   (G.rows b).all fun i => !x i (col b)
 
 private theorem lost_iff {S k} (G : Twin S k) (x : Trace S 2) (b : Bool) :
@@ -239,7 +258,9 @@ private theorem extreme_valid {S k} (G : Twin S k) (b : Bool) (save : Option (Fi
   refine ⟨B, ?_, ?_⟩
   · unfold Budget countRows
     rw [List.countP_eq_length_filter, ← G.size b]
-    apply (List.Nodup.filter B (List.nodup_finRange S)).length_le_of_subset
+    have uniqueRows : ((List.finRange S).filter B).Nodup :=
+      List.Pairwise.filter B (List.nodup_finRange S)
+    apply uniqueRows.length_le_of_subset
     intro r hr
     exact (G.member _ _).mpr (of_decide_eq_true (List.mem_filter.mp hr).2)
   · intro r hr j
@@ -297,7 +318,7 @@ theorem twin_static {S k} (G : Twin S k) (hk : 0 < k) (A : Mask S) :
       apply G.boundary hk (G.side i) rfl
       apply h _ _ (G.extreme_valid ..) (G.extreme_valid ..)
       intro r hr j
-      exact congrFun (G.agree_spared _ (fun e => by simpa [e, seen] using hr)) j
+      exact congrFun (G.agree_spared _ (fun e => by simp [e, seen] at hr)) j
   · intro h x z _ _ ag
     exact congrArg (fun u => lifetime u 1) (funext fun i => funext (ag i (h i)))
 
@@ -328,8 +349,169 @@ theorem twin_depth_lower {S k d} (G : Twin S k) (hk : 0 < k) (p : AdaptivePolicy
       exact (List.mem_cons.mp (every hr)).resolve_left (fun eq => other (eq ▸ hr))
     have low := (G.distinct b).length_le_of_subset tail
     rw [G.size] at low
-    exact Nat.succ_le_succ (low.trans (visits_le_depth _ _))
+    exact Nat.succ_le_succ (Nat.le_trans low (visits_le_depth _ _))
+
+/-- Scan a group until a successful designated bit is seen; an exhausted list
+returns the group's failure column. The fuel provides the common depth index
+needed by branches that may stop at different times. -/
+private def scan {S} (b : Bool) : (d : Nat) → List (Fin S) → AdaptivePolicy S 2 d
+  | 0, _ => .stop (col b).val
+  | _+1, [] => .stop (col b).val
+  | d+1, i :: rest => .ask i fun answer =>
+      if answer (col b) then .stop 2 else scan b d rest
+
+private theorem run_scan {S} (b : Bool) (d : Nat) (rows : List (Fin S))
+    (x : Trace S 2) (fuel : rows.length ≤ d) :
+    run (scan b d rows) x =
+      if rows.all (fun i => !x i (col b)) then (col b).val else 2 := by
+  induction d generalizing rows with
+  | zero =>
+    have e : rows = [] := List.eq_nil_iff_length_eq_zero.mpr (by omega)
+    simp [e, scan, run]
+  | succ d ih =>
+    cases rows with
+    | nil => simp [scan, run]
+    | cons i rest =>
+      have room : rest.length ≤ d := Nat.le_of_succ_le_succ fuel
+      cases hi : x i (col b) <;> simp [scan, run, hi, ih rest room]
+
+theorem twin_depth_upper {S k} (G : Twin S k) (hk : 0 < k) :
+    ∃ p : AdaptivePolicy S 2 (k+1), Correct p G.InBall 1 := by
+  cases rows : G.rows false with
+  | nil =>
+    have empty := G.size false
+    simp [rows] at empty
+    omega
+  | cons a tail =>
+    have ha := (G.member false a).mp (rows ▸ List.mem_cons_self ..)
+    have room : tail.length ≤ k := by
+      have sz := G.size false
+      simp only [rows, List.length_cons] at sz
+      omega
+    refine ⟨.ask a (fun ans => if ans 0 then scan true k (G.rows true)
+      else scan false k tail), ?_⟩
+    intro x hx
+    rw [G.twin_label hx]
+    cases bit : x a 0 with
+    | true =>
+      have left : G.lost x false = false := by simp [lost, rows, bit, col]
+      simp only [run, bit, if_true, left, Bool.false_eq_true, if_false]
+      exact run_scan true k _ x (Nat.le_of_eq (G.size true))
+    | false =>
+      have right : G.lost x true = false := by
+        cases h : G.lost x true with
+        | false => rfl
+        | true =>
+          have eq := G.exhausted hx h (i := a) (by simp [ha])
+          simp [eq, proxy, ha, col] at bit
+      simp only [run, bit, Bool.false_eq_true, if_false, right]
+      rw [run_scan false k tail x room]
+      simp [lost, rows, bit, col]
+
+/-- Every positive k has a concrete panel with k copies of 10 and k of 01,
+in that order. -/
+def canonical (k : Nat) : Twin (k+k) k := by
+  let allRows := List.finRange (k+k)
+  let leftRows := allRows.take k
+  let rightRows := allRows.drop k
+  have split : leftRows ++ rightRows = allRows := List.take_append_drop k allRows
+  have uniqueRows : (leftRows ++ rightRows).Nodup := split ▸ List.nodup_finRange _
+  obtain ⟨nl, nr, disjoint⟩ := List.nodup_append.mp uniqueRows
+  refine ⟨fun i => decide (i ∈ rightRows), fun b => if b then rightRows else leftRows,
+    ?_, ?_, ?_⟩
+  · intro b i
+    have covers : i ∈ leftRows ∨ i ∈ rightRows := by
+      apply List.mem_append.mp
+      rw [split]
+      simp [allRows, List.finRange, List.mem_ofFn]
+    cases b with
+    | false =>
+      simp only [Bool.false_eq_true, if_false, decide_eq_false_iff_not]
+      exact ⟨fun hl hr => disjoint i hl i hr rfl, fun hr => covers.resolve_right hr⟩
+    | true => simp
+  · intro b
+    cases b
+    · exact nl
+    · exact nr
+  · intro b
+    cases b <;> simp [leftRows, rightRows, allRows]
+
+private theorem alive_of_member {S k} (G : Twin S k) {x : Trace S 2} {b i}
+    (hi : i ∈ G.rows b) (bit : x i (col b) = true) : G.lost x b = false := by
+  cases h : G.lost x b with
+  | false => rfl
+  | true =>
+    have absent := (G.lost_iff ..).mp h i hi
+    simp [bit] at absent
+
+private theorem proxy_label {S k} (G : Twin S k) (hk : 0 < k) : lifetime G.proxy 1 = 2 := by
+  have alive (b : Bool) : G.lost G.proxy b = false := by
+    obtain ⟨r, hr⟩ := G.has_member hk b
+    apply G.alive_of_member hr
+    simp [proxy, (G.member _ _).mp hr]
+  simp [G.twin_label (proxy_in_ball G.proxy k), alive]
+
+theorem twin_proxy_certificate {S k} (G : Twin S k) (hk : 0 < k) :
+    (∃ rows : List (Fin S), rows.length = 2 ∧ Certificate G.InBall 1 G.proxy rows) ∧
+    (∀ rows, Certificate G.InBall 1 G.proxy rows → 2 ≤ rows.length) := by
+  constructor
+  · obtain ⟨a, ha⟩ := G.has_member hk false
+    obtain ⟨b, hb⟩ := G.has_member hk true
+    refine ⟨[a,b], rfl, ?_⟩
+    intro x hx ag
+    have left := G.alive_of_member (x := x) ha
+      (by simp [ag a (by simp), proxy, (G.member _ _).mp ha])
+    have right := G.alive_of_member (x := x) hb
+      (by simp [ag b (by simp), proxy, (G.member _ _).mp hb])
+    simp [G.twin_label hx, G.proxy_label hk, left, right]
+  · intro rows cert
+    have meets (b : Bool) : ∃ i ∈ rows, G.side i = b := by
+      apply Classical.byContradiction
+      intro misses
+      have equal := cert _ (G.extreme_valid b none)
+        (fun i hi => by simp [extreme, show G.side i ≠ b from fun e => misses ⟨i, hi, e⟩])
+      rw [G.twin_label (G.extreme_valid ..), G.proxy_label hk] at equal
+      cases b <;> simp [G.extreme_lost hk] at equal
+    obtain ⟨a, ha, sa⟩ := meets false
+    obtain ⟨b, hb, sb⟩ := meets true
+    have ne : a ≠ b := by intro e; simp [e, sb] at sa
+    have uniqueRows : [a,b].Nodup := by simp [ne]
+    have sub : [a,b] ⊆ rows := by
+      intro i hi
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
+      rcases hi with rfl | rfl
+      · exact ha
+      · exact hb
+    exact uniqueRows.length_le_of_subset sub
+
+theorem strict_separation (k : Nat) (hk : 2 ≤ k) :
+    let G := canonical k
+    (∃ p : AdaptivePolicy (k+k) 2 (k+1), Correct p G.InBall 1) ∧
+    (∀ d (p : AdaptivePolicy (k+k) 2 d), Correct p G.InBall 1 → k+1 ≤ d) ∧
+    (∀ A, HasDecoder G.InBall 1 A ↔ ∀ i, A i = true) ∧ k+1 < k+k := by
+  dsimp only
+  have pos : 0 < k := by omega
+  exact ⟨(canonical k).twin_depth_upper pos, fun _ p => (canonical k).twin_depth_lower pos p,
+    (canonical k).twin_static pos, by omega⟩
 
 end Twin
+
+#print axioms visits_le_depth
+#print axioms same_transcript
+#print axioms path_certificate
+#print axioms spent_all_stop
+#print axioms minimax_iff
+#print axioms run_readRows
+#print axioms static_policy
+#print axioms mem_pivotRows
+#print axioms proxy_in_ball
+#print axioms pivot_depth_lower
+#print axioms pivot_depth_exact
+#print axioms Twin.twin_label
+#print axioms Twin.twin_static
+#print axioms Twin.twin_depth_lower
+#print axioms Twin.twin_depth_upper
+#print axioms Twin.twin_proxy_certificate
+#print axioms Twin.strict_separation
 
 end M8Adaptive

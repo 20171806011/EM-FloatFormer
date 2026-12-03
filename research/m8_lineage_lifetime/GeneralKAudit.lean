@@ -270,7 +270,8 @@ theorem decoder_iff_column_counts (y : Trace S T) (b n : Nat) (A : Mask S) :
     rw [hb] at count
     have eq : (others y j i).card = total y j - (if bit then 1 else 0) := by omega
     have seen := hits i ⟨bound, j, hj, eq ▸ lo, eq ▸ hi⟩
-    simp_all
+    rw [ha] at seen
+    contradiction
   · intro clear i margin
     obtain ⟨bound, j, hj, lo, hi⟩ := margin
     cases ha : A i with

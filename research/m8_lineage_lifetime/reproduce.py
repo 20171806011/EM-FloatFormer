@@ -25,7 +25,7 @@ def run(command, env=None):
                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", check=False)
     if result.returncode:
         sys.stderr.write(result.stdout)
-        raise SystemExit(result.returncode)
+        raise subprocess.CalledProcessError(result.returncode, command)
     return result.stdout
 
 
@@ -34,7 +34,8 @@ def audit(module, output):
     if re.search(r"\b(sorry|admit|native_decide|implemented_by|sorryAx|axiom)\b", source):
         raise ValueError(f"Disallowed proof construct in {module}")
     theorem_names = re.findall(r"^theorem\s+(\w+)", source, re.MULTILINE)
-    printed = re.findall(r"^#print axioms (\w+)$", source, re.MULTILINE)
+    printed = [name.split(".")[-1] for name in
+               re.findall(r"^#print axioms ([\w.]+)$", source, re.MULTILINE)]
     if Counter(theorem_names) != Counter(printed):
         raise ValueError(f"Incomplete #print axioms directives in {module}")
     seen = []
@@ -104,22 +105,36 @@ def main():
     with scratch as build:
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(filter(None, (str(build), libraries))),
                    LEAN_NUM_THREADS="2")
+        failed = set()
         for module in MODULES:
+            source = (ROOT / f"{module}.lean").read_text(encoding="utf-8")
+            imports = set(re.findall(r"^import\s+([\w.]+)", source, re.MULTILINE))
+            if imports & failed:
+                print(f"Skipping {module} after a failed import", flush=True)
+                failed.add(module)
+                continue
             print(f"Checking {module}", flush=True)
             flags = ["-j", "2", "-DwarningAsError=true", "-o", f"{build}/{module}.olean",
                      f"{module}.lean"]
-            output = run([lean, *flags], env=env)
-            audit(module, output)
-            replay = run([checker, "-v", module], env=env)
-            if replay.strip() != f"replaying {module}":
-                raise ValueError(f"Unexpected replay output: {replay!r}")
+            try:
+                output = run([lean, *flags], env=env)
+                audit(module, output)
+                replay = run([checker, "-v", module], env=env)
+                if replay.strip() != f"replaying {module}":
+                    raise ValueError(f"Unexpected replay output: {replay!r}")
+            except (subprocess.CalledProcessError, ValueError) as error:
+                print(error, file=sys.stderr, flush=True)
+                failed.add(module)
+                continue
             header = f'$ lean -j 2 -DwarningAsError=true -o "$build/{module}.olean" {module}.lean\n'
             sections.append(header + output + f"$ leanchecker -v {module}\n" + replay)
     checks = run([sys.executable, "-B", "-I", "verify.py"])
+    print(checks, end="")
+    if failed:
+        raise SystemExit("Verification failed in " + ", ".join(sorted(failed)))
     check_log("LEAN_CHECK.txt", "\n".join(sections), args.record)
     check_log("CHECKS.txt", checks, args.record)
     print(f"{len(MODULES)} Lean modules compiled and replayed. All public theorem reports checked.")
-    print(checks, end="")
 
 
 if __name__ == "__main__":

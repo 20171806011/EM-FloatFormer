@@ -82,7 +82,7 @@ theorem completion_aging {S T} (y : Trace S T) (B : Mask S) (h : Nat)
   cases hi : B i with
   | false => simpa [completion, hi] using outside i hi a b hab
   | true =>
-    simp only [completion, hi, if_true, decide_eq_true_eq]
+    simp only [completion, hi, ite_true, decide_eq_true_eq]
     exact fun hb => lt_of_le_of_lt hab hb
 
 /-- Fits forces every nonmonotone proxy row into the repair mask. -/
@@ -262,8 +262,9 @@ theorem attainable_iff_cost {S T} (y : Trace S T) (k q h : Nat) :
           have none : ∀ j : Fin T, j.val ≠ h := fun j => by have := j.isLt; omega
           simp [late, none]
         simp [empty, lt]
+    have size : (rowsOf B).card ≤ k := by rw [card_rowsOf]; exact budget
     exact ⟨bound, emax.2, lmax.2, cost.mp
-      ⟨rowsOf B, (card_rowsOf B) ▸ budget, (forced_iff y B).mpr off, emax.1, lmax.1⟩⟩
+      ⟨rowsOf B, size, (forced_iff y B).mpr off, emax.1, lmax.1⟩⟩
   · rintro ⟨bound, qle, qpos, small⟩
     obtain ⟨R, budget, fr, ec, lc⟩ := cost.mpr small
     let B : Mask S := fun i => decide (i ∈ R)
@@ -283,7 +284,9 @@ theorem attainable_iff_cost {S T} (y : Trace S T) (k q h : Nat) :
         omega)
     refine ⟨x, (M8Design.distance_iff_mask x y k).mpr ⟨B, ?_, fits⟩, hm,
       lifetime_unique (lifetime_spec x q) hl⟩
-    exact (card_rowsOf B) ▸ budget
+    change countRows B ≤ k
+    rw [← card_rowsOf]
+    exact budget
 
 /-- If the proxy already ages monotonically, the ordinary sharp witness for
     every admissible mask ages monotonically as well. -/

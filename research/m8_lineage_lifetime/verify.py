@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exact finite-panel checks. Run with Python 3.10+ from any directory."""
 from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations, product
 from math import comb
 
@@ -163,6 +164,185 @@ def check_critical_rows():
     print(f"k=1 critical-row rule versus every audit set, S,T=0..3: {comparisons} comparisons")
 
 
+def margin_rows(proxy, times, q, k):
+    """For a positive budget, recover the required fixed mask from column counts."""
+    if not 1 <= q <= len(proxy):
+        return set()
+    required = set()
+    h = horizon(proxy, times, q)
+    for j in range(min(h + 1, times)):
+        total = sum(word[j] == '1' for word in proxy)
+        for i, word in enumerate(proxy):
+            other = total - (word[j] == '1')
+            if abs(other - (q - 1)) <= k - 1:
+                required.add(i)
+    return required
+
+
+def monotone_cost(proxy, times, q, h):
+    """Return the least repair cost. None means the threshold cannot cross at h."""
+    if h > times or (h > 0 and q > len(proxy)) or (h < times and q == 0):
+        return None
+    good = [word for word in proxy if '01' not in word]
+    early = sum(h > 0 and word[h - 1] == '0' for word in good)
+    late = sum(h < times and word[h] == '1' for word in good)
+    return (len(proxy) - len(good)
+            + max(0, early - max(0, len(proxy) - q))
+            + max(0, late - max(0, q - 1)))
+
+
+def check_fixed_and_monotone():
+    fixed_checks = cost_checks = 0
+    # Include empty panels, edge thresholds, and both wide and tall panels.
+    for rows, times in product(range(4), repeat=2):
+        table = truth_table(rows, times)
+        selections = list(masks(range(rows), rows))
+        for proxy in worlds(rows, times):
+            scored = [(truth, answers, row_distance(truth, proxy)) for truth, answers in table]
+            monotone = [(answers, dist) for truth, answers, dist in scored
+                        if all(all(a >= b for a, b in zip(word, word[1:])) for word in truth)]
+            for q in range(rows + 2):
+                for h in range(times + 2):
+                    actual = min((d for answers, d in monotone if answers[q] == h), default=None)
+                    guess = monotone_cost(proxy, times, q, h)
+                    assert guess == actual, (proxy, q, h, guess, actual)
+                    cost_checks += 1
+                # A smaller exhaustive range is enough for independent pairwise separation,
+                # which scans entire reply classes for every audit design.
+                if rows * times <= 6:
+                    for k in range(1, rows + 2):
+                        required = margin_rows(proxy, times, q, k)
+                        ball = [(truth, answers[q]) for truth, answers, d in scored if d <= k]
+                        for selected in selections:
+                            assert separates(ball, selected) == required.issubset(selected), (
+                                proxy, q, k, selected)
+                            fixed_checks += 1
+    print(f"General-k fixed masks versus full audit reply classes: {fixed_checks} comparisons")
+    print(f"Monotone closed repair costs versus all absorbing worlds: {cost_checks} comparisons")
+    proxy = ('01', '11')
+    ordinary = formula(proxy, 2, 1, 1)
+    aging = {h for h in range(3) if monotone_cost(proxy, 2, 1, h) <= 1}
+    assert ordinary == {0, 2} and aging == {2}
+    print(f"Rows 01,11; k=q=1: H={sorted(ordinary)}, H_mono={sorted(aging)}")
+
+
+def adaptive_depth(truths):
+    """Solve the entire decision-tree game from possible truth labels and row replies."""
+    @lru_cache(maxsize=None)
+    def solve(world_ids, unread):
+        if len({truths[index][1] for index in world_ids}) <= 1:
+            return 0
+        costs = []
+        for row in unread:
+            partitions = {}
+            for index in world_ids:
+                answer = truths[index][0][row]
+                partitions.setdefault(answer, []).append(index)
+            remaining = tuple(i for i in unread if i != row)
+            costs.append(1 + max(solve(tuple(group), remaining) for group in partitions.values()))
+        return min(costs)
+
+    return solve(tuple(range(len(truths))), tuple(range(len(truths[0][0]))))
+
+
+def check_adaptive():
+    checked = 0
+    for rows, times in product(range(3), repeat=2):
+        table = truth_table(rows, times)
+        for proxy in worlds(rows, times):
+            for q in range(rows + 2):
+                truths = [(truth, answers[q]) for truth, answers in table
+                          if row_distance(truth, proxy) <= 1]
+                assert adaptive_depth(truths) == len(critical_rows(proxy, times, q))
+                checked += 1
+    print(f"Radius-one optimal trees versus pivot counts: {checked} comparisons")
+    k, q, times = 2, 1, 2
+    proxy = ('10',) * k + ('01',) * k
+    truths = [(truth, horizon(truth, times, q)) for truth in worlds(len(proxy), times)
+              if row_distance(truth, proxy) <= k]
+    selections = list(masks(range(len(proxy)), len(proxy)))
+    label = horizon(proxy, times, q)
+    cert = min(len(a) for a in selections if all(
+        h == label or any(truth[i] != proxy[i] for i in a) for truth, h in truths))
+    static = min(len(a) for a in selections if separates(truths, a))
+    adaptive = adaptive_depth(truths)
+    assert (cert, adaptive, static) == (2, 3, 4)
+    print(f"Twin groups k=2: proxy certificate={cert}, minimax depth={adaptive}, static={static}")
+
+
+def tail_count(rows, d, r, c):
+    return sum(comb(d, b) * comb(rows - d, r - b) for b in range(min(r, c) + 1))
+
+
+def check_tolerant_and_noisy():
+    counted = 0
+    for rows in range(9):
+        for r in range(rows + 1):
+            samples = list(combinations(range(rows), r))
+            for c in range(r + 2):
+                counts = []
+                for d in range(rows + 1):
+                    count = sum(sum(i < d for i in a) <= c for a in samples)
+                    assert count == tail_count(rows, d, r, c)
+                    counts.append(count)
+                    counted += 1
+                for k in range(rows):
+                    assert max(counts[k + 1:]) == counts[k + 1]
+    print(f"Tolerant hypergeometric counts and worst d=k+1; S<=8: {counted} exact counts")
+
+    # Enumerate every report on each sample, including adversarial reports chosen
+    # after observing its rows. Compare the discard-and-patch union to all worlds.
+    rows, times, k = 2, 2, 1
+    table = truth_table(rows, times)
+    words = [''.join(bits) for bits in product('01', repeat=times)]
+    sample_checks = omission_checks = 0
+    for proxy in worlds(rows, times):
+        for q in range(1, rows + 1):
+            ball = [(x, hs[q]) for x, hs in table if row_distance(x, proxy) <= k]
+            for r in range(rows + 1):
+                samples = list(combinations(range(rows), r))
+                for e in range(r + 1):
+                    reports = []
+                    for a in samples:
+                        options = []
+                        for answer in product(words, repeat=r):
+                            observed = dict(zip(a, answer, strict=True))
+                            robust = set()
+                            for drop in masks(a, e):
+                                trusted = {i: v for i, v in observed.items() if i not in drop}
+                                robust.update(formula(proxy, times, q, k, trusted))
+                            exact = {h for x, h in ball
+                                     if sum(x[i] != value for i, value in observed.items()) <= e}
+                            assert robust == exact, (proxy, q, k, e, observed)
+                            found = sum(proxy[i] != value for i, value in observed.items())
+                            options.append((observed, found, robust))
+                            sample_checks += 1
+                        reports.append(options)
+                    for truth, hs in table:
+                        d = row_distance(truth, proxy)
+                        for c in range(min(k, r) + 1):
+                            omissions = sum(any(
+                                found <= c and hs[q] not in robust
+                                and sum(truth[i] != v for i, v in observed.items()) <= e
+                                for observed, found, robust in options) for options in reports)
+                            assert omissions <= (0 if d <= k else tail_count(rows, d, r, c + e))
+                            if d > k:
+                                assert omissions <= tail_count(rows, k + 1, r, c + e)
+                            omission_checks += 1
+    print(f"Patched noisy audits: {sample_checks} exact report sets, "
+          f"{omission_checks} adversarial omission bounds (e=0 includes truthful reports)")
+
+    times = tuple(map(Fraction, (1, 3, 8)))
+    mid = (times[1] + times[2]) / 2
+    radius = (times[2] - times[1]) / 2
+    for i in range(1, 101):
+        crossing = times[1] + (times[2] - times[1]) * Fraction(i, 100)
+        assert [t >= crossing for t in times] == [False, False, True]
+        assert abs(mid - crossing) <= radius
+    assert abs(mid - times[2]) == radius
+    print(f"Inter-grid (3,8]: 100 rational crossings, midpoint={mid}, radius={radius}")
+
+
 def check_audits_without_replacement():
     counts_checked = maxima_checked = 0
     for population in range(9):
@@ -241,6 +421,9 @@ def examples():
 if __name__ == '__main__':
     check_small_panels()
     check_critical_rows()
+    check_fixed_and_monotone()
+    check_adaptive()
+    check_tolerant_and_noisy()
     check_audits_without_replacement()
     examples()
     print('All checks passed.')
