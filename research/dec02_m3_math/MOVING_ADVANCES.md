@@ -107,3 +107,9 @@ $$
 In the translated-box model of the construction one can also express this as a message lower bound. Suppose each message has a single product of centers, periodically repeated in $v$ with period $T$, with covering boxes of side lengths $O(r),O(r),O(B)$ in $u,z,v$. Use periods $T$ bounded by a fixed constant, as in both published constructions. At most $O(1/T)$ repeats of each box meet the bounded physical $v$ interval if $B\le T$. The density of $(u,z,v)$ is bounded since $F'\ge2$. Thus one message covers mass at most $C r^2(\prod k_j)B/T$. Covering any fixed positive source mass takes at least $c_m r^{-2} B^{1/[2(m-1)]}$ messages. With the Gaussian guard this gives the genuinely increasing coefficient $1-1/[8(m-1)]$ **within this class**. The variable-prime construction has the matching coefficient. An unrestricted protocol need not have this product representation.
 
 [Finite Lean ingredients](lean/SparseBlocks.lean) include heavy-block counting, the light-endpoint choice, the common-neighbor moment after removing short wedges, and the polynomial cancellation of $d$ in (1) and (2).
+
+The [Gaussian rectangle theorem](lean/GaussianRectangle.lean) starts from four source witnesses with $0\le s\le1$, two actual clipped readers, sensor means within $\sigma/2$ of their bin midpoints, and conditional risks at $t,t+\tau$ bounded by $(L\sigma^2)^2$. It assumes $\tau\ge\sigma>0$, $L>0$ and $d=|a_1-a_0|>\sigma$. Gaussian integration at those midpoints gives the additive labels. The signed shear identifies the nominal location within $\sigma/d$ of each witness, and the real exponential bounds the resulting target displacement. With $C_L=1+2e+2Le^{1/2}$ the orientation-free conclusion for the four physical midpoints is
+
+$$ e^{-1}|p'-p|\,|q'-q|\le 4 C_L\sigma d. $$
+
+For $\sigma$-spaced bins, dividing by $\sigma^2$ gives the product bound on integer labels used above.

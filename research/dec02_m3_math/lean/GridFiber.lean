@@ -6,10 +6,10 @@ open M3Assembly M3TripleFiber
 
 namespace M3GridFiber
 
-private theorem interval_gap {v w p h : ℝ} (hv : v ∈ Icc p (p+h)) (hw : w ∈ Icc p (p+h)) :
+theorem interval_gap {v w p h : ℝ} (hv : v ∈ Icc p (p+h)) (hw : w ∈ Icc p (p+h)) :
     |v-w| ≤ h := abs_le.mpr ⟨by linarith [hv.1, hw.2], by linarith [hv.2, hw.1]⟩
 
-private theorem two_times (x y : State) (t u B C : ℝ) (htu : t ≤ u)
+theorem two_times (x y : State) (t u B C : ℝ) (htu : t ≤ u)
     (ht : |label t x - label t y| ≤ B) (hu : |label u x - label u y| ≤ C) :
     (u-t)*|x.1.1-y.1.1| ≤ B+C := by
   have hd : 0 ≤ u-t := sub_nonneg.mpr htu
@@ -203,6 +203,8 @@ theorem grid_markov_lower (μ : Measure State) [IsProbabilityMeasure μ] (M : �
     by linarith only [ecap,nn (e₀ (msg x)) 0 x]⟩
 
 #print axioms grid_markov_lower
+#print axioms interval_gap
+#print axioms two_times
 #print axioms rectangle_box
 #print axioms rectangle_mass
 #print axioms grid_reader_lower
