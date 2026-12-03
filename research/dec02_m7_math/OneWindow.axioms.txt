@@ -1,4 +1,4 @@
-'M7.OneWindow.fair_wins' depends on axioms: [propext]
+'M7.OneWindow.fair_wins' depends on axioms: [propext, Quot.sound]
 'M7.OneWindow.fair_signal' depends on axioms: [propext, Quot.sound]
 'M7.OneWindow.panel_unbiased' depends on axioms: [propext, Quot.sound]
 'M7.OneWindow.eight_states' does not depend on any axioms

@@ -28,7 +28,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def replay(root, sources):
+def replay(root, sources, loaders=("ofdm", "cttc", "pluto")):
     """Run the exact loaders, fit, codebook and encoder on hash-checked recordings."""
     for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
         os.environ[key] = "1"
@@ -40,7 +40,7 @@ def replay(root, sources):
         try:
             fn = runpy.run_path(str(Path(tmp) / "routing.py"))
             result = {}
-            for loader in ("ofdm", "cttc", "pluto"):
+            for loader in loaders:
                 for fold, ((old, train, _), (held, payoff, _)) in fn[loader](root):
                     diff = train[:, :, 1].astype(int) - train[:, :, 0].astype(int)
                     tr, te = fn["fit"](old, held, diff)
@@ -170,7 +170,7 @@ def lean_panel(name, p, rows, fixed, book):
             f"#print axioms counts\n#print axioms primal\n#print axioms dual\nend {name}\n")
 
 
-def build(data_root):
+def build(data_root, ofdm_only=False):
     names = ("inputs.json", "routing_results.json", "routing_truth.json", "routing_host.json",
              "routing_data.py", "routing.py", "routing_anchors.json")
     sources = {name: blob(name) for name in names}
@@ -185,10 +185,12 @@ def build(data_root):
     anchors = {r["id"]: (r["fold"], pack(r["cache1"], truth[r["id"]])) for r in host["rows"]}
     require(len(anchors) == len(truth) == len(host["rows"]), "non-unique archived IDs")
     if data_root:
-        records = replay(data_root, sources)
+        records = replay(data_root, sources, ("ofdm",) if ofdm_only else ("ofdm", "cttc", "pluto"))
     else:
         records = {k: (v["fixed"], v["book"], v["rows_hex"])
                    for k, v in json.loads(CERT.read_bytes())["folds"].items()}
+    if ofdm_only:
+        results = {"ofdm": results["ofdm"]}
     require(records.keys() == results.keys(), "incomplete fold set")
     out = dict(stage8=STAGE8, stage8_results_sha256=sha256(s8).hexdigest(), stage9a=STAGE9,
                archived_sha256={k: sha256(v).hexdigest() for k,v in sources.items()},
@@ -204,6 +206,14 @@ def build(data_root):
         sub = audit_rows(fold, rows, fixed, book, results[fold], anchors)
         full, host32 = panel(rows, fixed, book), panel(sub, fixed, book)
         out["folds"][fold] = dict(fixed=fixed, book=book, rows_hex=packed, full=full, host32=host32)
+        if ofdm_only:
+            print("OFDM full panel | successes", full["successes"], "| first radii through k=6",
+                  full["bounds"][:7], "| saturated", full["bounds"][-1],
+                  "| first nonpositive", full["first_lower_nonpositive"],
+                  "| first negative", full["first_lower_negative"], flush=True)
+            if CERT.exists():
+                require(out["folds"][fold] == json.loads(CERT.read_bytes())["folds"][fold],
+                        "raw OFDM replay differs from committed full-panel certificate")
         lean.extend([lean_panel(f"{fold}_full", full, rows, fixed, book),
                      lean_panel(f"{fold}_host32", host32, sub, fixed, book)])
     lean.append("end M7.PanelCertificates\n")
@@ -217,10 +227,13 @@ if __name__ == "__main__":
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--regenerate", action="store_true")
     mode.add_argument("--emit-lean", action="store_true", help="render Lean after checking the JSON certificate")
+    mode.add_argument("--ofdm-only", action="store_true", help="audit the 120 OFDM records directly from the grid")
     args = parser.parse_args()
-    if args.regenerate and not args.data_root:
-        parser.error("--regenerate requires --data-root")
-    outputs = build(args.data_root)
+    if (args.regenerate or args.ofdm_only) and not args.data_root:
+        parser.error("raw replay requires --data-root")
+    outputs = build(args.data_root, args.ofdm_only)
+    if args.ofdm_only:
+        sys.exit(0)
     for path, rendered in zip((CERT, LEAN), outputs):
         if args.regenerate or (args.emit_lean and path == LEAN):
             path.write_text(rendered, encoding="utf-8", newline="\n")

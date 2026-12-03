@@ -88,6 +88,13 @@ jobs:
           if ! grep -q 'Lean (version 4.36.0' verification.txt; then args+=(--record); fi
           if [[ ! -f full_joint.json ]]; then args+=(--proofs-only); fi
           python3 -B verify_all.py "${args[@]}"
+      - name: Recheck all 120 OFDM packets from original recording
+        run: |
+          mkdir -p "$RUNNER_TEMP/primary/ofdm"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/rikluost/sdr_ofdm_dataset_v1/6f9821d6390d212884fea3d6621267ebe70c7246/ofdm_valset_4_8_sdr.pth -o "$RUNNER_TEMP/primary/ofdm/ofdm_valset_4_8_sdr.pth"
+          python3 -B -m venv "$RUNNER_TEMP/ofdm-venv"
+          "$RUNNER_TEMP/ofdm-venv/bin/pip" -q install numpy==1.26.4
+          "$RUNNER_TEMP/ofdm-venv/bin/python" -B "$M7/check_full120_joint.py" --ofdm-only --data-root "$RUNNER_TEMP/primary"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
