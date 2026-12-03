@@ -64,6 +64,7 @@ theorem kernel_ibp {a b ω : ℝ} (hab : a ≤ b) {φ d w p p' : ℝ → ℝ}
   apply intervalIntegral.integral_congr
   intro x hx
   rw [uIcc_of_le hab] at hx
+  change (w x : ℂ)*wave φ x * ((ω:ℂ)*Complex.I) = (p x : ℂ)*v' x
   rw [hw x hx]
   dsimp [v']
   push_cast
@@ -79,8 +80,9 @@ theorem kernel_ibp_bound {a b ω : ℝ} (hab : a ≤ b) {φ d w p p' : ℝ → �
   rw [hi]
   calc
     _ ≤ ‖(p b : ℂ)*wave φ b - (p a : ℂ)*wave φ a‖ + ‖kernel p' φ a b‖ := norm_sub_le _ _
-    _ ≤ _ := add_le_add_right (by simpa only [cast_wave_norm] using
-      norm_sub_le ((p b : ℂ)*wave φ b) ((p a : ℂ)*wave φ a)) _
+    _ ≤ _ := by
+      apply add_le_add_right
+      simpa only [cast_wave_norm] using norm_sub_le ((p b : ℂ)*wave φ b) ((p a : ℂ)*wave φ a)
 
 /-- Two integrations by parts for a compactly supported window. At either
 endpoint both the divided window and its divided derivative vanish. -/
@@ -131,7 +133,7 @@ theorem first_derivative_bound {a b ω q W U : ℝ} (hab : a ≤ b) (hq : 0 < q)
     rw [abs_inv]
     exact inv_anti₀ hq (hsep x hx)
   have hpB (x) (hx : x ∈ Icc a b) : |p x| ≤ W*q⁻¹ := by
-    rw [show |p x| = |w x|*|r x| from abs_mul ..]
+    rw [show |p x| = |w x| * |r x| from abs_mul ..]
     exact mul_le_mul (hbW x hx) (hrB x hx) (abs_nonneg _) hW
   have hrneg (x) (hx : x ∈ Icc a b) : r' x ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (hpos x hx)) (sq_nonneg _)
@@ -173,15 +175,15 @@ private theorem cut_level {a b t : ℝ} (hab : a ≤ b) {d : ℝ → ℝ} (hc : 
 
 /-- A weighted van der Corput bound, uniform in any additional linear phase.
 The curvature parameter λ is a lower bound on all secant slopes of d. -/
-theorem second_derivative_bound {a b ω q λ₀ W U : ℝ} (hab : a ≤ b)
-    (hω : ω ≠ 0) (hq : 0 < q) (hλ : 0 < λ₀)
+theorem second_derivative_bound {a b ω q curvature W U : ℝ} (hab : a ≤ b)
+    (hω : ω ≠ 0) (hq : 0 < q) (hλ : 0 < curvature)
     {φ d d' w w' : ℝ → ℝ} (hφ : ∀ x, HasDerivAt φ (ω*d x) x)
     (hd : ∀ x, HasDerivAt d (d' x) x) (hc : Continuous d') (hpos : ∀ x ∈ Icc a b, 0 ≤ d' x)
-    (hslope : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x ≤ y → λ₀*(y-x) ≤ d y-d x)
+    (hslope : ∀ x ∈ Icc a b, ∀ y ∈ Icc a b, x ≤ y → curvature*(y-x) ≤ d y-d x)
     (hw : ∀ x, HasDerivAt w (w' x) x) (hwd : Continuous w')
     (hW : 0 ≤ W) (hU : 0 ≤ U) (hbW : ∀ x ∈ Icc a b, |w x| ≤ W)
     (hbU : ∀ x ∈ Icc a b, |w' x| ≤ U) :
-    ‖kernel w φ a b‖ ≤ 2*((4*W+(b-a)*U)/(q*|ω|)) + W*(2*q/λ₀) := by
+    ‖kernel w φ a b‖ ≤ 2*((4*W+(b-a)*U)/(q*|ω|)) + W*(2*q/curvature) := by
   let outer := (4*W+(b-a)*U)/(q*|ω|)
   have houter : 0 ≤ outer :=
     div_nonneg (add_nonneg (by positivity) (mul_nonneg (sub_nonneg.mpr hab) hU)) (by positivity)
@@ -213,11 +215,11 @@ theorem second_derivative_bound {a b ω q λ₀ W U : ℝ} (hab : a ≤ b)
     · apply estimate huab.1 le_rfl hu.2
       intro x hx
       exact (hed.trans (mono huab ⟨huab.1.trans hx.1,hx.2⟩ hx.1)).trans (le_abs_self _)
-  have width : u-l ≤ 2*q/λ₀ := by
+  have width : u-l ≤ 2*q/curvature := by
     apply (le_div_iff₀ hλ).mpr
     rcases hl₂ with he | hed
     · have eq := le_antisymm (hu.2.trans he.ge) hu.1
-      linarith [show (u-l)*λ₀ = 0 by rw [eq,sub_self,zero_mul]]
+      linarith [show (u-l)*curvature = 0 by rw [eq,sub_self,zero_mul]]
     · rcases hu₁ with rfl | hue
       · simp [hq.le]
       · linarith [hslope l hl u huab hu.1]

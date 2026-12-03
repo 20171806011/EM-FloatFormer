@@ -260,7 +260,9 @@ theorem tiltedSource_univ : tiltedSource Set.univ = 1 := by
   rw [prod]
   simp_rw [Real.exp_add, ENNReal.ofReal_mul (Real.exp_pos _).le]
   exact (lintegral_prod_mul (μ := ν) (ν := ν.prod zVol) hf.aemeasurable
-    (hf.comp measurable_fst).aemeasurable).trans (by rw [mass, pair, mul_one])
+    (hf.comp measurable_fst).aemeasurable).trans (by
+      change (∫⁻ x, f x ∂ν) * (∫⁻ p : ℝ × ℝ, f p.1 ∂ν.prod zVol) = 1
+      rw [mass, pair, mul_one])
 
 #print axioms tiltedSource_univ
 

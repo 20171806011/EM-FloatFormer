@@ -205,7 +205,7 @@ theorem gaussian_mse_perturbation (ts : List ℝ) (out : Fin (ts.length+1) → �
   have hband : (∫ x, extra x ∂ν) = ν.real (bands d ts)*L :=
     (integral_indicator_const L (measurableSet_bands ts d)).trans (smul_eq_mul ..)
   rw [hband] at hi
-  exact hi.trans (add_le_add_left (mul_le_mul_of_nonneg_right (gaussian_bands_mass_le ts μ hv d hd) hL) _)
+  exact hi.trans (add_le_add (le_refl _) (mul_le_mul_of_nonneg_right (gaussian_bands_mass_le ts μ hv d hd) hL))
 
 #print axioms gaussian_mse_eq_sum
 #print axioms gaussian_mass_eq_pdf

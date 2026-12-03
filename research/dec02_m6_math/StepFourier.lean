@@ -1,8 +1,7 @@
 module
 public import GaussianBins
-public import Mathlib.Analysis.Fourier.LpSpace
+public import RidgeFourier
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.Tactic.Linarith
 
 /-! Translation energy of bounded, constant-output steps on the real line.
@@ -78,81 +77,21 @@ theorem translation_energy (ts : List ℝ) (out : Fin (ts.length+1) → ℂ)
         exact mul_nonneg (by norm_num) (cover_nonneg _ _ _)
     _ = _ := by rw [integral_const_mul, integral_cover _ (abs_nonneg _)]; ring
 
-private theorem norm_sq_toLp {f : ℝ → ℂ} (hf : MemLp f 2) :
-    ‖hf.toLp f‖^2 = ∫ x, ‖f x‖^2 := by
-  apply Complex.ofReal_injective
-  rw [← inner_self_eq_norm_sq_to_K (𝕜 := ℂ), L2.inner_def, ← integral_complex_ofReal]
-  apply integral_congr_ae
-  filter_upwards [hf.coeFn_toLp] with x hx
-  rw [hx, inner_self_eq_norm_sq_to_K]
-
-/-- Plancherel transfers the same budget to the Fourier transform of the actual
-translated difference, in the L² normalization used by Mathlib. -/
-theorem fourier_increment_energy (ts : List ℝ) (out : Fin (ts.length+1) → ℂ)
-    (bounded : ∀ i, ‖out i‖ ≤ 1) (h : ℝ)
-    (hf : MemLp (increment (fun y => out (GaussianBins.bin ts y)) h) 2) :
-    ‖𝓕 (hf.toLp _)‖^2 ≤ 8*ts.length*|h| := by
-  rw [Lp.norm_fourier_eq, norm_sq_toLp]
-  exact translation_energy ts out bounded h
-
-abbrev Two := Lp ℂ 2 (volume : Measure ℝ)
-
-private def phase (h ξ : ℝ) : ℂ := (Real.fourierChar (h*ξ) : ℂ)
-
-private theorem phase_top (h : ℝ) : MemLp (phase h) ⊤ := by
-  apply memLp_top_of_bound (C := 1)
-  · have hc : Continuous (phase h) := by unfold phase; fun_prop
-    exact hc.aestronglyMeasurable
-  · exact ae_of_all _ fun x => (Circle.norm_coe _).le
-
-private def phaseOp (h : ℝ) : Two →L[ℂ] Two :=
-  (ContinuousLinearMap.mul ℂ ℂ).holderL volume ⊤ 2 2 ((phase_top h).toLp _)
-
-private theorem phaseOp_ae (h : ℝ) (f : Two) :
-    (phaseOp h f : ℝ → ℂ) =ᵐ[volume] fun x => phase h x * f x := by
-  have h₁ := (ContinuousLinearMap.mul ℂ ℂ).coeFn_holder (r := 2) ((phase_top h).toLp _) f
-  filter_upwards [h₁, (phase_top h).coeFn_toLp] with x hx he
-  simpa only [he, ContinuousLinearMap.mul_apply'] using hx
-
-def shift (h : ℝ) : Two →+ Two :=
-  Lp.compMeasurePreserving (fun x : ℝ => x+h) (measurePreserving_add_right volume h)
-
-private theorem shift_schwartz (h : ℝ) (f : SchwartzMap ℝ ℂ) :
-    shift h (f.toLp 2) = (SchwartzMap.compSubConstCLM ℂ (-h) f).toLp 2 := by
-  apply Lp.ext
-  have mp := measurePreserving_add_right (volume : Measure ℝ) h
-  filter_upwards [Lp.coeFn_compMeasurePreserving (f.toLp 2) mp,
-    mp.quasiMeasurePreserving.ae_eq_comp (f.coeFn_toLp 2),
-    (SchwartzMap.compSubConstCLM ℂ (-h) f).coeFn_toLp 2] with x a b c
-  simpa only [shift, Function.comp_apply, SchwartzMap.compSubConstCLM_apply, sub_neg_eq_add] using
-    a.trans (b.trans (by simpa only [SchwartzMap.compSubConstCLM_apply, sub_neg_eq_add] using c.symm))
-
-private theorem covariance (h : ℝ) (f : Two) : 𝓕 (shift h f) = phaseOp h (𝓕 f) := by
-  apply DenseRange.induction_on (p := fun g : Two => 𝓕 (shift h g) = phaseOp h (𝓕 g))
-    (SchwartzMap.denseRange_toLpCLM (p := 2) ENNReal.ofNat_ne_top) f
-  · exact isClosed_eq ((Lp.fourierTransformₗᵢ ℝ ℂ).continuous.comp
-      (Lp.isometry_compMeasurePreserving (measurePreserving_add_right volume h)).continuous)
-      ((phaseOp h).continuous.comp (Lp.fourierTransformₗᵢ ℝ ℂ).continuous)
-  · intro g
-    change 𝓕 (shift h (g.toLp 2)) = phaseOp h (𝓕 (g.toLp 2))
-    rw [shift_schwartz, SchwartzMap.toLp_fourier_eq, SchwartzMap.toLp_fourier_eq]
-    apply Lp.ext
-    filter_upwards [(𝓕 (SchwartzMap.compSubConstCLM ℂ (-h) g)).coeFn_toLp 2,
-      phaseOp_ae h ((𝓕 g).toLp 2), (𝓕 g).coeFn_toLp 2] with x a b c
-    rw [a, b, c]
-    have eq := congrFun (VectorFourier.fourierIntegral_comp_add_right Real.fourierChar volume
-      (innerₗ ℝ) (g : ℝ → ℂ) h) x
-    simpa only [SchwartzMap.fourier_coe, SchwartzMap.compSubConstCLM_apply, sub_neg_eq_add,
-      phase, Circle.smul_def, smul_eq_mul, real_inner_comm h] using eq
-
-/-- Modulation identity for the L² Fourier transform of a translated difference. -/
-theorem fourier_increment_ae (h : ℝ) (f : Two) :
-    (𝓕 (shift h f - f) : ℝ → ℂ) =ᵐ[volume]
-      fun ξ => ((Real.fourierChar (h*ξ) : ℂ) - 1) * (𝓕 f) ξ := by
-  rw [fourier_sub, covariance]
-  filter_upwards [Lp.coeFn_sub (phaseOp h (𝓕 f)) (𝓕 f), phaseOp_ae h (𝓕 f)] with x a b
-  simp only [Pi.sub_apply, b, phase] at a
-  rw [a]
+/-- The ordinary Lebesgue-integral Fourier transform of a translated difference. -/
+theorem fourier_increment {f : ℝ → ℂ} (hf : Integrable f) (h ξ : ℝ) :
+    𝓕 (increment f h) ξ = ((Real.fourierChar (h*ξ) : ℂ)-1) * 𝓕 f ξ := by
+  let g := f ∘ fun x : ℝ => x+h
+  have hg : Integrable g := (measurePreserving_add_right volume h).integrable_comp_of_integrable hf
+  have eq : 𝓕 (increment f h) ξ = 𝓕 g ξ - 𝓕 f ξ := by
+    simp only [Real.fourier_eq]
+    simp only [increment, smul_sub]
+    exact integral_sub ((Real.fourierIntegral_convergent_iff ξ).mpr hg)
+      ((Real.fourierIntegral_convergent_iff ξ).mpr hf)
+  rw [eq]
+  have std (u : ℝ → ℂ) : 𝓕 u ξ = Fourier.fourierIntegral Real.fourierChar volume u ξ :=
+    Real.fourier_real_eq u ξ
+  rw [std g, std f]
+  simp only [g, Fourier.fourierIntegral_comp_add_right, Circle.smul_def, smul_eq_mul]
   ring
 
 /-- One Fourier shell. The upper endpoint is excluded so that dyadic shells partition a tail. -/
@@ -180,32 +119,94 @@ private theorem shell_multiplier {B ξ : ℝ} (hB : 0 < B) (hξ : ξ ∈ shell B
   rw [Complex.sub_re, Complex.one_re, abs_of_nonpos (by linarith)] at bound
   linarith
 
-private theorem lp_norm_sq (f : Two) : ‖f‖^2 = ∫ x, ‖f x‖^2 := by
-  apply Complex.ofReal_injective
-  rw [← inner_self_eq_norm_sq_to_K (𝕜 := ℂ), L2.inner_def, ← integral_complex_ofReal]
-  simp only [inner_self_eq_norm_sq_to_K]
-
-/-- A single physical shift by a quarter wavelength controls the entire dyadic shell. -/
-theorem shell_energy (f : Two) (B : ℝ) (hB : 0 < B) :
-    (∫ ξ in shell B, ‖(𝓕 f) ξ‖^2) ≤ ‖shift (4*B)⁻¹ f - f‖^2 := by
+/-- A shift of one quarter of the head wavelength controls an entire dyadic shell. -/
+theorem shell_energy {f : ℝ → ℂ} (hf : Integrable f) (hm : Measurable f)
+    (bounded : ∀ x, ‖f x‖ ≤ 1) (reg : ∀ᵐ x, ContinuousAt f x) (B : ℝ) (hB : 0 < B) :
+    (∫ ξ in shell B, ‖𝓕 f ξ‖^2) ≤ ∫ x, ‖increment f (4*B)⁻¹ x‖^2 := by
   let h := (4*B)⁻¹
-  let g := shift h f - f
-  have fi := (Lp.memLp (𝓕 f)).integrable_norm_pow (by decide : (2 : ℕ) ≠ 0)
-  have gi := (Lp.memLp (𝓕 g)).integrable_norm_pow (by decide : (2 : ℕ) ≠ 0)
+  let g := increment f h
+  have mp := measurePreserving_add_right (volume : Measure ℝ) h
+  have hg : Integrable g := (mp.integrable_comp_of_integrable hf).sub hf
+  have hgm : Measurable g := (hm.comp (measurable_id.add_const h)).sub hm
+  have hgb (x : ℝ) : ‖g x‖ ≤ 2 := (norm_sub_le _ _).trans (by linarith [bounded (x+h), bounded x])
+  have hgr : ∀ᵐ x, ContinuousAt g x := by
+    filter_upwards [mp.quasiMeasurePreserving.tendsto_ae.eventually reg, reg] with x e₁ e₂
+    exact (e₁.comp (continuousAt_id.add_const h)).sub e₂
+  have fi := RidgeFourier.integrable_spectrum_square hf hm bounded
+  have gi := RidgeFourier.integrable_spectrum_square hg hgm hgb
   calc
-    _ ≤ ∫ ξ in shell B, ‖(𝓕 g) ξ‖^2 := by
-      apply setIntegral_mono_on_ae fi.integrableOn gi.integrableOn (shell_measurable _)
-      filter_upwards [fourier_increment_ae h f] with ξ eq
-      intro hξ
-      change (𝓕 g) ξ = _ at eq
-      rw [eq, norm_mul]
+    _ ≤ ∫ ξ in shell B, ‖𝓕 g ξ‖^2 := by
+      apply setIntegral_mono_on fi.integrableOn gi.integrableOn (shell_measurable _)
+      intro ξ hξ
+      change ‖𝓕 f ξ‖^2 ≤ ‖𝓕 (increment f h) ξ‖^2
+      rw [fourier_increment hf, norm_mul]
       exact pow_le_pow_left₀ (norm_nonneg _) (le_mul_of_one_le_left (norm_nonneg _) (shell_multiplier hB hξ)) 2
-    _ ≤ ∫ ξ, ‖(𝓕 g) ξ‖^2 := setIntegral_le_integral gi (ae_of_all _ fun _ => sq_nonneg _)
-    _ = _ := by rw [← lp_norm_sq, Lp.norm_fourier_eq]
+    _ ≤ ∫ ξ, ‖𝓕 g ξ‖^2 := setIntegral_le_integral gi (ae_of_all _ fun _ => sq_nonneg _)
+    _ = _ := RidgeFourier.parseval_square hg hgm hgb hgr gi
+
+/-- Dyadic summation of ordinary Fourier energy. The constant C is the spatial
+translation-energy coefficient, independent of the frequency cutoff. -/
+theorem tail_energy {f : ℝ → ℂ} (hf : Integrable f) (hm : Measurable f)
+    (bounded : ∀ x, ‖f x‖ ≤ 1) (reg : ∀ᵐ x, ContinuousAt f x)
+    (B : ℝ) (hB : 0 < B) (C : ℝ)
+    (increments : ∀ h > 0, (∫ x, ‖increment f h x‖^2) ≤ C*h) :
+    (∫ ξ in {x : ℝ | B ≤ |x|}, ‖𝓕 f ξ‖^2) ≤ C/(2*B) := by
+  let b (j : ℕ) := (2:ℝ)^j*B
+  have bp (j : ℕ) : 0 < b j := mul_pos (by positivity) hB
+  have bs (j : ℕ) : b (j+1) = 2*b j := by simp [b, pow_succ]; ring
+  have bm : StrictMono b := strictMono_nat_of_lt_succ (fun j => by rw [bs]; linarith [bp j])
+  have decomp : {x : ℝ | B ≤ |x|} = ⋃ j, shell (b j) := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨n,lo,hi⟩ := exists_nat_pow_near ((one_le_div hB).mpr hx) (by norm_num : (1:ℝ) < 2)
+      apply mem_iUnion.mpr
+      refine ⟨n, (le_div_iff₀ hB).mp lo, ?_⟩
+      rw [← bs]
+      exact (div_lt_iff₀ hB).mp hi
+    · intro hx
+      obtain ⟨n,hn⟩ := mem_iUnion.mp hx
+      exact (show B ≤ b n from (by simpa [b] using bm.monotone (Nat.zero_le n))).trans hn.1
+  have ord {i j : ℕ} (hij : i < j) : Disjoint (shell (b i)) (shell (b j)) := by
+    apply Set.disjoint_left.mpr
+    intro x hi hj
+    have gap := bm.monotone (show i+1 ≤ j by omega)
+    rw [bs] at gap
+    exact (not_lt_of_ge (gap.trans hj.1)) hi.2
+  have sep : Pairwise (fun i j : ℕ => Disjoint (shell (b i)) (shell (b j))) := by
+    intro i j hij
+    rcases lt_or_gt_of_ne hij with lo | hi
+    · exact ord lo
+    · exact (ord hi).symm
+  have hs := hasSum_integral_iUnion (μ := volume) (f := fun ξ => ‖𝓕 f ξ‖^2)
+    (fun j => shell_measurable (b j)) sep (RidgeFourier.integrable_spectrum_square hf hm bounded).integrableOn
+  have ht := hasSum_geometric_two' (C/(2*B))
+  rw [decomp, ← hs.tsum_eq, ← ht.tsum_eq]
+  apply hs.summable.tsum_le_tsum _ ht.summable
+  intro j
+  calc
+    _ ≤ ∫ x, ‖increment f (4*b j)⁻¹ x‖^2 := shell_energy hf hm bounded reg _ (bp j)
+    _ ≤ C*(4*b j)⁻¹ := increments _ (by positivity [bp j])
+    _ = _ := by dsimp only [b]; ring
+
+/-- A bounded compact step with J stored breakpoints has spectral energy at most
+4J/B above B cycles per input unit. No separation between its thresholds is needed. -/
+theorem step_tail (ts : List ℝ) (out : Fin (ts.length+1) → ℂ)
+    (bounded : ∀ i, ‖out i‖ ≤ 1) (B : ℝ) (hB : 0 < B)
+    (hf : Integrable (fun x => out (GaussianBins.bin ts x)))
+    (hm : Measurable (fun x => out (GaussianBins.bin ts x)))
+    (reg : ∀ᵐ x, ContinuousAt (fun y => out (GaussianBins.bin ts y)) x) :
+    (∫ ξ in {x : ℝ | B ≤ |x|}, ‖𝓕 (fun y => out (GaussianBins.bin ts y)) ξ‖^2) ≤
+      4*ts.length/B := by
+  calc
+    _ ≤ (8*ts.length)/(2*B) := tail_energy hf hm (fun _ => bounded _) reg B hB
+      (8*ts.length) (fun h hh => by simpa only [abs_of_pos hh] using translation_energy ts out bounded h)
+    _ = _ := by ring
 
 #print axioms translation_energy
-#print axioms fourier_increment_energy
-#print axioms fourier_increment_ae
+#print axioms fourier_increment
 #print axioms shell_energy
+#print axioms tail_energy
+#print axioms step_tail
 end
 end M6.StepFourier

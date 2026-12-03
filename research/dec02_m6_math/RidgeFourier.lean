@@ -26,7 +26,8 @@ private def reflect (g : ℝ → ℂ) (x : ℝ) : ℂ := conj (g (-x))
 private theorem transform_reflect (g : ℝ → ℂ) (ξ : ℝ) :
     𝓕 (reflect g) ξ = conj (𝓕 g ξ) := by
   change 𝓕 (fun x => (fun t => conj (g t)) (-x)) ξ = _
-  rw [← Real.fourierInv_eq_fourier_comp_neg, Real.fourierInv_eq', Real.fourier_eq', ← integral_conj]
+  rw [← Real.fourierInv_eq_fourier_comp_neg (fun t : ℝ => conj (g t)), Real.fourierInv_eq',
+    Real.fourier_eq', ← integral_conj]
   apply integral_congr_ae
   filter_upwards with t
   simp only [smul_eq_mul, map_mul, ← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I]
@@ -92,7 +93,7 @@ theorem slice {f g W : ℝ → ℂ} (hf : Integrable f) (hg : Integrable g)
       ∫ ξ, k u ξ * spectrum f g ξ := by
     calc
       _ = correlation f g ((a₁-a₀)*u) := by
-        have tr := integral_add_right_eq_self (fun v : ℝ =>
+        have tr := integral_add_right_eq_self (μ := (volume : Measure ℝ)) (fun v : ℝ =>
           f v * conj (g (v-(a₁-a₀)*u))) (-(a₀*u))
         simpa only [correlation, ← sub_eq_add_neg,
           show ∀ v : ℝ, v-a₀*u-(a₁-a₀)*u = v-a₁*u by intro v; ring] using tr
