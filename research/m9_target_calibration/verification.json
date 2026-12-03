@@ -70,6 +70,12 @@
     "fixed_sites_deciding_both": [],
     "threshold": 40
   },
+  "cloud_run": {
+    "attempt": 1,
+    "commit": "5d97dee06a42cf6554e8747185c7a2620d4cfef0",
+    "runner": "ubuntu-24.04",
+    "url": "https://github.com/20171806011/EM-FloatFormer/actions/runs/47001104915"
+  },
   "complex_lens": {
     "center": [
       10,
@@ -122,6 +128,53 @@
     "H_max": 14,
     "H_min": 1,
     "designs": 16383
+  },
+  "formal_verification": {
+    "audited_public_declarations": {
+      "AbsoluteCone": 9,
+      "AbsoluteTransfer": 10,
+      "Adaptive": 13,
+      "Bridge": 5,
+      "CenteredTransfer": 28,
+      "CoupledReadout": 12,
+      "Envelope": 9,
+      "Fiber": 9,
+      "GateExample": 3,
+      "Grid": 9,
+      "Limits": 8,
+      "MultiGapAdaptive": 18,
+      "Readout": 3,
+      "Refinement": 7,
+      "SmoothAndSubGaussian": 13,
+      "Statistical": 6
+    },
+    "lean": "4.36.0",
+    "mathlib": "v4.36.0",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "replayed_modules": [
+      "AbsoluteCone",
+      "AbsoluteTransfer",
+      "CenteredTransfer",
+      "CoupledReadout",
+      "Envelope",
+      "GateExample",
+      "Grid",
+      "Limits",
+      "SmoothAndSubGaussian",
+      "Bridge",
+      "Fiber",
+      "Adaptive",
+      "Readout",
+      "Refinement",
+      "Statistical",
+      "MultiGapAdaptive"
+    ],
+    "warning_as_error": true
   },
   "prior_shrinkage": {
     "gain_after": 1,

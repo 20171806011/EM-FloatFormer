@@ -98,6 +98,8 @@ $$
 
 ## 复现
 
+2026-12-03，GitHub Actions 在 Ubuntu 24.04 上完成提交 `5d97dee06a42cf6554e8747185c7a2620d4cfef0` 的验证。16 个模块全部在警告视为错误的条件下编译，并通过 `leanchecker -v` 重放。162 个公开定理和引理通过公理审计，Python 独立重算与数值归档一致。本目录的两份证据文件来自该次运行上传的制品。[通过的云端运行](https://github.com/20171806011/EM-FloatFormer/actions/runs/47001104915) · [编译和重放原始输出](LEAN_CHECK.txt) · [数值与逐模块计数](verification.json)
+
 本目录从 `c945b0f2dcf2597abccf47e4ab7f4f23dd7c3104` 的十个模块继续。原有读数、可达幅值端点、固定设计及原五频点决策例均进入同一次核验。[Envelope](Envelope.lean) · [Fiber](Fiber.lean) · [Grid](Grid.lean) · [Bridge](Bridge.lean) · [Readout](Readout.lean) · [GateExample](GateExample.lean) · [Statistical](Statistical.lean)
 
 推送到 `research/dec03-m9-closure` 或手动触发工作流，会在 GitHub 托管的 Ubuntu 24.04 上核验本目录。工作流安装 Lean 4.36.0，检出 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`，按源码中的直接导入下载预编译依赖。[工作流](../../.github/workflows/dec03-m9-lean-ci.yml)
