@@ -74,7 +74,7 @@ private theorem period {p n : ℕ} (hn : 0 < n) (t : ℕ) :
 
 /-- A cyclic cover at any n between the multiplicity requirement and q².
 The row slots are dealt round-robin. The column sets are cyclic intervals. -/
-def cyclic {D C q n : ℕ} (hd : 0 < D) (hq : 0 < q) (hn : 0 < n)
+def cyclic {D C q n : ℕ} (hd : 0 < D) (hn : 0 < n)
     (slots : q*D ≤ n*C) (turn : n ≤ q*q) : Cover D n C := by
   let p := q*D
   let rowAt (m j : ℕ) : Fin D := ⟨((m+j*n)/q)%D, Nat.mod_lt _ hd⟩
@@ -166,10 +166,12 @@ theorem exact_cover {D C N : ℕ} (hd : 0 < D) (hc : 0 < C) :
     have slots : D*q ≤ n*C := (up_le hc).1 le_rfl
     have hn : 0 < n := by
       by_contra! h
-      simp_all
+      have hz : n = 0 := by omega
+      rw [hz, Nat.zero_mul] at slots
+      exact (Nat.not_lt_of_ge slots) (Nat.mul_pos hd pos)
     have turn : n ≤ q*q := (up_le hc).2 (by
       simpa [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using Nat.mul_le_mul_left q fits)
-    exact ⟨enlarge (cyclic hd pos hn (by simpa [Nat.mul_comm] using slots) turn) bound⟩
+    exact ⟨enlarge (cyclic hd hn (by simpa [Nat.mul_comm] using slots) turn) bound⟩
 
 /-- Any subset of the source alphabet decoded exactly by one reader has at most
 C elements. Enumerating the subset in increasing order permits arbitrary gaps. -/
@@ -214,15 +216,15 @@ private theorem decoder_for_set {D w s T : ℕ} (word : D ≤ 2^w)
   have ex : (e i).val.val = x.val := congrArg (fun u : S => u.val.val) ei
   have calib (c : ℕ) (_ : 0 < c) (hc : c < S.card) :
       PairCacheUpper.comparator (entry c) x = M6Upper.atLeast c i.val := by
-    simp only [PairCacheUpper.comparator, entry, dif_pos hc, M6Upper.atLeast]
-    apply congrArg decide
-    apply propext
+    simp only [PairCacheUpper.comparator, entry, dite_eq_left hc, M6Upper.atLeast]
+    apply decide_eq_decide.mpr
     change ((e ⟨c,hc⟩).val ≤ x) ↔ (⟨c,hc⟩ : Fin S.card) ≤ i
-    rw [← show (e i).val = x from congrArg Subtype.val ei]
-    exact e.le_iff_le
+    calc
+      _ ↔ (e ⟨c,hc⟩).val ≤ (e i).val := by rw [ei]
+      _ ↔ _ := e.le_iff_le
   rw [OrderedADC.read_physical digit entry entry PairCacheUpper.comparator
     (fun _ => i.val) x i.isLt calib, ok _ i.isLt]
-  simpa only [entry, dif_pos i.isLt] using ex
+  simpa only [entry, dite_eq_left i.isLt] using ex
 
 /-- Characterization for the original finite-word physical threshold interface. -/
 theorem feasible_iff {D N w s T : ℕ} (hd : 0 < D) :
@@ -243,8 +245,8 @@ theorem feasible_iff {D N w s T : ℕ} (hd : 0 < D) :
     refine ⟨⟨fun m => side m false, fun m => side m true,
       fun m => size m false, fun m => size m true, ?_⟩⟩
     intro x y
-    exact ⟨encode (x,y), by simpa [side] using ok (x,y) false,
-      by simpa [side] using ok (x,y) true⟩
+    exact ⟨encode (x,y), by simpa [side, PairCacheUpper.coordinate] using ok (x,y) false,
+      by simpa [side, PairCacheUpper.coordinate] using ok (x,y) true⟩
   · rintro ⟨word, bound⟩
     obtain ⟨f⟩ := (exact_cover hd hc).2 bound
     let side (m : Fin N) (b : Bool) := if b then f.col m else f.row m

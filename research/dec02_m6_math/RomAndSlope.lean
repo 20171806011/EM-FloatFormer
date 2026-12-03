@@ -23,7 +23,7 @@ private theorem mesh (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hn : 0 < n)
     · exact ⟨⟨n, Nat.lt_succ_self _⟩, h, by simpa using hb⟩
     · have hp : 0 < n := by
         by_contra! hz
-        simp_all
+        simp_all <;> linarith
       obtain ⟨i,hl,hr⟩ := ih hp (le_of_not_ge h)
       exact ⟨i.castSucc,hl,hr⟩
 
@@ -36,8 +36,8 @@ theorem slope_cover (w : ℕ) {A a : ℝ} (hA : 0 ≤ A) (ha : |a| ≤ A) :
   obtain ⟨i,hl,hr⟩ := mesh (2^w) (2*h) (a+A) (by positivity) (by positivity)
     (by have := (abs_le.mp ha).1; linarith)
     (by rw [span]; have := (abs_le.mp ha).2; linarith)
-  refine ⟨i, abs_le.mpr ⟨?_,?_⟩⟩ <;> change _ ≤ _ <;>
-    unfold slope <;> change _ ≤ _ <;> dsimp [h] at hl hr <;> linarith
+  refine ⟨i, abs_le.mpr ⟨?_,?_⟩⟩ <;>
+    unfold slope <;> dsimp [h] at hl hr <;> linarith
 
 /-- At the negative rail every reproduction value is at least one half-step away. -/
 theorem slope_radius_sharp (w : ℕ) {A : ℝ} (hA : 0 ≤ A) (i : Fin (2^w)) :
@@ -105,7 +105,7 @@ theorem robust_binary_iff {x y E : ℝ} (hxy : x ≤ y) (hE : 0 ≤ E) :
 
 /-- Exact packing criterion for n+1 robust levels in a range of length L.
 Physical thresholds are free in this statement. A finite port must hit each safe window. -/
-theorem robust_packing {n : ℕ} (hn : 0 < n) {L E : ℝ} (hE : 0 ≤ E) :
+theorem robust_packing {n : ℕ} (hn : 0 < n) {L E : ℝ} :
     (∃ x : ℕ → ℝ, 0 ≤ x 0 ∧ x n ≤ L ∧ ∀ j < n, 2*E < x (j+1)-x j) ↔
     (n:ℝ)*(2*E) < L := by
   constructor

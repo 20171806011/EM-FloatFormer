@@ -1,5 +1,6 @@
 import ThresholdLower
 import Mathlib.Data.Nat.Log
+import Mathlib.Tactic.ByContra
 
 /-! Parallel comparisons of one held scalar. The transition sees the entire physical
 bit vector, with no ordering or distinctness requirement on the comparator settings. -/
@@ -56,6 +57,7 @@ theorem closedForm (k s T : Nat) (hk : 1 ≤ k) :
       simp only [live, Nat.min_eq_right hpow]
       omega
 
+omit [LinearOrder α] in
 private theorem count_growth (l : List α) (p q : α → Bool)
     (mono : ∀ c, p c = true → q c = true) :
     l.countP q = l.countP p + l.countP (fun c => q c && !(p c)) := by
@@ -79,8 +81,10 @@ private theorem recover_bit (l : List α) (c x : α) (mem : c ∈ l) :
     unfold below at hc
     omega
   · intro h
-    exact Nat.le.intro (count_growth l (fun z => decide (z ≤ c)) (fun z => decide (z ≤ x))
-      (by intro z; simp only [decide_eq_true_eq]; exact fun hz => hz.trans h)).symm
+    have grow := count_growth l (fun z => decide (z ≤ c)) (fun z => decide (z ≤ x))
+      (by intro z; simp only [decide_eq_true_eq]; exact fun hz => hz.trans h)
+    unfold below
+    omega
 
 private def advance (m : Reader k H α O) (j : Nat) (r : Fin (k+1)) :
     Sum (Fin H) O → Sum (Fin H) O
@@ -116,13 +120,14 @@ private theorem live_mem_nodes (m : Reader k H α O) (x : α) (j : Nat) :
     | inr y => exact ⟨0, by simp [run, eq, advance]⟩
     | inl q =>
       let l := List.ofFn (m.threshold j q)
-      have hr : below l x ≤ k := by simpa [l] using List.countP_le_length
-        (l := l) (p := fun c => decide (c ≤ x))
+      have hr : below l x ≤ k := by
+        simpa only [below, l, List.length_ofFn] using
+          (List.countP_le_length (l := l) (p := fun c => decide (c ≤ x)))
       refine ⟨⟨below l x, by omega⟩, ?_⟩
       simp only [run, eq, advance]
       congr 1
       funext i
-      exact congrArg decide (propext (recover_bit l _ x (List.mem_ofFn.mpr ⟨i, rfl⟩)))
+      exact decide_eq_decide.mpr (recover_bit l _ x (List.mem_ofFn.mpr ⟨i, rfl⟩))
 
 private def active? : Sum (Fin H) O → Option (Fin H)
   | .inl q => some q
@@ -156,7 +161,8 @@ theorem cuts_length (m : Reader k H α O) (T : Nat) :
   induction T with
   | zero => rfl
   | succ j ih =>
-    simpa [cuts, flat_length, budget] using Nat.add_le_add ih (Nat.mul_le_mul_left k (states_length m j))
+    simpa only [cuts, List.length_append, flat_length, budget] using
+      Nat.add_le_add ih (Nat.mul_le_mul_left k (states_length m j))
 
 private theorem run_eq (m : Reader k H α O) (x y : α) (T : Nat)
     (same : ∀ c ∈ cuts m T, (c ≤ x) ↔ c ≤ y) : run m x T = run m y T := by
@@ -169,8 +175,7 @@ private theorem run_eq (m : Reader k H α O) (x y : α) (T : Nat)
     | inl q =>
       have bits : ∀ i, decide (m.threshold j q i ≤ x) = decide (m.threshold j q i ≤ y) := by
         intro i
-        apply congrArg decide
-        apply propext
+        apply decide_eq_decide.mpr
         apply same
         exact List.mem_append_right _ (List.mem_flatMap.mpr ⟨q, live_mem m x j q hx,
           List.mem_ofFn.mpr ⟨i, rfl⟩⟩)
@@ -236,8 +241,7 @@ private theorem boundary_zero (k H j n : Nat) : boundary k H j n 0 = 0 := by
 
 private theorem live_branch (k H j : Nat) : live k H (j+1) ≤ live k H j * (k+1) := by
   by_cases h : (k+1)^j ≤ H
-  · simpa [live, Nat.min_eq_left h, Nat.pow_succ] using
-      (Nat.min_le_left ((k+1)^j*(k+1)) H)
+  · simp [live, Nat.min_eq_left h, Nat.pow_succ]
   · have hb : H ≤ H*(k+1) := by rw [Nat.mul_succ]; omega
     exact (Nat.min_le_right _ _).trans (by simpa [live, Nat.min_eq_right (Nat.le_of_not_ge h)] using hb)
 
@@ -265,7 +269,7 @@ private theorem digit_cell (f : Nat → Nat) (u t x : Nat)
   induction t with
   | zero => simpa [digit] using And.intro lo hi
   | succ t ih =>
-    simp only [digit, Fin.val_last, decide_eq_true_eq, Fin.coe_castSucc]
+    simp only [digit, Fin.val_last, decide_eq_true_eq, Fin.val_castSucc]
     split
     · rename_i h
       simpa [Nat.add_assoc] using And.intro h hi
@@ -287,14 +291,16 @@ def converter (k s T : Nat) : Reader k (2^s) Nat Nat where
     else .inr (splitpoint k (2^s) T j v)
   finish q := q.val
 
+private def validAt (k H j n x : Nat) : Sum (Fin H) Nat → Prop
+  | .inr y => y = x
+  | .inl q => boundary k H j n q.val ≤ x ∧ x < boundary k H j n (q.val+1)
+
 theorem converter_correct (k s T x : Nat) (hx : x < capacity k s T) :
     read (converter k s T) x T = x := by
   let H := 2^s
   have h1 : live k H 0 = 1 := by simp [live, H, Nat.one_le_pow]
   let m := converter k s T
-  have inv : ∀ j ≤ T, match run m x j with
-      | .inr y => y = x
-      | .inl q => boundary k H j (T-j) q.val ≤ x ∧ x < boundary k H j (T-j) (q.val+1) := by
+  have inv : ∀ j ≤ T, validAt k H j (T-j) x (run m x j) := by
     intro j hj
     induction j with
     | zero =>
@@ -308,32 +314,30 @@ theorem converter_correct (k s T x : Nat) (hx : x < capacity k s T) :
       have prev := ih hj'
       rw [run]
       cases hs : run m x j with
-      | inr y => simpa only [hs] using prev
+      | inr y => simpa only [hs, validAt] using prev
       | inl q =>
-        rw [hs] at prev
+        simp only [hs, validAt] at prev
         have time : T-j = (T-(j+1))+1 := by omega
         let f := splitpoint k H T j
         let u := q.val*(k+1)
-        have lo : f u ≤ x := by simpa only [time, boundary] using prev.1
+        have lo : f u ≤ x := by simpa only [time, boundary, f, u, splitpoint] using prev.1
         have hi : x < f (u+k+1) := by
-          simpa only [time, boundary, Nat.succ_mul, Nat.add_assoc] using prev.2
+          simpa only [time, boundary, f, u, splitpoint, Nat.succ_mul, Nat.add_assoc] using prev.2
         let d := digit k (fun i => decide (f (u+i.val+1) ≤ x))
         let v := u+d
         obtain ⟨low, high⟩ := digit_cell f u k x lo hi
         change f v ≤ x at low
         change x < f (v+1) at high
-        change (match (if h : v < live k H (j+1) then
-          (Sum.inl (⟨v, h.trans_le (Nat.min_le_right _ _)⟩ : Fin H)) else Sum.inr (f v)) with
-          | .inr y => y = x
-          | .inl q => boundary k H (j+1) (T-(j+1)) q.val ≤ x ∧
-                      x < boundary k H (j+1) (T-(j+1)) (q.val+1))
+        simp only [m, converter]
+        change validAt k H (j+1) (T-(j+1)) x (if h : v < live k H (j+1) then
+          (Sum.inl (⟨v, h.trans_le (Nat.min_le_right _ _)⟩ : Fin H)) else Sum.inr (f v))
         by_cases hv : v < live k H (j+1)
-        · simp only [dif_pos hv]
+        · simp only [dif_pos hv, validAt]
           simpa only [f, splitpoint, extend, Nat.min_eq_left hv.le,
             Nat.min_eq_left (show v+1 ≤ live k H (j+1) by omega),
             Nat.sub_eq_zero_of_le hv.le, Nat.sub_eq_zero_of_le (show v+1 ≤ live k H (j+1) by omega),
             Nat.add_zero] using And.intro low high
-        · simp only [dif_neg hv]
+        · simp only [dif_neg hv, validAt]
           have hv' : live k H (j+1) ≤ v := by omega
           simp only [f, splitpoint, extend, Nat.min_eq_right hv',
             Nat.min_eq_right (show live k H (j+1) ≤ v+1 by omega)] at low high ⊢
@@ -341,9 +345,9 @@ theorem converter_correct (k s T x : Nat) (hx : x < capacity k s T) :
   have done := inv T (Nat.le_refl _)
   unfold read
   cases h : run (converter k s T) x T with
-  | inr y => simpa [m, h] using done
+  | inr y => simpa [m, h, validAt] using done
   | inl q =>
-    simp only [m, h, Nat.sub_self, boundary] at done
+    simp only [m, h, validAt, Nat.sub_self, boundary] at done
     change q.val = x
     omega
 

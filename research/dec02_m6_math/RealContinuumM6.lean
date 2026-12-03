@@ -1,6 +1,7 @@
 module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -51,9 +52,9 @@ theorem nearest_spec (c : Fin n → ℝ) (x : ℝ) :
 
 /-- The Voronoi partition of the actual input interval. -/
 def cell (c : Fin n → ℝ) (i : Fin n) : Set ℝ :=
-  {x | x ∈ Icc 0 1 ∧ nearest c x = i}
+  {x | x ∈ Set.Icc (0:ℝ) 1 ∧ nearest c x = i}
 
-theorem cell_partition (c : Fin n → ℝ) (x : ℝ) (hx : x ∈ Icc 0 1) :
+theorem cell_partition (c : Fin n → ℝ) (x : ℝ) (hx : x ∈ Set.Icc (0:ℝ) 1) :
     ∃! i, x ∈ cell c i := ⟨nearest c x, ⟨hx, rfl⟩, fun _ h => h.2.symm⟩
 
 theorem nearest_eq_iff (c : Fin n → ℝ) (x : ℝ) (i : Fin n) :
@@ -72,7 +73,7 @@ theorem nearest_eq_iff (c : Fin n → ℝ) (x : ℝ) (i : Fin n) :
     have hm : i ∈ minimizers c x := mem_filter.mpr ⟨mem_univ _, he⟩
     apply le_antisymm ((minimizers c x).min'_le i hm)
     by_contra! h
-    linarith [hlt _ h, nearest_spec c x]
+    exact (hlt (nearest c x) h).ne (he.symm.trans (nearest_spec c x))
 
 private theorem loss_diff_le_end {l x u : ℝ} (hl : l ≤ x) (hu : x ≤ u) (a b : ℝ) :
     (x-a)^2-(x-b)^2 ≤ max ((l-a)^2-(l-b)^2) ((u-a)^2-(u-b)^2) := by
@@ -119,7 +120,9 @@ private theorem bump_zero_right {c r x : ℝ} (hr : 0 ≤ r) (hx : c+r ≤ x) : 
 theorem integral_cell_error (a b c : ℝ) :
     (∫ x in a..b, (x-c)^2) = ((b-c)^3-(a-c)^3)/3 := by
   have hd (x : ℝ) : HasDerivAt (fun t : ℝ => (t-c)^3/3) ((x-c)^2) x := by
-    convert (((hasDerivAt_id x).sub_const c).pow 3).div_const 3 using 1 <;> ring
+    have h : HasDerivAt (fun t : ℝ => (t-c)^3/3) ((3 * (x-c)^2 * 1)/3) x :=
+      HasDerivAt.div_const (((hasDerivAt_id x).sub_const c).pow 3) 3
+    convert h using 1 <;> ring
   calc
     _ = (b-c)^3/3 - (a-c)^3/3 :=
       intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
@@ -165,7 +168,8 @@ private theorem integral_bump (c r : ℝ) (hr : 0 ≤ r) :
       apply max_eq_right
       nlinarith [mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hx.2)]
     _ = _ := by
-      rw [intervalIntegral.integral_sub intervalIntegrable_const
+      rw [intervalIntegral.integral_sub (f := fun _ : ℝ => r^2) (g := fun x : ℝ => (x-c)^2)
+        intervalIntegrable_const
         (((continuous_id.sub continuous_const).pow 2).intervalIntegrable _ _),
         integral_cell_error, intervalIntegral.integral_const]
       simp only [smul_eq_mul]
@@ -250,7 +254,7 @@ theorem midpoint_mse_exact (n : ℕ) [NeZero n] :
   rw [div_self hn.ne'] at hu
   calc
     _ ≤ (n:ℝ)/(12*(n:ℝ)^3) := hu
-    _ = _ := by field_simp; ring
+    _ = _ := by field_simp
 
 #print axioms nearest_spec
 #print axioms cell_partition
