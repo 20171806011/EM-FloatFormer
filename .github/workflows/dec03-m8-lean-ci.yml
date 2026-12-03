@@ -70,10 +70,6 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="${MATHLIB_LP:-}"
           python3 -B reproduce.py --lean "$(elan which lean)" --record
-          git show "HEAD:$TARGET/LEAN_CHECK.txt" > "$RUNNER_TEMP/m8-committed-lean.txt"
-          if grep -q '^Lean (version 4.36.0,' "$RUNNER_TEMP/m8-committed-lean.txt"; then
-            git diff --exit-code -- LEAN_CHECK.txt CHECKS.txt
-          fi
 
       - name: Preserve the verification transcripts
         uses: actions/upload-artifact@v4
@@ -83,3 +79,7 @@ jobs:
             research/m8_lineage_lifetime/LEAN_CHECK.txt
             research/m8_lineage_lifetime/CHECKS.txt
           if-no-files-found: error
+
+      - name: Compare fresh transcripts against the committed evidence
+        working-directory: research/m8_lineage_lifetime
+        run: git diff --exit-code -- LEAN_CHECK.txt CHECKS.txt

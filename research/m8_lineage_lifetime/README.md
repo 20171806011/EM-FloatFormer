@@ -96,4 +96,6 @@ python3 -B verify.py
 LEAN_PATH="$MATHLIB_LP" python3 -B reproduce.py --lean "$(elan which lean)"
 ```
 
+本目录的两份留档直接取自提交 `751e69cbacd7b4542c469476e00d52f559867275` 的绿色云端运行。11 个模块逐个通过内核回放，112 条公开定理的公理报告全部通过白名单检查。独立枚举核对了 15,948 个一般预算固定审计设计、16,022 个单调修复成本、1,440 个超几何计数，以及 5,632 个允许对手选择误审报告的漏排界。最终留档提交的工作流会重新运行这些检查，并逐文件对照新生成的输出。[生成留档的 GitHub Actions 运行](https://github.com/20171806011/EM-FloatFormer/actions/runs/47001652347) · [本分支的运行记录](https://github.com/20171806011/EM-FloatFormer/actions/workflows/dec03-m8-lean-ci.yml?query=branch%3Aresearch%2Fdec03-m8-closure)
+
 [逐模块回放与公理报告](LEAN_CHECK.txt) · [有限面板与抽样枚举输出](CHECKS.txt)

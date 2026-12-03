@@ -1,6 +1,15 @@
 Unreviewed panels, exhaustive S,T=0..3, q=0..S+1, k=0..S: 12818 comparisons
 All 2x2 proxy panels and all independent row audit outcomes: 4800 comparisons
 k=1 critical-row rule versus every audit set, S,T=0..3: 24858 comparisons
+General-k fixed masks versus full audit reply classes: 15948 comparisons
+Monotone closed repair costs versus all absorbing worlds: 16022 comparisons
+Rows 01,11; k=q=1: H=[0, 2], H_mono=[2]
+Radius-one optimal trees versus pivot counts: 111 comparisons
+Uniform two-row OR ball: 3 worlds, mean 5/3, worst 2
+Twin groups k=2: proxy certificate=2, minimax depth=3, static=4
+Tolerant hypergeometric counts and worst d=k+1; S<=8: 1440 exact counts
+Patched noisy audits: 2080 exact report sets, 5632 adversarial omission bounds (e=0 includes truthful reports)
+Inter-grid (3,8]: 100 rational crossings, midpoint=11/2, radius=5/2
 Without-replacement audits, S=0..8: 285 counts and 240 worst-case comparisons
 No mismatches, S=30,k=3,alpha=1/20: r=14 false-pass bound=52/783, r=15 bound=13/261, minimum r=15
 aligned: rows=('100', '100', '111', '111'), counts=(4, 2, 2), H=[1, 2, 3]
