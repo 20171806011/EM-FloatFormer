@@ -14,7 +14,7 @@ theorem normal_pdf (j y : ℝ) {s : ℝ} (hs : 0 < s) :
   simp only [gaussianPDFReal, hvar, phi]
   rw [Real.sqrt_mul (by positivity : 0 ≤ 2*Real.pi), Real.sqrt_sq hs.le]
   have he : -(y-j)^2/(2*s^2) = -(1/2:ℝ)*((y-j)/s)^2 := by
-    simp only [div_pow, div_eq_mul_inv, mul_inv_rev]
+    simp only [div_eq_mul_inv, mul_inv_rev]
     ring
   rw [he, mul_inv_rev]
   ring
