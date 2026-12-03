@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Make room on the ephemeral runner
-        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+        run: sudo rm -rf /usr/local/lib/android
       - uses: actions/cache@v4
         id: elan
         with:
@@ -40,11 +40,12 @@ jobs:
           git -C "$RUNNER_TEMP/mathlib" fetch --quiet --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_SHA"
           git -C "$RUNNER_TEMP/mathlib" checkout --quiet --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/mathlib" rev-parse HEAD)" = "$MATHLIB_SHA"
+          echo "IMPORT_HASH=$(python3 -B "$M3/check.py" --mathlib-imports | sha256sum | cut -d' ' -f1)" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         id: mathlib
         with:
           path: ${{ runner.temp }}/mathlib/.lake
-          key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ hashFiles('research/dec02_m3_math/lean/*.lean') }}
+          key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ env.IMPORT_HASH }}
           restore-keys: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-
       - name: Fetch exact imported modules and dependencies
         id: fetch
@@ -75,7 +76,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/mathlib/.lake
-          key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ hashFiles('research/dec02_m3_math/lean/*.lean') }}
+          key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ env.IMPORT_HASH }}
       - name: Retain installed toolchain after proof errors
         if: failure() && steps.fetch.outcome == 'success' && steps.elan.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4

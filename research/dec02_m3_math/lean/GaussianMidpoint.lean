@@ -6,12 +6,13 @@ import Mathlib.Tactic.Ring
 
 public section
 open MeasureTheory ProbabilityTheory Real
+open scoped NNReal
 
 namespace M3Gaussian
 
 /-- Likelihood of the observation under mean b relative to mean a. -/
 noncomputable def ratio (a b : ℝ) (v : ℝ≥0) (x : ℝ) : ℝ :=
-  exp (((x-a)^2 - (x-b)^2) / (2*v))
+  exp (((x-a)^2 - (x-b)^2) / (2*(v:ℝ)))
 
 theorem density_shift (a b x : ℝ) (v : ℝ≥0) :
     gaussianPDFReal a v x * ratio a b v x = gaussianPDFReal b v x := by
@@ -26,7 +27,10 @@ theorem density_second_moment (a b x : ℝ) (v : ℝ≥0) :
   unfold gaussianPDFReal ratio
   rw [← Real.exp_nat_mul, mul_assoc, ← Real.exp_add, mul_left_comm, ← Real.exp_add]
   congr 2
-  ring
+  by_cases hz : (v : ℝ) = 0
+  · simp [hz]
+  · field_simp
+    <;> ring
 
 theorem gaussian_shift_integral (f : ℝ → ℝ) (a b : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     ∫ x, f x ∂gaussianReal b v = ∫ x, ratio a b v x * f x ∂gaussianReal a v := by
@@ -48,14 +52,16 @@ private theorem ratio_sq_integrable (a b : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
 theorem midpoint (f : ℝ → ℝ) (a b R : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (hR : 0 < R)
     (hi : Integrable (fun x ↦ f x ^ 2) (gaussianReal a v))
     (hM : ∫ x, f x ^ 2 ∂gaussianReal a v ≤ R ^ 2) :
-    |∫ x, f x ∂gaussianReal b v| ≤ R * exp ((b-a)^2 / (2*v)) := by
-  let H := exp ((b-a)^2 / (2*v))
+    |∫ x, f x ∂gaussianReal b v| ≤ R * exp ((b-a)^2 / (2*(v:ℝ))) := by
+  let H := exp ((b-a)^2 / (2*(v:ℝ)))
   have hH : 0 < H := exp_pos _
   have hH2 : exp ((b-a)^2 / v) = H^2 := by
     dsimp [H]
     rw [← exp_nat_mul]
     congr 1
-    ring
+    have hz : (v:ℝ) ≠ 0 := by exact_mod_cast hv
+    field_simp
+    <;> ring
   have h2 : Integrable (fun x ↦ ratio a b v x ^ 2) (gaussianReal a v) :=
     ratio_sq_integrable a b hv
   have h := integral_mono_of_nonneg (μ := gaussianReal a v)
@@ -63,9 +69,9 @@ theorem midpoint (f : ℝ → ℝ) (a b R : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (h
     (ae_of_all _ fun x ↦ mul_nonneg (by positivity) (abs_nonneg _))
     ((hi.const_mul (H^2)).add (h2.const_mul (R^2)))
     (ae_of_all _ fun x ↦ by
-      change _ ≤ H^2 * f x ^ 2 + R^2 * ratio a b v x ^ 2
-      rw [abs_mul, abs_of_pos (show 0 < ratio a b v x from exp_pos _)]
-      nlinarith [sq_nonneg (H*|f x| - R*ratio a b v x), sq_abs (f x)])
+      change (2*R*H) * |ratio a b v x * f x| ≤ H^2 * f x ^ 2 + R^2 * ratio a b v x ^ 2
+      rw [abs_mul, abs_of_pos (show 0 < ratio a b v x from exp_pos _), ← sq_abs (f x)]
+      nlinarith [sq_nonneg (H*|f x| - R*ratio a b v x)])
   simp only [Pi.add_apply, integral_add (hi.const_mul _) (h2.const_mul _),
     integral_const_mul, second_moment a b hv, hH2] at h
   rw [gaussian_shift_integral f a b hv]

@@ -39,7 +39,7 @@ theorem shear_box_mass (μ : Measure State) (M : ℝ) (hM : 0 ≤ M)
   simp only [box, Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc,
     add_sub_cancel_left] at cap
   have hr := ENNReal.toReal_mono (by finiteness) cap
-  simpa [measureReal_def, ENNReal.toReal_mul, ENNReal.toReal_ofReal, hM, hh, hk, hw,
+  simpa [box, measureReal_def, ENNReal.toReal_mul, ENNReal.toReal_ofReal, hM, hh, hk, hw,
     mul_assoc] using hr
 
 /-- Markov on the joint loss of three tests. Below the threshold every individual
@@ -90,7 +90,10 @@ theorem band_real (e E I J D n A C K T : ℕ) (he : 0 < e) (hij : 0 < min I J)
   have he' : (E:ℝ)^7 ≤ c*(A:ℝ)^7 := by dsimp [c]; exact_mod_cast hp
   have root := Real.rpow_le_rpow (by positivity) he' (by positivity : 0 ≤ (7:ℝ)⁻¹)
   rw [Real.mul_rpow hc (by positivity)] at root
-  simpa [Real.pow_rpow_inv_natCast, hc] using root
+  have seventh (x : ℝ) (hx : 0 ≤ x) : (x^7)^((7:ℝ)⁻¹) = x :=
+    Real.pow_rpow_inv_natCast (n := 7) hx (by decide)
+  rw [seventh _ (Nat.cast_nonneg E), seventh _ (Nat.cast_nonneg A)] at root
+  exact root
 
 /-- Triple assembly in explicit finite-scale form. Each message has a finite
 height-band incidence budget. The scale factor is the one supplied by band_real. -/

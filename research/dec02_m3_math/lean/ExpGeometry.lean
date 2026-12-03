@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-! Real curvature and the inverse tangent estimate used by the sensor decoder. -/
 namespace M3ExpGeometry
 
-def target (s : ℝ) : ℝ := s + Real.exp s
+noncomputable def target (s : ℝ) : ℝ := s + Real.exp s
 
 theorem mixed_identity (s X Y : ℝ) :
     target s - target (s + X) - target (s + Y) + target (s + X + Y) =

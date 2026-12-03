@@ -30,10 +30,10 @@ private theorem quadratic_le_two_pow (K : ℕ) (hk : 8 ≤ K) : 2*K^2 ≤ 2^K :=
   induction K, hk using Nat.le_induction with
   | base => decide
   | succ k hk ih =>
-    rw [pow_succ]
-    have hsq : k+1 ≤ k*2 := by omega
-    nlinarith [Nat.mul_le_mul hk (show 1 ≤ k-2 by omega),
-      Nat.mul_nonneg (k-2) (k-2)]
+    calc
+      2*(k+1)^2 ≤ 2*(2*k^2) := by nlinarith only [Nat.mul_le_mul_right k hk, hk]
+      _ ≤ 2*(2^k) := Nat.mul_le_mul_left 2 ih
+      _ = 2^(k+1) := by rw [pow_succ (2 : ℕ) k, Nat.mul_comm]
 
 /-- A finite threshold for the slowly growing menu construction.
 Chebyshev's count gives at least 2K primes up to 2K² once K ≥ 8. -/
