@@ -99,12 +99,19 @@ def main():
         env["LEAN_PATH"] = str(build) + os.pathsep + env["MATHLIB_LP"]
         log("LEAN_PATH=$BUILD:$MATHLIB_LP (precompiled dependencies)")
         audited = {}
+        failures = []
         for mod in modules:
             args_lean = ["-j1", "-DwarningAsError=true", "-o",
                          str(build / (mod + ".olean")), mod + ".lean"]
-            output = run([lean, *args_lean],
-                         f"lean -j1 -DwarningAsError=true -o $BUILD/{mod}.olean {mod}.lean")
-            audited[mod] = audit(ROOT / (mod + ".lean"), output)
+            try:
+                output = run([lean, *args_lean],
+                             f"lean -j1 -DwarningAsError=true -o $BUILD/{mod}.olean {mod}.lean")
+                audited[mod] = audit(ROOT / (mod + ".lean"), output)
+            except (subprocess.CalledProcessError, ValueError) as failure:
+                failures.append(mod)
+                log(f"{mod}: {failure}")
+        if failures:
+            raise RuntimeError(f"Compilation or axiom audit failed: {', '.join(failures)}")
         for mod in modules:
             run([checker, "-v", mod], "leanchecker -v " + mod)
     log(f"Compiled and replayed {len(modules)} modules; audited {sum(audited.values())} public theorems/lemmas.")

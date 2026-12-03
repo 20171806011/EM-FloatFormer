@@ -197,7 +197,7 @@ def adaptive_energy():
             widths.append(max(max(q) - min(q) for q in fibers))
         require(all(d[hot] <= 3 for d in good) and len(good) == 6, old)
         require(widths.index(min(widths)) == hot, widths)
-        result.append(dict(even_readings=old, selected_site=hot, legal=len(ds), safe=len(good),
+        result.append(dict(even_readings=list(old), selected_site=hot, legal=len(ds), safe=len(good),
                            worst_remaining_energy_width_by_site=widths))
     require(not any(successes), successes)
     return {"threshold": 40, "branches": result, "fixed_sites_deciding_both":
@@ -260,7 +260,7 @@ def absolute_shrinkage():
     common_mse = sum(mse(row, pooled) for row in rows)
     diagonal_mse = sum(mse(row, w) for row, w in zip(rows, separate))
     require(diagonal_mse < common_mse < sum(mse(row, 0) for row in rows), rows)
-    return dict(scalar_cases=cases, signed_corner_evaluations=corners, example_rows=rows,
+    return dict(scalar_cases=cases, signed_corner_evaluations=corners, example_rows=list(map(list, rows)),
                 pooled_weight=str(pooled), pooled_mse=str(common_mse),
                 diagonal_weights=list(map(str, separate)), diagonal_mse=str(diagonal_mse))
 
@@ -356,9 +356,8 @@ def probability_check():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    action = parser.add_mutually_exclusive_group()
-    action.add_argument("--check", type=Path, help="compare computed report with an archived JSON file")
-    action.add_argument("--output", type=Path, help="write computed JSON to this file")
+    parser.add_argument("--check", type=Path, help="compare computed report with an archived JSON file")
+    parser.add_argument("--output", type=Path, help="write computed JSON to this file after any comparison")
     args = parser.parse_args()
     report = {"transcript_check": exhaust_transcripts(), "design_check": exhaust_designs(),
               "refinement_check": exhaust_refinements(), "threshold_example": threshold_example(),
@@ -373,11 +372,12 @@ def main():
         # The build driver independently recomputes and checks the Lean section.
         archived.pop("formal_verification", None)
         archived.pop("cloud_run", None)
-        require(archived == report, "archived numerical results differ")
+        changed = sorted(k for k in archived.keys() | report.keys() if archived.get(k) != report.get(k))
+        require(not changed, f"archived numerical results differ in {changed}")
         print("PASS: independently recomputed numerical results match", args.check)
-    elif args.output:
+    if args.output:
         args.output.write_text(formatted, encoding="utf-8")
-    else:
+    elif not args.check:
         print(formatted, end="")
 
 

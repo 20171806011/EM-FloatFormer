@@ -76,7 +76,7 @@ jobs:
 
       - name: Verify finite examples
         working-directory: research/m9_target_calibration
-        run: python3 -B verify.py --check verification.json
+        run: python3 -B verify.py --check verification.json --output verification.json
 
       - name: Compile, audit axioms and replay every module
         working-directory: research/m9_target_calibration
