@@ -69,7 +69,34 @@ def generate(folder, pilot):
             emit(folder / (module + ".lean"), lines)
     if not pilot:
         shell_join(folder)
+        historical_integrals(folder)
+        historical_join(folder, "Shell", 256, "171/(50*256)")
+        historical_join(folder, "Tent", 1024, "11/(2*1024)")
     print(f"Wrote inner-mesh {'pilot' if pilot else 'full'} modules to {folder}")
+
+
+def historical_integrals(folder):
+    emit(folder / "InnerDataZZHistorical.lean", [
+        "import InnerDataZOldShell", "import InnerDataZOldTent", "import HistoricalClosure",
+        "open M2Closure.Historical M2Inner.Data MeasureTheory",
+        "namespace M2Closure.Cloud", "set_option maxRecDepth 65536", "set_option maxHeartbeats 0",
+        "private abbrev ss := OldShellAudit.heights",
+        "private abbrev ts := OldTentAudit.heights",
+        "private theorem si : ∀ i : Fin 257, 0 < height ss i - shellD^2/4 ∧",
+        "  1/(height ss i - shellD^2/4) ≤ shellUp ss i := by decide +kernel",
+        "private theorem sc : (∑ j ∈ Finset.range 256, shellD*(shellUp ss j+shellUp ss (j+1))/2) ≤",
+        "  224317133072661453965919/12800000000000000000000 := by decide +kernel",
+        "private theorem tm : (4273805665871673898407547006718653/527765581332480000000000000000000 : ℚ) ≤",
+        "  ∑ j ∈ Finset.range 1024, tentD^4*hats 1024 j (th ts j) (th ts (j+1))/60 := by decide +kernel",
+        "theorem historical_shell_integral : (∫ z in (0:ℝ)..(171/50),",
+        "  1/M2Gaussian.overlap (z+1/100000)) ≤ 224317133072661453965919/12800000000000000000000 :=",
+        "  shell ss base base_correct OldShellAudit.count OldShellAudit.all_nodes si sc",
+        "theorem historical_tent_integral : 4273805665871673898407547006718653/527765581332480000000000000000000 ≤",
+        "  ∫ z in (0:ℝ)..(11/2), (11/2-z)*z^2*M2Gaussian.overlap (z+1/100000) :=",
+        "  tent ts base base_correct OldTentAudit.count OldTentAudit.all_nodes tm",
+        "#print axioms historical_shell_integral", "#print axioms historical_tent_integral",
+        "end M2Closure.Cloud",
+    ])
 
 
 def shell_join(folder):
@@ -102,6 +129,53 @@ def shell_join(folder):
         "end M2Inner.Data.ShellAudit",
     ])
     emit(folder / "InnerDataZShell.lean", lines)
+
+
+def historical_join(folder, label, cells, step):
+    pages = (cells + 127) // 128
+    lines = [f"import InnerDataHistorical{label}{i:02d}" for i in range(pages)]
+    if label == "Tent":
+        lines.append("import InnerDataZOldShell")
+    lines.extend([f"namespace M2Inner.Data.Old{label}Audit", "set_option maxRecDepth 65536",
+                  "set_option maxHeartbeats 0"])
+    if label == "Shell":
+        lines.extend([
+            "theorem take_audit (base xs : List Nat) (offset n : Nat) (eta step : ℚ) (factor : Nat)",
+            "    (h : audit base offset eta step factor xs = true) :",
+            "    audit base offset eta step factor (xs.take n) = true := by",
+            "  have h' : audit base offset eta step factor (xs.take n ++ xs.drop n) = true := by",
+            "    simpa only [List.take_append_drop] using h",
+            "  rw [audit_append] at h'",
+            "  exact (Bool.and_eq_true.mp h').1",
+            "#print axioms take_audit",
+        ])
+    table = f"M2Quadrature.{label.lower()}Nodes"
+    args = f"(1/100000) ({step}) 1"
+    for s in reversed(range(0, cells, 16)):
+        full = f"(({table}[{s // 16}]!).take 17)"
+        cert = f"InnerDataHistorical{label}{s // 128:02d}.checked{s}"
+        if s == cells - 16:
+            lines.append(f"private def tail{s} : List Nat := {full}")
+            lines.append(f"private theorem joined{s} : audit base {s} {args} tail{s} = true := {cert}.2")
+        else:
+            part = f"({full}.take 16)"
+            lines.extend([
+                f"private def tail{s} : List Nat := {part} ++ tail{s+16}",
+                f"private theorem joined{s} : audit base {s} {args} tail{s} = true := by",
+                f"  apply join_audits base {part} tail{s+16} {s} {s+16} {args}",
+                f"  · rw [List.length_take, {cert}.1]",
+                f"  · exact OldShellAudit.take_audit base {full} {s} 16 {args} {cert}.2",
+                f"  · exact joined{s+16}",
+            ])
+    lines.extend([
+        "def heights : List Nat := tail0",
+        f"theorem all_nodes : audit base 0 {args} heights = true := joined0",
+        f"theorem count : heights.length = {cells+1} := by decide +kernel",
+        "#print axioms all_nodes",
+        "#print axioms count",
+        f"end M2Inner.Data.Old{label}Audit",
+    ])
+    emit(folder / f"InnerDataZOld{label}.lean", lines)
     emit(folder / "InnerDataZZRay.lean", [
         "import InnerDataZShell", "import AuditedShell",
         "open M2Closure M2Inner.Data MeasureTheory",

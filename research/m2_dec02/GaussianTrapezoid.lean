@@ -57,21 +57,29 @@ private theorem envelope_bounds (x : ℝ) :
     by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₁,
     by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₂⟩
 
-set_option maxHeartbeats 1800000 in
+private theorem unit_product {x z : ℝ} (hx : |x| ≤ 1) (hz : |z| ≤ 1) : |x*z| ≤ 1 := by
+  rw [abs_mul]
+  calc |x| * |z| ≤ 1 * 1 := mul_le_mul hx hz (abs_nonneg z) zero_le_one
+       _ = 1 := one_mul 1
+
+private theorem scaled_product {x n : ℝ} (hx : |x| ≤ 1) (hn : 0 ≤ n) : |x*n| ≤ n := by
+  rw [abs_mul, abs_of_nonneg hn]
+  exact (mul_le_mul_of_nonneg_right hx hn).trans_eq (one_mul n)
+
 private theorem product_bound {a b c f g h p : ℝ}
     (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hc : |c| ≤ 1)
     (hf : |f| ≤ 1) (hg : |g| ≤ 1) (hh : |h| ≤ 1) (hp : 0 ≤ p) :
     |c*f + 2*b*(g*p) + a*(h*p^2)| ≤ 1+2*p+p^2 := by
-  have h₁ := mul_le_mul hc hf (abs_nonneg _) zero_le_one
-  have h₂ := mul_le_mul_of_nonneg_right (mul_le_mul hb hg (abs_nonneg _) zero_le_one) hp
-  have h₃ := mul_le_mul_of_nonneg_right (mul_le_mul ha hh (abs_nonneg _) zero_le_one) (sq_nonneg p)
-  calc
-    _ ≤ |c*f + 2*b*(g*p)| + |a*(h*p^2)| := abs_add_le _ _
-    _ ≤ (|c*f|+|2*b*(g*p)|) + |a*(h*p^2)| := add_le_add_right (abs_add_le _ _) _
-    _ ≤ _ := by
-      simp only [abs_mul, abs_of_nonneg hp, abs_of_nonneg (sq_nonneg p),
-        abs_of_pos (by norm_num : (0:ℝ) < 2)]
-      linarith only [h₁,h₂,h₃]
+  have h₁ : |c*f| ≤ 1 := unit_product hc hf
+  have h₂ : |2*b*(g*p)| ≤ 2*p := by
+    rw [show 2*b*(g*p) = (b*g)*(2*p) by ring]
+    exact scaled_product (unit_product hb hg) (mul_nonneg (by norm_num) hp)
+  have h₃ : |a*(h*p^2)| ≤ p^2 := by
+    rw [← mul_assoc]
+    exact scaled_product (unit_product ha hh) (sq_nonneg p)
+  have lhs : |c*f + 2*b*(g*p)| ≤ 1+2*p :=
+    (abs_add_le (c*f) (2*b*(g*p))).trans (add_le_add h₁ h₂)
+  exact (abs_add_le (c*f+2*b*(g*p)) (a*(h*p^2))).trans (add_le_add lhs h₃)
 
 theorem inner_curvature {y : ℝ} (hy : 0 ≤ y) (x : ℝ) :
     |innerDD y x| ≤ 1+y+y^2/4 := by

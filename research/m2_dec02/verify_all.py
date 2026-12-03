@@ -47,16 +47,6 @@ def search_path():
 def modules():
     sources = {p.stem: p.read_text(encoding="utf-8") for p in ROOT.glob("*.lean")}
     order = []
-    for name, source in sources.items():
-        if re.search(r"\b(sorry|sorryAx|admit|native_decide|implemented_by|axiom)\b", source):
-            raise ValueError(f"{name}: forbidden declaration or proof token")
-        if re.search(r"^import (Mathlib|Mathlib\.Tactic)\s*$", source, re.M):
-            raise ValueError(f"{name}: umbrella import")
-        public = set(re.findall(r"^(?:public\s+)?(?:theorem|lemma)\s+([^\s({:]+)", source, re.M))
-        printed = set(re.findall(r"^#print axioms\s+(\S+)", source, re.M))
-        missing = public - {p.rsplit(".", 1)[-1] for p in printed}
-        if missing:
-            raise ValueError(f"{name}: missing axiom report for {sorted(missing)}")
     pending = dict(sorted(sources.items()))
     while pending:
         for name, source in list(pending.items()):
@@ -73,8 +63,6 @@ def modules():
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--log", type=Path, help="also save the complete verification output")
-    args.add_argument("--compile", metavar="MODULE", nargs="+",
-                      help="development build in the persistent private directory, in specified order")
     args.add_argument("--lean-only", action="store_true", help="skip independent Python certificates")
     options = args.parse_args()
     if not sys.dont_write_bytecode:
@@ -106,14 +94,13 @@ def main():
         if os.environ.get("M2_BUILD_DIR"):
             build = Path(os.environ["M2_BUILD_DIR"])
             build.mkdir(parents=True, exist_ok=True)
-        elif options.compile or WINDOWS:
-            build = (Path("C:/lean4/tmp/m2_olean") if WINDOWS
-                     else Path(tempfile.gettempdir()) / "m2_olean")
+        elif WINDOWS:
+            build = Path("C:/lean4/tmp/m2_olean")
             build.mkdir(parents=True, exist_ok=True)
         else:
             build = Path(ctx.enter_context(tempfile.TemporaryDirectory(prefix="m2_olean_")))
         env["LEAN_PATH"] = os.pathsep.join([str(build), search_path()])
-        if not options.compile and WINDOWS:
+        if WINDOWS:
             # Delete only outputs of this verifier, even if a run fails.
             def cleanup():
                 for source in ROOT.glob("*.lean"):
@@ -122,29 +109,39 @@ def main():
                 if not any(build.iterdir()):
                     build.rmdir()
             ctx.callback(cleanup)
-        if not options.compile:
-            if "version 4.36.0," not in run([lean, "--version"]):
-                raise SystemExit("Lean 4.36.0 is required")
-        order = options.compile or modules()
+        def replay(src):
+            source = src.read_text(encoding="utf-8")
+            if source.startswith("\ufeff"):
+                raise ValueError(f"{src.name}: UTF-8 BOM")
+            if re.search(r"\b(sorry|sorryAx|admit|native_decide|implemented_by|axiom)\b", source):
+                raise ValueError(f"{src.name}: forbidden declaration or proof token")
+            if re.search(r"^import (Mathlib|Mathlib\.Tactic)\s*$", source, re.M):
+                raise ValueError(f"{src.name}: umbrella import")
+            public = set(re.findall(r"^(?:public\s+)?(?:theorem|lemma)\s+([^\s({:]+)", source, re.M))
+            printed = {n.rsplit(".", 1)[-1] for n in re.findall(r"^#print axioms\s+(\S+)", source, re.M)}
+            if public - printed:
+                raise ValueError(f"{src.name}: missing #print axioms for {sorted(public - printed)}")
+            out = run([lean, "-j", "2", "-DwarningAsError=true", "-o", str(build / (src.stem + ".olean")),
+                       src.name], cwd=src.parent)
+            reported = {n.rsplit(".", 1)[-1] for n in re.findall(
+                r"^'(.+)' (?:depends on axioms|does not depend on any axioms)", out, re.M)}
+            if public - reported:
+                raise ValueError(f"{src.name}: missing compiler evidence for {sorted(public - reported)}")
+            for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", out):
+                extra = {s.strip() for s in deps.split(",")} - {"propext", "Quot.sound", "Classical.choice"}
+                if extra:
+                    raise ValueError(f"{src.name}: unexpected axioms {sorted(extra)}")
+            run([checker, "-v", src.stem], cwd=src.parent)
+
+        if "version 4.36.0," not in run([lean, "--version"]):
+            raise SystemExit("Lean 4.36.0 is required")
+        order = modules()
         failed = []
         for name in order:
-            if not name.isidentifier() or not (ROOT / (name + ".lean")).is_file():
-                raise ValueError(f"unknown module {name}")
             try:
-                out = run([lean, "-j", "2", "-DwarningAsError=true", "-o", str(build / (name + ".olean")),
-                           name + ".lean"])
-                for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", out):
-                    extra = {s.strip() for s in deps.split(",")} - {"propext", "Quot.sound", "Classical.choice"}
-                    if extra:
-                        raise ValueError(f"{name}: unexpected axioms {sorted(extra)}")
-                if not options.compile:
-                    run([checker, "-v", name])
+                replay(ROOT / (name + ".lean"))
             except (SystemExit, ValueError) as exc:
-                if options.compile:
-                    raise
                 failed.append(f"{name} ({exc})")
-        if options.compile:
-            return
         if not options.lean_only:
             for script in ("shell_certificate.py", "flat_certificate.py", "quadrature_nodes.py"):
                 try:
@@ -158,22 +155,10 @@ def main():
         extra_count = 0
         try:
             run([sys.executable, "-B", "variation_certificate.py", "--emit-lean", str(generated)])
-            inner_args = ["--pilot"] if env.get("M2_INNER_PILOT") == "1" else []
-            run([sys.executable, "-B", "inner_certificate.py", "--emit-dir", str(build), *inner_args])
+            run([sys.executable, "-B", "inner_certificate.py", "--emit-dir", str(build)])
             generated_files.extend(sorted(build.glob("InnerData*.lean")))
             for src in generated_files:
-                source = src.read_text(encoding="utf-8")
-                if re.search(r"\b(sorry|sorryAx|admit|native_decide|implemented_by|axiom)\b", source):
-                    raise ValueError("forbidden proof token in generated source")
-                names = re.findall(r"^theorem (\w+)", source, re.M)
-                if set(names) != set(re.findall(r"^#print axioms (\w+)", source, re.M)) or not names:
-                    raise ValueError("missing generated axiom report")
-                out = run([lean, "-j", "2", "-DwarningAsError=true", "-o", str(src.with_suffix(".olean")),
-                           src.name], cwd=build)
-                for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", out):
-                    if {v.strip() for v in deps.split(",")} - {"propext", "Quot.sound", "Classical.choice"}:
-                        raise ValueError("unexpected axiom in generated certificate")
-                run([checker, "-v", src.stem], cwd=build)
+                replay(src)
                 extra_count += 1
         except (SystemExit, ValueError) as exc:
             failed.append(f"generated certificates ({exc})")

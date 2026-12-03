@@ -71,7 +71,7 @@ theorem term_lower (g u : Nat) :
   have hi : value g * (2*value u/(1+(value u)^2)) =
       2*(g:ℝ)*u/((scale:ℝ)^2+(u:ℝ)^2) := by
     unfold value
-    field_simp [ne_of_gt spos, ne_of_gt hd] <;> ring
+    field_simp [ne_of_gt spos, ne_of_gt hd]
   rw [hi]
   exact (div_le_div_iff₀ spos hd).2 (by nlinarith only [hn])
 

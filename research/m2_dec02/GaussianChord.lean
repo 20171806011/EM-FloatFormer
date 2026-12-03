@@ -6,7 +6,7 @@ private theorem defect_d (x : ℝ) :
     HasDerivAt (fun t => overlap t - t^2) (overlapD x - 2*x) x := by
   convert (overlap_hasDerivAt x).sub ((hasDerivAt_id x).pow 2) using 1 <;> first
     | rfl
-    | simp <;> ring
+    | simp
 
 private theorem defect_dd (x : ℝ) :
     HasDerivAt (fun t => overlapD t - 2*t) (overlapDD x - 2) x := by
