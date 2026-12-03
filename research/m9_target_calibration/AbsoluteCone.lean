@@ -48,7 +48,7 @@ theorem absolute_bias_support (d : E) (r w : J → ℝ) (R T : ℝ)
     (hR : 0 ≤ R) (hT : 0 ≤ T) (hr : ∀ j, 0 ≤ r j) :
     (∀ θ : E, ∀ z : J → ℝ, ∀ b : ℝ, ‖θ‖ ≤ R → (∀ j, |z j| ≤ r j) → |b| ≤ T →
       |⟪d,θ⟫ + (∑ j, w j*z j) - b| ≤ R*‖d‖ + support r w + T) ∧
-    ∃ θ : E, ∃ z : J → ℝ, ‖θ‖ ≤ R ∧ (∀ j, |z j| = r j) ∧
+    ∃ θ : E, ∃ z : J → ℝ, ‖θ‖ ≤ R ∧ (∀ j, |z j| = r j) ∧ |(-T)| ≤ T ∧
       ⟪d,θ⟫ + (∑ j, w j*z j) - (-T) = R*‖d‖ + support r w + T := by
   obtain ⟨hs, z, hz, he⟩ := box_support r w hr
   constructor
@@ -71,7 +71,7 @@ theorem absolute_bias_support (d : E) (r w : J → ℝ) (R T : ℝ)
       · rw [real_inner_smul_right, real_inner_self_eq_norm_sq]
         field_simp
     obtain ⟨θ, hθ, hi⟩ := attain
-    exact ⟨θ, z, hθ, hz, by rw [he, hi, sub_neg_eq_add]⟩
+    exact ⟨θ, z, hθ, hz, by simp [abs_of_nonneg hT], by rw [he, hi, sub_neg_eq_add]⟩
 
 theorem anchor_risk (a : J → E) (v : E) (r : J → ℝ) (R T σ : ℝ) :
     risk a v r R T σ (fun _ => 0) = (R * ‖v‖ + T)^2 := by simp [risk, support]
