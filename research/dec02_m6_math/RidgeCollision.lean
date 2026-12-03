@@ -2,6 +2,8 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -11,7 +13,7 @@ noise shifts can be incorporated into each readout function. -/
 
 public section
 open MeasureTheory Set
-open scoped ENNReal
+open scoped ENNReal Interval
 
 namespace M6.RidgeCollision
 
@@ -135,8 +137,8 @@ private theorem in_box {a L : ℝ} {p : Source} (hp : p ∈ cube L) :
   apply abs_le.mp
   calc
     _ ≤ |p.1| + |-(a*p.2.1)| := by simpa only [sub_eq_add_neg] using abs_add_le p.1 (-(a*p.2.1))
-    _ = p.1 + |a|*p.2.1 := by rw [abs_neg, abs_mul, abs_of_nonneg hv.1, abs_of_nonneg hs.1]
-    _ ≤ L + |a|*L := add_le_add hv.2 (mul_le_mul_of_nonneg_left hs.2 (abs_nonneg _))
+    _ = p.1 + |a| * p.2.1 := by rw [abs_neg, abs_mul, abs_of_nonneg hv.1, abs_of_nonneg hs.1]
+    _ ≤ L + |a| * L := add_le_add hv.2 (mul_le_mul_of_nonneg_left hs.2 (abs_nonneg _))
     _ = _ := by ring
 
 /-- Shear and disintegrate the original source volume. The upper integration
@@ -151,6 +153,7 @@ theorem unsheared_volume (L a₀ a₁ e : ℝ) (g₀ g₁ : ℝ → ℝ) (h₀ :
   let E : Set Source := {p | p.1 ∈ Icc (-B) B ∧ p.2 ∈ S p.1}
   have hex : Measurable Real.exp := Real.exp_monotone.measurable
   have hE : MeasurableSet E := by
+    change MeasurableSet ((Prod.fst ⁻¹' Icc (-B) B) ∩ {p : Source | p.2 ∈ S p.1})
     apply (measurable_fst measurableSet_Icc).inter
     change MeasurableSet ({p : Source | |g₀ p.1-p.2.2| ≤ e} ∩
       {p : Source | |g₁ (p.1+(a₀-a₁)*p.2.1)-(p.2.2-(p.2.1+Real.exp p.2.1))| ≤ e})
@@ -168,9 +171,13 @@ theorem unsheared_volume (L a₀ a₁ e : ℝ) (g₀ g₁ : ℝ → ℝ) (h₀ :
       apply lintegral_congr
       intro μ
       by_cases hm : μ ∈ Icc (-B) B
-      · have h : Prod.mk μ ⁻¹' E = S μ := by ext p; simp [E,hm]
+      · have h : Prod.mk μ ⁻¹' E = S μ := by
+          ext p
+          exact ⟨fun h => h.2, fun h => ⟨hm,h⟩⟩
         rw [h, Set.indicator_of_mem hm]
-      · have h : Prod.mk μ ⁻¹' E = ∅ := by ext p; simp [E,hm]
+      · have h : Prod.mk μ ⁻¹' E = ∅ := by
+          ext p
+          exact ⟨fun h => (hm h.1).elim, False.elim⟩
         rw [h, measure_empty, Set.indicator_of_notMem hm]
 
 theorem unsheared_equal (L a e : ℝ) (hL : 0 ≤ L) (he : 0 ≤ e) (g₀ g₁ : ℝ → ℝ)
@@ -218,5 +225,43 @@ theorem tiltedSource_le :
   exact (ENNReal.ofReal_le_ofReal hm).trans (by norm_num)
 
 #print axioms tiltedSource_le
+
+/-- Each tilted coordinate has mass ∫₀ˡᵒᵍ² exp(x) dx = 1. Tonelli gives
+unit mass for the three-coordinate source without a normalization constant. -/
+theorem tiltedSource_univ : tiltedSource Set.univ = 1 := by
+  let L := Real.log 2
+  let ν := (volume : Measure ℝ).restrict (Icc 0 L)
+  let λz := (volume : Measure ℝ).restrict (Icc 0 1)
+  let f (x : ℝ) := ENNReal.ofReal (Real.exp x)
+  have hL : 0 ≤ L := Real.log_nonneg (by norm_num)
+  have hf : Measurable f := ENNReal.measurable_ofReal.comp Real.continuous_exp.measurable
+  have mass : ∫⁻ x, f x ∂ν = 1 := by
+    have hint : Integrable Real.exp ν := Real.continuous_exp.continuousOn.integrableOn_Icc
+    have oned : ∫ x in (0 : ℝ)..L, Real.exp x = Real.exp L - Real.exp 0 :=
+      intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => Real.hasDerivAt_exp x)
+        (Real.continuous_exp.intervalIntegrable _ _)
+    change ∫⁻ x, ENNReal.ofReal (Real.exp x) ∂ν = 1
+    rw [← ofReal_integral_eq_lintegral_ofReal hint
+      (Filter.Eventually.of_forall (fun x => (Real.exp_pos x).le))]
+    change ENNReal.ofReal (∫ x in Icc (0 : ℝ) L, Real.exp x) = 1
+    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hL, oned,
+      Real.exp_log (by norm_num : (0 : ℝ) < 2), Real.exp_zero]
+    norm_num
+  have zmass : (∫⁻ _ : ℝ, (1 : ℝ≥0∞) ∂λz) = 1 := by simp [λz, Real.volume_Icc]
+  have pair : (∫⁻ p : ℝ × ℝ, f p.1 ∂ν.prod λz) = 1 := by
+    have h := lintegral_prod_mul (μ := ν) (ν := λz) hf.aemeasurable
+      (g := fun _ : ℝ => (1 : ℝ≥0∞)) aemeasurable_const
+    simpa only [mul_one, mass, zmass] using h
+  have prod : (volume : Measure Source).restrict (cube L) = ν.prod (ν.prod λz) := by
+    simp only [ν, λz, Measure.prod_restrict]
+    rfl
+  rw [tiltedSource, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
+  change (∫⁻ p, ENNReal.ofReal (Real.exp (p.1+p.2.1)) ∂volume.restrict (cube L)) = 1
+  rw [prod]
+  simp_rw [Real.exp_add, ENNReal.ofReal_mul (Real.exp_pos _).le]
+  exact (lintegral_prod_mul (μ := ν) (ν := ν.prod λz) hf.aemeasurable
+    (hf.comp measurable_fst).aemeasurable).trans (by rw [mass, pair, mul_one])
+
+#print axioms tiltedSource_univ
 
 end M6.RidgeCollision

@@ -95,7 +95,7 @@ theorem bin_eq_off_bands (ts : List ℝ) {x y d : ℝ} (h : |y-x| ≤ d)
         exact hcut ⟨by linarith, by linarith [abs_nonneg (y-x)]⟩
     simp only [rank, hc, ih hrest]
 
-private theorem pdf_le_peak (μ : ℝ) (v : ℝ≥0) (x : ℝ) :
+theorem pdf_le_peak (μ : ℝ) (v : ℝ≥0) (x : ℝ) :
     gaussianPDFReal μ v x ≤ (Real.sqrt (2*Real.pi*v))⁻¹ := by
   rw [gaussianPDFReal]
   have he : Real.exp (-(x-μ)^2/(2*v)) ≤ 1 :=

@@ -20,7 +20,7 @@ theorem slope_bounded (w : ℕ) {A : ℝ} (hA : 0 ≤ A) (i : Fin (2^w)) :
   have hi : (i.val:ℝ)+1 ≤ (2:ℝ)^w := by exact_mod_cast i.isLt
   have hm := mul_le_mul_of_nonneg_right hi hh
   have span : (2:ℝ)^w*h = A := by dsimp [h]; field_simp
-  change | -A + (2*(i.val:ℝ)+1)*h| ≤ A
+  change abs (-A + (2*(i.val:ℝ)+1)*h) ≤ A
   exact abs_le.mpr ⟨by nlinarith [mul_nonneg (Nat.cast_nonneg i.val : 0 ≤ (i.val:ℝ)) hh],
     by nlinarith⟩
 
