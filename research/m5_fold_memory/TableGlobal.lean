@@ -23,7 +23,9 @@ theorem guarded_upper {H M : Type} [DecidableEq H] (j : H → ℕ) (enc : H → 
       apply add_le_add_left
       rw [← noise_second_moment]
       exact lintegral_mono fun e => ENNReal.ofReal_le_ofReal (clipped_square u e)
-    _ = _ := by rw [setLIntegral_const, he]; simp; ring
+    _ = _ := by
+      rw [setLIntegral_const, he, Real.volume_Ico, sub_zero, ENNReal.ofReal_one, mul_one,
+        ← mul_assoc, show (2:ℝ≥0∞)*2 = 4 by norm_num]
 
 theorem menu_upper {H Q A : Type} [DecidableEq H] (j : Q → A → H → ℕ)
     (legal : Q → A → Prop) {K g : ℕ} (hg : g=1 ∨ g=2)

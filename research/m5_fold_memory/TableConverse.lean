@@ -62,12 +62,10 @@ theorem error_le_full (j : H → ℕ) (m : H → M) (d : M → ℝ → H × ℝ)
   intro y
   dsimp only
   split
-  · exact zero_le _
-  · rename_i miss
-    apply lintegral_mono
+  · exact zero_le
+  · apply lintegral_mono
     intro t
     apply ENNReal.ofReal_le_ofReal
-    simp only [ite_eq_right miss]
     exact le_mul_of_one_le_left (div_nonneg (phi_pos _).le hs.le)
       (by linarith [sq_nonneg ((d (m i) y).2-t)])
 

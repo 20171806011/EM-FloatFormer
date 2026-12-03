@@ -100,6 +100,32 @@ theorem endpoint_mass_pos : 0 < gaussianReal 0 1 (Icc (-2:ℝ) (-1)) := by
     exact gaussianPDFReal_pos _ _ _ (by norm_num)
   · norm_num
 
+/-- Improvement over using the raw observation on a known unit sheet.
+Linearity for the integrable squared losses identifies this with their
+Bayes-experiment MSE difference, and the optimal estimator saves at least
+as much. The lower-bound coefficient is strictly positive. -/
+theorem endpoint_saving_integrated {s : ℝ} (hs : 0 < s) (small : s ≤ 1) :
+    ENNReal.ofReal (3*s^3/8) * gaussianReal 0 1 (Icc (-2:ℝ) (-1)) ≤
+      ∫⁻ t in Ico (0:ℝ) 1, ∫⁻ z, ENNReal.ofReal
+        ((s*z)^2 - (clip (t+s*z)-t)^2) ∂gaussianReal 0 1 := by
+  let S := Icc (-2:ℝ) (-1)
+  let J := Icc (0:ℝ) (s/2)
+  let c := ENNReal.ofReal (3*s^2/4)
+  let gain := fun t z : ℝ => ENNReal.ofReal ((s*z)^2 - (clip (t+s*z)-t)^2)
+  have hp (t : ℝ) (ht : t ∈ J) : c * gaussianReal 0 1 S ≤
+      ∫⁻ z, gain t z ∂gaussianReal 0 1 := by
+    rw [← setLIntegral_const]
+    exact (setLIntegral_mono' measurableSet_Icc (fun z hz =>
+      ENNReal.ofReal_le_ofReal (endpoint_saving hs ht hz))).trans (setLIntegral_le_lintegral _ _)
+  calc
+    _ = ∫⁻ _ in J, c * gaussianReal 0 1 S := by
+      rw [setLIntegral_const, Real.volume_Icc, sub_zero, mul_right_comm]
+      dsimp only [c, S]
+      rw [← ENNReal.ofReal_mul (by positivity)]
+      congr 2; ring
+    _ ≤ ∫⁻ t in J, ∫⁻ z, gain t z ∂gaussianReal 0 1 := setLIntegral_mono' measurableSet_Icc hp
+    _ ≤ _ := lintegral_mono_set (fun t ht => ⟨ht.1, by linarith [ht.2]⟩)
+
 theorem crossing_mass {s : ℝ} (hs : 0 < s) :
     (∫⁻ t in Ico (0:ℝ) 1, noise s {e | t+e ∉ Ico (0:ℝ) 1}) = ENNReal.ofReal (2*crossing s) := by
   simp_rw [exit_mass hs, ← ENNReal.ofReal_add (tail_nonneg _) (tail_nonneg _)]
@@ -148,6 +174,7 @@ theorem soft_upper {H M : Type} [DecidableEq H] (j : H → ℕ) (enc : H → M)
 #print axioms noise_second_moment
 #print axioms endpoint_saving
 #print axioms endpoint_mass_pos
+#print axioms endpoint_saving_integrated
 #print axioms crossing_mass
 #print axioms soft_upper
 end M5.TableGaussianUpper

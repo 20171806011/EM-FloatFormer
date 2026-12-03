@@ -87,6 +87,7 @@ theorem loss_max {n : ℕ} (linear : Fin (n+1) → Bool) (i : Fin (n+1)) {u : �
     apply abs_le.mpr
     constructor <;> linarith [hv.1,hv.2,hu.1,hu.2,Nat.cast_nonneg (α := ℝ) i.val,
       Nat.cast_nonneg (α := ℝ) j.val]
+  rw [show loss linear i u e = (4*(j.val:ℝ)+v-(4*(i.val:ℝ)+u))^2 from rfl]
   simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hh 2
 
 theorem loss_on_guard {n : ℕ} (linear : Fin (n+1) → Bool) (i : Fin (n+1)) {u e : ℝ}

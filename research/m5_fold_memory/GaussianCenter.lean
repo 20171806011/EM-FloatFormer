@@ -271,24 +271,38 @@ theorem measurable_protocol_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2) (c : 
     (hd : Measurable (Function.uncurry dec)) :
     ENNReal.ofReal (s^2/2 * (phi 4)^2) ≤
       4 * ∫⁻ u in Icc (-1:ℝ) 1, pointRisk c s linear dec u := by
-  let g := fun p : (ℝ × ℝ) × ℝ => sampleLoss (c+p.1.1) ((c+p.1.1^2)/s)
+  let g : (ℝ × ℝ) × ℝ → ℝ≥0∞ := fun p => sampleLoss (c+p.1.1) ((c+p.1.1^2)/s)
     (mean₂ c s linear p.1.1) dec p.1.2 p.2
   have hm : Measurable g := by
+    have hc : Measurable (fun _ : (ℝ × ℝ) × ℝ => c) := measurable_const
     have hu : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.1) := measurable_fst.fst
     have hw : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.2) := measurable_fst.snd
+    have hz : Measurable (fun p : (ℝ × ℝ) × ℝ => p.2) := measurable_snd
     have hdec : Measurable (fun p : (ℝ × ℝ) × ℝ => dec p.1.2 p.2) :=
-      hd.comp (hw.prodMk measurable_snd)
+      hd.comp (hw.prodMk hz)
     have hchoice : MeasurableSet {p : (ℝ × ℝ) × ℝ | linear p.1.2 = true} :=
       (hl.comp hw) (measurableSet_singleton true)
-    have hpost : Measurable (fun p : (ℝ × ℝ) × ℝ => mean₂ c s linear p.1.1 p.1.2) :=
-      (measurable_const.add (Measurable.ite hchoice hu (hu.pow_const 3))).div_const s
-    exact (ENNReal.measurable_ofReal.comp (((hdec.sub (measurable_const.add hu)).pow_const 2).mul
-      ((phi_continuous.measurable.comp (hw.sub ((measurable_const.add (hu.pow_const 2)).div_const s))).mul
-        (phi_continuous.measurable.comp (measurable_snd.sub hpost)))))
-  have h₁ := hm.lintegral_prod_right' (ν := (volume : Measure ℝ))
-  exact full_uniform_lower hs hs' c linear dec
-    (fun u _ w => hm.comp (measurable_const.prodMk measurable_id))
-    (fun u _ => h₁.comp (measurable_const.prodMk measurable_id)) h₁.lintegral_prod_right'
+    have hpost : Measurable (fun p : (ℝ × ℝ) × ℝ => mean₂ c s linear p.1.1 p.1.2) := by
+      unfold mean₂
+      exact (hc.add (Measurable.ite hchoice hu (hu.pow_const 3))).div_const s
+    have hsq : Measurable (fun p : (ℝ × ℝ) × ℝ => (dec p.1.2 p.2 - (c + p.1.1)) ^ 2) :=
+      (hdec.sub (hc.add hu)).pow_const 2
+    have hphi1 : Measurable (fun p : (ℝ × ℝ) × ℝ => phi (p.1.2 - (c + p.1.1 ^ 2) / s)) :=
+      phi_continuous.measurable.comp (hw.sub ((hc.add (hu.pow_const 2)).div_const s))
+    have hphi2 : Measurable (fun p : (ℝ × ℝ) × ℝ => phi (p.2 - mean₂ c s linear p.1.1 p.1.2)) :=
+      phi_continuous.measurable.comp (hz.sub hpost)
+    exact (hsq.mul (hphi1.mul hphi2)).ennreal_ofReal
+  have h₁ : Measurable (fun q : ℝ × ℝ => ∫⁻ z, g (q, z)) :=
+    hm.lintegral_prod_right' (ν := (volume : Measure ℝ))
+  have h₂ : Measurable (fun u : ℝ => ∫⁻ w, ∫⁻ z, g ((u, w), z)) :=
+    h₁.lintegral_prod_right' (ν := (volume : Measure ℝ))
+  refine full_uniform_lower hs hs' c linear dec ?_ ?_ h₂
+  · intro u _ w
+    have hpair : Measurable (fun z : ℝ => ((u, w), z)) := measurable_const.prodMk measurable_id
+    exact hm.comp hpair
+  · intro u _
+    have hpair : Measurable (fun w : ℝ => (u, w)) := measurable_const.prodMk measurable_id
+    exact h₁.comp hpair
 
 /-- Sum of the query risks at fixed radius for a tagged site. The first noise
 w determines the sole stored message. The second read is c+s*z, so the

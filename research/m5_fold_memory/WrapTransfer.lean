@@ -48,9 +48,9 @@ theorem measurable_bad_guard (h : ℝ) : MeasurableSet (badGuard h) :=
 theorem measurable_bad_cut (c : ℝ) : MeasurableSet (badCut c) :=
   (measurableSet_Iio (a := 1-c)).compl
 
-theorem measurable_bad_noise (s h : ℝ) : MeasurableSet (badNoise s h) := by
-  exact ((measurableSet_le (by fun_prop) measurable_const).inter
-    (measurableSet_le (by fun_prop) measurable_const)).compl
+theorem measurable_bad_noise (s h : ℝ) : MeasurableSet (badNoise s h) :=
+  ((measurableSet_le (by fun_prop : Measurable fun g : ℝ × ℝ ↦ |s*g.1|) measurable_const).inter
+    (measurableSet_le (by fun_prop : Measurable fun g : ℝ × ℝ ↦ |s*g.2|) measurable_const)).compl
 
 theorem guard_mass (h : ℝ) (hh : 0 ≤ h) :
     (volume.restrict (Ico (0 : ℝ) 1)) (badGuard h) ≤ ENNReal.ofReal (10*h) := by
@@ -71,8 +71,9 @@ theorem guard_mass (h : ℝ) (hh : 0 ≤ h) :
 theorem cut_mass (c : ℝ) :
     (volume.restrict (Ico (0 : ℝ) 1)) (badCut c) ≤ ENNReal.ofReal c := by
   rw [Measure.restrict_apply (measurable_bad_cut _)]
+  have inc : badCut c ∩ Ico (0 : ℝ) 1 ⊆ Icc (1-c) 1 := fun _ hx ↦ ⟨le_of_not_gt hx.1, hx.2.2.le⟩
   calc
-    _ ≤ volume (Icc (1-c) 1) := measure_mono fun _ hx ↦ ⟨le_of_not_gt hx.1, hx.2.2.le⟩
+    _ ≤ volume (Icc (1-c) 1) := measure_mono inc
     _ = _ := by rw [Real.volume_Icc]; congr 1; ring
 
 def envelopeDensity (p : BlockCode) (D c s h x : ℝ) (g : ℝ × ℝ) : ℝ≥0∞ :=
@@ -85,7 +86,7 @@ theorem envelope_density_eq (p : BlockCode) (D c s h x : ℝ) (g : ℝ × ℝ) (
     ENNReal.ofReal (transferEnvelope p D c s h x g.1 g.2) = envelopeDensity p D c s h x g := by
   have eq (z : ℝ) : (x+s*z)/s = x/s+z := by field_simp
   simp only [transferEnvelope, unwrappedError, envelopeDensity, unwrappedAt, eq,
-    indicator_apply, badGuard, badCut, badNoise, mem_setOf_eq, ite_not]
+    indicator_apply, badGuard, badCut, badNoise, mem_ofPred_eq, ite_not]
   split_ifs <;> simp (disch := positivity) [ENNReal.ofReal_add]
 
 def envelopeState (p : BlockCode) (D c s h x : ℝ) : ℝ≥0∞ :=
@@ -102,8 +103,8 @@ theorem envelope_noise_integral (p : BlockCode) (D c s h x : ℝ) :
   have noiseProb : noisePair univ = 1 := by simp [noisePair]
   simp only [lintegral_const, noiseProb, mul_one]
   by_cases hg : x ∈ badGuard h
-  · rw [indicator_of_mem hg, indicator_of_mem hg, lintegral_add_right _ (by fun_prop),
-      lintegral_add_right _ (by fun_prop)]
+  · simp only [indicator_of_mem hg]
+    rw [lintegral_add_right _ (by fun_prop), lintegral_add_right _ (by fun_prop)]
     rfl
   · simp only [indicator_of_notMem hg, add_zero]
     rw [lintegral_add_right _ (by fun_prop)]
