@@ -12,15 +12,14 @@ def pairLoss (b s t : ℝ) (dec : ℝ → Bool) : ℝ :=
 
 /-- The likelihood midpoint works at all radii, even without seeing the radius.
 Here 2b is the separation between the near endpoints of the two sheets. -/
-theorem pair_threshold {b s : ℝ} (hb : 0 ≤ b) (hs : 0 < s) :
+theorem pair_threshold (b s : ℝ) :
     (∫ t in (0:ℝ)..1, pairLoss b s t (fun z => decide (0 ≤ z))) =
       ∫ t in (0:ℝ)..1, tail ((t+b)/s) := by
   apply intervalIntegral.integral_congr
-  intro t ht
-  rw [uIcc_of_le zero_le_one] at ht
+  intro t _
   unfold pairLoss
   simp only [decide_eq_true_eq]
-  rw [branch_threshold (div_nonneg (add_nonneg ht.1 hb) hs.le)]
+  rw [branch_threshold]
   ring
 
 theorem pair_converse {b s : ℝ} (hb : 0 ≤ b) (hs : 0 < s) (dec : ℝ → Bool)
@@ -28,7 +27,7 @@ theorem pair_converse {b s : ℝ} (hb : 0 ≤ b) (hs : 0 < s) (dec : ℝ → Boo
       (fun z => if dec z then phi (z+(t+b)/s) else phi (z-(t+b)/s)))
     (hr : IntervalIntegrable (fun t => pairLoss b s t dec) volume 0 1) :
     (∫ t in (0:ℝ)..1, tail ((t+b)/s)) ≤ ∫ t in (0:ℝ)..1, pairLoss b s t dec := by
-  apply intervalIntegral.integral_mono_on zero_le_one
+  apply intervalIntegral.integral_mono_on (f := fun t => tail ((t+b)/s)) zero_le_one
     ((tail_continuous.comp ((continuous_id.add continuous_const).div_const s)).intervalIntegrable _ _) hr
   intro t ht
   have h := branch_optimal (div_nonneg (add_nonneg ht.1 hb) hs.le) dec (hi _ ht)
@@ -37,11 +36,12 @@ theorem pair_converse {b s : ℝ} (hb : 0 ≤ b) (hs : 0 < s) (dec : ℝ → Boo
 
 theorem gap_upper {b s : ℝ} (hb : 0 < b) (hs : 0 < s) :
     (∫ t in (0:ℝ)..1, tail ((t+b)/s)) ≤ phi (b/s)/(b/s) := by
-  have h := intervalIntegral.integral_mono_on zero_le_one
+  have h := intervalIntegral.integral_mono_on (f := fun t => tail ((t+b)/s)) zero_le_one
     ((tail_continuous.comp ((continuous_id.add continuous_const).div_const s)).intervalIntegrable 0 1)
     (intervalIntegrable_const (b := (1:ℝ)) (c := tail (b/s)) (a := (0:ℝ)) (μ := volume))
     (fun t ht => tail_antitone (div_le_div_of_nonneg_right (by linarith [ht.1]) hs.le))
-  simpa using h.trans (by simpa using guarded_crossing (div_pos hb hs))
+  have hc : (∫ t in (0:ℝ)..1, tail ((t+b)/s)) ≤ tail (b/s) := by simpa using h
+  exact hc.trans (guarded_crossing (div_pos hb hs))
 
 /-- Joint coordinate loss in received coordinate y and unsigned standardized
 noise z. The two signs have their original N(0,1) density. -/
@@ -62,7 +62,7 @@ theorem interior_lower {s A : ℝ} (hs : 0 ≤ s) (dec : ℝ → ℝ) :
   let k := ∫⁻ z in Icc (0:ℝ) A, ENNReal.ofReal (2*(s*z)^2 * phi z)
   have point (y : ℝ) (hy : y ∈ J) :
       k ≤ ∫⁻ z in Ici (0:ℝ), ENNReal.ofReal (coordDensity s y z (dec y)) := by
-    refine le_trans (g := ∫⁻ z in Icc (0:ℝ) A, ENNReal.ofReal (coordDensity s y z (dec y))) ?_
+    refine le_trans (b := ∫⁻ z in Icc (0:ℝ) A, ENNReal.ofReal (coordDensity s y z (dec y))) ?_
       (lintegral_mono_set Icc_subset_Ici_self)
     apply setLIntegral_mono' measurableSet_Icc
     intro z hz

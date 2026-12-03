@@ -257,7 +257,8 @@ theorem revealed_fiber (s a y z : ℝ) (hs : 0 ≤ s) (_hl : 2*s ≤ 1) :
   let f := fun x : ℝ => a*x
   have est : widthDecoder 1 s f y = revealedDecoder s a y := by
     unfold widthDecoder revealedDecoder
-    split_ifs <;> dsimp [f] <;> ring
+    split_ifs <;> dsimp [f]
+    ring
   have gap : cell (2*s) 1 y ((f y-f (y-2*s))^2/8) = cell (2*s) 1 y (a^2*s^2/2) := by
     unfold cell
     split

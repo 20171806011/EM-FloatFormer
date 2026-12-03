@@ -74,4 +74,15 @@ For one known unit sheet, let \(T\sim{\rm Unif}[0,1]\) and let \(R_1\) be its op
 
 If a fixed guard of width \(\Delta>0\) separates the two observation intervals, first choose the sheet at their gap midpoint and then apply its known-sheet posterior mean. Each sheet is misclassified with probability at most \(\Phi(-\Delta/(2\sigma))\). Both the true target and either conditional mean have absolute value at most \(M=\max(|a|,|b|)\). The excess over \(R_{\rm known}\) is therefore between zero and \(4M^2\Phi(-\Delta/(2\sigma))\), which is \(o(\sigma^3)\).
 
+The coefficient of the individual risks at order three follows from a scale identity. When \(a=b=1\), the packed source is uniform on a single interval of length two. Rescaling to a unit interval gives \(R_{\rm adj}(\sigma)=4R_1(\sigma/2)\), while \(R_{\rm known}=R_1(\sigma)\). Hence for \(D(\sigma)=\sigma^2-R_1(\sigma)\),
+\[
+ D(\sigma)-4D(\sigma/2)=\sigma^3[K+\epsilon(\sigma)],\qquad \epsilon(\sigma)\longrightarrow0 .
+\]
+Iteration leaves remainder \(4^nD(\sigma/2^n)\), which tends to zero because \(D(t)=o(t^2)\). The coefficient sum is \(\sum_{j\ge0}2^{-j}[K+\epsilon(\sigma/2^j)]\). Its difference from \(2K\) is bounded by \(2\sup_{0<t\le\sigma}|\epsilon(t)|\), which tends to zero. Therefore \(R_1(\sigma)=\sigma^2-2K\sigma^3+o(\sigma^3)\). Writing \(A=(a^2+b^2)/2\), the individual expansions become
+\[
+ R_{\rm known}=A\sigma^2-2KA\sigma^3+o(\sigma^3),\qquad
+ R_{\rm adj}=A\sigma^2-\left(KA+\frac{(a-b)^2}{3\sqrt{\pi}}\right)\sigma^3+o(\sigma^3).
+\]
+The same expansion as \(R_{\rm known}\) holds with any fixed positive physical guard.
+
 The Gaussian integral limit and the preceding probability argument are mathematical derivations. [ContinuousTarget.lean](ContinuousTarget.lean) checks the corresponding exact polynomial under equiprobable two-point noise. The finite-grid coordinate formula is in [AdjacentGrid.lean](AdjacentGrid.lean).

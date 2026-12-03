@@ -234,6 +234,27 @@ def gaussian_crossings():
     return results
 
 
+def gaussian_kink():
+    """Evaluate the two half-line posterior means by quadrature over the observed coordinate."""
+    def coefficient(a, b):
+        count = 4096
+        step = 20/count
+        total = 0.0
+        for i in range(count+1):
+            z = -10 + i*step
+            left = erfc(z/sqrt(2))/2
+            right = erfc(-z/sqrt(2))/2
+            pdf = exp(-z*z/2)/sqrt(2*pi)
+            diff = a*(z-pdf/left) - b*(z+pdf/right)
+            weight = 1 if i in (0, count) else 4 if i % 2 else 2
+            total += weight*left*right*diff*diff/2
+        return step*total/3
+    constant = coefficient(1, 1)
+    kink = coefficient(1, -1)
+    assert abs((constant-kink) - 4/(3*sqrt(pi))) < 1e-10
+    return {"equal_slopes": round(constant, 10), "opposite_slopes": round(kink, 10)}
+
+
 def late_reads():
     """Check the extremal family against DP and count each path edge directly."""
     output = {}
@@ -307,6 +328,7 @@ def main():
     out['grid_radius_cases'] = all_grid_radii()
     out['affine_posterior_cases'] = affine_checks()
     out['gaussian_touching_error_by_inverse_sigma'] = gaussian_crossings()
+    out['gaussian_scalar_cubic_coefficients'] = gaussian_kink()
     out['three_by_three_subsets'] = audit_grid()
     out['canonical_simple_tables'] = minimal_simple_adaptive_gain()
     print(json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True))

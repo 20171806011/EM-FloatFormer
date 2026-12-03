@@ -313,7 +313,7 @@ theorem block_limit : Filter.Tendsto (fun n : ℕ ↦ (optimalBlockLoss n).toRea
   have h := (block_subadditive.tendsto_lim block_bounded_below).neg
   change Filter.Tendsto (fun n : ℕ ↦ -(-(optimalBlockLoss n).toReal / n))
     Filter.atTop (nhds (-block_subadditive.lim)) at h
-  simpa only [neg_div, neg_neg] using h
+  simpa only [neg_div, neg_neg, blockConstant] using h
 
 /-- Every finite-interval optimum gives a rigorous lower bound on the
 asymptotic unwrapped constant. -/
@@ -322,7 +322,8 @@ theorem block_converse (n : ℕ) (hn : n ≠ 0) :
   have h := block_subadditive.lim_le_div block_bounded_below hn
   change block_subadditive.lim ≤ -(optimalBlockLoss n).toReal / n at h
   rw [neg_div] at h
-  exact (le_neg_comm.mp h)
+  unfold blockConstant
+  linarith
 
 /-- Error in physical noise units with the literal wrapped Gaussian reads on
 one cell of width s, starting at l + s*k. -/
@@ -418,7 +419,7 @@ theorem both_order_cut_converse (p : BlockCode) (c s : ℝ) (m n : ℕ)
     dsimp only
     constructor
     · exact wrapped_small c _ hc (by linarith) (by linarith)
-    · rw [wrapped_half _ ⟨by linarith, by linarith⟩, if_neg (by linarith)]
+    · rw [wrapped_half _ ⟨by linarith, by linarith⟩, ite_eq_right (by linarith)]
       ring
   constructor
   · exact add_le_add (wrapped_block_converse p _ _ _ _ 0 s hs m low)
@@ -443,13 +444,37 @@ theorem first_half_inverse (x η h : ℝ) (hx : x ∈ Ico (0 : ℝ) 1)
 def guardedBit (h w : ℝ) (e : ℝ → Bool) : Bool :=
   if w ≤ 4*h then false else if 1-4*h ≤ w then true else e w
 
+def clipCorrection (D d : ℝ) : ℝ := max (-D) (min D d)
+
+/-- Projecting an arbitrary real decoder correction costs at most the
+squared Gaussian tail residual, pointwise and uniformly in the code. -/
+theorem clip_correction_cost (D d u : ℝ) (hD : 0 ≤ D) :
+    (clipCorrection D d-u)^2 ≤ (d-u)^2 + (max 0 (|u|-D))^2 := by
+  unfold clipCorrection
+  by_cases low : d ≤ -D
+  · rw [min_eq_right (by linarith), max_eq_left low]
+    by_cases h : u ≤ -D
+    · rw [abs_of_nonpos (by linarith), max_eq_right (by linarith)]
+      nlinarith [sq_nonneg (d-u)]
+    · nlinarith [sq_nonneg (max 0 (|u|-D)),
+        mul_nonneg (show 0 ≤ -D-d by linarith) (show 0 ≤ 2*u+D-d by linarith)]
+  · by_cases high : D ≤ d
+    · rw [min_eq_left high, max_eq_right (by linarith)]
+      by_cases h : D ≤ u
+      · rw [abs_of_nonneg (by linarith), max_eq_right (by linarith)]
+        nlinarith [sq_nonneg (d-u)]
+      · nlinarith [sq_nonneg (max 0 (|u|-D)),
+          mul_nonneg (show 0 ≤ d-D by linarith) (show 0 ≤ d+D-2*u by linarith)]
+    · rw [min_eq_right (by linarith), max_eq_right (by linarith)]
+      linarith [sq_nonneg (max 0 (|u|-D))]
+
 /-- The guard leaves an arbitrary fine-scale cache rule available in the bulk. -/
 theorem guarded_bit_bulk (h x η : ℝ) (e : ℝ → Bool) (hl : 5*h < x)
     (hr : x < 1-5*h) (hη : |η| ≤ h) :
     guardedBit h (x+η) e = e (x+η) := by
   have he := abs_le.mp hη
-  simp only [guardedBit, if_neg (show ¬ x+η ≤ 4*h by linarith),
-    if_neg (show ¬ 1-4*h ≤ x+η by linarith)]
+  simp only [guardedBit, ite_eq_right (show ¬ x+η ≤ 4*h by linarith),
+    ite_eq_right (show ¬ 1-4*h ≤ x+η by linarith)]
 
 /-- In the half-shift-last order, the hard override resolves the only
 ambiguous strip using the first bit. Its complement recovers the ordinary
@@ -466,32 +491,32 @@ theorem second_half_inverse (x η₀ η₁ h : ℝ) (e : ℝ → Bool)
   dsimp only
   rw [wrapped_half x hx]
   by_cases half : x < 1/2
-  · rw [if_pos half]
+  · rw [ite_eq_left half]
     constructor
     · intro hstrip
       have strip := abs_le.mp hstrip
       have left : x+η₀ ≤ 4*h := by linarith
-      rw [guardedBit, if_pos left]
+      rw [guardedBit, ite_eq_left left]
       change x+1/2+η₁-1/2+0 = x+η₁
       ring
     · intro hout
       rcases lt_abs.mp hout with hi | lo
-      · rw [halfInverse, if_neg (by linarith)]
+      · rw [halfInverse, ite_eq_right (by linarith)]
         ring
       · linarith [hx.1]
-  · rw [if_neg half]
+  · rw [ite_eq_right half]
     constructor
     · intro hstrip
       have strip := abs_le.mp hstrip
       have right : 1-4*h ≤ x+η₀ := by linarith
       have left : ¬ x+η₀ ≤ 4*h := by linarith
-      rw [guardedBit, if_neg left, if_pos right]
+      rw [guardedBit, ite_eq_right left, ite_eq_left right]
       change x-1/2+η₁-1/2+1 = x+η₁
       ring
     · intro hout
       rcases lt_abs.mp hout with hi | lo
       · linarith [hx.2]
-      · rw [halfInverse, if_pos (by linarith)]
+      · rw [halfInverse, ite_eq_left (by linarith)]
         ring
 
 #print axioms endpoint_transcript
@@ -528,5 +553,6 @@ theorem second_half_inverse (x η₀ η₁ h : ℝ) (e : ℝ → Bool)
 #print axioms both_order_cut_converse
 #print axioms first_half_inverse
 #print axioms guarded_bit_bulk
+#print axioms clip_correction_cost
 #print axioms second_half_inverse
 end M5.ModuloExact
