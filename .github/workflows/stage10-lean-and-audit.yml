@@ -76,7 +76,7 @@ jobs:
             --out "$RUNNER_TEMP/stage10_lean_verification.json"
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             echo "## Stage 10 Lean 4.36.0 Verification Summary" >> "$GITHUB_STEP_SUMMARY"
-            python -B -c 'import json, os, pathlib; d=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "stage10_lean_verification.json").read_text()); print(f"- Status: **{d[\"status\"]}** | Lean `{d[\"lean_version\"]}` | Theorems: **{d[\"total_theorems\"]}** | Axioms whitelist: `{d[\"allowed_axioms\"]}`")' >> "$GITHUB_STEP_SUMMARY"
+            python -B -c 'import json, os, pathlib; d=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "stage10_lean_verification.json").read_text()); print("- Status: **{}** | Lean `{}` | Theorems: **{}** | Axioms whitelist: `{}`".format(d["status"], d["lean_version"], d["total_theorems"], d["allowed_axioms"]))' >> "$GITHUB_STEP_SUMMARY"
           fi
 
   stage10-immutability-hygiene-and-replay:
@@ -124,7 +124,7 @@ jobs:
             --out "$RUNNER_TEMP/stage10_audit.json"
           if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
             echo "## Stage 10 Immutability, Hygiene & Replay Summary" >> "$GITHUB_STEP_SUMMARY"
-            python -B -c 'import json, os, pathlib; d=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "stage10_audit.json").read_text()); print(f"- Status: **{d[\"status\"]}** | HYGIENE_HITS: **{d[\"hygiene_hits\"]}** | Replays: `{d[\"replay_status\"]}` | Emit manifests: {len(d[\"emit_manifests_checked\"])}")' >> "$GITHUB_STEP_SUMMARY"
+            python -B -c 'import json, os, pathlib; d=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "stage10_audit.json").read_text()); print("- Status: **{}** | HYGIENE_HITS: **{}** | Replays: `{}` | Emit manifests: {}".format(d["status"], d["hygiene_hits"], d["replay_status"], len(d["emit_manifests_checked"])))' >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Confirm workspace remains clean after verification

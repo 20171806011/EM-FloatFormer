@@ -107,6 +107,25 @@ FORBIDDEN_EMIT_ROLES = frozenset(
 _HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 _HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 _BINARY_SUFFIXES = frozenset({".png", ".npz", ".npy", ".pt", ".pth", ".pdf", ".bin"})
+_GENERIC_SYSTEM_USERS = frozenset(
+    {
+        "runner",
+        "root",
+        "ubuntu",
+        "github",
+        "actions",
+        "vscode",
+        "codespace",
+        "admin",
+        "administrator",
+        "user",
+        "docker",
+        "circleci",
+        "jenkins",
+        "build",
+        "ci",
+    }
+)
 
 HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
     "drive_path": re.compile(r"(?i)(?<![A-Za-z0-9])[A-Z]:[/\\]"),
@@ -840,6 +859,8 @@ def check_hygiene(
     for env_key in ("USERNAME", "USER"):
         val = os.environ.get(env_key, "").strip()
         if val and val not in env_users:
+            if val.lower() in _GENERIC_SYSTEM_USERS:
+                continue
             if len(val) >= 4 or not val.isascii():
                 env_users.append(val)
     forbidden_terms = list(env_users) + [t for t in extra_forbidden_terms if t]
