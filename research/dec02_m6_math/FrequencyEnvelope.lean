@@ -22,7 +22,7 @@ private theorem parts {J : ℝ} (hJ : 1 ≤ J) :
   have hp : 0 < J := by linarith
   have h₁ := integrableOn_Ioi_rpow_of_lt (a := (-2:ℝ)) (by norm_num) zero_lt_one
   have con : ContinuousOn (fun t : ℝ => t ^ (-(1/2):ℝ)) (Icc 1 J) :=
-    continuousOn_id.rpow_const (fun t ht => Or.inl (by linarith [ht.1]))
+    continuousOn_id.rpow_const (fun t ht => Or.inl (by change t ≠ 0; linarith [ht.1]))
   have h₂ : IntegrableOn (fun t : ℝ => t ^ (-(1/2):ℝ)) (Ioc 1 J) :=
     con.integrableOn_Icc.mono_set Ioc_subset_Icc_self
   have h₃ := (integrableOn_Ioi_rpow_of_lt (a := (-(3/2):ℝ)) (by norm_num) hp).const_mul J
@@ -43,7 +43,7 @@ private theorem parts {J : ℝ} (hJ : 1 ≤ J) :
     nlinarith
   refine ⟨(i₁.add i₂).add i₃,?_⟩
   unfold positivePart
-  rw [integral_add (i₁.add i₂) i₃, integral_add i₁ i₂,
+  rw [integral_add (f := fun x => _ + _) (i₁.add i₂) i₃, integral_add i₁ i₂,
     integral_indicator measurableSet_Ioi, integral_indicator measurableSet_Ioc,
     integral_indicator measurableSet_Ioi, mid, tail, integral_Ioi_rpow_of_lt (by norm_num) zero_lt_one]
   norm_num
@@ -53,14 +53,13 @@ theorem profile_integral {J : ℝ} (hJ : 1 ≤ J) :
     Integrable (profile J) ∧ (∫ t, profile J t) ≤ 12*Real.sqrt J := by
   obtain ⟨hi,hb⟩ := parts hJ
   have reflect : Integrable (fun x => positivePart J (-x)) := by
-    exact (Measure.measurePreserving_neg (volume : Measure ℝ)).integrable_comp
-      (MeasurableEquiv.neg ℝ).measurableEmbedding |>.mpr hi
+    exact hi.comp_measurePreserving (Measure.measurePreserving_neg (volume : Measure ℝ))
   have low : Integrable ((Icc (-1:ℝ) 1).indicator (fun _ => (1:ℝ))) :=
     (integrable_indicator_iff measurableSet_Icc).mpr (integrableOn_const measure_Icc_lt_top.ne)
   have hs : 1 ≤ Real.sqrt J := by simpa using Real.sqrt_le_sqrt hJ
   refine ⟨(low.add hi).add reflect,?_⟩
   unfold profile
-  rw [integral_add (low.add hi) reflect, integral_add low hi, integral_indicator_const 1 measurableSet_Icc,
+  rw [integral_add (f := fun x => _ + _) (low.add hi) reflect, integral_add low hi, integral_indicator_const 1 measurableSet_Icc,
     integral_neg_eq_self, Real.volume_real_Icc_of_le (by norm_num)]
   simp only [smul_eq_mul, mul_one]
   linarith
@@ -72,13 +71,8 @@ theorem profile_symm (J x : ℝ) : profile J (-x) = profile J x := by
 
 theorem profile_low {J x : ℝ} (hJ : 1 ≤ J) (hx : |x| ≤ 1) : profile J x = 1 := by
   obtain ⟨hl,hr⟩ := abs_le.mp hx
-  simp [profile, positivePart, Set.indicator_of_mem (show x ∈ Icc (-1:ℝ) 1 from ⟨hl,hr⟩),
-    Set.indicator_of_notMem (show x ∉ Ioi (1:ℝ) from not_lt.mpr hr),
-    Set.indicator_of_notMem (show x ∉ Ioi J from not_lt.mpr (hr.trans hJ)),
-    Set.indicator_of_notMem (show -x ∉ Ioi (1:ℝ) from not_lt.mpr (by linarith)),
-    Set.indicator_of_notMem (show -x ∉ Ioi J from not_lt.mpr (by linarith)),
-    Set.indicator_of_notMem (show x ∉ Ioc (1:ℝ) J from fun h => (not_lt.mpr hr) h.1),
-    Set.indicator_of_notMem (show -x ∉ Ioc (1:ℝ) J from fun h => by linarith [h.1])]
+  simp only [profile, positivePart, indicator_apply, mem_Icc, mem_Ioi, mem_Ioc]
+  split_ifs <;> first | norm_num | exfalso; grind
 
 #print axioms profile_integral
 #print axioms profile_low

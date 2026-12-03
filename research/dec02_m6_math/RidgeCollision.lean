@@ -116,9 +116,9 @@ def endpointEvent (L a₀ a₁ e : ℝ) (g₀ g₁ : ℝ → ℝ) : Set Source :
   {p | p ∈ cube L ∧ |g₀ (p.1-a₀*p.2.1) - p.2.2| ≤ e ∧
     |g₁ (p.1-a₁*p.2.1) - (p.2.2-(p.2.1+Real.exp p.2.1))| ≤ e}
 
-private def shear (a : ℝ) (p : Source) : Source := (p.1-a*p.2.1,p.2)
+def shear (a : ℝ) (p : Source) : Source := (p.1-a*p.2.1,p.2)
 
-private theorem shear_preserving (a : ℝ) : MeasurePreserving (shear a) volume volume := by
+theorem shear_preserving (a : ℝ) : MeasurePreserving (shear a) volume volume := by
   let g (p : ℝ × ℝ) (v : ℝ) := v + (-(a*p.1))
   have hm : Measurable (Function.uncurry g) := by
     change Measurable (fun p : (ℝ × ℝ) × ℝ => p.2 + (-(a*p.1.1)))
@@ -131,7 +131,7 @@ private theorem shear_preserving (a : ℝ) : MeasurePreserving (shear a) volume 
   have back : MeasurePreserving (@Prod.swap (ℝ × ℝ) ℝ) volume volume := Measure.measurePreserving_swap
   exact back.comp (hp.comp sw)
 
-private theorem in_box {a L : ℝ} {p : Source} (hp : p ∈ cube L) :
+theorem in_box {a L : ℝ} {p : Source} (hp : p ∈ cube L) :
     p.1-a*p.2.1 ∈ Icc (-((1+|a|)*L)) ((1+|a|)*L) := by
   obtain ⟨hv,hs,_⟩ := hp
   apply abs_le.mp

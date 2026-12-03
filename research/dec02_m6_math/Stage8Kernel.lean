@@ -16,8 +16,8 @@ noncomputable section
 
 private def base (u : ℝ) := (u+1)*(2-u)
 def window (u : ℝ) := (base u)^2
-private def wind₁ (u : ℝ) := 2*(base u)*(1-2*u)
-private def wind₂ (u : ℝ) := 2*(1-2*u)^2 - 4*(base u)
+def wind₁ (u : ℝ) := 2*(base u)*(1-2*u)
+def wind₂ (u : ℝ) := 2*(1-2*u)^2 - 4*(base u)
 def phase (ω η u : ℝ) := ω*(u+Real.exp u)+η*u
 def K (ω η : ℝ) := kernel window (phase ω η) (-1) 2
 
@@ -38,13 +38,13 @@ private theorem wind₁_deriv (x : ℝ) : HasDerivAt wind₁ (wind₂ x) x := by
 private theorem wind₁_cont : Continuous wind₁ := continuous_iff_continuousAt.mpr
   (fun x => (wind₁_deriv x).continuousAt)
 private theorem wind₂_cont : Continuous wind₂ := by unfold wind₂ base; fun_prop
-private theorem window_cont : Continuous window := continuous_iff_continuousAt.mpr
+theorem window_cont : Continuous window := continuous_iff_continuousAt.mpr
   (fun x => (window_deriv x).continuousAt)
 
 private theorem abs_sub_sum (x y : ℝ) : |x-y| ≤ |x|+|y| := by
   simpa only [Real.norm_eq_abs] using norm_sub_le x y
 
-private theorem window_bounds (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 2) :
+theorem window_bounds (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 2) :
     |window x| ≤ 81 ∧ |wind₁ x| ≤ 54 ∧ |wind₂ x| ≤ 54 := by
   have h1 : |x+1| ≤ 3 := abs_le.mpr ⟨by linarith [hx.1], by linarith [hx.2]⟩
   have h2 : |2-x| ≤ 3 := abs_le.mpr ⟨by linarith [hx.2], by linarith [hx.1]⟩
@@ -164,8 +164,8 @@ theorem low_frequency (ω η : ℝ) (hω : ω ≠ 0) (hη : |η| ≤ |ω|/2) :
     have hs := hrB x
     dsimp only [q']
     apply (abs_add_le _ _).trans
-    apply (add_le_add_right (abs_sub_sum _ _) _).trans
-    apply (add_le_add_right (add_le_add_right (abs_sub_sum _ _) _) _).trans
+    apply (add_le_add_left (abs_sub_sum _ _) _).trans
+    apply (add_le_add_left (add_le_add_left (abs_sub_sum _ _) _) _).trans
     simp only [abs_mul,abs_pow,abs_ofNat, abs_of_pos (Real.exp_pos x)]
     gcongr <;> norm_num
   have h := kernel_ibp_twice (a := (-1:ℝ)) (b := 2) (by norm_num)

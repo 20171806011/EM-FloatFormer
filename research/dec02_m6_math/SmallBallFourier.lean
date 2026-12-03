@@ -23,10 +23,14 @@ theorem small_ball {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMea
     (spec : Integrable (fun t => ‖characteristic μ f t‖)) :
     μ.real {x | |f x| ≤ e} ≤ 2*e*(∫ t, ‖characteristic μ f t‖) := by
   let b : ℝ≥0 := ⟨(e⁻¹)^2, by positivity⟩
-  have hb : b ≠ 0 := by dsimp [b]; exact ne_of_gt (by positivity)
+  have hb : b ≠ 0 := by
+    intro hb
+    have hz := congrArg NNReal.toReal hb
+    change (e⁻¹)^2 = 0 at hz
+    exact (pow_ne_zero _ (inv_ne_zero he.ne')) hz
   let γ := gaussianReal 0 b
   let S := {x | |f x| ≤ e}
-  have hs : MeasurableSet S := measurableSet_le hf.abs measurable_const
+  have hs : MeasurableSet S := measurableSet_le hf.norm measurable_const
   have hg (x : X) : (charFun γ (f x)).re = Real.exp (-((b:ℝ)*(f x)^2)/2) := by
     rw [charFun_gaussianReal]
     simp only [ofReal_zero, mul_zero, zero_mul, zero_sub]
@@ -36,8 +40,9 @@ theorem small_ball {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMea
     rw [hg]
     by_cases hx : x ∈ S
     · rw [indicator_of_mem hx]
+      change |f x| ≤ e at hx
       have hsq : (f x)^2 ≤ e^2 := sq_le_sq.mpr (by simpa [abs_of_pos he] using hx)
-      have hscale : (b:ℝ)*e^2 = 1 := by dsimp [b]; field_simp
+      have hscale : (b:ℝ)*e^2 = 1 := by change (e⁻¹)^2*e^2=1; field_simp
       have h := mul_le_mul_of_nonneg_left hsq b.coe_nonneg
       linarith [Real.add_one_le_exp (-((b:ℝ)*(f x)^2)/2)]
     · rw [indicator_of_notMem hx]; positivity
@@ -60,14 +65,15 @@ theorem small_ball {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsFiniteMea
   rw [integral_integral_swap swappable] at integrals
   change μ.real S * (1/2) ≤ (∫ t, characteristic μ f t ∂γ).re at integrals
   have peak : (Real.sqrt (2*Real.pi*(b:ℝ)))⁻¹ ≤ e := by
-    have hπ : 1 ≤ 2*Real.pi := by linarith [Real.pi_gt_three]
+    have hπ : 1 ≤ 2*Real.pi := by linarith [Real.one_le_pi_div_two]
     have hroot : e⁻¹ ≤ Real.sqrt (2*Real.pi*(b:ℝ)) := by
       apply Real.le_sqrt_of_sq_le
-      exact (by simpa [b] using mul_le_mul_of_nonneg_right hπ b.coe_nonneg)
+      change (b:ℝ) ≤ 2*Real.pi*b
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hπ b.coe_nonneg
     simpa [inv_inv] using inv_anti₀ (inv_pos.mpr he) hroot
   have hint : (∫ t, ‖characteristic μ f t‖ ∂γ) ≤ e*(∫ t, ‖characteristic μ f t‖) := by
     rw [integral_gaussianReal_eq_integral_smul hb, ← integral_const_mul]
-    apply integral_mono_of_nonneg _ (spec.const_mul e)
+    refine integral_mono_of_nonneg ?_ (spec.const_mul e) ?_
     · exact Filter.Eventually.of_forall (fun t => mul_nonneg (gaussianPDFReal_nonneg ..) (norm_nonneg _))
     · exact Filter.Eventually.of_forall (fun t => mul_le_mul_of_nonneg_right
         ((GaussianBins.pdf_le_peak 0 b t).trans peak) (norm_nonneg _))

@@ -36,7 +36,7 @@ private theorem count_rank (ts : List ℝ) (x : ℝ) :
   induction ts with
   | nil => rfl
   | cons c ts ih =>
-    by_cases h : c ≤ x <;> simp [List.countP_cons, GaussianBins.rank, h, ih, Nat.add_comm]
+    by_cases h : c ≤ x <;> simp [GaussianBins.rank, h, ih, Nat.add_comm]
 
 theorem reader_step {k s R : ℕ} (m : Reader k (2^s) ℝ ℝ) (T : ℕ) (bank : List ℝ)
     (words : bank.length ≤ R) (covers : ∀ c ∈ cuts m T, c ∈ bank) :
@@ -45,6 +45,7 @@ theorem reader_step {k s R : ℕ} (m : Reader k (2^s) ℝ ℝ) (T : ℕ) (bank :
   let J := min (capacity k s T) (R+1)
   refine ⟨ts,short,fun n => if h : n < J then out ⟨n,h⟩ else 0,fun x => ?_⟩
   have h : GaussianBins.rank ts x < J := (GaussianBins.rank_le_length ts x).trans_lt short
+  change ParallelADC.read m x T = (if hn : GaussianBins.rank ts x < J then out ⟨_,hn⟩ else 0)
   rw [eq, dite_eq_left h]
   congr 1
   apply Fin.ext
@@ -57,12 +58,12 @@ theorem Step.measurable {J : ℕ} {f : ℝ → ℝ} (h : Step J f) : Measurable 
 
 theorem measurable_tube {a : Bool → ℝ} {g : Bool → ℝ → ℝ}
     (hg : ∀ t, Measurable (g t)) (e : ℝ) : MeasurableSet (tube a g e) := by
-  have ht (t : Bool) : Measurable (target t) := by cases t <;> unfold target <;> simp only <;> fun_prop
+  have ht (t : Bool) : Measurable (target t) := by cases t <;> simp [target] <;> fun_prop
   have h (t : Bool) : Measurable (residual a g t) := by
     unfold residual
     exact ((hg t).comp (by fun_prop)).sub ((ht t).comp measurable_snd)
-  exact (measurableSet_le (h false).abs measurable_const).inter
-    (measurableSet_le (h true).abs measurable_const)
+  exact (measurableSet_le (h false).norm measurable_const).inter
+    (measurableSet_le (h true).norm measurable_const)
 
 /-- A deterministic geometric inequality. It quantifies over one fixed pair of
 step functions and source points only. The offset is frozen before integration. -/
@@ -97,8 +98,9 @@ theorem collision_mass {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProba
       apply mem_iUnion.mpr
       refine ⟨encode x,?_⟩
       change ¬ 4*r^2 ≤ (e (encode x) false x)^2 + (e (encode x) true x)^2 at h
-      constructor <;> exact (abs_lt_of_sq_lt_sq (by nlinarith [sq_nonneg (e (encode x) true x),
-        sq_nonneg (e (encode x) false x)]) (by positivity)).le
+      have h0 : (e (encode x) false x)^2 < (2*r)^2 := by nlinarith [sq_nonneg (e (encode x) true x)]
+      have h1 : (e (encode x) true x)^2 < (2*r)^2 := by nlinarith [sq_nonneg (e (encode x) false x)]
+      exact ⟨(abs_lt_of_sq_lt_sq h0 (by positivity)).le, (abs_lt_of_sq_lt_sq h1 (by positivity)).le⟩
   have hsum := (measureReal_mono (μ := μ) cover).trans (measureReal_union_le bad (⋃ m, good m))
   rw [measureReal_univ_eq_one] at hsum
   have hrest := measureReal_iUnion_fintype_le (μ := μ) good
@@ -116,6 +118,7 @@ theorem joint_bound (src : Measure Source) [IsProbabilityMeasure src] (variance 
       _ ≤ ∫⁻ _ : ℝ, ENNReal.ofReal B ∂gaussianReal 0 variance := by
         apply lintegral_mono
         intro z
+        change src (Prod.mk z ⁻¹' S) ≤ ENNReal.ofReal B
         rw [← ofReal_measureReal (μ := src)]
         exact ENNReal.ofReal_le_ofReal (per z)
       _ = _ := by simp
