@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          toolchain=$(cat "$TARGET/lean-toolchain")
+          toolchain=$(tr -d '\r\n' < "$TARGET/lean-toolchain")
           test "$toolchain" = leanprover/lean4:v4.36.0
           if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
             curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -49,7 +49,7 @@ jobs:
           elan toolchain install "$toolchain"
           export ELAN_TOOLCHAIN="$toolchain"
           echo "ELAN_TOOLCHAIN=$toolchain" >> "$GITHUB_ENV"
-          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' "$TARGET"/*.lean | sort -u)
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {sub(/\r$/,"",$2); print $2}' "$TARGET"/*.lean | sort -u)
           if (( ${#imports[@]} )); then
             mkdir -p "$HOME/mathlib_v436"
             cd "$HOME/mathlib_v436"
