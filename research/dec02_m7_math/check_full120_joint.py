@@ -164,7 +164,8 @@ def lean_panel(name, p, rows, fixed, book):
             f"def bounds : List (Int × Int) :=\n      {rhs}\n"
             f"theorem counts : (successes rows {a0} {a1}, successes rows {mask(fixed)} {mask(fixed)})"
             f" = ({active}, {baseline}) := by rfl\n"
-            f"theorem primal : curve ({g}) hi lo = bounds := by rfl\n"
+            f"theorem primal : curve ({g}) hi lo = bounds :=\n"
+            f"  (fastCurve_eq_curve ({g}) hi lo).symm.trans (show fastCurve ({g}) hi lo = bounds from rfl)\n"
             f"theorem dual : (legalPrices down && legalPrices up) = true ∧\n"
             f"    dualCurve ({g}) hi lo down up = bounds := ⟨by rfl, by rfl⟩\n"
             f"#print axioms counts\n#print axioms primal\n#print axioms dual\nend {name}\n")

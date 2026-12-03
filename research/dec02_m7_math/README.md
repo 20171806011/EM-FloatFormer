@@ -115,4 +115,15 @@ $$
 
 固定版本为 Lean 4.36.0 和 Mathlib 提交 fc4f59e577feb1a4956671bc04ac18aaaf8cd842。Ubuntu 24.04 工作流取回所有归档分支，按实际 import 获得预编译依赖，按依赖顺序以警告即错误编译每个本地模块，并由 leanchecker 逐模块回放。编译输出与逐模块公理报告同时核对。[工作流](../../.github/workflows/dec03-m7-lean-ci.yml) · [跨平台验证器](verify_all.py) · [内核与数值核验记录](verification.txt)
 
+分支推送会自动从原始 OFDM 网格重放 120 包，从证书中重算其余各折，并核对所有旧算例。全录制重放的工作流输入为 `raw_replay=true`，读取 OFDM、Pluto 与 CTTC 的公开文件并验证各自的固定散列。本次从原始录制恢复 11 个完整折和 11 个子面板的运行保存了两个生成文件。[全录制重放日志](https://github.com/20171806011/EM-FloatFormer/actions/runs/47000443391/job/143891285760)
+
+在工作流的仓库检出目录中，以下命令分别执行离散证书核验和完整内核回放。后一条使用工作流导出的 `MATHLIB_LP`。要从已准备好的原始数据根目录重新生成两个证书文件，可执行 `python3 -B check_full120_joint.py --regenerate --data-root "$DATA_ROOT"`。
+
+```sh
+git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+cd research/dec02_m7_math
+python3 -B check_full120_joint.py --check
+./verify.sh
+```
+
 数据档案与证明之间的接口分为三部分。公开字节的 SHA-256、原始信号处理、码本复算和逐 ID 对照由 Python 完成。Lean 的具体算例覆盖进入证书的离散数据、整行原始端点与对偶端点。概率定理需要各自写明的移位半径、误差模型或会话独立性；一次录制本身不能估计新采集的这些参数。旧六模板案例仍可复现，导频半径 2 时净题数区间为 [1,3]，半径 5 时为 [−1,3]。[Assignment](Assignment.lean) · [Pilot](Pilot.lean) · [Quantized](Quantized.lean) · [Exchange](Exchange.lean)
