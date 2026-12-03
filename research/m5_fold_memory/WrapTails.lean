@@ -41,7 +41,8 @@ theorem clipPenalty_limit : Tendsto clipPenalty atTop (𝓝 0) := by
       simpa using pow_le_pow_left₀ (le_max_left _ _) hu 2)
   · exact ae_of_all _ fun (g : ℝ × ℝ) => tendsto_const_nhds.congr' (by
       filter_upwards [eventually_ge_atTop |g.2|] with D hD
-      simp [F, max_eq_left (sub_nonpos.mpr hD)])
+      simp only [F, max_eq_left (sub_nonpos.mpr hD), zero_pow (by decide : 2 ≠ 0),
+        ENNReal.ofReal_zero])
 
 theorem guardMoment_ne_top (D : ℝ) : guardMoment D ≠ ∞ := by
   let c := ENNReal.ofReal (2*D^2)

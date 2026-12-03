@@ -255,6 +255,26 @@ def gaussian_kink():
     return {"equal_slopes": round(constant, 10), "opposite_slopes": round(kink, 10)}
 
 
+def wrap_mask():
+    """Posterior gain from direct Gaussian cell probabilities for one periodic partition."""
+    period = 2*pi*sqrt(2)
+    n = 512
+    gain = 0.0
+    for i in range(n):
+        y = period*(i+0.5)/n
+        p = 0.0
+        derivative = 0.0
+        for k in range(-4, 6):
+            left = (k*period-period/4-y)/sqrt(2)
+            right = (k*period+period/4-y)/sqrt(2)
+            p += (erfc(-right/sqrt(2))-erfc(-left/sqrt(2)))/2
+            derivative += (exp(-left**2/2)-exp(-right**2/2))/(2*sqrt(pi))
+        gain += derivative**2/(p*(1-p)*n)
+    # The conditional mean dominates the explicit sine correction for this mask.
+    assert 4/(pi**2*exp(1))-1e-10 <= gain <= 1/pi+1e-10
+    return {"single_cosine_mask_normalized_risk": round(1-gain, 10)}
+
+
 def late_reads():
     """Check the extremal family against DP and count each path edge directly."""
     output = {}
@@ -329,6 +349,7 @@ def main():
     out['affine_posterior_cases'] = affine_checks()
     out['gaussian_touching_error_by_inverse_sigma'] = gaussian_crossings()
     out['gaussian_scalar_cubic_coefficients'] = gaussian_kink()
+    out['periodic_wrap_posterior'] = wrap_mask()
     out['three_by_three_subsets'] = audit_grid()
     out['canonical_simple_tables'] = minimal_simple_adaptive_gain()
     print(json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True))

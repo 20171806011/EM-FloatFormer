@@ -51,10 +51,14 @@ theorem normal_shift_moment (b s : ℝ) :
   have hb : Integrable (fun z : ℝ => b^2 + (2*b*s)*z) μ :=
     (integrable_const _).add (h₁.const_mul _)
   have hlin : Integrable (fun z : ℝ => (2*b*s)*z) μ := h₁.const_mul _
+  have hzero : (∫ z : ℝ, (2*b*s)*z ∂μ) = 0 := by
+    rw [integral_const_mul (2*b*s) (fun z : ℝ => z), show μ = gaussianReal 0 1 from rfl,
+      integral_id_gaussianReal, mul_zero]
   have hc : Integrable (fun z : ℝ => s^2*z^2) μ := h₂.const_mul _
   rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun z => sq_nonneg _), he,
     integral_add hb hc, integral_add (f := fun _ : ℝ => b^2) (integrable_const _) hlin]
-  simp [integral_const_mul, integral_id_gaussianReal, μ, hv]
+  rw [hzero]
+  simp [integral_const_mul, μ, hv]
 
 /-- Error in the mean of the raw second-read estimator. Its first-read
 message is label(header y), with the action for the late query absorbed into
@@ -169,8 +173,8 @@ theorem covered_full_uniform {M Q : Type*} {n : ℕ}
     apply hh.trans
     calc
       _ ≤ ENNReal.ofReal (s^2)+4*ENNReal.ofReal (4*s^2) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left (header_tail_quadratic s) zero_le) _
-      _ = _ := by
+        add_le_add le_rfl (mul_le_mul_of_nonneg_left (header_tail_quadratic s) zero_le)
+      _ = ENNReal.ofReal (17*s^2) := by
         rw [← ENNReal.ofReal_ofNat (n := 4), ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 4),
           ← ENNReal.ofReal_add (sq_nonneg _) (by positivity)]
         congr 1
@@ -260,6 +264,32 @@ theorem full_uniform_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2)
       norm_num
     _ ≤ _ := by simpa only [mul_add, ← two_mul, ← mul_assoc, show (2:ℝ≥0∞)*2=4 by norm_num] using hh'
 
+/-- The testing lower bound for every measurable decoder and action rule.
+Infinite second moments are allowed. -/
+theorem measurable_protocol_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2) (c : ℝ)
+    (linear : ℝ → Bool) (dec : ℝ → ℝ → ℝ) (hl : Measurable linear)
+    (hd : Measurable (Function.uncurry dec)) :
+    ENNReal.ofReal (s^2/2 * (phi 4)^2) ≤
+      4 * ∫⁻ u in Icc (-1:ℝ) 1, pointRisk c s linear dec u := by
+  let g := fun p : (ℝ × ℝ) × ℝ => sampleLoss (c+p.1.1) ((c+p.1.1^2)/s)
+    (mean₂ c s linear p.1.1) dec p.1.2 p.2
+  have hm : Measurable g := by
+    have hu : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.1) := measurable_fst.fst
+    have hw : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.2) := measurable_fst.snd
+    have hdec : Measurable (fun p : (ℝ × ℝ) × ℝ => dec p.1.2 p.2) :=
+      hd.comp (hw.prodMk measurable_snd)
+    have hchoice : MeasurableSet {p : (ℝ × ℝ) × ℝ | linear p.1.2 = true} :=
+      (hl.comp hw) (measurableSet_singleton true)
+    have hpost : Measurable (fun p : (ℝ × ℝ) × ℝ => mean₂ c s linear p.1.1 p.1.2) :=
+      (measurable_const.add (Measurable.ite hchoice hu (hu.pow_const 3))).div_const s
+    exact (ENNReal.measurable_ofReal.comp (((hdec.sub (measurable_const.add hu)).pow_const 2).mul
+      ((phi_continuous.measurable.comp (hw.sub ((measurable_const.add (hu.pow_const 2)).div_const s))).mul
+        (phi_continuous.measurable.comp (measurable_snd.sub hpost)))))
+  have h₁ := hm.lintegral_prod_right' (ν := (volume : Measure ℝ))
+  exact full_uniform_lower hs hs' c linear dec
+    (fun u _ w => hm.comp (measurable_const.prodMk measurable_id))
+    (fun u _ => h₁.comp (measurable_const.prodMk measurable_id)) h₁.lintegral_prod_right'
+
 /-- Sum of the query risks at fixed radius for a tagged site. The first noise
 w determines the sole stored message. The second read is c+s*z, so the
 decoder estimates the centered target by subtracting c. -/
@@ -312,5 +342,6 @@ theorem uncovered_full_uniform {M Q : Type*} [Fintype Q] (good : M → Q → Boo
 #print axioms neighbor_bounds
 #print axioms shifted_half
 #print axioms full_uniform_lower
+#print axioms measurable_protocol_lower
 #print axioms uncovered_full_uniform
 end M5.GaussianCenter

@@ -235,6 +235,60 @@ theorem oracle_optimal (L a b z d₀ d₁ : ℝ) (hL : 0<L) :
   exact add_le_add (le_add_of_nonneg_right (mul_nonneg (mass_positive _ _ _ hn).le (sq_nonneg _)))
     (le_add_of_nonneg_right (mul_nonneg (mass_positive _ _ _ hL).le (sq_nonneg _)))
 
+/-- The independent noise sample appears explicitly in this source integral.
+The uniform-u prior and the physical-target scaling are outside the two sums. -/
+def generated (l r a : ℝ) (d : ℝ → ℝ) : ℝ≥0∞ :=
+  ∫⁻ u in Ioc l r, ∫⁻ e : ℝ, ENNReal.ofReal ((d (u+e)-a*u)^2*phi e)
+
+def jointKernel (a : ℝ) (d : ℝ → ℝ) (z u : ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal ((d z-a*u)^2*phi (z-u))
+
+theorem jointKernel_measurable (a : ℝ) (d : ℝ → ℝ) (hd : Measurable d) :
+    Measurable (Function.uncurry (jointKernel a d)) :=
+  ((((hd.comp measurable_fst).sub (measurable_const.mul measurable_snd)).pow_const 2).mul
+    (phi_continuous.measurable.comp (measurable_fst.sub measurable_snd))).ennreal_ofReal
+
+theorem loss_kernel (l r a z : ℝ) (h : l≤r) (d : ℝ → ℝ) :
+    ENNReal.ofReal (loss l r a z (d z)) = ∫⁻ u in Ioc l r, jointKernel a d z u := by
+  unfold loss jointKernel
+  rw [intervalIntegral.integral_of_le h, ofReal_integral_eq_lintegral_ofReal]
+  · have c : Continuous (fun u : ℝ => (d z-a*u)^2*phi (z-u)) :=
+      ((continuous_const.sub (continuous_const.mul continuous_id)).pow 2).mul
+        (phi_continuous.comp (continuous_const.sub continuous_id))
+    exact (c.intervalIntegrable l r).1
+  · exact ae_of_all _ fun u => mul_nonneg (sq_nonneg _) (phi_pos _).le
+
+theorem kernel_generated (l r a : ℝ) (d : ℝ → ℝ) (hd : Measurable d) :
+    (∫⁻ z : ℝ, ∫⁻ u in Ioc l r, jointKernel a d z u) = generated l r a d := by
+  rw [lintegral_lintegral_swap (jointKernel_measurable a d hd).aemeasurable]
+  unfold generated
+  apply lintegral_congr
+  intro u
+  rw [← lintegral_add_right_eq_self (μ := volume) (fun z => jointKernel a d z u) u]
+  apply lintegral_congr
+  intro e
+  simp [jointKernel,add_comm e u]
+
+theorem risk_from_source (σ a b : ℝ) (d : ℝ → ℝ) (hσ : 0<σ) (hd : Measurable d) :
+    risk σ a b d = ENNReal.ofReal (σ^3/2) *
+      (generated (-(1/σ)) 0 a d + generated 0 (1/σ) b d) := by
+  let L := 1/σ
+  have hL : 0<L := by dsimp [L]; positivity
+  have hl : -L≤0 := by linarith
+  have eq (z : ℝ) : ENNReal.ofReal (jointLoss L a b z (d z)) =
+      (∫⁻ u in Ioc (-L) 0, jointKernel a d z u) + ∫⁻ u in Ioc 0 L, jointKernel b d z u := by
+    rw [jointLoss, ENNReal.ofReal_add (loss_nonneg _ _ _ _ _ hl) (loss_nonneg _ _ _ _ _ hL.le),
+      loss_kernel _ _ _ _ hl d, loss_kernel _ _ _ _ hL.le d]
+  unfold risk
+  change ENNReal.ofReal (σ^3/2)*(∫⁻ z, ENNReal.ofReal (jointLoss L a b z (d z))) = _
+  simp_rw [eq]
+  rw [lintegral_add_left ((jointKernel_measurable a d hd).lintegral_prod_right
+      (ν := volume.restrict (Ioc (-L) 0))), kernel_generated _ _ _ _ hd, kernel_generated _ _ _ _ hd]
+
+#print axioms jointKernel_measurable
+#print axioms loss_kernel
+#print axioms kernel_generated
+#print axioms risk_from_source
 #print axioms tail_strict
 #print axioms tail_limits
 #print axioms gain_limit

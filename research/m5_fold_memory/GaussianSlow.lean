@@ -1,11 +1,13 @@
-import GaussianCenter
+import GaussianFold
+import ModuloExact
+import Mathlib.MeasureTheory.Function.Floor
 
 /-! A one-message decoder for all finitely many quadratic fold centers.
 The second read identifies the center and selects the appropriate inverse.
 All reported risks integrate the actual unbounded noise, including tag errors. -/
 noncomputable section
 namespace M5.GaussianSlow
-open MeasureTheory ProbabilityTheory Set M5.GaussianFold M5.GaussianCenter
+open MeasureTheory ProbabilityTheory Set M5.GaussianFold
 open scoped ENNReal
 
 def clip (t : ℝ) := min 1 (max (-1) t)
@@ -37,11 +39,14 @@ theorem cubeDecode_neg (y : ℝ) : cubeDecode (-y) = -cubeDecode y := by
   unfold cubeDecode; rw [neg_neg]; ring
 
 /-- The header used for the second read has its windows centered at 4i. -/
+def postHeader (n : ℕ) (y : ℝ) : Fin (n+1) :=
+  ⟨⌊(y+2)/4⌋₊ % (n+1), Nat.mod_lt _ (Nat.succ_pos _)⟩
+
 theorem post_header_correct {n : ℕ} (i : Fin (n+1)) {r e : ℝ}
-    (hr : |r| ≤ 1) (he : |e| ≤ 1/2) : header n (4*(i.val:ℝ)+r+e+1) = i := by
+    (hr : |r| ≤ 1) (he : |e| ≤ 1/2) : postHeader n (4*(i.val:ℝ)+r+e) = i := by
   have ha := abs_le.mp hr
   have hb := abs_le.mp he
-  let y := (4*(i.val:ℝ)+r+e+1+1)/4
+  let y := (4*(i.val:ℝ)+r+e+2)/4
   have hlo : (i.val:ℝ) ≤ y := by dsimp [y]; linarith [ha.1,hb.1]
   have hhi : y < (i.val:ℝ)+1 := by dsimp [y]; linarith [ha.2,hb.2]
   have hf : ⌊y⌋₊ = i.val := (Nat.floor_eq_iff ((Nat.cast_nonneg _).trans hlo)).2 ⟨hlo,hhi⟩
@@ -52,8 +57,20 @@ theorem post_header_correct {n : ℕ} (i : Fin (n+1)) {r e : ℝ}
 /-- The action can be any fixed admissible action for the revealed query.
 Only the function 'linear' for that action and the noisy scalar are used. -/
 def decode {n : ℕ} (linear : Fin (n+1) → Bool) (y : ℝ) : ℝ :=
-  let j := header n (y+1)
+  let j := postHeader n y
   4*(j.val:ℝ)+clip (inverse (linear j) (y-4*(j.val:ℝ)))
+
+theorem decode_measurable {n : ℕ} (linear : Fin (n+1) → Bool) : Measurable (decode linear) := by
+  let project : ℕ → Fin (n+1) := fun k => ⟨k % (n+1), Nat.mod_lt _ (Nat.succ_pos _)⟩
+  have hm : Measurable (postHeader n) := (measurable_of_countable project).comp
+    (Nat.measurable_floor.comp ((measurable_id.add_const 2).div_const 4))
+  have hc : Measurable fun y => 4*((postHeader n y).val:ℝ) :=
+    (measurable_of_countable (fun k : Fin (n+1) => 4*(k.val:ℝ))).comp hm
+  have hcond : MeasurableSet {y | linear (postHeader n y) = true} :=
+    ((measurable_of_countable linear).comp hm) (measurableSet_singleton true)
+  have hclip : Continuous clip := continuous_const.min (continuous_const.max continuous_id)
+  exact hc.add (hclip.measurable.comp (Measurable.ite hcond (measurable_id.sub hc)
+    (cubeDecode_continuous.measurable.comp (measurable_id.sub hc))))
 
 def loss {n : ℕ} (linear : Fin (n+1) → Bool) (i : Fin (n+1)) (u e : ℝ) : ℝ :=
   (decode linear (4*(i.val:ℝ)+signal (linear i) u+e) - (4*(i.val:ℝ)+u))^2
@@ -61,7 +78,7 @@ def loss {n : ℕ} (linear : Fin (n+1) → Bool) (i : Fin (n+1)) (u e : ℝ) : �
 theorem loss_max {n : ℕ} (linear : Fin (n+1) → Bool) (i : Fin (n+1)) {u : ℝ}
     (hu : u ∈ Icc (-1:ℝ) 1) (e : ℝ) : loss linear i u e ≤ (4*(n:ℝ)+2)^2 := by
   let y := 4*(i.val:ℝ)+signal (linear i) u+e
-  let j := header n (y+1)
+  let j := postHeader n y
   let v := clip (inverse (linear j) (y-4*(j.val:ℝ)))
   have hv : v ∈ Icc (-1:ℝ) 1 := clip_mem _
   have hi : (i.val:ℝ) ≤ n := by exact_mod_cast Nat.le_of_lt_succ i.isLt
@@ -170,12 +187,13 @@ theorem one_message_upper {n : ℕ} (linear : Fin (n+1) → Bool) (i : Fin (n+1)
       exact ENNReal.ofReal_le_ofReal (loss_on_guard linear i (hu t ht) (le_of_not_gt hz))
   have h := lintegral_mono (μ := gaussianReal 0 1) hb
   rw [lintegral_add_right _ (measurable_const.indicator hE), lintegral_indicator_const hE] at h
-  exact h.trans (add_le_add_right (noise_integral s) _)
+  exact h.trans (add_le_add (noise_integral s) le_rfl)
 
 #print axioms clip_mem
 #print axioms clip_error
 #print axioms cubeDecode_neg
 #print axioms post_header_correct
+#print axioms decode_measurable
 #print axioms loss_max
 #print axioms loss_on_guard
 #print axioms cube_half_ennreal

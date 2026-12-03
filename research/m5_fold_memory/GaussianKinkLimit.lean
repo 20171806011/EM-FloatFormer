@@ -144,6 +144,7 @@ theorem mass_reflect (l r z : ℝ) : mass (-r) (-l) (-z) = mass l r z := by
   rw [←intervalIntegral.integral_comp_neg (f := fun u : ℝ => phi (-z-u))]
   apply intervalIntegral.integral_congr
   intro u _
+  change phi (-z- -u) = phi (z-u)
   unfold phi
   rw [show (-z- -u)^2 = (z-u)^2 by ring]
 
@@ -270,6 +271,31 @@ theorem coefficient_positive (a b : ℝ) (hne : a≠0 ∨ b≠0) :
     (sq_pos_of_ne_zero hz)).ne'
   exact div_pos (integral_pos_of_integrable_nonneg_ne_zero cf hfi nn hz') (by norm_num)
 
+theorem cubic_comparison (a b : ℝ) (hne : a≠0 ∨ b≠0) :
+    ∃ c C : ℝ, 0<c ∧ ∀ᶠ σ : ℝ in 𝓝[>] 0,
+      oracleRisk σ a b + ENNReal.ofReal (c*σ^3) ≤ risk σ a b (pooled (1/σ) a b) ∧
+      risk σ a b (pooled (1/σ) a b) ≤ oracleRisk σ a b + ENNReal.ofReal (C*σ^3) := by
+  let v := (∫ z : ℝ, tail z*(1-tail z)*(contrast a b z)^2)/2
+  have hv : 0<v := coefficient_positive a b hne
+  have conv : Tendsto (fun σ => coefficientAt σ a b) (𝓝[>] 0) (𝓝 v) := coefficient_limit a b
+  refine ⟨v/2,2*v,by linarith,?_⟩
+  have nearby := conv.eventually (Ioo_mem_nhds (by linarith : v/2<v) (by linarith : v<2*v))
+  have scale : Tendsto (fun σ : ℝ => 1/σ) (𝓝[>] 0) atTop := by simpa using
+    (tendsto_inv_nhdsGT_zero : Tendsto (fun σ : ℝ => σ⁻¹) (𝓝[>] 0) atTop)
+  filter_upwards [self_mem_nhdsWithin, nearby, scale.eventually (eventually_ge_atTop 1)] with σ hσ hc hL
+  have hp : 0<σ := hσ
+  rw [risk_with_coefficient σ a b hp hL]
+  constructor
+  · apply add_le_add le_rfl
+    apply ENNReal.ofReal_le_ofReal
+    rw [mul_comm (v/2)]
+    exact mul_le_mul_of_nonneg_left hc.1.le (by positivity)
+  · apply add_le_add le_rfl
+    apply ENNReal.ofReal_le_ofReal
+    rw [mul_comm (2*v)]
+    exact mul_le_mul_of_nonneg_left hc.2.le (by positivity)
+
+#print axioms cubic_comparison
 #print axioms contrast_nonzero
 #print axioms coefficient_positive
 #print axioms bell_second_integrable

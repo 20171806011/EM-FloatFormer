@@ -47,12 +47,13 @@ theorem exit_mass {s : ℝ} (hs : 0 < s) (t : ℝ) :
   have dj : Disjoint (Iio (-(t/s))) (Ici ((1-t)/s)) := by
     apply Set.disjoint_left.2
     intro z hz hz'
-    have l : z < (-t)/s := by simpa using hz
+    have l : z < (-t)/s := by rw [neg_div]; exact hz
     have r : (1-t)/s ≤ z := hz'
     linarith [(lt_div_iff₀ hs).1 l, (div_le_iff₀ hs).1 r]
   let : NullSingletonClass (gaussianReal 0 1) := nullSingletonClass_gaussianReal (by norm_num)
-  rw [noise, Measure.map_apply (by fun_prop) (measurableSet_Ico.preimage
-    (measurable_const.add measurable_id)).compl, hset, measure_union dj measurableSet_Ici,
+  have hE : MeasurableSet {e : ℝ | t+e ∉ Ico (0:ℝ) 1} :=
+    (measurableSet_Ico.preimage (measurable_const.add measurable_id)).compl
+  rw [noise, Measure.map_apply (by fun_prop) hE, hset, measure_union dj measurableSet_Ici,
     ← measure_congr Ioi_ae_eq_Ici, right_mass, left_mass]
 
 def clip (y : ℝ) := max 0 (min 1 y)
@@ -78,6 +79,27 @@ theorem noise_second_moment (s : ℝ) :
   simp only [mul_pow, ENNReal.ofReal_mul (sq_nonneg s)]
   rw [lintegral_const_mul _ (by fun_prop), M5.ModuloExact.normal_second_moment, mul_one]
 
+/-- On this positive-mass rectangle the clipped estimator saves at least
+three quarters of a noise variance. Its source width is s/2. -/
+theorem endpoint_saving {s t z : ℝ} (hs : 0 < s) (ht : t ∈ Icc (0:ℝ) (s/2))
+    (hz : z ∈ Icc (-2:ℝ) (-1)) :
+    3*s^2/4 ≤ (s*z)^2 - (clip (t+s*z)-t)^2 := by
+  have he : s*z ≤ -s := by simpa using mul_le_mul_of_nonneg_left hz.2 hs.le
+  have hy : t+s*z ≤ 0 := by linarith [ht.2]
+  simp only [clip, min_eq_right (by linarith : t+s*z ≤ 1), max_eq_left hy, zero_sub, neg_sq]
+  nlinarith only [mul_nonneg (by linarith : 0 ≤ -s*z-s) (by linarith : 0 ≤ -s*z+s),
+    mul_nonneg (show 0 ≤ s/2-t by linarith [ht.2]) (show 0 ≤ s/2+t by linarith [ht.1])]
+
+theorem endpoint_mass_pos : 0 < gaussianReal 0 1 (Icc (-2:ℝ) (-1)) := by
+  rw [gaussianReal_apply_eq_integral (0:ℝ) (by norm_num : (1:NNReal) ≠ 0)]
+  apply ENNReal.ofReal_pos.mpr
+  rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by norm_num : (-2:ℝ) ≤ -1)]
+  apply intervalIntegral.intervalIntegral_pos_of_pos
+    ((integrable_gaussianPDFReal _ _).intervalIntegrable)
+  · intro z
+    exact gaussianPDFReal_pos _ _ _ (by norm_num)
+  · norm_num
+
 theorem crossing_mass {s : ℝ} (hs : 0 < s) :
     (∫⁻ t in Ico (0:ℝ) 1, noise s {e | t+e ∉ Ico (0:ℝ) 1}) = ENNReal.ofReal (2*crossing s) := by
   simp_rw [exit_mass hs, ← ENNReal.ofReal_add (tail_nonneg _) (tail_nonneg _)]
@@ -90,7 +112,8 @@ theorem crossing_mass {s : ℝ} (hs : 0 < s) :
   apply congrArg ENNReal.ofReal
   rw [integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
   change (∫ t in (0:ℝ)..1, tail (t/s) + tail ((1-t)/s)) = _
-  rw [intervalIntegral.integral_add ((tail_continuous.comp (continuous_id.div_const s)).intervalIntegrable _ _)
+  rw [intervalIntegral.integral_add (f := fun t => tail (t/s)) (g := fun t => tail ((1-t)/s))
+    ((tail_continuous.comp (continuous_id.div_const s)).intervalIntegrable _ _)
     ((tail_continuous.comp ((continuous_const.sub continuous_id).div_const s)).intervalIntegrable _ _),
     intervalIntegral.integral_comp_sub_left (fun t => tail (t/s)) 1]
   simp [crossing, two_mul]
@@ -108,10 +131,11 @@ theorem soft_upper {H M : Type} [DecidableEq H] (j : H → ℕ) (enc : H → M)
       intro t ht
       let u : Residual := ⟨t,ht⟩
       apply (exact_expected j enc gap clip clip_mem i u (noise s)).trans
-      apply add_le_add_right
+      apply add_le_add_left
       rw [← noise_second_moment]
       exact lintegral_mono fun e => ENNReal.ofReal_le_ofReal (clipped_square u e)
     _ = _ := by
+      dsimp only [E]
       rw [lintegral_add_left measurable_const, setLIntegral_const,
         lintegral_const_mul' _ _ (by norm_num), crossing_mass hs]
       simp
@@ -122,6 +146,8 @@ theorem soft_upper {H M : Type} [DecidableEq H] (j : H → ℕ) (enc : H → M)
 #print axioms clip_mem
 #print axioms clipped_square
 #print axioms noise_second_moment
+#print axioms endpoint_saving
+#print axioms endpoint_mass_pos
 #print axioms crossing_mass
 #print axioms soft_upper
 end M5.TableGaussianUpper

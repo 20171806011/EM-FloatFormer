@@ -85,4 +85,4 @@ Iteration leaves remainder \(4^nD(\sigma/2^n)\), which tends to zero because \(D
 \]
 The same expansion as \(R_{\rm known}\) holds with any fixed positive physical guard.
 
-The Gaussian integral limit and the preceding probability argument are mathematical derivations. [ContinuousTarget.lean](ContinuousTarget.lean) checks the corresponding exact polynomial under equiprobable two-point noise. The finite-grid coordinate formula is in [AdjacentGrid.lean](AdjacentGrid.lean).
+The Gaussian definitions, finite-window posterior decomposition and source-coordinate risk are in [GaussianKink.lean](GaussianKink.lean). The integrable domination, positive limiting coefficient and cubic comparison are in [GaussianKinkLimit.lean](GaussianKinkLimit.lean). The single-constant reduction using independent normal midpoints, the dyadic expansion of the individual risks and the positive-guard argument above are analytic derivations. The exact polynomial for equiprobable two-point noise is in [ContinuousTarget.lean](ContinuousTarget.lean), and the all-parameter mesh result is in [AdjacentGrid.lean](AdjacentGrid.lean).

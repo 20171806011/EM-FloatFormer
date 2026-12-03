@@ -67,6 +67,19 @@ def halfLastCode (p : BlockCode) (D c s h : ℝ) : BlockCode where
 def codeOutput (p : BlockCode) (w y : ℝ) : ℝ :=
   y + p.correction (p.encode w) y
 
+/-- Every ordinary measurable decoder is represented by a correction code. -/
+def codeOfDecoder (e : ℝ → Bool) (d : Bool → ℝ → ℝ)
+    (he : Measurable e) (hd : ∀ b, Measurable (d b)) : BlockCode where
+  encode := e
+  encode_measurable := he
+  correction := fun b y ↦ d b y-y
+  correction_measurable := fun b ↦ (hd b).sub measurable_id
+
+theorem ordinary_decoder_output (e : ℝ → Bool) (d : Bool → ℝ → ℝ)
+    (he : Measurable e) (hd : ∀ b, Measurable (d b)) (w y : ℝ) :
+    codeOutput (codeOfDecoder e d he hd) w y = d (e w) y := by
+  simp [codeOutput, codeOfDecoder]
+
 theorem small_last_output (p : BlockCode) (D c s w y : ℝ) :
     codeOutput (smallLastCode p D c s) w y =
       clippedEstimate p D s (y-c) (p.encode (halfInverse w/s)) := by
@@ -250,6 +263,7 @@ theorem both_transfer_bound (p : BlockCode) (D c s h x g₀ g₁ : ℝ)
 #print axioms unit_clip_range
 #print axioms measurable_clipped_estimate
 #print axioms measurable_half_inverse
+#print axioms ordinary_decoder_output
 #print axioms small_last_output
 #print axioms half_last_output
 #print axioms small_last_interior

@@ -77,6 +77,21 @@ theorem symmetric_cache {M : Type*} [MeasurableSpace M]
     (gaussianReal (f (c+u)) v).map encode = (gaussianReal (f (c-u)) v).map encode := by
   rw [h]
 
+/-- With hidden random radius, the two arms may mix many means. Gaussian
+convolution preserves equality exactly, for arbitrary finite mixing laws. -/
+theorem mixed_sign_laws_iff (μ ν : Measure ℝ) [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (v : ℝ≥0) :
+    μ ∗ gaussianReal 0 v = ν ∗ gaussianReal 0 v ↔ μ = ν := by
+  constructor
+  · intro h
+    apply Measure.ext_of_charFun
+    funext t
+    have hc := congrArg (fun m : Measure ℝ ↦ charFun m t) h
+    simp only [charFun_conv, charFun_gaussianReal] at hc
+    exact mul_right_cancel₀ (Complex.exp_ne_zero _) hc
+  · rintro rfl
+    rfl
+
 /-- The set S marks observations decoded as the larger mean. This is twice
 the equal-prior classification error. -/
 def twiceSignError (l r : ℝ) (v : ℝ≥0) (S : Set ℝ) : ℝ≥0∞ :=
@@ -294,6 +309,16 @@ theorem block_subadditive : Subadditive (fun n ↦ -(optimalBlockLoss n).toReal)
   linarith
 
 def blockConstant : ℝ := -block_subadditive.lim
+
+/-- The constant is the supremum of finite block optima per unit length. -/
+theorem block_constant_variational : blockConstant =
+    sSup ((fun n : ℕ ↦ (optimalBlockLoss n).toReal / n) '' Ici 1) := by
+  rw [blockConstant, Subadditive.lim, ← Real.sSup_neg]
+  congr 1
+  ext t
+  change (∃ n : ℕ, n ∈ Ici 1 ∧ -(optimalBlockLoss n).toReal / n = -t) ↔
+    ∃ n : ℕ, n ∈ Ici 1 ∧ (optimalBlockLoss n).toReal / n = t
+  simp only [neg_div, neg_inj]
 
 theorem block_bounded_below : BddBelow (range fun n : ℕ ↦ -(optimalBlockLoss n).toReal / n) := by
   use -1
@@ -524,6 +549,7 @@ theorem second_half_inverse (x η₀ η₁ h : ℝ) (e : ℝ → Bool)
 #print axioms wrap_minimax_upper
 #print axioms sign_law_eq_iff
 #print axioms symmetric_cache
+#print axioms mixed_sign_laws_iff
 #print axioms sign_density_order
 #print axioms sign_density_order_left
 #print axioms midpoint_optimal
@@ -542,6 +568,7 @@ theorem second_half_inverse (x η₀ η₁ h : ℝ) (e : ℝ → Bool)
 #print axioms optimal_block_upper
 #print axioms optimal_block_finite
 #print axioms block_subadditive
+#print axioms block_constant_variational
 #print axioms block_bounded_below
 #print axioms block_limit
 #print axioms block_converse
