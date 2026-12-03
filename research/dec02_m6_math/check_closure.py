@@ -99,10 +99,46 @@ def slopes():
     print(f"Signed DAC and per-tick uncertainty: {cases} exact rational checks and 7 sharp rails")
 
 
+def hybrid_programs():
+    """Build forward control trees, label leaves in order, execute every rank."""
+    trials = 0
+    for k, s, t in product(range(1, 5), range(5), range(5)):
+        root = []
+        live = [root]
+        for _ in range(t):
+            children = []
+            for node in live:
+                node.extend([] for _ in range(k + 1))
+                children.extend(node)
+            live = children[:2**s]
+        count = 0
+        def label(node):
+            nonlocal count
+            if not node:
+                rank = count
+                count += 1
+                return rank, rank
+            children = [label(child) for child in node]
+            return children[0][0], ([q[0] for q in children[1:]], [q[1] for q in children])
+        _, reader = label(root)
+        assert count == 1 + k*sum(min((k+1)**j, 2**s) for j in range(t))
+        for x in range(count):
+            node = reader
+            while isinstance(node, tuple):
+                cuts, children = node
+                node = children[sum(c <= x for c in cuts)]
+            assert node == x
+            trials += 1
+        if (k, s, t) == (2, 2, 3):
+            assert count == 17
+    print(f"Parallel search, partially saturated layers and ramps: 100 programs, {trials} ranks")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable Python assertions")
     covers()
     parallel_rom()
+    hybrid_programs()
     slopes()
 

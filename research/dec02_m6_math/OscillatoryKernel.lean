@@ -12,7 +12,7 @@ import Mathlib.Tactic.Ring
 integration-by-parts identity retains its endpoint terms and uses genuine
 complex-valued Lebesgue interval integrals. -/
 
-public section
+@[expose] public section
 open MeasureTheory Set
 namespace M6.Oscillatory
 noncomputable section

@@ -25,10 +25,11 @@ instance wlaw_finite : IsFiniteMeasure wlaw := by
     apply withDensity_mono
     filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) measurableSet_Ioc] with u hu
     have b := (le_abs_self (Stage8Kernel.window u)).trans (Stage8Kernel.window_bounds u ⟨hu.1.le,hu.2⟩).1
-    exact_mod_cast (ENNReal.ofReal_le_ofReal b)
+    exact (ENNReal.ofReal_le_ofReal b).trans (by norm_num)
   constructor
   apply (h univ).trans_lt
-  simp [Measure.smul_apply, Real.volume_Ioc]
+  rw [smul_apply, smul_eq_mul, Measure.restrict_apply_univ, Real.volume_Ioc]
+  exact ENNReal.mul_lt_top (by simp) ENNReal.ofReal_lt_top
 
 def planeLaw (B : ℝ) := (volume.restrict (Icc (-B) B)).prod wlaw
 instance plane_finite (B : ℝ) : IsFiniteMeasure (planeLaw B) := by
@@ -54,7 +55,7 @@ private theorem dominated : volume.restrict (Icc (0:ℝ) (Real.log 2)) ≤ wlaw 
     _ ≤ (volume.restrict D).withDensity w := by
       apply withDensity_mono
       filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) (s := D) measurableSet_Icc] with x hx
-      exact_mod_cast ENNReal.ofReal_le_ofReal (Stage8Kernel.window_dominates_source hx)
+      exact ENNReal.ofReal_one ▸ ENNReal.ofReal_le_ofReal (Stage8Kernel.window_dominates_source hx)
     _ ≤ _ := by
       rw [← restrict_withDensity measurableSet_Icc, ← restrict_withDensity measurableSet_Ioc]
       exact Measure.restrict_mono incl le_rfl
@@ -82,7 +83,7 @@ theorem project (a b A e : ℝ) (ha : |a| ≤ A) (he : 0 ≤ e)
   let E := {p : Plane | |gap (a-b) f g p| ≤ 2*e}
   let P := E ∩ (U ×ˢ D)
   let Y := P ×ˢ Icc (-e) e
-  have hm : MeasurableSet E := measurableSet_le (measurable_gap hf hg _).abs measurable_const
+  have hm : MeasurableSet E := measurableSet_le (continuous_abs.measurable.comp (measurable_gap hf hg _)) measurable_const
   have hY : MeasurableSet Y := (hm.inter (measurableSet_Icc.prod measurableSet_Icc)).prod measurableSet_Icc
   let assoc := (MeasurableEquiv.prodAssoc : Plane × ℝ ≃ᵐ RidgeCollision.Source).symm
   let transform := lowerShear f ∘ assoc ∘ RidgeCollision.shear a
@@ -115,7 +116,7 @@ theorem project (a b A e : ℝ) (ha : |a| ≤ A) (he : 0 ≤ e)
       rw [Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc]
       congr 2
       ring
-    _ ≤ _ := mul_le_mul_left' hplane _
+    _ ≤ _ := mul_le_mul_left hplane _
 
 #print axioms project
 end

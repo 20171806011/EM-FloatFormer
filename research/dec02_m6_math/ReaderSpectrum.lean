@@ -33,14 +33,14 @@ private theorem phase_add (x y : ℝ) : phase (x+y) = phase x * phase y := by
 private theorem conj_phase (x : ℝ) : conj (phase x) = phase (-x) := by
   unfold phase
   rw [← Complex.exp_conj]
-  simp
-  ring_nf
+  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, Complex.ofReal_neg, mul_neg, neg_mul]
 
 private theorem weight_integrable (ω : ℝ) : Integrable (weight ω) := by
   apply (integrable_indicator_iff measurableSet_Ioc).mpr
-  apply ContinuousOn.integrableOn_Icc _ |>.mono_set Ioc_subset_Icc_self
-  unfold phase
-  exact ((Complex.continuous_ofReal.comp Stage8Kernel.window_cont).mul (by fun_prop)).continuousOn
+  have hc : Continuous (fun u : ℝ => (Stage8Kernel.window u : ℂ) * phase (ω*(u+Real.exp u))) := by
+    unfold phase
+    exact (Complex.continuous_ofReal.comp Stage8Kernel.window_cont).mul (by fun_prop)
+  exact hc.continuousOn.integrableOn_Icc.mono_set Ioc_subset_Icc_self
 
 private theorem integrate_weight (ω η : ℝ) :
     (∫ u, weight ω u * phase (η*u)) = Stage8Kernel.K ω η := by

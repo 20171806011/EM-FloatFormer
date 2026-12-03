@@ -48,7 +48,7 @@ theorem cache_from_tubes {r : ℝ≥0} (hr : 0 < (r:ℝ)) (ok : p.RiskOK r)
     1/2 ≤ (N:ℝ)*B := by
   have h := collision_mass (law r) (fun z => p.encode z.2) p.err hr
     (fun t => (ok t).1) (fun t => (ok t).2)
-  have one (m : Fin N) : (law r).real (tube (p.a m) (p.g m) (2*r)) ≤ B :=
+  have one (m : Fin N) : (law r).real {x | |p.err m false x| ≤ 2*r ∧ |p.err m true x| ≤ 2*r} ≤ B :=
     joint_bound _ _ _ (measurable_tube (fun t => (p.isStep m t).measurable) _) hB (htube m)
   exact h.trans (by simpa using Finset.sum_le_sum (s := Finset.univ) (fun m _ => one m))
 
@@ -58,16 +58,16 @@ theorem frozen_of_volume (m : Fin N) (h e B : ℝ) (hB : 0 ≤ B) (bound :
       (fun y => p.g m false (y+h)) (fun y => p.g m true (y+h))) ≤ ENNReal.ofReal B) :
     RidgeCollision.tiltedSource.real (Prod.mk h ⁻¹' tube (p.a m) (p.g m) e) ≤ 4*B := by
   let E := Prod.mk h ⁻¹' tube (p.a m) (p.g m) e
-  have hm : MeasurableSet E := (measurable_tube (fun t => (p.isStep m t).measurable) _)
-    (measurable_const.prodMk measurable_id)
+  have hm : MeasurableSet E := (measurable_const.prodMk measurable_id)
+    (measurable_tube (fun t => (p.isStep m t).measurable) _)
   have eq : E ∩ RidgeCollision.cube (Real.log 2) =
       RidgeCollision.endpointEvent (Real.log 2) (p.a m false) (p.a m true) e
         (fun y => p.g m false (y+h)) (fun y => p.g m true (y+h)) := by
     ext x
     exact and_comm
   have dens := RidgeCollision.tiltedSource_le E
-  rw [Measure.smul_apply, smul_eq_mul, Measure.restrict_apply hm, eq] at dens
-  have hle := dens.trans (mul_le_mul_right' bound (4:ℝ≥0∞))
+  rw [smul_apply, smul_eq_mul, Measure.restrict_apply hm, eq] at dens
+  have hle := dens.trans (mul_le_mul_right bound (4:ℝ≥0∞))
   have fin : (4:ℝ≥0∞)*ENNReal.ofReal B ≠ ⊤ := by finiteness
   have hreal := ENNReal.toReal_mono fin hle
   simpa [measureReal_def, ENNReal.toReal_mul, ENNReal.toReal_ofReal hB] using hreal
@@ -97,12 +97,14 @@ theorem mixed {r : ℝ≥0} (hr : 0 < (r:ℝ)) (ok : p.RiskOK r) :
     dsimp [W]
     gcongr
     exact RomAndSlope.slope_bounded wa hA _
-  have c : volume _ ≤ ENNReal.ofReal ((J:ℝ)*W) := by
+  have c : (volume : Measure Source) (RidgeCollision.endpointEvent (Real.log 2)
+      (p.a m false) (p.a m true) (2*r) (fun y => p.g m false (y+h)) (fun y => p.g m true (y+h))) ≤
+      ENNReal.ofReal ((J:ℝ)*W) := by
     apply b.trans
     rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_natCast]
-    exact mul_le_mul_right' (ENNReal.ofReal_le_ofReal hb) _
+    exact mul_le_mul_right (ENNReal.ofReal_le_ofReal hb) _
   have result := p.frozen_of_volume m h (2*r) ((J:ℝ)*W) (by dsimp [W]; positivity) c
-  convert result using 1 <;> ring
+  exact result.trans_eq (by dsimp only [J, W]; ring)
 
 /-- Square-root specialization of the cache aggregation. The geometric premise
 concerns individual, noiseless step pairs, independent of encoding or risk. -/
@@ -113,7 +115,7 @@ theorem sqrt_of_frozen {r : ℝ≥0} (hr : 0 < (r:ℝ)) (ok : p.RiskOK r) {K : �
   have h := p.cache_from_tubes hr ok (by positivity : 0 ≤ K*(r:ℝ)^2*Real.sqrt (bins k s T R))
     (fun m => geo (p.a m) (p.g m) (fun t => RomAndSlope.slope_bounded wa p.nonneg _) (p.isStep m))
   apply (div_le_iff₀ (by positivity : 0 < 2*K)).mpr
-  linarith
+  exact (show 1 ≤ 2 * ((N:ℝ) * (K*(r:ℝ)^2*Real.sqrt (bins k s T R))) by linarith).trans_eq (by ring)
 
 #print axioms mixed
 #print axioms sqrt_of_frozen

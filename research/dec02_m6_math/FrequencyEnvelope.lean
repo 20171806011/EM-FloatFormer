@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 /-! Integrating the three frequency ranges gives the square root of the number
 of bins. Indicators retain the endpoints and avoid a singularity at zero. -/
+@[expose] public section
 namespace M6.FrequencyEnvelope
 open MeasureTheory Set
 noncomputable section
@@ -58,8 +61,7 @@ private theorem parts {J : ℝ} (hJ : 1 ≤ J) :
 theorem profile_integral {J : ℝ} (hJ : 1 ≤ J) :
     Integrable (profile J) ∧ (∫ t, profile J t) ≤ 12*Real.sqrt J := by
   obtain ⟨hi,hb⟩ := parts hJ
-  have reflect : Integrable (fun x => positivePart J (-x)) := by
-    exact (Measure.measurePreserving_neg volume).integrable_comp_of_integrable hi
+  have reflect : Integrable (fun x => positivePart J (-x)) := hi.comp_neg
   have low : Integrable ((Icc (-1:ℝ) 1).indicator (fun _ => (1:ℝ))) :=
     (integrable_indicator_iff measurableSet_Icc).mpr (integrableOn_const measure_Icc_lt_top.ne)
   have hs : 1 ≤ Real.sqrt J := by simpa using Real.sqrt_le_sqrt hJ
@@ -101,8 +103,8 @@ private theorem profile_pos {J t : ℝ} (ht : 1 < t) (hJ : 1 ≤ J) :
   have outside : t ∉ Icc (-1:ℝ) 1 := fun h => (not_le.mpr ht) h.2
   rw [profile, indicator_of_notMem outside, zero_add]
   by_cases hj : t ≤ J
-  · simp [positivePart, indicator_apply, ht, hj, not_lt.mpr hj, neg, negJ]
-  · simp [positivePart, indicator_apply, ht, hj, lt_of_not_ge hj, neg, negJ]
+  · simp [positivePart, ht, hj, not_lt.mpr hj, neg, negJ]
+  · simp [positivePart, ht, hj, lt_of_not_ge hj, neg, negJ]
 
 private theorem profile_abs (J x : ℝ) : profile J x = profile J |x| := by
   rcases le_total 0 x with h | h
@@ -116,12 +118,12 @@ theorem profile_mid {J x : ℝ} (hx : 1 < |x|) (hj : |x| ≤ J) :
   norm_num [one_div]
 
 theorem profile_high {J x : ℝ} (hJ : 1 ≤ J) (hx : J < |x|) :
-    profile J x = 1/|x|^2 + J/(|x|*Real.sqrt |x|) := by
+    profile J x = 1/|x|^2 + J/(|x| * Real.sqrt |x|) := by
   rw [profile_abs, profile_pos (hJ.trans_lt hx) hJ, ite_eq_right (not_le.mpr hx)]
   have hp : 0 < |x| := lt_trans zero_lt_one (hJ.trans_lt hx)
   rw [Real.rpow_neg (abs_nonneg x), Real.rpow_neg (abs_nonneg x),
-    show (3/2:ℝ) = 1 + 1/2 by norm_num, Real.rpow_add hp, Real.rpow_one, ← Real.sqrt_eq_rpow]
-  norm_num [div_eq_mul_inv]
+    show (3/2:ℝ) = 1 + 1/2 by norm_num, Real.rpow_add hp, Real.rpow_one, ← Real.sqrt_eq_rpow,
+    Real.rpow_two, one_div, div_eq_mul_inv]
 
 #print axioms profile_mid
 #print axioms profile_high

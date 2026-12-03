@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 one Gaussian observation. The threshold list may include repetitions and
 need not be sorted. All real inputs, including the two tails, are decoded. -/
 
-public section
+@[expose] public section
 open MeasureTheory ProbabilityTheory Set
 open scoped BigOperators NNReal
 namespace M6.GaussianBins

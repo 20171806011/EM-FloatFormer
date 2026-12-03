@@ -1,5 +1,8 @@
 module
 public import OscillatoryKernel
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -8,13 +11,13 @@ import Mathlib.Tactic.Ring
 [-1,2] includes a polynomial window majorizing the whole source s interval.
 Both the window and its first derivative vanish at the endpoints. -/
 
-public section
+@[expose] public section
 open Set
 namespace M6.Stage8Kernel
 open Oscillatory
 noncomputable section
 
-private def base (u : ℝ) := (u+1)*(2-u)
+def base (u : ℝ) := (u+1)*(2-u)
 def window (u : ℝ) := (base u)^2
 def wind₁ (u : ℝ) := 2*(base u)*(1-2*u)
 def wind₂ (u : ℝ) := 2*(1-2*u)^2 - 4*(base u)
@@ -22,17 +25,17 @@ def phase (ω η u : ℝ) := ω*(u+Real.exp u)+η*u
 def K (ω η : ℝ) := kernel window (phase ω η) (-1) 2
 
 private theorem base_deriv (x : ℝ) : HasDerivAt base (1-2*x) x := by
-  convert (((hasDerivAt_id x).add_const 1).mul ((hasDerivAt_const x (2:ℝ)).sub
-    (hasDerivAt_id x))) using 1
-  simp only [id_eq]; ring
+  convert (((hasDerivAt_id' x).add_const 1).fun_mul ((hasDerivAt_const x (2:ℝ)).fun_sub
+    (hasDerivAt_id' x))) using 1
+  ring
 
 private theorem window_deriv (x : ℝ) : HasDerivAt window (wind₁ x) x := by
-  convert (base_deriv x).pow 2 using 1
-  dsimp [wind₁]; ring
+  convert (base_deriv x).fun_pow 2 using 1
+  dsimp [wind₁]; push_cast; ring
 
 private theorem wind₁_deriv (x : ℝ) : HasDerivAt wind₁ (wind₂ x) x := by
-  convert (((base_deriv x).const_mul 2).mul ((hasDerivAt_const x (1:ℝ)).sub
-    ((hasDerivAt_id x).const_mul 2))) using 1
+  convert (((base_deriv x).const_mul 2).fun_mul ((hasDerivAt_const x (1:ℝ)).fun_sub
+    ((hasDerivAt_id' x).const_mul 2))) using 1
   dsimp [wind₂]; ring
 
 private theorem wind₁_cont : Continuous wind₁ := continuous_iff_continuousAt.mpr
@@ -54,10 +57,10 @@ theorem window_bounds (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 2) :
   constructor
   · rw [window,abs_pow]; nlinarith [sq_le_sq' (by linarith [abs_nonneg (base x)]) hB]
   constructor
-  · simp only [wind₁,abs_mul,abs_ofNat]
+  · simp only [wind₁, abs_mul, show |(2:ℝ)| = 2 by norm_num]
     nlinarith [mul_le_mul hB h3 (abs_nonneg _) (by norm_num)]
   · apply (abs_sub_sum _ _).trans
-    simp only [abs_mul,abs_pow,abs_ofNat]
+    simp only [abs_mul, abs_pow, show |(2:ℝ)| = 2 by norm_num, show |(4:ℝ)| = 4 by norm_num]
     nlinarith [sq_le_sq' (by linarith [abs_nonneg (1-2*x)]) h3]
 
 theorem window_dominates {u : ℝ} (hu : u ∈ Icc 0 1) : 1 ≤ window u := by
@@ -72,14 +75,15 @@ theorem window_dominates_source {u : ℝ} (hu : u ∈ Icc 0 (Real.log 2)) : 1 �
   linarith [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)]
 
 private def slope (t x : ℝ) := 1+Real.exp x+t
-private theorem slope_deriv (t x : ℝ) : HasDerivAt (slope t) (Real.exp x) x := by
-  simpa using (((Real.hasDerivAt_exp x).const_add 1).add_const t)
+private theorem slope_deriv (t x : ℝ) : HasDerivAt (slope t) (Real.exp x) x :=
+  (((Real.hasDerivAt_exp x).const_add 1).add_const t)
 private theorem slope_cont (t : ℝ) : Continuous (slope t) := by unfold slope; fun_prop
 private theorem phase_deriv (ω η x : ℝ) (hω : ω ≠ 0) :
     HasDerivAt (phase ω η) (ω*slope (η/ω) x) x := by
-  convert ((((hasDerivAt_id x).add (Real.hasDerivAt_exp x)).const_mul ω).add
-    ((hasDerivAt_id x).const_mul η)) using 1
-  dsimp [slope]; field_simp; ring
+  convert ((((hasDerivAt_id' x).fun_add (Real.hasDerivAt_exp x)).const_mul ω).fun_add
+    ((hasDerivAt_id' x).const_mul η)) using 1
+  dsimp [slope]
+  rw [mul_add, mul_div_cancel₀ _ hω, mul_one]
 
 private theorem slope_growth (t x y : ℝ) (hx : -1 ≤ x) (hxy : x ≤ y) :
     Real.exp (-1)*(y-x) ≤ slope t y - slope t x := by
@@ -90,8 +94,10 @@ private theorem slope_growth (t x y : ℝ) (hx : -1 ≤ x) (hxy : x ≤ y) :
 
 def highConstant : ℝ := 2*(4*81+3*54)+162/Real.exp (-1)
 theorem uniform_bound (ω η : ℝ) : ‖K ω η‖ ≤ 243 := by
-  simpa [K] using kernel_trivial (φ := phase ω η) (a := (-1:ℝ)) (b := 2) (by norm_num)
-    (fun x hx => (window_bounds x hx).1)
+  calc
+    _ ≤ 81*(2-(-1):ℝ) := kernel_trivial (φ := phase ω η) (by norm_num)
+      (fun x hx => (window_bounds x hx).1)
+    _ = _ := by norm_num
 
 /-- Uniform in η, including the freely placed stationary point. -/
 theorem high_frequency (ω η : ℝ) (hω : ω ≠ 0) :
@@ -140,34 +146,40 @@ theorem low_frequency (ω η : ℝ) (hω : ω ≠ 0) (hη : |η| ≤ |ω|/2) :
     change (d x)⁻¹ ≤ 2
     simpa using inv_anti₀ (by norm_num : (0:ℝ) < 1/2) (hd x)
   have hr (x : ℝ) : HasDerivAt R (-Real.exp x*(R x)^2) x := by
-    convert (slope_deriv t x).inv (hn x) using 1
-    simp [R,d,div_eq_mul_inv]
+    convert (slope_deriv t x).fun_inv (hn x) using 1
+    dsimp [R, d]
+    rw [inv_pow, div_eq_mul_inv]
   have hrC : Continuous R := (slope_cont t).inv₀ hn
   have hp (x : ℝ) : HasDerivAt p (p' x) x := by
-    convert (window_deriv x).mul (hr x) using 1
+    convert (window_deriv x).fun_mul (hr x) using 1
     dsimp [p']; ring
   have hq (x : ℝ) : HasDerivAt q (q' x) x := by
-    convert (((wind₁_deriv x).mul ((hr x).pow 2)).sub
-      (((window_deriv x).mul (Real.hasDerivAt_exp x)).mul ((hr x).pow 3))) using 1
-    dsimp [q']; ring
+    convert (((wind₁_deriv x).fun_mul ((hr x).fun_pow 2)).fun_sub
+      (((window_deriv x).fun_mul (Real.hasDerivAt_exp x)).fun_mul ((hr x).fun_pow 3))) using 1
+    dsimp [q']; push_cast; ring
   have hp'C : Continuous p' :=
     (wind₁_cont.mul hrC).sub ((window_cont.mul Real.continuous_exp).mul (hrC.pow 2))
-  have hq'C : Continuous q' := by
-    dsimp only [q']
-    fun_prop (disch := assumption)
+  have hq'C : Continuous q' :=
+    (((wind₂_cont.mul (hrC.pow 2)).sub
+      (((continuous_const.mul wind₁_cont).mul Real.continuous_exp).mul (hrC.pow 3))).sub
+      ((window_cont.mul Real.continuous_exp).mul (hrC.pow 3))).add
+      (((continuous_const.mul window_cont).mul (Real.continuous_exp.pow 2)).mul (hrC.pow 4))
   have hwb (x : ℝ) : window x = p x*d x := by dsimp [p,R]; field_simp [hn x]
-  have hpb (x : ℝ) : p' x = q x*d x := by dsimp [p',q,R]; field_simp [hn x]; ring
+  have hpb (x : ℝ) : p' x = q x*d x := by dsimp [p',q,R]; field_simp [hn x]
   have hB (x : ℝ) (hx : x ∈ Icc (-1:ℝ) 2) :
       |q' x| ≤ 54*4 + 3*54*(Real.exp 2)*8 + 81*(Real.exp 2)*8 + 3*81*(Real.exp 2)^2*16 := by
     obtain ⟨h₀,h₁,h₂⟩ := window_bounds x hx
     have he := Real.exp_le_exp.mpr hx.2
     have hs := hrB x
+    have hs₂ : |R x|^2 ≤ 4 := (pow_le_pow_left₀ (abs_nonneg _) hs 2).trans_eq (by norm_num)
+    have hs₃ : |R x|^3 ≤ 8 := (pow_le_pow_left₀ (abs_nonneg _) hs 3).trans_eq (by norm_num)
+    have hs₄ : |R x|^4 ≤ 16 := (pow_le_pow_left₀ (abs_nonneg _) hs 4).trans_eq (by norm_num)
     dsimp only [q']
     apply (abs_add_le _ _).trans
     apply (add_le_add_left (abs_sub_sum _ _) _).trans
     apply (add_le_add_left (add_le_add_left (abs_sub_sum _ _) _) _).trans
-    simp only [abs_mul,abs_pow,abs_ofNat, abs_of_pos (Real.exp_pos x)]
-    gcongr <;> norm_num
+    simp only [abs_mul, abs_pow, show |(3:ℝ)| = 3 by norm_num, abs_of_pos (Real.exp_pos x)]
+    gcongr
   have h := kernel_ibp_twice (a := (-1:ℝ)) (b := 2) (by norm_num)
     (fun x => phase_deriv ω η x hω) (slope_cont t) (fun x _ => hp x) hp'C.continuousOn
     (fun x _ => hq x) hq'C.continuousOn (fun x _ => hwb x) (fun x _ => hpb x)
@@ -177,9 +189,19 @@ theorem low_frequency (ω η : ℝ) (hω : ω ≠ 0) (hη : |η| ≤ |ω|/2) :
   dsimp [lowConstant]
   ring
 
+theorem frequency_envelope (ω η : ℝ) (hω : ω ≠ 0) :
+    ‖K ω η‖ ≤ min 243 (highConstant / Real.sqrt |ω|) :=
+  le_min (uniform_bound ω η) (high_frequency ω η hω)
+
+theorem low_frequency_div (ω η : ℝ) (hω : ω ≠ 0) (hη : |η| ≤ |ω|/2) :
+    ‖K ω η‖ ≤ lowConstant / |ω|^2 :=
+  (le_div_iff₀ (pow_pos (abs_pos.mpr hω) 2)).mpr (low_frequency ω η hω hη)
+
 #print axioms window_dominates
 #print axioms uniform_bound
 #print axioms high_frequency
 #print axioms low_frequency
+#print axioms frequency_envelope
+#print axioms low_frequency_div
 end
 end M6.Stage8Kernel

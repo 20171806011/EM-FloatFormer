@@ -37,7 +37,7 @@ theorem endpoint_volume {J : ℕ} (hJ : 0 < J) {A a b e : ℝ} (hA : 0 ≤ A) (h
   have bb : B ≤ S := by linarith [abs_nonneg d]
   have hC : 0 < C := const_pos hA
   have hmF : Measurable F := measurable_gap sf.measurable sg.measurable _
-  have jreal : 1 ≤ (J:ℝ) := by exact_mod_cast hJ
+  have jreal : 1 ≤ (J:ℝ) := Nat.one_le_cast.mpr hJ
   obtain ⟨t₀,n₀,l₀,eq₀⟩ := sf
   obtain ⟨t₁,n₁,l₁,eq₁⟩ := sg
   have spectral (ω : ℝ) : ‖characteristic μ F ω‖ ≤ C * FrequencyEnvelope.profile J ω := by
@@ -62,14 +62,18 @@ theorem endpoint_volume {J : ℕ} (hJ : 0 < J) {A a b e : ℝ} (hA : 0 ≤ A) (h
   rw [integral_const_mul] at hfreq
   have mass := small_ball μ F hmF (by positivity : 0 < 2*e) hi
   have mass' : μ.real {p | |F p| ≤ 2*e} ≤ 48*e*C*Real.sqrt J := by
-    have h := mul_le_mul_of_nonneg_left envB hC.le
-    nlinarith [mul_le_mul_of_nonneg_left (hfreq.trans h) he.le]
+    have h := hfreq.trans (mul_le_mul_of_nonneg_left envB hC.le)
+    calc
+      _ ≤ 2 * (2 * e) * ∫ t, ‖characteristic μ F t‖ := mass
+      _ ≤ 2 * (2 * e) * (C * (12 * Real.sqrt J)) := mul_le_mul_of_nonneg_left h (by positivity)
+      _ = _ := by ring
   have proj := project a b A e ha he.le f g
     (Step.measurable ⟨t₀,n₀,l₀,eq₀⟩) (Step.measurable ⟨t₁,n₁,l₁,eq₁⟩)
   apply proj.trans
   change μ {p | |F p| ≤ 2*e} * ENNReal.ofReal (2*e) ≤ _
   rw [← ofReal_measureReal (μ := μ), ← ENNReal.ofReal_mul' (by positivity)]
-  exact ENNReal.ofReal_le_ofReal (by nlinarith [mul_le_mul_of_nonneg_right mass' he.le])
+  exact ENNReal.ofReal_le_ofReal
+    ((mul_le_mul_of_nonneg_right mass' (by positivity : 0 ≤ 2 * e)).trans_eq (by ring))
 
 /-- Gaussian risk r² at both endpoints, Gaussian variance r, shared cache N,
 w_a-bit read actions, R available thresholds, k parallel comparators per tick.
@@ -88,10 +92,10 @@ theorem cache_frontier {N k s T R wa : ℕ} (p : HostFrontier.Protocol N k s T R
         (RomAndSlope.slope_bounded wa p.nonneg (p.action m true)) (by positivity : 0 < 2*(r:ℝ))
         (ReaderSpectrum.shifted_step (p.isStep m false) h) (ReaderSpectrum.shifted_step (p.isStep m true) h)
       have result := p.frozen_of_volume m h (2*r) (96*C*(2*(r:ℝ))^2*Real.sqrt J) (by positivity) geom
-      convert result using 1 <;> ring)
+      exact result.trans_eq (by ring))
   change 1/(3072*C) ≤ (N:ℝ)*(r:ℝ)^2*Real.sqrt J
   apply (div_le_iff₀ (by positivity : 0 < 3072*C)).mpr
-  linarith
+  exact (show 1 ≤ 2 * ((N:ℝ) * (1536*C*(r:ℝ)^2*Real.sqrt J)) by linarith).trans_eq (by ring)
 
 #print axioms endpoint_volume
 #print axioms cache_frontier

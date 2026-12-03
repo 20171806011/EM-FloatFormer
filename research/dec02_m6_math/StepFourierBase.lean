@@ -290,7 +290,8 @@ theorem window_tail_of_plancherel (law : SquareLaw) (a b : ℝ) (ts : List ℝ) 
   have hinc (h : ℝ) (hp : 0 < h) : (∫ x, ‖increment f h x‖^2) ≤ 8*(ts.length+2)*h := by
     have hs := translation_energy_of_stable (a::b::ts) f (bounded_windowStep a b ts label bd) h
       (fun x hx => window_stable a b ts label x (x+h) (by simpa using hx))
-    simpa only [abs_of_pos hp, List.length_cons, Nat.cast_add, Nat.cast_one] using hs
+    simp only [abs_of_pos hp, List.length_cons, Nat.cast_add, Nat.cast_one] at hs
+    exact hs.trans_eq (by ring)
   calc
     _ ≤ (8*(ts.length+2))/(2*B) := tail_of_plancherel law (integrable_windowStep a b ts label bd)
       (measurable_windowStep a b ts label) (bounded_windowStep a b ts label bd)

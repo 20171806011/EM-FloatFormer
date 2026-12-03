@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 /-! Split spatial frequency at |ω|/[2(1+2πD)]. This treats zero slope
 difference without a division by d and both signs of temporal frequency. -/
-public section
+@[expose] public section
 namespace M6.SpectralSplit
 open MeasureTheory FourierTransform Set RidgeFourier StepFourier Stage8Kernel
 noncomputable section
@@ -17,8 +17,8 @@ noncomputable section
 def constant (D S : ℝ) : ℝ :=
   1 + (243 + lowConstant + highConstant)*(4*S) + 32*(1+2*Real.pi*D)*highConstant
 
-private theorem low_nonneg : 0 ≤ lowConstant := by unfold lowConstant; positivity
-private theorem high_nonneg : 0 ≤ highConstant := by unfold highConstant; positivity
+private theorem low_nonneg : 0 ≤ lowConstant := by dsimp [lowConstant]; positivity
+private theorem high_nonneg : 0 ≤ highConstant := by dsimp [highConstant]; positivity
 
 theorem constant_pos {D S : ℝ} (hD : 0 ≤ D) (hS : 0 ≤ S) : 0 < constant D S := by
   have := low_nonneg
@@ -41,7 +41,7 @@ private theorem two_ranges {sp : ℝ → ℂ} (hs : Integrable sp) {F : ℝ → 
     {U V R : ℝ} (hU : 0 ≤ U) (hu : ∀ ξ, |ξ| < R → ‖F ξ‖ ≤ U) (hv : ∀ ξ, ‖F ξ‖ ≤ V) :
     ‖∫ ξ, sp ξ * F ξ‖ ≤ U*(∫ ξ, ‖sp ξ‖) + V*(∫ ξ in {t : ℝ | R ≤ |t|}, ‖sp ξ‖) := by
   let t := {x : ℝ | R ≤ |x|}
-  have ht : MeasurableSet t := measurableSet_le measurable_const measurable_id.abs
+  have ht : MeasurableSet t := measurableSet_le measurable_const continuous_abs.measurable
   calc
     _ ≤ ∫ ξ, ‖sp ξ * F ξ‖ := norm_integral_le_integral_norm _
     _ ≤ ∫ ξ, U*‖sp ξ‖ + t.indicator (fun x => V*‖sp x‖) ξ :=
@@ -108,7 +108,8 @@ theorem of_energy {sp : ℝ → ℂ} (hs : Integrable sp) {J D S d : ℝ}
       have hξ' := (lt_div_iff₀ (by positivity : 0 < 2*scale)).mp hξ
       calc
         _ = (2*Real.pi*|d|)*|ξ| := by rw [abs_mul, abs_mul, abs_of_nonneg (by positivity : 0 ≤ 2*Real.pi)]
-        _ ≤ (2*Real.pi*D)*|ξ| := by gcongr
+        _ ≤ (2*Real.pi*D)*|ξ| :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hd (by positivity)) (abs_nonneg _)
         _ ≤ W/2 := by dsimp [scale] at hξ'; nlinarith [abs_nonneg ξ]
     have hlow (ξ : ℝ) (hξ : |ξ| < R) : ‖K ω (2*Real.pi*d*ξ)‖ ≤ lowConstant/W^2 :=
       (le_div_iff₀ (sq_pos_of_pos pos)).2 (low_frequency ω _ hω (cut ξ hξ))
@@ -175,7 +176,7 @@ theorem window_bound {J : ℕ} (hJ : 0 < J) {D S : ℝ} (hD : 0 ≤ D) (hS : 0 �
     rw [← integral_add ef' eg']
     exact integral_mono_of_nonneg (Filter.Eventually.of_forall (fun _ => norm_nonneg _))
       (ef'.add eg') (Filter.Eventually.of_forall (energy_dom f g))
-  apply of_energy (integrable_spectrum hf hg bf bg) (by exact_mod_cast hJ) hD hS hd _ _ ω
+  apply of_energy (integrable_spectrum hf hg bf bg) (Nat.one_le_cast.mpr hJ) hD hS hd _ _ ω
   · apply (mass _ ef eg).trans
     have e₀ := window_total a₀ b₀ S hS box₀ t₀ l₀ bd₀
     have e₁ := window_total a₁ b₁ S hS box₁ t₁ l₁ bd₁

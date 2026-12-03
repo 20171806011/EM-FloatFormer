@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-! Fourier slicing for two real-input readers. The phase convention is
 in radians; the transform in mathlib uses exp(-2πi x ξ). -/
 
-public section
+@[expose] public section
 open MeasureTheory Filter FourierTransform
 open scoped Convolution ComplexConjugate Topology
 
