@@ -23,11 +23,11 @@ private theorem mesh (n : ℕ) (d x : ℝ) (hn : 0 < n)
     · exact ⟨⟨n, Nat.lt_succ_self _⟩, h, by simpa using hb⟩
     · have hp : 0 < n := by
         by_contra! hz
-        simp_all <;> linarith
+        simp_all; linarith
       obtain ⟨i,hl,hr⟩ := ih hp (le_of_not_ge h)
       exact ⟨i.castSucc,hl,hr⟩
 
-theorem slope_cover (w : ℕ) {A a : ℝ} (hA : 0 ≤ A) (ha : |a| ≤ A) :
+theorem slope_cover (w : ℕ) {A a : ℝ} (ha : |a| ≤ A) :
     ∃ i : Fin (2^w), |slope w A i - a| ≤ A/(2:ℝ)^w := by
   let h := A/(2:ℝ)^w
   have span : (((2^w : ℕ):ℝ))*(2*h) = 2*A := by
@@ -57,10 +57,10 @@ theorem held_error {a aq u v e U η δ : ℝ} (ha : |aq-a| ≤ η) (hu : |u| ≤
   rw [abs_mul, abs_neg]
   exact add_le_add (mul_le_mul ha hu (abs_nonneg _) ((abs_nonneg _).trans ha)) he
 
-theorem quantized_held_error (w : ℕ) {A a U δ : ℝ} (hA : 0 ≤ A) (ha : |a| ≤ A) :
+theorem quantized_held_error (w : ℕ) {A a U δ : ℝ} (ha : |a| ≤ A) :
     ∃ i : Fin (2^w), ∀ u v e : ℝ, |u| ≤ U → |e| ≤ δ →
       |(v-slope w A i*u+e)-(v-a*u)| ≤ radius w A U δ := by
-  obtain ⟨i,hi⟩ := slope_cover w hA ha
+  obtain ⟨i,hi⟩ := slope_cover w ha
   exact ⟨i,fun _ _ _ hu he => held_error hi hu he⟩
 
 theorem rail_attains (w : ℕ) {A U δ v : ℝ} (hA : 0 ≤ A) (hU : 0 ≤ U)

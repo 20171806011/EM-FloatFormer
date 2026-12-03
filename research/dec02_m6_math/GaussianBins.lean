@@ -136,7 +136,7 @@ theorem gaussian_bin_change_le (ts : List ℝ) (μ : ℝ) {v : ℝ≥0} (hv : v 
     (gaussianReal μ v).real {x | bin ts x ≠ bin ts (read x)} ≤
       ts.length * ((2*d) * (Real.sqrt (2*Real.pi*v))⁻¹) := by
   apply le_trans _ (gaussian_bands_mass_le ts μ hv d hd)
-  apply measureReal_mono
+  refine measureReal_mono ?_ (measure_ne_top _ _)
   intro x hx
   by_contra h
   exact hx (bin_eq_off_bands ts (hread x) h)

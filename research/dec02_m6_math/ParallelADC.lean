@@ -229,7 +229,7 @@ def rankIndex {J : Nat} (l : List α) (short : l.length < J) (x : α) : Fin J :=
   ⟨l.countP (fun c => decide (c ≤ x)), Nat.lt_of_le_of_lt List.countP_le_length short⟩
 
 theorem rankIndex_monotone {J : Nat} (l : List α) (short : l.length < J) :
-    Monotone (rankIndex l short) := by
+    Monotone (fun x => (rankIndex l short x).val) := by
   intro x y h
   have grow := count_growth l (fun c => decide (c ≤ x)) (fun c => decide (c ≤ y))
     (by intro c; simp only [decide_eq_true_eq]; exact fun hc => hc.trans h)

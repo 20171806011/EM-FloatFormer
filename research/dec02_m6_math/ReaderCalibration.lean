@@ -1,5 +1,7 @@
 import ParallelADC
-import RomAndSlope
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Data.Fintype.Card
 
 /-! Threshold dictionary, public control, and a calibrated time-varying comparator.
@@ -56,7 +58,7 @@ def compile (m : Reader k H ℕ ℕ) (n R w : ℕ) (hr : n ≤ R+1) (hw : n ≤ 
   initial := m.initial
   slot j q i :=
     let c := m.threshold j q i
-    if 0 < c ∧ c < n then some ⟨c-1, by omega⟩ else none
+    if h : 0 < c ∧ c < n then some ⟨c-1, by omega⟩ else none
   branch j q bits := m.branch j q fun i =>
     let c := m.threshold j q i
     if c = 0 then true else if c < n then bits i else false
