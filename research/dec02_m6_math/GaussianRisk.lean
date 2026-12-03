@@ -55,7 +55,7 @@ theorem Step.measurable {J : ℕ} {f : ℝ → ℝ} (h : Step J f) : Measurable 
   rw [funext eq]
   exact (measurable_of_countable label).comp (GaussianBins.measurable_rank ts)
 
-private theorem measurable_tube {a : Bool → ℝ} {g : Bool → ℝ → ℝ}
+theorem measurable_tube {a : Bool → ℝ} {g : Bool → ℝ → ℝ}
     (hg : ∀ t, Measurable (g t)) (e : ℝ) : MeasurableSet (tube a g e) := by
   have ht (t : Bool) : Measurable (target t) := by cases t <;> unfold target <;> simp only <;> fun_prop
   have h (t : Bool) : Measurable (residual a g t) := by
@@ -106,7 +106,7 @@ theorem collision_mass {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProba
   linarith
 
 /-- From fixed-noise source tubes to joint Gaussian probabilities. -/
-private theorem joint_bound (src : Measure Source) [IsProbabilityMeasure src] (variance : ℝ≥0)
+theorem joint_bound (src : Measure Source) [IsProbabilityMeasure src] (variance : ℝ≥0)
     (S : Set (ℝ × Source)) (hS : MeasurableSet S) {B : ℝ} (hB : 0 ≤ B)
     (per : ∀ h : ℝ, src.real (Prod.mk h ⁻¹' S) ≤ B) :
     ((gaussianReal 0 variance).prod src).real S ≤ B := by

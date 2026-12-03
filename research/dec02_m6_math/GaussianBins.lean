@@ -200,6 +200,7 @@ theorem gaussian_mse_perturbation (ts : List ℝ) (out : Fin (ts.length+1) → �
       dsimp [loss]
       rw [bin_eq_off_bands ts (hread x) hx]
   have hi := integral_mono hpert (hbase.add hextra) hpt
+  change (∫ x, loss (read x) ∂ν) ≤ ∫ x, loss x + extra x ∂ν at hi
   rw [integral_add hbase hextra] at hi
   have hband : (∫ x, extra x ∂ν) = ν.real (bands d ts)*L :=
     (integral_indicator_const L (measurableSet_bands ts d)).trans (smul_eq_mul ..)

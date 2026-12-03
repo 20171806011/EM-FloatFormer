@@ -231,7 +231,7 @@ unit mass for the three-coordinate source without a normalization constant. -/
 theorem tiltedSource_univ : tiltedSource Set.univ = 1 := by
   let L := Real.log 2
   let ν := (volume : Measure ℝ).restrict (Icc 0 L)
-  let λz := (volume : Measure ℝ).restrict (Icc 0 1)
+  let zVol := (volume : Measure ℝ).restrict (Icc 0 1)
   let f (x : ℝ) := ENNReal.ofReal (Real.exp x)
   have hL : 0 ≤ L := Real.log_nonneg (by norm_num)
   have hf : Measurable f := ENNReal.measurable_ofReal.comp Real.continuous_exp.measurable
@@ -247,19 +247,19 @@ theorem tiltedSource_univ : tiltedSource Set.univ = 1 := by
     rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hL, oned,
       Real.exp_log (by norm_num : (0 : ℝ) < 2), Real.exp_zero]
     norm_num
-  have zmass : (∫⁻ _ : ℝ, (1 : ℝ≥0∞) ∂λz) = 1 := by simp [λz, Real.volume_Icc]
-  have pair : (∫⁻ p : ℝ × ℝ, f p.1 ∂ν.prod λz) = 1 := by
-    have h := lintegral_prod_mul (μ := ν) (ν := λz) hf.aemeasurable
+  have zmass : (∫⁻ _ : ℝ, (1 : ℝ≥0∞) ∂zVol) = 1 := by simp [zVol, Real.volume_Icc]
+  have pair : (∫⁻ p : ℝ × ℝ, f p.1 ∂ν.prod zVol) = 1 := by
+    have h := lintegral_prod_mul (μ := ν) (ν := zVol) hf.aemeasurable
       (g := fun _ : ℝ => (1 : ℝ≥0∞)) aemeasurable_const
     simpa only [mul_one, mass, zmass] using h
-  have prod : (volume : Measure Source).restrict (cube L) = ν.prod (ν.prod λz) := by
-    simp only [ν, λz, Measure.prod_restrict]
+  have prod : (volume : Measure Source).restrict (cube L) = ν.prod (ν.prod zVol) := by
+    simp only [ν, zVol, Measure.prod_restrict]
     rfl
   rw [tiltedSource, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
   change (∫⁻ p, ENNReal.ofReal (Real.exp (p.1+p.2.1)) ∂volume.restrict (cube L)) = 1
   rw [prod]
   simp_rw [Real.exp_add, ENNReal.ofReal_mul (Real.exp_pos _).le]
-  exact (lintegral_prod_mul (μ := ν) (ν := ν.prod λz) hf.aemeasurable
+  exact (lintegral_prod_mul (μ := ν) (ν := ν.prod zVol) hf.aemeasurable
     (hf.comp measurable_fst).aemeasurable).trans (by rw [mass, pair, mul_one])
 
 #print axioms tiltedSource_univ
