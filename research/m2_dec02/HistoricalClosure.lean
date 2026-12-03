@@ -37,8 +37,17 @@ theorem shell (hs base : List Nat) (hb : M2Inner.gaussianBase 1 3072 = base)
     (by norm_num [oldEta]) (by norm_num [shellD]) le_rfl (by norm_num [oldEta,shellD])
     (height_sound hs base 256 shellD hb hn audit (by norm_num [shellD]) (by norm_num [oldEta,shellD])) inv
   have hc : ((∑ j ∈ Finset.range 256, shellD*(shellUp hs j + shellUp hs (j+1))/2 : ℚ) : ℝ) ≤
-      224317133072661453965919/12800000000000000000000 := by exact_mod_cast cost
-  convert h.trans hc using 1 <;> norm_num [oldEta,shellD]
+      224317133072661453965919/12800000000000000000000 := by
+    refine ((Rat.cast_le (K := ℝ)).mpr cost).trans_eq ?_
+    push_cast
+    rfl
+  have h1 : ((((256 : ℕ) : ℚ) * shellD : ℚ) : ℝ) = 171/50 := by
+    unfold shellD; push_cast; norm_num
+  have h2 : (oldEta : ℝ) = 1/100000 := by
+    unfold oldEta; push_cast; rfl
+  have out := h.trans hc
+  simp_rw [h1, h2] at out
+  exact out
 
 def hats (n j l u : ℚ) : ℚ :=
   ((n-1-j)*(30*j^2+20*j+5)+20*j^2+10*j+2)*l +
@@ -53,17 +62,29 @@ theorem tent (hs base : List Nat) (hb : M2Inner.gaussianBase 1 3072 = base)
     4273805665871673898407547006718653/527765581332480000000000000000000 ≤
       ∫ z in (0:ℝ)..(11/2), (11/2-z)*z^2*M2Gaussian.overlap (z+1/100000) := by
   have h := M2Quadrature.tent_mesh 1024 (tentD : ℝ) (oldEta : ℝ) (fun i => (th hs i : ℝ))
-    (by norm_num [tentD]) (by norm_num [oldEta]) (by norm_num [oldEta,tentD]) (fun i hi => by
+    (by unfold tentD; push_cast; norm_num)
+    (by unfold oldEta; push_cast; norm_num)
+    (by unfold oldEta tentD; push_cast; norm_num) (fun i hi => by
       have hn' := height_sound hs base 1024 tentD hb hn audit (by norm_num [tentD])
         (by norm_num [oldEta,tentD]) i hi
-      simpa [th, add_comm] using hn')
+      simpa [th, add_comm (oldEta : ℝ)] using hn')
   have hc : (4273805665871673898407547006718653/527765581332480000000000000000000 : ℝ) ≤
       ∑ j ∈ Finset.range 1024, (tentD:ℝ)^4*
-        M2Quadrature.tentHat 1024 j (th hs j) (th hs (j+1))/60 := by
-    unfold M2Quadrature.tentHat
-    unfold hats at moment
-    exact_mod_cast moment
-  convert hc.trans h using 1 <;> norm_num [oldEta,tentD]
+        M2Quadrature.tentHat ((1024 : ℕ) : ℝ) j (th hs j) (th hs (j+1))/60 := by
+    have hq := (Rat.cast_le (K := ℝ)).mpr moment
+    push_cast at hq
+    refine hq.trans_eq ?_
+    refine Finset.sum_congr rfl fun j _ => ?_
+    unfold hats M2Quadrature.tentHat
+    push_cast
+    rfl
+  have h1 : ((1024 : ℕ) : ℝ) * (tentD : ℝ) = 11/2 := by
+    unfold tentD; push_cast; norm_num
+  have h2 : (oldEta : ℝ) = 1/100000 := by
+    unfold oldEta; push_cast; rfl
+  have out := hc.trans h
+  simp_rw [h1, h2] at out
+  exact out
 
 #print axioms shell
 #print axioms tent

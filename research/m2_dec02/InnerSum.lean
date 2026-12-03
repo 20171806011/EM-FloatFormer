@@ -71,7 +71,8 @@ theorem accumulate_sound (ratio : Nat) {y : ℝ} (hy : 0 ≤ y)
     have he : (gaussianBase (k+1+1) n).isEmpty = decide (n=0) := by
       cases n <;> simp [gaussianBase]
     have hdelt : (if (gaussianBase (k+1+1) n).isEmpty then term else 2*term) = delta := by
-      by_cases h0 : n=0 <;> simp [he, delta, h0]
+      rw [he]
+      by_cases h0 : n=0 <;> simp [delta, h0]
     have hd : value delta ≤ if n=0 then M2Gaussian.inner y (knot (k+1)) else
         2*M2Gaussian.inner y (knot (k+1)) := by
       by_cases hn0 : n=0
@@ -112,14 +113,27 @@ theorem twiceTrapezoid_sound {r : ℚ} (hr : 0 ≤ r) (hm : r ≤ 6) :
     simp [M2Gaussian.inner, M2Gaussian.envelope, M2Gaussian.sech]
   have he : knot (0+3071+1) = 8 := by norm_num [knot]
   rw [he] at h
-  have heq (i : Nat) : (0:ℝ)+((i:ℝ)+1)*(8-0)/3072 = knot (0+i+1) := by
-    unfold knot; push_cast; ring
-  unfold trapezoidal_integral
-  simp only [Nat.cast_ofNat, heq, h₀, sub_zero, Nat.reduceSub]
   have hs1 : value scale = 1 := by norm_num [value,scale]
-  rw [hs1] at h
-  change value (twiceTrapezoid _ r) ≤ _ at h
-  exact trapezoid_algebra _ _ _ h
+  rw [hs1, show (0 : Nat) + 1 = 1 from rfl] at h
+  have htrap_eq :
+      trapezoidal_integral (M2Gaussian.inner (r:ℝ)) 3072 0 8 =
+      (8 / 3072) * ((1 + M2Gaussian.inner (r:ℝ) 8) / 2 +
+        ∑ j ∈ range 3071, M2Gaussian.inner (r:ℝ) (knot (0 + j + 1))) := by
+    unfold trapezoidal_integral
+    rw [h₀, sub_zero]
+    simp only [Nat.cast_ofNat, Nat.reduceSub]
+    refine congrArg (fun S => (8 / 3072) * ((1 + M2Gaussian.inner (r:ℝ) 8) / 2 + S)) ?_
+    refine Finset.sum_congr rfl fun i _ => congrArg (M2Gaussian.inner (r:ℝ)) ?_
+    unfold knot
+    push_cast
+    ring
+  rw [htrap_eq]
+  have h' : value (twiceTrapezoid (gaussianBase 1 3072) r) ≤
+      1 + (2 * ∑ j ∈ range 3071, M2Gaussian.inner (r:ℝ) (knot (0 + j + 1)) +
+        M2Gaussian.inner (r:ℝ) 8) := h
+  exact trapezoid_algebra (twiceTrapezoid (gaussianBase 1 3072) r)
+    (∑ j ∈ range 3071, M2Gaussian.inner (r:ℝ) (knot (0 + j + 1)))
+    (M2Gaussian.inner (r:ℝ) 8) h'
 
 #print axioms base_sound
 #print axioms gaussianBase_succ

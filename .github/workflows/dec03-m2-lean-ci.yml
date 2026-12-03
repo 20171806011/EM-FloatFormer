@@ -68,7 +68,7 @@ jobs:
         working-directory: research/m2_dec02
         run: |
           sudo install -d -o "$USER" /m2_olean
-          trap 'find /m2_olean -maxdepth 1 -type f -delete; rmdir /m2_olean' EXIT
+          trap 'find /m2_olean -maxdepth 1 -type f -delete; sudo rmdir /m2_olean' EXIT
           export MATHLIB_LEAN_PATH="${MATHLIB_LP:-/m2_olean}"
           python3 -B verify_all.py --log "$RUNNER_TEMP/LEAN_CHECK.txt"
       - uses: actions/upload-artifact@v4

@@ -23,7 +23,10 @@ theorem shell_bound (n : ℕ) (eta delta c : ℚ) (low up : ℕ → ℚ)
     simpa [x] using nodes i hi
   have hc' : (delta:ℝ)^2/4 ≤ c := by exact_mod_cast hc
   have hrange (i : ℕ) (hi : i < n) : 0 ≤ x i ∧ x i < x (i+1) ∧ x (i+1) ≤ 550001/100000 := by
-    have ht : (eta:ℝ) + n*(delta:ℝ) ≤ 550001/100000 := by exact_mod_cast hend
+    have ht : (eta:ℝ) + n*(delta:ℝ) ≤ 550001/100000 := by
+      have hq := (Rat.cast_le (K := ℝ)).mpr hend
+      push_cast at hq
+      exact hq
     have hei : (0:ℝ) ≤ eta := by exact_mod_cast he
     have hi' : ((i+1:ℕ):ℝ) ≤ n := by exact_mod_cast hi
     exact ⟨by dsimp [x]; positivity, by linarith [hstep i],

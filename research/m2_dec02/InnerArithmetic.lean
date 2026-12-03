@@ -72,7 +72,16 @@ theorem join_audits (base xs ys : List Nat) (offset next : Nat) (eta step : ℚ)
   rw [audit_append, hlen, hx, hy]
   rfl
 
+theorem gaussianBase_add (start m n : Nat) :
+    gaussianBase start (m + n) = gaussianBase start m ++ gaussianBase (start + m) n := by
+  simp only [gaussianBase, List.range_add, List.map_append, List.map_map]
+  congr 1
+  apply List.map_congr_left
+  intro j _
+  exact congrArg baseAt (Nat.add_assoc start m j).symm
+
 #print axioms audit_append
 #print axioms join_audits
+#print axioms gaussianBase_add
 
 end M2Inner

@@ -28,8 +28,22 @@ def generate(folder, pilot):
             f"#print axioms correct{first}",
         ])
     content.append("def base : List Nat := List.flatten [" + ", ".join(names) + "]")
+    for first in reversed(range(0, len(base), 32)):
+        if first == len(base) - 32:
+            content.append(f"private def suffix{first} : List Nat := base{first}")
+            content.append(f"private theorem tail{first} : gaussianBase {first + 1} 32 = suffix{first} := correct{first}")
+        else:
+            count = len(base) - first
+            content.append(f"private def suffix{first} : List Nat := base{first} ++ suffix{first + 32}")
+            content.extend([
+                f"private theorem tail{first} : gaussianBase {first + 1} {count} = suffix{first} := by",
+                f"  unfold suffix{first}",
+                f"  rw [show ({count} : Nat) = 32 + {count - 32} from rfl, gaussianBase_add,",
+                f"    show {first + 1} + 32 = {first + 33} from rfl, correct{first}, tail{first + 32}]",
+            ])
     content.extend([
-        "theorem base_correct : gaussianBase 1 3072 = base := by decide +kernel",
+        "theorem base_correct : gaussianBase 1 3072 = base :=",
+        "  tail0.trans (by decide +kernel : suffix0 = base)",
         "#print axioms base_correct",
     ])
     content.append("end M2Inner.Data")
@@ -69,6 +83,7 @@ def generate(folder, pilot):
             emit(folder / (module + ".lean"), lines)
     if not pilot:
         shell_join(folder)
+        ray_integral(folder)
         historical_integrals(folder)
         historical_join(folder, "Shell", 256, "171/(50*256)")
         historical_join(folder, "Tent", 1024, "11/(2*1024)")
@@ -146,7 +161,7 @@ def historical_join(folder, label, cells, step):
             "  have h' : audit base offset eta step factor (xs.take n ++ xs.drop n) = true := by",
             "    simpa only [List.take_append_drop] using h",
             "  rw [audit_append] at h'",
-            "  exact (Bool.and_eq_true.mp h').1",
+            "  exact (Bool.and_eq_true_iff.mp h').1",
             "#print axioms take_audit",
         ])
     table = f"M2Quadrature.{label.lower()}Nodes"
@@ -163,7 +178,7 @@ def historical_join(folder, label, cells, step):
                 f"private def tail{s} : List Nat := {part} ++ tail{s+16}",
                 f"private theorem joined{s} : audit base {s} {args} tail{s} = true := by",
                 f"  apply join_audits base {part} tail{s+16} {s} {s+16} {args}",
-                f"  · rw [List.length_take, {cert}.1]",
+                f"  · simp only [List.length_take, {cert}.1]; decide",
                 f"  · exact OldShellAudit.take_audit base {full} {s} 16 {args} {cert}.2",
                 f"  · exact joined{s+16}",
             ])
@@ -176,6 +191,9 @@ def historical_join(folder, label, cells, step):
         f"end M2Inner.Data.Old{label}Audit",
     ])
     emit(folder / f"InnerDataZOld{label}.lean", lines)
+
+
+def ray_integral(folder):
     emit(folder / "InnerDataZZRay.lean", [
         "import InnerDataZShell", "import AuditedShell",
         "open M2Closure M2Inner.Data MeasureTheory",
@@ -192,8 +210,8 @@ def historical_join(folder, label, cells, step):
         "  audited_shell hs base base_correct (by decide +kernel) ShellAudit.all_nodes inverses cost",
         "theorem actual_strict_margin :",
         "    6*(∫ z in (0:ℝ)..(171/50), 1/M2Gaussian.overlap (z+1/10000000)) <",
-        "      (1621026597/1000000000 : ℝ)^2*(171/50)^3 := by",
-        "  nlinarith only [actual_integral]",
+        "      (1621026597/1000000000 : ℝ)^2*(171/50)^3 :=",
+        "  (mul_le_mul_of_nonneg_left actual_integral (by norm_num : (0:ℝ) ≤ 6)).trans_lt (by norm_num)",
         "#print axioms actual_integral", "#print axioms actual_strict_margin",
         "end M2Closure.Cloud",
     ])

@@ -11,7 +11,8 @@ theorem hybridSum_head {n j prev cost moment : ℕ} (row : Row) (rest : List Row
     let tn := 524*n - 459*(j+1)
     0 < tn ∧ row.level * (row.goodWeight * D + tn * unitScale) ≤
       2 * row.goodWeight * tn * row.height := by
-  unfold hybridSum at ok
+  dsimp only
+  simp only [hybridSum] at ok
   split at ok
   · rename_i good
     exact ⟨good.2.1, good.2.2.2⟩
@@ -51,10 +52,10 @@ theorem hybrid_cell {U D tn : ℕ} (row : Row) (hU : 0 < U) (hD : 0 < D)
     apply (mul_le_mul_iff_left₀ positive).mp
     calc
       v*(a+t) * ((U : ℝ)^2*D) = (row.level : ℝ) * (row.goodWeight * (D : ℝ) + tn * (U : ℝ)) := by
-        dsimp [v, a, t]; field_simp [u.ne', den.ne']; ring
+        dsimp [v, a, t]; field_simp [u.ne', den.ne']
       _ ≤ 2 * (row.goodWeight : ℝ) * tn * row.height := by exact_mod_cast accept
       _ = h*(2*a*t) * ((U : ℝ)^2*D) := by
-        dsimp [h, a, t]; field_simp [u.ne', den.ne']; ring
+        dsimp [h, a, t]; field_simp [u.ne', den.ne']
   have hrad : |z+η| ≤ |right+η| := by
     rw [abs_of_nonneg (by linarith : 0 ≤ z+η), abs_of_nonneg (by linarith : 0 ≤ right+η)]
     linarith
