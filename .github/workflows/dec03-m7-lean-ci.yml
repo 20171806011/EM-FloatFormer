@@ -16,6 +16,7 @@ env:
 jobs:
   panels:
     runs-on: ubuntu-24.04
+    concurrency: m7-full-panel-recovery
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +25,7 @@ jobs:
         if: ${{ hashFiles('research/dec02_m7_math/full_joint.json') == '' || inputs.raw_replay }}
         run: |
           bash "$M7/fetch_recordings.sh" "$RUNNER_TEMP/data"
-          python3 -m venv "$RUNNER_TEMP/replay"
+          python3 -B -m venv "$RUNNER_TEMP/replay"
           "$RUNNER_TEMP/replay/bin/pip" -q install numpy==1.26.4 scipy==1.13.1
           mode=--regenerate
           if test -f "$M7/full_joint.json"; then mode=--check; fi

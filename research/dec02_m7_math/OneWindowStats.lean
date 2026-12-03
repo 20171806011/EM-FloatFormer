@@ -1,3 +1,4 @@
+import OneWindow
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
@@ -125,6 +126,19 @@ def flag (d : Bool) : ℝ := if d then 1 else 0
 
 theorem score_sq (d w : Bool) : score d w ^ 2 = flag d := by
   cases d <;> cases w <;> norm_num [score, flag]
+
+/-- The real-valued statistical observation is exactly the original
+single-query logged signal, including on a disagreement with tied scores. -/
+theorem recorded_score {H : Type} (π f : H → Bool) (r : M7.OneWindow.Episode H) (coin : Bool) :
+    score (decide (π r.history ≠ f r.history)) (M7.OneWindow.win π f r coin) =
+      (M7.OneWindow.signal π f r coin : ℝ) := by
+  by_cases h : π r.history = f r.history
+  · simp [score, M7.OneWindow.signal, h]
+  · cases hw : M7.OneWindow.win π f r coin <;>
+      norm_num [score, M7.OneWindow.signal, M7.OneWindow.asInt, h, hw]
+
+theorem variance_decomposition (s γ : ℝ) :
+    s-(s*γ)^2 = s*(1-γ^2) + s*(1-s)*γ^2 := by ring
 
 theorem logged_variance (P : Law A) (D W : A → Bool) (n : ℕ) (hn : 0 < n) :
     let u := fun a => score (D a) (W a)
@@ -319,8 +333,7 @@ theorem stopping_bound (P : Law A) (z : A → ℝ) (hz : ∀ x, 0 ≤ z x)
         funext x; simp [ever, h]
       rw [prob, he, (iid P (n+1)).const]
       exact (le_div_iff₀ hb).2 (by linarith)
-    · change P.E (fun x => (iid P n).E (fun y => if b ≤ a ∨ ever z b n (a*z x) y then 1 else 0)) ≤ _
-      simp only [h, false_or]
+    · simp only [prob, iid, product, ever, h, false_or]
       calc
         _ ≤ P.E (fun x => (a/b)*z x) := by
           apply P.mono; intro x
@@ -349,6 +362,12 @@ theorem empirical_betting_factor (P : Law A) (u : A → ℝ) (hu : ∀ a, |u a| 
   refine (mul_le_mul_of_nonneg_left h (Real.exp_pos _).le).trans ?_
   rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
 
+theorem anytime_empirical (P : Law A) (u : A → ℝ) (hu : ∀ a, |u a| ≤ 1)
+    (t α : ℝ) (ht : |t| ≤ 1/2) (ha : 0 < α) (n : ℕ) :
+    prob (iid P n) (ever (fun a => Real.exp (t*u a-2*(t*u a)^2-t*P.E u)) α⁻¹ n 1) ≤ α := by
+  simpa using stopping_bound P _ (fun _ => (Real.exp_pos _).le)
+    (empirical_betting_factor P u hu t ht) α⁻¹ (inv_pos.mpr ha) n 1 zero_le_one
+
 /-- Two one-window worlds. Agreement has mass 1-s and each disagreement has
 a candidate win or loss with conditional mean g. The fair deployed arm can
 be independent ancillary data: choose complementary potential scores. -/
@@ -373,6 +392,19 @@ theorem ternary_moments (s g : ℝ) (hs hs' hg hg') :
     (ternary s g hs hs' hg hg').E ternaryScore = s*g ∧
     (ternary s g hs hs' hg hg').E (fun x => ternaryScore x^2) = s := by
   constructor <;> dsimp [ternary, ternaryScore] <;> ring
+
+/-- The fair arm assignments in the hard pair are independent auxiliary
+data with identical law in both worlds. Every full-log decision reduces
+to a randomized decision of the ternary history with the very same risks. -/
+theorem ancillary_test (P Q : Law A) (coins : Law B) (test : A × B → ℝ)
+    (ht : ∀ x, 0 ≤ test x ∧ test x ≤ 1) :
+    ∃ f : A → ℝ, (∀ a, 0 ≤ f a ∧ f a ≤ 1) ∧
+      P.E f = (product P coins).E test ∧ Q.E f = (product Q coins).E test := by
+  refine ⟨fun a => coins.E (fun b => test (a,b)), ?_, rfl, rfl⟩
+  intro a
+  constructor
+  · rw [← coins.const 0]; exact coins.mono fun b => (ht (a,b)).1
+  · rw [← coins.const 1]; exact coins.mono fun b => (ht (a,b)).2
 
 private def ratio (g : ℝ) : Option Bool → ℝ
   | none => 1
@@ -432,7 +464,7 @@ theorem two_point_minimax (s γ : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1)
   have tilt (k : Option Bool → ℝ) : P.E k = Q.E (fun x => ratio γ x*k x) := by
     dsimp [P,Q,ternary,ratio]
     simp only [sub_neg_eq_add, ← sub_eq_add_neg]
-    field_simp; ring
+    field_simp
   have hd : 0 < 1-γ^2 := by nlinarith [mul_nonneg (by linarith : 0 ≤ 1/2-γ) (by linarith : 0 ≤ 1/2+γ)]
   have moment : Q.E (fun x => ratio γ x^2) = 1+4*s*γ^2/(1-γ^2) := by
     dsimp [Q,ternary,ratio]
@@ -458,6 +490,26 @@ theorem two_point_minimax (s γ : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1)
     _ ≤ α*Real.exp ((n:ℝ)*(8*s*γ^2)) := by
       rw [Real.exp_nat_mul]; exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hnon small n) ha.le
 
+/-- Invert the upper and lower bounds on the same natural-logarithm scale. -/
+theorem sign_sample_budget (s γ α : ℝ) (hs : 0 < s) (hg : 0 < γ) (ha : 0 < α)
+    (n : ℕ) (hn : 4*Real.log α⁻¹/(s*γ^2) ≤ n) :
+    Real.exp (-(n:ℝ)*s*γ^2/4) ≤ α := by
+  apply (Real.le_log_iff_exp_le ha).mp
+  rw [Real.log_inv] at hn
+  have h := (div_le_iff₀ (mul_pos hs (sq_pos_of_pos hg))).mp hn
+  linarith
+
+theorem minimax_sample_budget (s γ α : ℝ) (hs : 0 < s) (hg : 0 < γ) (ha : 0 < α)
+    (ha' : α < 1) (n : ℕ) (h : (1-α)^2 ≤ α*Real.exp ((n:ℝ)*(8*s*γ^2))) :
+    Real.log ((1-α)^2/α)/(8*s*γ^2) ≤ n := by
+  have hp := sub_pos.mpr ha'
+  apply (div_le_iff₀ (by positivity)).2
+  apply (Real.log_le_iff_le_exp (div_pos (sq_pos_of_pos hp) ha)).2
+  apply (div_le_iff₀ ha).2
+  simpa only [mul_comm α] using h
+
+#print axioms recorded_score
+#print axioms variance_decomposition
 #print axioms variance_mean
 #print axioms logged_variance
 #print axioms bernstein
@@ -466,8 +518,12 @@ theorem two_point_minimax (s γ : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1)
 #print axioms block_concentration
 #print axioms stopping_bound
 #print axioms empirical_betting_factor
+#print axioms anytime_empirical
 #print axioms ternary_moments
+#print axioms ancillary_test
 #print axioms two_point_minimax
+#print axioms sign_sample_budget
+#print axioms minimax_sample_budget
 
 end
 end M7.OneWindowStats

@@ -141,6 +141,76 @@ theorem shifted_sharp_drop (a : T → ℕ) (Δ k r : ℕ) (edge : I → T → Bo
     (∃ x ∈ w, (∑ i, score i (x i)) = L) ∧ ∀ y ∈ w, L ≤ ∑ i, score i (y i) := by
   obtain ⟨x, hx, hL, hmin⟩ := sharp_drop (worlds a Δ k r edge cost) hn score g
   exact ⟨⟨x, hx, hL⟩, hmin⟩
+
+/-- Separate model for unrestricted post-local score replacements. An affected
+set fits the union of a replacement budget and a tail budget exactly when it
+has size at most their sum. -/
+omit [Fintype I] in
+theorem split_edit_budget (s : Finset I) (Δ r : ℕ) : s.card ≤ Δ + r ↔
+    ∃ d e : Finset I, d.card ≤ Δ ∧ e.card ≤ r ∧ s = d ∪ e := by
+  constructor
+  · intro h
+    obtain ⟨d, hd, hc⟩ := s.exists_subset_card_eq (min_le_right Δ s.card)
+    refine ⟨d, s \ d, hc.trans_le (min_le_left _ _), ?_, ?_⟩
+    · rw [Finset.card_sdiff_of_subset hd, hc]
+      omega
+    · rw [Finset.union_comm, Finset.sdiff_union_of_subset hd]
+  · rintro ⟨d, e, hd, he, rfl⟩
+    exact (Finset.card_union_le d e).trans (Nat.add_le_add hd he)
+
+private theorem replace_floor (u l : I → ℝ) (s : Finset I) :
+    (∑ i, if i ∈ s then l i else u i) = (∑ i, u i) - ∑ i ∈ s, (u i - l i) := by
+  let f i := if i ∈ s then l i else u i
+  have h := Finset.sum_sdiff (f := u) (Finset.subset_univ s)
+  have hu : (∑ i ∈ univ \ s, f i) = ∑ i ∈ univ \ s, u i :=
+    Finset.sum_congr rfl fun i hi => if_neg (Finset.mem_sdiff.mp hi).2
+  have hl : (∑ i ∈ s, f i) = ∑ i ∈ s, l i :=
+    Finset.sum_congr rfl fun i hi => if_pos hi
+  change (∑ i, f i) = _
+  rw [← Finset.sum_sdiff (f := f) (Finset.subset_univ s), hu, hl, Finset.sum_sub_distrib]
+  linarith
+
+/-- Given arbitrary independently attainable row floors after the local moves,
+the sharp drop is the sum of the largest at most Δ+r downward rooms. This
+special case allows arbitrary replacement rows and puts no histogram quota
+on their final types. The fixed-cache endpoint above retains such quotas. -/
+theorem sharp_free_edits (u l : I → ℝ) (Δ r : ℕ) (floor_le : ∀ i, l i ≤ u i) :
+    let S := masks (I := I) (Δ + r)
+    let hn : S.Nonempty := ⟨∅, by simp [S, masks]⟩
+    let L := (∑ i, u i) - S.sup' hn (fun s => ∑ i ∈ s, (u i - l i))
+    (∀ (d e : Finset I) (v : I → ℝ), d.card ≤ Δ → e.card ≤ r →
+      (∀ i, l i ≤ v i) → (∀ i ∉ d ∪ e, v i = u i) → L ≤ ∑ i, v i) ∧
+    ∃ (d e : Finset I) (v : I → ℝ), d.card ≤ Δ ∧ e.card ≤ r ∧
+      (∀ i, l i ≤ v i) ∧ (∀ i ∉ d ∪ e, v i = u i) ∧ (∑ i, v i) = L := by
+  dsimp only
+  let S := masks (I := I) (Δ + r)
+  have hn : S.Nonempty := ⟨∅, by simp [S, masks]⟩
+  let room (s : Finset I) := ∑ i ∈ s, (u i - l i)
+  constructor
+  · intro d e v hd he hv hfix
+    have hs : d ∪ e ∈ S := by
+      simp only [S, masks, Finset.mem_filter, Finset.mem_powerset, Finset.subset_univ, true_and]
+      exact ((split_edit_budget (d ∪ e) Δ r).2 ⟨d, e, hd, he, rfl⟩)
+    have hroom : room (d ∪ e) ≤ S.sup' hn room := Finset.le_sup' (f := room) hs
+    have hgain : (∑ i, if i ∈ d ∪ e then l i else u i) ≤ ∑ i, v i := by
+      apply Finset.sum_le_sum
+      intro i _
+      by_cases h : i ∈ d ∪ e
+      · simpa only [if_pos h] using hv i
+      · simp only [if_neg h, hfix i h, le_refl]
+    rw [replace_floor] at hgain
+    change (∑ i, u i) - room (d ∪ e) ≤ _ at hgain
+    exact (sub_le_sub_left hroom _).trans hgain
+  · obtain ⟨s, hs, hmax⟩ := Finset.exists_mem_eq_sup' (s := S) hn room
+    have hcard : s.card ≤ Δ + r := (Finset.mem_filter.mp hs).2
+    obtain ⟨d, e, hd, he, hs'⟩ := (split_edit_budget s Δ r).1 hcard
+    refine ⟨d, e, (fun i => if i ∈ s then l i else u i), hd, he, ?_, ?_, ?_⟩
+    · intro i
+      split <;> first | exact le_rfl | exact floor_le i
+    · intro i hi
+      exact if_neg (hs' ▸ hi)
+    · change (∑ i, if i ∈ s then l i else u i) = (∑ i, u i) - S.sup' hn room
+      rw [replace_floor, hmax]
 end Assignment
 
 section Tail
@@ -155,7 +225,7 @@ theorem two_sided {X : Ω → ℝ} {η : ℝ} {c : ℝ≥0} (h : HasSubgaussianM
   apply le_min measureReal_le_one
   calc
     _ ≤ μ.real ({ω | η ≤ X ω} ∪ {ω | η ≤ (-X) ω}) := by
-      apply measureReal_mono
+      refine measureReal_mono ?_ (measure_ne_top _ _)
       intro ω hω
       change η < |X ω| at hω
       change η ≤ X ω ∨ η ≤ -X ω
@@ -186,10 +256,12 @@ private theorem flag_int {X : Ω → ℝ} (hX : Measurable X) (η t : ℝ) :
 
 theorem flag_mgf {X : Ω → ℝ} (hX : Measurable X) (η t : ℝ) :
     mgf (fun ω => flag η (X ω)) μ t = 1 + μ.real {ω | η < |X ω|} * (exp t - 1) := by
-  have hm := measurableSet_lt (f := fun _ : Ω => η) measurable_const
+  have hm : MeasurableSet {ω | η < |X ω|} := measurableSet_lt measurable_const
     (continuous_abs.measurable.comp hX)
   unfold mgf
-  rw [flag_exp, integral_add (integrable_const _) ((integrable_const _).indicator hm),
+  rw [flag_exp, integral_add (μ := μ) (f := fun _ : Ω => (1 : ℝ))
+    (g := ({ω | η < |X ω|} : Set Ω).indicator (fun _ => exp t - 1))
+    (integrable_const _) ((integrable_const _).indicator hm),
     integral_indicator_const _ hm]
   simp
 
@@ -198,6 +270,42 @@ noncomputable def badRows (X : I → Ω → ℝ) (η : ℝ) (ω : Ω) : Finset I
 
 noncomputable def envelope (n r : ℕ) (η : ℝ) (c : ℝ≥0) (t : ℝ) : ℝ :=
   exp (-t * (r + 1)) * (1 + pilotTail η c * (exp t - 1)) ^ n
+
+omit [DecidableEq I] in
+/-- Without independence Markov's inequality still bounds the failure count.
+This uses only the marginals, including for pilots in the same session. -/
+theorem pilot_count_arbitrary {X : I → Ω → ℝ} {η : ℝ} {c : ℝ≥0} (r : ℕ)
+    (hm : ∀ i, Measurable (X i)) (hsub : ∀ i, HasSubgaussianMGF (X i) c μ) (hη : 0 ≤ η) :
+    ((r : ℝ) + 1) * μ.real {ω | r < (badRows X η ω).card} ≤
+      (Fintype.card I : ℝ) * pilotTail η c := by
+  classical
+  let A : I → Set Ω := fun i => {ω | η < |X i ω|}
+  let Y : I → Ω → ℝ := fun i => (A i).indicator (fun _ => 1)
+  have hA (i : I) : MeasurableSet (A i) :=
+    measurableSet_lt measurable_const (continuous_abs.measurable.comp (hm i))
+  have hY (i : I) : Integrable (Y i) μ := (integrable_const _).indicator (hA i)
+  have count (ω : Ω) : (∑ i, Y i ω) = ((badRows X η ω).card : ℝ) := by
+    simp [Y, A, badRows, Set.indicator, Finset.sum_boole]
+  have event : {ω | r < (badRows X η ω).card} = {ω | (r : ℝ) + 1 ≤ ∑ i, Y i ω} := by
+    ext ω
+    simp only [Set.mem_ofPred_eq, count]
+    exact_mod_cast (Nat.succ_le_iff.symm : r < _ ↔ r + 1 ≤ _)
+  have nonneg : ∀ ω, 0 ≤ ∑ i, Y i ω := by
+    intro ω
+    rw [count]
+    exact Nat.cast_nonneg _
+  rw [event]
+  refine (mul_meas_ge_le_integral_of_nonneg (Filter.Eventually.of_forall nonneg)
+    (integrable_finsetSum univ (fun i _ => hY i)) _).trans ?_
+  rw [integral_finsetSum univ (fun i _ => hY i)]
+  calc
+    _ ≤ ∑ _i : I, pilotTail η c := by
+      apply Finset.sum_le_sum
+      intro i _
+      change (∫ ω, (A i).indicator (fun _ => (1 : ℝ)) ω ∂μ) ≤ _
+      rw [integral_indicator_one (hA i)]
+      exact two_sided (hsub i) hη
+    _ = _ := by simp
 
 omit [DecidableEq I] in
 /-- Optimizable Chernoff bound for the count. Unequal marginals are allowed.
@@ -246,9 +354,10 @@ theorem gain_confidence (X : I → Ω → ℝ) (a : T → ℕ) (hn : ∑ z, a z 
     (Δ k r : ℕ) (η t α : ℝ) (c : ℝ≥0)
     (x : Ω → I → T) (edge : Ω → I → T → Bool) (cost : Ω → I → T → ℕ)
     (score : Ω → I → T → ℝ) (L : Ω → ℝ)
-    (hm : ∀ i, Measurable (X i)) (hi : iIndepFun X μ)
+    (hm : ∀ i, Measurable (X i))
     (hsub : ∀ i, HasSubgaussianMGF (X i) c μ) (hη : 0 ≤ η) (ht : 0 ≤ t)
-    (level : envelope (Fintype.card I) r η c t ≤ α)
+    (level : (iIndepFun X μ ∧ envelope (Fintype.card I) r η c t ≤ α) ∨
+      (Fintype.card I : ℝ) * pilotTail η c ≤ ((r : ℝ) + 1) * α)
     (shift : ∀ ω, (∑ z, ((a z - hist (x ω) z) + (hist (x ω) z - a z))) ≤ 2 * Δ)
     (clean : ∀ ω i, i ∈ univ \ badRows X η ω → edge ω i (x ω i) = true)
     (budget : ∀ ω, (∑ i ∈ univ \ badRows X η ω, cost ω i (x ω i)) ≤ k)
@@ -257,7 +366,11 @@ theorem gain_confidence (X : I → Ω → ℝ) (a : T → ℕ) (hn : ∑ z, a z 
     1 - α ≤ μ.real {ω | L ω ≤ ∑ i, score ω i (x ω i)} := by
   classical
   let bad : Set Ω := {ω | r < (badRows X η ω).card}
-  have limit : μ.real bad ≤ α := (pilot_count r hm hi hsub hη ht).trans level
+  have limit : μ.real bad ≤ α := by
+    rcases level with ⟨hi, h⟩ | h
+    · exact (pilot_count r hm hi hsub hη ht).trans h
+    · have bound := (pilot_count_arbitrary r hm hsub hη).trans h
+      exact le_of_mul_le_mul_left bound (by positivity : 0 < (r : ℝ) + 1)
   have bad_meas : MeasurableSet bad := by
     have eqbad : bad = {ω | (r : ℝ) < ∑ i, flag η (X i ω)} := by
       ext ω
@@ -284,8 +397,11 @@ end Confidence
 #print axioms mem_worlds
 #print axioms sharp_drop
 #print axioms shifted_sharp_drop
+#print axioms split_edit_budget
+#print axioms sharp_free_edits
 #print axioms two_sided
 #print axioms flag_mgf
+#print axioms pilot_count_arbitrary
 #print axioms pilot_count
 #print axioms gain_confidence
 end M7.Shift

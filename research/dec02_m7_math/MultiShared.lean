@@ -30,15 +30,29 @@ private theorem sum_add (l : List Nat) (f g : Nat → Nat) :
   | nil => simp
   | cons x xs ih => simp [ih]; omega
 
+private theorem sum_zero (l : List Nat) : (l.map (fun _ => (0 : Nat))).sum = 0 := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => simp [ih]
+
 theorem total_crossings (origin : R → Fin m) (rs : List R) (ds : List (Fin m)) :
     aggregate (fun r d => toll (origin r) d) rs ds =
       ((List.range (m-1)).map (fun j => aggregate (fun r d => up (origin r) d j) rs ds)).sum := by
   induction rs generalizing ds with
-  | nil => simp [aggregate]
+  | nil => simp [aggregate, sum_zero]
   | cons r rs ih =>
     cases ds with
-    | nil => simp [aggregate]
-    | cons d ds => simp only [aggregate, toll, sum_add, ih]
+    | nil => simp [aggregate, sum_zero]
+    | cons d ds =>
+      simp only [aggregate, sum_add]
+      exact congrArg (fun n => toll (origin r) d + n) (ih ds)
+
+private theorem cut_step (o d : Fin m) (j : Nat) :
+    up o d j + (if d.val ≤ j then 1 else 0) =
+      down o d j + (if o.val ≤ j then 1 else 0) := by
+  unfold up down
+  repeat' split
+  all_goals omega
 
 private theorem cut_accounting (origin : R → Fin m) (rs : List R) (ds : List (Fin m))
     (lengths : rs.length = ds.length) (j : Nat) :
@@ -53,8 +67,9 @@ private theorem cut_accounting (origin : R → Fin m) (rs : List R) (ds : List (
     | nil => simp at lengths
     | cons d ds =>
       have h := ih ds (by simpa using lengths)
-      by_cases ho : (origin r).val ≤ j <;> by_cases hd : d.val ≤ j <;>
-        simp [aggregate, up, down, List.countP_cons, ho, hd, Nat.lt_of_not_ge] at * <;> omega
+      have step := cut_step (origin r) d j
+      simp only [aggregate, List.map_cons, List.countP_cons, decide_eq_true_eq]
+      omega
 
 theorem balanced_cuts (origin : R → Fin m) (rs : List R) (ds : List (Fin m))
     (h : ds.Perm (rs.map origin)) (j : Nat) :
@@ -126,8 +141,12 @@ private theorem exact_translate {a : Int → Prop} {x} (hx : Exact a x) (w : Int
   | none => exact fun z => hx (z-w)
   | some p =>
     refine ⟨?_, ?_, ?_⟩
-    · simpa using hx.1
-    · simpa using hx.2.1
+    · change a (w + p.1 - w)
+      rw [show w + p.1 - w = p.1 by omega]
+      exact hx.1
+    · change a (w + p.2 - w)
+      rw [show w + p.2 - w = p.2 by omega]
+      exact hx.2.1
     · intro z hz
       have := hx.2.2 _ hz
       omega
@@ -177,7 +196,14 @@ theorem bellman_exact (origin : R → Fin m) (w : R → Fin m → Int) (rs : Lis
     Exact (attainable origin w rs slots k) (bellman origin w rs slots k) := by
   induction rs generalizing slots k with
   | nil =>
-    cases slots <;> simp [bellman, Exact, attainable, Feasible, aggregate]
+    cases slots with
+    | nil => simp [bellman, Exact, attainable, Feasible, aggregate]
+    | cons d ds =>
+      intro z hz
+      obtain ⟨p, ⟨hp,hl,_⟩, _⟩ := hz
+      have hn := hp.length_eq
+      simp only [List.length_cons, List.length_nil] at hl hn
+      omega
   | cons r rs ih =>
     apply (exact_congr (fun z => (attainable_cons origin w r rs slots k z).symm)).mp
     apply exact_branches
@@ -216,7 +242,6 @@ private theorem dual_bounds {origin : R → Fin m} {w : R → Fin m → Int} {v}
     have inner := ih _ _ _ tail
     obtain ⟨plan,hplan,_⟩ := tail
     have step := hv.edge r rs slots k d member.1 member.2 ⟨plan,hplan⟩
-    dsimp only at step
     omega
 
 def optimalPotential (origin : R → Fin m) (w : R → Fin m → Int)
@@ -236,7 +261,7 @@ theorem optimal_dual (origin : R → Fin m) (w : R → Fin m → Int) :
         attainable origin w (r::rs) slots k (w r d + z) := by
       apply (attainable_cons ..).mpr
       refine ⟨d, by simp [hd,hk], ?_⟩
-      simpa using hz
+      rwa [show w r d + z - w r d = z by omega]
     cases ht : bellman origin w rs (slots.erase d) (k-toll (origin r) d) with
     | none =>
       rw [ht] at tail
@@ -413,13 +438,12 @@ theorem frontier_exact (gain : Int) (hi lo : List Int) (k : Nat) :
       (some (frontier gain hi lo k)) := by
   obtain ⟨bound₁, p, hp, ep⟩ := radius_exact hi lo k
   obtain ⟨bound₂, q, hq, eq⟩ := radius_exact lo hi k
-  refine ⟨⟨p, hp, by simp [frontier, ep]⟩,
-          ⟨q.map Prod.swap, legal_swap hq, by simp [frontier, loss_swap, eq]⟩, ?_⟩
+  refine ⟨⟨p, hp, by simp [ep]⟩,
+          ⟨q.map Prod.swap, legal_swap hq, by simp [loss_swap, eq]⟩, ?_⟩
   rintro z ⟨w, hw, he⟩
   have h₁ := bound₁ w hw
   have h₂ := bound₂ _ (legal_swap hw)
   rw [loss_swap] at h₂
-  simp only [frontier]
   omega
 
 end M7.MultiShared
