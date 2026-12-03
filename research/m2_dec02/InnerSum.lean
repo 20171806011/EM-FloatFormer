@@ -83,7 +83,6 @@ theorem accumulate_sound (ratio : Nat) {y : ℝ} (hy : 0 ≤ y)
     change value (accumulate ratio next (acc+(if (gaussianBase (k+1+1) n).isEmpty
       then term else 2*term)) (gaussianBase (k+1+1) n)) ≤ _
     rw [hdelt]
-    change value (accumulate ratio next (acc+delta) (gaussianBase (k+1+1) n)) ≤ _
     rw [vadd] at his
     rw [trueTail]
     linarith only [his,hd]

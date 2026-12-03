@@ -20,15 +20,19 @@ theorem node_lower_of_trapezoid {r : ℚ} (hr : 0 ≤ r) (hm : r ≤ 6)
       ring
     dsimp only [c, correctedSum, b]
     push_cast
-    rw [he]
-    exact sub_le_sub_right (by simpa [mesh] using htrap) _
+    have hmesh : (mesh : ℝ) = 384 := by unfold mesh; norm_num
+    rw [he, hmesh]
+    exact sub_le_sub_right htrap _
   have hex := lowerExp_sound (y := r^2/8) (by positivity)
-    (by nlinarith [mul_self_le_mul_self hr hm])
+    (by nlinarith only [hr, hm])
   have hp : value (lowerExp (r^2/8)) ≤ M2Gaussian.pref (r:ℝ) := by
     simpa [M2Gaussian.pref] using hex
   have hn : value normalization ≤ M2Gaussian.normalizer := by
-    simpa [value, normalization, scale, M2Gaussian.normalizer] using
-      M2Gaussian.normalizer_enclosure.1
+    have h1 : value normalization = (398942280401432677 : ℝ) / 10 ^ 18 := by
+      unfold value normalization scale
+      norm_num
+    rw [h1]
+    exact M2Gaussian.normalizer_enclosure.1
   have hpre : value (lowerExp (r^2/8)) * value normalization ≤
       M2Gaussian.pref (r:ℝ) * M2Gaussian.normalizer :=
     mul_le_mul hp hn (by unfold value; positivity) (Real.exp_pos _).le
