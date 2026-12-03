@@ -23,7 +23,7 @@
 
 ## 云端复现
 
-本分支从 `ff28dde18c3ac8bcd97bd5a3a90e76f164cdf337` 建立。分支推送和手动触发均使用 Ubuntu 24.04、Lean 4.36.0 和固定 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。脚本根据实际导入建立本地模块的依赖顺序，逐个检查公开定理的公理输出，并对每个模块执行 `leanchecker --verbose`。连续概率模型、有限图证书、书面证明与指数极限的覆盖范围列在专表中。[工作流](../../.github/workflows/dec03-m3-lean-ci.yml) · [复现入口](check.py) · [覆盖范围](COVERAGE.md) · [完整回放记录](LEAN_CHECK.txt)
+本分支从 `ff28dde18c3ac8bcd97bd5a3a90e76f164cdf337` 建立。分支推送和手动触发均使用 Ubuntu 24.04、Lean 4.36.0（核心提交 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`）和固定 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。脚本先复现三项独立 Python 有限检验（`verify.py`、`verify_degrees.py`、`verify_sparse.py`），再根据实际导入建立全部 **27 个 Lean 模块（129 个公开定理）** 的拓扑编译顺序，以 `-DwarningAsError=true` 逐个编译并核验公开定理的公理输出（仅允许 `propext`、`Classical.choice`、`Quot.sound`），最后对每个模块执行 `leanchecker --verbose` 内核回放。已通过云端全量核验的运行记录为 [GitHub Actions Run `47009393903`](https://github.com/20171806011/EM-FloatFormer/actions/runs/47009393903)（验证提交 `0a43dd49fe9b53b26d407c0718dc036cfa501b1a`）。连续高斯与测度论模型（含 `GaussianMidpoint`、`RealAssembly`、`ExpGeometry`、`TripleFiber`、`GridFiber`、`GaussianRectangle`、`GaussianWindow`、`HarmonicGraph`、`GaussianGraph`、`MenuMinimum`、`GraphMinimum`）、稀疏分块与四点迭代（`SparseBlocks`、`FourMenuPowers`）、网格选对与负载分配（`GridSelection`、`GridDispersion`）、Bertrand/Chebyshev 素数基（`PrimeMenus`、`BoundedRadices`）及书面渐近极限的完整对应关系列在专表中。[工作流](../../.github/workflows/dec03-m3-lean-ci.yml) · [复现入口](check.py) · [覆盖范围](COVERAGE.md) · [完整回放记录](LEAN_CHECK.txt)
 
 ## 基线的远端依据
 

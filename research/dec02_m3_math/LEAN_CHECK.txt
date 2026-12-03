@@ -1,32 +1,39 @@
+Actions run: https://github.com/20171806011/EM-FloatFormer/actions/runs/47009393903/attempts/1
+Verified commit: 0a43dd49fe9b53b26d407c0718dc036cfa501b1a
+Mathlib commit: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+python3 -B verify.py reproduced results.json
+python3 -B verify_degrees.py reproduced degree_results.json
+$ python3 -B verify_sparse.py
+{"additional_full_graphs_with_irregular_coordinates": 2, "block_partitions": 24582, "checked_subgraphs": 22346, "exhaustive_nonempty_3x4_graphs": 4095, "graphs_with_splits": 21850, "heavy_threshold_exceeded": 2236, "light_selection_after_positive_removal": 580, "long_rectangles_including_repetitions": 28396, "long_wedges": 21764, "proper_long_both": 2864, "proper_long_row_short_col": 3768}
 $ lean --version
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-$ lean -DwarningAsError=true -o FourCycles.olean FourCycles.lean
-'M3Rectangles.four_corner_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.four_cycle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.count_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.rectangle_density' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose FourCycles
-replaying FourCycles
-$ lean -DwarningAsError=true -o Opposite.olean Opposite.lean
-'M3Opposite.through_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Opposite.degree_opposite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Opposite.short_strip_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Opposite.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Opposite.long_window' depends on axioms: [propext, Quot.sound]
-'M3Opposite.through_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Opposite.by_initial_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Opposite.opposite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose Opposite
-replaying Opposite
-$ lean -DwarningAsError=true -o RectangleGeometry.olean RectangleGeometry.lean
-'M3Rectangles.four_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.opposite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.exponential_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.exponential_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Rectangles.group_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose RectangleGeometry
-replaying RectangleGeometry
-$ lean -DwarningAsError=true -o Degree.olean Degree.lean
+$ lean -DwarningAsError=true -o <build>/Collision.olean Collision.lean
+'M3Collision.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Collision.pair_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Collision.two_stage_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Collision.retained_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Collision.selected_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Collision.finite_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Collision
+replaying Collision
+$ lean -DwarningAsError=true -o <build>/Counting.olean Counting.lean
+'M3Counting.cover_entire_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.deterministic_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.disjoint_hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.select_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.cover_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.dyadic_rate' depends on axioms: [propext, Quot.sound]
+'M3Counting.count_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Counting.mse_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Counting
+replaying Counting
+$ lean -DwarningAsError=true -o <build>/CriticalCloud.olean CriticalCloud.lean
+'M3CriticalCloud.coarse_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3CriticalCloud.witness_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose CriticalCloud
+replaying CriticalCloud
+$ lean -DwarningAsError=true -o <build>/Degree.olean Degree.lean
 'M3Degree.select_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M3Degree.degree_of_bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M3Degree.walk_to_six' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,7 +41,71 @@ $ lean -DwarningAsError=true -o Degree.olean Degree.lean
 'M3Degree.band_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker --verbose Degree
 replaying Degree
-$ lean -DwarningAsError=true -o TripleDigits.olean TripleDigits.lean
+$ lean -DwarningAsError=true -o <build>/RectangleGeometry.olean RectangleGeometry.lean
+'M3Rectangles.four_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.opposite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.exponential_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.exponential_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.group_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RectangleGeometry
+replaying RectangleGeometry
+$ lean -DwarningAsError=true -o <build>/FourCycles.olean FourCycles.lean
+'M3Rectangles.four_corner_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.four_cycle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.count_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Rectangles.rectangle_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose FourCycles
+replaying FourCycles
+$ lean -DwarningAsError=true -o <build>/FourMenuPowers.olean FourMenuPowers.lean
+'M3FourMenu.small_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3FourMenu.dense_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3FourMenu.sparse_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3FourMenu.threshold_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3FourMenu.threshold_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose FourMenuPowers
+replaying FourMenuPowers
+$ lean -DwarningAsError=true -o <build>/HarmonicGraph.olean HarmonicGraph.lean
+'M3Harmonic.common_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Harmonic.localized_edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Harmonic.harmonic_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Harmonic.band_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Harmonic.edges_le_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Harmonic.capacity_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose HarmonicGraph
+replaying HarmonicGraph
+$ lean -DwarningAsError=true -o <build>/GaussianMidpoint.olean GaussianMidpoint.lean
+'M3Gaussian.density_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Gaussian.density_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Gaussian.gaussian_shift_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Gaussian.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Gaussian.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Gaussian.reader_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GaussianMidpoint
+replaying GaussianMidpoint
+$ lean -DwarningAsError=true -o <build>/GridDispersion.olean GridDispersion.lean
+'M3GridDispersion.pair_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GridDispersion
+replaying GridDispersion
+$ lean -DwarningAsError=true -o <build>/GridSelection.olean GridSelection.lean
+'M3GridSelection.good_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GridSelection
+replaying GridSelection
+$ lean -DwarningAsError=true -o <build>/MenuDigits.olean MenuDigits.lean
+'M3MenuDigits.small_dvd' depends on axioms: [propext, Quot.sound]
+'M3MenuDigits.divisor_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3MenuDigits.product_avoids' depends on axioms: [propext, Quot.sound]
+'M3MenuDigits.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3MenuDigits.unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose MenuDigits
+replaying MenuDigits
+$ lean -DwarningAsError=true -o <build>/SparseBlocks.olean SparseBlocks.lean
+'M3SparseBlocks.heavy_intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SparseBlocks.light_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SparseBlocks.long_wedge_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3SparseBlocks.eliminate_action_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose SparseBlocks
+replaying SparseBlocks
+$ lean -DwarningAsError=true -o <build>/TripleDigits.olean TripleDigits.lean
 'M3TripleDigits.small_multiple' depends on axioms: [propext, Quot.sound]
 'M3TripleDigits.left_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M3TripleDigits.middle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,7 +113,7 @@ $ lean -DwarningAsError=true -o TripleDigits.olean TripleDigits.lean
 'M3TripleDigits.unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker --verbose TripleDigits
 replaying TripleDigits
-$ lean -DwarningAsError=true -o TripleRead.olean TripleRead.lean
+$ lean -DwarningAsError=true -o <build>/TripleRead.olean TripleRead.lean
 'M3TripleRead.period_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M3TripleRead.centered_unwrap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M3TripleRead.tile_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,37 +128,92 @@ $ lean -DwarningAsError=true -o TripleRead.olean TripleRead.lean
 'M3TripleRead.target_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 $ leanchecker --verbose TripleRead
 replaying TripleRead
-$ lean -DwarningAsError=true -o Counting.olean Counting.lean
-'M3Counting.cover_entire_net' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.deterministic_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.disjoint_hit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.select_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.cover_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.dyadic_rate' depends on axioms: [propext, Quot.sound]
-'M3Counting.count_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Counting.mse_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose Counting
-replaying Counting
-$ lean -DwarningAsError=true -o MenuDigits.olean MenuDigits.lean
-'M3MenuDigits.small_dvd' depends on axioms: [propext, Quot.sound]
-'M3MenuDigits.divisor_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3MenuDigits.product_avoids' depends on axioms: [propext, Quot.sound]
-'M3MenuDigits.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3MenuDigits.unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose MenuDigits
-replaying MenuDigits
-$ lean -DwarningAsError=true -o Collision.olean Collision.lean
-'M3Collision.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Collision.pair_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Collision.two_stage_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Collision.retained_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Collision.selected_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3Collision.finite_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose Collision
-replaying Collision
-$ lean -DwarningAsError=true -o CriticalCloud.olean CriticalCloud.lean
-'M3CriticalCloud.coarse_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M3CriticalCloud.witness_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
-$ leanchecker --verbose CriticalCloud
-replaying CriticalCloud
+$ lean -DwarningAsError=true -o <build>/RealAssembly.olean RealAssembly.lean
+'M3Assembly.shear_preserves_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Assembly.shear_box_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Assembly.retained_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Assembly.mass_from_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Assembly.band_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Assembly.triple_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Assembly.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose RealAssembly
+replaying RealAssembly
+$ lean -DwarningAsError=true -o <build>/ExpGeometry.olean ExpGeometry.lean
+'M3ExpGeometry.mixed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3ExpGeometry.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3ExpGeometry.noisy_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3ExpGeometry.tangent_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3ExpGeometry.inverse_tangent_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose ExpGeometry
+replaying ExpGeometry
+$ lean -DwarningAsError=true -o <build>/Opposite.olean Opposite.lean
+'M3Opposite.through_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Opposite.degree_opposite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Opposite.short_strip_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Opposite.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Opposite.long_window' depends on axioms: [propext, Quot.sound]
+'M3Opposite.through_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Opposite.by_initial_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Opposite.opposite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Opposite
+replaying Opposite
+$ lean -DwarningAsError=true -o <build>/PrimeMenus.olean PrimeMenus.lean
+'M3PrimeMenus.exists_prime_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3PrimeMenus.prime_splits_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3PrimeMenus.distinct_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3PrimeMenus.prime_list_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3PrimeMenus.exists_separating_radices' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose PrimeMenus
+replaying PrimeMenus
+$ lean -DwarningAsError=true -o <build>/TripleFiber.olean TripleFiber.lean
+'M3TripleFiber.normalized_reader_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3TripleFiber.randomized_reader_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3TripleFiber.reader_protocol_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3TripleFiber.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3TripleFiber.target_expands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3TripleFiber.triple_fiber_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3TripleFiber.triple_fiber_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose TripleFiber
+replaying TripleFiber
+$ lean -DwarningAsError=true -o <build>/BoundedRadices.olean BoundedRadices.lean
+'M3PrimeMenus.dyadic_prime_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3PrimeMenus.quadratic_prime_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose BoundedRadices
+replaying BoundedRadices
+$ lean -DwarningAsError=true -o <build>/GaussianRectangle.olean GaussianRectangle.lean
+'M3GaussianRectangle.edge_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GaussianRectangle.physical_side_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GaussianRectangle.side_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GaussianRectangle
+replaying GaussianRectangle
+$ lean -DwarningAsError=true -o <build>/GaussianWindow.olean GaussianWindow.lean
+'M3GaussianWindow.fixed_far_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GaussianWindow.window_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GaussianWindow.band_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GaussianWindow
+replaying GaussianWindow
+$ lean -DwarningAsError=true -o <build>/GridFiber.olean GridFiber.lean
+'M3GridFiber.grid_markov_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GridFiber.interval_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GridFiber.two_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GridFiber.rectangle_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GridFiber.rectangle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GridFiber.grid_reader_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GridFiber
+replaying GridFiber
+$ lean -DwarningAsError=true -o <build>/MenuMinimum.olean MenuMinimum.lean
+'M3Minimum.feasible_endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Minimum.minimum_endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Minimum.triple_and_grid_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose MenuMinimum
+replaying MenuMinimum
+$ lean -DwarningAsError=true -o <build>/GaussianGraph.olean GaussianGraph.lean
+'M3GaussianGraph.message_graph_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GaussianGraph
+replaying GaussianGraph
+$ lean -DwarningAsError=true -o <build>/GraphMinimum.olean GraphMinimum.lean
+'M3GraphMinimum.four_loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GraphMinimum.freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3GraphMinimum.endpoint_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose GraphMinimum
+replaying GraphMinimum
