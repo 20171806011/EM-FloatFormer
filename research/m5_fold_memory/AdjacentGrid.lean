@@ -3,6 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-! Exact coordinate risk on the original finite mesh. The posterior mean
@@ -41,13 +42,13 @@ theorem source_blocks (p l : ℕ) (d : ℕ → ℝ) : raw (p+l) l d = blocks p l
       split_sum _ p l rfl (fun i => loss d (p+l+l+i) i)]
   unfold blocks S
   simp only [sum_add_distrib, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
-  abel
+  ac_rfl
 
 def center (p l y : ℕ) : ℝ :=
   if y < l then y
-  else if y < p+l then (y:ℝ)-l/2
-  else if y < p+l+l then (y:ℝ)-(p+l : ℕ)+p/2
-  else if y < p+l+p+l then (y:ℝ)-(p+l : ℕ)-l/2
+  else if y < p+l then (y:ℝ)-(l:ℝ)/2
+  else if y < p+l+l then (y:ℝ)-(p+l : ℕ)+(p:ℝ)/2
+  else if y < p+l+p+l then (y:ℝ)-(p+l : ℕ)-(l:ℝ)/2
   else (y:ℝ)-(p+l+l : ℕ)
 
 def floorSum (p l : ℕ) : ℝ := (p:ℝ)*l^2 + (l:ℝ)*p^2/2
@@ -86,21 +87,21 @@ theorem source_attains (p l : ℕ) : raw (p+l) l (center p l) = floorSum p l := 
   have two (i : ℕ) (hi : i<p) :
       loss (center p l) (l+i) (l+i) + loss (center p l) (l+i) i = (l:ℝ)^2/2 := by
     simp [loss, center, show ¬ l+i<l by omega, show l+i<p+l by omega]
-    <;> ring
+    ring
   have three (i : ℕ) (hi : i<l) :
       loss (center p l) (p+l+i) (p+i) + loss (center p l) (p+l+i) i = (p:ℝ)^2/2 := by
     simp [loss, center, show ¬ p+l+i<l by omega, show ¬ p+l+i<p+l by omega,
       show p+l+i<p+l+l by omega]
-    <;> ring
+    ring
   have four (i : ℕ) (hi : i<p) :
       loss (center p l) (p+l+l+i) (l+i) + loss (center p l) (p+l+l+i) i = (l:ℝ)^2/2 := by
     simp [loss, center, show ¬ p+l+l+i<l by omega, show ¬ p+l+l+i<p+l by omega,
       show ¬ p+l+l+i<p+l+l by omega, show p+l+l+i<p+l+p+l by omega]
-    <;> ring
+    ring
   have five (i : ℕ) (hi : i<l) : loss (center p l) (p+l+p+l+i) (p+i) = 0 := by
     simp [loss, center, show ¬ p+l+p+l+i<l by omega, show ¬ p+l+p+l+i<p+l by omega,
       show ¬ p+l+p+l+i<p+l+l by omega, show ¬ p+l+p+l+i<p+l+p+l by omega]
-    <;> ring
+    ring
   unfold blocks floorSum
   rw [const_sum _ _ _ one, const_sum _ _ _ two, const_sum _ _ _ three,
     const_sum _ _ _ four, const_sum _ _ _ five]
@@ -121,7 +122,7 @@ theorem exact_coordinate_mse (N h : ℕ) (hN : 0 < N) (hs : 2*h ≤ N) :
       (1-2*((h:ℝ)/N))*((h:ℝ)/N)^2 + ((h:ℝ)/N)*(1-2*((h:ℝ)/N))^2/4 := by
     simp only [floorSum, Nat.cast_sub hs, Nat.cast_mul, Nat.cast_ofNat]
     field_simp
-    <;> ring
+    ring
   rw [← calcFloor]
   constructor
   · unfold mse

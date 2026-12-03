@@ -163,7 +163,8 @@ theorem unequal_slopes_equal_means :
   have hd (x : ℝ) : HasDerivAt (fun t : ℝ ↦ t^2 + (t^5-t^3)/4)
       (2*x + (5*x^4 - 3*x^2)/4) x := by
     convert (hasDerivAt_pow 2 x).add
-      (((hasDerivAt_pow 5 x).sub (hasDerivAt_pow 3 x)).div_const 4) using 1 <;> norm_num
+      (((hasDerivAt_pow 5 x).sub (hasDerivAt_pow 3 x)).div_const 4) using 1
+    norm_num
   rw [(hd 1).deriv, (hd (-1)).deriv]
   norm_num
 
@@ -176,7 +177,8 @@ theorem equal_slopes_unequal_means :
   have hd (x : ℝ) : HasDerivAt (fun t : ℝ ↦ t^2 + (5*t^3-3*t^5)/20)
       (2*x + (5*(3*x^2) - 3*(5*x^4))/20) x := by
     convert (hasDerivAt_pow 2 x).add ((((hasDerivAt_pow 3 x).const_mul 5).sub
-      ((hasDerivAt_pow 5 x).const_mul 3)).div_const 20) using 1 <;> norm_num
+      ((hasDerivAt_pow 5 x).const_mul 3)).div_const 20) using 1
+    norm_num
   rw [(hd 1).deriv, (hd (-1)).deriv]
   norm_num
 
@@ -193,7 +195,7 @@ theorem correction_excess (p v d₁ d₀ : ℝ) (hp : 0 < p) (hq : p < 1) :
       1 - v^2/(p*(1-p)) + p*(d₁-v/p)^2 + (1-p)*(d₀+v/(1-p))^2 := by
   unfold correctionRisk
   field_simp [ne_of_gt hp, ne_of_gt (sub_pos.mpr hq)]
-  <;> ring
+  ring
 
 theorem correction_optimal (p v d₁ d₀ : ℝ) (hp : 0 < p) (hq : p < 1) :
     correctionRisk p v (v/p) (-v/(1-p)) = 1-v^2/(p*(1-p)) ∧
@@ -204,6 +206,53 @@ theorem correction_optimal (p v d₁ d₀ : ℝ) (hp : 0 < p) (hq : p < 1) :
     true_and]
   nlinarith [mul_nonneg hp.le (sq_nonneg (d₁-v/p)),
     mul_nonneg (sub_nonneg.mpr hq.le) (sq_nonneg (d₀+v/(1-p)))]
+
+/-- A one-bit encoder plus a correction to the second real observation. -/
+structure BlockCode where
+  encode : ℝ → Bool
+  encode_measurable : Measurable encode
+  correction : Bool → ℝ → ℝ
+  correction_measurable : ∀ b, Measurable (correction b)
+
+/-- Coordinates are the uniform fractional position and the two independent
+unit Gaussian errors. -/
+def cellLaw : Measure (ℝ × ℝ × ℝ) :=
+  (volume.restrict (Ico (0 : ℝ) 1)).prod ((gaussianReal 0 1).prod (gaussianReal 0 1))
+
+/-- Integrated square loss in a translated unit cell. Using the nonnegative
+integral also admits policies of infinite risk. -/
+def cellLoss (c : BlockCode) (k : ℕ) : ℝ≥0∞ :=
+  ∫⁻ ω : ℝ × ℝ × ℝ, ENNReal.ofReal ((ω.2.2 +
+    c.correction (c.encode ((k : ℝ) + ω.1 + ω.2.1)) ((k : ℝ) + ω.1 + ω.2.2))^2) ∂cellLaw
+
+def blockLoss (c : BlockCode) (n : ℕ) : ℝ≥0∞ :=
+  ∑ k ∈ Finset.range n, cellLoss c k
+
+/-- Unnormalized optimal Bayes error on the unwrapped interval [0,n]. -/
+def optimalBlockLoss (n : ℕ) : ℝ≥0∞ := ⨅ c : BlockCode, blockLoss c n
+
+def translateCode (c : BlockCode) (i : ℕ) : BlockCode where
+  encode := fun x ↦ c.encode (i+x)
+  encode_measurable := c.encode_measurable.comp (measurable_const_add _)
+  correction := fun b y ↦ c.correction b (i+y)
+  correction_measurable := fun b ↦ (c.correction_measurable b).comp (measurable_const_add _)
+
+theorem translated_cell (c : BlockCode) (i j : ℕ) :
+    cellLoss (translateCode c i) j = cellLoss c (i+j) := by
+  simp only [cellLoss, translateCode, Nat.cast_add, add_assoc]
+
+theorem split_block_loss (c : BlockCode) (m n : ℕ) :
+    blockLoss c (m+n) = blockLoss c m + blockLoss (translateCode c m) n := by
+  simp only [blockLoss, Finset.sum_range_add, translated_cell]
+
+/-- Genie-aided block converse for the actual independent Gaussian reads,
+quantifying over every measurable binary encoder and second-read decoder. -/
+theorem optimal_block_superadditive (m n : ℕ) :
+    optimalBlockLoss m + optimalBlockLoss n ≤ optimalBlockLoss (m+n) := by
+  apply le_iInf
+  intro c
+  rw [split_block_loss]
+  exact add_le_add (iInf_le _ c) (iInf_le _ (translateCode c m))
 
 #print axioms endpoint_transcript
 #print axioms wrap_minimax_lower
@@ -220,4 +269,7 @@ theorem correction_optimal (p v d₁ d₀ : ℝ) (hp : 0 < p) (hq : p < 1) :
 #print axioms equal_slopes_unequal_means
 #print axioms correction_excess
 #print axioms correction_optimal
+#print axioms translated_cell
+#print axioms split_block_loss
+#print axioms optimal_block_superadditive
 end M5.ModuloExact

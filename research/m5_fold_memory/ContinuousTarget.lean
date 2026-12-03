@@ -1,4 +1,6 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -31,9 +33,14 @@ theorem decoder_measurable (s : ℝ) (f : ℝ → ℝ) (hf : Measurable f) :
 theorem fiber_optimal (s y z : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) (f : ℝ → ℝ) :
     density s f y (decoder s f y) = cell (2*s) 2 y ((f y-f (y-2*s))^2/8) ∧
     density s f y (decoder s f y) ≤ density s f y z := by
-  unfold density decoder cell
-  split_ifs <;> (try (exfalso; push Not at *; grind)) <;>
-    constructor <;> first | ring | positivity | nlinarith [sq_nonneg (2*z-f y-f (y-2*s))]
+  by_cases h₀ : y < 0 <;> by_cases h₁ : y < 2*s <;>
+    by_cases h₂ : y < 2 <;> by_cases h₃ : y < 2+2*s
+  all_goals try (exfalso; linarith)
+  all_goals
+    simp (disch := first | (constructor <;> linarith) | (intro ⟨hlo,hhi⟩; linarith) | linarith)
+      only [density, decoder, cell, if_pos, if_neg]
+    constructor <;> nlinarith only [sq_nonneg (z-f y), sq_nonneg (z-f (y-2*s)),
+      sq_nonneg (2*z-f y-f (y-2*s))]
 
 theorem bayes_optimal (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) (f d : ℝ → ℝ) :
     risk s f (decoder s f) ≤ risk s f d := by
@@ -53,7 +60,7 @@ theorem source_risk (s : ℝ) (f d : ℝ → ℝ) (hf : Measurable f) (hd : Meas
     intro y
     unfold density cell
     by_cases l : 0 ≤ y ∧ y < 2 <;> by_cases r : 2*s ≤ y ∧ y < 2+2*s <;>
-      simp [indicator_apply, mem_Ico, l, r, k, g,
+      simp [mem_Ico, l, r, k, g,
         ENNReal.ofReal_add (by positivity : 0 ≤ (d y - f y)^2/4) (by positivity : 0 ≤ (d y - f (y-2*s))^2/4)]
   unfold risk
   simp_rw [eq]
@@ -84,8 +91,13 @@ theorem affine_density (s a b j y : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
       cell (2*s) 1 y (a^2*s^2/2) +
       cell 1 (1+2*s) y ((j+2*a*s+(b-a)*(y-1))^2/8) +
       cell (1+2*s) 2 y (b^2*s^2/2) := by
-  unfold cell target
-  split_ifs <;> (try (exfalso; push Not at *; grind)) <;> ring
+  by_cases h₀ : y < 2*s <;> by_cases h₁ : y < 1 <;>
+    by_cases h₂ : y < 1+2*s <;> by_cases h₃ : y < 2
+  all_goals try (exfalso; linarith)
+  all_goals
+    simp (disch := first | (constructor <;> linarith) | (intro ⟨hlo,hhi⟩; linarith) | linarith)
+      only [cell, target, if_pos, if_neg]
+    <;> ring
 
 theorem integrate_cell (l r : ℝ) (hlr : l ≤ r) (f : ℝ → ℝ) (hf : Continuous f)
     (hp : ∀ x, 0 ≤ f x) :
@@ -94,7 +106,7 @@ theorem integrate_cell (l r : ℝ) (hlr : l ≤ r) (f : ℝ → ℝ) (hf : Conti
     _ = ∫⁻ y, (Ico l r).indicator (fun x => ENNReal.ofReal (f x)) y := by
       apply lintegral_congr
       intro y
-      by_cases h : l ≤ y ∧ y < r <;> simp [cell, indicator_apply, mem_Ico, h]
+      by_cases h : l ≤ y ∧ y < r <;> simp [cell, mem_Ico, h]
     _ = _ := by
       rw [lintegral_indicator measurableSet_Ico, intervalIntegral.integral_of_le hlr,
         ← integral_Ico_eq_integral_Ioc, ofReal_integral_eq_lintegral_ofReal]
@@ -139,8 +151,11 @@ theorem affine_risk (s a b j : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
     cell (1+2*s) 2 y cb)) = _
   simp_rw [ENNReal.ofReal_add (add_nonneg (nn _ _ _ _ ha) (nn _ _ _ _ (hv _))) (nn _ _ _ _ hb),
     ENNReal.ofReal_add (nn _ _ _ _ ha) (nn _ _ _ _ (hv _))]
-  rw [lintegral_add_left ((lv _ _ _ measurable_const).add (lv _ _ _ (by dsimp [v]; fun_prop))),
-    lintegral_add_left (lv _ _ _ measurable_const),
+  have mA := lv (2*s) 1 (fun _ => ca) measurable_const
+  have mV := lv 1 (1+2*s) v (by dsimp [v]; fun_prop)
+  have mAV : Measurable (fun y => ENNReal.ofReal (cell (2*s) 1 y ca) +
+      ENNReal.ofReal (cell 1 (1+2*s) y (v y))) := mA.add mV
+  rw [lintegral_add_left mAV, lintegral_add_left mA,
     integrate_cell (2*s) 1 hsmall (fun _ => ca) continuous_const (fun _ => ha),
     integrate_cell 1 (1+2*s) (by linarith) v (by dsimp [v]; fun_prop) hv,
     integrate_cell (1+2*s) 2 (by linarith) (fun _ => cb) continuous_const (fun _ => hb)]

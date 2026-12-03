@@ -97,18 +97,19 @@ theorem tail_first_moment {x : ℝ} (hx : 0 ≤ x) :
   rw [integral_neg] at h
   linarith
 
+theorem moment_integrable : Integrable (fun z : ℝ => z * phi z) := by
+  convert (integrable_mul_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 1/2)).const_mul
+    (√(2 * π))⁻¹ using 1
+  ext z
+  unfold phi
+  ring
+
 /-- One-sided Mills inequality, including a uniform exponential guard bound. -/
 theorem mills {x : ℝ} (hx : 0 ≤ x) : x * tail x ≤ phi x := by
-  have hi : Integrable (fun z : ℝ => z * phi z) := by
-    convert (integrable_mul_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 1/2)).const_mul
-      (√(2 * π))⁻¹ using 1
-    ext z
-    unfold phi
-    ring
   rw [← tail_first_moment hx]
   unfold tail
   rw [← integral_const_mul]
-  exact setIntegral_mono_on (phi_integrable.const_mul x).integrableOn hi.integrableOn
+  exact setIntegral_mono_on (phi_integrable.const_mul x).integrableOn moment_integrable.integrableOn
     measurableSet_Ioi fun z hz => mul_le_mul_of_nonneg_right hz.le (phi_pos z).le
 
 theorem guarded_crossing {b : ℝ} (hb : 0 < b) : tail b ≤ phi b / b :=
@@ -176,6 +177,37 @@ theorem branch_threshold (a : ℝ) :
     unfold phi
     rw [show (-z + a)^2 = (z-a)^2 by ring]
 
+/-- Coincident sheets retain probability at least one half of a classification
+error under equal priors. The binary loss here is the sum of the two risks. -/
+theorem coincident_errors (dec : ℝ → Bool)
+    (hi : Integrable fun z : ℝ => if dec z then phi (z+0) else phi (z-0)) :
+    1 ≤ ∫ z, if dec z then phi (z+0) else phi (z-0) := by
+  simpa only [tail_zero, show (2:ℝ)*(1/2) = 1 by norm_num] using branch_optimal (a := 0)
+    (le_refl 0) dec hi
+
+/-- In each equal-distance slice the two states are 1−t and 1+t. The
+normalized observation is (Y−1)/s, so the two means are ±t/s. Even revealing
+t to the competing decoder cannot improve the common threshold's risk. -/
+theorem adjacent_bayes_lower {s : ℝ} (hs : 0 < s) (dec : ℝ → ℝ → Bool)
+    (hi : ∀ t ∈ Icc (0:ℝ) 1, Integrable fun z : ℝ =>
+      if dec t z then phi (z+t/s) else phi (z-t/s))
+    (hr : IntervalIntegrable (fun t => ∫ z : ℝ,
+      if dec t z then phi (z+t/s) else phi (z-t/s)) volume 0 1) :
+    crossing s ≤ (∫ t in (0:ℝ)..1, ∫ z : ℝ,
+      if dec t z then phi (z+t/s) else phi (z-t/s))/2 := by
+  have h := intervalIntegral.integral_mono_on zero_le_one
+    ((continuous_const.mul (tail_continuous.comp (continuous_id.div_const s))).intervalIntegrable _ _)
+    hr (fun t ht => branch_optimal (div_nonneg ht.1 hs.le) (dec t) (hi t ht))
+  rw [intervalIntegral.integral_const_mul] at h
+  unfold crossing
+  linarith
+
+theorem adjacent_bayes_attained (s : ℝ) :
+    (∫ t in (0:ℝ)..1, ∫ z : ℝ,
+      if 0 ≤ z then phi (z+t/s) else phi (z-t/s))/2 = crossing s := by
+  simp only [branch_threshold, intervalIntegral.integral_const_mul, crossing]
+  ring
+
 /-- Expected squared error under the two equally likely signs, after standardizing
 the observation by its noise scale. Independent sign-symmetric side information
 can be fixed before applying the bound. -/
@@ -220,6 +252,57 @@ theorem cubic_crease_floor {d : ℝ} (hd : 0 < d) (dec : ℝ → ℝ → ℝ)
       _ ≤ _ := paired_sign_lower _ (by positivity [hu.1]) _ (hi _ hu))
   rw [intervalIntegral.integral_const_mul, integral_pow] at hmono
   norm_num at hmono
+  linarith
+
+/-- Sum of query risks at fixed radius and fixed first-noise realization.
+The action table m is selected before the question. -/
+def querySum {M Q : Type*} [Fintype Q] (good : M → Q → Bool)
+    (s u : ℝ) (m : M) (dec : Q → ℝ → ℝ) : ℝ := ∑ q : Q, ∫ z : ℝ,
+  signMSE u ((if good m q then u else u^3)/s) (dec q) z
+
+/-- On an uncovered center every message leaves a cubic query. The competing
+encoder and decoder can even see the radius and the first noise realization w.
+They cannot see the sign. The two independent standard Gaussian coordinates
+are w and z, with second-read means standardized by σ=d³. Divide the sum by
+the number of queries for a uniform query prior. -/
+theorem uncovered_menu_lower {M Q : Type*} [Fintype Q] (good : M → Q → Bool)
+    (missing : ∀ m, ∃ q, good m q = false) {d : ℝ} (hd : 0 < d)
+    (msg : ℝ → ℝ → M) (dec : ℝ → ℝ → Q → ℝ → ℝ)
+    (hi : ∀ u ∈ Icc 0 d, ∀ w q, Integrable (signMSE u
+      ((if good (msg u w) q then u else u^3)/d^3) (dec u w q)))
+    (hw : ∀ u ∈ Icc 0 d, Integrable (fun w => phi w *
+      querySum good (d^3) u (msg u w) (dec u w)))
+    (hr : IntervalIntegrable (fun u => ∫ w, phi w *
+      querySum good (d^3) u (msg u w) (dec u w)) volume 0 d) :
+    (2 * tail 1 / 3) * d^3 ≤ ∫ u in (0:ℝ)..d, ∫ w, phi w *
+      querySum good (d^3) u (msg u w) (dec u w) := by
+  have hsum (u : ℝ) (hu : u ∈ Icc 0 d) (w : ℝ) :
+      2*tail 1*u^2 ≤ querySum good (d^3) u (msg u w) (dec u w) := by
+    obtain ⟨q, hq⟩ := missing (msg u w)
+    have ha := (div_le_one (pow_pos hd 3)).2 (pow_le_pow_left₀ hu.1 hu.2 3)
+    have hqint := hi u hu w q
+    simp [hq] at hqint
+    have hl := paired_sign_lower u (div_nonneg (pow_nonneg hu.1 3) (pow_nonneg hd.le 3))
+      (dec u w q) hqint
+    unfold querySum
+    apply le_trans _ (Finset.single_le_sum (f := fun p : Q => ∫ z : ℝ,
+      signMSE u ((if good (msg u w) p then u else u^3)/d^3) (dec u w p) z)
+      (fun p _ => integral_nonneg fun z => div_nonneg (add_nonneg
+        (mul_nonneg (sq_nonneg _) (phi_pos _).le)
+        (mul_nonneg (sq_nonneg _) (phi_pos _).le)) (by norm_num))
+      (Finset.mem_univ q))
+    simp only [hq, Bool.false_eq_true, ↓reduceIte]
+    exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (tail_antitone ha)
+      (by norm_num : 0 ≤ (2:ℝ))) (sq_nonneg u)).trans hl
+  have houter := intervalIntegral.integral_mono_on hd.le
+    (f := fun u : ℝ => (2*tail 1)*u^2)
+    ((continuous_const.mul (continuous_id.pow 2)).intervalIntegrable _ _) hr
+    (fun u hu => calc
+      2*tail 1*u^2 = ∫ w, phi w * (2*tail 1*u^2) := by rw [integral_mul_const, phi_mass, one_mul]
+      _ ≤ _ := integral_mono (phi_integrable.mul_const _) (hw u hu) fun w =>
+        mul_le_mul_of_nonneg_left (hsum u hu w) (phi_pos w).le)
+  rw [intervalIntegral.integral_const_mul, integral_pow] at houter
+  norm_num at houter
   linarith
 
 /-- The signed real cube root decoder. The positive and negative parts make
@@ -305,7 +388,8 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
       fun u hu => pow_ne_zero _ (hden u hu).ne'
   have hprim (u : ℝ) (hu : u ∈ uIcc (0:ℝ) 1) :
       HasDerivAt (fun t => -(16*d^4)/(t+d)) (env u) u := by
-    convert ((hasDerivAt_id u).add_const d).const_div (-(16*d^4)) (hden u hu).ne' using 1
+    convert (hasDerivAt_const u (-(16*d^4))).div ((hasDerivAt_id u).add_const d)
+      (hden u hu).ne' using 1
     dsimp [env]
     ring
   have hi := intervalIntegral.integral_eq_sub_of_hasDerivAt hprim hc.intervalIntegrable
@@ -322,6 +406,55 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
   rw [← hd3]
   linarith [show -(16*d^4)/(1+d) ≤ 0 by positivity]
 
+theorem phi_abs_moment : (∫ z : ℝ, |z| * phi z) = 2*phi 0 := by
+  have he (z : ℝ) : phi |z| = phi z := by simp only [phi, sq_abs]
+  calc
+    _ = ∫ z : ℝ, |z| * phi |z| := by simp only [he]
+    _ = 2 * ∫ z in Ioi (0:ℝ), z * phi z := integral_comp_abs (f := fun z => z*phi z)
+    _ = _ := by rw [tail_first_moment (le_refl (0:ℝ))]
+
+theorem halfCubicRisk_measurable : Measurable halfCubicRisk := by
+  have h : Continuous (fun p : ℝ × ℝ => (cubeDecode (p.2^3+p.1)-p.2)^2) :=
+    ((cubeDecode_continuous.comp ((continuous_snd.pow 3).add continuous_fst)).sub continuous_snd).pow 2
+  simpa only [halfCubicRisk, intervalIntegral.integral_of_le zero_le_one] using
+    (h.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc (0:ℝ) 1))).measurable
+
+/-- Risk of the cube-root estimator under independent uniform positive
+magnitude, fair sign and standard Gaussian z. Oddness of the inverse gives
+the reflected-sign term with noise -s*z. -/
+def cubicRiskDensity (s z : ℝ) : ℝ :=
+  ((halfCubicRisk (s*z) + halfCubicRisk (-(s*z)))/2) * phi z
+
+theorem gaussian_cubic_upper {s : ℝ} (hs : 0 ≤ s) :
+    Integrable (cubicRiskDensity s) ∧ (∫ z, cubicRiskDensity s z) ≤ 32*phi 0*s := by
+  have hi : Integrable (fun z : ℝ => (16*s) * (|z| * phi z)) := by
+    have h : Integrable (fun z : ℝ => |z|*phi z) := by
+      simpa only [Real.norm_eq_abs, abs_mul, abs_of_pos (phi_pos _)] using moment_integrable.norm
+    exact h.const_mul _
+  have hpos (z : ℝ) : 0 ≤ cubicRiskDensity s z := by
+    unfold cubicRiskDensity
+    exact mul_nonneg (div_nonneg (add_nonneg (halfCubicRisk_nonneg _) (halfCubicRisk_nonneg _))
+      (by norm_num)) (phi_pos z).le
+  have hb (z : ℝ) : cubicRiskDensity s z ≤ (16*s) * (|z|*phi z) := by
+    have hp := halfCubicRisk_le (s*z)
+    have hn := halfCubicRisk_le (-(s*z))
+    rw [abs_neg] at hn
+    rw [abs_mul, abs_of_nonneg hs] at hp hn
+    unfold cubicRiskDensity
+    calc
+      _ ≤ (16*(s*|z|))*phi z := mul_le_mul_of_nonneg_right (by linarith) (phi_pos z).le
+      _ = _ := by ring
+  have hm : Measurable (cubicRiskDensity s) := by
+    unfold cubicRiskDensity
+    exact (((halfCubicRisk_measurable.comp (measurable_const.mul measurable_id)).add
+      (halfCubicRisk_measurable.comp (measurable_const.mul measurable_id).neg)).div_const 2).mul
+        phi_continuous.measurable
+  have hfi := hi.mono' hm.aestronglyMeasurable (ae_of_all _ fun z =>
+    (le_of_eq (Real.norm_of_nonneg (hpos z))).trans (hb z))
+  refine ⟨hfi, (integral_mono hfi hi hb).trans_eq ?_⟩
+  rw [integral_const_mul, phi_abs_moment]
+  ring
+
 #print axioms phi_pos
 #print axioms phi_integrable
 #print axioms phi_mass
@@ -336,6 +469,7 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
 #print axioms crossing_exact
 #print axioms phi_tendsto_zero
 #print axioms tail_first_moment
+#print axioms moment_integrable
 #print axioms mills
 #print axioms guarded_crossing
 #print axioms crossing_bounds
@@ -344,13 +478,20 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
 #print axioms overlap_integrable
 #print axioms branch_optimal
 #print axioms branch_threshold
+#print axioms coincident_errors
+#print axioms adjacent_bayes_lower
+#print axioms adjacent_bayes_attained
 #print axioms paired_sign_lower
 #print axioms tail_one_pos
 #print axioms cubic_crease_floor
+#print axioms uncovered_menu_lower
 #print axioms cubeDecode_continuous
 #print axioms cubeDecode_spec
 #print axioms cube_envelope
 #print axioms halfCubicRisk_nonneg
 #print axioms halfCubicRisk_le
+#print axioms phi_abs_moment
+#print axioms halfCubicRisk_measurable
+#print axioms gaussian_cubic_upper
 
 end M5.GaussianFold

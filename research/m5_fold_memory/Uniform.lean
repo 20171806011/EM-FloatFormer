@@ -30,7 +30,7 @@ theorem rectangle (l r c : ℝ) (hc : 0≤c) :
       · have h' : l≤y ∧ y<r := h
         rw [ite_eq_left h', indicator_of_mem h]
       · have h' : ¬(l≤y ∧ y<r) := h
-        rw [ite_eq_right h', indicator_of_not_mem h, ENNReal.ofReal_zero]
+        rw [ite_eq_right h', indicator_of_notMem h, ENNReal.ofReal_zero]
     _ = _ := by
       simp only [lintegral_indicator measurableSet_Ico, setLIntegral_const,
         StieltjesFunction.measure_Ico, StieltjesFunction.id_leftLim, ENNReal.ofReal_mul hc]
@@ -40,7 +40,7 @@ translating the unit-uniform residual gives uniform density on [a,a+1). -/
 theorem shifted_uniform (a : ℝ) (f : ℝ → ℝ≥0∞) :
     (∫⁻ t in Ico (0:ℝ) 1, f (a+t) ∂leb) = ∫⁻ y in Ico a (a+1), f y ∂leb := by
   classical
-  letI : Measure.IsAddLeftInvariant leb :=
+  let : Measure.IsAddLeftInvariant leb :=
     ⟨fun a => Eq.symm (Real.measure_ext_Ioo_rat fun p q => by
       simp only [Measure.map_apply (measurable_const_add a) measurableSet_Ioo,
         StieltjesFunction.measure_Ioo, StieltjesFunction.id_leftLim, StieltjesFunction.id_apply,
@@ -55,7 +55,7 @@ theorem shifted_uniform (a : ℝ) (f : ℝ → ℝ≥0∞) :
   · have ht : a+t ∉ Ico a (a+1) := by
       intro bad
       exact h ⟨by linarith [bad.1], by linarith [bad.2]⟩
-    rw [indicator_of_not_mem h, indicator_of_not_mem ht]
+    rw [indicator_of_notMem h, indicator_of_notMem ht]
 
 /-- Expected sheet error under the two-sheet local experiment. -/
 def branchRisk (s : ℝ) (d : ℝ → Bool) : ℝ≥0∞ :=
@@ -153,7 +153,7 @@ theorem coordinate_source (s : ℝ) (d : ℝ → ℝ) (hd : Measurable d) :
       have h₀ : 0 ≤ ((d y-y)^2)/2 := by positivity
       have h₁ : 0 ≤ ((d y-(y-2*s))^2)/2 := by positivity
       by_cases l : 0≤y ∧ y<1 <;> by_cases r : 2*s≤y ∧ y<1+2*s <;>
-        simp [coordinateDensity, atomDensity, halfSquare, indicator_apply, mem_Ico,
+        simp [coordinateDensity, atomDensity, halfSquare, mem_Ico,
           add_comm (2*s) 1, l, r, add_div, ENNReal.ofReal_add h₀ h₁]
     _ = _ := by
       have meas : Measurable (halfSquare 0 d) :=
