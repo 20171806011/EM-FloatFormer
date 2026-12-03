@@ -1,3 +1,9 @@
+$ /usr/bin/python3 -B check_closure.py
+Cyclic witnesses: 2144 parameter pairs, 1494 strict area improvements
+Parallel finite-word ROM: 1554 exhaustive settings plus 54 boundary checks
+Parallel search, partially saturated layers and ramps: 100 programs, 1600 ranks
+Signed DAC and per-tick uncertainty: 9207 exact rational checks and 7 sharp rails
+$ /usr/bin/python3 -B check_thresholds.py
 DP H=1 T=0: 1..1 feasible, 2 infeasible
 DP H=1 T=1: 1..2 feasible, 3 infeasible
 DP H=1 T=2: 1..3 feasible, 4 infeasible

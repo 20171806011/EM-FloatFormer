@@ -1,53 +1,71 @@
-Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
-
-$ lean -DwarningAsError=true -o <build>/ThresholdLower.olean ThresholdLower.lean
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lean -j 2 -DwarningAsError=true -o <build>/ThresholdLower.olean ThresholdLower.lean
 'M6.ThresholdLower.cuts_length' depends on axioms: [propext, Quot.sound]
 'M6.ThresholdLower.read_eq' depends on axioms: [propext, Quot.sound]
 'M6.ThresholdLower.grid_jumps_le' depends on axioms: [propext, Quot.sound]
 'M6.ThresholdLower.ordered_capacity' depends on axioms: [propext, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/Capacity.olean Capacity.lean
-'M6.Capacity.closedForm' depends on axioms: [propext, Quot.sound]
-'M6.Capacity.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M6.Capacity.noSlowdown' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M6.Capacity.eightBitExamples' does not depend on any axioms
-'M6.Capacity.zeroState' depends on axioms: [propext]
-'M6.Capacity.finitePort' depends on axioms: [propext, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/ThresholdUpper.olean ThresholdUpper.lean
-'M6Upper.Machine.latency' depends on axioms: [propext, Quot.sound]
-'M6Upper.state_val' depends on axioms: [propext]
-'M6Upper.scan_correct' depends on axioms: [propext, Quot.sound]
-'M6Upper.bisect_correct' depends on axioms: [propext, Quot.sound]
-'M6Upper.converter_correct' depends on axioms: [propext, Quot.sound]
-'M6Upper.attain' depends on axioms: [propext, Quot.sound]
-'M6Upper.toReader_correct' depends on axioms: [propext, Quot.sound]
-'M6Upper.reader_attain' depends on axioms: [propext, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/OrderedADC.olean OrderedADC.lean
-'M6.OrderedADC.exactRanks' depends on axioms: [propext, Quot.sound]
-'M6.OrderedADC.exactLatency' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M6.OrderedADC.read_physical' depends on axioms: [propext, Quot.sound]
-'M6.OrderedADC.physicalAttainment' depends on axioms: [propext, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/PairCacheLower.olean PairCacheLower.lean
-'M6.PairCacheLower.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M6.PairCacheLower.two_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/PairCacheUpper.olean PairCacheUpper.lean
-'M6.PairCacheUpper.selected_encode' depends on axioms: [propext, Quot.sound]
-'M6.PairCacheUpper.shared_exact' depends on axioms: [propext, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/PairFrontier.olean PairFrontier.lean
-'M6.PairFrontier.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M6.PairFrontier.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M6.PairFrontier.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/FourCodes.olean FourCodes.lean
-'M6.FourCodes.threeMessages' depends on axioms: [propext]
-'M6.FourCodes.notTwoMessages' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-$ lean -DwarningAsError=true -o <build>/OutputWord.olean OutputWord.lean
+$ leanchecker -v ThresholdLower
+replaying ThresholdLower
+$ lean -j 2 -DwarningAsError=true -o <build>/FrequencyEnvelope.olean FrequencyEnvelope.lean
+'M6.FrequencyEnvelope.profile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.FrequencyEnvelope.profile_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.FrequencyEnvelope.profile_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.FrequencyEnvelope.profile_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v FrequencyEnvelope
+replaying FrequencyEnvelope
+$ lean -j 2 -DwarningAsError=true -o <build>/GaussianBins.olean GaussianBins.lean
+'M6.GaussianBins.gaussian_mse_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianBins.gaussian_mass_eq_pdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianBins.bin_eq_off_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianBins.gaussian_bin_change_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianBins.quantized_slope_droop_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianBins.gaussian_mse_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GaussianBins
+replaying GaussianBins
+$ lean -j 2 -DwarningAsError=true -o <build>/RealContinuumM6.olean RealContinuumM6.lean
+'M6.RealContinuum.nearest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.cell_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.cell_ordConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.measurableSet_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.integral_cell_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.nearest_mse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.decoder_mse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.output_word_mse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RealContinuum.midpoint_mse_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v RealContinuumM6
+replaying RealContinuumM6
+$ lean -j 2 -DwarningAsError=true -o <build>/RomAndSlope.olean RomAndSlope.lean
+'M6.RomAndSlope.slope_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.slope_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.slope_radius_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.quantized_held_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.rail_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.robust_cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.robust_binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RomAndSlope.robust_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v RomAndSlope
+replaying RomAndSlope
+$ lean -j 2 -DwarningAsError=true -o <build>/RidgeCollision.olean RidgeCollision.lean
+'M6.RidgeCollision.fixed_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.finite_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.equalSlopeVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.mixedSlopeVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.unsheared_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.unsheared_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.unsheared_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.tiltedSource_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeCollision.tiltedSource_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v RidgeCollision
+replaying RidgeCollision
+$ lean -j 2 -DwarningAsError=true -o <build>/OscillatoryKernel.olean OscillatoryKernel.lean
+'M6.Oscillatory.kernel_ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Oscillatory.kernel_ibp_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Oscillatory.first_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Oscillatory.second_derivative_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v OscillatoryKernel
+replaying OscillatoryKernel
+$ lean -j 2 -DwarningAsError=true -o <build>/OutputWord.olean OutputWord.lean
 'M6.OutputWord.nearest_le_left' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M6.OutputWord.nearest_le_right' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M6.OutputWord.interval_cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,5 +75,163 @@ $ lean -DwarningAsError=true -o <build>/OutputWord.olean OutputWord.lean
 'M6.OutputWord.partition_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M6.OutputWord.midpoint_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M6.OutputWord.midpoint_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v OutputWord
+replaying OutputWord
+$ lean -j 2 -DwarningAsError=true -o <build>/RidgeFourier.olean RidgeFourier.lean
+'M6.RidgeFourier.continuous_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.correlation_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.parseval_square_of_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.integrable_spectrum_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.parseval_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.integrable_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.RidgeFourier.slice_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v RidgeFourier
+replaying RidgeFourier
+$ lean -j 2 -DwarningAsError=true -o <build>/Capacity.olean Capacity.lean
+'M6.Capacity.closedForm' depends on axioms: [propext, Quot.sound]
+'M6.Capacity.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Capacity.noSlowdown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Capacity.eightBitExamples' does not depend on any axioms
+'M6.Capacity.zeroState' depends on axioms: [propext]
+'M6.Capacity.finitePort' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v Capacity
+replaying Capacity
+$ lean -j 2 -DwarningAsError=true -o <build>/ParallelADC.olean ParallelADC.lean
+'M6.ParallelADC.closedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.ParallelADC.cuts_length' depends on axioms: [propext]
+'M6.ParallelADC.read_eq' depends on axioms: [propext, Quot.sound]
+'M6.ParallelADC.grid_jumps_by_list' depends on axioms: [propext, Quot.sound]
+'M6.ParallelADC.grid_jumps_le' depends on axioms: [propext, Quot.sound]
+'M6.ParallelADC.bankFactorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.ParallelADC.rankIndex_monotone' depends on axioms: [propext, Quot.sound]
+'M6.ParallelADC.converter_correct' depends on axioms: [propext, Quot.sound]
+'M6.ParallelADC.exactRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v ParallelADC
+replaying ParallelADC
+$ lean -j 2 -DwarningAsError=true -o <build>/SmallBallFourier.olean SmallBallFourier.lean
+'M6.SmallBallFourier.small_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v SmallBallFourier
+replaying SmallBallFourier
+$ lean -j 2 -DwarningAsError=true -o <build>/StepFourierBase.olean StepFourierBase.lean
+'M6.StepFourier.translation_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.fourier_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.shell_of_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.tail_of_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.step_tail_of_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.regular_windowStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.window_tail_of_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v StepFourierBase
+replaying StepFourierBase
+$ lean -j 2 -DwarningAsError=true -o <build>/GaussianCache.olean GaussianCache.lean
+'M6.GaussianCache.gaussian_mse_ge_sq_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianCache.gaussian_cache_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GaussianCache
+replaying GaussianCache
+$ lean -j 2 -DwarningAsError=true -o <build>/Stage8Kernel.olean Stage8Kernel.lean
+'M6.Stage8Kernel.window_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Stage8Kernel.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Stage8Kernel.high_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Stage8Kernel.low_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Stage8Kernel.frequency_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.Stage8Kernel.low_frequency_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Stage8Kernel
+replaying Stage8Kernel
+$ lean -j 2 -DwarningAsError=true -o <build>/PairCacheLower.olean PairCacheLower.lean
+'M6.PairCacheLower.pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.PairCacheLower.two_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v PairCacheLower
+replaying PairCacheLower
+$ lean -j 2 -DwarningAsError=true -o <build>/ThresholdUpper.olean ThresholdUpper.lean
+'M6Upper.Machine.latency' depends on axioms: [propext, Quot.sound]
+'M6Upper.state_val' depends on axioms: [propext]
+'M6Upper.scan_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.bisect_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.converter_correct' depends on axioms: [propext, Quot.sound]
+'M6Upper.attain' depends on axioms: [propext, Quot.sound]
+'M6Upper.toReader_correct' depends on axioms: [propext]
+'M6Upper.reader_attain' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v ThresholdUpper
+replaying ThresholdUpper
+$ lean -j 2 -DwarningAsError=true -o <build>/ArithmeticRamp.olean ArithmeticRamp.lean
+'M6.ArithmeticRamp.arithmetic_ramp' depends on axioms: [propext, Quot.sound]
+'M6.ArithmeticRamp.zero_state_optimal' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v ArithmeticRamp
+replaying ArithmeticRamp
+$ lean -j 2 -DwarningAsError=true -o <build>/GaussianRisk.olean GaussianRisk.lean
+'M6.GaussianRisk.reader_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianRisk.collision_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianRisk.gaussian_adc_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GaussianRisk
+replaying GaussianRisk
+$ lean -j 2 -DwarningAsError=true -o <build>/ReaderCalibration.olean ReaderCalibration.lean
+'M6.ReaderCalibration.exact_rom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.ReaderCalibration.margin_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v ReaderCalibration
+replaying ReaderCalibration
+$ lean -j 2 -DwarningAsError=true -o <build>/StepFourier.olean StepFourier.lean
+'M6.StepFourier.shell_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.tail_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.step_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.window_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.StepFourier.ordinary_plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v StepFourier
+replaying StepFourier
+$ lean -j 2 -DwarningAsError=true -o <build>/ProjectedSource.olean ProjectedSource.lean
+'M6.ProjectedSource.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v ProjectedSource
+replaying ProjectedSource
+$ lean -j 2 -DwarningAsError=true -o <build>/OrderedADC.olean OrderedADC.lean
+'M6.OrderedADC.exactRanks' depends on axioms: [propext, Quot.sound]
+'M6.OrderedADC.exactLatency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.OrderedADC.read_physical' depends on axioms: [propext, Quot.sound]
+'M6.OrderedADC.physicalAttainment' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v OrderedADC
+replaying OrderedADC
+$ lean -j 2 -DwarningAsError=true -o <build>/HostFrontier.olean HostFrontier.lean
+'M6.HostFrontier.Protocol.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.HostFrontier.Protocol.sqrt_of_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v HostFrontier
+replaying HostFrontier
+$ lean -j 2 -DwarningAsError=true -o <build>/SpectralSplit.olean SpectralSplit.lean
+'M6.SpectralSplit.constant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.SpectralSplit.of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.SpectralSplit.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v SpectralSplit
+replaying SpectralSplit
+$ lean -j 2 -DwarningAsError=true -o <build>/ReaderSpectrum.olean ReaderSpectrum.lean
+'M6.ReaderSpectrum.shifted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.ReaderSpectrum.spectrum_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v ReaderSpectrum
+replaying ReaderSpectrum
+$ lean -j 2 -DwarningAsError=true -o <build>/PairCacheUpper.olean PairCacheUpper.lean
+'M6.PairCacheUpper.selected_encode' depends on axioms: [propext, Quot.sound]
+'M6.PairCacheUpper.shared_exact' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v PairCacheUpper
+replaying PairCacheUpper
+$ lean -j 2 -DwarningAsError=true -o <build>/GaussianClosure.olean GaussianClosure.lean
+'M6.GaussianClosure.endpoint_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.GaussianClosure.cache_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GaussianClosure
+replaying GaussianClosure
+$ lean -j 2 -DwarningAsError=true -o <build>/PairFrontier.olean PairFrontier.lean
+'M6.PairFrontier.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.PairFrontier.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.PairFrontier.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v PairFrontier
+replaying PairFrontier
+$ lean -j 2 -DwarningAsError=true -o <build>/FourCodes.olean FourCodes.lean
+'M6.FourCodes.threeMessages' depends on axioms: [propext]
+'M6.FourCodes.notTwoMessages' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v FourCodes
+replaying FourCodes
+$ lean -j 2 -DwarningAsError=true -o <build>/NonDivisiblePair.olean NonDivisiblePair.lean
+'M6.NonDivisiblePair.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.NonDivisiblePair.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.NonDivisiblePair.exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.NonDivisiblePair.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6.NonDivisiblePair.first_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v NonDivisiblePair
+replaying NonDivisiblePair
 
-PASS. Checked 9 modules from source.
+PASS. Strict source builds and kernel replays: 31 modules.
