@@ -1,4 +1,5 @@
 {
+  "affine_posterior_cases": 108,
   "canonical_simple_tables": {
     "1": {
       "one_bit_beats_both_fixed": 0,
@@ -137,6 +138,18 @@
       "zero_bits": "1/4"
     }
   },
+  "gaussian_scalar_cubic_coefficients": {
+    "equal_slopes": 0.9031972856,
+    "opposite_slopes": 0.1509445075
+  },
+  "gaussian_touching_error_by_inverse_sigma": {
+    "16": 0.024933892525,
+    "2": 0.195225788892,
+    "32": 0.012466946263,
+    "4": 0.099733783786,
+    "8": 0.04986778505
+  },
+  "grid_radius_cases": 288,
   "late_queries": {
     "1": {
       "exact_and_stable_DP": [
@@ -190,6 +203,9 @@
       "pairs": 120,
       "sheets": 16
     }
+  },
+  "periodic_wrap_posterior": {
+    "single_cosine_mask_normalized_risk": 0.8187032401
   },
   "square": {
     "exact": {

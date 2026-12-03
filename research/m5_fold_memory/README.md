@@ -116,18 +116,18 @@ $$
 $$
 \Phi(-1/\sigma)+\sigma[\phi(0)-\phi(1/\sigma)]\sim \sigma/\sqrt{2\pi}.
 $$
-三档最优风险依次为常数量级、一次和二次。最后一档相对**已知薄片的贝叶斯误差**只有指数小的额外代价。已知薄片时将观测裁到单位区间，本身就能比原始方差节省至少固定常数乘以 $\sigma^3$。表中上、下界给出了全部尺度的系数和正先验条件。[高斯表与平方折叠的证明](GAUSSIAN_RATES.md)
+三档最优风险依次为常数量级、一次和二次，全菜单逆界（`budget_converse`、`full_budget_converse`、`full_coordinate_floor`）与源坐标 Tonelli 等价（`normal_pdf`、`source_likelihood`）以及全局可达上界（`soft_upper`、`guarded_upper`、`menu_upper`）均已完成内核形式化。最后一档相对**已知薄片的贝叶斯误差**只有指数小的额外代价。已知薄片时将观测裁到单位区间，本身就能比原始方差节省至少固定常数乘以 $\sigma^3$（`endpoint_saving`、`endpoint_mass_pos`、`endpoint_saving_integrated`）。[高斯表与平方折叠的证明](GAUSSIAN_RATES.md) · [整数表逆界](TableConverse.lean) · [源坐标似然](TableSource.lean) · [高斯上界与裁剪增益](TableGaussianUpper.lean) · [菜单全局上界](TableGlobal.lean)
 
-第四节的首读含有中心标记 $c_i$。在这个模型中，均匀先验下，覆盖不足时的最优平均平方误差为 $\Theta(\sigma)$，覆盖充分时为 $\Theta(\sigma^2)$。立方读数在宽约 $\sigma^{1/3}$ 的折痕邻域中无法分辨符号，平方误差再贡献 $\sigma^{2/3}$。如果首读真的只有 $u^2+\eta_0$，即便消息数任意多，两个需要相反动作的中心仍会在一半情况下选到立方读数。两种初读有不同的覆盖结论。[条件检验与立方反解](GaussianFold.lean) · [无中心标记的反例](GaussianProtocol.lean)
+第四节的首读含有中心标记 $c_i$。在这个模型中，均匀先验下，覆盖不足时的最优平均平方误差为 $\Theta(\sigma)$（`uncovered_full_uniform`、`one_message_upper`），覆盖充分时为 $\Theta(\sigma^2)$（`covered_full_uniform`、`measurable_protocol_lower`）。立方读数在宽约 $\sigma^{1/3}$ 的折痕邻域中无法分辨符号，平方误差再贡献 $\sigma^{2/3}$。如果首读真的只有 $u^2+\eta_0$，即便消息数任意多，两个需要相反动作的中心仍会在一半情况下选到立方读数。两种初读有不同的覆盖结论。[条件检验与立方反解](GaussianFold.lean) · [无中心标记的反例](GaussianProtocol.lean) · [中心标记上下界](GaussianCenter.lean) · [单消息慢相上界](GaussianSlow.lean)
 
 两点噪声 $\pm s$ 下，等先验相邻薄片、分支未知的最优坐标 MSE 为
 $$
 (1-2s)s^2+\tfrac14 s(1-2s)^2 .
 $$
-对连续分段线性标量，设左右斜率分别为 $a,b$。隐藏标签的额外代价恰为 $s^3(a^2+ab+b^2)/3$。两种情形共享二阶前导系数 $(a^2+b^2)/2$。高斯噪声同样在三阶出现差值，系数由一维正态积分确定。[全网格有理半径](AdjacentGrid.lean) · [连续均匀源上的最优解码器](ContinuousTarget.lean) · [高斯系数及其极限证明](GAUSSIAN_TARGET.md)
+对连续分段线性标量，设左右斜率分别为 $a,b$。隐藏标签的额外代价恰为 $s^3(a^2+ab+b^2)/3$。两种情形共享二阶前导系数 $(a^2+b^2)/2$。高斯噪声同样在三阶出现差值，系数由一维正态积分确定，控制收敛极限与严格正性已在内核完成验证（`coefficient_limit`、`coefficient_positive`、`cubic_comparison`）。[全网格有理半径](AdjacentGrid.lean) · [连续均匀源上的最优解码器](ContinuousTarget.lean) · [高斯折痕有限窗](GaussianKink.lean) · [高斯系数极限](GaussianKinkLimit.lean) · [高斯系数及其极限证明](GAUSSIAN_TARGET.md)
 
-原双读回卷在均匀先验下，两种顺序共享一个最优一位常数。对周期掩码把首读划为两类，按第二读的相位作后验均值校正。对任意竞争协议先截断校正、再把长区间上的协议周期化，可得到相反方向的界。文中给出明确的可数级数、逼近最优的分区序列，以及 $1-1/\pi\le C\le 1-4/(\pi^2 e)$。在闭区间取最坏状态时，两个端点的联合读数完全相同，精确 minimax 为 $1/4$。非线性初读在已知半径、等先验符号下的最优判错率为 $\Phi(-|f(c+u)-f(c-u)|/(2\sigma))$。[回卷常数、适用的量词及推导](MODULO_BAYES.md) · [内核定理及覆盖边界](COVERAGE.md)
+原双读回卷在均匀先验下，两种顺序共享同一个最优一位常数，且已直接在内核证明其极限匹配（`original_asymptotic_converse`、`original_asymptotic_upper`、`original_wrap_limit`）以及任意整数周期策略的周期上界（`repeated_period_risk`、`block_le_periodic`）。对周期掩码把首读划为两类，按第二读的相位作后验均值校正。对任意竞争协议先截断校正、再把长区间上的协议周期化，可得到相反方向的界。文中给出明确的可数级数、逼近最优的分区序列，以及 $1-1/\pi\le C\le 1-4/(\pi^2 e)$。在闭区间取最坏状态时，两个端点的联合读数完全相同，精确 minimax 为 $1/4$。非线性初读在已知半径、等先验符号下的最优判错率为 $\Phi(-|f(c+u)-f(c-u)|/(2\sigma))$，其有限、塌缩与发散三档渐近极限均已形式化（`finite_sign_regime`、`collapsing_sign_regime`、`diverging_sign_regime`）。[回卷常数、适用的量词及推导](MODULO_BAYES.md) · [尾罚项极限](WrapTails.lean) · [匹配渐近极限](WrapTransfer.lean) · [周期策略界](WrapPeriodic.lean) · [符号检验三档极限](SignRegime.lean) · [内核定理及覆盖边界](COVERAGE.md)
 
 ## 复现
 
-本分支使用 Ubuntu 24.04 的 GitHub Actions、Lean 4.36.0 和 mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。在该分支推送会触发工作流，也可从 Actions 页面手动运行。工作流提取每个源文件直接导入的 mathlib 模块，获取相应编译缓存，按依赖顺序编译每个本地模块，再逐模块重放内核并核对每条定理的公理列表。独立的 Python 有理数枚举与高斯积分核对也在同一个作业执行。[工作流](../../.github/workflows/dec03-m5-lean-ci.yml) · [逐项覆盖](COVERAGE.md) · [构建记录](evidence/build.txt) · [公理输出](evidence/kernel.txt) · [独立计算](evidence/checks.json)
+本分支使用 Ubuntu 24.04 的 GitHub Actions、Lean 4.36.0 和 mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。在该分支推送会触发工作流，也可从 Actions 页面手动运行。工作流提取每个源文件直接导入的 mathlib 模块，获取相应编译缓存，按依赖顺序以 `-DwarningAsError=true` 编译全部 33 个本地模块，再逐模块执行 `leanchecker -v` 内核重放并核对全部 447 条定理的 `#print axioms` 公理列表（公理并集仅为 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx`、零自定义公理）。独立的 Python 有理数枚举与高斯积分核对也在同一个作业执行。已归档的完整云端全绿审计运行：[GitHub Actions Run 47009537799](https://github.com/20171806011/EM-FloatFormer/actions/runs/47009537799)（33 个模块、447 条公理报告全部通过并完成 `leanchecker -v` 重放）。[工作流](../../.github/workflows/dec03-m5-lean-ci.yml) · [逐项覆盖](COVERAGE.md) · [构建记录](evidence/build.txt) · [公理输出](evidence/kernel.txt) · [独立计算](evidence/checks.json)
