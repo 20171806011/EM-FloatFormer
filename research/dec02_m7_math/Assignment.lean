@@ -76,13 +76,8 @@ private theorem extrema_spec (zs : List Int) (lo hi : Int)
     simp only [extrema, Option.some.injEq, Prod.mk.injEq] at he
     have hmin : (x :: xs).min? = some lo := congrArg some he.1
     have hmax : (x :: xs).max? = some hi := congrArg some he.2
-    letI : Std.Antisymm ((· : Int) ≤ ·) := ⟨fun _ _ => Int.le_antisymm⟩
-    have los := (List.min?_eq_some_iff Int.le_refl
-      (fun a b => by simp only [Int.min_def]; split <;> simp)
-      (fun _ _ _ => Int.le_min)).mp hmin
-    have his := (List.max?_eq_some_iff Int.le_refl
-      (fun a b => by simp only [Int.max_def]; split <;> simp)
-      (fun _ _ _ => Int.max_le)).mp hmax
+    have los := List.min?_eq_some_iff.mp hmin
+    have his := List.max?_eq_some_iff.mp hmax
     exact ⟨los.1, his.1, fun z hz => ⟨los.2 z hz, his.2 z hz⟩⟩
 
 theorem bounds_none_iff (edge : H → T → Bool) (weight : H → T → Int)

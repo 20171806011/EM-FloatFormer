@@ -1,0 +1,96 @@
+name: M7 mathematical closure
+on:
+  push:
+    branches: [research/dec03-m7-closure]
+  workflow_dispatch:
+    inputs:
+      raw_replay:
+        description: Reconstruct every fold from the public recordings
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  M7: research/dec02_m7_math
+  MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+jobs:
+  panels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Recover full joint record panels
+        if: ${{ hashFiles('research/dec02_m7_math/full_joint.json') == '' || inputs.raw_replay }}
+        run: |
+          bash "$M7/fetch_recordings.sh" "$RUNNER_TEMP/data"
+          python3 -m venv "$RUNNER_TEMP/replay"
+          "$RUNNER_TEMP/replay/bin/pip" -q install numpy==1.26.4 scipy==1.13.1
+          mode=--regenerate
+          if test -f "$M7/full_joint.json"; then mode=--check; fi
+          "$RUNNER_TEMP/replay/bin/python" -B "$M7/check_full120_joint.py" "$mode" --data-root "$RUNNER_TEMP/data"
+      - name: Check archived rows and dual prices
+        run: python3 -B "$M7/check_full120_joint.py" --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panels
+          path: |
+            research/dec02_m7_math/full_joint.json
+            research/dec02_m7_math/PanelCertificates.lean
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Fetch pinned mathlib sources
+        run: |
+          git init -q "$HOME/mathlib_v436"
+          git -C "$HOME/mathlib_v436" fetch --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+          git -C "$HOME/mathlib_v436" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$HOME/mathlib_v436" rev-parse HEAD)" = "$MATHLIB_REV"
+      - uses: actions/cache@v4
+        id: mathcache
+        with:
+          path: |
+            ~/.elan
+            ~/mathlib_v436/.lake
+          key: m7-436-${{ runner.os }}-${{ env.MATHLIB_REV }}-v1
+      - name: Install locked Lean and precompiled imports
+        run: |
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          toolchain=$(cat "$M7/lean-toolchain")
+          test "$toolchain" = leanprover/lean4:v4.36.0
+          elan toolchain install "$toolchain"
+          mapfile -t imports < <(sed -nE 's/^(public |private |meta )*import ((Mathlib|Batteries)\.[[:alnum:]_.]+)$/\2/p' "$M7"/*.lean | sort -u)
+          cd "$HOME/mathlib_v436"
+          lake exe cache get "${imports[@]}"
+          lp=$(lake env printenv LEAN_PATH)
+          MATHLIB_LP=$(python3 -B -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep)))' "$lp")
+          echo "MATHLIB_LP=$MATHLIB_LP" >> "$GITHUB_ENV"
+      - name: Save compiled cache before theorem checks
+        if: steps.mathcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            ~/mathlib_v436/.lake
+          key: m7-436-${{ runner.os }}-${{ env.MATHLIB_REV }}-v1
+      - name: Compile, kernel-replay, inspect axioms and run numerical verifiers
+        run: |
+          cd "$M7"
+          args=()
+          if ! grep -q 'Lean (version 4.36.0' verification.txt; then args+=(--record); fi
+          if [[ ! -f full_joint.json ]]; then args+=(--proofs-only); fi
+          python3 -B verify_all.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kernel-transcripts
+          path: |
+            research/dec02_m7_math/*.axioms.txt
+            research/dec02_m7_math/verification.txt

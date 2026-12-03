@@ -30,7 +30,7 @@ theorem flow_identity (ts : List T) (ref actual : T → R) (bit : R → Bool) :
   | nil => rfl
   | cons t ts ih =>
     cases hr : bit (ref t) <;> cases ha : bit (actual t) <;>
-      simp [List.countP_cons, hr, ha] at * <;> omega
+      simp [hr, ha] at * <;> omega
 
 /-- When assignments list the same batch, exchanges pair the two directions. -/
 theorem balanced_crossings (ts : List T) (ref actual : T → R) (bit : R → Bool)
