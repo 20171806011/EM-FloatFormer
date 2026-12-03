@@ -196,6 +196,7 @@ theorem adjacent_bayes_lower {s : ℝ} (hs : 0 < s) (dec : ℝ → ℝ → Bool)
     crossing s ≤ (∫ t in (0:ℝ)..1, ∫ z : ℝ,
       if dec t z then phi (z+t/s) else phi (z-t/s))/2 := by
   have h := intervalIntegral.integral_mono_on zero_le_one
+    (f := fun t : ℝ => 2 * tail (t/s))
     ((continuous_const.mul (tail_continuous.comp (continuous_id.div_const s))).intervalIntegrable _ _)
     hr (fun t ht => branch_optimal (div_nonneg ht.1 hs.le) (dec t) (hi t ht))
   rw [intervalIntegral.integral_const_mul] at h
@@ -225,6 +226,63 @@ theorem paired_sign_lower (u : ℝ) {a : ℝ} (ha : 0 ≤ a) (dec : ℝ → ℝ)
   nlinarith [mul_nonneg (sq_nonneg (dec z + u)) (sub_nonneg.mpr h₁),
     mul_nonneg (sq_nonneg (dec z - u)) (sub_nonneg.mpr h₂),
     mul_nonneg (sq_nonneg (dec z)) (phi_pos (|z|+a)).le]
+
+/-- Centered and standardized coordinates for two states with target values
+±r. The second Gaussian mean may depend on the observed first read w. -/
+def twoReadDensity (r a : ℝ) (b : ℝ → ℝ) (dec : ℝ → ℝ → ℝ) (w z : ℝ) : ℝ :=
+  (phi (w+a) * ((dec w z+r)^2 * phi (z+b w)) +
+   phi (w-a) * ((dec w z-r)^2 * phi (z-b w)))/2
+
+theorem adaptive_two_read_lower (r : ℝ) {a A B : ℝ} (ha : 0 ≤ a) (hA : a ≤ A)
+    (b : ℝ → ℝ) (hb : ∀ w, 0 ≤ b w ∧ b w ≤ B) (dec : ℝ → ℝ → ℝ)
+    (hs : ∀ w, Integrable (signMSE r (b w) (dec w)))
+    (hi : ∀ w, Integrable (twoReadDensity r a b dec w))
+    (ho : Integrable (fun w => ∫ z, twoReadDensity r a b dec w z)) :
+    4*tail A*tail B*r^2 ≤ ∫ w, ∫ z, twoReadDensity r a b dec w z := by
+  have hinner (w : ℝ) : phi (|w|+a)*(2*tail B*r^2) ≤
+      ∫ z, twoReadDensity r a b dec w z := by
+    have h₁ : phi (|w|+a) ≤ phi (w+a) := (overlap_eq_min ha w) ▸ min_le_left _ _
+    have h₂ : phi (|w|+a) ≤ phi (w-a) := (overlap_eq_min ha w) ▸ min_le_right _ _
+    have hl := paired_sign_lower r (hb w).1 (dec w) (hs w)
+    have hr : 2*tail B*r^2 ≤ ∫ z, signMSE r (b w) (dec w) z := by
+      apply le_trans _ hl
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (tail_antitone (hb w).2) (by norm_num)) (sq_nonneg r)
+    calc
+      _ ≤ phi (|w|+a)*(∫ z, signMSE r (b w) (dec w) z) :=
+        mul_le_mul_of_nonneg_left hr (phi_pos _).le
+      _ = ∫ z, phi (|w|+a)*signMSE r (b w) (dec w) z := (integral_const_mul _ _).symm
+      _ ≤ _ := integral_mono ((hs w).const_mul _) (hi w) fun z => by
+        unfold twoReadDensity signMSE
+        nlinarith only [mul_le_mul_of_nonneg_right h₁
+          (mul_nonneg (sq_nonneg (dec w z+r)) (phi_pos (z+b w)).le),
+          mul_le_mul_of_nonneg_right h₂
+          (mul_nonneg (sq_nonneg (dec w z-r)) (phi_pos (z-b w)).le)]
+  have h := integral_mono ((overlap_integrable ha).mul_const _) ho hinner
+  rw [integral_mul_const, overlap_integral] at h
+  nlinarith only [h, mul_nonneg (sub_nonneg.mpr (tail_antitone hA))
+    (mul_nonneg (tail_nonneg B) (sq_nonneg r))]
+
+/-- For positive neighbors u,v in the unit interval, these are half their
+quadratic, linear and cubic read separations in units of s=v−u. -/
+theorem read_separations {u v s : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ 1)
+    (hs : 0 < s) (hgap : v-u=s) :
+    (v^2-u^2)/(2*s) ∈ Icc (0:ℝ) 1 ∧
+    (v-u)/(2*s) ∈ Icc (0:ℝ) 2 ∧ (v^3-u^3)/(2*s) ∈ Icc (0:ℝ) 2 := by
+  have hv' := hu.trans huv
+  have hu' := huv.trans hv
+  have h₁ : v^2-u^2 = s*(v+u) := by rw [← hgap]; ring
+  have h₂ : v^3-u^3 = s*(v^2+v*u+u^2) := by rw [← hgap]; ring
+  have hs2 : 0 < 2*s := by positivity
+  rw [h₁, h₂, hgap]
+  have hv2 : v^2 ≤ 1 := by nlinarith [mul_nonneg (sub_nonneg.mpr hv) (by linarith : 0 ≤ 1+v)]
+  have hu2 : u^2 ≤ 1 := by nlinarith [mul_nonneg (sub_nonneg.mpr hu') (by linarith : 0 ≤ 1+u)]
+  have hvu : v*u ≤ 1 := by nlinarith [mul_le_mul hv hu' hu zero_le_one]
+  refine ⟨⟨by positivity, (div_le_iff₀ hs2).2 ?_⟩,
+    ⟨by positivity, (div_le_iff₀ hs2).2 (by linarith)⟩,
+    ⟨by positivity, (div_le_iff₀ hs2).2 ?_⟩⟩
+  · nlinarith only [mul_nonneg hs.le (by linarith : 0 ≤ 2-(v+u))]
+  · nlinarith only [mul_nonneg hs.le (by linarith : 0 ≤ 4-(v^2+v*u+u^2))]
 
 theorem tail_one_pos : 0 < tail 1 := by
   have hd := intervalIntegral.integral_Ioi_sub_Ioi (a := (1:ℝ)) (b := 2)
@@ -369,9 +427,8 @@ The right side is linear in the magnitude of the perturbation. -/
 theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
   by_cases he : e = 0
   · subst e
-    have hz (u : ℝ) : cubeDecode (u^3 + 0) = u := by
-      have hh := cubeDecode_spec (u^3 + 0)
-      exact (Odd.strictMono_pow (by decide : Odd 3)).injective (by simpa using hh)
+    have hz (u : ℝ) : cubeDecode (u^3) = u := by
+      exact (Odd.strictMono_pow (by decide : Odd 3)).injective (cubeDecode_spec (u^3))
     simp [halfCubicRisk, hz]
   let d := |e| ^ (1/3 : ℝ)
   have hd : 0 < d := Real.rpow_pos_of_pos (abs_pos.mpr he) _
@@ -385,7 +442,7 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
     linarith [hu.1]
   have hc : ContinuousOn env (uIcc (0:ℝ) 1) :=
     continuousOn_const.div ((continuous_id.add continuous_const).pow 2).continuousOn
-      fun u hu => pow_ne_zero _ (hden u hu).ne'
+      fun u hu => pow_ne_zero 2 (hden u hu).ne'
   have hprim (u : ℝ) (hu : u ∈ uIcc (0:ℝ) 1) :
       HasDerivAt (fun t => -(16*d^4)/(t+d)) (env u) u := by
     convert (hasDerivAt_const u (-(16*d^4))).div ((hasDerivAt_id u).add_const d)
@@ -414,9 +471,10 @@ theorem phi_abs_moment : (∫ z : ℝ, |z| * phi z) = 2*phi 0 := by
     _ = _ := by rw [tail_first_moment (le_refl (0:ℝ))]
 
 theorem halfCubicRisk_measurable : Measurable halfCubicRisk := by
+  unfold halfCubicRisk
   have h : Continuous (fun p : ℝ × ℝ => (cubeDecode (p.2^3+p.1)-p.2)^2) :=
     ((cubeDecode_continuous.comp ((continuous_snd.pow 3).add continuous_fst)).sub continuous_snd).pow 2
-  simpa only [halfCubicRisk, intervalIntegral.integral_of_le zero_le_one] using
+  simpa only [intervalIntegral.integral_of_le zero_le_one] using
     (h.stronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioc (0:ℝ) 1))).measurable
 
 /-- Risk of the cube-root estimator under independent uniform positive
@@ -428,14 +486,14 @@ def cubicRiskDensity (s z : ℝ) : ℝ :=
 theorem gaussian_cubic_upper {s : ℝ} (hs : 0 ≤ s) :
     Integrable (cubicRiskDensity s) ∧ (∫ z, cubicRiskDensity s z) ≤ 32*phi 0*s := by
   have hi : Integrable (fun z : ℝ => (16*s) * (|z| * phi z)) := by
-    have h : Integrable (fun z : ℝ => |z|*phi z) := by
+    have h : Integrable (fun z : ℝ => |z| * phi z) := by
       simpa only [Real.norm_eq_abs, abs_mul, abs_of_pos (phi_pos _)] using moment_integrable.norm
     exact h.const_mul _
   have hpos (z : ℝ) : 0 ≤ cubicRiskDensity s z := by
     unfold cubicRiskDensity
     exact mul_nonneg (div_nonneg (add_nonneg (halfCubicRisk_nonneg _) (halfCubicRisk_nonneg _))
       (by norm_num)) (phi_pos z).le
-  have hb (z : ℝ) : cubicRiskDensity s z ≤ (16*s) * (|z|*phi z) := by
+  have hb (z : ℝ) : cubicRiskDensity s z ≤ (16*s) * (|z| * phi z) := by
     have hp := halfCubicRisk_le (s*z)
     have hn := halfCubicRisk_le (-(s*z))
     rw [abs_neg] at hn
@@ -482,6 +540,8 @@ theorem gaussian_cubic_upper {s : ℝ} (hs : 0 ≤ s) :
 #print axioms adjacent_bayes_lower
 #print axioms adjacent_bayes_attained
 #print axioms paired_sign_lower
+#print axioms adaptive_two_read_lower
+#print axioms read_separations
 #print axioms tail_one_pos
 #print axioms cubic_crease_floor
 #print axioms uncovered_menu_lower

@@ -50,6 +50,24 @@ Consequently the integrand, including its factor \(1/2\), is bounded for all \(L
 \]
 This is integrable, for instance by the normal exponential-moment bound \(\Phi(-r)\le e^{-r^2/2}\) for \(r\ge0\). Dominated convergence now gives the stated coefficient. When \(a+b\ne0\), the limiting difference of means at \(z=0\) is \(-c(a+b)\), which stays nonzero on an interval by continuity. When \(b=-a\ne0\), \(m_++m_-\ge z-c\) in the half-line limit for \(z\ge0\), so the limiting squared difference is positive on \(z>c\). These cases establish strict positivity.
 
+## Mean slope and kink contributions
+
+The coefficient can also be written with a single universal constant. Set \(m=(a+b)/2,\ d=(a-b)/2,\ w=\Phi(z)\Phi(-z)\), and
+\[
+ K=\frac12\int_{\mathbb R}\frac{\phi(z)^2}{w(z)}\,dz .
+\]
+Then
+\[
+ C(a,b)=K\,m^2+\left(K-\frac{4}{3\sqrt{\pi}}\right)d^2 .
+\]
+Indeed \(m_--m_+=-\phi/w\) is even and \(m_-+m_+=2z+w'/w\) is odd in the half-line limit, so their cross term integrates to zero. Since \(w'^2=\phi^2(1-4w)\), the coefficient of \(d^2\) minus the coefficient of \(m^2\) is
+\[
+ 2\int z^2 w\,dz +2\int z w'\,dz-2\int\phi^2\,dz
+ =2\int z^2w\,dz-2\int w\,dz-2\int\phi^2\,dz .
+\]
+For independent standard normals \(A,B\), \(w(z)=P(A\le z<B)\). The midpoint \(M=(A+B)/2\) and difference \(D=B-A\) are independent normals with variances \(1/2\) and \(2\). Integrating over \([A,B]\) when \(D>0\) yields \(\int w=\mathbb E D_+=1/\sqrt{\pi}\) and
+\(\int z^2w=\mathbb E[M^2D_++D_+^3/12]=5/(6\sqrt{\pi})\). Here \(\mathbb E D_+^3=4/\sqrt{\pi}\), by direct integration of its normal density. Finally \(\int\phi^2=1/(2\sqrt{\pi})\), giving the displayed difference. Thus, at a fixed mean slope, the kink contribution is exactly \((K-4/(3\sqrt{\pi}))(a-b)^2/4\). Its coefficient is positive by the strict-positivity proof above with \(a=-b\ne0\).
+
 ## Leading known-sheet coefficient and a physical guard
 
 For one known unit sheet, let \(T\sim{\rm Unif}[0,1]\) and let \(R_1\) be its optimal coordinate MSE. The estimator \(Y=T+\sigma Z\) gives \(R_1\le\sigma^2\). Conditional on \(Y=y\), the residual \((y-T)/\sigma\) has the standard normal law truncated to \([(y-1)/\sigma,y/\sigma]\). Thus \(R_1/\sigma^2\) is its expected posterior variance. Couple the experiments with fixed \(T,Z\). Almost surely \(0<T<1\), and the two ends of the truncation interval for \(y=T+\sigma Z\) tend to \(-\infty,+\infty\). The truncated variance tends to one by convergence of its first two moments. Fatou's lemma gives \(\liminf R_1/\sigma^2\ge1\). Averaging the two slope-squared multiples of \(R_1\) gives the claimed known-sheet coefficient.

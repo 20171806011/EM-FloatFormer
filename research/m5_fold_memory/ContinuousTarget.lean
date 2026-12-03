@@ -2,6 +2,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
@@ -23,6 +24,17 @@ def decoder (s : ℝ) (f : ℝ → ℝ) (y : ℝ) : ℝ :=
 
 def risk (s : ℝ) (f d : ℝ → ℝ) : ℝ≥0∞ :=
   ∫⁻ y : ℝ, ENNReal.ofReal (density s f y (d y))
+
+/-- Weighted posterior variance identity. In the Gaussian adjacent-sheet
+calculation p,q are the two likelihood masses and u,v are the conditional
+target means given the individual labels. The final term is precisely the
+additional integrated loss density incurred by hiding the label. -/
+theorem hidden_label_variance (p q u v z : ℝ) (h : 0 < p+q) :
+    p*(z-u)^2+q*(z-v)^2 =
+      (p+q)*(z-(p*u+q*v)/(p+q))^2 + (p*q/(p+q))*(u-v)^2 := by
+  have hn : p+q ≠ 0 := ne_of_gt h
+  field_simp
+  ring
 
 theorem decoder_measurable (s : ℝ) (f : ℝ → ℝ) (hf : Measurable f) :
     Measurable (decoder s f) := by
@@ -181,6 +193,55 @@ theorem continuous_risk (s a b : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
   rw [affine_risk s a b 0 hs hsmall]
   congr 1; ring
 
+/-- With the label available, subtract its origin and the target intercept.
+Each of the two signed reports has density 1/4, including the sheet prior. -/
+def revealedDensity (s a y z : ℝ) : ℝ :=
+  cell 0 1 y ((z-a*y)^2/4) + cell (2*s) (1+2*s) y ((z-a*(y-2*s))^2/4)
+
+def revealedDecoder (s a y : ℝ) : ℝ :=
+  if y < 2*s then a*y else if y < 1 then a*(y-s) else a*(y-2*s)
+
+theorem revealed_fiber (s a y z : ℝ) (hs : 0 ≤ s) (hl : 2*s ≤ 1) :
+    revealedDensity s a y (revealedDecoder s a y) = cell (2*s) 1 y (a^2*s^2/2) ∧
+    revealedDensity s a y (revealedDecoder s a y) ≤ revealedDensity s a y z := by
+  by_cases h₀ : y < 0 <;> by_cases h₁ : y < 2*s <;>
+    by_cases h₂ : y < 1 <;> by_cases h₃ : y < 1+2*s
+  all_goals try (exfalso; linarith)
+  all_goals
+    simp (disch := first | (constructor <;> linarith) | (intro ⟨hlo,hhi⟩; linarith) | linarith)
+      only [revealedDensity, revealedDecoder, cell, if_pos, if_neg]
+    constructor <;> nlinarith only [sq_nonneg (z-a*y), sq_nonneg (z-a*(y-2*s)),
+      sq_nonneg (z-a*(y-s))]
+
+def revealedRisk (s a b : ℝ) (d₀ d₁ : ℝ → ℝ) : ℝ≥0∞ :=
+  ∫⁻ y, ENNReal.ofReal (revealedDensity s a y (d₀ y) + revealedDensity s b y (d₁ y))
+
+theorem revealed_risk (s a b : ℝ) (hs : 0 ≤ s) (hl : 2*s ≤ 1) :
+    revealedRisk s a b (revealedDecoder s a) (revealedDecoder s b) =
+      ENNReal.ofReal ((1-2*s)*(a^2+b^2)*s^2/2) ∧
+    ∀ d₀ d₁, revealedRisk s a b (revealedDecoder s a) (revealedDecoder s b) ≤
+      revealedRisk s a b d₀ d₁ := by
+  constructor
+  · unfold revealedRisk
+    calc
+      _ = ∫⁻ y : ℝ, ENNReal.ofReal (cell (2*s) 1 y ((a^2+b^2)*s^2/2)) := by
+        apply lintegral_congr
+        intro y
+        rw [(revealed_fiber s a y 0 hs hl).1, (revealed_fiber s b y 0 hs hl).1]
+        by_cases h : 2*s ≤ y ∧ y < 1
+        · simp only [cell, if_pos h]
+          congr 1
+          ring
+        · simp [cell, h]
+      _ = _ := by
+        rw [integrate_cell (2*s) 1 hl (fun _ => (a^2+b^2)*s^2/2) continuous_const
+          (fun _ => by positivity), intervalIntegral.integral_const, smul_eq_mul]
+        congr 1
+        ring
+  · intro d₀ d₁
+    exact lintegral_mono fun y => ENNReal.ofReal_le_ofReal
+      (add_le_add (revealed_fiber s a y (d₀ y) hs hl).2 (revealed_fiber s b y (d₁ y) hs hl).2)
+
 /-- Subtracting 1 from the local coordinate gives slope 1 on both sheets
 and downward jump −1. Translation does not affect squared error. -/
 theorem adjacent_coordinate_risk (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
@@ -189,6 +250,7 @@ theorem adjacent_coordinate_risk (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
   rw [affine_risk s 1 1 (-1) hs hsmall]; congr 1; ring
 
 #print axioms decoder_measurable
+#print axioms hidden_label_variance
 #print axioms fiber_optimal
 #print axioms bayes_optimal
 #print axioms source_risk
@@ -198,5 +260,7 @@ theorem adjacent_coordinate_risk (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
 #print axioms integrate_crossing
 #print axioms affine_risk
 #print axioms continuous_risk
+#print axioms revealed_fiber
+#print axioms revealed_risk
 #print axioms adjacent_coordinate_risk
 end M5.ContinuousTarget

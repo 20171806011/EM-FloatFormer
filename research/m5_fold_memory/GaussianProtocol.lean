@@ -1,67 +1,89 @@
 import GaussianFold
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
-/-! A finite query menu at an uncovered crease. The first noise sample is
-fixed. For each radius the encoder gets its whole noisy unsigned reading.
-The follow-up decoder may even know the radius and the first noise. -/
+/-! An untagged first reading, and an interior lower bound for two adaptive
+Gaussian reads. Coordinates of the observations are in units of their noise SD. -/
 noncomputable section
 namespace M5.GaussianProtocol
 open MeasureTheory Set M5.GaussianFold
-open scoped BigOperators
+open scoped ENNReal
 
-def amplitude (good : Bool) (u s : ℝ) : ℝ :=
-  if good then u / s else u^3 / s
+/-- Two equally probable centers need opposite actions. An untagged noisy
+square gives the same message for both, even if the radius is revealed. -/
+theorem untagged_centers_lower {M : Type*} (action : M → Bool)
+    (enc : ℝ → M) {d : ℝ} (hd : 0 < d) (dec : ℝ → ℝ → Bool → ℝ → ℝ)
+    (hi : ∀ u ∈ Icc 0 d, ∀ w i, Integrable (signMSE u
+      ((if action (enc (u^2+d^3*w)) == i then u else u^3)/d^3) (dec u w i)))
+    (hw : ∀ u ∈ Icc 0 d, Integrable (fun w => phi w *
+      querySum (fun m i => action m == i) (d^3) u (enc (u^2+d^3*w)) (dec u w)))
+    (hr : IntervalIntegrable (fun u => ∫ w, phi w *
+      querySum (fun m i => action m == i) (d^3) u (enc (u^2+d^3*w)) (dec u w)) volume 0 d) :
+    (2 * tail 1 / 3) * d^3 ≤ ∫ u in (0:ℝ)..d, ∫ w, phi w *
+      querySum (fun m i => action m == i) (d^3) u (enc (u^2+d^3*w)) (dec u w) := by
+  apply uncovered_menu_lower (fun m i => action m == i) _ hd
+    (fun u w => enc (u^2+d^3*w)) dec hi hw hr
+  intro m
+  exact ⟨!(action m), by cases action m <;> rfl⟩
 
-def queryRisk {M Q : Type*} (good : M → Q → Bool) (enc : ℝ → M)
-    (c noise s u : ℝ) (dec : Q → ℝ → ℝ → ℝ) (q : Q) : ℝ :=
-  ∫ z, signMSE u (amplitude (good (enc (c+u^2+noise)) q) u s) (dec q u) z
+def sampleLoss (u a : ℝ) (b : ℝ → ℝ) (dec : ℝ → ℝ → ℝ) (w z : ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal ((dec w z-u)^2 * (phi (w-a) * phi (z-b w)))
 
-/-- Unnormalized sum over questions, integrated over uniform positive radii
-in the crease. The bound is uniform in the realized independent first noise
-and in the encoder. Averaging these conditional inequalities preserves it. -/
-theorem uncovered_menu_floor {M Q : Type*} [Fintype Q]
-    (good : M → Q → Bool) (bad : ∀ m, ∃ q, good m q = false)
-    (enc : ℝ → M) (c noise d : ℝ) (hd : 0 < d) (dec : Q → ℝ → ℝ → ℝ)
-    (hi : ∀ u ∈ Icc 0 d, ∀ q, Integrable
-      (signMSE u (amplitude (good (enc (c+u^2+noise)) q) u (d^3)) (dec q u)))
-    (hr : IntervalIntegrable (fun u => ∑ q, queryRisk good enc c noise (d^3) u dec q)
-      volume 0 d) :
-    2 * tail 1 * (d^3 / 3) ≤
-      ∫ u in (0:ℝ)..d, ∑ q, queryRisk good enc c noise (d^3) u dec q := by
-  have hpoint (u : ℝ) (hu : u ∈ Icc 0 d) :
-      2 * tail 1 * u^2 ≤ ∑ q, queryRisk good enc c noise (d^3) u dec q := by
-    obtain ⟨q, hq⟩ := bad (enc (c+u^2+noise))
-    have ha : 0 ≤ u^3 / d^3 := div_nonneg (pow_nonneg hu.1 _) (pow_nonneg hd.le _)
-    have scale : u^3 / d^3 ≤ 1 :=
-      (div_le_one (pow_pos hd _)).2 (pow_le_pow_left₀ hu.1 hu.2 _)
-    have hin := hi u hu q
-    simp [amplitude, hq] at hin
-    calc
-      _ ≤ 2 * tail (u^3 / d^3) * u^2 := by
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-          (tail_antitone scale) (by norm_num)) (sq_nonneg _)
-      _ ≤ queryRisk good enc c noise (d^3) u dec q := by
-        simpa [queryRisk, amplitude, hq] using paired_sign_lower u ha (dec q u) hin
-      _ ≤ _ := Finset.single_le_sum (f := queryRisk good enc c noise (d^3) u dec)
-        (fun i _ => integral_nonneg fun z => by
-          unfold signMSE
-          exact div_nonneg (add_nonneg (mul_nonneg (sq_nonneg _) (phi_pos _).le)
-            (mul_nonneg (sq_nonneg _) (phi_pos _).le)) (by norm_num))
-        (Finset.mem_univ q)
-  have h := intervalIntegral.integral_mono_on hd.le
-    ((continuous_const.mul (continuous_id.pow 2)).intervalIntegrable _ _) hr hpoint
-  rw [intervalIntegral.integral_const_mul, integral_pow] at h
-  simpa using h
+def twoReadRisk (u a : ℝ) (b : ℝ → ℝ) (dec : ℝ → ℝ → ℝ) : ℝ≥0∞ :=
+  ∫⁻ w, ∫⁻ z, sampleLoss u a b dec w z
 
-/-- With an untagged first reading, an action label shared across two centers
-cannot choose each center's exclusive linear action. The finite sum above can
-therefore average over the two centers, even with arbitrarily many messages. -/
-theorem center_blind_obstruction {M : Type*} (action : M → Bool) (m : M) :
-    ∃ center : Bool, (action m == center) = false := by
-  cases action m
-  · exact ⟨true, rfl⟩
-  · exact ⟨false, rfl⟩
+theorem on_unit_interval (f : ℝ → ℝ≥0∞) (a : ℝ) (k : ℝ≥0∞)
+    (h : ∀ y ∈ Icc a (a+1), k ≤ f y) : k ≤ ∫⁻ y, f y := by
+  calc
+    k = ∫⁻ _ in Icc a (a+1), k := by simp [Real.volume_Icc]
+    _ ≤ ∫⁻ y in Icc a (a+1), f y := setLIntegral_mono' measurableSet_Icc h
+    _ ≤ _ := setLIntegral_le_lintegral _ _
 
-#print axioms uncovered_menu_floor
-#print axioms center_blind_obstruction
+theorem density_floor {y a b : ℝ} (hy : y ∈ Icc a (a+1)) (h : |a-b| ≤ 3) :
+    phi 4 ≤ phi (y-b) := by
+  have hh := abs_le.mp h
+  have lo : -4 ≤ y-b := by linarith [hy.1]
+  have up : y-b ≤ 4 := by linarith [hy.2]
+  unfold phi
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply Real.exp_le_exp.mpr
+  nlinarith [mul_nonneg (sub_nonneg.mpr up) (show 0 ≤ y-b+4 by linarith)]
+
+/-- Two arbitrary signals u,v with each mean separation at most three
+standard deviations. The second mean can depend on the first observation,
+so the lower bound includes an encoder selecting a follow-up action. -/
+theorem adaptive_pair_floor (u v a a' : ℝ) (b b' : ℝ → ℝ) (dec : ℝ → ℝ → ℝ)
+    (h₀ : |a-a'| ≤ 3) (h₁ : ∀ w, |b w-b' w| ≤ 3)
+    (hm : ∀ w, Measurable (sampleLoss u a b dec w))
+    (hi : Measurable (fun w => ∫⁻ z, sampleLoss u a b dec w z)) :
+    ENNReal.ofReal ((u-v)^2 / 2 * (phi 4)^2) ≤
+      twoReadRisk u a b dec + twoReadRisk v a' b' dec := by
+  unfold twoReadRisk
+  rw [← lintegral_add_left hi]
+  apply on_unit_interval _ a
+  intro w hw
+  rw [← lintegral_add_left (hm w)]
+  apply on_unit_interval _ (b w)
+  intro z hz
+  have product_bound (m n : ℝ) (hw' : phi 4 ≤ phi (w-m)) (hz' : phi 4 ≤ phi (z-n)) :
+      (phi 4)^2 ≤ phi (w-m)*phi (z-n) := by
+    rw [sq]
+    exact mul_le_mul hw' hz' (phi_pos _).le (phi_pos _).le
+  have p := product_bound a (b w) (density_floor hw (by simp)) (density_floor hz (by simp))
+  have p' := product_bound a' (b' w) (density_floor hw h₀) (density_floor hz (h₁ w))
+  unfold sampleLoss
+  rw [← ENNReal.ofReal_add (mul_nonneg (sq_nonneg _) (mul_nonneg (phi_pos _).le (phi_pos _).le))
+    (mul_nonneg (sq_nonneg _) (mul_nonneg (phi_pos _).le (phi_pos _).le))]
+  apply ENNReal.ofReal_le_ofReal
+  calc
+    _ ≤ ((dec w z-u)^2 + (dec w z-v)^2) * (phi 4)^2 := by
+      apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+      nlinarith only [sq_nonneg (2*dec w z-u-v)]
+    _ ≤ _ := by
+      rw [add_mul]
+      exact add_le_add (mul_le_mul_of_nonneg_left p (sq_nonneg _))
+        (mul_le_mul_of_nonneg_left p' (sq_nonneg _))
+
+#print axioms untagged_centers_lower
+#print axioms on_unit_interval
+#print axioms density_floor
+#print axioms adaptive_pair_floor
 end M5.GaussianProtocol

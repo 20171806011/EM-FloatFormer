@@ -1,5 +1,6 @@
 module
 public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Analysis.Subadditive
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -254,6 +255,118 @@ theorem optimal_block_superadditive (m n : ℕ) :
   rw [split_block_loss]
   exact add_le_add (iInf_le _ c) (iInf_le _ (translateCode c m))
 
+def ignoreBit : BlockCode where
+  encode := fun _ ↦ false
+  encode_measurable := measurable_const
+  correction := fun _ _ ↦ 0
+  correction_measurable := fun _ ↦ measurable_const
+
+theorem normal_second_moment :
+    (∫⁻ z : ℝ, ENNReal.ofReal (z^2) ∂gaussianReal 0 1) = 1 := by
+  have hm := variance_fun_id_gaussianReal (μ := 0) (v := 1)
+  rw [variance_eq_integral measurable_id'.aemeasurable] at hm
+  simp only [integral_id_gaussianReal, sub_zero, NNReal.coe_one] at hm
+  have hi : Integrable (fun z : ℝ ↦ z^2) (gaussianReal 0 1) :=
+    (memLp_id_gaussianReal' (μ := 0) (v := 1) 2 (by norm_num)).integrable_sq
+  rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ (fun z ↦ sq_nonneg z)), hm]
+  simp
+
+theorem ignore_bit_cell (k : ℕ) : cellLoss ignoreBit k = 1 := by
+  simp only [cellLoss, ignoreBit, add_zero, cellLaw]
+  rw [lintegral_prod _ (by fun_prop)]
+  simp only [lintegral_prod _ (by fun_prop), normal_second_moment, lintegral_const,
+    measure_univ, mul_one, Measure.restrict_apply_univ, Real.volume_Ico, sub_zero,
+    ENNReal.ofReal_one]
+
+theorem optimal_block_upper (n : ℕ) : optimalBlockLoss n ≤ n := by
+  calc
+    _ ≤ blockLoss ignoreBit n := iInf_le _ _
+    _ = _ := by simp [blockLoss, ignore_bit_cell]
+
+theorem optimal_block_finite (n : ℕ) : optimalBlockLoss n ≠ ∞ :=
+  ne_top_of_le_ne_top (by simp) (optimal_block_upper n)
+
+theorem block_subadditive : Subadditive (fun n ↦ -(optimalBlockLoss n).toReal) := by
+  intro m n
+  have h := ENNReal.toReal_mono (optimal_block_finite (m+n)) (optimal_block_superadditive m n)
+  rw [ENNReal.toReal_add (optimal_block_finite m) (optimal_block_finite n)] at h
+  linarith
+
+def blockConstant : ℝ := -block_subadditive.lim
+
+theorem block_bounded_below : BddBelow (range fun n : ℕ ↦ -(optimalBlockLoss n).toReal / n) := by
+  use -1
+  rintro _ ⟨n, rfl⟩
+  cases n with
+  | zero => simp
+  | succ n =>
+    have h := ENNReal.toReal_mono (by simp : (n.succ : ℝ≥0∞) ≠ ∞) (optimal_block_upper n.succ)
+    rw [le_div_iff₀ (by positivity)]
+    simpa using (neg_le_neg h)
+
+/-- Existence of the rescaled optimal Bayes-risk limit for the actual
+unwrapped two-Gaussian experiment on increasing uniform intervals. -/
+theorem block_limit : Filter.Tendsto (fun n : ℕ ↦ (optimalBlockLoss n).toReal / n)
+    Filter.atTop (nhds blockConstant) := by
+  simpa [blockConstant] using (block_subadditive.tendsto_lim block_bounded_below).neg
+
+/-- Every finite-interval optimum gives a rigorous lower bound on the
+asymptotic unwrapped constant. -/
+theorem block_converse (n : ℕ) (hn : n ≠ 0) :
+    (optimalBlockLoss n).toReal / n ≤ blockConstant := by
+  have h := block_subadditive.lim_le_div block_bounded_below hn
+  simpa [blockConstant] using neg_le_neg h
+
+/-- Error in physical noise units with the literal wrapped Gaussian reads on
+one cell of width s, starting at l + s*k. -/
+def wrappedCellLoss (c : BlockCode) (a b l s : ℝ) (k : ℕ) : ℝ≥0∞ :=
+  ∫⁻ ω : ℝ × ℝ × ℝ,
+    let x := l + s*((k : ℝ) + ω.1)
+    let w := wrapped a x + s*ω.2.1
+    let y := wrapped b x + s*ω.2.2
+    ENNReal.ofReal (((y + c.correction (c.encode w) y - x)/s)^2) ∂cellLaw
+
+def normalizeCode (c : BlockCode) (l a b s : ℝ) : BlockCode where
+  encode := fun w ↦ c.encode (l+a+s*w)
+  encode_measurable := c.encode_measurable.comp (by fun_prop)
+  correction := fun bit y ↦ (b + c.correction bit (l+b+s*y))/s
+  correction_measurable := fun bit ↦ (measurable_const.add
+    ((c.correction_measurable bit).comp (by fun_prop))).div_const s
+
+theorem fractional_in_cell : ∀ᵐ ω ∂cellLaw, ω.1 ∈ Ico (0 : ℝ) 1 :=
+  quasiMeasurePreserving_fst.tendsto_ae (ae_restrict_mem measurableSet_Ico)
+
+/-- On intervals where both wrap origins are known, a scaled unwrapped
+one-bit code simulates the original code with exactly the same normalized
+loss, including its dependence on the first noisy read. -/
+theorem wrapped_cell_reduction (c : BlockCode) (a b A B l s : ℝ) (hs : 0 < s) (k : ℕ)
+    (h : ∀ t ∈ Ico (0 : ℝ) 1, let x := l+s*((k : ℝ)+t)
+      wrapped a x = x+A ∧ wrapped b x = x+B) :
+    wrappedCellLoss c a b l s k = cellLoss (normalizeCode c l A B s) k := by
+  apply lintegral_congr_ae
+  filter_upwards [fractional_in_cell] with ω hω
+  dsimp only [normalizeCode]
+  obtain ⟨ha, hb⟩ := h ω.1 hω
+  dsimp only at ha hb
+  rw [ha, hb]
+  have ew : l+s*((k : ℝ)+ω.1)+A+s*ω.2.1 = l+A+s*((k : ℝ)+ω.1+ω.2.1) := by ring
+  have ey : l+s*((k : ℝ)+ω.1)+B+s*ω.2.2 = l+B+s*((k : ℝ)+ω.1+ω.2.2) := by ring
+  rw [ew, ey]
+  congr 2
+  field_simp [hs.ne']
+  ring
+
+theorem wrapped_block_converse (c : BlockCode) (a b A B l s : ℝ) (hs : 0 < s) (n : ℕ)
+    (h : ∀ k < n, ∀ t ∈ Ico (0 : ℝ) 1, let x := l+s*((k : ℝ)+t)
+      wrapped a x = x+A ∧ wrapped b x = x+B) :
+    optimalBlockLoss n ≤ ∑ k ∈ Finset.range n, wrappedCellLoss c a b l s k := by
+  calc
+    _ ≤ blockLoss (normalizeCode c l A B s) n := iInf_le _ _
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      exact (wrapped_cell_reduction c a b A B l s hs k (h k (Finset.mem_range.mp hk))).symm
+
 #print axioms endpoint_transcript
 #print axioms wrap_minimax_lower
 #print axioms wrap_minimax_upper
@@ -272,4 +385,15 @@ theorem optimal_block_superadditive (m n : ℕ) :
 #print axioms translated_cell
 #print axioms split_block_loss
 #print axioms optimal_block_superadditive
+#print axioms normal_second_moment
+#print axioms ignore_bit_cell
+#print axioms optimal_block_upper
+#print axioms optimal_block_finite
+#print axioms block_subadditive
+#print axioms block_bounded_below
+#print axioms block_limit
+#print axioms block_converse
+#print axioms fractional_in_cell
+#print axioms wrapped_cell_reduction
+#print axioms wrapped_block_converse
 end M5.ModuloExact
