@@ -190,13 +190,14 @@ theorem grid_markov_lower (μ : Measure State) [IsProbabilityMeasure μ] (M : �
   apply grid_reader_lower μ M hM density msg a b e₀ e₁ t u σ r H D L J C ρ hσ hr hH hL hJ hC
     htu sensor bootstrap S mass _ count p q assigned occupied
   intro x hx
-  change _ / (L*r)^2 + _ / (J*r)^2 < 1 at hx
+  have small : (risk (a (msg x)) σ (t (msg x)) x + risk (b (msg x)) σ (u (msg x)) x)/(L*r)^2 +
+      (risk (e₀ (msg x)) σ 0 x + risk (e₁ (msg x)) σ 1 x)/(J*r)^2 < 1 := hx
   have hp : 0 < (L*r)^2 := by positivity
   have he : 0 < (J*r)^2 := by positivity
   have pcap : risk (a (msg x)) σ (t (msg x)) x + risk (b (msg x)) σ (u (msg x)) x ≤ (L*r)^2 :=
-    (div_le_one hp).mp (by linarith only [enon x,hx])
+    (div_le_one hp).mp ((le_add_of_nonneg_right (enon x)).trans small.le)
   have ecap : risk (e₀ (msg x)) σ 0 x + risk (e₁ (msg x)) σ 1 x ≤ (J*r)^2 :=
-    (div_le_one he).mp (by linarith only [pnon x,hx])
+    (div_le_one he).mp ((le_add_of_nonneg_left (pnon x)).trans small.le)
   exact ⟨by linarith only [pcap,nn (b (msg x)) (u (msg x)) x],
     by linarith only [pcap,nn (a (msg x)) (t (msg x)) x],
     by linarith only [ecap,nn (e₁ (msg x)) 1 x],

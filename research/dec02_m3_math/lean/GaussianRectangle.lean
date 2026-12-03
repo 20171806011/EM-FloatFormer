@@ -69,10 +69,9 @@ scaled difference of two actual Gaussian midpoint readers. -/
 theorem edge_label {b₀ b₁ : Reader} {σ t τ L p q : ℝ}
     (w : Witness b₀ b₁ σ t τ L p q) (hσ : 0 < σ) (hL : 0 < L)
     (ht : σ ≤ τ) (hgap : σ < |b₁.action-b₀.action|) :
-    let δ := b₁.action-b₀.action
-    let s := (p-q)/δ
-    -1 ≤ s ∧ |target s - (midpointRead b₀ σ p / τ - midpointRead b₁ σ q / τ)| ≤
-      errorSlope L * (σ/|δ|) := by
+    -1 ≤ (p-q)/(b₁.action-b₀.action) ∧
+    |target ((p-q)/(b₁.action-b₀.action)) - (midpointRead b₀ σ p / τ - midpointRead b₁ σ q / τ)| ≤
+      errorSlope L * (σ/|b₁.action-b₀.action|) := by
   let δ := b₁.action-b₀.action
   let s := (p-q)/δ
   change -1 ≤ s ∧ _ ≤ errorSlope L * (σ/|δ|)
@@ -108,7 +107,9 @@ theorem edge_label {b₀ b₁ : Reader} {σ t τ L p q : ℝ}
     change |target w.x.1.1 - (A/τ-B/τ)| ≤ _
     rw [show target w.x.1.1 - (A/τ-B/τ) =
         ((B-label (t+τ) w.x)-(A-label t w.x))/τ by
-      dsimp [label]; field_simp [hτ.ne'] <;> ring]
+      apply (eq_div_iff hτ.ne').mpr
+      rw [sub_mul, sub_mul, div_mul_cancel₀ _ hτ.ne', div_mul_cancel₀ _ hτ.ne']
+      dsimp [label]; ring]
     rw [abs_div, abs_of_pos hτ, div_le_iff₀ hτ]
     obtain ⟨ha,hb⟩ := abs_le.mp left
     obtain ⟨hc,hf⟩ := abs_le.mp right
@@ -116,17 +117,21 @@ theorem edge_label {b₀ b₁ : Reader} {σ t τ L p q : ℝ}
     change A-label t w.x ≤ _ at hb
     change -(L*σ^2*Real.exp (1/2)) ≤ B-label (t+τ) w.x at hc
     change B-label (t+τ) w.x ≤ _ at hf
-    have scale := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ht hσ.le)
-      (by positivity : 0 ≤ 2*L*Real.exp (1/2))
+    have scale : 2 * (L * σ ^ 2 * Real.exp (1 / 2)) ≤ 2 * L * Real.exp (1 / 2) * σ * τ := by
+      have hst : σ ^ 2 ≤ σ * τ := by rw [sq]; exact mul_le_mul_of_nonneg_left ht hσ.le
+      have hpos : 0 ≤ 2 * L * Real.exp (1 / 2) := by positivity
+      calc 2 * (L * σ ^ 2 * Real.exp (1 / 2))
+          = (2 * L * Real.exp (1 / 2)) * σ ^ 2 := by ring
+        _ ≤ (2 * L * Real.exp (1 / 2)) * (σ * τ) := mul_le_mul_of_nonneg_left hst hpos
+        _ = 2 * L * Real.exp (1 / 2) * σ * τ := by ring
     apply abs_le.mpr
-    constructor <;> nlinarith only [ha,hb,hc,hf,scale]
+    constructor <;> linarith only [ha,hb,hc,hf,scale]
   have base : σ ≤ σ/|δ| := (le_div_iff₀ hd).mpr (by
     simpa using mul_le_mul_of_nonneg_left hd1 hσ.le)
   have data' := data.trans (mul_le_mul_of_nonneg_left base (by positivity))
   refine ⟨by linarith [(abs_le.mp (distance.trans unit)).1,w.lower], ?_⟩
   apply (abs_sub_le (target s) (target w.x.1.1) _).trans
-  unfold errorSlope
-  linarith only [curved,data']
+  exact (add_le_add curved data').trans_eq (by unfold errorSlope; ring)
 
 /-- Real physical bin displacements. For centers on a sigma-spaced lattice,
 division by sigma squared gives the row-gap times column-gap bound R1. -/
@@ -148,9 +153,9 @@ theorem physical_side_product (b₀ b₁ : Reader) (σ t τ L p p' q q' : ℝ)
   have row := (edge_label w₁ hσ hL ht hgap).2
   have col := (edge_label w₂ hσ hL ht hgap).2
   have diag := (edge_label w₃ hσ hL ht hgap).2
-  have idX : (p'-q)/δ = s+X := by dsimp [s,X]; ring
-  have idY : (p-q')/δ = s+Y := by dsimp [s,Y]; ring
-  have idXY : (p'-q')/δ = s+X+Y := by dsimp [s,X,Y]; ring
+  have idX : (p'-q)/(b₁.action-b₀.action) = s+X := by dsimp [s,X,δ]; ring
+  have idY : (p-q')/(b₁.action-b₀.action) = s+Y := by dsimp [s,Y,δ]; ring
+  have idXY : (p'-q')/(b₁.action-b₀.action) = s+X+Y := by dsimp [s,X,Y,δ]; ring
   rw [idX] at row
   rw [idY] at col
   rw [idXY] at diag
@@ -165,7 +170,11 @@ theorem physical_side_product (b₀ b₁ : Reader) (σ t τ L p p' q q' : ℝ)
     _ = (Real.exp (-1)*X*Y)*|δ|^2 := by rw [← xphysical, ← yphysical]; ring
     _ ≤ (4 * (errorSlope L * (σ/|δ|)))*|δ|^2 :=
       mul_le_mul_of_nonneg_right curvature (sq_nonneg _)
-    _ = 4 * errorSlope L * σ * |δ| := by field_simp [hd.ne'] <;> ring
+    _ = 4 * errorSlope L * σ * |δ| := by
+      have hmul : σ / |δ| * |δ| = σ := div_mul_cancel₀ σ hd.ne'
+      calc (4 * (errorSlope L * (σ / |δ|))) * |δ| ^ 2
+          = 4 * errorSlope L * (σ / |δ| * |δ|) * |δ| := by ring
+        _ = 4 * errorSlope L * σ * |δ| := by rw [hmul]
 
 /-- Unordered form for actual occupied graph rectangles. The four cases
 independently orient the two bin axes for either sign of the action gap. -/
