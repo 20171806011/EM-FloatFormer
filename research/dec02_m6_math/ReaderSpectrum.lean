@@ -58,7 +58,7 @@ theorem spectrum_identity (B S d ω : ℝ) (hs : B+2*|d| ≤ S)
     let f := fun x => l₀ (GaussianBins.rank ts₀ x)
     let g := fun x => l₁ (GaussianBins.rank ts₁ x)
     SmallBallFourier.characteristic (planeLaw B) (gap d f g) ω =
-      ∫ ξ, spectrum (axis B ω ts₀ l₀) (axis S ω ts₁ l₁) ξ * Stage8Kernel.K ω (-2*Real.pi*d*ξ) := by
+      ∫ ξ, RidgeFourier.spectrum (axis B ω ts₀ l₀) (axis S ω ts₁ l₁) ξ * Stage8Kernel.K ω (-2*Real.pi*d*ξ) := by
   intro f g
   let F := axis B ω ts₀ l₀
   let G := axis S ω ts₁ l₁

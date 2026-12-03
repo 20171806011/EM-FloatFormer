@@ -33,6 +33,7 @@ private theorem coarse {sp : ℝ → ℂ} (hs : Integrable sp) {F : ℝ → ℂ}
     _ ≤ ∫ ξ, ‖sp ξ * F ξ‖ := norm_integral_le_integral_norm _
     _ ≤ ∫ ξ, U*‖sp ξ‖ := integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => norm_nonneg _)
       (hs.norm.const_mul U) (Filter.Eventually.of_forall fun ξ => by
+        dsimp only
         rw [norm_mul, mul_comm]
         exact mul_le_mul_of_nonneg_right (hu ξ) (norm_nonneg _))
     _ = _ := integral_const_mul _ _
@@ -48,6 +49,7 @@ private theorem two_ranges {sp : ℝ → ℂ} (hs : Integrable sp) {F : ℝ → 
       integral_mono_of_nonneg (Filter.Eventually.of_forall fun _ => norm_nonneg _)
         ((hs.norm.const_mul U).add ((hs.norm.const_mul V).indicator ht))
         (Filter.Eventually.of_forall fun ξ => by
+          dsimp only
           rw [norm_mul, mul_comm]
           by_cases hx : ξ ∈ t
           · rw [indicator_of_mem hx]
@@ -122,15 +124,15 @@ theorem of_energy {sp : ℝ → ℂ} (hs : Integrable sp) {J D S d : ℝ}
       _ = (lowConstant*(4*S))*(1/W^2) + (32*scale*highConstant)*(J/(W*Real.sqrt W)) := by
         dsimp [R]
         field_simp [pos.ne', root.ne', hscale.ne']
-        <;> ring
+        ring
       _ ≤ constant D S * (1/W^2) + constant D S * (J/(W*Real.sqrt W)) :=
         add_le_add (mul_le_mul_of_nonneg_right c₂ (by positivity))
           (mul_le_mul_of_nonneg_right c₃ (div_nonneg (by linarith) (mul_nonneg pos.le root.le)))
       _ = _ := by ring
 
 private theorem energy_dom (f g : ℝ → ℂ) (ξ : ℝ) :
-    ‖spectrum f g ξ‖ ≤ ‖𝓕 f ξ‖^2 + ‖𝓕 g ξ‖^2 := by
-  rw [spectrum, norm_mul, RCLike.norm_conj]
+    ‖RidgeFourier.spectrum f g ξ‖ ≤ ‖𝓕 f ξ‖^2 + ‖𝓕 g ξ‖^2 := by
+  rw [RidgeFourier.spectrum, norm_mul, RCLike.norm_conj]
   nlinarith [sq_nonneg (‖𝓕 f ξ‖-‖𝓕 g ξ‖), sq_nonneg ‖𝓕 f ξ‖, sq_nonneg ‖𝓕 g ξ‖]
 
 private theorem window_total (a b S : ℝ) (hS : 0 ≤ S) (sub : Icc a b ⊆ Icc (-S) S)
@@ -152,7 +154,7 @@ private theorem window_total (a b S : ℝ) (hS : 0 ≤ S) (sub : Icc a b ⊆ Icc
     _ = 2*S := by
       rw [integral_indicator_const _ measurableSet_Icc]
       simp [Real.volume_real_Icc_of_le (by linarith : -S ≤ S)]
-      <;> ring
+      ring
 
 /-- Each endpoint may have its own cuts, labels and support interval. -/
 theorem window_bound {J : ℕ} (hJ : 0 < J) {D S : ℝ} (hD : 0 ≤ D) (hS : 0 ≤ S)

@@ -33,7 +33,7 @@ instance wlaw_finite : IsFiniteMeasure wlaw := by
 
 def planeLaw (B : ℝ) := (volume.restrict (Icc (-B) B)).prod wlaw
 instance plane_finite (B : ℝ) : IsFiniteMeasure (planeLaw B) := by
-  letI : IsFiniteMeasure ((volume : Measure ℝ).restrict (Icc (-B) B)) :=
+  have : IsFiniteMeasure ((volume : Measure ℝ).restrict (Icc (-B) B)) :=
     isFiniteMeasure_restrict.mpr measure_Icc_lt_top.ne
   unfold planeLaw
   infer_instance
@@ -55,7 +55,9 @@ private theorem dominated : volume.restrict (Icc (0:ℝ) (Real.log 2)) ≤ wlaw 
     _ ≤ (volume.restrict D).withDensity w := by
       apply withDensity_mono
       filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ)) (s := D) measurableSet_Icc] with x hx
-      exact ENNReal.ofReal_one ▸ ENNReal.ofReal_le_ofReal (Stage8Kernel.window_dominates_source hx)
+      change (1 : ℝ≥0∞) ≤ ENNReal.ofReal (Stage8Kernel.window x)
+      rw [← ENNReal.ofReal_one]
+      exact ENNReal.ofReal_le_ofReal (Stage8Kernel.window_dominates_source hx)
     _ ≤ _ := by
       rw [← restrict_withDensity measurableSet_Icc, ← restrict_withDensity measurableSet_Ioc]
       exact Measure.restrict_mono incl le_rfl
@@ -72,7 +74,7 @@ private theorem lower_preserving (f : ℝ → ℝ) (hf : Measurable f) :
 
 /-- The z-fiber costs at most 2e. The remaining constraint is a single
 small-ball probability for a finite positive measure on the plane. -/
-theorem project (a b A e : ℝ) (ha : |a| ≤ A) (he : 0 ≤ e)
+theorem project (a b A e : ℝ) (ha : |a| ≤ A) (_he : 0 ≤ e)
     (f g : ℝ → ℝ) (hf : Measurable f) (hg : Measurable g) :
     volume (RidgeCollision.endpointEvent (Real.log 2) a b e f g) ≤
       (planeLaw (width A)) {p | |gap (a-b) f g p| ≤ 2*e} * ENNReal.ofReal (2*e) := by

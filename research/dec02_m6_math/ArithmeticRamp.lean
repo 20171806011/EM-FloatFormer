@@ -19,9 +19,9 @@ private theorem digit_grid (k b x : ℕ) (bits : Fin k → Bool)
     rw [ih (fun i => bits i.castSucc) (fun i => hbits i.castSucc)]
     by_cases h : bits (Fin.last k) = true
     · have hle : b + k + 1 ≤ x := (hbits (Fin.last k)).mp h
-      rw [if_pos h]; omega
+      rw [ite_eq_left h]; omega
     · have hlt : ¬ b + k + 1 ≤ x := fun hle => h ((hbits (Fin.last k)).mpr hle)
-      rw [if_neg h]; omega
+      rw [ite_eq_right h]; omega
 
 /-- Base A and stride Δ can be applied by a common calibrated threshold DAC.
 The rank comparator below uses A=0, Δ=1. -/
@@ -41,8 +41,12 @@ private theorem during (k T x j : ℕ) :
     rw [run,ih,Nat.succ_mul]
     by_cases past : x < j*k
     · simp [past,show x < j*k+k by omega]
-    · simp only [ite_eq_right past,ramp]
-      rw [digit_grid k (j*k) x _ (fun i => by simp)]
+    · simp only [ite_eq_right past]
+      have hbits : ∀ i : Fin k, decide ((ramp k T).threshold j 0 i ≤ x) = true ↔ j*k+i.val+1 ≤ x :=
+        fun _ => decide_eq_true_iff
+      change (if digit k (fun i => decide ((ramp k T).threshold j 0 i ≤ x)) < k then
+        .inr (j*k + digit k (fun i => decide ((ramp k T).threshold j 0 i ≤ x))) else .inl 0) = _
+      rw [digit_grid k (j*k) x _ hbits]
       by_cases h : x-j*k < k
       · have hd : min k (x-j*k) = x-j*k := Nat.min_eq_right (by omega)
         simp [hd,h,show x < j*k+k by omega,show j*k+(x-j*k) = x by omega]
