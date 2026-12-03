@@ -1,4 +1,4 @@
-# Coupling two height partitions gives a four-query lower exponent of 43/48
+# Coupling two height partitions gives a four-query lower exponent of 61/68
 
 Let $r=\sigma^2$, $n=1/\sigma$ and $T^{(4)}_r=\{0,\sigma,1-\sigma,1\}$. There are constants $c>0$ and $C<\infty$ independent of $r$ such that every admissible randomized one-read protocol on this menu satisfies, for small $r$,
 
@@ -6,7 +6,11 @@ $$
  N \ge c\,r^{-2}\sigma^{5/12}[\log(2/\sigma)]^{-C}.
 $$
 
-The lower coefficient $43/48$ exceeds the proved three-query floor $17/19$ by $1/912$. It applies to the worst $m$-point moving menu for every fixed $m\ge4$ by padding. The proof uses observations at four distinct queries only in comparisons of conditional risks. A reader still takes one observation.
+This first estimate gives lower coefficient $43/48$. Iterating the two height cutoffs at the end of the proof gives the stronger finite-scale bound
+$$
+ N\ge c\, r^{-2}\sigma^{7/17}[\log(2/\sigma)]^{-12/5}.
+$$
+Thus the lower coefficient is $61/68$, exceeding the three-query floor $17/19$ by $3/1292$. It applies to the worst $m$-point moving menu for every fixed $m\ge4$ by padding. For polynomially growing cardinalities the worst-set floor becomes $\max(61/68,7/8+\kappa/2)$, a strict gain over the grid floor for $0<\kappa<3/68$. The proof uses observations at four distinct queries only in comparisons of conditional risks. A reader still takes one observation.
 
 ## Edges at either end of the query interval
 
@@ -57,3 +61,26 @@ $$
 Since $E\le Cn$, either $D^3\le C n^{5/4}$ or $D^4\le Cn^{5/3}$. Both give $D\le Cn^{5/12}$. Summing the residual near edge counts over $q$ costs at most $Cn^{1+5/12}$.
 
 Multiply the three counts by the mass bound $C\sigma r^2$ per counted edge. This gives at most $Cr^2 n^{5/12} L_0^{12/5}$ retained mass per message in all action regimes. Sum over the $N$ messages, integrate over seeds, and use the retained mass $7/8$. Since $\sigma=\varepsilon^{1/4}$, the stated exponent follows. The exact lower and upper exponents for four queries are still separated. This argument distinguishes the three- and four-query lower bounds and supplies the four-query lower bound for all larger menus; it does not give a new increment for each $m>4$.
+
+## Iterating the two height cutoffs gives lower coefficient 61/68
+
+Fix $\gamma=7/17$. All constants below are independent of the number of cutoff iterations.
+
+Put $s_0=3-7\gamma$. If either near action gap (at $0,\sigma$ or at $1,1-\sigma$) is at most $n^{-s_0}$, the harmonic estimate at that end bounds its total edge count by $Cn^{1+\gamma}[\log(2n)]^{2/7}$, with the row-mass estimate covering gaps at most $\sigma$. Assume henceforth that both gaps exceed $n^{-s_0}$. The small-band estimate at either end removes all states with $A_q\le n^{a_0}$ or $A'_p\le n^{a_0}$ at total cost $C n^{1+\gamma}[\log(2n)]^{12/5}$ counted edges, where $a_0=(5\gamma-1)/2$. This follows from $(1+2a_0)/5=\gamma$. At each removal, charging a counted edge costs at most $C\sigma r^2$ mass.
+
+Suppose that at both ends all remaining bands have full vertex count above $n^a$. There are at most $Cn^{1-a}$ distinct active heights at each end. We may upgrade both cutoffs to $n^{a'}$, where
+$$
+             a'=(16\gamma-6+2a)/3. \tag{3}
+$$
+To prove this, first consider the remaining states in near bands with $A_q\le n^{a'}$. Fix
+$$
+ b=2\gamma-a',\qquad u=1+a'-3\gamma,\qquad
+ U=\lceil n^u\rceil,\qquad B=\lceil U/d\rceil.
+$$
+Here $d$ is the near action gap. Partition the active far heights into blocks of length $B$. Dense blocks with more than $n^b$ active heights number $O(n^{1-a-b})$. Their cost per near band is at most $C n^{1-a-b+(u+s_0)/2} A_q$ by the local strip count already proved. Substituting (3) gives $1-a-b+(u+s_0)/2=\gamma$ exactly.
+
+In the residual graph of such a near band, let $E,D$ have their previous meanings, with $D=E/A_{\rm res}$ for its own active vertex count. Now $E\le D A_q\le D n^{a'}$. The sparse rectangle estimate $D^4\le C E(Dn^b+n^{1-u})$ yields either $D^2\le Cn^{a'+b}$ or $D^3\le Cn^{a'+1-u}$. Since $a'+b=2\gamma$ and $a'+1-u=3\gamma$, the count is $O(n^\gamma A_q)$. The same argument with the two ends exchanged charges the remaining states in far bands with $A'_p\le n^{a'}$. The successive cutoff exponents lie between $9/17$ and $10/17$, so $b\ge4/17$ and $u\ge5/17$. The absolute constants in these bounds use only the original vertex budgets, the Gaussian window counts and the ceiling estimates for positive powers of $n$. Each pass charges at most $C n^{1+\gamma}$ newly removed edges with this same constant.
+
+The fixed point of (3) is $a_*=16\gamma-6=10/17=(9-19\gamma)/2$, with $a_0=9/17$. Its difference from the next iterate is $2/3$ times its difference from the current iterate. After $j$ passes the deficit is $(2/3)^j/17$. Choose the least $j\ge0$ giving deficit at most $1/\log n$. Thus $j=O(1+\log\log n)$ for large $n$ and $n^{a_*-a}\le e$ at the attained cutoff $a$.
+
+For the final count there is no restriction on $A_q$. Set $b=3\gamma-1$, $u=2-4\gamma$ and use the attained cutoff $a$ at the far end. The dense-block exponent is $1-a-b+(u+s_0)/2=\gamma+a_*-a$, which costs at most $e n^\gamma$ per vertex by the stopping condition. In the sparse case use $E\le Cn$: either $D^3\le Cn^{1+b}$ or $D^4\le Cn^{2-u}$. Both give $D\le Cn^\gamma$. The initial removals cost $C n^{1+\gamma}[\log(2n)]^{12/5}$ counted edges, all intervening passes together cost $C j n^{1+\gamma}$, and the final count is $C n^{1+\gamma}$. The logarithmic factor in the initial bound absorbs $j$. Converting the counts to mass and summing over messages proves the finite-scale bound. The resulting coefficient is $1-7/68=61/68$. [Lean power and cutoff calculations](lean/FourMenuPowers.lean)

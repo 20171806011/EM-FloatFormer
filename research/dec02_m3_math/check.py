@@ -34,7 +34,7 @@ def imports(body):
     return re.findall(r"^(?:public )?(?:meta )?import\s+([\w.]+)", body, re.M)
 
 
-def kernel_log(directory, modules):
+def kernel_log(directory, modules, sparse_checks):
     env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(directory), os.environ["MATHLIB_LP"]]))
     version = execute(["lean", "--version"], SOURCE, env).strip()
     if "version 4.36.0," not in version or "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" not in version:
@@ -45,6 +45,8 @@ def kernel_log(directory, modules):
         f"Mathlib commit: {os.environ['MATHLIB_SHA']}",
         "python3 -B verify.py reproduced results.json",
         "python3 -B verify_degrees.py reproduced degree_results.json",
+        "$ python3 -B verify_sparse.py",
+        json.dumps(sparse_checks, sort_keys=True),
         "$ lean --version", version,
     ]
     deps = {name: [mod for mod in imports(body) if mod in modules]
@@ -107,8 +109,9 @@ def main():
         if json.loads(out) != json.loads((ROOT / archive).read_text(encoding="utf-8")):
             raise ValueError(f"Result mismatch in {script}")
         print(f"{script} reproduced {archive}", flush=True)
+    sparse_checks = json.loads(execute([sys.executable, "-B", "verify_sparse.py"], ROOT, os.environ))
     with tempfile.TemporaryDirectory(prefix="m3_olean-", dir=os.environ["RUNNER_TEMP"]) as build:
-        transcript = kernel_log(Path(build), modules)
+        transcript = kernel_log(Path(build), modules, sparse_checks)
     path = ROOT / "LEAN_CHECK.txt"
     if args.record:
         path.write_text(transcript, encoding="utf-8")

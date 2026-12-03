@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Ring
 
 namespace M3SparseBlocks

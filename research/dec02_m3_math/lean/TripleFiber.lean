@@ -74,7 +74,7 @@ theorem comparison (b : Reader) (σ r t L D : ℝ) (hσ : 0 < σ) (hr : 0 < r)
   apply abs_le.mpr
   constructor <;> linarith
 
-private theorem target_expands (a b : ℝ) : |a-b| ≤ |target a - target b| := by
+theorem target_expands (a b : ℝ) : |a-b| ≤ |target a - target b| := by
   rcases le_total b a with h | h
   · have hab := Real.exp_le_exp.mpr h
     unfold target
@@ -361,6 +361,7 @@ theorem normalized_reader_lower {Ω : Type*} [MeasurableSpace Ω] (ν : Measure 
 #print axioms reader_protocol_lower
 
 #print axioms comparison
+#print axioms target_expands
 #print axioms triple_fiber_box
 #print axioms triple_fiber_mass
 

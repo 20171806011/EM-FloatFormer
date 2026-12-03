@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -8,7 +8,7 @@ estimates use x = n^(1/24), so all powers below are natural powers. -/
 namespace M3FourMenu
 
 /-- The inherited fifth moment on a far band below the vertex cutoff. -/
-theorem small_band {x C A E : ℝ} (hx : 0 ≤ x) (hc : 0 ≤ C)
+theorem small_band {x C A E : ℝ} (hc : 0 ≤ C)
     (ha : 0 ≤ A) (he : 0 ≤ E) (cut : A ≤ x^13)
     (moment : E^5 ≤ C^5 * x^24 * A^7) : E ≤ C * x^10 * A := by
   apply (pow_le_pow_iff_left₀ he (by positivity) (by decide : 5 ≠ 0)).mp
@@ -33,14 +33,17 @@ theorem sparse_band {x C D E : ℝ} (hx : 0 ≤ x) (hc : 1 ≤ C)
     (walk : D^4 ≤ C * E * (D*x^6 + x^16)) : D ≤ (2*C)*x^10 := by
   have hc0 : 0 ≤ C := by linarith
   have htwo : 1 ≤ 2*C := by linarith
-  have h := walk.trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left cap hc0) (by positivity))
+  have hscale := mul_nonneg hc0 (pow_nonneg hx 24)
+  have hsum := add_nonneg (mul_nonneg hd (pow_nonneg hx 6)) (pow_nonneg hx 16)
+  have h : D^4 ≤ C*x^24*(D*x^6+x^16) :=
+    walk.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left cap hc0) hsum)
   rcases le_total (D*x^6) (x^16) with hsmall | hlarge
-  · apply (pow_le_pow_iff_left₀ hd (by positivity) (by decide : 4 ≠ 0)).mp
+  · have hstep : D*x^6 + x^16 ≤ x^16 + x^16 := add_le_add hsmall le_rfl
+    apply (pow_le_pow_iff_left₀ hd (by positivity) (by decide : 4 ≠ 0)).mp
     calc
       D^4 ≤ C*x^24*(D*x^6+x^16) := h
       _ ≤ C*x^24*(x^16+x^16) :=
-        mul_le_mul_of_nonneg_left (add_le_add_right hsmall _) (by positivity)
+        mul_le_mul_of_nonneg_left hstep hscale
       _ = (2*C)*x^40 := by ring
       _ ≤ (2*C)^4*x^40 :=
         mul_le_mul_of_nonneg_right (le_self_pow₀ htwo (by decide : 4 ≠ 0)) (by positivity)
@@ -49,12 +52,13 @@ theorem sparse_band {x C D E : ℝ} (hx : 0 ≤ x) (hc : 1 ≤ C)
     · rw [hz]
       positivity
     have hpos : 0 < D := lt_of_le_of_ne hd (Ne.symm hz)
+    have hstep : D*x^6 + x^16 ≤ D*x^6 + D*x^6 := add_le_add le_rfl hlarge
     have hd3 : D^3 ≤ (2*C)*x^30 := (mul_le_mul_iff_of_pos_right hpos).mp (by
       calc
         D^3*D = D^4 := by ring
         _ ≤ C*x^24*(D*x^6+x^16) := h
         _ ≤ C*x^24*(D*x^6+D*x^6) :=
-          mul_le_mul_of_nonneg_left (add_le_add_left hlarge _) (by positivity)
+          mul_le_mul_of_nonneg_left hstep hscale
         _ = ((2*C)*x^30)*D := by ring)
     apply (pow_le_pow_iff_left₀ hd (by positivity) (by decide : 3 ≠ 0)).mp
     calc

@@ -77,7 +77,7 @@ $$
 
 Multiplying by $C\sigma r^2$ bounds the retained mass in one message by $C r^2 n^{8/19}L^{2/19}$, also covering the easy $d\le\sigma$ case. Summing over messages and integrating over independent protocol seeds covers at least $7/8$ of the source-seed law. This proves the claimed lower bound. With $\sigma=\varepsilon^{1/4}$ it gives the coefficient $1-2/19=17/19$.
 
-For every fixed $m\ge3$ the worst moving $m$-point menu has the same lower bound by adjoining distinct points. For $P=\lceil\varepsilon^{-\kappa}\rceil$ this raises the inherited worst-set coefficient to at least $\max(17/19,7/8+\kappa/2)$, strictly above the uniform-grid floor when $0<\kappa<3/76$. This argument uses three queries. A strictly increasing lower exponent as a function of fixed $m$ would require an additional estimate.
+For every fixed $m\ge3$ the worst moving $m$-point menu has the same lower bound by adjoining distinct points. For $P=\lceil\varepsilon^{-\kappa}\rceil$ this triple alone raises the inherited worst-set coefficient to at least $\max(17/19,7/8+\kappa/2)$, strictly above the inherited uniform-grid floor when $0<\kappa<3/76$. Coupling two height partitions at four queries raises the floor further to $61/68$. [Four-query proof](FOUR_MENUS.md)
 
 ## A limit on nonlinear shearing of the additive-target code
 
@@ -85,7 +85,7 @@ Consider the following enlargement of the construction in [the three-digit code]
 
 $$ U=u_A+\sum_i x_i(n_i),\qquad s=g(U),\qquad g=F^{-1}. $$
 
-Keep all centers in the physical interval for $U$. Suppose each sensor $W_i=V-a_i g(U)$ has diameter at most $C_0 B$ on every fiber of its invisible digit $n_i$ with the visible digits fixed. At fixed $n_i$, suppose the $k_jk_k$ different visible tuples have sensor values separated by at least $c_0 B$. Circular separation implies this last condition for any real representatives. For the fiber diameter use real representatives with the stated diameter, as in the translated-center construction. The actions may approach each other with $r$.
+Keep all centers in the physical interval for $U$. A fixed compact enlargement, as can occur on boundary anchors, changes only the derivative constants below. Suppose each sensor $W_i=V-a_i g(U)$ has diameter at most $C_0 B$ on every fiber of its invisible digit $n_i$ with the visible digits fixed. At fixed $n_i$, suppose the $k_jk_k$ different visible tuples have sensor values separated by at least $c_0 B$. Circular separation implies this last condition for any real representatives. For the fiber diameter use real representatives with the stated diameter, as in the translated-center construction. The actions may approach each other with $r$.
 
 Write $h_i=\max x_i-\min x_i$. The second derivative of the inverse is $g''(u)=-e^s/(1+e^s)^3\le-1/27$ on this interval. On an $(i,j)$ digit square extending between the extremes on both axes, the absolute mixed difference of $g(U)$ is at least $h_i h_j/27$ by integrating $-g''$ over the rectangle. The mixed difference of $W_i$ has magnitude at most $2C_0B$ by subtracting two $i$-fiber increments. The corresponding $j$-fiber estimate holds for $W_j$. Subtracting them cancels $V$ exactly, giving
 

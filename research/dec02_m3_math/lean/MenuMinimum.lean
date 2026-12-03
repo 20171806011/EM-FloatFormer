@@ -45,7 +45,7 @@ private theorem bin_dist {x y p σ : ℝ} (hx : x ∈ Icc p (p+σ)) (hy : y ∈ 
     |x-y| ≤ σ := abs_le.mpr ⟨by linarith [hx.1,hy.2], by linarith [hx.2,hy.1]⟩
 
 private theorem expand (s t : ℝ) : |s-t| ≤ |target s-target t| := by
-  have mono : Monotone Real.exp := Real.exp_le_exp.mpr
+  have mono : Monotone Real.exp := fun _ _ h ↦ Real.exp_le_exp.mpr h
   unfold target
   rcases le_total s t with h|h
   · rw [abs_of_nonpos (sub_nonpos.mpr h), abs_of_nonpos (sub_nonpos.mpr (add_le_add h (mono h)))]
@@ -62,11 +62,10 @@ theorem feasible_endpoint_bound (μ : Measure State) [IsProbabilityMeasure μ]
     {menu : Set ℝ} (t0 : 0 ∈ menu) (t1 : 1 ∈ menu) {N : ℕ} (ok : Feasible μ menu σ r N) :
     (7/8 : ℝ) ≤ N * ((⌈1/σ⌉₊+1 : ℕ)^2 : ℕ) * (8*M*(gapConst 5 2)^2*σ*r^2) := by
   obtain ⟨Ω,mΩ,law,prob,codes,_,_,legal⟩ := ok
-  letI := mΩ
-  letI := prob
   obtain ⟨hm0,hi0,hf0,he0⟩ := legal 0 t0
   obtain ⟨hm1,hi1,hf1,he1⟩ := legal 1 t1
   obtain ⟨ω,hω⟩ := exists_le_integral (hf0.add hf1)
+  simp only [Pi.add_apply] at hω
   rw [integral_add hf0 hf1] at hω
   let C := codes ω
   let R := fun x ↦ loss C σ 0 x + loss C σ 1 x
@@ -149,7 +148,8 @@ theorem minimum_endpoint_bound (μ : Measure State) [IsProbabilityMeasure μ]
     (attainable : ∃ N, Feasible μ menu σ r N) :
     (7/8 : ℝ) ≤ Nstar μ menu σ r * ((⌈1/σ⌉₊+1 : ℕ)^2 : ℕ) *
       (8*M*(gapConst 5 2)^2*σ*r^2) :=
-  feasible_endpoint_bound μ hM hs hr density support t0 t1 (Nat.sInf_mem attainable)
+  feasible_endpoint_bound μ hM hs hr density support t0 t1
+    (Nat.sInf_mem (s := {N | Feasible μ menu σ r N}) attainable)
 
 def movingTriple (σ : ℝ) : Set ℝ := {0, σ, 1}
 
