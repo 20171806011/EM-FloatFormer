@@ -48,7 +48,7 @@ theorem reciprocal_mesh (n : ℕ) (x h : ℕ → ℝ)
     (range : ∀ j < n, 0 ≤ x j ∧ x j < x (j+1) ∧ x (j+1) ≤ 550001/100000)
     (left : ∀ j < n, h j + (x (j+1)-x j)^2/4 ≤ M2Gaussian.overlap (x j))
     (right : ∀ j < n, h (j+1) + (x (j+1)-x j)^2/4 ≤ M2Gaussian.overlap (x (j+1)))
-    (pos : ∀ j, 0 < h j) :
+    (pos : ∀ j ≤ n, 0 < h j) :
     (∫ t in x 0..x n, 1 / M2Gaussian.overlap t) ≤
        ∑ j ∈ Finset.range n, (x (j+1)-x j)*(1/h j+1/h (j+1))/2 := by
   have hf : Continuous (fun t : ℝ => 1 / M2Gaussian.overlap t) :=
@@ -58,9 +58,56 @@ theorem reciprocal_mesh (n : ℕ) (x h : ℕ → ℝ)
   exact Finset.sum_le_sum fun j hj => by
     have hj' := Finset.mem_range.mp hj
     obtain ⟨ha, hab, hb⟩ := range j hj'
-    exact reciprocal_cell ha hab hb (left j hj') (right j hj') (pos j) (pos (j+1))
+    exact reciprocal_cell ha hab hb (left j hj') (right j hj') (pos j hj'.le) (pos (j+1) hj')
 
 #print axioms reciprocal_cell
 #print axioms reciprocal_mesh
+
+private theorem unit_quartic (c₀ c₁ c₂ c₃ c₄ : ℝ) :
+    (∫ t in (0:ℝ)..1, c₀+c₁*t+c₂*t^2+c₃*t^3+c₄*t^4) =
+      c₀+c₁/2+c₂/3+c₃/4+c₄/5 := by
+  simp (disch := first | apply Continuous.intervalIntegrable; fun_prop | positivity)
+    only [intervalIntegral.integral_add, intervalIntegral.integral_const,
+      intervalIntegral.integral_const_mul, integral_pow, integral_id, smul_eq_mul]
+  norm_num
+  ring
+
+/-- Sixty times the moment of the corrected chord in dimensionless cell units. -/
+def tentHat (n j l u : ℝ) : ℝ :=
+  ((n-1-j)*(30*j^2+20*j+5)+20*j^2+10*j+2)*l +
+  ((n-1-j)*(30*j^2+40*j+15)+10*j^2+10*j+3)*u
+
+theorem tent_unit (n j l u : ℝ) :
+    (∫ t in (0:ℝ)..1, (n-j-t)*(j+t)^2*((1-t)*l+t*u)) = tentHat n j l u / 60 := by
+  let A := (n-j)*j^2
+  let B := 2*j*(n-j)-j^2
+  let C := n-3*j
+  have h (t : ℝ) : (n-j-t)*(j+t)^2*((1-t)*l+t*u) =
+    A*l + (B*l+A*(u-l))*t + (C*l+B*(u-l))*t^2 + (-l+C*(u-l))*t^3 + (l-u)*t^4 := by
+    dsimp [A,B,C]; ring
+  simp_rw [h]
+  rw [unit_quartic]
+  dsimp [A,B,C,tentHat]
+  ring
+
+/-- One tent quadrature cell against the actual Gaussian overlap. The
+factor step⁴ converts this unit-cell integral to the radius convention. -/
+theorem tent_cell {a b l u n j : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+    (hb : b ≤ 550001/100000) (hn : j+1 ≤ n)
+    (hl : l+(b-a)^2/4 ≤ M2Gaussian.overlap a) (hu : u+(b-a)^2/4 ≤ M2Gaussian.overlap b) :
+    tentHat n j l u / 60 ≤
+      ∫ t in (0:ℝ)..1, (n-j-t)*(j+t)^2*M2Gaussian.overlap ((1-t)*a+t*b) := by
+  rw [← tent_unit]
+  apply intervalIntegral.integral_mono_on (by norm_num)
+    ((show Continuous (fun t : ℝ => (n-j-t)*(j+t)^2*((1-t)*l+t*u)) by fun_prop).intervalIntegrable _ _)
+    (((show Continuous (fun t : ℝ => (n-j-t)*(j+t)^2) by fun_prop).mul
+      (overlap_cont.comp (show Continuous (fun t : ℝ => (1-t)*a+t*b) by fun_prop))).intervalIntegrable _ _)
+  intro t ht
+  apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by linarith [ht.2]) (sq_nonneg _))
+  have h := M2Gaussian.lower_chord ha hab hb ht.1 ht.2 hl hu
+  linarith only [h]
+
+#print axioms tent_unit
+#print axioms tent_cell
 
 end M2Quadrature

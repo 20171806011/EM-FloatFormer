@@ -111,3 +111,14 @@ The integer enclosure and the two Lean certificate predicates are in [variation_
 Retain the positive mass selected in the global proof, with at most \(B\) bad levels per state. Mark the union of its action-bad and risk-bad levels across all three grids. For a far pair in the same message and principal-mean bin, its level **must belong to both states' lists**. In fact, if either list omits it, the common action measure and that endpoint's risk measure are flat on the common covering interval. The other endpoint still passes the tent screen. The preceding one-flat test excludes the pair. The quantifiers here allow different risk measures and different lists within the same message.
 
 Choose independent uniform values \(U_j\in\{0,1,2\}\) for all levels. Retain a state when its color at each level in its list agrees with the corresponding \(U_j\). Conditional on the state this has probability \(3^{-\#\mathrm{list}}\ge3^{-B}\). Averaging over the finite color vector therefore gives one fixed assignment retaining at least this fraction of the previously retained mass. For a surviving far pair its level belongs to both lists, so their colors there must agree. The separation interval \((b_j,2b_j]\) forces their mod-three colors to differ. This excludes all far pairs in the same message and principal-mean bin. The box and bounded-density argument gives \(N_*(r)\ge c r^{-2}\). The two-flat test only forces a far level to belong to at least one list and uses the earlier subset count.
+
+The weaker incidence property alone permits a logarithmic loss. Take positions
+\(s_i=4^i h\) for \(1\le i\le\lfloor\log_4(L/h)\rfloor\) in a fixed interval
+\([0,L]\). Give point \(i\) just band \((4^ih/2,4^ih]\). For every \(k<i\),
+the distance is at least \(3\,4^ih/4\) and strictly less than \(4^ih\), so the
+higher endpoint's sole band covers the pair. For any fixed \(C\), after
+discarding a fixed number of initial indices, all remaining spacings exceed
+\(Ch\). A cover by sets of diameter \(Ch\) requires order \(\log(1/h)\) sets.
+This realizes the obstruction for the one-endpoint bad-band counting lemma.
+Whether such a configuration can support enough mass at admissible risk in
+the complete Gaussian protocol model remains open.

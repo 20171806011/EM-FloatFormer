@@ -1,10 +1,9 @@
 import InnerArithmetic
 import GaussianNumerics
-import GaussianTrapezoid
 
 namespace M2Inner
 
-def value (a : Nat) : ℝ := (a : ℝ) / scale
+noncomputable def value (a : Nat) : ℝ := (a : ℝ) / scale
 
 private theorem spos : 0 < (scale : ℝ) := by norm_num [scale]
 
@@ -77,8 +76,8 @@ theorem term_lower (g u : Nat) :
   exact (div_le_div_iff₀ spos hd).2 (by nlinarith only [hn])
 
 theorem sample_lower {g u : Nat} {x y : ℝ} (hxy : 0 ≤ x*(y/2))
-    (hg : value g ≤ M2Gaussian.envelope x) (hu : value u ≤ Real.exp (-(x*(y/2)))) :
-    value (2*g*u*scale/(scale^2+u^2)) ≤ M2Gaussian.inner y x := by
+    (hg : value g ≤ Real.exp (-(x^2/2))) (hu : value u ≤ Real.exp (-(x*(y/2)))) :
+    value (2*g*u*scale/(scale^2+u^2)) ≤ Real.exp (-(x^2/2)) * M2Gaussian.sech (x*(y/2)) := by
   have hb : Real.exp (-(x*(y/2))) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
   have hs := M2Gaussian.sech_rational_mono (vnonneg u) hu hb
   rw [← M2Gaussian.sech_exp_formula] at hs

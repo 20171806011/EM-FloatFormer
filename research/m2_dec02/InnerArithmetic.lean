@@ -42,10 +42,12 @@ def twiceTrapezoid (base : List Nat) (r : ℚ) : Nat :=
 def integrandError (r : ℚ) : ℚ :=
   8 / (12 * (mesh : ℚ) ^ 2) * (1 + r + r ^ 2 / 4)
 
+def correctedSum (base : List Nat) (r : ℚ) : ℚ :=
+  (twiceTrapezoid base r : ℚ) / (2 * mesh * scale) - integrandError r
+
 def lowerNode (base : List Nat) (r : ℚ) : Nat :=
-  let integral := (twiceTrapezoid base r : ℚ) / (2 * mesh * scale) - integrandError r
-  let prefactor := lowerExp (r ^ 2 / 8)
-  ⌊integral * prefactor * normalization / scale⌋₊
+  let prefactor := (lowerExp (r ^ 2 / 8) : ℚ) / scale
+  scaledFloor (prefactor * ((normalization : ℚ) / scale) * correctedSum base r)
 
 def audit (base : List Nat) (offset : Nat) (eta step : ℚ) (factor : Nat) :
     List Nat → Bool
@@ -53,5 +55,24 @@ def audit (base : List Nat) (offset : Nat) (eta step : ℚ) (factor : Nat) :
   | h :: hs =>
     decide (h * factor ≤ lowerNode base (eta + (offset : ℚ) * step)) &&
       audit base (offset + 1) eta step factor hs
+
+theorem audit_append (base xs ys : List Nat) (offset : Nat) (eta step : ℚ) (factor : Nat) :
+    audit base offset eta step factor (xs ++ ys) =
+      (audit base offset eta step factor xs &&
+        audit base (offset + xs.length) eta step factor ys) := by
+  induction xs generalizing offset with
+  | nil => simp [audit]
+  | cons h rest ih =>
+    simp [audit, ih, Bool.and_assoc, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+
+theorem join_audits (base xs ys : List Nat) (offset next : Nat) (eta step : ℚ) (factor : Nat)
+    (hlen : offset + xs.length = next) (hx : audit base offset eta step factor xs = true)
+    (hy : audit base next eta step factor ys = true) :
+    audit base offset eta step factor (xs ++ ys) = true := by
+  rw [audit_append, hlen, hx, hy]
+  rfl
+
+#print axioms audit_append
+#print axioms join_audits
 
 end M2Inner

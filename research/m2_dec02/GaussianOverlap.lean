@@ -16,12 +16,12 @@ noncomputable def overlapDD (y : ℝ) : ℝ :=
 private theorem pref_d (y : ℝ) : HasDerivAt pref (prefD y) y := by
   convert ((((hasDerivAt_id y).pow 2).div_const 8).neg.exp) using 1 <;> first
     | rfl
-    | simp [pref, prefD] <;> ring
+    | simp [pref, prefD]; ring
 
 private theorem pref_dd (y : ℝ) : HasDerivAt prefD (prefDD y) y := by
   convert (((hasDerivAt_id y).neg.div_const 4).mul (pref_d y)) using 1 <;> first
     | rfl
-    | simp [prefD, prefDD] <;> ring
+    | simp [prefD, prefDD]; ring
 
 theorem overlap_bounds (y : ℝ) :
     Real.exp (-(y^2/4))/2 ≤ overlap y ∧ overlap y ≤ Real.exp (-(y^2/8))/2 := by
@@ -38,15 +38,13 @@ theorem overlap_pos (y : ℝ) : 0 < overlap y :=
   (half_pos (Real.exp_pos _)).trans_le (overlap_bounds y).1
 
 theorem overlap_hasDerivAt (y : ℝ) : HasDerivAt overlap (overlapD y) y := by
-  convert (((pref_d y).mul (I_hasDerivAt y)).div_const 2) using 1 <;> first
-    | rfl
-    | simp [overlap, overlapD] <;> ring
+  convert (((pref_d y).mul (I_hasDerivAt y)).div_const 2) using 1 <;> rfl
 
 theorem overlapD_hasDerivAt (y : ℝ) : HasDerivAt overlapD (overlapDD y) y := by
   convert ((((pref_dd y).mul (I_hasDerivAt y)).add
     ((pref_d y).mul (I'_hasDerivAt y))).div_const 2) using 1 <;> first
     | rfl
-    | simp [overlapD, overlapDD] <;> ring
+    | simp [overlapDD] <;> ring
 
 theorem overlap_antitone_abs {x y : ℝ} (h : |x| ≤ |y|) : overlap y ≤ overlap x := by
   have hxy : x^2 ≤ y^2 := by

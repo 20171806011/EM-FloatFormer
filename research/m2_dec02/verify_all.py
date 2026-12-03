@@ -151,6 +151,8 @@ def main():
                     run([sys.executable, "-B", script])
                 except SystemExit as exc:
                     failed.append(f"{script} ({exc})")
+        if failed:
+            raise SystemExit("FAIL before the generated certificates: " + ", ".join(failed))
         generated = build / "VariationNodes.lean"
         generated_files = [generated]
         extra_count = 0

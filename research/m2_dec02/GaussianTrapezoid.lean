@@ -25,7 +25,8 @@ private theorem envelope_dd (x : ℝ) :
 
 private theorem scaled_s_d (y x : ℝ) :
     HasDerivAt (fun t => sech (t*(y/2))) (sechD (x*(y/2))*(y/2)) x := by
-  simpa using (sech_hasDerivAt _).comp x ((hasDerivAt_id x).mul_const (y/2))
+  convert (sech_hasDerivAt (x*(y/2))).comp x ((hasDerivAt_id x).mul_const (y/2))
+    using 1 <;> first | rfl | simp
 
 private theorem scaled_s_dd (y x : ℝ) :
     HasDerivAt (fun t => sechD (t*(y/2))*(y/2)) (sechDD (x*(y/2))*(y/2)^2) x := by
@@ -55,29 +56,29 @@ private theorem envelope_bounds (x : ℝ) :
     by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₁,
     by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₂⟩
 
+private theorem product_bound {a b c f g h p : ℝ}
+    (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hc : |c| ≤ 1)
+    (hf : |f| ≤ 1) (hg : |g| ≤ 1) (hh : |h| ≤ 1) (hp : 0 ≤ p) :
+    |c*f + 2*b*(g*p) + a*(h*p^2)| ≤ 1+2*p+p^2 := by
+  have h₁ := mul_le_mul hc hf (abs_nonneg _) zero_le_one
+  have h₂ := mul_le_mul_of_nonneg_right (mul_le_mul hb hg (abs_nonneg _) zero_le_one) hp
+  have h₃ := mul_le_mul_of_nonneg_right (mul_le_mul ha hh (abs_nonneg _) zero_le_one) (sq_nonneg p)
+  calc
+    _ ≤ |c*f + 2*b*(g*p)| + |a*(h*p^2)| := abs_add_le _ _
+    _ ≤ (|c*f|+|2*b*(g*p)|) + |a*(h*p^2)| := add_le_add_right (abs_add_le _ _) _
+    _ ≤ _ := by
+      simp only [abs_mul, abs_of_nonneg hp, abs_of_nonneg (sq_nonneg p),
+        abs_of_pos (by norm_num : (0:ℝ) < 2)]
+      linarith only [h₁,h₂,h₃]
+
 theorem inner_curvature {y : ℝ} (hy : 0 ≤ y) (x : ℝ) :
     |innerDD y x| ≤ 1+y+y^2/4 := by
   obtain ⟨h₀,h₁,h₂⟩ := envelope_bounds x
-  let u := x*(y/2)
-  have hs : |sech u| ≤ 1 := by rw [abs_of_pos (sech_pos u)]; exact sech_le_one u
-  have h₃ : |((x^2-1)*envelope x)*sech u| ≤ 1 := by
-    simpa only [abs_mul, one_mul] using mul_le_mul h₂ hs (abs_nonneg _) zero_le_one
-  have h₄ : |2*(-x*envelope x)*(sechD u*(y/2))| ≤ y := by
-    have hm := mul_le_mul h₁ (abs_sechD_le u) (abs_nonneg _) zero_le_one
-    have hs' := mul_le_mul_of_nonneg_right hm hy
-    rw [abs_mul, abs_mul 2, abs_mul (sechD u), abs_of_nonneg (by positivity : 0 ≤ y/2),
-      abs_of_pos (by norm_num : (0:ℝ) < 2)]
-    linarith
-  have h₅ : |envelope x*(sechDD u*(y/2)^2)| ≤ y^2/4 := by
-    have hm := mul_le_mul h₀ (abs_sechDD_le u) (abs_nonneg _) zero_le_one
-    have hs' := mul_le_mul_of_nonneg_right hm (sq_nonneg (y/2))
-    rw [abs_mul, abs_mul (sechDD u), abs_of_nonneg (sq_nonneg (y/2))]
-    linarith
+  have hs : |sech (x*(y/2))| ≤ 1 := by rw [abs_of_pos (sech_pos _)]; exact sech_le_one _
   unfold innerDD
-  change |((x^2-1)*envelope x)*sech u + 2*(-x*envelope x)*(sechD u*(y/2)) +
-    envelope x*(sechDD u*(y/2)^2)| ≤ _
-  exact (abs_add_le _ _).trans ((add_le_add_right (abs_add_le _ _) _).trans
-    (by linarith only [h₃,h₄,h₅]))
+  apply (product_bound h₀ h₁ h₂ hs (abs_sechD_le (x*(y/2))) (abs_sechDD_le (x*(y/2)))
+    (by positivity : 0 ≤ y/2)).trans
+  linarith
 
 /-- Analytic error in the inner composite trapezoidal computation. -/
 theorem inner_trapezoid {y : ℝ} (hy : 0 ≤ y) :
@@ -85,7 +86,7 @@ theorem inner_trapezoid {y : ℝ} (hy : 0 ≤ y) :
       8*(1+y+y^2/4)/(12*384^2) := by
   have hc : ContDiff ℝ 2 (inner y) := by
     unfold inner envelope sech
-    fun_prop (disch := exact (Real.cosh_pos _).ne')
+    fun_prop (disch := intro t; exact (Real.cosh_pos _).ne')
   have hbound (x : ℝ) : |iteratedDerivWithin 2 (inner y) [[(0:ℝ),8]] x| ≤ 1+y+y^2/4 := by
     by_cases hx : x ∈ [[(0:ℝ),8]]
     · rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc (by norm_num)) hc.contDiffAt hx,
@@ -98,9 +99,8 @@ theorem inner_trapezoid {y : ℝ} (hy : 0 ≤ y) :
         abs_zero]
       positivity
   have h := trapezoidal_error_le_of_c2 hc.contDiffOn hbound (by norm_num : 0 < 3072)
-  convert h using 1
-  norm_num
-  ring
+  unfold trapezoidal_error at h
+  convert h using 1 <;> first | rfl | norm_num; ring
 
 #print axioms inner_d
 #print axioms inner_dd

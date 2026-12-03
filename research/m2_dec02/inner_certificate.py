@@ -28,6 +28,10 @@ def generate(folder, pilot):
             f"#print axioms correct{first}",
         ])
     content.append("def base : List Nat := List.flatten [" + ", ".join(names) + "]")
+    content.extend([
+        "theorem base_correct : gaussianBase 1 3072 = base := by decide +kernel",
+        "#print axioms base_correct",
+    ])
     content.append("end M2Inner.Data")
     emit(folder / "InnerDataBase.lean", content)
     # A definition in a checked numerical certificate is the actual input here.
@@ -63,7 +67,42 @@ def generate(folder, pilot):
                 ])
             lines.append(f"end M2Inner.Data.{module}")
             emit(folder / (module + ".lean"), lines)
+    if not pilot:
+        shell_join(folder)
     print(f"Wrote inner-mesh {'pilot' if pilot else 'full'} modules to {folder}")
+
+
+def shell_join(folder):
+    lines = [f"import InnerDataNewShell{i:02d}" for i in range(9)]
+    lines.extend(["namespace M2Inner.Data.ShellAudit", "set_option maxRecDepth 65536",
+                  "set_option maxHeartbeats 0"])
+    args = "(1/10000000) (171/(50*1024)) 1000000"
+    hs = "M2Variation.Nodes.shellHeights"
+    for s in reversed(range(0, 1025, 16)):
+        n = min(16, 1025 - s)
+        chunk = f"(({hs}.drop {s}).take {n})"
+        cert = f"InnerDataNewShell{s // 128:02d}.checked{s}"
+        if s == 1024:
+            lines.append(f"private def tail{s} : List Nat := {chunk}")
+            lines.append(f"private theorem join{s} : audit base {s} {args} tail{s} = true := {cert}.2")
+            continue
+        lines.append(f"private def tail{s} : List Nat := {chunk} ++ tail{s + n}")
+        lines.extend([
+            f"private theorem join{s} : audit base {s} {args} tail{s} = true := by",
+            f"  apply join_audits base {chunk} tail{s+n} {s} {s+n} {args}",
+            f"  · rw [{cert}.1]",
+            f"  · exact {cert}.2",
+            f"  · exact join{s+n}",
+        ])
+    lines.extend([
+        f"theorem all_nodes : audit base 0 {args} {hs} = true := by",
+        f"  have h : {hs} = tail0 := by decide +kernel",
+        "  rw [h]",
+        "  exact join0",
+        "#print axioms all_nodes",
+        "end M2Inner.Data.ShellAudit",
+    ])
+    emit(folder / "InnerDataZShell.lean", lines)
 
 
 if __name__ == "__main__":

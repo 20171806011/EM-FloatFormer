@@ -20,7 +20,9 @@ theorem compatible_iff {J : ℕ} {l : List (Fin J)} {a g : Coloring J} :
   · intro h j hj
     simpa [hj] using h j
   · intro h j
-    by_cases hj : j ∈ l <;> simp [hj, h]
+    by_cases hj : j ∈ l
+    · simpa [hj] using h j hj
+    · simp [hj]
 
 /-- Entries of the same level need only one compatible choice, even if repeated. -/
 theorem compatible_count {J : ℕ} (l : List (Fin J)) (a : Coloring J) :
@@ -64,7 +66,7 @@ theorem mass_of_color_cover {J B : ℕ} (μ : Measure State) [IsFiniteMeasure μ
       dsimp [L, T]
       rw [← pow_add]
       exact pow_le_pow_right₀ (by norm_num) e
-    · have he (g : Coloring J) : ind (S g) x = 0 := by simp [ind, hs, Set.indicator, hx]
+    · have he (g : Coloring J) : ind (S g) x = 0 := by simp [ind, hs, hx]
       simp [ind, hx, he]
   have hInd (s : Set State) (hm' : MeasurableSet s) : Integrable (ind s) μ :=
     (integrable_const 1).indicator hm'
@@ -83,7 +85,7 @@ theorem mass_of_color_cover {J B : ℕ} (μ : Measure State) [IsFiniteMeasure μ
     calc
       _ ≤ T * ∑ g, μ.real (S g) := integrated
       _ ≤ T * (∑ _ : Coloring J, U) := mul_le_mul_of_nonneg_left est (by dsimp [T]; positivity)
-      _ = _ := by simp [L, Coloring, Fintype.card_fun]; ring
+      _ = _ := by simp [L, Coloring]; ring
   exact (mul_le_mul_iff_right₀ (show 0 < L by dsimp [L]; positivity)).mp scaled
 
 noncomputable def binColor {J : ℕ} (h : ℕ → ℝ) (x : State) : Coloring J :=
@@ -108,14 +110,20 @@ theorem aligned_measurable {P J B : ℕ} {E : Fin P → Set State}
     (hbad : ∀ j, MeasurableSet {x | j ∈ bad t x}) (g : Coloring J) :
     MeasurableSet (aligned E bad B h g t) := by
   classical
-  have hbin (j : Fin J) : Measurable (fun x : State => realBin x h j) :=
-    ((measurable_pi_apply (0 : Fin 3)).div_const (h j)).nat_floor
+  have hcoord : Measurable (fun x : State => x 0) := measurable_pi_apply 0
+  have hbin (j : Fin J) : Measurable (fun x : State => realBin x h j) := by
+    change Measurable (fun x : State => ⌊x 0 / h j⌋₊)
+    have hquot : Measurable (fun x : State => x 0 / h j) := hcoord.div_const (h j)
+    exact hquot.nat_floor
   have hcol (j : Fin J) : MeasurableSet {x : State | g j = binColor h x j} := by
     let allowed := {n : ℕ | (g j).val = n % 3}
     have hA : MeasurableSet allowed := Set.Countable.measurableSet (Set.to_countable _)
-    convert (hbin j) hA using 1
-    ext x
-    exact Fin.ext_iff
+    have eq : {x : State | g j = binColor h x j} =
+        (fun x : State => realBin x h j) ⁻¹' allowed := by
+      ext x
+      exact Fin.ext_iff
+    rw [eq]
+    exact (hbin j) hA
   have eq : aligned E bad B h g t = retained E bad B t ∩
       ⋂ j : Fin J, ({x : State | j ∈ bad t x}ᶜ ∪ {x : State | g j = binColor h x j}) := by
     ext x
@@ -177,7 +185,9 @@ theorem global_both_bad_bound {P N I J B : ℕ} (hP : 0 < P)
     (fun _ hx => hx.2) (fun g => aligned E bad B G.h g t) (fun _ => rfl)
     (aligned_measurable G.h t (measRet t) (measBad t))
     (aligned_mass G both μ dom hM.le (mul_pos hW hr).le t B)
-  convert bound using 1 <;> ring
+  calc
+    _ ≤ (3 : ℝ)^B * ((N : ℝ) * I * (M * (2*(W*r))^3)) := bound
+    _ = _ := by ring
 
 #print axioms compatible_iff
 #print axioms compatible_count

@@ -60,7 +60,7 @@ theorem gaussian_risk_floor (y a b : ℝ) (reader : ℝ → ℝ)
     have h := risk_point (gaussianPDFReal_pos (y/2) 1 g one_ne_zero)
       (gaussianPDFReal_pos (-y/2) 1 g one_ne_zero) (reader g) a b
     rw [harmonic_gaussian] at h
-    convert h using 1 <;> ring
+    convert h using 1; ring
 
 #print axioms risk_point
 #print axioms harmonic_gaussian
