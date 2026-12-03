@@ -16,7 +16,6 @@ env:
 jobs:
   panels:
     runs-on: ubuntu-24.04
-    concurrency: m7-full-panel-recovery
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +30,10 @@ jobs:
           if test -f "$M7/full_joint.json"; then mode=--check; fi
           "$RUNNER_TEMP/replay/bin/python" -B "$M7/check_full120_joint.py" "$mode" --data-root "$RUNNER_TEMP/data"
       - name: Check archived rows and dual prices
-        run: python3 -B "$M7/check_full120_joint.py" --check
+        run: |
+          cd "$M7"
+          if [[ ! -f PanelCertificates.lean ]]; then python3 -B check_full120_joint.py --emit-lean; fi
+          python3 -B check_full120_joint.py --check
       - uses: actions/upload-artifact@v4
         with:
           name: panels
@@ -84,6 +86,7 @@ jobs:
       - name: Compile, kernel-replay, inspect axioms and run numerical verifiers
         run: |
           cd "$M7"
+          if [[ ! -f PanelCertificates.lean && -f full_joint.json ]]; then python3 -B check_full120_joint.py --emit-lean; fi
           args=()
           if ! grep -q 'Lean (version 4.36.0' verification.txt; then args+=(--record); fi
           if [[ ! -f full_joint.json ]]; then args+=(--proofs-only); fi
