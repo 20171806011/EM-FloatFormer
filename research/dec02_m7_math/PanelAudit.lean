@@ -46,12 +46,11 @@ private theorem ranked_eq (r : Int → Int → Prop) [DecidableRel r] (keys xs :
     (sorted : (xs.mergeSort (fun a b => decide (r a b))).Pairwise r) :
     ranked r keys xs = xs.mergeSort (fun a b => decide (r a b)) := by
   letI : Trans r r r := ⟨fun h₁ h₂ => transitive _ _ _ h₁ h₂⟩
-  unfold ranked
-  split
-  · rename_i h
+  by_cases h : (buckets keys xs).IsChain r
+  · simp [ranked, h]
     exact List.Perm.eq_of_pairwise (fun a b _ _ => antisymmetric a b) h.pairwise sorted
       ((buckets_perm keys xs).trans (List.mergeSort_perm _ _).symm)
-  · rfl
+  · simp [ranked, h]
 
 private def fastAsc (xs : List Int) := ranked (· ≤ ·) [-3,-2,-1,0,1,2,3] xs
 private def fastDesc (xs : List Int) := ranked (· ≥ ·) [3,2,1,0,-1,-2,-3] xs
