@@ -96,7 +96,8 @@ theorem spectrum_identity (B S d ω : ℝ) (hs : B+2*|d| ≤ S)
     rw [integral_prod_symm Q hint]
     unfold wlaw
     rw [integral_withDensity_eq_integral_toReal_smul
-      (ENNReal.measurable_ofReal.comp Stage8Kernel.window_cont.measurable)
+      (show Measurable (fun u => ENNReal.ofReal (Stage8Kernel.window u)) from
+        ENNReal.measurable_ofReal.comp Stage8Kernel.window_cont.measurable)
       (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top))]
     rw [← integral_indicator measurableSet_Ioc]
     apply integral_congr_ae
@@ -106,17 +107,18 @@ theorem spectrum_identity (B S d ω : ℝ) (hs : B+2*|d| ≤ S)
     · rw [indicator_of_mem hu, ENNReal.toReal_ofReal (Stage8Kernel.window_nonneg u), Complex.real_smul]
       exact phys u hu
     · simp [weight,hu]
-  rw [idPhysical, slice_bounded
-    (StepFourier.integrable_windowStep _ _ _ _ (fun _ => (norm_phase _).le))
-    (StepFourier.integrable_windowStep _ _ _ _ (fun _ => (norm_phase _).le))
-    (StepFourier.measurable_windowStep ..)
-    (StepFourier.bounded_windowStep _ _ _ _ (fun _ => (norm_phase _).le))
-    (StepFourier.bounded_windowStep _ _ _ _ (fun _ => (norm_phase _).le))
-    (StepFourier.regular_windowStep ..) (weight_integrable ω) 0 (-d)]
+  have hFi : Integrable F := StepFourier.integrable_windowStep _ _ _ _ (fun _ => (norm_phase _).le)
+  have hGi : Integrable G := StepFourier.integrable_windowStep _ _ _ _ (fun _ => (norm_phase _).le)
+  have hGm : Measurable G := StepFourier.measurable_windowStep ..
+  have hFb : ∀ x, ‖F x‖ ≤ 1 := StepFourier.bounded_windowStep _ _ _ _ (fun _ => (norm_phase _).le)
+  have hGb : ∀ x, ‖G x‖ ≤ 1 := StepFourier.bounded_windowStep _ _ _ _ (fun _ => (norm_phase _).le)
+  have hGr : ∀ᵐ x, ContinuousAt G x := StepFourier.regular_windowStep ..
+  rw [idPhysical, slice_bounded hFi hGi hGm hFb hGb hGr (weight_integrable ω) 0 (-d)]
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro ξ
   rw [integrate_weight]
+  dsimp only [F, G]
   congr 2
   ring
 

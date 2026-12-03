@@ -45,7 +45,7 @@ private theorem during (k T x j : ℕ) :
       have hbits : ∀ i : Fin k, decide ((ramp k T).threshold j 0 i ≤ x) = true ↔ j*k+i.val+1 ≤ x :=
         fun _ => decide_eq_true_iff
       change (if digit k (fun i => decide ((ramp k T).threshold j 0 i ≤ x)) < k then
-        .inr (j*k + digit k (fun i => decide ((ramp k T).threshold j 0 i ≤ x))) else .inl 0) = _
+        Sum.inr (j*k + digit k (fun i => decide ((ramp k T).threshold j 0 i ≤ x))) else Sum.inl 0) = _
       rw [digit_grid k (j*k) x _ hbits]
       by_cases h : x-j*k < k
       · have hd : min k (x-j*k) = x-j*k := Nat.min_eq_right (by omega)
