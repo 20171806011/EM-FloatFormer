@@ -42,17 +42,41 @@ theorem decoder_measurable (s : ℝ) (f : ℝ → ℝ) (hf : Measurable f) :
   exact Measurable.ite measurableSet_Iio hf
     (Measurable.ite measurableSet_Iio ((hf.add h).div_const _) h)
 
-theorem fiber_optimal (s y z : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) (f : ℝ → ℝ) :
+/-- A uniform interval of width w, with the two noise reports translated
+to start at 0 and 2s. The same geometry serves the packed and revealed models. -/
+def widthDensity (w s : ℝ) (f : ℝ → ℝ) (y z : ℝ) : ℝ :=
+  cell 0 w y ((z-f y)^2/4) + cell (2*s) (w+2*s) y ((z-f (y-2*s))^2/4)
+
+def widthDecoder (w s : ℝ) (f : ℝ → ℝ) (y : ℝ) : ℝ :=
+  if y < 2*s then f y else if y < w then (f y+f (y-2*s))/2 else f (y-2*s)
+
+theorem width_fiber (w s y z : ℝ) (hs : 0 ≤ s) (f : ℝ → ℝ) :
+    widthDensity w s f y (widthDecoder w s f y) = cell (2*s) w y ((f y-f (y-2*s))^2/8) ∧
+    widthDensity w s f y (widthDecoder w s f y) ≤ widthDensity w s f y z := by
+  by_cases A : 0 ≤ y ∧ y < w
+  · by_cases B : 2*s ≤ y ∧ y < w+2*s
+    · have C : 2*s ≤ y ∧ y < w := ⟨B.1,A.2⟩
+      simp only [widthDensity, widthDecoder, cell, ite_eq_left A, ite_eq_left B,
+        ite_eq_left C, ite_eq_right (not_lt.mpr B.1), ite_eq_left A.2]
+      constructor <;> nlinarith only [sq_nonneg (2*z-f y-f (y-2*s))]
+    · have lt : y < 2*s := by
+        by_contra! h
+        exact B ⟨h,by linarith [A.2]⟩
+      have C : ¬ (2*s ≤ y ∧ y < w) := fun t => (not_le.mpr lt) t.1
+      simp only [widthDensity, widthDecoder, cell, ite_eq_left A, ite_eq_right B,
+        ite_eq_right C, ite_eq_left lt]
+      constructor <;> nlinarith only [sq_nonneg (z-f y)]
+  · have C : ¬ (2*s ≤ y ∧ y < w) := fun t => A ⟨by linarith [t.1], t.2⟩
+    by_cases B : 2*s ≤ y ∧ y < w+2*s
+    · have out : ¬ y < w := fun t => A ⟨by linarith [B.1],t⟩
+      simp only [widthDensity, widthDecoder, cell, ite_eq_right A, ite_eq_left B,
+        ite_eq_right C, ite_eq_right (not_lt.mpr B.1), ite_eq_right out]
+      constructor <;> nlinarith only [sq_nonneg (z-f (y-2*s))]
+    · simp [widthDensity, cell, A,B,C]
+
+theorem fiber_optimal (s y z : ℝ) (hs : 0 ≤ s) (_hsmall : 2*s ≤ 1) (f : ℝ → ℝ) :
     density s f y (decoder s f y) = cell (2*s) 2 y ((f y-f (y-2*s))^2/8) ∧
-    density s f y (decoder s f y) ≤ density s f y z := by
-  by_cases h₀ : y < 0 <;> by_cases h₁ : y < 2*s <;>
-    by_cases h₂ : y < 2 <;> by_cases h₃ : y < 2+2*s
-  all_goals try (exfalso; linarith)
-  all_goals
-    simp (disch := first | (constructor <;> linarith) | (intro ⟨hlo,hhi⟩; linarith) | linarith)
-      only [density, decoder, cell, if_pos, if_neg]
-    constructor <;> nlinarith only [sq_nonneg (z-f y), sq_nonneg (z-f (y-2*s)),
-      sq_nonneg (2*z-f y-f (y-2*s))]
+    density s f y (decoder s f y) ≤ density s f y z := width_fiber 2 s y z hs f
 
 theorem bayes_optimal (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) (f d : ℝ → ℝ) :
     risk s f (decoder s f) ≤ risk s f d := by
@@ -103,13 +127,33 @@ theorem affine_density (s a b j y : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
       cell (2*s) 1 y (a^2*s^2/2) +
       cell 1 (1+2*s) y ((j+2*a*s+(b-a)*(y-1))^2/8) +
       cell (1+2*s) 2 y (b^2*s^2/2) := by
-  by_cases h₀ : y < 2*s <;> by_cases h₁ : y < 1 <;>
-    by_cases h₂ : y < 1+2*s <;> by_cases h₃ : y < 2
-  all_goals try (exfalso; linarith)
-  all_goals
-    simp (disch := first | (constructor <;> linarith) | (intro ⟨hlo,hhi⟩; linarith) | linarith)
-      only [cell, target, if_pos, if_neg]
-    <;> ring
+  by_cases A : 2*s ≤ y ∧ y < 2
+  · by_cases B : y < 1
+    · have C : 2*s ≤ y ∧ y < 1 := ⟨A.1,B⟩
+      have D : ¬ (1 ≤ y ∧ y < 1+2*s) := fun t => (not_le.mpr B) t.1
+      have E : ¬ (1+2*s ≤ y ∧ y < 2) := by intro t; linarith [t.1]
+      have F : y-2*s < 1 := by linarith
+      simp only [cell, target, ite_eq_left A, ite_eq_left B, ite_eq_left C, ite_eq_right D,
+        ite_eq_right E, ite_eq_left F]
+      ring
+    · have C : ¬ (2*s ≤ y ∧ y < 1) := fun t => B t.2
+      by_cases G : y < 1+2*s
+      · have D : 1 ≤ y ∧ y < 1+2*s := ⟨le_of_not_gt B,G⟩
+        have E : ¬ (1+2*s ≤ y ∧ y < 2) := fun t => (not_le.mpr G) t.1
+        have F : y-2*s < 1 := by linarith
+        simp only [cell, target, ite_eq_left A, ite_eq_right B, ite_eq_right C,
+          ite_eq_left D, ite_eq_right E, ite_eq_left F]
+        ring
+      · have D : ¬ (1 ≤ y ∧ y < 1+2*s) := fun t => G t.2
+        have E : 1+2*s ≤ y ∧ y < 2 := ⟨le_of_not_gt G,A.2⟩
+        have F : ¬ y-2*s < 1 := by linarith
+        simp only [cell, target, ite_eq_left A, ite_eq_right B, ite_eq_right C,
+          ite_eq_right D, ite_eq_left E, ite_eq_right F]
+        ring
+  · have C : ¬ (2*s ≤ y ∧ y < 1) := fun t => A ⟨t.1,by linarith [t.2]⟩
+    have D : ¬ (1 ≤ y ∧ y < 1+2*s) := fun t => A ⟨by linarith [t.1],by linarith [t.2]⟩
+    have E : ¬ (1+2*s ≤ y ∧ y < 2) := fun t => A ⟨by linarith [t.1],t.2⟩
+    simp [cell, A,C,D,E]
 
 theorem integrate_cell (l r : ℝ) (hlr : l ≤ r) (f : ℝ → ℝ) (hf : Continuous f)
     (hp : ∀ x, 0 ≤ f x) :
@@ -132,7 +176,8 @@ theorem integrate_crossing (p q l : ℝ) :
   have der (x : ℝ) : HasDerivAt F ((p+q*(x-1))^2/8) x := by
     have h := (hasDerivAt_id x).sub_const 1
     convert (((h.const_mul (p^2)).add ((h.pow 2).const_mul (p*q))).add
-      ((h.pow 3).const_mul (q^2/3))).div_const 8 using 1 <;> simp [F] <;> ring
+      ((h.pow 3).const_mul (q^2/3))).div_const 8 using 1 <;> simp [F]
+    ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (f := F) (fun x _ => der x)]
   · dsimp [F]; ring
   · exact (by fun_prop : Continuous (fun y : ℝ => (p+q*(y-1))^2/8)).intervalIntegrable _ _
@@ -201,17 +246,26 @@ def revealedDensity (s a y z : ℝ) : ℝ :=
 def revealedDecoder (s a y : ℝ) : ℝ :=
   if y < 2*s then a*y else if y < 1 then a*(y-s) else a*(y-2*s)
 
-theorem revealed_fiber (s a y z : ℝ) (hs : 0 ≤ s) (hl : 2*s ≤ 1) :
+theorem revealed_decoder_measurable (s a : ℝ) : Measurable (revealedDecoder s a) :=
+  Measurable.ite measurableSet_Iio (measurable_const.mul measurable_id)
+    (Measurable.ite measurableSet_Iio (measurable_const.mul (measurable_id.sub measurable_const))
+      (measurable_const.mul (measurable_id.sub measurable_const)))
+
+theorem revealed_fiber (s a y z : ℝ) (hs : 0 ≤ s) (_hl : 2*s ≤ 1) :
     revealedDensity s a y (revealedDecoder s a y) = cell (2*s) 1 y (a^2*s^2/2) ∧
     revealedDensity s a y (revealedDecoder s a y) ≤ revealedDensity s a y z := by
-  by_cases h₀ : y < 0 <;> by_cases h₁ : y < 2*s <;>
-    by_cases h₂ : y < 1 <;> by_cases h₃ : y < 1+2*s
-  all_goals try (exfalso; linarith)
-  all_goals
-    simp (disch := first | (constructor <;> linarith) | (intro ⟨hlo,hhi⟩; linarith) | linarith)
-      only [revealedDensity, revealedDecoder, cell, if_pos, if_neg]
-    constructor <;> nlinarith only [sq_nonneg (z-a*y), sq_nonneg (z-a*(y-2*s)),
-      sq_nonneg (z-a*(y-s))]
+  let f := fun x : ℝ => a*x
+  have est : widthDecoder 1 s f y = revealedDecoder s a y := by
+    unfold widthDecoder revealedDecoder
+    split_ifs <;> dsimp [f] <;> ring
+  have gap : cell (2*s) 1 y ((f y-f (y-2*s))^2/8) = cell (2*s) 1 y (a^2*s^2/2) := by
+    unfold cell
+    split
+    · dsimp [f]; ring
+    · rfl
+  have h := width_fiber 1 s y z hs f
+  rw [est,gap] at h
+  exact h
 
 def revealedRisk (s a b : ℝ) (d₀ d₁ : ℝ → ℝ) : ℝ≥0∞ :=
   ∫⁻ y, ENNReal.ofReal (revealedDensity s a y (d₀ y) + revealedDensity s b y (d₁ y))
@@ -229,7 +283,7 @@ theorem revealed_risk (s a b : ℝ) (hs : 0 ≤ s) (hl : 2*s ≤ 1) :
         intro y
         rw [(revealed_fiber s a y 0 hs hl).1, (revealed_fiber s b y 0 hs hl).1]
         by_cases h : 2*s ≤ y ∧ y < 1
-        · simp only [cell, if_pos h]
+        · simp only [cell, ite_eq_left h]
           congr 1
           ring
         · simp [cell, h]
@@ -251,6 +305,7 @@ theorem adjacent_coordinate_risk (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
 
 #print axioms decoder_measurable
 #print axioms hidden_label_variance
+#print axioms width_fiber
 #print axioms fiber_optimal
 #print axioms bayes_optimal
 #print axioms source_risk
@@ -261,6 +316,7 @@ theorem adjacent_coordinate_risk (s : ℝ) (hs : 0 ≤ s) (hsmall : 2*s ≤ 1) :
 #print axioms affine_risk
 #print axioms continuous_risk
 #print axioms revealed_fiber
+#print axioms revealed_decoder_measurable
 #print axioms revealed_risk
 #print axioms adjacent_coordinate_risk
 end M5.ContinuousTarget

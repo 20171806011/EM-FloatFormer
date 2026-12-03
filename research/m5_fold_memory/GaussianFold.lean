@@ -447,8 +447,9 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
       HasDerivAt (fun t => -(16*d^4)/(t+d)) (env u) u := by
     convert (hasDerivAt_const u (-(16*d^4))).div ((hasDerivAt_id u).add_const d)
       (hden u hu).ne' using 1
-    dsimp [env]
-    ring
+    · rfl
+    · dsimp [env]
+      ring
   have hi := intervalIntegral.integral_eq_sub_of_hasDerivAt hprim hc.intervalIntegrable
   have hmono : halfCubicRisk e ≤ ∫ u in (0:ℝ)..1, env u := by
     apply intervalIntegral.integral_mono_on zero_le_one
@@ -458,10 +459,11 @@ theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
     apply cube_envelope hu.1 hd
     simp [cubeDecode_spec, hd3]
   rw [hi, zero_add] at hmono
-  have hdiv : -(16*d^4)/d = -(16*d^3) := by field_simp; ring
+  have hdiv : -(16*d^4)/d = -(16*d^3) := by field_simp
   rw [hdiv] at hmono
   rw [← hd3]
-  linarith [show -(16*d^4)/(1+d) ≤ 0 by positivity]
+  linarith [show -(16*d^4)/(1+d) ≤ 0 from
+    div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) (by positivity)]
 
 theorem phi_abs_moment : (∫ z : ℝ, |z| * phi z) = 2*phi 0 := by
   have he (z : ℝ) : phi |z| = phi z := by simp only [phi, sq_abs]

@@ -274,13 +274,14 @@ theorem normal_second_moment :
 theorem ignore_bit_cell (k : ℕ) : cellLoss ignoreBit k = 1 := by
   simp only [cellLoss, ignoreBit, add_zero, cellLaw]
   rw [lintegral_prod _ (by fun_prop)]
-  simp only [lintegral_prod _ (by fun_prop), normal_second_moment, lintegral_const,
-    measure_univ, mul_one, Measure.restrict_apply_univ, Real.volume_Ico, sub_zero,
-    ENNReal.ofReal_one]
+  simp only [lintegral_const, Measure.restrict_apply_univ, Real.volume_Ico, sub_zero,
+    ENNReal.ofReal_one, mul_one]
+  rw [lintegral_prod _ (by fun_prop)]
+  simp [normal_second_moment]
 
 theorem optimal_block_upper (n : ℕ) : optimalBlockLoss n ≤ n := by
   calc
-    _ ≤ blockLoss ignoreBit n := iInf_le _ _
+    optimalBlockLoss n ≤ blockLoss ignoreBit n := iInf_le (fun c ↦ blockLoss c n) ignoreBit
     _ = _ := by simp [blockLoss, ignore_bit_cell]
 
 theorem optimal_block_finite (n : ℕ) : optimalBlockLoss n ≠ ∞ :=
@@ -301,6 +302,7 @@ theorem block_bounded_below : BddBelow (range fun n : ℕ ↦ -(optimalBlockLoss
   | zero => simp
   | succ n =>
     have h := ENNReal.toReal_mono (by simp : (n.succ : ℝ≥0∞) ≠ ∞) (optimal_block_upper n.succ)
+    rw [ENNReal.toReal_natCast] at h
     rw [le_div_iff₀ (by positivity)]
     simpa using (neg_le_neg h)
 
@@ -308,14 +310,19 @@ theorem block_bounded_below : BddBelow (range fun n : ℕ ↦ -(optimalBlockLoss
 unwrapped two-Gaussian experiment on increasing uniform intervals. -/
 theorem block_limit : Filter.Tendsto (fun n : ℕ ↦ (optimalBlockLoss n).toReal / n)
     Filter.atTop (nhds blockConstant) := by
-  simpa [blockConstant] using (block_subadditive.tendsto_lim block_bounded_below).neg
+  have h := (block_subadditive.tendsto_lim block_bounded_below).neg
+  change Filter.Tendsto (fun n : ℕ ↦ -(-(optimalBlockLoss n).toReal / n))
+    Filter.atTop (nhds (-block_subadditive.lim)) at h
+  simpa only [neg_div, neg_neg] using h
 
 /-- Every finite-interval optimum gives a rigorous lower bound on the
 asymptotic unwrapped constant. -/
 theorem block_converse (n : ℕ) (hn : n ≠ 0) :
     (optimalBlockLoss n).toReal / n ≤ blockConstant := by
   have h := block_subadditive.lim_le_div block_bounded_below hn
-  simpa [blockConstant] using neg_le_neg h
+  change block_subadditive.lim ≤ -(optimalBlockLoss n).toReal / n at h
+  rw [neg_div] at h
+  exact (le_neg_comm.mp h)
 
 /-- Error in physical noise units with the literal wrapped Gaussian reads on
 one cell of width s, starting at l + s*k. -/
@@ -334,7 +341,7 @@ def normalizeCode (c : BlockCode) (l a b s : ℝ) : BlockCode where
     ((c.correction_measurable bit).comp (by fun_prop))).div_const s
 
 theorem fractional_in_cell : ∀ᵐ ω ∂cellLaw, ω.1 ∈ Ico (0 : ℝ) 1 :=
-  quasiMeasurePreserving_fst.tendsto_ae (ae_restrict_mem measurableSet_Ico)
+  Measure.quasiMeasurePreserving_fst.tendsto_ae (ae_restrict_mem measurableSet_Ico)
 
 /-- On intervals where both wrap origins are known, a scaled unwrapped
 one-bit code simulates the original code with exactly the same normalized
@@ -347,7 +354,6 @@ theorem wrapped_cell_reduction (c : BlockCode) (a b A B l s : ℝ) (hs : 0 < s) 
   filter_upwards [fractional_in_cell] with ω hω
   dsimp only [normalizeCode]
   obtain ⟨ha, hb⟩ := h ω.1 hω
-  dsimp only at ha hb
   rw [ha, hb]
   have ew : l+s*((k : ℝ)+ω.1)+A+s*ω.2.1 = l+A+s*((k : ℝ)+ω.1+ω.2.1) := by ring
   have ey : l+s*((k : ℝ)+ω.1)+B+s*ω.2.2 = l+B+s*((k : ℝ)+ω.1+ω.2.2) := by ring
@@ -361,11 +367,132 @@ theorem wrapped_block_converse (c : BlockCode) (a b A B l s : ℝ) (hs : 0 < s) 
       wrapped a x = x+A ∧ wrapped b x = x+B) :
     optimalBlockLoss n ≤ ∑ k ∈ Finset.range n, wrappedCellLoss c a b l s k := by
   calc
-    _ ≤ blockLoss (normalizeCode c l A B s) n := iInf_le _ _
+    optimalBlockLoss n ≤ blockLoss (normalizeCode c l A B s) n :=
+      iInf_le (fun p ↦ blockLoss p n) _
     _ = _ := by
       apply Finset.sum_congr rfl
       intro k hk
       exact (wrapped_cell_reduction c a b A B l s hs k (h k (Finset.mem_range.mp hk))).symm
+
+theorem wrapped_small (c x : ℝ) (hc : 0 ≤ c) (hx : 0 ≤ x) (hxc : x < 1-c) :
+    wrapped c x = x+c :=
+  Int.fract_eq_self.mpr ⟨by linarith, by linarith⟩
+
+theorem wrapped_half (x : ℝ) (hx : x ∈ Ico (0 : ℝ) 1) :
+    wrapped (1/2) x = if x < 1/2 then x+1/2 else x-1/2 := by
+  unfold wrapped
+  split_ifs with h
+  · exact Int.fract_eq_self.mpr ⟨by linarith [hx.1], by linarith⟩
+  · apply Int.fract_eq_iff.mpr
+    exact ⟨by linarith, by linarith [hx.2], 1, by push_cast; ring⟩
+
+def cutBlockLoss (p : BlockCode) (a b s : ℝ) (m n : ℕ) : ℝ≥0∞ :=
+  (∑ k ∈ Finset.range m, wrappedCellLoss p a b 0 s k) +
+  ∑ k ∈ Finset.range n, wrappedCellLoss p a b (1/2) s k
+
+/-- A finite-noise converse on both actual wrap orders with the same code
+on both pieces. The small shift can be s cubed. The left block starts at
+zero, the right block at one half, and both stop before the next cut. -/
+theorem both_order_cut_converse (p : BlockCode) (c s : ℝ) (m n : ℕ)
+    (hs : 0 < s) (hc : 0 ≤ c) (hch : c ≤ 1/2)
+    (hm : s*m ≤ 1/2) (hn : s*n ≤ 1/2-c) :
+    optimalBlockLoss m + optimalBlockLoss n ≤ cutBlockLoss p c (1/2) s m n ∧
+    optimalBlockLoss m + optimalBlockLoss n ≤ cutBlockLoss p (1/2) c s m n := by
+  have low : ∀ k < m, ∀ t ∈ Ico (0 : ℝ) 1, let x := 0+s*((k : ℝ)+t)
+      wrapped c x = x+c ∧ wrapped (1/2) x = x+1/2 := by
+    intro k hk t ht
+    have hkn : (k : ℝ)+1 ≤ m := by exact_mod_cast Nat.succ_le_of_lt hk
+    have hxt : s*((k : ℝ)+t) < s*m :=
+      mul_lt_mul_of_pos_left (by linarith [ht.2]) hs
+    have hx0 : 0 ≤ s*((k : ℝ)+t) := mul_nonneg hs.le (add_nonneg (Nat.cast_nonneg _) ht.1)
+    dsimp only
+    exact ⟨wrapped_small c _ hc (by linarith) (by linarith),
+      wrapped_small (1/2) _ (by norm_num) (by linarith) (by linarith)⟩
+  have high : ∀ k < n, ∀ t ∈ Ico (0 : ℝ) 1, let x := 1/2+s*((k : ℝ)+t)
+      wrapped c x = x+c ∧ wrapped (1/2) x = x+(-1/2) := by
+    intro k hk t ht
+    have hkn : (k : ℝ)+1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt hk
+    have hxt : s*((k : ℝ)+t) < s*n :=
+      mul_lt_mul_of_pos_left (by linarith [ht.2]) hs
+    have hx0 : 0 ≤ s*((k : ℝ)+t) := mul_nonneg hs.le (add_nonneg (Nat.cast_nonneg _) ht.1)
+    dsimp only
+    constructor
+    · exact wrapped_small c _ hc (by linarith) (by linarith)
+    · rw [wrapped_half _ ⟨by linarith, by linarith⟩, if_neg (by linarith)]
+      ring
+  constructor
+  · exact add_le_add (wrapped_block_converse p _ _ _ _ 0 s hs m low)
+      (wrapped_block_converse p _ _ _ _ (1/2) s hs n high)
+  · exact add_le_add (wrapped_block_converse p _ _ _ _ 0 s hs m
+      (fun k hk t ht ↦ (low k hk t ht).symm))
+      (wrapped_block_converse p _ _ _ _ (1/2) s hs n
+      (fun k hk t ht ↦ (high k hk t ht).symm))
+
+def halfInverse (y : ℝ) : ℝ := if y < 1/2 then y+1/2 else y-1/2
+
+/-- Small-shift-last achievability: the encoder can undo the noisy half
+wrap on the whole interior, including both sides of its own jump. -/
+theorem first_half_inverse (x η h : ℝ) (hx : x ∈ Ico (0 : ℝ) 1)
+    (hleft : h < x) (hright : x < 1-h) (hη : |η| ≤ h) :
+    halfInverse (wrapped (1/2) x + η) = x+η := by
+  have hη' := abs_le.mp hη
+  rw [wrapped_half x hx]
+  unfold halfInverse
+  split_ifs <;> linarith
+
+def guardedBit (h w : ℝ) (e : ℝ → Bool) : Bool :=
+  if w ≤ 4*h then false else if 1-4*h ≤ w then true else e w
+
+/-- The guard leaves an arbitrary fine-scale cache rule available in the bulk. -/
+theorem guarded_bit_bulk (h x η : ℝ) (e : ℝ → Bool) (hl : 5*h < x)
+    (hr : x < 1-5*h) (hη : |η| ≤ h) :
+    guardedBit h (x+η) e = e (x+η) := by
+  have he := abs_le.mp hη
+  simp only [guardedBit, if_neg (show ¬ x+η ≤ 4*h by linarith),
+    if_neg (show ¬ 1-4*h ≤ x+η by linarith)]
+
+/-- In the half-shift-last order, the hard override resolves the only
+ambiguous strip using the first bit. Its complement recovers the ordinary
+noisy second coordinate, regardless of the bit there. -/
+theorem second_half_inverse (x η₀ η₁ h : ℝ) (e : ℝ → Bool)
+    (hx : x ∈ Ico (0 : ℝ) 1) (hh : 0 < h) (hsmall : 10*h < 1)
+    (h₀ : |η₀| ≤ h/8) (h₁ : |η₁| ≤ h/8) :
+    let y := wrapped (1/2) x+η₁
+    (|y-1/2| ≤ h →
+      y-1/2 + (if guardedBit h (x+η₀) e then 1 else 0) = x+η₁) ∧
+    (h < |y-1/2| → halfInverse y = x+η₁) := by
+  have e₀ := abs_le.mp h₀
+  have e₁ := abs_le.mp h₁
+  dsimp only
+  rw [wrapped_half x hx]
+  by_cases half : x < 1/2
+  · rw [if_pos half]
+    constructor
+    · intro hstrip
+      have strip := abs_le.mp hstrip
+      have left : x+η₀ ≤ 4*h := by linarith
+      rw [guardedBit, if_pos left]
+      change x+1/2+η₁-1/2+0 = x+η₁
+      ring
+    · intro hout
+      rcases lt_abs.mp hout with hi | lo
+      · rw [halfInverse, if_neg (by linarith)]
+        ring
+      · linarith [hx.1]
+  · rw [if_neg half]
+    constructor
+    · intro hstrip
+      have strip := abs_le.mp hstrip
+      have right : 1-4*h ≤ x+η₀ := by linarith
+      have left : ¬ x+η₀ ≤ 4*h := by linarith
+      rw [guardedBit, if_neg left, if_pos right]
+      change x-1/2+η₁-1/2+1 = x+η₁
+      ring
+    · intro hout
+      rcases lt_abs.mp hout with hi | lo
+      · linarith [hx.2]
+      · rw [halfInverse, if_pos (by linarith)]
+        ring
 
 #print axioms endpoint_transcript
 #print axioms wrap_minimax_lower
@@ -396,4 +523,10 @@ theorem wrapped_block_converse (c : BlockCode) (a b A B l s : ℝ) (hs : 0 < s) 
 #print axioms fractional_in_cell
 #print axioms wrapped_cell_reduction
 #print axioms wrapped_block_converse
+#print axioms wrapped_small
+#print axioms wrapped_half
+#print axioms both_order_cut_converse
+#print axioms first_half_inverse
+#print axioms guarded_bit_bulk
+#print axioms second_half_inverse
 end M5.ModuloExact

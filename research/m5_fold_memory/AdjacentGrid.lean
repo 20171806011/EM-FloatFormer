@@ -41,7 +41,7 @@ theorem source_blocks (p l : ℕ) (d : ℕ → ℝ) : raw (p+l) l d = blocks p l
       split_sum _ l p (Nat.add_comm l p) (fun i => loss d (p+l+i) i),
       split_sum _ p l rfl (fun i => loss d (p+l+l+i) i)]
   unfold blocks S
-  simp only [sum_add_distrib, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+  simp only [sum_add_distrib, Nat.add_left_comm, Nat.add_comm]
   ac_rfl
 
 def center (p l y : ℕ) : ℝ :=
