@@ -1,12 +1,22 @@
+$ /home/runner/.elan/bin/lean --version
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-building Geometry
-'M2Geometry.shift_phase' depends on axioms: [propext, Quot.sound]
-'M2Geometry.shift_other_phase' depends on axioms: [propext, Quot.sound]
-'M2Geometry.adjacent_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2Geometry.absorb_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2Geometry.coarse_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying Geometry
-building FlatEnergy
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/BinaryRisk.olean BinaryRisk.lean
+'M2Binary.risk_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Binary.harmonic_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Binary.gaussian_risk_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v BinaryRisk
+replaying BinaryRisk
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Dispersion.olean Dispersion.lean
+'M2Dispersion.two_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dispersion.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Dispersion
+replaying Dispersion
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/FlatEnergy.olean FlatEnergy.lean
 'M2Flat.tally_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Flat.energy_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Flat.support' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,15 +31,205 @@ building FlatEnergy
 'M2Flat.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Flat.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Flat.partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v FlatEnergy
 replaying FlatEnergy
-building ShellWeight
-'M2ShellWeight.summation_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2ShellWeight.prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2ShellWeight.shell_error_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2ShellWeight.shell_error_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2ShellWeight.certified_margin' does not depend on any axioms
-replaying ShellWeight
-building Shell
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/FlatTent.olean FlatTent.lean
+'M2FlatTent.certified_tent_margin' does not depend on any axioms
+'M2FlatTent.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FlatTent.surplus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FlatTent.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FlatTent.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v FlatTent
+replaying FlatTent
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianSech.olean GaussianSech.lean
+'M2Gaussian.sech_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.sech_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.exp_lower_sech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.sech_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.sechD_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.abs_sechD_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.abs_sechDD_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianSech
+replaying GaussianSech
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianMoments.olean GaussianMoments.lean
+'M2Gaussian.I_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I'_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I_antitone_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I''_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I'_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I''_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.I_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianMoments
+replaying GaussianMoments
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianNumerics.olean GaussianNumerics.lean
+'M2Gaussian.exp_neg_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.exp_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.sech_exp_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.sech_rational_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianNumerics
+replaying GaussianNumerics
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianOverlap.olean GaussianOverlap.lean
+'M2Gaussian.overlap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlapD_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_antitone_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_curvature_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_not_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_deriv_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_curvature_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianOverlap
+replaying GaussianOverlap
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianChord.olean GaussianChord.lean
+'M2Gaussian.lower_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.reciprocal_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianChord
+replaying GaussianChord
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianTrapezoid.olean GaussianTrapezoid.lean
+'M2Gaussian.inner_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.inner_dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.inner_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.inner_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianTrapezoid
+replaying GaussianTrapezoid
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/GaussianNodeBound.olean GaussianNodeBound.lean
+'M2Gaussian.overlap_halfline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_trapezoid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.inner_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Gaussian.overlap_trapezoid_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v GaussianNodeBound
+replaying GaussianNodeBound
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Geometry.olean Geometry.lean
+'M2Geometry.shift_phase' depends on axioms: [propext, Quot.sound]
+'M2Geometry.shift_other_phase' depends on axioms: [propext, Quot.sound]
+'M2Geometry.adjacent_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Geometry.absorb_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Geometry.coarse_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Geometry
+replaying Geometry
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerArithmetic.olean InnerArithmetic.lean
+'M2Inner.audit_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.join_audits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.gaussianBase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerArithmetic
+replaying InnerArithmetic
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerBounds.olean InnerBounds.lean
+'M2Inner.down_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.multiply_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.squares_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.lowerExp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.term_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.sample_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerBounds
+replaying InnerBounds
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerSum.olean InnerSum.lean
+'M2Inner.base_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.gaussianBase_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.accumulate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.twiceTrapezoid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerSum
+replaying InnerSum
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/NormalConstant.olean NormalConstant.lean
+'M2Gaussian.normalizer_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v NormalConstant
+replaying NormalConstant
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerReduction.olean InnerReduction.lean
+'M2Inner.node_lower_of_trapezoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.audit_nth' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerReduction
+replaying InnerReduction
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerNode.olean InnerNode.lean
+'M2Inner.certified_node_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.audit_implies_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerNode
+replaying InnerNode
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/OuterIntegration.olean OuterIntegration.lean
+'M2Quadrature.reciprocal_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.reciprocal_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.tent_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.tent_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.tent_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v OuterIntegration
+replaying OuterIntegration
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/CertifiedShell.olean CertifiedShell.lean
+'M2Closure.shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v CertifiedShell
+replaying CertifiedShell
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Packing.olean Packing.lean
+'Dec02.Packing.slot_pos' depends on axioms: [propext, Quot.sound]
+'Dec02.Packing.slot_lt' depends on axioms: [propext, Quot.sound]
+'Dec02.Packing.slot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Packing.code_lt' depends on axioms: [propext, Quot.sound]
+'Dec02.Packing.code_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Packing
+replaying Packing
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/QuadratureNodes.olean QuadratureNodes.lean
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v QuadratureNodes
+replaying QuadratureNodes
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Quadrature.olean Quadrature.lean
+'M2Quadrature.shell_nodes_valid' depends on axioms: [propext]
+'M2Quadrature.tent_nodes_valid' depends on axioms: [propext]
+'M2Quadrature.shell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.tent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.shell_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Quadrature.tent_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Quadrature
+replaying Quadrature
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/HistoricalClosure.olean HistoricalClosure.lean
+'M2Closure.Historical.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Closure.Historical.tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v HistoricalClosure
+replaying HistoricalClosure
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Shell.olean Shell.lean
 'M2Shell.bounded_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Shell.cube_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Shell.finite_shell_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,22 +251,21 @@ building Shell
 'M2Shell.shell_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Shell.shell_margin_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Shell.shell_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Shell
 replaying Shell
-building FlatTent
-'M2FlatTent.certified_tent_margin' does not depend on any axioms
-'M2FlatTent.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2FlatTent.surplus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2FlatTent.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M2FlatTent.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying FlatTent
-building Packing
-'Dec02.Packing.slot_pos' depends on axioms: [propext, Quot.sound]
-'Dec02.Packing.slot_lt' depends on axioms: [propext, Quot.sound]
-'Dec02.Packing.slot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Dec02.Packing.code_lt' depends on axioms: [propext, Quot.sound]
-'Dec02.Packing.code_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying Packing
-building Signature
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/ShellWeight.olean ShellWeight.lean
+'M2ShellWeight.summation_by_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.shell_error_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.shell_error_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ShellWeight.certified_margin' does not depend on any axioms
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v ShellWeight
+replaying ShellWeight
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Signature.olean Signature.lean
 'M2Signature.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Signature.find_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Signature.separation_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -74,5 +273,595 @@ building Signature
 'M2Signature.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Signature.separated_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
 'M2Signature.packing_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Signature
 replaying Signature
-PASS: all seven modules built and replayed
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Assembly.olean Assembly.lean
+'Dec02.Assembly.global_minimum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.message_bound_from_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.positive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.realBin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.retained_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.global_message_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.dominated_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.mass_of_coordinate_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Assembly
+replaying Assembly
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/AssemblyColor.olean AssemblyColor.lean
+'Dec02.Assembly.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.compatible_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.mass_of_color_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.aligned_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.global_both_bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v AssemblyColor
+replaying AssemblyColor
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/AssemblyPair.olean AssemblyPair.lean
+'Dec02.Assembly.weighted_risk_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.companion_from_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v AssemblyPair
+replaying AssemblyPair
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/AssemblyPrior.olean AssemblyPrior.lean
+'Dec02.Assembly.m2_segment_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v AssemblyPrior
+replaying AssemblyPrior
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/AssemblyScreen.olean AssemblyScreen.lean
+'Dec02.Assembly.integrated_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.freeze_segment_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec02.Assembly.triangle_screen_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v AssemblyScreen
+replaying AssemblyScreen
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/AssemblyM2.olean AssemblyM2.lean
+'Dec02.Assembly.m2_from_local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v AssemblyM2
+replaying AssemblyM2
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/Variation.olean Variation.lean
+'M2Variation.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Variation.cubic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v Variation
+replaying Variation
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/AuditedShell.olean AuditedShell.lean
+'M2Closure.audited_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v AuditedShell
+replaying AuditedShell
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/HybridCell.olean HybridCell.lean
+'M2Variation.hybridSum_head' depends on axioms: [propext]
+'M2Variation.harmonic_mono_tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Variation.hybrid_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Variation.reflected_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v HybridCell
+replaying HybridCell
+[exit 0]
+$ /usr/bin/python3 -B shell_certificate.py
+radius=171/50  eta=1/100000  quadrature_layers=256
+integral_0^d 1/H(x+eta) dx <= 224317133072661453965919/12800000000000000000000
+sqrt(6*integral/d^3) < 1621297466859231959/1000000000000000000
+(16213/10000)^2*d^3 - 6*integral >= 2102861431446102243/6400000000000000000000 > 0
+[exit 0]
+$ /usr/bin/python3 -B flat_certificate.py
+d=11/2, eta=1/100000, subintervals=1024
+J_eta >= 4273805665871673898407547006718653/527765581332480000000000000000000
+d/sqrt(J_eta) < 1932750686587759009/1000000000000000000
+(1933/1000)^2 * J_eta - d^2 >= 4119023359664932986916907587173029317/527765581332480000000000000000000000000
+[exit 0]
+$ /usr/bin/python3 -B quadrature_nodes.py
+PASS: 257 shell and 1,025 tent nodes agree with the inner integral calculation
+[exit 0]
+$ /usr/bin/python3 -B variation_certificate.py --emit-lean /m2_olean/VariationNodes.lean
+flat/flat: 1025 nodes, radius=171/50, eta=1/10000000
+inverse-overlap integral <= 224242185950591247/12800000000000000
+sqrt(6*cost/radius^3) < 810513298243701251/500000000000000000 < 1621026597/1000000000
+one flat risk: 1024 cells, d=131/25, cutoff=459/100, eta=1/10000000
+risk cost = 1316297782228278193/51200000000000000; grid variance moment = 4049397757224301940307902007/536870912000000000000000000
+sqrt(cost/moment) < 1846213032865266303/1000000000000000000 < 1846213033/1000000000
+[exit 0]
+$ /usr/bin/python3 -B inner_certificate.py --emit-dir /m2_olean
+Wrote inner-mesh full modules to /m2_olean
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/VariationNodes.olean VariationNodes.lean
+'M2Variation.Nodes.checkedShell' depends on axioms: [propext]
+'M2Variation.Nodes.checkedHybrid' depends on axioms: [propext]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v VariationNodes
+replaying VariationNodes
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataBase.olean InnerDataBase.lean
+'M2Inner.Data.correct0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct320' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct352' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct384' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct416' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct448' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct544' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct576' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct608' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct640' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct672' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct704' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct768' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct832' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct864' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct896' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct928' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct960' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1056' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1088' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1152' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1184' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1216' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1248' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1280' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1312' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1344' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1376' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1408' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1440' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1472' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1504' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1536' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1568' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1600' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1632' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1664' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1696' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1728' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1760' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1792' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1824' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1856' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1888' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1920' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1952' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct1984' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2016' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2048' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2080' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2112' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2240' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2304' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2336' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2368' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2432' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2464' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2496' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2528' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2560' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2592' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2624' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2656' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2688' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2752' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2784' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2816' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2848' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2880' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2912' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2944' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct2976' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct3008' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.correct3040' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.base_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataBase
+replaying InnerDataBase
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalShell00.olean InnerDataHistoricalShell00.lean
+'M2Inner.Data.InnerDataHistoricalShell00.checked0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell00.checked112' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalShell00
+replaying InnerDataHistoricalShell00
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalShell01.olean InnerDataHistoricalShell01.lean
+'M2Inner.Data.InnerDataHistoricalShell01.checked128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalShell01.checked240' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalShell01
+replaying InnerDataHistoricalShell01
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent00.olean InnerDataHistoricalTent00.lean
+'M2Inner.Data.InnerDataHistoricalTent00.checked0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent00.checked112' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent00
+replaying InnerDataHistoricalTent00
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent01.olean InnerDataHistoricalTent01.lean
+'M2Inner.Data.InnerDataHistoricalTent01.checked128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent01.checked240' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent01
+replaying InnerDataHistoricalTent01
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent02.olean InnerDataHistoricalTent02.lean
+'M2Inner.Data.InnerDataHistoricalTent02.checked256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked304' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked320' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked336' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked352' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent02.checked368' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent02
+replaying InnerDataHistoricalTent02
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent03.olean InnerDataHistoricalTent03.lean
+'M2Inner.Data.InnerDataHistoricalTent03.checked384' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked416' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked432' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked448' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked464' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent03.checked496' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent03
+replaying InnerDataHistoricalTent03
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent04.olean InnerDataHistoricalTent04.lean
+'M2Inner.Data.InnerDataHistoricalTent04.checked512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked528' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked544' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked560' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked576' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked592' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked608' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent04.checked624' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent04
+replaying InnerDataHistoricalTent04
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent05.olean InnerDataHistoricalTent05.lean
+'M2Inner.Data.InnerDataHistoricalTent05.checked640' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked656' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked672' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked688' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked704' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent05.checked752' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent05
+replaying InnerDataHistoricalTent05
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent06.olean InnerDataHistoricalTent06.lean
+'M2Inner.Data.InnerDataHistoricalTent06.checked768' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked784' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked816' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked832' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked848' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked864' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent06.checked880' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent06
+replaying InnerDataHistoricalTent06
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHistoricalTent07.olean InnerDataHistoricalTent07.lean
+'M2Inner.Data.InnerDataHistoricalTent07.checked896' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked912' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked928' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked944' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked960' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked976' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHistoricalTent07.checked1008' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHistoricalTent07
+replaying InnerDataHistoricalTent07
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid00.olean InnerDataHybrid00.lean
+'M2Inner.Data.InnerDataHybrid00.checked0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid00.checked112' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid00
+replaying InnerDataHybrid00
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid01.olean InnerDataHybrid01.lean
+'M2Inner.Data.InnerDataHybrid01.checked128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid01.checked240' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid01
+replaying InnerDataHybrid01
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid02.olean InnerDataHybrid02.lean
+'M2Inner.Data.InnerDataHybrid02.checked256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked304' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked320' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked336' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked352' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid02.checked368' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid02
+replaying InnerDataHybrid02
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid03.olean InnerDataHybrid03.lean
+'M2Inner.Data.InnerDataHybrid03.checked384' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked416' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked432' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked448' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked464' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid03.checked496' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid03
+replaying InnerDataHybrid03
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid04.olean InnerDataHybrid04.lean
+'M2Inner.Data.InnerDataHybrid04.checked512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked528' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked544' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked560' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked576' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked592' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked608' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid04.checked624' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid04
+replaying InnerDataHybrid04
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid05.olean InnerDataHybrid05.lean
+'M2Inner.Data.InnerDataHybrid05.checked640' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked656' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked672' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked688' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked704' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid05.checked752' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid05
+replaying InnerDataHybrid05
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid06.olean InnerDataHybrid06.lean
+'M2Inner.Data.InnerDataHybrid06.checked768' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked784' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked816' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked832' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked848' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked864' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid06.checked880' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid06
+replaying InnerDataHybrid06
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataHybrid07.olean InnerDataHybrid07.lean
+'M2Inner.Data.InnerDataHybrid07.checked896' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked912' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked928' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked944' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked960' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked976' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataHybrid07.checked1008' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataHybrid07
+replaying InnerDataHybrid07
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell00.olean InnerDataNewShell00.lean
+'M2Inner.Data.InnerDataNewShell00.checked0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell00.checked112' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell00
+replaying InnerDataNewShell00
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell01.olean InnerDataNewShell01.lean
+'M2Inner.Data.InnerDataNewShell01.checked128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked176' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked208' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell01.checked240' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell01
+replaying InnerDataNewShell01
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell02.olean InnerDataNewShell02.lean
+'M2Inner.Data.InnerDataNewShell02.checked256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked272' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked288' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked304' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked320' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked336' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked352' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell02.checked368' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell02
+replaying InnerDataNewShell02
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell03.olean InnerDataNewShell03.lean
+'M2Inner.Data.InnerDataNewShell03.checked384' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked416' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked432' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked448' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked464' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked480' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell03.checked496' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell03
+replaying InnerDataNewShell03
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell04.olean InnerDataNewShell04.lean
+'M2Inner.Data.InnerDataNewShell04.checked512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked528' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked544' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked560' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked576' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked592' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked608' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell04.checked624' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell04
+replaying InnerDataNewShell04
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell05.olean InnerDataNewShell05.lean
+'M2Inner.Data.InnerDataNewShell05.checked640' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked656' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked672' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked688' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked704' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked720' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell05.checked752' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell05
+replaying InnerDataNewShell05
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell06.olean InnerDataNewShell06.lean
+'M2Inner.Data.InnerDataNewShell06.checked768' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked784' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked800' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked816' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked832' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked848' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked864' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell06.checked880' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell06
+replaying InnerDataNewShell06
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell07.olean InnerDataNewShell07.lean
+'M2Inner.Data.InnerDataNewShell07.checked896' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked912' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked928' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked944' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked960' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked976' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked992' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.InnerDataNewShell07.checked1008' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell07
+replaying InnerDataNewShell07
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataNewShell08.olean InnerDataNewShell08.lean
+'M2Inner.Data.InnerDataNewShell08.checked1024' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataNewShell08
+replaying InnerDataNewShell08
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataZOldShell.olean InnerDataZOldShell.lean
+'M2Inner.Data.OldShellAudit.take_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.OldShellAudit.all_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.OldShellAudit.count' depends on axioms: [propext]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataZOldShell
+replaying InnerDataZOldShell
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataZOldTent.olean InnerDataZOldTent.lean
+'M2Inner.Data.OldTentAudit.all_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Inner.Data.OldTentAudit.count' depends on axioms: [propext]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataZOldTent
+replaying InnerDataZOldTent
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataZShell.olean InnerDataZShell.lean
+'M2Inner.Data.ShellAudit.all_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataZShell
+replaying InnerDataZShell
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataZZHistorical.olean InnerDataZZHistorical.lean
+'M2Closure.Cloud.historical_shell_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Closure.Cloud.historical_tent_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataZZHistorical
+replaying InnerDataZZHistorical
+[exit 0]
+$ /home/runner/.elan/bin/lean -j 2 -DwarningAsError=true -o /m2_olean/InnerDataZZRay.olean InnerDataZZRay.lean
+'M2Closure.Cloud.actual_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Closure.Cloud.actual_strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 0]
+$ /home/runner/.elan/bin/leanchecker -v InnerDataZZRay
+replaying InnerDataZZRay
+[exit 0]
+PASS: 36 tracked and 34 generated modules compiled sequentially and replayed

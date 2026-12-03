@@ -39,10 +39,12 @@ git log --all --oneline -- research/m2_stein_closure research/m2_m3_sharp_closur
 
 ## 复核入口
 
-GitHub Actions 在 Ubuntu 24.04 上使用 Lean 4.36.0 和 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。编译与逐模块重放均为串行。下面是该工作流中使用的复核入口，Python 仅需标准库。
+GitHub Actions 在 Ubuntu 24.04 上使用 Lean 4.36.0 和 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。编译（`-DwarningAsError=true`）与逐模块 `leanchecker -v` 重放均为串行。下面是该工作流中使用的复核入口，Python 仅需标准库。
 
 ~~~sh
 python3 -B verify_all.py --log LEAN_CHECK.txt
 ~~~
+
+全量云端核验已于 [GitHub Actions Run 47018405234](https://github.com/20171806011/EM-FloatFormer/actions/runs/47018405234)（提交 `c2d0fc8`）100% 通过：串行编译、公理审计（仅限标准公理 `[propext, Classical.choice, Quot.sound]`，零 `sorry`/自定义公理）并 `leanchecker -v` 重放全部 **36 个跟踪模块与 34 个生成模块（共 70 个模块、483 条定理）**，其中包括内层 3,072 步梯形递推到真实高斯重叠 $H$ 的连接（`InnerReduction`/`InnerNode`）、历史壳/三角实积分定理（`HistoricalClosure`、`InnerDataZZHistorical.historical_shell_integral` / `historical_tent_integral`）、新壳 1,025 节点实积分严格余量定理（`CertifiedShell`/`AuditedShell`、`InnerDataZZRay.actual_integral` / `actual_strict_margin`）、非对称单格实解释（`HybridCell`）及连续源组合下界（`AssemblyM2`）。
 
 各项 Lean 定理的输入、连续模型的书面环节及整数积分的核验边界详见覆盖表。[核验范围](COVERAGE.md) · [逐模块运行记录](LEAN_CHECK.txt) · [工作流](../../.github/workflows/dec03-m2-lean-ci.yml)
