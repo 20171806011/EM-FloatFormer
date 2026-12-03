@@ -1,0 +1,91 @@
+name: M9 Lean closure
+on:
+  push:
+    branches: [research/dec03-m9-closure]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+      MATHLIB_COMMIT: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      M9: research/m9_target_calibration
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Identify direct Mathlib imports
+        id: imports
+        run: |
+          set -euo pipefail
+          sed -nE 's/^(public +)?import +(Mathlib[.][A-Za-z0-9_.]+).*$/\2/p' "$M9"/*.lean |
+            sort -u > "$RUNNER_TEMP/m9-imports"
+          test -s "$RUNNER_TEMP/m9-imports"
+          cat "$RUNNER_TEMP/m9-imports"
+          echo "digest=$(sha256sum "$RUNNER_TEMP/m9-imports" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Elan and Lean
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: m9-ubuntu-24.04-elan-lean-v4.36.0
+
+      - name: Install Lean 4.36.0
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+              sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          lean --version
+
+      - name: Check out pinned Mathlib
+        run: |
+          set -euo pipefail
+          git init -q "$HOME/mathlib_v436"
+          git -C "$HOME/mathlib_v436" remote add origin https://github.com/leanprover-community/mathlib4.git
+          git -C "$HOME/mathlib_v436" fetch --depth=1 origin "$MATHLIB_COMMIT"
+          git -C "$HOME/mathlib_v436" checkout --detach FETCH_HEAD
+          test "$(git -C "$HOME/mathlib_v436" rev-parse HEAD)" = "$MATHLIB_COMMIT"
+
+      - name: Restore Mathlib objects and dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/mathlib_v436/.lake
+          key: m9-linux-mathlib-${{ env.MATHLIB_COMMIT }}-${{ steps.imports.outputs.digest }}
+
+      - name: Fetch the precompiled dependency closure
+        run: |
+          set -euo pipefail
+          cd "$HOME/mathlib_v436"
+          mapfile -t imports < "$RUNNER_TEMP/m9-imports"
+          lake exe cache get "${imports[@]}"
+          lp=$(lake env printenv LEAN_PATH)
+          # Lake can emit search paths relative to its checkout.
+          MATHLIB_LP=$(tr ':' '\n' <<< "$lp" | while IFS= read -r p; do realpath -m "$p"; done | paste -sd: -)
+          echo "MATHLIB_LP=$MATHLIB_LP" >> "$GITHUB_ENV"
+
+      - name: Verify finite examples
+        working-directory: research/m9_target_calibration
+        run: python3 -B verify.py --check verification.json
+
+      - name: Compile, audit axioms and replay every module
+        working-directory: research/m9_target_calibration
+        run: python3 -B check.py --record
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m9-verification
+          path: |
+            research/m9_target_calibration/LEAN_CHECK.txt
+            research/m9_target_calibration/verification.json
+          if-no-files-found: error

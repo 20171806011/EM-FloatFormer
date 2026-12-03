@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Compile local proofs from source, audit their printed axioms, replay, and enumerate."""
+"""Build M9 in isolation, inspect kernel dependencies, replay and check the examples."""
+import argparse
+import json
 import os
 import re
 import subprocess
@@ -8,67 +10,124 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-MODULES = (
-    "Envelope", "Fiber", "Grid", "Bridge", "Refinement", "Adaptive",
-    "Limits", "Statistical", "Readout", "GateExample",
-)
+MATHLIB_COMMIT = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 TRUSTED = {"propext", "Classical.choice", "Quot.sound"}
+FORBIDDEN = re.compile(r"\b(sorry|sorryAx|admit|native_decide|implemented_by|axiom)\b")
 
 
-def run(command, env, label):
-    print("$ " + label, flush=True)
-    result = subprocess.run(command, cwd=ROOT, env=env, text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    print(result.stdout, end="", flush=True)
-    result.check_returncode()
-    return result.stdout
+def sources():
+    """Order every local source by its actual local imports."""
+    pending = {}
+    files = {p.stem: p for p in sorted(ROOT.glob("*.lean"))}
+    for name, path in files.items():
+        src = path.read_text(encoding="utf-8")
+        if src.startswith("\ufeff") or FORBIDDEN.search(src):
+            raise ValueError(f"Forbidden proof token or BOM in {path.name}")
+        imports = re.findall(r"^(?:public\s+)?import\s+([\w.]+)", src, re.M)
+        pending[name] = set(imports) & files.keys()
+    done = []
+    while pending:
+        ready = sorted(name for name, deps in pending.items() if deps.issubset(done))
+        if not ready:
+            raise ValueError(f"Cyclic module imports: {pending}")
+        done.extend(ready)
+        for name in ready:
+            del pending[name]
+    return done
 
 
-def audit(source, output):
-    namespaces, names, requested = [], [], []
-    for line in source.splitlines():
-        if m := re.match(r"^namespace ([\w.]+)$", line):
-            namespaces.append(m.group(1))
-        elif re.fullmatch(r"end [\w.]+", line):
-            namespaces.pop()
-        elif m := re.match(r"^theorem ([\w.]+)", line):
-            names.append(".".join([*namespaces, m.group(1)]))
-        elif m := re.match(r"^#print axioms ([\w.]+)$", line):
-            requested.append(".".join([*namespaces, m.group(1)]))
-    if sorted(names) != sorted(requested):
-        raise RuntimeError(f"Theorem/print mismatch: {names}, {requested}")
-    entries = re.findall(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",
-                         output, re.MULTILINE)
+def audit(path, output):
+    scopes, public, requested = [], set(), []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if m := re.fullmatch(r"namespace\s+([\w.]+)", line):
+            scopes.append(m[1])
+        elif m := re.fullmatch(r"(?:(?:public|noncomputable)\s+)*section(?:\s+([\w.]+))?", line):
+            scopes.append("")
+        elif re.fullmatch(r"end(?:\s+[\w.]+)?", line):
+            scopes.pop()
+        elif m := re.match(r"^(?:protected\s+)?(?:theorem|lemma)\s+([\w.]+)", line):
+            public.add(".".join(filter(None, [*scopes, m[1]])))
+        elif m := re.fullmatch(r"#print axioms\s+([\w.]+)", line):
+            requested.append(".".join(filter(None, [*scopes, m[1]])))
+    entries = re.findall(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: "
+                         r"\[([^\]]*)\])$", output, re.M)
     if len(entries) != len(requested):
-        raise RuntimeError("Incomplete axioms output")
-    for expected, (qualified_name, axioms) in zip(requested, entries):
-        actual = set(axioms.split(", ")) if axioms else set()
-        if qualified_name != expected or actual - TRUSTED:
-            raise RuntimeError(f"Unexpected audit line for {expected}: {qualified_name}, {actual}")
-    return len(names)
+        raise ValueError(f"{path.name}: expected {len(requested)} audits, got {len(entries)}")
+    for expected, (name, axioms) in zip(requested, entries):
+        used = set(axioms.split(", ")) if axioms else set()
+        if not (expected == name or name.endswith("." + expected)) or used - TRUSTED:
+            raise ValueError(f"{path.name}: unexpected kernel dependencies: {name}, {used}")
+    audited = {name for name, _ in entries}
+    if not public.issubset(audited):
+        raise ValueError(f"{path.name}: missing audits for {sorted(public-audited)}")
+    return len(public)
 
 
 def main():
-    prefix = Path(subprocess.check_output(["lean", "--print-prefix"], cwd=ROOT, text=True).strip())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", action="store_true", help="replace LEAN_CHECK.txt on success")
+    args = parser.parse_args()
     env = os.environ.copy()
-    env["PATH"] = str(prefix / "bin") + os.pathsep + env["PATH"]
-    version = run(["lean", "--version"], env, "lean --version")
+    bindir = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip()) / "bin"
+    messages = []
+
+    def log(message):
+        print(message, flush=True)
+        messages.append(message)
+
+    def run(args, display):
+        log("$ " + display)
+        result = subprocess.run(args, cwd=ROOT, env=env, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, encoding="utf-8")
+        output = result.stdout.rstrip()
+        if output:
+            log(output)
+        result.check_returncode()
+        return output
+
+    lean, checker = bindir / "lean", bindir / "leanchecker"
+    version = run([lean, "--version"], "lean --version")
     if "version 4.36.0," not in version:
-        raise RuntimeError("This proof bundle pins Lean 4.36.0")
-    with tempfile.TemporaryDirectory() as build:
-        env["LEAN_PATH"] = build
-        print("BUILD is a fresh temporary directory. LEAN_PATH=$BUILD.")
-        count = 0
-        for mod in MODULES:
-            source = mod + ".lean"
-            args = ["lean", "--trust=0", "-DwarningAsError=true", "-o", f"{build}/{mod}.olean", source]
-            log = run(args, env, f"lean --trust=0 -DwarningAsError=true -o $BUILD/{mod}.olean {source}")
-            count += audit((ROOT / source).read_text(encoding="utf-8"), log)
-        for mod in MODULES:
-            run(["leanchecker", "-v", mod], env, "leanchecker -v " + mod)
-    print(f"Kernel compilation, replay, and axiom audit passed for {count} named theorems.")
-    run([sys.executable, "-B", "verify.py", "--check", "verification.json"], env,
-        "python3 -B verify.py --check verification.json")
+        raise RuntimeError("M9 requires Lean 4.36.0.")
+    revision = run(["git", "-C", Path.home() / "mathlib_v436", "rev-parse", "HEAD"],
+                   "git -C ~/mathlib_v436 rev-parse HEAD")
+    if revision != MATHLIB_COMMIT:
+        raise ValueError("The Mathlib checkout differs from the pinned v4.36.0 revision.")
+    modules = sources()
+    with tempfile.TemporaryDirectory(prefix="m9_olean_") as temp:
+        build = Path(temp)
+        env["LEAN_PATH"] = str(build) + os.pathsep + env["MATHLIB_LP"]
+        log("LEAN_PATH=$BUILD:$MATHLIB_LP (precompiled dependencies)")
+        audited = {}
+        for mod in modules:
+            args_lean = ["-j1", "-DwarningAsError=true", "-o",
+                         str(build / (mod + ".olean")), mod + ".lean"]
+            output = run([lean, *args_lean],
+                         f"lean -j1 -DwarningAsError=true -o $BUILD/{mod}.olean {mod}.lean")
+            audited[mod] = audit(ROOT / (mod + ".lean"), output)
+        for mod in modules:
+            run([checker, "-v", mod], "leanchecker -v " + mod)
+    log(f"Compiled and replayed {len(modules)} modules; audited {sum(audited.values())} public theorems/lemmas.")
+    run([sys.executable, "-B", "verify.py", "--check", "verification.json"],
+        "python -B verify.py --check verification.json")
+    results_path = ROOT / "verification.json"
+    results = json.loads(results_path.read_text(encoding="utf-8"))
+    formal = dict(lean="4.36.0", mathlib="v4.36.0", mathlib_commit=revision, warning_as_error=True,
+                  replayed_modules=modules, audited_public_declarations=audited,
+                  permitted_axioms=sorted(TRUSTED))
+    if args.record:
+        run_url = f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
+        log(f"GitHub Actions: {run_url} (attempt {env['GITHUB_RUN_ATTEMPT']}, ubuntu-24.04)")
+        log(f"Verified checkout: {env['GITHUB_SHA']}")
+        results["cloud_run"] = dict(url=run_url, attempt=int(env["GITHUB_RUN_ATTEMPT"]),
+                                    commit=env["GITHUB_SHA"], runner="ubuntu-24.04")
+        results["formal_verification"] = formal
+        results_path.write_text(json.dumps(results, indent=2, sort_keys=True) + "\n",
+                                encoding="utf-8", newline="\n")
+        (ROOT / "LEAN_CHECK.txt").write_text("\n".join(messages) + "\n", encoding="utf-8",
+                                             newline="\n")
+    elif results.get("formal_verification") != formal:
+        raise ValueError("The archived module replay or theorem counts differ from this run.")
 
 
 if __name__ == "__main__":

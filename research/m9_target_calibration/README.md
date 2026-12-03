@@ -1,112 +1,105 @@
-# M9 · 目标设备失真范围可估吗？需要再测哪些频点？
+# M9 · 从目标机参考读数到安全反馈
 
-**在给定相邻频点幅值变化上限的离散模型中，未知失真预算可以由目标设备的参考读数夹住，两个端点都有相容设备达到。** 对峰值预算，读数允许误差 $e$ 时，固定设计在最坏读数下的歧义宽度恰为 $2e+\rho$，其中 $\rho$ 是离最近参考频点最远的格点距离。对进入安全迁移锥所用的二范数，可以直接计算平方能量的精确端点。五频点例中，只需再测中点便能决定是否进入锥，另四个点中的任何一个都办不到。
+目标机的校准偏置可以从反馈中扣除。读数给出区间 \([9,11]\) 时，扣除中点 10 把该行的失真半径从 11 降到 1。以信号半径 2、未来任务偏置界 11、噪声方差 1 为例，原点球的极小极大决策是零反馈。中心化后的最优权重是 1，最坏均方误差从 169 降到 145。两次决策使用同一个未来任务偏置界。[绝对风险证明](AbsoluteTransfer.lean)
 
-## 起点与已有证据
+另有一个七频点例说明，探测策略的价值取决于要回答的问题。对于最坏峰值歧义宽度，即便探测点可以随读数改变，任意初始设计都有一个固定补测方案达到同样的最优值。对于平方能量是否小于 40，在给定的两种旧读数下按读数再选一个点，可以判定与任一记录相容的全部设备。预先固定同一个额外频点时，七个候选地址逐个都有反例。[自适应证明](MultiGapAdaptive.lean)
 
-2026-12-02 从原仓库执行 `git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'`，另用 `git ls-remote --heads origin` 比对。开始时有 79 个分支头，`research/dec02-m9-math` 尚未出现。交付分支以远端 main `26174d029899674a6e0844bcbc3f8ab0b060073e` 为父提交。在独立分支的确切版本阅读下列证据。
+## 观测协议与 U5 风险
 
-| 已有材料 | 与本题的关系 |
-|---|---|
-| [固定 U5 理论 §3](https://github.com/20171806011/EM-FloatFormer/blob/67d3ff766277cc1e664b1a362955fb010e974b7b/research/deconfounded_ssl_and_safe_transfer/THEORY.md) · [验证代码](https://github.com/20171806011/EM-FloatFormer/blob/67d3ff766277cc1e664b1a362955fb010e974b7b/research/deconfounded_ssl_and_safe_transfer/verify.py#L1179) | 固定 SHA 也是该分支头。继承 3b 的已知预算判据与 3d 的列空间盲区。检验的误报控制以给定预算为前提。两方向代码模拟失真并给 `B_mis` 赋 0.42、0.45，未从陌生目标机反推出这两个值。 |
-| [总索引](https://github.com/20171806011/EM-FloatFormer/blob/26174d029899674a6e0844bcbc3f8ab0b060073e/docs/OPEN_QUESTIONS.md) · [Stage 8 数学](https://github.com/20171806011/EM-FloatFormer/blob/e2a7a4227a2ec264142f2d0765bf44b5362e6f91/research/stage8_math_optimal/theory/M9_M5_FEEDBACK_IDENT.md) | 索引记录七参数指定导频模型和 CTTC→Pluto 指定方向的 GLS 收益 +0.00429。该读数未给第二个目标设备的失真预算。 |
-| [观测到算子，330c452](https://github.com/20171806011/EM-FloatFormer/blob/330c452f9d0c7e4f237b981796f853c7df2bf5af/research/observation_to_operator/README.md) · [Stage 10，a2f665f](https://github.com/20171806011/EM-FloatFormer/blob/a2f665f2eed0fc1735e5d210b6b3b1c7583613f8/research/stage10/README.md) | 两个分支头均晚于 U5 固定提交。前者已有独立频点的导频全覆盖判别与有界噪声最优预测误差，单次 Wi-Fi 录制中更新单点后逐点命中上升、整组排序下降。后者在该版本建立数据合约。本轮研究目标参考测量怎样确定**失真幅值预算**。 |
-| [AGY2，e5f63b5](https://github.com/20171806011/EM-FloatFormer/blob/e5f63b5de7bc89be6b58672ea5d52919f3617019/research/calibration_and_attribution/README.md) | 已有关于跨会话平均收益及独立会话数量的统计界。这里的确定性量词是同一已测目标设备的所有相容幅值剖面。 |
+使用工作状态、增益和频带固定的目标机参考输入，记录地址 \(s_i\) 和扣除理想响应后的 \(y_i\)。参考和反馈行须共享剖面及单位。每个读数可以来自一次单音测量，或来自多音采集中对应的频点。校准后的反馈为 \(y_{\rm fb}-\hat\delta\)。被动目标数据的列空间歧义、只给源记录时失真的不可辨识性以及未知变化率时的全测下界，仍由原 M9 见证给出。[Limits.lean](Limits.lean)
 
-点值的上下锥延拓有经典来源。本轮的新增内容是它在 M9 噪声校准记录上的可达预算、保留旧频点时的最少补测数、任务阈值与不可区分设备见证。 [McShane (1934)](https://doi.org/10.1090/S0002-9904-1934-05978-0)
+U5 在 \(y=O\theta+\delta+\varepsilon\)、目标 \(\langle v,\theta\rangle+b\) 下比较线性反馈和零反馈。3b-I 对有界信号取最坏绝对 MSE，原点球的严格收益条件是 \(B^2<\tau=R^2\|Ov\|^2/\|v\|^2\)，其中 \(R>0,\ v\ne0\)。3b-II 对信号先验取平均，对失真和任务偏置取最坏值，比较同一设备上的超额风险。两种风险使用不同的权重。下文给出的闭式逐行权重适用于单位观测增益、逐坐标预测和平方损失求和；一般混合算子 \(O\) 下 U5 的任务锥仍保留其算子依赖。未来任务偏置使用单独的界 \(T\)。要把它也缩为 \(L_{\rm new}\|r\|\)，需要未来任务本身满足残差尺度上的界。[固定版本 U5 理论 §3](https://github.com/20171806011/EM-FloatFormer/blob/67d3ff766277cc1e664b1a362955fb010e974b7b/research/deconfounded_ssl_and_safe_transfer/THEORY.md) · [U5 Lean 定义与定理 14–18](https://github.com/20171806011/EM-FloatFormer/blob/67d3ff766277cc1e664b1a362955fb010e974b7b/research/deconfounded_ssl_and_safe_transfer/DeconfoundedSafeTransfer.lean)
 
-## 两类原有观测各留下什么歧义
+## 实数区间与复数增益
 
-在 U5 的 $y=O\theta+\delta+\epsilon$ 中，$P_\perp O=0$。把 $\delta$ 的列空间分量移入合适的 $\theta$ 后，旧读数可以完全相同。下例额外固定完整源设备记录。取 $O=v=1,\ R>0$ 为整数，无噪，$y_\text{目标}=R$。两个世界的 $(\theta,\delta_\text{目标})$ 分别取 $(R,0)$、$(0,R)$。在每个世界选源设备失真为同一给定源记录减去该世界的共同信号，所有源读数逐项相同。目标读数都允许零残差的有界信号拟合。使用真实目标幅值作球半径时，$B<R$ 却一真一假。固定 $R$ 后，单次被动读数仍给粗界 $B\le |y|+R$。若连目标读数也没有，固定 $\theta=0$ 和全部源读数仍容许任意目标常值失真。[Limits.lean](Limits.lean)
+给定伪度量 \(D\)、有限非空探测索引、候选 \(L\ge0\) 和误差界 \(e\ge0\)，允许重复测量同一位置。有符号实剖面的包络是
 
-新增观测采用目标机上的民用台架参考。例如，在固定增益、频带、幅度和工作状态下，通过有线标准源和已知衰减路径输入已知信号，减去理想响应，记录残差幅值。观测单位是**一个频点的一次标量幅值读数**。一次扫频或一次多音采集可能同时提供多个此类读数。模型假设参考残差与将要认证的反馈行共享同一稳定剖面。一个另外的未知通道、未知参考增益或换挡后的读数，不能直接满足这个假设。
+\[
+\ell(x)=\max_i\{y_i-e-LD(x,s_i)\},\qquad
+u(x)=\min_i\{y_i+e+LD(x,s_i)\}.
+\]
 
-## 一份记录能确定的范围
+存在满足全部约束的实剖面，当且仅当每对读数满足 \(|y_i-y_j|\le 2e+L D(s_i,s_j)\)。每个相容剖面逐点处于这两个包络之间，而且 \(\ell,u\) 各自就是一份同时满足全部读数的剖面。零距离读数必须相差至多 \(2e\)。其余读数给出候选速率下限 \(\max_{D_{ij}>0} (|y_i-y_j|-2e)_+/D_{ij}\)，没有正距离对时取零。通过检验说明存在相容剖面，未测频点仍可隐藏更陡的真实变化。[SmoothAndSubGaussian.lean](SmoothAndSubGaussian.lean) · [McShane 延拓](https://doi.org/10.1090/S0002-9904-1934-05978-0)
 
-$X$ 是有限非空频点集，$s_i\in X$ 是非空测量序列，可以重复。剖面 $d:X\to\mathbb N$ 表示目标失真幅值，以格为单位。距离 $D:X\times X\to\mathbb N$ 对称、满足三角不等式、自距为零。误差界 $e$ 和下文的宽度 $W$ 均为非负整数。给定 $|d(x)-d(z)|\le D(x,z)$ 及 $|y_i-d(s_i)|\le e$，读数 $y_i$ 为非负整数。普通频率网格是 $X=\{0,\ldots,H\}$、$D(x,z)=|x-z|$。一格的距离和幅值，以及“相邻最多变化一格”，必须由目标工况给定。以下论证没有从稀疏读数拟合这个上限。对有符号或复数残差，$d$ 可表示其模，精确结论只涉及幅值模型。
+令 \(m_j=(\ell_j+u_j)/2,\ r_j=(u_j-\ell_j)/2\)。残差满足 \(|\delta_j-m_j|\le r_j\)。任何其他中心至少要覆盖相距 \(2r_j\) 的两个端点，所需半径至少是 \(r_j\)。因此中心化后的最坏二范数等于 \(\sqrt{\sum_j r_j^2}=\|u-\ell\|_2/2\)。取整条上包络即可同时达到。一般有符号区间的原点半径为 \(B_j=\max(|\ell_j|,|u_j|)=r_j+|m_j|\)，从而 \(\|r\|_2\le\|B\|_2\)，有一个非零中点即严格。原 M9 幅值满足 \(0\le\ell_j\le u_j\)，此时 \(B_j=u_j\)。若允许负数，只取上端点会漏掉可行残差，例如 \([-10,1]\) 的中心半径为 5.5，原点半径为 10。对于 U5 的同一个 \(\tau\)，当 \(\sum r_j^2<\tau\le\sum B_j^2\) 时，中心化恰好多认证了这一段。[CenteredTransfer.lean](CenteredTransfer.lean) · [原幅值能量门](Readout.lean)
 
-一份记录与模型相容，当且仅当对所有 $i,j$ 有
-$$
- |y_i-y_j|\le 2e+D(s_i,s_j).
-$$
-两次在同点的读数差超过 $2e$ 就足以驳回假设。对相容记录定义
-$$
- \ell(x)=\max_i [y_i-e-D(x,s_i)]_+,\qquad
- u(x)=\min_i [y_i+e+D(x,s_i)] .
-$$
-三角不等式使两个包络都满足变化率约束。每个相容世界都满足 $\ell\le d\le u$。在每个样本位置用该点自己的锥，再用相容性的成对不等式，得到上下包络本身也满足所有读数。故任意坐标单调的整数预算 $F$ 均有**精确可达端点** $F(\ell),F(u)$。离散平方能量的中间值可以缺失。[Fiber.lean](Fiber.lean)
+复数读数满足 \(\|\delta(x)-\delta(z)\|\le LD(x,z)\)、\(\|y_i-\delta(s_i)\|\le e\)。三角不等式逐点给出
 
-可保存原始 $(s_i,y_i)$ 与点位、误差单位、工况标识，后续才选要问的频点或预算。计算 $\ell(x),u(x)$ 的两个取极值索引直接定位原参考记录。同一状态下再测 $x$，新幅值读数的精确最小、最大可能值分别为 $[\ell(x)-e]_+$、$u(x)+e$。这个预测只涉及新的参考读数。未知载荷的原始复波形及相位解释尚无相应读出定理。[Readout.lean](Readout.lean)
+\[
+ \delta(x)\in K_x=\bigcap_i\overline B_{\mathbb C}(y_i,e+LD(x,s_i)).
+\]
 
-## 把可达端点接回已知预算安全锥
+每个非空透镜 \(K_x\) 存在最小外接圆盘。证明在一个已知可行半径以下，对中心和半径的紧可行集取最小值。扣除该中心即可使用圆盘半径。例中半径 5、中心 \(7+2i,13+2i\) 的两个圆盘相交，交集的切比雪夫中心为 \(10+2i\)，半径为 4。上下两个相距 8 的交点给出下界。逐行最坏风险在**外接圆盘的直积**上精确达到；透镜的形状及不同频点的耦合可能进一步降低真实风险。实数的成对相容性等价式没有在这里外推到复平面。[CenteredTransfer.lean](CenteredTransfer.lean) · [离散数值核对](verification.json)
 
-取反馈模型所用的行地址 $x_1,\ldots,x_m$，按出现次数计入 $Q(d)=\sum_j d(x_j)^2$。当行残差幅值确为这些 $d(x_j)$ 时，U5 的二范数平方等于 $Q$。$Q(u)$ 是包含这份记录所许可残差向量的**最小原点中心球的平方半径**，由一个相容目标同时达到每一行的上界。因而无需把峰值乘以 $\sqrt m$ 来估算二范数。
+## 最优权重、最坏风险与严格门限
 
-继承 U5 3b-I 的 $R>0,\ v\ne0$ 等假设，令 $\tau=R^2\|Ov\|_2^2/\|v\|_2^2$。已知预算球上的严格最坏绝对风险收益要求 $B^2<\tau$。所得判定如下。
+以已知锚点为坐标原点，用 \(w\in[0,1]\) 加权基线已扣除的目标反馈。设每行噪声方差 \(V\ge0\)，噪声零均值且满足风险分解所需的不相关条件。使用复数时，平方误差取模平方。实数符号和复平面相位都允许对手选择最坏方向。
 
-| 记录给出的判定 | 条件 |
-|---|---|
-| 最小原点中心包含球满足严格收益判据；所有相容设备按实际幅值定半径也通过 | $Q(u)<\tau$ |
-| 所有相容设备按实际幅值定半径都无法通过该严格判据 | $\tau\le Q(\ell)$ |
-| 同一记录兼容相反的判定，两个包络就是见证 | $Q(\ell)<\tau\le Q(u)$ |
+**U5 3b-I 的逐行绝对风险。** 信号半径为 \(R\)、校准残差半径为 \(r\)、未来任务偏置界为 \(T\)。它们的最坏偏置方向可对齐，真实角点 \((-R,r,-T)\) 对每行同时达到
 
-U5 3b-II 若采用其信号先验等原假设，比较量换成 $\|O P_0v\|_2>L_{\rm new}B^2$，仍可代入 $Q(u)$。这些是对**旧球判据与旧风险定义**的认证。3b-I 比较反馈和零反馈在同一个球上分别取到的最大风险。对单个设备、单个包的实际误差降幅，以及直接利用剖面结构重做的全局最优估计器，本结果都没有给出保证。参考读数用于选球和权重时，给定参考记录后，后续反馈噪声须保持 U5 的矩条件。3b-II 还须保持信号的条件零均值、条件协方差 $P_0$ 及其与后续噪声的独立性。例如，固定目标剖面，独立于物理信号和后续反馈噪声采集台架参考，并保留上游信号与噪声假设。有理平方阈值 $p/q,\ q>0$ 的新端点比较已在 Lean 中交叉相乘核验；实数矩阵风险优化沿用上游书面结论。[Readout.lean](Readout.lean) · [U5 定理 3b–3c](https://github.com/20171806011/EM-FloatFormer/blob/67d3ff766277cc1e664b1a362955fb010e974b7b/research/deconfounded_ssl_and_safe_transfer/THEORY.md)
+\[
+ F(w)=((1-w)R+wr+T)^2+Vw^2=C-2Dw+Aw^2,\qquad
+ C=(R+T)^2,\quad D=(R+T)(R-r),\quad A=(R-r)^2+V .
+\]
 
-## 为峰值预算达到指定精度，最少再测多少点
+最优权重在 \(D\le0\) 时为 0，在 \(0<D\) 且 \(A\le D\) 时为 1，其余情形为 \(D/A\)。对应的最小 MSE 分别为 \(C,\ C-2D+A,\ C-D^2/A\)。共享权重时先把所有行的 \(A,D,C\) 分别求和再使用公式，严格收益当且仅当 \(\sum D_j>0\)。逐行加权时逐行取极小值再求和，严格收益当且仅当某一行的 \(D_j>0\)。零曲率也在分支定义内。[AbsoluteTransfer.lean](AbsoluteTransfer.lean)
 
-这里的精度 $W$ 是所有相容峰值 $B_\infty=\max_x d(x)$ 的**最大值减最小值**。对固定设计 $S$，记 $\rho=\max_x\min_i D(x,s_i)$。取高剖面的峰点，用其最近探针依次经过“一次空间偏差、两次读数误差、另一世界的峰值”，得到两峰值相差至多 $\rho+2e$。反过来，所有读数都取 $e$ 时，$d_0=0$ 和 $d_1(x)=2e+\min_i D(x,s_i)$ 同时相容，峰值恰差 $2e+\rho$。这是对所有可能转录的最坏宽度；收到具体读数后应使用前述上下包络。[Envelope.lean](Envelope.lean)
+**U5 3b-II 的先验平均风险。** 把信号半径换成中心信号的二阶矩 \(a\)。对手仍可选校准残差和未来任务偏置的相反方向。真实最坏 MSE 和相对于同一偏置的最坏超额 MSE 分别为 \(F(w)\) 和 \(F(w)-F(0)\)，其中
 
-在整数频带已有首尾参考点，排序后的相邻间隔为 $g_1,\ldots,g_m$。间隔内各格点到较近端点的距离，其最大值为 $\lfloor g_i/2\rfloor$。若 $W<2e$，即使每点反复测量也无法作出这种确定性保证。若 $W\ge2e$，令 $r=W-2e$。要求对这些旧位置和新位置上的所有可能读数都保证宽度 $W$。保留全部旧点并固定新位置，最少新增数为
-$$
- \boxed{\displaystyle k_{\min}=\sum_i\left\lfloor\frac{(g_i-1)_+}{2r+1}\right\rfloor .}
-$$
-每段切成 $j+1$ 个间隔需要 $g_i\le(j+1)(2r+1)$。从左端开始每隔 $2r+1$ 放一个点，末段取余，即可实现下界。零间隔贡献零。只有两个端点时，至多新增 $k$ 点可行当且仅当 $H\le(k+1)(2r+1)$。在只有两个已有端点的情形，即便每次看完读数再选择下一个点，并允许早停，所有读数恒为 $e$ 的路径上仍可构造以上两个世界；端点各覆盖最多 $r+1$ 个格点，额外点各覆盖最多 $2r+1$ 个，给出同一下界。[Grid.lean](Grid.lean) · [Bridge.lean](Bridge.lean) · [Refinement.lean](Refinement.lean) · [Adaptive.lean](Adaptive.lean)
+\[
+ F(w)=a(1-w)^2+Vw^2+(wr+T)^2,\quad
+ C=a+T^2,\quad A=a+V+r^2,\quad D=a-rT .
+\]
 
-例如，在 $0,\ldots,12$ 已测 $0,1,2,12$，$e=1$，希望 $W=3$。旧长间隔 10 必须切成至多 3 格的小段，故还要 **3 个点**。取 $5,8,11$ 即可。旧设计最坏宽度为 7，至多加两个点的最优宽度为 4。这个数是测量设计须对所有转录达标时的峰值预算成本。若已经给定某一组旧读数，或只关心某个二范数阈值，补测数可以更小。
+此处 \(D\le A\)，所以 \(w_*=(D)_+/A\)，\(F_*=C-(D)_+^2/A\)。当 \(A=0\) 时取 \(w_*=0\)，收益为零。共享权重和逐行权重分别使用 \(\sum_jD_j>0\) 和 \(\exists j,\ D_j>0\) 的严格门限。单行取 \(a=12,T=11,[\ell,u]=[9,11]\)，原点模型的 \(D=-109\)，中心模型的 \(D=1\)。这个例子保持了未来偏置界。若有独立依据取 \(T=L_{\rm new}r\)，则单行门限化为 \(a>L_{\rm new}r^2\)。[CenteredTransfer.lean](CenteredTransfer.lean)
 
-### 一个迁移决策只需要哪个点
+**同一任务由多行共同预测。** 设 \(a_j\) 是观测算子的行向量。实 Hilbert 空间中绝对风险的最坏偏置为
+\(R\|\sum_j w_j a_j-v\|+\sum_jr_j|w_j|+T\)。允许正负权重时，存在严格收益当且仅当某一行满足 \(R|\langle a_j,v\rangle|>r_j\|v\|\)；权重限于 \([0,1]\) 时去掉内积外的绝对值即可。例如，单位观测、任务仅取第一行、\(R=2,r=(1,20),T=0\)、单位噪声方差。半径平方 401 的外接球超过阈值 4，但取第一行反馈可把绝对 MSE 从 4 降至 2。[AbsoluteCone.lean](AbsoluteCone.lean)
 
-五个频点 $0,\ldots,4$，无噪，两端测得零。令 $O=I_5,\ R=2,\ v\ne0$，各频点各算一行，旧绝对风险锥恰要求 $Q<4$。端点相同的相容设备有 9 个。$Q$ 可取 $\{0,1,2,3,6\}$。
+在先验平均模型中，若 \(S\) 为对称半正定观测协方差，\(g\) 为目标互协方差，且 \(0\le w_j\le1\)，则同一任务偏置下最坏超额风险为
+\[
+ E(w)=w^\top(S+rr^\top)w-2(g-Tr)^\top w.
+\]
+存在严格收益当且仅当某个 \(g_j>Tr_j\)。设 \(H=S+rr^\top,d=g-Tr\)。在立方体的每个面上，将固定坐标代入 \((Hw)_j=d_j\) 求自由坐标。可行解在下边界须有 \((Hw-d)_j\ge0\)，在上边界须有 \((Hw-d)_j\le0\)。这个检验也适用于奇异协方差。数值例取 \(S_{11}=S_{22}=2,S_{12}=S_{21}=1,\ g=(4,7),r=(1,2),T=1\)，最优权重为 \((1/3,2/3)\)，最坏超额风险为 \(-13/3\)。以上固定 \(T\) 的精确值针对给定的联合不确定集合。若真实目标偏置还耦合于原始失真，精确性取决于同一最坏角点能否达到该偏置界；单独的上界仍可用于认证。[CoupledReadout.lean](CoupledReadout.lean)
 
-| 新的中点读数 $d(2)$ | 相容 $Q$ 值 | 旧球判定 |
-|---:|---|---|
-| 0 | 0、1、2 | 锥内 |
-| 1 | 1、2、3 | 锥内 |
-| 2 | 6 | 锥外 |
+## 保留旧测点后的自适应最优性
 
-$(0,1,1,1,0)$ 与 $(0,1,2,1,0)$ 在中点以外的**所有**地址都相同，平方能量分别为 3 和 6。故零条新增读数无法决定。对于上述参考动作菜单，中点既是充分的一次观测，也是唯一能对所有相容设备一次消除歧义的地址。[GateExample.lean](GateExample.lean) · [穷举分组及其计数](verification.json)
+整数频带的模型为 \(X=\{0,\ldots,H\}\)，幅值非负，相邻变化不超过一格，读数误差不超过 \(e\)。对宽度目标 \(W=2e+r\)，设旧测点包含两端，间隙为 \(g_1,\ldots,g_m\)。即使允许每一步读取结果后再选下一个点、重测或提前停止，足够且必要的最少补测数为
 
-## 确定性保证在哪些条件下消失
+\[
+ k_{\min}(r)=\sum_i\left\lfloor\frac{(g_i-1)_+}{2r+1}\right\rfloor .
+\]
 
-**变化率上限缺失。** 即使确知每台设备各有一个有限 Lipschitz 常数，允许常数因设备而异，也能在任一漏测点放任意高的整数尖峰，并保持所有已测读数为零。该尖峰的高度本身就是其合法 Lipschitz 常数。对精确目标参考读数，存在一个对整个设备类都有效、依赖读数的有限峰值上界，当且仅当每个在带格点均已测量；充分性取实测最大值。即使源设备已被完整扫描，源、目标缺乏耦合时也不能替代所缺的目标参考。[Limits.lean](Limits.lean)
+在全部旧点和新点都答 \(e\) 的实际交互路径上，平坦的零剖面和 \(2e+\operatorname{dist}(x,\text{已访问点})\) 可产生相同记录。宽度保证因此迫使这一路径覆盖整个频带。把新增点按原间隙归属后逐隙计数得到下界。在每个间隙安排相应数量的固定探测点使子间隙长度不超过 \(2r+1\)，达到下界。结论包括不等长间隙、任意初始读数产生的策略分支和零补测。[MultiGapAdaptive.lean](MultiGapAdaptive.lean) · [Refinement.lean](Refinement.lean) · [Adaptive.lean](Adaptive.lean)
 
-**误差只有概率保证。** 固定设计和满足变化率约束的真实目标剖面。在 $N>0$ 个等概率结果中，若第 $i$ 条参考读数超出误差 $e$ 的结果数至多 $c_i$，则区间漏覆盖概率至多 $\min(1,\sum_i c_i/N)$。所有读数同时合格时，真实剖面一定相容，任何在看到同一记录后选定的坐标单调预算都在该区间内。坏事件的并集计数给出上式，允许探针误差相关。边缘尾概率要有外部依据。此处核验到有限等概率计数模型，未估计真实设备尾概率、连续噪声分布或基于历史数据选择探针后的条件噪声律。[Statistical.lean](Statistical.lean)
+**能量决策的分离例。** 取 \(H=6,e=0,\ Q=\sum_{x=0}^6d(x)^2\)。旧点 \(0,2,4,6\) 的读数为 \((3,3,1,1)\) 或其逆序。中点 3 的值必为 2。高读数一侧的未测值 \(h\in\{2,3,4\}\)，另一侧 \(c\in\{0,1,2\}\)，全部九种组合均合法。\(Q=24+h^2+c^2\)，故 \(Q<40\) 等价于 \(h\le3\)。适应性来自先读旧记录，再决定测 1 还是 5。若预先固定任意一个地址，总可选到它没有测到 \(h\) 的分支，取 \(c=0,h=3\) 或 4，全部可见读数相同，能量为 33 或 40。此处的比较单位是**四份相同位置的旧读数之后，一次额外探测**。[MultiGapAdaptive.lean](MultiGapAdaptive.lean)
 
-对陌生民用录制，仍须检验哪组有线参考能与实际反馈行共享尺度、变化率及稳定时间。幅值不足以识别有符号相位响应、原始载荷或未建模状态切换。本文没有硬件实测，结论覆盖上述有限网格与测量协议；它不能单凭同设备收益推出换机安全。
+| 额外测点 | 探测后高侧、低侧的值区间宽度 | 最坏剩余能量宽度 |
+|---|---:|---:|
+| 高侧 | 0，2 | 4 |
+| 低侧 | 2，0 | 12 |
+| 其余五点 | 2，2 | 16 |
 
-## 复现与 Lean 覆盖
+所以在本例中按最大能量缩减贪心是唯一最优的一步。更一般地，独立非负区间、一次精确探测揭示一个坐标、能量可加时，探测 \(j\) 确定消去 \(u_j^2-\ell_j^2\) 的能量歧义。取最大的 \(k\) 项达到全局最优，近似比为 1。对于相互耦合的 Lipschitz 纤维、带噪补测或其他门限，贪心收益需要按相应的条件纤维重新计算。中心半径平方、原点能量跨度和是否跨过阈值是三个不同目标；上例高低两侧半径相同，只有能量跨度刻画出优先级。[MultiGapAdaptive.lean](MultiGapAdaptive.lean)
 
-本目录只需官方 Lean 4.36.0 和 Python 3.10+ 标准库。从仓库根目录运行以下命令。脚本从空的临时构建目录依次编译、打印公理、按模块重放内核，然后独立重算并比较归档 JSON。
+## 概率安全与二阶光滑性
 
-~~~sh
-cd research/m9_target_calibration
-python3 check.py
-~~~
+令 \(n\ge1\)，第 \(i\) 次读数误差 \(\xi_i=y_i-\delta(s_i)\) 满足真实概率测度下的矩母函数界 \(\mathbb E e^{t\xi_i}\le e^{ct^2/2}\)，\(c=\sigma^2>0\)。对 \(0<\alpha\le1\) 取
 
-若使用官方解包版，将其 `bin` 加入 `PATH`。本次 10 个模块共 72 条命名定理及引理全部通过，公理输出只出现 `propext`、`Classical.choice`、`Quot.sound` 的子集。本次运行的 Lean 提交为 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`。Linux x86_64 发行包 SHA-256 为 `2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb`。逐文件编译命令、版本、完整 `#print axioms` 原始输出和 `leanchecker` 重放记录见归档。[check.py](check.py) · [LEAN_CHECK.txt](LEAN_CHECK.txt) · [官方发行版](https://github.com/leanprover/lean4/releases/tag/v4.36.0)
+\[
+ e_\alpha=\sqrt{2c\log(2n/\alpha)} .
+\]
 
-| 结论或所需步骤 | Lean 覆盖入口 |
-|---|---|
-| 有限非空极值、最近距离的 Lipschitz 性、峰值尖锐界 | [Envelope](Envelope.lean) · `extremal_pair`、`width_iff` |
-| 记录相容 iff，两个合法极值剖面及单调预算 | [Fiber](Fiber.lean) · `fiber_consistency_iff`、`fiber_endpoints_fit`、`fiber_threshold`、`squaredBudget_monotone` |
-| 原始参考地址、下一次读数、平方能量严格阈 | [Readout](Readout.lean) · `envelope_evidence`、`next_bounds`、`energy_gate` |
-| 整数频带覆盖及具体实例与预算模型的连接 | [Grid](Grid.lean) · `covers_iff_gaps`；[Bridge](Bridge.lean) · `grid_radius_eq`、`design_width_iff` |
-| 保留旧点的代价下界、达到下界、完整宽度条件 | [Refinement](Refinement.lean) · `Refines.retains`、`refinement_cost_lower`、`refinement_cost_attained`、`refinement_width_iff` |
-| 按实际读数分支、相同路径、自适应策略的完整充要条件 | [Adaptive](Adaptive.lean) · `replay`、`adaptive_radius_le`、`adaptive_capacity`、`adaptive_width_iff` |
-| 唯一的单频点消歧与两设备能量 | [GateExample](GateExample.lean) · `energy_gate_iff`、`indistinguishable_off_middle`、`unique_single_probe` |
-| 源记录、列空间混淆、有限粗界、无共同变化率时必须测全 | [Limits](Limits.lean) · `passive_pair`、`passive_gate_impossible`、`passive_upper`、`source_only_any_amplitude`、`unknown_rate_iff_census` |
-| 有限结果统计覆盖，可事后选单调任务 | [Statistical](Statistical.lean) · `miss_implies_bad`、`coverage_count` |
+对正负尾各用一次 Chernoff 界，再对探测索引求并，得到 \(\Pr(\exists i:|\xi_i|>e_\alpha)\le\alpha\)。这个证明允许误差之间相关。在补事件上，实包络同时夹住**全部**频点，因此校准后可根据整份记录选择反馈行与权重。若实际风险为 \(A+(\sum_j w_j(\delta_j-m_j)-b)^2,\ |b|\le T\)，使用证书 \(A+(\sum_j|w_j|r_j+T)^2\)。证明直接限制“证书严格低于基线，但真实风险达到或超过基线”事件的概率。它给出无条件的误认证率上界，未将其解释成给定通过后的条件概率。测量位置固定；任意可选停止时间的保证还需要相应的序贯概率模型。[SmoothAndSubGaussian.lean](SmoothAndSubGaussian.lean)
 
-独立枚举使用整数递推生成每份转录的全部相容剖面。首点读数和变化率给出有限搜索界，无需猜测峰值截断。对 $H=0,\ldots,4,\ e\in\{0,1\}$、读数取 $0,1,2,3$ 的 25,000 份转录，12,878 份相容，逐份累计遍历 292,160 个相容世界。另遍历 16,383 个频点设计和 9,841 对保留原频点的设计，检验预算宽度及最少补测数。上述次数是数学实例枚举。[verify.py](verify.py) · [verification.json](verification.json)
+在等间隔网格上另知 \(|\Delta^2 f|\le\kappa\) 时，设长为 \(n\) 的间隙两端各与参考直线相差至多 \(e\)。内点 \(t\) 到该线的偏差至多 \(e+\kappa t(n-t)/2\)，证明使用离散凸序列的最大值原理。三点情形可直接把中间频点的原包络与 \([(y_0+y_2)/2-e-\kappa/2,\ (y_0+y_2)/2+e+\kappa/2]\) 相交。适用的 \(\kappa\) 和 \(L\) 都是设备假设。[SmoothAndSubGaussian.lean](SmoothAndSubGaussian.lean)
 
-形式化范围外的部分包括连续频率/幅度推广、台架到真实设备的模型适用性验证，以及 U5 的实数矩阵、噪声矩和风险优化重证。各判据的报告始终以这些假设是否满足为前提。
+## 复现
+
+本目录从 `c945b0f2dcf2597abccf47e4ab7f4f23dd7c3104` 的十个模块继续。原有读数、可达幅值端点、固定设计及原五频点决策例均进入同一次核验。[Envelope](Envelope.lean) · [Fiber](Fiber.lean) · [Grid](Grid.lean) · [Bridge](Bridge.lean) · [Readout](Readout.lean) · [GateExample](GateExample.lean) · [Statistical](Statistical.lean)
+
+推送到 `research/dec03-m9-closure` 或手动触发工作流，会在 GitHub 托管的 Ubuntu 24.04 上核验本目录。工作流安装 Lean 4.36.0，检出 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`，按源码中的直接导入下载预编译依赖。[工作流](../../.github/workflows/dec03-m9-lean-ci.yml)
+
+运行器用 `python3 -B verify.py` 重新枚举数值例，用 `python3 -B check.py --record` 按依赖顺序在空临时目录编译每个模块。编译启用 `-DwarningAsError=true`，公开定理的 `#print axioms` 输出须属于 `propext`、`Classical.choice`、`Quot.sound`。随后逐个调用 `leanchecker -v` 重放本项目声明。工作流上传 `m9-verification`，包含编译与重放记录、数值和模块清单、运行链接及被验证的提交。[check.py](check.py) · [LEAN_CHECK.txt](LEAN_CHECK.txt)
+
+独立的标准库 Python 枚举包括 25,000 份整数读数记录、累计 292,160 个相容世界、16,383 个定点设计和 9,841 对嵌套设计。扩展核对包括 4,650 份带符号记录与参数组合、两份七频点记录的全部合法剖面、绝对风险与先验风险的有限角点比较、二阶插值和一个可精确求和的亚高斯例子。最后一例取三个探测、\(c=1,\alpha=0.1\)，联合越界概率为 \(29701/1000000\)。这些数值来自数学模型，本目录没有采集新的 RF 硬件数据。[verify.py](verify.py) · [verification.json](verification.json)

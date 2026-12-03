@@ -1,4 +1,121 @@
 {
+  "absolute_shrinkage": {
+    "diagonal_mse": "6",
+    "diagonal_weights": [
+      "2/3",
+      "0"
+    ],
+    "example_rows": [
+      [
+        3,
+        1,
+        0,
+        5
+      ],
+      [
+        1,
+        3,
+        0,
+        1
+      ]
+    ],
+    "pooled_mse": "62/7",
+    "pooled_weight": "2/7",
+    "scalar_cases": 96,
+    "signed_corner_evaluations": 13824
+  },
+  "adaptive_energy": {
+    "branches": [
+      {
+        "even_readings": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "legal": 9,
+        "safe": 6,
+        "selected_site": 1,
+        "worst_remaining_energy_width_by_site": [
+          16,
+          4,
+          16,
+          16,
+          16,
+          12,
+          16
+        ]
+      },
+      {
+        "even_readings": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "legal": 9,
+        "safe": 6,
+        "selected_site": 5,
+        "worst_remaining_energy_width_by_site": [
+          16,
+          12,
+          16,
+          16,
+          16,
+          4,
+          16
+        ]
+      }
+    ],
+    "fixed_sites_deciding_both": [],
+    "threshold": 40
+  },
+  "complex_lens": {
+    "center": [
+      10,
+      2
+    ],
+    "enclosing_radius": 4,
+    "integer_points": 25,
+    "probe_centers": [
+      [
+        7,
+        2
+      ],
+      [
+        13,
+        2
+      ]
+    ],
+    "probe_radii": [
+      5,
+      5
+    ]
+  },
+  "coupled_readout": {
+    "absolute_example": {
+      "enclosing_ball_squared": 401,
+      "first_row_feedback_mse": 2,
+      "no_feedback_mse": 4,
+      "radii": [
+        1,
+        20
+      ],
+      "threshold": 4
+    },
+    "coupled_optimum": [
+      "1/3",
+      "2/3"
+    ],
+    "minimum_excess": "-13/3",
+    "signed_corner_evaluations": 1352
+  },
+  "curvature": {
+    "comparisons": 21303,
+    "endpoint_error": 1,
+    "max_gap": 6,
+    "second_difference_bound": 1
+  },
   "design_check": {
     "H_k_pairs": 105,
     "H_k_r_triples": 1120,
@@ -6,10 +123,34 @@
     "H_min": 1,
     "designs": 16383
   },
+  "prior_shrinkage": {
+    "gain_after": 1,
+    "gain_before": -109,
+    "retained_future_bias_bound": 11,
+    "scalar_cases": 108
+  },
   "refinement_check": {
     "H_max": 9,
     "base_designs": 511,
     "nested_design_pairs": 9841
+  },
+  "signed_calibration": {
+    "compatible": 1836,
+    "scale": "half units",
+    "signed_counterexample": {
+      "centered_radius": 5.5,
+      "lower": -10,
+      "origin_radius": 10,
+      "upper": 1
+    },
+    "transcripts_with_model_parameters": 4650
+  },
+  "subgaussian_check": {
+    "alpha": "1/10",
+    "confidence_radius": 2.8615885665909766,
+    "probes": 3,
+    "simultaneous_failure_exact": "29701/1000000",
+    "variance_proxy": 1
   },
   "threshold_example": {
     "H": 4,
