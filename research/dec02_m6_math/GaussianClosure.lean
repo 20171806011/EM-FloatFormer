@@ -49,15 +49,17 @@ theorem endpoint_volume {J : ℕ} (hJ : 0 < J) {A a b e : ℝ} (hA : 0 ≤ A) (h
       (fun i => RidgeFourier.phase (-ω*l₀ i)) (fun i => RidgeFourier.phase (-ω*l₁ i))
       (fun i => (RidgeFourier.norm_phase _).le) (fun i => (RidgeFourier.norm_phase _).le)
       (-d) ω (by simpa only [abs_neg] using hD)
-    simpa only [ReaderSpectrum.axis, mul_neg, neg_mul] using split
+    simpa only [ReaderSpectrum.axis, C, constA, S, mul_neg, neg_mul] using split
   have hm : StronglyMeasurable (fun t => characteristic μ F t) := by
-    apply StronglyMeasurable.integral_prod_right'
-    unfold wave
-    exact (by fun_prop : Measurable (fun p : ℝ × Plane => Complex.exp (↑(p.1*F p.2)*Complex.I))).stronglyMeasurable
+    have hunc : StronglyMeasurable (fun p : ℝ × Plane => wave p.1 (F p.2)) := by
+      unfold wave
+      exact (by fun_prop : Measurable (fun p : ℝ × Plane => Complex.exp (↑(p.1*F p.2)*Complex.I))).stronglyMeasurable
+    exact hunc.integral_prod_right' (ν := μ)
   obtain ⟨envI,envB⟩ := FrequencyEnvelope.profile_integral jreal
   have hgI := envI.const_mul C
   have hi : Integrable (fun t => ‖characteristic μ F t‖) :=
-    hgI.mono' hm.norm.aestronglyMeasurable (Filter.Eventually.of_forall (by simpa using spectral))
+    hgI.mono' hm.norm.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun ω => by simpa only [norm_norm] using spectral ω)
   have hfreq := integral_mono hi hgI spectral
   rw [integral_const_mul] at hfreq
   have mass := small_ball μ F hmF (by positivity : 0 < 2*e) hi
@@ -73,7 +75,7 @@ theorem endpoint_volume {J : ℕ} (hJ : 0 < J) {A a b e : ℝ} (hA : 0 ≤ A) (h
   change μ {p | |F p| ≤ 2*e} * ENNReal.ofReal (2*e) ≤ _
   rw [← ofReal_measureReal (μ := μ), ← ENNReal.ofReal_mul' (by positivity)]
   exact ENNReal.ofReal_le_ofReal
-    ((mul_le_mul_of_nonneg_right mass' (by positivity : 0 ≤ 2 * e)).trans_eq (by ring))
+    ((mul_le_mul_of_nonneg_right mass' (by positivity : 0 ≤ 2 * e)).trans_eq (by dsimp only [C]; ring))
 
 /-- Gaussian risk r² at both endpoints, Gaussian variance r, shared cache N,
 w_a-bit read actions, R available thresholds, k parallel comparators per tick.
@@ -93,6 +95,9 @@ theorem cache_frontier {N k s T R wa : ℕ} (p : HostFrontier.Protocol N k s T R
         (ReaderSpectrum.shifted_step (p.isStep m false) h) (ReaderSpectrum.shifted_step (p.isStep m true) h)
       have result := p.frozen_of_volume m h (2*r) (96*C*(2*(r:ℝ))^2*Real.sqrt J) (by positivity) geom
       exact result.trans_eq (by ring))
+  have hJcast : (J : ℝ) = min (ParallelADC.capacity k s T : ℝ) ((R : ℝ) + 1) := by
+    simp only [J, Nat.cast_min, Nat.cast_add, Nat.cast_one]
+  rw [← hJcast]
   change 1/(3072*C) ≤ (N:ℝ)*(r:ℝ)^2*Real.sqrt J
   apply (div_le_iff₀ (by positivity : 0 < 3072*C)).mpr
   exact (show 1 ≤ 2 * ((N:ℝ) * (1536*C*(r:ℝ)^2*Real.sqrt J)) by linarith).trans_eq (by ring)
