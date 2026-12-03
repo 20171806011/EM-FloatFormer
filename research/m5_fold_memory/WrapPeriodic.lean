@@ -1,6 +1,6 @@
 module
 public import ModuloExact
-import Mathlib.MeasureTheory.Function.Floor
+public import Mathlib.MeasureTheory.Function.Floor
 
 /-! Integer-period one-bit codes in the unit Gaussian experiment. -/
 @[expose] public section

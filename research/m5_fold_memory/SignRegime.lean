@@ -37,6 +37,7 @@ theorem tail_continuous : Continuous normalTail := by
   have h := tendsto_lintegral_filter_of_dominated_convergence (μ := gaussianReal 0 1)
     (F := tailIndicator) (f := tailIndicator t) (l := 𝓝 t) (fun _ ↦ 1)
     (.of_forall hm) (.of_forall fun r ↦ ae_of_all _ (bound r)) (by simp) hpt
+  unfold ContinuousAt
   simpa only [tail_integral] using h
 
 theorem tail_atTop : Tendsto normalTail atTop (𝓝 0) := by

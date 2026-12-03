@@ -264,45 +264,88 @@ theorem full_uniform_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2)
       norm_num
     _ ≤ _ := by simpa only [mul_add, ← two_mul, ← mul_assoc, show (2:ℝ≥0∞)*2=4 by norm_num] using hh'
 
+private theorem sampleLoss_measurable_z (s c u w : ℝ) (linear : ℝ → Bool)
+    (dec : ℝ → ℝ → ℝ) (hd : Measurable (Function.uncurry dec)) :
+    Measurable (sampleLoss (c+u) ((c+u^2)/s) (mean₂ c s linear u) dec w) := by
+  change Measurable (fun z : ℝ => ENNReal.ofReal ((dec w z - (c + u)) ^ 2 *
+    (phi (w - (c + u ^ 2) / s) * phi (z - mean₂ c s linear u w))))
+  have hd' : Measurable (fun z : ℝ => dec w z) :=
+    hd.comp ((show Measurable (fun _ : ℝ => w) from measurable_const).prodMk measurable_id)
+  have hsq : Measurable (fun z : ℝ => (dec w z - (c + u)) ^ 2) :=
+    (hd'.sub (show Measurable (fun _ : ℝ => c + u) from measurable_const)).pow_const 2
+  have hphi : Measurable (fun z : ℝ => phi (w - (c + u ^ 2) / s) * phi (z - mean₂ c s linear u w)) :=
+    (show Measurable (fun _ : ℝ => phi (w - (c + u ^ 2) / s)) from measurable_const).mul
+      (phi_continuous.measurable.comp (measurable_id.sub
+        (show Measurable (fun _ : ℝ => mean₂ c s linear u w) from measurable_const)))
+  exact (hsq.mul hphi).ennreal_ofReal
+
+private theorem sampleLoss_inner_measurable_w (s c u : ℝ) (linear : ℝ → Bool)
+    (dec : ℝ → ℝ → ℝ) (hl : Measurable linear) (hd : Measurable (Function.uncurry dec)) :
+    Measurable (fun w : ℝ => ∫⁻ z, sampleLoss (c+u) ((c+u^2)/s)
+      (mean₂ c s linear u) dec w z) := by
+  apply Measurable.lintegral_prod_right' (f := fun q : ℝ × ℝ =>
+    sampleLoss (c+u) ((c+u^2)/s) (mean₂ c s linear u) dec q.1 q.2)
+  unfold sampleLoss
+  have hchoice : MeasurableSet {q : ℝ × ℝ | linear q.1 = true} :=
+    (hl.comp measurable_fst) (measurableSet_singleton true)
+  have hpost : Measurable (fun q : ℝ × ℝ => mean₂ c s linear u q.1) := by
+    unfold mean₂
+    exact ((show Measurable (fun _ : ℝ × ℝ => c) from measurable_const).add
+      (Measurable.ite hchoice
+        (show Measurable (fun _ : ℝ × ℝ => u) from measurable_const)
+        (show Measurable (fun _ : ℝ × ℝ => u^3) from measurable_const))).div_const s
+  have hsq : Measurable (fun q : ℝ × ℝ => (dec q.1 q.2 - (c + u)) ^ 2) :=
+    (hd.sub (show Measurable (fun _ : ℝ × ℝ => c + u) from measurable_const)).pow_const 2
+  have hphi1 : Measurable (fun q : ℝ × ℝ => phi (q.1 - (c + u ^ 2) / s)) :=
+    phi_continuous.measurable.comp (measurable_fst.sub
+      (show Measurable (fun _ : ℝ × ℝ => (c + u ^ 2) / s) from measurable_const))
+  have hphi2 : Measurable (fun q : ℝ × ℝ => phi (q.2 - mean₂ c s linear u q.1)) :=
+    phi_continuous.measurable.comp (measurable_snd.sub hpost)
+  exact (hsq.mul (hphi1.mul hphi2)).ennreal_ofReal
+
+private theorem sampleLoss_joint_measurable (s c : ℝ) (linear : ℝ → Bool)
+    (dec : ℝ → ℝ → ℝ) (hl : Measurable linear) (hd : Measurable (Function.uncurry dec)) :
+    Measurable (fun p : (ℝ × ℝ) × ℝ => sampleLoss (c+p.1.1) ((c+p.1.1^2)/s)
+      (mean₂ c s linear p.1.1) dec p.1.2 p.2) := by
+  unfold sampleLoss
+  have hc : Measurable (fun _ : (ℝ × ℝ) × ℝ => c) := measurable_const
+  have hu : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.1) := measurable_fst.fst
+  have hw : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.2) := measurable_fst.snd
+  have hz : Measurable (fun p : (ℝ × ℝ) × ℝ => p.2) := measurable_snd
+  have hdec : Measurable (fun p : (ℝ × ℝ) × ℝ => dec p.1.2 p.2) :=
+    hd.comp (hw.prodMk hz)
+  have hchoice : MeasurableSet {p : (ℝ × ℝ) × ℝ | linear p.1.2 = true} :=
+    (hl.comp hw) (measurableSet_singleton true)
+  have hpost : Measurable (fun p : (ℝ × ℝ) × ℝ => mean₂ c s linear p.1.1 p.1.2) := by
+    unfold mean₂
+    exact (hc.add (Measurable.ite hchoice hu (hu.pow_const 3))).div_const s
+  have hsq : Measurable (fun p : (ℝ × ℝ) × ℝ => (dec p.1.2 p.2 - (c + p.1.1)) ^ 2) :=
+    (hdec.sub (hc.add hu)).pow_const 2
+  have hphi1 : Measurable (fun p : (ℝ × ℝ) × ℝ => phi (p.1.2 - (c + p.1.1 ^ 2) / s)) :=
+    phi_continuous.measurable.comp (hw.sub ((hc.add (hu.pow_const 2)).div_const s))
+  have hphi2 : Measurable (fun p : (ℝ × ℝ) × ℝ => phi (p.2 - mean₂ c s linear p.1.1 p.1.2)) :=
+    phi_continuous.measurable.comp (hz.sub hpost)
+  exact (hsq.mul (hphi1.mul hphi2)).ennreal_ofReal
+
+private theorem pointRisk_measurable (s c : ℝ) (linear : ℝ → Bool)
+    (dec : ℝ → ℝ → ℝ) (hl : Measurable linear) (hd : Measurable (Function.uncurry dec)) :
+    Measurable (pointRisk c s linear dec) := by
+  change Measurable (fun u : ℝ => ∫⁻ w, ∫⁻ z, sampleLoss (c+u) ((c+u^2)/s)
+    (mean₂ c s linear u) dec w z)
+  exact ((sampleLoss_joint_measurable s c linear dec hl hd).lintegral_prod_right'
+    (ν := (volume : Measure ℝ))).lintegral_prod_right' (ν := (volume : Measure ℝ))
+
 /-- The testing lower bound for every measurable decoder and action rule.
 Infinite second moments are allowed. -/
 theorem measurable_protocol_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2) (c : ℝ)
     (linear : ℝ → Bool) (dec : ℝ → ℝ → ℝ) (hl : Measurable linear)
     (hd : Measurable (Function.uncurry dec)) :
     ENNReal.ofReal (s^2/2 * (phi 4)^2) ≤
-      4 * ∫⁻ u in Icc (-1:ℝ) 1, pointRisk c s linear dec u := by
-  let g : (ℝ × ℝ) × ℝ → ℝ≥0∞ := fun p => sampleLoss (c+p.1.1) ((c+p.1.1^2)/s)
-    (mean₂ c s linear p.1.1) dec p.1.2 p.2
-  have hm : Measurable g := by
-    have hc : Measurable (fun _ : (ℝ × ℝ) × ℝ => c) := measurable_const
-    have hu : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.1) := measurable_fst.fst
-    have hw : Measurable (fun p : (ℝ × ℝ) × ℝ => p.1.2) := measurable_fst.snd
-    have hz : Measurable (fun p : (ℝ × ℝ) × ℝ => p.2) := measurable_snd
-    have hdec : Measurable (fun p : (ℝ × ℝ) × ℝ => dec p.1.2 p.2) :=
-      hd.comp (hw.prodMk hz)
-    have hchoice : MeasurableSet {p : (ℝ × ℝ) × ℝ | linear p.1.2 = true} :=
-      (hl.comp hw) (measurableSet_singleton true)
-    have hpost : Measurable (fun p : (ℝ × ℝ) × ℝ => mean₂ c s linear p.1.1 p.1.2) := by
-      unfold mean₂
-      exact (hc.add (Measurable.ite hchoice hu (hu.pow_const 3))).div_const s
-    have hsq : Measurable (fun p : (ℝ × ℝ) × ℝ => (dec p.1.2 p.2 - (c + p.1.1)) ^ 2) :=
-      (hdec.sub (hc.add hu)).pow_const 2
-    have hphi1 : Measurable (fun p : (ℝ × ℝ) × ℝ => phi (p.1.2 - (c + p.1.1 ^ 2) / s)) :=
-      phi_continuous.measurable.comp (hw.sub ((hc.add (hu.pow_const 2)).div_const s))
-    have hphi2 : Measurable (fun p : (ℝ × ℝ) × ℝ => phi (p.2 - mean₂ c s linear p.1.1 p.1.2)) :=
-      phi_continuous.measurable.comp (hz.sub hpost)
-    exact (hsq.mul (hphi1.mul hphi2)).ennreal_ofReal
-  have h₁ : Measurable (fun q : ℝ × ℝ => ∫⁻ z, g (q, z)) :=
-    hm.lintegral_prod_right' (ν := (volume : Measure ℝ))
-  have h₂ : Measurable (fun u : ℝ => ∫⁻ w, ∫⁻ z, g ((u, w), z)) :=
-    h₁.lintegral_prod_right' (ν := (volume : Measure ℝ))
-  refine full_uniform_lower hs hs' c linear dec ?_ ?_ h₂
-  · intro u _ w
-    have hpair : Measurable (fun z : ℝ => ((u, w), z)) := measurable_const.prodMk measurable_id
-    exact hm.comp hpair
-  · intro u _
-    have hpair : Measurable (fun w : ℝ => (u, w)) := measurable_const.prodMk measurable_id
-    exact h₁.comp hpair
+      4 * ∫⁻ u in Icc (-1:ℝ) 1, pointRisk c s linear dec u :=
+  full_uniform_lower hs hs' c linear dec
+    (fun u _ w => sampleLoss_measurable_z s c u w linear dec hd)
+    (fun u _ => sampleLoss_inner_measurable_w s c u linear dec hl hd)
+    (pointRisk_measurable s c linear dec hl hd)
 
 /-- Sum of the query risks at fixed radius for a tagged site. The first noise
 w determines the sole stored message. The second read is c+s*z, so the
@@ -356,6 +399,10 @@ theorem uncovered_full_uniform {M Q : Type*} [Fintype Q] (good : M → Q → Boo
 #print axioms neighbor_bounds
 #print axioms shifted_half
 #print axioms full_uniform_lower
+#print axioms sampleLoss_measurable_z
+#print axioms sampleLoss_inner_measurable_w
+#print axioms sampleLoss_joint_measurable
+#print axioms pointRisk_measurable
 #print axioms measurable_protocol_lower
 #print axioms uncovered_full_uniform
 end M5.GaussianCenter

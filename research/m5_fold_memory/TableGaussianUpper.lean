@@ -117,6 +117,7 @@ theorem endpoint_saving_integrated {s : ℝ} (hs : 0 < s) (small : s ≤ 1) :
     rw [← setLIntegral_const]
     exact (setLIntegral_mono' measurableSet_Icc (fun z hz =>
       ENNReal.ofReal_le_ofReal (endpoint_saving hs ht hz))).trans (setLIntegral_le_lintegral _ _)
+  have hsub : J ⊆ Ico (0:ℝ) 1 := fun t ht => ⟨ht.1, by linarith [ht.2]⟩
   calc
     _ = ∫⁻ _ in J, c * gaussianReal 0 1 S := by
       rw [setLIntegral_const, Real.volume_Icc, sub_zero, mul_right_comm]
@@ -124,7 +125,7 @@ theorem endpoint_saving_integrated {s : ℝ} (hs : 0 < s) (small : s ≤ 1) :
       rw [← ENNReal.ofReal_mul (by positivity)]
       congr 2; ring
     _ ≤ ∫⁻ t in J, ∫⁻ z, gain t z ∂gaussianReal 0 1 := setLIntegral_mono' measurableSet_Icc hp
-    _ ≤ _ := lintegral_mono_set (fun t ht => ⟨ht.1, by linarith [ht.2]⟩)
+    _ ≤ _ := lintegral_mono_set hsub
 
 theorem crossing_mass {s : ℝ} (hs : 0 < s) :
     (∫⁻ t in Ico (0:ℝ) 1, noise s {e | t+e ∉ Ico (0:ℝ) 1}) = ENNReal.ofReal (2*crossing s) := by
