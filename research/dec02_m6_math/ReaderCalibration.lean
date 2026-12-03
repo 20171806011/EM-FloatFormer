@@ -1,5 +1,5 @@
 import ParallelADC
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Data.Fintype.Card
@@ -32,7 +32,7 @@ private theorem same_bank (p : Table k H R w) (x y : ℕ)
     cases h : run p.reader y j with
     | inr => rfl
     | inl q =>
-      congr 1
+      apply congrArg (p.branch j q)
       funext i
       cases hs : p.slot j q i with
       | none => simp [Table.reader, hs]
@@ -78,12 +78,12 @@ private theorem compile_run (m : Reader k H ℕ ℕ) {n R w : ℕ} (hr : n ≤ R
       congr 1
       funext i
       by_cases hz : m.threshold j q i = 0
-      · simp [compile, hz]
+      · simp [hz]
       · by_cases hn : m.threshold j q i < n
         · have hp : 0 < m.threshold j q i := by omega
           have hback : m.threshold j q i - 1 + 1 = m.threshold j q i := by omega
           simp [Table.reader, compile, hz, hn, hp, hback]
-        · simp [compile, hz, hn, show ¬ m.threshold j q i ≤ x by omega]
+        · simp [hz, hn, show ¬ m.threshold j q i ≤ x by omega]
 
 theorem exact_rom (k s T R w n : ℕ) :
     (∃ p : Table k (2^s) R w, ∀ x < n, read p.reader x T = x) ↔
@@ -114,12 +114,12 @@ theorem exact_rom (k s T R w n : ℕ) :
     obtain ⟨cap,hr,hw⟩ := (le_min_iff.mp h).imp_right le_min_iff.mp
     obtain ⟨m,ok⟩ := (exactRanks k s T n).mpr cap
     refine ⟨compile m n R w hr hw, fun x hx => ?_⟩
-    unfold read
+    unfold ParallelADC.read
     rw [compile_run m hr hw hx]
     exact ok x hx
 
 /-- The comparator may see a different held value on every tick. -/
-def observedRun {O : Type} (m : Reader k H ℝ O) (y : ℕ → ℝ) : ℕ → Sum (Fin H) O
+noncomputable def observedRun {O : Type} (m : Reader k H ℝ O) (y : ℕ → ℝ) : ℕ → Sum (Fin H) O
   | 0 => .inl m.initial
   | j+1 => match observedRun m y j with
     | .inl q => m.branch j q (fun i => decide (m.threshold j q i ≤ y j))
@@ -137,7 +137,7 @@ theorem margin_run {O : Type} (m : Reader k H ℝ O) (y : ℕ → ℝ) (x E : �
     cases hs : run m x j with
     | inr => rfl
     | inl q =>
-      congr 1
+      apply congrArg (m.branch j q)
       funext i
       obtain ⟨hl,hr⟩ := abs_le.mp (noise j (by omega))
       have he : 0 ≤ E := (abs_nonneg _).trans (noise j (by omega))

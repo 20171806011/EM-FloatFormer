@@ -60,7 +60,7 @@ def verify(record):
                                   str(Path(build) / (m + ".olean")), m + ".lean"], env, log)
             output = compile_result.stdout
             audited = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output)
-            if (compile_result.returncode or not re.search(r"depends on axioms|does not depend on any axioms", output)
+            if (compile_result.returncode or "warning:" in output or not re.search(r"depends on axioms|does not depend on any axioms", output)
                     or any(set(re.findall(r"[\w.]+", group)) - ALLOWED for group in audited)):
                 failed.add(m)
                 continue

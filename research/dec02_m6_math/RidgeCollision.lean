@@ -1,6 +1,7 @@
 module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -44,7 +45,9 @@ theorem fixed_answers (x y : ℝ) {e : ℝ} (he : 0 ≤ e) :
       · constructor <;> linarith [hq0.1,hq0.2]
     calc
       volume (sectionSet x (fun _ => y) e) ≤
-          volume ((Icc (p.1-4*e) (p.1+4*e)) ×ˢ Icc (x-e) (x+e)) := measure_mono (fun h => hs _ h)
+          volume ((Icc (p.1-4*e) (p.1+4*e)) ×ˢ Icc (x-e) (x+e)) := measure_mono (by
+            intro q hq
+            exact hs q hq)
       _ = ENNReal.ofReal (16*e^2) := by
         rw [Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc, Real.volume_Icc,
           ← ENNReal.ofReal_mul (by linarith)]
@@ -66,7 +69,7 @@ theorem finite_answers {J : ℕ} (x : ℝ) (labels : Fin J → ℝ) (answer : �
       exact Set.mem_iUnion.mpr ⟨answer p.1, hp⟩)
     _ ≤ ∑' j, volume (cell j) := measure_iUnion_le _
     _ ≤ ∑' _j : Fin J, ENNReal.ofReal (16*e^2) :=
-      ENNReal.tsum_le_tsum (fun j => fixed_answers x (labels j) he)
+      tsum_le_tsum (fun j => fixed_answers x (labels j) he)
     _ = _ := by simp
 
 /-- Equal slopes: integrate the exact section bound over the possible first
@@ -100,5 +103,120 @@ theorem mixedSlopeVolume {J : ℕ} (g₀ : ℝ → ℝ) (labels : Fin J → ℝ)
 #print axioms finite_answers
 #print axioms equalSlopeVolume
 #print axioms mixedSlopeVolume
+
+/-- The three source coordinates are ordered (v,(s,z)). -/
+abbrev Source := ℝ × (ℝ × ℝ)
+
+def cube (L : ℝ) : Set Source :=
+  {p | p.1 ∈ Icc 0 L ∧ p.2.1 ∈ Icc 0 L ∧ p.2.2 ∈ Icc 0 1}
+
+def endpointEvent (L a₀ a₁ e : ℝ) (g₀ g₁ : ℝ → ℝ) : Set Source :=
+  {p | p ∈ cube L ∧ |g₀ (p.1-a₀*p.2.1) - p.2.2| ≤ e ∧
+    |g₁ (p.1-a₁*p.2.1) - (p.2.2-(p.2.1+Real.exp p.2.1))| ≤ e}
+
+private def shear (a : ℝ) (p : Source) : Source := (p.1-a*p.2.1,p.2)
+
+private theorem shear_preserving (a : ℝ) : MeasurePreserving (shear a) volume volume := by
+  let g (p : ℝ × ℝ) (v : ℝ) := v + (-(a*p.1))
+  have hm : Measurable (Function.uncurry g) := by
+    change Measurable (fun p : (ℝ × ℝ) × ℝ => p.2 + (-(a*p.1.1)))
+    fun_prop
+  have ht (p : ℝ × ℝ) : Measure.map (g p) volume = volume :=
+    (measurePreserving_add_right (volume : Measure ℝ) (-(a*p.1))).map_eq
+  have hp := (MeasurePreserving.id (volume : Measure (ℝ × ℝ))).skew_product hm
+    (Filter.Eventually.of_forall ht)
+  have sw : MeasurePreserving (@Prod.swap ℝ (ℝ × ℝ)) volume volume := Measure.measurePreserving_swap
+  have back : MeasurePreserving (@Prod.swap (ℝ × ℝ) ℝ) volume volume := Measure.measurePreserving_swap
+  exact back.comp (hp.comp sw)
+
+private theorem in_box {a L : ℝ} {p : Source} (hp : p ∈ cube L) :
+    p.1-a*p.2.1 ∈ Icc (-((1+|a|)*L)) ((1+|a|)*L) := by
+  obtain ⟨hv,hs,_⟩ := hp
+  apply abs_le.mp
+  calc
+    _ ≤ |p.1| + |-(a*p.2.1)| := by simpa only [sub_eq_add_neg] using abs_add_le p.1 (-(a*p.2.1))
+    _ = p.1 + |a|*p.2.1 := by rw [abs_neg, abs_mul, abs_of_nonneg hv.1, abs_of_nonneg hs.1]
+    _ ≤ L + |a|*L := add_le_add hv.2 (mul_le_mul_of_nonneg_left hs.2 (abs_nonneg _))
+    _ = _ := by ring
+
+/-- Shear and disintegrate the original source volume. The upper integration
+domain contains the sheared source cube, including its boundary. -/
+theorem unsheared_volume (L a₀ a₁ e : ℝ) (g₀ g₁ : ℝ → ℝ) (h₀ : Measurable g₀)
+    (h₁ : Measurable g₁) :
+    volume (endpointEvent L a₀ a₁ e g₀ g₁) ≤
+      ∫⁻ μ in Icc (-((1+|a₀|)*L)) ((1+|a₀|)*L), volume (sectionSet (g₀ μ)
+        (fun s => g₁ (μ+(a₀-a₁)*s)) e) := by
+  let B := (1+|a₀|)*L
+  let S (μ : ℝ) := sectionSet (g₀ μ) (fun s => g₁ (μ+(a₀-a₁)*s)) e
+  let E : Set Source := {p | p.1 ∈ Icc (-B) B ∧ p.2 ∈ S p.1}
+  have hex : Measurable Real.exp := Real.exp_monotone.measurable
+  have hE : MeasurableSet E := by
+    apply (measurable_fst measurableSet_Icc).inter
+    change MeasurableSet ({p : Source | |g₀ p.1-p.2.2| ≤ e} ∩
+      {p : Source | |g₁ (p.1+(a₀-a₁)*p.2.1)-(p.2.2-(p.2.1+Real.exp p.2.1))| ≤ e})
+    exact (measurableSet_le (by fun_prop) measurable_const).inter
+      (measurableSet_le (by fun_prop) measurable_const)
+  calc
+    _ ≤ volume (shear a₀ ⁻¹' E) := measure_mono (by
+      rintro p ⟨hp,hp₀,hp₁⟩
+      refine ⟨in_box hp, hp₀, ?_⟩
+      change |g₁ (p.1-a₀*p.2.1+(a₀-a₁)*p.2.1) - (p.2.2-(p.2.1+Real.exp p.2.1))| ≤ e
+      rwa [show p.1-a₀*p.2.1+(a₀-a₁)*p.2.1 = p.1-a₁*p.2.1 by ring])
+    _ = volume E := (shear_preserving a₀).measure_preimage hE.nullMeasurableSet
+    _ = _ := by
+      rw [Measure.volume_eq_prod, Measure.prod_apply hE, ← lintegral_indicator measurableSet_Icc]
+      apply lintegral_congr
+      intro μ
+      by_cases hm : μ ∈ Icc (-B) B
+      · have h : Prod.mk μ ⁻¹' E = S μ := by ext p; simp [E,hm]
+        rw [h, Set.indicator_of_mem hm]
+      · have h : Prod.mk μ ⁻¹' E = ∅ := by ext p; simp [E,hm]
+        rw [h, measure_empty, Set.indicator_of_notMem hm]
+
+theorem unsheared_equal (L a e : ℝ) (hL : 0 ≤ L) (he : 0 ≤ e) (g₀ g₁ : ℝ → ℝ)
+    (h₀ : Measurable g₀) (h₁ : Measurable g₁) :
+    volume (endpointEvent L a a e g₀ g₁) ≤ ENNReal.ofReal (32*((1+|a|)*L)*e^2) := by
+  apply (unsheared_volume L a a e g₀ g₁ h₀ h₁).trans
+  simpa only [sub_self, zero_mul, add_zero] using
+    equalSlopeVolume g₀ g₁ (B := (1+|a|)*L) (mul_nonneg (by positivity) hL) he
+
+theorem unsheared_mixed {J : ℕ} (L a₀ a₁ e : ℝ) (hL : 0 ≤ L) (he : 0 ≤ e)
+    (g₀ : ℝ → ℝ) (labels : Fin J → ℝ) (bin : ℝ → Fin J)
+    (h₀ : Measurable g₀) (h₁ : Measurable (fun v => labels (bin v))) :
+    volume (endpointEvent L a₀ a₁ e g₀ (fun v => labels (bin v))) ≤
+      J * ENNReal.ofReal (32*((1+|a₀|)*L)*e^2) :=
+  (unsheared_volume _ _ _ _ _ _ h₀ h₁).trans
+    (mixedSlopeVolume g₀ labels bin a₀ a₁ (mul_nonneg (by positivity) hL) he)
+
+#print axioms unsheared_volume
+#print axioms unsheared_equal
+#print axioms unsheared_mixed
+
+/-- The original Stage 8 source density on [0,log 2]² × [0,1]. -/
+noncomputable def tiltedSource : Measure Source :=
+  (volume.restrict (cube (Real.log 2))).withDensity
+    (fun p => ENNReal.ofReal (Real.exp (p.1+p.2.1)))
+
+/-- A density ceiling for the actual tilted source, with its exact box retained. -/
+theorem tiltedSource_le :
+    tiltedSource ≤ (4 : ℝ≥0∞) • volume.restrict (cube (Real.log 2)) := by
+  unfold tiltedSource
+  rw [← withDensity_const]
+  apply withDensity_mono
+  have box : MeasurableSet (cube (Real.log 2)) :=
+    (measurable_fst measurableSet_Icc).inter
+      (((measurable_fst.comp measurable_snd) measurableSet_Icc).inter
+        ((measurable_snd.comp measurable_snd) measurableSet_Icc))
+  filter_upwards [ae_restrict_mem (μ := (volume : Measure Source)) box] with p hp
+  obtain ⟨hv,hs,_⟩ := hp
+  have hb : Real.exp (Real.log 2) = 2 := Real.exp_log (by norm_num)
+  have hm := mul_le_mul (Real.exp_monotone hv.2) (Real.exp_monotone hs.2)
+    (Real.exp_pos _).le (Real.exp_pos _).le
+  rw [hb] at hm
+  change ENNReal.ofReal (Real.exp (p.1+p.2.1)) ≤ 4
+  rw [Real.exp_add]
+  exact (ENNReal.ofReal_le_ofReal hm).trans (by norm_num)
+
+#print axioms tiltedSource_le
 
 end M6.RidgeCollision

@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
@@ -12,6 +12,17 @@ noncomputable section
 /-- w-bit midpoint code, with full scale [-A,A]. The formula includes w=0. -/
 def slope (w : ℕ) (A : ℝ) (i : Fin (2^w)) : ℝ :=
   -A + (2*(i.val : ℝ)+1)*(A/(2:ℝ)^w)
+
+theorem slope_bounded (w : ℕ) {A : ℝ} (hA : 0 ≤ A) (i : Fin (2^w)) :
+    |slope w A i| ≤ A := by
+  let h := A/(2:ℝ)^w
+  have hh : 0 ≤ h := by dsimp [h]; positivity
+  have hi : (i.val:ℝ)+1 ≤ (2:ℝ)^w := by exact_mod_cast i.isLt
+  have hm := mul_le_mul_of_nonneg_right hi hh
+  have span : (2:ℝ)^w*h = A := by dsimp [h]; field_simp
+  change | -A + (2*(i.val:ℝ)+1)*h| ≤ A
+  exact abs_le.mpr ⟨by nlinarith [mul_nonneg (Nat.cast_nonneg i.val : 0 ≤ (i.val:ℝ)) hh],
+    by nlinarith⟩
 
 private theorem mesh (n : ℕ) (d x : ℝ) (hn : 0 < n)
     (hx : 0 ≤ x) (hb : x ≤ (n:ℝ)*d) :
@@ -132,6 +143,7 @@ theorem robust_packing {n : ℕ} (hn : 0 < n) {L E : ℝ} :
       linarith
 
 #print axioms slope_cover
+#print axioms slope_bounded
 #print axioms slope_radius_sharp
 #print axioms quantized_held_error
 #print axioms rail_attains

@@ -158,10 +158,59 @@ theorem quantized_slope_droop_change (ts : List ℝ) (μ : ℝ) {v : ℝ≥0} (h
   rw [abs_mul]
   exact add_le_add (mul_le_mul ha hs (abs_nonneg _) hstep) (he x)
 
+private theorem measurableSet_bands (ts : List ℝ) (d : ℝ) : MeasurableSet (bands d ts) := by
+  induction ts with
+  | nil => exact MeasurableSet.empty
+  | cons t ts ih => exact measurableSet_Icc.union ih
+
+private theorem integrable_read_loss (ts : List ℝ) (out : Fin (ts.length+1) → ℝ)
+    (z : ℝ) (ν : Measure ℝ) [IsFiniteMeasure ν] (read : ℝ → ℝ) (hm : Measurable read) :
+    Integrable (fun x => (out (bin ts (read x))-z)^2) ν := by
+  classical
+  let part (i : Fin (ts.length+1)) := (read ⁻¹' {y | bin ts y = i}).indicator
+    (fun _ => (out i-z)^2)
+  have he : (fun x => (out (bin ts (read x))-z)^2) = fun x => ∑ i, part i x := by
+    funext x
+    simp [part, Set.indicator_apply]
+  rw [he]
+  exact integrable_finsetSum _ fun i _ => (integrable_const _).indicator (hm (measurable_fiber ts i))
+
+/-- A bounded change to each held input changes the Gaussian squared risk by
+at most the loss ceiling times the total Gaussian mass near cuts. The
+explicit upper bound is uniform in the Gaussian mean. -/
+theorem gaussian_mse_perturbation (ts : List ℝ) (out : Fin (ts.length+1) → ℝ)
+    (z μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (d : ℝ) (hd : 0 ≤ d)
+    (read : ℝ → ℝ) (hm : Measurable read) (hread : ∀ x, |read x-x| ≤ d)
+    (L : ℝ) (hL : 0 ≤ L) (hbound : ∀ i, (out i-z)^2 ≤ L) :
+    (∫ x, (out (bin ts (read x))-z)^2 ∂gaussianReal μ v) ≤
+      (∫ x, (out (bin ts x)-z)^2 ∂gaussianReal μ v) +
+      (ts.length * ((2*d) * (Real.sqrt (2*Real.pi*v))⁻¹)) * L := by
+  classical
+  let ν := gaussianReal μ v
+  let loss (x : ℝ) := (out (bin ts x)-z)^2
+  let extra := (bands d ts).indicator (fun _ : ℝ => L)
+  have hbase : Integrable loss ν := integrable_read_loss ts out z ν id measurable_id
+  have hpert : Integrable (fun x => loss (read x)) ν := integrable_read_loss ts out z ν read hm
+  have hextra : Integrable extra ν := (integrable_const _).indicator (measurableSet_bands ts d)
+  have hpt (x : ℝ) : loss (read x) ≤ loss x + extra x := by
+    by_cases hx : x ∈ bands d ts
+    · rw [show extra x = L from indicator_of_mem hx _]
+      exact (hbound _).trans (le_add_of_nonneg_left (sq_nonneg _))
+    · rw [show extra x = 0 from indicator_of_notMem hx _, add_zero]
+      dsimp [loss]
+      rw [bin_eq_off_bands ts (hread x) hx]
+  have hi := integral_mono hpert (hbase.add hextra) hpt
+  rw [integral_add hbase hextra] at hi
+  have hband : (∫ x, extra x ∂ν) = ν.real (bands d ts)*L :=
+    (integral_indicator_const L (measurableSet_bands ts d)).trans (smul_eq_mul ..)
+  rw [hband] at hi
+  exact hi.trans (add_le_add_left (mul_le_mul_of_nonneg_right (gaussian_bands_mass_le ts μ hv d hd) hL) _)
+
 #print axioms gaussian_mse_eq_sum
 #print axioms gaussian_mass_eq_pdf
 #print axioms bin_eq_off_bands
 #print axioms gaussian_bin_change_le
 #print axioms quantized_slope_droop_change
+#print axioms gaussian_mse_perturbation
 end
 end M6.GaussianBins
