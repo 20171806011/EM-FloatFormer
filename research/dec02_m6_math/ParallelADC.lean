@@ -211,8 +211,8 @@ theorem grid_jumps_by_list [DecidableEq O] (m : Reader k H α O) (grid : Nat →
           · exact fun hci => hci.trans h
           · intro hci
             by_contra hl
-            have hp := List.countP_pos_iff.mpr (l := l)
-              (p := fun z => decide (z ≤ grid (i+1)) && !decide (z ≤ grid i))
+            have hp := (List.countP_pos_iff (l := l)
+              (p := fun z => decide (z ≤ grid (i+1)) && !decide (z ≤ grid i))).mpr
               ⟨c, covers c hc, by simp [hci, hl]⟩
             omega
         unfold below at *
@@ -223,6 +223,47 @@ theorem grid_jumps_le [DecidableEq O] (m : Reader k H α O) (grid : Nat → α)
     (mono : Monotone grid) (T n : Nat) :
     ThresholdLower.jumps (fun i => read m (grid i) T) n ≤ budget k H T :=
   (grid_jumps_by_list m grid mono T n (cuts m T) (fun _ => id)).trans (cuts_length m T)
+
+/-- Rank of a held sample in a fixed threshold list, retaining repeated cuts. -/
+def rankIndex {J : Nat} (l : List α) (short : l.length < J) (x : α) : Fin J :=
+  ⟨l.countP (fun c => decide (c ≤ x)), Nat.lt_of_le_of_lt List.countP_le_length short⟩
+
+theorem rankIndex_monotone {J : Nat} (l : List α) (short : l.length < J) :
+    Monotone (rankIndex l short) := by
+  intro x y h
+  have grow := count_growth l (fun c => decide (c ≤ x)) (fun c => decide (c ≤ y))
+    (by intro c; simp only [decide_eq_true_eq]; exact fun hc => hc.trans h)
+  change l.countP (fun c => decide (c ≤ x)) ≤ l.countP (fun c => decide (c ≤ y))
+  omega
+
+/-- A reader with a bank of at most R thresholds factors, pointwise on the whole
+ordered sample space, through counts in one list and a public output table. -/
+theorem bankFactorization {s R : Nat} (m : Reader k (2^s) α O) (T : Nat) (bank : List α)
+    (words : bank.length ≤ R) (covers : ∀ c ∈ cuts m T, c ∈ bank) :
+    ∃ (l : List α) (short : l.length < min (capacity k s T) (R+1))
+      (label : Fin (min (capacity k s T) (R+1)) → O),
+      (∀ c ∈ cuts m T, c ∈ l) ∧ ∀ x, read m x T = label (rankIndex l short x) := by
+  classical
+  have small : ∃ l : List α, l.length < min (capacity k s T) (R+1) ∧
+      ∀ c ∈ cuts m T, c ∈ l := by
+    by_cases h : capacity k s T ≤ R+1
+    · exact ⟨cuts m T, by rw [Nat.min_eq_left h]; exact Nat.lt_succ_of_le (cuts_length m T),
+        fun _ => id⟩
+    · exact ⟨bank, by rw [Nat.min_eq_right (by omega : R+1 ≤ capacity k s T)]; omega, covers⟩
+  obtain ⟨l, short, incl⟩ := small
+  have constancy (x y : α) (same : rankIndex l short x = rankIndex l short y) :
+      read m x T = read m y T := by
+    have eq : below l x = below l y := congrArg Fin.val same
+    apply read_eq
+    intro c hc
+    rw [← recover_bit l c x (incl c hc), ← recover_bit l c y (incl c hc), eq]
+  let label (i : Fin (min (capacity k s T) (R+1))) : O :=
+    if found : ∃ x, rankIndex l short x = i then read m found.choose T else m.finish m.initial
+  refine ⟨l, short, label, incl, ?_⟩
+  intro x
+  have found : ∃ y, rankIndex l short y = rankIndex l short x := ⟨x, rfl⟩
+  simp only [label, dite_eq_left found]
+  exact constancy x found.choose found.choose_spec.symm
 
 /-! Each live node has k+1 ordered children. The first live(k,H,j+1) children
 in global order remain live. All others are singleton early outputs. Backward
@@ -332,12 +373,12 @@ theorem converter_correct (k s T x : Nat) (hx : x < capacity k s T) :
         change validAt k H (j+1) (T-(j+1)) x (if h : v < live k H (j+1) then
           (Sum.inl (⟨v, h.trans_le (Nat.min_le_right _ _)⟩ : Fin H)) else Sum.inr (f v))
         by_cases hv : v < live k H (j+1)
-        · simp only [dif_pos hv, validAt]
+        · simp only [dite_eq_left hv, validAt]
           simpa only [f, splitpoint, extend, Nat.min_eq_left hv.le,
             Nat.min_eq_left (show v+1 ≤ live k H (j+1) by omega),
             Nat.sub_eq_zero_of_le hv.le, Nat.sub_eq_zero_of_le (show v+1 ≤ live k H (j+1) by omega),
             Nat.add_zero] using And.intro low high
-        · simp only [dif_neg hv, validAt]
+        · simp only [dite_eq_right hv, validAt]
           have hv' : live k H (j+1) ≤ v := by omega
           simp only [f, splitpoint, extend, Nat.min_eq_right hv',
             Nat.min_eq_right (show live k H (j+1) ≤ v+1 by omega)] at low high ⊢
@@ -374,6 +415,8 @@ theorem exactRanks (k s T n : Nat) :
 #print axioms read_eq
 #print axioms grid_jumps_by_list
 #print axioms grid_jumps_le
+#print axioms bankFactorization
+#print axioms rankIndex_monotone
 #print axioms converter_correct
 #print axioms exactRanks
 

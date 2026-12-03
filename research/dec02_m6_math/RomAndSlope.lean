@@ -13,7 +13,7 @@ noncomputable section
 def slope (w : ℕ) (A : ℝ) (i : Fin (2^w)) : ℝ :=
   -A + (2*(i.val : ℝ)+1)*(A/(2:ℝ)^w)
 
-private theorem mesh (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hn : 0 < n)
+private theorem mesh (n : ℕ) (d x : ℝ) (hn : 0 < n)
     (hx : 0 ≤ x) (hb : x ≤ (n:ℝ)*d) :
     ∃ i : Fin n, (i.val:ℝ)*d ≤ x ∧ x ≤ ((i.val:ℝ)+1)*d := by
   induction n with
@@ -30,10 +30,9 @@ private theorem mesh (n : ℕ) (d x : ℝ) (hd : 0 ≤ d) (hn : 0 < n)
 theorem slope_cover (w : ℕ) {A a : ℝ} (hA : 0 ≤ A) (ha : |a| ≤ A) :
     ∃ i : Fin (2^w), |slope w A i - a| ≤ A/(2:ℝ)^w := by
   let h := A/(2:ℝ)^w
-  have hh : 0 ≤ h := by dsimp [h]; positivity
   have span : (((2^w : ℕ):ℝ))*(2*h) = 2*A := by
     dsimp [h]; push_cast; field_simp
-  obtain ⟨i,hl,hr⟩ := mesh (2^w) (2*h) (a+A) (by positivity) (by positivity)
+  obtain ⟨i,hl,hr⟩ := mesh (2^w) (2*h) (a+A) (by positivity)
     (by have := (abs_le.mp ha).1; linarith)
     (by rw [span]; have := (abs_le.mp ha).2; linarith)
   refine ⟨i, abs_le.mpr ⟨?_,?_⟩⟩ <;>

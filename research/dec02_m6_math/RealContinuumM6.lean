@@ -122,7 +122,8 @@ theorem integral_cell_error (a b c : ℝ) :
   have hd (x : ℝ) : HasDerivAt (fun t : ℝ => (t-c)^3/3) ((x-c)^2) x := by
     have h : HasDerivAt (fun t : ℝ => (t-c)^3/3) ((3 * (x-c)^2 * 1)/3) x :=
       HasDerivAt.div_const (((hasDerivAt_id x).sub_const c).pow 3) 3
-    convert h using 1 <;> ring
+    convert h using 1
+    ring
   calc
     _ = (b-c)^3/3 - (a-c)^3/3 :=
       intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
@@ -229,7 +230,7 @@ theorem midpoint_mse_exact (n : ℕ) [NeZero n] :
     let i : Fin n := ⟨j, hj⟩
     calc
       _ ≤ ∫ x in ((j:ℝ)/n)..(((j:ℝ)+1)/n), (x-midpointCode n i)^2 := by
-        apply intervalIntegral.integral_mono_on (by gcongr <;> linarith)
+        apply intervalIntegral.integral_mono_on (by gcongr; linarith)
           (hf.intervalIntegrable _ _) (((continuous_id.sub continuous_const).pow 2).intervalIntegrable _ _)
         exact fun x _ => nearestLoss_le _ x i
       _ = _ := by
