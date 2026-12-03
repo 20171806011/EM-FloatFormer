@@ -22,8 +22,14 @@ private theorem height_sound (hs base : List Nat) (n : ℕ) (d : ℚ)
   have h := M2Inner.audit_implies_overlap base hb 0 oldEta d 1 hs audit i hli
     (by simp only [Nat.zero_add]; unfold oldEta; positivity)
     (by simp only [Nat.zero_add]; exact (add_le_add_right (mul_le_mul_of_nonneg_right hq hd) _).trans hend)
-  simpa [height, M2Inner.value, M2Inner.scale, List.getD_eq_getElem?_getD,
-    List.getElem?_eq_getElem hli] using h
+  have hlhs : (height hs i : ℝ) = M2Inner.value (hs[i] * 1) := by
+    unfold height M2Inner.value M2Inner.scale
+    rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hli]
+    simp only [Option.getD_some, mul_one]
+    push_cast
+    ring
+  rw [hlhs]
+  simpa only [Nat.zero_add] using h
 
 theorem shell (hs base : List Nat) (hb : M2Inner.gaussianBase 1 3072 = base)
     (hn : hs.length = 257) (audit : M2Inner.audit base 0 oldEta shellD 1 hs = true)
