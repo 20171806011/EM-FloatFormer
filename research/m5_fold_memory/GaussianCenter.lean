@@ -17,7 +17,7 @@ def header (n : ℕ) (y : ℝ) : Fin (n+1) :=
 
 theorem header_measurable (n : ℕ) : Measurable (header n) := by
   let project : ℕ → Fin (n+1) := fun k => ⟨k % (n+1), Nat.mod_lt _ (Nat.succ_pos _)⟩
-  exact (measurable_from_countable project).comp
+  exact (measurable_of_countable project).comp
     (Nat.measurable_floor.comp ((measurable_id.add_const 1).div_const 4))
 
 theorem header_correct {n : ℕ} (i : Fin (n+1)) {u e : ℝ} (hu : |u| ≤ 1)
@@ -48,9 +48,12 @@ theorem normal_shift_moment (b s : ℝ) :
   have hv := variance_fun_id_gaussianReal (μ := 0) (v := 1)
   rw [variance_eq_integral measurable_id'.aemeasurable] at hv
   simp only [integral_id_gaussianReal, sub_zero, NNReal.coe_one] at hv
+  have hb : Integrable (fun z : ℝ => b^2 + (2*b*s)*z) μ :=
+    (integrable_const _).add (h₁.const_mul _)
+  have hlin : Integrable (fun z : ℝ => (2*b*s)*z) μ := h₁.const_mul _
+  have hc : Integrable (fun z : ℝ => s^2*z^2) μ := h₂.const_mul _
   rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun z => sq_nonneg _), he,
-    integral_add ((integrable_const _).add (h₁.const_mul _)) (h₂.const_mul _),
-    integral_add (integrable_const _) (h₁.const_mul _)]
+    integral_add hb hc, integral_add (f := fun _ : ℝ => b^2) (integrable_const _) hlin]
   simp [integral_const_mul, integral_id_gaussianReal, μ, hv]
 
 /-- Error in the mean of the raw second-read estimator. Its first-read
@@ -109,7 +112,7 @@ theorem header_tail_quadratic (s : ℝ) :
       have := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) ht.le 2
       rw [sq_abs] at this
       nlinarith
-    · rw [indicator_of_notMem h]; exact zero_le _
+    · rw [indicator_of_notMem h]; exact zero_le
   simpa only [lintegral_indicator_const hE, one_mul, lintegral_const_mul _ (by fun_prop :
     Measurable fun w : ℝ => ENNReal.ofReal (w^2)), M5.ModuloExact.normal_second_moment, mul_one] using
     (lintegral_mono (μ := gaussianReal 0 1) bound)
@@ -166,7 +169,7 @@ theorem covered_full_uniform {M Q : Type*} {n : ℕ}
     apply hh.trans
     calc
       _ ≤ ENNReal.ofReal (s^2)+4*ENNReal.ofReal (4*s^2) :=
-        add_le_add_left (mul_le_mul_left' (header_tail_quadratic s) _) _
+        add_le_add_left (mul_le_mul_of_nonneg_left (header_tail_quadratic s) zero_le) _
       _ = _ := by
         rw [← ENNReal.ofReal_ofNat (n := 4), ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 4),
           ← ENNReal.ofReal_add (sq_nonneg _) (by positivity)]
@@ -242,19 +245,62 @@ theorem full_uniform_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2)
     obtain ⟨h₀,h₁⟩ := neighbor_bounds hu hs hs' c linear
     have h := adaptive_pair_floor (c+u) (c+(u+s)) ((c+u^2)/s) ((c+(u+s)^2)/s)
       (mean₂ c s linear u) (mean₂ c s linear (u+s)) dec h₀ h₁ (hm _ hu) (hi _ hu)
-    simpa only [show (c+u-(c+(u+s)))^2 = s^2 by ring] using h
+    rw [show (c+u-(c+(u+s)))^2 = s^2 by ring] at h
+    exact h
   have hsum := setLIntegral_mono' (μ := (volume : Measure ℝ)) measurableSet_Icc pair
   rw [setLIntegral_const, Real.volume_Icc, sub_zero, lintegral_add_left hr, shifted_half] at hsum
   have lh : Icc (0:ℝ) (1/2) ⊆ Icc (-1:ℝ) 1 := Icc_subset_Icc (by norm_num) (by norm_num)
   have rh : Icc s (1/2+s) ⊆ Icc (-1:ℝ) 1 := Icc_subset_Icc (by linarith) (by linarith)
   have hh := hsum.trans (add_le_add (lintegral_mono_set (f := R) lh) (lintegral_mono_set (f := R) rh))
-  have hh' := mul_le_mul_left' hh (2:ℝ≥0∞)
+  have hh' := mul_le_mul_of_nonneg_left hh (by norm_num : 0 ≤ (2:ℝ≥0∞))
   calc
     k = 2 * (k * ENNReal.ofReal (1/2)) := by
       rw [mul_left_comm, ← ENNReal.ofReal_ofNat (n := 2),
         ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
       norm_num
     _ ≤ _ := by simpa only [mul_add, ← two_mul, ← mul_assoc, show (2:ℝ≥0∞)*2=4 by norm_num] using hh'
+
+/-- Sum of the query risks at fixed radius for a tagged site. The first noise
+w determines the sole stored message. The second read is c+s*z, so the
+decoder estimates the centered target by subtracting c. -/
+def radiusRisk {M Q : Type*} [Fintype Q] (good : M → Q → Bool)
+    (enc : ℝ → M) (dec : M → Q → ℝ → ℝ) (c s u : ℝ) : ℝ :=
+  ∫ w, phi w * querySum good s u (enc (c+u^2+s*w))
+    (fun q z => dec (enc (c+u^2+s*w)) q (c+s*z)-c)
+
+/-- Below cover, at a missing tagged site. This integrates both signs,
+both Gaussian observations, and the entire unit-uniform magnitude prior.
+The right side sums the query risks; divide by the number of queries for
+their uniform mean. -/
+theorem uncovered_full_uniform {M Q : Type*} [Fintype Q] (good : M → Q → Bool)
+    (missing : ∀ m, ∃ q, good m q = false) {d : ℝ} (hd : 0 < d) (hd' : d ≤ 1)
+    (enc : ℝ → M) (dec : M → Q → ℝ → ℝ) (c : ℝ)
+    (hi : ∀ u ∈ Icc 0 d, ∀ w q, Integrable (signMSE u
+      ((if good (enc (c+u^2+d^3*w)) q then u else u^3)/d^3)
+      (fun z => dec (enc (c+u^2+d^3*w)) q (c+d^3*z)-c)))
+    (hw : ∀ u ∈ Icc 0 d, Integrable (fun w => phi w *
+      querySum good (d^3) u (enc (c+u^2+d^3*w))
+        (fun q z => dec (enc (c+u^2+d^3*w)) q (c+d^3*z)-c)))
+    (hr : IntervalIntegrable (radiusRisk good enc dec c (d^3)) volume 0 1) :
+    (2*tail 1/3)*d^3 ≤ ∫ u in (0:ℝ)..1, radiusRisk good enc dec c (d^3) u := by
+  have hsub : uIcc (0:ℝ) d ⊆ uIcc (0:ℝ) 1 := by
+    rw [uIcc_of_le hd.le, uIcc_of_le zero_le_one]
+    exact Icc_subset_Icc le_rfl hd'
+  have hsmall := uncovered_menu_lower good missing hd (fun u w => enc (c+u^2+d^3*w))
+    (fun u w q z => dec (enc (c+u^2+d^3*w)) q (c+d^3*z)-c) hi hw (hr.mono_set hsub)
+  apply le_trans hsmall
+  apply intervalIntegral.integral_mono_interval le_rfl hd.le hd' _ hr
+  apply ae_of_all
+  intro u
+  apply integral_nonneg
+  intro w
+  apply mul_nonneg (phi_pos w).le
+  apply Finset.sum_nonneg
+  intro q _
+  apply integral_nonneg
+  intro z
+  exact div_nonneg (add_nonneg (mul_nonneg (sq_nonneg _) (phi_pos _).le)
+    (mul_nonneg (sq_nonneg _) (phi_pos _).le)) (by norm_num)
 
 #print axioms header_measurable
 #print axioms header_correct
@@ -266,4 +312,5 @@ theorem full_uniform_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2)
 #print axioms neighbor_bounds
 #print axioms shifted_half
 #print axioms full_uniform_lower
+#print axioms uncovered_full_uniform
 end M5.GaussianCenter

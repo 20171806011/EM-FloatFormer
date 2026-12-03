@@ -224,7 +224,7 @@ theorem both_transfer_bound (p : BlockCode) (D c s h x g₀ g₁ : ℝ)
   have wc₂ := unit_normalized_cost _ x s
     (both_output_in_unit p D c s h (wrapped c x+s*g₀) (wrapped (1/2) x+s*g₁)).2 hx'
   unfold transferEnvelope
-  fold E
+  rw [show unwrappedError p s x g₀ g₁ + (max 0 (|g₁|-D))^2 = E from rfl]
   by_cases cut : x < 1-c
   · rw [ite_eq_left cut]
     by_cases noise : |s*g₀| ≤ h/8 ∧ |s*g₁| ≤ h/8

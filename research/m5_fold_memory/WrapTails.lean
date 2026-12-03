@@ -34,12 +34,12 @@ theorem clipPenalty_limit : Tendsto clipPenalty atTop (𝓝 0) := by
     .of_forall (fun D => by dsimp [F]; fun_prop)
   change Tendsto (fun D => ∫⁻ g, F D g ∂noisePair) atTop (𝓝 0)
   simp only [lintegral_zero] at h
-  apply h hm _ (by rw [marginal_moments.2]; simp)
+  refine h hm ?_ (by rw [marginal_moments.2]; simp) ?_
   · filter_upwards [eventually_ge_atTop (0:ℝ)] with D hd
-    exact ae_of_all _ fun g => ENNReal.ofReal_le_ofReal (by
+    exact ae_of_all _ fun (g : ℝ × ℝ) => ENNReal.ofReal_le_ofReal (by
       have hu : max 0 (|g.2|-D) ≤ |g.2| := max_le (abs_nonneg _) (by linarith)
       simpa using pow_le_pow_left₀ (le_max_left _ _) hu 2)
-  · exact ae_of_all _ fun g => tendsto_const_nhds.congr' (by
+  · exact ae_of_all _ fun (g : ℝ × ℝ) => tendsto_const_nhds.congr' (by
       filter_upwards [eventually_ge_atTop |g.2|] with D hD
       simp [F, max_eq_left (sub_nonpos.mpr hD)])
 
@@ -58,7 +58,8 @@ theorem guardMoment_ne_top (D : ℝ) : guardMoment D ≠ ∞ := by
   apply ne_top_of_le_ne_top _ h
   rw [lintegral_add_right _ measurable_const, lintegral_const_mul _ (by fun_prop),
     marginal_moments.2]
-  simp [c]
+  simp only [lintegral_const, measure_univ, mul_one]
+  exact ENNReal.add_ne_top.mpr ⟨by norm_num, ENNReal.ofReal_ne_top⟩
 
 theorem noisePenalty_limit {h : ℝ} (hh : 0 < h) :
     Tendsto (noisePenalty h) (𝓝[>] 0) (𝓝 0) := by
@@ -68,16 +69,17 @@ theorem noisePenalty_limit {h : ℝ} (hh : 0 < h) :
   let B := fun g : ℝ × ℝ => ENNReal.ofReal K *
     (ENNReal.ofReal (g.1^2) + ENNReal.ofReal (g.2^2))
   have mE (s : ℝ) : MeasurableSet (E s) := by
-    exact ((measurableSet_le (measurable_const.mul measurable_fst).abs measurable_const).inter
-      (measurableSet_le (measurable_const.mul measurable_snd).abs measurable_const)).compl
+    exact ((measurableSet_le (by fun_prop : Measurable fun g : ℝ × ℝ => |s*g.1|) measurable_const).inter
+      (measurableSet_le (by fun_prop : Measurable fun g : ℝ × ℝ => |s*g.2|) measurable_const)).compl
   have hF (s : ℝ) : noisePenalty h s = ∫⁻ g, F s g ∂noisePair := by
-    rw [F, lintegral_indicator_const (mE s)]
+    dsimp only [F]
+    rw [lintegral_indicator_const (mE s)]
     rfl
   have fin : (∫⁻ g, B g ∂noisePair) ≠ ∞ := by
     unfold B
     rw [lintegral_const_mul _ (by fun_prop), lintegral_add_left (by fun_prop),
       marginal_moments.1, marginal_moments.2]
-    simp
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (by norm_num)
   have hb {s x : ℝ} (hs : 0 < s) (bad : h/8 < |s*x|) : 1/s^2 ≤ K*x^2 := by
     rw [abs_mul, abs_of_pos hs] at bad
     have hb' : 1 ≤ (8/h)*(s*|x|) := by
@@ -92,7 +94,8 @@ theorem noisePenalty_limit {h : ℝ} (hh : 0 < h) :
     filter_upwards [self_mem_nhdsWithin] with s hs
     exact ae_of_all _ fun g => by
       by_cases he : g ∈ E s
-      · rw [F, indicator_of_mem he, B, ← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _),
+      · dsimp only [F, B]
+        rw [indicator_of_mem he, ← ENNReal.ofReal_add (sq_nonneg _) (sq_nonneg _),
           ← ENNReal.ofReal_mul (sq_nonneg _)]
         apply ENNReal.ofReal_le_ofReal
         change ¬ (_ ∧ _) at he
@@ -111,7 +114,8 @@ theorem noisePenalty_limit {h : ℝ} (hh : 0 < h) :
       exact lim.eventually_lt_const (by positivity)
     apply tendsto_const_nhds.congr'
     filter_upwards [ev g.1, ev g.2] with s h₁ h₂
-    simp [F, E, h₁.le, h₂.le]
+    have hn : g ∉ E s := fun bad => bad ⟨h₁.le,h₂.le⟩
+    exact (indicator_of_notMem hn _).symm
   have hlim := tendsto_lintegral_filter_of_dominated_convergence (μ := noisePair)
     (F := F) (f := fun _ => 0) B (.of_forall fun s => measurable_const.indicator (mE s))
     dom fin (ae_of_all _ point)

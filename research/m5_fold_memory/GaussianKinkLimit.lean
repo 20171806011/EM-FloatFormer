@@ -1,4 +1,5 @@
 import GaussianKink
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! Uniform integrability of the actual finite Gaussian crease penalties
 and the integrated leading coefficient. -/
@@ -86,8 +87,8 @@ theorem majority_mean (L z : ℝ) (hL : 1≤L) (hz : 0≤z) :
       mul_nonneg hu.1 (phi_pos _).le) hm.le
   · unfold mean
     apply (div_le_iff₀ hm).2
-    rw [moment_formula,sub_zero]
-    linarith [phi_pos (z-L), lo, mul_add z (exp (1/2:ℝ)) (mass 0 L z)]
+    rw [moment_formula,sub_zero,add_mul]
+    linarith [phi_pos (z-L)]
 
 def envelope (a b z : ℝ) := 2*(a^2+b^2) *
   (secondMoment + 2*z^2 + 2*(exp (1/2:ℝ))^2)*bell z
@@ -113,6 +114,7 @@ theorem positive_envelope (L a b z : ℝ) (hL : 1≤L) (hz : 0≤z) :
   let u := mean (-L) 0 z
   let v := mean 0 L z
   let c := exp (1/2:ℝ)
+  have hc : 0≤c := (exp_pos _).le
   have hp : 0<p := mass_positive _ _ _ (by linarith)
   have hq : 0<q := mass_positive _ _ _ (by linarith)
   have w : p*q/(p+q) ≤ p := by
@@ -123,7 +125,7 @@ theorem positive_envelope (L a b z : ℝ) (hL : 1≤L) (hz : 0≤z) :
   change p≤bell z ∧ p*u^2≤bell z*secondMoment at H
   change 0≤v ∧ v≤z+c at V
   have v2 : v^2 ≤ 2*z^2+2*c^2 := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr V.2) (show 0≤ z+c+v by linarith [exp_pos (1/2:ℝ),V.1]),
+    nlinarith [mul_nonneg (sub_nonneg.mpr V.2) (show 0≤ z+c+v by linarith [V.1]),
       sq_nonneg (z-c)]
   have pv : p*v^2 ≤ bell z*(2*z^2+2*c^2) :=
     mul_le_mul H.1 v2 (sq_nonneg _) (exp_pos _).le
@@ -142,12 +144,15 @@ theorem mass_reflect (l r z : ℝ) : mass (-r) (-l) (-z) = mass l r z := by
   rw [←intervalIntegral.integral_comp_neg (f := fun u : ℝ => phi (-z-u))]
   apply intervalIntegral.integral_congr
   intro u _
-  simp [phi, show -z- -u = -(z-u) by ring]
+  unfold phi
+  rw [show (-z- -u)^2 = (z-u)^2 by ring]
 
 theorem mean_reflect (l r z : ℝ) : mean (-r) (-l) (-z) = -mean l r z := by
   unfold mean
   rw [mass_reflect, moment_formula, moment_formula, mass_reflect]
-  have e (u : ℝ) : phi (-z- -u) = phi (z-u) := by simp [phi, show -z- -u = -(z-u) by ring]
+  have e (u : ℝ) : phi (-z- -u) = phi (z-u) := by
+    unfold phi
+    rw [show (-z- -u)^2 = (z-u)^2 by ring]
   rw [e,e]
   ring
 
@@ -182,6 +187,91 @@ theorem integrated_coefficient (a b : ℝ) :
   · exact envelope_integrable a b
   · exact ae_of_all _ (fun z => gain_limit z a b)
 
+/-- Finite-scale Bayes risks and the limit use the same real coefficient. -/
+def coefficientAt (σ a b : ℝ) := (∫ z : ℝ, gain (1/σ) a b z)/2
+
+theorem risk_with_coefficient (σ a b : ℝ) (hσ : 0<σ) (hL : 1≤1/σ) :
+    risk σ a b (pooled (1/σ) a b) = oracleRisk σ a b +
+      ENNReal.ofReal (σ^3*coefficientAt σ a b) := by
+  have hi : Integrable (gain (1/σ) a b) := Integrable.mono' (envelope_integrable a b)
+    (gain_cont _ _ _ (by positivity)).aestronglyMeasurable
+    (ae_of_all _ fun z => gain_envelope _ _ _ z hL)
+  rw [finite_gaussian_excess σ a b hσ, ←ofReal_integral_eq_lintegral_ofReal hi
+    (ae_of_all _ fun z => gain_nonneg _ _ _ z (by positivity)),
+    ←ENNReal.ofReal_mul (by positivity : 0 ≤ σ^3/2)]
+  congr 2
+  unfold coefficientAt
+  ring
+
+theorem coefficient_limit (a b : ℝ) :
+    Tendsto (fun σ => coefficientAt σ a b) (𝓝[>] 0) (𝓝
+      ((∫ z : ℝ, tail z*(1-tail z)*(a*(z-phi z/tail z)-b*(z+phi z/(1-tail z)))^2)/2)) := by
+  simpa only [Function.comp_def, coefficientAt, one_div] using
+    (integrated_coefficient a b).comp tendsto_inv_nhdsGT_zero
+
+def contrast (a b z : ℝ) := a*(z-phi z/tail z) - b*(z+phi z/(1-tail z))
+
+/-- The antisymmetric choice b=-a still has a nonzero cubic penalty. The
+sum of the two half-normal means has derivative 2-4/π at z=0. -/
+theorem contrast_nonzero (a b : ℝ) (hne : a≠0 ∨ b≠0) : ∃ z, contrast a b z ≠ 0 := by
+  by_cases hsum : a+b=0
+  · have ha : a≠0 := by intro h; rcases hne with t|t <;> apply t <;> linarith
+    let S := fun z : ℝ => 2*z + phi z/(1-tail z)-phi z/tail z
+    have p := phi_pos 0
+    have q := tail_deriv 0
+    have dphi : HasDerivAt phi 0 0 := by simpa using phi_deriv 0
+    have d : HasDerivAt S (2-8*phi 0^2) 0 := by
+      convert ((((hasDerivAt_id (0:ℝ)).const_mul 2).add
+        (dphi.div (q.const_sub 1) (by rw [tail_zero]; norm_num))).sub
+        (dphi.div q (by rw [tail_zero]; norm_num))) using 1
+      all_goals first | rfl | (norm_num [S,tail_zero]; ring)
+    have coef : phi 0^2 = 1/(2*π) := by
+      simp only [phi,zero_pow (by decide : 2≠0),mul_zero,exp_zero,mul_one, inv_pow,
+        Real.sq_sqrt (by positivity : 0≤2*π), one_div]
+    have hs : ∃ z, S z ≠ 0 := by
+      by_contra! all
+      have zero : S = fun _ => 0 := funext all
+      rw [zero] at d
+      have h := d.unique (hasDerivAt_const (0:ℝ) (0:ℝ))
+      rw [coef] at h
+      field_simp at h
+      linarith [Real.pi_gt_three]
+    obtain ⟨z,hz⟩ := hs
+    refine ⟨z, ?_⟩
+    have hb : b = -a := by linarith
+    rw [show contrast a b z = a*S z by unfold contrast S; rw [hb]; ring]
+    exact mul_ne_zero ha hz
+  · refine ⟨0, ?_⟩
+    have eq : contrast a b 0 = -2*phi 0*(a+b) := by
+      unfold contrast
+      rw [tail_zero]
+      ring
+    rw [eq]
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (phi_pos 0).ne') hsum
+
+theorem coefficient_positive (a b : ℝ) (hne : a≠0 ∨ b≠0) :
+    0 < (∫ z : ℝ, tail z*(1-tail z)*(contrast a b z)^2)/2 := by
+  let f := fun z : ℝ => tail z*(1-tail z)*(contrast a b z)^2
+  have c : Continuous (contrast a b) :=
+    (continuous_const.mul (continuous_id.sub (phi_continuous.div tail_continuous
+      (fun t => (tail_strict t).1.ne')))).sub (continuous_const.mul (continuous_id.add
+        (phi_continuous.div (continuous_const.sub tail_continuous)
+          (fun t => (sub_pos.mpr (tail_strict t).2).ne'))))
+  have cf : Continuous f :=
+    (tail_continuous.mul (continuous_const.sub tail_continuous)).mul (c.pow 2)
+  have hfi : Integrable f := Integrable.mono' (envelope_integrable a b) cf.aestronglyMeasurable
+    (ae_of_all _ fun z => le_of_tendsto (gain_limit z a b).norm (by
+      filter_upwards [eventually_ge_atTop (1:ℝ)] with L hL using gain_envelope L a b z hL))
+  obtain ⟨z,hz⟩ := contrast_nonzero a b hne
+  have pos (t : ℝ) := tail_strict t
+  have nn : 0 ≤ f := fun t => mul_nonneg (mul_nonneg (pos t).1.le (sub_nonneg.mpr (pos t).2.le))
+    (sq_nonneg _)
+  have hz' : f z ≠ 0 := (mul_pos (mul_pos (pos z).1 (sub_pos.mpr (pos z).2))
+    (sq_pos_of_ne_zero hz)).ne'
+  exact div_pos (integral_pos_of_integrable_nonneg_ne_zero cf hfi nn hz') (by norm_num)
+
+#print axioms contrast_nonzero
+#print axioms coefficient_positive
 #print axioms bell_second_integrable
 #print axioms phi_second_integrable
 #print axioms opposite_density
@@ -195,4 +285,6 @@ theorem integrated_coefficient (a b : ℝ) :
 #print axioms gain_reflect
 #print axioms gain_envelope
 #print axioms integrated_coefficient
+#print axioms risk_with_coefficient
+#print axioms coefficient_limit
 end M5.GaussianKink

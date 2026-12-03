@@ -108,7 +108,7 @@ theorem failed_guard (j : H → ℕ) (m : H → M) (d : M → ℝ → H)
   obtain ⟨i,k,ne,same,h₁,h₂⟩ := failed
   rcases (by omega : j i = j k ∨ j k = j i+1 ∨ j i = j k+1) with eq | eq | eq
   · refine ⟨i,k,ne,le_trans ?_ (collision j m d ne same eq (hm i) hs small)⟩
-    gcongr <;> linarith
+    gcongr
   · exact ⟨i,k,ne,touching j m d ne same eq (hm i) hs small⟩
   · exact ⟨k,i,ne.symm,touching j m d ne.symm same.symm eq (hm k) hs small⟩
 
@@ -137,6 +137,34 @@ theorem prior_floor [Fintype H] (prior loss : H → ℝ≥0∞) {p c : ℝ≥0�
     _ = ∑ a ∈ ({i,k}:Finset H), prior a * loss a := by simp [ne]
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (by simp)
 
+def capacity {Q A : Type} (j : Q → A → H → ℕ) (legal : Q → A → Prop) (K g : ℕ) : Prop :=
+  ∃ (enc : H → Fin K) (act : Fin K → Q → A), (∀ m q, legal q (act m q)) ∧
+    ∀ q, M5Grid.Gap (fun e => j q (act (enc e) q) e) enc g
+
+/-- A Bayes converse for every legal encoder and menu, including protocols
+chosen separately for each noise level. The weights are joint probabilities
+of the sheet and question; the inequality also holds for unnormalized weights. -/
+theorem budget_converse {Q A : Type} [Fintype H] [Fintype Q]
+    (j : Q → A → H → ℕ) (legal : Q → A → Prop) (K g : ℕ) (hg : g=1 ∨ g=2)
+    (short : ¬capacity j legal K g) (enc : H → Fin K) (act : Fin K → Q → A)
+    (ok : ∀ m q, legal q (act m q)) (d : Q → Fin K → ℝ → H)
+    (hm : ∀ q i, MeasurableSet {y | d q (enc i) y = i})
+    (prior : Q → H → ℝ≥0∞) {p : ℝ≥0∞} (support : ∀ q i, p ≤ prior q i)
+    {s : ℝ} (hs : 0 < s) (small : s ≤ 1) :
+    p * (ENNReal.ofReal (phi 1/2) * ENNReal.ofReal ((if g = 1 then 1 else s)/2)) ≤
+      ∑ q, ∑ i, prior q i * error (fun e => j q (act (enc e) q) e) enc (d q) s i := by
+  classical
+  have bad : ¬ ∀ q, M5Grid.Gap (fun e => j q (act (enc e) q) e) enc g :=
+    fun h => short ⟨enc,act,ok,h⟩
+  obtain ⟨q, hq⟩ := Classical.not_forall.mp bad
+  apply le_trans _ (Finset.single_le_sum (f := fun q => ∑ i, prior q i *
+    error (fun e => j q (act (enc e) q) e) enc (d q) s i) (by intros; positivity)
+    (Finset.mem_univ q))
+  apply prior_floor _ _ (support q)
+  rcases hg with rfl | rfl
+  · simpa using failed_injection _ enc (d q) (hm q) hq hs small
+  · simpa using failed_guard _ enc (d q) (hm q) hq hs small
+
 #print axioms likelihood_measurable
 #print axioms likelihood_lower
 #print axioms pair_on_interval
@@ -145,4 +173,5 @@ theorem prior_floor [Fintype H] (prior loss : H → ℝ≥0∞) {p c : ℝ≥0�
 #print axioms failed_guard
 #print axioms failed_injection
 #print axioms prior_floor
+#print axioms budget_converse
 end M5.TableConverse
