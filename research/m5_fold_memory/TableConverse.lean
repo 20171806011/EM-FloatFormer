@@ -41,7 +41,7 @@ theorem likelihood_lower {j s y l : ℝ} (hs : 0 < s) (hl : 0 ≤ l) (hr : l+s/2
       nlinarith [mul_nonneg (sub_nonneg.mpr h₂) (by linarith : 0 ≤ (y-(j+t))/s+1)]
     _ ≤ _ := lintegral_mono_set (Icc_subset_Icc hl hr)
 
-variable {H M : Type*} [DecidableEq H]
+variable {H M : Type} [DecidableEq H]
 
 def error (j : H → ℕ) (m : H → M) (d : M → ℝ → H) (s : ℝ) (i : H) : ℝ≥0∞ :=
   ∫⁻ y, if d (m i) y = i then 0 else likelihood (j i) s y

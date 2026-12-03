@@ -10,4 +10,4 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "FoldMemory"
-roots = ["Hall", "Boundary", "GridRisk", "Threshold", "Loads", "Refinement", "LateQueries", "Examples", "FoldCover", "Scalar", "Cubic", "Uniform", "GaussianFold", "GaussianProtocol", "GaussianTable", "TableProtocol", "AdjacentGrid", "ContinuousTarget", "ModuloExact", "WrapUniform", "WrapCodes", "GaussianCenter", "GaussianKink", "TableConverse"]
+roots = ["AdjacentGrid", "Boundary", "ContinuousTarget", "Cubic", "Examples", "FoldCover", "GaussianCenter", "GaussianFold", "GaussianKink", "GaussianKinkLimit", "GaussianProtocol", "GaussianTable", "GridRisk", "Hall", "LateQueries", "Loads", "ModuloExact", "Refinement", "Scalar", "TableConverse", "TableProtocol", "Threshold", "Uniform", "WrapCodes", "WrapTails", "WrapUniform"]

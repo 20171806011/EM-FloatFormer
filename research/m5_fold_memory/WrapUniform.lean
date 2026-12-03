@@ -70,9 +70,9 @@ theorem affine_unit_integral (f : ℝ → ℝ≥0∞) (l s : ℝ) (hs : 0 < s) :
   rw [← him, lintegral_image_eq_lintegral_deriv_mul_of_monotoneOn measurableSet_Ico
     (fun t _ ↦ (hd t).hasDerivWithinAt) hm, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
-theorem wrap_block_integral (p : BlockCode) (a b l s : ℝ) (hs : 0 < s) (n : ℕ) :
-    (∫⁻ x in Ico l (l+s*n), wrapStateLoss p a b s x) =
-      ENNReal.ofReal s * ∑ k ∈ Finset.range n, wrappedCellLoss p a b l s k := by
+theorem affine_block_integral (f : ℝ → ℝ≥0∞) (l s : ℝ) (hs : 0 < s) (n : ℕ) :
+    (∫⁻ x in Ico l (l+s*n), f x) = ENNReal.ofReal s *
+      ∑ k ∈ Finset.range n, ∫⁻ t in Ico (0:ℝ) 1, f (l+s*((k:ℝ)+t)) := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -84,12 +84,17 @@ theorem wrap_block_integral (p : BlockCode) (a b l s : ℝ) (hs : 0 < s) (n : �
     have disj : Disjoint (Ico l (l+s*n)) (Ico (l+s*n) (l+s*n.succ)) :=
       disjoint_left.mpr (fun _ h₁ h₂ ↦ (not_lt_of_ge h₂.1) h₁.2)
     rw [← Ico_union_Ico_eq_Ico hi incr, lintegral_union measurableSet_Ico disj, ih,
-      ← step, affine_unit_integral _ _ _ hs, Finset.sum_range_succ, mul_add, wrapped_cell_fubini]
+      ← step, affine_unit_integral _ _ _ hs, Finset.sum_range_succ, mul_add]
     congr 2
     apply lintegral_congr
     intro t
     congr 1
     ring
+
+theorem wrap_block_integral (p : BlockCode) (a b l s : ℝ) (hs : 0 < s) (n : ℕ) :
+    (∫⁻ x in Ico l (l+s*n), wrapStateLoss p a b s x) =
+      ENNReal.ofReal s * ∑ k ∈ Finset.range n, wrappedCellLoss p a b l s k := by
+  simpa only [wrapped_cell_fubini] using affine_block_integral (wrapStateLoss p a b s) l s hs n
 
 /-- The original Bayes experiment has a uniform source and two independent
 Gaussian reads. This lower bound integrates both source pieces directly.
@@ -119,8 +124,8 @@ theorem original_wrap_converse (p : BlockCode) (c s : ℝ) (m n : ℕ)
     rw [← lintegral_union measurableSet_Ico hd]
     exact lintegral_mono_set hi
   obtain ⟨h₁, h₂⟩ := both_order_cut_converse p c s m n hs hc hch hm hn
-  exact ⟨(mul_le_mul_of_nonneg_left h₁ (zero_le _)).trans (sub _ _),
-    (mul_le_mul_of_nonneg_left h₂ (zero_le _)).trans (sub _ _)⟩
+  exact ⟨(mul_le_mul_of_nonneg_left h₁ zero_le).trans (sub _ _),
+    (mul_le_mul_of_nonneg_left h₂ zero_le).trans (sub _ _)⟩
 
 def completeCells (s : ℝ) : ℕ := ⌊(1/2-s^3)/s⌋₊
 
@@ -196,6 +201,7 @@ theorem original_asymptotic_converse (q : ℝ) (hq : q < blockConstant) :
 #print axioms measurable_wrap_cell
 #print axioms wrapped_cell_fubini
 #print axioms affine_unit_integral
+#print axioms affine_block_integral
 #print axioms wrap_block_integral
 #print axioms original_wrap_converse
 #print axioms complete_cells_bounds

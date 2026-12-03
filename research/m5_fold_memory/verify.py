@@ -7,11 +7,10 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tomllib
 
 
 ROOT = Path(__file__).resolve().parent
-STD = ("Hall", "Boundary", "Loads", "Refinement", "LateQueries", "Examples",
-       "FoldCover", "GridRisk", "Threshold")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -61,15 +60,18 @@ def source_order():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="refresh tracked evidence after success")
-    parser.add_argument("--std", action="store_true")
     parser.add_argument("--objects", required=True, type=Path)
-    parser.add_argument("modules", nargs="*")
     args = parser.parse_args()
     if os.environ.get("GITHUB_ACTIONS") != "true" or sys.platform != "linux":
         parser.error("run this audit in the M5 GitHub Actions workflow on Ubuntu")
-    modules = args.modules or (STD if args.std else source_order())
-    if args.record and (args.modules or args.std):
-        parser.error("recording requires a full build")
+    modules = source_order()
+    config = tomllib.loads((ROOT / "lakefile.toml").read_text(encoding="utf-8"))
+    if sorted(config["lean_lib"][0]["roots"]) != sorted(modules):
+        raise SystemExit("Lake roots and discovered local Lean sources differ")
+    lock = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+    mathlib = next(pkg for pkg in lock["packages"] if pkg["name"] == "mathlib")
+    if mathlib["rev"] != os.environ["MATHLIB_SHA"] or mathlib["inputRev"] != "v4.36.0":
+        raise SystemExit("Mathlib checkout and project pin differ")
     objects = args.objects.resolve()
     objects.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()

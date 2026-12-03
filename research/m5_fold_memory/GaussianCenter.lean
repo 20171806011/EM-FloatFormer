@@ -114,6 +114,68 @@ theorem header_tail_quadratic (s : ℝ) :
     Measurable fun w : ℝ => ENNReal.ofReal (w^2)), M5.ModuloExact.normal_second_moment, mul_one] using
     (lintegral_mono (μ := gaussianReal 0 1) bound)
 
+/-- The probability of the exceptional header event is the ordinary double
+Gaussian tail, which can be bounded by the Mills bound in GaussianFold. -/
+theorem header_tail_exact {s : ℝ} (hs : 0 < s) :
+    (gaussianReal 0 1) {w : ℝ | 1/2 < |s*w|} =
+      2 * ENNReal.ofReal (tail ((1/2)/s)) := by
+  let a : ℝ := (1/2)/s
+  have ha : 0 < a := by dsimp [a]; positivity
+  have hset : {w : ℝ | 1/2 < |s*w|} = Ioi a ∪ Iio (-a) := by
+    ext w
+    change 1/2 < |s*w| ↔ a < w ∨ w < -a
+    rw [abs_mul, abs_of_pos hs, mul_comm, ← div_lt_iff₀ hs]
+    change a < |w| ↔ _
+    by_cases hw : 0 ≤ w
+    · rw [abs_of_nonneg hw]
+      constructor
+      · exact Or.inl
+      · rintro (h | h) <;> linarith
+    · rw [abs_of_nonpos (le_of_not_ge hw)]
+      constructor
+      · intro h; right; linarith
+      · rintro (h | h) <;> linarith
+  have hpre : (fun w : ℝ => -w) ⁻¹' Ioi a = Iio (-a) := by
+    ext w
+    change a < -w ↔ w < -a
+    constructor <;> intro h <;> linarith
+  have hneg := congrArg (fun ν : Measure ℝ => ν (Ioi a)) (gaussianReal_map_neg (μ := 0) (v := 1))
+  change (gaussianReal 0 1).map (fun w : ℝ => -w) (Ioi a) = (gaussianReal (-0) 1) (Ioi a) at hneg
+  rw [Measure.map_apply (by fun_prop) measurableSet_Ioi, hpre, neg_zero] at hneg
+  have hpos : (gaussianReal 0 1) (Ioi a) = ENNReal.ofReal (tail a) := by
+    rw [gaussianReal_apply_eq_integral (0:ℝ) (by norm_num : (1:NNReal) ≠ 0)]
+    have hpdf : gaussianPDFReal 0 1 = phi := by
+      funext w
+      simp only [gaussianPDFReal, phi, sub_zero, NNReal.coe_one, mul_one]
+      congr 2
+      ring
+    rw [hpdf]; rfl
+  have hd : Disjoint (Ioi a) (Iio (-a)) := Set.disjoint_left.2 fun x hx hx' =>
+    (by have h₁ : a < x := hx; have h₂ : x < -a := hx'; linarith)
+  rw [hset, measure_union hd measurableSet_Iio, hneg, hpos, two_mul]
+
+/-- The signed-uniform prior has density one half on [-1,1]. -/
+theorem covered_full_uniform {M Q : Type*} {n : ℕ}
+    (good : Fin (n+1) → Q → M → Bool) (label : Fin (n+1) → M)
+    (cover : ∀ i q, good i q (label i) = true) (i : Fin (n+1)) (q : Q) (s : ℝ) :
+    (∫⁻ u in Icc (-1:ℝ) 1, taggedMSE good label i q u s) ≤
+      2 * ENNReal.ofReal (17*s^2) := by
+  have h (u : ℝ) (hu : u ∈ Icc (-1:ℝ) 1) : taggedMSE good label i q u s ≤
+      ENNReal.ofReal (17*s^2) := by
+    have hh := covered_gaussian_upper good label cover i q (abs_le.mpr hu) s
+    apply hh.trans
+    calc
+      _ ≤ ENNReal.ofReal (s^2)+4*ENNReal.ofReal (4*s^2) :=
+        add_le_add_left (mul_le_mul_left' (header_tail_quadratic s) _) _
+      _ = _ := by
+        rw [← ENNReal.ofReal_ofNat (n := 4), ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 4),
+          ← ENNReal.ofReal_add (sq_nonneg _) (by positivity)]
+        congr 1
+        ring
+  calc
+    _ ≤ ∫⁻ _ in Icc (-1:ℝ) 1, ENNReal.ofReal (17*s^2) := setLIntegral_mono' measurableSet_Icc h
+    _ = _ := by rw [setLIntegral_const, Real.volume_Icc, mul_comm]; norm_num
+
 /-- A query's action as a function of its first standardized raw observation.
 This allows the analyst to include the entire encoder and action table. -/
 def mean₂ (c s : ℝ) (linear : ℝ → Bool) (u w : ℝ) : ℝ :=
@@ -199,6 +261,8 @@ theorem full_uniform_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2)
 #print axioms normal_shift_moment
 #print axioms covered_gaussian_upper
 #print axioms header_tail_quadratic
+#print axioms header_tail_exact
+#print axioms covered_full_uniform
 #print axioms neighbor_bounds
 #print axioms shifted_half
 #print axioms full_uniform_lower

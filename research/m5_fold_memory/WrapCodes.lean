@@ -127,8 +127,8 @@ theorem clipped_noisy_bound (p : BlockCode) (D s x g : ℝ) (b : Bool)
     ((clippedEstimate p D s (x+s*g) b-x)/s)^2 ≤ (|g|+D)^2 := by
   refine (clipped_noisy_cost p D s x g b hx hs).trans ?_
   let d := clipCorrection D (p.correction b ((x+s*g)/s))
-  have hab : |g+d| ≤ |g|+D := (abs_add_le _ _).trans (by linarith [correction_abs_bound D
-    (p.correction b ((x+s*g)/s)) hD])
+  have hd : |d| ≤ D := correction_abs_bound D _ hD
+  have hab : |g+d| ≤ |g|+D := (abs_add_le _ _).trans (by linarith)
   change (g+d)^2 ≤ (|g|+D)^2
   rw [← sq_abs (g+d)]
   exact pow_le_pow_left₀ (abs_nonneg _) hab _
@@ -157,13 +157,13 @@ theorem both_good_noise_bounds (p : BlockCode) (D c s h x g₀ g₁ : ℝ)
   · rw [small_last_output, wrapped_small c x hc hx.1 hcut, show x+c+s*g₁-c = x+s*g₁ by ring]
     exact clipped_noisy_bound _ _ _ _ _ _ hx' hs hD
   · let e := fun z ↦ p.encode (z/s)
-    have h := second_half_inverse x (s*g₀) (s*g₁) h e hx hh hsmall h₀ h₁
+    have hinv := second_half_inverse x (s*g₀) (s*g₁) h e hx hh hsmall h₀ h₁
     rw [half_last_output, wrapped_small c x hc hx.1 hcut, show x+c+s*g₀-c = x+s*g₀ by ring,
       halfLastEstimate]
-    split_ifs with strip
-    · rw [h.1 strip]
+    by_cases strip : |wrapped (1/2) x+s*g₁-1/2| ≤ h
+    · rw [ite_eq_left strip, hinv.1 strip]
       exact hard_noisy_bound _ _ _ _ hx' hs hD
-    · rw [h.2 (lt_of_not_ge strip)]
+    · rw [ite_eq_right strip, hinv.2 (lt_of_not_ge strip)]
       exact clipped_noisy_bound _ _ _ _ _ _ hx' hs hD
 
 theorem both_output_in_unit (p : BlockCode) (D c s h w y : ℝ) :
@@ -174,6 +174,77 @@ theorem both_output_in_unit (p : BlockCode) (D c s h w y : ℝ) :
   · exact unit_clip_range _
   · unfold halfLastEstimate
     split_ifs <;> exact unit_clip_range _
+
+def unwrappedError (p : BlockCode) (s x g₀ g₁ : ℝ) : ℝ :=
+  (g₁ + p.correction (p.encode ((x+s*g₀)/s)) ((x+s*g₁)/s))^2
+
+/-- The reference loss and all four transfer penalties, before averaging. -/
+def transferEnvelope (p : BlockCode) (D c s h x g₀ g₁ : ℝ) : ℝ :=
+  unwrappedError p s x g₀ g₁ + (max 0 (|g₁|-D))^2 +
+    (if 5*h < x ∧ x < 1-5*h then 0 else (|g₁|+D)^2) +
+    (if x < 1-c then 0 else 1/s^2) +
+    (if |s*g₀| ≤ h/8 ∧ |s*g₁| ≤ h/8 then 0 else 1/s^2)
+
+theorem unit_normalized_cost (y x s : ℝ) (hy : y ∈ Icc (0 : ℝ) 1)
+    (hx : x ∈ Icc (0 : ℝ) 1) : ((y-x)/s)^2 ≤ 1/s^2 := by
+  have hab : |y-x| ≤ 1 := abs_le.mpr ⟨by linarith [hy.1,hx.2], by linarith [hy.2,hx.1]⟩
+  rw [div_pow, ← sq_abs (y-x)]
+  exact div_le_div_of_nonneg_right (by simpa using pow_le_pow_left₀ (abs_nonneg _) hab 2)
+    (sq_nonneg _)
+
+theorem nominal_clipped_cost (p : BlockCode) (D s x g₀ g₁ : ℝ)
+    (hx : x ∈ Icc (0 : ℝ) 1) (hs : 0 < s) (hD : 0 ≤ D) :
+    ((clippedEstimate p D s (x+s*g₁) (p.encode ((x+s*g₀)/s))-x)/s)^2 ≤
+      unwrappedError p s x g₀ g₁ + (max 0 (|g₁|-D))^2 := by
+  refine (clipped_noisy_cost _ _ _ _ _ _ hx hs).trans ?_
+  let d := p.correction (p.encode ((x+s*g₀)/s)) ((x+s*g₁)/s)
+  have h := clip_correction_cost D d (-g₁) hD
+  simpa only [unwrappedError, sub_neg_eq_add, abs_neg, add_comm g₁] using h
+
+/-- Constructive finite-noise comparison with *any* measurable unrestricted
+unwrapped code. This estimate has a common integrable upper bound on the
+good-noise event and bounded physical loss on both exceptional events. -/
+theorem both_transfer_bound (p : BlockCode) (D c s h x g₀ g₁ : ℝ)
+    (hx : x ∈ Ico (0 : ℝ) 1) (hc : 0 ≤ c) (hs : 0 < s) (hD : 0 ≤ D)
+    (hh : 0 < h) (hsmall : 10*h < 1) :
+    ((codeOutput (smallLastCode p D c s) (wrapped (1/2) x+s*g₀) (wrapped c x+s*g₁)-x)/s)^2 ≤
+      transferEnvelope p D c s h x g₀ g₁ ∧
+    ((codeOutput (halfLastCode p D c s h) (wrapped c x+s*g₀) (wrapped (1/2) x+s*g₁)-x)/s)^2 ≤
+      transferEnvelope p D c s h x g₀ g₁ := by
+  have hx' : x ∈ Icc (0 : ℝ) 1 := ⟨hx.1,hx.2.le⟩
+  let E := unwrappedError p s x g₀ g₁ + (max 0 (|g₁|-D))^2
+  have hE : 0 ≤ E := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hC : 0 ≤ (if 5*h < x ∧ x < 1-5*h then 0 else (|g₁|+D)^2) := by
+    split_ifs <;> positivity
+  have hS : 0 ≤ (if x < 1-c then 0 else 1/s^2) := by split_ifs <;> positivity
+  have hT : 0 ≤ (if |s*g₀| ≤ h/8 ∧ |s*g₁| ≤ h/8 then 0 else 1/s^2) := by
+    split_ifs <;> positivity
+  have wc₁ := unit_normalized_cost _ x s
+    (both_output_in_unit p D c s h (wrapped (1/2) x+s*g₀) (wrapped c x+s*g₁)).1 hx'
+  have wc₂ := unit_normalized_cost _ x s
+    (both_output_in_unit p D c s h (wrapped c x+s*g₀) (wrapped (1/2) x+s*g₁)).2 hx'
+  unfold transferEnvelope
+  fold E
+  by_cases cut : x < 1-c
+  · rw [ite_eq_left cut]
+    by_cases noise : |s*g₀| ≤ h/8 ∧ |s*g₁| ≤ h/8
+    · rw [ite_eq_left noise]
+      by_cases bulk : 5*h < x ∧ x < 1-5*h
+      · rw [ite_eq_left bulk]
+        have eq₁ := small_last_interior p D c s h x (s*g₀) (s*g₁) hx hc cut
+          (by linarith [bulk.1]) (by linarith [bulk.2]) (by linarith [noise.1])
+        have eq₂ := half_last_interior p D c s h x (s*g₀) (s*g₁) hx hc cut hh
+          bulk.1 bulk.2 noise.1 noise.2
+        rw [eq₁,eq₂]
+        simpa only [add_zero, and_self] using nominal_clipped_cost p D s x g₀ g₁ hx' hs hD
+      · rw [ite_eq_right bulk]
+        obtain ⟨ha,hb⟩ := both_good_noise_bounds p D c s h x g₀ g₁ hx hc cut hh hsmall
+          hs hD noise.1 noise.2
+        constructor <;> linarith
+    · rw [ite_eq_right noise]
+      constructor <;> linarith
+  · rw [ite_eq_right cut]
+    constructor <;> linarith
 
 #print axioms unit_clip_cost
 #print axioms unit_clip_range
@@ -189,4 +260,7 @@ theorem both_output_in_unit (p : BlockCode) (D c s h w y : ℝ) :
 #print axioms hard_noisy_bound
 #print axioms both_good_noise_bounds
 #print axioms both_output_in_unit
+#print axioms unit_normalized_cost
+#print axioms nominal_clipped_cost
+#print axioms both_transfer_bound
 end M5.ModuloExact

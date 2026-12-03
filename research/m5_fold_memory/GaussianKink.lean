@@ -57,7 +57,7 @@ theorem mean_cont (l r : ℝ) (h : l<r) : Continuous (mean l r) := by
   exact c.div (mass_cont l r) fun z => (mass_positive l r z h).ne'
 
 theorem loss_nonneg (l r a z d : ℝ) (h : l≤r) : 0 ≤ loss l r a z d :=
-  intervalIntegral.integral_nonneg h fun u _ => mul_nonneg (sq_nonneg _) (phi_pos _).le
+  intervalIntegral.integral_nonneg h fun _ _ => mul_nonneg (sq_nonneg _) (phi_pos _).le
 
 theorem loss_expansion (l r a z d : ℝ) : loss l r a z d =
     d^2*mass l r z-2*d*a*moment l r z +
@@ -68,13 +68,14 @@ theorem loss_expansion (l r a z d : ℝ) : loss l r a z d =
     continuous_const.mul (continuous_id.mul h)
   have h2 : Continuous (fun u : ℝ => a^2*(u^2*phi (z-u))) :=
     continuous_const.mul ((continuous_id.pow 2).mul h)
+  have h01 : Continuous (fun u : ℝ => d^2*phi (z-u) - (2*d*a)*(u*phi (z-u))) := h0.sub h1
   calc
     _ = ∫ u in l..r, (d^2*phi (z-u) - (2*d*a)*(u*phi (z-u))) + a^2*(u^2*phi (z-u)) := by
       apply intervalIntegral.integral_congr
       intro u _
       ring
     _ = _ := by
-      rw [intervalIntegral.integral_add ((h0.sub h1).intervalIntegrable _ _)
+      rw [intervalIntegral.integral_add (h01.intervalIntegrable _ _)
         (h2.intervalIntegrable _ _), intervalIntegral.integral_sub (h0.intervalIntegrable _ _)
         (h1.intervalIntegrable _ _)]
       simp only [intervalIntegral.integral_const_mul, mass, moment]
@@ -204,7 +205,8 @@ theorem gain_limit (z a b : ℝ) :
     refine Filter.tendsto_atBot.2 fun r => ?_
     filter_upwards [Filter.eventually_ge_atTop (z-r)] with L h using by linarith
   have pBot : Filter.Tendsto phi Filter.atBot (nhds 0) := by
-    simpa [Function.comp_def,phi] using phi_tendsto_zero.comp Filter.tendsto_neg_atBot_atTop
+    have even : (fun x : ℝ => phi (-x)) = phi := by funext x; simp [phi]
+    simpa only [Function.comp_def, even] using phi_tendsto_zero.comp Filter.tendsto_neg_atBot_atTop
   have hL : Filter.Tendsto (fun L => mass (-L) 0 z) Filter.atTop (nhds (tail z)) := by
     simp_rw [mass_formula, sub_zero, sub_neg_eq_add]
     simpa [Function.comp_def] using (tail_limits.1.comp plus).const_sub (tail z)

@@ -43,6 +43,16 @@ theorem gap_upper {b s : ℝ} (hb : 0 < b) (hs : 0 < s) :
   have hc : (∫ t in (0:ℝ)..1, tail ((t+b)/s)) ≤ tail (b/s) := by simpa using h
   exact hc.trans (guarded_crossing (div_pos hb hs))
 
+theorem gap_exact (b : ℝ) {s : ℝ} (hs : 0 < s) :
+    (∫ t in (0:ℝ)..1, tail ((t+b)/s)) =
+      s * (phi (b/s) - b/s * tail (b/s) -
+        phi ((1+b)/s) + (1+b)/s * tail ((1+b)/s)) := by
+  rw [intervalIntegral.integral_comp_add_right (fun t => tail (t/s)) b, zero_add,
+    intervalIntegral.integral_comp_div tail hs.ne', smul_eq_mul,
+    ← intervalIntegral.integral_interval_sub_left (tail_continuous.intervalIntegrable 0 _)
+      (tail_continuous.intervalIntegrable 0 _), integrated_tail, integrated_tail]
+  ring
+
 /-- Joint coordinate loss in received coordinate y and unsigned standardized
 noise z. The two signs have their original N(0,1) density. -/
 def coordDensity (s y z estimate : ℝ) : ℝ :=
@@ -86,5 +96,6 @@ theorem interior_lower {s A : ℝ} (hs : 0 ≤ s) (dec : ℝ → ℝ) :
 #print axioms pair_threshold
 #print axioms pair_converse
 #print axioms gap_upper
+#print axioms gap_exact
 #print axioms interior_lower
 end M5.GaussianTable
