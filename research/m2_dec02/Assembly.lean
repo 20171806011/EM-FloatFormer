@@ -2,6 +2,7 @@ import Signature
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Order.Lattice.Nat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -16,10 +17,7 @@ abbrev State := Fin 3 → ℝ
 theorem dominated_of_density (f : State → ℝ≥0∞) (M : ℝ≥0∞)
     (bound : f ≤ᵐ[volume] fun _ => M) :
     volume.withDensity f ≤ M • volume := by
-  refine (withDensity_mono bound).trans ?_
-  apply Measure.le_iff.mpr
-  intro s hs
-  simp [withDensity_apply _ hs]
+  simpa only [withDensity_const] using withDensity_mono bound
 
 /-- Each coordinate lies within a common radius of one representative.
 The ambient Lebesgue measure is the product measure on three real axes. -/
@@ -65,7 +63,7 @@ theorem screen (μ : Measure State) [IsFiniteMeasure μ] (E : Set State)
   have tailBound : μ.real tail ≤ (∫ x, (n x : ℝ) ∂μ) / (B+1) :=
     (le_div_iff₀ hpos).2 (by simpa only [mul_comm] using hmark)
   exact (measureReal_mono hcov).trans ((measureReal_union_le _ _).trans
-    (add_le_add_left tailBound _))
+    (add_le_add_right tailBound _))
 
 abbrev Slot (J : ℕ) := Option (Fin J × Fin 3)
 
@@ -128,7 +126,7 @@ theorem retained_mass {P N I J : ℕ} {E : Fin P → Set State}
     (dom : μ ≤ ENNReal.ofReal M • volume) (hM : 0 ≤ M) (hR : 0 ≤ R)
     (t : Fin P) (B : ℕ) :
     μ.real {x ∈ E t | (bad t x).length ≤ B} ≤
-      N * I * (1 + 3 * (J : ℝ))^B * (M * (2 * R)^3) := by
+      (N : ℝ) * I * (1 + 3 * (J : ℝ))^B * (M * (2 * R)^3) := by
   classical
   let D := {x ∈ E t | (bad t x).length ≤ B}
   let K := (Fin N × Fin I) × (Fin B → Slot J)
@@ -174,10 +172,10 @@ theorem global_message_bound {P N I J B : ℕ} (hP : 0 < P)
     (hcost : (∑ t, ∫ x, ((bad t x).length : ℝ) ∂μ) ≤ P * K) :
     (c - K / (B + 1)) / (C * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) ≤ N := by
   classical
-  let U : ℝ := N * I * (1 + 3 * (J : ℝ))^B * (M * (2 * (W*r))^3)
+  let U : ℝ := (N : ℝ) * I * (1 + 3 * (J : ℝ))^B * (M * (2 * (W*r))^3)
   have each (t : Fin P) : μ.real (E t) ≤ U + (∫ x, ((bad t x).length : ℝ) ∂μ) / (B+1) :=
     (screen μ (E t) (fun x => (bad t x).length) B (hint t)).trans
-      (add_le_add_right (retained_mass G μ dom hM.le (mul_pos hW hr).le t B) _)
+      (add_le_add_left (retained_mass G μ dom hM.le (mul_pos hW hr).le t B) _)
   have summed := hE.trans (Finset.sum_le_sum fun t _ => each t)
   rw [Finset.sum_add_distrib, ← Finset.sum_div] at summed
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at summed
@@ -186,7 +184,7 @@ theorem global_message_bound {P N I J B : ℕ} (hP : 0 < P)
   have hp : 0 < (P : ℝ) := Nat.cast_pos.mpr hP
   have total : (P : ℝ) * c ≤ P * (U + K / (B + 1)) := by
     calc
-      _ ≤ P * U + (P * K) / (B + 1) := summed.trans (add_le_add_left moment _)
+      _ ≤ P * U + (P * K) / (B + 1) := summed.trans (add_le_add_right moment _)
       _ = _ := by ring
   have lower := (mul_le_mul_iff_right₀ hp).mp total
   apply (div_le_iff₀ (by positivity)).2
@@ -198,6 +196,26 @@ theorem global_message_bound {P N I J B : ℕ} (hP : 0 < P)
       _ = _ := by ring
   linarith
 
+/-- Quantification over all feasible message counts gives the same bound for
+the smallest feasible count, allowing segment choice and density to vary by code. -/
+theorem global_minimum_bound {P J B : ℕ} (hP : 0 < P)
+    (codes : Set ℕ) (hne : codes.Nonempty) {r M W C c K : ℝ}
+    (hr : 0 < r) (hM : 0 < M) (hW : 0 < W) (hC : 0 < C)
+    (witness : ∀ N ∈ codes, ∃ (μ : Measure State) (_ : IsFiniteMeasure μ)
+      (I : ℕ) (E : Fin P → Set State) (bad : Fin P → State → List (Fin J)),
+      μ ≤ ENNReal.ofReal M • volume ∧
+      Nonempty (LocalGeometry P N I J E bad (W*r)) ∧
+      (I : ℝ) * r ≤ C ∧ P * c ≤ ∑ t, μ.real (E t) ∧
+      (∀ t, Integrable (fun x => ((bad t x).length : ℝ)) μ) ∧
+      (∑ t, ∫ x, ((bad t x).length : ℝ) ∂μ) ≤ P * K) :
+    (c - K / (B + 1)) / (C * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) ≤
+      (sInf codes : ℕ) := by
+  obtain ⟨μ, hμ, I, E, bad, dom, ⟨G⟩, bins, support, hint, cost⟩ :=
+    witness (sInf codes) (Nat.sInf_mem hne)
+  letI := hμ
+  exact global_message_bound hP μ E bad hr hM hW hC dom G bins support hint cost
+
+#print axioms global_minimum_bound
 #print axioms retained_mass
 #print axioms global_message_bound
 #print axioms dominated_of_density

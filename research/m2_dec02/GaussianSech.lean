@@ -28,8 +28,10 @@ theorem sechD_hasDerivAt (x : ℝ) : HasDerivAt sechD (sechDD x) x := by
   · rfl
   · unfold sechDD sech
     simp only [Pi.neg_apply, Pi.pow_apply]
-    field_simp [ne_of_gt (Real.cosh_pos x)] <;> ring_nf <;>
-      rw [Real.sinh_sq] <;> ring
+    field_simp [ne_of_gt (Real.cosh_pos x)]
+    ring_nf
+    rw [Real.sinh_sq]
+    ring
 
 theorem abs_sechD_le (x : ℝ) : |sechD x| ≤ 1 := by
   rw [sechD, abs_div, abs_neg, abs_of_nonneg (sq_nonneg (Real.cosh x)),
