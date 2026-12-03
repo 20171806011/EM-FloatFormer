@@ -6,6 +6,7 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, product
 import json
+from math import erfc, exp, pi, sqrt
 
 
 def cell_allowed(rows, subset, action, gap):
@@ -171,6 +172,68 @@ def check_risks():
     return output
 
 
+def all_grid_radii():
+    """Enumerate every admissible shift, including zero and the touching endpoint."""
+    tested = 0
+    for n in range(1, 33):
+        for h in range(n // 2 + 1):
+            s = Fraction(h, n)
+            error, mse = two_sheet_risk(n, 1, h)
+            assert error == s / 2
+            assert mse == (1 - 2*s)*s**2 + s*(1 - 2*s)**2 / 4
+            tested += 1
+    return tested
+
+
+def affine_posterior(s, a, b, jump):
+    """Integrate the posterior variance on the four translated supports exactly."""
+    atoms = [(sheet, noise) for sheet in (0, 1) for noise in (-s, s)]
+    cuts = sorted({sheet + endpoint + noise for sheet, noise in atoms for endpoint in (0, 1)})
+    def density(y):
+        values = []
+        for sheet, noise in atoms:
+            t = y - sheet - noise
+            if 0 <= t < 1:
+                values.append(a*(t-1) if sheet == 0 else jump+b*t)
+        if not values:
+            return 0
+        mean = sum(values) / len(values)
+        return sum((v-mean)**2 for v in values) / 4
+
+    # Three interior nodes integrate each quadratic exactly without sampling a cut.
+    rule = [(Fraction(1, 6), Fraction(3, 8)), (Fraction(1, 2), Fraction(1, 4)),
+            (Fraction(5, 6), Fraction(3, 8))]
+    return sum((r-l)*w*density(l+(r-l)*x) for l, r in zip(cuts, cuts[1:]) for x, w in rule)
+
+
+def affine_checks():
+    tested = 0
+    for s, a, b, j in product(map(Fraction, ("0", "1/13", "1/3", "1/2")),
+                              (-2, 0, 3), (-3, 0, 2), (-1, 0, 1)):
+        direct = affine_posterior(s, a, b, j)
+        guarded = (1-2*s)*(a*a+b*b)*s*s/2
+        excess = s*j*j/4 + s*s*j*(a+b)/2 + s**3*(a*a+a*b+b*b)/3
+        assert direct == guarded + excess
+        tested += 1
+    return tested
+
+
+def gaussian_crossings():
+    """Compare direct composite Simpson quadrature with the analytic Gaussian integral."""
+    results = {}
+    for n in (2, 4, 8, 16, 32):
+        sigma = 1/n
+        tail = lambda z: erfc(z/sqrt(2))/2
+        phi = lambda z: exp(-z*z/2)/sqrt(2*pi)
+        exact = tail(n) + sigma*(phi(0)-phi(n))
+        count = 2048
+        integral = sum((1 if i in (0, count) else 4 if i % 2 else 2)
+                       * tail(i*n/count) for i in range(count+1)) / (3*count)
+        assert abs(integral - exact) < 1e-11
+        results[str(n)] = round(exact, 12)
+    return results
+
+
 def late_reads():
     """Check the extremal family against DP and count each path edge directly."""
     output = {}
@@ -241,6 +304,9 @@ def main():
     out['late_queries'] = late_reads()
     out['cubic_triangle_grid_mini_max'] = triangle_ambiguity()
     out['two_sheet_posterior'] = check_risks()
+    out['grid_radius_cases'] = all_grid_radii()
+    out['affine_posterior_cases'] = affine_checks()
+    out['gaussian_touching_error_by_inverse_sigma'] = gaussian_crossings()
     out['three_by_three_subsets'] = audit_grid()
     out['canonical_simple_tables'] = minimal_simple_adaptive_gain()
     print(json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True))

@@ -1,5 +1,5 @@
 import Hall
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -129,7 +129,7 @@ theorem branch_density_lower (s y : ℝ) (small : 2*s ≤ 1) (guess : Bool) :
     have lo : 2*s ≤ y := le_trans small part.1
     have no : ¬y < 1 := not_lt.mpr part.1
     have later : ¬1+2*s ≤ y := not_le.mpr part.2
-    cases guess <;> simp [branchDensity, hit, part, part.1, part.2, hi, lo, no, later]
+    cases guess <;> simp [branchDensity, hit, part, hi, lo, no, later]
   · simp [hit, part]
 
 noncomputable def coordinateDensity (s y d : ℝ) : ℝ :=
@@ -158,7 +158,7 @@ theorem coordinate_density_lower (s y d : ℝ) (hs : 0 ≤ s) :
   by_cases mix : 2*s ≤ y ∧ y < 1
   · have h₀ : 0 ≤ y := by linarith [mix.1]
     have h₁ : y < 1+2*s := by linarith [mix.2]
-    simp [coordinateDensity, mix, h₀, h₁, mix.1, mix.2]
+    simp [coordinateDensity, mix, h₀, h₁]
     nlinarith only [sq_nonneg (d-y+s)]
   · simp only [ite_eq_right mix, coordinateDensity]
     apply add_nonneg <;> split <;> first | apply sq_nonneg | exact le_rfl

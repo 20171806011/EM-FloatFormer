@@ -43,6 +43,7 @@ theorem wrap_minimax_lower {Ω M : Type*} [MeasurableSpace Ω]
       ∫ ω, ((d 0 ω - 0)^2 + (d 1 ω - 1)^2) ∂μ := by
     apply integral_mono (integrable_const _) (h₀.add h₁)
     intro ω
+    change (1/2 : ℝ) ≤ (d 0 ω - 0)^2 + (d 1 ω - 1)^2
     rw [eq]
     nlinarith [sq_nonneg (d 1 ω - 1/2)]
   rw [integral_add h₀ h₁] at h
@@ -120,7 +121,8 @@ theorem affine_standard_normal (m σ : ℝ) :
   have heq : (fun z : ℝ ↦ σ*z+m) = (fun z ↦ z+m) ∘ (fun z ↦ σ*z) := rfl
   rw [heq, ← Measure.map_map (by fun_prop) (by fun_prop), gaussianReal_map_const_mul,
     gaussianReal_map_add_const]
-  simp [variance]
+  simp only [mul_zero, zero_add, mul_one]
+  rfl
 
 def normalTail (t : ℝ) : ℝ≥0∞ := gaussianReal 0 1 (Ici t)
 
@@ -133,7 +135,7 @@ theorem midpoint_exact (l r σ : ℝ) (hσ : 0 < σ) :
     intro h
     have h' : σ^2 = 0 := congrArg NNReal.toReal h
     nlinarith
-  haveI : NullSingletonClass (gaussianReal r (variance σ)) :=
+  have : NullSingletonClass (gaussianReal r (variance σ)) :=
     nullSingletonClass_gaussianReal hvar
   rw [twiceSignError, compl_Ici, measure_congr (Iio_ae_eq_Iic (μ := gaussianReal r (variance σ)))]
   have reflect : (gaussianReal 0 1).map (fun z : ℝ ↦ -z) = gaussianReal 0 1 := by
@@ -152,6 +154,57 @@ theorem midpoint_exact (l r σ : ℝ) (hσ : 0 < σ) :
 theorem cubic_perturbation_gap (a u : ℝ) :
     (u^2 + a*u^3) - ((-u)^2 + a*(-u)^3) = 2*a*u^3 := by ring
 
+/-- At radius one the sign means can agree while the Jacobian magnitudes
+differ. The polynomial has quadratic leading term at the crease. -/
+theorem unequal_slopes_equal_means :
+    let f : ℝ → ℝ := fun x ↦ x^2 + (x^5-x^3)/4
+    f 1 = f (-1) ∧ |deriv f 1| ≠ |deriv f (-1)| := by
+  dsimp only
+  have hd (x : ℝ) : HasDerivAt (fun t : ℝ ↦ t^2 + (t^5-t^3)/4)
+      (2*x + (5*x^4 - 3*x^2)/4) x := by
+    convert (hasDerivAt_pow 2 x).add
+      (((hasDerivAt_pow 5 x).sub (hasDerivAt_pow 3 x)).div_const 4) using 1 <;> norm_num
+  rw [(hd 1).deriv, (hd (-1)).deriv]
+  norm_num
+
+/-- Equal Jacobian magnitudes are also compatible with distinct sign means
+on a smooth quadratic fold perturbed by an odd polynomial. -/
+theorem equal_slopes_unequal_means :
+    let f : ℝ → ℝ := fun x ↦ x^2 + (5*x^3-3*x^5)/20
+    f 1 ≠ f (-1) ∧ |deriv f 1| = |deriv f (-1)| := by
+  dsimp only
+  have hd (x : ℝ) : HasDerivAt (fun t : ℝ ↦ t^2 + (5*t^3-3*t^5)/20)
+      (2*x + (5*(3*x^2) - 3*(5*x^4))/20) x := by
+    convert (hasDerivAt_pow 2 x).add ((((hasDerivAt_pow 3 x).const_mul 5).sub
+      ((hasDerivAt_pow 5 x).const_mul 3)).div_const 20) using 1 <;> norm_num
+  rw [(hd 1).deriv, (hd (-1)).deriv]
+  norm_num
+
+/-- Conditional one-bit Bayes risk for the locally unwrapped problem.
+Here p is the probability of bit one at the observed second-read phase
+and v is the unnormalized first moment of the target minus the reading
+on that bit. The flat-phase experiment has unconditional second moment one
+and first moment zero. Both d's are corrections to the second read. -/
+def correctionRisk (p v d₁ d₀ : ℝ) : ℝ :=
+  1 + p*d₁^2 + (1-p)*d₀^2 - 2*v*(d₁-d₀)
+
+theorem correction_excess (p v d₁ d₀ : ℝ) (hp : 0 < p) (hq : p < 1) :
+    correctionRisk p v d₁ d₀ =
+      1 - v^2/(p*(1-p)) + p*(d₁-v/p)^2 + (1-p)*(d₀+v/(1-p))^2 := by
+  unfold correctionRisk
+  field_simp [ne_of_gt hp, ne_of_gt (sub_pos.mpr hq)]
+  <;> ring
+
+theorem correction_optimal (p v d₁ d₀ : ℝ) (hp : 0 < p) (hq : p < 1) :
+    correctionRisk p v (v/p) (-v/(1-p)) = 1-v^2/(p*(1-p)) ∧
+    correctionRisk p v (v/p) (-v/(1-p)) ≤ correctionRisk p v d₁ d₀ := by
+  rw [correction_excess p v (v/p) (-v/(1-p)) hp hq,
+    correction_excess p v d₁ d₀ hp hq]
+  simp only [neg_div, neg_add_cancel, sub_self, zero_pow (by decide : 2 ≠ 0), mul_zero, add_zero,
+    true_and]
+  nlinarith [mul_nonneg hp.le (sq_nonneg (d₁-v/p)),
+    mul_nonneg (sub_nonneg.mpr hq.le) (sq_nonneg (d₀+v/(1-p)))]
+
 #print axioms endpoint_transcript
 #print axioms wrap_minimax_lower
 #print axioms wrap_minimax_upper
@@ -163,4 +216,8 @@ theorem cubic_perturbation_gap (a u : ℝ) :
 #print axioms affine_standard_normal
 #print axioms midpoint_exact
 #print axioms cubic_perturbation_gap
+#print axioms unequal_slopes_equal_means
+#print axioms equal_slopes_unequal_means
+#print axioms correction_excess
+#print axioms correction_optimal
 end M5.ModuloExact

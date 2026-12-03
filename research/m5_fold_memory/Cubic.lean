@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -234,7 +234,7 @@ theorem below_cover_lower {center : I → ℝ} {good : I → Q → A → Prop}
     (hd : 0 ≤ d) (h1 : d ≤ 1) (hn : ¬ ∀ i, ∃ m, ∀ q, good i q (menu m q))
     (h : RiskBound center good enc menu dec (d^3) B) : d^2 ≤ B := by
   classical
-  push_neg at hn
+  push Not at hn
   obtain ⟨i,hi⟩ := hn
   obtain ⟨q,hq⟩ := hi (enc (pre (center i) d))
   apply shared_lower h i q hd h1 (pow_nonneg hd 3)

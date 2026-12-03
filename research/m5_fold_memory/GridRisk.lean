@@ -105,7 +105,7 @@ theorem failed_gap_lower (j : H → Nat) (m : H → M) (N h : Nat)
     ∃ x z, x ≠ z ∧ (N*N)*(2*h) ≤ risk j m N h d x + risk j m N h d z := by
   classical
   unfold Gap at failed
-  simp only [Classical.not_forall, not_imp, not_or] at failed
+  simp only [Classical.not_forall, not_or] at failed
   obtain ⟨x,z,ne,same,ng,gn⟩ := failed
   refine ⟨x,z,ne,?_⟩
   have e : 2*h ≤ branchErrors j m N h d x + branchErrors j m N h d z := by
@@ -281,7 +281,7 @@ theorem failed_exact_lower (j : H → Nat) (m : H → M) (N h : Nat)
     ∃ x z, x ≠ z ∧ (N*N)*(2*N) ≤ risk j m N h d x + risk j m N h d z := by
   classical
   unfold Gap at failed
-  simp only [Classical.not_forall, not_imp, not_or] at failed
+  simp only [Classical.not_forall, not_or] at failed
   obtain ⟨x,z,ne,same,ng,gn⟩ := failed
   refine ⟨x,z,ne,?_⟩
   have e := coincident_lower j m N h d x z ne same (by omega)

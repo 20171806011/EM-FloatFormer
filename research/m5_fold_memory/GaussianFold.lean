@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Cubic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -33,7 +34,9 @@ theorem tail_zero : tail 0 = 1/2 := by
 
 theorem phi_deriv (x : ℝ) : HasDerivAt phi (-(x * phi x)) x := by
   have h := (((hasDerivAt_id x).pow 2).const_mul (-(1/2 : ℝ))).exp
-  convert h.const_mul (√(2 * π))⁻¹ using 1 <;> simp [phi] <;> ring
+  unfold phi
+  convert h.const_mul (√(2 * π))⁻¹ using 1
+  all_goals first | rfl | (simp; ring)
 
 theorem phi_continuous : Continuous phi := continuous_iff_continuousAt.2
   fun x => (phi_deriv x).continuousAt
@@ -66,7 +69,8 @@ def crossing (s : ℝ) : ℝ := ∫ t in (0:ℝ)..1, tail (t / s)
 theorem integrated_tail (b : ℝ) :
     (∫ x in (0:ℝ)..b, tail x) = b * tail b + phi 0 - phi b := by
   have h (x : ℝ) : HasDerivAt (fun t => t * tail t - phi t) (tail x) x := by
-    convert ((hasDerivAt_id x).mul (tail_deriv x)).sub (phi_deriv x) using 1 <;> simp <;> ring
+    convert ((hasDerivAt_id x).mul (tail_deriv x)).sub (phi_deriv x) using 1
+    all_goals first | rfl | (dsimp; ring)
   have := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := 0) (b := b)
     (fun x _ => h x) (tail_continuous.intervalIntegrable _ _)
   linarith
@@ -76,12 +80,14 @@ theorem crossing_exact {s : ℝ} (hs : 0 < s) :
   rw [crossing, intervalIntegral.integral_comp_div tail hs.ne', zero_div, integrated_tail,
     smul_eq_mul]
   field_simp
-  <;> ring
+  ring
 
 theorem phi_tendsto_zero : Tendsto phi atTop (𝓝 0) := by
   have hpow : Tendsto (fun x : ℝ => x ^ 2) atTop atTop := tendsto_pow_atTop (by decide)
   have hneg := hpow.const_mul_atTop_of_neg (by norm_num : -(1/2:ℝ) < 0)
-  simpa [phi] using (Real.tendsto_exp_atBot.comp hneg).const_mul (√(2 * π))⁻¹
+  unfold phi
+  simpa only [mul_zero, Function.comp_apply] using
+    (Real.tendsto_exp_atBot.comp hneg).const_mul (√(2 * π))⁻¹
 
 theorem tail_first_moment {x : ℝ} (hx : 0 ≤ x) :
     (∫ z in Ioi x, z * phi z) = phi x := by
@@ -122,7 +128,8 @@ theorem overlap_eq_min {a : ℝ} (ha : 0 ≤ a) (z : ℝ) :
     phi (|z| + a) = min (phi (z + a)) (phi (z - a)) := by
   have comp (v w : ℝ) (h : w ^ 2 ≤ v ^ 2) : phi v ≤ phi w := by
     unfold phi
-    gcongr
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    apply Real.exp_le_exp.mpr
     linarith
   by_cases hz : 0 ≤ z
   · rw [abs_of_nonneg hz, min_eq_left]
@@ -133,9 +140,7 @@ theorem overlap_eq_min {a : ℝ} (ha : 0 ≤ a) (z : ℝ) :
     rw [show (-z + a)^2 = (z-a)^2 by ring]
 
 theorem overlap_integral (a : ℝ) : (∫ z, phi (|z| + a)) = 2 * tail a := by
-  rw [show (fun z : ℝ => phi (|z| + a)) = (fun t : ℝ => phi (t + a)) ∘ abs by rfl]
-  change (∫ z : ℝ, (fun t : ℝ => phi (t + a)) |z|) = _
-  rw [integral_comp_abs]
+  rw [integral_comp_abs (f := fun t : ℝ => phi (t + a))]
   congr 1
   have h := (measurePreserving_add_right (volume : Measure ℝ) a).setIntegral_preimage_emb
     (Homeomorph.addRight a).measurableEmbedding phi (Ioi a)
@@ -143,7 +148,7 @@ theorem overlap_integral (a : ℝ) : (∫ z, phi (|z| + a)) = 2 * tail a := by
 
 theorem overlap_integrable {a : ℝ} (ha : 0 ≤ a) :
     Integrable (fun z : ℝ => phi (|z| + a)) := by
-  have h := ((measurePreserving_add_right (volume : Measure ℝ) a).integrable_comp
+  have h := ((measurePreserving_add_right (volume : Measure ℝ) a).integrable_comp_emb
     (Homeomorph.addRight a).measurableEmbedding).2 phi_integrable
   refine Integrable.mono' h (phi_continuous.comp
     (continuous_abs.add continuous_const)).aestronglyMeasurable (ae_of_all _ fun z => ?_)
@@ -160,7 +165,7 @@ theorem branch_optimal {a : ℝ} (ha : 0 ≤ a) (dec : ℝ → Bool)
   rw [overlap_eq_min ha]
   split <;> simp
 
-theorem branch_threshold {a : ℝ} (ha : 0 ≤ a) :
+theorem branch_threshold (a : ℝ) :
     (∫ z : ℝ, if 0 ≤ z then phi (z+a) else phi (z-a)) = 2 * tail a := by
   rw [← overlap_integral]
   apply integral_congr_ae
@@ -192,9 +197,8 @@ theorem paired_sign_lower (u : ℝ) {a : ℝ} (ha : 0 ≤ a) (dec : ℝ → ℝ)
 theorem tail_one_pos : 0 < tail 1 := by
   have hd := intervalIntegral.integral_Ioi_sub_Ioi (a := (1:ℝ)) (b := 2)
     phi_integrable.integrableOn (by norm_num)
-  have h := intervalIntegral.integral_pos_of_continuousOn_of_forall_pos
-    (a := (1:ℝ)) (b := 2) (by norm_num) phi_continuous.continuousOn
-    (fun x _ => phi_pos x)
+  have h := intervalIntegral.intervalIntegral_pos_of_pos
+    (phi_continuous.intervalIntegrable (1:ℝ) 2) phi_pos (by norm_num)
   change tail 1 - tail 2 = _ at hd
   linarith [tail_nonneg 2]
 
@@ -217,5 +221,136 @@ theorem cubic_crease_floor {d : ℝ} (hd : 0 < d) (dec : ℝ → ℝ → ℝ)
   rw [intervalIntegral.integral_const_mul, integral_pow] at hmono
   norm_num at hmono
   linarith
+
+/-- The signed real cube root decoder. The positive and negative parts make
+the function continuous at zero as well. -/
+def cubeDecode (y : ℝ) : ℝ :=
+  (max y 0) ^ (1/3 : ℝ) - (max (-y) 0) ^ (1/3 : ℝ)
+
+theorem cubeDecode_continuous : Continuous cubeDecode := by
+  unfold cubeDecode
+  exact ((Real.continuous_rpow_const (q := (1/3 : ℝ)) (by norm_num)).comp
+    (continuous_id.max continuous_const)).sub
+    ((Real.continuous_rpow_const (q := (1/3 : ℝ)) (by norm_num)).comp
+      (continuous_id.neg.max continuous_const))
+
+theorem cubeDecode_spec (y : ℝ) : (cubeDecode y)^3 = y := by
+  have root (x : ℝ) (hx : 0 ≤ x) : (x ^ (1/3 : ℝ))^3 = x := by
+    rw [← Real.rpow_mul_natCast hx]
+    norm_num
+  by_cases h : 0 ≤ y
+  · simpa [cubeDecode, max_eq_left h, max_eq_right (neg_nonpos.mpr h)] using root y h
+  · have hy := le_of_not_ge h
+    simp only [cubeDecode, max_eq_right hy, max_eq_left (neg_nonneg.mpr hy)]
+    rw [Real.zero_rpow (by norm_num), zero_sub]
+    nlinarith only [root (-y) (neg_nonneg.mpr hy)]
+
+/-- Uniform bound near the crease and inverse-slope bound away from it,
+combined into one integrable squared-error envelope. -/
+theorem cube_envelope {u v d : ℝ} (hu : 0 ≤ u) (hd : 0 < d)
+    (he : |v^3-u^3| ≤ d^3) :
+    (v-u)^2 ≤ 16*d^4/(u+d)^2 := by
+  let w := |v-u|
+  have hw : 0 ≤ w := abs_nonneg _
+  have hglobal : w ≤ 2*d := M5Cubic.cubic_modulus hd.le
+    (he.trans (by linarith [pow_nonneg hd.le 3]))
+  have hf : 0 ≤ v^2+v*u+u^2 := by nlinarith [sq_nonneg (v+u), sq_nonneg v, sq_nonneg u]
+  have hfactor : w * (v^2+v*u+u^2) ≤ d^3 := by
+    rw [show v^3-u^3 = (v-u)*(v^2+v*u+u^2) by ring, abs_mul, abs_of_nonneg hf] at he
+    exact he
+  have hslope : w*u^2 ≤ 2*d^3 := by
+    nlinarith only [hfactor, mul_nonneg hw (sq_nonneg (v+u)), mul_nonneg hw (sq_nonneg v)]
+  have hprod : w*u ≤ 2*d^2 := by
+    by_cases h : u ≤ d
+    · nlinarith only [mul_le_mul hglobal h hu (by linarith)]
+    · apply le_of_mul_le_mul_right (a := u)
+      · nlinarith only [hslope, mul_le_mul_of_nonneg_left (le_of_not_ge h)
+          (by positivity : 0 ≤ 2*d^2)]
+      · linarith
+  have hp : w*(u+d) ≤ 4*d^2 := by
+    nlinarith only [hprod, mul_le_mul_of_nonneg_right hglobal hd.le]
+  have hsq := pow_le_pow_left₀ (mul_nonneg hw (by linarith : 0 ≤ u+d)) hp 2
+  rw [mul_pow] at hsq
+  dsimp [w] at hsq
+  rw [sq_abs] at hsq
+  apply (le_div_iff₀ (sq_pos_of_pos (by linarith))).2
+  nlinarith only [hsq]
+
+def halfCubicRisk (e : ℝ) : ℝ := ∫ u in (0:ℝ)..1, (cubeDecode (u^3+e)-u)^2
+
+theorem halfCubicRisk_nonneg (e : ℝ) : 0 ≤ halfCubicRisk e :=
+  intervalIntegral.integral_nonneg zero_le_one fun _ _ => sq_nonneg _
+
+/-- Every fixed noise realization, including those outside the prior support.
+The right side is linear in the magnitude of the perturbation. -/
+theorem halfCubicRisk_le (e : ℝ) : halfCubicRisk e ≤ 16*|e| := by
+  by_cases he : e = 0
+  · subst e
+    have hz (u : ℝ) : cubeDecode (u^3 + 0) = u := by
+      have hh := cubeDecode_spec (u^3 + 0)
+      exact (Odd.strictMono_pow (by decide : Odd 3)).injective (by simpa using hh)
+    simp [halfCubicRisk, hz]
+  let d := |e| ^ (1/3 : ℝ)
+  have hd : 0 < d := Real.rpow_pos_of_pos (abs_pos.mpr he) _
+  have hd3 : d^3 = |e| := by
+    dsimp [d]
+    rw [← Real.rpow_mul_natCast (abs_nonneg _)]
+    norm_num
+  let env := fun u : ℝ => 16*d^4/(u+d)^2
+  have hden (u : ℝ) (hu : u ∈ uIcc (0:ℝ) 1) : 0 < u+d := by
+    rw [uIcc_of_le zero_le_one] at hu
+    linarith [hu.1]
+  have hc : ContinuousOn env (uIcc (0:ℝ) 1) :=
+    continuousOn_const.div ((continuous_id.add continuous_const).pow 2).continuousOn
+      fun u hu => pow_ne_zero _ (hden u hu).ne'
+  have hprim (u : ℝ) (hu : u ∈ uIcc (0:ℝ) 1) :
+      HasDerivAt (fun t => -(16*d^4)/(t+d)) (env u) u := by
+    convert ((hasDerivAt_id u).add_const d).const_div (-(16*d^4)) (hden u hu).ne' using 1
+    dsimp [env]
+    ring
+  have hi := intervalIntegral.integral_eq_sub_of_hasDerivAt hprim hc.intervalIntegrable
+  have hmono : halfCubicRisk e ≤ ∫ u in (0:ℝ)..1, env u := by
+    apply intervalIntegral.integral_mono_on zero_le_one
+      (((cubeDecode_continuous.comp ((continuous_id.pow 3).add continuous_const)).sub
+        continuous_id).pow 2 |>.intervalIntegrable _ _) hc.intervalIntegrable
+    intro u hu
+    apply cube_envelope hu.1 hd
+    simp [cubeDecode_spec, hd3]
+  rw [hi, zero_add] at hmono
+  have hdiv : -(16*d^4)/d = -(16*d^3) := by field_simp; ring
+  rw [hdiv] at hmono
+  rw [← hd3]
+  linarith [show -(16*d^4)/(1+d) ≤ 0 by positivity]
+
+#print axioms phi_pos
+#print axioms phi_integrable
+#print axioms phi_mass
+#print axioms tail_zero
+#print axioms phi_deriv
+#print axioms phi_continuous
+#print axioms tail_deriv
+#print axioms tail_continuous
+#print axioms tail_nonneg
+#print axioms tail_antitone
+#print axioms integrated_tail
+#print axioms crossing_exact
+#print axioms phi_tendsto_zero
+#print axioms tail_first_moment
+#print axioms mills
+#print axioms guarded_crossing
+#print axioms crossing_bounds
+#print axioms overlap_eq_min
+#print axioms overlap_integral
+#print axioms overlap_integrable
+#print axioms branch_optimal
+#print axioms branch_threshold
+#print axioms paired_sign_lower
+#print axioms tail_one_pos
+#print axioms cubic_crease_floor
+#print axioms cubeDecode_continuous
+#print axioms cubeDecode_spec
+#print axioms cube_envelope
+#print axioms halfCubicRisk_nonneg
+#print axioms halfCubicRisk_le
 
 end M5.GaussianFold
