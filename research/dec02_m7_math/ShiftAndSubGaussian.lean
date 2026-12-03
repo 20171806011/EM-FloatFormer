@@ -2,6 +2,7 @@ module
 public import Mathlib.Probability.Moments.SubGaussian
 public import Mathlib.Data.Finset.Powerset
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 Fixed observed cache rows, possibly shifted template frequencies, and pilot outliers.
@@ -13,13 +14,14 @@ unbalanced bin counts. The probabilistic statements concern the draw of all pilo
 public section
 namespace M7.Shift
 open Finset MeasureTheory ProbabilityTheory Real
-open scoped BigOperators
+open scoped BigOperators NNReal
 
 section Assignment
 variable {I T : Type*} [Fintype I] [DecidableEq I] [Fintype T] [DecidableEq T]
 
 def hist (x : I → T) (t : T) : ℕ := (univ.filter fun i => x i = t).card
 
+omit [DecidableEq T] in
 /-- At each type keep the matched copies, then pair the two residual multisets
 arbitrarily. Each replacement changes one copy. -/
 theorem multiplicity_identity (a b : T → ℕ) (h : ∑ t, a t = ∑ t, b t) :
@@ -31,15 +33,18 @@ theorem multiplicity_identity (a b : T → ℕ) (h : ∑ t, a t = ∑ t, b t) :
     exact Finset.sum_congr rfl fun t _ => by omega
   have ha := split a b
   have hb := split b a
-  simp only [min_comm (b _) (a _)] at hb
+  have hmin : (∑ t, min (b t) (a t)) = ∑ t, min (a t) (b t) :=
+    Finset.sum_congr rfl fun _ _ => min_comm _ _
   rw [Finset.sum_add_distrib]
   omega
 
+omit [DecidableEq I] in
 theorem hist_mass (x : I → T) : ∑ t, hist x t = Fintype.card I := by
   classical
   simpa [hist] using (Finset.sum_card_fiberwise_eq_card_filter
     (Finset.univ : Finset I) (Finset.univ : Finset T) x)
 
+omit [DecidableEq I] in
 /-- Twice the unmatched count is exactly the empirical L1 discrepancy. -/
 theorem shift_iff (a : T → ℕ) (x : I → T) (n : ∑ t, a t = Fintype.card I) (Δ : ℕ) :
     (∑ t, ((a t - hist x t) + (hist x t - a t))) ≤ 2 * Δ ↔
@@ -67,7 +72,8 @@ theorem trim_exact (r k : ℕ) (charge : I → ℕ) :
     exact ⟨b, hcard, by omega⟩
   · rintro ⟨b, hb, hk⟩
     have mem : b ∈ masks r := by simpa [masks] using hb
-    have bound : (∑ i ∈ b, charge i) ≤ trimmedOff r charge := Finset.le_sup mem
+    have bound : (∑ i ∈ b, charge i) ≤ trimmedOff r charge :=
+      Finset.le_sup (f := fun s => ∑ i ∈ s, charge i) mem
     have part := Finset.sum_sdiff (f := charge) (Finset.subset_univ b)
     omega
 
@@ -76,6 +82,7 @@ boundary cost in the units used to specify k (e.g. upward cut crossings). -/
 def edgeCharge (k : ℕ) (edge : I → T → Bool) (cost : I → T → ℕ) (x : I → T) (i : I) : ℕ :=
   if edge i (x i) then cost i (x i) else k + 1
 
+omit [Fintype I] [DecidableEq I] [Fintype T] [DecidableEq T] in
 theorem clean_iff (k : ℕ) (edge : I → T → Bool) (cost : I → T → ℕ) (x : I → T)
     (s : Finset I) : (∑ i ∈ s, edgeCharge k edge cost x i) ≤ k ↔
       (∀ i ∈ s, edge i (x i) = true) ∧ (∑ i ∈ s, cost i (x i)) ≤ k := by
@@ -91,7 +98,9 @@ theorem clean_iff (k : ℕ) (edge : I → T → Bool) (cost : I → T → ℕ) (
       | false =>
         have he := Finset.single_le_sum (f := edgeCharge k edge cost x)
           (fun j _ => Nat.zero_le _) hi
-        simp [edgeCharge, h'] at he
+        have he' : k + 1 ≤ ∑ j ∈ s, edgeCharge k edge cost x j := calc
+          k + 1 = edgeCharge k edge cost x i := by simp [edgeCharge, h']
+          _ ≤ _ := he
         omega
     exact ⟨h, (eqsum h) ▸ hk⟩
   · rintro ⟨h, hk⟩
@@ -111,6 +120,7 @@ theorem mem_worlds (a : T → ℕ) (hn : ∑ t, a t = Fintype.card I) (Δ k r : 
   simp only [worlds, Finset.mem_filter, Finset.mem_univ, true_and,
     shift_iff a x hn Δ, trim_exact, clean_iff]
 
+omit [DecidableEq I] [Fintype T] [DecidableEq T] in
 /-- Exact drop from any reference g. The maximum is attained at a whole-record
 assignment, even if the histories of several questions are coupled. -/
 theorem sharp_drop (w : Finset (I → T)) (hn : w.Nonempty) (score : I → T → ℝ) (g : ℝ) :
@@ -121,6 +131,16 @@ theorem sharp_drop (w : Finset (I → T)) (hn : w.Nonempty) (score : I → T →
   intro y hy
   have h := Finset.le_sup' (f := fun z => g - ∑ i, score i (z i)) hy
   linarith
+
+/-- The attainable drop on the trimmed histogram-constrained panel. -/
+theorem shifted_sharp_drop (a : T → ℕ) (Δ k r : ℕ) (edge : I → T → Bool)
+    (cost : I → T → ℕ) (score : I → T → ℝ) (g : ℝ)
+    (hn : (worlds a Δ k r edge cost).Nonempty) :
+    let w := worlds a Δ k r edge cost
+    let L := g - w.sup' hn (fun y => g - ∑ i, score i (y i))
+    (∃ x ∈ w, (∑ i, score i (x i)) = L) ∧ ∀ y ∈ w, L ≤ ∑ i, score i (y i) := by
+  obtain ⟨x, hx, hL, hmin⟩ := sharp_drop (worlds a Δ k r edge cost) hn score g
+  exact ⟨⟨x, hx, hL⟩, hmin⟩
 end Assignment
 
 section Tail
@@ -131,25 +151,27 @@ noncomputable def pilotTail (η : ℝ) (c : ℝ≥0) : ℝ := min 1 (2 * exp (-�
 
 theorem two_sided {X : Ω → ℝ} {η : ℝ} {c : ℝ≥0} (h : HasSubgaussianMGF X c μ)
     (hη : 0 ≤ η) : μ.real {ω | η < |X ω|} ≤ pilotTail η c := by
-  apply le_min (measureReal_le_one _) 
+  unfold pilotTail
+  apply le_min measureReal_le_one
   calc
     _ ≤ μ.real ({ω | η ≤ X ω} ∪ {ω | η ≤ (-X) ω}) := by
       apply measureReal_mono
       intro ω hω
       change η < |X ω| at hω
       change η ≤ X ω ∨ η ≤ -X ω
-      rcases lt_abs.mp hω with hp | hn
-      · exact Or.inl hp.le
-      · exact Or.inr (by linarith)
+      by_cases hpos : 0 ≤ X ω
+      · exact Or.inl ((abs_of_nonneg hpos) ▸ hω.le)
+      · exact Or.inr ((abs_of_neg (lt_of_not_ge hpos)) ▸ hω.le)
     _ ≤ _ := measureReal_union_le _ _
     _ ≤ _ := by linarith [h.measure_ge_le hη, h.neg.measure_ge_le hη]
 
 noncomputable def flag (η x : ℝ) : ℝ := if η < |x| then 1 else 0
 
 private theorem flag_meas (η : ℝ) : Measurable (flag η) :=
-  Measurable.ite (measurableSet_lt measurable_const measurable_id.abs)
+  Measurable.ite (measurableSet_lt measurable_const continuous_abs.measurable)
     measurable_const measurable_const
 
+omit [MeasurableSpace Ω] in
 private theorem flag_exp {X : Ω → ℝ} (η t : ℝ) :
     (fun ω => exp (t * flag η (X ω))) =
       fun ω => 1 + ({ω | η < |X ω|} : Set Ω).indicator (fun _ => exp t - 1) ω := by
@@ -159,11 +181,13 @@ private theorem flag_exp {X : Ω → ℝ} (η t : ℝ) :
 private theorem flag_int {X : Ω → ℝ} (hX : Measurable X) (η t : ℝ) :
     Integrable (fun ω => exp (t * flag η (X ω))) μ := by
   rw [flag_exp]
-  exact (integrable_const _).add ((integrable_const _).indicator (measurableSet_lt measurable_const hX.abs))
+  exact (integrable_const _).add ((integrable_const _).indicator
+    (measurableSet_lt measurable_const (continuous_abs.measurable.comp hX)))
 
 theorem flag_mgf {X : Ω → ℝ} (hX : Measurable X) (η t : ℝ) :
     mgf (fun ω => flag η (X ω)) μ t = 1 + μ.real {ω | η < |X ω|} * (exp t - 1) := by
-  have hm := measurableSet_lt (a := fun _ : Ω => η) measurable_const hX.abs
+  have hm := measurableSet_lt (f := fun _ : Ω => η) measurable_const
+    (continuous_abs.measurable.comp hX)
   unfold mgf
   rw [flag_exp, integral_add (integrable_const _) ((integrable_const _).indicator hm),
     integral_indicator_const _ hm]
@@ -175,6 +199,7 @@ noncomputable def badRows (X : I → Ω → ℝ) (η : ℝ) (ω : Ω) : Finset I
 noncomputable def envelope (n r : ℕ) (η : ℝ) (c : ℝ≥0) (t : ℝ) : ℝ :=
   exp (-t * (r + 1)) * (1 + pilotTail η c * (exp t - 1)) ^ n
 
+omit [DecidableEq I] in
 /-- Optimizable Chernoff bound for the count. Unequal marginals are allowed.
 Only the product step uses mutual independence. -/
 theorem pilot_count {X : I → Ω → ℝ} {η t : ℝ} {c : ℝ≥0} (r : ℕ)
@@ -191,7 +216,7 @@ theorem pilot_count {X : I → Ω → ℝ} {η t : ℝ} {c : ℝ≥0} (r : ℕ)
     simp [Y, flag, badRows, Finset.sum_apply, Finset.sum_boole]
   have event : {ω | r < (badRows X η ω).card} = {ω | (r : ℝ) + 1 ≤ (∑ i, Y i) ω} := by
     ext ω
-    simp only [Set.mem_setOf_eq, count]
+    simp only [Set.mem_ofPred_eq, count]
     exact_mod_cast (Nat.succ_le_iff.symm : r < _ ↔ r + 1 ≤ _)
   rw [event]
   refine (measure_ge_le_exp_mul_mgf _ ht yn).trans ?_
@@ -200,12 +225,12 @@ theorem pilot_count {X : I → Ω → ℝ} {η t : ℝ} {c : ℝ≥0} (r : ℕ)
   rw [yi.mgf_sum ym univ]
   calc
     _ ≤ ∏ _i : I, (1 + pilotTail η c * (exp t - 1)) := by
-      apply Finset.prod_le_prod (fun _ _ => mgf_nonneg)
+      apply Finset.prod_le_prod₀ (fun _ _ => mgf_nonneg)
       intro i _
       change mgf (fun ω => flag η (X i ω)) μ t ≤ _
       rw [flag_mgf (hm i)]
-      exact add_le_add_right (mul_le_mul_of_nonneg_right (two_sided (hsub i) hη)
-        (sub_nonneg.mpr (Real.one_le_exp ht))) _
+      exact add_le_add le_rfl (mul_le_mul_of_nonneg_right (two_sided (hsub i) hη)
+        (sub_nonneg.mpr (Real.one_le_exp ht)))
     _ = _ := by simp
 
 end Tail
@@ -237,7 +262,7 @@ theorem gain_confidence (X : I → Ω → ℝ) (a : T → ℕ) (hn : ∑ z, a z 
     have eqbad : bad = {ω | (r : ℝ) < ∑ i, flag η (X i ω)} := by
       ext ω
       change r < (badRows X η ω).card ↔ _
-      simp only [Set.mem_setOf_eq, flag, Finset.sum_boole, badRows, Nat.cast_lt]
+      simp only [Set.mem_ofPred_eq, flag, Finset.sum_boole, badRows, Nat.cast_lt]
     rw [eqbad]
     exact measurableSet_lt measurable_const (Finset.measurable_sum _ fun i _ =>
       (flag_meas η).comp (hm i))
@@ -258,6 +283,7 @@ end Confidence
 #print axioms clean_iff
 #print axioms mem_worlds
 #print axioms sharp_drop
+#print axioms shifted_sharp_drop
 #print axioms two_sided
 #print axioms flag_mgf
 #print axioms pilot_count

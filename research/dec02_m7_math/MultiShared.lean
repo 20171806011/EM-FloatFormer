@@ -91,7 +91,7 @@ private theorem exact_join {a b : Int → Prop} {x y} (hx : Exact a x) (hy : Exa
   cases x with
   | none =>
     cases y with
-    | none => exact fun z => Or.elim · (hx z) (hy z)
+    | none => exact fun z hz => hz.elim (hx z) (hy z)
     | some p => exact ⟨Or.inr hy.1, Or.inr hy.2.1, fun z h =>
           h.elim (fun ha => False.elim (hx z ha)) (hy.2.2 z)⟩
   | some p =>
@@ -184,6 +184,99 @@ theorem bellman_exact (origin : R → Fin m) (w : R → Fin m → Int) (rs : Lis
     intro d _
     exact exact_translate (ih _ _) _
 
+/-- Lower and upper path potentials of the layered state graph. Edges into
+dead ends cannot belong to a complete assignment and are omitted. The
+condition for retaining an edge only asks whether a completion exists. -/
+structure Dual (origin : R → Fin m) (w : R → Fin m → Int)
+    (v : List R → List (Fin m) → Nat → Int × Int) : Prop where
+  terminal : ∀ k, (v [] [] k).1 ≤ 0 ∧ 0 ≤ (v [] [] k).2
+  edge : ∀ r rs slots k d, d ∈ slots → toll (origin r) d ≤ k →
+    let s := slots.erase d
+    let n := k - toll (origin r) d
+    (∃ plan, Feasible origin rs s n plan) →
+      (v (r::rs) slots k).1 ≤ w r d + (v rs s n).1 ∧
+        w r d + (v rs s n).2 ≤ (v (r::rs) slots k).2
+
+private theorem dual_bounds {origin : R → Fin m} {w : R → Fin m → Int} {v}
+    (hv : Dual origin w v) (rs : List R) (slots : List (Fin m)) (k : Nat) (z : Int)
+    (hz : attainable origin w rs slots k z) : (v rs slots k).1 ≤ z ∧ z ≤ (v rs slots k).2 := by
+  induction rs generalizing slots k z with
+  | nil =>
+    obtain ⟨ds, ⟨hp,hl,_⟩, hs⟩ := hz
+    cases ds with
+    | nil =>
+      cases slots with
+      | nil => exact hs ▸ hv.terminal k
+      | cons d ds => simp at hp
+    | cons d ds => simp at hl
+  | cons r rs ih =>
+    obtain ⟨d,hd,tail⟩ := (attainable_cons ..).mp hz
+    have member := (List.mem_filter.mp hd).2
+    simp only [decide_eq_true_eq] at member
+    have inner := ih _ _ _ tail
+    obtain ⟨plan,hplan,_⟩ := tail
+    have step := hv.edge r rs slots k d member.1 member.2 ⟨plan,hplan⟩
+    dsimp only at step
+    omega
+
+def optimalPotential (origin : R → Fin m) (w : R → Fin m → Int)
+    (rs : List R) (slots : List (Fin m)) (k : Nat) : Int × Int :=
+  (bellman origin w rs slots k).getD (0,0)
+
+theorem optimal_dual (origin : R → Fin m) (w : R → Fin m → Int) :
+    Dual origin w (optimalPotential origin w) := by
+  constructor
+  · intro k; simp [optimalPotential, bellman]
+  · intro r rs slots k d hd hk
+    dsimp only
+    rintro ⟨p,hp⟩
+    have tail := bellman_exact origin w rs (slots.erase d) (k - toll (origin r) d)
+    have head := bellman_exact origin w (r::rs) slots k
+    have extend (z : Int) (hz : attainable origin w rs (slots.erase d) (k - toll (origin r) d) z) :
+        attainable origin w (r::rs) slots k (w r d + z) := by
+      apply (attainable_cons ..).mpr
+      refine ⟨d, by simp [hd,hk], ?_⟩
+      simpa using hz
+    cases ht : bellman origin w rs (slots.erase d) (k-toll (origin r) d) with
+    | none =>
+      rw [ht] at tail
+      exact False.elim (tail _ ⟨p,hp,rfl⟩)
+    | some q =>
+      rw [ht] at tail
+      cases hh : bellman origin w (r::rs) slots k with
+      | none =>
+        rw [hh] at head
+        exact False.elim (head _ (extend _ tail.1))
+      | some u =>
+        rw [hh] at head
+        have left := (head.2.2 _ (extend _ tail.1)).1
+        have right := (head.2.2 _ (extend _ tail.2.1)).2
+        simpa [optimalPotential, ht, hh] using And.intro left right
+
+/-- Strong path-potential duality at every feasible state. The two Bellman
+potentials attain the endpoints simultaneously, while any other feasible
+dual pair brackets both primal optima. -/
+theorem strong_duality (origin : R → Fin m) (w : R → Fin m → Int) (rs : List R)
+    (slots : List (Fin m)) (k : Nat) (l u : Int)
+    (h : bellman origin w rs slots k = some (l,u)) :
+    (∀ v, Dual origin w v → (v rs slots k).1 ≤ l ∧ u ≤ (v rs slots k).2) ∧
+    ∃ v, Dual origin w v ∧ v rs slots k = (l,u) := by
+  have hex := bellman_exact origin w rs slots k
+  rw [h] at hex
+  exact ⟨fun _ hv => ⟨(dual_bounds hv _ _ _ _ hex.1).1, (dual_bounds hv _ _ _ _ hex.2.1).2⟩,
+    optimalPotential origin w, optimal_dual origin w, by simp [optimalPotential,h]⟩
+
+/-- Three bin-specific questions and a cyclic preferred reassignment.
+At budget two the assignment 0→1, 1→2, 2→0 realizes all three gains.
+No single pair exchange achieves that score. -/
+def cycleScore (r d q : Fin 3) : Int :=
+  if (r.val + 1) % 3 = d.val ∧ d = q then 1 else 0
+
+theorem three_bin_cycle :
+    let bins := List.finRange 3
+    ([0,1,2] : List Nat).map (bellman id (utility bins cycleScore) bins bins) =
+      [some (0,0), some (0,1), some (0,3)] := by decide
+
 /-- The optimized two-bin checker accepts unordered weight occurrences. -/
 def asc (xs : List Int) := xs.mergeSort (fun a b => decide (a ≤ b))
 def desc (xs : List Int) := xs.mergeSort (fun a b => decide (a ≥ b))
@@ -275,10 +368,11 @@ private theorem selected_le {xs ys : List Int} (f : Int → Int) (hf : ∀ x, 0 
     (s : ∃ zs, zs.Sublist ys ∧ xs.Perm zs) : (xs.map f).sum ≤ (ys.map f).sum := by
   obtain ⟨zs, hs, hp⟩ := s
   rw [sum_perm (hp.map f)]
+  clear hp
   induction hs with
   | slnil => simp
   | cons x _ ih => simp; have := hf x; omega
-  | cons₂ x _ ih => simp; omega
+  | cons_cons x _ ih => simp; omega
 
 private theorem pair_charge (p : List (Int × Int)) (a b : Int) :
     Shared.loss p ≤ (p.length : Int) * (a-b) +
@@ -333,6 +427,9 @@ end M7.MultiShared
 #print axioms M7.MultiShared.total_crossings
 #print axioms M7.MultiShared.balanced_cuts
 #print axioms M7.MultiShared.bellman_exact
+#print axioms M7.MultiShared.optimal_dual
+#print axioms M7.MultiShared.strong_duality
+#print axioms M7.MultiShared.three_bin_cycle
 #print axioms M7.MultiShared.curve_get
 #print axioms M7.MultiShared.loss_le_dual
 #print axioms M7.MultiShared.frontier_exact

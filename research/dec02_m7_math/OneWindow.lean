@@ -47,7 +47,7 @@ theorem fair_signal {H : Type} (π f : H → Bool) (r : Episode H) :
   by_cases h : π r.history = f r.history
   · simp [signal, gain, h]
   · have hw := fair_wins π f r
-    simp only [signal, if_neg h]
+    simp only [signal, ite_eq_right h]
     omega
 
 /-- Arbitrary finite mixtures, including repeated histories, arbitrary

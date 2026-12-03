@@ -214,7 +214,9 @@ theorem empirical_bernstein (P : Law A) (u : A → ℝ) (hu : ∀ a, |u a| ≤ 1
         apply P.mono; intro a
         have h : |t*u a| ≤ 1/2 := by
           rw [abs_mul]; simpa using mul_le_mul ht (hu a) (abs_nonneg _) (by norm_num : (0:ℝ) ≤ 1/2)
-        convert exp_compensated (t*u a) h using 2 <;> dsimp [v] <;> ring
+        convert exp_compensated (t*u a) h using 2
+        dsimp [v]
+        ring
       _ = 1+t*P.E u := by rw [P.add, P.const, P.scale]
       _ ≤ _ := by linarith [Real.add_one_le_exp (t*P.E u)]
   have he : 0 ≤ P.E (fun a => Real.exp (v a)) := by
@@ -292,6 +294,180 @@ theorem block_concentration (P : Law A) (s : ℝ) (u : A → ℝ) (h : Session P
     prob (iid P B) (fun x => L ≤ t*total u B x-B*(t*P.E u)) ≤
       Real.exp ((B:ℝ)*t^2*s-L) :=
   bernstein P u (session_moments h).1 s (session_moments h).2 B t L ht
+
+/-- The first time accumulated evidence crosses a positive boundary, up to a
+finite horizon. The recursive state multiplies one factor per new episode. -/
+noncomputable def ever (z : A → ℝ) (b : ℝ) : (n : ℕ) → ℝ → Path A n → Prop
+  | 0, a, _ => b ≤ a
+  | n+1, a, x => b ≤ a ∨ ever z b n (a*z x.1) x.2
+
+/-- Ville's bound for independent nonnegative betting factors. Valid for
+every finite horizon, including an arbitrary data-dependent stopping rule. -/
+theorem stopping_bound (P : Law A) (z : A → ℝ) (hz : ∀ x, 0 ≤ z x)
+    (hm : P.E z ≤ 1) (b : ℝ) (hb : 0 < b) (n : ℕ) (a : ℝ) (ha : 0 ≤ a) :
+    prob (iid P n) (ever z b n a) ≤ a/b := by
+  classical
+  induction n generalizing a with
+  | zero =>
+    change (if b ≤ a then (1:ℝ) else 0) ≤ _
+    split_ifs with h
+    · exact (le_div_iff₀ hb).2 (by linarith)
+    · exact div_nonneg ha hb.le
+  | succ n ih =>
+    by_cases h : b ≤ a
+    · have he : (fun x : Path A (n+1) => if ever z b (n+1) a x then (1:ℝ) else 0) = fun _ => 1 := by
+        funext x; simp [ever, h]
+      rw [prob, he, (iid P (n+1)).const]
+      exact (le_div_iff₀ hb).2 (by linarith)
+    · change P.E (fun x => (iid P n).E (fun y => if b ≤ a ∨ ever z b n (a*z x) y then 1 else 0)) ≤ _
+      simp only [h, false_or]
+      calc
+        _ ≤ P.E (fun x => (a/b)*z x) := by
+          apply P.mono; intro x
+          have h' := ih (a*z x) (mul_nonneg ha (hz x))
+          unfold prob at h'; convert h' using 1 <;> ring
+        _ = (a/b)*P.E z := P.scale _ _
+        _ ≤ a/b := by simpa using mul_le_mul_of_nonneg_left hm (div_nonneg ha hb.le)
+
+/-- A concrete factor for an anytime one-window confidence bound using the
+observed number of disagreements. Start at one and stop at 1/α. -/
+theorem empirical_betting_factor (P : Law A) (u : A → ℝ) (hu : ∀ a, |u a| ≤ 1)
+    (t : ℝ) (ht : |t| ≤ 1/2) :
+    P.E (fun a => Real.exp (t*u a - 2*(t*u a)^2 - t*P.E u)) ≤ 1 := by
+  have h : P.E (fun a => Real.exp (t*u a-2*(t*u a)^2)) ≤ Real.exp (t*P.E u) := by
+    calc
+      _ ≤ P.E (fun a => 1+t*u a) := by
+        apply P.mono; intro a
+        apply exp_compensated; rw [abs_mul]
+        simpa using mul_le_mul ht (hu a) (abs_nonneg _) (by norm_num : (0:ℝ) ≤ 1/2)
+      _ = 1+t*P.E u := by rw [P.add, P.const, P.scale]
+      _ ≤ _ := by linarith [Real.add_one_le_exp (t*P.E u)]
+  have eq (a : A) : Real.exp (t*u a - 2*(t*u a)^2 - t*P.E u) =
+      Real.exp (-(t*P.E u)) * Real.exp (t*u a-2*(t*u a)^2) := by
+    rw [← Real.exp_add]; congr 1; ring
+  simp only [eq, P.scale]
+  refine (mul_le_mul_of_nonneg_left h (Real.exp_pos _).le).trans ?_
+  rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+
+/-- Two one-window worlds. Agreement has mass 1-s and each disagreement has
+a candidate win or loss with conditional mean g. The fair deployed arm can
+be independent ancillary data: choose complementary potential scores. -/
+def ternary (s g : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1) (hg : -1 ≤ g) (hg' : g ≤ 1) :
+    Law (Option Bool) where
+  E f := (1-s)*f none+s*((1+g)/2*f (some true)+(1-g)/2*f (some false))
+  const _ := by ring
+  add _ _ := by ring
+  scale _ _ := by ring
+  mono h := by
+    apply add_le_add (mul_le_mul_of_nonneg_left (h none) (sub_nonneg.mpr hs'))
+    apply mul_le_mul_of_nonneg_left _ hs
+    exact add_le_add (mul_le_mul_of_nonneg_left (h _) (by linarith))
+      (mul_le_mul_of_nonneg_left (h _) (by linarith))
+
+def ternaryScore : Option Bool → ℝ
+  | none => 0
+  | some true => 1
+  | some false => -1
+
+theorem ternary_moments (s g : ℝ) (hs hs' hg hg') :
+    (ternary s g hs hs' hg hg').E ternaryScore = s*g ∧
+    (ternary s g hs hs' hg hg').E (fun x => ternaryScore x^2) = s := by
+  constructor <;> dsimp [ternary, ternaryScore] <;> ring
+
+private def ratio (g : ℝ) : Option Bool → ℝ
+  | none => 1
+  | some true => (1+g)/(1-g)
+  | some false => (1-g)/(1+g)
+
+private theorem tilt_product (P Q : Law A) (l : A → ℝ)
+    (tilt : ∀ f, P.E f = Q.E (fun a => l a*f a)) (n : ℕ) (f : Path A n → ℝ) :
+    (iid P n).E f = (iid Q n).E (fun x => mult l n x*f x) := by
+  induction n with
+  | zero => simp [iid, point, mult]
+  | succ n ih =>
+    change P.E (fun a => (iid P n).E (fun b => f (a,b))) =
+      Q.E (fun a => (iid Q n).E (fun b => (l a*mult l n b)*f (a,b)))
+    rw [tilt]
+    simp only [mul_assoc, (iid Q n).scale]
+    congr 1; funext a; rw [ih]
+
+private theorem mult_sq (l : A → ℝ) (n : ℕ) (x : Path A n) :
+    (mult l n x)^2 = mult (fun a => l a^2) n x := by
+  induction n with
+  | zero => simp [mult]
+  | succ n ih => simp [mult, mul_pow, ih]
+
+/-- If a randomised decision f accepts with probability μ under the positive
+world, weighted Cauchy-Schwarz bounds μ² by its other error times E[L²]. -/
+private theorem risk_second (Q : Law A) (l f : A → ℝ) (α : ℝ) (ha : 0 < α)
+    (hf : ∀ x, 0 ≤ f x ∧ f x ≤ 1) (he : Q.E f ≤ α) :
+    (Q.E (fun x => l x*f x))^2 ≤ α*Q.E (fun x => l x^2) := by
+  let μ := Q.E (fun x => l x*f x)
+  have hf2 : Q.E (fun x => f x^2) ≤ α := (Q.mono (fun x =>
+    by nlinarith [mul_nonneg (hf x).1 (sub_nonneg.mpr (hf x).2)])).trans he
+  have h0 : 0 ≤ Q.E (fun x => (α*l x-μ*f x)^2) := by
+    rw [← Q.const 0]; apply Q.mono; intro x; exact sq_nonneg _
+  have eq (x : A) : (α*l x-μ*f x)^2 =
+      α^2*l x^2 + ((-2*α*μ)*(l x*f x)+μ^2*f x^2) := by ring
+  simp only [eq, Q.add, Q.scale] at h0
+  change 0 ≤ α^2*Q.E (fun x => l x^2)+((-2*α*μ)*μ+μ^2*Q.E (fun x => f x^2)) at h0
+  change μ^2 ≤ _
+  apply (le_of_mul_le_mul_left (a := α))
+  · nlinarith [mul_le_mul_of_nonneg_left hf2 (sq_nonneg μ)]
+  · exact ha
+
+/-- Every (possibly randomised) sign decision with both errors ≤α in the
+explicit ±sγ worlds requires exp(8Nsγ²) ≥ (1-α)²/α. This yields a matching
+log(1/α)/(sγ²) converse on 0<γ≤1/2 and small α. -/
+theorem two_point_minimax (s γ : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1)
+    (hg : 0 ≤ γ) (hg' : γ ≤ 1/2) (n : ℕ) (f : Path (Option Bool) n → ℝ)
+    (hf : ∀ x, 0 ≤ f x ∧ f x ≤ 1) (α : ℝ) (ha : 0 < α) (ha' : α ≤ 1)
+    (positive_power : 1-α ≤ (iid (ternary s γ hs hs' (by linarith) (by linarith)) n).E f)
+    (negative_size : (iid (ternary s (-γ) hs hs' (by linarith) (by linarith)) n).E f ≤ α) :
+    (1-α)^2 ≤ α*Real.exp ((n:ℝ)*(8*s*γ^2)) := by
+  let P := ternary s γ hs hs' (by linarith) (by linarith)
+  let Q := ternary s (-γ) hs hs' (by linarith) (by linarith)
+  have h1 : 1-γ ≠ 0 := by linarith
+  have h2 : 1+γ ≠ 0 := by linarith
+  have tilt (k : Option Bool → ℝ) : P.E k = Q.E (fun x => ratio γ x*k x) := by
+    dsimp [P,Q,ternary,ratio]
+    simp only [sub_neg_eq_add, ← sub_eq_add_neg]
+    field_simp; ring
+  have hd : 0 < 1-γ^2 := by nlinarith [mul_nonneg (by linarith : 0 ≤ 1/2-γ) (by linarith : 0 ≤ 1/2+γ)]
+  have moment : Q.E (fun x => ratio γ x^2) = 1+4*s*γ^2/(1-γ^2) := by
+    dsimp [Q,ternary,ratio]
+    simp only [sub_neg_eq_add, ← sub_eq_add_neg]
+    field_simp [hd.ne']; ring
+  have small : Q.E (fun x => ratio γ x^2) ≤ Real.exp (8*s*γ^2) := by
+    rw [moment]
+    refine (le_trans ?_ (Real.add_one_le_exp _))
+    have hj : 4*s*γ^2/(1-γ^2) ≤ 8*s*γ^2 := by
+      apply (div_le_iff₀ hd).2
+      have hq : γ^2 ≤ 1/4 := by nlinarith [mul_nonneg (by linarith : 0 ≤ 1/2-γ) (by linarith : 0 ≤ 1/2+γ)]
+      nlinarith [mul_nonneg (mul_nonneg hs (sq_nonneg γ)) (by linarith : 0 ≤ 1/2-γ^2)]
+    linarith
+  have hnon : 0 ≤ Q.E (fun x => ratio γ x^2) := by
+    rw [← Q.const 0]; exact Q.mono fun _ => sq_nonneg _
+  have hr := risk_second (iid Q n) (mult (ratio γ) n) f α ha hf negative_size
+  rw [← tilt_product P Q _ tilt] at hr
+  simp only [mult_sq, product_moment] at hr
+  calc
+    _ ≤ ((iid P n).E f)^2 := by
+      exact pow_le_pow_left₀ (sub_nonneg.mpr ha') positive_power 2
+    _ ≤ α*(Q.E (fun x => ratio γ x^2))^n := hr
+    _ ≤ α*Real.exp ((n:ℝ)*(8*s*γ^2)) := by
+      rw [Real.exp_nat_mul]; exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hnon small n) ha.le
+
+#print axioms variance_mean
+#print axioms logged_variance
+#print axioms bernstein
+#print axioms empirical_bernstein
+#print axioms sign_error
+#print axioms block_concentration
+#print axioms stopping_bound
+#print axioms empirical_betting_factor
+#print axioms ternary_moments
+#print axioms two_point_minimax
 
 end
 end M7.OneWindowStats

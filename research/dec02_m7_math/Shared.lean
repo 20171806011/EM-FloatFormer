@@ -123,7 +123,7 @@ private theorem sublist_prefix {s xs : List Int} (h : s.Sublist xs) :
         have hstep := (prefix_step n xs x (by omega)).2 head
         simp only [e, List.take_succ_cons, List.sum_cons] at *
         omega
-  | cons₂ x h ih =>
+  | cons_cons x h ih =>
     constructor
     · intro hs
       have := ih.1 (List.pairwise_cons.mp hs).2
@@ -192,8 +192,8 @@ theorem witness_legal (k : Nat) (hi lo : List Int) : Legal hi lo k (witness k hi
         obtain ⟨hk, ⟨xs, hx, xp⟩, ⟨ys, hy, yp⟩⟩ := ih hi lo
         simp only [witness]
         split
-        · exact ⟨Nat.succ_le_succ hk, ⟨a::xs, hx.cons₂ a, xp.cons a⟩,
-              ⟨b::ys, hy.cons₂ b, yp.cons b⟩⟩
+        · exact ⟨Nat.succ_le_succ hk, ⟨a::xs, hx.cons_cons a, xp.cons a⟩,
+              ⟨b::ys, hy.cons_cons b, yp.cons b⟩⟩
         · exact ⟨Nat.le_succ_of_le hk, ⟨xs, hx.cons a, xp⟩, ⟨ys, hy.cons b, yp⟩⟩
 
 theorem witness_loss (k : Nat) (hi lo : List Int) :
@@ -253,8 +253,8 @@ private theorem row_witness_spec {R : Type} (w : R → Int) (k : Nat) (hi lo : L
         simp only [rowWitness, List.map_cons, witness]
         split
         · constructor
-          · exact ⟨Nat.succ_le_succ hk, ⟨a::xs, hx.cons₂ a, xp.cons a⟩,
-              ⟨b::ys, hy.cons₂ b, yp.cons b⟩⟩
+          · exact ⟨Nat.succ_le_succ hk, ⟨a::xs, hx.cons_cons a, xp.cons a⟩,
+              ⟨b::ys, hy.cons_cons b, yp.cons b⟩⟩
           · exact congrArg (List.cons (w a,w b)) eqn
         · exact ⟨⟨Nat.le_succ_of_le hk, ⟨xs, hx.cons a, xp⟩, ⟨ys, hy.cons b, yp⟩⟩, eqn⟩
 
