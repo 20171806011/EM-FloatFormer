@@ -33,6 +33,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           elan toolchain install "$TOOLCHAIN"
           echo "ELAN_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
+          dirname "$(ELAN_TOOLCHAIN="$TOOLCHAIN" elan which lean)" >> "$GITHUB_PATH"
       - name: Check out pinned Mathlib
         run: |
           git init -q "$RUNNER_TEMP/mathlib"
@@ -46,13 +47,14 @@ jobs:
           key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ hashFiles('research/dec02_m3_math/lean/*.lean') }}
           restore-keys: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-
       - name: Fetch exact imported modules and dependencies
+        id: fetch
         run: |
           mapfile -t modules < <(python3 -B "$M3/check.py" --mathlib-imports)
           test "${#modules[@]}" -gt 0
           cd "$RUNNER_TEMP/mathlib"
           git remote add origin https://github.com/leanprover-community/mathlib4.git
           lake exe cache get "${modules[@]}"
-          lp="$(lake env printenv LEAN_PATH)"
+          lp="$(lake env python3 -B -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep)))')"
           test -n "$lp"
           echo "MATHLIB_LP=$lp" >> "$GITHUB_ENV"
       - name: Reproduce finite checks, compile, audit and replay every module
@@ -68,3 +70,15 @@ jobs:
           if grep -q '^Cloud transcript checked by CI' "$M3/COVERAGE.md"; then
             git diff --exit-code -- "$M3/LEAN_CHECK.txt"
           fi
+      - name: Retain downloaded proof dependencies after proof errors
+        if: failure() && steps.fetch.outcome == 'success' && steps.mathlib.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/mathlib/.lake
+          key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ hashFiles('research/dec02_m3_math/lean/*.lean') }}
+      - name: Retain installed toolchain after proof errors
+        if: failure() && steps.fetch.outcome == 'success' && steps.elan.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.elan
+          key: m3-${{ runner.os }}-${{ runner.arch }}-elan-4.36.0
