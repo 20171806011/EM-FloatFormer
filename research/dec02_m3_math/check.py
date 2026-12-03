@@ -39,7 +39,14 @@ def kernel_log(directory, modules):
     version = execute(["lean", "--version"], SOURCE, env).strip()
     if "version 4.36.0," not in version or "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" not in version:
         raise RuntimeError(f"Wrong toolchain: {version}")
-    lines = ["$ lean --version", version]
+    lines = [
+        f"Actions run: {os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/attempts/{os.environ['GITHUB_RUN_ATTEMPT']}",
+        f"Verified commit: {os.environ['GITHUB_SHA']}",
+        f"Mathlib commit: {os.environ['MATHLIB_SHA']}",
+        "python3 -B verify.py reproduced results.json",
+        "python3 -B verify_degrees.py reproduced degree_results.json",
+        "$ lean --version", version,
+    ]
     deps = {name: [mod for mod in imports(body) if mod in modules]
             for name, body in modules.items()}
     failed = set()
@@ -105,7 +112,7 @@ def main():
     path = ROOT / "LEAN_CHECK.txt"
     if args.record:
         path.write_text(transcript, encoding="utf-8")
-    elif path.read_text(encoding="utf-8") != transcript:
+    elif path.read_text(encoding="utf-8").splitlines()[2:] != transcript.splitlines()[2:]:
         raise RuntimeError("Kernel output differs from LEAN_CHECK.txt")
 
 

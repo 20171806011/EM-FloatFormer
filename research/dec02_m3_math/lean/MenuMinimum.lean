@@ -82,7 +82,7 @@ theorem feasible_endpoint_bound (μ : Measure State) [IsProbabilityMeasure μ]
     apply mass.trans_eq
     apply measureReal_congr
     filter_upwards [support] with x hx
-    exact propext ⟨fun h ↦ ⟨h,hx⟩, fun h ↦ h.1⟩
+    exact ⟨fun h ↦ ⟨h,hx⟩, fun h ↦ h.1⟩
   let B := ⌈1/σ⌉₊+1
   let cell (i : Fin N) (j k : Fin B) : Set State :=
     {x | x ∈ G ∧ C.message x = i ∧ x.1.1 ∈ Icc ((j:ℝ)*σ) ((j:ℝ)*σ+σ) ∧
@@ -151,6 +151,31 @@ theorem minimum_endpoint_bound (μ : Measure State) [IsProbabilityMeasure μ]
       (8*M*(gapConst 5 2)^2*σ*r^2) :=
   feasible_endpoint_bound μ hM hs hr density support t0 t1 (Nat.sInf_mem attainable)
 
+def movingTriple (σ : ℝ) : Set ℝ := {0, σ, 1}
+
+def uniformGrid (P : ℕ) : Set ℝ := {t | ∃ j : ℕ, j ≤ P ∧ t = (j:ℝ)/P}
+
+/-- Explicit minima at the two actual menus, with no graph or packing hypotheses. -/
+theorem triple_and_grid_minima (μ : Measure State) [IsProbabilityMeasure μ]
+    {M σ r : ℝ} (hM : 0 < M) (hs : 0 < σ) (hr : 0 < r)
+    (density : ∀ S, MeasurableSet S → μ S ≤ ENNReal.ofReal M * volume S)
+    (support : ∀ᵐ x ∂μ, x.1.1 ∈ Icc (0:ℝ) 1 ∧ x.2 ∈ Icc (0:ℝ) 1)
+    {P : ℕ} (hP : 0 < P)
+    (triple : ∃ N, Feasible μ (movingTriple σ) σ r N)
+    (grid : ∃ N, Feasible μ (uniformGrid P) σ r N) :
+    (7/8 : ℝ) / (((⌈1/σ⌉₊+1 : ℕ):ℝ)^2 * (8*M*(gapConst 5 2)^2*σ*r^2)) ≤
+      min (Nstar μ (movingTriple σ) σ r : ℝ) (Nstar μ (uniformGrid P) σ r : ℝ) := by
+  have ht := minimum_endpoint_bound μ hM.le hs hr density support
+    (menu := movingTriple σ) (by simp [movingTriple]) (by simp [movingTriple]) triple
+  have hz : (0:ℝ) ∈ uniformGrid P := ⟨0, Nat.zero_le _, by simp⟩
+  have he : (1:ℝ) ∈ uniformGrid P := ⟨P, le_rfl, (div_self (by exact_mod_cast hP.ne' : (P:ℝ) ≠ 0)).symm⟩
+  have hu := minimum_endpoint_bound μ hM.le hs hr density support hz he grid
+  have hp : 0 < gapConst 5 2 := by unfold gapConst; positivity
+  apply le_min <;> apply (div_le_iff₀ (by positivity)).mpr
+  · simpa [mul_assoc] using ht
+  · simpa [mul_assoc] using hu
+
 #print axioms feasible_endpoint_bound
 #print axioms minimum_endpoint_bound
+#print axioms triple_and_grid_minima
 end M3Minimum

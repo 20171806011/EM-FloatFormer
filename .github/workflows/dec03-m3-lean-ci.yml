@@ -72,7 +72,7 @@ jobs:
       - name: Compare the recorded transcript when stamped
         run: |
           if grep -q '^Cloud transcript checked by CI' "$M3/COVERAGE.md"; then
-            git diff --exit-code -- "$M3/LEAN_CHECK.txt"
+            diff -u <(git show "HEAD:$M3/LEAN_CHECK.txt" | tail -n +3) <(tail -n +3 "$M3/LEAN_CHECK.txt")
           fi
       - name: Retain downloaded proof dependencies after proof errors
         if: failure() && steps.fetch.outcome == 'success' && steps.mathlib.outputs.cache-hit != 'true'

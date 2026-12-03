@@ -265,7 +265,7 @@ theorem reader_protocol_lower (μ : Measure State) [IsProbabilityMeasure μ] (M 
   have hmass : μ.real ({x | R x < 24*r^2} ∩ assigned) = μ.real {x | R x < 24*r^2} := by
     apply measureReal_congr
     filter_upwards [slots] with x hslot
-    exact propext ⟨fun h ↦ h.1, fun h ↦ ⟨h,hslot h⟩⟩
+    exact ⟨fun h ↦ h.1, fun h ↦ ⟨h,hslot h⟩⟩
   rw [← hmass] at mass
   have cover : {x | R x < 24*r^2} ∩ assigned ⊆ ⋃ i, ⋃ j, shear (b₀ i).action ⁻¹'
       box (anchor i j) (2*finalConst 5*r) (2*gapConst 5 1*r) σ := by
@@ -327,6 +327,36 @@ theorem randomized_reader_lower {Ω : Type*} [MeasurableSpace Ω] (ν : Measure 
     (hm ω) (hi ω) (hω.trans budget) c.count c.p c.q c.slots n C K T c.band c.valid
     c.counted V c.vertices
 
+/-- Division-free extraction of the earlier degree-bucketing exponent. Taking
+the degree-selection factor K = b² exhibits the b^48 loss after taking power 28.
+The scale factors nσ and Vσ stay bounded in the written geometric reduction. -/
+theorem normalized_reader_lower {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
+    [IsProbabilityMeasure ν] (μ : Measure State) [IsProbabilityMeasure μ] (M : ℝ) (hM : 0 ≤ M)
+    (density : ∀ S, MeasurableSet S → μ S ≤ ENNReal.ofReal M * volume S)
+    (σ r ε : ℝ) (hσ : 0 < σ) (ray : r = σ^2) (scale : ε = r^2) {N : ℕ}
+    (msg : Ω → State → Fin N) (b₀ bₙ b₁ : Ω → Fin N → Reader)
+    (hm : ∀ ω, Measurable (totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ))
+    (hi : ∀ ω, Integrable (totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ) μ)
+    (hOuter : Integrable (fun ω ↦ ∫ x, totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ x ∂μ) ν)
+    (budget : ∫ ω, (∫ x, totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ x ∂μ) ∂ν ≤ 3*r^2)
+    (n C b T : ℕ) (V : ℝ)
+    (cert : ∀ ω, ScheduleCertificate μ (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ r n C (b^2) T V) :
+    (7/8 : ℝ)^28 ≤ (2*(C:ℝ)*T^2)^4 * (b:ℝ)^48 * ((n:ℝ)*σ)^12 *
+      (V*σ)^28 * (4*M*finalConst 5*gapConst 5 1)^28 * (N:ℝ)^28 * ε^25 := by
+  have bound := randomized_reader_lower ν μ M hM density σ r hσ ray msg b₀ bₙ b₁
+    hm hi hOuter budget n C (b^2) T V cert
+  have h7 : (bandScale n C (b^2) T)^7 = 2*(C:ℝ)*(b:ℝ)^12*T^2*n^3 := by
+    calc
+      _ = 2*(C:ℝ)*((b^2 : ℕ):ℝ)^6*T^2*n^3 :=
+        Real.rpow_inv_natCast_pow (n := 7) (by positivity) (by decide)
+      _ = _ := by push_cast; ring
+  apply (pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 7/8) bound 28).trans_eq
+  calc
+    _ = (N:ℝ)^28 * ((bandScale n C (b^2) T)^7)^4 * V^28 *
+        (4*M*finalConst 5*gapConst 5 1)^28 * σ^28 * r^56 := by ring
+    _ = _ := by rw [h7, scale, ray]; ring
+
+#print axioms normalized_reader_lower
 #print axioms randomized_reader_lower
 #print axioms reader_protocol_lower
 
