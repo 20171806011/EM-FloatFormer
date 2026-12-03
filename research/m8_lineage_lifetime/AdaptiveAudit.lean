@@ -167,6 +167,53 @@ theorem pivot_depth_exact {S T} (y : Trace S T) (q : Nat) :
   intro i hi
   exact decide_eq_true ((mem_pivotRows y q i).mpr hi)
 
+def orPanel (a b : Bool) : Trace 2 1 := fun i _ => if i = 0 then a else b
+
+def orPolicy : AdaptivePolicy 2 1 2 :=
+  .ask 0 fun first => if first 0 then .stop 1 else
+    .ask 1 fun second => if second 0 then .stop 1 else .stop 0
+
+def orSupport : List (Bool × Bool) := [(true, false), (false, false), (false, true)]
+
+def orCosts : List Nat :=
+  orSupport.map fun w => (visited orPolicy (orPanel w.1 w.2)).length
+
+/-- Under the uniform distribution on the three possible truths, the actual
+query count has mean 5/3, strictly below the two obligatory fixed queries.
+The final inequality compares the integer cross-products of the two means. -/
+theorem uniform_or_queries :
+    let y := orPanel false false
+    Correct orPolicy (fun x => M8Audit.rowDist x y ≤ 1) 1 ∧
+    (∀ x : Trace 2 1, x = orPanel (x 0 0) (x 1 0) ∧
+      (M8Audit.rowDist x y ≤ 1 ↔ (x 0 0, x 1 0) ∈ orSupport)) ∧
+    orSupport.Nodup ∧ orSupport.length = 3 ∧ orCosts = [1, 2, 2] ∧
+    (pivotRows y 1).length = 2 ∧ orCosts.sum = 5 ∧
+    orCosts.sum < orSupport.length * (pivotRows y 1).length := by
+  dsimp only
+  have expand (x : Trace 2 1) : x = orPanel (x 0 0) (x 1 0) := by
+    funext i j
+    have hj : j = 0 := Fin.ext (by omega)
+    subst j
+    by_cases hi : i = 0
+    · simp [orPanel, hi]
+    · have v : i.val ≠ 0 := fun e => hi (Fin.ext e)
+      have hi' : i = 1 := Fin.ext (by omega)
+      subst i
+      rfl
+  have labels : ∀ a b : Bool, run orPolicy (orPanel a b) = lifetime (orPanel a b) 1 := by decide
+  have support : ∀ a b : Bool, M8Audit.rowDist (orPanel a b) (orPanel false false) ≤ 1 ↔
+      (a,b) ∈ orSupport := by decide
+  refine ⟨?_, ?_, by decide⟩
+  · intro x _
+    exact (expand x) ▸ labels (x 0 0) (x 1 0)
+  · intro x
+    refine ⟨expand x, ?_⟩
+    calc
+      M8Audit.rowDist x (orPanel false false) ≤ 1 ↔
+          M8Audit.rowDist (orPanel (x 0 0) (x 1 0)) (orPanel false false) ≤ 1 :=
+        iff_of_eq (congrArg (fun w => M8Audit.rowDist w (orPanel false false) ≤ 1) (expand x))
+      _ ↔ _ := support _ _
+
 /-- Two disjoint, equally sized groups. Group false initially succeeds at
 column zero and group true at column one. -/
 structure Twin (S k : Nat) where
@@ -507,6 +554,7 @@ end Twin
 #print axioms proxy_in_ball
 #print axioms pivot_depth_lower
 #print axioms pivot_depth_exact
+#print axioms uniform_or_queries
 #print axioms Twin.twin_label
 #print axioms Twin.twin_static
 #print axioms Twin.twin_depth_lower

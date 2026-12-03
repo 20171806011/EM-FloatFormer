@@ -256,6 +256,20 @@ def check_adaptive():
                 assert adaptive_depth(truths) == len(critical_rows(proxy, times, q))
                 checked += 1
     print(f"Radius-one optimal trees versus pivot counts: {checked} comparisons")
+    proxy_or = ('0', '0')
+    ball_or = [(truth, horizon(truth, 1, 1)) for truth in worlds(2, 1)
+               if row_distance(truth, proxy_or) <= 1]
+    costs = []
+    for truth, label in ball_or:
+        if truth[0] == '1':
+            answer, cost = 1, 1
+        else:
+            answer, cost = int(truth[1]), 2
+        assert answer == label
+        costs.append(cost)
+    mean = Fraction(sum(costs), len(costs))
+    assert mean == Fraction(5, 3) and max(costs) == adaptive_depth(ball_or) == 2
+    print(f"Uniform two-row OR ball: {len(costs)} worlds, mean {mean}, worst {max(costs)}")
     k, q, times = 2, 1, 2
     proxy = ('10',) * k + ('01',) * k
     truths = [(truth, horizon(truth, times, q)) for truth in worlds(len(proxy), times)
