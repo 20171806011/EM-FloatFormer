@@ -32,7 +32,7 @@ def prices (hi lo : List Int) (start : Nat) : List Segment → List Int
   | [] => []
   | (n,a,b) :: rest =>
     let offset := dualCapacity hi lo 0 a b
-    ((List.range' start n).map fun k => (k : Int)*(a-b) + offset) ++ prices hi lo (start+n) rest
+    ((List.range' start n).map fun (k : Nat) => (k : Int)*(a-b) + offset) ++ prices hi lo (start+n) rest
 
 def legalPrices (ss : List Segment) : Bool := ss.all fun (_,a,b) => decide (b ≤ a)
 

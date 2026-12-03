@@ -338,7 +338,9 @@ theorem stopping_bound (P : Law A) (z : A → ℝ) (hz : ∀ x, 0 ≤ z x)
         _ ≤ P.E (fun x => (a/b)*z x) := by
           apply P.mono; intro x
           have h' := ih (a*z x) (mul_nonneg ha (hz x))
-          unfold prob at h'; convert h' using 1 <;> ring
+          unfold prob at h'
+          convert h' using 1
+          ring
         _ = (a/b)*P.E z := P.scale _ _
         _ ≤ a/b := by simpa using mul_le_mul_of_nonneg_left hm (div_nonneg ha hb.le)
 

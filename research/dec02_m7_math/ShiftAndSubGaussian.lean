@@ -142,15 +142,15 @@ theorem shifted_sharp_drop (a : T → ℕ) (Δ k r : ℕ) (edge : I → T → Bo
   obtain ⟨x, hx, hL, hmin⟩ := sharp_drop (worlds a Δ k r edge cost) hn score g
   exact ⟨⟨x, hx, hL⟩, hmin⟩
 
+omit [Fintype I] in
 /-- Separate model for unrestricted post-local score replacements. An affected
 set fits the union of a replacement budget and a tail budget exactly when it
 has size at most their sum. -/
-omit [Fintype I] in
 theorem split_edit_budget (s : Finset I) (Δ r : ℕ) : s.card ≤ Δ + r ↔
     ∃ d e : Finset I, d.card ≤ Δ ∧ e.card ≤ r ∧ s = d ∪ e := by
   constructor
   · intro h
-    obtain ⟨d, hd, hc⟩ := s.exists_subset_card_eq (min_le_right Δ s.card)
+    obtain ⟨d, hd, hc⟩ := Finset.exists_subset_card_eq (s := s) (min_le_right Δ s.card)
     refine ⟨d, s \ d, hc.trans_le (min_le_left _ _), ?_, ?_⟩
     · rw [Finset.card_sdiff_of_subset hd, hc]
       omega
@@ -163,9 +163,9 @@ private theorem replace_floor (u l : I → ℝ) (s : Finset I) :
   let f i := if i ∈ s then l i else u i
   have h := Finset.sum_sdiff (f := u) (Finset.subset_univ s)
   have hu : (∑ i ∈ univ \ s, f i) = ∑ i ∈ univ \ s, u i :=
-    Finset.sum_congr rfl fun i hi => if_neg (Finset.mem_sdiff.mp hi).2
+    Finset.sum_congr rfl fun i hi => ite_eq_right (Finset.mem_sdiff.mp hi).2
   have hl : (∑ i ∈ s, f i) = ∑ i ∈ s, l i :=
-    Finset.sum_congr rfl fun i hi => if_pos hi
+    Finset.sum_congr rfl fun i hi => ite_eq_left hi
   change (∑ i, f i) = _
   rw [← Finset.sum_sdiff (f := f) (Finset.subset_univ s), hu, hl, Finset.sum_sub_distrib]
   linarith
@@ -196,8 +196,8 @@ theorem sharp_free_edits (u l : I → ℝ) (Δ r : ℕ) (floor_le : ∀ i, l i �
       apply Finset.sum_le_sum
       intro i _
       by_cases h : i ∈ d ∪ e
-      · simpa only [if_pos h] using hv i
-      · simp only [if_neg h, hfix i h, le_refl]
+      · simpa only [ite_eq_left h] using hv i
+      · simp only [ite_eq_right h, hfix i h, le_refl]
     rw [replace_floor] at hgain
     change (∑ i, u i) - room (d ∪ e) ≤ _ at hgain
     exact (sub_le_sub_left hroom _).trans hgain
@@ -206,9 +206,12 @@ theorem sharp_free_edits (u l : I → ℝ) (Δ r : ℕ) (floor_le : ∀ i, l i �
     obtain ⟨d, e, hd, he, hs'⟩ := (split_edit_budget s Δ r).1 hcard
     refine ⟨d, e, (fun i => if i ∈ s then l i else u i), hd, he, ?_, ?_, ?_⟩
     · intro i
-      split <;> first | exact le_rfl | exact floor_le i
+      change l i ≤ (if i ∈ s then l i else u i)
+      by_cases h : i ∈ s
+      · rw [ite_eq_left h]
+      · simpa only [ite_eq_right h] using floor_le i
     · intro i hi
-      exact if_neg (hs' ▸ hi)
+      exact ite_eq_right (by simpa only [hs'] using hi)
     · change (∑ i, if i ∈ s then l i else u i) = (∑ i, u i) - S.sup' hn room
       rw [replace_floor, hmax]
 end Assignment
@@ -303,7 +306,7 @@ theorem pilot_count_arbitrary {X : I → Ω → ℝ} {η : ℝ} {c : ℝ≥0} (r
       apply Finset.sum_le_sum
       intro i _
       change (∫ ω, (A i).indicator (fun _ => (1 : ℝ)) ω ∂μ) ≤ _
-      rw [integral_indicator_one (hA i)]
+      rw [integral_indicator_const (μ := μ) (1 : ℝ) (hA i), smul_eq_mul, mul_one]
       exact two_sided (hsub i) hη
     _ = _ := by simp
 
