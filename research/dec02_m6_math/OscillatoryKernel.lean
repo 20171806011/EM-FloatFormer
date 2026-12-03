@@ -151,7 +151,7 @@ theorem first_derivative_bound {a b ω q W U : ℝ} (hab : a ≤ b) (hq : 0 < q)
   change (∫ x in a..b, |p' x|) ≤ ∫ x in a..b, U*q⁻¹ + W*(-r' x) at hmajor
   rw [intervalIntegral.integral_add (f := fun _ : ℝ => U*q⁻¹) (g := fun x => W*(-r' x)) intervalIntegrable_const
       ((hr'C.neg.const_mul W).intervalIntegrable_of_Icc hab),
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_neg, hFTC,
+    intervalIntegral.integral_const_mul W (fun x => -r' x), intervalIntegral.integral_neg (f := r'), hFTC,
     intervalIntegral.integral_const, smul_eq_mul] at hmajor
   have ha := left_mem_Icc.mpr hab
   have hb := right_mem_Icc.mpr hab

@@ -57,7 +57,7 @@ private theorem dominated : volume.restrict (Icc (0:ℝ) (Real.log 2)) ≤ wlaw 
       exact_mod_cast ENNReal.ofReal_le_ofReal (Stage8Kernel.window_dominates_source hx)
     _ ≤ _ := by
       rw [← restrict_withDensity measurableSet_Icc, ← restrict_withDensity measurableSet_Ioc]
-      exact Measure.restrict_mono' incl
+      exact Measure.restrict_mono incl le_rfl
 
 private def lowerShear (f : ℝ → ℝ) (p : Plane × ℝ) := (p.1, p.2-f p.1.1)
 private theorem lower_preserving (f : ℝ → ℝ) (hf : Measurable f) :

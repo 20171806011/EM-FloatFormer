@@ -58,7 +58,11 @@ theorem Step.measurable {J : ℕ} {f : ℝ → ℝ} (h : Step J f) : Measurable 
 
 theorem measurable_tube {a : Bool → ℝ} {g : Bool → ℝ → ℝ}
     (hg : ∀ t, Measurable (g t)) (e : ℝ) : MeasurableSet (tube a g e) := by
-  have ht (t : Bool) : Measurable (target t) := by cases t <;> simp [target] <;> fun_prop
+  have ht (t : Bool) : Measurable (target t) := by
+    cases t
+    · exact measurable_snd.comp measurable_snd
+    · exact (measurable_snd.comp measurable_snd).sub
+        ((measurable_fst.comp measurable_snd).add (Real.measurable_exp.comp (measurable_fst.comp measurable_snd)))
   have h (t : Bool) : Measurable (residual a g t) := by
     unfold residual
     exact ((hg t).comp (by fun_prop)).sub ((ht t).comp measurable_snd)
@@ -102,7 +106,7 @@ theorem collision_mass {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProba
       have h1 : (e (encode x) true x)^2 < (2*r)^2 := by nlinarith [sq_nonneg (e (encode x) false x)]
       exact ⟨(abs_lt_of_sq_lt_sq h0 (by positivity)).le, (abs_lt_of_sq_lt_sq h1 (by positivity)).le⟩
   have hsum := (measureReal_mono (μ := μ) cover).trans (measureReal_union_le bad (⋃ m, good m))
-  rw [measureReal_univ_eq_one] at hsum
+  rw [show μ.real univ = 1 by simp [measureReal_def]] at hsum
   have hrest := measureReal_iUnion_fintype_le (μ := μ) good
   change 1/2 ≤ ∑ m, μ.real (good m)
   linarith

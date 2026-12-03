@@ -89,11 +89,13 @@ theorem parseval_square_of_integrable {f : ℝ → ℂ} (hf : Integrable f) (hfm
     (∫ ξ, ‖𝓕 f ξ‖^2) = ∫ x, ‖f x‖^2 := by
   have cast : ∀ x, spectrum f f x = ((‖𝓕 f x‖^2 : ℝ) : ℂ) := fun x => by
     rw [spectrum, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  have hspec : Integrable (spectrum f f) := by simpa only [funext cast] using hs.ofReal
+  have hspec : Integrable (spectrum f f) := by
+    rw [funext cast]
+    exact hs.ofReal (𝕜 := ℂ)
   have eq := correlation_inverse hf hf (continuous_correlation hf hfm bound regular) hspec 0
   simp only [correlation, sub_zero, phase, mul_zero, Complex.ofReal_zero, zero_mul,
     Complex.exp_zero, one_mul, cast, Complex.mul_conj, Complex.normSq_eq_norm_sq,
-    integral_ofReal] at eq
+    integral_complex_ofReal] at eq
   exact Complex.ofReal_injective eq.symm
 
 /-- Integrate over u after taking the Fourier slice in v. The integrability
@@ -171,20 +173,21 @@ private theorem norm_window_hat {b : ℝ} (hb : 0 < b) :
       simp [k,window,Complex.ofReal_exp]
     rw [source, fourier_gaussian_pi (by simpa using hb : 0 < (b : ℂ).re)]
     funext x
-    simp [c,q,Complex.ofReal_exp]
+    simp [c,q,Complex.ofReal_exp, neg_div, neg_mul]
   have hi : Integrable (𝓕 k) := formula ▸ hq.ofReal.const_mul c
   refine ⟨hi, ?_⟩
   have cont : Continuous k := by dsimp [k,window]; fun_prop
   have zero := ((window_integrable hb).ofReal.fourierInv_fourier_eq hi (cont.continuousAt (x := 0)))
   rw [Real.fourierInv_eq',formula] at zero
   simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, zero_mul, Complex.exp_zero, one_smul,
-    integral_const_mul, integral_ofReal] at zero
+    integral_const_mul, integral_complex_ofReal] at zero
   have pos : 0 ≤ ∫ x, q x := integral_nonneg (fun _ => (Real.exp_pos _).le)
   have nr := congrArg norm zero
   simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg pos] at nr
   change (∫ x, ‖𝓕 k x‖) = 1
   rw [formula]
-  simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_pos _).le,
+  have qpos (x : ℝ) : 0 ≤ q x := (Real.exp_pos _).le
+  simp only [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (qpos _),
     integral_const_mul]
   simpa [k,window] using nr
 
@@ -193,8 +196,11 @@ private theorem flip (h k : ℝ → ℂ) (hh : Integrable h) (hk : Integrable k)
   have eqn := VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ ℝ)
     Real.continuous_fourierChar continuous_inner hh hk
   have symm : (innerₗ ℝ).flip = innerₗ ℝ := by
-    ext a b
-    exact real_inner_comm _ _
+    apply LinearMap.ext
+    intro a
+    apply LinearMap.ext
+    intro b
+    exact real_inner_comm a b
   rw [symm] at eqn
   exact eqn
 
@@ -230,7 +236,7 @@ theorem integrable_spectrum_square {f : ℝ → ℂ} (hf : Integrable f) {b : �
     let k (x : ℝ) : ℂ := window c x
     obtain ⟨hkw, hkn⟩ := norm_window_hat hc
     have eqn := flip H k hH (window_integrable hc).ofReal
-    simp only [hhat, k, ← Complex.ofReal_mul, integral_ofReal] at eqn
+    simp only [hhat, k, ← Complex.ofReal_mul, integral_complex_ofReal] at eqn
     calc
       _ ≤ |∫ ξ, E ξ * window c ξ| := le_abs_self _
       _ = ‖∫ t, H t * 𝓕 k t‖ :=
@@ -238,6 +244,7 @@ theorem integrable_spectrum_square {f : ℝ → ℂ} (hf : Integrable f) {b : �
       _ ≤ ∫ x, ‖H x * 𝓕 k x‖ := norm_integral_le_integral_norm _
       _ ≤ ∫ x, A * ‖𝓕 k x‖ := integral_mono_of_nonneg (Eventually.of_forall fun _ => norm_nonneg _)
         (hkw.norm.const_mul A) (Eventually.of_forall fun x => by
+          change ‖H x * 𝓕 k x‖ ≤ A * ‖𝓕 k x‖
           rw [norm_mul]
           exact mul_le_mul_of_nonneg_right (hA x) (norm_nonneg _))
       _ = A := by rw [integral_const_mul, hkn, mul_one]
@@ -246,6 +253,7 @@ theorem integrable_spectrum_square {f : ℝ → ℂ} (hf : Integrable f) {b : �
   apply cover.integrable_of_integral_bounded_of_nonneg_ae (A / Real.exp (-Real.pi))
     (fun R => continuousE.integrableOn_Icc) (Eventually.of_forall (fun x => sq_nonneg (‖𝓕 f x‖)))
   filter_upwards [Ioi_mem_atTop (0 : ℝ)] with R hR
+  change 0 < R at hR
   let c := (R^2)⁻¹
   have hc : 0 < c := by dsimp [c]; positivity
   have minW (x : ℝ) (hx : x ∈ Set.Icc (-R) R) : Real.exp (-Real.pi) ≤ window c x := by
@@ -253,7 +261,7 @@ theorem integrable_spectrum_square {f : ℝ → ℂ} (hf : Integrable f) {b : �
     have h2 : x^2 ≤ R^2 := sq_le_sq' hx.1 hx.2
     have hh := mul_le_mul_of_nonneg_left h2 (mul_nonneg Real.pi_pos.le hc.le)
     have hcR : c*R^2 = 1 := inv_mul_cancel₀ (by positivity)
-    rw [mul_assoc, hcR, mul_one] at hh
+    rw [mul_assoc Real.pi c (R^2), hcR, mul_one] at hh
     linarith
   apply (le_div_iff₀ (Real.exp_pos _)).2
   rw [← integral_mul_const]
