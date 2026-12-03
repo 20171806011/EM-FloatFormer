@@ -24,19 +24,16 @@ def wind₂ (u : ℝ) := 2*(1-2*u)^2 - 4*(base u)
 def phase (ω η u : ℝ) := ω*(u+Real.exp u)+η*u
 def K (ω η : ℝ) := kernel window (phase ω η) (-1) 2
 
-private theorem base_deriv (x : ℝ) : HasDerivAt base (1-2*x) x := by
-  convert (((hasDerivAt_id' x).add_const 1).fun_mul ((hasDerivAt_const x (2:ℝ)).fun_sub
-    (hasDerivAt_id' x))) using 1
-  ring
+private theorem base_deriv (x : ℝ) : HasDerivAt base (1-2*x) x :=
+  (((hasDerivAt_id' x).add_const 1).fun_mul ((hasDerivAt_const x (2:ℝ)).fun_sub
+    (hasDerivAt_id' x))).congr_deriv (by ring)
 
-private theorem window_deriv (x : ℝ) : HasDerivAt window (wind₁ x) x := by
-  convert (base_deriv x).fun_pow 2 using 1
-  dsimp [wind₁]; push_cast; ring
+private theorem window_deriv (x : ℝ) : HasDerivAt window (wind₁ x) x :=
+  ((base_deriv x).fun_pow 2).congr_deriv (by dsimp [wind₁]; ring)
 
-private theorem wind₁_deriv (x : ℝ) : HasDerivAt wind₁ (wind₂ x) x := by
-  convert (((base_deriv x).const_mul 2).fun_mul ((hasDerivAt_const x (1:ℝ)).fun_sub
-    ((hasDerivAt_id' x).const_mul 2))) using 1
-  dsimp [wind₂]; ring
+private theorem wind₁_deriv (x : ℝ) : HasDerivAt wind₁ (wind₂ x) x :=
+  (((base_deriv x).const_mul 2).fun_mul ((hasDerivAt_const x (1:ℝ)).fun_sub
+    ((hasDerivAt_id' x).const_mul 2))).congr_deriv (by dsimp [wind₂]; ring)
 
 private theorem wind₁_cont : Continuous wind₁ := continuous_iff_continuousAt.mpr
   (fun x => (wind₁_deriv x).continuousAt)
@@ -79,11 +76,11 @@ private theorem slope_deriv (t x : ℝ) : HasDerivAt (slope t) (Real.exp x) x :=
   (((Real.hasDerivAt_exp x).const_add 1).add_const t)
 private theorem slope_cont (t : ℝ) : Continuous (slope t) := by unfold slope; fun_prop
 private theorem phase_deriv (ω η x : ℝ) (hω : ω ≠ 0) :
-    HasDerivAt (phase ω η) (ω*slope (η/ω) x) x := by
-  convert ((((hasDerivAt_id' x).fun_add (Real.hasDerivAt_exp x)).const_mul ω).fun_add
-    ((hasDerivAt_id' x).const_mul η)) using 1
-  dsimp [slope]
-  rw [mul_add, mul_div_cancel₀ _ hω, mul_one]
+    HasDerivAt (phase ω η) (ω*slope (η/ω) x) x :=
+  ((((hasDerivAt_id' x).fun_add (Real.hasDerivAt_exp x)).const_mul ω).fun_add
+    ((hasDerivAt_id' x).const_mul η)).congr_deriv (by
+      dsimp [slope]
+      rw [mul_add ω (1 + Real.exp x) (η / ω), mul_div_cancel₀ _ hω, mul_one])
 
 private theorem slope_growth (t x y : ℝ) (hx : -1 ≤ x) (hxy : x ≤ y) :
     Real.exp (-1)*(y-x) ≤ slope t y - slope t x := by
@@ -156,7 +153,7 @@ theorem low_frequency (ω η : ℝ) (hω : ω ≠ 0) (hη : |η| ≤ |ω|/2) :
   have hq (x : ℝ) : HasDerivAt q (q' x) x := by
     convert (((wind₁_deriv x).fun_mul ((hr x).fun_pow 2)).fun_sub
       (((window_deriv x).fun_mul (Real.hasDerivAt_exp x)).fun_mul ((hr x).fun_pow 3))) using 1
-    dsimp [q']; push_cast; ring
+    dsimp [q']; ring
   have hp'C : Continuous p' :=
     (wind₁_cont.mul hrC).sub ((window_cont.mul Real.continuous_exp).mul (hrC.pow 2))
   have hq'C : Continuous q' :=

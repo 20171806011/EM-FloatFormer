@@ -71,7 +71,6 @@ theorem profile_integral {J : ℝ} (hJ : 1 ≤ J) :
   rw [integral_add (low.add hi) reflect]
   change ((∫ x, a x + positivePart J x) + ∫ x, positivePart J (-x)) ≤ _
   rw [integral_add low hi]
-  dsimp only [a]
   rw [integral_indicator_const 1 measurableSet_Icc,
     integral_neg_eq_self, Real.volume_real_Icc_of_le (by norm_num)]
   simp only [smul_eq_mul, mul_one]

@@ -9,13 +9,19 @@ private def digit : (k : ℕ) → (Fin k → Bool) → ℕ
   | 0, _ => 0
   | k+1, bits => if bits (Fin.last k) then k+1 else digit k (fun i => bits i.castSucc)
 
-private theorem digit_grid (k b x : ℕ) :
-    digit k (fun i => decide (b+i.val+1 ≤ x)) = min k (x-b) := by
+private theorem digit_grid (k b x : ℕ) (bits : Fin k → Bool)
+    (hbits : ∀ i, bits i = true ↔ b + i.val + 1 ≤ x) :
+    digit k bits = min k (x - b) := by
   induction k with
   | zero => simp [digit]
   | succ k ih =>
-    simp only [digit, Fin.val_last, Fin.val_castSucc, decide_eq_true_eq, ih]
-    split <;> omega
+    simp only [digit]
+    rw [ih (fun i => bits i.castSucc) (fun i => hbits i.castSucc)]
+    by_cases h : bits (Fin.last k) = true
+    · have hle : b + k + 1 ≤ x := (hbits (Fin.last k)).mp h
+      rw [if_pos h]; omega
+    · have hlt : ¬ b + k + 1 ≤ x := fun hle => h ((hbits (Fin.last k)).mpr hle)
+      rw [if_neg h]; omega
 
 /-- Base A and stride Δ can be applied by a common calibrated threshold DAC.
 The rank comparator below uses A=0, Δ=1. -/
@@ -35,7 +41,8 @@ private theorem during (k T x j : ℕ) :
     rw [run,ih,Nat.succ_mul]
     by_cases past : x < j*k
     · simp [past,show x < j*k+k by omega]
-    · simp only [ite_eq_right past,ramp,digit_grid]
+    · simp only [ite_eq_right past,ramp]
+      rw [digit_grid k (j*k) x _ (fun i => by simp)]
       by_cases h : x-j*k < k
       · have hd : min k (x-j*k) = x-j*k := Nat.min_eq_right (by omega)
         simp [hd,h,show x < j*k+k by omega,show j*k+(x-j*k) = x by omega]
@@ -52,7 +59,7 @@ theorem arithmetic_ramp (k T x : ℕ) :
 theorem zero_state_optimal (k T : ℕ) :
     capacity k 0 T = T*k+1 := by
   induction T with
-  | zero => rfl
+  | zero => simp [capacity, budget]
   | succ T ih =>
     change budget k 1 T + k * live k 1 T + 1 = (T+1)*k+1
     change budget k 1 T + 1 = T*k+1 at ih

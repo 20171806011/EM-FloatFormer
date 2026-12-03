@@ -101,7 +101,7 @@ theorem mixed {r : ℝ≥0} (hr : 0 < (r:ℝ)) (ok : p.RiskOK r) :
       (p.a m false) (p.a m true) (2*r) (fun y => p.g m false (y+h)) (fun y => p.g m true (y+h))) ≤
       ENNReal.ofReal ((J:ℝ)*W) := by
     apply b.trans
-    rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_natCast]
+    rw [ENNReal.ofReal_mul (Nat.cast_nonneg J), ENNReal.ofReal_natCast]
     exact mul_le_mul_right (ENNReal.ofReal_le_ofReal hb) _
   have result := p.frozen_of_volume m h (2*r) ((J:ℝ)*W) (by dsimp [W]; positivity) c
   exact result.trans_eq (by dsimp only [J, W]; ring)
