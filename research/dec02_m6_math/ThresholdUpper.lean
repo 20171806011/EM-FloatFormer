@@ -172,11 +172,11 @@ private theorem run_prepend {H : Nat} (z : Table H) (i : Fin H → Instruction H
       | .emit y => .inr y := by
   induction j with
   | zero =>
-    simp only [run, Table.reader, Table.prepend, atLeast, decide_eq_true_eq, first]
+    simp only [run, Table.reader, Table.prepend, atLeast, first]
     by_cases h : x < (i q).cut
-    · simp only [h, if_true, Nat.not_le_of_lt h, if_false]
+    · simp only [h, ite_true, Nat.not_le_of_lt h]
       cases (i q).left <;> rfl
-    · simp only [h, if_false, Nat.le_of_not_gt h, if_true]
+    · simp only [h, ite_false, Nat.le_of_not_gt h]
       cases (i q).right <;> rfl
   | succ j ih =>
     rw [run, ih]

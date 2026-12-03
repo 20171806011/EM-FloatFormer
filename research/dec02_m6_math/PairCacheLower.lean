@@ -32,8 +32,8 @@ private theorem bits_eq_of_rank (l : List Nat) {x y : Nat} (h : x ≤ y)
       · intro hy
         by_cases hx : k ≤ x
         · exact hx
-        · simp only [if_neg hx, Nat.add_zero] at tx
-          simp only [if_pos hy] at ty
+        · simp only [ite_eq_right hx, Nat.add_zero] at tx
+          simp only [ite_eq_left hy] at ty
           omega
     have rt : rank t x = rank t y := by
       simp only [he] at tx

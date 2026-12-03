@@ -51,7 +51,7 @@ theorem inverse (s T F : Nat) :
     · have hd : 0 < F - s := by omega
       have he := Nat.pow_lt_pow_right (by decide : 1 < 2) hd
       simp only [Nat.pow_zero] at he
-      simp only [ticks, if_neg hf]
+      simp only [ticks, ite_eq_right hf]
       omega
   · have hst : s ≤ T := by omega
     rw [capacity, Nat.min_eq_right hst]
@@ -59,12 +59,12 @@ theorem inverse (s T F : Nat) :
     · have hpow := Nat.pow_le_pow_right (n := 2) (by decide) hf
       have hmul := Nat.mul_le_mul_left (2^s) (show 1 ≤ 1 + (T-s) by omega)
       simp only [Nat.mul_one] at hmul
-      simp only [ticks, if_pos hf]
+      simp only [ticks, ite_eq_left hf]
       exact ⟨fun _ => Nat.le_trans hf hst, fun _ => Nat.le_trans hpow hmul⟩
     · have he : F = s + (F-s) := by omega
       conv => lhs; lhs; rw [he, Nat.pow_add]
       have hpos : 0 < 2^(F-s) := Nat.pow_pos (by decide)
-      simp only [ticks, if_neg hf]
+      simp only [ticks, ite_eq_right hf]
       constructor
       · intro h
         have := Nat.le_of_mul_le_mul_left h (Nat.pow_pos (by decide))
@@ -83,9 +83,9 @@ private theorem exp_strict (n : Nat) : n + 3 < 2^(n+2) := by
 /-- One state bit may be saved at the last comparison because both branches may emit. -/
 theorem noSlowdown (s F : Nat) : ticks s F = F ↔ F ≤ s+1 := by
   by_cases h : F ≤ s
-  · simp only [ticks, if_pos h, true_iff]
+  · simp only [ticks, ite_eq_left h, true_iff]
     omega
-  · simp only [ticks, if_neg h]
+  · simp only [ticks, ite_eq_right h]
     by_cases h1 : F = s+1
     · subst F
       simp
