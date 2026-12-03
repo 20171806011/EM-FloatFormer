@@ -1,1 +1,2 @@
 'M7.PanelAudit.dual_affine' depends on axioms: [propext]
+'M7.PanelAudit.fastCurve_eq_curve' depends on axioms: [propext, Classical.choice, Quot.sound]

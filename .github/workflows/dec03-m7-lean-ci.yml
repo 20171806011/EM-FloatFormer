@@ -21,19 +21,14 @@ jobs:
       - uses: actions/checkout@v4
       - run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
       - name: Recover full joint record panels
-        if: ${{ hashFiles('research/dec02_m7_math/full_joint.json') == '' || inputs.raw_replay }}
+        if: ${{ inputs.raw_replay }}
         run: |
           bash "$M7/fetch_recordings.sh" "$RUNNER_TEMP/data"
           python3 -B -m venv "$RUNNER_TEMP/replay"
           "$RUNNER_TEMP/replay/bin/pip" -q install numpy==1.26.4 scipy==1.13.1
-          mode=--regenerate
-          if test -f "$M7/full_joint.json"; then mode=--check; fi
-          "$RUNNER_TEMP/replay/bin/python" -B "$M7/check_full120_joint.py" "$mode" --data-root "$RUNNER_TEMP/data"
+          "$RUNNER_TEMP/replay/bin/python" -B "$M7/check_full120_joint.py" --check --data-root "$RUNNER_TEMP/data"
       - name: Check archived rows and dual prices
-        run: |
-          cd "$M7"
-          if [[ ! -f PanelCertificates.lean ]]; then python3 -B check_full120_joint.py --emit-lean; fi
-          python3 -B check_full120_joint.py --check
+        run: python3 -B "$M7/check_full120_joint.py" --check
       - uses: actions/upload-artifact@v4
         with:
           name: panels
@@ -84,13 +79,7 @@ jobs:
             ~/mathlib_v436/.lake
           key: m7-436-${{ runner.os }}-${{ env.MATHLIB_REV }}-v1
       - name: Compile, kernel-replay, inspect axioms and run numerical verifiers
-        run: |
-          cd "$M7"
-          if [[ ! -f PanelCertificates.lean && -f full_joint.json ]]; then python3 -B check_full120_joint.py --emit-lean; fi
-          args=()
-          if ! grep -q 'Lean (version 4.36.0' verification.txt; then args+=(--record); fi
-          if [[ ! -f full_joint.json ]]; then args+=(--proofs-only); fi
-          python3 -B verify_all.py "${args[@]}"
+        run: python3 -B "$M7/verify_all.py"
       - name: Recheck all 120 OFDM packets from original recording
         run: |
           mkdir -p "$RUNNER_TEMP/primary/ofdm"

@@ -39,7 +39,7 @@ def modules():
     return order
 
 
-def check(record, proofs_only):
+def check(record):
     lean = os.environ.get("LEAN", "lean")
     checker = os.environ.get("LEANCHECKER", "leanchecker")
     version = execute([lean, "--version"]).strip()
@@ -78,20 +78,25 @@ def check(record, proofs_only):
                 print("::endgroup::", flush=True)
     if errors:
         raise SystemExit("\n".join(errors))
-    if proofs_only:
-        return
     for file in ("check_assignment", "check_exchange", "check_shared", "check_full120_joint"):
         transcript.append(execute([sys.executable, "-B", file+".py", "--check"]).strip())
     report = "\n".join(transcript) + "\n"
+    log = HERE / "verification.txt"
     if record:
-        (HERE/"verification.txt").write_text(report, encoding="utf-8", newline="\n")
-    elif (HERE/"verification.txt").read_text(encoding="utf-8") != report:
-        raise ValueError("verification.txt differs")
+        repo = os.environ.get("GITHUB_REPOSITORY")
+        run = os.environ.get("GITHUB_RUN_ID")
+        source = f"Cloud run: https://github.com/{repo}/actions/runs/{run}\n" if repo and run else ""
+        log.write_text(report + source, encoding="utf-8", newline="\n")
+    else:
+        saved = log.read_text(encoding="utf-8")
+        body = re.sub(r"^Cloud run: https://github\.com/20171806011/EM-FloatFormer/actions/runs/[0-9]+\n\Z",
+                      "", saved, flags=re.M)
+        if body != report:
+            raise ValueError("verification.txt differs")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="update kernel transcripts")
-    parser.add_argument("--proofs-only", action="store_true")
     args = parser.parse_args()
-    check(args.record, args.proofs_only)
+    check(args.record)

@@ -1,58 +1,19 @@
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-Building Assignment.lean
-'M7.Assignment.enumerate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Assignment.scores_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Assignment.bounds_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Assignment.bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Assignment.robust_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Assignment.score_mono' depends on axioms: [propext]
-'M7.Assignment.drift_bounds_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Assignment.drift_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building Pilot.lean
-'M7.Pilot.flow_identity' depends on axioms: [propext, Quot.sound]
-'M7.Pilot.balanced_crossings' depends on axioms: [propext, Quot.sound]
-'M7.Pilot.crossings_le_candidates' depends on axioms: [propext, Quot.sound]
-'M7.Pilot.observable_budget' depends on axioms: [propext, Quot.sound]
-'M7.Pilot.separated_pilots' depends on axioms: [propext, Quot.sound]
-'M7.Pilot.separated_candidates_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-Building Quantized.lean
-'M7.Quantized.noise_compat_iff' depends on axioms: [propext, Quot.sound]
-'M7.Quantized.two_units' does not depend on any axioms
-'M7.Quantized.five_units' does not depend on any axioms
-Building Exchange.lean
-'M7.Exchange.realize_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Exchange.margins_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Exchange.gain_after' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.drop_bound' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.worst_legal' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.worst_drop' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.reverse_legal' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.reverse_drop' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.best_legal' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.best_drop' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.sharp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Exchange.guaranteed_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Exchange.best_fixed_gain_after' depends on axioms: [propext, Quot.sound]
-'M7.Exchange.best_fixed_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'M7.Exchange.opposite_sign_example' does not depend on any axioms
-Building Shared.lean
-'M7.Shared.swap_identity' depends on axioms: [propext, Quot.sound]
-'M7.Shared.loss_bound' depends on axioms: [propext, Quot.sound]
-'M7.Shared.witness_legal' does not depend on any axioms
-'M7.Shared.witness_loss' depends on axioms: [propext, Quot.sound]
-'M7.Shared.sharp' depends on axioms: [propext, Quot.sound]
-'M7.Shared.matched_gain_identity' depends on axioms: [propext, Quot.sound]
-'M7.Shared.panel_sharp' depends on axioms: [propext, Quot.sound]
-'M7.Shared.panel_positive_iff' depends on axioms: [propext, Quot.sound]
-Building OneWindow.lean
-'M7.OneWindow.fair_wins' depends on axioms: [propext]
-'M7.OneWindow.fair_signal' depends on axioms: [propext, Quot.sound]
-'M7.OneWindow.panel_unbiased' depends on axioms: [propext, Quot.sound]
-'M7.OneWindow.eight_states' does not depend on any axioms
-'M7.OneWindow.unlabelled_law' does not depend on any axioms
-'M7.OneWindow.same_fixed_values' does not depend on any axioms
-'M7.OneWindow.opposite_gains' does not depend on any axioms
-Python 3.12.14
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compile: lean --trust=0 -DwarningAsError=true
+Replay: leanchecker -v MODULE
+Assignment | 8 axiom reports | replaying Assignment
+Exchange | 15 axiom reports | replaying Exchange
+OneWindow | 7 axiom reports | replaying OneWindow
+OneWindowStats | 16 axiom reports | replaying OneWindowStats
+Pilot | 6 axiom reports | replaying Pilot
+Quantized | 3 axiom reports | replaying Quantized
+Shared | 8 axiom reports | replaying Shared
+ShiftAndSubGaussian | 15 axiom reports | replaying ShiftAndSubGaussian
+MultiShared | 9 axiom reports | replaying MultiShared
+PanelAudit | 2 axiom reports | replaying PanelAudit
+PanelCertificates | 66 axiom reports | replaying PanelCertificates
 old-pilot assignment bounds and independent permutation counts agree
 Verified labeled matchings, full OFDM allocations, archived accuracy gaps, and panel.json
 shared OFDM panel and independent subset enumeration agree
+Verified 11 full folds, 11 host subsets, per-query margins and all primal/dual endpoints from archived rows
+Cloud run: https://github.com/20171806011/EM-FloatFormer/actions/runs/47004964062
