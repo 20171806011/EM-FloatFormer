@@ -1,0 +1,70 @@
+name: M3 Lean 4.36.0
+on:
+  push:
+    branches: [research/dec03-m3-closure]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      TOOLCHAIN: leanprover/lean4:v4.36.0
+      MATHLIB_SHA: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      M3: research/dec02_m3_math
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make room on the ephemeral runner
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+      - uses: actions/cache@v4
+        id: elan
+        with:
+          path: ~/.elan
+          key: m3-${{ runner.os }}-${{ runner.arch }}-elan-4.36.0
+      - name: Install pinned Lean
+        run: |
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$TOOLCHAIN"
+          echo "ELAN_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
+      - name: Check out pinned Mathlib
+        run: |
+          git init -q "$RUNNER_TEMP/mathlib"
+          git -C "$RUNNER_TEMP/mathlib" fetch --quiet --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_SHA"
+          git -C "$RUNNER_TEMP/mathlib" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/mathlib" rev-parse HEAD)" = "$MATHLIB_SHA"
+      - uses: actions/cache@v4
+        id: mathlib
+        with:
+          path: ${{ runner.temp }}/mathlib/.lake
+          key: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-${{ hashFiles('research/dec02_m3_math/lean/*.lean') }}
+          restore-keys: m3-mathlib-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-
+      - name: Fetch exact imported modules and dependencies
+        run: |
+          mapfile -t modules < <(python3 -B "$M3/check.py" --mathlib-imports)
+          test "${#modules[@]}" -gt 0
+          cd "$RUNNER_TEMP/mathlib"
+          git remote add origin https://github.com/leanprover-community/mathlib4.git
+          lake exe cache get "${modules[@]}"
+          lp="$(lake env printenv LEAN_PATH)"
+          test -n "$lp"
+          echo "MATHLIB_LP=$lp" >> "$GITHUB_ENV"
+      - name: Reproduce finite checks, compile, audit and replay every module
+        run: python3 -B "$M3/check.py" --record
+      - name: Upload full kernel transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: m3-kernel-transcript
+          path: research/dec02_m3_math/LEAN_CHECK.txt
+          if-no-files-found: error
+      - name: Compare the recorded transcript when stamped
+        run: |
+          if grep -q '^Cloud transcript checked by CI' "$M3/COVERAGE.md"; then
+            git diff --exit-code -- "$M3/LEAN_CHECK.txt"
+          fi
