@@ -1,0 +1,78 @@
+name: M2 Lean 4.36 closure
+on:
+  push:
+    branches: [research/dec03-m2-closure]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m2-closure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+      M2_BUILD_DIR: /m2_olean
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect direct Mathlib imports
+        id: imports
+        shell: bash
+        run: |
+          sed -nE 's/^import (Mathlib\.[A-Za-z0-9_.]+)[[:space:]]*$/\1/p' research/m2_dec02/*.lean | sort -u > "$RUNNER_TEMP/m2-modules"
+          cat "$RUNNER_TEMP/m2-modules"
+          echo "hash=$(sha256sum "$RUNNER_TEMP/m2-modules" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "count=$(wc -l < "$RUNNER_TEMP/m2-modules")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: elan
+        with:
+          path: ~/.elan
+          key: m2-linux-x64-elan-4.36.0-v1
+      - name: Install pinned toolchain
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v4
+        if: steps.imports.outputs.count != '0'
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib_ci
+          persist-credentials: false
+      - uses: actions/cache@v4
+        if: steps.imports.outputs.count != '0'
+        with:
+          path: mathlib_ci/.lake
+          key: m2-linux-x64-mathlib-fc4f59e5-${{ steps.imports.outputs.hash }}
+          restore-keys: m2-linux-x64-mathlib-fc4f59e5-
+      - name: Fetch precise precompiled imports
+        if: steps.imports.outputs.count != '0'
+        working-directory: mathlib_ci
+        run: |
+          mapfile -t modules < "$RUNNER_TEMP/m2-modules"
+          lake exe cache get "${modules[@]}"
+          lp=$(lake env printenv LEAN_PATH)
+          absolute=$(python3 -B -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$lp")
+          echo "MATHLIB_LP=$absolute" >> "$GITHUB_ENV"
+          echo "MATHLIB_LEAN_PATH=$absolute" >> "$GITHUB_ENV"
+      - name: Build, audit axioms, replay, and verify exact arithmetic
+        working-directory: research/m2_dec02
+        run: |
+          sudo install -d -o "$USER" /m2_olean
+          export MATHLIB_LEAN_PATH="${MATHLIB_LP:-/m2_olean}"
+          python3 -B verify_all.py --log "$RUNNER_TEMP/LEAN_CHECK.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m2-lean-check
+          path: ${{ runner.temp }}/LEAN_CHECK.txt
+          if-no-files-found: ignore
