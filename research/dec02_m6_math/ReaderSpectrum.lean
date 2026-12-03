@@ -117,8 +117,8 @@ theorem spectrum_identity (B S d ω : ℝ) (hs : B+2*|d| ≤ S)
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro ξ
-  rw [integrate_weight]
   dsimp only [F, G]
+  rw [integrate_weight]
   congr 2
   ring
 
