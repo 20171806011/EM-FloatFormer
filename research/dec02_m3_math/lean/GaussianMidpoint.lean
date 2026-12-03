@@ -30,7 +30,7 @@ theorem density_second_moment (a b x : ℝ) (v : ℝ≥0) :
   by_cases hz : (v : ℝ) = 0
   · simp [hz]
   · field_simp
-    <;> ring
+    ring
 
 theorem gaussian_shift_integral (f : ℝ → ℝ) (a b : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     ∫ x, f x ∂gaussianReal b v = ∫ x, ratio a b v x * f x ∂gaussianReal a v := by
@@ -61,7 +61,7 @@ theorem midpoint (f : ℝ → ℝ) (a b R : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (h
     congr 1
     have hz : (v:ℝ) ≠ 0 := by exact_mod_cast hv
     field_simp
-    <;> ring
+    ring
   have h2 : Integrable (fun x ↦ ratio a b v x ^ 2) (gaussianReal a v) :=
     ratio_sq_integrable a b hv
   have h := integral_mono_of_nonneg (μ := gaussianReal a v)
