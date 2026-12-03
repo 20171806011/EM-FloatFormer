@@ -47,3 +47,14 @@ N\ge \frac{1-A(1+2\beta\ell)-2K_0/(B+1)}
 \]
 
 该定理使用连续源的条件概率测度和实际的三维 Lebesgue 密度。有限查询集可取自连续查询区间。连续协议在该有限子集上的风险控制由全查询的风险上界直接继承。把任意可测高斯读出从风险预算推到逐状态支撑线质量、能量和局部碰撞输入的书面论证见 [全局证明](PROOF.md) 和 [支撑线筛选](../m2_stein_closure/THEORY.md)。[组合定理](AssemblyM2.lean)
+
+## 非对称权证书的一格
+
+对证书的第 \(j+1\) 格取 \(U=10^{12}\)、\(D=100n\)、\(t_n=524n-459(j+1)\)、\(d=524/100\)、右端点 \(x_R=459(j+1)/(100n)\)。于是 \(t_n/D=d-x_R\)。`hybridSum_head` 从该步成功的折叠提取正分子及整数行不等式。向 `hybrid_cell` 提供此比较和右端点的核下界 \({\rm height}/U\le H(x_R+\eta)\)，便得整格上
+
+\[
+ {\rm level}/U\le H(z+\eta)\frac{2a(d-z)}{a+d-z},\qquad
+ a={\rm goodWeight}/U,\quad 0\le z\le x_R.
+\]
+
+证明使用实际重叠核的径向单调性及调和均值对正三角权的单调性。`reflected_density_bound` 给出任意两个交换的正密度值及非负端点权的逐点反射不等式。[证书行的实数解释](HybridCell.lean)

@@ -5,13 +5,17 @@ open MeasureTheory Set
 
 namespace M2Quadrature
 
+private theorem unit_linear (k : ℝ) : (∫ t in (0:ℝ)..1, k*t) = k/2 := by
+  rw [intervalIntegral.integral_const_mul k (fun t : ℝ => t), integral_id]
+  ring
+
 private theorem unit_affine (l r : ℝ) :
     (∫ t in (0:ℝ)..1, (1-t)*l+t*r) = (l+r)/2 := by
   have he (t : ℝ) : (1-t)*l+t*r = l+(r-l)*t := by ring
   simp_rw [he]
-  rw [intervalIntegral.integral_add (intervalIntegrable_const)
-    ((continuous_const.mul continuous_id).intervalIntegrable _ _),
-    intervalIntegral.integral_const_mul, integral_id, intervalIntegral.integral_const]
+  rw [intervalIntegral.integral_add (f := fun _ : ℝ => l) (g := fun t : ℝ => (r-l)*t)
+    intervalIntegrable_const ((show Continuous (fun t : ℝ => (r-l)*t) by fun_prop).intervalIntegrable _ _),
+    unit_linear, intervalIntegral.integral_const]
   simp only [smul_eq_mul]
   ring
 
@@ -33,7 +37,9 @@ theorem reciprocal_cell {a b l u : ℝ} (ha : 0 ≤ a) (hab : a < b)
     have h := M2Gaussian.reciprocal_chord pl pu ht.1 ht.2 low'
     rw [show (b-a)*t+a = (1-t)*a+t*b by ring]
     simpa only [f, div_eq_mul_inv, one_mul] using h
-  have cmp := intervalIntegral.integral_mono_on (by norm_num : (0:ℝ) ≤ 1)
+  have cmp := intervalIntegral.integral_mono_on (μ := volume)
+    (f := fun t : ℝ => f ((b-a)*t+a)) (g := fun t : ℝ => (1-t)*(1/l)+t*(1/u))
+    (by norm_num : (0:ℝ) ≤ 1)
     ((hf.comp (show Continuous (fun t : ℝ => (b-a)*t+a) by fun_prop)).intervalIntegrable _ _)
     ((show Continuous (fun t : ℝ => (1-t)*(1/l)+t*(1/u)) by fun_prop).intervalIntegrable _ _) hcell
   rw [unit_affine] at cmp
@@ -68,7 +74,7 @@ private theorem unit_quartic (c₀ c₁ c₂ c₃ c₄ : ℝ) :
       c₀+c₁/2+c₂/3+c₃/4+c₄/5 := by
   simp (disch := first | apply Continuous.intervalIntegrable; fun_prop | positivity)
     only [intervalIntegral.integral_add, intervalIntegral.integral_const,
-      intervalIntegral.integral_const_mul, integral_pow, integral_id, smul_eq_mul]
+      unit_linear, intervalIntegral.integral_const_mul, integral_pow, smul_eq_mul]
   norm_num
   ring
 
@@ -105,6 +111,7 @@ theorem tent_cell {a b l u n j : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
   intro t ht
   apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by linarith [ht.2]) (sq_nonneg _))
   have h := M2Gaussian.lower_chord ha hab hb ht.1 ht.2 hl hu
+  change (1-t)*l+t*u ≤ M2Gaussian.overlap ((1-t)*a+t*b)
   linarith only [h]
 
 #print axioms tent_unit

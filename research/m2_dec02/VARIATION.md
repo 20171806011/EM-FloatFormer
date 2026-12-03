@@ -13,6 +13,8 @@ The first line refines the enclosure for the optimal scalar test in the two-flat
 
 In the ideal constant-density calculation, let \(w\ge0\) weight the risk sum and write \(v=wH_\eta\). In signed scaled-action coordinates \(H_\eta\) is evaluated at the absolute coordinate. If the superlevel set \(\{v>t\}\) has length \(2s_t\), it contains scaled action mass \(2p s_t\). The grid variance inequality gives a cubic lower contribution proportional to \((2p s_t)^3\). Its constant is sharp for a single weighted test in this calculation. Nest the occupied query intervals around the target center in order of decreasing \(v\); every superlevel set then has the minimum second moment for its length. This is a sharpness statement for the relaxed, centered variance estimate. Actual protocol queries can impose additional constraints.
 
+The two weights can also be chosen separately when both risk measures are flat. Fix a query and normalize the two targets to zero and one. For risk weights \(a,b\), the exact binary coefficient \(L(a,b)\) is the infimum over readers of \(aR+bR'\). Each reader gives a linear function of the weights, so the infimum is concave. Reflection about the sensor midpoint and exchanging the two outputs gives \(L(a,b)=L(b,a)\). Concavity at the midpoint now gives \(L(a,b)\le L((a+b)/2,(a+b)/2)=(a+b)H/2\). Both states have the same robust flat-density budget cap \(3p/A-2\); equalizing the weights pointwise preserves its total cost. Thus the following scalar optimum also covers separate nonnegative weights with this shared cap.
+
 The cost at level \(t\) is the integral of \(1/H_\eta\) over that superlevel set. Its minimum over sets of length \(2s_t\) is \(2J_\eta(s_t)\), where \(J_\eta(s)=\int_0^s H_\eta(z)^{-1}\,dz\). Indeed, moving the portion outside \([-s_t,s_t]\) to the missing portion inside can only decrease the integral. Integrating in \(t\) gives a ratio of nonnegative sums. It cannot exceed the supremum of the individual benefit-to-cost ratios. The single level \(v=\mathbf1_{[-d,d]}\) attains the ratio at radius \(d\). Thus the sharp squared threshold of this scalar-weight, constant-density variance calculation is
 
 \[
@@ -20,6 +22,12 @@ The cost at level \(t\) is the integral of \(1/H_\eta\) over that superlevel set
 \]
 
 The quotient diverges at both ends, using \(H_\eta(z)\le e^{-(z+\eta)^2/8}/2\) at infinity. Each interior minimizer satisfies \(d/H_\eta(d)=3J_\eta(d)\). Taking the infimum over positive \(\eta\) gives \(C_{\rm ff}(0)\), by monotonicity and continuity on each fixed compact interval. For the finite-discrepancy implementation only the single interval test is needed. Its weighted error is controlled by bounded variation as in [the shell proof](SHELL.md).
+
+For the limiting optimum the radius search can be restricted to \([2,\sqrt{24}]\). For \(d\le2\), the bound \(H\le1/2\) gives \(6J_0(d)/d^3\ge3\), above the squared witness below. Write \(f=1/H_\eta\). Since the expectation of the hyperbolic secant decreases on the positive axis, for \(0\le t\le1\) one has
+\[
+ f(td)/f(d)\le \exp[-d^2(1-t^2)/8]\le\exp[-d^2(1-t)/8].
+\]
+Integrating yields \(J_\eta(d)/(d f(d))\le (8/d^2)(1-e^{-d^2/8})<8/d^2\). Thus for \(d\ge\sqrt{24}\) the derivative of \(J_\eta(d)/d^3\) is strictly positive. This is an analytic exclusion of both exterior radius ranges in the limiting variational problem.
 
 ## A pair with one flat risk
 

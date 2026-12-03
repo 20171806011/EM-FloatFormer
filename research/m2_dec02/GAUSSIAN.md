@@ -4,7 +4,7 @@ Use the centered unit-variance Gaussian probability measure $\gamma$ on $\mathbb
 \[
 I(y)=\int_{\mathbb R}s(yg/2)\,d\gamma(g),\qquad H(y)=A(y)I(y)/2.
 \]
-The analytic development starts at this Gaussian-expectation formula. The reduction of a two-source squared-error testing problem to this formula is given in the [parent proof](../m2_stein_closure/THEORY.md).
+The two-source risk inequality follows by completing the square against the actual shifted densities. `harmonic_gaussian` identifies their harmonic overlap pointwise, and `gaussian_risk_floor` integrates it for any reader with finite density-weighted squared losses. Centering and scaling the sensor account for a general Gaussian noise standard deviation. [Binary risk proof](BinaryRisk.lean) · [Protocol application](../m2_stein_closure/THEORY.md)
 
 ## A positive lower bound
 

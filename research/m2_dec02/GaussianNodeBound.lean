@@ -22,7 +22,7 @@ theorem overlap_halfline (y : ℝ) :
   have ha := integral_comp_abs (f := inner y)
   simp_rw [he] at ha
   unfold overlap I
-  rw [integral_gaussianReal_eq_integral_smul (by norm_num : (1:ℝ≥0) ≠ 0)]
+  rw [integral_gaussianReal_eq_integral_smul (one_ne_zero : (1 : NNReal) ≠ 0)]
   simp_rw [smul_eq_mul, hp, integral_const_mul, ha]
   ring
 
