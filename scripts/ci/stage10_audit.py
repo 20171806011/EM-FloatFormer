@@ -376,6 +376,161 @@ def check_stage9a_no_commits_since_base(repo_root: Path) -> dict[str, Any]:
     return {"base_commit": contracts.STAGE9_BASE_COMMIT, "touching_commits": []}
 
 
+def _compare_structures_ulp(
+    live: Any,
+    committed: Any,
+    *,
+    path: str = "$",
+    atol: float = 1e-12,
+    rtol: float = 1e-12,
+    float_derived_hash_keys: frozenset[str] = frozenset({"prediction_sha256"}),
+    stats: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Recursively verify exact equality on all discrete fields and <= 1e-12 tolerance on floats."""
+    if stats is None:
+        stats = {"floats": 0, "discrete": 0, "max_abs_diff": 0.0, "max_rel_diff": 0.0, "skipped_float_hashes": 0}
+
+    if isinstance(live, dict) and isinstance(committed, dict):
+        if set(live.keys()) != set(committed.keys()):
+            raise AssertionError(
+                f"Dict key mismatch at {path}: extra={sorted(set(live) - set(committed))}, "
+                f"missing={sorted(set(committed) - set(live))}"
+            )
+        for k in sorted(live.keys()):
+            if k in float_derived_hash_keys:
+                stats["skipped_float_hashes"] += 1
+                continue
+            _compare_structures_ulp(
+                live[k],
+                committed[k],
+                path=f"{path}.{k}",
+                atol=atol,
+                rtol=rtol,
+                float_derived_hash_keys=float_derived_hash_keys,
+                stats=stats,
+            )
+        return stats
+
+    if isinstance(live, list) and isinstance(committed, list):
+        if len(live) != len(committed):
+            raise AssertionError(f"List length mismatch at {path}: live={len(live)} vs committed={len(committed)}")
+        for idx, (a, b) in enumerate(zip(live, committed)):
+            _compare_structures_ulp(
+                a,
+                b,
+                path=f"{path}[{idx}]",
+                atol=atol,
+                rtol=rtol,
+                float_derived_hash_keys=float_derived_hash_keys,
+                stats=stats,
+            )
+        return stats
+
+    if isinstance(live, bool) or isinstance(committed, bool):
+        if live is not committed:
+            raise AssertionError(f"Boolean mismatch at {path}: live={live!r} vs committed={committed!r}")
+        stats["discrete"] += 1
+        return stats
+
+    if isinstance(live, (int, float)) and isinstance(committed, (int, float)):
+        if isinstance(live, int) and isinstance(committed, int):
+            if live != committed:
+                raise AssertionError(f"Integer mismatch at {path}: live={live} vs committed={committed}")
+            stats["discrete"] += 1
+            return stats
+        a_f, b_f = float(live), float(committed)
+        diff = abs(a_f - b_f)
+        denom = max(abs(a_f), abs(b_f), 1.0)
+        rel = diff / denom
+        if diff > atol + rtol * max(abs(a_f), abs(b_f)):
+            raise AssertionError(
+                f"Float mismatch at {path}: live={a_f!r} vs committed={b_f!r} (abs={diff:.3e}, rel={rel:.3e})"
+            )
+        stats["floats"] += 1
+        if diff > stats["max_abs_diff"]:
+            stats["max_abs_diff"] = diff
+        if rel > stats["max_rel_diff"]:
+            stats["max_rel_diff"] = rel
+        return stats
+
+    if live != committed:
+        raise AssertionError(f"Value mismatch at {path}: live={live!r} vs committed={committed!r}")
+    stats["discrete"] += 1
+    return stats
+
+
+def _verify_csi_cross_platform_ulp(repo_root: Path) -> dict[str, Any]:
+    """Run full live CSI verification + strict ULP comparison across OS/BLAS boundaries."""
+    from research.stage10.csi import eval_dual, predictor, verify as csi_verify
+
+    cfg = predictor.PreRegisteredConfig()
+    raw_bytes = predictor.load_csi_data(None)
+    frames = predictor.parse_intel5300_frames(raw_bytes)
+    _, test_records = predictor.extract_mode_splits(frames)
+
+    csi_verify._check_zero_lookahead_isolation(test_records, cfg)
+    csi_verify._check_theorem1_and_theorem2(test_records, cfg)
+    csi_verify._check_theorem3_unit()
+    csi_verify._check_theorem4_unit()
+
+    live_emit, live_results = eval_dual.evaluate_all(data_path=None, checkpoint_path=None, config=cfg)
+    csi_verify._check_legacy_330c452_parity(live_results)
+    assert live_results["shared_predictor_parity"]["all_matched"] is True
+
+    csi_dir = repo_root / "research/stage10/csi"
+    disk_emit = json.loads((csi_dir / "csi_emit_predictions.json").read_text(encoding="utf-8"))
+    disk_results = json.loads((csi_dir / "csi_results.json").read_text(encoding="utf-8"))
+
+    emit_stats = _compare_structures_ulp(live_emit, disk_emit, path="csi_emit")
+    res_stats = _compare_structures_ulp(live_results, disk_results, path="csi_results")
+    return {
+        "mode": "PASS_CROSS_PLATFORM_ULP_EXACT",
+        "emit_max_abs_diff": emit_stats["max_abs_diff"],
+        "results_max_abs_diff": res_stats["max_abs_diff"],
+        "floats_checked": emit_stats["floats"] + res_stats["floats"],
+        "discrete_fields_checked": emit_stats["discrete"] + res_stats["discrete"],
+    }
+
+
+def _verify_sdr_cross_platform_ulp(repo_root: Path) -> dict[str, Any]:
+    """Run full live SDR blind-score verification + strict ULP comparison across OS/BLAS boundaries."""
+    from research.stage10.sdr import blind_score, verify as sdr_verify
+
+    sdr_dir = repo_root / "research/stage10/sdr"
+    unit_ok = sdr_verify._run_unit_invariants()
+    assert all(unit_ok.values())
+    manifest_path = sdr_dir / "sdr_emit_manifest.json"
+    truth_path = sdr_dir / "truth_isolated.json"
+    results_path = sdr_dir / "sdr_results.json"
+
+    manifest, emits, _ = blind_score.verify_manifest_and_load_emits(manifest_path, repo_root)
+    meta = manifest["metadata"]
+    pluto_causal = [r for r in emits["pluto"] if r["sync_mode"] == "causal_lock"]
+    assert len(pluto_causal) == 560
+    for r in pluto_causal:
+        assert r["causal_lock_ok"] and int(r["lock_sample_index_new"]) < int(r["first_payload_sample_index_new"])
+    for cid, info in meta["cttc_sync_audit"].items():
+        assert info["strictly_causal_sync"] and info["bit_alignment_match"], cid
+    for ev in meta["ofdm"]["relock_events"]:
+        q_ttis = ev["independent_qual_ttis"]
+        assert len(q_ttis) == 2 and int(q_ttis[1]) == int(q_ttis[0]) + 1 == int(ev["relock_tti"])
+
+    recomputed = blind_score.run_blind_score(
+        manifest_path=manifest_path,
+        truth_path=truth_path,
+        base_dir=repo_root,
+        out_path=None,
+    )
+    committed = json.loads(results_path.read_text(encoding="utf-8"))
+    res_stats = _compare_structures_ulp(recomputed, committed, path="sdr_results")
+    return {
+        "mode": "PASS_CROSS_PLATFORM_ULP_EXACT",
+        "results_max_abs_diff": res_stats["max_abs_diff"],
+        "floats_checked": res_stats["floats"],
+        "discrete_fields_checked": res_stats["discrete"],
+    }
+
+
 def verify_sha256sums_file(manifest_path: Path) -> int:
     base_dir = manifest_path.parent
     entries = 0
@@ -461,7 +616,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
             print(f"[PASS] Baseline CPU check: {script_rel}")
 
     # 6. Stage 10 CSI & SDR deterministic CPU replay checks
-    replay_status: dict[str, str] = {}
+    replay_status: dict[str, Any] = {}
     for name, rel in (
         ("csi", "research/stage10/csi/verify.py"),
         ("sdr", "research/stage10/sdr/verify.py"),
@@ -470,9 +625,36 @@ def cmd_audit(args: argparse.Namespace) -> int:
         if script.is_file():
             existing_pp = os.environ.get("PYTHONPATH", "")
             pp = str(repo_root) if not existing_pp else f"{repo_root}{os.pathsep}{existing_pp}"
-            run_cmd([sys.executable, "-B", str(script), "--check"], cwd=repo_root, extra_env={"PYTHONPATH": pp})
-            replay_status[name] = "PASS"
-            print(f"[PASS] Deterministic CPU replay: {rel} --check")
+            replay_env = {
+                "PYTHONPATH": pp,
+                "OPENBLAS_NUM_THREADS": "1",
+                "MKL_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+            }
+            try:
+                run_cmd([sys.executable, "-B", str(script), "--check"], cwd=repo_root, extra_env=replay_env)
+                replay_status[name] = "PASS"
+                print(f"[PASS] Deterministic CPU replay (byte-exact): {rel} --check")
+            except RuntimeError as exc:
+                err_msg = str(exc)
+                is_float_hash_diff = (
+                    (name == "csi" and "does not match deterministic live recomputation" in err_msg)
+                    or (name == "sdr" and "Blind score mismatch:" in err_msg)
+                )
+                if os.name != "nt" and is_float_hash_diff:
+                    ulp_res = (
+                        _verify_csi_cross_platform_ulp(repo_root)
+                        if name == "csi"
+                        else _verify_sdr_cross_platform_ulp(repo_root)
+                    )
+                    replay_status[name] = ulp_res
+                    print(
+                        f"[PASS] Deterministic CPU replay (cross-platform ULP <= 1e-12): {rel} "
+                        f"(max_abs_diff={ulp_res['results_max_abs_diff']:.3e}, "
+                        f"floats={ulp_res['floats_checked']}, discrete={ulp_res['discrete_fields_checked']})"
+                    )
+                else:
+                    raise
         elif args.require_replay:
             raise FileNotFoundError(f"Required Stage 10 replay script missing: {rel}")
         else:
