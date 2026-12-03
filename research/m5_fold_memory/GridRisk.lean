@@ -158,7 +158,7 @@ theorem decoder_on_fit (j : H → Nat) (m : H → M) (g N w h : Nat)
   have present : ∃ z, m z=m x ∧ attainable (origin N j z) N w y := ⟨x,rfl,fits⟩
   have spec := Classical.choose_spec present
   have which := fits_unique j m g N w separate hs clearance spec.1 spec.2 fits
-  simp only [decoder, dif_pos present, which]
+  simp only [decoder, dite_eq_left present, which]
 
 omit [DecidableEq H] in
 theorem decoder_bounded (j : H → Nat) (m : H → M) (N w h : Nat)
@@ -325,7 +325,7 @@ theorem header_correct (key : H → Nat) (r : Nat) (m : H → M)
     apply Classical.byContradiction
     intro different
     rcases margin _ _ different with left | right <;> omega
-  simp only [headerEncoder, dif_pos fit, ident]
+  simp only [headerEncoder, dite_eq_left fit, ident]
 
 end M5Grid
 

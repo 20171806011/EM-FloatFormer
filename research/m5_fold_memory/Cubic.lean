@@ -116,7 +116,7 @@ theorem first_sheet {center : I → ℝ} [Nonempty I] (hsites : Separated center
   intro i u z hu hz
   have hi : supports z i := near_header hz (unit_pow hu 2)
   have hx : ∃ j, supports z j := ⟨i,hi⟩
-  simpa only [identify, dif_pos hx] using unique_header hsites hs hx.choose_spec hi
+  simpa only [identify, dite_eq_left hx] using unique_header hsites hs hx.choose_spec hi
 
 /-- A single label assigned to each sheet must supply good actions for ALL
 queries. A cover gives a concrete decoder: return the second observed scalar. -/
@@ -129,7 +129,7 @@ theorem covered_upper {center : I → ℝ} [Nonempty I] (hsites : Separated cent
   intro i u z hu hz q y hy
   change Fits s y (post (center i) (good i q (menu (label (identify z)) q)) u) at hy
   rw [hi i u z hu hz] at hy
-  simp only [post, response, if_pos (hcover i q), Fits] at hy
+  simp only [post, response, ite_eq_left (hcover i q), Fits] at hy
   have hb := pow_le_pow_left₀ (abs_nonneg _) hy 2
   rwa [sq_abs] at hb
 
@@ -156,10 +156,10 @@ theorem feasible_diameter {center : I → ℝ} (hsites : Separated center)
   have gap := common_mean_gap hy hv'
   classical
   by_cases hg : good i q a
-  · simp only [response, if_pos hg] at gap
+  · simp only [response, ite_eq_left hg] at gap
     linarith
   · apply cubic_modulus hd
-    simpa only [response, if_neg hg] using gap
+    simpa only [response, ite_eq_right hg] using gap
 
 /-- Optimal worst-case squared radius on the slow side is d². For an
 attainable transcript choose the supremum of all feasible targets minus d.

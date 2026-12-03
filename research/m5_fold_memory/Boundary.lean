@@ -150,7 +150,7 @@ def sq (u : Int) : Nat := u.natAbs * u.natAbs
 theorem square_pair (u v : Int) :
     sq (u+v) + sq (u-v) = (sq u + sq u) + (sq v + sq v) := by
   apply Int.ofNat_inj.mp
-  simp only [Int.ofNat_add, sq, Int.natAbs_mul_self, Int.add_mul,
+  simp only [Int.natCast_add, sq, Int.natAbs_mul_self, Int.add_mul,
     Int.mul_add, Int.sub_mul, Int.mul_sub]
   omega
 
@@ -167,13 +167,13 @@ theorem interior_square_pair (q h i : Nat) (d : Nat → Int) :
   let v := ((q*h : Nat) : Int)
   let u := d y - ((q*(h+i) : Nat) : Int)
   have hu : d y - ((q*i : Nat) : Int) = u+v := by
-    dsimp [u,v]; rw [Nat.mul_add, Int.ofNat_add]; omega
+    dsimp only [u,v]; rw [Nat.mul_add, Int.natCast_add]; omega
   have hv : d y - ((q*(2*h+i) : Nat) : Int) = u-v := by
     have aux : q*(2*h+i) = (q*h+q*h) + q*i := by
       have e : 2*h=h+h := by omega
       rw [e, Nat.mul_add, Nat.mul_add]
-    dsimp [u,v]
-    rw [aux, Nat.mul_add, Int.ofNat_add, Int.ofNat_add, Int.ofNat_add]
+    dsimp only [u,v]
+    rw [aux, Nat.mul_add, Int.natCast_add, Int.natCast_add, Int.natCast_add]
     omega
   change sq (d y - ((q*(2*h+i) : Nat) : Int)) + sq (d y - ((q*i : Nat) : Int)) =
     (sq u + sq u) + (q*h)*(q*h) + (q*h)*(q*h)
@@ -241,7 +241,7 @@ theorem coordinate_midpoint (N h q : Nat) (hs : 2*h≤N) :
     have h0 : ¬ 2*h+((N-2*h)+k)<2*h := by omega
     have h1 : ¬ 2*h+((N-2*h)+k)<N := by omega
     have sub : 2*h+((N-2*h)+k)-2*h = (N-2*h)+k := by omega
-    simp only [midpoint, if_neg h0, if_neg h1, sub]
+    simp only [midpoint, ite_eq_right h0, ite_eq_right h1, sub]
   have middle (i : Nat) (hi : i<N-2*h) :
       cost q (midpoint N h q) (2*h+i) (2*h+i) +
       cost q (midpoint N h q) (2*h+i) i = (q*h)*(q*h)+(q*h)*(q*h) := by

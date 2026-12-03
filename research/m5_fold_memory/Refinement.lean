@@ -87,7 +87,7 @@ private theorem transfer_self {src dst : E → Nat} (h : OneToOne src) (x : E) :
   classical
   unfold transfer
   have ex : ∃ e, src e=src x := ⟨x,rfl⟩
-  rw [dif_pos ex]
+  rw [dite_eq_left ex]
   exact congrArg dst (h _ _ ex.choose_spec)
 
 noncomputable def earlier (first : E → Nat) (others : List (E → Nat)) (n : Nat) : List Nat :=

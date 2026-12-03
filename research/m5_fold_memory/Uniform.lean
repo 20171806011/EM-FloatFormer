@@ -28,9 +28,9 @@ theorem rectangle (l r c : ℝ) (hc : 0≤c) :
       intro y
       by_cases h : y ∈ Ico l r
       · have h' : l≤y ∧ y<r := h
-        rw [if_pos h', indicator_of_mem h]
+        rw [ite_eq_left h', indicator_of_mem h]
       · have h' : ¬(l≤y ∧ y<r) := h
-        rw [if_neg h', indicator_of_not_mem h, ENNReal.ofReal_zero]
+        rw [ite_eq_right h', indicator_of_not_mem h, ENNReal.ofReal_zero]
     _ = _ := by
       simp only [lintegral_indicator measurableSet_Ico, setLIntegral_const,
         StieltjesFunction.measure_Ico, StieltjesFunction.id_leftLim, ENNReal.ofReal_mul hc]

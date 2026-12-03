@@ -87,7 +87,7 @@ private theorem neighbor_split (a : H → S → Bool) (s t : List H) (ys : List 
   | nil => simp [neighbors]
   | cons y ys ih =>
     cases h : s.any (fun x => a x y) <;> cases j : t.any (fun x => a x y) <;>
-      simp [neighbors, List.filter_cons, List.any_append, h, j] at * <;> omega
+      simp [neighbors, List.any_append, h, j] at * <;> omega
 
 private theorem neighbor_restrict (a : H → S → Bool) (s t : List H) (ys : List S)
     (st : t ⊆ s) : neighbors a t (neighbors a s ys) = neighbors a t ys := by
@@ -95,12 +95,12 @@ private theorem neighbor_restrict (a : H → S → Bool) (s t : List H) (ys : Li
   | nil => rfl
   | cons y ys ih =>
     cases h : t.any (fun x => a x y)
-    · cases j : s.any (fun x => a x y) <;> simp [neighbors, List.filter_cons, h, j] at *
+    · cases j : s.any (fun x => a x y) <;> simp [neighbors, h, j] at *
       <;> assumption
     · have j : s.any (fun x => a x y) = true := by
         obtain ⟨x, hx, ha⟩ := List.any_eq_true.mp h
         exact List.any_eq_true.mpr ⟨x, st hx, ha⟩
-      simp [neighbors, List.filter_cons, h, j] at *
+      simp [neighbors, h, j] at *
       exact ih
 
 private theorem neighbor_erase [DecidableEq S] (a : H → S → Bool) (t : List H) (ys : List S)
@@ -110,9 +110,9 @@ private theorem neighbor_erase [DecidableEq S] (a : H → S → Bool) (t : List 
   | cons z ys ih =>
     by_cases e : z = y
     · subst z
-      cases h : t.any (fun x => a x y) <;> simp [neighbors, List.filter_cons, h]
+      cases h : t.any (fun x => a x y) <;> simp [neighbors, h]
     · cases h : t.any (fun x => a x z) <;>
-        simp [neighbors, List.filter_cons, h, List.erase_cons, Ne.symm e, e] at * <;> omega
+        simp [neighbors, h, e] at * <;> omega
 
 private theorem matching_sufficient [DecidableEq H] [DecidableEq S] (a : H → S → Bool)
     (xs : List H) (ys : List S) (hx : xs.Nodup) (hy : ys.Nodup)
@@ -162,7 +162,7 @@ private theorem matching_sufficient [DecidableEq H] [DecidableEq S] (a : H → S
     | nil => exact ⟨fun x => False.elim (by simpa using x.property), by simp, by simp⟩
     | cons x tail =>
       have one := cap [x] (by simp) (by simp)
-      have someSlot : 0 < (neighbors a [x] ys).length := by simpa using one
+      have someSlot : 0 < (neighbors a [x] ys).length := by simp only [List.length_cons, List.length_nil] at one; omega
       obtain ⟨y, yslot⟩ := List.length_pos_iff_exists_mem.mp someSlot
       have good : y ∈ ys ∧ a x y := by simpa [neighbors] using yslot
       have capTail : Capacities a tail (ys.erase y) := by
@@ -277,7 +277,7 @@ private theorem code_matching (read : M → H → Y) (hist : List H) (ms : List 
     have found : ∃ z, f z = (enc x, read (enc x) x.val) := ⟨x, pair⟩
     refine ⟨((mem_slots _).mp (ok x).1).1, ?_⟩
     dsimp [dec]
-    rw [dif_pos found, inj _ _ (found.choose_spec.trans pair.symm)]
+    rw [dite_eq_left found, inj _ _ (found.choose_spec.trans pair.symm)]
 
 /-- Number of different returns reachable from t when the action of m is used. -/
 def returnCount (read : M → H → Y) (alph : M → List Y) (t : List H) (m : M) : Nat :=

@@ -45,7 +45,7 @@ theorem unpack_pack (j : Nat) (t : Residual) : unpack (pack j t) = some (j,t) :=
   classical
   have has : ∃ p : Nat × Residual, pack p.1 p.2 = pack j t := ⟨(j,t),rfl⟩
   unfold unpack
-  rw [dif_pos has]
+  rw [dite_eq_left has]
   obtain ⟨h₁,h₂⟩ := pack_injective has.choose_spec
   exact congrArg some (Prod.ext h₁ h₂)
 
@@ -160,7 +160,7 @@ theorem coordinate_density_lower (s y d : ℝ) (hs : 0 ≤ s) :
     have h₁ : y < 1+2*s := by linarith [mix.2]
     simp [coordinateDensity, mix, h₀, h₁, mix.1, mix.2]
     nlinarith only [sq_nonneg (d-y+s)]
-  · simp only [if_neg mix, coordinateDensity]
+  · simp only [ite_eq_right mix, coordinateDensity]
     apply add_nonneg <;> split <;> first | apply sq_nonneg | exact le_rfl
 
 /-- A gap of two is a guard interval for radius at most one half, even
