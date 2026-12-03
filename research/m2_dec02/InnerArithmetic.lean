@@ -63,7 +63,7 @@ theorem audit_append (base xs ys : List Nat) (offset : Nat) (eta step : ℚ) (fa
   induction xs generalizing offset with
   | nil => simp [audit]
   | cons h rest ih =>
-    simp [audit, ih, Bool.and_assoc, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+    simp [audit, ih, Bool.and_assoc, Nat.add_left_comm, Nat.add_comm]
 
 theorem join_audits (base xs ys : List Nat) (offset next : Nat) (eta step : ℚ) (factor : Nat)
     (hlen : offset + xs.length = next) (hx : audit base offset eta step factor xs = true)

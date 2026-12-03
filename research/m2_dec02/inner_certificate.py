@@ -97,12 +97,32 @@ def shell_join(folder):
     lines.extend([
         f"theorem all_nodes : audit base 0 {args} {hs} = true := by",
         f"  have h : {hs} = tail0 := by decide +kernel",
-        "  rw [h]",
-        "  exact join0",
+        "  exact h.symm ▸ join0",
         "#print axioms all_nodes",
         "end M2Inner.Data.ShellAudit",
     ])
     emit(folder / "InnerDataZShell.lean", lines)
+    emit(folder / "InnerDataZZRay.lean", [
+        "import InnerDataZShell", "import AuditedShell",
+        "open M2Closure M2Inner.Data MeasureTheory",
+        "namespace M2Closure.Cloud",
+        "set_option maxRecDepth 65536", "set_option maxHeartbeats 0",
+        "private abbrev hs := M2Variation.Nodes.shellHeights",
+        "private theorem inverses : ∀ i : Fin 1025,",
+        "    0 < low hs i - corr ∧ 1 / (low hs i - corr) ≤ upper hs i := by decide +kernel",
+        "private theorem cost : (∑ j ∈ Finset.range 1024,",
+        "    shellStep * (upper hs j + upper hs (j+1))/2) ≤ ceilingCost := by decide +kernel",
+        "theorem actual_integral :",
+        "    (∫ z in (0:ℝ)..(171/50), 1/M2Gaussian.overlap (z+1/10000000)) ≤",
+        "      224242185950591247/12800000000000000 :=",
+        "  audited_shell hs base base_correct (by decide +kernel) ShellAudit.all_nodes inverses cost",
+        "theorem actual_strict_margin :",
+        "    6*(∫ z in (0:ℝ)..(171/50), 1/M2Gaussian.overlap (z+1/10000000)) <",
+        "      (1621026597/1000000000 : ℝ)^2*(171/50)^3 := by",
+        "  nlinarith only [actual_integral]",
+        "#print axioms actual_integral", "#print axioms actual_strict_margin",
+        "end M2Closure.Cloud",
+    ])
 
 
 if __name__ == "__main__":

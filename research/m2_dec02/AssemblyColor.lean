@@ -127,7 +127,7 @@ theorem aligned_measurable {P J B : ℕ} {E : Fin P → Set State}
   have eq : aligned E bad B h g t = retained E bad B t ∩
       ⋂ j : Fin J, ({x : State | j ∈ bad t x}ᶜ ∪ {x : State | g j = binColor h x j}) := by
     ext x
-    simp only [aligned, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter,
+    simp only [aligned, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter,
       Set.mem_union, Set.mem_compl_iff, compatible_iff]
     constructor
     · rintro ⟨hx, ha⟩

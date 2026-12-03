@@ -17,11 +17,12 @@ theorem base_sound {k : Nat} (hk : k ≤ 3072) :
     norm_num [mesh]
     nlinarith only [hsq]
   have hx := lowerExp_sound (by positivity : 0 ≤ (k:ℚ)^2/(2*(mesh:ℚ)^2)) bound
-  unfold baseAt M2Gaussian.envelope knot
-  convert hx using 1
-  push_cast
-  norm_num [mesh]
-  ring
+  have he : -(((k:ℚ)^2/(2*(mesh:ℚ)^2) : ℚ) : ℝ) = -(knot k ^ 2 / 2) := by
+    unfold mesh knot
+    push_cast
+    ring
+  rw [he] at hx
+  exact hx
 
 theorem gaussianBase_succ (k n : Nat) :
     gaussianBase k (n+1) = baseAt k :: gaussianBase (k+1) n := by
@@ -104,7 +105,7 @@ theorem twiceTrapezoid_sound {r : ℚ} (hr : 0 ≤ r) (hm : r ≤ 6) :
   rw [hs1] at h
   change value (twiceTrapezoid _ r) ≤ _ at h
   unfold value at h
-  norm_num only [Nat.reduceSub, sub_zero] at *
+  norm_num [scale] at h ⊢
   linarith only [h]
 
 #print axioms base_sound

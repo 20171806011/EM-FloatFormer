@@ -44,7 +44,7 @@ theorem overlapD_hasDerivAt (y : ℝ) : HasDerivAt overlapD (overlapDD y) y := b
   convert ((((pref_dd y).mul (I_hasDerivAt y)).add
     ((pref_d y).mul (I'_hasDerivAt y))).div_const 2) using 1 <;> first
     | rfl
-    | simp [overlapDD] <;> ring
+    | simp [overlapDD]; ring
 
 theorem overlap_antitone_abs {x y : ℝ} (h : |x| ≤ |y|) : overlap y ≤ overlap x := by
   have hxy : x^2 ≤ y^2 := by
@@ -58,6 +58,19 @@ theorem overlap_curvature_zero : deriv (deriv overlap) 0 = -(1/4) := by
   have hd : deriv overlap = overlapD := funext fun t => (overlap_hasDerivAt t).deriv
   rw [hd, (overlapD_hasDerivAt 0).deriv]
   norm_num [overlapDD, prefDD, prefD, pref, I, sech, I''_zero]
+
+theorem overlap_not_convex {t : ℝ} (ht : 0 < t) : ¬ ConvexOn ℝ (Set.Icc (-t) t) overlap := by
+  intro hc
+  have h := hc.2 (Set.left_mem_Icc.mpr (by linarith)) (Set.right_mem_Icc.mpr (by linarith))
+    (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num : (1:ℝ)/2+1/2=1)
+  simp only [smul_eq_mul, mul_neg, neg_add_cancel] at h
+  have h₀ := (overlap_bounds 0).1
+  have h₁ := (overlap_bounds t).2
+  have h₂ := (overlap_bounds (-t)).2
+  have h₃ : Real.exp (-(t^2/8)) < 1 := Real.exp_lt_one_iff.mpr (by nlinarith [sq_pos_of_pos ht])
+  norm_num at h₀
+  rw [neg_sq] at h₂
+  linarith
 
 private theorem pref_abs (y : ℝ) : |pref y| ≤ 1 := by
   rw [pref, abs_of_pos (Real.exp_pos _), Real.exp_le_one_iff]
@@ -110,6 +123,7 @@ theorem overlap_curvature_lt_two {y : ℝ} (hy : |y| ≤ 550001/100000) :
 #print axioms overlapD_hasDerivAt
 #print axioms overlap_antitone_abs
 #print axioms overlap_curvature_zero
+#print axioms overlap_not_convex
 #print axioms overlap_deriv_bound
 #print axioms overlap_curvature
 #print axioms overlap_curvature_lt_two

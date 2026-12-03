@@ -23,6 +23,7 @@ private theorem envelope_dd (x : ℝ) :
     HasDerivAt (fun t => -t * envelope t) ((x^2-1)*envelope x) x := by
   convert ((hasDerivAt_id x).neg.mul (envelope_d x)) using 1 <;> first | rfl | simp; ring
 
+set_option maxHeartbeats 1800000 in
 private theorem scaled_s_d (y x : ℝ) :
     HasDerivAt (fun t => sech (t*(y/2))) (sechD (x*(y/2))*(y/2)) x := by
   convert (sech_hasDerivAt (x*(y/2))).comp x ((hasDerivAt_id x).mul_const (y/2))
@@ -56,6 +57,7 @@ private theorem envelope_bounds (x : ℝ) :
     by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₁,
     by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₂⟩
 
+set_option maxHeartbeats 1800000 in
 private theorem product_bound {a b c f g h p : ℝ}
     (ha : |a| ≤ 1) (hb : |b| ≤ 1) (hc : |c| ≤ 1)
     (hf : |f| ≤ 1) (hg : |g| ≤ 1) (hh : |h| ≤ 1) (hp : 0 ≤ p) :
@@ -100,7 +102,9 @@ theorem inner_trapezoid {y : ℝ} (hy : 0 ≤ y) :
       positivity
   have h := trapezoidal_error_le_of_c2 hc.contDiffOn hbound (by norm_num : 0 < 3072)
   unfold trapezoidal_error at h
-  convert h using 1 <;> first | rfl | norm_num; ring
+  convert h using 1
+  norm_num
+  ring
 
 #print axioms inner_d
 #print axioms inner_dd

@@ -110,4 +110,42 @@ theorem tent_cell {a b l u n j : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
 #print axioms tent_unit
 #print axioms tent_cell
 
+/-- Integral of the physical tent moment on a uniform mesh with a shifted
+Gaussian radius. The right side is the integral used by the old tent test. -/
+theorem tent_mesh (n : ℕ) (d e : ℝ) (h : ℕ → ℝ) (hd : 0 < d) (he : 0 ≤ e)
+    (cap : n*d+e ≤ 550001/100000)
+    (nodes : ∀ i ≤ n, h i+d^2/4 ≤ M2Gaussian.overlap (i*d+e)) :
+    (∑ j ∈ Finset.range n, d^4*tentHat n j (h j) (h (j+1))/60) ≤
+      ∫ z in (0:ℝ)..(n*d), (n*d-z)*z^2*M2Gaussian.overlap (z+e) := by
+  let f (z : ℝ) := (n*d-z)*z^2*M2Gaussian.overlap (z+e)
+  have hf : Continuous f := ((show Continuous (fun z : ℝ => (n*d-z)*z^2) by fun_prop).mul
+    (overlap_cont.comp (show Continuous (fun z : ℝ => z+e) by fun_prop)))
+  have cell (j : ℕ) (hj : j < n) : d^4*tentHat n j (h j) (h (j+1))/60 ≤
+      ∫ z in (j*d)..((j+1 : ℕ)*d), f z := by
+    let a := (j:ℝ)*d+e
+    let b := ((j+1:ℕ):ℝ)*d+e
+    have dif : b-a = d := by dsimp [a,b]; push_cast; ring
+    have jn : ((j+1:ℕ):ℝ) ≤ n := by exact_mod_cast hj
+    have t := tent_cell (n := (n:ℝ)) (j := (j:ℝ)) (a := a) (b := b)
+      (l := h j) (u := h (j+1)) (by dsimp [a]; positivity) (by linarith [dif])
+      ((add_le_add_left (mul_le_mul_of_nonneg_right jn hd.le) e).trans cap)
+      (by exact_mod_cast hj) (by rw [dif]; exact nodes j hj.le) (by rw [dif]; exact nodes _ hj)
+    let g := fun t : ℝ => ((n:ℝ)-j-t)*(j+t)^2*M2Gaussian.overlap ((1-t)*a+t*b)
+    have trans (t : ℝ) : f (d*t+j*d) = d^3*g t := by
+      have arg : (1-t)*a+t*b = d*t+j*d+e := by dsimp [a,b]; push_cast; ring
+      dsimp [f,g]; rw [arg]; ring
+    have step := intervalIntegral.smul_integral_comp_mul_add (a := (0:ℝ)) (b := 1) f d (j*d)
+    simp only [smul_eq_mul, mul_zero, zero_add, mul_one] at step
+    rw [show ((j+1:ℕ):ℝ)*d = d+j*d by push_cast; ring, ← step]
+    simp_rw [trans]
+    rw [intervalIntegral.integral_const_mul]
+    change tentHat n j (h j) (h (j+1))/60 ≤ ∫ x in (0:ℝ)..1, g x at t
+    nlinarith only [mul_le_mul_of_nonneg_left t (pow_nonneg hd.le 4)]
+  have summed := Finset.sum_le_sum (s := Finset.range n) fun j hj => cell j (Finset.mem_range.mp hj)
+  rw [intervalIntegral.sum_integral_adjacent_intervals (a := fun j : ℕ => (j:ℝ)*d)
+    (fun _ _ => hf.intervalIntegrable _ _)] at summed
+  simpa [f] using summed
+
+#print axioms tent_mesh
+
 end M2Quadrature

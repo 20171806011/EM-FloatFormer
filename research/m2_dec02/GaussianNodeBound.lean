@@ -1,6 +1,7 @@
 import GaussianOverlap
 import GaussianTrapezoid
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 
 open MeasureTheory ProbabilityTheory Set Filter
 
@@ -55,5 +56,35 @@ theorem overlap_trapezoid_lower {y : ℝ} (hy : 0 ≤ y) :
 
 #print axioms overlap_halfline
 #print axioms overlap_trapezoid_lower
+
+/-- At the right endpoint the Gaussian lies below its exponential tangent majorant. -/
+theorem inner_tail (y : ℝ) : (∫ x in Ioi (8:ℝ), inner y x) ≤ Real.exp (-32)/8 := by
+  have h (x : ℝ) : inner y x ≤ Real.exp 32 * Real.exp (-8*x) := by
+    apply (mul_le_of_le_one_right (Real.exp_pos _).le (sech_le_one _)).trans
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    nlinarith [sq_nonneg (x-8)]
+  calc
+    _ ≤ ∫ x in Ioi (8:ℝ), Real.exp 32 * Real.exp (-8*x) :=
+      integral_mono (inner_int y).integrableOn
+        ((integrableOn_exp_mul_Ioi (by norm_num : (-8:ℝ) < 0) 8).const_mul (Real.exp 32)) h
+    _ = _ := by
+      rw [integral_const_mul, integral_exp_mul_Ioi (by norm_num : (-8:ℝ) < 0),
+        show (-8:ℝ)*8 = -64 by norm_num,
+        show -Real.exp (-64)/(-8) = Real.exp (-64)/8 by ring, ← mul_div_assoc, ← Real.exp_add]
+      norm_num
+
+theorem overlap_trapezoid_upper {y : ℝ} (hy : 0 ≤ y) :
+    overlap y ≤ pref y * normalizer *
+      (trapezoidal_integral (inner y) 3072 0 8 + 8*(1+y+y^2/4)/(12*384^2) + Real.exp (-32)/8) := by
+  rw [overlap_halfline]
+  apply mul_le_mul_of_nonneg_left _ (mul_nonneg (Real.exp_pos _).le (by unfold normalizer; positivity))
+  have h := (abs_le.mp (inner_trapezoid hy)).1
+  have hsum := intervalIntegral.integral_interval_add_Ioi
+    ((inner_int y).integrableOn (s := Ioi (0:ℝ))) ((inner_int y).integrableOn (s := Ioi (8:ℝ)))
+  linarith [inner_tail y]
+
+#print axioms inner_tail
+#print axioms overlap_trapezoid_upper
 
 end M2Gaussian

@@ -1,19 +1,18 @@
-# 核验范围
+# M2 核验范围
 
-在本目录运行 [verify_lean.sh](verify_lean.sh)。脚本用 Lean 4.36.0 将每个源文件独立编译到临时目录，选项为 `-DwarningAsError=true`，随后用同一发行版的 `leanchecker -v 模块名` 从导入环境重放该模块的声明。两个步骤均须成功。每条定理都有 `#print axioms`。提交的记录来自本地实际执行，包含工具链版本、完整公理输出和每次重放。[构建与重放记录](LEAN_CHECK.txt)
+Ubuntu 24.04 上的工作流固定 Lean 4.36.0 和 Mathlib 提交 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。脚本检查 Lean 源码、输出每条公开定理的公理、按依赖顺序逐个编译，再用 `leanchecker -v` 重放每个模块。源码和生成的数值模块遵循同一检查。每个进程结束后才启动下一个。输出中允许的标准公理为 `propext`、`Quot.sound`、`Classical.choice`。[工作流](../../.github/workflows/dec03-m2-lean-ci.yml) · [验证程序](verify_all.py) · [运行记录](LEAN_CHECK.txt)
 
-| 推导环节 | 内核验证的范围 | 书面或脚本承担的范围 |
-| --- | --- | --- |
-| [几何和粗密度界](Geometry.lean)，5 条 | 三平移网格在二进层的相位，归一化坐标下半开格覆盖闭球。一次矩吸收到三次矩，由尾区间得到密度界的代数。 | 引用固定起点的三角筛选及公式 (11)，对动作推送测度使用积分，推出 (2)。 |
-| [多尺度能量](FlatEnergy.lean)，14 条 | 截断二次函数支撑线、后代均值与方差恒等式、区间夹逼、跨层相消。`partition_count` 对满足父子均值与能量记账等式的有限数组推导总标记质量上界。 | 从半开格和测度构造数组，用区间内外包围处理端点原子，对条件源和主查询积分。 |
-| [逆重叠权](ShellWeight.lean)，5 条 | 离散分部求和与带截断的双侧误差界，包含半径零的原子。给定有理积分上界后的最后一次整数比较。 | 从离散前缀传递至光滑权的层积分。 |
-| [有限误差碰撞排斥](Shell.lean)，21 条 | 从任意递增自然数网格索引推出关于任意实中心的方差下界（作为有序环定理）。三次密度亏损、两个不同风险的预算、立方偏差、有限网格修正。`finite_shell_exclusion` 组合两次筛选误差、加权风险误差与前缀质量误差，在显式余量下排除碰撞。 | 二元高斯积分及推送测度解释沿用固定起点。把实际风险代入 (S3)–(S5) 的积分步骤见书面证明。 |
-| [只检查动作的三角权](FlatTent.lean)，5 条 | 三次剩余的因式分解，含误差的稳定性和严格排斥；给定有理矩下界后的阈值比较。 | 取得 (4) 的分部积分及 $M(x)=2px+O(\xi)$ 在积分中的替换。 |
-| [坏层签名](Signature.lean)，7 条 | 从层表、标签和“远碰撞至少一端标坏”推出相同签名者不能远离。包含左开右闭尺度带、有理坐标的实际取整，以及适用于实数的抽象有序环版本（给定半开格归属）。 | 把主查询、消息、主均值格当成该定理的标签。 |
-| [层号和颜色计数](Packing.lean)，5 条 | 每个层号和颜色的数码小于 $1+3J$，固定长度的进位编码单射且小于 $(1+3J)^B$。 | 从直径小的集合到有界先验质量，再累加主均值格得到全局下界。 |
+| 环节 | Lean 定理及其输入 |
+| --- | --- |
+| 两个移位高斯的平方风险 | 给定两份密度加权的平方损失可积，`gaussian_risk_floor` 从移位正态密度和逐点配方推出实际积分风险下界。任意均值和噪声方差可书面平移和缩放到这里的对称单位方差形式。[BinaryRisk.lean](BinaryRisk.lean) |
+| 连续重叠函数 | 在标准正态测度上定义 $H$，通过积分号下微分求出一阶、二阶导数，给出全实轴上下界和数值网格范围内的 $\lvert H''\rvert<2$。$H''(0)=-1/4$，倒数的弦线估计用的是 $u\mapsto1/u$ 在正半轴的凸性。[GaussianSech.lean](GaussianSech.lean) · [GaussianMoments.lean](GaussianMoments.lean) · [GaussianOverlap.lean](GaussianOverlap.lean) · [GaussianChord.lean](GaussianChord.lean) |
+| 真实内层积分 | 高斯半轴积分、正的舍弃尾部、指数 Taylor 包围、逐次平方和双曲正割的有理表示，连同 $[0,8]$ 上 3,072 小区间的复合梯形误差。[解析推导](GAUSSIAN.md) · [GaussianNumerics.lean](GaussianNumerics.lean) · [GaussianNodeBound.lean](GaussianNodeBound.lean) · [NormalConstant.lean](NormalConstant.lean) |
+| 从整数到实数 | 有理半径的有限整数递推向下包围高斯被积函数。分块证书的输入是外层证明使用的同一组整数表。`certified_node_lower` 的对象是真实 $H$。[递推和舍入](INNER.md) · [InnerNode.lean](InnerNode.lean) |
+| 有理积分证书 | 旧的 257 和 1,025 个外层节点验证倒数代价与三角权二次矩的具体有理和。新壳使用 1,025 个节点，不等权检验使用 1,024 个右端点。数值模块检查逐格不等式、单调有效权及清分母后的严格余量。两端门槛使用向上取整的十进制值。[Quadrature.lean](Quadrature.lean) · [OuterIntegration.lean](OuterIntegration.lean) · [Variation.lean](Variation.lean) · [生成新权重](variation_certificate.py) |
+| 多尺度与局部碰撞 | 原有七个离散模块给出三平移格、凸能量记账、均匀网格最小方差、含误差的三次排斥以及层号和颜色编码。新模块给出不等权反射不等式和齐次三次预算。对任意真实协议构造三种推送测度、证明尺度近似并从数值裕量排除远碰撞的完整应用见书面证明。[FlatEnergy.lean](FlatEnergy.lean) · [Geometry.lean](Geometry.lean) · [ShellWeight.lean](ShellWeight.lean) · [Shell.lean](Shell.lean) · [FlatTent.lean](FlatTent.lean) · [Packing.lean](Packing.lean) · [Signature.lean](Signature.lean) · [变分论证](VARIATION.md) |
+| 有限查询到连续源 | 在 $\mathbb R^3$ 上以有界密度支配源测度。由有限查询的筛选质量、坏层期望及局部几何条件，推出 Markov 截断、签名、真实体积界及显式消息数下界。远距层同时属于两端时，全局赋色将 $(1+3J)^B$ 换成 $3^B$。文档列明输入、常数、实数取整与可测性条件。[连续组装](ASSEMBLY.md) · [Assembly.lean](Assembly.lean) · [AssemblyColor.lean](AssemblyColor.lean) · [AssemblyM2.lean](AssemblyM2.lean) |
+| 过渡窗动作分散性 | Lean 检查从二次风险分割界到 (D1)、(D2) 的代数。两个观测密度的积分、Jacobian、随机动作集中事件和临界指数推论由书面证明完成。[Dispersion.lean](Dispersion.lean) · [DISPERSION.md](DISPERSION.md) |
 
-Lean 源码中没有 `sorry`、自设公理或 `native_decide`。输出中出现的公理限于 `propext`、`Classical.choice`、`Quot.sound`，具体子集见逐定理记录。
+**全模型的接口。** 源测度定理从逐点筛选及坏层能量界、正权查询的近点风险约束、局部远碰撞落在指定坏层的蕴含出发。支撑直线引理、从实际推送测度取得各项局部裕量、两种测试权的变分最优性和加噪模拟仍有书面环节。$N_*$ 的实际高斯协议可行集的定义及这些接口的全部实例化没有合成一条无假设的 Lean 协议定理。数值曲线的最优性只在 [VARIATION.md](VARIATION.md) 指明的测试族内成立。
 
-**有理积分。** [shell_certificate.py](shell_certificate.py) 从 257 个节点的正下界构造 $1/H$ 的积分上界。[flat_certificate.py](flat_certificate.py) 从 1,025 个节点构造三角权二次矩的积分下界。两者调用固定起点的整数积分程序，Git blob 为 `e8f9d009d8ebd205dea0836c7dd66b0cd34230e7`。已有的指数包围、正规化、尾积分和梯形余项保留其书面及 Python 证明。新的插值余项和倒数凸性论证写在相应局部证明中。Python 的有理运算与最后数值已重跑；高斯积分到这些节点的认证没有在 Lean 中重写。
-
-**连续定理。** 全局证明还使用平均风险选段和冻结随机种子、旧支撑线引理、Markov 筛选、连续实变量积分、源密度的盒体积上界及高斯加噪模拟。这些步骤已在报告中给出或引用，尚未组成 Lean 中的一条全模型定理。[完整书面证明](PROOF.md)
+**数学开放区间。** 对 $1\le\kappa D_\delta<1.621026597$，新的动作分散限制适用于任意读出，但一般协议的匹配指数仍开放。对 $1.621026597\le\kappa D_\delta<1.846213033$，已证斜率为 1，一致去除消息数下界中的对数幂因子仍开放。[全局证明](PROOF.md)

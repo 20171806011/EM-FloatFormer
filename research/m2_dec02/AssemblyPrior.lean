@@ -27,7 +27,7 @@ theorem m2_segment_dominated (segment : Set ℝ) (fV : ℝ → ℝ) {p M : ℝ}
     apply div_le_div_of_nonneg_right _ hp.le
     exact (mul_le_mul_of_nonneg_left (hv _) (Real.exp_nonneg _)).trans
       (mul_le_mul_of_nonneg_right h.2.1.2 hM)
-  · exact zero_le _
+  · exact zero_le
 
 #print axioms m2_segment_dominated
 end Dec02.Assembly

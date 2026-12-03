@@ -11,7 +11,7 @@
  \sum_t\int n_t(x)\,d\mu(x)\le PK .
 \]
 
-对第一项，`triangle_screen_mass` 从固定状态的支撑线计数下界和 \(\int\|\nu_x\|\,d\mu(x)\le1\) 推得 \(c=1-A(1+2\beta\ell)\)。逐状态支撑线的构造仍作为输入。[平均筛选引理](AssemblyScreen.lean)
+`freeze_segment_seed` 从以正分段概率加权的总风险不等式选择一个分段和一个种子，使该段风险满足预算。种子也可以避开所选段中预先指定的零概率例外集。对第一项，`triangle_screen_mass` 从固定状态的支撑线计数下界和 \(\int\|\nu_x\|\,d\mu(x)\le1\) 推得 \(c=1-A(1+2\beta\ell)\)。逐状态支撑线的构造仍作为输入。[平均筛选引理](AssemblyScreen.lean)
 
 每个坏层编号小于 \(J\)。每个查询给状态贴上由消息和主均值格组成的标签，分别有 \(N,I\) 个可用值，且 \(Ir\le C\)。尺度宽度满足 \(h_0>0,\ h_{j+1}=2h_j\)。在同一查询、同一标签下，若 \(h_j<s'-s\le2h_j\)，则至少一个状态标记了 \(j\)。假设 \(0\le s\)，筛选集的第一坐标直径至多 \(h_J\)，且 \(|s'-s|\le h_0\) 时所有三个坐标的差都至多 \(Wr\)。这些是 `LocalGeometry` 的输入。
 
