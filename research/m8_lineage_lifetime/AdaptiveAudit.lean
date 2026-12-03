@@ -395,7 +395,7 @@ theorem twin_depth_upper {S k} (G : Twin S k) (hk : 0 < k) :
     cases bit : x a 0 with
     | true =>
       have left : G.lost x false = false := by simp [lost, rows, bit, col]
-      simp only [run, bit, if_true, left, Bool.false_eq_true, if_false]
+      simp only [run, bit, ite_true, left, Bool.false_eq_true, ite_false]
       exact run_scan true k _ x (Nat.le_of_eq (G.size true))
     | false =>
       have right : G.lost x true = false := by
@@ -404,7 +404,7 @@ theorem twin_depth_upper {S k} (G : Twin S k) (hk : 0 < k) :
         | true =>
           have eq := G.exhausted hx h (i := a) (by simp [ha])
           simp [eq, proxy, ha, col] at bit
-      simp only [run, bit, Bool.false_eq_true, if_false, right]
+      simp only [run, bit, Bool.false_eq_true, ite_false, right]
       rw [run_scan false k tail x room]
       simp [lost, rows, bit, col]
 
@@ -426,7 +426,7 @@ def canonical (k : Nat) : Twin (k+k) k := by
       simp [allRows, List.finRange, List.mem_ofFn]
     cases b with
     | false =>
-      simp only [Bool.false_eq_true, if_false, decide_eq_false_iff_not]
+      simp only [Bool.false_eq_true, ite_false, decide_eq_false_iff_not]
       exact ⟨fun hl hr => disjoint i hl i hr rfl, fun hr => covers.resolve_right hr⟩
     | true => simp
   · intro b

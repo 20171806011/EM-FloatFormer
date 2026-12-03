@@ -31,9 +31,7 @@ jobs:
           path: |
             ~/.elan
             ~/mathlib_v436/.lake
-          key: m8-v436-${{ runner.os }}-${{ runner.arch }}-${{ env.MATHLIB_REV }}-${{ hashFiles('research/m8_lineage_lifetime/*.lean') }}
-          restore-keys: |
-            m8-v436-${{ runner.os }}-${{ runner.arch }}-${{ env.MATHLIB_REV }}-
+          key: m8-v436-${{ runner.os }}-${{ runner.arch }}-${{ env.MATHLIB_REV }}
 
       - name: Install Lean and fetch the imported mathlib modules
         shell: bash

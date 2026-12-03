@@ -205,7 +205,7 @@ theorem one_column_distance {S : Nat} (x : Trace S 1) :
     have equiv : (∀ j : Fin 1, x i j = true) ↔ x i 0 = true :=
       ⟨fun h => h 0, fun h j => (congrArg (x i) (Subsingleton.elim j 0)).trans h⟩
     unfold mismatch
-    rw [equiv]
+    exact decide_eq_decide.mpr (not_congr equiv)
   rw [distance_count, bits]
   exact (List.length_eq_countP_add_countP (fun i => x i 0) (l := List.finRange S)).symm.trans
     List.length_finRange
