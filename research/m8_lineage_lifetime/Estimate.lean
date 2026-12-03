@@ -35,12 +35,8 @@ theorem candidate_endpoints {S T : Nat} (y : Trace S T) (k q : Nat) :
     (fun hn : hs.min? = none => ne (List.min?_eq_none_iff.mp hn))
   obtain ⟨u, hu⟩ := Option.ne_none_iff_exists'.mp
     (fun hn : hs.max? = none => ne (List.max?_eq_none_iff.mp hn))
-  have low := (List.min?_eq_some_iff Nat.le_refl
-    (fun a b => by rw [Nat.min_def]; split <;> simp)
-    (fun _ _ _ => Nat.le_min)).mp hl
-  have high := (List.max?_eq_some_iff Nat.le_refl
-    (fun a b => by rw [Nat.max_def]; split <;> simp)
-    (fun _ _ _ => Nat.max_le)).mp hu
+  have low := List.min?_eq_some_iff.mp hl
+  have high := List.max?_eq_some_iff.mp hu
   have limits : endpoints hs = (l, u) := by simp [endpoints, hl, hu]
   change (endpoints hs).1 ∈ hs ∧ (endpoints hs).2 ∈ hs ∧ _
   rw [limits]

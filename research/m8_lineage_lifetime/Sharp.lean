@@ -82,7 +82,7 @@ theorem column_bounds {S T : Nat} {y x : Trace S T} {B : Mask S}
     intro i _ bit
     cases hi : B i with
     | false => simpa [hi, fits i hi j] using bit
-    | true => simp [hi]
+    | true => simp
 
 /-- One joint completion, using the same mask at every age. -/
 def completion {S T : Nat} (y : Trace S T) (B : Mask S) (h : Nat) : Trace S T :=

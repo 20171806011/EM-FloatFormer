@@ -54,6 +54,7 @@ theorem countRows_onlyRow {S : Nat} (i : Fin S) : countRows (onlyRow i) = 1 := b
     intro r outside _
     exact outside
   have count := single_row_count fits (0 : Fin 1)
+  change (List.finRange S).countP (fun r => decide (r = i)) = 1
   simpa [total, blank, unit, onlyRow, countRows] using count
 
 theorem budget_one_iff_empty_or_onlyRow {S : Nat} (B : Mask S) :

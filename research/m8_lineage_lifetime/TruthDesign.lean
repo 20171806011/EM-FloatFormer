@@ -58,7 +58,7 @@ theorem decoder_iff {S T : Nat} (valid : Trace S T → Prop) (q : Nat) (A : Mask
     refine ⟨read, ?_⟩
     intro x g hx hag
     have w : ∃ z, valid z ∧ M8Audit.agrees A z g := ⟨x, hx, hag⟩
-    simp only [read, dif_pos w]
+    simp only [read, dite_eq_left w]
     exact h _ x w.choose_spec.1 hx (fun i hi j => (w.choose_spec.2 i hi j).trans (hag i hi j).symm)
 
 theorem identifies_iff_hits {S T : Nat} (valid : Trace S T → Prop) (q : Nat) (A : Mask S) :

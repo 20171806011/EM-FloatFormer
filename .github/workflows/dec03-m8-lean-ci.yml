@@ -1,0 +1,87 @@
+name: M8 Lean closure
+
+on:
+  push:
+    branches: [research/dec03-m8-closure]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m8-closure-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      TARGET: research/m8_lineage_lifetime
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Restore the pinned toolchain and mathlib build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            ~/mathlib_v436/.lake
+          key: m8-v436-${{ runner.os }}-${{ runner.arch }}-${{ env.MATHLIB_REV }}-${{ hashFiles('research/m8_lineage_lifetime/*.lean') }}
+          restore-keys: |
+            m8-v436-${{ runner.os }}-${{ runner.arch }}-${{ env.MATHLIB_REV }}-
+
+      - name: Install Lean and fetch the imported mathlib modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain=$(cat "$TARGET/lean-toolchain")
+          test "$toolchain" = leanprover/lean4:v4.36.0
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$toolchain"
+          export ELAN_TOOLCHAIN="$toolchain"
+          echo "ELAN_TOOLCHAIN=$toolchain" >> "$GITHUB_ENV"
+          mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' "$TARGET"/*.lean | sort -u)
+          if (( ${#imports[@]} )); then
+            mkdir -p "$HOME/mathlib_v436"
+            cd "$HOME/mathlib_v436"
+            git init -q
+            git fetch --depth=1 -q https://github.com/leanprover-community/mathlib4.git "$MATHLIB_REV"
+            git checkout --detach -q FETCH_HEAD
+            test "$(git rev-parse HEAD)" = "$MATHLIB_REV"
+            test "$(cat lean-toolchain)" = "$toolchain"
+            lake exe cache get "${imports[@]}"
+            lp=$(lake env printenv LEAN_PATH)
+            # Resolve relative package paths before changing to the research directory.
+            absolute=$(awk -v p="$PWD" 'BEGIN{FS=OFS=":"} {for(i=1;i<=NF;i++) if(substr($i,1,1)!="/") $i=p"/"$i;print}' <<< "$lp")
+            echo "MATHLIB_LP=$absolute" >> "$GITHUB_ENV"
+          fi
+
+      - name: Compile and replay each module, then run the finite checks
+        working-directory: research/m8_lineage_lifetime
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="${MATHLIB_LP:-}"
+          python3 -B reproduce.py --lean "$(elan which lean)" --record
+          git show "HEAD:$TARGET/LEAN_CHECK.txt" > "$RUNNER_TEMP/m8-committed-lean.txt"
+          if grep -q '^Lean (version 4.36.0,' "$RUNNER_TEMP/m8-committed-lean.txt"; then
+            git diff --exit-code -- LEAN_CHECK.txt CHECKS.txt
+          fi
+
+      - name: Preserve the verification transcripts
+        uses: actions/upload-artifact@v4
+        with:
+          name: m8-verification
+          path: |
+            research/m8_lineage_lifetime/LEAN_CHECK.txt
+            research/m8_lineage_lifetime/CHECKS.txt
+          if-no-files-found: error
