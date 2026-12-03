@@ -148,10 +148,10 @@ theorem localized_edge_bound (B A W : ℕ) (e : ℕ → ℕ → Bool)
   have ordered {i k : ℕ} (hi : i < B) (hk : k < B) (hik : i < k) :
       f i k + f k i = (common B e i k).card := by
     have hback : ¬ (k < i ∧ i-k ≤ 2*W) := by omega
-    rw [show f k i = 0 from if_neg hback, Nat.add_zero]
+    rw [show f k i = 0 from ite_eq_right hback, Nat.add_zero]
     by_cases hg : i < k ∧ k-i ≤ 2*W
-    · exact if_pos hg
-    · rw [show f i k = 0 from if_neg hg]
+    · exact ite_eq_left hg
+    · rw [show f i k = 0 from ite_eq_right hg]
       have hn : ¬ (common B e i k).Nonempty := by
         intro hh
         have h := reach hi hk hh
@@ -162,10 +162,10 @@ theorem localized_edge_bound (B A W : ℕ) (e : ℕ → ℕ → Bool)
       (common B e i k).card =
         (if k=i then (common B e i i).card else 0) + f i k + f k i := by
     rcases lt_trichotomy i k with hik | heq | hki
-    · rw [if_neg hik.ne', Nat.zero_add, ordered hi hk hik]
+    · rw [ite_eq_right hik.ne', Nat.zero_add, ordered hi hk hik]
     · subst k
       simp [f]
-    · rw [if_neg hki.ne, Nat.zero_add, Nat.add_comm, ordered hk hi hki, sym k i]
+    · rw [ite_eq_right hki.ne, Nat.zero_add, Nat.add_comm, ordered hk hi hki, sym k i]
   have hw : (∑ i ∈ range B, ∑ k ∈ range B, (common B e i k).card) =
       edges B e + (∑ i ∈ range B, ∑ k ∈ range B, f i k) +
         (∑ i ∈ range B, ∑ k ∈ range B, f k i) := by

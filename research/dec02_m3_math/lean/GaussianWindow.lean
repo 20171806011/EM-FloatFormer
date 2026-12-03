@@ -30,7 +30,7 @@ private theorem perturb (u v p q ε : ℝ) (hx : |p-u| ≤ ε/2) (hy : |q-v| ≤
     constructor <;> linarith [le_abs_self (u-v),neg_abs_le (u-v)]
 
 private theorem center_diff (σ : ℝ) (hσ : 0 ≤ σ) (k l : ℤ) :
-    |center σ k - center σ l| = |(k:ℝ)-l|*σ := by
+    |center σ k - center σ l| = |(k:ℝ)-l| * σ := by
   rw [show center σ k - center σ l = ((k:ℝ)-l)*σ by unfold center; ring,
     abs_mul, abs_of_nonneg hσ]
 
@@ -51,7 +51,7 @@ private theorem label_ball {σ u v T : ℝ} {i j : ℤ} {R : ℕ} (hσ : 0 < σ)
   have p := (perturb _ _ _ _ _ hu hv).2
   rw [center_diff _ hσ.le] at p
   have bound : |(i:ℝ)-j| ≤ T+1 := by
-    apply (mul_le_mul_iff_right₀ hσ).mp
+    apply (mul_le_mul_iff_left₀ hσ).mp
     rw [add_mul, one_mul]
     linarith
   obtain ⟨hl,hh⟩ := abs_le.mp (bound.trans hR)
@@ -158,7 +158,8 @@ theorem window_card (a b f : Reader) (σ L height S : ℝ) (hσ : 0 < σ) (small
       intro e he
       obtain ⟨he',eq⟩ := Finset.mem_filter.mp he
       exact eq ▸ good e he'
-    _ = _ := by simp [ks,ball_card]
+    _ = ks.card * (2*R+1)^2 := by simp
+    _ = _ := by dsimp only [ks]; rw [ball_card]
 
 /-- In the source box, all far means lie between -1 and 1. Counting all far
 bins gives the separate O(1/sigma) cap for one entire height band. -/
@@ -184,7 +185,6 @@ theorem band_card (a b f : Reader) (σ L height : ℝ) (hσ : 0 < σ) (small : �
     apply label_ball hσ (good e he).far (v := 0) (j := 0) _ bounded hK
     have hc : center σ 0 = σ/2 := by unfold center; push_cast; ring
     rw [hc, sub_zero, abs_of_nonneg (by positivity : 0 ≤ σ/2)]
-    exact le_rfl
   rw [Finset.card_eq_sum_card_fiberwise maps]
   calc
     _ ≤ ∑ _k ∈ ks, (2*R+1)^2 := by
@@ -194,7 +194,8 @@ theorem band_card (a b f : Reader) (σ L height : ℝ) (hσ : 0 < σ) (small : �
       intro e he
       obtain ⟨he',eq⟩ := Finset.mem_filter.mp he
       exact eq ▸ good e he'
-    _ = _ := by simp [ks,ball_card]
+    _ = ks.card * (2*R+1)^2 := by simp
+    _ = _ := by dsimp only [ks]; rw [ball_card]
 
 #print axioms fixed_far_card
 #print axioms window_card
