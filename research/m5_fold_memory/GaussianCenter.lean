@@ -1,0 +1,205 @@
+import GaussianProtocol
+import ModuloExact
+import Mathlib.MeasureTheory.Function.Floor
+
+/-! Tagged quadratic centers. The two observations have independent Gaussian
+noise with the same standard deviation. -/
+noncomputable section
+namespace M5.GaussianCenter
+
+open MeasureTheory ProbabilityTheory Set M5.GaussianFold M5.GaussianProtocol
+open scoped ENNReal
+
+/-- Decode the center 4i from the first reading, with wrap at the edge of
+the finite index set for observations arbitrarily far outside the support. -/
+def header (n : ℕ) (y : ℝ) : Fin (n+1) :=
+  ⟨⌊(y+1)/4⌋₊ % (n+1), Nat.mod_lt _ (Nat.succ_pos _)⟩
+
+theorem header_measurable (n : ℕ) : Measurable (header n) := by
+  let project : ℕ → Fin (n+1) := fun k => ⟨k % (n+1), Nat.mod_lt _ (Nat.succ_pos _)⟩
+  exact (measurable_from_countable project).comp
+    (Nat.measurable_floor.comp ((measurable_id.add_const 1).div_const 4))
+
+theorem header_correct {n : ℕ} (i : Fin (n+1)) {u e : ℝ} (hu : |u| ≤ 1)
+    (he : |e| ≤ 1/2) : header n (4*(i.val:ℝ)+u^2+e) = i := by
+  have heu := abs_le.mp he
+  have hsq := pow_le_pow_left₀ (abs_nonneg u) hu 2
+  rw [sq_abs, one_pow] at hsq
+  let y := (4*(i.val:ℝ)+u^2+e+1)/4
+  have hlo : (i.val:ℝ) ≤ y := by dsimp [y]; linarith [sq_nonneg u, heu.1]
+  have hhi : y < (i.val:ℝ)+1 := by dsimp [y]; linarith [heu.2]
+  have hf : ⌊y⌋₊ = i.val := (Nat.floor_eq_iff ((Nat.cast_nonneg _).trans hlo)).2 ⟨hlo,hhi⟩
+  apply Fin.ext
+  change ⌊y⌋₊ % (n+1) = i.val
+  rw [hf, Nat.mod_eq_of_lt i.isLt]
+
+theorem normal_shift_moment (b s : ℝ) :
+    (∫⁻ z : ℝ, ENNReal.ofReal ((b+s*z)^2) ∂gaussianReal 0 1) = ENNReal.ofReal (b^2+s^2) := by
+  let μ := gaussianReal 0 1
+  have h₁ : Integrable (fun z : ℝ => z) μ :=
+    memLp_one_iff_integrable.1 (memLp_id_gaussianReal' (μ := 0) (v := 1) 1 (by norm_num))
+  have h₂ : Integrable (fun z : ℝ => z^2) μ :=
+    (memLp_id_gaussianReal' (μ := 0) (v := 1) 2 (by norm_num)).integrable_sq
+  have he : (fun z : ℝ => (b+s*z)^2) = fun z => b^2 + (2*b*s)*z + s^2*z^2 := by
+    funext z; ring
+  have hi : Integrable (fun z : ℝ => (b+s*z)^2) μ := by
+    rw [he]
+    exact ((integrable_const _).add (h₁.const_mul _)).add (h₂.const_mul _)
+  have hv := variance_fun_id_gaussianReal (μ := 0) (v := 1)
+  rw [variance_eq_integral measurable_id'.aemeasurable] at hv
+  simp only [integral_id_gaussianReal, sub_zero, NNReal.coe_one] at hv
+  rw [← ofReal_integral_eq_lintegral_ofReal hi (ae_of_all _ fun z => sq_nonneg _), he,
+    integral_add ((integrable_const _).add (h₁.const_mul _)) (h₂.const_mul _),
+    integral_add (integrable_const _) (h₁.const_mul _)]
+  simp [integral_const_mul, integral_id_gaussianReal, μ, hv]
+
+/-- Error in the mean of the raw second-read estimator. Its first-read
+message is label(header y), with the action for the late query absorbed into
+good; the center cancels when the true target is subtracted. -/
+def bias {M Q : Type*} {n : ℕ} (good : Fin (n+1) → Q → M → Bool)
+    (label : Fin (n+1) → M) (i : Fin (n+1)) (q : Q) (u e : ℝ) : ℝ :=
+  if good i q (label (header n (4*(i.val:ℝ)+u^2+e))) then 0 else u^3-u
+
+def taggedMSE {M Q : Type*} {n : ℕ} (good : Fin (n+1) → Q → M → Bool)
+    (label : Fin (n+1) → M) (i : Fin (n+1)) (q : Q) (u s : ℝ) : ℝ≥0∞ :=
+  ∫⁻ w, ∫⁻ z, ENNReal.ofReal ((bias good label i q u (s*w) + s*z)^2)
+    ∂gaussianReal 0 1 ∂gaussianReal 0 1
+
+theorem covered_gaussian_upper {M Q : Type*} {n : ℕ}
+    (good : Fin (n+1) → Q → M → Bool) (label : Fin (n+1) → M)
+    (cover : ∀ i q, good i q (label i) = true) (i : Fin (n+1)) (q : Q) {u : ℝ}
+    (hu : |u| ≤ 1) (s : ℝ) :
+    taggedMSE good label i q u s ≤ ENNReal.ofReal (s^2) +
+      4 * (gaussianReal 0 1) {w : ℝ | 1/2 < |s*w|} := by
+  let E := {w : ℝ | 1/2 < |s*w|}
+  have hE : MeasurableSet E := (isOpen_lt continuous_const (continuous_const.mul continuous_id).abs).measurableSet
+  have bound (w : ℝ) : ENNReal.ofReal ((bias good label i q u (s*w))^2 + s^2) ≤
+      ENNReal.ofReal (s^2) + E.indicator (fun _ => (4:ℝ≥0∞)) w := by
+    by_cases h : w ∈ E
+    · rw [indicator_of_mem h, ← ENNReal.ofReal_ofNat (n := 4),
+        ← ENNReal.ofReal_add (sq_nonneg _ ) (by norm_num)]
+      apply ENNReal.ofReal_le_ofReal
+      have hab : |u^3-u| ≤ 2 := calc
+        _ ≤ |u^3|+|u| := abs_sub _ _
+        _ ≤ 2 := by rw [abs_pow]; nlinarith [pow_le_pow_left₀ (abs_nonneg u) hu 3]
+      have hs := pow_le_pow_left₀ (abs_nonneg _) hab 2
+      rw [sq_abs] at hs
+      unfold bias
+      split <;> nlinarith
+    · rw [indicator_of_notMem h, add_zero]
+      have hsmall : |s*w| ≤ 1/2 := le_of_not_gt h
+      simp [bias, header_correct i hu hsmall, cover]
+  unfold taggedMSE
+  simp_rw [normal_shift_moment]
+  calc
+    _ ≤ ∫⁻ w, ENNReal.ofReal (s^2) + E.indicator (fun _ => (4:ℝ≥0∞)) w ∂gaussianReal 0 1 :=
+      lintegral_mono bound
+    _ = _ := by rw [lintegral_add_left measurable_const, lintegral_indicator_const hE]; simp [E]
+
+theorem header_tail_quadratic (s : ℝ) :
+    (gaussianReal 0 1) {w : ℝ | 1/2 < |s*w|} ≤ ENNReal.ofReal (4*s^2) := by
+  let E := {w : ℝ | 1/2 < |s*w|}
+  have hE : MeasurableSet E := (isOpen_lt continuous_const (continuous_const.mul continuous_id).abs).measurableSet
+  have bound (w : ℝ) : E.indicator (fun _ => (1:ℝ≥0∞)) w ≤
+      ENNReal.ofReal (4*s^2) * ENNReal.ofReal (w^2) := by
+    by_cases h : w ∈ E
+    · rw [indicator_of_mem h, ← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_one]
+      apply ENNReal.ofReal_le_ofReal
+      have ht : 1/2 < |s*w| := h
+      have := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) ht.le 2
+      rw [sq_abs] at this
+      nlinarith
+    · rw [indicator_of_notMem h]; exact zero_le _
+  simpa only [lintegral_indicator_const hE, one_mul, lintegral_const_mul _ (by fun_prop :
+    Measurable fun w : ℝ => ENNReal.ofReal (w^2)), M5.ModuloExact.normal_second_moment, mul_one] using
+    (lintegral_mono (μ := gaussianReal 0 1) bound)
+
+/-- A query's action as a function of its first standardized raw observation.
+This allows the analyst to include the entire encoder and action table. -/
+def mean₂ (c s : ℝ) (linear : ℝ → Bool) (u w : ℝ) : ℝ :=
+  (c + if linear w then u else u^3)/s
+
+/-- Actual pointwise risk in standardized observation coordinates. -/
+def pointRisk (c s : ℝ) (linear : ℝ → Bool) (dec : ℝ → ℝ → ℝ) (u : ℝ) : ℝ≥0∞ :=
+  twoReadRisk (c+u) ((c+u^2)/s) (mean₂ c s linear u) dec
+
+theorem neighbor_bounds {u s : ℝ} (hu : u ∈ Icc (0:ℝ) (1/2)) (hs : 0 < s)
+    (hs' : s ≤ 1/2) (c : ℝ) (linear : ℝ → Bool) :
+    |(c+u^2)/s - (c+(u+s)^2)/s| ≤ 3 ∧
+      ∀ w, |mean₂ c s linear u w - mean₂ c s linear (u+s) w| ≤ 3 := by
+  let v := u+s
+  have h₀ : 0 ≤ u := hu.1
+  have h₁ : u ≤ 1 := by linarith [hu.2]
+  have hv₀ : 0 ≤ v := by dsimp [v]; linarith
+  have hv₁ : v ≤ 1 := by dsimp [v]; linarith [hu.2]
+  have d₁ : (c+u)/s-(c+v)/s = -1 := by dsimp [v]; field_simp; ring
+  have d₂ : (c+u^2)/s-(c+v^2)/s = -(v+u) := by dsimp [v]; field_simp; ring
+  have d₃ : (c+u^3)/s-(c+v^3)/s = -(v^2+v*u+u^2) := by dsimp [v]; field_simp; ring
+  constructor
+  · change |(c+u^2)/s-(c+v^2)/s| ≤ 3
+    rw [d₂, abs_neg, abs_of_nonneg (add_nonneg hv₀ h₀)]
+    linarith
+  · intro w
+    change |mean₂ c s linear u w - mean₂ c s linear v w| ≤ 3
+    unfold mean₂
+    split
+    · rw [d₁]; norm_num
+    · rw [d₃, abs_neg, abs_of_nonneg (by positivity)]
+      nlinarith only [mul_le_mul hv₁ hv₁ hv₀ zero_le_one,
+        mul_le_mul hv₁ h₁ h₀ zero_le_one, mul_le_mul h₁ h₁ h₀ zero_le_one]
+
+/-- Translation of the interval used to test pairs. -/
+theorem shifted_half (f : ℝ → ℝ≥0∞) (s : ℝ) :
+    (∫⁻ u in Icc (0:ℝ) (1/2), f (u+s)) = ∫⁻ u in Icc s (1/2+s), f u := by
+  have h := ((measurePreserving_add_right (volume : Measure ℝ) s).restrict_preimage_emb
+    (Homeomorph.addRight s).measurableEmbedding (Icc s (1/2+s))).lintegral_comp_emb
+    (Homeomorph.addRight s).measurableEmbedding f
+  have hset : (fun x : ℝ => x+s) ⁻¹' Icc s (1/2+s) = Icc 0 (1/2) := by
+    ext x
+    change (s ≤ x+s ∧ x+s ≤ 1/2+s) ↔ _
+    simp
+  rwa [hset] at h
+
+/-- Full signed-uniform prior. This testing lower bound includes arbitrary
+first-read-dependent selection of the linear or cubic follow-up, and a
+decoder which can see the full first reading. The left side is a positive
+constant times s². The right side is four times the unnormalized risk over
+[-1,1], or eight times the uniform-prior Bayes risk of the given protocol. -/
+theorem full_uniform_lower {s : ℝ} (hs : 0 < s) (hs' : s ≤ 1/2)
+    (c : ℝ) (linear : ℝ → Bool) (dec : ℝ → ℝ → ℝ)
+    (hm : ∀ u ∈ Icc (0:ℝ) (1/2), ∀ w,
+      Measurable (sampleLoss (c+u) ((c+u^2)/s) (mean₂ c s linear u) dec w))
+    (hi : ∀ u ∈ Icc (0:ℝ) (1/2), Measurable (fun w => ∫⁻ z,
+      sampleLoss (c+u) ((c+u^2)/s) (mean₂ c s linear u) dec w z))
+    (hr : Measurable (pointRisk c s linear dec)) :
+    ENNReal.ofReal (s^2/2 * (phi 4)^2) ≤
+      4 * ∫⁻ u in Icc (-1:ℝ) 1, pointRisk c s linear dec u := by
+  let R := pointRisk c s linear dec
+  let k := ENNReal.ofReal (s^2/2 * (phi 4)^2)
+  have pair (u : ℝ) (hu : u ∈ Icc (0:ℝ) (1/2)) : k ≤ R u + R (u+s) := by
+    obtain ⟨h₀,h₁⟩ := neighbor_bounds hu hs hs' c linear
+    have h := adaptive_pair_floor (c+u) (c+(u+s)) ((c+u^2)/s) ((c+(u+s)^2)/s)
+      (mean₂ c s linear u) (mean₂ c s linear (u+s)) dec h₀ h₁ (hm _ hu) (hi _ hu)
+    simpa only [show (c+u-(c+(u+s)))^2 = s^2 by ring] using h
+  have hsum := setLIntegral_mono' (μ := (volume : Measure ℝ)) measurableSet_Icc pair
+  rw [setLIntegral_const, Real.volume_Icc, sub_zero, lintegral_add_left hr, shifted_half] at hsum
+  have lh : Icc (0:ℝ) (1/2) ⊆ Icc (-1:ℝ) 1 := Icc_subset_Icc (by norm_num) (by norm_num)
+  have rh : Icc s (1/2+s) ⊆ Icc (-1:ℝ) 1 := Icc_subset_Icc (by linarith) (by linarith)
+  have hh := hsum.trans (add_le_add (lintegral_mono_set (f := R) lh) (lintegral_mono_set (f := R) rh))
+  have hh' := mul_le_mul_left' hh (2:ℝ≥0∞)
+  calc
+    k = 2 * (k * ENNReal.ofReal (1/2)) := by
+      rw [mul_left_comm, ← ENNReal.ofReal_ofNat (n := 2),
+        ← ENNReal.ofReal_mul (by norm_num : (0:ℝ) ≤ 2)]
+      norm_num
+    _ ≤ _ := by simpa only [mul_add, ← two_mul, ← mul_assoc, show (2:ℝ≥0∞)*2=4 by norm_num] using hh'
+
+#print axioms header_measurable
+#print axioms header_correct
+#print axioms normal_shift_moment
+#print axioms covered_gaussian_upper
+#print axioms header_tail_quadratic
+#print axioms neighbor_bounds
+#print axioms shifted_half
+#print axioms full_uniform_lower
+end M5.GaussianCenter

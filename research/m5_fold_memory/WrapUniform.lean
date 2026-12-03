@@ -2,14 +2,15 @@ module
 public import ModuloExact
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.MeasureTheory.Function.JacobianOneDim
+import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! Integrate the wrapped cell converse against the original continuous
 uniform prior with no conditioning given to either device. -/
 @[expose] public section
 noncomputable section
 namespace M5.ModuloExact
-open MeasureTheory ProbabilityTheory Set
-open scoped ENNReal
+open MeasureTheory ProbabilityTheory Set Filter
+open scoped ENNReal Topology
 
 def wrapLossAt (p : BlockCode) (a b s x : ℝ) (g : ℝ × ℝ) : ℝ≥0∞ :=
   let w := wrapped a x+s*g.1
@@ -64,7 +65,8 @@ theorem affine_unit_integral (f : ℝ → ℝ≥0∞) (l s : ℝ) (hs : 0 < s) :
     simpa [g] using (((hasDerivAt_id t).const_mul s).const_add l)
   have hm : MonotoneOn g (Ico (0 : ℝ) 1) := by
     intro u _ v _ huv
-    exact add_le_add_left (mul_le_mul_of_nonneg_left huv hs.le) l
+    dsimp [g]
+    linarith [mul_le_mul_of_nonneg_left huv hs.le]
   rw [← him, lintegral_image_eq_lintegral_deriv_mul_of_monotoneOn measurableSet_Ico
     (fun t _ ↦ (hd t).hasDerivWithinAt) hm, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
 
@@ -117,11 +119,88 @@ theorem original_wrap_converse (p : BlockCode) (c s : ℝ) (m n : ℕ)
     rw [← lintegral_union measurableSet_Ico hd]
     exact lintegral_mono_set hi
   obtain ⟨h₁, h₂⟩ := both_order_cut_converse p c s m n hs hc hch hm hn
-  exact ⟨(mul_le_mul_left' h₁ _).trans (sub _ _), (mul_le_mul_left' h₂ _).trans (sub _ _)⟩
+  exact ⟨(mul_le_mul_of_nonneg_left h₁ (zero_le _)).trans (sub _ _),
+    (mul_le_mul_of_nonneg_left h₂ (zero_le _)).trans (sub _ _)⟩
+
+def completeCells (s : ℝ) : ℕ := ⌊(1/2-s^3)/s⌋₊
+
+theorem complete_cells_bounds (s : ℝ) (hs : 0 < s) (hc : s^3 ≤ 1/2) :
+    1/2-s^3-s ≤ s*(completeCells s) ∧ s*(completeCells s) ≤ 1/2-s^3 := by
+  have hu := (le_div_iff₀ hs).mp (Nat.floor_le (div_nonneg (sub_nonneg.mpr hc) hs.le))
+  have hl := (div_lt_iff₀ hs).mp (Nat.lt_floor_add_one ((1/2-s^3)/s))
+  unfold completeCells
+  constructor <;> nlinarith
+
+theorem complete_cells_atTop : Tendsto completeCells (𝓝[>] 0) atTop := by
+  have h₀ : Tendsto (fun s : ℝ ↦ s) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have h₁ : Tendsto (fun s : ℝ ↦ 1/2-s^3) (𝓝[>] 0) (𝓝 (1/2 : ℝ)) := by
+    simpa using (tendsto_const_nhds (x := (1/2 : ℝ))).sub (h₀.pow 3)
+  exact tendsto_nat_floor_atTop.comp (by
+    simpa [div_eq_mul_inv] using h₁.pos_mul_atTop (by norm_num : (0:ℝ)<1/2) tendsto_inv_nhdsGT_zero)
+
+theorem complete_cells_mass : Tendsto (fun s : ℝ ↦ s*(completeCells s)) (𝓝[>] 0) (𝓝 (1/2)) := by
+  have h₀ : Tendsto (fun s : ℝ ↦ s) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have hp : Tendsto (fun s : ℝ ↦ s^3) (𝓝[>] 0) (𝓝 0) := by simpa using h₀.pow 3
+  have h₁ : Tendsto (fun s : ℝ ↦ 1/2-s^3) (𝓝[>] 0) (𝓝 (1/2 : ℝ)) := by
+    simpa using (tendsto_const_nhds (x := (1/2 : ℝ))).sub hp
+  have h₂ : Tendsto (fun s : ℝ ↦ 1/2-s^3-s) (𝓝[>] 0) (𝓝 (1/2 : ℝ)) := by
+    simpa using h₁.sub h₀
+  have bounds : ∀ᶠ s in 𝓝[>] (0 : ℝ), 1/2-s^3-s ≤ s*(completeCells s) ∧
+      s*(completeCells s) ≤ 1/2-s^3 := by
+    filter_upwards [self_mem_nhdsWithin, hp.eventually_lt_const (by norm_num : (0 : ℝ)<1/2)]
+      with s hs hc
+    exact complete_cells_bounds s hs hc.le
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' h₂ h₁ (bounds.mono fun _ h ↦ h.1)
+    (bounds.mono fun _ h ↦ h.2)
+
+theorem scaled_block_limit : Tendsto (fun s : ℝ ↦ 2*s*(optimalBlockLoss (completeCells s)).toReal)
+    (𝓝[>] 0) (𝓝 blockConstant) := by
+  have h := ((tendsto_const_nhds (x := (2:ℝ))).mul complete_cells_mass).mul
+    (block_limit.comp complete_cells_atTop)
+  have h' : Tendsto (fun s : ℝ ↦ (2*(s*(completeCells s)))*
+      ((optimalBlockLoss (completeCells s)).toReal / (completeCells s))) (𝓝[>] 0)
+      (𝓝 blockConstant) := by simpa [Function.comp_def] using h
+  refine h'.congr' ?_
+  filter_upwards [complete_cells_atTop.eventually (eventually_ne_atTop 0)] with s hs
+  have hi : (completeCells s : ℝ) ≠ 0 := by exact_mod_cast hs
+  field_simp
+
+def optimalWrapRisk (a b s : ℝ) : ℝ≥0∞ := ⨅ p : BlockCode, wrapNormalizedRisk p a b s
+
+/-- For every constant below the actual unwrapped block limit, every
+sufficiently small noise radius gives at least this normalized uniform
+Bayes risk in each observation order, even for noise-dependent encoders. -/
+theorem original_asymptotic_converse (q : ℝ) (hq : q < blockConstant) :
+    ∀ᶠ s in 𝓝[>] (0 : ℝ), ENNReal.ofReal q ≤ optimalWrapRisk (s^3) (1/2) s ∧
+      ENNReal.ofReal q ≤ optimalWrapRisk (1/2) (s^3) s := by
+  have h₀ : Tendsto (fun s : ℝ ↦ s) (𝓝[>] 0) (𝓝 0) := tendsto_id.mono_left nhdsWithin_le_nhds
+  have hp : Tendsto (fun s : ℝ ↦ s^3) (𝓝[>] 0) (𝓝 0) := by simpa using h₀.pow 3
+  filter_upwards [self_mem_nhdsWithin, hp.eventually_lt_const (by norm_num : (0:ℝ)<1/2),
+    scaled_block_limit.eventually_const_lt hq] with s hs hc hv
+  have hs' : 0 < s := hs
+  have hc' : 0 ≤ s^3 := by positivity
+  have hb := (complete_cells_bounds s hs' hc.le).2
+  let N := completeCells s
+  have eq : ENNReal.ofReal (2*s*(optimalBlockLoss N).toReal) =
+      ENNReal.ofReal s * (optimalBlockLoss N + optimalBlockLoss N) := by
+    rw [show 2*s*(optimalBlockLoss N).toReal =
+      s*((optimalBlockLoss N).toReal+(optimalBlockLoss N).toReal) by ring,
+      ENNReal.ofReal_mul hs'.le, ENNReal.ofReal_add ENNReal.toReal_nonneg ENNReal.toReal_nonneg,
+      ENNReal.ofReal_toReal (optimal_block_finite N)]
+  have base : ENNReal.ofReal q ≤ ENNReal.ofReal s * (optimalBlockLoss N + optimalBlockLoss N) :=
+    (ENNReal.ofReal_le_ofReal hv.le).trans_eq eq
+  have allp (p : BlockCode) := original_wrap_converse p (s^3) s N N hs' hc' hc.le
+    (by dsimp [N]; linarith) hb
+  exact ⟨le_iInf (fun p ↦ base.trans (allp p).1), le_iInf (fun p ↦ base.trans (allp p).2)⟩
 
 #print axioms measurable_wrap_cell
 #print axioms wrapped_cell_fubini
 #print axioms affine_unit_integral
 #print axioms wrap_block_integral
 #print axioms original_wrap_converse
+#print axioms complete_cells_bounds
+#print axioms complete_cells_atTop
+#print axioms complete_cells_mass
+#print axioms scaled_block_limit
+#print axioms original_asymptotic_converse
 end M5.ModuloExact
