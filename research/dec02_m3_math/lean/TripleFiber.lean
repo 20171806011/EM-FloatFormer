@@ -1,6 +1,7 @@
 import GaussianMidpoint
 import RealAssembly
 import ExpGeometry
+import Mathlib.MeasureTheory.Integral.Average
 
 /-! A conditional risk fiber of one fixed seed and message, at the three actual query
 times. Each reader has its own legal action. Gaussian noise has standard deviation σ. -/
@@ -95,7 +96,7 @@ private theorem target_span (x y : State) {t B C : ℝ} (ht : 0 ≤ t)
   apply abs_le.mpr
   constructor <;> linarith
 
-private theorem far_mean_span (a b : Reader) (x y : State) (σ C : ℝ) (hσ : 0 < σ)
+private theorem far_mean_span (a b : Reader) (x y : State) (σ C : ℝ)
     (h₀ : |mean a x - mean a y| ≤ σ) (h₁ : |x.1.1 - y.1.1| ≤ 2*C*σ) :
     |mean b x - mean b y| ≤ (1+2*C)*σ := by
   have ha := a.legal
@@ -138,16 +139,18 @@ theorem triple_fiber_box (b₀ bₙ b₁ : Reader) (σ r L p q : ℝ) (hσ : 0 <
     apply le_of_mul_le_mul_left (a := σ) _ hσ
     linarith
   have hf := comparison b₁ σ r 1 L (1+2*gapConst L 1) hσ hr hL x y gfx gfy
-    (far_mean_span b₀ b₁ x y σ (gapConst L 1) hσ hb0 hcoarse)
+    (far_mean_span b₀ b₁ x y σ (gapConst L 1) hb0 hcoarse)
   have hs := target_span x y (by norm_num : (0 : ℝ) ≤ 1) hz hf
   rw [one_mul] at hs
   have hs' : |x.1.1-y.1.1| ≤ finalConst L*r := by unfold finalConst; linarith
   simp only [label, zero_mul, sub_zero] at hz
   obtain ⟨sl,su⟩ := abs_le.mp hs'
   obtain ⟨zl,zu⟩ := abs_le.mp hz
-  change (((_ ≤ _ ∧ _ ≤ _) ∧ (_ ≤ _ ∧ _ ≤ _)) ∧ _)
-  refine ⟨⟨⟨by dsimp; linarith, by dsimp; linarith⟩, ⟨by dsimp; linarith, by dsimp; linarith⟩⟩, ?_⟩
-  simpa only [mean, shear, sub_eq_add_neg] using (bins x hx).1
+  change ((y.1.1-finalConst L*r ≤ x.1.1 ∧ x.1.1 ≤ y.1.1-finalConst L*r+2*finalConst L*r) ∧
+    (y.1.2-gapConst L 1*r ≤ x.1.2 ∧ x.1.2 ≤ y.1.2-gapConst L 1*r+2*gapConst L 1*r)) ∧
+    mean b₀ x ∈ Icc p (p+σ)
+  exact ⟨⟨⟨by linarith only [sl], by linarith only [su]⟩,
+    ⟨by linarith only [zl], by linarith only [zu]⟩⟩, (bins x hx).1⟩
 
 /-- Density cap over the actual noise-good fiber of a fixed seed and message. Taking
 L = 5 includes the usual Markov threshold 24 r². -/
@@ -220,7 +223,7 @@ theorem reader_protocol_lower (μ : Measure State) [IsProbabilityMeasure μ] (M 
     (budget : ∫ x, totalRisk msg b₀ bₙ b₁ σ x ∂μ ≤ 3*r^2)
     (count : Fin N → ℕ)
     (p q : (i : Fin N) → Fin (count i) → ℝ)
-    (slots : ∀ x, totalRisk msg b₀ bₙ b₁ σ x < 24*r^2 →
+    (slots : ∀ᵐ x ∂μ, totalRisk msg b₀ bₙ b₁ σ x < 24*r^2 →
       ∃ j : Fin (count (msg x)), mean (b₀ (msg x)) x ∈ Icc (p (msg x) j) (p (msg x) j + σ) ∧
         mean (bₙ (msg x)) x ∈ Icc (q (msg x) j) (q (msg x) j + σ))
     (n C K T : ℕ) (band : Fin N → Fin Q → Band) (valid : ∀ i j, (band i j).Valid n C K T)
@@ -256,11 +259,19 @@ theorem reader_protocol_lower (μ : Measure State) [IsProbabilityMeasure μ] (M 
     · nlinarith [sq_nonneg r]
     constructor <;> nlinarith [sq_nonneg r]
   choose anchor hbox using cell
-  have cover : {x | R x < 24*r^2} ⊆ ⋃ i, ⋃ j, shear (b₀ i).action ⁻¹'
+  let assigned : Set State := {x | ∃ j : Fin (count (msg x)),
+    mean (b₀ (msg x)) x ∈ Icc (p (msg x) j) (p (msg x) j+σ) ∧
+      mean (bₙ (msg x)) x ∈ Icc (q (msg x) j) (q (msg x) j+σ)}
+  have hmass : μ.real ({x | R x < 24*r^2} ∩ assigned) = μ.real {x | R x < 24*r^2} := by
+    apply measureReal_congr
+    filter_upwards [slots] with x hslot
+    exact propext ⟨fun h ↦ h.1, fun h ↦ ⟨h,hslot h⟩⟩
+  rw [← hmass] at mass
+  have cover : {x | R x < 24*r^2} ∩ assigned ⊆ ⋃ i, ⋃ j, shear (b₀ i).action ⁻¹'
       box (anchor i j) (2*finalConst 5*r) (2*gapConst 5 1*r) σ := by
     intro x hx
-    obtain ⟨j,h₀,hₙ⟩ := slots x hx
-    exact Set.mem_iUnion.mpr ⟨msg x, Set.mem_iUnion.mpr ⟨j, hbox (msg x) j ⟨hx,rfl,h₀,hₙ⟩⟩⟩
+    obtain ⟨j,h₀,hₙ⟩ := hx.2
+    exact Set.mem_iUnion.mpr ⟨msg x, Set.mem_iUnion.mpr ⟨j, hbox (msg x) j ⟨hx.1,rfl,h₀,hₙ⟩⟩⟩
   have capacity (i : Fin N) : (count i : ℝ) ≤ bandScale n C K T * V := by
     calc
       (count i : ℝ) ≤ ∑ j, ((band i j).edges : ℝ) := by exact_mod_cast counted i
@@ -280,6 +291,43 @@ theorem reader_protocol_lower (μ : Measure State) [IsProbabilityMeasure μ] (M 
     (by positivity) (by positivity) hσ.le cover capacity).trans
   exact le_of_eq (by ring)
 
+structure ScheduleCertificate {N : ℕ} (μ : Measure State) (msg : State → Fin N) (b₀ bₙ b₁ : Fin N → Reader)
+    (σ r : ℝ) (n C K T : ℕ) (V : ℝ) where
+  heights : ℕ
+  count : Fin N → ℕ
+  p : (i : Fin N) → Fin (count i) → ℝ
+  q : (i : Fin N) → Fin (count i) → ℝ
+  slots : ∀ᵐ x ∂μ, totalRisk msg b₀ bₙ b₁ σ x < 24*r^2 →
+    ∃ j : Fin (count (msg x)), mean (b₀ (msg x)) x ∈ Icc (p (msg x) j) (p (msg x) j+σ) ∧
+      mean (bₙ (msg x)) x ∈ Icc (q (msg x) j) (q (msg x) j+σ)
+  band : Fin N → Fin heights → Band
+  valid : ∀ i j, (band i j).Valid n C K T
+  counted : ∀ i, count i ≤ ∑ j, (band i j).edges
+  vertices : ∀ i, (∑ j, ((band i j).vertices : ℝ)) ≤ V
+
+/-- Averaging over independent protocol seeds preserves the same finite-scale lower bound
+when the graph constants are uniform. The budget is on the joint law, expressed as an
+iterated integral. No seed is assumed to meet the risk requirement separately. -/
+theorem randomized_reader_lower {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω)
+    [IsProbabilityMeasure ν] (μ : Measure State) [IsProbabilityMeasure μ] (M : ℝ) (hM : 0 ≤ M)
+    (density : ∀ S, MeasurableSet S → μ S ≤ ENNReal.ofReal M * volume S)
+    (σ r : ℝ) (hσ : 0 < σ) (ray : r = σ^2) {N : ℕ} (msg : Ω → State → Fin N)
+    (b₀ bₙ b₁ : Ω → Fin N → Reader)
+    (hm : ∀ ω, Measurable (totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ))
+    (hi : ∀ ω, Integrable (totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ) μ)
+    (hOuter : Integrable (fun ω ↦ ∫ x, totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ x ∂μ) ν)
+    (budget : ∫ ω, (∫ x, totalRisk (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ x ∂μ) ∂ν ≤ 3*r^2)
+    (n C K T : ℕ) (V : ℝ)
+    (cert : ∀ ω, ScheduleCertificate μ (msg ω) (b₀ ω) (bₙ ω) (b₁ ω) σ r n C K T V) :
+    (7/8 : ℝ) ≤ N * ((bandScale n C K T * V) *
+      ((4*M*finalConst 5*gapConst 5 1)*σ*r^2)) := by
+  obtain ⟨ω,hω⟩ := exists_le_integral hOuter
+  let c := cert ω
+  exact reader_protocol_lower μ M hM density σ r hσ ray (msg ω) (b₀ ω) (bₙ ω) (b₁ ω)
+    (hm ω) (hi ω) (hω.trans budget) c.count c.p c.q c.slots n C K T c.band c.valid
+    c.counted V c.vertices
+
+#print axioms randomized_reader_lower
 #print axioms reader_protocol_lower
 
 #print axioms comparison
