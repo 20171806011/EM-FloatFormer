@@ -38,4 +38,8 @@ H((1-t)a+tb)\ge(1-t)L+tU-t(1-t)(b-a)^2
 For positive corrected heights $l,u$ this affine lower bound also gives
 $1/H\le (1-t)/l+t/u$. Multiplying by positive denominators reduces the latter inequality to $t(1-t)(l-u)^2\ge0$. The shell integral uses this reciprocal bound. The tent integral instead multiplies the affine lower bound by the nonnegative factor $(d-x)x^2$.
 
+## The inner trapezoidal rule
+
+For $h_y(x)=e^{-x^2/2}s(xy/2)$ and $y\ge0$, the product rule gives $|h_y''(x)|\le 1+y+y^2/4$. The Gaussian factor $E(x)=e^{-x^2/2}$ satisfies $|E|,|E'|,|E''|\le1$ on the entire real line. Indeed $|x|\le e^{x^2/2}$ and $|x^2-1|\le e^{x^2/2}$ follow from the nonnegative quadratic Taylor lower bound for the exponential. The $3,072$-cell composite trapezoidal rule on $[0,8]$ therefore has error at most $8(1+y+y^2/4)/(12\cdot384^2)$. The integrand is even and nonnegative. Discarding $x>8$ from the positive half-line and multiplying by $e^{-y^2/8}/\sqrt{2\pi}$ gives a lower bound on the full $H(y)$. This stage uses no Gaussian tail approximation. [Inner integrand derivatives and quadrature](GaussianTrapezoid.lean) · [Conversion to the full overlap](GaussianNodeBound.lean)
+
 [Sech bounds](GaussianSech.lean) · [Gaussian moments and dominated differentiation](GaussianMoments.lean) · [Overlap bounds](GaussianOverlap.lean) · [Chord inequalities](GaussianChord.lean) · [Real exponential and rational sech enclosures](GaussianNumerics.lean) · [Kernel replay and scope](COVERAGE.md)

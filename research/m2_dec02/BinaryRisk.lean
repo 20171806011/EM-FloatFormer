@@ -18,7 +18,7 @@ private theorem shift (y g : ℝ) :
       Real.exp (-(y^2/8)) * Real.exp (y*(g/2)) := by
   simp only [gaussianPDFReal, NNReal.coe_one, mul_one, sub_zero]
   rw [mul_assoc, ← Real.exp_add, mul_assoc, ← Real.exp_add]
-  congr 2 <;> ring
+  congr 2; ring
 
 /-- The harmonic overlap of the two genuine shifted normal densities. -/
 theorem harmonic_gaussian (y g : ℝ) :
@@ -31,7 +31,7 @@ theorem harmonic_gaussian (y g : ℝ) :
   have h := gaussianPDFReal_pos 0 1 g (by norm_num)
   have he := Real.exp_pos (y*(g/2))
   have hp := Real.exp_pos (-(y^2/8))
-  field_simp <;> ring
+  field_simp
 
 /-- The binary risk floor for any reader having finite density-weighted losses.
 The integral in the coefficient is taken against the standard Gaussian law. -/
@@ -42,7 +42,13 @@ theorem gaussian_risk_floor (y a b : ℝ) (reader : ℝ → ℝ)
       (∫ g, (Real.cosh (y*(g/2)))⁻¹ ∂gaussianReal 0 1) * (a-b)^2 ≤
       (∫ g, (reader g-a)^2 ∂gaussianReal (y/2) 1) +
       (∫ g, (reader g-b)^2 ∂gaussianReal (-y/2) 1) := by
-  simp only [integral_gaussianReal_eq_integral_smul (one_ne_zero : (1 : ℝ≥0) ≠ 0), smul_eq_mul]
+  rw [integral_gaussianReal_eq_integral_smul (μ := (0:ℝ)) (v := 1)
+        (f := fun g => (Real.cosh (y*(g/2)))⁻¹) one_ne_zero,
+      integral_gaussianReal_eq_integral_smul (μ := y/2) (v := 1)
+        (f := fun g => (reader g-a)^2) one_ne_zero,
+      integral_gaussianReal_eq_integral_smul (μ := -y/2) (v := 1)
+        (f := fun g => (reader g-b)^2) one_ne_zero]
+  simp only [smul_eq_mul]
   rw [← integral_const_mul, ← integral_mul_const, ← integral_add hl hr]
   apply integral_mono_of_nonneg _ (hl.add hr) _
   · exact ae_of_all _ fun g => by

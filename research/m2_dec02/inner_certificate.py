@@ -1,0 +1,74 @@
+"""Generate kernel checks relating the inner mesh to the actual Lean height tables."""
+
+import argparse
+from fractions import Fraction
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "m2_stein_closure"))
+from verify import MESH, exp_bounds
+
+
+def emit(path, source):
+    path.write_bytes(("\n".join(source) + "\n").encode("utf-8"))
+
+
+def generate(folder, pilot):
+    base = [exp_bounds(Fraction(k * k, 2 * MESH**2))[0] for k in range(1, 8 * MESH + 1)]
+    header = ["set_option maxRecDepth 65536", "set_option maxHeartbeats 0"]
+    content = ["import InnerArithmetic", "namespace M2Inner.Data", *header]
+    names = []
+    for first in range(0, len(base), 32):
+        name = f"base{first}"
+        names.append(name)
+        values = ", ".join(map(str, base[first : first + 32]))
+        content.extend([
+            f"def {name} : List Nat := [{values}]",
+            f"theorem correct{first} : gaussianBase {first + 1} 32 = {name} := by decide +kernel",
+            f"#print axioms correct{first}",
+        ])
+    content.append("def base : List Nat := List.flatten [" + ", ".join(names) + "]")
+    content.append("end M2Inner.Data")
+    emit(folder / "InnerDataBase.lean", content)
+    # A definition in a checked numerical certificate is the actual input here.
+    # Historical chunks share boundary nodes; checking these twice is harmless.
+    datasets = [
+        ("HistoricalShell", 257, "1/100000", "171/(50*256)", "1",
+         lambda s, n: f"((M2Quadrature.shellNodes[{s // 16}]!).take {n})", 0),
+        ("HistoricalTent", 1025, "1/100000", "11/(2*1024)", "1",
+         lambda s, n: f"((M2Quadrature.tentNodes[{s // 16}]!).take {n})", 0),
+        ("NewShell", 1025, "1/10000000", "171/(50*1024)", "1000000",
+         lambda s, n: f"((M2Variation.Nodes.shellHeights.drop {s}).take {n})", 0),
+        ("Hybrid", 1024, "1/10000000", "459/(100*1024)", "1000000",
+         lambda s, n: f"(((M2Variation.Nodes.hybridRows.drop {s}).take {n}).map M2Variation.Row.height)", 1),
+    ]
+    for label, size, eta, step, factor, source, shift in datasets:
+        firsts = list(range(0, size - (1 if label.startswith("Historical") else 0), 16))
+        if pilot:
+            firsts = firsts[:1]
+        for page in range(0, len(firsts), 8):
+            module = f"InnerData{label}{page // 8:02d}"
+            lines = ["import InnerDataBase", "import QuadratureNodes", "import VariationNodes",
+                     f"namespace M2Inner.Data.{module}", *header]
+            for s in firsts[page : page + 8]:
+                count = 17 if label.startswith("Historical") else min(16, size - s)
+                if pilot:
+                    count = 1
+                rows = source(s, count)
+                name = f"checked{s}"
+                lines.extend([
+                    f"theorem {name} : ({rows}).length = {count} ∧",
+                    f"    audit base {s + shift} ({eta}) ({step}) {factor} {rows} = true := by decide +kernel",
+                    f"#print axioms {name}",
+                ])
+            lines.append(f"end M2Inner.Data.{module}")
+            emit(folder / (module + ".lean"), lines)
+    print(f"Wrote inner-mesh {'pilot' if pilot else 'full'} modules to {folder}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--emit-dir", type=Path, required=True)
+    parser.add_argument("--pilot", action="store_true")
+    opts = parser.parse_args()
+    generate(opts.emit_dir, opts.pilot)

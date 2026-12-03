@@ -18,6 +18,7 @@ jobs:
     env:
       ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
       M2_BUILD_DIR: /m2_olean
+      M2_INNER_PILOT: "1"
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4

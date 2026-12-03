@@ -1,0 +1,57 @@
+import Mathlib.Data.Rat.Floor
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+
+open Finset
+
+namespace M2Inner
+
+def scale : Nat := 10 ^ 18
+def mesh : Nat := 384
+def normalization : Nat := 398942280401432677
+
+/-- All rounding of a normalized nonnegative rational is toward zero. -/
+def scaledFloor (q : ℚ) : Nat := ⌊(scale : ℚ) * q⌋₊
+
+def polynomial (z : ℚ) : ℚ :=
+  ∑ i ∈ range 10, (-1 : ℚ) ^ i * (z ^ i / i.factorial)
+
+def squareDown : Nat → Nat → Nat
+  | 0, a => a
+  | n + 1, a => squareDown n (a * a / scale)
+
+def lowerExp (y : ℚ) : Nat := squareDown 8 (scaledFloor (polynomial (y / 256)))
+
+def baseAt (k : Nat) : Nat := lowerExp ((k : ℚ) ^ 2 / (2 * (mesh : ℚ) ^ 2))
+
+def gaussianBase (start count : Nat) : List Nat :=
+  (List.range count).map fun j => baseAt (start + j)
+
+/-- The list contains the positive grid indices; the initial sum already
+    contains the left endpoint. The last term has trapezoidal weight one. -/
+def accumulate (ratio curr acc : Nat) : List Nat → Nat
+  | [] => acc
+  | g :: rest =>
+    let next := curr * ratio / scale
+    let term := 2 * g * next * scale / (scale ^ 2 + next ^ 2)
+    accumulate ratio next (acc + (if rest.isEmpty then term else 2 * term)) rest
+
+def twiceTrapezoid (base : List Nat) (r : ℚ) : Nat :=
+  accumulate (lowerExp (r / (2 * mesh))) scale scale base
+
+def integrandError (r : ℚ) : ℚ :=
+  8 / (12 * (mesh : ℚ) ^ 2) * (1 + r + r ^ 2 / 4)
+
+def lowerNode (base : List Nat) (r : ℚ) : Nat :=
+  let integral := (twiceTrapezoid base r : ℚ) / (2 * mesh * scale) - integrandError r
+  let prefactor := lowerExp (r ^ 2 / 8)
+  ⌊integral * prefactor * normalization / scale⌋₊
+
+def audit (base : List Nat) (offset : Nat) (eta step : ℚ) (factor : Nat) :
+    List Nat → Bool
+  | [] => true
+  | h :: hs =>
+    decide (h * factor ≤ lowerNode base (eta + (offset : ℚ) * step)) &&
+      audit base (offset + 1) eta step factor hs
+
+end M2Inner

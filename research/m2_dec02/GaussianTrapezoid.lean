@@ -1,0 +1,110 @@
+import GaussianSech
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.TrapezoidalRule
+
+open Set Filter MeasureTheory
+open scoped Interval
+
+namespace M2Gaussian
+
+noncomputable def envelope (x : ℝ) : ℝ := Real.exp (-(x^2/2))
+noncomputable def inner (y x : ℝ) : ℝ := envelope x * sech (x*(y/2))
+noncomputable def innerD (y x : ℝ) : ℝ :=
+  (-x * envelope x) * sech (x*(y/2)) + envelope x * (sechD (x*(y/2)) * (y/2))
+noncomputable def innerDD (y x : ℝ) : ℝ :=
+  ((x^2-1) * envelope x) * sech (x*(y/2)) +
+  2 * (-x * envelope x) * (sechD (x*(y/2)) * (y/2)) +
+  envelope x * (sechDD (x*(y/2)) * (y/2)^2)
+
+private theorem envelope_d (x : ℝ) : HasDerivAt envelope (-x * envelope x) x := by
+  convert ((((hasDerivAt_id x).pow 2).div_const 2).neg.exp) using 1 <;>
+    first | rfl | simp [envelope]; ring
+
+private theorem envelope_dd (x : ℝ) :
+    HasDerivAt (fun t => -t * envelope t) ((x^2-1)*envelope x) x := by
+  convert ((hasDerivAt_id x).neg.mul (envelope_d x)) using 1 <;> first | rfl | simp; ring
+
+private theorem scaled_s_d (y x : ℝ) :
+    HasDerivAt (fun t => sech (t*(y/2))) (sechD (x*(y/2))*(y/2)) x := by
+  simpa using (sech_hasDerivAt _).comp x ((hasDerivAt_id x).mul_const (y/2))
+
+private theorem scaled_s_dd (y x : ℝ) :
+    HasDerivAt (fun t => sechD (t*(y/2))*(y/2)) (sechDD (x*(y/2))*(y/2)^2) x := by
+  simpa [pow_two, mul_assoc] using (((sechD_hasDerivAt _).comp x
+    ((hasDerivAt_id x).mul_const (y/2))).mul_const (y/2))
+
+theorem inner_d (y x : ℝ) : HasDerivAt (inner y) (innerD y x) x :=
+  (envelope_d x).mul (scaled_s_d y x)
+
+theorem inner_dd (y x : ℝ) : HasDerivAt (innerD y) (innerDD y x) x := by
+  convert (((envelope_dd x).mul (scaled_s_d y x)).add
+    ((envelope_d x).mul (scaled_s_dd y x))) using 1 <;> first
+    | rfl
+    | dsimp [innerDD]; ring
+
+private theorem envelope_bounds (x : ℝ) :
+    |envelope x| ≤ 1 ∧ |-x * envelope x| ≤ 1 ∧ |(x^2-1)*envelope x| ≤ 1 := by
+  have hE := Real.exp_pos (x^2/2)
+  have h := Real.quadratic_le_exp_of_nonneg (by positivity : 0 ≤ x^2/2)
+  have h₀ : (1 : ℝ) ≤ Real.exp (x^2/2) := Real.one_le_exp (by positivity)
+  have h₁ : |x| ≤ Real.exp (x^2/2) := by nlinarith [sq_nonneg (|x|-1), sq_abs x, sq_nonneg (x^2/2)]
+  have h₂ : |x^2-1| ≤ Real.exp (x^2/2) := by
+    apply abs_le.mpr
+    constructor <;> nlinarith [sq_nonneg (x^2/2-1), sq_nonneg x]
+  simp only [envelope, Real.exp_neg, abs_mul, abs_inv, abs_of_pos hE, abs_neg]
+  exact ⟨inv_le_one_of_one_le₀ h₀,
+    by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₁,
+    by rw [← div_eq_mul_inv]; exact (div_le_one hE).mpr h₂⟩
+
+theorem inner_curvature {y : ℝ} (hy : 0 ≤ y) (x : ℝ) :
+    |innerDD y x| ≤ 1+y+y^2/4 := by
+  obtain ⟨h₀,h₁,h₂⟩ := envelope_bounds x
+  let u := x*(y/2)
+  have hs : |sech u| ≤ 1 := by rw [abs_of_pos (sech_pos u)]; exact sech_le_one u
+  have h₃ : |((x^2-1)*envelope x)*sech u| ≤ 1 := by
+    simpa only [abs_mul, one_mul] using mul_le_mul h₂ hs (abs_nonneg _) zero_le_one
+  have h₄ : |2*(-x*envelope x)*(sechD u*(y/2))| ≤ y := by
+    have hm := mul_le_mul h₁ (abs_sechD_le u) (abs_nonneg _) zero_le_one
+    have hs' := mul_le_mul_of_nonneg_right hm hy
+    rw [abs_mul, abs_mul 2, abs_mul (sechD u), abs_of_nonneg (by positivity : 0 ≤ y/2),
+      abs_of_pos (by norm_num : (0:ℝ) < 2)]
+    linarith
+  have h₅ : |envelope x*(sechDD u*(y/2)^2)| ≤ y^2/4 := by
+    have hm := mul_le_mul h₀ (abs_sechDD_le u) (abs_nonneg _) zero_le_one
+    have hs' := mul_le_mul_of_nonneg_right hm (sq_nonneg (y/2))
+    rw [abs_mul, abs_mul (sechDD u), abs_of_nonneg (sq_nonneg (y/2))]
+    linarith
+  unfold innerDD
+  change |((x^2-1)*envelope x)*sech u + 2*(-x*envelope x)*(sechD u*(y/2)) +
+    envelope x*(sechDD u*(y/2)^2)| ≤ _
+  exact (abs_add_le _ _).trans ((add_le_add_right (abs_add_le _ _) _).trans
+    (by linarith only [h₃,h₄,h₅]))
+
+/-- Analytic error in the inner composite trapezoidal computation. -/
+theorem inner_trapezoid {y : ℝ} (hy : 0 ≤ y) :
+    |trapezoidal_integral (inner y) 3072 0 8 - ∫ x in (0:ℝ)..8, inner y x| ≤
+      8*(1+y+y^2/4)/(12*384^2) := by
+  have hc : ContDiff ℝ 2 (inner y) := by
+    unfold inner envelope sech
+    fun_prop (disch := exact (Real.cosh_pos _).ne')
+  have hbound (x : ℝ) : |iteratedDerivWithin 2 (inner y) [[(0:ℝ),8]] x| ≤ 1+y+y^2/4 := by
+    by_cases hx : x ∈ [[(0:ℝ),8]]
+    · rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_uIcc (by norm_num)) hc.contDiffAt hx,
+        iteratedDeriv_succ, iteratedDeriv_one]
+      have hd : deriv (inner y) = innerD y := funext fun t => (inner_d y t).deriv
+      rw [hd, (inner_dd y x).deriv]
+      exact inner_curvature hy x
+    · have hcl : x ∉ closure [[(0:ℝ),8]] := by simpa only [isClosed_uIcc.closure_eq] using hx
+      rw [iteratedDerivWithin_succ, derivWithin_zero_of_not_accPt (fun h => hcl h.clusterPt.mem_closure),
+        abs_zero]
+      positivity
+  have h := trapezoidal_error_le_of_c2 hc.contDiffOn hbound (by norm_num : 0 < 3072)
+  convert h using 1
+  norm_num
+  ring
+
+#print axioms inner_d
+#print axioms inner_dd
+#print axioms inner_curvature
+#print axioms inner_trapezoid
+
+end M2Gaussian

@@ -60,35 +60,57 @@ private theorem meas1 (y : ℝ) : AEStronglyMeasurable (fun g : ℝ => sechD (y 
 private theorem meas2 (y : ℝ) : AEStronglyMeasurable (fun g : ℝ => sechDD (y * (g / 2)) * (g / 2)^2) γ :=
   ((sechDD_cont.comp (by fun_prop)).mul (by fun_prop)).aestronglyMeasurable
 
-theorem I_hasDerivAt (y : ℝ) : HasDerivAt I (I' y) y := by
-  unfold I I'
-  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (𝕜 := ℝ) (μ := γ) (x₀ := y)
-    (F := fun t g : ℝ => sech (t * (g / 2)))
-    (F' := fun t g : ℝ => sechD (t * (g / 2)) * (g / 2))
-    (s := Set.univ) (bound := fun g : ℝ => |g| / 2) Filter.univ_mem
-    (Eventually.of_forall fun t => (val_int t).aestronglyMeasurable)
-    (val_int y) (meas1 y) (Eventually.of_forall fun g t _ => g1_bound t g)
-    (g_abs_int.div_const 2) (Eventually.of_forall fun g t _ => ?_)).2
-  simpa using (sech_hasDerivAt (t * (g / 2))).comp t ((hasDerivAt_id t).mul_const (g / 2))
+set_option maxHeartbeats 1800000 in
+private theorem integral_dominated_global (μ : Measure ℝ) (F D : ℝ → ℝ → ℝ) (b : ℝ → ℝ)
+    (y : ℝ) (hm : ∀ t, AEStronglyMeasurable (F t) μ) (hi : Integrable (F y) μ)
+    (hm' : AEStronglyMeasurable (D y) μ) (hb : ∀ t g, |D t g| ≤ b g)
+    (hbi : Integrable b μ) (hd : ∀ t g, HasDerivAt (fun x => F x g) (D t g) t) :
+    HasDerivAt (fun x => ∫ g, F x g ∂μ) (∫ g, D y g ∂μ) y := by
+  exact (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F := F) (F' := D)
+    (μ := μ) (s := Set.univ) (x₀ := y) (bound := b) Filter.univ_mem
+    (Eventually.of_forall hm) hi hm' (Eventually.of_forall fun g t _ => hb t g)
+    hbi (Eventually.of_forall fun g t _ => hd t g)).2
 
+set_option maxHeartbeats 1800000 in
+theorem I_hasDerivAt (y : ℝ) : HasDerivAt I (I' y) y := by
+  apply integral_dominated_global γ (fun t g => sech (t * (g / 2)))
+    (fun t g => sechD (t * (g / 2)) * (g / 2)) (fun g => |g| / 2) y
+    (fun t => (val_int t).aestronglyMeasurable) (val_int y) (meas1 y) g1_bound
+    (g_abs_int.div_const 2)
+  intro t g
+  convert (sech_hasDerivAt (t * (g / 2))).comp t ((hasDerivAt_id t).mul_const (g / 2))
+    using 1 <;> first | rfl | simp
+
+set_option maxHeartbeats 1800000 in
 theorem I'_hasDerivAt (y : ℝ) : HasDerivAt I' (I'' y) y := by
   have hi := (g_abs_int.div_const 2).mono' (meas1 y) (Eventually.of_forall fun g => g1_bound y g)
-  unfold I' I''
-  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (𝕜 := ℝ) (μ := γ) (x₀ := y)
-    (F := fun t g : ℝ => sechD (t * (g / 2)) * (g / 2))
-    (F' := fun t g : ℝ => sechDD (t * (g / 2)) * (g / 2)^2)
-    (s := Set.univ) (bound := fun g : ℝ => g^2 / 4) Filter.univ_mem
-    (Eventually.of_forall meas1) hi (meas2 y) (Eventually.of_forall fun g t _ => g2_bound t g)
-    (g2_int.div_const 4) (Eventually.of_forall fun g t _ => ?_)).2
-  simpa [pow_two, mul_assoc] using (((sechD_hasDerivAt (t * (g / 2))).comp t
-    ((hasDerivAt_id t).mul_const (g / 2))).mul_const (g / 2))
+  apply integral_dominated_global γ (fun t g => sechD (t * (g / 2)) * (g / 2))
+    (fun t g => sechDD (t * (g / 2)) * (g / 2)^2) (fun g => g^2 / 4) y
+    meas1 hi (meas2 y) g2_bound (g2_int.div_const 4)
+  intro t g
+  convert (((sechD_hasDerivAt (t * (g / 2))).comp t
+    ((hasDerivAt_id t).mul_const (g / 2))).mul_const (g / 2)) using 1 <;> first
+    | rfl
+    | simp [pow_two, mul_assoc]
 
 theorem I_nonneg (y : ℝ) : 0 ≤ I y := integral_nonneg fun _ => (sech_pos _).le
 
 theorem I_le_one (y : ℝ) : I y ≤ 1 := by
   simpa [I] using integral_mono (val_int y) (integrable_const (1 : ℝ)) (fun g => sech_le_one (y * (g/2)))
+
+theorem I_antitone_abs {x y : ℝ} (h : |x| ≤ |y|) : I y ≤ I x := by
+  apply integral_mono (val_int y) (val_int x)
+  intro g
+  exact inv_anti₀ (Real.cosh_pos _) (Real.cosh_le_cosh.mpr
+    (by simpa only [abs_mul] using mul_le_mul_of_nonneg_right h (abs_nonneg (g/2))))
+
+theorem I''_zero : I'' 0 = -1/4 := by
+  have h (g : ℝ) : sechDD (0*(g/2))*(g/2)^2 = g^2 * (-1/4) := by
+    simp [sechDD, sech]
+    ring
+  unfold I''
+  simp_rw [h]
+  rw [integral_mul_const, second_moment, one_mul]
 
 theorem I'_bound (y : ℝ) : |I' y| ≤ 1/2 := by
   apply abs_integral_le_integral_abs.trans
@@ -125,6 +147,8 @@ theorem I_lower (y : ℝ) : Real.exp (-(y^2 / 8)) ≤ I y := by
 #print axioms I'_hasDerivAt
 #print axioms I_nonneg
 #print axioms I_le_one
+#print axioms I_antitone_abs
+#print axioms I''_zero
 #print axioms I'_bound
 #print axioms I''_bound
 #print axioms I_lower

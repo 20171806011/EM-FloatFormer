@@ -152,28 +152,36 @@ def main():
                 except SystemExit as exc:
                     failed.append(f"{script} ({exc})")
         generated = build / "VariationNodes.lean"
+        generated_files = [generated]
+        extra_count = 0
         try:
             run([sys.executable, "-B", "variation_certificate.py", "--emit-lean", str(generated)])
-            source = generated.read_text(encoding="utf-8")
-            if re.search(r"\b(sorry|sorryAx|admit|native_decide|implemented_by|axiom)\b", source):
-                raise ValueError("forbidden proof token in generated source")
-            names = re.findall(r"^theorem (\w+)", source, re.M)
-            if set(names) != set(re.findall(r"^#print axioms (\w+)", source, re.M)) or not names:
-                raise ValueError("missing generated axiom report")
-            out = run([lean, "-j", "2", "-DwarningAsError=true", "-o", str(build / "VariationNodes.olean"),
-                       generated.name], cwd=build)
-            for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", out):
-                if {v.strip() for v in deps.split(",")} - {"propext", "Quot.sound", "Classical.choice"}:
-                    raise ValueError("unexpected axiom in generated certificate")
-            run([checker, "-v", "VariationNodes"], cwd=build)
+            inner_args = ["--pilot"] if env.get("M2_INNER_PILOT") == "1" else []
+            run([sys.executable, "-B", "inner_certificate.py", "--emit-dir", str(build), *inner_args])
+            generated_files.extend(sorted(build.glob("InnerData*.lean")))
+            for src in generated_files:
+                source = src.read_text(encoding="utf-8")
+                if re.search(r"\b(sorry|sorryAx|admit|native_decide|implemented_by|axiom)\b", source):
+                    raise ValueError("forbidden proof token in generated source")
+                names = re.findall(r"^theorem (\w+)", source, re.M)
+                if set(names) != set(re.findall(r"^#print axioms (\w+)", source, re.M)) or not names:
+                    raise ValueError("missing generated axiom report")
+                out = run([lean, "-j", "2", "-DwarningAsError=true", "-o", str(src.with_suffix(".olean")),
+                           src.name], cwd=build)
+                for deps in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", out):
+                    if {v.strip() for v in deps.split(",")} - {"propext", "Quot.sound", "Classical.choice"}:
+                        raise ValueError("unexpected axiom in generated certificate")
+                run([checker, "-v", src.stem], cwd=build)
+                extra_count += 1
         except (SystemExit, ValueError) as exc:
-            failed.append(f"VariationNodes ({exc})")
+            failed.append(f"generated certificates ({exc})")
         finally:
-            generated.unlink(missing_ok=True)
-            (build / "VariationNodes.olean").unlink(missing_ok=True)
+            for src in generated_files:
+                src.unlink(missing_ok=True)
+                src.with_suffix(".olean").unlink(missing_ok=True)
         if failed:
             raise SystemExit("FAIL: " + ", ".join(failed))
-        emit(f"PASS: {len(order)} tracked modules and VariationNodes compiled sequentially and replayed")
+        emit(f"PASS: {len(order)} tracked and {extra_count} generated modules compiled sequentially and replayed")
 
 
 if __name__ == "__main__":

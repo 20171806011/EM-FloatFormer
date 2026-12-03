@@ -48,6 +48,19 @@ theorem overlapD_hasDerivAt (y : ℝ) : HasDerivAt overlapD (overlapDD y) y := b
     | rfl
     | simp [overlapD, overlapDD] <;> ring
 
+theorem overlap_antitone_abs {x y : ℝ} (h : |x| ≤ |y|) : overlap y ≤ overlap x := by
+  have hxy : x^2 ≤ y^2 := by
+    simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg x) h 2
+  have hp : pref y ≤ pref x := Real.exp_le_exp.mpr (by linarith)
+  unfold overlap
+  exact div_le_div_of_nonneg_right (mul_le_mul hp (I_antitone_abs h) (I_nonneg y)
+    (Real.exp_pos _).le) (by norm_num)
+
+theorem overlap_curvature_zero : deriv (deriv overlap) 0 = -(1/4) := by
+  have hd : deriv overlap = overlapD := funext fun t => (overlap_hasDerivAt t).deriv
+  rw [hd, (overlapD_hasDerivAt 0).deriv]
+  norm_num [overlapDD, prefDD, prefD, pref, I, sech, I''_zero]
+
 private theorem pref_abs (y : ℝ) : |pref y| ≤ 1 := by
   rw [pref, abs_of_pos (Real.exp_pos _), Real.exp_le_one_iff]
   nlinarith [sq_nonneg y]
@@ -97,6 +110,8 @@ theorem overlap_curvature_lt_two {y : ℝ} (hy : |y| ≤ 550001/100000) :
 #print axioms overlap_pos
 #print axioms overlap_hasDerivAt
 #print axioms overlapD_hasDerivAt
+#print axioms overlap_antitone_abs
+#print axioms overlap_curvature_zero
 #print axioms overlap_deriv_bound
 #print axioms overlap_curvature
 #print axioms overlap_curvature_lt_two
