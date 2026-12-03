@@ -47,7 +47,7 @@ theorem sech_exp_formula (t : ℝ) :
     sech t = 2 * Real.exp (-t) / (1+Real.exp (-t)^2) := by
   rw [sech, Real.cosh_eq, Real.exp_neg]
   have h := (Real.exp_pos t).ne'
-  field_simp [h, ne_of_gt (Real.cosh_pos t)] <;> ring
+  field_simp [h, ne_of_gt (Real.cosh_pos t)]
 
 theorem sech_rational_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) :
     2*a/(1+a^2) ≤ 2*b/(1+b^2) := by

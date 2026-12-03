@@ -105,15 +105,15 @@ structure LocalGeometry (P N I J : ℕ) (E : Fin P → Set State)
   companion : ∀ t, ∀ x ∈ E t, ∀ y ∈ E t, label t x = label t y →
     |y 0 - x 0| ≤ h 0 → ∀ i, |y i - x i| ≤ R
 
-private theorem positive_width {h : ℕ → ℝ} (h0 : 0 < h 0)
+theorem positive_width {h : ℕ → ℝ} (h0 : 0 < h 0)
     (step : ∀ j, h (j+1) = 2*h j) (j : ℕ) : 0 < h j := by
   induction j with
   | zero => exact h0
   | succ j ih => rw [step]; positivity
 
-private noncomputable def realBin (x : State) (h : ℕ → ℝ) (j : ℕ) : ℕ := ⌊x 0 / h j⌋₊
+noncomputable def realBin (x : State) (h : ℕ → ℝ) (j : ℕ) : ℕ := ⌊x 0 / h j⌋₊
 
-private theorem realBin_spec {x : State} {h : ℕ → ℝ} {j : ℕ} (hx : 0 ≤ x 0)
+theorem realBin_spec {x : State} {h : ℕ → ℝ} {j : ℕ} (hx : 0 ≤ x 0)
     (hh : 0 < h j) : (realBin x h j : ℝ) * h j ≤ x 0 ∧
       x 0 < ((realBin x h j : ℝ) + 1) * h j :=
   ⟨(le_div_iff₀ hh).mp (Nat.floor_le (div_nonneg hx hh.le)),
@@ -159,23 +159,24 @@ theorem retained_mass {P N I J : ℕ} {E : Fin P → Set State}
   simpa [D, K, Slot, Fintype.card_fun, Nat.cast_add, Nat.cast_mul, Nat.cast_pow,
     add_comm, mul_comm, mul_left_comm, mul_assoc] using ub
 
-/-- Finite query averages and a continuous source yield the message bound. -/
-theorem global_message_bound {P N I J B : ℕ} (hP : 0 < P)
+/-- Average the Markov inequality and a finite signature mass bound. -/
+theorem message_bound_from_retained {P N I J B : ℕ} (hP : 0 < P)
     (μ : Measure State) [IsFiniteMeasure μ] (E : Fin P → Set State)
     (bad : Fin P → State → List (Fin J)) {r M W C c K : ℝ}
     (hr : 0 < r) (hM : 0 < M) (hW : 0 < W) (hC : 0 < C)
-    (dom : μ ≤ ENNReal.ofReal M • volume)
-    (G : LocalGeometry P N I J E bad (W*r))
+    {T : ℝ} (hT : 0 < T)
+    (retain : ∀ t, μ.real {x ∈ E t | (bad t x).length ≤ B} ≤
+      (N : ℝ) * I * T * (M * (2 * (W*r))^3))
     (hbins : (I : ℝ) * r ≤ C)
     (hE : P * c ≤ ∑ t, μ.real (E t))
     (hint : ∀ t, Integrable (fun x => ((bad t x).length : ℝ)) μ)
     (hcost : (∑ t, ∫ x, ((bad t x).length : ℝ) ∂μ) ≤ P * K) :
-    (c - K / (B + 1)) / (C * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) ≤ N := by
+    (c - K / (B + 1)) / (C * M * (2*W)^3 * T * r^2) ≤ N := by
   classical
-  let U : ℝ := (N : ℝ) * I * (1 + 3 * (J : ℝ))^B * (M * (2 * (W*r))^3)
+  let U : ℝ := (N : ℝ) * I * T * (M * (2 * (W*r))^3)
   have each (t : Fin P) : μ.real (E t) ≤ U + (∫ x, ((bad t x).length : ℝ) ∂μ) / (B+1) :=
     (screen μ (E t) (fun x => (bad t x).length) B (hint t)).trans
-      (add_le_add_left (retained_mass G μ dom hM.le (mul_pos hW hr).le t B) _)
+      (add_le_add_left (retain t) _)
   have summed := hE.trans (Finset.sum_le_sum fun t _ => each t)
   rw [Finset.sum_add_distrib, ← Finset.sum_div] at summed
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at summed
@@ -188,13 +189,28 @@ theorem global_message_bound {P N I J B : ℕ} (hP : 0 < P)
       _ = _ := by ring
   have lower := (mul_le_mul_iff_right₀ hp).mp total
   apply (div_le_iff₀ (by positivity)).2
-  have nb : U ≤ (N : ℝ) * (C * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) := by
+  have nb : U ≤ (N : ℝ) * (C * M * (2*W)^3 * T * r^2) := by
     calc
-      U = ((I : ℝ) * r) * ((N : ℝ) * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) := by dsimp [U]; ring
-      _ ≤ C * ((N : ℝ) * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) :=
+      U = ((I : ℝ) * r) * ((N : ℝ) * M * (2*W)^3 * T * r^2) := by dsimp [U]; ring
+      _ ≤ C * ((N : ℝ) * M * (2*W)^3 * T * r^2) :=
         mul_le_mul_of_nonneg_right hbins (by positivity)
       _ = _ := by ring
   linarith
+
+/-- Finite query averages and a continuous source yield the message bound. -/
+theorem global_message_bound {P N I J B : ℕ} (hP : 0 < P)
+    (μ : Measure State) [IsFiniteMeasure μ] (E : Fin P → Set State)
+    (bad : Fin P → State → List (Fin J)) {r M W C c K : ℝ}
+    (hr : 0 < r) (hM : 0 < M) (hW : 0 < W) (hC : 0 < C)
+    (dom : μ ≤ ENNReal.ofReal M • volume)
+    (G : LocalGeometry P N I J E bad (W*r))
+    (hbins : (I : ℝ) * r ≤ C)
+    (hE : P * c ≤ ∑ t, μ.real (E t))
+    (hint : ∀ t, Integrable (fun x => ((bad t x).length : ℝ)) μ)
+    (hcost : (∑ t, ∫ x, ((bad t x).length : ℝ) ∂μ) ≤ P * K) :
+    (c - K / (B + 1)) / (C * M * (2*W)^3 * (1+3*(J : ℝ))^B * r^2) ≤ N :=
+  message_bound_from_retained hP μ E bad hr hM hW hC (by positivity)
+    (fun t => retained_mass G μ dom hM.le (mul_pos hW hr).le t B) hbins hE hint hcost
 
 /-- Quantification over all feasible message counts gives the same bound for
 the smallest feasible count, allowing segment choice and density to vary by code. -/
@@ -212,10 +228,13 @@ theorem global_minimum_bound {P J B : ℕ} (hP : 0 < P)
       (sInf codes : ℕ) := by
   obtain ⟨μ, hμ, I, E, bad, dom, ⟨G⟩, bins, support, hint, cost⟩ :=
     witness (sInf codes) (Nat.sInf_mem hne)
-  letI := hμ
+  let _ := hμ
   exact global_message_bound hP μ E bad hr hM hW hC dom G bins support hint cost
 
 #print axioms global_minimum_bound
+#print axioms message_bound_from_retained
+#print axioms positive_width
+#print axioms realBin_spec
 #print axioms retained_mass
 #print axioms global_message_bound
 #print axioms dominated_of_density

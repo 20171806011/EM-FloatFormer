@@ -31,7 +31,7 @@ def shell(height):
     inverses = [ceil_div(UNIT**2, h - correction) for h in heights]
     twice_sum = 2 * sum(inverses) - inverses[0] - inverses[-1]
     cost = step * twice_sum / (2 * UNIT)
-    threshold = F(162106, 100000)
+    threshold = F(1621026597, 10**9)
     assert 6 * cost < threshold**2 * radius**3
     print(f"flat/flat: {LAYERS + 1} nodes, radius={radius}, eta={ETA}")
     print(f"inverse-overlap integral <= {cost}")
@@ -66,7 +66,7 @@ def asymmetric(height):
         moment += F(level, UNIT) * (right**3 - left**3) / 3
         cost += F(good_weight, UNIT) * step
         previous = level
-    threshold = F(1849, 1000)
+    threshold = F(1846213033, 10**9)
     assert cost < threshold**2 * moment
     print(f"one flat risk: {LAYERS} cells, d={d}, cutoff={end}, eta={ETA}")
     print(f"risk cost = {cost}; grid variance moment = {moment}")

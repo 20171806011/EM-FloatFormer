@@ -13,7 +13,7 @@ theorem reflection (u v : ℝ) (hu : 0 < u) (hv : 0 < v) :
       (div_le_div_iff₀ (add_pos hu hv) (mul_pos hu hv)).2 (by
         nlinarith [sq_nonneg (u - v)])
     _ = 1 / u + 1 / v := by
-      field_simp [ne_of_gt hu, ne_of_gt hv] <;> ring
+      field_simp [ne_of_gt hu, ne_of_gt hv]; ring
 
 /-- Homogeneous loss-cost estimate at a constant action density. -/
 theorem cubic_budget (p A k I C : ℝ) (hA : 0 < A) (hp : 0 < p)
@@ -24,7 +24,7 @@ theorem cubic_budget (p A k I C : ℝ) (hA : 0 < A) (hp : 0 < p)
   have hA3 : 0 < A ^ 3 := pow_pos hA _
   have hy : (3 * p / A - 2) * A ^ 3 ≤ p ^ 3 := by
     have he : (3 * p / A - 2) * A ^ 3 = 3 * p * A ^ 2 - 2 * A ^ 3 := by
-      field_simp [ne_of_gt hA] <;> ring
+      field_simp [ne_of_gt hA]
     rw [he]
     nlinarith only [ht]
   have h₁ := mul_le_mul_of_nonneg_right h hA3.le
@@ -45,9 +45,9 @@ def shellCertified (n : Nat) (heights : List Nat) : Bool := Id.run do
       heights.all (fun h => decide (correction < h)) do return false
   let heightsInv := heights.map fun h => ceilDiv (unitScale ^ 2) (h - correction)
   let twiceSum := 2 * heightsInv.sum - heightsInv.head! - heightsInv.getLast!
-  -- Clear the denominators in 6 J < (162106/100000)² (171/50)³.
-  return decide (3 * twiceSum * 100000 ^ 2 * 50 ^ 2 <
-    162106 ^ 2 * 171 ^ 2 * n * unitScale)
+  -- Clear the denominators in 6 J < (1621026597/10⁹)² (171/50)³.
+  return decide (3 * twiceSum * (10 ^ 9) ^ 2 * 50 ^ 2 <
+    1621026597 ^ 2 * 171 ^ 2 * n * unitScale)
 
 structure Row where
   height : Nat
@@ -75,9 +75,9 @@ def hybridCertified (n : Nat) (rows : List Row) : Bool :=
     | none => false
     | some (cost, moment) =>
       let den := 100 * n
-      decide (1000 ^ 2 * (3 * unitScale * den ^ 3 * 524 ^ 2 +
+      decide ((10 ^ 9) ^ 2 * (3 * unitScale * den ^ 3 * 524 ^ 2 +
         6 * 459 * den ^ 2 * 100 ^ 2 * cost) <
-        2 * 1849 ^ 2 * 459 ^ 3 * 100 ^ 2 * moment)
+        2 * 1846213033 ^ 2 * 459 ^ 3 * 100 ^ 2 * moment)
 
 #print axioms reflection
 #print axioms cubic_budget

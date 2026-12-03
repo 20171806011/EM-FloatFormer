@@ -34,8 +34,7 @@ private theorem sech_cont : Continuous sech := continuous_iff_continuousAt.2
 private theorem sechD_cont : Continuous sechD := continuous_iff_continuousAt.2
   fun x => (sechD_hasDerivAt x).continuousAt
 private theorem sechDD_cont : Continuous sechDD := by
-  unfold sechDD
-  fun_prop (disch := assumption)
+  exact sech_cont.mul (continuous_const.sub (continuous_const.mul (sech_cont.pow 2)))
 
 private theorem val_int (y : ℝ) : Integrable (fun g : ℝ => sech (y * (g / 2))) γ := by
   apply (integrable_const (1 : ℝ)).mono'
@@ -50,7 +49,7 @@ private theorem g1_bound (y g : ℝ) :
 
 private theorem g2_bound (y g : ℝ) :
     |sechDD (y * (g / 2)) * (g / 2)^2| ≤ g^2 / 4 := by
-  rw [abs_mul, abs_of_nonneg (sq_nonneg _)]
+  rw [abs_mul, abs_of_nonneg (sq_nonneg (g / 2))]
   calc
     _ ≤ 1 * (g/2)^2 := mul_le_mul_of_nonneg_right (abs_sechDD_le _) (sq_nonneg _)
     _ = _ := by ring
@@ -62,7 +61,9 @@ private theorem meas2 (y : ℝ) : AEStronglyMeasurable (fun g : ℝ => sechDD (y
   ((sechDD_cont.comp (by fun_prop)).mul (by fun_prop)).aestronglyMeasurable
 
 theorem I_hasDerivAt (y : ℝ) : HasDerivAt I (I' y) y := by
-  apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+  unfold I I'
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (𝕜 := ℝ) (μ := γ) (x₀ := y)
     (F := fun t g : ℝ => sech (t * (g / 2)))
     (F' := fun t g : ℝ => sechD (t * (g / 2)) * (g / 2))
     (s := Set.univ) (bound := fun g : ℝ => |g| / 2) Filter.univ_mem
@@ -73,7 +74,9 @@ theorem I_hasDerivAt (y : ℝ) : HasDerivAt I (I' y) y := by
 
 theorem I'_hasDerivAt (y : ℝ) : HasDerivAt I' (I'' y) y := by
   have hi := (g_abs_int.div_const 2).mono' (meas1 y) (Eventually.of_forall fun g => g1_bound y g)
-  apply (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+  unfold I' I''
+  refine (hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (𝕜 := ℝ) (μ := γ) (x₀ := y)
     (F := fun t g : ℝ => sechD (t * (g / 2)) * (g / 2))
     (F' := fun t g : ℝ => sechDD (t * (g / 2)) * (g / 2)^2)
     (s := Set.univ) (bound := fun g : ℝ => g^2 / 4) Filter.univ_mem
@@ -109,7 +112,7 @@ theorem I_lower (y : ℝ) : Real.exp (-(y^2 / 8)) ≤ I y := by
       _ ≤ Real.exp (a - a*g^2) * c := mul_le_mul_of_nonneg_right
         (by linarith [Real.add_one_le_exp (a - a*g^2)]) (Real.exp_pos _).le
       _ = Real.exp (-((y*(g/2))^2/2)) := by
-        dsimp [c,a]; rw [← Real.exp_add]; congr 1 <;> ring
+        dsimp [c,a]; rw [← Real.exp_add]; congr 1; ring
       _ ≤ _ := exp_lower_sech _
   have h0 := integrable_const (μ := γ) (1+a)
   have h1 := g2_int.const_mul a
