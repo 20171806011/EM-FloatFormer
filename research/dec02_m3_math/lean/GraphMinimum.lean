@@ -117,7 +117,7 @@ theorem endpoint_minimum (μ : Measure State) [IsProbabilityMeasure μ] {M σ : 
     ((m0.add m1).add (m0.add m1)) ((i0.add i1).add (i0.add i1))
   change ∫ x, (loss C σ 0 x + loss C σ 1 x) + (loss C σ 0 x + loss C σ 1 x) ∂μ ≤ 27*(σ^2)^2
   rw [integral_add (i0.add i1) (i0.add i1), integral_add i0 i1]
-  simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, Nat.cast_one, div_one] at hb
+  rw [Fin.sum_univ_one, Nat.cast_one, div_one] at hb
   linarith [sq_nonneg (σ^2)]
 
 #print axioms four_loss_bound

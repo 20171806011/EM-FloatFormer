@@ -9,7 +9,7 @@ namespace M3GaussianGraph
 
 noncomputable def bins (σ : ℝ) := ⌈2/σ⌉₊+1
 def left (σ : ℝ) (i : ℕ) : ℝ := i*σ-1
-def mid (σ : ℝ) (i : ℕ) : ℝ := left σ i+σ/2
+noncomputable def mid (σ : ℝ) (i : ℕ) : ℝ := left σ i+σ/2
 
 private theorem choose_bin (b : Reader) (x : State) {σ : ℝ} (hs : 0 < σ)
     (sb : x.1.1 ∈ Icc (0:ℝ) 1) (vb : x.2 ∈ Icc (0:ℝ) 1) :
@@ -81,7 +81,7 @@ theorem message_graph_mass (μ : Measure State) [IsProbabilityMeasure μ]
     obtain ⟨w⟩ := witness i j he
     have hd' := strip hs w
     unfold width
-    exact_mod_cast ((le_div_iff₀ hs).mpr (hd'.trans (add_le_add_left hd _))).trans (Nat.le_ceil _)
+    exact_mod_cast ((le_div_iff₀ hs).mpr (hd'.trans (add_le_add le_rfl hd))).trans (Nat.le_ceil _)
   have rect (i k j l : ℕ) (v : e i j = true) (v' : e k j = true)
       (u : e i l = true) (u' : e k l = true) : Nat.dist i k * Nat.dist j l ≤ area σ δ L := by
     obtain ⟨p⟩ := witness _ _ v
@@ -164,8 +164,11 @@ theorem message_graph_mass (μ : Measure State) [IsProbabilityMeasure μ]
       Finset.sum_le_sum fun j _ ↦ (measureReal_iUnion_fintype_le _).trans
         (Finset.sum_le_sum fun i _ ↦ unit i j)
     _ = (M3Harmonic.edges B e : ℝ)*c := by
-      simp only [M3Harmonic.edges,M3Harmonic.column,Nat.cast_sum,Finset.sum_mul,
-        Fin.sum_univ_eq_sum_range]
+      simp only [M3Harmonic.edges, M3Harmonic.column, Nat.cast_sum, Finset.sum_mul]
+      rw [Fin.sum_univ_eq_sum_range (fun j : ℕ ↦ ∑ i : Fin B, (M3Harmonic.hit e i j : ℝ) * c) B]
+      apply Finset.sum_congr rfl
+      intro j _
+      exact Fin.sum_univ_eq_sum_range (fun i : ℕ ↦ (M3Harmonic.hit e i j : ℝ) * c) B
     _ ≤ _ := mul_le_mul_of_nonneg_right cap (by dsimp [c]; positivity)
 
 #print axioms message_graph_mass
