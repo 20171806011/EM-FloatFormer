@@ -41,7 +41,7 @@ theorem four_loss_bound (μ : Measure State) [IsProbabilityMeasure μ]
   have cells (i : Fin N) : μ.real (fiber i) ≤ perMessage M σ δ := by
     apply message_graph_mass μ M hM density (C.reader i (t i)) (C.reader i (u i))
       (C.reader i 0) (C.reader i 1) σ (t i) (u i-t i) 16 δ hs (by norm_num)
-      (dt i) (da i) (sep i) _ (fun x hx ↦ hx.1.2)
+      (dt i) (da i) (sep i) (fiber i) (fun x hx ↦ hx.1.2)
     intro x hx
     have mi : C.message x = i := hx.2
     have small : fourLoss C σ t u x < 24*(3*σ^2)^2 := hx.1.1
@@ -82,12 +82,12 @@ theorem freeze (μ : Measure State) [IsProbabilityMeasure μ] {menu : Set ℝ} {
   have hj : ∀ j ∈ (Finset.univ : Finset (Fin n)), Integrable (V (v j)) law :=
     fun j _ ↦ integ _ (hv j)
   have hsum : Integrable (fun ω ↦ ∑ j, V (v j) ω) law := integrable_finsetSum _ hj
-  have ends := (integ 0 h0).add (integ 1 h1)
-  have all := (hsum.div_const (n:ℝ)).add ends
+  have ends : Integrable (fun ω ↦ V 0 ω + V 1 ω) law := (integ 0 h0).add (integ 1 h1)
+  have all : Integrable (fun ω ↦ (∑ j, V (v j) ω)/(n:ℝ) + (V 0 ω + V 1 ω)) law :=
+    (hsum.div_const (n:ℝ)).add ends
   obtain ⟨ω,hω⟩ := exists_le_integral all
-  simp only [Pi.add_apply] at hω
-  have hav : (∫ ω, (∑ j, V (v j) ω)/n + (V 0 ω+V 1 ω) ∂law) ≤ 3*r^2 := by
-    rw [integral_add (hsum.div_const _) ends,integral_div,integral_finsetSum _ hj,
+  have hav : (∫ ω, (∑ j, V (v j) ω)/(n:ℝ) + (V 0 ω + V 1 ω) ∂law) ≤ 3*r^2 := by
+    rw [integral_add (hsum.div_const (n:ℝ)) ends, integral_div, integral_finsetSum _ hj,
       integral_add (integ 0 h0) (integ 1 h1)]
     have hpart : (∑ j, ∫ ω, V (v j) ω ∂law) ≤ n*r^2 := by
       simpa using Finset.sum_le_sum (s := Finset.univ) (fun j _ ↦ budget _ (hv j))
@@ -115,8 +115,9 @@ theorem endpoint_minimum (μ : Measure State) [IsProbabilityMeasure μ] {M σ : 
     (fun i ↦ abs_le.mpr ⟨by linarith [(C.reader i 1).legal.1,(C.reader i 0).legal.2],
       by linarith [(C.reader i 1).legal.2,(C.reader i 0).legal.1]⟩)
     ((m0.add m1).add (m0.add m1)) ((i0.add i1).add (i0.add i1))
+  have i01 : Integrable (fun x ↦ loss C σ 0 x + loss C σ 1 x) μ := i0.add i1
   change ∫ x, (loss C σ 0 x + loss C σ 1 x) + (loss C σ 0 x + loss C σ 1 x) ∂μ ≤ 27*(σ^2)^2
-  rw [integral_add (i0.add i1) (i0.add i1), integral_add i0 i1]
+  rw [integral_add i01 i01, integral_add i0 i1]
   rw [Fin.sum_univ_one, Nat.cast_one, div_one] at hb
   linarith [sq_nonneg (σ^2)]
 
