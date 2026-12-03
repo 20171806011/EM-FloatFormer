@@ -8,7 +8,7 @@ $$
 
 This first estimate gives lower coefficient $43/48$. Iterating the two height cutoffs at the end of the proof gives the stronger finite-scale bound
 $$
- N\ge c\, r^{-2}\sigma^{7/17}[\log(2/\sigma)]^{-12/5}.
+ N\ge c\, r^{-2}\sigma^{7/17}[\log(2/\sigma)]^{-2/7}.
 $$
 Thus the lower coefficient is $61/68$, exceeding the three-query floor $17/19$ by $3/1292$. It applies to the worst $m$-point moving menu for every fixed $m\ge4$ by padding. For polynomially growing cardinalities the worst-set floor becomes $\max(61/68,7/8+\kappa/2)$, a strict gain over the grid floor for $0<\kappa<3/68$. The proof uses observations at four distinct queries only in comparisons of conditional risks. A reader still takes one observation.
 
@@ -33,10 +33,10 @@ already suffices. Here $E_q$ is the full near edge count. In the rest of the pro
 
 ## Removing small far bands and dense intervals of far heights
 
-Write $L_0=\log(2n)$. For any full far band its edge count $E'_p$ satisfies $(E'_p)^5\le C L_0^{12}n(A'_p)^7$. This is the degree-refinement estimate applied at the far end. If the far pair's action difference is at most $\sigma$, each $k$ has $O(1)$ choices for $l$ and the inequality follows directly. The union of bands with $A'_p\le n^{13/24}$ has at most
+Write $L_0=\log(2n)$. The fifth-moment bound in a full far band can be made log-free. Write $E,A$ for its edge and vertex counts and $D=E/A$. For $D\ge1$, split vertices on each side into clones of degree at most $\lceil D\rceil$, retaining every edge once. Each side has at most $2A$ clones. As in the degree refinement, rectangles from a fixed corner with a physical displacement at most $U$ give $O(UD)$ opposite edges, while the others give $O(n/U)$ by the rectangle area and window bounds. These upper bounds use original bin labels; the neighbors of each clone have distinct physical labels and every physical edge has a unique lift. Take $U=\max(1,\lceil\sqrt{n/D}\rceil)$ and use $D\le Cn$. Then $D^4\le CR\le CE\sqrt{nD}$ by the two Cauchy–Schwarz inequalities for the clone graph. Squaring and substituting $E=DA$ gives $E^5\le CnA^7$. If $D<1$ this is immediate. If the far pair's action difference is at most $\sigma$, each $k$ has $O(1)$ choices for $l$ and the same bound follows directly. The union of bands with $A'_p\le n^{13/24}$ thus has at most
 $$
- C L_0^{12/5} n^{1/5}(n^{13/24})^{2/5}\sum_p A'_p
- \le C L_0^{12/5}n^{1+5/12}
+ C n^{1/5}(n^{13/24})^{2/5}\sum_p A'_p
+ \le C n^{1+5/12}
 $$
 far edges. Charge their mass at the far end and remove their states. There remain at most $C n^{11/24}$ possible far height labels $p$. [Far-band degree bound](DEGREE_REFINEMENT.md)
 
@@ -60,13 +60,13 @@ $$
 $$
 Since $E\le Cn$, either $D^3\le C n^{5/4}$ or $D^4\le Cn^{5/3}$. Both give $D\le Cn^{5/12}$. Summing the residual near edge counts over $q$ costs at most $Cn^{1+5/12}$.
 
-Multiply the three counts by the mass bound $C\sigma r^2$ per counted edge. This gives at most $Cr^2 n^{5/12} L_0^{12/5}$ retained mass per message in all action regimes. Sum over the $N$ messages, integrate over seeds, and use the retained mass $7/8$. Since $\sigma=\varepsilon^{1/4}$, the stated exponent follows. The exact lower and upper exponents for four queries are still separated. This argument distinguishes the three- and four-query lower bounds and supplies the four-query lower bound for all larger menus; it does not give a new increment for each $m>4$.
+Multiply the three counts by the mass bound $C\sigma r^2$ per counted edge. Together with the harmonic estimate for small action gaps, this gives at most $Cr^2 n^{5/12} L_0^{2/7}$ retained mass per message in all action regimes. Sum over the $N$ messages, integrate over seeds, and use the retained mass $7/8$. Since $\sigma=\varepsilon^{1/4}$, the stated exponent follows. The exact lower and upper exponents for four queries are still separated. This argument distinguishes the three- and four-query lower bounds and supplies the four-query lower bound for all larger menus; it does not give a new increment for each $m>4$.
 
 ## Iterating the two height cutoffs gives lower coefficient 61/68
 
 Fix $\gamma=7/17$. All constants below are independent of the number of cutoff iterations.
 
-Put $s_0=3-7\gamma$. If either near action gap (at $0,\sigma$ or at $1,1-\sigma$) is at most $n^{-s_0}$, the harmonic estimate at that end bounds its total edge count by $Cn^{1+\gamma}[\log(2n)]^{2/7}$, with the row-mass estimate covering gaps at most $\sigma$. Assume henceforth that both gaps exceed $n^{-s_0}$. The small-band estimate at either end removes all states with $A_q\le n^{a_0}$ or $A'_p\le n^{a_0}$ at total cost $C n^{1+\gamma}[\log(2n)]^{12/5}$ counted edges, where $a_0=(5\gamma-1)/2$. This follows from $(1+2a_0)/5=\gamma$. At each removal, charging a counted edge costs at most $C\sigma r^2$ mass.
+Put $s_0=3-7\gamma$. If either near action gap (at $0,\sigma$ or at $1,1-\sigma$) is at most $n^{-s_0}$, the harmonic estimate at that end bounds its total edge count by $Cn^{1+\gamma}[\log(2n)]^{2/7}$, with the row-mass estimate covering gaps at most $\sigma$. Assume henceforth that both gaps exceed $n^{-s_0}$. The log-free small-band estimate at either end removes all states with $A_q\le n^{a_0}$ or $A'_p\le n^{a_0}$ at total cost $C n^{1+\gamma}$ counted edges, where $a_0=(5\gamma-1)/2$. This follows from $(1+2a_0)/5=\gamma$. At each removal, charging a counted edge costs at most $C\sigma r^2$ mass.
 
 Suppose that at both ends all remaining bands have full vertex count above $n^a$. There are at most $Cn^{1-a}$ distinct active heights at each end. We may upgrade both cutoffs to $n^{a'}$, where
 $$
@@ -83,4 +83,4 @@ In the residual graph of such a near band, let $E,D$ have their previous meaning
 
 The fixed point of (3) is $a_*=16\gamma-6=10/17=(9-19\gamma)/2$, with $a_0=9/17$. Its difference from the next iterate is $2/3$ times its difference from the current iterate. After $j$ passes the deficit is $(2/3)^j/17$. Choose the least $j\ge0$ giving deficit at most $1/\log n$. Thus $j=O(1+\log\log n)$ for large $n$ and $n^{a_*-a}\le e$ at the attained cutoff $a$.
 
-For the final count there is no restriction on $A_q$. Set $b=3\gamma-1$, $u=2-4\gamma$ and use the attained cutoff $a$ at the far end. The dense-block exponent is $1-a-b+(u+s_0)/2=\gamma+a_*-a$, which costs at most $e n^\gamma$ per vertex by the stopping condition. In the sparse case use $E\le Cn$: either $D^3\le Cn^{1+b}$ or $D^4\le Cn^{2-u}$. Both give $D\le Cn^\gamma$. The initial removals cost $C n^{1+\gamma}[\log(2n)]^{12/5}$ counted edges, all intervening passes together cost $C j n^{1+\gamma}$, and the final count is $C n^{1+\gamma}$. The logarithmic factor in the initial bound absorbs $j$. Converting the counts to mass and summing over messages proves the finite-scale bound. The resulting coefficient is $1-7/68=61/68$. [Lean power and cutoff calculations](lean/FourMenuPowers.lean)
+For the final count there is no restriction on $A_q$. Set $b=3\gamma-1$, $u=2-4\gamma$ and use the attained cutoff $a$ at the far end. The dense-block exponent is $1-a-b+(u+s_0)/2=\gamma+a_*-a$, which costs at most $e n^\gamma$ per vertex by the stopping condition. In the sparse case use $E\le Cn$: either $D^3\le Cn^{1+b}$ or $D^4\le Cn^{2-u}$. Both give $D\le Cn^\gamma$. The initial removals and final count each cost $C n^{1+\gamma}$ counted edges, and all intervening passes together cost $C j n^{1+\gamma}$. Since $1+\log\log n=O([\log(2n)]^{2/7})$, this fits the logarithmic factor in the small-action-gap branch. Converting the counts to mass and summing over messages proves the finite-scale bound. The resulting coefficient is $1-7/68=61/68$. [Lean power and cutoff calculations](lean/FourMenuPowers.lean)
