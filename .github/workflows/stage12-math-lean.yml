@@ -1,0 +1,96 @@
+name: Stage 12 Math Conjectures (C1-C5) Lean 4.36.0 Verification
+
+on:
+  push:
+    branches:
+      - research/stage10-obs-to-operator-v2
+      - "research/stage12*"
+    paths:
+      - "research/stage12_math/**"
+      - "scripts/ci/stage12_math_lean_audit.py"
+      - ".github/workflows/stage12-math-lean.yml"
+  pull_request:
+    branches:
+      - research/stage10-obs-to-operator-v2
+      - main
+    paths:
+      - "research/stage12_math/**"
+      - "scripts/ci/stage12_math_lean_audit.py"
+      - ".github/workflows/stage12-math-lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage12-math-lean-4-36-0:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned mathlib4 (fc4f59e5)
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache elan and Mathlib olean cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: stage12-math-lean4.36.0-fc4f59e5-${{ runner.os }}-${{ hashFiles('scripts/ci/stage12_math_lean_audit.py', 'research/stage12_math/formal/**/*.lean') }}
+          restore-keys: |
+            stage12-math-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage10-lean4.36.0-fc4f59e5-${{ runner.os }}-
+
+      - name: Install elan and fetch pinned Mathlib olean cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          MODULES=$(python -B scripts/ci/stage12_math_lean_audit.py --repo-root "$GITHUB_WORKSPACE" --print-cache-modules)
+          echo "Fetching Mathlib cache for modules: $MODULES"
+          pushd mathlib > /dev/null
+          if [ -n "$MODULES" ]; then
+            lake exe cache get $MODULES
+          fi
+          elan default "$(tr -d '\r\n' < lean-toolchain)"
+          lean --version
+          popd > /dev/null
+
+      - name: Verify C1-C5 Lean 4.36.0 proofs (-DwarningAsError=true & strict 3-axiom whitelist)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUMMARY_ARGS=()
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            SUMMARY_ARGS=(--summary-md "$GITHUB_STEP_SUMMARY")
+          fi
+          python -B -u scripts/ci/stage12_math_lean_audit.py \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --mathlib-dir "$GITHUB_WORKSPACE/mathlib" \
+            --out "$RUNNER_TEMP/stage12_math_lean_verification.json" \
+            "${SUMMARY_ARGS[@]}"
+
+      - name: Upload Stage 12 Math Lean verification certificate
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage12-math-lean-verification
+          path: ${{ runner.temp }}/stage12_math_lean_verification.json
+          if-no-files-found: ignore
