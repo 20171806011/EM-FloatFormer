@@ -1,0 +1,378 @@
+{
+  "incomplete_budget": true,
+  "input_sha256": {
+    "dev_atomic.jsonl": "e9c454e1eb5c39bc361619d0bd3a5f99199de3a98d57b596d11006354d803e1e",
+    "gate0_pure_text_128.jsonl": "96122a559f2db96248efdb97baa1f7f7d0f9af6a564f2076579fa604dc7d7fa9",
+    "train_atomic.jsonl": "209b4b488aa46a7f0b2e34b5aa42e6fce776433ac2d30d3ca167d270046b4077"
+  },
+  "locked_challenge_set": {
+    "manifest": {
+      "artifact_sha256": {
+        "challenge_set.jsonl": "19535d5358e20128c0bf8cd8932e005654893b918ecee7ebfb282d7d15bee21c",
+        "shortcut_precheck_report.json": "59680d13f960652559ccabb137c89a3f77fad2074a30357fc105c00aa45b685c"
+      },
+      "conditions": [
+        "1_orig",
+        "2_w_flip",
+        "3_w_preserve",
+        "4_coeff_flip",
+        "5_thresh_dir_flip",
+        "6_paraphrase",
+        "7_symm_perm",
+        "8_ood_template"
+      ],
+      "donor_usage_summary": {
+        "distinct_donors_used": 149,
+        "max_uses_per_donor": 2
+      },
+      "groups_per_primitive": 32,
+      "input_sha256": {
+        "dev_atomic.jsonl": "e9c454e1eb5c39bc361619d0bd3a5f99199de3a98d57b596d11006354d803e1e",
+        "train_atomic.jsonl": "209b4b488aa46a7f0b2e34b5aa42e6fce776433ac2d30d3ca167d270046b4077"
+      },
+      "primitives": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "schema_version": "stage12.challenge_set.v1",
+      "seed": 12001,
+      "templates": {
+        "ood": {
+          "P1": [
+            "Channel-window diagnostic ({win}): measure P={expr}; confirm if normalized amplitude >= {tau:.3f}.",
+            "Branch {win} amplitude screening: waveform P={expr} against cutoff {tau:.3f} (report HI/YES if met).",
+            "Diagnostic probe readout on {win} channel: P={expr}. Does normalized magnitude attain {tau:.3f}?"
+          ],
+          "P2_stronger": [
+            "Contrast normalized output power on the {win} branch for A={a_expr} against B={b_expr}; designate the dominant probe.",
+            "Branch {win} duel: A={a_expr} vs B={b_expr}. Select the probe yielding maximum normalized power.",
+            "Power ranking on {win} channel between A={a_expr} and B={b_expr}: identify the stronger candidate."
+          ],
+          "P2_weaker": [
+            "Contrast normalized output power on the {win} branch for A={a_expr} against B={b_expr}; designate the weaker probe.",
+            "Branch {win} duel: A={a_expr} vs B={b_expr}. Select the probe yielding minimum normalized power.",
+            "Power ranking on {win} channel between A={a_expr} and B={b_expr}: identify the lower candidate."
+          ],
+          "P3": [
+            "Trust-gated amplitude audit: inspect P={expr} under SAFE when update_accepted holds, otherwise OLD; verify whether normalized amplitude >= {tau:.3f}.",
+            "Safety-gate verification for P={expr}: route to SAFE if accepted else OLD, then check normalized amplitude >= {tau:.3f}.",
+            "Conditional channel audit (SAFE on accepted update, fallback OLD): test P={expr} against threshold {tau:.3f}."
+          ]
+        },
+        "ood_unseen_supports": [
+          [
+            0,
+            3,
+            6
+          ],
+          [
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            3,
+            5
+          ],
+          [
+            0,
+            4,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            4,
+            7
+          ]
+        ],
+        "p2_weaker_dir_flip": [
+          "Compare normalized output power of {a_assign} vs {b_assign} on {win}. Pick weaker.",
+          "Evaluate {a_assign} vs {b_assign} on {win} window; report the lower-power probe.",
+          "On {win} channel, identify the probe with lower normalized power between {a_assign} and {b_assign}."
+        ],
+        "paraphrase": {
+          "P1": [
+            "Inspect {p_assign} on the {win} branch: return HI/YES when normalized amplitude is at least {tau_str}, otherwise LO/NO.",
+            "For waveform {p_assign}, test whether the {win} channel amplitude reaches {tau_str} or higher.",
+            "Measure normalized amplitude of {p_assign} under {win} and judge if it meets threshold {tau_str}."
+          ],
+          "P2": [
+            "Between {a_assign} and {b_assign} on the {win} branch, choose the probe with greater normalized power.",
+            "Given {a_assign} and {b_assign}, decide which waveform delivers higher power on {win}.",
+            "Assess normalized power on {win} for {a_assign} versus {b_assign}; output the stronger probe."
+          ],
+          "P3": [
+            "Check trust status to choose SAFE if update_accepted else OLD, then test whether {p_assign} has amplitude >= {tau_str}.",
+            "Select the trusted channel (SAFE when accepted, OLD on fallback) for {p_assign} and verify amplitude meets {tau_str}.",
+            "Using safety-gate fallback (OLD unless update accepted -> SAFE), determine if {p_assign} achieves normalized amplitude >= {tau_str}."
+          ]
+        }
+      },
+      "thresholds_used": [
+        "0.40",
+        "0.430",
+        "0.55",
+        "0.609",
+        "0.612",
+        "0.620",
+        "0.636",
+        "0.70",
+        "0.715",
+        "0.749",
+        "0.795",
+        "0.798",
+        "0.804",
+        "0.820",
+        "0.828",
+        "0.833",
+        "0.846",
+        "0.85",
+        "0.869",
+        "0.897",
+        "0.915",
+        "0.918",
+        "0.935",
+        "1.00",
+        "1.004",
+        "1.027",
+        "1.037",
+        "1.090",
+        "1.10",
+        "1.100",
+        "1.104",
+        "1.134",
+        "1.138",
+        "1.14",
+        "1.143",
+        "1.16",
+        "1.160",
+        "1.18",
+        "1.20",
+        "1.203",
+        "1.209",
+        "1.210",
+        "1.22",
+        "1.231",
+        "1.24",
+        "1.254",
+        "1.26",
+        "1.28",
+        "1.280",
+        "1.30",
+        "1.311",
+        "1.32",
+        "1.322",
+        "1.34",
+        "1.36",
+        "1.374",
+        "1.45",
+        "1.474",
+        "1.491",
+        "1.505",
+        "1.517",
+        "1.541",
+        "1.569",
+        "1.589",
+        "1.591",
+        "1.60",
+        "1.616",
+        "1.681",
+        "1.688",
+        "1.692",
+        "1.75",
+        "1.751",
+        "1.767",
+        "1.791",
+        "1.809",
+        "1.811",
+        "1.90",
+        "1.944",
+        "1.973",
+        "1.983",
+        "2.039",
+        "2.081",
+        "2.084",
+        "2.10",
+        "2.23",
+        "2.463",
+        "2.538",
+        "2.57"
+      ],
+      "total_groups": 96,
+      "total_items": 768
+    },
+    "shortcut_pass": true,
+    "shortcut_precheck_report": {
+      "constant_threshold_1_23_on_c1_vs_c5": {
+        "P1": {
+          "c1_orig_correct": 32,
+          "c5_thresh_flip_correct": 0,
+          "pair_accuracy": 0.0,
+          "pair_correct": 0,
+          "total_groups": 32
+        },
+        "P3": {
+          "c1_orig_correct": 32,
+          "c5_thresh_flip_correct": 0,
+          "pair_accuracy": 0.0,
+          "pair_correct": 0,
+          "total_groups": 32
+        }
+      },
+      "min_margin_by_primitive_condition": {
+        "P1": {
+          "1_orig": 0.13846906165011585,
+          "2_w_flip": 0.1359642047238665,
+          "3_w_preserve": 0.09494024654336974,
+          "4_coeff_flip": 0.2095660624496285,
+          "5_thresh_dir_flip": 0.1291238792814673,
+          "6_paraphrase": 0.13846906165011585,
+          "7_symm_perm": 0.13846906165011585,
+          "8_ood_template": 0.16778336787604486
+        },
+        "P2": {
+          "1_orig": 0.40664420022093717,
+          "2_w_flip": 0.10901524626989656,
+          "3_w_preserve": 0.23359999646764273,
+          "4_coeff_flip": 0.25690094984132505,
+          "5_thresh_dir_flip": 0.40664420022093717,
+          "6_paraphrase": 0.40664420022093717,
+          "7_symm_perm": 0.40664420022093717,
+          "8_ood_template": 0.3791246663931528
+        },
+        "P3": {
+          "1_orig": 0.1373348796243019,
+          "2_w_flip": 0.09011052185996338,
+          "3_w_preserve": 0.08905757937610814,
+          "4_coeff_flip": 0.05401583258994824,
+          "5_thresh_dir_flip": 0.12278926647657307,
+          "6_paraphrase": 0.1373348796243019,
+          "7_symm_perm": 0.1373348796243019,
+          "8_ood_template": 0.14481208279660707
+        }
+      },
+      "p3_window_and_opp_win_summary": {
+        "1_orig": {
+          "old_count": 16,
+          "opp_win_count": 16,
+          "safe_count": 16,
+          "total": 32
+        },
+        "2_w_flip": {
+          "old_count": 16,
+          "opp_win_count": 32,
+          "safe_count": 16,
+          "total": 32
+        },
+        "3_w_preserve": {
+          "old_count": 16,
+          "opp_win_count": 32,
+          "safe_count": 16,
+          "total": 32
+        },
+        "4_coeff_flip": {
+          "old_count": 16,
+          "opp_win_count": 4,
+          "safe_count": 16,
+          "total": 32
+        },
+        "5_thresh_dir_flip": {
+          "old_count": 16,
+          "opp_win_count": 0,
+          "safe_count": 16,
+          "total": 32
+        },
+        "6_paraphrase": {
+          "old_count": 16,
+          "opp_win_count": 16,
+          "safe_count": 16,
+          "total": 32
+        },
+        "7_symm_perm": {
+          "old_count": 16,
+          "opp_win_count": 16,
+          "safe_count": 16,
+          "total": 32
+        },
+        "8_ood_template": {
+          "old_count": 16,
+          "opp_win_count": 16,
+          "safe_count": 16,
+          "total": 32
+        }
+      },
+      "support_equal_weight_on_c1_vs_c4": {
+        "P1": {
+          "c1_orig_correct": 24,
+          "c4_coeff_flip_correct": 8,
+          "pair_accuracy": 0.0,
+          "pair_correct": 0,
+          "total_groups": 32
+        },
+        "P2": {
+          "c1_orig_correct": 19,
+          "c4_coeff_flip_correct": 13,
+          "pair_accuracy": 0.0,
+          "pair_correct": 0,
+          "total_groups": 32
+        },
+        "P3": {
+          "c1_orig_correct": 21,
+          "c4_coeff_flip_correct": 11,
+          "pair_accuracy": 0.0,
+          "pair_correct": 0,
+          "total_groups": 32
+        }
+      }
+    }
+  },
+  "mock_tiny": false,
+  "model_meta": {
+    "cuda_version": "13.0",
+    "dtype": "bfloat16",
+    "gpu_name": "NVIDIA L4",
+    "is_mrope": true,
+    "load_wall_s": 41.375,
+    "model_id": "Qwen/Qwen3.5-4B",
+    "native_bf16_supported": true,
+    "requested_dtype": "bf16",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "torch_version": "2.14.1+cu130",
+    "transformers_version": "5.24.0",
+    "vram_gb": 22.03
+  },
+  "promote_to_seed2": false,
+  "schema_version": "stage12.pilot.report.v1",
+  "seed": 1,
+  "status": "INCOMPLETE_BUDGET",
+  "throughput_budget": {
+    "benchmark_wall_s": 18.412,
+    "budget_minutes": 30.0,
+    "est_raw_min": 48.2322,
+    "est_with_20pct_headroom_min": 57.8786,
+    "gpu_name": "NVIDIA L4",
+    "sec_per_eval_256": 70.86,
+    "sec_per_gate0_full": 76.016,
+    "sec_per_train_step": 1.3294,
+    "total_train_steps": 544,
+    "use_cache_eval": true,
+    "use_grad_ckpt": true,
+    "vram_gb": 22.03,
+    "within_budget": false
+  },
+  "total_wall_s": 63.203
+}

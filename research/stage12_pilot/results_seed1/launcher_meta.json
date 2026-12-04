@@ -1,0 +1,49 @@
+{
+  "seed": 1,
+  "gpu_tier": "L4",
+  "dtype": "bf16",
+  "budget_minutes": 30.0,
+  "micro_batch_size": 16,
+  "eval_bucket_bs": 16,
+  "gate0_decode_steps": 8,
+  "out_dir": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer\\research\\stage12_pilot\\results_seed1",
+  "remote_rc": 0,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "A100",
+      "status": "timeout",
+      "elapsed_s": "71.6",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "A100-HM",
+      "status": "timeout",
+      "elapsed_s": "71.9",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "H100",
+      "status": "timeout",
+      "elapsed_s": "71.6",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "G4",
+      "status": "timeout",
+      "elapsed_s": "71.8",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "PROVISIONED",
+      "elapsed_s": "6.3"
+    }
+  ],
+  "started_utc": "2026-12-04T01:01:26.620618+00:00",
+  "finished_utc": "2026-12-04T01:02:45.079755+00:00"
+}
