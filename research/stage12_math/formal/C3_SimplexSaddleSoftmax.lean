@@ -1468,7 +1468,7 @@ theorem sqCE_spike_eval {d : ℕ} {α : ℝ} (hα : 0 < α) (t u : Fin d → ℝ
   have hdist : 2 * Real.sqrt α * (sqCEGradT α t (sqSimplex u) - t k / (α + α)) =
       2 * Real.sqrt α * sqCEGradT α t (sqSimplex u) - 2 * Real.sqrt α * (t k / (α + α)) := by
     ring
-  rw [hdist, hterm]
+  rw [hdist, hterm, abs_of_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hsα_pos)]
 
 /-- **Theorem 15 (`sqCE_wall_second_deriv`)**:
 At any nonzero point `u` on the coordinate wall `u_k = 0`, `sqCE ε t` is differentiable along

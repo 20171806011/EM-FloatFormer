@@ -762,12 +762,15 @@ theorem collinear_ray_cases {D : ℕ} (hD : 0 < D) (h₀ r : Fin D → ℝ)
       have hC_eq : C = Real.sqrt C * Real.sqrt C := (Real.mul_self_sqrt (le_of_lt hCpos)).symm
       have hstep : Real.sqrt (D : ℝ) * b * C * ρ ^ 2 =
           (Real.sqrt (D : ℝ) * b * Real.sqrt C) * Real.sqrt C * ρ ^ 2 := by
-        rw [hC_eq]; ring
+        calc Real.sqrt (D : ℝ) * b * C * ρ ^ 2
+            = Real.sqrt (D : ℝ) * b * (Real.sqrt C * Real.sqrt C) * ρ ^ 2 :=
+              congrArg (fun x => Real.sqrt (D : ℝ) * b * x * ρ ^ 2) hC_eq
+          _ = (Real.sqrt (D : ℝ) * b * Real.sqrt C) * Real.sqrt C * ρ ^ 2 := by ring
       have hstep2 : Real.sqrt (D : ℝ) * b * Real.sqrt C * ρ ^ 3 =
           (Real.sqrt (D : ℝ) * b * Real.sqrt C) * ρ * ρ ^ 2 := by ring
       rw [hstep, hstep2]
       have hρ2_pos : 0 < ρ ^ 2 := pow_pos hρpos 2
-      nlinarith
+      exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hsqrtC_lt_ρ hfac) hρ2_pos
     exact ⟨hray, hcoeff, hspeed, hstrict⟩
 
 private lemma ray_dq_scalar_bounds {B rsq u ρ ρt t : ℝ}
@@ -1779,7 +1782,7 @@ theorem one_power_lipschitz_counterexample :
     dsimp only [h₀, r]
     simp only [pair2_zero, pair2_one]
     have hnum : (1 + z * 0) ^ 2 + (0 + z * 1) ^ 2 + ((2 : ℕ) : ℝ) * 0 = 1 + z ^ 2 := by
-      norm_num; ring
+      norm_num
     have h2 : ((2 : ℕ) : ℝ) = (2 : ℝ) := by norm_num
     rw [hnum, h2]
     ring
@@ -1848,7 +1851,7 @@ theorem one_power_lipschitz_counterexample :
       rw [hrew, hrat]
       have hstep : 4 * Real.sqrt 2 * (t ^ 2 / (Real.sqrt (1 + t ^ 2) + 1)) / Real.sqrt (1 + t ^ 2) =
           4 * Real.sqrt 2 * t ^ 2 / (Real.sqrt (1 + t ^ 2) * (Real.sqrt (1 + t ^ 2) + 1)) := by
-        ring
+        rw [← mul_div_assoc, div_div, mul_comm (Real.sqrt (1 + t ^ 2) + 1)]
       rw [hstep, div_le_iff₀ (by positivity)]
       have hden_ge2 : 2 ≤ Real.sqrt (1 + t ^ 2) * (Real.sqrt (1 + t ^ 2) + 1) := by nlinarith
       nlinarith [sq_nonneg t, hsqrt2_le2]

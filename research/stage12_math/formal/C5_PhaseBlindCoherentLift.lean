@@ -1620,7 +1620,7 @@ theorem edge_graph_identifiability_and_zero_anchor_breakdown {d : ℕ} :
       intro h
       have hv := congrArg Fin.val h
       rw [hc_val, hb_val] at hv
-      split_ifs at hv <;> omega
+      split_ifs at hv; omega
     let w : Vec d := fun j => if j = b then 1 else if j = cIdx then 1 else 0
     let w' : Vec d := fun j => if j = b then 1 else if j = cIdx then Complex.I else 0
     have hwa0 : w a = 0 := by
@@ -2133,8 +2133,11 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
       rwa [ite_eq_left hk] at hfk
     have hx₀a : x₀ a ≠ 0 := by
       intro ha0
-      have hbot_forall : ∀ x ∈ KS S, x = 0 := Submodule.eq_bot_iff.mp hSbot
-      exact hx₀Ne (hbot_forall x₀ ⟨ha0, hx₀S⟩)
+      have hmem : x₀ ∈ (⊥ : Submodule ℂ (Vec d)) := by
+        have h1 : x₀ ∈ KS S := ⟨ha0, hx₀S⟩
+        rwa [hSbot] at h1
+      have hx₀0 : x₀ = 0 := by simpa using hmem
+      exact hx₀Ne hx₀0
     -- Step 4: Real-linear orthogonality system on Fin (2 * d) → ℝ of rank ≤ 2d - 1 < 2d.
     have hSpos : 0 < S.card := by omega
     obtain ⟨k₀, hk₀⟩ := Finset.card_pos.mp hSpos
