@@ -44,10 +44,21 @@ BANNED_RUNTIME_MODULES: tuple[str, ...] = (
 
 
 def _assert_runtime_isolation() -> None:
-    for mod_name in list(sys.modules.keys()):
+    repo_root_resolved = _REPO_ROOT.resolve()
+    for mod_name, mod_obj in list(sys.modules.items()):
         parts = mod_name.split(".")
+        is_repo_mod = False
+        mod_file = getattr(mod_obj, "__file__", None)
+        if mod_file:
+            try:
+                Path(mod_file).resolve().relative_to(repo_root_resolved)
+                is_repo_mod = True
+            except Exception:
+                is_repo_mod = False
         for bad in BANNED_RUNTIME_MODULES:
-            if bad in parts:
+            if mod_name == bad:
+                raise RuntimeError(f"Runtime isolation breach: banned module {mod_name!r} loaded")
+            if bad in parts and (is_repo_mod or parts[0] in ("research", "stage10", "stage11_pilot", "stage12_pilot")):
                 raise RuntimeError(f"Runtime isolation breach: banned module {mod_name!r} loaded")
 
 

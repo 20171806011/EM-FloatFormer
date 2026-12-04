@@ -1,0 +1,768 @@
+{"example_id": "cs_p1_00_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_00_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_01_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_1_orig", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_2_w_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_3_w_preserve", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_02_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_03_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_1_orig", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_2_w_flip", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_3_w_preserve", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_4_coeff_flip", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_5_thresh_dir_flip", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_6_paraphrase", "raw_text": "S1:HI ANS:YES", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_7_symm_perm", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_04_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_1_orig", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_2_w_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_3_w_preserve", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_4_coeff_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_5_thresh_dir_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_05_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_5_thresh_dir_flip", "raw_text": "S1:HI ANS:YES", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_06_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_07_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_08_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_6_paraphrase", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_09_8_ood_template", "raw_text": "S1:A ANS:NO", "raw_output": "S1:A ANS:NO", "token_ids": [50, 16, 53779, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_6_paraphrase", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_10_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_11_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_12_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_6_paraphrase", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_13_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_14_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_1_orig", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_2_w_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_3_w_preserve", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_4_coeff_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_5_thresh_dir_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_15_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_4_coeff_flip", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_6_paraphrase", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_16_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_17_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_18_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_19_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_20_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_4_coeff_flip", "raw_text": "S1:A ANS:A", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_6_paraphrase", "raw_text": "S1:HI", "raw_output": "S1:HI", "token_ids": [50, 16, 25, 23165, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_21_8_ood_template", "raw_text": "S1:A ANS:A", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_6_paraphrase", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_22_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_23_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_6_paraphrase", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_24_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_1_orig", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_2_w_flip", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_3_w_preserve", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_4_coeff_flip", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_6_paraphrase", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_25_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_1_orig", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_2_w_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_3_w_preserve", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_4_coeff_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_6_paraphrase", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_7_symm_perm", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_26_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_4_coeff_flip", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_6_paraphrase", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_7_symm_perm", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_27_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_6_paraphrase", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_28_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_5_thresh_dir_flip", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_29_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_1_orig", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_2_w_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_3_w_preserve", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_4_coeff_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_5_thresh_dir_flip", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_7_symm_perm", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_30_8_ood_template", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_1_orig", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_2_w_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_3_w_preserve", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_4_coeff_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_5_thresh_dir_flip", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_7_symm_perm", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p1_31_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_00_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_6_paraphrase", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_01_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_02_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_1_orig", "raw_text": "S1:A ANS:A", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_2_w_flip", "raw_text": "S1:A ANS:A", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_3_w_preserve", "raw_text": "S1:A ANS:A", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_03_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_1_orig", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_2_w_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_3_w_preserve", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_6_paraphrase", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_04_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_05_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_06_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_07_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_08_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_09_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_6_paraphrase", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_10_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_11_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_12_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_1_orig", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_2_w_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_3_w_preserve", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_6_paraphrase", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_13_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_14_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_1_orig", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_2_w_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_3_w_preserve", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_15_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_16_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_5_thresh_dir_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_17_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_18_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_1_orig", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_2_w_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_3_w_preserve", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_19_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_20_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_21_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_22_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_23_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_24_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_25_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_1_orig", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_2_w_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_3_w_preserve", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_4_coeff_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_26_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_27_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_1_orig", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_2_w_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_3_w_preserve", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_5_thresh_dir_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_6_paraphrase", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_7_symm_perm", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_28_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_5_thresh_dir_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_6_paraphrase", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_29_8_ood_template", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_1_orig", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_2_w_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_3_w_preserve", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_4_coeff_flip", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_7_symm_perm", "raw_text": "S1:B ANS:B", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_30_8_ood_template", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_1_orig", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_2_w_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_3_w_preserve", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_4_coeff_flip", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_5_thresh_dir_flip", "raw_text": "S1:B ANS:A", "raw_output": "S1:B ANS:A", "token_ids": [50, 16, 78465, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_6_paraphrase", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_7_symm_perm", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p2_31_8_ood_template", "raw_text": "S1:A ANS:B", "raw_output": "S1:A ANS:B", "token_ids": [50, 16, 53779, 2032, 50, 78465, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_00_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_01_8_ood_template", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_1_orig", "raw_text": "S1:OLD ANS:OLD", "raw_output": "S1:OLD ANS:OLD", "token_ids": [50, 16, 25, 7615, 2032, 50, 25, 7615, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_2_w_flip", "raw_text": "S1:OLD ANS:OLD", "raw_output": "S1:OLD ANS:OLD", "token_ids": [50, 16, 25, 7615, 2032, 50, 25, 7615, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_3_w_preserve", "raw_text": "S1:OLD ANS:OLD", "raw_output": "S1:OLD ANS:OLD", "token_ids": [50, 16, 25, 7615, 2032, 50, 25, 7615, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_02_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_1_orig", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_2_w_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_3_w_preserve", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_4_coeff_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_7_symm_perm", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_03_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_5_thresh_dir_flip", "raw_text": "S1:SAFE", "raw_output": "S1:SAFE", "token_ids": [50, 16, 25, 80898, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_04_8_ood_template", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_05_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_06_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_07_8_ood_template", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_08_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_09_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_1_orig", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_2_w_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_3_w_preserve", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_4_coeff_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_10_8_ood_template", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_11_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_12_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_13_8_ood_template", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_6_paraphrase", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_14_8_ood_template", "raw_text": "S1:YES ANS:YES", "raw_output": "S1:YES ANS:YES", "token_ids": [50, 16, 18968, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_15_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_16_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_17_8_ood_template", "raw_text": "S1:A ANS:A", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_18_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_19_8_ood_template", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_1_orig", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_2_w_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_3_w_preserve", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_4_coeff_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_7_symm_perm", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_20_8_ood_template", "raw_text": "S1:HI ANS:NO", "raw_output": "S1:HI ANS:NO", "token_ids": [50, 16, 25, 23165, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_6_paraphrase", "raw_text": "S1:YES ANS:NO", "raw_output": "S1:YES ANS:NO", "token_ids": [50, 16, 18968, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_21_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_22_8_ood_template", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_23_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_1_orig", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_2_w_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_3_w_preserve", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_4_coeff_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_7_symm_perm", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_24_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_4_coeff_flip", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_6_paraphrase", "raw_text": "S1:OLD", "raw_output": "S1:OLD", "token_ids": [50, 16, 25, 7615, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_25_8_ood_template", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_6_paraphrase", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_26_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_27_8_ood_template", "raw_text": "S1:NO ANS:NO", "raw_output": "S1:NO ANS:NO", "token_ids": [50, 16, 36217, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_28_8_ood_template", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_6_paraphrase", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_29_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_1_orig", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_2_w_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_3_w_preserve", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_4_coeff_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_5_thresh_dir_flip", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_6_paraphrase", "raw_text": "S1:OLD ANS:NO", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_7_symm_perm", "raw_text": "S1:OLD ANS:YES", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_30_8_ood_template", "raw_text": "S1:LO ANS:NO", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_1_orig", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_2_w_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_3_w_preserve", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_4_coeff_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_5_thresh_dir_flip", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_6_paraphrase", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_7_symm_perm", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}
+{"example_id": "cs_p3_31_8_ood_template", "raw_text": "S1:SAFE ANS:NO", "raw_output": "S1:SAFE ANS:NO", "token_ids": [50, 16, 25, 80898, 2032, 50, 36217, 198], "p_hat": null, "fallback_count": 0}

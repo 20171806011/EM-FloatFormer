@@ -1,15 +1,15 @@
 {
-  "benchmark_wall_s": 18.412,
-  "budget_minutes": 30.0,
-  "est_raw_min": 48.2322,
-  "est_with_20pct_headroom_min": 57.8786,
-  "gpu_name": "NVIDIA L4",
-  "sec_per_eval_256": 70.86,
-  "sec_per_gate0_full": 76.016,
-  "sec_per_train_step": 1.3294,
+  "benchmark_wall_s": 13.726,
+  "budget_minutes": 70.0,
+  "est_raw_min": 35.8018,
+  "est_with_20pct_headroom_min": 42.9622,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "sec_per_eval_256": 59.849,
+  "sec_per_gate0_full": 71.892,
+  "sec_per_train_step": 0.4821,
   "total_train_steps": 544,
   "use_cache_eval": true,
   "use_grad_ckpt": true,
-  "vram_gb": 22.03,
-  "within_budget": false
+  "vram_gb": 39.49,
+  "within_budget": true
 }

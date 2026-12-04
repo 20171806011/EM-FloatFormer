@@ -1,10 +1,10 @@
 {
-  "seed": 1,
-  "gpu_tier": "L4",
+  "seed": 12001,
+  "gpu_tier": "A100",
   "dtype": "bf16",
-  "budget_minutes": 30.0,
+  "budget_minutes": 70.0,
   "micro_batch_size": 16,
-  "eval_bucket_bs": 16,
+  "eval_bucket_bs": 32,
   "gate0_decode_steps": 8,
   "out_dir": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer\\research\\stage12_pilot\\results_seed1",
   "remote_rc": 0,
@@ -13,37 +13,79 @@
       "round": "1",
       "pool": "A100",
       "status": "timeout",
-      "elapsed_s": "71.6",
+      "elapsed_s": "71.5",
       "note": "timeout after 65s"
     },
     {
       "round": "1",
       "pool": "A100-HM",
       "status": "timeout",
-      "elapsed_s": "71.9",
+      "elapsed_s": "71.4",
       "note": "timeout after 65s"
     },
     {
       "round": "1",
       "pool": "H100",
       "status": "timeout",
-      "elapsed_s": "71.6",
+      "elapsed_s": "72.1",
       "note": "timeout after 65s"
     },
     {
       "round": "1",
       "pool": "G4",
       "status": "timeout",
-      "elapsed_s": "71.8",
+      "elapsed_s": "71.2",
       "note": "timeout after 65s"
     },
     {
       "round": "1",
       "pool": "L4",
+      "status": "timeout",
+      "elapsed_s": "71.9",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "2",
+      "pool": "A100",
+      "status": "timeout",
+      "elapsed_s": "71.2",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "2",
+      "pool": "A100-HM",
+      "status": "timeout",
+      "elapsed_s": "71.8",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "2",
+      "pool": "H100",
+      "status": "timeout",
+      "elapsed_s": "70.9",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "2",
+      "pool": "G4",
+      "status": "timeout",
+      "elapsed_s": "71.9",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "2",
+      "pool": "L4",
+      "status": "timeout",
+      "elapsed_s": "72.1",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "3",
+      "pool": "A100",
       "status": "PROVISIONED",
-      "elapsed_s": "6.3"
+      "elapsed_s": "7.8"
     }
   ],
-  "started_utc": "2026-12-04T01:01:26.620618+00:00",
-  "finished_utc": "2026-12-04T01:02:45.079755+00:00"
+  "started_utc": "2026-12-04T04:05:51.602536+00:00",
+  "finished_utc": "2026-12-04T04:29:11.023298+00:00"
 }

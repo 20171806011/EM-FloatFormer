@@ -508,7 +508,9 @@ def _run_cached_step_accum(
 
         dec_ce = torch.stack(dec_losses).mean()
         full_ce = torch.stack(full_losses).mean()
-        task_loss = dec_ce + 0.1 * full_ce
+        # FormatAdapter warmup (mode=='format_only') trains pure full-string CE on balanced templates
+        # so the format shell ('S1:<v> ANS:<v>\\n') converges cleanly rather than spamming random value tokens.
+        task_loss = full_ce if mode == "format_only" else (dec_ce + 0.1 * full_ce)
 
         if p_star_aux_batch is not None and aux_weight > 0.0:
             assert sess.cached_p_hat is not None, "Arm B+ auxiliary loss requires p_hat"

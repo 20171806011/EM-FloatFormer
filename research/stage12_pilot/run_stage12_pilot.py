@@ -615,6 +615,12 @@ def run_stage12_pilot(
         max_bucket_bs=eval_bucket_bs,
     )
 
+    print(
+        f"[Stage12] Zero-train text-numerical diag | legal={zero_train_diag.get('legal_rate', 0.0):.3f} "
+        f"exact={zero_train_diag.get('exact_acc', 0.0):.3f} ans={zero_train_diag.get('ans_acc', 0.0):.3f}",
+        flush=True,
+    )
+
     # 6. Shared warmups (FormatAdapterRank2 + balanced flag-only R_F)
     fmt_state, rf_state, warmup_diag = tr12.train_shared_warmups(
         lm,
@@ -630,6 +636,13 @@ def run_stage12_pilot(
         use_grad_ckpt=use_grad_ckpt,
         micro_batch_size=micro_batch_size,
         return_diagnostics=True,
+    )
+    fmt_ls = warmup_diag.get("fmt_losses", [])
+    rf_ls = warmup_diag.get("rf_losses", [])
+    print(
+        f"[Stage12] Warmups done ({warmup_diag.get('wall_s')}s) | "
+        f"fmt_loss {fmt_ls[0]:.4f}->{fmt_ls[-1]:.4f} | rf_loss {rf_ls[0]:.4f}->{rf_ls[-1]:.4f}",
+        flush=True,
     )
 
     # Precompute oracle queries for Arm O & prebuild prompt/packet lists
