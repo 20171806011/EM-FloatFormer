@@ -115,6 +115,11 @@ noncomputable def baryInterp {n D : ℕ} (c : Fin (n + 1) → ℝ) (m : Fin n)
 
 private lemma vec2_0 {α : Type*} (a b : α) : ![a, b] 0 = a := rfl
 private lemma vec2_1 {α : Type*} (a b : α) : ![a, b] 1 = b := rfl
+private lemma vec2_mk0 {α : Type*} (a b : α) (h : 0 < 2) : ![a, b] ⟨0, h⟩ = a :=
+  Matrix.cons_val_zero' h a ![b]
+private lemma vec2_mk1 {α : Type*} (a b : α) (h : 1 < 2) : ![a, b] ⟨1, h⟩ = b := by
+  rw [Matrix.cons_val_succ' h a ![b]]
+  exact Matrix.cons_val_zero' (Nat.lt_of_succ_lt_succ h) b ![]
 private lemma vec3_0 {α : Type*} (a b c : α) : ![a, b, c] 0 = a := rfl
 private lemma vec3_1 {α : Type*} (a b c : α) : ![a, b, c] 1 = b := rfl
 private lemma vec3_2 {α : Type*} (a b c : α) : ![a, b, c] 2 = c := rfl
@@ -361,7 +366,6 @@ theorem rank1_affine_three_knot_minimax_error {D : ℕ}
       _ = x₁ := by ring
   refine ⟨?_, ?_⟩
   · intro h₀ r
-    dsimp only
     set L := affineWrite h₀ r
     set d₀ := e x₀ - L x₀
     set d₁ := e x₁ - L x₁
@@ -400,7 +404,6 @@ theorem rank1_affine_three_knot_minimax_error {D : ℕ}
   · set rStar : Fin D → ℝ := (x₂ - x₀)⁻¹ • (e x₂ - e x₀)
     set hStar : Fin D → ℝ := e x₀ - x₀ • rStar + (1 / 2 : ℝ) • δ
     refine ⟨hStar, rStar, ?_⟩
-    dsimp only
     set LStar := affineWrite hStar rStar
     have hres0 : e x₀ - LStar x₀ = (-(1 / 2 : ℝ)) • δ := by
       funext i
@@ -489,7 +492,7 @@ theorem helical_three_knot_affine_lower_bound {D : ℕ}
     have hx2_pos : 0 < x₂ := div_pos hpi hω
     linarith
   have hlam : (x₁ - x₀) / (x₂ - x₀) = 1 / 2 := by
-    have hx2_ne : x₂ - x₀ ≠ 0 := ne_of_gt (lt_trans hx01 hx12)
+    have hx2_ne : x₂ - x₀ ≠ 0 := ne_of_gt (sub_pos.mpr (lt_trans hx01 hx12))
     have hnum : x₁ - x₀ = (1 / 2 : ℝ) * (x₂ - x₀) := by
       dsimp only [x₀, x₁, x₂]
       ring
@@ -525,7 +528,7 @@ theorem helical_three_knot_affine_lower_bound {D : ℕ}
   refine ⟨hx01, hx12, hR_le, ?_⟩
   intro h₀ r
   have hmin := (rank1_affine_three_knot_minimax_error e hx01 hx12).1 h₀ r
-  dsimp only at hmin ⊢
+  dsimp only at hmin
   linarith
 
 /-! ## Section 2: Arbitrary Nonlinear Scalar Warp on Any 1D Affine Line Obstruction -/
@@ -804,8 +807,12 @@ theorem rank1_monotone_threshold_counterexamples :
     refine ⟨w₀, w_r, fun x τ => ?_⟩
     have hval : rInner (w_r - τ • w₀) (affineWrite h₀ r x) = x - τ := by
       unfold affineWrite
-      rw [rInner_sub_left, rInner_add_right, rInner_add_right, rInner_smul_right, rInner_smul_left,
-        rInner_smul_left, rInner_smul_right, hwr_h0, hwr_r, hw0_h0, hw0_r]
+      rw [rInner_sub_left, rInner_add_right, rInner_add_right,
+        rInner_smul_right w_r x r,
+        rInner_smul_left τ w₀ h₀,
+        rInner_smul_left τ w₀ (x • r),
+        rInner_smul_right w₀ x r,
+        hwr_h0, hwr_r, hw0_h0, hw0_r]
       ring
     refine ⟨hval, ?_, ?_⟩
     · rw [hval]
@@ -989,11 +996,13 @@ theorem frozen_positive_dependence_readout_obstruction :
             rw [← hcos_dbl, ← hcos4]
         _ = 0 := sub_self _
     have hcos_ne1 : Real.cos α ≠ 1 := by
+      intro h1
       have hpi := Real.pi_pos
       have hiff := Real.cos_eq_one_iff_of_lt_of_lt (x := α) (by dsimp only [α]; linarith)
         (by dsimp only [α]; linarith)
-      rw [hiff]
-      exact ne_of_gt (by dsimp only [α]; linarith)
+      have h0 : α = 0 := hiff.mp h1
+      dsimp only [α] at h0
+      linarith
     have h2cos : 2 * Real.cos α + 1 = 0 :=
       (mul_eq_zero.mp hquad).resolve_left (sub_ne_zero.mpr hcos_ne1)
     dsimp only [α] at hsin4 hcos4 h2cos
@@ -1001,12 +1010,12 @@ theorem frozen_positive_dependence_readout_obstruction :
     fin_cases d
     · unfold vecComb
       rw [Fin.sum_univ_three]
-      simp only [wWrap, semiNormal, Pi.zero_apply, vec3_0, vec3_1, vec3_2, vec2_0, Real.sin_zero]
+      simp only [wWrap, semiNormal, Pi.zero_apply, vec3_0, vec3_1, vec3_2, vec2_mk0, Real.sin_zero]
       rw [hsin4]
       ring
     · unfold vecComb
       rw [Fin.sum_univ_three]
-      simp only [wWrap, semiNormal, Pi.zero_apply, vec3_0, vec3_1, vec3_2, vec2_1, Real.cos_zero]
+      simp only [wWrap, semiNormal, Pi.zero_apply, vec3_0, vec3_1, vec3_2, vec2_mk1, Real.cos_zero]
       rw [hcos4]
       linarith
   refine ⟨hwrap0, ?_⟩
@@ -1139,17 +1148,21 @@ theorem zero_bias_semicircle_three_yes_four_no :
       ring
     have hL2 : L t₂ = qVec t₂ := by
       have h1mlam_s1 : (1 - lam) * s₁ = Real.sin Δ₂₃ / Real.sin Δ₁₃ := by
+        symm
+        rw [div_eq_iff (ne_of_gt hs13)]
         dsimp only [s₁]
-        have h1ne : 1 - lam ≠ 0 := ne_of_gt h1mlam_pos
-        calc (1 - lam) * (Real.sin Δ₂₃ / ((1 - lam) * Real.sin Δ₁₃))
-            = ((1 - lam) / (1 - lam)) * (Real.sin Δ₂₃ / Real.sin Δ₁₃) := by ring
-          _ = Real.sin Δ₂₃ / Real.sin Δ₁₃ := by rw [div_self h1ne, one_mul]
+        calc Real.sin Δ₂₃
+            = Real.sin Δ₂₃ / ((1 - lam) * Real.sin Δ₁₃) * ((1 - lam) * Real.sin Δ₁₃) :=
+                (div_mul_cancel₀ _ (ne_of_gt (mul_pos h1mlam_pos hs13))).symm
+          _ = (1 - lam) * (Real.sin Δ₂₃ / ((1 - lam) * Real.sin Δ₁₃)) * Real.sin Δ₁₃ := by ring
       have hlam_s3 : lam * s₃ = Real.sin Δ₁₂ / Real.sin Δ₁₃ := by
+        symm
+        rw [div_eq_iff (ne_of_gt hs13)]
         dsimp only [s₃]
-        have hlne : lam ≠ 0 := ne_of_gt hlam_pos
-        calc lam * (Real.sin Δ₁₂ / (lam * Real.sin Δ₁₃))
-            = (lam / lam) * (Real.sin Δ₁₂ / Real.sin Δ₁₃) := by ring
-          _ = Real.sin Δ₁₂ / Real.sin Δ₁₃ := by rw [div_self hlne, one_mul]
+        calc Real.sin Δ₁₂
+            = Real.sin Δ₁₂ / (lam * Real.sin Δ₁₃) * (lam * Real.sin Δ₁₃) :=
+                (div_mul_cancel₀ _ (ne_of_gt (mul_pos hlam_pos hs13))).symm
+          _ = lam * (Real.sin Δ₁₂ / (lam * Real.sin Δ₁₃)) * Real.sin Δ₁₃ := by ring
       have htrig_cos :
           Real.sin Δ₂₃ * Real.cos t₁ + Real.sin Δ₁₂ * Real.cos t₃ =
             Real.sin Δ₁₃ * Real.cos t₂ := by
@@ -1184,12 +1197,12 @@ theorem zero_bias_semicircle_three_yes_four_no :
         ring
       rw [hcomb]
       fin_cases i
-      · simp only [qVec, vec2_0]
+      · simp only [qVec, vec2_mk0]
         rw [htrig_cos]
         calc Real.sin Δ₁₃ * Real.cos t₂ / Real.sin Δ₁₃
             = Real.cos t₂ * (Real.sin Δ₁₃ / Real.sin Δ₁₃) := by ring
           _ = Real.cos t₂ := by rw [div_self (ne_of_gt hs13), mul_one]
-      · simp only [qVec, vec2_1]
+      · simp only [qVec, vec2_mk1]
         rw [htrig_sin]
         calc Real.sin Δ₁₃ * Real.sin t₂ / Real.sin Δ₁₃
             = Real.sin t₂ * (Real.sin Δ₁₃ / Real.sin Δ₁₃) := by ring
@@ -1282,14 +1295,16 @@ theorem zero_bias_semicircle_three_yes_four_no :
         simp only [qVec, vec2_0, vec2_1]
       funext i
       fin_cases i
-      · simp only [Pi.smul_apply, smul_eq_mul, qVec, vec2_0, hrin]
+      · rw [Pi.smul_apply, smul_eq_mul, hrin]
+        simp only [qVec, vec2_mk0]
         have h1 : Real.cos t * L t 1 = Real.sin t * L t 0 := by linarith
         calc L t 0
             = ((Real.cos t) ^ 2 + (Real.sin t) ^ 2) * L t 0 := by rw [hcs, one_mul]
           _ = Real.cos t * L t 0 * Real.cos t + Real.sin t * (Real.sin t * L t 0) := by ring
           _ = Real.cos t * L t 0 * Real.cos t + Real.sin t * (Real.cos t * L t 1) := by rw [← h1]
           _ = (Real.cos t * L t 0 + Real.sin t * L t 1) * Real.cos t := by ring
-      · simp only [Pi.smul_apply, smul_eq_mul, qVec, vec2_1, hrin]
+      · rw [Pi.smul_apply, smul_eq_mul, hrin]
+        simp only [qVec, vec2_mk1]
         have h1 : Real.sin t * L t 0 = Real.cos t * L t 1 := by linarith
         calc L t 1
             = ((Real.cos t) ^ 2 + (Real.sin t) ^ 2) * L t 1 := by rw [hcs, one_mul]
@@ -1422,8 +1437,11 @@ theorem zero_bias_semicircle_three_yes_four_no :
 
 /-! ## Section 6: Barycentric Knot Interpolation, Sharp `L₂Δ²/8` Bound & Linear Separability -/
 
+private lemma castSucc_lt_succ_of {n : ℕ} (m : Fin n) : m.castSucc < m.succ :=
+  Fin.castSucc_lt_succ
+
 private lemma castSucc_ne_succ {n : ℕ} (m : Fin n) : m.castSucc ≠ m.succ :=
-  ne_of_lt (Fin.castSucc_lt_succ m)
+  ne_of_lt (castSucc_lt_succ_of m)
 
 private lemma cellBaryWeights_split {n : ℕ} (c : Fin (n + 1) → ℝ) (m : Fin n) (x : ℝ)
     (j : Fin (n + 1)) :
@@ -1448,7 +1466,7 @@ private lemma cellBaryWeights_at_left {n : ℕ} (c : Fin (n + 1) → ℝ) (m : F
   by_cases hj1 : j = m.castSucc
   · simp [hj1, div_self hne]
   · by_cases hj2 : j = m.succ
-    · simp [hj1, hj2]
+    · simp [hj2, (castSucc_ne_succ m).symm]
     · simp [hj1, hj2]
 
 private lemma cellBaryWeights_at_right {n : ℕ} (c : Fin (n + 1) → ℝ) (m : Fin n)
@@ -1461,7 +1479,7 @@ private lemma cellBaryWeights_at_right {n : ℕ} (c : Fin (n + 1) → ℝ) (m : 
   · subst hj1
     simp [castSucc_ne_succ m]
   · by_cases hj2 : j = m.succ
-    · simp [hj1, hj2, div_self hne]
+    · simp [hj2, (castSucc_ne_succ m).symm, div_self hne]
     · simp [hj1, hj2]
 
 private lemma baryInterp_eq_two_point {n D : ℕ} (c : Fin (n + 1) → ℝ) (m : Fin n)
@@ -1487,7 +1505,7 @@ private lemma baryInterp_eq_two_point {n D : ℕ} (c : Fin (n + 1) → ℝ) (m :
       · simp [hj1, hj2]
   simp_rw [hterm]
   rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
-  simp only [Finset.mem_univ, if_true, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Finset.mem_univ, ite_true, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
 
 private lemma exists_containing_cell :
     ∀ {n : ℕ}, 0 < n → ∀ (c : Fin (n + 1) → ℝ) {x : ℝ},
@@ -1535,10 +1553,10 @@ private lemma cellBaryWeights_unique {n : ℕ} {c : Fin (n + 1) → ℝ} (hc : S
     calc cellBaryWeights c a x
         = cellBaryWeights c a (c a.succ) := by rw [hxa]
       _ = fun j => if j = a.succ then 1 else 0 :=
-          cellBaryWeights_at_right c a (hc (Fin.castSucc_lt_succ a))
+          cellBaryWeights_at_right c a (hc (castSucc_lt_succ_of a))
       _ = fun j => if j = b.castSucc then 1 else 0 := by rw [hidx]
       _ = cellBaryWeights c b (c b.castSucc) :=
-          (cellBaryWeights_at_left c b (hc (Fin.castSucc_lt_succ b))).symm
+          (cellBaryWeights_at_left c b (hc (castSucc_lt_succ_of b))).symm
       _ = cellBaryWeights c b x := by rw [← hxb]
   rcases lt_trichotomy m₁ m₂ with hlt | heq | hgt
   · exact hlt_case hlt h1b h2a
@@ -1613,7 +1631,7 @@ theorem barycentric_knot_interpolation_exact_and_quadratic_bound :
         (∑ j : Fin (n + 1), cellBaryWeights c m x j = 1) ∧
         (∀ j, j ≠ m.castSucc → j ≠ m.succ → cellBaryWeights c m x j = 0) := by
       intro m x hax hxb
-      have hba : 0 < c m.succ - c m.castSucc := sub_pos.mpr (hc (Fin.castSucc_lt_succ m))
+      have hba : 0 < c m.succ - c m.castSucc := sub_pos.mpr (hc (castSucc_lt_succ_of m))
       refine ⟨?_, ?_, ?_⟩
       · intro j
         unfold cellBaryWeights
@@ -1623,7 +1641,7 @@ theorem barycentric_knot_interpolation_exact_and_quadratic_bound :
         · exact le_rfl
       · simp_rw [cellBaryWeights_split c m x]
         rw [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
-        simp only [Finset.mem_univ, if_true]
+        simp only [Finset.mem_univ, ite_true]
         rw [← add_div, show (c m.succ - x) + (x - c m.castSucc) = c m.succ - c m.castSucc by ring,
           div_self (ne_of_gt hba)]
       · intro j hj1 hj2
@@ -1633,7 +1651,7 @@ theorem barycentric_knot_interpolation_exact_and_quadratic_bound :
         baryInterp c m E (c m.castSucc) = e (c m.castSucc) ∧
         baryInterp c m E (c m.succ) = e (c m.succ) := by
       intro m
-      have hba : 0 < c m.succ - c m.castSucc := sub_pos.mpr (hc (Fin.castSucc_lt_succ m))
+      have hba : 0 < c m.succ - c m.castSucc := sub_pos.mpr (hc (castSucc_lt_succ_of m))
       have hne : c m.succ - c m.castSucc ≠ 0 := ne_of_gt hba
       constructor
       · dsimp only [E]
@@ -1659,9 +1677,8 @@ theorem barycentric_knot_interpolation_exact_and_quadratic_bound :
         have hmk : m.castSucc = k := by ext; rfl
         refine ⟨m, ?_, ?_, ?_⟩
         · rw [hmk]
-          exact le_rfl
         · rw [← hmk]
-          exact le_of_lt (hc (Fin.castSucc_lt_succ m))
+          exact le_of_lt (hc (castSucc_lt_succ_of m))
         · rw [← hmk]
           exact (hknots m).1
       · have hk_lt : k.val < n + 1 := k.isLt
@@ -1670,16 +1687,15 @@ theorem barycentric_knot_interpolation_exact_and_quadratic_bound :
         have hmk : m.succ = k := by ext; simp only [m, Fin.val_succ]; omega
         refine ⟨m, ?_, ?_, ?_⟩
         · rw [← hmk]
-          exact le_of_lt (hc (Fin.castSucc_lt_succ m))
+          exact le_of_lt (hc (castSucc_lt_succ_of m))
         · rw [hmk]
-          exact le_rfl
         · rw [← hmk]
           exact (hknots m).2
     exact ⟨hcell, hknots, huniq, hcov, hk_exact⟩
   · intro n D c hc e v m L₂ hL2 htaylor x hax hxb
     set a : ℝ := c m.castSucc
     set b : ℝ := c m.succ
-    have hab : a < b := hc (Fin.castSucc_lt_succ m)
+    have hab : a < b := hc (castSucc_lt_succ_of m)
     have hba : 0 < b - a := sub_pos.mpr hab
     have hba_ne : b - a ≠ 0 := ne_of_gt hba
     set α : ℝ := (b - x) / (b - a)
@@ -1765,10 +1781,25 @@ theorem barycentric_knot_interpolation_exact_and_quadratic_bound :
           (b - x) / (b - a) * ((L₂ / 2) * a ^ 2) + (x - a) / (b - a) * ((L₂ / 2) * b ^ 2) -
               (L₂ / 2) * x ^ 2 =
             (L₂ / 2) * (x - a) * (b - x) := by
-        calc (b - x) / (b - a) * ((L₂ / 2) * a ^ 2) +
-                (x - a) / (b - a) * ((L₂ / 2) * b ^ 2) - (L₂ / 2) * x ^ 2
-            = ((L₂ / 2) * (x - a) * (b - x)) * ((b - a) / (b - a)) := by ring
-          _ = (L₂ / 2) * (x - a) * (b - x) := by rw [div_self hba_ne, mul_one]
+        apply mul_right_cancel₀ hba_ne
+        have h1 : (b - x) / (b - a) * ((L₂ / 2) * a ^ 2) * (b - a) =
+            (b - x) * ((L₂ / 2) * a ^ 2) := by
+          calc (b - x) / (b - a) * ((L₂ / 2) * a ^ 2) * (b - a)
+              = ((b - x) / (b - a) * (b - a)) * ((L₂ / 2) * a ^ 2) := by ring
+            _ = (b - x) * ((L₂ / 2) * a ^ 2) := by rw [div_mul_cancel₀ _ hba_ne]
+        have h2 : (x - a) / (b - a) * ((L₂ / 2) * b ^ 2) * (b - a) =
+            (x - a) * ((L₂ / 2) * b ^ 2) := by
+          calc (x - a) / (b - a) * ((L₂ / 2) * b ^ 2) * (b - a)
+              = ((x - a) / (b - a) * (b - a)) * ((L₂ / 2) * b ^ 2) := by ring
+            _ = (x - a) * ((L₂ / 2) * b ^ 2) := by rw [div_mul_cancel₀ _ hba_ne]
+        calc ((b - x) / (b - a) * ((L₂ / 2) * a ^ 2) + (x - a) / (b - a) * ((L₂ / 2) * b ^ 2) -
+                (L₂ / 2) * x ^ 2) * (b - a)
+            = (b - x) / (b - a) * ((L₂ / 2) * a ^ 2) * (b - a) +
+              (x - a) / (b - a) * ((L₂ / 2) * b ^ 2) * (b - a) -
+              (L₂ / 2) * x ^ 2 * (b - a) := by ring
+          _ = (b - x) * ((L₂ / 2) * a ^ 2) + (x - a) * ((L₂ / 2) * b ^ 2) -
+              (L₂ / 2) * x ^ 2 * (b - a) := by rw [h1, h2]
+          _ = (L₂ / 2) * (x - a) * (b - x) * (b - a) := by ring
       have hvec :
           ((b - x) / (b - a)) • (((L₂ / 2) * a ^ 2) • u) +
               ((x - a) / (b - a)) • (((L₂ / 2) * b ^ 2) • u) - ((L₂ / 2) * x ^ 2) • u =
@@ -1849,7 +1880,7 @@ theorem barycentric_dual_linear_separability_and_band_realization {n D : ℕ}
       split_ifs <;> ring
     simp_rw [hterm]
     rw [Finset.sum_ite_eq']
-    simp only [Finset.mem_univ, if_true]
+    simp only [Finset.mem_univ, ite_true]
   have hcell_eval : ∀ (y : Fin (n + 1) → ℝ) (m : Fin n) (x : ℝ),
       rInner (vecComb y u) (baryInterp c m E x) =
         ((c m.succ - x) / (c m.succ - c m.castSucc)) * y m.castSucc +
@@ -1861,7 +1892,7 @@ theorem barycentric_dual_linear_separability_and_band_realization {n D : ℕ}
   · intro y
     dsimp only
     refine ⟨hlookup y, fun m x hax hxb => ?_⟩
-    have hba : 0 < c m.succ - c m.castSucc := sub_pos.mpr (hc (Fin.castSucc_lt_succ m))
+    have hba : 0 < c m.succ - c m.castSucc := sub_pos.mpr (hc (castSucc_lt_succ_of m))
     have hα : 0 ≤ (c m.succ - x) / (c m.succ - c m.castSucc) :=
       div_nonneg (sub_nonneg.mpr hxb) (le_of_lt hba)
     have hβ : 0 ≤ (x - c m.castSucc) / (c m.succ - c m.castSucc) :=
@@ -1902,7 +1933,7 @@ theorem barycentric_dual_linear_separability_and_band_realization {n D : ℕ}
     dsimp only
     intro m x
     have hba_ne : c m.succ - c m.castSucc ≠ 0 :=
-      ne_of_gt (sub_pos.mpr (hc (Fin.castSucc_lt_succ m)))
+      ne_of_gt (sub_pos.mpr (hc (castSucc_lt_succ_of m)))
     have hval : rInner (vecComb (fun j => c j - τ) u) (baryInterp c m E x) = x - τ := by
       rw [hcell_eval]
       calc (c m.succ - x) / (c m.succ - c m.castSucc) * (c m.castSucc - τ) +
@@ -1924,17 +1955,17 @@ theorem barycentric_dual_linear_separability_and_band_realization {n D : ℕ}
       intro j
       rw [hlookup yBand j]
       dsimp only [yBand]
-      exact ⟨fun h => if_pos h, fun h => if_neg h⟩
+      exact ⟨fun h => ite_eq_left h, fun h => ite_eq_right h⟩
     have hint : ∀ (m : Fin n) (x : ℝ), a ≤ m.castSucc → m.succ ≤ b →
         rInner wBand (baryInterp c m E x) = 1 := by
       intro m x ha1 hb2
       have hba_ne : c m.succ - c m.castSucc ≠ 0 :=
-        ne_of_gt (sub_pos.mpr (hc (Fin.castSucc_lt_succ m)))
-      have hlt_m : m.castSucc < m.succ := Fin.castSucc_lt_succ m
+        ne_of_gt (sub_pos.mpr (hc (castSucc_lt_succ_of m)))
+      have hlt_m : m.castSucc < m.succ := castSucc_lt_succ_of m
       have h1 : yBand m.castSucc = 1 :=
-        if_pos ⟨ha1, le_trans (le_of_lt hlt_m) hb2⟩
+        ite_eq_left ⟨ha1, le_trans (le_of_lt hlt_m) hb2⟩
       have h2 : yBand m.succ = 1 :=
-        if_pos ⟨le_trans ha1 (le_of_lt hlt_m), hb2⟩
+        ite_eq_left ⟨le_trans ha1 (le_of_lt hlt_m), hb2⟩
       rw [hcell_eval yBand m x, h1, h2]
       calc (c m.succ - x) / (c m.succ - c m.castSucc) * 1 +
               (x - c m.castSucc) / (c m.succ - c m.castSucc) * 1
@@ -1944,16 +1975,16 @@ theorem barycentric_dual_linear_separability_and_band_realization {n D : ℕ}
         rInner wBand (baryInterp c m E x) = -1 := by
       intro m x hside
       have hba_ne : c m.succ - c m.castSucc ≠ 0 :=
-        ne_of_gt (sub_pos.mpr (hc (Fin.castSucc_lt_succ m)))
-      have hlt_m : m.castSucc < m.succ := Fin.castSucc_lt_succ m
+        ne_of_gt (sub_pos.mpr (hc (castSucc_lt_succ_of m)))
+      have hlt_m : m.castSucc < m.succ := castSucc_lt_succ_of m
       have h1 : yBand m.castSucc = -1 := by
-        apply if_neg
+        apply ite_eq_right
         rintro ⟨ha1, hb1⟩
         rcases hside with hs | hs
         · exact not_lt_of_ge ha1 (lt_trans hlt_m hs)
         · exact not_lt_of_ge hb1 hs
       have h2 : yBand m.succ = -1 := by
-        apply if_neg
+        apply ite_eq_right
         rintro ⟨ha2, hb2⟩
         rcases hside with hs | hs
         · exact not_lt_of_ge ha2 hs

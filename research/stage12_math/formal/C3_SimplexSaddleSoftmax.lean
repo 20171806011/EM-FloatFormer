@@ -477,14 +477,14 @@ theorem sqSimplex_fiber_equiv_signs {d : ℕ} (t : Fin d → ℝ) (ht : IsSimple
              (if h : 0 < t i then (if σ ⟨i, h⟩ then -Real.sqrt (t i) else Real.sqrt (t i)) else 0) ^ 2 = t i := by
            intro i
            by_cases hi : 0 < t i
-           · rw [dif_pos hi]
+           · rw [dite_eq_left hi]
              cases σ ⟨i, hi⟩
-             · rw [if_neg (fun h => Bool.noConfusion h)]
+             · rw [ite_eq_right (fun h => Bool.noConfusion h)]
                exact Real.sq_sqrt hi.le
-             · rw [if_pos rfl, neg_sq]
+             · rw [ite_eq_left rfl, neg_sq]
                exact Real.sq_sqrt hi.le
            · have ht0 : t i = 0 := by linarith [ht.1 i]
-             rw [dif_neg hi, ht0]
+             rw [dite_eq_right hi, ht0]
              norm_num
          have hnorm :
              normSq (fun i => if h : 0 < t i then (if σ ⟨i, h⟩ then -Real.sqrt (t i) else Real.sqrt (t i)) else 0) = 1 := by
@@ -505,7 +505,7 @@ theorem sqSimplex_fiber_equiv_signs {d : ℕ} (t : Fin d → ℝ) (ht : IsSimple
         exact hi
       dsimp
       by_cases hi : 0 < t i
-      · rw [dif_pos hi]
+      · rw [dite_eq_left hi]
         have hr_pos : 0 < Real.sqrt (t i) := Real.sqrt_pos.mpr hi
         have hr_sq : (Real.sqrt (t i)) ^ 2 = t i := Real.sq_sqrt hi.le
         have hfac : (u i + Real.sqrt (t i)) * (u i - Real.sqrt (t i)) = 0 := by
@@ -513,11 +513,11 @@ theorem sqSimplex_fiber_equiv_signs {d : ℕ} (t : Fin d → ℝ) (ht : IsSimple
               (u i) ^ 2 - (Real.sqrt (t i)) ^ 2 := by ring
           linarith [this, husq, hr_sq]
         by_cases hneg : u i < 0
-        · rw [if_pos (decide_eq_true hneg)]
+        · rw [ite_eq_left (decide_eq_true hneg)]
           rcases mul_eq_zero.mp hfac with h1 | h2 <;> linarith [hr_pos, hneg]
-        · rw [if_neg (by rw [decide_eq_false hneg]; exact fun h => Bool.noConfusion h)]
+        · rw [ite_eq_right (by rw [decide_eq_false hneg]; exact fun h => Bool.noConfusion h)]
           rcases mul_eq_zero.mp hfac with h1 | h2 <;> linarith [hr_pos, hneg]
-      · rw [dif_neg hi]
+      · rw [dite_eq_right hi]
         have ht0 : t i = 0 := by linarith [ht.1 i]
         have h0 : (u i) ^ 2 = 0 := by linarith [husq, ht0]
         exact (sq_eq_zero_real h0).symm
@@ -525,13 +525,23 @@ theorem sqSimplex_fiber_equiv_signs {d : ℕ} (t : Fin d → ℝ) (ht : IsSimple
       intro σ
       funext ⟨i, hi⟩
       have hr_pos : 0 < Real.sqrt (t i) := Real.sqrt_pos.mpr hi
-      dsimp
-      rw [dif_pos hi]
-      cases σ ⟨i, hi⟩
-      · rw [if_neg (fun h => Bool.noConfusion h)]
-        exact decide_eq_false (not_lt.mpr hr_pos.le)
-      · rw [if_pos rfl]
-        exact decide_eq_true (by linarith [hr_pos])
+      cases hσ : σ ⟨i, hi⟩
+      · refine decide_eq_false ?_
+        have hval :
+            (if h : 0 < t i then (if σ ⟨i, h⟩ then -Real.sqrt (t i) else Real.sqrt (t i)) else 0) =
+              Real.sqrt (t i) := by
+          rw [dite_eq_left hi, hσ, ite_eq_right (fun h => Bool.noConfusion h)]
+        change ¬ ((if h : 0 < t i then (if σ ⟨i, h⟩ then -Real.sqrt (t i) else Real.sqrt (t i)) else 0) < 0)
+        rw [hval]
+        exact not_lt.mpr hr_pos.le
+      · refine decide_eq_true ?_
+        have hval :
+            (if h : 0 < t i then (if σ ⟨i, h⟩ then -Real.sqrt (t i) else Real.sqrt (t i)) else 0) =
+              -Real.sqrt (t i) := by
+          rw [dite_eq_left hi, hσ, ite_eq_left rfl]
+        change (if h : 0 < t i then (if σ ⟨i, h⟩ then -Real.sqrt (t i) else Real.sqrt (t i)) else 0) < 0
+        rw [hval]
+        linarith [hr_pos]
   }⟩
 
 /-- **Theorem 4 (`sqSimplex_fiber_card`)**:
@@ -612,13 +622,13 @@ theorem smoothCE_min_iff_threshold {d : ℕ} {α : ℝ} (hα : 0 < α)
           · dsimp [r]
             by_cases hia : i = a
             · subst hia
-              rw [if_pos rfl, if_neg hab, sub_zero]
+              rw [ite_eq_left rfl, ite_eq_right hab, sub_zero]
               linarith [hq.1 i, hθ_pos]
             · by_cases hib : i = b
               · subst hib
-                rw [if_neg hia, if_pos rfl, add_zero]
+                rw [ite_eq_right hia, ite_eq_left rfl, add_zero]
                 linarith [hθ_le_qb]
-              · rw [if_neg hia, if_neg hib, add_zero, sub_zero]
+              · rw [ite_eq_right hia, ite_eq_right hib, add_zero, sub_zero]
                 exact hq.1 i
           · simp only [r, Finset.sum_sub_distrib, Finset.sum_add_distrib]
             have h1 : (∑ i : Fin d, if i = a then θ else 0) = θ := by
@@ -814,13 +824,11 @@ theorem smoothCE_self_min_iff {d : ℕ} {α : ℝ} (hα : 0 < α)
     have hci : c * (t i + α) = t i := by
       have h1 : t i + α = t i / c := by linarith [hi]
       have hmul := congrArg (fun x => c * x) h1
-      dsimp at hmul
       rw [mul_div_cancel₀ _ hc_pos.ne'] at hmul
       exact hmul
     have hcj : c * (t j + α) = t j := by
       have h1 : t j + α = t j / c := by linarith [hj]
       have hmul := congrArg (fun x => c * x) h1
-      dsimp at hmul
       rw [mul_div_cancel₀ _ hc_pos.ne'] at hmul
       exact hmul
     have hprod : t i * (t j + α) = t j * (t i + α) := by
@@ -887,8 +895,8 @@ theorem sqCE_midpoint_gap {d : ℕ} (a b : Fin d) (hab : a ≠ b) {ε : ℝ}
   have ht_simp : IsSimplex t := by
     refine ⟨fun i => ?_, ?_⟩
     · by_cases hi : i = a ∨ i = b
-      · dsimp [t]; rw [if_pos hi]; norm_num
-      · dsimp [t]; rw [if_neg hi]
+      · dsimp [t]; rw [ite_eq_left hi]; norm_num
+      · dsimp [t]; rw [ite_eq_right hi]
     · rw [hsum_pair t (fun i hia hib => by simp [t, hia, hib]), hta, htb]
       norm_num
   have hu1_norm : normSq u₁ = 2 := by
@@ -904,10 +912,8 @@ theorem sqCE_midpoint_gap {d : ℕ} (a b : Fin d) (hab : a ≠ b) {ε : ℝ}
   have humid_eq : ∀ i : Fin d, u_mid i = if i = a then 1 else 0 := by
     intro i
     by_cases hia : i = a
-    · subst hia; simp [u_mid, u₁, u₂, hab]
-    · by_cases hib : i = b
-      · subst hib; simp [u_mid, u₁, u₂, hia]
-      · simp [u_mid, u₁, u₂, hia, hib]
+    · subst hia; simp [u_mid, u₁, u₂]
+    · simp [u_mid, u₁, u₂, hia]
   have humid_norm : normSq u_mid = 1 := by
     unfold normSq
     rw [hsum_pair _ (fun i hia _ => by simp [humid_eq i, hia])]
@@ -1012,13 +1018,17 @@ theorem sqCE_flip_argmax_strict {d : ℕ} (t : Fin d → ℝ) (ht : IsSimplex t)
     unfold normSq
     have hsq : ∀ i : Fin d, (u₂ i) ^ 2 = t i := by
       intro i
-      by_cases hib : i = b <;> simp [u₂, hib, Real.sq_sqrt (ht.1 i)]
+      by_cases hib : i = b
+      · simp [u₂, hib, Real.sq_sqrt (ht.1 b)]
+      · simp [u₂, hib, Real.sq_sqrt (ht.1 i)]
     rw [Finset.sum_congr rfl fun i _ => hsq i, ht.2]
   have hp1 : sqSimplex u₁ = t := by
     funext i; unfold sqSimplex; rw [hu1_norm, div_one]; exact Real.sq_sqrt (ht.1 i)
   have hp2 : sqSimplex u₂ = t := by
     funext i; unfold sqSimplex; rw [hu2_norm, div_one]
-    by_cases hib : i = b <;> simp [u₂, hib, Real.sq_sqrt (ht.1 i)]
+    by_cases hib : i = b
+    · simp [u₂, hib, Real.sq_sqrt (ht.1 b)]
+    · simp [u₂, hib, Real.sq_sqrt (ht.1 i)]
   have humid_eq : ∀ i : Fin d, u_mid i = if i = b then 0 else Real.sqrt (t i) := by
     intro i
     by_cases hib : i = b <;> simp [u_mid, u₁, u₂, hib]
@@ -1029,7 +1039,7 @@ theorem sqCE_flip_argmax_strict {d : ℕ} (t : Fin d → ℝ) (ht : IsSimplex t)
     have hrest : (∑ i ∈ Finset.univ.erase b, (u_mid i) ^ 2) = ∑ i ∈ Finset.univ.erase b, t i := by
       refine Finset.sum_congr rfl fun i hi => ?_
       have hib : i ≠ b := (Finset.mem_erase.mp hi).1
-      rw [humid_eq i, if_neg hib, Real.sq_sqrt (ht.1 i)]
+      rw [humid_eq i, ite_eq_right hib, Real.sq_sqrt (ht.1 i)]
     have hsum_er : (∑ i ∈ Finset.univ.erase b, t i) = 1 - t b := by
       have hsplit := Finset.add_sum_erase Finset.univ t (Finset.mem_univ b)
       linarith [ht.2, hsplit]
@@ -1048,7 +1058,7 @@ theorem sqCE_flip_argmax_strict {d : ℕ} (t : Fin d → ℝ) (ht : IsSimplex t)
   have hq'_other : ∀ i : Fin d, i ≠ b → q' i = t i / (1 - t b) := by
     intro i hib
     dsimp [q']; unfold sqSimplex
-    rw [humid_norm, humid_eq i, if_neg hib, Real.sq_sqrt (ht.1 i)]
+    rw [humid_norm, humid_eq i, ite_eq_right hib, Real.sq_sqrt (ht.1 i)]
   have hce1_eq : sqCE ε t u₁ = -Real.log (1 - ε) + shiftedNLL α t t := by
     unfold sqCE; rw [hp1]; exact smoothCE_eq_shiftedNLL hd hε0 hε1 ht ht.1
   have hce2_eq : sqCE ε t u₂ = sqCE ε t u₁ := by
@@ -1077,7 +1087,6 @@ theorem sqCE_flip_argmax_strict {d : ℕ} (t : Fin d → ℝ) (ht : IsSimplex t)
     have hne1 : (q' b + α) / (t b + α) ≠ 1 := by
       intro h
       have hmul := congrArg (fun x => x * (t b + α)) h
-      dsimp at hmul
       rw [div_mul_cancel₀ _ htb_pos.ne', one_mul, hq'_b] at hmul
       linarith [htb, hmul]
     have h1 := Real.log_lt_sub_one_of_pos (div_pos hqb_pos htb_pos) hne1
@@ -1248,7 +1257,7 @@ theorem linearHead_midpoint_witness {d D : ℕ} (a b : Fin d) (hab : a ≠ b)
       sqCE ε t (P_mid.mulVec h) := by
   intro t u₁ u₂ P₁ P₂ P_mid
   have hmul : ∀ u : Fin d → ℝ,
-      ((fun i j => u i * h j / normSq h) : Matrix (Fin d) (Fin D) ℝ).mulVec h = u := by
+      Matrix.mulVec (fun i j => u i * h j / normSq h) h = u := by
     intro u
     funext i
     simp only [Matrix.mulVec, dotProduct]
@@ -1269,7 +1278,6 @@ theorem linearHead_midpoint_witness {d D : ℕ} (a b : Fin d) (hab : a ≠ b)
     rw [Finset.sum_congr rfl fun j _ => hterm j]
     simp only [div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_add_distrib]
     rw [h1, h2]
-    ring
   obtain ⟨_, _, herr1, herr2, herrm, _, hce_lt⟩ := sqCE_midpoint_gap a b hab hε0 hε1
   refine ⟨hP1, hP2, ?_, ?_⟩
   · rw [hP1, hP2, hPmid, herr1, herr2, herrm]
@@ -1303,7 +1311,7 @@ theorem sqSimplex_partial {d : ℕ} (u : Fin d → ℝ) (hu : 0 < normSq u) (j k
   have hsq : HasDerivAt (fun s : ℝ => s ^ 2) (2 * u k) (u k) := by
     simpa using hasDerivAt_pow 2 (u k)
   have hden : HasDerivAt (fun s : ℝ => s ^ 2 + C) (2 * u k) (u k) := by
-    simpa using hsq.add (hasDerivAt_const (u k) C)
+    simpa using hsq
   have hden_ne : (u k) ^ 2 + C ≠ 0 := by rw [hnorm_at]; exact hu.ne'
   refine ⟨?_, fun huk => by unfold sqJac; simp [huk]⟩
   by_cases hjk : j = k
@@ -1312,24 +1320,25 @@ theorem sqSimplex_partial {d : ℕ} (u : Fin d → ℝ) (hu : 0 < normSq u) (j k
       funext s
       unfold sqSimplex
       rw [normSq_coordLine]
-      simp [coordLine]
+      unfold coordLine
+      rw [ite_eq_left rfl]
     rw [hfun]
     have hdiv := hsq.div hden hden_ne
     convert hdiv using 1
     unfold sqJac sqSimplex
-    rw [hnorm_at, if_pos rfl]
+    rw [hnorm_at, ite_eq_left rfl]
     field_simp [hu.ne']
-    ring
   · have hfun : (fun s : ℝ => sqSimplex (coordLine u k s) j) = fun s => (u j) ^ 2 / (s ^ 2 + C) := by
       funext s
       unfold sqSimplex
       rw [normSq_coordLine]
-      simp [coordLine, hjk]
+      unfold coordLine
+      rw [ite_eq_right hjk]
     rw [hfun]
     have hdiv := (hasDerivAt_const (u k) ((u j) ^ 2)).div hden hden_ne
     convert hdiv using 1
     unfold sqJac sqSimplex
-    rw [hnorm_at, if_neg hjk]
+    rw [hnorm_at, ite_eq_right hjk]
     field_simp [hu.ne']
     ring
 
@@ -1343,8 +1352,8 @@ theorem sqSimplex_radial_null {d : ℕ} (u : Fin d → ℝ) (hu : 0 < normSq u) 
     intro k
     unfold sqJac sqSimplex
     by_cases hjk : j = k
-    · subst hjk; rw [if_pos rfl, if_pos rfl]; ring
-    · rw [if_neg hjk, if_neg hjk]; ring
+    · subst hjk; rw [ite_eq_left rfl, ite_eq_left rfl]; ring
+    · rw [ite_eq_right hjk, ite_eq_right hjk]; ring
   rw [Finset.sum_congr rfl fun k _ => hterm k, Finset.sum_sub_distrib,
       ← Finset.mul_sum, ← Finset.mul_sum, (sqSimplex_mem_simplex u hu).1.2, mul_one]
   have hsingle : (∑ k : Fin d, if j = k then sqSimplex u k else 0) = sqSimplex u j := by
@@ -1384,7 +1393,7 @@ theorem sqCE_partial {d : ℕ} (t u : Fin d → ℝ) (ht : IsSimplex t) (hu : 0 
     have hqi := (sqSimplex_partial u hu i k).1
     have hadd : HasDerivAt (fun s : ℝ => sqSimplex (coordLine u k s) i + α)
         (sqJac u i k) (u k) := by
-      simpa using hqi.add (hasDerivAt_const (u k) α)
+      simpa using hqi
     have hpos : 0 < sqSimplex (coordLine u k (u k)) i + α := by
       rw [coordLine_self]
       linarith [(sqSimplex_mem_simplex u hu).1.1 i, hα]
@@ -1406,8 +1415,8 @@ theorem sqCE_partial {d : ℕ} (t u : Fin d → ℝ) (ht : IsSimplex t) (hu : 0 
     intro i
     unfold sqJac
     by_cases hik : i = k
-    · subst hik; rw [if_pos rfl, if_pos rfl]; ring
-    · rw [if_neg hik, if_neg hik]; ring
+    · subst hik; rw [ite_eq_left rfl, ite_eq_left rfl]; ring
+    · rw [ite_eq_right hik, ite_eq_right hik]; ring
   rw [Finset.sum_congr rfl fun i _ => hexp i, ← Finset.mul_sum, Finset.sum_sub_distrib]
   have hsingle :
       (∑ i : Fin d, if i = k then t i / (sqSimplex u i + α) else 0) =
@@ -1449,9 +1458,17 @@ theorem sqCE_spike_eval {d : ℕ} {α : ℝ} (hα : 0 < α) (t u : Fin d → ℝ
   rw [← mul_assoc, hcoef, ← abs_of_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hsα_pos), ← abs_mul,
       abs_sub_comm]
   congr 1
-  rw [← hsα_sq]
-  field_simp [hsα_pos.ne']
-  ring
+  have hterm : 2 * Real.sqrt α * (t k / (α + α)) = t k / Real.sqrt α := by
+    have h2α : α + α = 2 * (Real.sqrt α) ^ 2 := by linarith [hsα_sq]
+    rw [h2α, ← mul_div_assoc]
+    have hden : 2 * (Real.sqrt α) ^ 2 ≠ 0 :=
+      mul_ne_zero (by norm_num) (pow_ne_zero 2 hsα_pos.ne')
+    rw [div_eq_div_iff hden hsα_pos.ne']
+    ring
+  have hdist : 2 * Real.sqrt α * (sqCEGradT α t (sqSimplex u) - t k / (α + α)) =
+      2 * Real.sqrt α * sqCEGradT α t (sqSimplex u) - 2 * Real.sqrt α * (t k / (α + α)) := by
+    ring
+  rw [hdist, hterm]
 
 /-- **Theorem 15 (`sqCE_wall_second_deriv`)**:
 At any nonzero point `u` on the coordinate wall `u_k = 0`, `sqCE ε t` is differentiable along
@@ -1503,7 +1520,7 @@ theorem sqCE_wall_second_deriv {d : ℕ} (t u : Fin d → ℝ) (ht : IsSimplex t
       rw [hfun]
       have hsq : HasDerivAt (fun s : ℝ => s ^ 2) 0 0 := by
         simpa using hasDerivAt_pow 2 (0 : ℝ)
-      simpa using hsq.add (hasDerivAt_const (0 : ℝ) (normSq u))
+      simpa using hsq
     have hpref : HasDerivAt (fun s : ℝ => 2 * s / normSq (coordLine u k s)) (2 / normSq u) 0 := by
       have hnum : HasDerivAt (fun s : ℝ => 2 * s) 2 0 := by
         simpa using (hasDerivAt_id (0 : ℝ)).const_mul (2 : ℝ)
@@ -1522,19 +1539,27 @@ theorem sqCE_wall_second_deriv {d : ℕ} (t u : Fin d → ℝ) (ht : IsSimplex t
         have hnum : HasDerivAt (fun s : ℝ => t i * sqSimplex (coordLine u k s) i) 0 0 := by
           simpa using (hq_zero i).const_mul (t i)
         have hd_i : HasDerivAt (fun s : ℝ => sqSimplex (coordLine u k s) i + α) 0 0 := by
-          simpa using (hq_zero i).add (hasDerivAt_const (0 : ℝ) α)
+          simpa using hq_zero i
         have hpos_i : 0 < sqSimplex (coordLine u k 0) i + α := by
           rw [hu0]; linarith [(sqSimplex_mem_simplex u hu).1.1 i, hα]
-        simpa using hnum.div hd_i hpos_i.ne'
+        convert hnum.div hd_i hpos_i.ne' using 1
+        simp
       simpa using HasDerivAt.fun_sum (u := Finset.univ) fun i _ => hitem i
     have hsec_deriv :
         HasDerivAt (fun s : ℝ => t k / (sqSimplex (coordLine u k s) k + α)) 0 0 := by
       have hd_k : HasDerivAt (fun s : ℝ => sqSimplex (coordLine u k s) k + α) 0 0 := by
-        simpa using (hq_zero k).add (hasDerivAt_const (0 : ℝ) α)
+        simpa using hq_zero k
       have hpos_k : 0 < sqSimplex (coordLine u k 0) k + α := by
         rw [hu0]; linarith [(sqSimplex_mem_simplex u hu).1.1 k, hα]
-      simpa using (hasDerivAt_const (0 : ℝ) (t k)).div hd_k hpos_k.ne'
-    have hbr_deriv := hT_deriv.sub hsec_deriv
+      convert (hasDerivAt_const (0 : ℝ) (t k)).div hd_k hpos_k.ne' using 1
+      simp
+    have hbr_deriv :
+        HasDerivAt
+          (fun s : ℝ => sqCEGradT α t (sqSimplex (coordLine u k s)) -
+            t k / (sqSimplex (coordLine u k s) k + α))
+          0 0 := by
+      convert hT_deriv.sub hsec_deriv using 1
+      ring
     have hmul := hpref.mul hbr_deriv
     have hqk0 : sqSimplex u k = 0 := by unfold sqSimplex; simp [huk]
     convert hmul using 1
@@ -1695,22 +1720,24 @@ theorem sqLoss_grad_bound {d : ℕ} (u g : Fin d → ℝ) (hu : 0 < normSq u)
           (2 * u k / normSq u) * ((if j = k then g j else 0) - sqSimplex u j * g j) := by
       intro j; unfold sqJac
       by_cases hjk : j = k
-      · subst hjk; rw [if_pos rfl, if_pos rfl]; ring
-      · rw [if_neg hjk, if_neg hjk]; ring
+      · subst hjk; rw [ite_eq_left rfl, ite_eq_left rfl]; ring
+      · rw [ite_eq_right hjk, ite_eq_right hjk]; ring
     rw [Finset.sum_congr rfl fun j _ => hterm j, ← Finset.mul_sum, Finset.sum_sub_distrib]
     have hsingle : (∑ j : Fin d, if j = k then g j else 0) = g k := by
       rw [Finset.sum_eq_single k (fun j _ hjk => by simp [hjk]) (fun h => absurd (Finset.mem_univ k) h)]
       simp
     rw [hsingle]
     congr 1
-    have hgk : g k = ∑ j : Fin d, sqSimplex u j * g k := by
-      rw [← Finset.sum_mul, hq.2, one_mul]
-    rw [hgk, ← Finset.sum_sub_distrib]
-    have hrew : ∀ j : Fin d, sqSimplex u j * g k - sqSimplex u j * g j = sqSimplex u j * (g k - g j) :=
-      fun j => by ring
-    rw [Finset.sum_congr rfl fun j _ => hrew j,
-        ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ k)]
-    simp
+    calc g k - ∑ j : Fin d, sqSimplex u j * g j
+        = (∑ j : Fin d, sqSimplex u j * g k) - ∑ j : Fin d, sqSimplex u j * g j := by
+            rw [← Finset.sum_mul, hq.2, one_mul]
+      _ = ∑ j : Fin d, (sqSimplex u j * g k - sqSimplex u j * g j) := by
+            rw [Finset.sum_sub_distrib]
+      _ = ∑ j : Fin d, sqSimplex u j * (g k - g j) :=
+            Finset.sum_congr rfl fun j _ => by ring
+      _ = ∑ j ∈ Finset.univ.erase k, sqSimplex u j * (g k - g j) := by
+            rw [← Finset.add_sum_erase Finset.univ (fun j => sqSimplex u j * (g k - g j)) (Finset.mem_univ k)]
+            simp
   have hosc_bound :
       |∑ j ∈ Finset.univ.erase k, sqSimplex u j * (g k - g j)| ≤
         (1 - sqSimplex u k) * (gmax - gmin) := by
@@ -1770,8 +1797,8 @@ theorem affine_energy_bounds {d : ℕ} (m q : Fin d → ℝ) (hq : IsSimplex q)
     intro k
     refine ⟨⟨fun i => ?_, ?_⟩, ?_⟩
     · by_cases hik : i = k
-      · unfold basisVec; rw [if_pos hik]; norm_num
-      · unfold basisVec; rw [if_neg hik]
+      · unfold basisVec; rw [ite_eq_left hik]; norm_num
+      · unfold basisVec; rw [ite_eq_right hik]
     · unfold basisVec
       rw [Finset.sum_eq_single k (fun i _ hik => by simp [hik]) (fun h => absurd (Finset.mem_univ k) h)]
       simp
@@ -1801,8 +1828,8 @@ theorem sqJac_frob_sq {d : ℕ} (u : Fin d → ℝ) (hu : 0 < normSq u) :
       intro j
       unfold sqJac sqSimplex
       by_cases hjk : j = k
-      · subst hjk; rw [if_pos rfl, if_pos rfl, if_pos rfl]; field_simp [hu.ne']; ring
-      · rw [if_neg hjk, if_neg hjk, if_neg hjk]; field_simp [hu.ne']; ring
+      · subst hjk; rw [ite_eq_left rfl, ite_eq_left rfl]; ring
+      · rw [ite_eq_right hjk, ite_eq_right hjk]; ring
     rw [Finset.sum_congr rfl fun j _ => hterm j, ← Finset.mul_sum,
         Finset.sum_add_distrib, Finset.sum_sub_distrib]
     have h1 : (∑ j : Fin d, if j = k then (1 : ℝ) else 0) = 1 := by
@@ -1813,7 +1840,6 @@ theorem sqJac_frob_sq {d : ℕ} (u : Fin d → ℝ) (hu : 0 < normSq u) :
           Finset.sum_eq_single k (fun j _ hjk => by simp [hjk]) (fun h => absurd (Finset.mem_univ k) h)]
       simp
     rw [h1, h2]
-    dsimp [S2]
   rw [Finset.sum_congr rfl fun k _ => hcol k]
   have hexp : ∀ k : Fin d,
       (4 / normSq u) * sqSimplex u k * (1 - 2 * sqSimplex u k + S2) =
@@ -1896,8 +1922,8 @@ theorem softmaxJac_frob_sq {d : ℕ} (u : Fin d → ℝ) :
       unfold softmaxJac
       dsimp [s]
       by_cases hjk : j = k
-      · subst hjk; rw [if_pos rfl, if_pos rfl, if_pos rfl]; ring
-      · rw [if_neg hjk, if_neg hjk, if_neg hjk]; ring
+      · subst hjk; rw [ite_eq_left rfl, ite_eq_left rfl]; ring
+      · rw [ite_eq_right hjk, ite_eq_right hjk]; ring
     rw [Finset.sum_congr rfl fun j _ => hterm j, ← Finset.mul_sum,
         Finset.sum_add_distrib, Finset.sum_sub_distrib]
     have h1 : (∑ j : Fin d, if j = k then (1 : ℝ) else 0) = 1 := by
@@ -2258,7 +2284,7 @@ private lemma lse_partial {d : ℕ} (hd : 0 < d) (u : Fin d → ℝ) (k : Fin d)
     funext fun s => by unfold lse; rw [hsum_eq s]
   rw [hfun]
   have hinner : HasDerivAt (fun s : ℝ => Real.exp s + C) (Real.exp (u k)) (u k) := by
-    simpa using (Real.hasDerivAt_exp (u k)).add (hasDerivAt_const (u k) C)
+    simpa using Real.hasDerivAt_exp (u k)
   have hpos : Real.exp (u k) + C ≠ 0 := by rw [hsum_at]; exact (sum_exp_pos hd u).ne'
   have hlog := hinner.log hpos
   convert hlog using 1
@@ -2284,7 +2310,7 @@ theorem softmaxCE_partial {d : ℕ} (hd : 0 < d) (t u : Fin d → ℝ) (k : Fin 
       simp [coordLine, hik]
   have hdot : HasDerivAt (fun s : ℝ => dot t (coordLine u k s)) (t k) (u k) := by
     rw [show (fun s : ℝ => dot t (coordLine u k s)) = fun s => t k * s + C from funext hdot_eq]
-    simpa using ((hasDerivAt_id (u k)).const_mul (t k)).add (hasDerivAt_const (u k) C)
+    simpa using (hasDerivAt_id (u k)).const_mul (t k)
   exact ⟨hlse.sub hdot, softmax_pos hd u k⟩
 
 /-- **Theorem 30 (`softmaxCE_firstOrderGap`)**:
@@ -2331,7 +2357,7 @@ theorem softmaxCE_firstOrderGap {d : ℕ} (hd : 0 < d) (t u v : Fin d → ℝ) :
     have hneg_le : (∑ k : Fin d, softmax u k * Real.log (softmax v k / softmax u k)) ≤ 0 := by
       calc (∑ k : Fin d, softmax u k * Real.log (softmax v k / softmax u k))
           ≤ ∑ k : Fin d, (softmax v k - softmax u k) := Finset.sum_le_sum fun k _ => hterm k
-        _ = (∑ k : Fin d, softmax v k) - ∑ k : Fin d, softmax u k := Finset.sum_sub_distrib
+        _ = (∑ k : Fin d, softmax v k) - ∑ k : Fin d, softmax u k := by rw [Finset.sum_sub_distrib]
         _ = 0 := by rw [softmax_sum_one hd v, softmax_sum_one hd u, sub_self]
     have hneg_eq :
         (∑ k : Fin d, softmax u k * Real.log (softmax v k / softmax u k)) =
@@ -2401,7 +2427,7 @@ private lemma softmax_partial {d : ℕ} (hd : 0 < d) (u : Fin d → ℝ) (j k : 
   have hsum_at : Real.exp (u k) + C = ∑ i : Fin d, Real.exp (u i) := by
     have h := hsum_eq (u k); rw [coordLine_self] at h; exact h.symm
   have hden : HasDerivAt (fun s : ℝ => Real.exp s + C) (Real.exp (u k)) (u k) := by
-    simpa using (Real.hasDerivAt_exp (u k)).add (hasDerivAt_const (u k) C)
+    simpa using Real.hasDerivAt_exp (u k)
   have hZ_pos : 0 < ∑ i : Fin d, Real.exp (u i) := sum_exp_pos hd u
   have hden_ne : Real.exp (u k) + C ≠ 0 := by rw [hsum_at]; exact hZ_pos.ne'
   by_cases hjk : j = k
@@ -2412,16 +2438,15 @@ private lemma softmax_partial {d : ℕ} (hd : 0 < d) (u : Fin d → ℝ) (j k : 
     have hdiv := (Real.hasDerivAt_exp (u j)).div hden hden_ne
     convert hdiv using 1
     unfold softmaxJac softmax
-    rw [hsum_at, if_pos rfl]
+    rw [hsum_at, ite_eq_left rfl]
     field_simp [hZ_pos.ne']
-    ring
   · have hfun : (fun s : ℝ => softmax (coordLine u k s) j) = fun s => Real.exp (u j) / (Real.exp s + C) :=
       funext fun s => by unfold softmax; rw [hsum_eq s]; simp [coordLine, hjk]
     rw [hfun]
     have hdiv := (hasDerivAt_const (u k) (Real.exp (u j))).div hden hden_ne
     convert hdiv using 1
     unfold softmaxJac softmax
-    rw [hsum_at, if_neg hjk]
+    rw [hsum_at, ite_eq_right hjk]
     field_simp [hZ_pos.ne']
     ring
 
@@ -2446,8 +2471,8 @@ theorem uniformKL_logit_grad {d : ℕ} (hd : 0 < d) (v u : Fin d → ℝ) (lam :
           softmax u k * ((if j = k then v j else 0) - v j * softmax u j) := by
       intro j; unfold softmaxJac
       by_cases hjk : j = k
-      · subst hjk; rw [if_pos rfl, if_pos rfl]; ring
-      · rw [if_neg hjk, if_neg hjk]; ring
+      · subst hjk; rw [ite_eq_left rfl, ite_eq_left rfl]; ring
+      · rw [ite_eq_right hjk, ite_eq_right hjk]; ring
     rw [Finset.sum_congr rfl fun j _ => hterm j, ← Finset.mul_sum, Finset.sum_sub_distrib]
     have hsingle : (∑ j : Fin d, if j = k then v j else 0) = v k := by
       rw [Finset.sum_eq_single k (fun j _ hjk => by simp [hjk]) (fun h => absurd (Finset.mem_univ k) h)]
@@ -2471,7 +2496,11 @@ theorem uniformKL_logit_grad {d : ℕ} (hd : 0 < d) (v u : Fin d → ℝ) (lam :
       rw [show (fun s : ℝ => (1 / (d : ℝ)) * ∑ i : Fin d, coordLine u k s i) =
             fun s => (1 / (d : ℝ)) * (s + C) from funext fun s => by rw [hsum_eq s]]
       simpa using ((hasDerivAt_id (u k)).add (hasDerivAt_const (u k) C)).const_mul (1 / (d : ℝ))
-    simpa using (hlse.sub hlin).sub (hasDerivAt_const (u k) (Real.log (d : ℝ)))
+    have hsub :
+        HasDerivAt
+          (fun s : ℝ => lse (coordLine u k s) - (1 / (d : ℝ)) * ∑ i : Fin d, coordLine u k s i)
+          (softmax u k - 1 / (d : ℝ)) (u k) := hlse.sub hlin
+    simpa using hsub
   exact hdot_deriv.add (hukl_deriv.const_mul lam)
 
 /-- **Theorem 34 (`uniformKL_stationary_floor`)**:
@@ -2497,7 +2526,10 @@ theorem uniformKL_stationary_floor {d : ℕ} (hd : 0 < d) (v u : Fin d → ℝ)
     simpa using h
   have hs_pos : 0 < softmax u k := softmax_pos hd u k
   have hR_nn : 0 ≤ R := by dsimp [R]; linarith [(hv k).1, (hv k).2]
-  have hid : softmax u k * (lam + v k - dot v (softmax u)) = lam / (d : ℝ) := by linarith [hstat]
+  have hid : softmax u k * (lam + v k - dot v (softmax u)) = lam / (d : ℝ) := by
+    have hrew : softmax u k * (lam + v k - dot v (softmax u)) - lam / (d : ℝ) =
+        softmax u k * (v k - dot v (softmax u)) + lam * (softmax u k - 1 / (d : ℝ)) := by ring
+    linarith [hstat, hrew]
   have hden_pos : 0 < lam + v k - dot v (softmax u) := by
     by_contra hle
     have hnp : softmax u k * (lam + v k - dot v (softmax u)) ≤ 0 :=
@@ -2505,19 +2537,21 @@ theorem uniformKL_stationary_floor {d : ℕ} (hd : 0 < d) (v u : Fin d → ℝ)
     have hrhs : 0 < lam / (d : ℝ) := div_pos hlam hdR
     linarith [hid, hnp, hrhs]
   have hv_gap : v k - dot v (softmax u) ≤ R * (1 - softmax u k) := by
-    have hvk : v k = ∑ i : Fin d, softmax u i * v k := by
-      rw [← Finset.sum_mul, softmax_sum_one hd u, one_mul]
-    have hdot_comm : dot v (softmax u) = ∑ i : Fin d, softmax u i * v i := by
-      unfold dot
-      refine Finset.sum_congr rfl fun i _ => mul_comm _ _
     have hrew : v k - dot v (softmax u) =
         ∑ i ∈ Finset.univ.erase k, softmax u i * (v k - v i) := by
-      rw [hvk, hdot_comm, ← Finset.sum_sub_distrib]
-      have h1 : ∀ i : Fin d, softmax u i * v k - softmax u i * v i = softmax u i * (v k - v i) :=
-        fun i => by ring
-      rw [Finset.sum_congr rfl fun i _ => h1 i,
-          ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ k)]
-      simp
+      calc v k - dot v (softmax u)
+          = (∑ i : Fin d, softmax u i * v k) - ∑ i : Fin d, softmax u i * v i := by
+              rw [← Finset.sum_mul, softmax_sum_one hd u, one_mul]
+              congr 1
+              unfold dot
+              exact Finset.sum_congr rfl fun i _ => mul_comm _ _
+        _ = ∑ i : Fin d, (softmax u i * v k - softmax u i * v i) := by
+              rw [Finset.sum_sub_distrib]
+        _ = ∑ i : Fin d, softmax u i * (v k - v i) :=
+              Finset.sum_congr rfl fun i _ => by ring
+        _ = ∑ i ∈ Finset.univ.erase k, softmax u i * (v k - v i) := by
+              rw [← Finset.add_sum_erase Finset.univ (fun i => softmax u i * (v k - v i)) (Finset.mem_univ k)]
+              simp
     rw [hrew]
     calc (∑ i ∈ Finset.univ.erase k, softmax u i * (v k - v i))
         ≤ ∑ i ∈ Finset.univ.erase k, softmax u i * R := by
@@ -2614,13 +2648,13 @@ private def swapFin {d : ℕ} (i j : Fin d) : Fin d ≃ Fin d where
   invFun x := if x = i then j else if x = j then i else x
   left_inv x := by
     by_cases hxi : x = i
-    · subst hxi; by_cases hij : i = j <;> simp [hij]
+    · subst hxi; simp
     · by_cases hxj : x = j
       · subst hxj; simp [hxi]
       · simp [hxi, hxj]
   right_inv x := by
     by_cases hxi : x = i
-    · subst hxi; by_cases hij : i = j <;> simp [hij]
+    · subst hxi; simp
     · by_cases hxj : x = j
       · subst hxj; simp [hxi]
       · simp [hxi, hxj]
@@ -2714,7 +2748,8 @@ theorem invariant_input_constant {d D : ℕ} (hd : 0 < d) (P : Matrix (Fin d) (F
       linarith [hpos, hsum]
     rw [hsum]
     have hdR : (d : ℝ) ≠ 0 := (Nat.cast_pos.mpr hd).ne'
-    field_simp [hdR, hsq_ne]
+    rw [div_eq_div_iff (mul_ne_zero hdR hsq_ne) hdR]
+    ring
   exact ⟨hconst, hsoft, hsq⟩
 
 private lemma softmax_permAction {d : ℕ} (π : Fin d ≃ Fin d) (s : Fin d → ℝ) :

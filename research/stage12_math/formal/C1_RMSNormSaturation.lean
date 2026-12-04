@@ -250,14 +250,14 @@ private lemma sum_ite_single {K : ℕ} (k₀ : Fin K) (v : ℝ) :
   rw [← Finset.add_sum_erase Finset.univ (fun k => if k = k₀ then v else 0) (Finset.mem_univ k₀)]
   have h0 : ∑ k ∈ Finset.univ.erase k₀, (if k = k₀ then v else 0) = 0 := by
     refine Finset.sum_eq_zero fun k hk => ?_
-    exact if_neg (Finset.mem_erase.mp hk).1
-  rw [if_pos rfl, h0, add_zero]
+    exact ite_eq_right (Finset.mem_erase.mp hk).1
+  rw [ite_eq_left rfl, h0, add_zero]
 
 private def pair2 (x y : ℝ) : Fin 2 → ℝ := fun i => if i = 0 then x else y
 
-private lemma pair2_zero (x y : ℝ) : pair2 x y 0 = x := if_pos rfl
+private lemma pair2_zero (x y : ℝ) : pair2 x y 0 = x := ite_eq_left rfl
 
-private lemma pair2_one (x y : ℝ) : pair2 x y 1 = y := if_neg (by decide)
+private lemma pair2_one (x y : ℝ) : pair2 x y 1 = y := ite_eq_right (by decide)
 
 private lemma eucNormSq_pair2 (x y : ℝ) : eucNormSq (pair2 x y) = x ^ 2 + y ^ 2 := by
   unfold eucNormSq
@@ -266,7 +266,9 @@ private lemma eucNormSq_pair2 (x y : ℝ) : eucNormSq (pair2 x y) = x ^ 2 + y ^ 
 private lemma eucNormSq_pair2_sub (x₁ y₁ x₂ y₂ : ℝ) :
     eucNormSq (fun i => pair2 x₁ y₁ i - pair2 x₂ y₂ i) = (x₁ - x₂) ^ 2 + (y₁ - y₂) ^ 2 := by
   unfold eucNormSq
-  rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one]
+  rw [Fin.sum_univ_two]
+  dsimp only
+  rw [pair2_zero, pair2_zero, pair2_one, pair2_one]
 
 private lemma eucDot_comm {D : ℕ} (x y : Fin D → ℝ) : eucDot x y = eucDot y x := by
   unfold eucDot
@@ -543,7 +545,7 @@ theorem ray_circle_or_ellipse {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
     ring
   have hspan : γ = fun i => eucDot γ e * e i + eucDot γ v * v i := by
     funext i
-    rw [hγ_eq, hdot_e, hdot_v]
+    rw [hdot_e, hdot_v, hγ_eq]
     dsimp only [e, v]
     have h1 : Real.sqrt (D : ℝ) * A / ρ * (p i / A) = Real.sqrt (D : ℝ) / ρ * p i := by
       rw [div_mul_div_comm]
@@ -647,7 +649,6 @@ theorem collinear_ray_cases {D : ℕ} (hD : 0 < D) (h₀ r : Fin D → ℝ)
       unfold rmsRay rmsNorm
       rw [hsqrt, hdecomp, hp0]
       simp only [Pi.zero_apply, zero_add]
-      dsimp only [v]
       have hune : z - rayCenter h₀ r ≠ 0 := ne_of_gt hu
       rw [div_eq_iff (mul_ne_zero hbne hune)]
       have hc : Real.sqrt (D : ℝ) * (r i / b) * (b * (z - rayCenter h₀ r)) =
@@ -672,7 +673,6 @@ theorem collinear_ray_cases {D : ℕ} (hD : 0 < D) (h₀ r : Fin D → ℝ)
       unfold rmsRay rmsNorm
       rw [hsqrt, hdecomp, hp0]
       simp only [Pi.zero_apply, zero_add]
-      dsimp only [v]
       have hune : rayCenter h₀ r - z ≠ 0 := ne_of_gt hu
       rw [div_eq_iff (mul_ne_zero hbne hune)]
       have hc : -(Real.sqrt (D : ℝ) * (r i / b)) * (b * (rayCenter h₀ r - z)) =
@@ -687,7 +687,6 @@ theorem collinear_ray_cases {D : ℕ} (hD : 0 < D) (h₀ r : Fin D → ℝ)
       rw [hp_nsq, hp0]
       simp
   · intro ε hε z
-    dsimp only
     set u := z - rayCenter h₀ r
     set C := (D : ℝ) * ε
     set ρ := rayDenom ε h₀ r z
@@ -771,6 +770,138 @@ theorem collinear_ray_cases {D : ℕ} (hD : 0 < D) (h₀ r : Fin D → ℝ)
       nlinarith
     exact ⟨hray, hcoeff, hspeed, hstrict⟩
 
+private lemma ray_dq_scalar_bounds {B rsq u ρ ρt t : ℝ}
+    (hBpos : 0 < B) (hrsq : 0 ≤ rsq) (hρ_ge : B ≤ ρ) (hρt_ge : B ≤ ρt)
+    (ht1 : |t| ≤ 1) (hdiff_sq : ρt ^ 2 - ρ ^ 2 = rsq * (2 * u + t) * t) :
+    |1 / ρt - 1 / ρ| ≤ (rsq * (2 * |u| + 1) / (2 * B ^ 3)) * |t| ∧
+    |-(rsq * (2 * u + t)) / (ρ * ρt * (ρ + ρt)) + rsq * u / ρ ^ 3| ≤
+      (rsq * (|u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) +
+        |u| * (rsq * (2 * |u| + 1)) + ρ ^ 2) / (2 * B ^ 5)) * |t| := by
+  have hρpos : 0 < ρ := lt_of_lt_of_le hBpos hρ_ge
+  have hρtpos : 0 < ρt := lt_of_lt_of_le hBpos hρt_ge
+  have hρne : ρ ≠ 0 := ne_of_gt hρpos
+  have hρtne : ρt ≠ 0 := ne_of_gt hρtpos
+  have hsum_pos : 0 < ρ + ρt := add_pos hρpos hρtpos
+  have hsum_ge : 2 * B ≤ ρ + ρt := by linarith only [hρ_ge, hρt_ge]
+  have hsum_ne : ρ + ρt ≠ 0 := ne_of_gt hsum_pos
+  have hdiff_lin : ρt - ρ = rsq * (2 * u + t) * t / (ρ + ρt) := by
+    rw [eq_div_iff hsum_ne]
+    calc (ρt - ρ) * (ρ + ρt) = ρt ^ 2 - ρ ^ 2 := by ring
+      _ = rsq * (2 * u + t) * t := hdiff_sq
+  have h2u_le : |2 * u + t| ≤ 2 * |u| + 1 := by
+    have htri := abs_add_le_aux (2 * u) t
+    have h2 : |2 * u| = 2 * |u| := by
+      rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+    linarith only [htri, h2, ht1]
+  have hprod_le : rsq * |2 * u + t| * |t| ≤ rsq * (2 * |u| + 1) * |t| :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2u_le hrsq) (abs_nonneg t)
+  have hprod_nn : 0 ≤ rsq * |2 * u + t| * |t| :=
+    mul_nonneg (mul_nonneg hrsq (abs_nonneg _)) (abs_nonneg t)
+  have h2B_pos : 0 < 2 * B := mul_pos (by norm_num) hBpos
+  have hc₁_le : |1 / ρt - 1 / ρ| ≤ (rsq * (2 * |u| + 1) / (2 * B ^ 3)) * |t| := by
+    have hden1 : ρ * ρt * (ρ + ρt) ≠ 0 := mul_ne_zero (mul_ne_zero hρne hρtne) hsum_ne
+    have hc₁_eq : 1 / ρt - 1 / ρ = -(rsq * (2 * u + t) * t) / (ρ * ρt * (ρ + ρt)) := by
+      rw [eq_div_iff hden1, sub_mul]
+      have ha : 1 / ρt * (ρ * ρt * (ρ + ρt)) = ρ * (ρ + ρt) := by
+        calc 1 / ρt * (ρ * ρt * (ρ + ρt)) = (1 / ρt * ρt) * (ρ * (ρ + ρt)) := by ring
+          _ = ρ * (ρ + ρt) := by rw [div_mul_cancel₀ _ hρtne, one_mul]
+      have hb : 1 / ρ * (ρ * ρt * (ρ + ρt)) = ρt * (ρ + ρt) := by
+        calc 1 / ρ * (ρ * ρt * (ρ + ρt)) = (1 / ρ * ρ) * (ρt * (ρ + ρt)) := by ring
+          _ = ρt * (ρ + ρt) := by rw [div_mul_cancel₀ _ hρne, one_mul]
+      rw [ha, hb]
+      calc ρ * (ρ + ρt) - ρt * (ρ + ρt) = -(ρt ^ 2 - ρ ^ 2) := by ring
+        _ = -(rsq * (2 * u + t) * t) := by rw [hdiff_sq]
+    have hden_pos : 0 < ρ * ρt * (ρ + ρt) := mul_pos (mul_pos hρpos hρtpos) hsum_pos
+    have hden_ge : 2 * B ^ 3 ≤ ρ * ρt * (ρ + ρt) := by
+      have h2 : B ^ 2 ≤ ρ * ρt := by
+        calc B ^ 2 = B * B := by ring
+          _ ≤ ρ * ρt := mul_le_mul hρ_ge hρt_ge (le_of_lt hBpos) (le_of_lt hρpos)
+      calc 2 * B ^ 3 = B ^ 2 * (2 * B) := by ring
+        _ ≤ (ρ * ρt) * (ρ + ρt) :=
+            mul_le_mul h2 hsum_ge (le_of_lt h2B_pos) (le_of_lt (mul_pos hρpos hρtpos))
+    have hB3_pos : 0 < 2 * B ^ 3 := mul_pos (by norm_num) (pow_pos hBpos 3)
+    rw [hc₁_eq, abs_div, abs_neg, abs_mul, abs_mul, abs_of_nonneg hrsq,
+      abs_of_nonneg (le_of_lt hden_pos),
+      show rsq * (2 * |u| + 1) / (2 * B ^ 3) * |t| =
+        rsq * (2 * |u| + 1) * |t| / (2 * B ^ 3) by ring,
+      div_le_div_iff₀ hden_pos hB3_pos]
+    exact mul_le_mul hprod_le hden_ge (le_of_lt hB3_pos) (le_trans hprod_nn hprod_le)
+  have hc₂_le :
+      |-(rsq * (2 * u + t)) / (ρ * ρt * (ρ + ρt)) + rsq * u / ρ ^ 3| ≤
+        (rsq * (|u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) +
+          |u| * (rsq * (2 * |u| + 1)) + ρ ^ 2) / (2 * B ^ 5)) * |t| := by
+    have hden_pos : 0 < ρ ^ 3 * ρt * (ρ + ρt) :=
+      mul_pos (mul_pos (pow_pos hρpos 3) hρtpos) hsum_pos
+    have hden_ne : ρ ^ 3 * ρt * (ρ + ρt) ≠ 0 := ne_of_gt hden_pos
+    have hc₂_eq :
+        -(rsq * (2 * u + t)) / (ρ * ρt * (ρ + ρt)) + rsq * u / ρ ^ 3 =
+          rsq * (u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2) - t * ρ ^ 2) /
+            (ρ ^ 3 * ρt * (ρ + ρt)) := by
+      rw [eq_div_iff hden_ne, add_mul]
+      have ha : -(rsq * (2 * u + t)) / (ρ * ρt * (ρ + ρt)) * (ρ ^ 3 * ρt * (ρ + ρt)) =
+          -(rsq * (2 * u + t)) * ρ ^ 2 := by
+        have hfac : ρ ^ 3 * ρt * (ρ + ρt) = (ρ * ρt * (ρ + ρt)) * ρ ^ 2 := by ring
+        rw [hfac, ← mul_assoc, div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero hρne hρtne) hsum_ne)]
+      have hb : rsq * u / ρ ^ 3 * (ρ ^ 3 * ρt * (ρ + ρt)) = rsq * u * (ρt * (ρ + ρt)) := by
+        have hfac : ρ ^ 3 * ρt * (ρ + ρt) = ρ ^ 3 * (ρt * (ρ + ρt)) := by ring
+        rw [hfac, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero 3 hρne)]
+      rw [ha, hb]; ring
+    have hdl_le : |ρt - ρ| ≤ (rsq * (2 * |u| + 1) / (2 * B)) * |t| := by
+      rw [hdiff_lin, abs_div, abs_mul, abs_mul, abs_of_nonneg hrsq,
+        abs_of_nonneg (le_of_lt hsum_pos),
+        show rsq * (2 * |u| + 1) / (2 * B) * |t| = rsq * (2 * |u| + 1) * |t| / (2 * B) by ring,
+        div_le_div_iff₀ hsum_pos h2B_pos]
+      exact mul_le_mul hprod_le hsum_ge (le_of_lt h2B_pos) (le_trans hprod_nn hprod_le)
+    have hds_le : |ρt ^ 2 - ρ ^ 2| ≤ rsq * (2 * |u| + 1) * |t| := by
+      rw [hdiff_sq, abs_mul, abs_mul, abs_of_nonneg hrsq]
+      exact hprod_le
+    have hnum_le :
+        |u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2) - t * ρ ^ 2| ≤
+          (|u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) +
+            |u| * (rsq * (2 * |u| + 1)) + ρ ^ 2) * |t| := by
+      have ht1' : |u * ρ * (ρt - ρ)| ≤ |u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) * |t| := by
+        rw [abs_mul, abs_mul, abs_of_nonneg (le_of_lt hρpos)]
+        have h := mul_le_mul_of_nonneg_left hdl_le (mul_nonneg (abs_nonneg u) (le_of_lt hρpos))
+        have hr : |u| * ρ * (rsq * (2 * |u| + 1) / (2 * B) * |t|) =
+            |u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) * |t| := by ring
+        exact le_trans h (le_of_eq hr)
+      have ht2' : |u * (ρt ^ 2 - ρ ^ 2)| ≤ |u| * (rsq * (2 * |u| + 1)) * |t| := by
+        rw [abs_mul]
+        have h := mul_le_mul_of_nonneg_left hds_le (abs_nonneg u)
+        have hr : |u| * (rsq * (2 * |u| + 1) * |t|) = |u| * (rsq * (2 * |u| + 1)) * |t| := by ring
+        exact le_trans h (le_of_eq hr)
+      have ht3' : |t * ρ ^ 2| = ρ ^ 2 * |t| := by
+        rw [abs_mul, abs_of_nonneg (sq_nonneg ρ), mul_comm]
+      have htri1 := abs_sub_le_aux (u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2)) (t * ρ ^ 2)
+      have htri2 := abs_add_le_aux (u * ρ * (ρt - ρ)) (u * (ρt ^ 2 - ρ ^ 2))
+      have hsum_r :
+          |u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) * |t| +
+            |u| * (rsq * (2 * |u| + 1)) * |t| + ρ ^ 2 * |t| =
+          (|u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) +
+            |u| * (rsq * (2 * |u| + 1)) + ρ ^ 2) * |t| := by ring
+      linarith only [htri1, htri2, ht1', ht2', ht3', hsum_r]
+    have hden_ge : 2 * B ^ 5 ≤ ρ ^ 3 * ρt * (ρ + ρt) := by
+      have h3 : B ^ 3 ≤ ρ ^ 3 := pow_le_pow_left₀ (le_of_lt hBpos) hρ_ge 3
+      have h4 : B ^ 4 ≤ ρ ^ 3 * ρt := by
+        calc B ^ 4 = B ^ 3 * B := by ring
+          _ ≤ ρ ^ 3 * ρt := mul_le_mul h3 hρt_ge (le_of_lt hBpos) (pow_nonneg (le_of_lt hρpos) 3)
+      calc 2 * B ^ 5 = B ^ 4 * (2 * B) := by ring
+        _ ≤ (ρ ^ 3 * ρt) * (ρ + ρt) :=
+            mul_le_mul h4 hsum_ge (le_of_lt h2B_pos)
+              (mul_nonneg (pow_nonneg (le_of_lt hρpos) 3) (le_of_lt hρtpos))
+    have hB5_pos : 0 < 2 * B ^ 5 := mul_pos (by norm_num) (pow_pos hBpos 5)
+    rw [hc₂_eq, abs_div, abs_mul, abs_of_nonneg hrsq, abs_of_nonneg (le_of_lt hden_pos),
+      show rsq * (|u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) +
+            |u| * (rsq * (2 * |u| + 1)) + ρ ^ 2) / (2 * B ^ 5) * |t| =
+        rsq * ((|u| * ρ * (rsq * (2 * |u| + 1) / (2 * B)) +
+            |u| * (rsq * (2 * |u| + 1)) + ρ ^ 2) * |t|) / (2 * B ^ 5) by ring,
+      div_le_div_iff₀ hden_pos hB5_pos]
+    have hmul_num := mul_le_mul_of_nonneg_left hnum_le hrsq
+    have hnn : 0 ≤ rsq * |u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2) - t * ρ ^ 2| :=
+      mul_nonneg hrsq (abs_nonneg _)
+    exact mul_le_mul hmul_num hden_ge (le_of_lt hB5_pos) (le_trans hnn hmul_num)
+  exact ⟨hc₁_le, hc₂_le⟩
+
 /-- **Theorem 4 (`ray_difference_quotient_tendsto`)**:
 Whenever `B² = ‖rayPerp h₀ r‖₂² + D·ε > 0` and `r ≠ 0`, the Euclidean vector difference
 quotient `(rmsRay ε h₀ r (z + t) - rmsRay ε h₀ r z) / t` converges in Euclidean norm to
@@ -796,13 +927,14 @@ theorem ray_difference_quotient_tendsto {D : ℕ} (ε : ℝ)
     dsimp only [ρ, rayDenom, B]
     apply Real.sqrt_le_sqrt
     rw [hρsq_z]
-    linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)]
+    linarith only [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)]
   have hρpos : 0 < ρ := lt_of_lt_of_le hBpos hρ_ge_B
   have hρne : ρ ≠ 0 := ne_of_gt hρpos
+  have hρsq_nn : 0 ≤ eucNormSq (rayVec h₀ r z) + (D : ℝ) * ε := by
+    rw [hρsq_z]; exact le_of_lt (add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)))
   have hρsq : ρ ^ 2 = Bsq + eucNormSq r * u ^ 2 := by
     dsimp only [ρ, rayDenom]
-    rw [Real.sq_sqrt (by rw [hρsq_z]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)]),
-      hρsq_z]
+    rw [Real.sq_sqrt hρsq_nn, hρsq_z]
   have hdecomp_z : rayVec h₀ r z = fun i => p i + u * r i :=
     (centered_ray_decomposition ε h₀ r hr z).2.1
   set M₁ : ℝ := eucNormSq r * (2 * |u| + 1) / (2 * B ^ 3)
@@ -810,22 +942,25 @@ theorem ray_difference_quotient_tendsto {D : ℕ} (ε : ℝ)
     (|u| * ρ * (eucNormSq r * (2 * |u| + 1) / (2 * B)) +
       |u| * (eucNormSq r * (2 * |u| + 1)) + ρ ^ 2) / (2 * B ^ 5)
   set M : ℝ := d * (M₁ * eucNorm r + M₂ * eucNorm (rayVec h₀ r z))
+  have h2u1_nn : 0 ≤ 2 * |u| + 1 := by linarith only [abs_nonneg u]
   have hM₁_nn : 0 ≤ M₁ :=
-    div_nonneg (mul_nonneg (eucNormSq_nonneg r) (by linarith [abs_nonneg u])) (by positivity)
+    div_nonneg (mul_nonneg (eucNormSq_nonneg r) h2u1_nn)
+      (mul_nonneg (by norm_num) (pow_nonneg (le_of_lt hBpos) 3))
   have hM₂_nn : 0 ≤ M₂ := by
-    apply div_nonneg _ (by positivity)
+    apply div_nonneg _ (mul_nonneg (by norm_num) (pow_nonneg (le_of_lt hBpos) 5))
     apply mul_nonneg (eucNormSq_nonneg r)
     have ht1 : 0 ≤ |u| * ρ * (eucNormSq r * (2 * |u| + 1) / (2 * B)) :=
       mul_nonneg (mul_nonneg (abs_nonneg u) (le_of_lt hρpos))
-        (div_nonneg (mul_nonneg (eucNormSq_nonneg r) (by linarith [abs_nonneg u])) (by linarith))
+        (div_nonneg (mul_nonneg (eucNormSq_nonneg r) h2u1_nn) (mul_nonneg (by norm_num) (le_of_lt hBpos)))
     have ht2 : 0 ≤ |u| * (eucNormSq r * (2 * |u| + 1)) :=
-      mul_nonneg (abs_nonneg u) (mul_nonneg (eucNormSq_nonneg r) (by linarith [abs_nonneg u]))
-    linarith [sq_nonneg ρ]
+      mul_nonneg (abs_nonneg u) (mul_nonneg (eucNormSq_nonneg r) h2u1_nn)
+    exact add_nonneg (add_nonneg ht1 ht2) (sq_nonneg ρ)
   have hM_nn : 0 ≤ M :=
     mul_nonneg hd_nonneg (add_nonneg (mul_nonneg hM₁_nn (eucNorm_nonneg r))
       (mul_nonneg hM₂_nn (eucNorm_nonneg _)))
   intro δ hδ
-  refine ⟨min 1 (δ / (M + 1)), lt_min (by norm_num) (div_pos hδ (by linarith)), ?_⟩
+  have hM1_pos : 0 < M + 1 := by linarith only [hM_nn]
+  refine ⟨min 1 (δ / (M + 1)), lt_min (by norm_num) (div_pos hδ hM1_pos), ?_⟩
   intro t ht hlt
   have ht1 : |t| ≤ 1 := le_of_lt (lt_of_lt_of_le hlt (min_le_left _ _))
   have htδ : |t| < δ / (M + 1) := lt_of_lt_of_le hlt (min_le_right _ _)
@@ -839,21 +974,18 @@ theorem ray_difference_quotient_tendsto {D : ℕ} (ε : ℝ)
     dsimp only [ρt, rayDenom, B]
     apply Real.sqrt_le_sqrt
     rw [hρtsq_eq]
-    linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg (u + t))]
+    linarith only [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg (u + t))]
   have hρtpos : 0 < ρt := lt_of_lt_of_le hBpos hρt_ge_B
   have hρtne : ρt ≠ 0 := ne_of_gt hρtpos
+  have hρtsq_nn : 0 ≤ eucNormSq (rayVec h₀ r (z + t)) + (D : ℝ) * ε := by
+    rw [hρtsq_eq]
+    exact le_of_lt (add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg (u + t))))
   have hρtsq : ρt ^ 2 = Bsq + eucNormSq r * (u + t) ^ 2 := by
     dsimp only [ρt, rayDenom]
-    rw [Real.sq_sqrt (by rw [hρtsq_eq]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg (u + t))]),
-      hρtsq_eq]
-  have hsum_pos : 0 < ρ + ρt := add_pos hρpos hρtpos
-  have hsum_ge : 2 * B ≤ ρ + ρt := by linarith
-  have hsum_ne : ρ + ρt ≠ 0 := ne_of_gt hsum_pos
+    rw [Real.sq_sqrt hρtsq_nn, hρtsq_eq]
+  have hsum_ne : ρ + ρt ≠ 0 := ne_of_gt (add_pos hρpos hρtpos)
   have hdiff_sq : ρt ^ 2 - ρ ^ 2 = eucNormSq r * (2 * u + t) * t := by
     rw [hρtsq, hρsq]; ring
-  have hdiff_lin : ρt - ρ = eucNormSq r * (2 * u + t) * t / (ρ + ρt) := by
-    rw [eq_div_iff hsum_ne]
-    nlinarith [hdiff_sq]
   set c₁ : ℝ := 1 / ρt - 1 / ρ
   set c₂ : ℝ := -(eucNormSq r * (2 * u + t)) / (ρ * ρt * (ρ + ρt)) + eucNormSq r * u / ρ ^ 3
   have hvec_id :
@@ -891,7 +1023,7 @@ theorem ray_difference_quotient_tendsto {D : ℕ} (ε : ℝ)
       unfold rmsRayDeriv
       change d * (Bsq * r i - eucNormSq r * u * p i) / ρ ^ 3 = _
       rw [hdecomp_z]
-      have hBsq_sub : Bsq = ρ ^ 2 - eucNormSq r * u ^ 2 := by linarith [hρsq]
+      have hBsq_sub : Bsq = ρ ^ 2 - eucNormSq r * u ^ 2 := by linarith only [hρsq]
       rw [hBsq_sub, div_eq_iff (pow_ne_zero 3 hρne)]
       have hc : d * (r i / ρ - eucNormSq r * u / ρ ^ 3 * (p i + u * r i)) * ρ ^ 3 =
           d * (r i / ρ * ρ ^ 3 - (eucNormSq r * u / ρ ^ 3 * ρ ^ 3) * (p i + u * r i)) := by ring
@@ -904,117 +1036,8 @@ theorem ray_difference_quotient_tendsto {D : ℕ} (ε : ℝ)
     rw [hdq, hder]
     dsimp only [c₁, c₂]
     ring
-  have h2u_le : |2 * u + t| ≤ 2 * |u| + 1 := by
-    calc |2 * u + t| ≤ |2 * u| + |t| := abs_add_le_aux (2 * u) t
-      _ = 2 * |u| + |t| := by rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
-      _ ≤ 2 * |u| + 1 := by linarith
-  have hc₁_le : |c₁| ≤ M₁ * |t| := by
-    have hc₁_eq : c₁ = -(eucNormSq r * (2 * u + t) * t) / (ρ * ρt * (ρ + ρt)) := by
-      have hden1 : ρ * ρt * (ρ + ρt) ≠ 0 := mul_ne_zero (mul_ne_zero hρne hρtne) hsum_ne
-      rw [eq_div_iff hden1]
-      dsimp only [c₁]
-      rw [sub_mul]
-      have ha : 1 / ρt * (ρ * ρt * (ρ + ρt)) = ρ * (ρ + ρt) := by
-        calc 1 / ρt * (ρ * ρt * (ρ + ρt)) = (1 / ρt * ρt) * (ρ * (ρ + ρt)) := by ring
-          _ = ρ * (ρ + ρt) := by rw [div_mul_cancel₀ _ hρtne, one_mul]
-      have hb : 1 / ρ * (ρ * ρt * (ρ + ρt)) = ρt * (ρ + ρt) := by
-        calc 1 / ρ * (ρ * ρt * (ρ + ρt)) = (1 / ρ * ρ) * (ρt * (ρ + ρt)) := by ring
-          _ = ρt * (ρ + ρt) := by rw [div_mul_cancel₀ _ hρne, one_mul]
-      rw [ha, hb]
-      nlinarith [hdiff_sq]
-    have hden_pos : 0 < ρ * ρt * (ρ + ρt) := mul_pos (mul_pos hρpos hρtpos) hsum_pos
-    have hden_ge : 2 * B ^ 3 ≤ ρ * ρt * (ρ + ρt) := by
-      have h2 : B ^ 2 ≤ ρ * ρt := by
-        calc B ^ 2 = B * B := by ring
-          _ ≤ ρ * ρt := mul_le_mul hρ_ge_B hρt_ge_B (le_of_lt hBpos) (le_of_lt hρpos)
-      calc 2 * B ^ 3 = B ^ 2 * (2 * B) := by ring
-        _ ≤ (ρ * ρt) * (ρ + ρt) :=
-            mul_le_mul h2 hsum_ge (by linarith) (le_of_lt (mul_pos hρpos hρtpos))
-    have hB3_pos : 0 < 2 * B ^ 3 := mul_pos (by norm_num) (pow_pos hBpos 3)
-    rw [hc₁_eq, abs_div, abs_neg, abs_mul, abs_mul, abs_of_nonneg (eucNormSq_nonneg r),
-      abs_of_nonneg (le_of_lt hden_pos)]
-    dsimp only [M₁]
-    rw [show eucNormSq r * (2 * |u| + 1) / (2 * B ^ 3) * |t| =
-        eucNormSq r * (2 * |u| + 1) * |t| / (2 * B ^ 3) by ring,
-      div_le_div_iff₀ hden_pos hB3_pos]
-    have hnum_le : eucNormSq r * |2 * u + t| * |t| ≤ eucNormSq r * (2 * |u| + 1) * |t| :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2u_le (eucNormSq_nonneg r)) (abs_nonneg t)
-    have hnum_nn : 0 ≤ eucNormSq r * |2 * u + t| * |t| :=
-      mul_nonneg (mul_nonneg (eucNormSq_nonneg r) (abs_nonneg _)) (abs_nonneg t)
-    exact mul_le_mul hnum_le hden_ge (le_of_lt hB3_pos) (le_trans hnum_nn hnum_le)
-  have hc₂_le : |c₂| ≤ M₂ * |t| := by
-    have hden_pos : 0 < ρ ^ 3 * ρt * (ρ + ρt) :=
-      mul_pos (mul_pos (pow_pos hρpos 3) hρtpos) hsum_pos
-    have hden_ne : ρ ^ 3 * ρt * (ρ + ρt) ≠ 0 := ne_of_gt hden_pos
-    have hc₂_eq : c₂ = eucNormSq r * (u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2) - t * ρ ^ 2) /
-        (ρ ^ 3 * ρt * (ρ + ρt)) := by
-      rw [eq_div_iff hden_ne]
-      dsimp only [c₂]
-      rw [add_mul]
-      have ha : -(eucNormSq r * (2 * u + t)) / (ρ * ρt * (ρ + ρt)) * (ρ ^ 3 * ρt * (ρ + ρt)) =
-          -(eucNormSq r * (2 * u + t)) * ρ ^ 2 := by
-        have hfac : ρ ^ 3 * ρt * (ρ + ρt) = (ρ * ρt * (ρ + ρt)) * ρ ^ 2 := by ring
-        rw [hfac, ← mul_assoc, div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero hρne hρtne) hsum_ne)]
-      have hb : eucNormSq r * u / ρ ^ 3 * (ρ ^ 3 * ρt * (ρ + ρt)) =
-          eucNormSq r * u * (ρt * (ρ + ρt)) := by
-        have hfac : ρ ^ 3 * ρt * (ρ + ρt) = ρ ^ 3 * (ρt * (ρ + ρt)) := by ring
-        rw [hfac, ← mul_assoc, div_mul_cancel₀ _ (pow_ne_zero 3 hρne)]
-      rw [ha, hb]
-      ring
-    have hdl_le : |ρt - ρ| ≤ (eucNormSq r * (2 * |u| + 1) / (2 * B)) * |t| := by
-      rw [hdiff_lin, abs_div, abs_mul, abs_mul, abs_of_nonneg (eucNormSq_nonneg r),
-        abs_of_nonneg (le_of_lt hsum_pos),
-        show eucNormSq r * (2 * |u| + 1) / (2 * B) * |t| =
-          eucNormSq r * (2 * |u| + 1) * |t| / (2 * B) by ring,
-        div_le_div_iff₀ hsum_pos (by linarith)]
-      have h1 : eucNormSq r * |2 * u + t| * |t| ≤ eucNormSq r * (2 * |u| + 1) * |t| :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h2u_le (eucNormSq_nonneg r)) (abs_nonneg t)
-      have hnn : 0 ≤ eucNormSq r * |2 * u + t| * |t| :=
-        mul_nonneg (mul_nonneg (eucNormSq_nonneg r) (abs_nonneg _)) (abs_nonneg t)
-      exact mul_le_mul h1 hsum_ge (by linarith) (le_trans hnn h1)
-    have hds_le : |ρt ^ 2 - ρ ^ 2| ≤ eucNormSq r * (2 * |u| + 1) * |t| := by
-      rw [hdiff_sq, abs_mul, abs_mul, abs_of_nonneg (eucNormSq_nonneg r)]
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left h2u_le (eucNormSq_nonneg r)) (abs_nonneg t)
-    have hnum_le :
-        |u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2) - t * ρ ^ 2| ≤
-          (|u| * ρ * (eucNormSq r * (2 * |u| + 1) / (2 * B)) +
-            |u| * (eucNormSq r * (2 * |u| + 1)) + ρ ^ 2) * |t| := by
-      have ht1 : |u * ρ * (ρt - ρ)| ≤ |u| * ρ * (eucNormSq r * (2 * |u| + 1) / (2 * B)) * |t| := by
-        rw [abs_mul, abs_mul, abs_of_nonneg (le_of_lt hρpos)]
-        have := mul_le_mul_of_nonneg_left hdl_le (mul_nonneg (abs_nonneg u) (le_of_lt hρpos))
-        linarith
-      have ht2 : |u * (ρt ^ 2 - ρ ^ 2)| ≤ |u| * (eucNormSq r * (2 * |u| + 1)) * |t| := by
-        rw [abs_mul]
-        have := mul_le_mul_of_nonneg_left hds_le (abs_nonneg u)
-        linarith
-      have ht3 : |t * ρ ^ 2| = ρ ^ 2 * |t| := by
-        rw [abs_mul, abs_of_nonneg (sq_nonneg ρ), mul_comm]
-      have htri1 := abs_sub_le_aux (u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2)) (t * ρ ^ 2)
-      have htri2 := abs_add_le_aux (u * ρ * (ρt - ρ)) (u * (ρt ^ 2 - ρ ^ 2))
-      linarith
-    have hden_ge : 2 * B ^ 5 ≤ ρ ^ 3 * ρt * (ρ + ρt) := by
-      have h3 : B ^ 3 ≤ ρ ^ 3 := pow_le_pow_left₀ (le_of_lt hBpos) hρ_ge_B 3
-      have h4 : B ^ 4 ≤ ρ ^ 3 * ρt := by
-        calc B ^ 4 = B ^ 3 * B := by ring
-          _ ≤ ρ ^ 3 * ρt := mul_le_mul h3 hρt_ge_B (le_of_lt hBpos) (pow_nonneg (le_of_lt hρpos) 3)
-      calc 2 * B ^ 5 = B ^ 4 * (2 * B) := by ring
-        _ ≤ (ρ ^ 3 * ρt) * (ρ + ρt) :=
-            mul_le_mul h4 hsum_ge (by linarith)
-              (mul_nonneg (pow_nonneg (le_of_lt hρpos) 3) (le_of_lt hρtpos))
-    have hB5_pos : 0 < 2 * B ^ 5 := mul_pos (by norm_num) (pow_pos hBpos 5)
-    rw [hc₂_eq, abs_div, abs_mul, abs_of_nonneg (eucNormSq_nonneg r),
-      abs_of_nonneg (le_of_lt hden_pos)]
-    dsimp only [M₂]
-    rw [show eucNormSq r * (|u| * ρ * (eucNormSq r * (2 * |u| + 1) / (2 * B)) +
-          |u| * (eucNormSq r * (2 * |u| + 1)) + ρ ^ 2) / (2 * B ^ 5) * |t| =
-        eucNormSq r * ((|u| * ρ * (eucNormSq r * (2 * |u| + 1) / (2 * B)) +
-          |u| * (eucNormSq r * (2 * |u| + 1)) + ρ ^ 2) * |t|) / (2 * B ^ 5) by ring,
-      div_le_div_iff₀ hden_pos hB5_pos]
-    have hmul_num := mul_le_mul_of_nonneg_left hnum_le (eucNormSq_nonneg r)
-    have hnn : 0 ≤ eucNormSq r * |u * ρ * (ρt - ρ) + u * (ρt ^ 2 - ρ ^ 2) - t * ρ ^ 2| :=
-      mul_nonneg (eucNormSq_nonneg r) (abs_nonneg _)
-    exact mul_le_mul hmul_num hden_ge (le_of_lt hB5_pos) (le_trans hnn hmul_num)
+  rcases ray_dq_scalar_bounds hBpos (eucNormSq_nonneg r) hρ_ge_B hρt_ge_B ht1 hdiff_sq with
+    ⟨hc₁_le, hc₂_le⟩
   rw [hvec_id]
   have hnorm_le :
       eucNorm (fun i => d * (c₁ * r i) + d * (c₂ * rayVec h₀ r z i)) ≤ M * |t| := by
@@ -1027,14 +1050,17 @@ theorem ray_difference_quotient_tendsto {D : ℕ} (ε : ℝ)
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hc₁_le hd_nonneg) (eucNorm_nonneg r)
     have hb : d * |c₂| * eucNorm (rayVec h₀ r z) ≤ d * (M₂ * |t|) * eucNorm (rayVec h₀ r z) :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hc₂_le hd_nonneg) (eucNorm_nonneg _)
-    dsimp only [M]
-    linarith
+    have hsum_eq :
+        d * (M₁ * |t|) * eucNorm r + d * (M₂ * |t|) * eucNorm (rayVec h₀ r z) = M * |t| := by
+      dsimp only [M]; ring
+    linarith only [h1, ha, hb, hsum_eq]
   have hMlt : M * |t| < δ := by
     have hstep : M * |t| ≤ M * (δ / (M + 1)) :=
       mul_le_mul_of_nonneg_left (le_of_lt htδ) hM_nn
     have hfrac : M * (δ / (M + 1)) < δ := by
-      rw [show M * (δ / (M + 1)) = M * δ / (M + 1) by ring, div_lt_iff₀ (by linarith)]
-      nlinarith
+      rw [show M * (δ / (M + 1)) = M * δ / (M + 1) by ring, div_lt_iff₀ hM1_pos]
+      have hmul : δ * (M + 1) = M * δ + δ := by ring
+      linarith only [hmul, hδ]
     exact lt_of_le_of_lt hstep hfrac
   exact lt_of_le_of_lt hnorm_le hMlt
 
@@ -1129,7 +1155,7 @@ theorem ray_speed_sq {D : ℕ} (hD : 0 < D) (ε : ℝ)
         (eucNormSq p + eucNormSq r * u ^ 2) :=
       div_nonneg (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (eucNorm_nonneg p)) (eucNorm_nonneg r))
         (by linarith [eucNormSq_nonneg p, mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)])
-    unfold eucNorm
+    change Real.sqrt (eucNormSq (rmsRayDeriv 0 h₀ r z)) = _
     rw [hsq0, Real.sqrt_sq hrhs_nn]
   exact ⟨hmain, hzero⟩
 
@@ -1198,7 +1224,7 @@ theorem ray_speed_le_envelope {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
       · rw [hε0]; ring
       · have hu0 : u = 0 := sub_eq_zero.mpr hz0
         rw [hu0]; ring
-    unfold eucNorm
+    change Real.sqrt (eucNormSq (rmsRayDeriv ε h₀ r z)) = _
     rw [hspeed, hcorr0, sub_zero, ← henv_sq, Real.sqrt_sq henv_nn]
   exact ⟨hle, heq⟩
 
@@ -1749,7 +1775,9 @@ theorem one_power_lipschitz_counterexample :
   have hval : ∀ z : ℝ, 4 * rmsRay 0 h₀ r z 1 = 4 * Real.sqrt 2 * z / Real.sqrt (1 + z ^ 2) := by
     intro z
     unfold rmsRay rmsNorm rayVec eucNormSq
-    rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one]
+    rw [Fin.sum_univ_two]
+    dsimp only [h₀, r]
+    simp only [pair2_zero, pair2_one]
     have hnum : (1 + z * 0) ^ 2 + (0 + z * 1) ^ 2 + ((2 : ℕ) : ℝ) * 0 = 1 + z ^ 2 := by
       norm_num; ring
     have h2 : ((2 : ℕ) : ℝ) = (2 : ℝ) := by norm_num
@@ -1760,10 +1788,14 @@ theorem one_power_lipschitz_counterexample :
     by norm_num, ?_⟩
   · intro h0
     have h1 := congrFun h0 1
+    dsimp only [r] at h1
     rw [pair2_one] at h1
+    change (1 : ℝ) = 0 at h1
     norm_num at h1
   · unfold eucDot
-    rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one]
+    rw [Fin.sum_univ_two]
+    dsimp only [h₀, r]
+    rw [pair2_zero, pair2_zero, pair2_one, pair2_one]
     norm_num
   · rw [eucNormSq_pair2]; norm_num
   · rw [eucNormSq_pair2]; norm_num
@@ -1786,6 +1818,7 @@ theorem one_power_lipschitz_counterexample :
       have : t ≤ η / 2 := min_le_left _ _
       linarith
     refine ⟨t, ne_of_gt htpos, htη, ?_⟩
+    dsimp only
     rw [zero_add, hval t, hval 0]
     have h0 : 4 * Real.sqrt 2 * (0 : ℝ) / Real.sqrt (1 + (0 : ℝ) ^ 2) = 0 := by ring
     rw [h0, sub_zero]
@@ -1830,6 +1863,7 @@ theorem one_power_lipschitz_counterexample :
       have : t ≤ η / 2 := min_le_left _ _
       linarith
     refine ⟨t, ne_of_gt htpos, htη, ?_⟩
+    dsimp only
     rw [hval (1 + t), hval 1]
     set s : ℝ := Real.sqrt (1 + (1 + t) ^ 2)
     have hspos : 0 < s := Real.sqrt_pos.mpr (by positivity)
@@ -2029,17 +2063,21 @@ theorem ray_chord_global {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
   set X₁ : Fin 2 → ℝ := pair2 B (b * u₁)
   set X₂ : Fin 2 → ℝ := pair2 B (b * u₂)
   have hX₁_nsq : eucNormSq X₁ = ρ₁ ^ 2 := by
-    rw [eucNormSq_pair2]
+    rw [eucNormSq_pair2, hBsq]
     dsimp only [ρ₁, rayDenom]
     have hden := rayDenom_sq_centered ε h₀ r hr z₁
-    rw [Real.sq_sqrt (by rw [hden]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₁)]),
-      hden, hBsq, ← hbsq]; ring
+    have hnn : 0 ≤ eucNormSq (rayVec h₀ r z₁) + (D : ℝ) * ε := by
+      rw [hden]
+      exact le_of_lt (add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₁)))
+    rw [Real.sq_sqrt hnn, hden, ← hbsq]; ring
   have hX₂_nsq : eucNormSq X₂ = ρ₂ ^ 2 := by
-    rw [eucNormSq_pair2]
+    rw [eucNormSq_pair2, hBsq]
     dsimp only [ρ₂, rayDenom]
     have hden := rayDenom_sq_centered ε h₀ r hr z₂
-    rw [Real.sq_sqrt (by rw [hden]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₂)]),
-      hden, hBsq, ← hbsq]; ring
+    have hnn : 0 ≤ eucNormSq (rayVec h₀ r z₂) + (D : ℝ) * ε := by
+      rw [hden]
+      exact le_of_lt (add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₂)))
+    rw [Real.sq_sqrt hnn, hden, ← hbsq]; ring
   have hρ₁_ge : B ≤ ρ₁ := by
     dsimp only [ρ₁, rayDenom, B]
     apply Real.sqrt_le_sqrt
@@ -2054,8 +2092,12 @@ theorem ray_chord_global {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
   have hρ₂_pos : 0 < ρ₂ := lt_of_lt_of_le hBpos hρ₂_ge
   have hX₁_n : eucNorm X₁ = ρ₁ := by unfold eucNorm; rw [hX₁_nsq, Real.sqrt_sq (le_of_lt hρ₁_pos)]
   have hX₂_n : eucNorm X₂ = ρ₂ := by unfold eucNorm; rw [hX₂_nsq, Real.sqrt_sq (le_of_lt hρ₂_pos)]
-  have hX₁_ne : X₁ ≠ 0 := by intro h0; have := congrFun h0 0; rw [pair2_zero] at this; linarith
-  have hX₂_ne : X₂ ≠ 0 := by intro h0; have := congrFun h0 0; rw [pair2_zero] at this; linarith
+  have hX₁_ne : X₁ ≠ 0 := by
+    intro h0; have h := congrFun h0 0; dsimp only [X₁] at h; rw [pair2_zero] at h
+    change B = 0 at h; linarith
+  have hX₂_ne : X₂ ≠ 0 := by
+    intro h0; have h := congrFun h0 0; dsimp only [X₂] at h; rw [pair2_zero] at h
+    change B = 0 at h; linarith
   have hchord := (normalized_chord_identity X₂ X₁ hX₂_ne hX₁_ne).1
   rw [hX₁_n, hX₂_n] at hchord
   have hdiff_nsq : eucNormSq (fun i => X₂ i - X₁ i) = b ^ 2 * (z₂ - z₁) ^ 2 := by
@@ -2063,7 +2105,10 @@ theorem ray_chord_global {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
   have hunit_nsq :
       eucNormSq (fun i => X₂ i / ρ₂ - X₁ i / ρ₁) =
         (B / ρ₂ - B / ρ₁) ^ 2 + (b * u₂ / ρ₂ - b * u₁ / ρ₁) ^ 2 := by
-    unfold eucNormSq; rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one]
+    unfold eucNormSq
+    rw [Fin.sum_univ_two]
+    dsimp only [X₁, X₂]
+    rw [pair2_zero, pair2_zero, pair2_one, pair2_one]
   have hunit_le : (B / ρ₂ - B / ρ₁) ^ 2 + (b * u₂ / ρ₂ - b * u₁ / ρ₁) ^ 2 ≤
       (b / B) ^ 2 * (z₂ - z₁) ^ 2 := by
     rw [← hunit_nsq]
@@ -2092,6 +2137,69 @@ theorem ray_chord_global {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
     _ = Real.sqrt (D : ℝ) * (b / B) * |z₂ - z₁| :=
         Real.sqrt_sq (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _)
           (div_nonneg (eucNorm_nonneg r) (le_of_lt hBpos))) (abs_nonneg _))
+
+private lemma pair2_unit_chord_le {B b u₁ u₂ ρ₁ ρ₂ : ℝ}
+    (hb : 0 < b) (hu₁ : 0 < u₁) (hu₂ : 0 < u₂)
+    (hρ₁ : 0 < ρ₁) (hρ₂ : 0 < ρ₂)
+    (hρ₁_sq : ρ₁ ^ 2 = B ^ 2 + (b * u₁) ^ 2)
+    (hρ₂_sq : ρ₂ ^ 2 = B ^ 2 + (b * u₂) ^ 2) :
+    (B / ρ₂ - B / ρ₁) ^ 2 + (b * u₂ / ρ₂ - b * u₁ / ρ₁) ^ 2 ≤
+      ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
+  set Y₁ : Fin 2 → ℝ := pair2 (B / (b * u₁)) 1
+  set Y₂ : Fin 2 → ℝ := pair2 (B / (b * u₂)) 1
+  have hY₁_nsq : eucNormSq Y₁ = (ρ₁ / (b * u₁)) ^ 2 := by
+    rw [eucNormSq_pair2, one_pow, div_pow, div_pow, hρ₁_sq, add_div,
+      div_self (pow_ne_zero 2 (ne_of_gt (mul_pos hb hu₁)))]
+  have hY₂_nsq : eucNormSq Y₂ = (ρ₂ / (b * u₂)) ^ 2 := by
+    rw [eucNormSq_pair2, one_pow, div_pow, div_pow, hρ₂_sq, add_div,
+      div_self (pow_ne_zero 2 (ne_of_gt (mul_pos hb hu₂)))]
+  have hY₁_n : eucNorm Y₁ = ρ₁ / (b * u₁) := by
+    unfold eucNorm; rw [hY₁_nsq, Real.sqrt_sq (le_of_lt (div_pos hρ₁ (mul_pos hb hu₁)))]
+  have hY₂_n : eucNorm Y₂ = ρ₂ / (b * u₂) := by
+    unfold eucNorm; rw [hY₂_nsq, Real.sqrt_sq (le_of_lt (div_pos hρ₂ (mul_pos hb hu₂)))]
+  have hY₁_ge1 : 1 ≤ eucNorm Y₁ := by
+    rw [hY₁_n, le_div_iff₀ (mul_pos hb hu₁), one_mul]
+    exact le_of_sq_le_sq_nonneg (le_of_lt hρ₁) (by linarith only [hρ₁_sq, sq_nonneg B])
+  have hY₂_ge1 : 1 ≤ eucNorm Y₂ := by
+    rw [hY₂_n, le_div_iff₀ (mul_pos hb hu₂), one_mul]
+    exact le_of_sq_le_sq_nonneg (le_of_lt hρ₂) (by linarith only [hρ₂_sq, sq_nonneg B])
+  have hY₁_ne : Y₁ ≠ 0 := by
+    intro h0; have h := congrFun h0 1; dsimp only [Y₁] at h; rw [pair2_one] at h
+    change (1 : ℝ) = 0 at h; norm_num at h
+  have hY₂_ne : Y₂ ≠ 0 := by
+    intro h0; have h := congrFun h0 1; dsimp only [Y₂] at h; rw [pair2_one] at h
+    change (1 : ℝ) = 0 at h; norm_num at h
+  have hchord := (normalized_chord_identity Y₂ Y₁ hY₂_ne hY₁_ne).1
+  have hunit_eq :
+      eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) =
+        (B / ρ₂ - B / ρ₁) ^ 2 + (b * u₂ / ρ₂ - b * u₁ / ρ₁) ^ 2 := by
+    unfold eucNormSq
+    rw [Fin.sum_univ_two]
+    dsimp only [Y₁, Y₂]
+    rw [pair2_zero, pair2_zero, pair2_one, pair2_one, hY₁_n, hY₂_n,
+      div_div_div_cancel_aux (ne_of_gt hρ₂) (ne_of_gt (mul_pos hb hu₂)),
+      div_div_div_cancel_aux (ne_of_gt hρ₁) (ne_of_gt (mul_pos hb hu₁)),
+      one_div_div_aux (ne_of_gt hρ₂) (ne_of_gt (mul_pos hb hu₂)),
+      one_div_div_aux (ne_of_gt hρ₁) (ne_of_gt (mul_pos hb hu₁))]
+  have hdiff_Y : eucNormSq (fun i => Y₂ i - Y₁ i) = ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
+    rw [eucNormSq_pair2_sub]; ring
+  rw [← hunit_eq]
+  have hprod_ge1 : 1 ≤ eucNorm Y₂ * eucNorm Y₁ := by
+    calc (1 : ℝ) = 1 * 1 := by ring
+      _ ≤ eucNorm Y₂ * eucNorm Y₁ := mul_le_mul hY₂_ge1 hY₁_ge1 (by norm_num) (le_trans (by norm_num) hY₂_ge1)
+  have hnn : 0 ≤ eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) :=
+    eucNormSq_nonneg _
+  have hstep1 : eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) ≤
+      eucNorm Y₂ * eucNorm Y₁ * eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) := by
+    calc eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁)
+        = 1 * eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) := by ring
+      _ ≤ eucNorm Y₂ * eucNorm Y₁ * eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) :=
+          mul_le_mul_of_nonneg_right hprod_ge1 hnn
+  have hstep2 : eucNorm Y₂ * eucNorm Y₁ * eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) ≤
+      ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
+    rw [← hdiff_Y]
+    linarith only [hchord, sq_nonneg (eucNorm Y₂ - eucNorm Y₁)]
+  exact le_trans hstep1 hstep2
 
 /-- **Theorem 15 (`ray_chord_same_side`)**:
 Same-side reciprocal secant chord compression (calculus-free, valid for all `ε ≥ 0`, `B² > 0`):
@@ -2127,68 +2235,31 @@ theorem ray_chord_same_side {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
   · intro z₁ z₂ hu₁ hlt
     set u₁ := z₁ - rayCenter h₀ r
     set u₂ := z₂ - rayCenter h₀ r
-    have hu₂ : 0 < u₂ := by dsimp only [u₁, u₂] at hu₁ ⊢; linarith
+    have hu_lt : u₁ < u₂ := by dsimp only [u₁, u₂]; linarith only [hlt]
+    have hu₂ : 0 < u₂ := lt_trans hu₁ hu_lt
     set ρ₁ := rayDenom ε h₀ r z₁
     set ρ₂ := rayDenom ε h₀ r z₂
-    set Y₁ : Fin 2 → ℝ := pair2 (B / (b * u₁)) 1
-    set Y₂ : Fin 2 → ℝ := pair2 (B / (b * u₂)) 1
-    have hρ₁_pos : 0 < ρ₁ := Real.sqrt_pos.mpr (by
+    have hρ₁_raw : 0 < eucNormSq (rayVec h₀ r z₁) + (D : ℝ) * ε := by
       rw [rayDenom_sq_centered ε h₀ r hr z₁]
-      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₁)))
-    have hρ₂_pos : 0 < ρ₂ := Real.sqrt_pos.mpr (by
+      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₁))
+    have hρ₂_raw : 0 < eucNormSq (rayVec h₀ r z₂) + (D : ℝ) * ε := by
       rw [rayDenom_sq_centered ε h₀ r hr z₂]
-      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₂)))
+      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₂))
+    have hρ₁_pos : 0 < ρ₁ := Real.sqrt_pos.mpr hρ₁_raw
+    have hρ₂_pos : 0 < ρ₂ := Real.sqrt_pos.mpr hρ₂_raw
     have hρ₁_sq : ρ₁ ^ 2 = B ^ 2 + (b * u₁) ^ 2 := by
       dsimp only [ρ₁, rayDenom]
-      rw [Real.sq_sqrt (by rw [rayDenom_sq_centered ε h₀ r hr z₁]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₁)]),
-        rayDenom_sq_centered ε h₀ r hr z₁, hBsq, ← hbsq]; ring
+      rw [Real.sq_sqrt (le_of_lt hρ₁_raw), rayDenom_sq_centered ε h₀ r hr z₁, hBsq, ← hbsq]; ring
     have hρ₂_sq : ρ₂ ^ 2 = B ^ 2 + (b * u₂) ^ 2 := by
       dsimp only [ρ₂, rayDenom]
-      rw [Real.sq_sqrt (by rw [rayDenom_sq_centered ε h₀ r hr z₂]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u₂)]),
-        rayDenom_sq_centered ε h₀ r hr z₂, hBsq, ← hbsq]; ring
-    have hY₁_nsq : eucNormSq Y₁ = (ρ₁ / (b * u₁)) ^ 2 := by
-      rw [eucNormSq_pair2, one_pow, div_pow, div_pow, hρ₁_sq, add_div,
-        div_self (pow_ne_zero 2 (ne_of_gt (mul_pos hbpos hu₁)))]
-    have hY₂_nsq : eucNormSq Y₂ = (ρ₂ / (b * u₂)) ^ 2 := by
-      rw [eucNormSq_pair2, one_pow, div_pow, div_pow, hρ₂_sq, add_div,
-        div_self (pow_ne_zero 2 (ne_of_gt (mul_pos hbpos hu₂)))]
-    have hY₁_n : eucNorm Y₁ = ρ₁ / (b * u₁) := by
-      unfold eucNorm; rw [hY₁_nsq, Real.sqrt_sq (le_of_lt (div_pos hρ₁_pos (mul_pos hbpos hu₁)))]
-    have hY₂_n : eucNorm Y₂ = ρ₂ / (b * u₂) := by
-      unfold eucNorm; rw [hY₂_nsq, Real.sqrt_sq (le_of_lt (div_pos hρ₂_pos (mul_pos hbpos hu₂)))]
-    have hY₁_ge1 : 1 ≤ eucNorm Y₁ := by
-      rw [hY₁_n, le_div_iff₀ (mul_pos hbpos hu₁), one_mul]
-      exact le_of_sq_le_sq_nonneg (le_of_lt hρ₁_pos) (by nlinarith [hρ₁_sq, sq_nonneg B])
-    have hY₂_ge1 : 1 ≤ eucNorm Y₂ := by
-      rw [hY₂_n, le_div_iff₀ (mul_pos hbpos hu₂), one_mul]
-      exact le_of_sq_le_sq_nonneg (le_of_lt hρ₂_pos) (by nlinarith [hρ₂_sq, sq_nonneg B])
-    have hY₁_ne : Y₁ ≠ 0 := by intro h0; have := congrFun h0 1; rw [pair2_one] at this; norm_num at this
-    have hY₂_ne : Y₂ ≠ 0 := by intro h0; have := congrFun h0 1; rw [pair2_one] at this; norm_num at this
-    have hchord := (normalized_chord_identity Y₂ Y₁ hY₂_ne hY₁_ne).1
-    have hunit_eq :
-        eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) =
-          (B / ρ₂ - B / ρ₁) ^ 2 + (b * u₂ / ρ₂ - b * u₁ / ρ₁) ^ 2 := by
-      unfold eucNormSq
-      rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one, hY₁_n, hY₂_n]
-      rw [div_div_div_cancel_aux (ne_of_gt hρ₂_pos) (ne_of_gt (mul_pos hbpos hu₂)),
-        div_div_div_cancel_aux (ne_of_gt hρ₁_pos) (ne_of_gt (mul_pos hbpos hu₁)),
-        one_div_div_aux (ne_of_gt hρ₂_pos) (ne_of_gt (mul_pos hbpos hu₂)),
-        one_div_div_aux (ne_of_gt hρ₁_pos) (ne_of_gt (mul_pos hbpos hu₁))]
-    have hdiff_Y : eucNormSq (fun i => Y₂ i - Y₁ i) = ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
-      rw [eucNormSq_pair2_sub]; ring
+      rw [Real.sq_sqrt (le_of_lt hρ₂_raw), rayDenom_sq_centered ε h₀ r hr z₂, hBsq, ← hbsq]; ring
     have hunit_le : (B / ρ₂ - B / ρ₁) ^ 2 + (b * u₂ / ρ₂ - b * u₁ / ρ₁) ^ 2 ≤
-        ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
-      rw [← hunit_eq]
-      have hprod_ge1 : 1 ≤ eucNorm Y₂ * eucNorm Y₁ := by nlinarith
-      have hstep : eucNorm Y₂ * eucNorm Y₁ * eucNormSq (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁) ≤
-          ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
-        rw [← hdiff_Y]
-        nlinarith [hchord, sq_nonneg (eucNorm Y₂ - eucNorm Y₁)]
-      nlinarith [eucNormSq_nonneg (fun i => Y₂ i / eucNorm Y₂ - Y₁ i / eucNorm Y₁)]
+        ((B / b) * (1 / u₁ - 1 / u₂)) ^ 2 :=
+      pair2_unit_chord_le hbpos hu₁ hu₂ hρ₁_pos hρ₂_pos hρ₁_sq hρ₂_sq
     have hrecip_nn : 0 ≤ 1 / u₁ - 1 / u₂ := by
       have : 1 / u₂ ≤ 1 / u₁ := by
-        rw [div_le_div_iff₀ hu₂ hu₁]; dsimp only [u₁, u₂]; linarith
-      linarith
+        rw [div_le_div_iff₀ hu₂ hu₁]; linarith only [hu_lt]
+      linarith only [this]
     have hsq_bound :
         eucNormSq (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i) ≤
           (Real.sqrt (D : ℝ) * (B / b) * (1 / u₁ - 1 / u₂)) ^ 2 := by
@@ -2200,7 +2271,7 @@ theorem ray_chord_same_side {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
       exact le_trans hl (mul_le_mul_of_nonneg_left hunit_le (le_of_lt hDr))
     have hmain : eucNorm (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i) ≤
         Real.sqrt (D : ℝ) * (B / b) * (1 / u₁ - 1 / u₂) := by
-      unfold eucNorm
+      change Real.sqrt (eucNormSq (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i)) ≤ _
       calc Real.sqrt (eucNormSq (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i))
           ≤ Real.sqrt ((Real.sqrt (D : ℝ) * (B / b) * (1 / u₁ - 1 / u₂)) ^ 2) :=
             Real.sqrt_le_sqrt hsq_bound
@@ -2216,89 +2287,53 @@ theorem ray_chord_same_side {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
         rw [mul_comm u₁ u₂, ← mul_assoc, div_mul_cancel₀ _ (ne_of_gt hu₂), one_mul]
       rw [ha, hb]; dsimp only [u₁, u₂]; ring
     have hprod_ge : δ ^ 2 ≤ u₁ * u₂ := by
-      have : δ ≤ u₂ := by dsimp only [u₁, u₂] at hδu ⊢; linarith
-      nlinarith
+      have hδu₂ : δ ≤ u₂ := le_trans hδu (le_of_lt hu_lt)
+      calc δ ^ 2 = δ * δ := by ring
+        _ ≤ u₁ * u₂ := mul_le_mul hδu hδu₂ (le_of_lt hδ) (le_of_lt hu₁)
     have hfrac_le : 1 / u₁ - 1 / u₂ ≤ (z₂ - z₁) / δ ^ 2 := by
       rw [hdiff_eq, div_le_div_iff₀ (mul_pos hu₁ hu₂) (pow_pos hδ 2)]
-      exact mul_le_mul_of_nonneg_left hprod_ge (by linarith)
+      exact mul_le_mul_of_nonneg_left hprod_ge (by linarith only [hlt])
     exact le_trans hmain (mul_le_mul_of_nonneg_left hfrac_le
       (mul_nonneg (Real.sqrt_nonneg _) (div_nonneg (le_of_lt hBpos) (le_of_lt hbpos))))
   · intro z₁ z₂ hu₂ hlt
     set u₁' := rayCenter h₀ r - z₂
     set u₂' := rayCenter h₀ r - z₁
-    have hu₁' : 0 < u₁' := by dsimp only [u₁']; linarith
-    have hu₂' : 0 < u₂' := by dsimp only [u₂']; linarith
+    have hu₁' : 0 < u₁' := by dsimp only [u₁']; linarith only [hu₂]
+    have hu'_lt : u₁' < u₂' := by dsimp only [u₁', u₂']; linarith only [hlt]
+    have hu₂' : 0 < u₂' := lt_trans hu₁' hu'_lt
     set ρ₁ := rayDenom ε h₀ r z₁
     set ρ₂ := rayDenom ε h₀ r z₂
-    set Y₁ : Fin 2 → ℝ := pair2 (B / (b * u₁')) (-1)
-    set Y₂ : Fin 2 → ℝ := pair2 (B / (b * u₂')) (-1)
-    have hρ₁_pos : 0 < ρ₁ := Real.sqrt_pos.mpr (by
+    have hρ₁_raw : 0 < eucNormSq (rayVec h₀ r z₁) + (D : ℝ) * ε := by
       rw [rayDenom_sq_centered ε h₀ r hr z₁]
-      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _)))
-    have hρ₂_pos : 0 < ρ₂ := Real.sqrt_pos.mpr (by
+      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _))
+    have hρ₂_raw : 0 < eucNormSq (rayVec h₀ r z₂) + (D : ℝ) * ε := by
       rw [rayDenom_sq_centered ε h₀ r hr z₂]
-      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _)))
+      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _))
+    have hρ₁_pos : 0 < ρ₁ := Real.sqrt_pos.mpr hρ₁_raw
+    have hρ₂_pos : 0 < ρ₂ := Real.sqrt_pos.mpr hρ₂_raw
     have hρ₁_sq : ρ₁ ^ 2 = B ^ 2 + (b * u₂') ^ 2 := by
       dsimp only [ρ₁, rayDenom]
-      rw [Real.sq_sqrt (by rw [rayDenom_sq_centered ε h₀ r hr z₁]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _)]),
-        rayDenom_sq_centered ε h₀ r hr z₁, hBsq, ← hbsq]
+      rw [Real.sq_sqrt (le_of_lt hρ₁_raw), rayDenom_sq_centered ε h₀ r hr z₁, hBsq, ← hbsq]
       dsimp only [u₂']; ring
     have hρ₂_sq : ρ₂ ^ 2 = B ^ 2 + (b * u₁') ^ 2 := by
       dsimp only [ρ₂, rayDenom]
-      rw [Real.sq_sqrt (by rw [rayDenom_sq_centered ε h₀ r hr z₂]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _)]),
-        rayDenom_sq_centered ε h₀ r hr z₂, hBsq, ← hbsq]
+      rw [Real.sq_sqrt (le_of_lt hρ₂_raw), rayDenom_sq_centered ε h₀ r hr z₂, hBsq, ← hbsq]
       dsimp only [u₁']; ring
-    have hY₁_nsq : eucNormSq Y₁ = (ρ₂ / (b * u₁')) ^ 2 := by
-      rw [eucNormSq_pair2, show (-1 : ℝ) ^ 2 = 1 by norm_num, div_pow, div_pow, hρ₂_sq, add_div,
-        div_self (pow_ne_zero 2 (ne_of_gt (mul_pos hbpos hu₁')))]
-    have hY₂_nsq : eucNormSq Y₂ = (ρ₁ / (b * u₂')) ^ 2 := by
-      rw [eucNormSq_pair2, show (-1 : ℝ) ^ 2 = 1 by norm_num, div_pow, div_pow, hρ₁_sq, add_div,
-        div_self (pow_ne_zero 2 (ne_of_gt (mul_pos hbpos hu₂')))]
-    have hY₁_n : eucNorm Y₁ = ρ₂ / (b * u₁') := by
-      unfold eucNorm; rw [hY₁_nsq, Real.sqrt_sq (le_of_lt (div_pos hρ₂_pos (mul_pos hbpos hu₁')))]
-    have hY₂_n : eucNorm Y₂ = ρ₁ / (b * u₂') := by
-      unfold eucNorm; rw [hY₂_nsq, Real.sqrt_sq (le_of_lt (div_pos hρ₁_pos (mul_pos hbpos hu₂')))]
-    have hY₁_ge1 : 1 ≤ eucNorm Y₁ := by
-      rw [hY₁_n, le_div_iff₀ (mul_pos hbpos hu₁'), one_mul]
-      exact le_of_sq_le_sq_nonneg (le_of_lt hρ₂_pos) (by nlinarith [hρ₂_sq, sq_nonneg B])
-    have hY₂_ge1 : 1 ≤ eucNorm Y₂ := by
-      rw [hY₂_n, le_div_iff₀ (mul_pos hbpos hu₂'), one_mul]
-      exact le_of_sq_le_sq_nonneg (le_of_lt hρ₁_pos) (by nlinarith [hρ₁_sq, sq_nonneg B])
-    have hY₁_ne : Y₁ ≠ 0 := by intro h0; have := congrFun h0 1; rw [pair2_one] at this; norm_num at this
-    have hY₂_ne : Y₂ ≠ 0 := by intro h0; have := congrFun h0 1; rw [pair2_one] at this; norm_num at this
-    have hchord := (normalized_chord_identity Y₁ Y₂ hY₁_ne hY₂_ne).1
-    have hunit_eq :
-        eucNormSq (fun i => Y₁ i / eucNorm Y₁ - Y₂ i / eucNorm Y₂) =
-          (B / ρ₂ - B / ρ₁) ^ 2 +
-            (b * (z₂ - rayCenter h₀ r) / ρ₂ - b * (z₁ - rayCenter h₀ r) / ρ₁) ^ 2 := by
-      unfold eucNormSq
-      rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one, hY₁_n, hY₂_n]
-      rw [div_div_div_cancel_aux (ne_of_gt hρ₂_pos) (ne_of_gt (mul_pos hbpos hu₁')),
-        div_div_div_cancel_aux (ne_of_gt hρ₁_pos) (ne_of_gt (mul_pos hbpos hu₂'))]
-      have h1a : -(1 : ℝ) / (ρ₂ / (b * u₁')) = b * (z₂ - rayCenter h₀ r) / ρ₂ := by
-        rw [neg_div, one_div_div_aux (ne_of_gt hρ₂_pos) (ne_of_gt (mul_pos hbpos hu₁'))]
-        dsimp only [u₁']; ring
-      have h1b : -(1 : ℝ) / (ρ₁ / (b * u₂')) = b * (z₁ - rayCenter h₀ r) / ρ₁ := by
-        rw [neg_div, one_div_div_aux (ne_of_gt hρ₁_pos) (ne_of_gt (mul_pos hbpos hu₂'))]
-        dsimp only [u₂']; ring
-      rw [h1a, h1b]
-    have hdiff_Y : eucNormSq (fun i => Y₁ i - Y₂ i) = ((B / b) * (1 / u₁' - 1 / u₂')) ^ 2 := by
-      rw [eucNormSq_pair2_sub]; ring
     have hunit_le :
         (B / ρ₂ - B / ρ₁) ^ 2 +
           (b * (z₂ - rayCenter h₀ r) / ρ₂ - b * (z₁ - rayCenter h₀ r) / ρ₁) ^ 2 ≤
           ((B / b) * (1 / u₁' - 1 / u₂')) ^ 2 := by
-      rw [← hunit_eq]
-      have hprod_ge1 : 1 ≤ eucNorm Y₁ * eucNorm Y₂ := by nlinarith
-      have hstep : eucNorm Y₁ * eucNorm Y₂ * eucNormSq (fun i => Y₁ i / eucNorm Y₁ - Y₂ i / eucNorm Y₂) ≤
-          ((B / b) * (1 / u₁' - 1 / u₂')) ^ 2 := by
-        rw [← hdiff_Y]
-        nlinarith [hchord, sq_nonneg (eucNorm Y₁ - eucNorm Y₂)]
-      nlinarith [eucNormSq_nonneg (fun i => Y₁ i / eucNorm Y₁ - Y₂ i / eucNorm Y₂)]
+      have hsym :
+          (B / ρ₂ - B / ρ₁) ^ 2 +
+            (b * (z₂ - rayCenter h₀ r) / ρ₂ - b * (z₁ - rayCenter h₀ r) / ρ₁) ^ 2 =
+          (B / ρ₁ - B / ρ₂) ^ 2 + (b * u₂' / ρ₁ - b * u₁' / ρ₂) ^ 2 := by
+        dsimp only [u₁', u₂']; ring
+      rw [hsym]
+      exact pair2_unit_chord_le hbpos hu₁' hu₂' hρ₂_pos hρ₁_pos hρ₂_sq hρ₁_sq
     have hrecip_nn : 0 ≤ 1 / u₁' - 1 / u₂' := by
       have : 1 / u₂' ≤ 1 / u₁' := by
-        rw [div_le_div_iff₀ hu₂' hu₁']; dsimp only [u₁', u₂']; linarith
-      linarith
+        rw [div_le_div_iff₀ hu₂' hu₁']; linarith only [hu'_lt]
+      linarith only [this]
     have hsq_bound :
         eucNormSq (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i) ≤
           (Real.sqrt (D : ℝ) * (B / b) * (1 / u₁' - 1 / u₂')) ^ 2 := by
@@ -2308,7 +2343,7 @@ theorem ray_chord_same_side {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
         rw [mul_pow, mul_pow, Real.sq_sqrt (le_of_lt hDr)]; ring
       rw [hrhs]
       exact le_trans hl (mul_le_mul_of_nonneg_left hunit_le (le_of_lt hDr))
-    unfold eucNorm
+    change Real.sqrt (eucNormSq (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i)) ≤ _
     calc Real.sqrt (eucNormSq (fun i => rmsRay ε h₀ r z₂ i - rmsRay ε h₀ r z₁ i))
         ≤ Real.sqrt ((Real.sqrt (D : ℝ) * (B / b) * (1 / u₁' - 1 / u₂')) ^ 2) :=
           Real.sqrt_le_sqrt hsq_bound
@@ -2359,13 +2394,19 @@ theorem ray_chord_to_endpoint {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
     have hY_ge1 : 1 ≤ eucNorm Y := by
       rw [hY_n, le_div_iff₀ (mul_pos hbpos hu), one_mul]
       exact le_of_sq_le_sq_nonneg (le_of_lt hρpos) (by nlinarith [hρsq, sq_nonneg B])
-    have hY_ne : Y ≠ 0 := by intro h0; have := congrFun h0 1; rw [pair2_one] at this; norm_num at this
-    have hE_ne : E ≠ 0 := by intro h0; have := congrFun h0 1; rw [pair2_one] at this; norm_num at this
+    have hY_ne : Y ≠ 0 := by
+      intro h0; have h := congrFun h0 1; dsimp only [Y] at h; rw [pair2_one] at h
+      change (1 : ℝ) = 0 at h; norm_num at h
+    have hE_ne : E ≠ 0 := by
+      intro h0; have h := congrFun h0 1; dsimp only [E] at h; rw [pair2_one] at h
+      change (1 : ℝ) = 0 at h; norm_num at h
     have hchord := (normalized_chord_identity Y E hY_ne hE_ne).1
     have hunit_eq : eucNormSq (fun i => Y i / eucNorm Y - E i / eucNorm E) =
         (B / ρ) ^ 2 + (b * u / ρ - 1) ^ 2 := by
       unfold eucNormSq
-      rw [Fin.sum_univ_two, pair2_zero, pair2_zero, pair2_one, pair2_one, hY_n, hE_n,
+      rw [Fin.sum_univ_two]
+      dsimp only [Y, E]
+      rw [pair2_zero, pair2_zero, pair2_one, pair2_one, hY_n, hE_n,
         zero_div, sub_zero, div_one,
         div_div_div_cancel_aux (ne_of_gt hρpos) (ne_of_gt (mul_pos hbpos hu)),
         one_div_div_aux (ne_of_gt hρpos) (ne_of_gt (mul_pos hbpos hu))]
@@ -2424,12 +2465,12 @@ theorem ray_chord_to_endpoint {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε)
     have hu' : 0 < u' := sub_pos.mpr hz
     set ρ := rayDenom ε h₀ r z
     rcases centered_ray_decomposition (D := D) ε h₀ r hr z with ⟨hpr, hdec, _, hden⟩
-    have hρpos : 0 < ρ := Real.sqrt_pos.mpr (by
-      rw [hden]; exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _)))
+    have hρ_raw : 0 < eucNormSq (rayVec h₀ r z) + (D : ℝ) * ε := by
+      rw [hden]; exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _))
+    have hρpos : 0 < ρ := Real.sqrt_pos.mpr hρ_raw
     have hρsq : ρ ^ 2 = B ^ 2 + (b * u') ^ 2 := by
       dsimp only [ρ, rayDenom]
-      rw [Real.sq_sqrt (by rw [hden]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg _)]),
-        hden, hBsq, ← hbsq]; dsimp only [u']; ring
+      rw [Real.sq_sqrt (le_of_lt hρ_raw), hden, hBsq, ← hbsq]; dsimp only [u']; ring
     have hrew : (fun i => rmsRay ε h₀ r z i - (-(Real.sqrt (D : ℝ) * v i))) =
         fun i => Real.sqrt (D : ℝ) * ((1 / ρ) * p i + (-(u' / ρ) + 1 / b) * r i) := by
       funext i
@@ -2549,7 +2590,7 @@ theorem threshold_head_optimal {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε
       rw [mul_zero, zero_sub, neg_mul]
       calc -(b * s / (H * A) * A ^ 2 * H) = -(b * s / (H * A) * (H * A) * A) := by ring
         _ = -(b * s * A) := by rw [div_mul_cancel₀ _ (mul_ne_zero hHne hAne)]
-    rw [neg_div, eq_div_iff hHne]
+    rw [← neg_div, eq_div_iff hHne]
     exact hc
   have hwτ_orth : eucDot wτ (rayVec h₀ r τ) = 0 := by
     rw [hdecτ, eucDot_add_right, eucDot_smul_right, hwτ_dot_p, hwτ_dot_r]
@@ -2630,9 +2671,73 @@ theorem threshold_head_optimal {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ ε
     rw [hwτ_n, mul_one] at hcs
     have hstep := mul_le_mul_of_nonneg_left (le_trans hcs hwL)
       (div_nonneg (mul_nonneg (le_of_lt hApos) (le_of_lt hbpos)) (le_of_lt hHpos))
-    linarith
+    have hrew : A * b / H * L = L * A * b / H := by ring
+    exact le_trans hstep (le_of_eq hrew)
   have hattain : L * eucDot wτ r = L * A * b / H := by rw [hwτ_dot_r]; ring
   exact ⟨hwτ_unit, hwτ_orth, hscore, hopt, hattain⟩
+
+private lemma tail_ratio_bound {B b s u ρ : ℝ}
+    (hb : 0 < b) (hu1 : 1 ≤ u) (hρpos : 0 < ρ)
+    (hρsq : ρ ^ 2 = B ^ 2 + (b * u) ^ 2) :
+    |(b * (u - s) - ρ) / ρ| ≤ (|s| + B ^ 2 / (2 * b ^ 2)) / u := by
+  have hu_pos : 0 < u := lt_of_lt_of_le (by norm_num) hu1
+  have hbu_pos : 0 < b * u := mul_pos hb hu_pos
+  have h2bu_pos : 0 < 2 * b * u := mul_pos (mul_pos (by norm_num) hb) hu_pos
+  have hρ_ge_bu : b * u ≤ ρ :=
+    le_of_sq_le_sq_nonneg (le_of_lt hρpos) (by linarith only [hρsq, sq_nonneg B])
+  have hsum_pos : 0 < ρ + b * u := add_pos hρpos hbu_pos
+  have hnum_split : b * (u - s) - ρ = -(b * s) - B ^ 2 / (ρ + b * u) := by
+    have hrat : ρ - b * u = B ^ 2 / (ρ + b * u) := by
+      rw [eq_div_iff (ne_of_gt hsum_pos)]
+      calc (ρ - b * u) * (ρ + b * u) = ρ ^ 2 - (b * u) ^ 2 := by ring
+        _ = B ^ 2 := by linarith only [hρsq]
+    have hrew : b * (u - s) - ρ = -(b * s) - (ρ - b * u) := by ring
+    rw [hrew, hrat]
+  rw [hnum_split, abs_div, abs_of_nonneg (le_of_lt hρpos)]
+  have htri : |-(b * s) - B ^ 2 / (ρ + b * u)| ≤ b * |s| + B ^ 2 / (2 * b * u) := by
+    have h1 := abs_sub_le_aux (-(b * s)) (B ^ 2 / (ρ + b * u))
+    have h2 : |-(b * s)| = b * |s| := by
+      rw [abs_neg, abs_mul, abs_of_nonneg (le_of_lt hb)]
+    have h3 : |B ^ 2 / (ρ + b * u)| = B ^ 2 / (ρ + b * u) :=
+      abs_of_nonneg (div_nonneg (sq_nonneg B) (le_of_lt hsum_pos))
+    have h4 : B ^ 2 / (ρ + b * u) ≤ B ^ 2 / (2 * b * u) := by
+      rw [div_le_div_iff₀ hsum_pos h2bu_pos]
+      have h2le : 2 * b * u ≤ ρ + b * u := by linarith only [hρ_ge_bu]
+      exact mul_le_mul_of_nonneg_left h2le (sq_nonneg B)
+    linarith only [h1, h2, h3, h4]
+  have hdiv1 : |-(b * s) - B ^ 2 / (ρ + b * u)| / ρ ≤ (b * |s| + B ^ 2 / (2 * b * u)) / (b * u) := by
+    rw [div_le_div_iff₀ hρpos hbu_pos]
+    have hstep1 : |-(b * s) - B ^ 2 / (ρ + b * u)| * (b * u) ≤
+        (b * |s| + B ^ 2 / (2 * b * u)) * (b * u) :=
+      mul_le_mul_of_nonneg_right htri (le_of_lt hbu_pos)
+    have hstep2 : (b * |s| + B ^ 2 / (2 * b * u)) * (b * u) ≤
+        (b * |s| + B ^ 2 / (2 * b * u)) * ρ :=
+      mul_le_mul_of_nonneg_left hρ_ge_bu
+        (add_nonneg (mul_nonneg (le_of_lt hb) (abs_nonneg s))
+          (div_nonneg (sq_nonneg B) (le_of_lt h2bu_pos)))
+    exact le_trans hstep1 hstep2
+  have hdiv2 : (b * |s| + B ^ 2 / (2 * b * u)) / (b * u) =
+      |s| / u + B ^ 2 / (2 * b ^ 2 * u ^ 2) := by
+    rw [add_div]
+    have ha : b * |s| / (b * u) = |s| / u := by
+      rw [mul_comm b |s|, mul_comm b u, mul_div_mul_right_aux (ne_of_gt hu_pos) (ne_of_gt hb)]
+    have hb' : B ^ 2 / (2 * b * u) / (b * u) = B ^ 2 / (2 * b ^ 2 * u ^ 2) := by
+      rw [div_div, show (2 * b * u) * (b * u) = 2 * b ^ 2 * u ^ 2 by ring]
+    rw [ha, hb']
+  have hdiv3 : B ^ 2 / (2 * b ^ 2 * u ^ 2) ≤ B ^ 2 / (2 * b ^ 2) / u := by
+    have h2b2_pos : 0 < 2 * b ^ 2 := mul_pos (by norm_num) (pow_pos hb 2)
+    rw [div_div, div_le_div_iff₀ (mul_pos h2b2_pos (pow_pos hu_pos 2)) (mul_pos h2b2_pos hu_pos)]
+    have hu2 : u ≤ u ^ 2 := by
+      calc u = u * 1 := by ring
+        _ ≤ u * u := mul_le_mul_of_nonneg_left hu1 (le_of_lt hu_pos)
+        _ = u ^ 2 := by ring
+    have hl : B ^ 2 * (2 * b ^ 2 * u) = (B ^ 2 * (2 * b ^ 2)) * u := by ring
+    have hr : B ^ 2 * (2 * b ^ 2 * u ^ 2) = (B ^ 2 * (2 * b ^ 2)) * u ^ 2 := by ring
+    rw [hl, hr]
+    exact mul_le_mul_of_nonneg_left hu2 (mul_nonneg (sq_nonneg B) (le_of_lt h2b2_pos))
+  have hsum_eq : |s| / u + B ^ 2 / (2 * b ^ 2) / u = (|s| + B ^ 2 / (2 * b ^ 2)) / u := by
+    rw [add_div]
+  linarith only [hdiv1, hdiv2, hdiv3, hsum_eq]
 
 /-- **Theorem 18 (`threshold_slope_and_tail`)**:
 Exact crossing-slope and outward tail-margin collapse of the optimal threshold head `g_τ`
@@ -2692,15 +2797,18 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
     exact mul_left_cancel₀ (ne_of_gt hL) this
   have hwτ_dot_p : eucDot wτ p = -(b * s * A / H) := by
     have hdecτ := (centered_ray_decomposition (D := D) ε h₀ r hr τ).2.1
-    rw [hdecτ, eucDot_add_right, eucDot_smul_right, hwτ_dot_r] at hwτ_orth
-    linarith
+    rw [hdecτ, eucDot_add_right, eucDot_smul_right] at hwτ_orth
+    change eucDot wτ p + s * eucDot wτ r = 0 at hwτ_orth
+    rw [hwτ_dot_r] at hwτ_orth
+    have hrew : s * (A * b / H) = b * s * A / H := by ring
+    linarith only [hwτ_orth, hrew]
+  have hρτ_raw : 0 < eucNormSq (rayVec h₀ r τ) + (D : ℝ) * ε := by
+    rw [rayDenom_sq_centered ε h₀ r hr τ]
+    exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg s))
+  have hρτ_pos : 0 < rayDenom ε h₀ r τ := Real.sqrt_pos.mpr hρτ_raw
   have hρτ_sq : rayDenom ε h₀ r τ ^ 2 = Bsq + eucNormSq r * s ^ 2 := by
     unfold rayDenom
-    have hden := rayDenom_sq_centered ε h₀ r hr τ
-    rw [Real.sq_sqrt (by rw [hden]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg s)]), hden]
-  have hρτ_pos : 0 < rayDenom ε h₀ r τ := Real.sqrt_pos.mpr (by
-    rw [rayDenom_sq_centered ε h₀ r hr τ]
-    exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg s)))
+    rw [Real.sq_sqrt (le_of_lt hρτ_raw), rayDenom_sq_centered ε h₀ r hr τ]
   have hslope : L * eucDot wτ (rmsRayDeriv ε h₀ r τ) =
       Real.sqrt (D : ℝ) * L * A * b / (H * rayDenom ε h₀ r τ) := by
     have hder : rmsRayDeriv ε h₀ r τ =
@@ -2727,11 +2835,11 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
     rw [hslope]
     have hHge : b * |s| ≤ H := by
       have : (b * |s|) ^ 2 ≤ H ^ 2 := by
-        rw [mul_pow, sq_abs, hHsq, hbsq]; linarith [eucNormSq_nonneg p]
+        rw [mul_pow, sq_abs, hHsq, hbsq]; linarith only [eucNormSq_nonneg p]
       exact le_of_sq_le_sq_nonneg (le_of_lt hHpos) this
     have hρge : b * |s| ≤ rayDenom ε h₀ r τ := by
       have : (b * |s|) ^ 2 ≤ rayDenom ε h₀ r τ ^ 2 := by
-        rw [mul_pow, sq_abs, hρτ_sq, hbsq]; linarith [hB]
+        rw [mul_pow, sq_abs, hρτ_sq, hbsq]; linarith only [hB]
       exact le_of_sq_le_sq_nonneg (le_of_lt hρτ_pos) this
     have hprod_ge : b ^ 2 * s ^ 2 ≤ H * rayDenom ε h₀ r τ := by
       have h1 : (b * |s|) * (b * |s|) ≤ H * rayDenom ε h₀ r τ :=
@@ -2739,7 +2847,7 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
       have h2 : (b * |s|) * (b * |s|) = b ^ 2 * s ^ 2 := by
         calc (b * |s|) * (b * |s|) = b ^ 2 * |s| ^ 2 := by ring
           _ = b ^ 2 * s ^ 2 := by rw [sq_abs]
-      linarith
+      linarith only [h1, h2]
     rw [div_le_div_iff₀ (mul_pos hHpos hρτ_pos) (mul_pos hbpos (sq_pos_ne hsne))]
     have hlhs : Real.sqrt (D : ℝ) * L * A * b * (b * s ^ 2) =
         Real.sqrt (D : ℝ) * L * A * (b ^ 2 * s ^ 2) := by ring
@@ -2751,22 +2859,25 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
     intro hs0 z hz
     rw [(hscore z).1]
     set u := z - rayCenter h₀ r
-    have hu_pos : 0 < u := by dsimp only [u, s] at hs0 ⊢; linarith
-    have hρpos : 0 < rayDenom ε h₀ r z := Real.sqrt_pos.mpr (by
+    have hus : u - s = z - τ := by dsimp only [u, s]; ring
+    have hu_pos : 0 < u := by linarith only [hs0, hz, hus]
+    have hρ_raw : 0 < eucNormSq (rayVec h₀ r z) + (D : ℝ) * ε := by
       rw [rayDenom_sq_centered ε h₀ r hr z]
-      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)))
+      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u))
+    have hρpos : 0 < rayDenom ε h₀ r z := Real.sqrt_pos.mpr hρ_raw
     have hρsq : rayDenom ε h₀ r z ^ 2 = B ^ 2 + (b * u) ^ 2 := by
       unfold rayDenom
-      have hden := rayDenom_sq_centered ε h₀ r hr z
-      rw [Real.sq_sqrt (by rw [hden]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)]),
-        hden, hBsq, ← hbsq]; ring
+      rw [Real.sq_sqrt (le_of_lt hρ_raw), rayDenom_sq_centered ε h₀ r hr z, hBsq, ← hbsq]; ring
     have hbu_lt_ρ : b * u < rayDenom ε h₀ r z := by
-      have hlt : (b * u) ^ 2 < rayDenom ε h₀ r z ^ 2 := by rw [hρsq]; nlinarith [hBpos]
+      have hlt : (b * u) ^ 2 < rayDenom ε h₀ r z ^ 2 := by
+        have hB2 : 0 < B ^ 2 := pow_pos hBpos 2
+        linarith only [hρsq, hB2]
       calc b * u = Real.sqrt ((b * u) ^ 2) := (Real.sqrt_sq (le_of_lt (mul_pos hbpos hu_pos))).symm
         _ < Real.sqrt (rayDenom ε h₀ r z ^ 2) := sqrt_lt_sqrt_of_lt (sq_nonneg _) hlt
         _ = rayDenom ε h₀ r z := Real.sqrt_sq (le_of_lt hρpos)
-    have hzt_le_u : z - τ ≤ u := by dsimp only [u, s] at hs0 ⊢; linarith
-    have hbzt_lt : b * (z - τ) < rayDenom ε h₀ r z := by nlinarith [hbpos]
+    have hzt_le_u : z - τ ≤ u := by linarith only [hs0, hus]
+    have hbzt_lt : b * (z - τ) < rayDenom ε h₀ r z :=
+      lt_of_le_of_lt (mul_le_mul_of_nonneg_left hzt_le_u (le_of_lt hbpos)) hbu_lt_ρ
     rw [div_lt_div_iff₀ (mul_pos hHpos hρpos) hHpos]
     have hfac : 0 < Real.sqrt (D : ℝ) * L * A * H :=
       mul_pos (mul_pos (mul_pos (Real.sqrt_pos.mpr hDr) hL) hApos) hHpos
@@ -2785,20 +2896,17 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
     have hUpos : 0 < U := lt_of_lt_of_le (by norm_num) (le_max_left _ _)
     refine ⟨rayCenter h₀ r + U, fun z hz => ?_⟩
     set u := z - rayCenter h₀ r
-    have hu_ge : U ≤ u := by dsimp only [u]; linarith
+    have hu_ge : U ≤ u := by dsimp only [u]; linarith only [hz]
     have hu_pos : 0 < u := lt_of_lt_of_le hUpos hu_ge
     have hu_ge1 : 1 ≤ u := le_trans (le_max_left _ _) hu_ge
     set ρ := rayDenom ε h₀ r z
-    have hρpos : 0 < ρ := Real.sqrt_pos.mpr (by
+    have hρ_raw : 0 < eucNormSq (rayVec h₀ r z) + (D : ℝ) * ε := by
       rw [rayDenom_sq_centered ε h₀ r hr z]
-      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)))
+      exact add_pos_of_pos_of_nonneg hB (mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u))
+    have hρpos : 0 < ρ := Real.sqrt_pos.mpr hρ_raw
     have hρsq : ρ ^ 2 = B ^ 2 + (b * u) ^ 2 := by
       dsimp only [ρ, rayDenom]
-      have hden := rayDenom_sq_centered ε h₀ r hr z
-      rw [Real.sq_sqrt (by rw [hden]; linarith [mul_nonneg (eucNormSq_nonneg r) (sq_nonneg u)]),
-        hden, hBsq, ← hbsq]; ring
-    have hρ_ge_bu : b * u ≤ ρ :=
-      le_of_sq_le_sq_nonneg (le_of_lt hρpos) (by nlinarith [hρsq, sq_nonneg B])
+      rw [Real.sq_sqrt (le_of_lt hρ_raw), rayDenom_sq_centered ε h₀ r hr z, hBsq, ← hbsq]; ring
     rw [(hscore z).1]
     have hdiff_fac :
         Real.sqrt (D : ℝ) * L * A * b * (z - τ) / (H * ρ) - C0 =
@@ -2813,51 +2921,10 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
           (Real.sqrt (D : ℝ) * L * A / H * H) * ρ by ring,
         div_mul_cancel₀ _ hHne]
       ring
-    have hnum_split : b * (z - τ) - ρ = -(b * s) - B ^ 2 / (ρ + b * u) := by
-      have hzt : z - τ = u - s := by dsimp only [u, s]; ring
-      rw [hzt]
-      have hrat : ρ - b * u = B ^ 2 / (ρ + b * u) := by
-        rw [eq_div_iff (by positivity)]
-        nlinarith [hρsq]
-      linarith
+    have hzt : z - τ = u - s := by dsimp only [u, s]; ring
     have hrat_le : |(b * (z - τ) - ρ) / ρ| ≤ (|s| + B ^ 2 / (2 * b ^ 2)) / u := by
-      rw [hnum_split, abs_div, abs_of_nonneg (le_of_lt hρpos)]
-      have htri : |-(b * s) - B ^ 2 / (ρ + b * u)| ≤ b * |s| + B ^ 2 / (2 * b * u) := by
-        have h1 := abs_sub_le_aux (-(b * s)) (B ^ 2 / (ρ + b * u))
-        have h2 : |-(b * s)| = b * |s| := by
-          rw [abs_neg, abs_mul, abs_of_nonneg (le_of_lt hbpos)]
-        have h3 : |B ^ 2 / (ρ + b * u)| = B ^ 2 / (ρ + b * u) :=
-          abs_of_nonneg (div_nonneg (sq_nonneg B) (by positivity))
-        have h4 : B ^ 2 / (ρ + b * u) ≤ B ^ 2 / (2 * b * u) := by
-          rw [div_le_div_iff₀ (by positivity) (by positivity)]
-          have : 2 * b * u ≤ ρ + b * u := by linarith
-          exact mul_le_mul_of_nonneg_left this (sq_nonneg B)
-        linarith
-      have hdiv1 : |-(b * s) - B ^ 2 / (ρ + b * u)| / ρ ≤ (b * |s| + B ^ 2 / (2 * b * u)) / (b * u) := by
-        rw [div_le_div_iff₀ hρpos (mul_pos hbpos hu_pos)]
-        have hstep1 : |-(b * s) - B ^ 2 / (ρ + b * u)| * (b * u) ≤
-            (b * |s| + B ^ 2 / (2 * b * u)) * (b * u) :=
-          mul_le_mul_of_nonneg_right htri (le_of_lt (mul_pos hbpos hu_pos))
-        have hstep2 : (b * |s| + B ^ 2 / (2 * b * u)) * (b * u) ≤
-            (b * |s| + B ^ 2 / (2 * b * u)) * ρ :=
-          mul_le_mul_of_nonneg_left hρ_ge_bu (add_nonneg (mul_nonneg (le_of_lt hbpos) (abs_nonneg s))
-            (div_nonneg (sq_nonneg B) (by positivity)))
-        linarith
-      have hdiv2 : (b * |s| + B ^ 2 / (2 * b * u)) / (b * u) =
-          |s| / u + B ^ 2 / (2 * b ^ 2 * u ^ 2) := by
-        rw [add_div]
-        have ha : b * |s| / (b * u) = |s| / u := by
-          rw [mul_comm b |s|, mul_comm b u, mul_div_mul_right_aux (ne_of_gt hu_pos) (ne_of_gt hbpos)]
-        have hb : B ^ 2 / (2 * b * u) / (b * u) = B ^ 2 / (2 * b ^ 2 * u ^ 2) := by
-          rw [div_div, show (2 * b * u) * (b * u) = 2 * b ^ 2 * u ^ 2 by ring]
-        rw [ha, hb]
-      have hdiv3 : B ^ 2 / (2 * b ^ 2 * u ^ 2) ≤ B ^ 2 / (2 * b ^ 2) / u := by
-        rw [div_div, div_le_div_iff₀ (by positivity) (by positivity)]
-        have hu2 : u ≤ u ^ 2 := by nlinarith
-        nlinarith [sq_nonneg B, pow_pos hbpos 2]
-      have hsum_eq : |s| / u + B ^ 2 / (2 * b ^ 2) / u = (|s| + B ^ 2 / (2 * b ^ 2)) / u := by
-        rw [add_div]
-      linarith
+      rw [hzt]
+      exact tail_ratio_bound hbpos hu_ge1 hρpos hρsq
     rw [hdiff_fac, abs_mul, abs_of_nonneg (le_of_lt hC0)]
     have hprod_le : C0 * |(b * (z - τ) - ρ) / ρ| ≤ C0 * ((|s| + B ^ 2 / (2 * b ^ 2)) / u) :=
       mul_le_mul_of_nonneg_left hrat_le (le_of_lt hC0)
@@ -2868,7 +2935,8 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
         le_trans (le_max_right _ _) hu_ge
       have hmul := mul_le_mul_of_nonneg_right hU2 (le_of_lt hδ)
       rw [add_mul, one_mul, div_mul_cancel₀ _ (ne_of_gt hδ)] at hmul
-      linarith
+      have hmul_comm : u * δ = δ * u := mul_comm u δ
+      linarith only [hmul, hmul_comm, hδ]
     exact lt_of_le_of_lt hprod_le hlt_δ
   have hout : 0 < s → ∀ f : (Fin D → ℝ) → ℝ, IsLipschitzReadout f L →
       f (rmsRay ε h₀ r τ) = 0 → ∀ z : ℝ, τ ≤ z →
@@ -2881,10 +2949,12 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
     · have hchord := ((ray_chord_same_side hD ε hε h₀ r hr hB).1 τ z hs hlt).1
       have hlip := hf.2 (rmsRay ε h₀ r z) (rmsRay ε h₀ r τ)
       rw [hfτ, sub_zero] at hlip
-      have hu2 : 0 < z - rayCenter h₀ r := by dsimp only [s] at hs; linarith
+      have hu2 : 0 < z - rayCenter h₀ r := by
+        have hus : z - rayCenter h₀ r - s = z - τ := by dsimp only [s]; ring
+        linarith only [hs, hlt, hus]
       have hrec : 1 / s - 1 / (z - rayCenter h₀ r) ≤ 1 / s := by
-        have : 0 < 1 / (z - rayCenter h₀ r) := div_pos (by norm_num) hu2
-        linarith
+        have hpos_r : 0 < 1 / (z - rayCenter h₀ r) := div_pos (by norm_num) hu2
+        linarith only [hpos_r]
       have hstep : eucNorm (fun i => rmsRay ε h₀ r z i - rmsRay ε h₀ r τ i) ≤
           Real.sqrt (D : ℝ) * (B / b) * (1 / s) :=
         le_trans hchord (mul_le_mul_of_nonneg_left hrec
@@ -2892,7 +2962,7 @@ theorem threshold_slope_and_tail {D : ℕ} (hD : 0 < D) (ε : ℝ) (hε : 0 ≤ 
       have hfin := le_trans hlip (mul_le_mul_of_nonneg_left hstep (le_of_lt hL))
       have hrew : L * (Real.sqrt (D : ℝ) * (B / b) * (1 / s)) =
           Real.sqrt (D : ℝ) * L * B / (b * s) := by ring
-      linarith
+      exact le_trans hfin (le_of_eq hrew)
   exact ⟨hslope, hslope_le, htail_lt, htail_lim, hout⟩
 
 /-- **Theorem 19 (`two_write_radial_limit`)**:
@@ -3088,20 +3158,20 @@ theorem two_write_threshold_iff {D : ℕ} (hD : 0 < D) (ε : ℝ)
       set b₂ := eucDot w r₂
       have hc0 : 0 ≤ c := by
         have h0 := (hlin τ 0).mpr le_rfl
-        rw [hτdot]; dsimp only [c]; linarith
+        rw [hτdot]; linarith
       have hb₂ : b₂ = 0 := by
         by_contra hbne
         have hbad := (hlin τ (-(c + 1) / b₂)).mpr le_rfl
         have hcalc : eucDot w h₀ + τ * eucDot w r₁ + -(c + 1) / b₂ * eucDot w r₂ = -1 := by
           have : -(c + 1) / b₂ * eucDot w r₂ = -(c + 1) := div_mul_cancel₀ _ hbne
           rw [this, ← hτdot]
-          dsimp only [c]; ring
+          ring
         linarith
       have h1d : ∀ z₁ : ℝ, 0 ≤ c + (z₁ - τ) * a ↔ τ ≤ z₁ := by
         intro z₁
         have h := hlin z₁ 0
-        have heq : eucDot w h₀ + z₁ * eucDot w r₁ + 0 * eucDot w r₂ = c + (z₁ - τ) * a := by
-          dsimp only [c, a]; rw [hτdot]; ring
+        have heq : eucDot w h₀ + z₁ * a + 0 * b₂ = c + (z₁ - τ) * a := by
+          rw [hτdot]; ring
         rwa [heq] at h
       have hneg_lt : ∀ t : ℝ, 0 < t → c - t * a < 0 := by
         intro t ht
@@ -3162,11 +3232,11 @@ theorem thermometer_sqnorm {K : ℕ} (knots : Fin K → ℝ) (E : ℝ) :
   · intro hlow
     rw [hmain]; unfold knotCount stepAct
     refine Finset.sum_eq_zero fun k _ => ?_
-    exact if_neg (not_le.mpr (hlow k))
+    exact ite_eq_right (not_le.mpr (hlow k))
   · intro hhigh
     rw [hmain]; unfold knotCount stepAct
     have h1 : (∑ k : Fin K, if knots k ≤ E then (1 : ℝ) else 0) = ∑ _ : Fin K, (1 : ℝ) := by
-      refine Finset.sum_congr rfl fun k _ => if_pos (hhigh k)
+      refine Finset.sum_congr rfl fun k _ => ite_eq_left (hhigh k)
     rw [h1, sum_const_fin, mul_one]
 
 /-- **Theorem 23 (`skew_antipodal_zero`)**:
@@ -3178,7 +3248,8 @@ theorem skew_antipodal_zero {M : ℕ} (S : Fin M → Fin M → ℝ) (hS : IsSkew
   have hself : bilin S x x = 0 := by
     have hneg : bilin S x x = -bilin S x x := by
       unfold bilin
-      rw [Finset.sum_comm, ← sum_neg_fin]
+      conv_lhs => rw [Finset.sum_comm]
+      rw [← sum_neg_fin]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [← sum_neg_fin]
       refine Finset.sum_congr rfl fun j _ => ?_
@@ -3216,7 +3287,7 @@ theorem bipolar_extremes_indistinguishable {K : ℕ} (knots : Fin K → ℝ) (E_
   have hanti : bipolarThermometer knots E_low = fun k => -(bipolarThermometer knots E_high k) := by
     funext k
     unfold bipolarThermometer
-    rw [if_neg (not_le.mpr (hlow k)), if_pos (hhigh k)]
+    rw [ite_eq_right (not_le.mpr (hlow k)), ite_eq_left (hhigh k)]
   refine ⟨hnorm, hanti, fun S hS => ?_⟩
   rw [hanti]
   exact (skew_antipodal_zero S hS (bipolarThermometer knots E_high)).2
@@ -3261,8 +3332,8 @@ private lemma pairedContrast_dot {K : ℕ} (k₀ : Fin K) (y : Fin K → ℝ × 
       ∑ k : Fin K, if k = k₀ then ((y k₀).2 - (y k₀).1) / Real.sqrt 2 else 0 := by
     refine Finset.sum_congr rfl fun k _ => ?_
     by_cases hk : k = k₀
-    · subst hk; simp only [if_pos rfl]; ring
-    · simp only [if_neg hk]; ring
+    · subst hk; rw [ite_eq_left rfl, ite_eq_left rfl]; dsimp only; ring
+    · rw [ite_eq_right hk, ite_eq_right hk]; dsimp only; ring
   rw [hrew, sum_ite_single]
 
 private lemma pairedContrast_unit {K : ℕ} (k₀ : Fin K) :
@@ -3270,7 +3341,7 @@ private lemma pairedContrast_unit {K : ℕ} (k₀ : Fin K) :
   unfold pairedNormSq
   rw [pairedContrast_dot]
   unfold pairedContrast
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have h2ne : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
   rw [div_eq_iff h2ne]
@@ -3298,7 +3369,7 @@ theorem paired_step_margin {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K → �
     rw [pairedContrast_dot]
     unfold pairedCode stepAct
     dsimp only
-    rw [if_pos hge, sub_self, Real.sqrt_zero, Real.sqrt_one, hsqrt2K]
+    rw [ite_eq_left hge, sub_self, Real.sqrt_zero, Real.sqrt_one, hsqrt2K]
     have hne1 : Real.sqrt (K : ℝ) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hKpos)
     have hne2 : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
     rw [div_eq_div_iff hne2 (mul_ne_zero hne2 hne1)]
@@ -3309,10 +3380,10 @@ theorem paired_step_margin {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K → �
     rw [pairedContrast_dot]
     unfold pairedCode stepAct
     dsimp only
-    rw [if_neg (not_le.mpr hlt), sub_zero, Real.sqrt_zero, Real.sqrt_one, hsqrt2K]
+    rw [ite_eq_right (not_le.mpr hlt), sub_zero, Real.sqrt_zero, Real.sqrt_one, hsqrt2K]
     have hne1 : Real.sqrt (K : ℝ) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hKpos)
     have hne2 : Real.sqrt 2 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by norm_num))
-    rw [neg_div, div_eq_div_iff hne2 (mul_ne_zero hne2 hne1)]
+    rw [← neg_div, div_eq_div_iff hne2 (mul_ne_zero hne2 hne1)]
     calc (c / Real.sqrt (K : ℝ) * 0 - c / Real.sqrt (K : ℝ) * 1) * (Real.sqrt 2 * Real.sqrt (K : ℝ))
         = -((c / Real.sqrt (K : ℝ) * Real.sqrt (K : ℝ)) * Real.sqrt 2) := by ring
       _ = -c * Real.sqrt 2 := by rw [div_mul_cancel₀ _ hne1]; ring
@@ -3413,8 +3484,10 @@ theorem paired_ramp_sign {K : ℕ} (hK : 0 < K) (c : ℝ) (hc : 0 < c)
     · intro hpos
       have hlt : Real.sqrt (1 - r) < Real.sqrt r := by linarith
       have hsq : 1 - r < r := by
-        rw [← Real.sq_sqrt (sub_nonneg.mpr hr1), ← Real.sq_sqrt hr0]
-        nlinarith [Real.sqrt_nonneg r, Real.sqrt_nonneg (1 - r)]
+        have h1 : Real.sqrt (1 - r) ^ 2 < Real.sqrt r ^ 2 := by
+          nlinarith [Real.sqrt_nonneg r, Real.sqrt_nonneg (1 - r)]
+        rw [Real.sq_sqrt (sub_nonneg.mpr hr1), Real.sq_sqrt hr0] at h1
+        exact h1
       linarith
     · intro hgt
       have hlt : Real.sqrt (1 - r) < Real.sqrt r :=
@@ -3425,8 +3498,10 @@ theorem paired_ramp_sign {K : ℕ} (hK : 0 < K) (c : ℝ) (hc : 0 < c)
     · intro hneg
       have hlt : Real.sqrt r < Real.sqrt (1 - r) := by linarith
       have hsq : r < 1 - r := by
-        rw [← Real.sq_sqrt hr0, ← Real.sq_sqrt (sub_nonneg.mpr hr1)]
-        nlinarith [Real.sqrt_nonneg r, Real.sqrt_nonneg (1 - r)]
+        have h1 : Real.sqrt r ^ 2 < Real.sqrt (1 - r) ^ 2 := by
+          nlinarith [Real.sqrt_nonneg r, Real.sqrt_nonneg (1 - r)]
+        rw [Real.sq_sqrt hr0, Real.sq_sqrt (sub_nonneg.mpr hr1)] at h1
+        exact h1
       linarith
     · intro hlt
       have hsq : Real.sqrt r < Real.sqrt (1 - r) := sqrt_lt_sqrt_of_lt hr0 (by linarith)
@@ -3436,7 +3511,9 @@ theorem paired_ramp_sign {K : ℕ} (hK : 0 < K) (c : ℝ) (hc : 0 < c)
     · intro hz
       have heq : Real.sqrt r = Real.sqrt (1 - r) := by linarith
       have hsq : r = 1 - r := by
-        rw [← Real.sq_sqrt hr0, ← Real.sq_sqrt (sub_nonneg.mpr hr1), heq]
+        have h1 : Real.sqrt r ^ 2 = Real.sqrt (1 - r) ^ 2 := by rw [heq]
+        rw [Real.sq_sqrt hr0, Real.sq_sqrt (sub_nonneg.mpr hr1)] at h1
+        exact h1
       linarith
     · intro heq
       rw [heq]; norm_num
@@ -3618,10 +3695,10 @@ theorem paired_step_order_exact {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K 
   rw [← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun k _ => ?_
   by_cases h1 : knots k ≤ E₁ <;> by_cases h2 : knots k ≤ E₂
-  · simp only [stepAct, if_pos h1, if_pos h2, sub_self, Real.sqrt_zero, Real.sqrt_one]; ring
-  · simp only [stepAct, if_pos h1, if_neg h2, sub_zero, sub_self, Real.sqrt_zero, Real.sqrt_one]; ring
-  · simp only [stepAct, if_neg h1, if_pos h2, sub_zero, sub_self, Real.sqrt_zero, Real.sqrt_one]; ring
-  · simp only [stepAct, if_neg h1, if_neg h2, sub_zero, Real.sqrt_zero, Real.sqrt_one]; ring
+  · simp only [stepAct, ite_eq_left h1, ite_eq_left h2, sub_self, Real.sqrt_zero, Real.sqrt_one]; ring
+  · simp only [stepAct, ite_eq_left h1, ite_eq_right h2, sub_zero, sub_self, Real.sqrt_zero, Real.sqrt_one]; ring
+  · simp only [stepAct, ite_eq_right h1, ite_eq_left h2, sub_zero, sub_self, Real.sqrt_zero, Real.sqrt_one]; ring
+  · simp only [stepAct, ite_eq_right h1, ite_eq_right h2, sub_zero, Real.sqrt_zero, Real.sqrt_one]; ring
 
 /-- **Theorem 33 (`augmented_step_gram`)**:
 Exact isometric compression of the `2K`-dim hard-knot paired code to the balanced `(K + 1)`-dim
@@ -3691,13 +3768,13 @@ theorem augmented_step_gram {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K → 
         _ = _ := by rw [hsqK]
     rw [hlhs, hrhs]
     by_cases h1 : knots k ≤ E₁ <;> by_cases h2 : knots k ≤ E₂
-    · simp only [bipolarThermometer, stepAct, if_pos h1, if_pos h2, sub_self,
+    · simp only [bipolarThermometer, stepAct, ite_eq_left h1, ite_eq_left h2, sub_self,
         Real.sqrt_zero, Real.sqrt_one]; ring
-    · simp only [bipolarThermometer, stepAct, if_pos h1, if_neg h2, sub_zero, sub_self,
+    · simp only [bipolarThermometer, stepAct, ite_eq_left h1, ite_eq_right h2, sub_zero, sub_self,
         Real.sqrt_zero, Real.sqrt_one]; ring
-    · simp only [bipolarThermometer, stepAct, if_neg h1, if_pos h2, sub_zero, sub_self,
+    · simp only [bipolarThermometer, stepAct, ite_eq_right h1, ite_eq_left h2, sub_zero, sub_self,
         Real.sqrt_zero, Real.sqrt_one]; ring
-    · simp only [bipolarThermometer, stepAct, if_neg h1, if_neg h2, sub_zero,
+    · simp only [bipolarThermometer, stepAct, ite_eq_right h1, ite_eq_right h2, sub_zero,
         Real.sqrt_zero, Real.sqrt_one]; ring
   have hnorm : augDot (augmentedCode c knots E₁) (augmentedCode c knots E₁) = c ^ 2 := by
     have hu0 : ∀ k : Fin K, 0 ≤ stepAct knots k E₁ := fun k => by
@@ -3726,7 +3803,7 @@ theorem augmented_step_gram {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K → 
       have hsqK : (c / Real.sqrt (K : ℝ)) * (c / Real.sqrt (K : ℝ)) = c ^ 2 / (K : ℝ) := by
         rw [div_mul_div_comm, Real.mul_self_sqrt (le_of_lt hKr)]; ring
       by_cases h1 : knots k ≤ E₁
-      · simp only [bipolarThermometer, stepAct, if_pos h1, sub_self, Real.sqrt_zero, Real.sqrt_one]
+      · simp only [bipolarThermometer, stepAct, ite_eq_left h1, sub_self, Real.sqrt_zero, Real.sqrt_one]
         calc c ^ 2 / (2 * (K : ℝ)) +
               c / Real.sqrt (2 * (K : ℝ)) * 1 * (c / Real.sqrt (2 * (K : ℝ)) * 1)
             = c ^ 2 / (2 * (K : ℝ)) + (c / Real.sqrt (2 * (K : ℝ)) * (c / Real.sqrt (2 * (K : ℝ)))) := by ring
@@ -3734,7 +3811,7 @@ theorem augmented_step_gram {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K → 
           _ = c / Real.sqrt (K : ℝ) * 0 * (c / Real.sqrt (K : ℝ) * 0) +
                 c / Real.sqrt (K : ℝ) * 1 * (c / Real.sqrt (K : ℝ) * 1) := by
               rw [← hsqK]; ring
-      · simp only [bipolarThermometer, stepAct, if_neg h1, sub_zero, Real.sqrt_zero, Real.sqrt_one]
+      · simp only [bipolarThermometer, stepAct, ite_eq_right h1, sub_zero, Real.sqrt_zero, Real.sqrt_one]
         calc c ^ 2 / (2 * (K : ℝ)) +
               c / Real.sqrt (2 * (K : ℝ)) * -1 * (c / Real.sqrt (2 * (K : ℝ)) * -1)
             = c ^ 2 / (2 * (K : ℝ)) + (c / Real.sqrt (2 * (K : ℝ)) * (c / Real.sqrt (2 * (K : ℝ)))) := by ring
@@ -3747,11 +3824,11 @@ theorem augmented_step_gram {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K → 
   · intro hge
     unfold augmentedCode bipolarThermometer
     dsimp only
-    rw [if_pos hge, mul_one]
+    rw [ite_eq_left hge, mul_one]
   · intro hlt
     unfold augmentedCode bipolarThermometer
     dsimp only
-    rw [if_neg (not_le.mpr hlt)]
+    rw [ite_eq_right (not_le.mpr hlt)]
     ring
 
 /-- **Theorem 34 (`augmented_step_order`)**:
@@ -3809,6 +3886,7 @@ theorem augmented_step_order {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K →
       augDot (1, (0 : Fin K → ℝ)) (1, (0 : Fin K → ℝ)) := by
     unfold augDot augSkewAct eucDot
     dsimp only
+    simp only [Pi.zero_apply]
     have h0 : (∑ _ : Fin K, (0 : ℝ)) = 0 := by rw [sum_const_fin, mul_zero]
     have h1 : (∑ _ : Fin K, (1 / Real.sqrt (K : ℝ)) * (1 / Real.sqrt (K : ℝ))) = 1 := by
       rw [sum_const_fin, div_mul_div_comm, Real.mul_self_sqrt (le_of_lt hKr), one_mul,
@@ -3889,10 +3967,10 @@ theorem augmented_step_order {K : ℕ} (hK : 0 < K) (c : ℝ) (knots : Fin K →
       refine Finset.sum_congr rfl fun k _ => ?_
       unfold bipolarThermometer stepAct
       by_cases h1 : knots k ≤ E₁ <;> by_cases h2 : knots k ≤ E₂
-      · simp only [if_pos h1, if_pos h2]; ring
-      · simp only [if_pos h1, if_neg h2]; ring
-      · simp only [if_neg h1, if_pos h2]; ring
-      · simp only [if_neg h1, if_neg h2]; ring
+      · simp only [ite_eq_left h1, ite_eq_left h2]; ring
+      · simp only [ite_eq_left h1, ite_eq_right h2]; ring
+      · simp only [ite_eq_right h1, ite_eq_left h2]; ring
+      · simp only [ite_eq_right h1, ite_eq_right h2]; ring
     rw [hdiff_eq]
     ring
   exact ⟨hskew, hop, hattain, horder⟩
@@ -3972,7 +4050,6 @@ theorem scaled_write_chord {K D : ℕ} (ε β c : ℝ)
     rw [hWdx]
     ring
   refine ⟨hchord, fun w hw0 => ?_⟩
-  dsimp only
   set w' : Fin D → ℝ := fun i => W w i / β
   have hw'_smul : w' = fun i => β⁻¹ * W w i := by
     funext i; dsimp only [w']; rw [div_eq_mul_inv]; ring
@@ -4082,7 +4159,9 @@ theorem write_gain_perturbation {K D : ℕ} (hD : 0 < D) (ε β c η : ℝ) (hε
       mul_le_mul_of_nonneg_left hratio_le1 (div_nonneg (Real.sqrt_nonneg _) (le_of_lt hρ₀_pos))
     exact mul_le_mul ha hrat_diff (abs_nonneg _) (mul_nonneg (div_nonneg (Real.sqrt_nonneg _) (le_of_lt hρ₀_pos)) (by norm_num))
   have hrew2 : (Real.sqrt (D : ℝ) / ρ₀) * 1 * (2 * η / (ρ₀ + Real.sqrt (ρ0sq - 2 * η))) =
-      2 * Real.sqrt (D : ℝ) * η / (ρ₀ * (ρ₀ + Real.sqrt (ρ0sq - 2 * η))) := by ring
+      2 * Real.sqrt (D : ℝ) * η / (ρ₀ * (ρ₀ + Real.sqrt (ρ0sq - 2 * η))) := by
+    rw [mul_one, div_mul_div_comm]
+    ring
   linarith
 
 /-- **Theorem 38 (`perturbed_step_margin`)**:
@@ -4137,7 +4216,7 @@ theorem perturbed_step_margin {K D : ℕ} (hD : 0 < D) (hK : 0 < K)
       funext i; dsimp only [γBar]; ring
     rw [hγBar_smul, eucDot_smul_right]
     dsimp only [hE]
-    rw [eucDot_add_right, hw'_smul, eucDot_smul_left, hW.2.1 (pairedContrast k) x]
+    rw [eucDot_add_right, hw'_smul, eucDot_smul_left, eucDot_smul_left, hW.2.1 (pairedContrast k) x]
     have hcancel : β⁻¹ * (β ^ 2 * pairedDot (pairedContrast k) x) =
         β * pairedDot (pairedContrast k) x := by
       calc β⁻¹ * (β ^ 2 * pairedDot (pairedContrast k) x)

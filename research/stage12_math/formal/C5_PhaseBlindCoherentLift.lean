@@ -356,7 +356,6 @@ private lemma cohBilinear_pair_quad {d : ℕ} (w : Vec d) {a b : Fin d} (hab : a
     · by_cases hjb : j = b
       · subst hjb
         simp [hja]
-        ring
       · simp [hja, hjb]
   simp_rw [hterm]
   rw [Finset.sum_add_distrib, sum_ite_eq_single_complex, sum_ite_eq_single_complex]
@@ -415,7 +414,7 @@ private lemma anchor_scale_of_pairProd_eq {a b a' b' : ℂ}
       _ = (Complex.normSq a : ℂ) * b := by rw [Complex.mul_conj]
       _ = (Complex.normSq a' : ℂ) * b := by rw [hpow]
       _ = (starRingEnd ℂ a' * a') * b := by rw [← conj_mul_self]
-      _ = starRingEnd ℂ a' * ((a' / a) * a * b) := by rw [div_mul_cancel₀ a' ha]
+      _ = starRingEnd ℂ a' * ((a' / a) * a * b) := by rw [div_mul_cancel₀ a' ha]; ring
       _ = a * (starRingEnd ℂ a' * ((a' / a) * b)) := by ring
   exact mul_left_cancel₀ hconj_a' (mul_left_cancel₀ ha h1)
 
@@ -551,16 +550,21 @@ theorem diagGram_eq_iff_coordU1Equiv {d : ℕ} (w w' : Vec d) :
     · intro hmod
       refine ⟨fun j => if w j = 0 then 1 else w' j / w j, ?_, ?_⟩
       · intro j
-        split_ifs with h0
-        · exact map_one Complex.normSq
-        · rw [normSq_div_eq h0, ← hmod j, div_self (ne_of_gt (normSq_pos_of_ne_zero h0))]
+        dsimp only
+        by_cases h0 : w j = 0
+        · rw [ite_eq_left h0]
+          exact map_one Complex.normSq
+        · rw [ite_eq_right h0, normSq_div_eq h0, ← hmod j,
+            div_self (ne_of_gt (normSq_pos_of_ne_zero h0))]
       · intro j
-        split_ifs with h0
-        · have h0' : w' j = 0 := by
+        dsimp only
+        by_cases h0 : w j = 0
+        · rw [ite_eq_left h0]
+          have h0' : w' j = 0 := by
             apply Complex.normSq_eq_zero.mp
             rw [← hmod j, h0, map_zero]
           rw [h0, h0', mul_zero]
-        · rw [div_mul_cancel₀ (w' j) h0]
+        · rw [ite_eq_right h0, div_mul_cancel₀ (w' j) h0]
     · rintro ⟨u, hu, heq⟩ j
       rw [heq j, map_mul, hu j, one_mul]
   exact ⟨hgram_iff_energy, henergy_iff_mod, hmod_iff_u1⟩
@@ -720,12 +724,14 @@ theorem entrywise_phase_blind_iff_row_support_le_one {m d : ℕ} (A : Fin m → 
       rw [← Finset.sum_sub_distrib, Finset.sum_eq_single r₀]
       · have hθj : θ r₀ j = Real.pi := by simp [θ]
         have hθk : θ r₀ k = 0 := by simp [θ, Ne.symm hjk]
+        dsimp only
         rw [hθj, hθk, Complex.exp_pi_mul_I, Complex.ofReal_zero, zero_mul, Complex.exp_zero]
         rw [map_mul, map_neg, map_one]
         ring
       · intro r _ hr
         have hθj : θ r j = 0 := by simp [θ, hr]
         have hθk : θ r k = 0 := by simp [θ, hr]
+        dsimp only
         rw [hθj, hθk, Complex.ofReal_zero, zero_mul, Complex.exp_zero, one_mul, one_mul, sub_self]
       · intro hr
         exact absurd (Finset.mem_univ r₀) hr
@@ -837,7 +843,7 @@ theorem self_and_real_probe_conjugation_blind {d : ℕ} :
     (∀ (w : Vec d) (u v : Fin d → ℝ),
       cohIntensity (conjVec w) (realEmbed u) (realEmbed v) =
         cohIntensity w (realEmbed u) (realEmbed v)) ∧
-    (2 ≤ d →
+    (∀ hd : 2 ≤ d,
       ∃ w : Vec d,
         (∀ u : Vec d, cohIntensity (conjVec w) u u = cohIntensity w u u) ∧
         (∀ u v : Fin d → ℝ,
@@ -868,8 +874,7 @@ theorem self_and_real_probe_conjugation_blind {d : ℕ} :
       unfold cohBilinear conjVec realEmbed
       rw [map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [map_mul, map_mul, Complex.conj_ofReal, Complex.conj_ofReal]
-      ring
+      rw [map_mul, map_mul, Complex.conj_ofReal, Complex.conj_ofReal, Complex.conj_ofReal]
     rw [hconj, normSq_conj]
   refine ⟨hself, hreal, ?_⟩
   intro hd
@@ -881,10 +886,10 @@ theorem self_and_real_probe_conjugation_blind {d : ℕ} :
     have hv := congrArg Fin.val h
     dsimp only [i0, i1] at hv
     omega
-  have hw0 : w i0 = 1 := if_pos rfl
+  have hw0 : w i0 = 1 := ite_eq_left rfl
   have hw1 : w i1 = Complex.I := by
     dsimp only [w]
-    rw [if_neg hi01, if_pos rfl]
+    rw [ite_eq_right hi01, ite_eq_left rfl]
   have hcw0 : conjVec w i0 = 1 := by
     unfold conjVec
     rw [hw0, map_one]
@@ -994,8 +999,8 @@ theorem self_and_real_probe_exact_o2_quotient {d : ℕ} (w w' : Vec d) :
         funext r
         unfold realEmbed realBasis basisVec
         by_cases hri : r = i
-        · rw [if_pos hri, if_pos hri, Complex.ofReal_one]
-        · rw [if_neg hri, if_neg hri, Complex.ofReal_zero]
+        · rw [ite_eq_left hri, ite_eq_left hri, Complex.ofReal_one]
+        · rw [ite_eq_right hri, ite_eq_right hri, Complex.ofReal_zero]
       have hdiag : ∀ i : Fin d, Complex.normSq (w i) = Complex.normSq (w' i) := by
         intro i
         have hi := hI (realBasis i) (realBasis i)
@@ -1012,11 +1017,11 @@ theorem self_and_real_probe_exact_o2_quotient {d : ℕ} (w w' : Vec d) :
           rw [Complex.ofReal_add]
           congr 1
           · by_cases hij : i = j
-            · rw [if_pos hij, if_pos hij, Complex.ofReal_one]
-            · rw [if_neg hij, if_neg hij, Complex.ofReal_zero]
+            · rw [ite_eq_left hij, ite_eq_left hij, Complex.ofReal_one]
+            · rw [ite_eq_right hij, ite_eq_right hij, Complex.ofReal_zero]
           · by_cases hik : i = k
-            · rw [if_pos hik, if_pos hik, Complex.ofReal_one]
-            · rw [if_neg hik, if_neg hik, Complex.ofReal_zero]
+            · rw [ite_eq_left hik, ite_eq_left hik, Complex.ofReal_one]
+            · rw [ite_eq_right hik, ite_eq_right hik, Complex.ofReal_zero]
         have hadd := hI (fun i => realBasis j i + realBasis k i)
           (fun i => realBasis j i + realBasis k i)
         rw [hsum_eq] at hadd
@@ -1043,7 +1048,7 @@ theorem self_and_real_probe_exact_o2_quotient {d : ℕ} (w w' : Vec d) :
           apply Complex.normSq_eq_zero.mp
           rw [← hdiag j, hw0 j, map_zero]
         rw [h0', hw0 j, mul_zero]
-      · push_neg at hw0
+      · push Not at hw0
         rcases hw0 with ⟨a, hwa⟩
         have hwa' : w' a ≠ 0 := by
           intro h0
@@ -1088,7 +1093,7 @@ theorem self_and_real_probe_exact_o2_quotient {d : ℕ} (w w' : Vec d) :
           · rw [normSq_div_eq hwa, ← hdiag a, div_self (ne_of_gt (normSq_pos_of_ne_zero hwa))]
           · have hz_eq : z j = z' j := Complex.ext (hz_re j) (by rw [him0 j, him0' j])
             exact anchor_scale_of_pairProd_eq hwa hwa' (hdiag a) hz_eq
-        · push_neg at him0
+        · push Not at him0
           rcases him0 with ⟨b, hzb⟩
           have hsqb : (z' b).im ^ 2 = (z b).im ^ 2 := by
             have h := hz_im_mul b b
@@ -1171,7 +1176,7 @@ theorem symQuad_breaks_conjugation :
     dsimp only [w, u]
     have h0 : (0 : Fin 2).1 = 0 := rfl
     have h1ne : (1 : Fin 2).1 ≠ 0 := by decide
-    rw [if_pos h0, if_neg h1ne, Complex.ofReal_neg, Complex.ofReal_one]
+    rw [ite_eq_left h0, ite_eq_right h1ne, Complex.ofReal_neg, Complex.ofReal_one]
     calc (1 : ℂ) * 1 ^ 2 + Complex.I * (1 + Complex.I) ^ 2
         = 1 + Complex.I * (1 + 2 * Complex.I + Complex.I * Complex.I) := by ring
       _ = 1 + Complex.I * (1 + 2 * Complex.I + (-1)) := by rw [complex_I_sq]
@@ -1184,7 +1189,7 @@ theorem symQuad_breaks_conjugation :
     dsimp only [w, u]
     have h0 : (0 : Fin 2).1 = 0 := rfl
     have h1ne : (1 : Fin 2).1 ≠ 0 := by decide
-    rw [if_pos h0, if_neg h1ne, map_one, conj_I]
+    rw [ite_eq_left h0, ite_eq_right h1ne, map_one, conj_I]
     have h3 : ((3 : ℝ) : ℂ) = 3 := by norm_num
     rw [h3]
     calc (1 : ℂ) * 1 ^ 2 + -Complex.I * (1 + Complex.I) ^ 2
@@ -1299,7 +1304,7 @@ theorem all_complex_intensity_eq_iff_globalU1Equiv {d : ℕ} (w w' : Vec d) :
           apply Complex.normSq_eq_zero.mp
           rw [← hdiag j, hw0 j, map_zero]
         rw [h0', hw0 j, mul_zero]
-      · push_neg at hw0
+      · push Not at hw0
         rcases hw0 with ⟨a, hwa⟩
         have hwa' : w' a ≠ 0 := by
           intro h0
@@ -1312,6 +1317,7 @@ theorem all_complex_intensity_eq_iff_globalU1Equiv {d : ℕ} (w w' : Vec d) :
     · rintro ⟨c, hc, heq⟩ a b
       unfold pairProd
       rw [heq a, heq b, map_mul]
+      symm
       calc starRingEnd ℂ c * starRingEnd ℂ (w a) * (c * w b)
           = (starRingEnd ℂ c * c) * (starRingEnd ℂ (w a) * w b) := by ring
         _ = (Complex.normSq c : ℂ) * (starRingEnd ℂ (w a) * w b) := by rw [conj_mul_self]
@@ -1524,17 +1530,17 @@ theorem edge_graph_identifiability_and_zero_anchor_breakdown {d : ℕ} :
             dsimp only [w']
             by_cases hr : SupportReach E w j₀ j
             · have hrk : SupportReach E w j₀ k := hiff.mp hr
-              rw [if_pos hr, if_pos hrk, map_neg]
+              rw [ite_eq_left hr, ite_eq_left hrk, map_neg]
               ring
             · have hrk : ¬ SupportReach E w j₀ k := mt hiff.mpr hr
-              rw [if_neg hr, if_neg hrk]
+              rw [ite_eq_right hr, ite_eq_right hrk]
       rcases hIdent w' hpow hedge with ⟨c, _, hc⟩
       have hj0_eq : w' j₀ = -w j₀ := by
         dsimp only [w']
-        rw [if_pos (SupportReach.refl hj₀)]
+        rw [ite_eq_left (SupportReach.refl hj₀)]
       have hk0_eq : w' k₀ = w k₀ := by
         dsimp only [w']
-        rw [if_neg hnot]
+        rw [ite_eq_right hnot]
       have hc1 : c * w j₀ = (-1 : ℂ) * w j₀ := by
         rw [← hc j₀, hj0_eq]
         ring
@@ -1553,7 +1559,7 @@ theorem edge_graph_identifiability_and_zero_anchor_breakdown {d : ℕ} :
           apply Complex.normSq_eq_zero.mp
           rw [← hpow j, hw0 j, map_zero]
         rw [h0', hw0 j, mul_zero]
-      · push_neg at hw0
+      · push Not at hw0
         rcases hw0 with ⟨a, hwa⟩
         let c : ℂ := w' a / w a
         have hc : Complex.normSq c = 1 := by
@@ -1594,45 +1600,50 @@ theorem edge_graph_identifiability_and_zero_anchor_breakdown {d : ℕ} :
     let b : Fin d := if a.1 = 0 then ⟨1, by omega⟩ else ⟨0, by omega⟩
     let cIdx : Fin d :=
       if a.1 = 0 then ⟨2, by omega⟩ else if a.1 = 1 then ⟨2, by omega⟩ else ⟨1, by omega⟩
+    have hb_val : b.1 = if a.1 = 0 then 1 else 0 := by
+      dsimp only [b]
+      split_ifs <;> rfl
+    have hc_val : cIdx.1 = if a.1 = 0 then 2 else if a.1 = 1 then 2 else 1 := by
+      dsimp only [cIdx]
+      split_ifs <;> rfl
     have hba : b ≠ a := by
       intro h
       have hv := congrArg Fin.val h
-      dsimp only [b] at hv
+      rw [hb_val] at hv
       split_ifs at hv <;> omega
     have hca : cIdx ≠ a := by
       intro h
       have hv := congrArg Fin.val h
-      dsimp only [cIdx] at hv
+      rw [hc_val] at hv
       split_ifs at hv <;> omega
     have hcb : cIdx ≠ b := by
       intro h
       have hv := congrArg Fin.val h
-      dsimp only [b, cIdx] at hv
+      rw [hc_val, hb_val] at hv
       split_ifs at hv <;> omega
     let w : Vec d := fun j => if j = b then 1 else if j = cIdx then 1 else 0
     let w' : Vec d := fun j => if j = b then 1 else if j = cIdx then Complex.I else 0
     have hwa0 : w a = 0 := by
       dsimp only [w]
-      rw [if_neg (Ne.symm hba), if_neg (Ne.symm hca)]
+      rw [ite_eq_right (Ne.symm hba), ite_eq_right (Ne.symm hca)]
     have hwa0' : w' a = 0 := by
       dsimp only [w']
-      rw [if_neg (Ne.symm hba), if_neg (Ne.symm hca)]
+      rw [ite_eq_right (Ne.symm hba), ite_eq_right (Ne.symm hca)]
     have hpow : ∀ j : Fin d, Complex.normSq (w j) = Complex.normSq (w' j) := by
       intro j
       dsimp only [w, w']
       by_cases hjb : j = b
-      · rw [if_pos hjb, if_pos hjb]
-      · rw [if_neg hjb, if_neg hjb]
+      · rw [ite_eq_left hjb, ite_eq_left hjb]
+      · rw [ite_eq_right hjb, ite_eq_right hjb]
         by_cases hjc : j = cIdx
-        · rw [if_pos hjc, if_pos hjc, Complex.normSq_apply, Complex.normSq_apply,
+        · rw [ite_eq_left hjc, ite_eq_left hjc, Complex.normSq_apply, Complex.normSq_apply,
             Complex.one_re, Complex.one_im, Complex.I_re, Complex.I_im]
           ring
-        · rw [if_neg hjc, if_neg hjc]
+        · rw [ite_eq_right hjc, ite_eq_right hjc]
     have hpair_zero : ∀ j : Fin d, pairProd w a j = 0 ∧ pairProd w' a j = 0 := by
       intro j
       unfold pairProd
-      rw [hwa0, hwa0', map_zero, zero_mul]
-      exact ⟨rfl, rfl⟩
+      exact ⟨by rw [hwa0, map_zero, zero_mul], by rw [hwa0', map_zero, zero_mul]⟩
     refine ⟨w, w', hwa0, hwa0', ?_, ?_, ?_, ?_⟩
     · intro j
       unfold cohIntensity
@@ -1646,14 +1657,14 @@ theorem edge_graph_identifiability_and_zero_anchor_breakdown {d : ℕ} :
       have hp2 := mixed_probe_polarization_recovery w' (Ne.symm hja)
       rw [hp1.2.2.2.1, hp2.2.2.2.1, hpow a, hpow j, (hpair_zero j).1, (hpair_zero j).2]
     · rintro ⟨γ, _, hγ⟩
-      have hwb : w b = 1 := if_pos rfl
-      have hwb' : w' b = 1 := if_pos rfl
+      have hwb : w b = 1 := ite_eq_left rfl
+      have hwb' : w' b = 1 := ite_eq_left rfl
       have hwc : w cIdx = 1 := by
         dsimp only [w]
-        rw [if_neg hcb, if_pos rfl]
+        rw [ite_eq_right hcb, ite_eq_left rfl]
       have hwc' : w' cIdx = Complex.I := by
         dsimp only [w']
-        rw [if_neg hcb, if_pos rfl]
+        rw [ite_eq_right hcb, ite_eq_left rfl]
       have hb_eq := hγ b
       have hc_eq := hγ cIdx
       rw [hwb, hwb', mul_one] at hb_eq
@@ -1671,7 +1682,7 @@ theorem edge_graph_identifiability_and_zero_anchor_breakdown {d : ℕ} :
         apply Complex.normSq_eq_zero.mp
         rw [← hpow j, hw0 j, map_zero]
       rw [h0', hw0 j, mul_zero]
-    · push_neg at hw0
+    · push Not at hw0
       rcases hw0 with ⟨b, hwb⟩
       have hba : b ≠ a := by
         intro h
@@ -1748,7 +1759,7 @@ private lemma finrank_supportSub_le (K : Type*) [Field K] {m : ℕ} (T : Finset 
       intro x y hxy
       apply Subtype.ext
       apply Subtype.ext
-      exact congrArg Subtype.val hxy
+      exact congrArg (fun z : supportSub K T' => z.1) hxy
     have hker : Module.finrank K (LinearMap.ker ev) ≤ Module.finrank K (supportSub K T') := by
       calc Module.finrank K (LinearMap.ker ev)
           = Module.finrank K (LinearMap.range incl) := (LinearMap.finrank_range_of_inj hinj).symm
@@ -1809,12 +1820,12 @@ private lemma ofReal2d_toReal2d {d : ℕ} (x : Vec d) : ofReal2d (toReal2d x) = 
   funext j
   apply Complex.ext
   · unfold ofReal2d toReal2d
-    rw [dif_pos j.2, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    rw [dite_eq_left j.2, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im]
     ring
   · unfold ofReal2d toReal2d
     have hnot : ¬ (d + j.1 < d) := by omega
-    rw [dif_neg hnot, Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    rw [dite_eq_right hnot, Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im]
     have hidx : (⟨d + j.1 - d, by omega⟩ : Fin d) = j := by
       apply Fin.ext
@@ -1919,14 +1930,14 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
         (by
           change ((2 : ℝ) : ℂ) * basisVec a a ≠ 0
           unfold basisVec
-          rw [if_pos rfl, mul_one]
+          rw [ite_eq_left rfl, mul_one]
           exact Complex.ofReal_ne_zero.mpr (by norm_num))
         (fun k => absurd k.2 (by omega))
       rcases hglob with ⟨c, hc, hce⟩
       have ha := hce a
       change ((2 : ℝ) : ℂ) * basisVec a a = c * basisVec a a at ha
       unfold basisVec at ha
-      rw [if_pos rfl, mul_one, mul_one] at ha
+      rw [ite_eq_left rfl, mul_one, mul_one] at ha
       have h2 : Complex.normSq ((2 : ℝ) : ℂ) = 1 := by
         rw [ha, hc]
       rw [Complex.normSq_ofReal] at h2
@@ -1951,11 +1962,13 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
       rcases hSep (basisVec a) (fun j => basisVec a j + h j) hw1 hw2 hmod with ⟨c, _, hc⟩
       have hca : (1 : ℂ) = c := by
         have h1 := hc a
+        dsimp only at h1
         unfold basisVec at h1
-        rw [if_pos rfl, ha0, add_zero, mul_one] at h1
+        rw [ite_eq_left rfl, ha0, add_zero, mul_one] at h1
         exact h1
       funext j
       have hcj := hc j
+      dsimp only at hcj
       rw [← hca, one_mul] at hcj
       have hsum : basisVec a j + h j = basisVec a j + 0 := by rw [hcj, add_zero]
       exact add_left_cancel hsum
@@ -2019,7 +2032,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
         obtain ⟨h, hhS, hhNe⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne_bot
         have hexk : ∃ k : Fin m, evalForm (L k) h ≠ 0 := by
           by_contra hall
-          push_neg at hall
+          push Not at hall
           exact hhNe (hV_inj h hhS.1 hall)
         rcases hexk with ⟨k, hkNe⟩
         have hkNot : k ∉ S := fun hmem => hkNe (hhS.2 k hmem)
@@ -2050,7 +2063,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
           intro x y hxy
           apply Subtype.ext
           apply Subtype.ext
-          exact congrArg Subtype.val hxy
+          exact congrArg (fun z : KS (insert k S) => z.1) hxy
         have hinj2 : Function.Injective fromIns := by
           intro x y hxy
           apply Subtype.ext
@@ -2098,7 +2111,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
     have hΨ_sub : LinearMap.range Ψ ≤ supportSub ℂ S := by
       rintro y ⟨w, rfl⟩ k hk
       change (if k ∈ S then evalForm (L k) w else 0) = 0
-      rw [if_neg hk]
+      rw [ite_eq_right hk]
     have hΨ_rank : Module.finrank ℂ (LinearMap.range Ψ) ≤ d - 1 := by
       calc Module.finrank ℂ (LinearMap.range Ψ)
           ≤ Module.finrank ℂ (supportSub ℂ S) := Submodule.finrank_mono hΨ_sub
@@ -2117,12 +2130,11 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
       intro k hk
       have hfk := congrFun hΨx k
       change (if k ∈ S then evalForm (L k) x₀ else 0) = 0 at hfk
-      rwa [if_pos hk] at hfk
+      rwa [ite_eq_left hk] at hfk
     have hx₀a : x₀ a ≠ 0 := by
       intro ha0
-      have hmem : x₀ ∈ KS S := ⟨ha0, hx₀S⟩
-      rw [hSbot] at hmem
-      exact hx₀Ne (Submodule.mem_bot.mp hmem)
+      have hbot_forall : ∀ x ∈ KS S, x = 0 := Submodule.eq_bot_iff.mp hSbot
+      exact hx₀Ne (hbot_forall x₀ ⟨ha0, hx₀S⟩)
     -- Step 4: Real-linear orthogonality system on Fin (2 * d) → ℝ of rank ≤ 2d - 1 < 2d.
     have hSpos : 0 < S.card := by omega
     obtain ⟨k₀, hk₀⟩ := Finset.card_pos.mp hSpos
@@ -2133,7 +2145,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
     have hpart : (Finset.univ \ S).card + S.card = m := by
       have hunion : (Finset.univ \ S) ∪ S = Finset.univ := by
         ext x
-        by_cases hx : x ∈ S <;> simp [hx]
+        simp
       have hdisj : Disjoint (Finset.univ \ S) S :=
         Finset.disjoint_left.mpr (fun x hx => (Finset.mem_sdiff.mp hx).2)
       have hcard := Finset.card_union_of_disjoint hdisj
@@ -2191,7 +2203,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
       change (if k = k₀ then ∑ idx : Fin (2 * d), vIx idx * v idx
         else if k ∈ S then 0
         else (starRingEnd ℂ (evalForm (L k) x₀) * evalForm (L k) (ofReal2d v)).re) = 0
-      rw [if_neg hne_k0, if_pos hmemS]
+      rw [ite_eq_right hne_k0, ite_eq_left hmemS]
     have hΦ_rank : Module.finrank ℝ (LinearMap.range Φ) ≤ T.card := by
       calc Module.finrank ℝ (LinearMap.range Φ)
           ≤ Module.finrank ℝ (supportSub ℝ T) := Submodule.finrank_mono hΦ_sub
@@ -2211,7 +2223,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
       change (if k₀ = k₀ then ∑ idx : Fin (2 * d), vIx idx * v idx
         else if k₀ ∈ S then 0
         else (starRingEnd ℂ (evalForm (L k₀) x₀) * evalForm (L k₀) (ofReal2d v)).re) = 0 at hk
-      rwa [if_pos rfl] at hk
+      rwa [ite_eq_left rfl] at hk
     have horth : ∀ k : Fin m, (starRingEnd ℂ (evalForm (L k) x₀) * evalForm (L k) h).re = 0 := by
       intro k
       by_cases hkS : k ∈ S
@@ -2221,7 +2233,7 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
         change (if k = k₀ then ∑ idx : Fin (2 * d), vIx idx * v idx
           else if k ∈ S then 0
           else (starRingEnd ℂ (evalForm (L k) x₀) * evalForm (L k) h).re) = 0 at hk
-        rwa [if_neg hne_k0, if_neg hkS] at hk
+        rwa [ite_eq_right hne_k0, ite_eq_right hkS] at hk
     -- Step 5: Perturb x₀ ± s h inside the nonzero-anchor chart and contradict U(1) separation.
     rcases exists_pos_perturbation_ne_zero (x₀ a) (h a) hx₀a with ⟨s, hs_pos, hpa, hma⟩
     let wPlus : Vec d := fun j => x₀ j + (s : ℂ) * h j
@@ -2279,13 +2291,14 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
             Complex.normSq_apply]
           ring
         rw [hcalc, hc, sub_self]
-      have hu_eq : u = (u.im : ℂ) * Complex.I := by
+      have hpure_im : ∀ z : ℂ, z.re = 0 → z = (z.im : ℂ) * Complex.I := by
+        intro z hz
         apply Complex.ext
-        · rw [hu_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-            Complex.I_re, Complex.I_im]
+        · rw [hz, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
           ring
         · rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
           ring
+      have hu_eq : u = (u.im : ℂ) * Complex.I := hpure_im u hu_re
       let den : ℝ := Complex.normSq (1 + c)
       have hden_pos : 0 < den := normSq_pos_of_ne_zero h1c_ne
       let t : ℝ := u.im / (s * den)
@@ -2431,6 +2444,7 @@ theorem crossCoherent_basis_and_simplex_complete {d : ℕ} (w w' : Vec d) :
         ring
       unfold simplexCross
       rw [hproj p₁, hproj p₂, map_mul]
+      symm
       calc c * simplexProj w p₁ * (starRingEnd ℂ c * starRingEnd ℂ (simplexProj w p₂))
           = (c * starRingEnd ℂ c) * (simplexProj w p₁ * starRingEnd ℂ (simplexProj w p₂)) := by ring
         _ = (Complex.normSq c : ℂ) * (simplexProj w p₁ * starRingEnd ℂ (simplexProj w p₂)) := by
@@ -2490,20 +2504,23 @@ theorem fixed_dual_simplex_heads_projected_fiber_and_collision :
       have hpair : ∀ a b : Fin 2, pairProd z a b = pairProd z' a b := by
         intro a b
         fin_cases a <;> fin_cases b
-        · unfold pairProd
-          rw [hz0, hz'0, conj_mul_self, conj_mul_self, h1]
-        · unfold pairProd
-          rw [hz0, hz1, hz'0, hz'1]
+        · change starRingEnd ℂ (simplexProj w p₁) * simplexProj w p₁ =
+            starRingEnd ℂ (simplexProj w' p₁) * simplexProj w' p₁
+          rw [conj_mul_self, conj_mul_self, h1]
+        · change starRingEnd ℂ (simplexProj w p₁) * simplexProj w p₂ =
+            starRingEnd ℂ (simplexProj w' p₁) * simplexProj w' p₂
           have hconj := congrArg (starRingEnd ℂ) hJ
           unfold simplexCross at hconj
           rw [map_mul, map_mul, conj_conj, conj_conj] at hconj
           exact hconj
-        · unfold pairProd
-          rw [hz0, hz1, hz'0, hz'1, mul_comm (starRingEnd ℂ (simplexProj w p₂)),
+        · change starRingEnd ℂ (simplexProj w p₂) * simplexProj w p₁ =
+            starRingEnd ℂ (simplexProj w' p₂) * simplexProj w' p₁
+          rw [mul_comm (starRingEnd ℂ (simplexProj w p₂)),
             mul_comm (starRingEnd ℂ (simplexProj w' p₂))]
           exact hJ
-        · unfold pairProd
-          rw [hz1, hz'1, conj_mul_self, conj_mul_self, h2]
+        · change starRingEnd ℂ (simplexProj w p₂) * simplexProj w p₂ =
+            starRingEnd ℂ (simplexProj w' p₂) * simplexProj w' p₂
+          rw [conj_mul_self, conj_mul_self, h2]
       rcases hiff.mp hpair with ⟨c, hc, hce⟩
       have h0 := hce 0
       rw [hz0, hz'0] at h0
@@ -2514,10 +2531,8 @@ theorem fixed_dual_simplex_heads_projected_fiber_and_collision :
       have hglob : GlobalU1Equiv z z' := by
         refine ⟨c, hc, fun i => ?_⟩
         fin_cases i
-        · rw [hz0, hz'0]
-          exact heq1
-        · rw [hz1, hz'1]
-          exact heq2
+        · exact heq1
+        · exact heq2
       have hpair := hiff.mpr hglob
       refine ⟨?_, ?_, ?_⟩
       · have h00 := hpair 0 0
@@ -2584,7 +2599,8 @@ theorem fixed_dual_simplex_heads_projected_fiber_and_collision :
             refine Finset.sum_congr rfl fun j _ => by ring }
     have hrank : Module.finrank ℝ (LinearMap.range P) ≤ 2 := by
       calc Module.finrank ℝ (LinearMap.range P)
-          ≤ Module.finrank ℝ (Fin 2 → ℝ) := LinearMap.finrank_range_le P
+          ≤ Module.finrank ℝ (⊤ : Submodule ℝ (Fin 2 → ℝ)) := Submodule.finrank_mono le_top
+        _ = Module.finrank ℝ (Fin 2 → ℝ) := by rw [finrank_top]
         _ = 2 := by simp
     have hrn := LinearMap.finrank_range_add_finrank_ker P
     have hRd : Module.finrank ℝ (Fin d → ℝ) = d := by simp
@@ -2598,11 +2614,11 @@ theorem fixed_dual_simplex_heads_projected_fiber_and_collision :
     have hk1 : (∑ j : Fin d, p₁ j * k j) = 0 := by
       have h0 := congrFun hPk ⟨0, by omega⟩
       change (if (0 : ℕ) = 0 then ∑ j : Fin d, p₁ j * k j else ∑ j : Fin d, p₂ j * k j) = 0 at h0
-      rwa [if_pos rfl] at h0
+      rwa [ite_eq_left rfl] at h0
     have hk2 : (∑ j : Fin d, p₂ j * k j) = 0 := by
       have h1 := congrFun hPk ⟨1, by omega⟩
       change (if (1 : ℕ) = 0 then ∑ j : Fin d, p₁ j * k j else ∑ j : Fin d, p₂ j * k j) = 0 at h1
-      rwa [if_neg (by decide : (1 : ℕ) ≠ 0)] at h1
+      rwa [ite_eq_right (by decide : (1 : ℕ) ≠ 0)] at h1
     let w : Vec d := fun _ => 1
     let w' : Vec d := fun j => 1 + (k j : ℂ)
     have hcast_sum : ∀ f : Fin d → ℝ, (∑ j : Fin d, (f j : ℂ)) = ((∑ j : Fin d, f j : ℝ) : ℂ) := by

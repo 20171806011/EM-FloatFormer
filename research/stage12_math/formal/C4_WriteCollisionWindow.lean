@@ -602,7 +602,6 @@ private lemma div_eq_div_of_mul_eq {a b c d : ℝ} (hb : b ≠ 0) (hd : d ≠ 0)
     (h : a * d = c * b) : a / b = c / d := by
   have h1 : (a / b - c / d) * (b * d) = a * d - c * b := by
     field_simp [hb, hd]
-    ring
   have h2 : (a / b - c / d) * (b * d) = 0 := by linarith [h1, h]
   exact sub_eq_zero.mp ((mul_eq_zero.mp h2).resolve_right (mul_ne_zero hb hd))
 
@@ -672,7 +671,6 @@ theorem softplus_support (x s : ℝ) :
     have hcomb : Real.exp x / (1 + Real.exp x) + 1 / (1 + Real.exp x) * Real.exp (-s) =
         (Real.exp x + Real.exp (-s)) / (1 + Real.exp x) := by
       field_simp [h1e.ne']
-      ring
     rw [hcomb]
     exact div_eq_div_of_mul_eq h1en.ne' h1e.ne' hprod
   have hexp_shift : Real.exp (-s) * Real.exp (q * s) = Real.exp (-(1 - q) * s) := by
@@ -1045,8 +1043,9 @@ theorem ball_min_from_multiplier {w₁ w₂ mu b₁ b₂ t₁ t₂ : ℝ}
     mul_pos (by linarith) hsq_pos
   linarith
 
-private lemma opposed_kkt_strictMono {w₁ w₂ c₁ c₂ b₁ b₂ u₁ u₂ : ℝ}
-    (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) (hu : u₁ < u₂) :
+private lemma opposed_kkt_strictMono {w₁ w₂ c₁ c₂ u₁ u₂ : ℝ}
+    (hw₁ : 0 < w₁) (hw₂ : 0 < w₂) (hc₁ : 0 < c₁) (hc₂ : 0 < c₂)
+    (b₁ b₂ : ℝ) (hu : u₁ < u₂) :
     w₂ * c₂ * sigNeg (b₂ - c₂ * u₁) - w₁ * c₁ * sigNeg (b₁ + c₁ * u₁) <
       w₂ * c₂ * sigNeg (b₂ - c₂ * u₂) - w₁ * c₁ * sigNeg (b₁ + c₁ * u₂) := by
   have h1 : b₁ + c₁ * u₁ < b₁ + c₁ * u₂ := by
@@ -1193,11 +1192,11 @@ theorem opposed_leverage_exists_unique {w₁ w₂ c₁ c₂ : ℝ}
   intro u' hu'
   rcases lt_trichotomy u' u with hlt | heq | hgt
   · exfalso
-    have := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ hlt
+    have := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ b₁ b₂ hlt
     linarith
   · exact heq
   · exfalso
-    have := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ hgt
+    have := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ b₁ b₂ hgt
     linarith
 
 /-- Global minimality of the opposing-leverage 1D logistic objective iff
@@ -1285,7 +1284,7 @@ theorem opposed_leverage_margin_iff {w₁ w₂ c₁ c₂ b₁ b₂ u : ℝ}
       w₂ * c₂ * sigNeg (b₂ - c₂ * U) - w₁ * c₁ * sigNeg (b₁ + c₁ * U) < 0 := by
     constructor
     · intro hlt
-      have hm := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ hlt
+      have hm := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ b₁ b₂ hlt
       linarith
     · intro hneg
       rcases lt_trichotomy U u with hlt | heq | hgt
@@ -1294,7 +1293,7 @@ theorem opposed_leverage_margin_iff {w₁ w₂ c₁ c₂ b₁ b₂ u : ℝ}
         rw [heq] at hneg
         linarith
       · exfalso
-        have hm := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ hgt
+        have hm := opposed_kkt_strictMono hw₁ hw₂ hc₁ hc₂ b₁ b₂ hgt
         linarith
   have h3 : w₂ * c₂ * sigNeg (b₂ - c₂ * U) - w₁ * c₁ * sigNeg (b₁ + c₁ * U) < 0 ↔
       (1 + Real.exp (b₁ + c₁ * U)) / (1 + Real.exp (b₂ - c₂ * U)) <
