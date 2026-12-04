@@ -23,8 +23,23 @@ permissions:
   contents: read
 
 jobs:
-  stage12-math-lean-4-36-0:
+  verify-conjecture:
+    name: Lean 4.36.0 (${{ matrix.id }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: C1
+            file: research/stage12_math/formal/C1_RMSNormSaturation.lean
+          - id: C2
+            file: research/stage12_math/formal/C2_NumeralManifold.lean
+          - id: C3
+            file: research/stage12_math/formal/C3_SimplexSaddleSoftmax.lean
+          - id: C4
+            file: research/stage12_math/formal/C4_WriteCollisionWindow.lean
+          - id: C5
+            file: research/stage12_math/formal/C5_PhaseBlindCoherentLift.lean
     env:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
@@ -43,15 +58,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Cache elan and Mathlib olean cache
-        uses: actions/cache@v4
+      - name: Compute module-specific Mathlib cache key
+        id: cache-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODULES=$(python -B scripts/ci/stage12_math_lean_audit.py --repo-root "$GITHUB_WORKSPACE" --files "${{ matrix.file }}" --print-cache-modules)
+          MOD_HASH=$(printf '%s' "$MODULES" | sha256sum | cut -c1-16)
+          echo "modules=$MODULES" >> "$GITHUB_OUTPUT"
+          echo "key=stage12-lean4.36.0-fc4f59e5-${{ runner.os }}-${{ matrix.id }}-$MOD_HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Restore elan and Mathlib olean cache
+        id: cache-restore
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.elan
             mathlib/.lake
-          key: stage12-math-lean4.36.0-fc4f59e5-${{ runner.os }}-${{ hashFiles('scripts/ci/stage12_math_lean_audit.py', 'research/stage12_math/formal/**/*.lean') }}
+          key: ${{ steps.cache-key.outputs.key }}
           restore-keys: |
-            stage12-math-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage12-lean4.36.0-fc4f59e5-${{ runner.os }}-${{ matrix.id }}-
+            stage12-lean4.36.0-fc4f59e5-${{ runner.os }}-
             stage10-lean4.36.0-fc4f59e5-${{ runner.os }}-
 
       - name: Install elan and fetch pinned Mathlib olean cache
@@ -63,8 +90,8 @@ jobs:
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
-          MODULES=$(python -B scripts/ci/stage12_math_lean_audit.py --repo-root "$GITHUB_WORKSPACE" --print-cache-modules)
-          echo "Fetching Mathlib cache for modules: $MODULES"
+          MODULES="${{ steps.cache-key.outputs.modules }}"
+          echo "Fetching Mathlib cache for ${{ matrix.id }}: $MODULES"
           pushd mathlib > /dev/null
           if [ -n "$MODULES" ]; then
             lake exe cache get $MODULES
@@ -73,7 +100,16 @@ jobs:
           lean --version
           popd > /dev/null
 
-      - name: Verify C1-C5 Lean 4.36.0 proofs (-DwarningAsError=true & strict 3-axiom whitelist)
+      - name: Save elan and Mathlib olean cache (even if Lean proof fails)
+        if: steps.cache-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: ${{ steps.cache-key.outputs.key }}
+
+      - name: Verify ${{ matrix.id }} Lean 4.36.0 proofs (-DwarningAsError=true & strict 3-axiom whitelist)
         shell: bash
         run: |
           set -euo pipefail
@@ -84,13 +120,14 @@ jobs:
           python -B -u scripts/ci/stage12_math_lean_audit.py \
             --repo-root "$GITHUB_WORKSPACE" \
             --mathlib-dir "$GITHUB_WORKSPACE/mathlib" \
-            --out "$RUNNER_TEMP/stage12_math_lean_verification.json" \
+            --files "${{ matrix.file }}" \
+            --out "$RUNNER_TEMP/stage12_math_${{ matrix.id }}.json" \
             "${SUMMARY_ARGS[@]}"
 
-      - name: Upload Stage 12 Math Lean verification certificate
+      - name: Upload ${{ matrix.id }} verification certificate
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stage12-math-lean-verification
-          path: ${{ runner.temp }}/stage12_math_lean_verification.json
+          name: stage12-math-lean-${{ matrix.id }}
+          path: ${{ runner.temp }}/stage12_math_${{ matrix.id }}.json
           if-no-files-found: ignore
