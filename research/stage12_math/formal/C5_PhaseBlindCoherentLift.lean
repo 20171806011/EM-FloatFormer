@@ -1928,7 +1928,6 @@ theorem fixed_intensity_chart_lower_bound {d m : ℕ} (a : Fin d) (L : Fin m →
       have hglob := hSep (basisVec a) (fun j => ((2 : ℝ) : ℂ) * basisVec a j)
         (by simp [basisVec])
         (by
-          change ((2 : ℝ) : ℂ) * basisVec a a ≠ 0
           unfold basisVec
           rw [ite_eq_left rfl, mul_one]
           exact Complex.ofReal_ne_zero.mpr (by norm_num))
