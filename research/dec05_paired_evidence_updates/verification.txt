@@ -1,0 +1,13 @@
+$ LEAN=/path/to/lean bash verify.sh
+Python 3.12.16
+NumPy 2.3.5
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'EvidenceUpdate.sum_mono_pairs' depends on axioms: [propext, Quot.sound]
+'EvidenceUpdate.equal_of_equal_sum_up' depends on axioms: [propext, Quot.sound]
+'EvidenceUpdate.equal_of_equal_sum_down' depends on axioms: [propext, Quot.sound]
+'EvidenceUpdate.same_truth_sum_forces_unchanged' depends on axioms: [propext, Quot.sound]
+'EvidenceUpdate.level_mono' depends on axioms: [propext, Quot.sound]
+'EvidenceUpdate.interval_stability' depends on axioms: [propext, Quot.sound]
+'EvidenceUpdate.packet96_witness' does not depend on any axioms
+'EvidenceUpdate.sharp_harm_count' depends on axioms: [propext, Quot.sound]
+Lean axiom output and replay JSON match.
