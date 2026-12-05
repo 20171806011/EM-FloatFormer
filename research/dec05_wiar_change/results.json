@@ -1,0 +1,908 @@
+{
+  "archive_sha256": {
+    "D": "c6f92d1e49910c54c2804775255f8e8a9f46b1b612f05a9a57aba9486fe881f6",
+    "E": "cabc413a7a9c856a8fc401718794a35193bed41b94564876d44ebad283c9a2eb",
+    "F": "97675071879f9381f6df85bd027eb66eb564f8511d2eef1da1591e4a516a8d3d"
+  },
+  "counts": {
+    "D": {
+      "opportunities": 1296
+    },
+    "E": {
+      "opportunities": 1065
+    },
+    "F": {
+      "opportunities": 630
+    }
+  },
+  "history_quartile_edges": [
+    0.10507824042980585,
+    0.1530989554202068,
+    0.23788326497299683
+  ],
+  "results": {
+    "1": {
+      "actual_change_rate": 0.7345374931581828,
+      "calibration_boundary_mismatches": 178,
+      "harmed": 1700,
+      "helped": 3701,
+      "outcome_boundary_mismatches": 0,
+      "panels": 18270,
+      "predictors": {
+        "constant": {
+          "brier": 0.19515471661014464,
+          "calibration": [
+            {
+              "actual_changes": 13420,
+              "bin": 7,
+              "expected": 13652.935196950446,
+              "harmed": 1700,
+              "helped": 3701,
+              "panels": 18270
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            },
+            "0.25": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            }
+          },
+          "mean_probability": 0.7472870934291432,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 1026,
+              "harmed": 197,
+              "helped": 277,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2949,
+              "harmed": 462,
+              "helped": 828,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 6516,
+              "harmed": 821,
+              "helped": 1749,
+              "panels": 9135
+            }
+          }
+        },
+        "history_stratified": {
+          "brier": 0.1675622953783349,
+          "calibration": [
+            {
+              "actual_changes": 0,
+              "bin": 0,
+              "expected": 0.8745762711864407,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 17
+            },
+            {
+              "actual_changes": 9,
+              "bin": 1,
+              "expected": 10.777226189451948,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 71
+            },
+            {
+              "actual_changes": 30,
+              "bin": 2,
+              "expected": 35.73218044681522,
+              "harmed": 9,
+              "helped": 11,
+              "panels": 138
+            },
+            {
+              "actual_changes": 141,
+              "bin": 3,
+              "expected": 148.03283145487396,
+              "harmed": 44,
+              "helped": 50,
+              "panels": 417
+            },
+            {
+              "actual_changes": 365,
+              "bin": 4,
+              "expected": 366.19909375089617,
+              "harmed": 79,
+              "helped": 109,
+              "panels": 806
+            },
+            {
+              "actual_changes": 919,
+              "bin": 5,
+              "expected": 997.419148814133,
+              "harmed": 152,
+              "helped": 260,
+              "panels": 1804
+            },
+            {
+              "actual_changes": 1818,
+              "bin": 6,
+              "expected": 1861.8920502452033,
+              "harmed": 300,
+              "helped": 466,
+              "panels": 2859
+            },
+            {
+              "actual_changes": 2935,
+              "bin": 7,
+              "expected": 2912.468711462904,
+              "harmed": 378,
+              "helped": 846,
+              "panels": 3880
+            },
+            {
+              "actual_changes": 4065,
+              "bin": 8,
+              "expected": 4155.917812383493,
+              "harmed": 469,
+              "helped": 1068,
+              "panels": 4897
+            },
+            {
+              "actual_changes": 3138,
+              "bin": 9,
+              "expected": 3162.639381685738,
+              "harmed": 269,
+              "helped": 891,
+              "panels": 3381
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 17
+            },
+            "0.25": {
+              "actual_changes": 17,
+              "harmed": 3,
+              "helped": 3,
+              "panels": 134
+            }
+          },
+          "mean_probability": 0.7472333340287189,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 714,
+              "harmed": 164,
+              "helped": 207,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2295,
+              "harmed": 426,
+              "helped": 652,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 5536,
+              "harmed": 875,
+              "helped": 1529,
+              "panels": 9135
+            }
+          }
+        },
+        "two_boundaries": {
+          "brier": 0.17343465361983393,
+          "calibration": [
+            {
+              "actual_changes": 2,
+              "bin": 0,
+              "expected": 0.45616264294790343,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 11
+            },
+            {
+              "actual_changes": 9,
+              "bin": 1,
+              "expected": 5.654383735705209,
+              "harmed": 2,
+              "helped": 3,
+              "panels": 37
+            },
+            {
+              "actual_changes": 36,
+              "bin": 2,
+              "expected": 26.145277424819994,
+              "harmed": 4,
+              "helped": 8,
+              "panels": 103
+            },
+            {
+              "actual_changes": 91,
+              "bin": 3,
+              "expected": 78.5988987717069,
+              "harmed": 20,
+              "helped": 28,
+              "panels": 223
+            },
+            {
+              "actual_changes": 285,
+              "bin": 4,
+              "expected": 291.38542990258367,
+              "harmed": 72,
+              "helped": 98,
+              "panels": 630
+            },
+            {
+              "actual_changes": 599,
+              "bin": 5,
+              "expected": 691.576874205845,
+              "harmed": 99,
+              "helped": 188,
+              "panels": 1250
+            },
+            {
+              "actual_changes": 1592,
+              "bin": 6,
+              "expected": 1782.1901736552309,
+              "harmed": 248,
+              "helped": 479,
+              "panels": 2722
+            },
+            {
+              "actual_changes": 2989,
+              "bin": 7,
+              "expected": 3217.271918678526,
+              "harmed": 377,
+              "helped": 799,
+              "panels": 4270
+            },
+            {
+              "actual_changes": 4554,
+              "bin": 8,
+              "expected": 4660.792037272342,
+              "harmed": 552,
+              "helped": 1241,
+              "panels": 5489
+            },
+            {
+              "actual_changes": 3263,
+              "bin": 9,
+              "expected": 3296.5434138077085,
+              "harmed": 326,
+              "helped": 857,
+              "panels": 3535
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 2,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 11
+            },
+            "0.25": {
+              "actual_changes": 31,
+              "harmed": 3,
+              "helped": 6,
+              "panels": 92
+            }
+          },
+          "mean_probability": 0.7690538899889117,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 827,
+              "harmed": 164,
+              "helped": 270,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2378,
+              "harmed": 408,
+              "helped": 721,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 5513,
+              "harmed": 821,
+              "helped": 1579,
+              "panels": 9135
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "actual_change_rate": 0.757088122605364,
+      "calibration_boundary_mismatches": 168,
+      "harmed": 1494,
+      "helped": 4226,
+      "outcome_boundary_mismatches": 0,
+      "panels": 18270,
+      "predictors": {
+        "constant": {
+          "brier": 0.1842829841556669,
+          "calibration": [
+            {
+              "actual_changes": 13832,
+              "bin": 7,
+              "expected": 14186.874205844982,
+              "harmed": 1494,
+              "helped": 4226,
+              "panels": 18270
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            },
+            "0.25": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            }
+          },
+          "mean_probability": 0.776511998130541,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 1117,
+              "harmed": 193,
+              "helped": 374,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 3168,
+              "harmed": 418,
+              "helped": 1062,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 6795,
+              "harmed": 819,
+              "helped": 2018,
+              "panels": 9135
+            }
+          }
+        },
+        "history_stratified": {
+          "brier": 0.1566831542560008,
+          "calibration": [
+            {
+              "actual_changes": 0,
+              "bin": 0,
+              "expected": 0.3593220338983051,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 8
+            },
+            {
+              "actual_changes": 12,
+              "bin": 1,
+              "expected": 4.8779661016949145,
+              "harmed": 4,
+              "helped": 6,
+              "panels": 31
+            },
+            {
+              "actual_changes": 19,
+              "bin": 2,
+              "expected": 17.15554217212997,
+              "harmed": 8,
+              "helped": 4,
+              "panels": 67
+            },
+            {
+              "actual_changes": 68,
+              "bin": 3,
+              "expected": 73.89808425822363,
+              "harmed": 25,
+              "helped": 23,
+              "panels": 208
+            },
+            {
+              "actual_changes": 195,
+              "bin": 4,
+              "expected": 261.9481516533311,
+              "harmed": 53,
+              "helped": 43,
+              "panels": 578
+            },
+            {
+              "actual_changes": 583,
+              "bin": 5,
+              "expected": 668.1480971636697,
+              "harmed": 104,
+              "helped": 167,
+              "panels": 1201
+            },
+            {
+              "actual_changes": 1514,
+              "bin": 6,
+              "expected": 1633.98582408443,
+              "harmed": 217,
+              "helped": 462,
+              "panels": 2499
+            },
+            {
+              "actual_changes": 2639,
+              "bin": 7,
+              "expected": 2799.473727379621,
+              "harmed": 275,
+              "helped": 822,
+              "panels": 3721
+            },
+            {
+              "actual_changes": 4387,
+              "bin": 8,
+              "expected": 4489.515839284178,
+              "harmed": 422,
+              "helped": 1354,
+              "panels": 5266
+            },
+            {
+              "actual_changes": 4415,
+              "bin": 9,
+              "expected": 4403.526335713671,
+              "harmed": 386,
+              "helped": 1345,
+              "panels": 4691
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 8
+            },
+            "0.25": {
+              "actual_changes": 21,
+              "harmed": 8,
+              "helped": 7,
+              "panels": 65
+            }
+          },
+          "mean_probability": 0.7855987350763464,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 733,
+              "harmed": 172,
+              "helped": 185,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2377,
+              "harmed": 409,
+              "helped": 698,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 5662,
+              "harmed": 757,
+              "helped": 1726,
+              "panels": 9135
+            }
+          }
+        },
+        "two_boundaries": {
+          "brier": 0.16584553523351617,
+          "calibration": [
+            {
+              "actual_changes": 0,
+              "bin": 0,
+              "expected": 0.45912748835239303,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 6
+            },
+            {
+              "actual_changes": 9,
+              "bin": 1,
+              "expected": 2.5599322321050404,
+              "harmed": 2,
+              "helped": 5,
+              "panels": 16
+            },
+            {
+              "actual_changes": 21,
+              "bin": 2,
+              "expected": 12.270224481152056,
+              "harmed": 6,
+              "helped": 7,
+              "panels": 48
+            },
+            {
+              "actual_changes": 68,
+              "bin": 3,
+              "expected": 51.38331215586616,
+              "harmed": 23,
+              "helped": 24,
+              "panels": 144
+            },
+            {
+              "actual_changes": 166,
+              "bin": 4,
+              "expected": 153.14104193138502,
+              "harmed": 34,
+              "helped": 62,
+              "panels": 334
+            },
+            {
+              "actual_changes": 413,
+              "bin": 5,
+              "expected": 525.990681914443,
+              "harmed": 56,
+              "helped": 145,
+              "panels": 947
+            },
+            {
+              "actual_changes": 1126,
+              "bin": 6,
+              "expected": 1267.723845828039,
+              "harmed": 180,
+              "helped": 366,
+              "panels": 1930
+            },
+            {
+              "actual_changes": 2616,
+              "bin": 7,
+              "expected": 2912.5421431596783,
+              "harmed": 305,
+              "helped": 790,
+              "panels": 3859
+            },
+            {
+              "actual_changes": 4672,
+              "bin": 8,
+              "expected": 4985.440914866582,
+              "harmed": 445,
+              "helped": 1483,
+              "panels": 5854
+            },
+            {
+              "actual_changes": 4741,
+              "bin": 9,
+              "expected": 4812.630241423126,
+              "harmed": 443,
+              "helped": 1344,
+              "panels": 5132
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 6
+            },
+            "0.25": {
+              "actual_changes": 15,
+              "harmed": 4,
+              "helped": 7,
+              "panels": 38
+            }
+          },
+          "mean_probability": 0.80591907309692,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 848,
+              "harmed": 154,
+              "helped": 290,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2511,
+              "harmed": 397,
+              "helped": 844,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 5825,
+              "harmed": 734,
+              "helped": 1858,
+              "panels": 9135
+            }
+          }
+        }
+      }
+    },
+    "16": {
+      "actual_change_rate": 0.8164203612479475,
+      "calibration_boundary_mismatches": 130,
+      "harmed": 1170,
+      "helped": 5009,
+      "outcome_boundary_mismatches": 0,
+      "panels": 18270,
+      "predictors": {
+        "constant": {
+          "brier": 0.15049572077660744,
+          "calibration": [
+            {
+              "actual_changes": 14916,
+              "bin": 8,
+              "expected": 15370.025412960611,
+              "harmed": 1170,
+              "helped": 5009,
+              "panels": 18270
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            },
+            "0.25": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            }
+          },
+          "mean_probability": 0.8412712322364867,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 1305,
+              "harmed": 136,
+              "helped": 555,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 3547,
+              "harmed": 276,
+              "helped": 1355,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 7401,
+              "harmed": 610,
+              "helped": 2490,
+              "panels": 9135
+            }
+          }
+        },
+        "history_stratified": {
+          "brier": 0.13218513139308427,
+          "calibration": [
+            {
+              "actual_changes": 0,
+              "bin": 1,
+              "expected": 0.8966101694915254,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 6
+            },
+            {
+              "actual_changes": 1,
+              "bin": 2,
+              "expected": 4.320338983050847,
+              "harmed": 1,
+              "helped": 0,
+              "panels": 16
+            },
+            {
+              "actual_changes": 26,
+              "bin": 3,
+              "expected": 21.204516906134383,
+              "harmed": 2,
+              "helped": 17,
+              "panels": 59
+            },
+            {
+              "actual_changes": 73,
+              "bin": 4,
+              "expected": 81.37689064785339,
+              "harmed": 19,
+              "helped": 17,
+              "panels": 179
+            },
+            {
+              "actual_changes": 270,
+              "bin": 5,
+              "expected": 310.22742837477415,
+              "harmed": 34,
+              "helped": 117,
+              "panels": 559
+            },
+            {
+              "actual_changes": 781,
+              "bin": 6,
+              "expected": 861.3394247038916,
+              "harmed": 62,
+              "helped": 304,
+              "panels": 1309
+            },
+            {
+              "actual_changes": 2300,
+              "bin": 7,
+              "expected": 2442.1261951877027,
+              "harmed": 229,
+              "helped": 818,
+              "panels": 3233
+            },
+            {
+              "actual_changes": 4528,
+              "bin": 8,
+              "expected": 4737.60249792079,
+              "harmed": 349,
+              "helped": 1471,
+              "panels": 5552
+            },
+            {
+              "actual_changes": 6937,
+              "bin": 9,
+              "expected": 6937.321443115661,
+              "harmed": 474,
+              "helped": 2265,
+              "panels": 7357
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            },
+            "0.25": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 9
+            }
+          },
+          "mean_probability": 0.8427156730163848,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 972,
+              "harmed": 101,
+              "helped": 387,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2855,
+              "harmed": 293,
+              "helped": 1083,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 6429,
+              "harmed": 554,
+              "helped": 2295,
+              "panels": 9135
+            }
+          }
+        },
+        "two_boundaries": {
+          "brier": 0.13634373509492426,
+          "calibration": [
+            {
+              "actual_changes": 0,
+              "bin": 1,
+              "expected": 1.04574332909784,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 6
+            },
+            {
+              "actual_changes": 2,
+              "bin": 2,
+              "expected": 3.067344345616264,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 12
+            },
+            {
+              "actual_changes": 15,
+              "bin": 3,
+              "expected": 13.215163066497249,
+              "harmed": 3,
+              "helped": 3,
+              "panels": 37
+            },
+            {
+              "actual_changes": 81,
+              "bin": 4,
+              "expected": 72.81067344345617,
+              "harmed": 6,
+              "helped": 35,
+              "panels": 158
+            },
+            {
+              "actual_changes": 184,
+              "bin": 5,
+              "expected": 187.7662007623888,
+              "harmed": 14,
+              "helped": 75,
+              "panels": 340
+            },
+            {
+              "actual_changes": 640,
+              "bin": 6,
+              "expected": 700.9453621346886,
+              "harmed": 77,
+              "helped": 257,
+              "panels": 1070
+            },
+            {
+              "actual_changes": 1951,
+              "bin": 7,
+              "expected": 2169.833545108005,
+              "harmed": 180,
+              "helped": 722,
+              "panels": 2861
+            },
+            {
+              "actual_changes": 4810,
+              "bin": 8,
+              "expected": 5168.553578991952,
+              "harmed": 362,
+              "helped": 1640,
+              "panels": 6038
+            },
+            {
+              "actual_changes": 7233,
+              "bin": 9,
+              "expected": 7304.575603557814,
+              "harmed": 528,
+              "helped": 2277,
+              "panels": 7748
+            }
+          ],
+          "fixed_stable": {
+            "0.1": {
+              "actual_changes": 0,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 0
+            },
+            "0.25": {
+              "actual_changes": 1,
+              "harmed": 0,
+              "helped": 0,
+              "panels": 11
+            }
+          },
+          "mean_probability": 0.855052721113274,
+          "ranked_stable": {
+            "10": {
+              "actual_changes": 1047,
+              "harmed": 107,
+              "helped": 419,
+              "panels": 1827
+            },
+            "25": {
+              "actual_changes": 2933,
+              "harmed": 284,
+              "helped": 1111,
+              "panels": 4567
+            },
+            "50": {
+              "actual_changes": 6488,
+              "harmed": 532,
+              "helped": 2323,
+              "panels": 9135
+            }
+          }
+        }
+      }
+    }
+  },
+  "roles": {
+    "D": "train",
+    "E": "train",
+    "F": "test"
+  }
+}
