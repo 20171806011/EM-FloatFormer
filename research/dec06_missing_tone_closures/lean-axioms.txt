@@ -1,0 +1,7 @@
+'Gaps.gap_witness_local' does not depend on any axioms
+'Gaps.gap_witness_global' does not depend on any axioms
+'Gaps.global_annihilates_ramp' depends on axioms: [propext, Quot.sound]
+'Gaps.raw_minor1' depends on axioms: [propext]
+'Gaps.raw_minor2' depends on axioms: [propext]
+'Gaps.raw_minor3' depends on axioms: [propext]
+'Gaps.no_affine_witness' depends on axioms: [propext, Quot.sound]
