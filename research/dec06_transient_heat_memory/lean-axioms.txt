@@ -1,0 +1,5 @@
+'Prefix.interval_from_prefix' depends on axioms: [propext, Quot.sound]
+'Prefix.variable_step_telescope' depends on axioms: [propext, Quot.sound]
+'Prefix.endpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.sixty_scale_pair' does not depend on any axioms
+'Prefix.shared_estimate_separation' depends on axioms: [propext, Quot.sound]

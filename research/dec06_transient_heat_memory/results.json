@@ -1,0 +1,39 @@
+{
+  "exact_integrated_outward_right": [
+    "8/15",
+    "7/15"
+  ],
+  "fixed_horizon_binary_packing": {
+    "1": {
+      "epsilon_strictly_below": "1/150",
+      "histories": 2
+    },
+    "2": {
+      "epsilon_strictly_below": "1/600",
+      "histories": 4
+    },
+    "4": {
+      "epsilon_strictly_below": "1/2400",
+      "histories": 16
+    },
+    "8": {
+      "epsilon_strictly_below": "1/9600",
+      "histories": 256
+    }
+  },
+  "p1_variable_step_integrated_right": {
+    "128": [
+      "35502821/66679200",
+      "31176379/66679200"
+    ],
+    "32": [
+      "35502821/66679200",
+      "31176379/66679200"
+    ],
+    "8": [
+      "35502821/66679200",
+      "31176379/66679200"
+    ]
+  },
+  "rational_time_sign_cases": 348
+}
