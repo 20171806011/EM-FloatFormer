@@ -1,0 +1,2 @@
+'Phase.equally_spaced_cancels' depends on axioms: [propext, Quot.sound]
+'Phase.preserves_closure' depends on axioms: [propext, Quot.sound]
