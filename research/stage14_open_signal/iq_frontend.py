@@ -968,6 +968,7 @@ def compute_multipage_sample_ownership(metadata_pages: Sequence[AcquisitionMetad
         }
 
     covered_until: int | None = None
+    prev_valid_s0: int | None = None
     intervals: list[dict[str, Any]] = []
     gaps: list[tuple[int, int]] = []
     unique_total = 0
@@ -993,6 +994,14 @@ def compute_multipage_sample_ownership(metadata_pages: Sequence[AcquisitionMetad
                 }
             )
             continue
+
+        if s0 < 0:
+            raise ValueError(f"start_sample_offset must be non-negative on valid page {p_idx}, got {s0}")
+        if prev_valid_s0 is not None and s0 < prev_valid_s0:
+            raise ValueError(
+                f"Valid pages must have non-descending start_sample_offset: page {p_idx} has {s0} < {prev_valid_s0}"
+            )
+        prev_valid_s0 = s0
 
         window_start = s0 if window_start is None else min(window_start, s0)
         window_end = s1 if window_end is None else max(window_end, s1)

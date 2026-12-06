@@ -622,3 +622,234 @@ def test_f1_5_config_report_gating_and_plotting_png(tmp_path: Path) -> None:
         "tests/test_stage14b.py",
     ):
         assert check_hygiene(s14_dir / rel)["hygiene_hits"] == 0
+
+
+def test_pre_pilot_fixes_1_to_6_coverage(tmp_path: Path) -> None:
+    from research.stage14_open_signal.gated_lora import inject_gated_lora_qwen35, lora_parameters
+    from research.stage14_open_signal.stage14b_align import (
+        _score_paired_suite,
+        _score_secondary_batch,
+        greedy_decode_examples_batched,
+        verify_batched_left_pad_parity,
+        verify_c5_checkpoint_collision_separation,
+    )
+
+    # Fix 1: Reject non-power_only frontend in generate_primary_dev_500_pairs and verify 320-D/N-D collision/separation
+    fe_full = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, ablation_mode="full", seed=14001).eval()
+    with pytest.raises(ValueError, match="power_only"):
+        generate_primary_dev_500_pairs("c5_relative_phase", num_pairs=20, c5_power_check_frontend=fe_full)
+
+    fe_pow = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, ablation_mode="power_only", seed=14001).eval()
+    c5_mini = generate_primary_dev_500_pairs("c5_relative_phase", num_pairs=20, seed=152200, c5_power_check_frontend=fe_pow)
+    c5_res = verify_c5_checkpoint_collision_separation(fe_full, c5_mini, batch_size=8)
+    assert c5_res["passed"] is True
+    assert c5_res["power_only_equal_count"] == 20
+    assert c5_res["full_diff_count"] == 20
+    assert c5_res["raw_only_diff_count"] == 20
+
+    # Fix 2: Compatible swap donors (valid_samples, gold_evidence, donor IDs) + distinct manifest seeds
+    for fam in STAGE14B_PRIMARY_FAMILIES:
+        suite = generate_primary_dev_500_pairs(
+            fam,
+            num_pairs=50,
+            seed=153000,
+            c5_power_check_frontend=fe_pow if fam == "c5_relative_phase" else None,
+        )
+        for p_orig, sw in zip(suite.pairs, suite.swapped_pairs):
+            assert sw.donor_pair_id is not None and sw.donor_pair_id != p_orig.pair_id
+            assert sw.member_0.donor_example_id is not None and sw.member_0.donor_parent_group_id is not None
+            assert sw.member_0.gold_evidence == p_orig.member_0.gold_evidence
+            assert tuple(m.valid_samples for m in sw.member_0.metadata) == tuple(
+                m.valid_samples for m in p_orig.member_0.metadata
+            )
+
+    m_a = generate_atomic_manifest(split="train", total_examples=35, seed=1111)
+    m_b = generate_atomic_manifest(split="train", total_examples=35, seed=2222)
+    assert {ex.parent_group_id for ex in m_a}.isdisjoint({ex.parent_group_id for ex in m_b})
+    assert any(not np.array_equal(a.pages[0], b.pages[0]) for a, b in zip(m_a, m_b))
+    dev_b = generate_atomic_manifest(split="dev", total_examples=35, seed=3333)
+    assert verify_train_dev_zero_leakage(m_a, dev_b)["passed"] is True
+
+    # Fix 3: Multi-family parity without batch_size truncation + gate_mode latch during decode + diagnostics
+    torch.manual_seed(14901)
+    tiny = TinyHybridQwen35(vocab_size=64, hidden_size=320, intermediate_size=640, num_layers=4)
+    inject_gated_lora_qwen35(tiny, rank=4, alpha=4.0, freeze_base=True)
+    for p in lora_parameters(tiny):
+        with torch.no_grad():
+            p.normal_(mean=0.0, std=1.5)
+
+    from research.stage14_open_signal.gated_lora import get_active_gate_state
+
+    class _MockBackbone(torch.nn.Module):
+        def __init__(self, m: TinyHybridQwen35) -> None:
+            super().__init__()
+            self.m = m
+            self.observed_gates: list[tuple[int, str, bool]] = []
+
+        def forward(
+            self,
+            *,
+            inputs_embeds: torch.Tensor,
+            attention_mask: torch.Tensor | None = None,
+            position_ids: torch.Tensor | None = None,
+            past_key_values: Any = None,
+            use_cache: bool = True,
+        ) -> dict[str, Any]:
+            st = get_active_gate_state()
+            self.observed_gates.append(
+                (
+                    int(inputs_embeds.shape[1]),
+                    "none" if st is None else st.mode,
+                    True if st is None else bool(st.clean_bypass),
+                )
+            )
+            h = inputs_embeds
+            new_c = []
+            for idx, layer in enumerate(self.m.model.language_model.layers):
+                pst = None if past_key_values is None else past_key_values[idx]
+                h, nst = layer(h, past_layer_state=pst)
+                if use_cache:
+                    new_c.append(nst)
+            h = self.m.model.language_model.norm(h)
+            return {"last_hidden_state": h, "past_key_values": new_c if use_cache else None}
+
+    class _MiniTok:
+        eos_token_id = 2
+
+        def __call__(self, text: str, add_special_tokens: bool = False) -> dict[str, list[int]]:
+            ids = [3 + (ord(ch) % 50) for ch in text[:16]] or [3]
+            return {"input_ids": ids}
+
+        def decode(self, ids: list[int], skip_special_tokens: bool = True) -> str:
+            return " ".join(str(x) for x in ids)
+
+    bb = _MockBackbone(tiny)
+    tok = _MiniTok()
+    probe_6 = []
+    for fam in STAGE14B_PRIMARY_FAMILIES:
+        probe_6.extend(generate_atomic_family_batch(fam, split="dev", num_examples=2, seed=15400))
+    parity = verify_batched_left_pad_parity(
+        fe_full,
+        bb,
+        tiny.lm_head,
+        tiny.get_input_embeddings(),
+        tok,
+        probe_6,
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        batch_size=2,
+        max_new_tokens=6,
+        gate_mode="prefix_latched",
+    )
+    assert parity["num_probed"] == 6  # not truncated to batch_size=2
+    assert len(parity["families_probed"]) == 3
+    assert parity["equal_len_passed"] is True
+    assert parity["equal_len_prefill_logit_max_abs_diff"] == 0.0
+    assert parity["equal_len_score_rate"] == pytest.approx(1.0)
+    assert parity["equal_len_behavioral_passed"] is True
+
+    from research.stage14_open_signal.stage14b_align import select_eval_batch_strategy
+
+    assert select_eval_batch_strategy({"equal_len_passed": True}, 16) == (16, True, "equal_len_exact")
+    assert select_eval_batch_strategy({"equal_len_passed": False, "left_pad_passed": True}, 16) == (16, False, "left_pad_exact")
+    assert select_eval_batch_strategy(
+        {"equal_len_passed": False, "left_pad_passed": False, "equal_len_behavioral_passed": True}, 16
+    ) == (16, True, "equal_len_bf16_ulp_verified")
+    assert select_eval_batch_strategy(
+        {"equal_len_passed": False, "left_pad_passed": False, "equal_len_behavioral_passed": False}, 16
+    ) == (1, True, "b1_fallback")
+
+    bb.observed_gates.clear()
+    out_pref, det_pref = greedy_decode_examples_batched(
+        fe_full,
+        bb,
+        tiny.lm_head,
+        tiny.get_input_embeddings(),
+        tok,
+        probe_6[:2],
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        batch_size=2,
+        max_new_tokens=6,
+        gate_mode="prefix_latched",
+        return_details=True,
+    )
+    pref_decode_gates = [g for g in bb.observed_gates if g[0] == 1]
+    assert len(pref_decode_gates) >= 1 and all(g[1] == "prefix_latched" and g[2] is False for g in pref_decode_gates)
+
+    bb.observed_gates.clear()
+    out_tok, _ = greedy_decode_examples_batched(
+        fe_full,
+        bb,
+        tiny.lm_head,
+        tiny.get_input_embeddings(),
+        tok,
+        probe_6[:2],
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        batch_size=2,
+        max_new_tokens=6,
+        gate_mode="token_only",
+        return_details=True,
+    )
+    tok_decode_gates = [g for g in bb.observed_gates if g[0] == 1]
+    assert len(tok_decode_gates) >= 1 and all(g[1] == "token_only" and g[2] is True for g in tok_decode_gates)
+    assert out_pref != out_tok
+    assert det_pref[0]["termination_reason"] in ("eos", "max_new_tokens")
+
+    # Diagnostics extraction on signed_frequency_offset & c5_relative_phase
+    freq_suite = generate_primary_dev_500_pairs("signed_frequency_offset", num_pairs=40, seed=15500)
+    diag_recs: list[dict] = []
+    _score_paired_suite(
+        freq_suite,
+        [p.member_0.gold_json for p in freq_suite.pairs for _ in range(2)],
+        [p.member_0.gold_json for p in freq_suite.pairs for _ in range(2)],
+        diagnostics_records=diag_recs,
+    )
+    assert any(r.get("sign_correct") is not None and r.get("abs_err_bins") is not None for r in diag_recs)
+
+    # Fix 4: Separate answerable_coverage vs answerable_accuracy_on_covered
+    abs_batch = generate_atomic_family_batch("unidentifiable_abstention", split="dev", num_examples=14, seed=15600)
+    wrong_non_abs_json = '{"v":1,"items":[{"slot":"freq_offset","kind":"scalar","value":9999999.0,"unit":"Hz"}],"evidence":[[0,8192]]}'
+    preds_abs = []
+    for ex in abs_batch:
+        if ex.answerable:
+            # Make first answerable correct, remaining answerable covered-but-wrong
+            preds_abs.append(ex.gold_json if ex.required_slots[0] == "freq_offset" and len(preds_abs) < 4 else json.dumps(
+                {"v": 1, "items": [{"slot": ex.required_slots[0], "kind": "count", "value": 999}], "evidence": [[0, 8192]]}
+            ))
+        else:
+            preds_abs.append(ex.gold_json)
+    abs_metrics = _score_secondary_batch("unidentifiable_abstention", abs_batch, preds_abs)
+    assert abs_metrics["answerable_coverage"] == pytest.approx(1.0)
+    assert abs_metrics["answerable_accuracy_on_covered"] < 1.0
+    assert abs_metrics["answerable_joint_accuracy"] < abs_metrics["answerable_coverage"]
+
+    # Fix 5: multisource_description unparsed predictions must add len(ref_events) to fn_sum
+    mix_batch = generate_atomic_family_batch("multisource_description", split="dev", num_examples=8, seed=15700)
+    expected_ref_events = sum(
+        len(next((t.value for t in ex.targets if t.kind == "events"), ()))
+        for ex in mix_batch
+    )
+    assert expected_ref_events > 0
+    mix_metrics = _score_secondary_batch("multisource_description", mix_batch, ["NOT_JSON"] * len(mix_batch))
+    assert mix_metrics["fn"] == expected_ref_events
+    assert mix_metrics["tp"] == 0 and mix_metrics["event_f1"] == 0.0
+
+    # Fix 6: Ownership ascending guard + negative lead plotting label
+    m0 = AcquisitionMetadata(valid_samples=PAGE_SAMPLES, page_index=0, total_pages=2, start_sample_offset=7168)
+    m1 = AcquisitionMetadata(valid_samples=PAGE_SAMPLES, page_index=1, total_pages=2, start_sample_offset=0)
+    with pytest.raises(ValueError, match="non-descending"):
+        compute_multipage_sample_ownership([m0, m1])
+
+    neg_rep = {
+        "step5_telemetry": {"saved": True, "steps": 30, "peak_vram_gb": 10.0, "tokens_per_sec": 340.0},
+        "primary_families": {
+            "amplitude_ordering": {"num_pairs": 500, "both_correct_acc": 0.10, "evidence_swap_acc": 0.25},
+            "signed_frequency_offset": {"num_pairs": 500, "both_correct_acc": 0.00, "evidence_swap_acc": 0.00},
+            "c5_relative_phase": {"num_pairs": 500, "both_correct_acc": 0.00, "evidence_swap_acc": 0.00},
+        },
+        "reversibility_audit": {"isometry_max_error": 1e-6, "bf16_nrmse_lt_2pct_frac": 1.0, "silence_max_abs": 0.0, "weak_30dbc_recovery": 1.0},
+    }
+    neg_png = plot_stage14b_summary(neg_rep, tmp_path / "neg_lead.png")
+    assert neg_png.is_file() and neg_png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"

@@ -20,6 +20,8 @@ from __future__ import annotations
 import contextlib
 import contextvars
 import hashlib
+import inspect
+import json
 import math
 import threading
 from dataclasses import dataclass
@@ -31,6 +33,9 @@ import torch.nn.functional as F
 
 GateMode = Literal["frozen", "token_only", "prefix_latched", "ungated"]
 VALID_GATE_MODES: tuple[GateMode, ...] = ("frozen", "token_only", "prefix_latched", "ungated")
+
+QWEN35_NUM_TEXT_LAYERS: int = 32
+QWEN35_FULL_ATTN_LAYER_INDICES: frozenset[int] = frozenset({3, 7, 11, 15, 19, 23, 27, 31})
 
 # Exact target leaf module names by parent block type
 FULL_ATTN_TARGETS: frozenset[str] = frozenset({"q_proj", "k_proj", "v_proj", "o_proj"})
@@ -426,8 +431,194 @@ def lora_parameters(model: nn.Module) -> list[nn.Parameter]:
     return params
 
 
+@dataclass(frozen=True)
+class EBQSnapshotKey:
+    """Complete Astra Q1 snapshot identity key for Encode-Before-Question hybrid cache forks."""
+
+    model_revision: str
+    frontend_revision: str
+    adapter_revision: str
+    gate_mode: GateMode
+    dtype: str
+    backend: str
+    prefix_template_hash: str
+    attachment_hashes: tuple[str, ...]
+    metadata_hashes: tuple[str, ...]
+
+    @staticmethod
+    def hash_text(text: str) -> str:
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+    @staticmethod
+    def hash_metadata(meta: Any) -> str:
+        d = meta.to_allowlist_dict() if hasattr(meta, "to_allowlist_dict") else dict(meta)
+        canon = json.dumps(d, sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
+
+
+def _module_accepts_kwarg(mod: Any, kwarg: str) -> bool:
+    try:
+        return kwarg in inspect.signature(mod.forward).parameters
+    except Exception:
+        return False
+
+
+def _backbone_hidden_and_cache(out: Any) -> tuple[torch.Tensor, Any]:
+    if hasattr(out, "last_hidden_state"):
+        h = out.last_hidden_state
+    elif isinstance(out, dict) and "last_hidden_state" in out:
+        h = out["last_hidden_state"]
+    elif isinstance(out, dict) and "logits" in out:
+        h = out["logits"]
+    elif isinstance(out, (tuple, list)) and len(out) > 0:
+        h = out[0]
+    else:
+        raise TypeError(f"Unsupported backbone output type: {type(out)}")
+
+    if hasattr(out, "cache"):
+        c = out.cache
+    elif hasattr(out, "past_key_values"):
+        c = out.past_key_values
+    elif isinstance(out, dict):
+        c = out.get("cache", out.get("past_key_values"))
+    elif isinstance(out, (tuple, list)) and len(out) > 1:
+        c = out[1]
+    else:
+        c = None
+    return h, c
+
+
+def clone_session_cache(
+    src_cache: Any,
+    *,
+    text_config: Any | None = None,
+    full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+    expected_num_layers: int | None = None,
+) -> Any:
+    """Deep-clone hybrid Full-Attn KV + DeltaNet conv/recurrent state caches with zero buffer aliasing.
+
+    Supports both:
+      1. ``transformers==5.24.0`` ``DynamicCache`` (32 layers: Full-Attn ``{3,7,11,15,19,23,27,31}``
+         + 24 Gated DeltaNet layers with ``conv_states`` and ``recurrent_states``).
+      2. CPU ``TinyHybridQwen35`` list caches (``list[tuple[Tensor, Tensor]]``).
+    """
+    if src_cache is None:
+        raise ValueError("Cannot clone None cache")
+
+    # Path A: CPU TinyHybridQwen35 mock cache (list/tuple of 2-tensor layer tuples)
+    if isinstance(src_cache, (list, tuple)):
+        if not src_cache:
+            raise ValueError("Cannot clone empty mock cache")
+        if expected_num_layers is not None and len(src_cache) != int(expected_num_layers):
+            raise ValueError(f"Expected {expected_num_layers} layers, got {len(src_cache)}")
+        cloned_list: list[tuple[torch.Tensor, torch.Tensor]] = []
+        for idx, item in enumerate(src_cache):
+            if not (isinstance(item, (list, tuple)) and len(item) == 2 and all(torch.is_tensor(t) for t in item)):
+                raise ValueError(f"Unexpected mock cache layer[{idx}] layout: {type(item)}")
+            c0 = item[0].detach().clone()
+            c1 = item[1].detach().clone()
+            assert c0.data_ptr() != item[0].data_ptr()
+            assert c1.data_ptr() != item[1].data_ptr()
+            cloned_list.append((c0, c1))
+        return cloned_list
+
+    # Path B: HuggingFace transformers==5.24.0 DynamicCache (or faithful mock)
+    if not hasattr(src_cache, "layers"):
+        raise TypeError(f"Unsupported hybrid cache layout: {type(src_cache).__name__}")
+    if bool(getattr(src_cache, "offloading", False)):
+        raise ValueError("Offloaded DynamicCache cannot be cloned for EBQ")
+
+    cfg = text_config if text_config is not None else getattr(src_cache, "config", None)
+    if cfg is None:
+        raise ValueError("text_config (model.config.text_config) is required to clone DynamicCache")
+
+    n_layers = len(src_cache.layers)
+    if expected_num_layers is not None and n_layers != int(expected_num_layers):
+        raise ValueError(f"Expected {expected_num_layers} layers, got {n_layers}")
+    cfg_layers = getattr(cfg, "num_hidden_layers", None)
+    if cfg_layers is not None and n_layers != int(cfg_layers):
+        raise ValueError(f"Cache layers {n_layers} != text_config.num_hidden_layers {cfg_layers}")
+
+    layer_types = getattr(cfg, "layer_types", None)
+    if layer_types is not None:
+        if len(layer_types) != n_layers:
+            raise ValueError(f"layer_types len {len(layer_types)} != {n_layers}")
+        expected_attn = {i for i, lt in enumerate(layer_types) if lt == "full_attention"}
+        allowed_types = {"full_attention", "linear_attention"}
+        bad_types = set(layer_types) - allowed_types
+        if bad_types or expected_attn != set(full_attn_layers):
+            raise ValueError(
+                f"Unexpected Qwen3.5 layer layout: full_attn={sorted(expected_attn)}, types={set(layer_types)}"
+            )
+
+    try:
+        from transformers.cache_utils import DynamicCache  # lazy CPU-safe import
+
+        fork = DynamicCache(config=cfg, offloading=False)
+    except ModuleNotFoundError:
+        if hasattr(src_cache, "update") and hasattr(src_cache, "get_seq_length"):
+            fork = type(src_cache)(config=cfg, offloading=False)
+        else:
+            raise
+
+    if len(fork.layers) != n_layers:
+        raise RuntimeError(f"Constructed fork has {len(fork.layers)} layers, expected {n_layers}")
+
+    for i, src in enumerate(src_cache.layers):
+        if i in full_attn_layers:
+            if getattr(src, "keys", None) is None or getattr(src, "values", None) is None:
+                raise ValueError(f"Uninitialized Full-Attn layer {i} in source DynamicCache")
+            if src.keys.numel() == 0 or src.values.numel() == 0:
+                raise ValueError(f"Empty KV tensors at Full-Attn layer {i}")
+            if getattr(src, "conv_states", None) is not None:
+                raise ValueError(f"Unexpected conv_states on Full-Attn layer {i}")
+            fork.update(src.keys.detach().clone(), src.values.detach().clone(), i)
+            dst_l = fork.layers[i]
+            assert dst_l.keys.data_ptr() != src.keys.data_ptr()
+            assert dst_l.values.data_ptr() != src.values.data_ptr()
+            assert dst_l.keys.untyped_storage().data_ptr() != src.keys.untyped_storage().data_ptr()
+            assert dst_l.values.untyped_storage().data_ptr() != src.values.untyped_storage().data_ptr()
+        else:
+            for req_attr in ("conv_states", "recurrent_states", "has_previous_state", "record_past", "conv_kernel_size"):
+                if not hasattr(src, req_attr):
+                    raise ValueError(f"Unexpected DeltaNet cache layout at layer {i}: missing {req_attr}")
+            if set(src.conv_states) != {0} or set(src.recurrent_states) != {0}:
+                raise ValueError(
+                    f"Unexpected DeltaNet state slots at layer {i}: conv={set(src.conv_states)}, rec={set(src.recurrent_states)}"
+                )
+            if not bool(src.has_previous_state[0]) or bool(src.record_past):
+                raise ValueError(
+                    f"Layer {i} invalid flags: has_previous_state[0]={src.has_previous_state[0]}, record_past={src.record_past}"
+                )
+            if src.conv_states[0] is None or src.recurrent_states[0] is None:
+                raise ValueError(f"Uninitialized DeltaNet state tensor at layer {i}")
+
+            dst = fork.layers[i]
+            dst.update_conv_state(
+                src.conv_states[0].detach().clone(),
+                state_idx=0,
+                conv_kernel_size=src.conv_kernel_size[0],
+            )
+            dst.update_recurrent_state(src.recurrent_states[0].detach().clone(), state_idx=0)
+            assert dst.conv_states[0].data_ptr() != src.conv_states[0].data_ptr()
+            assert dst.recurrent_states[0].data_ptr() != src.recurrent_states[0].data_ptr()
+            assert dst.conv_states[0].untyped_storage().data_ptr() != src.conv_states[0].untyped_storage().data_ptr()
+            assert (
+                dst.recurrent_states[0].untyped_storage().data_ptr()
+                != src.recurrent_states[0].untyped_storage().data_ptr()
+            )
+            assert bool(dst.has_previous_state[0]) and not bool(dst.record_past)
+
+    if hasattr(src_cache, "get_seq_length") and hasattr(fork, "get_seq_length"):
+        if int(fork.get_seq_length()) != int(src_cache.get_seq_length()):
+            raise RuntimeError(
+                f"Fork seq length {fork.get_seq_length()} != source {src_cache.get_seq_length()}"
+            )
+    return fork
+
+
 class ConversationSignalSession:
-    """Explicit cache-isolated conversation session managing attachment hashes & causal latch."""
+    """Explicit cache-isolated conversation session managing attachment hashes, causal latch & EBQ forks."""
 
     def __init__(
         self,
@@ -435,15 +626,29 @@ class ConversationSignalSession:
         model_revision: str,
         adapter_revision: str,
         gate_mode: GateMode = "prefix_latched",
+        frontend_revision: str = "",
+        dtype_name: str = "bfloat16",
+        backend_name: str = "pytorch_ref",
+        prefix_template_hash: str = "",
+        text_config: Any | None = None,
     ) -> None:
         if gate_mode not in VALID_GATE_MODES:
             raise ValueError(f"Invalid gate_mode={gate_mode!r}")
         self.model_revision = str(model_revision)
         self.adapter_revision = str(adapter_revision)
         self.gate_mode: GateMode = gate_mode
+        self.frontend_revision = str(frontend_revision)
+        self.dtype_name = str(dtype_name)
+        self.backend_name = str(backend_name)
+        self.prefix_template_hash = str(prefix_template_hash)
+        self.text_config = text_config
         self.attachment_hashes: list[str] = []
+        self.metadata_hashes: list[str] = []
         self.latched: bool = False
         self.past_key_values: Any = None
+        self.consumed_tokens: int = 0
+        self.prefix_signal_mask: torch.Tensor | None = None
+        self.pending_token_id: int | None = None
         self.cache_invalidations: int = 0
 
     @property
@@ -455,14 +660,33 @@ class ConversationSignalSession:
             attachment_hashes=tuple(self.attachment_hashes),
         )
 
+    @property
+    def ebq_snapshot_key(self) -> EBQSnapshotKey:
+        return EBQSnapshotKey(
+            model_revision=self.model_revision,
+            frontend_revision=self.frontend_revision,
+            adapter_revision=self.adapter_revision,
+            gate_mode=self.gate_mode,
+            dtype=self.dtype_name,
+            backend=self.backend_name,
+            prefix_template_hash=self.prefix_template_hash,
+            attachment_hashes=tuple(self.attachment_hashes),
+            metadata_hashes=tuple(self.metadata_hashes),
+        )
+
     def reset_cache(self) -> None:
         self.past_key_values = None
         self.latched = False
+        self.consumed_tokens = 0
+        self.prefix_signal_mask = None
+        self.pending_token_id = None
         self.cache_invalidations += 1
 
-    def append_attachment(self, attachment_hash: str) -> CacheIdentityKey:
+    def append_attachment(self, attachment_hash: str, metadata_hash: str | None = None) -> CacheIdentityKey:
         """Append a new signal attachment in causal order (existing pre-signal prefix remains valid)."""
         self.attachment_hashes.append(str(attachment_hash))
+        if metadata_hash is not None:
+            self.metadata_hashes.append(str(metadata_hash))
         return self.cache_key
 
     def replace_attachment(self, index: int, new_attachment_hash: str) -> CacheIdentityKey:
@@ -480,6 +704,467 @@ class ConversationSignalSession:
             self.gate_mode = new_mode
             self.reset_cache()
         return self.cache_key
+
+    def fork(
+        self,
+        *,
+        text_config: Any | None = None,
+        full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+        expected_num_layers: int | None = None,
+    ) -> ConversationSignalSession:
+        """Create a completely independent deep-cloned branch of this session's hybrid state."""
+        if self.past_key_values is None or self.consumed_tokens <= 0:
+            raise RuntimeError("Cannot fork ConversationSignalSession before prefill_root populates cache")
+        cfg = text_config if text_config is not None else self.text_config
+        cloned = ConversationSignalSession(
+            model_revision=self.model_revision,
+            adapter_revision=self.adapter_revision,
+            gate_mode=self.gate_mode,
+            frontend_revision=self.frontend_revision,
+            dtype_name=self.dtype_name,
+            backend_name=self.backend_name,
+            prefix_template_hash=self.prefix_template_hash,
+            text_config=cfg,
+        )
+        cloned.attachment_hashes = list(self.attachment_hashes)
+        cloned.metadata_hashes = list(self.metadata_hashes)
+        cloned.latched = bool(self.latched)
+        cloned.consumed_tokens = int(self.consumed_tokens)
+        cloned.pending_token_id = self.pending_token_id
+        cloned.cache_invalidations = int(self.cache_invalidations)
+        cloned.prefix_signal_mask = (
+            None if self.prefix_signal_mask is None else self.prefix_signal_mask.detach().clone()
+        )
+        cloned.past_key_values = clone_session_cache(
+            self.past_key_values,
+            text_config=cfg,
+            full_attn_layers=full_attn_layers,
+            expected_num_layers=expected_num_layers,
+        )
+        return cloned
+
+    def prefill_root(
+        self,
+        text_backbone: nn.Module,
+        inputs_embeds: torch.Tensor,
+        *,
+        signal_token_mask: torch.Tensor | None = None,
+        text_config: Any | None = None,
+        gate_mode_override: GateMode | None = None,
+    ) -> torch.Tensor:
+        """Prefill question-free unpadded B=1 root prefix + signal embeddings and store hybrid cache."""
+        if inputs_embeds.ndim != 3 or int(inputs_embeds.shape[0]) != 1:
+            raise ValueError(f"EBQ requires unpadded B=1 inputs_embeds, got shape {tuple(inputs_embeds.shape)}")
+        if self.past_key_values is not None or self.consumed_tokens != 0:
+            raise RuntimeError("prefill_root requires an empty session; call reset_cache() first")
+
+        seq_len = int(inputs_embeds.shape[1])
+        if seq_len <= 0:
+            raise ValueError("inputs_embeds sequence length must be > 0")
+        dev = inputs_embeds.device
+        if signal_token_mask is None:
+            sig_mask = torch.zeros((1, seq_len), dtype=torch.bool, device=dev)
+        else:
+            sig_mask = signal_token_mask.to(device=dev, dtype=torch.bool)
+            if sig_mask.shape != (1, seq_len):
+                raise ValueError(f"signal_token_mask shape {tuple(sig_mask.shape)} != (1, {seq_len})")
+
+        eff_mode = gate_mode_override if gate_mode_override is not None else self.gate_mode
+        st, new_lat = build_causal_gate_mask(
+            eff_mode,
+            batch_size=1,
+            seq_len=seq_len,
+            signal_token_mask=sig_mask,
+            prev_latched=None,
+            device=dev,
+        )
+
+        cfg = text_config if text_config is not None else self.text_config
+        if cfg is not None:
+            self.text_config = cfg
+
+        kwargs: dict[str, Any] = {"inputs_embeds": inputs_embeds, "use_cache": True}
+        if _module_accepts_kwarg(text_backbone, "attention_mask"):
+            kwargs["attention_mask"] = torch.ones((1, seq_len), dtype=torch.int64, device=dev)
+        if _module_accepts_kwarg(text_backbone, "position_ids"):
+            kwargs["position_ids"] = torch.arange(0, seq_len, dtype=torch.int64, device=dev).unsqueeze(0)
+        if cfg is not None and _module_accepts_kwarg(text_backbone, "cache"):
+            from transformers.cache_utils import DynamicCache
+
+            kwargs["cache"] = DynamicCache(config=cfg, offloading=False)
+
+        with torch.inference_mode(), modality_gate_context(st):
+            out = text_backbone(**kwargs)
+        hidden, cache = _backbone_hidden_and_cache(out)
+        if cache is None:
+            raise RuntimeError("Backbone did not return a cache object when use_cache=True")
+        self.past_key_values = cache
+        self.latched = bool(new_lat[0].item())
+        self.consumed_tokens = seq_len
+        self.prefix_signal_mask = sig_mask.detach().cpu().clone()
+        self.pending_token_id = None
+        return hidden
+
+    def advance_continuation(
+        self,
+        text_backbone: nn.Module,
+        new_embeds: torch.Tensor,
+        *,
+        signal_token_mask: torch.Tensor | None = None,
+        gate_mode_override: GateMode | None = None,
+    ) -> torch.Tensor:
+        """Advance an existing B=1 session/fork by U tokens using explicit position_ids and no cache_position."""
+        if self.past_key_values is None:
+            raise RuntimeError("Cannot advance_continuation before prefill_root")
+        if new_embeds.ndim != 3 or int(new_embeds.shape[0]) != 1:
+            raise ValueError(f"EBQ continuation requires unpadded B=1, got shape {tuple(new_embeds.shape)}")
+        u_len = int(new_embeds.shape[1])
+        if u_len <= 0:
+            raise ValueError("new_embeds must have U >= 1 tokens")
+
+        p_len = int(self.consumed_tokens)
+        if hasattr(self.past_key_values, "get_seq_length"):
+            cache_seq = int(self.past_key_values.get_seq_length())
+            if cache_seq != p_len:
+                raise RuntimeError(f"Cache seq length {cache_seq} != session.consumed_tokens {p_len}")
+
+        dev = new_embeds.device
+        if signal_token_mask is None:
+            sig_mask = torch.zeros((1, u_len), dtype=torch.bool, device=dev)
+        else:
+            sig_mask = signal_token_mask.to(device=dev, dtype=torch.bool)
+            if sig_mask.shape != (1, u_len):
+                raise ValueError(f"signal_token_mask shape {tuple(sig_mask.shape)} != (1, {u_len})")
+
+        eff_mode = gate_mode_override if gate_mode_override is not None else self.gate_mode
+        prev_lat_t = torch.tensor([bool(self.latched)], dtype=torch.bool, device=dev)
+        st, new_lat = build_causal_gate_mask(
+            eff_mode,
+            batch_size=1,
+            seq_len=u_len,
+            signal_token_mask=sig_mask,
+            prev_latched=prev_lat_t,
+            device=dev,
+        )
+
+        kwargs: dict[str, Any] = {"inputs_embeds": new_embeds, "use_cache": True}
+        if _module_accepts_kwarg(text_backbone, "attention_mask"):
+            kwargs["attention_mask"] = torch.ones((1, p_len + u_len), dtype=torch.int64, device=dev)
+        if _module_accepts_kwarg(text_backbone, "position_ids"):
+            kwargs["position_ids"] = torch.arange(p_len, p_len + u_len, dtype=torch.int64, device=dev).unsqueeze(0)
+        if _module_accepts_kwarg(text_backbone, "cache"):
+            kwargs["cache"] = self.past_key_values
+        else:
+            kwargs["past_key_values"] = self.past_key_values
+
+        with torch.inference_mode(), modality_gate_context(st):
+            out = text_backbone(**kwargs)
+        hidden, new_cache = _backbone_hidden_and_cache(out)
+        if new_cache is not None:
+            self.past_key_values = new_cache
+        self.latched = bool(new_lat[0].item())
+        self.consumed_tokens = p_len + u_len
+        if self.prefix_signal_mask is not None:
+            self.prefix_signal_mask = torch.cat([self.prefix_signal_mask, sig_mask.detach().cpu()], dim=1)
+        return hidden
+
+
+def build_followup_turn_ids(
+    session: ConversationSignalSession,
+    tokenizer: Any,
+    followup_prompt: str,
+    *,
+    enable_thinking: bool = False,
+) -> list[int]:
+    """Consume pending final generated token + EOS (if needed) once before next user/assistant turn."""
+    ids: list[int] = []
+    eos_id = getattr(tokenizer, "eos_token_id", None)
+    if session.pending_token_id is not None:
+        pend = int(session.pending_token_id)
+        ids.append(pend)
+        if eos_id is not None and pend != int(eos_id):
+            ids.append(int(eos_id))
+        session.pending_token_id = None
+    think_block = "" if enable_thinking else "<think>\n\n</think>\n\n"
+    turn_str = (
+        f"\n<|im_start|>user\n{followup_prompt}<|im_end|>\n"
+        f"<|im_start|>assistant\n{think_block}"
+    )
+    enc = tokenizer(turn_str, add_special_tokens=False)
+    turn_ids = enc["input_ids"] if isinstance(enc, dict) else enc.input_ids
+    ids.extend(int(x) for x in turn_ids)
+    return ids
+
+
+def greedy_decode_from_session(
+    session: ConversationSignalSession,
+    text_backbone: nn.Module,
+    lm_head: nn.Module,
+    embed_layer: nn.Module,
+    tokenizer: Any,
+    continuation_embeds: torch.Tensor,
+    *,
+    max_new_tokens: int = 96,
+    gate_mode_override: GateMode | None = None,
+) -> tuple[str, dict[str, Any]]:
+    """Continue an unpadded B=1 ConversationSignalSession with greedy decoding and pending-token tracking."""
+    if session.pending_token_id is not None:
+        pend_t = torch.tensor([[int(session.pending_token_id)]], dtype=torch.long, device=continuation_embeds.device)
+        pend_e = embed_layer(pend_t).to(dtype=continuation_embeds.dtype)
+        continuation_embeds = torch.cat([pend_e, continuation_embeds], dim=1)
+        session.pending_token_id = None
+
+    eos_id = getattr(tokenizer, "eos_token_id", None)
+    with torch.inference_mode():
+        h = session.advance_continuation(
+            text_backbone,
+            continuation_embeds,
+            signal_token_mask=None,
+            gate_mode_override=gate_mode_override,
+        )
+        logits = lm_head(h[:, -1:, :])[:, 0, :]
+        next_tok = logits.argmax(dim=-1, keepdim=True)
+        gen_ids: list[int] = [int(next_tok.item())]
+        term_reason = "max_new_tokens"
+
+        if eos_id is not None and gen_ids[-1] == int(eos_id):
+            term_reason = "eos"
+        else:
+            for _ in range(int(max_new_tokens) - 1):
+                step_e = embed_layer(next_tok).to(dtype=continuation_embeds.dtype)
+                h = session.advance_continuation(
+                    text_backbone,
+                    step_e,
+                    signal_token_mask=None,
+                    gate_mode_override=gate_mode_override,
+                )
+                logits = lm_head(h)[:, 0, :]
+                next_tok = logits.argmax(dim=-1, keepdim=True)
+                tid = int(next_tok.item())
+                gen_ids.append(tid)
+                if eos_id is not None and tid == int(eos_id):
+                    term_reason = "eos"
+                    break
+
+    session.pending_token_id = int(gen_ids[-1])
+    clean_ids = gen_ids[:-1] if (term_reason == "eos" and eos_id is not None) else gen_ids
+    txt = str(tokenizer.decode(clean_ids, skip_special_tokens=True)).strip()
+    return txt, {
+        "text": txt,
+        "termination_reason": term_reason,
+        "generated_tokens": len(gen_ids),
+        "token_ids": gen_ids,
+    }
+
+
+def _snapshot_cache_tensors(
+    cache: Any,
+    *,
+    full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+) -> list[tuple[torch.Tensor, torch.Tensor]]:
+    if isinstance(cache, (list, tuple)):
+        return [(a.detach().clone(), b.detach().clone()) for a, b in cache]
+    snaps: list[tuple[torch.Tensor, torch.Tensor]] = []
+    for i, layer in enumerate(cache.layers):
+        if i in full_attn_layers:
+            snaps.append((layer.keys.detach().clone(), layer.values.detach().clone()))
+        else:
+            snaps.append((layer.conv_states[0].detach().clone(), layer.recurrent_states[0].detach().clone()))
+    return snaps
+
+
+def _collect_cache_ptrs(
+    cache: Any,
+    *,
+    full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+) -> list[int]:
+    ptrs: list[int] = []
+    if isinstance(cache, (list, tuple)):
+        for a, b in cache:
+            ptrs.append(int(a.untyped_storage().data_ptr()))
+            ptrs.append(int(b.untyped_storage().data_ptr()))
+        return ptrs
+    for i, layer in enumerate(cache.layers):
+        if i in full_attn_layers:
+            ptrs.append(int(layer.keys.untyped_storage().data_ptr()))
+            ptrs.append(int(layer.values.untyped_storage().data_ptr()))
+        else:
+            ptrs.append(int(layer.conv_states[0].untyped_storage().data_ptr()))
+            ptrs.append(int(layer.recurrent_states[0].untyped_storage().data_ptr()))
+    return ptrs
+
+
+def _assert_cache_equal(
+    cache: Any,
+    snaps: Sequence[tuple[torch.Tensor, torch.Tensor]],
+    *,
+    full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+) -> None:
+    if isinstance(cache, (list, tuple)):
+        assert len(cache) == len(snaps)
+        for (a, b), (sa, sb) in zip(cache, snaps):
+            assert torch.equal(a, sa) and torch.equal(b, sb)
+        return
+    assert len(cache.layers) == len(snaps)
+    for i, (layer, (sa, sb)) in enumerate(zip(cache.layers, snaps)):
+        if i in full_attn_layers:
+            assert torch.equal(layer.keys, sa)
+            assert torch.equal(layer.values, sb)
+            assert layer.keys.dtype == sa.dtype and layer.keys.device == sa.device
+        else:
+            assert torch.equal(layer.conv_states[0], sa)
+            assert torch.equal(layer.recurrent_states[0], sb)
+            assert bool(layer.has_previous_state[0]) is True
+            assert bool(layer.record_past) is False
+
+
+def verify_ebq_hybrid_cache_fork(
+    text_backbone: nn.Module,
+    lm_head: nn.Module,
+    *,
+    root_embeds: torch.Tensor,
+    root_signal_mask: torch.Tensor,
+    cont_a_embeds: torch.Tensor,
+    step_a_embeds: Sequence[torch.Tensor],
+    cont_b_embeds: torch.Tensor,
+    step_b_embeds: Sequence[torch.Tensor],
+    text_config: Any | None = None,
+    gate_mode: GateMode = "prefix_latched",
+    full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+    expected_num_layers: int | None = None,
+) -> dict[str, Any]:
+    """Execute the full Astra Q1 EBQ hybrid cache fork release gate.
+
+    Verifies:
+      1. Tensor, flag, seq_length, dtype, and device equality at fork time.
+      2. Strict storage pointer disjointness across (root, fork_A, fork_B).
+      3. Both advance orders (A->B and B->A) through multi-token + single-token decode steps
+         with zero mutation of root or untouched sibling.
+      4. Bitwise logit identity vs independent fresh prefills using identical chunking.
+      5. Same-state native (`frozen`) vs adapted (`prefix_latched`) readout check from cloned root.
+    """
+    if len(step_a_embeds) < 2 or len(step_b_embeds) < 2:
+        raise ValueError("Need at least 2 single-token decode steps per branch to test in-place conv updates")
+
+    def _run_fresh_reference(chunks: Sequence[tuple[torch.Tensor, torch.Tensor | None]]) -> torch.Tensor:
+        ref = ConversationSignalSession(
+            model_revision="ref",
+            adapter_revision="ref",
+            gate_mode=gate_mode,
+            text_config=text_config,
+        )
+        h = ref.prefill_root(
+            text_backbone,
+            chunks[0][0],
+            signal_token_mask=chunks[0][1],
+            text_config=text_config,
+        )
+        for ch_emb, ch_mask in chunks[1:]:
+            h = ref.advance_continuation(text_backbone, ch_emb, signal_token_mask=ch_mask)
+        with torch.inference_mode():
+            return lm_head(h[:, -1:, :])[:, 0, :].detach().clone()
+
+    fresh_a_logits = _run_fresh_reference(
+        [(root_embeds, root_signal_mask), (cont_a_embeds, None)] + [(s, None) for s in step_a_embeds]
+    )
+    fresh_b_logits = _run_fresh_reference(
+        [(root_embeds, root_signal_mask), (cont_b_embeds, None)] + [(s, None) for s in step_b_embeds]
+    )
+
+    def _run_order(first: str) -> dict[str, Any]:
+        root = ConversationSignalSession(
+            model_revision="ebq",
+            adapter_revision="ebq",
+            gate_mode=gate_mode,
+            text_config=text_config,
+        )
+        root.prefill_root(
+            text_backbone,
+            root_embeds,
+            signal_token_mask=root_signal_mask,
+            text_config=text_config,
+        )
+        root_snap = _snapshot_cache_tensors(root.past_key_values, full_attn_layers=full_attn_layers)
+
+        fork_a = root.fork(
+            text_config=text_config,
+            full_attn_layers=full_attn_layers,
+            expected_num_layers=expected_num_layers,
+        )
+        fork_b = root.fork(
+            text_config=text_config,
+            full_attn_layers=full_attn_layers,
+            expected_num_layers=expected_num_layers,
+        )
+        _assert_cache_equal(fork_a.past_key_values, root_snap, full_attn_layers=full_attn_layers)
+        _assert_cache_equal(fork_b.past_key_values, root_snap, full_attn_layers=full_attn_layers)
+        assert fork_a.latched == root.latched and fork_b.latched == root.latched
+        assert fork_a.consumed_tokens == root.consumed_tokens and fork_b.consumed_tokens == root.consumed_tokens
+
+        ptrs = (
+            _collect_cache_ptrs(root.past_key_values, full_attn_layers=full_attn_layers)
+            + _collect_cache_ptrs(fork_a.past_key_values, full_attn_layers=full_attn_layers)
+            + _collect_cache_ptrs(fork_b.past_key_values, full_attn_layers=full_attn_layers)
+        )
+        assert len(ptrs) == len(set(ptrs)), f"Aliased cache pointers detected: {len(ptrs)} vs {len(set(ptrs))}"
+
+        def _advance_branch(branch: ConversationSignalSession, c_emb: torch.Tensor, s_embs: Sequence[torch.Tensor]) -> torch.Tensor:
+            h = branch.advance_continuation(text_backbone, c_emb, signal_token_mask=None)
+            for s in s_embs:
+                h = branch.advance_continuation(text_backbone, s, signal_token_mask=None)
+            with torch.inference_mode():
+                return lm_head(h[:, -1:, :])[:, 0, :].detach().clone()
+
+        if first == "A":
+            b_pre_snap = _snapshot_cache_tensors(fork_b.past_key_values, full_attn_layers=full_attn_layers)
+            logits_a = _advance_branch(fork_a, cont_a_embeds, step_a_embeds)
+            _assert_cache_equal(root.past_key_values, root_snap, full_attn_layers=full_attn_layers)
+            _assert_cache_equal(fork_b.past_key_values, b_pre_snap, full_attn_layers=full_attn_layers)
+
+            a_post_snap = _snapshot_cache_tensors(fork_a.past_key_values, full_attn_layers=full_attn_layers)
+            logits_b = _advance_branch(fork_b, cont_b_embeds, step_b_embeds)
+            _assert_cache_equal(root.past_key_values, root_snap, full_attn_layers=full_attn_layers)
+            _assert_cache_equal(fork_a.past_key_values, a_post_snap, full_attn_layers=full_attn_layers)
+        else:
+            a_pre_snap = _snapshot_cache_tensors(fork_a.past_key_values, full_attn_layers=full_attn_layers)
+            logits_b = _advance_branch(fork_b, cont_b_embeds, step_b_embeds)
+            _assert_cache_equal(root.past_key_values, root_snap, full_attn_layers=full_attn_layers)
+            _assert_cache_equal(fork_a.past_key_values, a_pre_snap, full_attn_layers=full_attn_layers)
+
+            b_post_snap = _snapshot_cache_tensors(fork_b.past_key_values, full_attn_layers=full_attn_layers)
+            logits_a = _advance_branch(fork_a, cont_a_embeds, step_a_embeds)
+            _assert_cache_equal(root.past_key_values, root_snap, full_attn_layers=full_attn_layers)
+            _assert_cache_equal(fork_b.past_key_values, b_post_snap, full_attn_layers=full_attn_layers)
+
+        diff_a = float((logits_a.float() - fresh_a_logits.float()).abs().max().item())
+        diff_b = float((logits_b.float() - fresh_b_logits.float()).abs().max().item())
+        assert torch.equal(logits_a, fresh_a_logits), f"Fork A logit mismatch vs fresh prefill: max_abs={diff_a}"
+        assert torch.equal(logits_b, fresh_b_logits), f"Fork B logit mismatch vs fresh prefill: max_abs={diff_b}"
+
+        # Readout separation test from identical cloned root
+        f_nat = root.fork(text_config=text_config, full_attn_layers=full_attn_layers, expected_num_layers=expected_num_layers)
+        f_adp = root.fork(text_config=text_config, full_attn_layers=full_attn_layers, expected_num_layers=expected_num_layers)
+        with torch.inference_mode():
+            h_nat = f_nat.advance_continuation(text_backbone, cont_a_embeds, gate_mode_override="frozen")
+            h_adp = f_adp.advance_continuation(text_backbone, cont_a_embeds, gate_mode_override="prefix_latched")
+            l_nat = lm_head(h_nat[:, -1:, :])[:, 0, :]
+            l_adp = lm_head(h_adp[:, -1:, :])[:, 0, :]
+        readout_diff = float((l_adp.float() - l_nat.float()).abs().max().item())
+        return {
+            "total_distinct_pointers": len(ptrs),
+            "fork_a_vs_fresh_max_abs": diff_a,
+            "fork_b_vs_fresh_max_abs": diff_b,
+            "native_vs_adapted_readout_max_abs": readout_diff,
+        }
+
+    res_ab = _run_order("A")
+    res_ba = _run_order("B")
+    return {
+        "passed": True,
+        "total_distinct_pointers": res_ab["total_distinct_pointers"],
+        "order_A_then_B": res_ab,
+        "order_B_then_A": res_ba,
+    }
 
 
 # ---------------------------------------------------------------------------

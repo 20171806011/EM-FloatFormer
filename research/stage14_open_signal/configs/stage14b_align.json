@@ -55,7 +55,7 @@
     "dev_pairs_per_primary_family": 500,
     "secondary_examples_per_family": 100,
     "eval_batch_size": 16,
-    "max_new_tokens": 96,
+    "max_new_tokens": 256,
     "greedy": true,
     "reversibility_stress_pages": 1000,
     "reversibility_weak_cases": 200

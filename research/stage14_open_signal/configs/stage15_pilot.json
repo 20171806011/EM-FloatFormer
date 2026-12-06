@@ -1,0 +1,107 @@
+{
+  "schema": "stage15_pilot_config_v1",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "dtype": "bfloat16",
+  "drop_visual_tower": true,
+  "stage14b_checkpoint": {
+    "ablation_mode": "full",
+    "expected_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "freeze_frontend": true,
+    "freeze_log_beta": true
+  },
+  "lora": {
+    "rank": 32,
+    "alpha": 32.0,
+    "dropout": 0.0,
+    "zero_init_b": true,
+    "expected_wrapped_modules": 200,
+    "expected_trainable_params": 60948480
+  },
+  "pilot": {
+    "arm": "prefix_latched",
+    "seed": 15001,
+    "eval_frozen_control": true,
+    "eval_frozen_swaps": false,
+    "ebq_readout_subset_pairs": 50
+  },
+  "training": {
+    "target_student_tokens": 250000,
+    "grounded_student_tokens": 187500,
+    "anchor_student_tokens": 62500,
+    "grounded_fraction": 0.75,
+    "anchor_fraction": 0.25,
+    "max_seq_len": 1024,
+    "microbatch_size": 1,
+    "grad_accum_target_tokens": 4096,
+    "chunk_size": 64,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "betas": [0.9, 0.999],
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "lr_schedule": "cosine",
+    "min_lr_ratio": 0.1,
+    "grad_clip_norm": 1.0,
+    "use_gradient_checkpointing": true,
+    "use_reentrant": false,
+    "pack_conversations": false,
+    "enable_thinking": false,
+    "train_seed": 151900,
+    "anchor_seed": 151500,
+    "anchor_ce_weight": 1.0,
+    "anchor_kl_weight": 1.0,
+    "anchor_kl_temperature": 1.0,
+    "family_mix": {
+      "amplitude_ordering": 0.20,
+      "signed_frequency_offset": 0.20,
+      "c5_relative_phase": 0.20,
+      "timing_onset_offset_duration": 0.12,
+      "unit_conversion": 0.10,
+      "multisource_description": 0.10,
+      "unidentifiable_abstention": 0.08
+    },
+    "real_iq_train_assets": [
+      "camras_satnogs_7883687",
+      "camras_satnogs_5356058",
+      "camras_satnogs_9614528",
+      "camras_satnogs_12511021",
+      "camras_satnogs_6268445",
+      "camras_satnogs_5959009",
+      "camras_satnogs_5407285",
+      "camras_satnogs_9614529",
+      "camras_satnogs_6291503",
+      "camras_satnogs_6216483",
+      "camras_satnogs_13481416",
+      "camras_satnogs_13357886",
+      "camras_satnogs_5813870",
+      "camras_satnogs_8589917",
+      "camras_satnogs_4554491",
+      "camras_satnogs_5331013",
+      "cttc_indoor_rf_433_snr10_qpsk",
+      "cttc_indoor_rf_433_snr0_gaussian"
+    ],
+    "max_real_pages_per_asset": 128
+  },
+  "eval": {
+    "primary_families": [
+      "amplitude_ordering",
+      "signed_frequency_offset",
+      "c5_relative_phase"
+    ],
+    "dev_pairs_per_primary_family": 500,
+    "dev_seed_base": 152000,
+    "eval_batch_size": 16,
+    "max_new_tokens": 96,
+    "greedy": true,
+    "ebq_readout_pairs": 50
+  },
+  "pilot_gates": {
+    "both_correct_min": 0.70,
+    "swap_lead_min": 0.15,
+    "frozen_lead_min": 0.15,
+    "clean_bypass_max_abs_diff": 0.0,
+    "isometry_max": 0.0001,
+    "ebq_fork_parity_required": true
+  }
+}

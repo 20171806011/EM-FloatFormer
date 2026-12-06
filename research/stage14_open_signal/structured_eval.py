@@ -471,6 +471,7 @@ def score_structured_v1_example(
                 "ok": ok,
                 "expected_kind": "abstain",
                 "pred_kind": p_kind,
+                "pred_reason": pred_item.get("reason"),
                 "reason_match": ok,
             }
             if not ok:
@@ -482,6 +483,7 @@ def score_structured_v1_example(
                 "ok": False,
                 "expected_kind": target.kind,
                 "pred_kind": "abstain",
+                "pred_reason": pred_item.get("reason"),
                 "false_abstention_reason": pred_item.get("reason"),
             }
             all_ok = False
@@ -497,23 +499,46 @@ def score_structured_v1_example(
             continue
 
         if target.kind == "choice":
-            ok = pred_item["value"].strip().lower() == str(target.value).strip().lower()
-            slot_results[target.slot] = {"ok": ok}
+            p_choice = str(pred_item["value"]).strip()
+            ok = p_choice.lower() == str(target.value).strip().lower()
+            slot_results[target.slot] = {
+                "ok": ok,
+                "pred_kind": p_kind,
+                "pred_choice": p_choice,
+                "true_choice": str(target.value).strip(),
+            }
         elif target.kind == "count":
             ok = int(pred_item["value"]) == int(target.value)
-            slot_results[target.slot] = {"ok": ok}
+            slot_results[target.slot] = {
+                "ok": ok,
+                "pred_kind": p_kind,
+                "pred_value": int(pred_item["value"]),
+                "true_value": int(target.value),
+            }
         elif target.kind == "events":
             f_tol = float(target.tol_abs) if target.tol_abs is not None else 1.0
             mixture_stats = match_mixture_events_hungarian(pred_item["value"], target.value, f_tol_hz=f_tol)
             ok = (mixture_stats["tp"] == len(target.value)) and (len(pred_item["value"]) == len(target.value))
-            slot_results[target.slot] = {"ok": ok, "f1": mixture_stats["f1"]}
+            slot_results[target.slot] = {
+                "ok": ok,
+                "pred_kind": p_kind,
+                "f1": mixture_stats["f1"],
+            }
         elif target.kind == "scalar":
             qty = _infer_scalar_quantity(target)
+            raw_p_val = float(pred_item["value"])
+            raw_p_unit = str(pred_item["unit"])
             try:
-                v_hat = convert_scalar_to_canonical(float(pred_item["value"]), pred_item["unit"], qty, fs_hz=fs_hz)
+                v_hat = convert_scalar_to_canonical(raw_p_val, raw_p_unit, qty, fs_hz=fs_hz)
                 v_true = convert_scalar_to_canonical(float(target.value), str(target.unit), qty, fs_hz=fs_hz)
             except Exception as conv_exc:
-                slot_results[target.slot] = {"ok": False, "conversion_error": str(conv_exc)}
+                slot_results[target.slot] = {
+                    "ok": False,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "conversion_error": str(conv_exc),
+                }
                 all_ok = False
                 continue
 
@@ -521,37 +546,99 @@ def score_structured_v1_example(
                 err_db = abs(20.0 * math.log10(v_hat / v_true))
                 tol_db = float(target.tol_abs) if target.tol_abs is not None else 1.0
                 ok = err_db <= tol_db + 1e-12
-                slot_results[target.slot] = {"ok": ok, "err_db": err_db, "tol_db": tol_db}
+                slot_results[target.slot] = {
+                    "ok": ok,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "err_db": err_db,
+                    "tol_db": tol_db,
+                }
             elif qty in ("signed_freq_offset", "abs_freq_rf"):
-                err_hz = abs(v_hat - v_true)
+                signed_err_hz = float(v_hat - v_true)
+                err_hz = abs(signed_err_hz)
                 tol_hz = float(target.tol_abs) if target.tol_abs is not None else 1.0
+                pred_sign = 1 if v_hat > 0.0 else (-1 if v_hat < 0.0 else 0)
+                true_sign = 1 if v_true > 0.0 else (-1 if v_true < 0.0 else 0)
+                sign_correct = (pred_sign == true_sign) and (pred_sign != 0)
+                bin_hz = (
+                    float(fs_hz) / float(window_total_samples)
+                    if (fs_hz is not None and fs_hz > 0.0 and window_total_samples is not None and window_total_samples > 0)
+                    else None
+                )
+                signed_err_bins = (signed_err_hz / bin_hz) if bin_hz is not None else None
+                abs_err_bins = (err_hz / bin_hz) if bin_hz is not None else None
                 ok = err_hz <= tol_hz + 1e-9
                 if target.require_sign:
                     ok = ok and (v_hat != 0.0) and ((v_hat > 0.0) == (v_true > 0.0))
-                slot_results[target.slot] = {"ok": ok, "err_hz": err_hz, "tol_hz": tol_hz}
+                slot_results[target.slot] = {
+                    "ok": ok,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "err_hz": err_hz,
+                    "signed_err_hz": signed_err_hz,
+                    "tol_hz": tol_hz,
+                    "err_tol_ratio": err_hz / max(tol_hz, 1e-12),
+                    "pred_sign": pred_sign,
+                    "true_sign": true_sign,
+                    "sign_correct": sign_correct,
+                    "signed_err_bins": signed_err_bins,
+                    "abs_err_bins": abs_err_bins,
+                }
             elif qty == "c5_relative_phase":
-                err_rad = abs(math.atan2(math.sin(v_hat - v_true), math.cos(v_hat - v_true)))
+                wrapped_err_rad = float(math.atan2(math.sin(v_hat - v_true), math.cos(v_hat - v_true)))
+                err_rad = abs(wrapped_err_rad)
                 tol_rad = float(target.tol_abs) if target.tol_abs is not None else (math.pi / 8.0)
                 ok = err_rad <= tol_rad + 1e-12
-                slot_results[target.slot] = {"ok": ok, "err_rad": err_rad, "tol_rad": tol_rad}
+                slot_results[target.slot] = {
+                    "ok": ok,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "wrapped_err_rad": wrapped_err_rad,
+                    "err_rad": err_rad,
+                    "tol_rad": tol_rad,
+                }
             elif qty == "timing_samples":
                 err_samp = abs(v_hat - v_true)
                 tol_samp = float(target.tol_abs) if target.tol_abs is not None else max(2.0, float(target.u_ref))
                 ok = err_samp <= tol_samp + 1e-9
-                slot_results[target.slot] = {"ok": ok, "err_samples": err_samp, "tol_samples": tol_samp}
+                slot_results[target.slot] = {
+                    "ok": ok,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "err_samples": err_samp,
+                    "tol_samples": tol_samp,
+                }
             elif qty == "time_s":
                 err_s = abs(v_hat - v_true)
                 tol_s = float(target.tol_abs) if target.tol_abs is not None else 1e-9
                 ok = err_s <= tol_s + 1e-15
-                slot_results[target.slot] = {"ok": ok, "err_s": err_s, "tol_s": tol_s}
+                slot_results[target.slot] = {
+                    "ok": ok,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "err_s": err_s,
+                    "tol_s": tol_s,
+                }
             elif qty == "power_dbm":
                 err_dbm = abs(v_hat - v_true)
                 tol_dbm = float(target.tol_abs) if target.tol_abs is not None else 1.0
                 ok = err_dbm <= tol_dbm + 1e-9
-                slot_results[target.slot] = {"ok": ok, "err_dbm": err_dbm, "tol_dbm": tol_dbm}
+                slot_results[target.slot] = {
+                    "ok": ok,
+                    "pred_kind": p_kind,
+                    "pred_value": raw_p_val,
+                    "pred_unit": raw_p_unit,
+                    "err_dbm": err_dbm,
+                    "tol_dbm": tol_dbm,
+                }
             else:
                 ok = False
-                slot_results[target.slot] = {"ok": False}
+                slot_results[target.slot] = {"ok": False, "pred_kind": p_kind}
         else:
             ok = False
             slot_results[target.slot] = {"ok": False}

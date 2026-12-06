@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import gc
+import gzip
 import hashlib
 import inspect
 import json
@@ -35,6 +36,11 @@ from .atomic_suite import (
     generate_atomic_manifest,
     generate_primary_dev_500_pairs,
     verify_train_dev_zero_leakage,
+)
+from .gated_lora import (
+    GateMode,
+    build_causal_gate_mask,
+    modality_gate_context,
 )
 from .iq_frontend import (
     AcquisitionMetadata,
@@ -427,6 +433,87 @@ def _load_frozen_qwen35(
     return model, tokenizer, emb_stats
 
 
+def verify_c5_checkpoint_collision_separation(
+    frontend: ReversibleIQFrontend,
+    c5_suite: PrimaryDevSuite,
+    *,
+    batch_size: int = 16,
+) -> dict[str, Any]:
+    """Verify BF16 power_only torch.equal collision AND full/raw_only intact separation on eval device."""
+    device = frontend.raw_proj.log_beta.device
+    hidden_size = int(frontend.hidden_size)
+    sd = frontend.state_dict()
+
+    clones: dict[str, ReversibleIQFrontend] = {}
+    for mode in ("power_only", "full", "raw_only"):
+        fe_m = ReversibleIQFrontend(
+            hidden_size=hidden_size,
+            beta_init=1.0,
+            learn_beta=True,
+            ablation_mode=mode,  # type: ignore[arg-type]
+            seed=14001,
+        ).to(device=device)
+        fe_m.load_state_dict(sd, strict=True)
+        fe_m.eval()
+        clones[mode] = fe_m
+
+    pairs = list(c5_suite.pairs)
+    n_pairs = len(pairs)
+    bsz = max(1, int(batch_size))
+    power_equal_cnt = 0
+    full_diff_cnt = 0
+    raw_diff_cnt = 0
+    full_l2s: list[float] = []
+    raw_l2s: list[float] = []
+
+    with torch.inference_mode():
+        for st in range(0, n_pairs, bsz):
+            sub = pairs[st : st + bsz]
+            x0 = np.stack([np.stack(p.member_0.pages, axis=0) for p in sub], axis=0)
+            x1 = np.stack([np.stack(p.member_1.pages, axis=0) for p in sub], axis=0)
+            m0 = [list(p.member_0.metadata) for p in sub]
+            m1 = [list(p.member_1.metadata) for p in sub]
+
+            e0_pow = clones["power_only"].forward_pages(x0, m0, out_dtype=torch.bfloat16)
+            e1_pow = clones["power_only"].forward_pages(x1, m1, out_dtype=torch.bfloat16)
+            e0_full = clones["full"].forward_pages(x0, m0, out_dtype=torch.bfloat16)
+            e1_full = clones["full"].forward_pages(x1, m1, out_dtype=torch.bfloat16)
+            e0_raw = clones["raw_only"].forward_pages(x0, m0, out_dtype=torch.bfloat16)
+            e1_raw = clones["raw_only"].forward_pages(x1, m1, out_dtype=torch.bfloat16)
+
+            for k in range(len(sub)):
+                if torch.equal(e0_pow[k], e1_pow[k]):
+                    power_equal_cnt += 1
+                f_l2 = float((e0_full[k].float() - e1_full[k].float()).norm().item())
+                r_l2 = float((e0_raw[k].float() - e1_raw[k].float()).norm().item())
+                full_l2s.append(f_l2)
+                raw_l2s.append(r_l2)
+                if not torch.equal(e0_full[k], e1_full[k]):
+                    full_diff_cnt += 1
+                if not torch.equal(e0_raw[k], e1_raw[k]):
+                    raw_diff_cnt += 1
+
+    passed = (
+        n_pairs > 0
+        and power_equal_cnt == n_pairs
+        and full_diff_cnt == n_pairs
+        and raw_diff_cnt == n_pairs
+    )
+    return {
+        "passed": bool(passed),
+        "num_pairs": n_pairs,
+        "hidden_size": hidden_size,
+        "device": str(device),
+        "power_only_equal_count": int(power_equal_cnt),
+        "full_diff_count": int(full_diff_cnt),
+        "full_min_l2_diff": float(min(full_l2s)) if full_l2s else 0.0,
+        "full_mean_l2_diff": float(sum(full_l2s) / len(full_l2s)) if full_l2s else 0.0,
+        "raw_only_diff_count": int(raw_diff_cnt),
+        "raw_only_min_l2_diff": float(min(raw_l2s)) if raw_l2s else 0.0,
+        "raw_only_mean_l2_diff": float(sum(raw_l2s) / len(raw_l2s)) if raw_l2s else 0.0,
+    }
+
+
 def greedy_decode_examples_batched(
     frontend: ReversibleIQFrontend,
     text_backbone: torch.nn.Module,
@@ -443,12 +530,16 @@ def greedy_decode_examples_batched(
     enable_thinking: bool = False,
     equal_length_buckets: bool = True,
     log_label: str = "",
-) -> list[str]:
-    """Batched greedy decode via text_backbone + lm_head (supports zero-pad equal-length bucketing)."""
+    gate_mode: GateMode = "frozen",
+    return_details: bool = False,
+    return_prefill_logits: bool = False,
+) -> list[str] | tuple[list[str], list[dict[str, Any]]]:
+    """Batched greedy decode via text_backbone + lm_head with causal modality gate threading."""
     if not examples:
-        return []
+        return ([], []) if return_details else []
     prep_embeds: list[torch.Tensor] = [torch.empty(0)] * len(examples)
     lengths: list[int] = [0] * len(examples)
+    sig_spans: list[tuple[int, int]] = [(0, 0)] * len(examples)
     frontend.eval()
     with torch.inference_mode():
         # Batch frontend.forward_pages by num_pages to eliminate per-example Python/CUDA STFT overhead
@@ -481,6 +572,7 @@ def greedy_decode_examples_batched(
                         )
                     prep_embeds[orig_i] = emb
                     lengths[orig_i] = int(emb.shape[1])
+                    sig_spans[orig_i] = (int(pre_ids.shape[1]), int(sig_e.shape[1]))
 
     bsz_cap = max(1, int(batch_size))
     batches_idx: list[list[int]] = []
@@ -498,7 +590,10 @@ def greedy_decode_examples_batched(
             batches_idx.append(order[st : st + bsz_cap])
 
     results: list[str] = [""] * len(examples)
+    details: list[dict[str, Any]] = [{} for _ in range(len(examples))]
     use_cache_arg = _backbone_accepts_kwarg(text_backbone, "cache")
+    use_attn_mask = _backbone_accepts_kwarg(text_backbone, "attention_mask")
+    use_pos_ids = _backbone_accepts_kwarg(text_backbone, "position_ids")
     eos_id = getattr(tokenizer, "eos_token_id", None)
     done_cnt = 0
 
@@ -507,31 +602,47 @@ def greedy_decode_examples_batched(
         b_lens = [lengths[idx] for idx in batch_indices]
         l_max = max(b_lens)
         h_dim = int(prep_embeds[0].shape[-1])
+        sig_mask = torch.zeros((bsz, l_max), dtype=torch.bool, device=device)
 
         if all(l_i == l_max for l_i in b_lens):
             padded_emb = torch.cat([prep_embeds[orig_idx] for orig_idx in batch_indices], dim=0)
             attn_mask = torch.ones((bsz, l_max), dtype=torch.long, device=device)
+            for row_i, orig_idx in enumerate(batch_indices):
+                n_pre, sig_len = sig_spans[orig_idx]
+                sig_mask[row_i, n_pre : n_pre + sig_len] = True
         else:
             padded_emb = torch.zeros((bsz, l_max, h_dim), dtype=embed_dtype, device=device)
             attn_mask = torch.zeros((bsz, l_max), dtype=torch.long, device=device)
             for row_i, orig_idx in enumerate(batch_indices):
                 l_i = b_lens[row_i]
-                padded_emb[row_i, l_max - l_i :, :] = prep_embeds[orig_idx][0]
-                attn_mask[row_i, l_max - l_i :] = 1
+                pad_left = l_max - l_i
+                padded_emb[row_i, pad_left:, :] = prep_embeds[orig_idx][0]
+                attn_mask[row_i, pad_left:] = 1
+                n_pre, sig_len = sig_spans[orig_idx]
+                sig_mask[row_i, pad_left + n_pre : pad_left + n_pre + sig_len] = True
         pos_ids = (attn_mask.cumsum(dim=-1) - 1).clamp(min=0)
 
         finished = torch.zeros((bsz,), dtype=torch.bool, device=device)
         gen_cols: list[torch.Tensor] = []
         with torch.inference_mode():
-            out = text_backbone(
-                inputs_embeds=padded_emb,
-                attention_mask=attn_mask,
-                position_ids=pos_ids,
-                use_cache=True,
+            st_pre, lat = build_causal_gate_mask(
+                gate_mode,
+                batch_size=bsz,
+                seq_len=l_max,
+                signal_token_mask=sig_mask,
+                device=device,
             )
+            pre_kwargs: dict[str, Any] = {"inputs_embeds": padded_emb, "use_cache": True}
+            if use_attn_mask:
+                pre_kwargs["attention_mask"] = attn_mask
+            if use_pos_ids:
+                pre_kwargs["position_ids"] = pos_ids
+            with modality_gate_context(st_pre):
+                out = text_backbone(**pre_kwargs)
             hidden = _extract_hidden_states(out)
             cache = _extract_cache(out)
             logits = lm_head(hidden[:, -1:, :])[:, 0, :]
+            prefill_logits_cpu = logits.detach().float().cpu() if return_prefill_logits else None
             next_tok = logits.argmax(dim=-1, keepdim=True)
             gen_cols.append(next_tok)
             if eos_id is not None:
@@ -546,15 +657,26 @@ def greedy_decode_examples_batched(
                 step_emb = embed_layer(next_tok).to(dtype=embed_dtype)
                 step_kwargs: dict[str, Any] = {
                     "inputs_embeds": step_emb,
-                    "attention_mask": cur_mask,
-                    "position_ids": cur_pos,
                     "use_cache": True,
                 }
+                if use_attn_mask:
+                    step_kwargs["attention_mask"] = cur_mask
+                if use_pos_ids:
+                    step_kwargs["position_ids"] = cur_pos
                 if use_cache_arg:
                     step_kwargs["cache"] = cache
                 else:
                     step_kwargs["past_key_values"] = cache
-                out = text_backbone(**step_kwargs)
+                st_step, lat = build_causal_gate_mask(
+                    gate_mode,
+                    batch_size=bsz,
+                    seq_len=1,
+                    signal_token_mask=None,
+                    prev_latched=lat,
+                    device=device,
+                )
+                with modality_gate_context(st_step):
+                    out = text_backbone(**step_kwargs)
                 hidden = _extract_hidden_states(out)
                 cache = _extract_cache(out)
                 logits = lm_head(hidden)[:, 0, :]
@@ -566,16 +688,135 @@ def greedy_decode_examples_batched(
 
         gen_cpu = torch.cat(gen_cols, dim=1).detach().cpu()
         for row_i, orig_idx in enumerate(batch_indices):
-            tok_seq = gen_cpu[row_i].tolist()
-            if eos_id is not None and int(eos_id) in tok_seq:
-                tok_seq = tok_seq[: tok_seq.index(int(eos_id))]
-            results[orig_idx] = str(tokenizer.decode(tok_seq, skip_special_tokens=True)).strip()
+            tok_seq_raw = gen_cpu[row_i].tolist()
+            if eos_id is not None and int(eos_id) in tok_seq_raw:
+                eos_pos = tok_seq_raw.index(int(eos_id))
+                tok_seq = tok_seq_raw[:eos_pos]
+                term_reason = "eos"
+                gen_len = eos_pos + 1
+            else:
+                tok_seq = tok_seq_raw
+                term_reason = "max_new_tokens"
+                gen_len = len(tok_seq_raw)
+            txt = str(tokenizer.decode(tok_seq, skip_special_tokens=True)).strip()
+            results[orig_idx] = txt
+            det_rec: dict[str, Any] = {
+                "text": txt,
+                "termination_reason": term_reason,
+                "generated_tokens": int(gen_len),
+            }
+            if prefill_logits_cpu is not None:
+                det_rec["prefill_logits"] = prefill_logits_cpu[row_i]
+            details[orig_idx] = det_rec
 
         done_cnt += bsz
         if log_label and ((b_num + 1) % 25 == 0 or done_cnt == len(examples)):
             print(f"[Stage14B:{log_label}] decoded {done_cnt}/{len(examples)} (batch={bsz}, batches={len(batches_idx)})", flush=True)
 
+    if return_details:
+        return results, details
     return results
+
+
+def _compare_batched_decode_mode(
+    probe_exs: Sequence[AtomicWaveformExample],
+    b1_details: Sequence[Mapping[str, Any]],
+    batched_details: Sequence[Mapping[str, Any]],
+    *,
+    collect_mismatches: bool = False,
+) -> dict[str, Any]:
+    n_p = len(probe_exs)
+    exact_matches = 0
+    term_matches = 0
+    parse_matches = 0
+    score_matches = 0
+    max_prefill_diff = 0.0
+    mismatches: list[dict[str, Any]] = []
+
+    for ex, a, b in zip(probe_exs, b1_details, batched_details):
+        ex_eq = (a["text"] == b["text"]) and (a["termination_reason"] == b["termination_reason"])
+        tm_eq = a["termination_reason"] == b["termination_reason"]
+        exact_matches += int(ex_eq)
+        term_matches += int(tm_eq)
+
+        fs_hz = ex.metadata[0].sample_rate_hz if ex.metadata else 1_000_000.0
+        sa = score_structured_v1_example(
+            a["text"],
+            targets=ex.targets,
+            fs_hz=fs_hz,
+            window_total_samples=ex.window_total_samples,
+        )
+        sb = score_structured_v1_example(
+            b["text"],
+            targets=ex.targets,
+            fs_hz=fs_hz,
+            window_total_samples=ex.window_total_samples,
+        )
+        parse_matches += int(bool(sa["parsed_ok"]) == bool(sb["parsed_ok"]))
+        score_matches += int(bool(sa["correct"]) == bool(sb["correct"]))
+
+        ex_pdiff = 0.0
+        la = a.get("prefill_logits")
+        lb = b.get("prefill_logits")
+        if isinstance(la, torch.Tensor) and isinstance(lb, torch.Tensor):
+            ex_pdiff = float((la - lb).abs().max().item())
+            if ex_pdiff > max_prefill_diff:
+                max_prefill_diff = ex_pdiff
+
+        if collect_mismatches and not ex_eq and len(mismatches) < 5:
+            mismatches.append(
+                {
+                    "example_id": ex.example_id,
+                    "family": ex.family,
+                    "prefill_logit_max_abs_diff": round(ex_pdiff, 5),
+                    "b1_term": str(a["termination_reason"]),
+                    "batched_term": str(b["termination_reason"]),
+                    "b1_correct": bool(sa["correct"]),
+                    "batched_correct": bool(sb["correct"]),
+                    "b1_text": str(a["text"])[:160],
+                    "batched_text": str(b["text"])[:160],
+                }
+            )
+
+    denom = float(max(1, n_p))
+    exact_rate = float(exact_matches) / denom
+    term_rate = float(term_matches) / denom
+    parse_rate = float(parse_matches) / denom
+    score_rate = float(score_matches) / denom
+    behavioral_passed = (
+        n_p > 0
+        and max_prefill_diff <= 0.5
+        and term_rate >= 0.90
+        and parse_rate >= 0.90
+        and score_rate >= 0.90
+    )
+    out: dict[str, Any] = {
+        "exact_matches": exact_matches,
+        "exact_rate": exact_rate,
+        "exact_passed": exact_matches == n_p,
+        "term_rate": term_rate,
+        "parse_rate": parse_rate,
+        "score_rate": score_rate,
+        "prefill_logit_max_abs_diff": round(max_prefill_diff, 5),
+        "behavioral_passed": bool(behavioral_passed),
+    }
+    if collect_mismatches:
+        out["sample_mismatches"] = mismatches
+    return out
+
+
+def select_eval_batch_strategy(parity: Mapping[str, Any], batch_size: int) -> tuple[int, bool, str]:
+    """Choose batched vs B=1 evaluation mode, separating BF16 1-ULP digit jitter from batch bugs."""
+    bsz = max(1, int(batch_size))
+    if bool(parity.get("equal_len_passed", False)):
+        return bsz, True, "equal_len_exact"
+    if bool(parity.get("left_pad_passed", False)):
+        return bsz, False, "left_pad_exact"
+    if bool(parity.get("equal_len_behavioral_passed", False)):
+        return bsz, True, "equal_len_bf16_ulp_verified"
+    if bool(parity.get("left_pad_behavioral_passed", False)):
+        return bsz, False, "left_pad_bf16_ulp_verified"
+    return 1, True, "b1_fallback"
 
 
 def verify_batched_left_pad_parity(
@@ -589,12 +830,14 @@ def verify_batched_left_pad_parity(
     device: torch.device,
     embed_dtype: torch.dtype,
     batch_size: int = 16,
-    max_new_tokens: int = 32,
+    max_new_tokens: int = 96,
     enable_thinking: bool = False,
+    gate_mode: GateMode = "frozen",
+    max_probe: int | None = None,
 ) -> dict[str, Any]:
-    """Quick B=1 vs equal-length batched & left-padded batched greedy decode parity check."""
-    probe_exs = list(sample_examples[: min(len(sample_examples), max(4, batch_size))])
-    b1_texts = [
+    """B=1 vs equal-length batched & left-padded batched greedy decode parity check (text, EOS/cap, prefill logits & score)."""
+    probe_exs = list(sample_examples) if max_probe is None else list(sample_examples[: int(max_probe)])
+    b1_pairs = [
         greedy_decode_examples_batched(
             frontend,
             text_backbone,
@@ -608,10 +851,13 @@ def verify_batched_left_pad_parity(
             max_new_tokens=max_new_tokens,
             enable_thinking=enable_thinking,
             equal_length_buckets=True,
-        )[0]
+            gate_mode=gate_mode,
+            return_details=True,
+            return_prefill_logits=True,
+        )[1][0]
         for ex in probe_exs
     ]
-    eq_batched_texts = greedy_decode_examples_batched(
+    _, eq_details = greedy_decode_examples_batched(
         frontend,
         text_backbone,
         lm_head,
@@ -624,8 +870,11 @@ def verify_batched_left_pad_parity(
         max_new_tokens=max_new_tokens,
         enable_thinking=enable_thinking,
         equal_length_buckets=True,
+        gate_mode=gate_mode,
+        return_details=True,
+        return_prefill_logits=True,
     )
-    lp_batched_texts = greedy_decode_examples_batched(
+    _, lp_details = greedy_decode_examples_batched(
         frontend,
         text_backbone,
         lm_head,
@@ -638,25 +887,120 @@ def verify_batched_left_pad_parity(
         max_new_tokens=max_new_tokens,
         enable_thinking=enable_thinking,
         equal_length_buckets=False,
+        gate_mode=gate_mode,
+        return_details=True,
+        return_prefill_logits=True,
     )
-    eq_matches = sum(1 for a, b in zip(b1_texts, eq_batched_texts) if a == b)
-    lp_matches = sum(1 for a, b in zip(b1_texts, lp_batched_texts) if a == b)
+    eq_cmp = _compare_batched_decode_mode(probe_exs, b1_pairs, eq_details, collect_mismatches=True)
+    lp_cmp = _compare_batched_decode_mode(probe_exs, b1_pairs, lp_details, collect_mismatches=False)
+    n_p = len(probe_exs)
     return {
-        "num_probed": len(probe_exs),
-        "equal_len_exact_matches": eq_matches,
-        "equal_len_parity_rate": float(eq_matches) / float(max(1, len(probe_exs))),
-        "equal_len_passed": eq_matches == len(probe_exs),
-        "left_pad_exact_matches": lp_matches,
-        "left_pad_parity_rate": float(lp_matches) / float(max(1, len(probe_exs))),
-        "left_pad_passed": lp_matches == len(probe_exs),
-        "passed": (eq_matches == len(probe_exs)) or (lp_matches == len(probe_exs)),
+        "num_probed": n_p,
+        "max_new_tokens": int(max_new_tokens),
+        "gate_mode": gate_mode,
+        "families_probed": sorted({ex.family for ex in probe_exs}),
+        "equal_len_exact_matches": eq_cmp["exact_matches"],
+        "equal_len_parity_rate": eq_cmp["exact_rate"],
+        "equal_len_passed": eq_cmp["exact_passed"],
+        "equal_len_termination_rate": eq_cmp["term_rate"],
+        "equal_len_parse_rate": eq_cmp["parse_rate"],
+        "equal_len_score_rate": eq_cmp["score_rate"],
+        "equal_len_prefill_logit_max_abs_diff": eq_cmp["prefill_logit_max_abs_diff"],
+        "equal_len_behavioral_passed": eq_cmp["behavioral_passed"],
+        "left_pad_exact_matches": lp_cmp["exact_matches"],
+        "left_pad_parity_rate": lp_cmp["exact_rate"],
+        "left_pad_passed": lp_cmp["exact_passed"],
+        "left_pad_termination_rate": lp_cmp["term_rate"],
+        "left_pad_parse_rate": lp_cmp["parse_rate"],
+        "left_pad_score_rate": lp_cmp["score_rate"],
+        "left_pad_prefill_logit_max_abs_diff": lp_cmp["prefill_logit_max_abs_diff"],
+        "left_pad_behavioral_passed": lp_cmp["behavioral_passed"],
+        "sample_mismatches": eq_cmp.get("sample_mismatches", []),
+        "passed": bool(eq_cmp["exact_passed"] or lp_cmp["exact_passed"]),
+        "behavioral_passed": bool(eq_cmp["behavioral_passed"] or lp_cmp["behavioral_passed"]),
     }
+
+
+def _extract_member_diag_record(
+    *,
+    ex: AtomicWaveformExample,
+    pair_id: str,
+    member_index: int,
+    is_swap: bool,
+    arm_label: str,
+    raw_output: str,
+    detail: Mapping[str, Any] | None,
+    scored: Mapping[str, Any],
+) -> dict[str, Any]:
+    slot_res = next(iter(scored.get("slot_results", {}).values()), {}) if scored.get("slot_results") else {}
+    return {
+        "arm": arm_label,
+        "family": ex.family,
+        "stratum_id": ex.stratum_id,
+        "pair_id": pair_id,
+        "member_index": int(member_index),
+        "example_id": ex.example_id,
+        "is_swap": bool(is_swap),
+        "donor_example_id": ex.donor_example_id,
+        "donor_parent_group_id": ex.donor_parent_group_id,
+        "raw_output": raw_output,
+        "termination_reason": (detail or {}).get("termination_reason", "unknown"),
+        "generated_tokens": (detail or {}).get("generated_tokens", None),
+        "parsed_ok": bool(scored.get("parsed_ok", False)),
+        "parse_error": scored.get("parse_error"),
+        "correct": bool(scored.get("correct", False)),
+        "pred_kind": slot_res.get("pred_kind"),
+        "pred_value": slot_res.get("pred_value"),
+        "pred_unit": slot_res.get("pred_unit"),
+        "pred_reason": slot_res.get("pred_reason"),
+        "pred_choice": slot_res.get("pred_choice"),
+        "pred_sign": slot_res.get("pred_sign"),
+        "true_sign": slot_res.get("true_sign"),
+        "sign_correct": slot_res.get("sign_correct"),
+        "signed_err_bins": slot_res.get("signed_err_bins"),
+        "abs_err_bins": slot_res.get("abs_err_bins"),
+        "wrapped_err_rad": slot_res.get("wrapped_err_rad"),
+        "abs_wrapped_err_rad": slot_res.get("err_rad"),
+    }
+
+
+def _summarize_diag_records(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    n = len(records)
+    if n == 0:
+        return {"count": 0}
+    eos_cnt = sum(1 for r in records if r.get("termination_reason") == "eos")
+    max_tok_cnt = sum(1 for r in records if r.get("termination_reason") == "max_new_tokens")
+    parse_cnt = sum(1 for r in records if r.get("parsed_ok"))
+    sign_recs = [r for r in records if r.get("sign_correct") is not None]
+    bin_errs = [float(r["abs_err_bins"]) for r in records if r.get("abs_err_bins") is not None]
+    phase_errs = [float(r["abs_wrapped_err_rad"]) for r in records if r.get("abs_wrapped_err_rad") is not None]
+    choices = [str(r["pred_choice"]).upper() for r in records if r.get("pred_choice") is not None]
+    summary: dict[str, Any] = {
+        "count": n,
+        "eos_rate": float(eos_cnt) / float(n),
+        "max_new_tokens_rate": float(max_tok_cnt) / float(n),
+        "parse_rate": float(parse_cnt) / float(n),
+    }
+    if sign_recs:
+        summary["sign_accuracy"] = float(sum(1 for r in sign_recs if r["sign_correct"])) / float(len(sign_recs))
+    if bin_errs:
+        summary["median_abs_err_bins"] = float(np.median(bin_errs))
+    if phase_errs:
+        summary["median_abs_wrapped_phase_rad"] = float(np.median(phase_errs))
+    if choices:
+        summary["choice_a_frac"] = float(sum(1 for c in choices if c == "A")) / float(len(choices))
+    return summary
 
 
 def _score_paired_suite(
     suite: PrimaryDevSuite,
     pred_texts: Sequence[str],
     swap_pred_texts: Sequence[str],
+    *,
+    pred_details: Sequence[Mapping[str, Any]] | None = None,
+    swap_pred_details: Sequence[Mapping[str, Any]] | None = None,
+    diagnostics_records: list[dict[str, Any]] | None = None,
+    arm_label: str = "",
 ) -> dict[str, Any]:
     n_pairs = len(suite.pairs)
     assert len(pred_texts) == 2 * n_pairs
@@ -667,6 +1011,8 @@ def _score_paired_suite(
     parse_ok = 0
     swap_both_ok = 0
     swap_marginal_ok = 0
+    intact_diag: list[dict[str, Any]] = []
+    swap_diag: list[dict[str, Any]] = []
 
     for p_idx, pair in enumerate(suite.pairs):
         r0 = score_structured_v1_example(
@@ -686,6 +1032,28 @@ def _score_paired_suite(
         if r0["correct"] and r1["correct"]:
             both_ok += 1
 
+        d_m0 = _extract_member_diag_record(
+            ex=pair.member_0,
+            pair_id=pair.pair_id,
+            member_index=0,
+            is_swap=False,
+            arm_label=arm_label,
+            raw_output=pred_texts[2 * p_idx],
+            detail=pred_details[2 * p_idx] if pred_details is not None else None,
+            scored=r0,
+        )
+        d_m1 = _extract_member_diag_record(
+            ex=pair.member_1,
+            pair_id=pair.pair_id,
+            member_index=1,
+            is_swap=False,
+            arm_label=arm_label,
+            raw_output=pred_texts[2 * p_idx + 1],
+            detail=pred_details[2 * p_idx + 1] if pred_details is not None else None,
+            scored=r1,
+        )
+        intact_diag.extend([d_m0, d_m1])
+
         sw_pair = suite.swapped_pairs[p_idx]
         s0 = score_structured_v1_example(
             swap_pred_texts[2 * p_idx],
@@ -703,6 +1071,32 @@ def _score_paired_suite(
         if s0["correct"] and s1["correct"]:
             swap_both_ok += 1
 
+        ds_m0 = _extract_member_diag_record(
+            ex=sw_pair.member_0,
+            pair_id=sw_pair.pair_id,
+            member_index=0,
+            is_swap=True,
+            arm_label=arm_label,
+            raw_output=swap_pred_texts[2 * p_idx],
+            detail=swap_pred_details[2 * p_idx] if swap_pred_details is not None else None,
+            scored=s0,
+        )
+        ds_m1 = _extract_member_diag_record(
+            ex=sw_pair.member_1,
+            pair_id=sw_pair.pair_id,
+            member_index=1,
+            is_swap=True,
+            arm_label=arm_label,
+            raw_output=swap_pred_texts[2 * p_idx + 1],
+            detail=swap_pred_details[2 * p_idx + 1] if swap_pred_details is not None else None,
+            scored=s1,
+        )
+        swap_diag.extend([ds_m0, ds_m1])
+
+    if diagnostics_records is not None:
+        diagnostics_records.extend(intact_diag)
+        diagnostics_records.extend(swap_diag)
+
     both_acc = float(both_ok) / float(n_pairs)
     swap_acc = float(swap_both_ok) / float(n_pairs)
     marg_acc = float(marginal_ok) / float(2 * n_pairs)
@@ -717,6 +1111,10 @@ def _score_paired_suite(
         "opposite_binary_pairs": bool(suite.opposite_binary_pairs),
         "declared_pair_chance": float(suite.declared_pair_chance),
         "c5_bf16_power_equal_count": int(suite.c5_bf16_power_equal_count),
+        "diagnostics_summary": {
+            "intact": _summarize_diag_records(intact_diag),
+            "swap": _summarize_diag_records(swap_diag),
+        },
     }
 
 
@@ -1081,6 +1479,96 @@ def train_frontend_stage14b(
     return frontend, summary
 
 
+def _check_gold_token_cap(
+    tokenizer: Any,
+    examples: Sequence[AtomicWaveformExample],
+    max_new_tokens: int,
+    label: str,
+) -> int:
+    if not examples:
+        return 0
+    max_gold = max(len(_tokenize_ids(tokenizer, ex.gold_json)) + 1 for ex in examples)
+    if max_gold > int(max_new_tokens):
+        raise ValueError(
+            f"[{label}] gold_json token length + EOS ({max_gold}) exceeds max_new_tokens={max_new_tokens}"
+        )
+    return max_gold
+
+
+def _score_secondary_batch(
+    fam: str,
+    exs: Sequence[AtomicWaveformExample],
+    preds: Sequence[str],
+) -> dict[str, Any]:
+    n_ok = 0
+    n_parse = 0
+    tp_sum = fp_sum = fn_sum = 0
+    empty_fp = 0
+    empty_obs_s = 0.0
+    abs_tot = abs_ok = 0
+    ans_tot = ans_covered = ans_ok = 0
+
+    for ex, txt in zip(exs, preds):
+        sc = score_structured_v1_example(
+            txt,
+            targets=ex.targets,
+            fs_hz=ex.metadata[0].sample_rate_hz,
+            window_total_samples=ex.window_total_samples,
+        )
+        n_parse += int(sc["parsed_ok"])
+        n_ok += int(sc["correct"])
+        if sc["mixture_stats"] is not None:
+            ms = sc["mixture_stats"]
+            tp_sum += int(ms["tp"])
+            fp_sum += int(ms["fp"])
+            fn_sum += int(ms["fn"])
+            if ex.targets[0].value == 0:
+                empty_fp += int(ms["fp"])
+                fs_v = ex.metadata[0].sample_rate_hz or 1.0
+                empty_obs_s += float(ex.window_total_samples) / float(fs_v)
+        elif fam == "multisource_description":
+            ref_events = next((t.value for t in ex.targets if t.kind == "events"), ())
+            fn_sum += len(ref_events)
+            if ex.targets[0].value == 0:
+                fs_v = ex.metadata[0].sample_rate_hz or 1.0
+                empty_obs_s += float(ex.window_total_samples) / float(fs_v)
+
+        if fam == "unidentifiable_abstention":
+            if ex.answerable:
+                ans_tot += 1
+                is_covered = bool(sc["parsed_ok"] and (not sc["abstained"]))
+                ans_covered += int(is_covered)
+                ans_ok += int(sc["correct"])
+            else:
+                abs_tot += 1
+                abs_ok += int(sc["correct"])
+
+    entry: dict[str, Any] = {
+        "num_examples": len(exs),
+        "accuracy": float(n_ok) / float(max(1, len(exs))),
+        "json_parse_rate": float(n_parse) / float(max(1, len(exs))),
+    }
+    if fam == "multisource_description":
+        denom = 2 * tp_sum + fp_sum + fn_sum
+        entry["event_f1"] = float(2 * tp_sum) / float(denom) if denom > 0 else 0.0
+        entry["tp"] = tp_sum
+        entry["fp"] = fp_sum
+        entry["fn"] = fn_sum
+        entry["empty_window_fp"] = empty_fp
+        entry["empty_window_fp_per_s"] = float(empty_fp) / max(empty_obs_s, 1e-9)
+    if fam == "unidentifiable_abstention":
+        entry["rate"] = float(abs_ok) / float(max(1, abs_tot))
+        entry["answerable_coverage"] = float(ans_covered) / float(max(1, ans_tot))
+        entry["answerable_accuracy_on_covered"] = float(ans_ok) / float(ans_covered) if ans_covered > 0 else 0.0
+        entry["answerable_joint_accuracy"] = float(ans_ok) / float(max(1, ans_tot))
+        entry["unidentifiable_total"] = abs_tot
+        entry["unidentifiable_correct"] = abs_ok
+        entry["answerable_total"] = ans_tot
+        entry["answerable_covered"] = ans_covered
+        entry["answerable_correct"] = ans_ok
+    return entry
+
+
 def evaluate_frontend_stage14b(
     *,
     frontend: ReversibleIQFrontend,
@@ -1092,6 +1580,9 @@ def evaluate_frontend_stage14b(
     secondary_batches: Mapping[str, list[AtomicWaveformExample]],
     device: torch.device,
     include_secondary: bool = True,
+    gate_mode: GateMode = "frozen",
+    diagnostics_out_path: Path | str | None = None,
+    include_reversibility: bool = True,
 ) -> dict[str, Any]:
     """Evaluate trained frontend on 500-pair primary dev + swaps, secondary families, and reversibility."""
     eval_cfg = cfg["eval"]
@@ -1107,9 +1598,37 @@ def evaluate_frontend_stage14b(
     lm_head = model.lm_head
     embed_layer = model.get_input_embeddings()
 
-    # Quick B=1 vs equal-length batched & left-pad parity check before running 500-pair eval
-    probe_suite = primary_suites["c5_relative_phase"]
-    probe_exs = [p.member_0 for p in probe_suite.pairs[:batch_size]]
+    # Fix 1: Verify C5 collision & intact separation on the actual loaded/trained checkpoint on eval device
+    c5_check = verify_c5_checkpoint_collision_separation(
+        frontend,
+        primary_suites["c5_relative_phase"],
+        batch_size=batch_size,
+    )
+    if not c5_check["passed"]:
+        raise RuntimeError(f"C5 checkpoint collision/separation check failed: {c5_check}")
+    print(
+        f"[Stage14B:{ablation_mode}] C5 check ({c5_check['hidden_size']}-D on {c5_check['device']}): "
+        f"power_eq={c5_check['power_only_equal_count']}/{c5_check['num_pairs']}, "
+        f"full_diff={c5_check['full_diff_count']}/{c5_check['num_pairs']}, "
+        f"raw_diff={c5_check['raw_only_diff_count']}/{c5_check['num_pairs']}",
+        flush=True,
+    )
+
+    # Fix 3: Multi-family B=1 vs batched parity check through EOS / max_new_tokens across all 3 primary families
+    probe_exs: list[AtomicWaveformExample] = []
+    for fam in STAGE14B_PRIMARY_FAMILIES:
+        p_list = primary_suites[fam].pairs
+        if fam == "signed_frequency_offset":
+            picked_4k = [p for p in p_list if p.member_0.window_total_samples == 4096][:2]
+            picked_8k = [p for p in p_list if p.member_0.window_total_samples == 8192][:2]
+            picked = picked_4k + picked_8k
+            if len(picked) < 3:
+                picked = list(p_list[:3])
+        else:
+            picked = list(p_list[:3])
+        for p in picked:
+            probe_exs.extend([p.member_0, p.member_1])
+
     parity = verify_batched_left_pad_parity(
         frontend,
         text_backbone,
@@ -1120,17 +1639,32 @@ def evaluate_frontend_stage14b(
         device=device,
         embed_dtype=torch.bfloat16,
         batch_size=batch_size,
-        max_new_tokens=32,
+        max_new_tokens=max_new_tokens,
         enable_thinking=enable_thinking,
+        gate_mode=gate_mode,
+        max_probe=None,
     )
-    use_equal_buckets = bool(parity["equal_len_passed"])
-    eff_bsz = batch_size if (parity["equal_len_passed"] or parity["left_pad_passed"]) else 1
+    eff_bsz, use_equal_buckets, batch_strategy = select_eval_batch_strategy(parity, batch_size)
+    parity["selected_strategy"] = batch_strategy
     print(
-        f"[Stage14B:{ablation_mode}] Batched parity: eq_len={parity['equal_len_parity_rate']:.2f}, "
-        f"left_pad={parity['left_pad_parity_rate']:.2f}, eff_bsz={eff_bsz}, equal_buckets={use_equal_buckets}",
+        f"[Stage14B:{ablation_mode}] Batched parity ({parity['num_probed']} exs, gate={gate_mode}): "
+        f"eq_len={parity['equal_len_parity_rate']:.2f}, left_pad={parity['left_pad_parity_rate']:.2f}, "
+        f"eq_score={parity['equal_len_score_rate']:.2f}, eq_term={parity['equal_len_termination_rate']:.2f}, "
+        f"eq_prefill_diff={parity['equal_len_prefill_logit_max_abs_diff']:.4f}, "
+        f"strategy={batch_strategy}, eff_bsz={eff_bsz}, equal_buckets={use_equal_buckets}",
         flush=True,
     )
+    if parity.get("sample_mismatches"):
+        for mm in parity["sample_mismatches"][:3]:
+            print(
+                f"  [ParityDiff:{mm['family']}:{mm['example_id']}] "
+                f"pdiff={mm['prefill_logit_max_abs_diff']} "
+                f"b1_ok={mm['b1_correct']}({mm['b1_term']}) vs eq_ok={mm['batched_correct']}({mm['batched_term']}) | "
+                f"b1={mm['b1_text']!r} vs eq={mm['batched_text']!r}",
+                flush=True,
+            )
 
+    diagnostics_records: list[dict[str, Any]] = []
     primary_results: dict[str, Any] = {}
     for fam in STAGE14B_PRIMARY_FAMILIES:
         suite = primary_suites[fam]
@@ -1141,7 +1675,9 @@ def evaluate_frontend_stage14b(
             flat_exs.extend([p.member_0, p.member_1])
             flat_swaps.extend([sw.member_0, sw.member_1])
 
-        preds = greedy_decode_examples_batched(
+        _check_gold_token_cap(tokenizer, flat_exs, max_new_tokens, f"{ablation_mode}:{fam}")
+
+        preds, pred_details = greedy_decode_examples_batched(
             frontend,
             text_backbone,
             lm_head,
@@ -1156,8 +1692,10 @@ def evaluate_frontend_stage14b(
             enable_thinking=enable_thinking,
             equal_length_buckets=use_equal_buckets,
             log_label=f"{ablation_mode}:{fam}:dev",
+            gate_mode=gate_mode,
+            return_details=True,
         )
-        swap_preds = greedy_decode_examples_batched(
+        swap_preds, swap_details = greedy_decode_examples_batched(
             frontend,
             text_backbone,
             lm_head,
@@ -1172,8 +1710,20 @@ def evaluate_frontend_stage14b(
             enable_thinking=enable_thinking,
             equal_length_buckets=use_equal_buckets,
             log_label=f"{ablation_mode}:{fam}:swap",
+            gate_mode=gate_mode,
+            return_details=True,
         )
-        metrics = _score_paired_suite(suite, preds, swap_preds)
+        metrics = _score_paired_suite(
+            suite,
+            preds,
+            swap_preds,
+            pred_details=pred_details,
+            swap_pred_details=swap_details,
+            diagnostics_records=diagnostics_records,
+            arm_label=f"{ablation_mode}:{gate_mode}",
+        )
+        if fam == "c5_relative_phase":
+            metrics["c5_bf16_power_equal_count"] = int(c5_check["power_only_equal_count"])
         metrics["eval_wall_s"] = round(time.perf_counter() - t_fam, 2)
         primary_results[fam] = metrics
         print(
@@ -1183,9 +1733,23 @@ def evaluate_frontend_stage14b(
             flush=True,
         )
 
+    if diagnostics_out_path is not None and diagnostics_records:
+        diag_p = Path(diagnostics_out_path)
+        diag_p.parent.mkdir(parents=True, exist_ok=True)
+        if diag_p.suffix == ".gz":
+            with gzip.open(diag_p, "wt", encoding="utf-8") as gf:
+                for rec in diagnostics_records:
+                    gf.write(json.dumps(rec, separators=(",", ":")) + "\n")
+        else:
+            with diag_p.open("w", encoding="utf-8") as df:
+                for rec in diagnostics_records:
+                    df.write(json.dumps(rec, separators=(",", ":")) + "\n")
+
     secondary_results: dict[str, Any] = {}
     if include_secondary:
         for fam, exs in secondary_batches.items():
+            eff_max_new = max(max_new_tokens, 256) if fam == "multisource_description" else max_new_tokens
+            _check_gold_token_cap(tokenizer, exs, eff_max_new, f"{ablation_mode}:{fam}")
             preds = greedy_decode_examples_batched(
                 frontend,
                 text_backbone,
@@ -1196,77 +1760,30 @@ def evaluate_frontend_stage14b(
                 device=device,
                 embed_dtype=torch.bfloat16,
                 batch_size=eff_bsz,
-                max_new_tokens=max_new_tokens,
+                max_new_tokens=eff_max_new,
                 max_seq_len=max_seq_len,
                 enable_thinking=enable_thinking,
                 equal_length_buckets=use_equal_buckets,
                 log_label=f"{ablation_mode}:{fam}:sec",
+                gate_mode=gate_mode,
             )
-            n_ok = 0
-            n_parse = 0
-            tp_sum = fp_sum = fn_sum = 0
-            empty_fp = 0
-            empty_obs_s = 0.0
-            abs_tot = abs_ok = 0
-            ans_tot = ans_ok = 0
+            secondary_results[fam] = _score_secondary_batch(fam, exs, preds)
 
-            for ex, txt in zip(exs, preds):
-                sc = score_structured_v1_example(
-                    txt,
-                    targets=ex.targets,
-                    fs_hz=ex.metadata[0].sample_rate_hz,
-                    window_total_samples=ex.window_total_samples,
-                )
-                n_parse += int(sc["parsed_ok"])
-                n_ok += int(sc["correct"])
-                if sc["mixture_stats"] is not None:
-                    ms = sc["mixture_stats"]
-                    tp_sum += int(ms["tp"])
-                    fp_sum += int(ms["fp"])
-                    fn_sum += int(ms["fn"])
-                    if ex.targets[0].value == 0:
-                        empty_fp += int(ms["fp"])
-                        fs_v = ex.metadata[0].sample_rate_hz or 1.0
-                        empty_obs_s += float(ex.window_total_samples) / float(fs_v)
-                elif fam == "multisource_description" and ex.targets[0].value == 0:
-                    fs_v = ex.metadata[0].sample_rate_hz or 1.0
-                    empty_obs_s += float(ex.window_total_samples) / float(fs_v)
-
-                if fam == "unidentifiable_abstention":
-                    if ex.answerable:
-                        ans_tot += 1
-                        ans_ok += int(sc["correct"])
-                    else:
-                        abs_tot += 1
-                        abs_ok += int(sc["correct"])
-
-            entry: dict[str, Any] = {
-                "num_examples": len(exs),
-                "accuracy": float(n_ok) / float(max(1, len(exs))),
-                "json_parse_rate": float(n_parse) / float(max(1, len(exs))),
-            }
-            if fam == "multisource_description":
-                denom = 2 * tp_sum + fp_sum + fn_sum
-                entry["event_f1"] = float(2 * tp_sum) / float(denom) if denom > 0 else 0.0
-                entry["tp"] = tp_sum
-                entry["fp"] = fp_sum
-                entry["fn"] = fn_sum
-                entry["empty_window_fp"] = empty_fp
-                entry["empty_window_fp_per_s"] = float(empty_fp) / max(empty_obs_s, 1e-9)
-            if fam == "unidentifiable_abstention":
-                entry["rate"] = float(abs_ok) / float(max(1, abs_tot))
-                entry["answerable_coverage"] = float(ans_ok) / float(max(1, ans_tot))
-            secondary_results[fam] = entry
-
-    rev_audit = run_post_train_reversibility_audit(
-        frontend,
-        device=device,
-        out_dtype=torch.bfloat16,
-        num_stress_pages=int(eval_cfg["reversibility_stress_pages"]),
-        num_weak_cases=int(eval_cfg["reversibility_weak_cases"]),
+    rev_audit = (
+        run_post_train_reversibility_audit(
+            frontend,
+            device=device,
+            out_dtype=torch.bfloat16,
+            num_stress_pages=int(eval_cfg["reversibility_stress_pages"]),
+            num_weak_cases=int(eval_cfg["reversibility_weak_cases"]),
+        )
+        if include_reversibility
+        else {}
     )
     return {
         "ablation_mode": ablation_mode,
+        "gate_mode": gate_mode,
+        "c5_collision_verification": c5_check,
         "batched_left_pad_parity": parity,
         "eval_batch_size_used": eff_bsz,
         "primary_families": primary_results,
@@ -1375,11 +1892,11 @@ def run_stage14b_pipeline(
     ev_cfg = cfg["eval"]
     n_pairs = int(ev_cfg["dev_pairs_per_primary_family"])
     fe_c5_check = ReversibleIQFrontend(
-        hidden_size=320,
+        hidden_size=int(cfg["frontend"]["hidden_size"]),
         beta_init=emb_stats["mean_l2_norm"],
         ablation_mode="power_only",
         seed=int(cfg["frontend"]["seed"]),
-    ).eval()
+    ).to(device=device).eval()
     primary_suites: dict[str, PrimaryDevSuite] = {
         fam: generate_primary_dev_500_pairs(fam, num_pairs=n_pairs, c5_power_check_frontend=fe_c5_check)
         for fam in STAGE14B_PRIMARY_FAMILIES

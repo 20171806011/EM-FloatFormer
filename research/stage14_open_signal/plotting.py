@@ -60,7 +60,7 @@ def plot_stage14b_summary(
         ax1.text(
             rect.get_x() + rect.get_width() / 2.0,
             rect.get_height() + 1.8,
-            f"{full_acc[i]:.1f}%\n(+{lead:.1f}pp)",
+            f"{full_acc[i]:.1f}%\n({lead:+.1f}pp)",
             ha="center",
             va="bottom",
             fontsize=7.5,
@@ -210,9 +210,131 @@ def plot_stage14b_reversibility_c5(
     return out_p
 
 
-def plot_stage15_summary(*args: Any, **kwargs: Any) -> Path:
-    """Placeholder entrypoint reserved for Milestone M3 (Stage 15)."""
-    raise NotImplementedError("plot_stage15_summary will be implemented in Milestone M3")
+def plot_stage15_pilot_summary(
+    report: Mapping[str, Any],
+    out_path: Path | str,
+    *,
+    train_history: Sequence[Mapping[str, Any]] | None = None,
+) -> Path:
+    """Render 2x2 Stage 15 adapter pilot summary figure (200 DPI PNG)."""
+    out_p = Path(out_path)
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+
+    fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.5), dpi=200)
+    fig.suptitle(
+        "EM-FloatFormer Stage 15 Pilot: Prefix-Latched Rank-32 LoRA on Frozen 14B Frontend",
+        fontsize=13,
+        fontweight="bold",
+    )
+
+    # Panel 1: Primary 500-pair Both-Correct: prefix_latched vs swap vs frozen control
+    ax1 = axes[0, 0]
+    fams = list(STAGE14B_PRIMARY_FAMILIES)
+    labels = ["Amp Ordering", "Signed Offset", "C5 Phase"]
+    prim = report.get("primary_families", {})
+    frz = report.get("frozen_control_primary_families", {})
+
+    adp_acc = [float(prim.get(f, {}).get("both_correct_acc", 0.0)) * 100.0 for f in fams]
+    swp_acc = [float(prim.get(f, {}).get("evidence_swap_acc", 0.0)) * 100.0 for f in fams]
+    frz_acc = [float(frz.get(f, {}).get("both_correct_acc", 0.0)) * 100.0 for f in fams]
+
+    x = np.arange(len(fams), dtype=np.float64)
+    w = 0.25
+    b_adp = ax1.bar(x - w, adp_acc, width=w, label="prefix_latched (intact)", color="#1f77b4")
+    ax1.bar(x, swp_acc, width=w, label="prefix_latched (swap)", color="#aec7e8")
+    ax1.bar(x + w, frz_acc, width=w, label="frozen control (intact)", color="#7f7f7f")
+
+    for i, rect in enumerate(b_adp):
+        lead_swp = adp_acc[i] - swp_acc[i]
+        lead_frz = adp_acc[i] - frz_acc[i]
+        ax1.text(
+            rect.get_x() + rect.get_width() / 2.0,
+            rect.get_height() + 1.5,
+            f"{adp_acc[i]:.1f}%\n({lead_swp:+.1f}s/{lead_frz:+.1f}f)",
+            ha="center",
+            va="bottom",
+            fontsize=7.0,
+        )
+    ax1.axhline(70.0, color="#2ca02c", linestyle="--", linewidth=1.2, label="70% gate")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(labels)
+    ax1.set_ylim(0.0, 112.0)
+    ax1.set_ylabel("Paired Both-Correct (%)")
+    ax1.set_title("Primary 500-Pair Pilot vs Swap & Frozen Control")
+    ax1.legend(loc="upper right", fontsize=7.5)
+    ax1.grid(axis="y", alpha=0.25)
+
+    # Panel 2: Pilot Loss Curves (Grounded CE, Anchor CE, Anchor Teacher KL)
+    ax2 = axes[0, 1]
+    hist = list(train_history) if train_history is not None else list(report.get("train_history", []))
+    if hist:
+        toks = [float(pt.get("tokens", i)) / 1000.0 for i, pt in enumerate(hist)]
+        g_ce = [float(pt.get("grounded_ce", pt.get("loss", 0.0))) for pt in hist]
+        a_ce = [float(pt.get("anchor_ce", 0.0)) for pt in hist]
+        a_kl = [float(pt.get("anchor_kl", 0.0)) for pt in hist]
+        ax2.plot(toks, g_ce, marker="o", markersize=2.5, linewidth=1.6, color="#1f77b4", label="Grounded CE")
+        ax2.plot(toks, a_ce, marker="s", markersize=2.3, linewidth=1.4, color="#ff7f0e", label="Anchor CE")
+        ax2.plot(toks, a_kl, marker="^", markersize=2.3, linewidth=1.4, color="#2ca02c", label="Anchor Teacher KL")
+        ax2.set_xlabel("Processed Student Tokens (k)")
+        ax2.set_ylabel("Mean Supervised Loss")
+        ax2.set_title("Pilot Loss Trajectories (75% Grounded + 25% Real-I/Q Anchor)")
+        ax2.legend(loc="upper right", fontsize=7.5)
+        ax2.grid(alpha=0.25)
+    else:
+        ax2.text(0.5, 0.5, "No train history", ha="center", va="center", transform=ax2.transAxes)
+        ax2.set_title("Pilot Loss Trajectories")
+
+    # Panel 3: 50-Pair EBQ Cache-Clone Write vs Readout Decomposition
+    ax3 = axes[1, 0]
+    ebq = report.get("ebq_readout_check", {})
+    ebq_names = ["NativeWrite\n+NativeRead", "AdaptedWrite\n+NativeRead", "AdaptedWrite\n+AdaptedRead"]
+    ebq_vals = [
+        float(ebq.get("native_write_native_read_both_acc", 0.0)) * 100.0,
+        float(ebq.get("adapted_write_native_read_both_acc", 0.0)) * 100.0,
+        float(ebq.get("adapted_write_adapted_read_both_acc", 0.0)) * 100.0,
+    ]
+    b3 = ax3.bar(ebq_names, ebq_vals, width=0.45, color=["#7f7f7f", "#ff7f0e", "#1f77b4"])
+    for rect, val in zip(b3, ebq_vals):
+        ax3.text(rect.get_x() + rect.get_width() / 2.0, val + 1.5, f"{val:.1f}%", ha="center", va="bottom", fontsize=8.5)
+    w_gain = float(ebq.get("write_gain", 0.0)) * 100.0
+    r_gain = float(ebq.get("readout_gain", 0.0)) * 100.0
+    ax3.set_ylim(0.0, 108.0)
+    ax3.set_ylabel("50-Pair Both-Correct (%)")
+    ax3.set_title(f"EBQ Cache-Clone Decomposition (write={w_gain:+.1f}pp, read={r_gain:+.1f}pp)")
+    ax3.grid(axis="y", alpha=0.25)
+
+    # Panel 4: Throughput & Phase B Budget Projection
+    ax4 = axes[1, 1]
+    proj = report.get("throughput_and_phase_b_projection", {})
+    p_train_hr = float(proj.get("projected_phase_b_train_hr", 0.0))
+    p_eval_hr = float(proj.get("projected_phase_b_eval_and_retention_hr", 0.0))
+    p_tot_hr = float(proj.get("projected_phase_b_total_hr", p_train_hr + p_eval_hr))
+    pilot_hr = float(proj.get("pilot_total_gpu_hr", 0.0))
+    cats = ["Pilot Actual", "Phase B Train\n(9x250k)", "Phase B Eval\n+Retention", "Phase B Total"]
+    vals = [pilot_hr, p_train_hr, p_eval_hr, p_tot_hr]
+    b4 = ax4.bar(cats, vals, width=0.48, color=["#17becf", "#4c72b0", "#55a868", "#c44e52"])
+    for rect, val in zip(b4, vals):
+        ax4.text(rect.get_x() + rect.get_width() / 2.0, val + 0.25, f"{val:.2f}h", ha="center", va="bottom", fontsize=8.5)
+    ax4.axhline(15.0, color="red", linestyle="--", linewidth=1.2, label="15.0h Stage 15 cap")
+    ax4.axhline(6.0, color="#2ca02c", linestyle=":", linewidth=1.1, label="6.0h lower est")
+    ax4.set_ylim(0.0, max(16.5, p_tot_hr * 1.18))
+    ax4.set_ylabel("GPU Hours")
+    ax4.set_title(f"Stage 15 GPU Budget Projection ({report.get('gpu_name', 'GPU')})")
+    ax4.legend(loc="upper left", fontsize=7.5)
+    ax4.grid(axis="y", alpha=0.25)
+
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.savefig(out_p, dpi=200)
+    plt.close(fig)
+    return out_p
+
+
+def plot_stage15_summary(report: Mapping[str, Any], out_path: Path | str, **kwargs: Any) -> Path:
+    """Dispatch Stage 15 summary plotting for pilot or full 4-arm reports."""
+    schema = str(report.get("schema", ""))
+    if schema == "stage15_pilot_report_v1" or "ebq_readout_check" in report:
+        return plot_stage15_pilot_summary(report, out_path, train_history=kwargs.get("train_history"))
+    raise NotImplementedError("Full 4-arm Stage 15 plotting will be completed in Milestone M3B")
 
 
 def plot_stage16_summary(*args: Any, **kwargs: Any) -> Path:

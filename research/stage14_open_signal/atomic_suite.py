@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal, Sequence
 
 import numpy as np
@@ -86,6 +86,8 @@ class AtomicWaveformExample:
     window_total_samples: int
     answerable: bool
     param_signature: tuple[Any, ...]
+    donor_example_id: str | None = None
+    donor_parent_group_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -99,6 +101,7 @@ class DevBalancedPair:
     member_1: AtomicWaveformExample
     polarity_0: int  # +1 or -1
     polarity_1: int  # -1 or +1
+    donor_pair_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -843,7 +846,7 @@ def _generate_multisource_example(
 
             ph = float(rng.uniform(-math.pi, math.pi))
             # Optional minor oscillator drift (<= 0.15 / T) + Rayleigh/Rician flat scalar fading
-            drift_norm = float(rng.uniform(-0.12, 0.12)) / float(dur)
+            drift_norm = float(rng.uniform(-0.12, 0.12)) / float(dur * dur)
             fading = complex(1.0 + 0.08 * rng.standard_normal(), 0.08 * rng.standard_normal())
             tt = t[on_s:off_s] - float(on_s)
             burst = amps[s_i] * fading * np.exp(1j * (2.0 * math.pi * (f_norm * t[on_s:off_s] + 0.5 * drift_norm * (tt * tt)) + ph))
@@ -1163,6 +1166,7 @@ def generate_atomic_family_batch(
     num_examples: int,
     seed: int | None = None,
     start_index: int = 0,
+    group_tag: str | None = None,
 ) -> list[AtomicWaveformExample]:
     """Generate a deterministic, zero-leakage batch of examples for one of the 7 atomic families."""
     if family not in _FAMILY_GENERATORS:
@@ -1170,6 +1174,7 @@ def generate_atomic_family_batch(
     seed_base, fs_pool, fc_pool = _split_pools(split)
     fam_offset = ALL_ATOMIC_FAMILIES.index(family) * 100
     eff_seed = (seed_base + fam_offset) if seed is None else int(seed)
+    eff_tag = group_tag if group_tag is not None else (f"s{int(seed)}" if seed is not None else None)
     rng = np.random.default_rng(eff_seed)
     gen_fn = _FAMILY_GENERATORS[family]
 
@@ -1178,7 +1183,14 @@ def generate_atomic_family_batch(
         idx = int(start_index) + i
         fs_hz = float(fs_pool[idx % len(fs_pool)])
         fc_hz = float(fc_pool[(idx // len(fs_pool)) % len(fc_pool)])
-        examples.append(gen_fn(rng, split=split, idx=idx, fs_hz=fs_hz, fc_hz=fc_hz))
+        ex = gen_fn(rng, split=split, idx=idx, fs_hz=fs_hz, fc_hz=fc_hz)
+        if eff_tag is not None:
+            ex = replace(
+                ex,
+                example_id=f"{eff_tag}_{ex.example_id}",
+                parent_group_id=f"syn_{split}_{eff_tag}_{family}_{idx:06d}",
+            )
+        examples.append(ex)
     return examples
 
 
@@ -1203,10 +1215,21 @@ def generate_atomic_manifest(
     for k in range(rem):
         raw_counts[k % len(fams)] += 1
 
+    ss = np.random.SeedSequence(eff_seed)
+    child_seeds = ss.spawn(len(fams))
     all_ex: list[AtomicWaveformExample] = []
-    for f_name, cnt in zip(fams, raw_counts.tolist()):
+    for f_name, cnt, ch_ss in zip(fams, raw_counts.tolist(), child_seeds):
         if cnt > 0:
-            all_ex.extend(generate_atomic_family_batch(f_name, split=split, num_examples=cnt))
+            fam_seed = int(ch_ss.generate_state(1, dtype=np.uint32)[0])
+            all_ex.extend(
+                generate_atomic_family_batch(
+                    f_name,
+                    split=split,
+                    num_examples=cnt,
+                    seed=fam_seed,
+                    group_tag=f"m{eff_seed}",
+                )
+            )
 
     perm = rng.permutation(len(all_ex))
     return [all_ex[int(i)] for i in perm]
@@ -1266,21 +1289,32 @@ def generate_primary_dev_500_pairs(
     """
     if family not in STAGE14B_PRIMARY_FAMILIES:
         raise ValueError(f"Primary dev 500-pair family must be in {STAGE14B_PRIMARY_FAMILIES}, got {family!r}")
-    if int(num_pairs) % 10 != 0 or int(num_pairs) < 10:
-        raise ValueError(f"num_pairs must be a positive multiple of 10, got {num_pairs}")
+    if int(num_pairs) % 10 != 0 or int(num_pairs) < 20:
+        raise ValueError(f"num_pairs must be a multiple of 10 and >= 20 (for within-stratum swaps), got {num_pairs}")
 
     fam_idx = STAGE14B_PRIMARY_FAMILIES.index(family)
     rng = np.random.default_rng((DEV_SEED_BASE + 500 + fam_idx * 100) if seed is None else int(seed))
     swap_rng = np.random.default_rng((DEV_SEED_BASE + 999 + fam_idx * 100) if seed is None else int(seed) + 444)
 
     fe_pow = c5_power_check_frontend
-    if family == "c5_relative_phase" and fe_pow is None:
-        fe_pow = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, ablation_mode="power_only", seed=14001).eval()
+    if family == "c5_relative_phase":
+        if fe_pow is None:
+            fe_pow = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, ablation_mode="power_only", seed=14001).eval()
+        elif fe_pow.ablation_mode != "power_only":
+            raise ValueError(
+                f"c5_power_check_frontend.ablation_mode must be 'power_only', got {fe_pow.ablation_mode!r}"
+            )
+    elif fe_pow is not None and fe_pow.ablation_mode != "power_only":
+        raise ValueError(
+            f"c5_power_check_frontend.ablation_mode must be 'power_only', got {fe_pow.ablation_mode!r}"
+        )
 
     per_stratum = int(num_pairs) // 10
     half_stratum = per_stratum // 2
     n = PAGE_SAMPLES
     t = np.arange(n, dtype=np.float64)
+    pid_prefix = f"dev_pair_s{int(seed)}" if seed is not None else "dev_pair"
+    pg_prefix = f"syn_dev_s{int(seed)}" if seed is not None else "syn_dev"
 
     pairs: list[DevBalancedPair] = []
     stratum_counts: dict[str, int] = {}
@@ -1296,19 +1330,32 @@ def generate_primary_dev_500_pairs(
         polarities = [1] * half_stratum + [-1] * (per_stratum - half_stratum)
         rng.shuffle(polarities)
 
+        amp_templates: list[tuple[int, int, int, int]] = []
+        amp_tpl_assign: list[int] = []
+        freq_n_valid_list: list[int] = []
+        if family == "amplitude_ordering":
+            n_tpl = min(5, max(1, per_stratum // 2))
+            for _ in range(n_tpl):
+                on_a_t = int(rng.integers(512, 1024))
+                on_b_t = int(rng.integers(4608, 5120))
+                amp_templates.append((on_a_t, on_a_t + 1536, on_b_t, on_b_t + 1536))
+            amp_tpl_assign = [k_i % n_tpl for k_i in range(per_stratum)]
+            rng.shuffle(amp_tpl_assign)
+        elif family == "signed_frequency_offset":
+            if per_stratum >= 4:
+                freq_n_valid_list = [4096] * (per_stratum // 2) + [8192] * (per_stratum - (per_stratum // 2))
+                rng.shuffle(freq_n_valid_list)
+            else:
+                freq_n_valid_list = [8192] * per_stratum
+
         for k in range(per_stratum):
             pair_num = s_idx * per_stratum + k
             pol0 = int(polarities[k])
             pol1 = -pol0
-            pid = f"dev_pair_{family}_{pair_num:04d}"
+            pid = f"{pid_prefix}_{family}_{pair_num:04d}"
 
             if family == "amplitude_ordering":
-                on_a = int(rng.integers(512, 1024))
-                dur_a = 1536
-                off_a = on_a + dur_a
-                on_b = int(rng.integers(4608, 5120))
-                dur_b = 1536
-                off_b = on_b + dur_b
+                on_a, off_a, on_b, off_b = amp_templates[amp_tpl_assign[k]]
 
                 base_amp = float(10.0 ** rng.uniform(-2.0, 1.0))
                 sep_db = float(rng.uniform(4.0, 14.0))
@@ -1348,7 +1395,7 @@ def generate_primary_dev_500_pairs(
                 w_len = n
 
             elif family == "signed_frequency_offset":
-                n_valid = int(rng.choice([4096, 8192]))
+                n_valid = int(freq_n_valid_list[k])
                 t_obs = float(n_valid) / float(fs_hz)
                 tol_hz = 1.0 / t_obs
                 f_mag = float(rng.uniform(0.04, 0.39))
@@ -1388,7 +1435,7 @@ def generate_primary_dev_500_pairs(
                         slot="freq_offset",
                         kind="scalar",
                         value=(f1_signed * fs_hz) * scale,
-                        unit=unit_str if False else unit_choice,
+                        unit=unit_choice,
                         quantity="signed_freq_offset",
                         tol_abs=tol_hz,
                         require_sign=True,
@@ -1460,7 +1507,7 @@ def generate_primary_dev_500_pairs(
                 split="dev",
                 family=family,
                 subfamily="primary_dev_pair",
-                parent_group_id=f"syn_dev_{family}_pair_{pair_num:04d}",
+                parent_group_id=f"{pg_prefix}_{family}_pair_{pair_num:04d}",
                 stratum_id=stratum_id,
                 pages=pages0,
                 metadata=metas0,
@@ -1478,7 +1525,7 @@ def generate_primary_dev_500_pairs(
                 split="dev",
                 family=family,
                 subfamily="primary_dev_pair",
-                parent_group_id=f"syn_dev_{family}_pair_{pair_num:04d}",
+                parent_group_id=f"{pg_prefix}_{family}_pair_{pair_num:04d}",
                 stratum_id=stratum_id,
                 pages=pages1,
                 metadata=metas1,
@@ -1608,19 +1655,39 @@ def generate_primary_dev_500_pairs(
                         if not admitted:
                             raise RuntimeError(f"Failed BF16 power_only torch.equal admission for {p_orig.pair_id}")
 
-    # Construct within-stratum cyclic derangement swaps (identical metadata/prompt/truth, swapped I/Q)
+    # Construct within-stratum physically compatible cyclic derangement swaps
+    # (identical valid_samples, gold_evidence, metadata, prompt, truth; swapped I/Q with donor IDs)
     swapped_pairs: list[DevBalancedPair] = []
     for s_idx in range(10):
         st = s_idx * per_stratum
         en = st + per_stratum
         stratum_slice = pairs[st:en]
-        # Cyclic derangement on a shuffled ordering so pi(k) != k unconditionally
-        order = np.arange(per_stratum)
-        swap_rng.shuffle(order)
-        pi_map = {int(order[i]): int(order[(i + 1) % per_stratum]) for i in range(per_stratum)}
+        compat_buckets: dict[tuple[Any, ...], list[int]] = {}
+        for k_idx, p_item in enumerate(stratum_slice):
+            compat_key = (
+                tuple(int(m.valid_samples) for m in p_item.member_0.metadata),
+                p_item.member_0.gold_evidence,
+            )
+            compat_buckets.setdefault(compat_key, []).append(k_idx)
+
+        pi_map: dict[int, int] = {}
+        for compat_key, bucket in compat_buckets.items():
+            if len(bucket) < 2:
+                raise RuntimeError(
+                    f"Compatibility bucket {compat_key} in stratum {s_idx} has < 2 pairs (size={len(bucket)})"
+                )
+            order = np.array(bucket, dtype=int)
+            swap_rng.shuffle(order)
+            for i in range(len(order)):
+                pi_map[int(order[i])] = int(order[(i + 1) % len(order)])
+
         for k, p_orig in enumerate(stratum_slice):
             donor = stratum_slice[pi_map[k]]
             assert donor.pair_id != p_orig.pair_id
+            assert tuple(int(m.valid_samples) for m in donor.member_0.metadata) == tuple(
+                int(m.valid_samples) for m in p_orig.member_0.metadata
+            )
+            assert donor.member_0.gold_evidence == p_orig.member_0.gold_evidence
             sw_m0 = AtomicWaveformExample(
                 example_id=f"{p_orig.member_0.example_id}_swap",
                 split="dev",
@@ -1638,6 +1705,8 @@ def generate_primary_dev_500_pairs(
                 window_total_samples=p_orig.member_0.window_total_samples,
                 answerable=p_orig.member_0.answerable,
                 param_signature=p_orig.member_0.param_signature,
+                donor_example_id=donor.member_0.example_id,
+                donor_parent_group_id=donor.member_0.parent_group_id,
             )
             sw_m1 = AtomicWaveformExample(
                 example_id=f"{p_orig.member_1.example_id}_swap",
@@ -1656,6 +1725,8 @@ def generate_primary_dev_500_pairs(
                 window_total_samples=p_orig.member_1.window_total_samples,
                 answerable=p_orig.member_1.answerable,
                 param_signature=p_orig.member_1.param_signature,
+                donor_example_id=donor.member_1.example_id,
+                donor_parent_group_id=donor.member_1.parent_group_id,
             )
             swapped_pairs.append(
                 DevBalancedPair(
@@ -1666,6 +1737,7 @@ def generate_primary_dev_500_pairs(
                     member_1=sw_m1,
                     polarity_0=p_orig.polarity_0,
                     polarity_1=p_orig.polarity_1,
+                    donor_pair_id=donor.pair_id,
                 )
             )
 
