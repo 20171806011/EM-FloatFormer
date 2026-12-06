@@ -1,0 +1,6 @@
+'Fiber.min_risk_identity' depends on axioms: [propext, Quot.sound]
+'Fiber.opposite_margins_gap' depends on axioms: [propext, Quot.sound]
+'Fiber.aligned_margins_no_gap' depends on axioms: [propext, Quot.sound]
+'Fiber.pair_ceiling_cleared' depends on axioms: [propext, Quot.sound]
+'Fiber.pair_ceiling_attained' depends on axioms: [propext]
+'Fiber.balanced_cell_tie' depends on axioms: [propext, Quot.sound]
