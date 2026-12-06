@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'BridgeSharp.small3' depends on axioms: [propext]
+'BridgeSharp.small2' depends on axioms: [propext]
+'BridgeSharp.maskWeight3' depends on axioms: [propext]
+'BridgeSharp.maskWeight2' depends on axioms: [propext]
+'BridgeSharp.splitMismatchBudget' depends on axioms: [propext, Quot.sound]
+'BridgeSharp.commonPossibleDistance' depends on axioms: [propext, Quot.sound]
+3680 distinct pairs conflict within a frozen-complement cube.
+1134 observed-word intersection checks for marked and silent corruption.
+17764 exact nonzero-syndrome checks over four binary fields.
