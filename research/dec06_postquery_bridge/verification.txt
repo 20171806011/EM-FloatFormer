@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'LateRoute.pairwiseSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateRoute.coverFromCorrectActions' depends on axioms: [propext]
+'LateRoute.injectWithRightOmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateRoute.injectWithLeftOmitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateRoute.recoverRight' does not depend on any axioms
+'LateRoute.recoverLeft' does not depend on any axioms
+682 graphs, 160708 exact code/edge/state checks (up to 3x3).
+65,535 nonempty candidate cells; exact maximum verified for all 16 2x2 graphs.
+Opposing-star examples checked at n=2,3,8,16.
