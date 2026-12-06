@@ -1,0 +1,5 @@
+'Wire.restore' does not depend on any axioms
+'Wire.wrong_reference' does not depend on any axioms
+'Wire.swapped_coordinates' does not depend on any axioms
+'Wire.same_reading_opposite_target' does not depend on any axioms
+'Wire.paired_error' does not depend on any axioms
