@@ -1,0 +1,153 @@
+{
+  "array_names": [
+    "Antenna array near wall",
+    "Antenna array near window"
+  ],
+  "fit": {
+    "blocks": 45,
+    "intercept": 0.0187751183,
+    "run": 51,
+    "slope": 0.1199526094
+  },
+  "range_manifest": {
+    "51": [
+      {
+        "file_order_backsteps": 13,
+        "first_complete_offset": 0,
+        "records": 60,
+        "sha256": "46a067fa52eb7c632f50143db04e403b71525b4bbc19f0473e49741f95be328d",
+        "time_end": 3022.199951171875,
+        "time_start": 2996.18408203125
+      },
+      {
+        "file_order_backsteps": 10,
+        "first_complete_offset": 0,
+        "records": 60,
+        "sha256": "6892f2dc0abf7007caec338096fc8a89eaa61aced1cd1fa4fcda0bb39f7320ed",
+        "time_end": 2675.2080078125,
+        "time_start": 2668.583984375
+      },
+      {
+        "file_order_backsteps": 14,
+        "first_complete_offset": 0,
+        "records": 60,
+        "sha256": "d8b1b4555a2509868d9128b38f456b777a0ad7cc8cd8d388617d796591303cb5",
+        "time_end": 2349.239990234375,
+        "time_start": 2332.8720703125
+      }
+    ],
+    "52": [
+      {
+        "file_order_backsteps": 11,
+        "first_complete_offset": 196978,
+        "records": 60,
+        "sha256": "5919984eaf089b1115291634d2489e5f4f18b91b1d67295fe77f68e26163bff9",
+        "time_end": 5066.18408203125,
+        "time_start": 5051.591796875
+      },
+      {
+        "file_order_backsteps": 10,
+        "first_complete_offset": 131319,
+        "records": 60,
+        "sha256": "0da04ef5fccce9e84f084079f6ac89c7d55cef9ac3b7c2951c7da6321e69a10d",
+        "time_end": 4692.16796875,
+        "time_start": 4677.3837890625
+      },
+      {
+        "file_order_backsteps": 11,
+        "first_complete_offset": 65660,
+        "records": 60,
+        "sha256": "6587b8135c49d45a0dab0548e1ceaa8d16f4af293105573728ead9bca9440cb9",
+        "time_end": 4315.89599609375,
+        "time_start": 4293.14404296875
+      }
+    ],
+    "53": [
+      {
+        "file_order_backsteps": 13,
+        "first_complete_offset": 0,
+        "records": 60,
+        "sha256": "7370ffcf66abc2dce8052872920e68dc316b0add0a5ae85cb713f7040ff93f94",
+        "time_end": 6972.16796875,
+        "time_start": 6945.14404296875
+      },
+      {
+        "file_order_backsteps": 14,
+        "first_complete_offset": 0,
+        "records": 60,
+        "sha256": "1703ed7867bd5df3cf5717a6413a8695581c61030b7d93cdf5fa30ed384d5d71",
+        "time_end": 6601.27197265625,
+        "time_start": 6590.759765625
+      },
+      {
+        "file_order_backsteps": 9,
+        "first_complete_offset": 0,
+        "records": 60,
+        "sha256": "14e4c0504e2875235c5857ead9b9f1b2732687c94e4b0bbe77a7cacff9128d43",
+        "time_end": 6263.83203125,
+        "time_start": 6243.47998046875
+      }
+    ]
+  },
+  "spec_sha256": "30c63b2bc37c8c04ba3cee8bed4fd56a9cd15475c606fbc572364d3425c2f970",
+  "tests": {
+    "52": {
+      "aggregate": {
+        "matched": 0.3513143701,
+        "offset": 0.4160538264,
+        "training_mean": 0.3799866185,
+        "zero": 0.3773821445
+      },
+      "blocks": 45,
+      "per_range": [
+        {
+          "matched": 0.3893759508,
+          "offset": 0.5323965284,
+          "training_mean": 0.4833838648,
+          "zero": 0.478830836
+        },
+        {
+          "matched": 0.6000753171,
+          "offset": 0.6726533578,
+          "training_mean": 0.5967671674,
+          "zero": 0.5931350389
+        },
+        {
+          "matched": 0.0644918424,
+          "offset": 0.043111593,
+          "training_mean": 0.0598088232,
+          "zero": 0.0601805586
+        }
+      ]
+    },
+    "53": {
+      "aggregate": {
+        "matched": 0.2507123143,
+        "offset": 0.320471777,
+        "training_mean": 0.2911640708,
+        "zero": 0.2937955362
+      },
+      "blocks": 45,
+      "per_range": [
+        {
+          "matched": 0.117149053,
+          "offset": 0.212906092,
+          "training_mean": 0.1861831731,
+          "zero": 0.1807410532
+        },
+        {
+          "matched": 0.5875015351,
+          "offset": 0.6560081568,
+          "training_mean": 0.6212598291,
+          "zero": 0.6367762226
+        },
+        {
+          "matched": 0.0474863548,
+          "offset": 0.0925010821,
+          "training_mean": 0.0660492103,
+          "zero": 0.0638693329
+        }
+      ]
+    }
+  }
+}
