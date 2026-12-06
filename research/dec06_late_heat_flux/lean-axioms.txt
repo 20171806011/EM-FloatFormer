@@ -1,0 +1,5 @@
+'Flux.localized_slopes' depends on axioms: [propext, Quot.sound]
+'Flux.wall_flux_error' depends on axioms: [propext, Quot.sound]
+'Flux.two_node_reaction_correction' depends on axioms: [propext, Quot.sound]
+'Flux.endpoint_rearrangement' depends on axioms: [propext, Quot.sound]
+'Flux.edge_energy_scaled' depends on axioms: [propext, Quot.sound]

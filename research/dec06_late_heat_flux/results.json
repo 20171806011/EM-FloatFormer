@@ -1,0 +1,52 @@
+{
+  "mesh_sweep": [
+    {
+      "grid": 8,
+      "max_temperature_error_bound": 0.015625,
+      "weak_residual_dual_norm": 0.125,
+      "wall_reaction_error_without_interior_correction": "1/4",
+      "wall_reaction_error_with_interior_correction": "0"
+    },
+    {
+      "grid": 32,
+      "max_temperature_error_bound": 0.00390625,
+      "weak_residual_dual_norm": 0.0625,
+      "wall_reaction_error_without_interior_correction": "1/4",
+      "wall_reaction_error_with_interior_correction": "0"
+    },
+    {
+      "grid": 128,
+      "max_temperature_error_bound": 0.0009765625,
+      "weak_residual_dual_norm": 0.03125,
+      "wall_reaction_error_without_interior_correction": "1/4",
+      "wall_reaction_error_with_interior_correction": "0"
+    },
+    {
+      "grid": 512,
+      "max_temperature_error_bound": 0.000244140625,
+      "weak_residual_dual_norm": 0.015625,
+      "wall_reaction_error_without_interior_correction": "1/4",
+      "wall_reaction_error_with_interior_correction": "0"
+    },
+    {
+      "grid": 2048,
+      "max_temperature_error_bound": 6.103515625e-05,
+      "weak_residual_dual_norm": 0.0078125,
+      "wall_reaction_error_without_interior_correction": "1/4",
+      "wall_reaction_error_with_interior_correction": "0"
+    }
+  ],
+  "exact_additional_checks": 234,
+  "equal_total_source_witness": [
+    {
+      "total": "1",
+      "moment": "1/4",
+      "right_outward_flux": "-1/4"
+    },
+    {
+      "total": "1",
+      "moment": "3/4",
+      "right_outward_flux": "1/4"
+    }
+  ]
+}
