@@ -1,0 +1,57 @@
+{
+  "points": {
+    "0.2": {
+      "log_triangle_threshold": 0.69237703,
+      "p_one_sign": 0.42074029,
+      "quadrature_difference": 0.0,
+      "square_unrestricted": 0.4874358,
+      "triangle_affine": 0.44376854,
+      "triangle_unrestricted": 0.44276563
+    },
+    "0.5": {
+      "log_triangle_threshold": 0.68041352,
+      "p_one_sign": 0.30853754,
+      "quadrature_difference": 0.0,
+      "square_unrestricted": 0.42668425,
+      "triangle_affine": 0.3618368,
+      "triangle_unrestricted": 0.35113867
+    },
+    "1.0": {
+      "log_triangle_threshold": 0.64024108,
+      "p_one_sign": 0.15865525,
+      "quadrature_difference": 6e-10,
+      "square_unrestricted": 0.26696753,
+      "triangle_affine": 0.23975006,
+      "triangle_unrestricted": 0.20024184
+    },
+    "1.28155157": {
+      "log_triangle_threshold": 0.62173109,
+      "p_one_sign": 0.1,
+      "quadrature_difference": 1.6e-09,
+      "square_unrestricted": 0.18,
+      "triangle_affine": 0.18241664,
+      "triangle_unrestricted": 0.13128905
+    },
+    "2.0": {
+      "log_triangle_threshold": 0.60992894,
+      "p_one_sign": 0.02275013,
+      "quadrature_difference": 3.57e-08,
+      "square_unrestricted": 0.04446513,
+      "triangle_affine": 0.0786496,
+      "triangle_unrestricted": 0.03145987
+    },
+    "3.0": {
+      "log_triangle_threshold": 0.63488149,
+      "p_one_sign": 0.0013499,
+      "quadrature_difference": 5e-10,
+      "square_unrestricted": 0.00269615,
+      "triangle_affine": 0.01694743,
+      "triangle_unrestricted": 0.00189774
+    }
+  },
+  "quadrature_orders": [
+    384,
+    768
+  ],
+  "standard_normal_integration_span": 12
+}

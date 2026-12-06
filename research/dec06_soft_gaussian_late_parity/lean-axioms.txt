@@ -1,0 +1,5 @@
+'GaussianMargins.square_identity' depends on axioms: [propext, Quot.sound]
+'GaussianMargins.no_positive_margin_on_four' depends on axioms: [propext, Quot.sound]
+'GaussianMargins.triangle_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianMargins.triangle_margin_bound_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianMargins.triangle_equal_margin_witness' does not depend on any axioms
