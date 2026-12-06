@@ -1,0 +1,1180 @@
+{
+  "groups": [
+    37,
+    26,
+    2,
+    24,
+    34,
+    11,
+    36,
+    41,
+    50,
+    40,
+    17,
+    28
+  ],
+  "metrics": {
+    "0": {
+      "coordinates/all_erased": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "coordinates/complete": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "coordinates/coordinates_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "coordinates/reference_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "coordinates/swap_coordinates": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "coordinates/wrong_reference": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "decoded/all_erased": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "decoded/complete": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "decoded/coordinates_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "decoded/reference_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "decoded/swap_coordinates": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "decoded/wrong_reference": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "sign/all_erased": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "sign/complete": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "sign/coordinates_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "sign/reference_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "sign/swap_coordinates": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "sign/wrong_reference": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      }
+    },
+    "1": {
+      "coordinates/all_erased": {
+        "B": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "coordinates/complete": {
+        "B": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "coordinates/coordinates_only": {
+        "B": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "coordinates/reference_only": {
+        "A": 24,
+        "B": 24,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "coordinates/swap_coordinates": {
+        "B": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "coordinates/wrong_reference": {
+        "B": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "decoded/all_erased": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "decoded/complete": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "decoded/coordinates_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "decoded/reference_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "decoded/swap_coordinates": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "decoded/wrong_reference": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "sign/all_erased": {
+        "B": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "sign/complete": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "sign/coordinates_only": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "sign/reference_only": {
+        "A": 24,
+        "B": 24,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 0
+      },
+      "sign/swap_coordinates": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      },
+      "sign/wrong_reference": {
+        "A": 48,
+        "count": 48,
+        "oracle_correct": 24,
+        "physical_correct": 24,
+        "strict_wire_correct": 24
+      }
+    }
+  },
+  "phrasing_agreement": {
+    "coordinates/all_erased": {
+      "11": [
+        0,
+        4
+      ],
+      "17": [
+        0,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "24": [
+        0,
+        4
+      ],
+      "26": [
+        0,
+        4
+      ],
+      "28": [
+        0,
+        4
+      ],
+      "34": [
+        0,
+        4
+      ],
+      "36": [
+        0,
+        4
+      ],
+      "37": [
+        0,
+        4
+      ],
+      "40": [
+        0,
+        4
+      ],
+      "41": [
+        0,
+        4
+      ],
+      "50": [
+        0,
+        4
+      ]
+    },
+    "coordinates/complete": {
+      "11": [
+        0,
+        4
+      ],
+      "17": [
+        0,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "24": [
+        0,
+        4
+      ],
+      "26": [
+        0,
+        4
+      ],
+      "28": [
+        0,
+        4
+      ],
+      "34": [
+        0,
+        4
+      ],
+      "36": [
+        0,
+        4
+      ],
+      "37": [
+        0,
+        4
+      ],
+      "40": [
+        0,
+        4
+      ],
+      "41": [
+        0,
+        4
+      ],
+      "50": [
+        0,
+        4
+      ]
+    },
+    "coordinates/coordinates_only": {
+      "11": [
+        0,
+        4
+      ],
+      "17": [
+        0,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "24": [
+        0,
+        4
+      ],
+      "26": [
+        0,
+        4
+      ],
+      "28": [
+        0,
+        4
+      ],
+      "34": [
+        0,
+        4
+      ],
+      "36": [
+        0,
+        4
+      ],
+      "37": [
+        0,
+        4
+      ],
+      "40": [
+        0,
+        4
+      ],
+      "41": [
+        0,
+        4
+      ],
+      "50": [
+        0,
+        4
+      ]
+    },
+    "coordinates/reference_only": {
+      "11": [
+        2,
+        4
+      ],
+      "17": [
+        2,
+        4
+      ],
+      "2": [
+        2,
+        4
+      ],
+      "24": [
+        2,
+        4
+      ],
+      "26": [
+        2,
+        4
+      ],
+      "28": [
+        2,
+        4
+      ],
+      "34": [
+        2,
+        4
+      ],
+      "36": [
+        2,
+        4
+      ],
+      "37": [
+        2,
+        4
+      ],
+      "40": [
+        2,
+        4
+      ],
+      "41": [
+        2,
+        4
+      ],
+      "50": [
+        2,
+        4
+      ]
+    },
+    "coordinates/swap_coordinates": {
+      "11": [
+        0,
+        4
+      ],
+      "17": [
+        0,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "24": [
+        0,
+        4
+      ],
+      "26": [
+        0,
+        4
+      ],
+      "28": [
+        0,
+        4
+      ],
+      "34": [
+        0,
+        4
+      ],
+      "36": [
+        0,
+        4
+      ],
+      "37": [
+        0,
+        4
+      ],
+      "40": [
+        0,
+        4
+      ],
+      "41": [
+        0,
+        4
+      ],
+      "50": [
+        0,
+        4
+      ]
+    },
+    "coordinates/wrong_reference": {
+      "11": [
+        0,
+        4
+      ],
+      "17": [
+        0,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "24": [
+        0,
+        4
+      ],
+      "26": [
+        0,
+        4
+      ],
+      "28": [
+        0,
+        4
+      ],
+      "34": [
+        0,
+        4
+      ],
+      "36": [
+        0,
+        4
+      ],
+      "37": [
+        0,
+        4
+      ],
+      "40": [
+        0,
+        4
+      ],
+      "41": [
+        0,
+        4
+      ],
+      "50": [
+        0,
+        4
+      ]
+    },
+    "decoded/all_erased": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "decoded/complete": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "decoded/coordinates_only": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "decoded/reference_only": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "decoded/swap_coordinates": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "decoded/wrong_reference": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "sign/all_erased": {
+      "11": [
+        0,
+        4
+      ],
+      "17": [
+        0,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "24": [
+        0,
+        4
+      ],
+      "26": [
+        0,
+        4
+      ],
+      "28": [
+        0,
+        4
+      ],
+      "34": [
+        0,
+        4
+      ],
+      "36": [
+        0,
+        4
+      ],
+      "37": [
+        0,
+        4
+      ],
+      "40": [
+        0,
+        4
+      ],
+      "41": [
+        0,
+        4
+      ],
+      "50": [
+        0,
+        4
+      ]
+    },
+    "sign/complete": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "sign/coordinates_only": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "sign/reference_only": {
+      "11": [
+        2,
+        4
+      ],
+      "17": [
+        2,
+        4
+      ],
+      "2": [
+        2,
+        4
+      ],
+      "24": [
+        2,
+        4
+      ],
+      "26": [
+        2,
+        4
+      ],
+      "28": [
+        2,
+        4
+      ],
+      "34": [
+        2,
+        4
+      ],
+      "36": [
+        2,
+        4
+      ],
+      "37": [
+        2,
+        4
+      ],
+      "40": [
+        2,
+        4
+      ],
+      "41": [
+        2,
+        4
+      ],
+      "50": [
+        2,
+        4
+      ]
+    },
+    "sign/swap_coordinates": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    },
+    "sign/wrong_reference": {
+      "11": [
+        4,
+        4
+      ],
+      "17": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "24": [
+        4,
+        4
+      ],
+      "26": [
+        4,
+        4
+      ],
+      "28": [
+        4,
+        4
+      ],
+      "34": [
+        4,
+        4
+      ],
+      "36": [
+        4,
+        4
+      ],
+      "37": [
+        4,
+        4
+      ],
+      "40": [
+        4,
+        4
+      ],
+      "41": [
+        4,
+        4
+      ],
+      "50": [
+        4,
+        4
+      ]
+    }
+  },
+  "rows_per_setting": 288,
+  "unique_prompts": 174
+}
