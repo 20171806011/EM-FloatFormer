@@ -1,0 +1,6 @@
+'Codes.injective_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Codes.also_zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Codes.window_step' depends on axioms: [propext, Quot.sound]
+'Codes.prefix_diff' depends on axioms: [propext, Quot.sound]
+'Codes.window_u8' depends on axioms: [propext, Quot.sound]
+'Codes.prefix_u8' depends on axioms: [propext, Quot.sound]
