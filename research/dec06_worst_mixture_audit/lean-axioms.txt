@@ -1,0 +1,6 @@
+'Witness.mag_subadd' depends on axioms: [propext, Quot.sound]
+'Witness.mag_add_of_same_side' depends on axioms: [propext, Quot.sound]
+'Witness.raw_subadd' depends on axioms: [propext, Quot.sound]
+'Witness.common_sign_bin_subadd' depends on axioms: [propext, Quot.sound]
+'Witness.support_ceiling_cleared' depends on axioms: [propext, Quot.sound]
+'Witness.support_ceiling_attained' depends on axioms: [propext]
