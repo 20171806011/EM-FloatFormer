@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'ErasureBridge.xorRecover' does not depend on any axioms
+'ErasureBridge.sameTranscript' depends on axioms: [propext, Quot.sound]
+'ErasureBridge.starLeafForced' depends on axioms: [propext, Quot.sound]
+'ErasureBridge.mergeTwoRadiusOne' depends on axioms: [propext, Quot.sound]
+'ErasureBridge.divertedLeavesFactor' depends on axioms: [propext, Quot.sound]
+'ErasureBridge.twoColumnPatterns' depends on axioms: [propext, Quot.sound]
+One erasure: 236392 exact query decodes.
+Two erasures: 2655608 exact query decodes.
+640 exact small packing and diverted-leaf bounds checked.
