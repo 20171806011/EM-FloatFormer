@@ -1,0 +1,54 @@
+dc31-01.bin: OK
+dc31-02.bin: OK
+dc31-03.bin: OK
+dc31-04.bin: OK
+dc31-05.bin: OK
+dc31-06.bin: OK
+dc31-07.bin: OK
+dc31-08.bin: OK
+dc31-09.bin: OK
+dc31-10.bin: OK
+dc31-11.bin: OK
+dc31-12.bin: OK
+dc32-01.bin: OK
+dc32-02.bin: OK
+dc32-03.bin: OK
+dc32-04.bin: OK
+dc32-05.bin: OK
+dc32-06.bin: OK
+dc32-07.bin: OK
+dc32-08.bin: OK
+dc32-09.bin: OK
+dc32-10.bin: OK
+dc32-11.bin: OK
+dc32-12.bin: OK
+dc33-01.bin: OK
+dc33-02.bin: OK
+dc33-03.bin: OK
+dc33-04.bin: OK
+dc33-05.bin: OK
+dc33-06.bin: OK
+dc33-07.bin: OK
+dc33-08.bin: OK
+dc33-09.bin: OK
+dc33-10.bin: OK
+dc33-11.bin: OK
+dc33-12.bin: OK
+dc34-01.bin: OK
+dc34-02.bin: OK
+dc34-03.bin: OK
+dc34-04.bin: OK
+dc34-05.bin: OK
+dc34-06.bin: OK
+dc34-07.bin: OK
+dc34-08.bin: OK
+dc34-09.bin: OK
+dc34-10.bin: OK
+dc34-11.bin: OK
+dc34-12.bin: OK
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'SpectralCanary.gridValues' does not depend on any axioms
+'SpectralCanary.strictCrossVsSelf' does not depend on any axioms
+'SpectralCanary.closureOpposite' does not depend on any axioms
+'SpectralCanary.signPivotCollapse' does not depend on any axioms
+Recomputed results.json: byte-identical
