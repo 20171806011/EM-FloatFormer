@@ -1,0 +1,8 @@
+'CacheReadCompute.rectangle_length_bound' depends on axioms: [propext]
+'CacheReadCompute.affine_square_identity' depends on axioms: [propext, Quot.sound]
+'CacheReadCompute.cannot_output_xor' depends on axioms: [propext, Quot.sound]
+'CacheReadCompute.cannot_threshold_xor' depends on axioms: [propext, Quot.sound]
+'CacheReadCompute.one_read_agrees_at_most_two' does not depend on any axioms
+'CacheReadCompute.affine_patch_covers_three' does not depend on any axioms
+'CacheReadCompute.affine_patch_wrong_at_missing' does not depend on any axioms
+'CacheReadCompute.two_reads_product_exact' does not depend on any axioms
