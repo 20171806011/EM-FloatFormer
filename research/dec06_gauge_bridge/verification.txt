@@ -1,0 +1,13 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'GaugeBridge.recoverX' does not depend on any axioms
+'GaugeBridge.recoverY' does not depend on any axioms
+'GaugeBridge.cancelGauge' does not depend on any axioms
+'GaugeBridge.recoverUnpairedX' does not depend on any axioms
+'GaugeBridge.recoverUnpairedY' does not depend on any axioms
+'GaugeBridge.ratiosSameLeft' does not depend on any axioms
+'GaugeBridge.ratiosSameRight' does not depend on any axioms
+'GaugeBridge.twoLinkBudget' depends on axioms: [propext, Quot.sound]
+C2: 2592 exact decodes
+C3: 18252 exact decodes
+S3: 540000 exact decodes
+Quantization: 320540 exact integer-tick bounds checked
