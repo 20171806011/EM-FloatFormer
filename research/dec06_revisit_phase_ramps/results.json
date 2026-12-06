@@ -1,0 +1,765 @@
+{
+  "max_invariant_score_difference": {
+    "continuous_ramp": {
+      "amplitude": 2.220446049250313e-16,
+      "per_tone_spatial": 1.1102230246251565e-16
+    },
+    "integer_ramp": {
+      "amplitude": 2.220446049250313e-16,
+      "array_grid_delay": 2.220446049250313e-16,
+      "per_tone_spatial": 1.1102230246251565e-16
+    },
+    "per_tone_phase": {
+      "amplitude": 2.220446049250313e-16,
+      "per_tone_spatial": 2.220446049250313e-16
+    }
+  },
+  "metrics": {
+    "continuous_ramp": {
+      "pooled": {
+        "amplitude": {
+          "losses": 36,
+          "ties": 0,
+          "wins": 83
+        },
+        "array_grid_delay": {
+          "losses": 21,
+          "ties": 0,
+          "wins": 98
+        },
+        "array_phase": {
+          "losses": 44,
+          "ties": 0,
+          "wins": 75
+        },
+        "per_tone_spatial": {
+          "losses": 20,
+          "ties": 0,
+          "wins": 99
+        }
+      },
+      "source_run": {
+        "51": {
+          "amplitude": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_phase": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "per_tone_spatial": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          }
+        },
+        "52": {
+          "amplitude": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 4
+          },
+          "array_grid_delay": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          },
+          "array_phase": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 2
+          },
+          "per_tone_spatial": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          }
+        },
+        "53": {
+          "amplitude": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 12
+          },
+          "array_grid_delay": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 12
+          },
+          "array_phase": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "54": {
+          "amplitude": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 16
+          },
+          "array_grid_delay": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 19
+          },
+          "array_phase": {
+            "losses": 12,
+            "ties": 0,
+            "wins": 12
+          },
+          "per_tone_spatial": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 19
+          }
+        },
+        "55": {
+          "amplitude": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          },
+          "array_phase": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 9
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "56": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 15
+          },
+          "array_grid_delay": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 22
+          },
+          "array_phase": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 17
+          },
+          "per_tone_spatial": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          }
+        },
+        "57": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 20
+          },
+          "array_grid_delay": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 22
+          },
+          "array_phase": {
+            "losses": 12,
+            "ties": 0,
+            "wins": 18
+          },
+          "per_tone_spatial": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 22
+          }
+        }
+      }
+    },
+    "integer_ramp": {
+      "pooled": {
+        "amplitude": {
+          "losses": 36,
+          "ties": 0,
+          "wins": 83
+        },
+        "array_grid_delay": {
+          "losses": 20,
+          "ties": 0,
+          "wins": 99
+        },
+        "array_phase": {
+          "losses": 47,
+          "ties": 0,
+          "wins": 72
+        },
+        "per_tone_spatial": {
+          "losses": 20,
+          "ties": 0,
+          "wins": 99
+        }
+      },
+      "source_run": {
+        "51": {
+          "amplitude": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          },
+          "array_phase": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          },
+          "per_tone_spatial": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          }
+        },
+        "52": {
+          "amplitude": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 4
+          },
+          "array_grid_delay": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          },
+          "array_phase": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 3
+          },
+          "per_tone_spatial": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          }
+        },
+        "53": {
+          "amplitude": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 12
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          },
+          "array_phase": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 7
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "54": {
+          "amplitude": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 16
+          },
+          "array_grid_delay": {
+            "losses": 6,
+            "ties": 0,
+            "wins": 18
+          },
+          "array_phase": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 16
+          },
+          "per_tone_spatial": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 19
+          }
+        },
+        "55": {
+          "amplitude": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          },
+          "array_phase": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 6
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "56": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 15
+          },
+          "array_grid_delay": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          },
+          "array_phase": {
+            "losses": 9,
+            "ties": 0,
+            "wins": 16
+          },
+          "per_tone_spatial": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          }
+        },
+        "57": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 20
+          },
+          "array_grid_delay": {
+            "losses": 7,
+            "ties": 0,
+            "wins": 23
+          },
+          "array_phase": {
+            "losses": 15,
+            "ties": 0,
+            "wins": 15
+          },
+          "per_tone_spatial": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 22
+          }
+        }
+      }
+    },
+    "original": {
+      "pooled": {
+        "amplitude": {
+          "losses": 36,
+          "ties": 0,
+          "wins": 83
+        },
+        "array_grid_delay": {
+          "losses": 20,
+          "ties": 0,
+          "wins": 99
+        },
+        "array_phase": {
+          "losses": 18,
+          "ties": 0,
+          "wins": 101
+        },
+        "per_tone_spatial": {
+          "losses": 20,
+          "ties": 0,
+          "wins": 99
+        }
+      },
+      "source_run": {
+        "51": {
+          "amplitude": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          },
+          "array_phase": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          },
+          "per_tone_spatial": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          }
+        },
+        "52": {
+          "amplitude": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 4
+          },
+          "array_grid_delay": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          },
+          "array_phase": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          },
+          "per_tone_spatial": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          }
+        },
+        "53": {
+          "amplitude": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 12
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          },
+          "array_phase": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 12
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "54": {
+          "amplitude": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 16
+          },
+          "array_grid_delay": {
+            "losses": 6,
+            "ties": 0,
+            "wins": 18
+          },
+          "array_phase": {
+            "losses": 6,
+            "ties": 0,
+            "wins": 18
+          },
+          "per_tone_spatial": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 19
+          }
+        },
+        "55": {
+          "amplitude": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          },
+          "array_phase": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "56": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 15
+          },
+          "array_grid_delay": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          },
+          "array_phase": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          },
+          "per_tone_spatial": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          }
+        },
+        "57": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 20
+          },
+          "array_grid_delay": {
+            "losses": 7,
+            "ties": 0,
+            "wins": 23
+          },
+          "array_phase": {
+            "losses": 6,
+            "ties": 0,
+            "wins": 24
+          },
+          "per_tone_spatial": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 22
+          }
+        }
+      }
+    },
+    "per_tone_phase": {
+      "pooled": {
+        "amplitude": {
+          "losses": 36,
+          "ties": 0,
+          "wins": 83
+        },
+        "array_grid_delay": {
+          "losses": 21,
+          "ties": 0,
+          "wins": 98
+        },
+        "array_phase": {
+          "losses": 35,
+          "ties": 0,
+          "wins": 84
+        },
+        "per_tone_spatial": {
+          "losses": 20,
+          "ties": 0,
+          "wins": 99
+        }
+      },
+      "source_run": {
+        "51": {
+          "amplitude": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          },
+          "array_phase": {
+            "losses": 4,
+            "ties": 0,
+            "wins": 8
+          },
+          "per_tone_spatial": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 9
+          }
+        },
+        "52": {
+          "amplitude": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 4
+          },
+          "array_grid_delay": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          },
+          "array_phase": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 4
+          },
+          "per_tone_spatial": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 5
+          }
+        },
+        "53": {
+          "amplitude": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 12
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          },
+          "array_phase": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 10
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "54": {
+          "amplitude": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 16
+          },
+          "array_grid_delay": {
+            "losses": 7,
+            "ties": 0,
+            "wins": 17
+          },
+          "array_phase": {
+            "losses": 9,
+            "ties": 0,
+            "wins": 15
+          },
+          "per_tone_spatial": {
+            "losses": 5,
+            "ties": 0,
+            "wins": 19
+          }
+        },
+        "55": {
+          "amplitude": {
+            "losses": 3,
+            "ties": 0,
+            "wins": 8
+          },
+          "array_grid_delay": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          },
+          "array_phase": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          },
+          "per_tone_spatial": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "56": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 15
+          },
+          "array_grid_delay": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          },
+          "array_phase": {
+            "losses": 6,
+            "ties": 0,
+            "wins": 19
+          },
+          "per_tone_spatial": {
+            "losses": 2,
+            "ties": 0,
+            "wins": 23
+          }
+        },
+        "57": {
+          "amplitude": {
+            "losses": 10,
+            "ties": 0,
+            "wins": 20
+          },
+          "array_grid_delay": {
+            "losses": 7,
+            "ties": 0,
+            "wins": 23
+          },
+          "array_phase": {
+            "losses": 12,
+            "ties": 0,
+            "wins": 18
+          },
+          "per_tone_spatial": {
+            "losses": 8,
+            "ties": 0,
+            "wins": 22
+          }
+        }
+      }
+    }
+  },
+  "ranges_sha256": {
+    "r51-1.bin": "46a067fa52eb7c632f50143db04e403b71525b4bbc19f0473e49741f95be328d",
+    "r51-2.bin": "6892f2dc0abf7007caec338096fc8a89eaa61aced1cd1fa4fcda0bb39f7320ed",
+    "r51-3.bin": "d8b1b4555a2509868d9128b38f456b777a0ad7cc8cd8d388617d796591303cb5",
+    "r52-1.bin": "5919984eaf089b1115291634d2489e5f4f18b91b1d67295fe77f68e26163bff9",
+    "r52-2.bin": "0da04ef5fccce9e84f084079f6ac89c7d55cef9ac3b7c2951c7da6321e69a10d",
+    "r52-3.bin": "6587b8135c49d45a0dab0548e1ceaa8d16f4af293105573728ead9bca9440cb9",
+    "r53-1.bin": "7370ffcf66abc2dce8052872920e68dc316b0add0a5ae85cb713f7040ff93f94",
+    "r53-2.bin": "1703ed7867bd5df3cf5717a6413a8695581c61030b7d93cdf5fa30ed384d5d71",
+    "r53-3.bin": "14e4c0504e2875235c5857ead9b9f1b2732687c94e4b0bbe77a7cacff9128d43",
+    "r54-1.bin": "c276c0b9bd8f6247975329db1b6af4b079a04a7f0d7bafb48273d4fcee64e22b",
+    "r54-2.bin": "258410556a0ad8228cdfc875a8b1a2220bf11a4a6ecc40ee5d529f6ea7f38d92",
+    "r54-3.bin": "2f14804297f04073200958a9762dea8836755e88a2b2446a2f7580e7753623b2",
+    "r55-1.bin": "8393d242973ab892f924d8b12eb2ffc7204c746c06811019735496df13f9a544",
+    "r55-2.bin": "5f29b5651a452582460e427b0c5e2b51bda4f272c4820db6539db77a4d5e0f46",
+    "r55-3.bin": "eef6a74399dc323b39b448b71db32442481e9ee39d64b14e300c4ba89afdb498",
+    "r56-1.bin": "242eb983d86a04c5abfc6c652976e6a0e309310344bbce1851c9935b49120ced",
+    "r56-2.bin": "2369ab2fac0dc321b5bb6f4a400efd4d4119be117bf693c8e853ac5f6a0b0eed",
+    "r56-3.bin": "1e0efaea6df2c3fe2bf37549be155f55a3a2db584ccbdcf4a6f14ed126e2f2b1",
+    "r57-1.bin": "aee1df913c22478eb9b96dae16c3211f3f0f98412c201dc50334f038ef6ece71",
+    "r57-2.bin": "12261065b464a5c7df21f2203e1fe8da78fe8476c9734537da467176a16224f0",
+    "r57-3.bin": "44bef2b996f75a1739d98936215e8509844c982e17e8ddec1a774f233a50c06f"
+  },
+  "triplet_indices_sha256": "60382f55fdc75b0a49655224ff6ab57c784305ee875f89b96366ad069ee88af6",
+  "triplets": 119,
+  "unique_anchors": 77
+}
