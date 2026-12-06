@@ -1196,6 +1196,48 @@ def compute_page_coverage(pages: Sequence[ModelVisibleIQPage]) -> dict[str, Any]
     }
 
 
+def window_interval_to_parent(
+    start_sample: int,
+    end_sample: int,
+    window_start_sample: int,
+    *,
+    window_total_samples: int | None = None,
+) -> tuple[int, int]:
+    """Map a window-relative half-open interval [start_sample, end_sample) to parent sample coordinates."""
+    s0 = int(start_sample)
+    s1 = int(end_sample)
+    w0 = int(window_start_sample)
+    if w0 < 0:
+        raise ValueError(f"window_start_sample must be non-negative, got {w0}")
+    if s0 < 0 or s1 <= s0:
+        raise ValueError(f"Invalid window-relative half-open interval [{s0}, {s1})")
+    if window_total_samples is not None and s1 > int(window_total_samples):
+        raise ValueError(f"Window interval [{s0}, {s1}) exceeds window_total_samples={window_total_samples}")
+    return w0 + s0, w0 + s1
+
+
+def parent_interval_to_window(
+    parent_start: int,
+    parent_end: int,
+    window_start_sample: int,
+    *,
+    window_total_samples: int | None = None,
+) -> tuple[int, int]:
+    """Map a parent-coordinate half-open interval [parent_start, parent_end) to window-relative coordinates."""
+    p0 = int(parent_start)
+    p1 = int(parent_end)
+    w0 = int(window_start_sample)
+    if w0 < 0:
+        raise ValueError(f"window_start_sample must be non-negative, got {w0}")
+    if p0 < w0 or p1 <= p0:
+        raise ValueError(f"Parent interval [{p0}, {p1}) invalid relative to window_start_sample={w0}")
+    s0 = p0 - w0
+    s1 = p1 - w0
+    if window_total_samples is not None and s1 > int(window_total_samples):
+        raise ValueError(f"Mapped window interval [{s0}, {s1}) exceeds window_total_samples={window_total_samples}")
+    return s0, s1
+
+
 def _max_samples_for_pages(max_pages: int | None, overlap_samples: int) -> int | None:
     if max_pages is None:
         return None
@@ -1279,6 +1321,8 @@ def decode_ci16_le_pages(
     overlap_samples: int = 0,
 ) -> list[ModelVisibleIQPage]:
     """Decode signed little-endian int16 interleaved I/Q (CAMRAS / Madrid ADS-B / WIDEFT)."""
+    if int(sample_offset) < 0:
+        raise ValueError(f"sample_offset must be non-negative, got {sample_offset}")
     p = Path(path)
     file_total_samples = p.stat().st_size // 4
     max_samples = _max_samples_for_pages(max_pages, overlap_samples)
@@ -1307,6 +1351,8 @@ def decode_cf32_le_pages(
     overlap_samples: int = 0,
 ) -> list[ModelVisibleIQPage]:
     """Decode little-endian float32 interleaved I/Q (CTTC Indoor RF .dat / LoRadar .bin)."""
+    if int(sample_offset) < 0:
+        raise ValueError(f"sample_offset must be non-negative, got {sample_offset}")
     p = Path(path)
     file_total_samples = p.stat().st_size // 8
     max_samples = _max_samples_for_pages(max_pages, overlap_samples)
@@ -1508,7 +1554,9 @@ def load_cttc_tar_pages(
     start_offset = 0
     if skip_tx_silence:
         skip_n = int(round(cfg["silence_per_s"] * fs_hz))
-        if 0 < skip_n < total_samples:
+        if skip_n >= total_samples:
+            return []
+        if skip_n > 0:
             start_offset = skip_n
 
     max_samples = _max_samples_for_pages(max_pages, overlap_samples)

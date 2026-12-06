@@ -3,7 +3,11 @@ from __future__ import annotations
 
 __all__ = [
     "analytic_sim",
+    "atomic_suite",
     "gated_lora",
     "iq_frontend",
+    "plotting",
     "public_datasets",
+    "stage14b_align",
+    "structured_eval",
 ]

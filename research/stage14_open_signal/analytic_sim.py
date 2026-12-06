@@ -456,3 +456,25 @@ def generate_c5_phase_collision_pairs(
         "separated_pulse_pairs": (sep_plus, sep_minus, sep_metas),
         "intra_band_chirality_pairs": (intra_plus, intra_minus, intra_metas),
     }
+
+
+from .atomic_suite import (  # noqa: E402, F401
+    ALL_ATOMIC_FAMILIES,
+    AtomicSlotTarget,
+    AtomicWaveformExample,
+    DEFAULT_TRAIN_FAMILY_MIX,
+    DEV_FC_POOL,
+    DEV_FS_POOL,
+    DEV_SEED_BASE,
+    DevBalancedPair,
+    FROZEN_ABSTENTION_REASONS,
+    PrimaryDevSuite,
+    STAGE14B_PRIMARY_FAMILIES,
+    TRAIN_FC_POOL,
+    TRAIN_FS_POOL,
+    TRAIN_SEED_BASE,
+    generate_atomic_family_batch,
+    generate_atomic_manifest,
+    generate_primary_dev_500_pairs,
+    verify_train_dev_zero_leakage,
+)

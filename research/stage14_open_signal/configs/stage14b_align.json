@@ -1,0 +1,79 @@
+{
+  "schema": "stage14b_align_config_v1",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "dtype": "bfloat16",
+  "drop_visual_tower": true,
+  "freeze_backbone": true,
+  "lora_rank": 0,
+  "baselines": ["full", "raw_only"],
+  "frontend": {
+    "hidden_size": 2560,
+    "seed": 14001,
+    "beta_init_policy": "native_embed_mean_l2_norm",
+    "beta_init_fallback": 0.655774712562561,
+    "learn_beta": true,
+    "out_dtype": "bfloat16"
+  },
+  "training": {
+    "target_student_tokens": 250000,
+    "max_seq_len": 1024,
+    "target_mean_tokens_range": [256, 640],
+    "microbatch_size": 1,
+    "grad_accum_target_tokens": 4096,
+    "chunk_size": 64,
+    "optimizer": "AdamW",
+    "lr": 0.0002,
+    "betas": [0.9, 0.999],
+    "weight_decay_proj": 0.01,
+    "weight_decay_log_beta": 0.0,
+    "warmup_ratio": 0.03,
+    "lr_schedule": "cosine",
+    "min_lr_ratio": 0.1,
+    "grad_clip_norm": 1.0,
+    "use_gradient_checkpointing": true,
+    "use_reentrant": false,
+    "pack_conversations": false,
+    "enable_thinking": false,
+    "train_seed": 141900,
+    "family_mix": {
+      "amplitude_ordering": 0.20,
+      "signed_frequency_offset": 0.20,
+      "c5_relative_phase": 0.20,
+      "timing_onset_offset_duration": 0.12,
+      "unit_conversion": 0.10,
+      "multisource_description": 0.10,
+      "unidentifiable_abstention": 0.08
+    }
+  },
+  "eval": {
+    "primary_families": [
+      "amplitude_ordering",
+      "signed_frequency_offset",
+      "c5_relative_phase"
+    ],
+    "dev_pairs_per_primary_family": 500,
+    "secondary_examples_per_family": 100,
+    "eval_batch_size": 16,
+    "max_new_tokens": 96,
+    "greedy": true,
+    "reversibility_stress_pages": 1000,
+    "reversibility_weak_cases": 200
+  },
+  "gates": {
+    "both_correct_min": 0.70,
+    "swap_lead_min": 0.15,
+    "isometry_max": 0.0001,
+    "bf16_nrmse_lt_2pct_min": 0.99,
+    "weak_30dbc_min": 0.95
+  },
+  "frozen_abstention_reasons": [
+    "missing_coordinate",
+    "uncalibrated_gain",
+    "unreferenced_phase",
+    "confounded_offset",
+    "nonunique_channel",
+    "coincident_sources",
+    "below_resolution"
+  ]
+}

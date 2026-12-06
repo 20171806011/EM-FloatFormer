@@ -26,6 +26,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 PAGE_SAMPLES: int = 8192
+MULTIPAGE_OVERLAP_SAMPLES: int = 1024
+MULTIPAGE_HOP_SAMPLES: int = PAGE_SAMPLES - MULTIPAGE_OVERLAP_SAMPLES  # 7168
+MAX_PAGES_2K_CONTEXT: int = 16
+MAX_PAGES_4K_CONTEXT: int = 32
 NUM_RAW_TOKENS: int = 64
 SAMPLES_PER_RAW_TOKEN: int = PAGE_SAMPLES // NUM_RAW_TOKENS  # 128
 STFT_SCALES: tuple[int, ...] = (64, 256, 1024)
@@ -751,6 +755,405 @@ class ReversibleIQFrontend(nn.Module):
         }
         errs["max"] = max(errs.values())
         return errs
+
+    def _as_complex_multipage_tensor(
+        self,
+        iq_pages: np.ndarray | torch.Tensor,
+        device: torch.device | str | None = None,
+    ) -> torch.Tensor:
+        """Normalize multi-page I/Q input into FP32 complex tensor of shape (B, P, PAGE_SAMPLES)."""
+        if isinstance(iq_pages, np.ndarray):
+            if np.iscomplexobj(iq_pages):
+                t = torch.from_numpy(iq_pages.astype(np.complex64, copy=False))
+            elif iq_pages.ndim >= 2 and iq_pages.shape[-1] == 2:
+                arr = iq_pages.astype(np.float32, copy=False)
+                t = torch.complex(torch.from_numpy(arr[..., 0]), torch.from_numpy(arr[..., 1]))
+            else:
+                raise ValueError(
+                    f"Expected complex array or (..., 2) real/imag array for multi-page I/Q, got shape {iq_pages.shape}"
+                )
+        elif torch.is_tensor(iq_pages):
+            if iq_pages.is_complex():
+                t = iq_pages.to(dtype=torch.complex64)
+            elif iq_pages.ndim >= 2 and iq_pages.shape[-1] == 2:
+                t = torch.complex(iq_pages[..., 0].float(), iq_pages[..., 1].float())
+            else:
+                raise ValueError(
+                    f"Expected complex tensor or (..., 2) real/imag tensor for multi-page I/Q, got shape {tuple(iq_pages.shape)}"
+                )
+        else:
+            raise TypeError(f"Unsupported multi-page I/Q input type: {type(iq_pages)}")
+
+        if t.ndim == 2:
+            t = t.unsqueeze(0)
+        if t.ndim != 3:
+            raise ValueError(f"Expected 2D (P, L) or 3D (B, P, L) multi-page I/Q tensor, got shape {tuple(t.shape)}")
+        if t.shape[1] < 1:
+            raise ValueError(f"Multi-page input must contain at least P >= 1 page, got P={t.shape[1]}")
+        if t.shape[2] > PAGE_SAMPLES:
+            raise ValueError(f"Page length {t.shape[2]} exceeds PAGE_SAMPLES={PAGE_SAMPLES}")
+        if t.shape[2] < PAGE_SAMPLES:
+            pad = torch.zeros((t.shape[0], t.shape[1], PAGE_SAMPLES - t.shape[2]), dtype=torch.complex64, device=t.device)
+            t = torch.cat([t, pad], dim=2)
+        if device is not None:
+            t = t.to(device=device)
+        if not bool((torch.isfinite(t.real) & torch.isfinite(t.imag)).all().item()):
+            raise ValueError("Multi-page complex I/Q contains NaN or Inf")
+        return t
+
+    def forward_pages(
+        self,
+        iq_pages: np.ndarray | torch.Tensor,
+        metadata_pages: Sequence[AcquisitionMetadata] | Sequence[Sequence[AcquisitionMetadata]] | None = None,
+        *,
+        page_valid_mask: torch.Tensor | None = None,
+        context_budget_tokens: int | None = None,
+        prompt_tokens: int = 0,
+        reserved_answer_tokens: int = 0,
+        out_dtype: torch.dtype | None = None,
+    ) -> torch.Tensor:
+        """Encode contiguous overlapping multi-page I/Q into [B, 92 * P, hidden_size] with zero inter-page delimiters."""
+        dev = self.raw_proj.log_beta.device
+        iq_t = self._as_complex_multipage_tensor(iq_pages, device=dev)
+        bsz, num_pages, _ = iq_t.shape
+
+        page_cap = (
+            max_pages_for_budget(
+                int(context_budget_tokens),
+                prompt_tokens=int(prompt_tokens),
+                reserved_answer_tokens=int(reserved_answer_tokens),
+            )
+            if context_budget_tokens is not None
+            else MAX_PAGES_4K_CONTEXT
+        )
+        if num_pages > page_cap:
+            raise ValueError(
+                f"num_pages={num_pages} exceeds allowed page cap {page_cap} "
+                f"(context_budget_tokens={context_budget_tokens}, prompt_tokens={prompt_tokens}, reserved_answer_tokens={reserved_answer_tokens})"
+            )
+
+        meta_grid = _normalize_multipage_metadata(metadata_pages, batch_size=bsz, num_pages=num_pages)
+
+        if page_valid_mask is not None:
+            pvm = torch.as_tensor(page_valid_mask, dtype=torch.bool, device=dev)
+            if pvm.ndim == 1 and bsz == 1 and pvm.shape[0] == num_pages:
+                pvm = pvm.unsqueeze(0)
+            if pvm.shape != (bsz, num_pages):
+                raise ValueError(f"page_valid_mask shape {tuple(pvm.shape)} != ({bsz}, {num_pages})")
+        else:
+            pvm = torch.ones((bsz, num_pages), dtype=torch.bool, device=dev)
+
+        flat_meta: list[AcquisitionMetadata] = []
+        valid_page_flags = torch.zeros((bsz, num_pages), dtype=torch.bool, device=dev)
+        for b_idx in range(bsz):
+            for p_idx in range(num_pages):
+                m = meta_grid[b_idx][p_idx]
+                is_valid = bool(pvm[b_idx, p_idx].item()) and (int(m.valid_samples) > 0)
+                valid_page_flags[b_idx, p_idx] = is_valid
+                if not is_valid and int(m.valid_samples) != 0:
+                    m = AcquisitionMetadata(
+                        sample_rate_hz=m.sample_rate_hz,
+                        center_freq_hz=m.center_freq_hz,
+                        valid_samples=0,
+                        page_index=m.page_index,
+                        total_pages=m.total_pages,
+                        start_sample_offset=m.start_sample_offset,
+                        overlap_samples=m.overlap_samples,
+                        is_calibrated=m.is_calibrated,
+                        cal_scale_dbm_offset=m.cal_scale_dbm_offset,
+                        adc_fullscale=m.adc_fullscale,
+                        iq_convention=m.iq_convention,
+                        has_gap=m.has_gap,
+                        is_last_page=m.is_last_page,
+                        clip_fraction=m.clip_fraction,
+                    )
+                flat_meta.append(m)
+
+        flat_iq = iq_t.reshape(bsz * num_pages, PAGE_SAMPLES)
+        flat_emb = self.forward(flat_iq, flat_meta, out_dtype=out_dtype)  # (B * P, 92, D)
+        embs = flat_emb.reshape(bsz, num_pages, TOTAL_PAGE_TOKENS, self.hidden_size)
+        if not bool(valid_page_flags.all().item()):
+            embs = embs * valid_page_flags.to(dtype=embs.dtype).unsqueeze(-1).unsqueeze(-1)
+        return embs.reshape(bsz, num_pages * TOTAL_PAGE_TOKENS, self.hidden_size)
+
+    @torch.no_grad()
+    def reconstruct_pages_from_embeddings(self, multipage_embeddings: torch.Tensor) -> torch.Tensor:
+        """Analytically invert [..., 92 * P, hidden_size] contiguous embeddings into [..., P, 8192] complex64."""
+        if multipage_embeddings.ndim < 2 or multipage_embeddings.shape[-1] != self.hidden_size:
+            raise ValueError(
+                f"Expected shape (..., 92*P, {self.hidden_size}), got {tuple(multipage_embeddings.shape)}"
+            )
+        n_tok = int(multipage_embeddings.shape[-2])
+        if n_tok < TOTAL_PAGE_TOKENS or (n_tok % TOTAL_PAGE_TOKENS) != 0:
+            raise ValueError(
+                f"Token length {n_tok} must be a positive multiple of TOTAL_PAGE_TOKENS={TOTAL_PAGE_TOKENS}"
+            )
+        num_pages = n_tok // TOTAL_PAGE_TOKENS
+        lead_shape = multipage_embeddings.shape[:-2]
+        grouped = multipage_embeddings.reshape(*lead_shape, num_pages, TOTAL_PAGE_TOKENS, self.hidden_size)
+        return self.reconstruct_raw_from_embeddings(grouped)
+
+
+def max_pages_for_budget(
+    context_budget_tokens: int,
+    prompt_tokens: int = 0,
+    reserved_answer_tokens: int = 0,
+) -> int:
+    """Compute maximum permitted I/Q pages under Astra Q5 context caps (16 @ 2k, 32 @ 4k)."""
+    ctx = int(context_budget_tokens)
+    p_tok = int(prompt_tokens)
+    a_tok = int(reserved_answer_tokens)
+    if ctx <= 0:
+        raise ValueError(f"context_budget_tokens must be positive, got {ctx}")
+    if p_tok < 0 or a_tok < 0:
+        raise ValueError(f"prompt_tokens ({p_tok}) and reserved_answer_tokens ({a_tok}) must be >= 0")
+    hard_cap = MAX_PAGES_2K_CONTEXT if ctx <= 2048 else MAX_PAGES_4K_CONTEXT
+    avail_tokens = max(0, ctx - p_tok - a_tok)
+    return min(hard_cap, avail_tokens // TOTAL_PAGE_TOKENS)
+
+
+def _default_multipage_metadata(num_pages: int) -> list[AcquisitionMetadata]:
+    return [
+        AcquisitionMetadata(
+            valid_samples=PAGE_SAMPLES,
+            page_index=p,
+            total_pages=num_pages,
+            start_sample_offset=p * MULTIPAGE_HOP_SAMPLES,
+            overlap_samples=MULTIPAGE_OVERLAP_SAMPLES if p > 0 else 0,
+            is_last_page=(p == num_pages - 1),
+        )
+        for p in range(num_pages)
+    ]
+
+
+def _normalize_multipage_metadata(
+    metadata_pages: Sequence[AcquisitionMetadata] | Sequence[Sequence[AcquisitionMetadata]] | None,
+    *,
+    batch_size: int,
+    num_pages: int,
+) -> list[list[AcquisitionMetadata]]:
+    if metadata_pages is None:
+        base = _default_multipage_metadata(num_pages)
+        return [list(base) for _ in range(batch_size)]
+    seq = list(metadata_pages)
+    if not seq:
+        raise ValueError("metadata_pages cannot be empty")
+    if isinstance(seq[0], AcquisitionMetadata):
+        flat = seq  # type: ignore[assignment]
+        if len(flat) == num_pages:
+            return [list(flat) for _ in range(batch_size)]
+        if len(flat) == batch_size * num_pages:
+            return [list(flat[b * num_pages : (b + 1) * num_pages]) for b in range(batch_size)]
+        raise ValueError(f"1D metadata_pages length {len(flat)} incompatible with (B={batch_size}, P={num_pages})")
+    grid = [list(row) for row in seq]  # type: ignore[arg-type]
+    if len(grid) != batch_size:
+        raise ValueError(f"metadata_pages batch len {len(grid)} != {batch_size}")
+    for b_idx, row in enumerate(grid):
+        if len(row) != num_pages:
+            raise ValueError(f"metadata_pages[{b_idx}] page len {len(row)} != {num_pages}")
+    return grid
+
+
+def compute_multipage_sample_ownership(metadata_pages: Sequence[AcquisitionMetadata]) -> dict[str, Any]:
+    """Compute earliest-page sample ownership intervals across multi-page AcquisitionMetadata."""
+    pages = list(metadata_pages)
+    if not pages:
+        return {
+            "num_pages": 0,
+            "window_start": 0,
+            "window_end": 0,
+            "unique_valid_samples": 0,
+            "gaps": [],
+            "intervals": [],
+        }
+
+    covered_until: int | None = None
+    intervals: list[dict[str, Any]] = []
+    gaps: list[tuple[int, int]] = []
+    unique_total = 0
+    window_start: int | None = None
+    window_end: int | None = None
+
+    for p_idx, m in enumerate(pages):
+        s0 = int(m.start_sample_offset)
+        valid = max(0, min(PAGE_SAMPLES, int(m.valid_samples)))
+        s1 = s0 + valid
+        if valid == 0:
+            intervals.append(
+                {
+                    "page_list_index": p_idx,
+                    "page_index": int(m.page_index),
+                    "page_start": s0,
+                    "page_end": s0,
+                    "owned_start": s0,
+                    "owned_end": s0,
+                    "local_owned_start": 0,
+                    "local_owned_end": 0,
+                    "is_padding_page": True,
+                }
+            )
+            continue
+
+        window_start = s0 if window_start is None else min(window_start, s0)
+        window_end = s1 if window_end is None else max(window_end, s1)
+        if covered_until is not None and s0 > covered_until:
+            gaps.append((covered_until, s0))
+        owned_start = s0 if covered_until is None else max(s0, covered_until)
+        owned_end = max(owned_start, s1)
+        local_owned_start = owned_start - s0
+        local_owned_end = owned_end - s0
+        unique_total += owned_end - owned_start
+        covered_until = s1 if covered_until is None else max(covered_until, s1)
+
+        intervals.append(
+            {
+                "page_list_index": p_idx,
+                "page_index": int(m.page_index),
+                "page_start": s0,
+                "page_end": s1,
+                "owned_start": owned_start,
+                "owned_end": owned_end,
+                "local_owned_start": local_owned_start,
+                "local_owned_end": local_owned_end,
+                "is_padding_page": False,
+            }
+        )
+
+    return {
+        "num_pages": len(pages),
+        "window_start": 0 if window_start is None else window_start,
+        "window_end": 0 if window_end is None else window_end,
+        "unique_valid_samples": unique_total,
+        "gaps": gaps,
+        "intervals": intervals,
+    }
+
+
+def declare_window_scope(metadata_pages: Sequence[AcquisitionMetadata]) -> dict[str, Any]:
+    """Declare exact half-open recording intervals, gaps, and whether whole-record scope is valid (Astra Q5)."""
+    own = compute_multipage_sample_ownership(metadata_pages)
+    valid_pages = [m for m in metadata_pages if int(m.valid_samples) > 0]
+    raw_spans = sorted(
+        (int(m.start_sample_offset), int(m.start_sample_offset) + max(0, min(PAGE_SAMPLES, int(m.valid_samples))))
+        for m in valid_pages
+    )
+    merged: list[tuple[int, int]] = []
+    for s0, s1 in raw_spans:
+        if not merged or s0 > merged[-1][1]:
+            merged.append((s0, s1))
+        else:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], s1))
+    gaps = [(merged[i][1], merged[i + 1][0]) for i in range(len(merged) - 1) if merged[i + 1][0] > merged[i][1]]
+    whole_record_permitted = bool(
+        valid_pages
+        and int(valid_pages[0].start_sample_offset) == 0
+        and bool(valid_pages[-1].is_last_page)
+        and len(gaps) == 0
+        and not any(bool(m.has_gap) for m in valid_pages)
+        and len(valid_pages) == int(valid_pages[-1].total_pages)
+    )
+    return {
+        "scope": "window",
+        "window_start": own["window_start"],
+        "window_end": own["window_end"],
+        "intervals": merged,
+        "gaps": gaps,
+        "unique_valid_samples": own["unique_valid_samples"],
+        "whole_record_permitted": whole_record_permitted,
+    }
+
+
+def build_multipage_token_valid_mask(
+    metadata_pages: Sequence[AcquisitionMetadata] | Sequence[Sequence[AcquisitionMetadata]],
+    *,
+    page_valid_mask: torch.Tensor | None = None,
+    device: torch.device | str = "cpu",
+) -> torch.Tensor:
+    """Build Bool[B, 92 * P] token-validity mask marking padded/empty pages invalid."""
+    seq = list(metadata_pages)
+    if not seq:
+        raise ValueError("metadata_pages cannot be empty")
+    if isinstance(seq[0], AcquisitionMetadata):
+        grid: list[list[AcquisitionMetadata]] = [seq]  # type: ignore[list-item]
+    else:
+        grid = [list(row) for row in seq]  # type: ignore[arg-type]
+
+    bsz = len(grid)
+    num_pages = len(grid[0])
+    if num_pages < 1:
+        raise ValueError("Each batch element must have at least 1 page")
+    for b_idx, row in enumerate(grid):
+        if len(row) != num_pages:
+            raise ValueError(f"Inconsistent page count in row {b_idx}: {len(row)} != {num_pages}")
+
+    dev = torch.device(device)
+    p_valid = torch.tensor(
+        [[int(m.valid_samples) > 0 for m in row] for row in grid],
+        dtype=torch.bool,
+        device=dev,
+    )
+    if page_valid_mask is not None:
+        pvm = torch.as_tensor(page_valid_mask, dtype=torch.bool, device=dev)
+        if pvm.ndim == 1 and bsz == 1 and pvm.shape[0] == num_pages:
+            pvm = pvm.unsqueeze(0)
+        if pvm.shape != (bsz, num_pages):
+            raise ValueError(f"page_valid_mask shape {tuple(pvm.shape)} != ({bsz}, {num_pages})")
+        p_valid = p_valid & pvm
+    return p_valid.unsqueeze(-1).expand(bsz, num_pages, TOTAL_PAGE_TOKENS).reshape(bsz, num_pages * TOTAL_PAGE_TOKENS)
+
+
+def stitch_reconstructed_pages(
+    recon_pages: torch.Tensor,
+    metadata_pages: Sequence[AcquisitionMetadata],
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Stitch reconstructed [..., P, 8192] pages into a window-relative buffer using earliest-page ownership.
+
+    Returns ``(stitched_iq, sample_valid_mask)`` where gaps and tail padding have ``sample_valid_mask == False``
+    and value ``0 + 0j``.
+    """
+    squeeze_batch = False
+    if recon_pages.ndim == 2:
+        rp = recon_pages.unsqueeze(0)
+        squeeze_batch = True
+    elif recon_pages.ndim == 3:
+        rp = recon_pages
+    else:
+        raise ValueError(f"Expected 2D (P, 8192) or 3D (B, P, 8192) recon_pages, got {tuple(recon_pages.shape)}")
+
+    bsz, num_pages, page_len = rp.shape
+    if page_len != PAGE_SAMPLES:
+        raise ValueError(f"Expected page_len={PAGE_SAMPLES}, got {page_len}")
+    metas = list(metadata_pages)
+    if len(metas) != num_pages:
+        raise ValueError(f"metadata_pages len {len(metas)} != num_pages {num_pages}")
+
+    own = compute_multipage_sample_ownership(metas)
+    w0 = int(own["window_start"])
+    w1 = int(own["window_end"])
+    span = max(0, w1 - w0)
+    dev = rp.device
+    stitched = torch.zeros((bsz, span), dtype=torch.complex64, device=dev)
+    mask = torch.zeros((span,), dtype=torch.bool, device=dev)
+
+    for iv in own["intervals"]:
+        if iv["is_padding_page"]:
+            continue
+        p_idx = int(iv["page_list_index"])
+        loc0 = int(iv["local_owned_start"])
+        loc1 = int(iv["local_owned_end"])
+        if loc1 <= loc0:
+            continue
+        dst0 = int(iv["owned_start"]) - w0
+        dst1 = int(iv["owned_end"]) - w0
+        stitched[:, dst0:dst1] = rp[:, p_idx, loc0:loc1].to(dtype=torch.complex64)
+        mask[dst0:dst1] = True
+
+    if squeeze_batch:
+        return stitched[0], mask
+    return stitched, mask
+
+
+ReversibleIQFrontend.stitch_reconstructed_pages = staticmethod(stitch_reconstructed_pages)  # type: ignore[attr-defined]
 
 
 # ---------------------------------------------------------------------------
