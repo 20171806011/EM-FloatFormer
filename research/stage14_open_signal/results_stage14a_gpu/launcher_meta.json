@@ -1,0 +1,14 @@
+{
+  "schema": "stage14a_colab_launcher_meta_v1",
+  "started_utc": "2026-12-06T00:57:01.729127+00:00",
+  "finished_utc": "2026-12-06T01:02:14.880307+00:00",
+  "gpu_tier": "REUSED_BF16",
+  "out_dir_rel": "research/stage14_open_signal/results_stage14a_gpu",
+  "remote_rc": 1,
+  "probe_log": [
+    {
+      "pool": "REUSED",
+      "status": "REUSED_EXISTING_SESSION"
+    }
+  ]
+}

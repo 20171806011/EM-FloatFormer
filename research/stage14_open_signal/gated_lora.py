@@ -1,0 +1,684 @@
+"""Causal Prefix-Latched Gated Rank-32 LoRA & Cache Isolation for Qwen3.5-4B (Stage 14/15).
+
+Supports all four experimental arms from the Stage 14-15 Master Plan:
+  - ``frozen``:         adapters completely bypassed (bit-exact native Qwen3.5-4B)
+  - ``token_only``:     g_t = 1 only on attached signal token positions
+  - ``prefix_latched``: g_t = 1{signal began at or before t} (default primary architecture;
+                        preserves native pre-signal prefix & clean conversations bit-exactly
+                        while remaining causally consistent with Qwen3.5's 24 Gated DeltaNet
+                        recurrent layers + 8 Full-Attention layers across multi-turn follow-ups)
+  - ``ungated``:        g_t = 1 everywhere (Route B non-gated LoRA control)
+
+Target scoping on Qwen/Qwen3.5-4B text backbone ONLY (vision tower, embed_tokens, lm_head excluded):
+  - Full-Attention layers (self_attn):   q_proj, k_proj, v_proj, o_proj
+  - Gated DeltaNet layers (linear_attn): in_proj_qkv, in_proj_z, out_proj
+                                         (in_proj_a, in_proj_b explicitly excluded initially)
+  - SwiGLU MLP layers (mlp):             gate_proj, up_proj, down_proj
+"""
+from __future__ import annotations
+
+import contextlib
+import contextvars
+import hashlib
+import math
+from dataclasses import dataclass
+from typing import Any, Iterator, Literal, Sequence
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+GateMode = Literal["frozen", "token_only", "prefix_latched", "ungated"]
+VALID_GATE_MODES: tuple[GateMode, ...] = ("frozen", "token_only", "prefix_latched", "ungated")
+
+# Exact target leaf module names by parent block type
+FULL_ATTN_TARGETS: frozenset[str] = frozenset({"q_proj", "k_proj", "v_proj", "o_proj"})
+DELTANET_TARGETS: frozenset[str] = frozenset({"in_proj_qkv", "in_proj_z", "out_proj"})
+DELTANET_EXCLUDED: frozenset[str] = frozenset({"in_proj_a", "in_proj_b", "conv1d"})
+MLP_TARGETS: frozenset[str] = frozenset({"gate_proj", "up_proj", "down_proj"})
+
+# Subtree prefixes strictly forbidden from LoRA injection
+FORBIDDEN_SUBTREE_TOKENS: tuple[str, ...] = (
+    "visual",
+    "vision_tower",
+    "vision_model",
+    "multi_modal_projector",
+    "lm_head",
+    "embed_tokens",
+)
+
+
+@dataclass(frozen=True)
+class CacheIdentityKey:
+    """Explicit cache key guaranteeing strict KV/DeltaNet cache isolation."""
+
+    model_revision: str
+    adapter_revision: str
+    gate_mode: GateMode
+    attachment_hashes: tuple[str, ...]
+
+    @staticmethod
+    def hash_attachment_bytes(data: bytes) -> str:
+        return hashlib.sha256(data).hexdigest()[:16]
+
+    @staticmethod
+    def hash_attachment_tensor(tensor: torch.Tensor) -> str:
+        arr = tensor.detach().cpu().contiguous()
+        h = hashlib.sha256()
+        h.update(str(tuple(arr.shape)).encode("ascii"))
+        h.update(str(arr.dtype).encode("ascii"))
+        h.update(arr.view(torch.uint8).numpy().tobytes())
+        return h.hexdigest()[:16]
+
+
+@dataclass(frozen=True)
+class ModalityGateState:
+    """Active per-forward-pass causal modality gate specification."""
+
+    mode: GateMode
+    gate_mask: torch.Tensor | None = None  # bool tensor (B, S) or (B, 1)
+    clean_bypass: bool = True
+
+    def resolve_bool_mask(self, x: torch.Tensor) -> torch.Tensor | None:
+        """Return broadcastable bool mask matching ``x`` shape, or None for all-active."""
+        if self.mode == "ungated":
+            return None
+        if self.gate_mask is None:
+            raise RuntimeError(
+                f"ModalityGateState(mode={self.mode!r}, clean_bypass=False) requires explicit gate_mask"
+            )
+        m = self.gate_mask.to(device=x.device, dtype=torch.bool)
+        if x.ndim == 3:
+            bsz, seqlen, _ = x.shape
+            if m.ndim == 1:
+                if m.shape[0] != bsz:
+                    raise ValueError(f"1D gate_mask batch {m.shape[0]} != x batch {bsz}")
+                return m.view(bsz, 1, 1)
+            if m.ndim == 2:
+                if m.shape[0] != bsz:
+                    raise ValueError(f"2D gate_mask batch {m.shape[0]} != x batch {bsz}")
+                if m.shape[1] == seqlen:
+                    return m.unsqueeze(-1)
+                if m.shape[1] == 1:
+                    return m.unsqueeze(-1)
+                raise ValueError(f"2D gate_mask seq {m.shape[1]} incompatible with x seq {seqlen}")
+            raise ValueError(f"Unsupported gate_mask ndim={m.ndim}")
+        if x.ndim == 2:
+            # Flattened (B * S, D)
+            flat = m.reshape(-1)
+            if flat.shape[0] == x.shape[0]:
+                return flat.unsqueeze(-1)
+            if m.ndim == 1 and x.shape[0] % m.shape[0] == 0:
+                rep = x.shape[0] // m.shape[0]
+                return m.unsqueeze(1).expand(m.shape[0], rep).reshape(-1, 1)
+            raise ValueError(f"Cannot broadcast gate_mask {tuple(m.shape)} to 2D x {tuple(x.shape)}")
+        raise ValueError(f"Unsupported input tensor ndim={x.ndim}")
+
+
+_ACTIVE_GATE_STATE: contextvars.ContextVar[ModalityGateState | None] = contextvars.ContextVar(
+    "stage14_active_modality_gate_state",
+    default=None,
+)
+
+
+def get_active_gate_state() -> ModalityGateState | None:
+    return _ACTIVE_GATE_STATE.get()
+
+
+def build_causal_gate_mask(
+    mode: GateMode,
+    *,
+    batch_size: int,
+    seq_len: int,
+    signal_token_mask: torch.Tensor | None = None,
+    prev_latched: torch.Tensor | None = None,
+    device: torch.device | str = "cpu",
+) -> tuple[ModalityGateState, torch.Tensor]:
+    """Compute causal gate mask & updated latched state for one prefill or decode step.
+
+    Returns ``(gate_state, new_latched)`` where ``new_latched`` is a ``bool`` tensor of shape ``(B,)``.
+    """
+    if mode not in VALID_GATE_MODES:
+        raise ValueError(f"Invalid gate mode {mode!r}; expected one of {VALID_GATE_MODES}")
+    dev = torch.device(device)
+    if prev_latched is None:
+        latched_in = torch.zeros((batch_size,), dtype=torch.bool, device=dev)
+    else:
+        latched_in = prev_latched.to(device=dev, dtype=torch.bool).reshape(batch_size)
+
+    if signal_token_mask is None:
+        sig_mask = torch.zeros((batch_size, seq_len), dtype=torch.bool, device=dev)
+    else:
+        sig_mask = signal_token_mask.to(device=dev, dtype=torch.bool)
+        if sig_mask.shape != (batch_size, seq_len):
+            raise ValueError(
+                f"signal_token_mask shape {tuple(sig_mask.shape)} != ({batch_size}, {seq_len})"
+            )
+
+    has_sig_in_step = sig_mask.any(dim=1)
+    new_latched = latched_in | has_sig_in_step
+
+    if mode == "frozen":
+        return ModalityGateState(mode="frozen", gate_mask=None, clean_bypass=True), new_latched
+
+    if mode == "ungated":
+        return ModalityGateState(mode="ungated", gate_mask=None, clean_bypass=False), new_latched
+
+    if mode == "token_only":
+        if not bool(sig_mask.any().item()):
+            return ModalityGateState(mode="token_only", gate_mask=None, clean_bypass=True), new_latched
+        return ModalityGateState(mode="token_only", gate_mask=sig_mask, clean_bypass=False), new_latched
+
+    # mode == "prefix_latched": g_t = 1{signal began at or before t}
+    if not bool(new_latched.any().item()):
+        return ModalityGateState(mode="prefix_latched", gate_mask=None, clean_bypass=True), new_latched
+
+    causal_step = sig_mask.to(dtype=torch.int32).cumsum(dim=1) > 0
+    g_mask = causal_step | latched_in.unsqueeze(1)
+    return ModalityGateState(mode="prefix_latched", gate_mask=g_mask, clean_bypass=False), new_latched
+
+
+@contextlib.contextmanager
+def modality_gate_context(state: ModalityGateState | None) -> Iterator[None]:
+    """Scope active causal modality gate for a forward pass (and backward when checkpointing).
+
+    IMPORTANT: When activation / gradient checkpointing is enabled, ``loss.backward()`` MUST
+    execute inside the same ``modality_gate_context(state)`` block so checkpoint recomputation
+    observes the exact same gate mask as the original forward pass.
+    """
+    token = _ACTIVE_GATE_STATE.set(state)
+    try:
+        yield
+    finally:
+        _ACTIVE_GATE_STATE.reset(token)
+
+
+class PrefixLatchedLoRALinear(nn.Module):
+    """Causal modality-gated LoRA wrapper around a frozen ``nn.Linear`` layer.
+
+    Guarantees:
+      1. Zero-initialized ``lora_B`` (exact identity at initialization even when g_t=1).
+      2. True hardware bypass (zero extra ops) whenever ``clean_bypass=True`` or ``mode=='frozen'``.
+      3. Bit-exact ``base_out`` preservation on every ``g_t == False`` position via ``torch.where``.
+      4. FP32 trainable LoRA weights ``lora_A``, ``lora_B`` with exact scaling ``alpha / rank``.
+    """
+
+    def __init__(
+        self,
+        base_layer: nn.Linear,
+        *,
+        rank: int = 32,
+        alpha: float = 32.0,
+        dropout: float = 0.0,
+        module_role: str = "unknown",
+    ) -> None:
+        super().__init__()
+        if not isinstance(base_layer, nn.Linear):
+            raise TypeError(f"Expected nn.Linear, got {type(base_layer)}")
+        if rank <= 0:
+            raise ValueError(f"rank must be positive, got {rank}")
+        self.base_layer = base_layer
+        for p in self.base_layer.parameters():
+            p.requires_grad_(False)
+
+        self.in_features = int(base_layer.in_features)
+        self.out_features = int(base_layer.out_features)
+        self.rank = int(rank)
+        self.alpha = float(alpha)
+        self.scaling = float(alpha) / float(rank)
+        self.module_role = str(module_role)
+        self.dropout = nn.Dropout(p=float(dropout)) if dropout > 0.0 else nn.Identity()
+
+        dev = base_layer.weight.device
+        self.lora_A = nn.Parameter(torch.empty((self.rank, self.in_features), dtype=torch.float32, device=dev))
+        self.lora_B = nn.Parameter(torch.zeros((self.out_features, self.rank), dtype=torch.float32, device=dev))
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5.0))
+
+    @property
+    def weight(self) -> torch.Tensor:
+        return self.base_layer.weight
+
+    @property
+    def bias(self) -> torch.Tensor | None:
+        return self.base_layer.bias
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        base_out = self.base_layer(x)
+        state = get_active_gate_state()
+        if state is None or state.mode == "frozen" or state.clean_bypass:
+            return base_out
+
+        x_fp32 = self.dropout(x.to(dtype=torch.float32))
+        h = F.linear(x_fp32, self.lora_A)
+        delta = (F.linear(h, self.lora_B) * self.scaling).to(dtype=base_out.dtype)
+
+        if state.mode == "ungated":
+            return base_out + delta
+
+        g_bool = state.resolve_bool_mask(x)
+        if g_bool is None:
+            return base_out + delta
+        return torch.where(g_bool, base_out + delta, base_out)
+
+
+def _locate_text_layers(model: nn.Module) -> tuple[str, nn.ModuleList]:
+    """Locate the text decoder layer ModuleList on Qwen3.5-4B or compatible mocks."""
+    candidates: list[tuple[str, Any]] = [
+        ("model.language_model.layers", getattr(getattr(getattr(model, "model", None), "language_model", None), "layers", None)),
+        ("language_model.layers", getattr(getattr(model, "language_model", None), "layers", None)),
+        ("model.layers", getattr(getattr(model, "model", None), "layers", None)),
+        ("layers", getattr(model, "layers", None)),
+    ]
+    for prefix, layers in candidates:
+        if isinstance(layers, nn.ModuleList) and len(layers) > 0:
+            return prefix, layers
+    raise ValueError("Could not locate text decoder layers (expected model.language_model.layers / model.layers)")
+
+
+def _classify_target_linear(parent_name: str, child_name: str) -> str | None:
+    if parent_name == "self_attn" and child_name in FULL_ATTN_TARGETS:
+        return "full_attn"
+    if parent_name == "linear_attn" and child_name in DELTANET_TARGETS:
+        return "deltanet"
+    if parent_name == "mlp" and child_name in MLP_TARGETS:
+        return "mlp"
+    return None
+
+
+def inject_gated_lora_qwen35(
+    model: nn.Module,
+    *,
+    rank: int = 32,
+    alpha: float = 32.0,
+    dropout: float = 0.0,
+    freeze_base: bool = True,
+) -> dict[str, Any]:
+    """Inject ``PrefixLatchedLoRALinear`` strictly into Qwen3.5 text backbone target projections.
+
+    Explicitly freezes all base parameters (if ``freeze_base=True``), skips vision tower /
+    ``embed_tokens`` / ``lm_head`` / DeltaNet ``in_proj_a`` & ``in_proj_b``, and returns an
+    injection audit summary.
+    """
+    if freeze_base:
+        for p in model.parameters():
+            p.requires_grad_(False)
+
+    prefix, layers = _locate_text_layers(model)
+    injected: list[dict[str, Any]] = []
+    skipped_deltanet_ab: list[str] = []
+
+    for layer_idx, layer in enumerate(layers):
+        for block_name in ("self_attn", "linear_attn", "mlp"):
+            block = getattr(layer, block_name, None)
+            if block is None:
+                continue
+            for child_name, child_mod in list(block.named_children()):
+                full_name = f"{prefix}.{layer_idx}.{block_name}.{child_name}"
+                if block_name == "linear_attn" and child_name in DELTANET_EXCLUDED:
+                    skipped_deltanet_ab.append(full_name)
+                    continue
+                role = _classify_target_linear(block_name, child_name)
+                if role is None:
+                    continue
+                if isinstance(child_mod, PrefixLatchedLoRALinear):
+                    continue
+                if not isinstance(child_mod, nn.Linear):
+                    continue
+                wrapped = PrefixLatchedLoRALinear(
+                    child_mod,
+                    rank=rank,
+                    alpha=alpha,
+                    dropout=dropout,
+                    module_role=role,
+                )
+                setattr(block, child_name, wrapped)
+                injected.append(
+                    {
+                        "name": full_name,
+                        "role": role,
+                        "in_features": wrapped.in_features,
+                        "out_features": wrapped.out_features,
+                        "rank": wrapped.rank,
+                        "lora_params": int(wrapped.lora_A.numel() + wrapped.lora_B.numel()),
+                    }
+                )
+
+    return audit_injected_modules(model, injected_hint=injected, skipped_deltanet_hint=skipped_deltanet_ab)
+
+
+def audit_injected_modules(
+    model: nn.Module,
+    *,
+    injected_hint: Sequence[dict[str, Any]] | None = None,
+    skipped_deltanet_hint: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Audit all LoRA modules, trainable parameter counts, and strict exclusion invariants."""
+    role_counts: dict[str, int] = {"full_attn": 0, "deltanet": 0, "mlp": 0, "other": 0}
+    role_params: dict[str, int] = {"full_attn": 0, "deltanet": 0, "mlp": 0, "other": 0}
+    wrapped_names: list[str] = []
+    forbidden_hits: list[str] = []
+
+    for name, mod in model.named_modules():
+        if isinstance(mod, PrefixLatchedLoRALinear):
+            wrapped_names.append(name)
+            role = mod.module_role if mod.module_role in role_counts else "other"
+            role_counts[role] += 1
+            role_params[role] += int(mod.lora_A.numel() + mod.lora_B.numel())
+            lower = name.lower()
+            if any(tok in lower for tok in FORBIDDEN_SUBTREE_TOKENS):
+                forbidden_hits.append(name)
+            if any(lower.endswith("." + exc) for exc in DELTANET_EXCLUDED):
+                forbidden_hits.append(name)
+
+    trainable_params = 0
+    total_params = 0
+    non_lora_trainable: list[str] = []
+    for pname, p in model.named_parameters():
+        n = int(p.numel())
+        total_params += n
+        if p.requires_grad:
+            trainable_params += n
+            if not (pname.endswith(".lora_A") or pname.endswith(".lora_B")):
+                non_lora_trainable.append(pname)
+
+    return {
+        "num_wrapped_modules": len(wrapped_names),
+        "role_module_counts": role_counts,
+        "role_lora_params": role_params,
+        "total_lora_params": sum(role_params.values()),
+        "total_trainable_params": trainable_params,
+        "total_model_params": total_params,
+        "forbidden_wrapped_hits": forbidden_hits,
+        "non_lora_trainable_params": non_lora_trainable,
+        "skipped_deltanet_excluded": list(skipped_deltanet_hint or ()),
+        "wrapped_module_names_sample": wrapped_names[:12],
+        "audit_passed": (len(forbidden_hits) == 0 and len(non_lora_trainable) == 0 and len(wrapped_names) > 0),
+    }
+
+
+def lora_parameters(model: nn.Module) -> list[nn.Parameter]:
+    """Return all trainable ``lora_A`` and ``lora_B`` parameters in deterministic order."""
+    params: list[nn.Parameter] = []
+    for mod in model.modules():
+        if isinstance(mod, PrefixLatchedLoRALinear):
+            params.append(mod.lora_A)
+            params.append(mod.lora_B)
+    return params
+
+
+class ConversationSignalSession:
+    """Explicit cache-isolated conversation session managing attachment hashes & causal latch."""
+
+    def __init__(
+        self,
+        *,
+        model_revision: str,
+        adapter_revision: str,
+        gate_mode: GateMode = "prefix_latched",
+    ) -> None:
+        if gate_mode not in VALID_GATE_MODES:
+            raise ValueError(f"Invalid gate_mode={gate_mode!r}")
+        self.model_revision = str(model_revision)
+        self.adapter_revision = str(adapter_revision)
+        self.gate_mode: GateMode = gate_mode
+        self.attachment_hashes: list[str] = []
+        self.latched: bool = False
+        self.past_key_values: Any = None
+        self.cache_invalidations: int = 0
+
+    @property
+    def cache_key(self) -> CacheIdentityKey:
+        return CacheIdentityKey(
+            model_revision=self.model_revision,
+            adapter_revision=self.adapter_revision,
+            gate_mode=self.gate_mode,
+            attachment_hashes=tuple(self.attachment_hashes),
+        )
+
+    def reset_cache(self) -> None:
+        self.past_key_values = None
+        self.latched = False
+        self.cache_invalidations += 1
+
+    def append_attachment(self, attachment_hash: str) -> CacheIdentityKey:
+        """Append a new signal attachment in causal order (existing pre-signal prefix remains valid)."""
+        self.attachment_hashes.append(str(attachment_hash))
+        return self.cache_key
+
+    def replace_attachment(self, index: int, new_attachment_hash: str) -> CacheIdentityKey:
+        """Replace a previously attached signal; MUST invalidate KV/DeltaNet cache."""
+        if not (0 <= index < len(self.attachment_hashes)):
+            raise IndexError(f"Attachment index {index} out of range (len={len(self.attachment_hashes)})")
+        self.attachment_hashes[index] = str(new_attachment_hash)
+        self.reset_cache()
+        return self.cache_key
+
+    def set_gate_mode(self, new_mode: GateMode) -> CacheIdentityKey:
+        if new_mode not in VALID_GATE_MODES:
+            raise ValueError(f"Invalid gate_mode={new_mode!r}")
+        if new_mode != self.gate_mode:
+            self.gate_mode = new_mode
+            self.reset_cache()
+        return self.cache_key
+
+
+# ---------------------------------------------------------------------------
+# Stateful Hybrid Attention + Gated DeltaNet Mock for Exhaustive CPU Verification
+# ---------------------------------------------------------------------------
+class _StatefulMockFullAttn(nn.Module):
+    """Causal multi-head self-attention with exact incremental KV cache."""
+
+    def __init__(self, hidden_size: int, num_heads: int = 4) -> None:
+        super().__init__()
+        assert hidden_size % num_heads == 0
+        self.hidden_size = hidden_size
+        self.num_heads = num_heads
+        self.head_dim = hidden_size // num_heads
+        self.q_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.k_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.v_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.o_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+
+    def forward(
+        self,
+        x: torch.Tensor,
+        past_kv: tuple[torch.Tensor, torch.Tensor] | None = None,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
+        bsz, seqlen, _ = x.shape
+        q = self.q_proj(x).view(bsz, seqlen, self.num_heads, self.head_dim).transpose(1, 2)
+        k = self.k_proj(x).view(bsz, seqlen, self.num_heads, self.head_dim).transpose(1, 2)
+        v = self.v_proj(x).view(bsz, seqlen, self.num_heads, self.head_dim).transpose(1, 2)
+        past_len = 0
+        if past_kv is not None:
+            past_len = past_kv[0].shape[2]
+            k = torch.cat([past_kv[0], k], dim=2)
+            v = torch.cat([past_kv[1], v], dim=2)
+        total_len = k.shape[2]
+        scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(float(self.head_dim))
+        # Strict causal mask for positions [past_len .. past_len + seqlen - 1]
+        q_pos = torch.arange(past_len, past_len + seqlen, device=x.device).unsqueeze(1)
+        k_pos = torch.arange(total_len, device=x.device).unsqueeze(0)
+        causal_mask = k_pos <= q_pos
+        scores = scores.masked_fill(~causal_mask.view(1, 1, seqlen, total_len), float("-inf"))
+        attn = torch.softmax(scores.float(), dim=-1).to(dtype=x.dtype)
+        ctx = torch.matmul(attn, v).transpose(1, 2).contiguous().view(bsz, seqlen, self.hidden_size)
+        return self.o_proj(ctx), (k, v)
+
+
+class _StatefulMockDeltaNet(nn.Module):
+    """Stateful Gated DeltaNet mock with conv history + recurrent matrix state S_t + a/b decay gates."""
+
+    def __init__(self, hidden_size: int, num_heads: int = 4, conv_kernel: int = 4) -> None:
+        super().__init__()
+        assert hidden_size % num_heads == 0
+        self.hidden_size = hidden_size
+        self.num_heads = num_heads
+        self.head_dim = hidden_size // num_heads
+        self.conv_kernel = conv_kernel
+        self.in_proj_qkv = nn.Linear(hidden_size, 3 * hidden_size, bias=False)
+        self.in_proj_z = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.in_proj_a = nn.Linear(hidden_size, num_heads, bias=False)
+        self.in_proj_b = nn.Linear(hidden_size, num_heads, bias=False)
+        self.out_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.conv1d = nn.Conv1d(
+            3 * hidden_size,
+            3 * hidden_size,
+            kernel_size=conv_kernel,
+            groups=3 * hidden_size,
+            bias=False,
+        )
+
+    def forward(
+        self,
+        x: torch.Tensor,
+        past_state: tuple[torch.Tensor, torch.Tensor] | None = None,
+    ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
+        bsz, seqlen, _ = x.shape
+        raw_qkv = self.in_proj_qkv(x)  # (B, S, 3D)
+        z_gate = torch.sigmoid(self.in_proj_z(x))  # (B, S, D)
+        alpha_decay = torch.sigmoid(self.in_proj_a(x))  # (B, S, H)
+        beta_write = torch.sigmoid(self.in_proj_b(x))   # (B, S, H)
+
+        if past_state is None:
+            conv_buf = torch.zeros((bsz, 3 * self.hidden_size, self.conv_kernel - 1), dtype=x.dtype, device=x.device)
+            rec_s = torch.zeros((bsz, self.num_heads, self.head_dim, self.head_dim), dtype=torch.float32, device=x.device)
+        else:
+            conv_buf, rec_s = past_state
+
+        qkv_t = raw_qkv.transpose(1, 2)  # (B, 3D, S)
+        conv_in = torch.cat([conv_buf, qkv_t], dim=2)
+        conv_out = F.silu(self.conv1d(conv_in)).transpose(1, 2)  # (B, S, 3D)
+        new_conv_buf = conv_in[:, :, -(self.conv_kernel - 1) :].contiguous()
+
+        q_all, k_all, v_all = conv_out.chunk(3, dim=-1)
+        q_all = F.normalize(q_all.view(bsz, seqlen, self.num_heads, self.head_dim).float(), dim=-1)
+        k_all = F.normalize(k_all.view(bsz, seqlen, self.num_heads, self.head_dim).float(), dim=-1)
+        v_all = v_all.view(bsz, seqlen, self.num_heads, self.head_dim).float()
+
+        s_cur = rec_s
+        outs: list[torch.Tensor] = []
+        for t in range(seqlen):
+            qt = q_all[:, t]  # (B, H, Dh)
+            kt = k_all[:, t]
+            vt = v_all[:, t]
+            at = alpha_decay[:, t].float().view(bsz, self.num_heads, 1, 1)
+            bt = beta_write[:, t].float().view(bsz, self.num_heads, 1, 1)
+            # Delta rule update: S_t = a_t * S_{t-1} + b_t * (v_t - S_{t-1} k_t) k_t^T
+            pred_v = torch.einsum("bhij,bhj->bhi", s_cur, kt)
+            delta_v = vt - pred_v
+            s_cur = at * s_cur + bt * torch.einsum("bhi,bhj->bhij", delta_v, kt)
+            yt = torch.einsum("bhij,bhj->bhi", s_cur, qt)
+            outs.append(yt.reshape(bsz, self.hidden_size))
+        y_seq = torch.stack(outs, dim=1).to(dtype=x.dtype) * z_gate
+        return self.out_proj(y_seq), (new_conv_buf, s_cur)
+
+
+class _StatefulMockMLP(nn.Module):
+    def __init__(self, hidden_size: int, intermediate_size: int) -> None:
+        super().__init__()
+        self.gate_proj = nn.Linear(hidden_size, intermediate_size, bias=False)
+        self.up_proj = nn.Linear(hidden_size, intermediate_size, bias=False)
+        self.down_proj = nn.Linear(intermediate_size, hidden_size, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.down_proj(F.silu(self.gate_proj(x)) * self.up_proj(x))
+
+
+class _StatefulMockDecoderLayer(nn.Module):
+    def __init__(self, hidden_size: int, intermediate_size: int, is_full_attn: bool) -> None:
+        super().__init__()
+        self.is_full_attn = is_full_attn
+        self.input_layernorm = nn.RMSNorm(hidden_size, eps=1e-6)
+        self.post_attention_layernorm = nn.RMSNorm(hidden_size, eps=1e-6)
+        if is_full_attn:
+            self.self_attn = _StatefulMockFullAttn(hidden_size)
+        else:
+            self.linear_attn = _StatefulMockDeltaNet(hidden_size)
+        self.mlp = _StatefulMockMLP(hidden_size, intermediate_size)
+
+    def forward(self, x: torch.Tensor, past_layer_state: Any = None) -> tuple[torch.Tensor, Any]:
+        h = self.input_layernorm(x)
+        if self.is_full_attn:
+            attn_out, new_state = self.self_attn(h, past_kv=past_layer_state)
+        else:
+            attn_out, new_state = self.linear_attn(h, past_state=past_layer_state)
+        x = x + attn_out
+        x = x + self.mlp(self.post_attention_layernorm(x))
+        return x, new_state
+
+
+class _DummyVisionTower(nn.Module):
+    """Dummy vision encoder verifying LoRA injection NEVER touches vision subtrees."""
+
+    def __init__(self, hidden_size: int) -> None:
+        super().__init__()
+        self.q_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+        self.gate_proj = nn.Linear(hidden_size, hidden_size, bias=False)
+
+
+class TinyHybridQwen35(nn.Module):
+    """Stateful 4-layer (3 DeltaNet + 1 Full-Attn) mock mirroring Qwen3_5ForConditionalGeneration."""
+
+    def __init__(
+        self,
+        vocab_size: int = 512,
+        hidden_size: int = 320,
+        intermediate_size: int = 640,
+        num_layers: int = 4,
+    ) -> None:
+        super().__init__()
+        self.vocab_size = vocab_size
+        self.hidden_size = hidden_size
+
+        class _LanguageModel(nn.Module):
+            def __init__(self) -> None:
+                super().__init__()
+                self.embed_tokens = nn.Embedding(vocab_size, hidden_size)
+                # Mirror Qwen3.5 3:1 DeltaNet:FullAttn ratio -> last layer of each 4-block is FullAttn
+                self.layers = nn.ModuleList(
+                    [
+                        _StatefulMockDecoderLayer(hidden_size, intermediate_size, is_full_attn=((i + 1) % 4 == 0))
+                        for i in range(num_layers)
+                    ]
+                )
+                self.norm = nn.RMSNorm(hidden_size, eps=1e-6)
+
+        class _OuterModel(nn.Module):
+            def __init__(self) -> None:
+                super().__init__()
+                self.language_model = _LanguageModel()
+                self.visual = _DummyVisionTower(hidden_size)
+
+        self.model = _OuterModel()
+        self.lm_head = nn.Linear(hidden_size, vocab_size, bias=False)
+
+    def get_input_embeddings(self) -> nn.Embedding:
+        return self.model.language_model.embed_tokens
+
+    def forward(
+        self,
+        *,
+        input_ids: torch.Tensor | None = None,
+        inputs_embeds: torch.Tensor | None = None,
+        past_key_values: list[Any] | None = None,
+        use_cache: bool = True,
+    ) -> dict[str, Any]:
+        if inputs_embeds is None:
+            if input_ids is None:
+                raise ValueError("Provide input_ids or inputs_embeds")
+            h = self.model.language_model.embed_tokens(input_ids)
+        else:
+            h = inputs_embeds
+
+        new_cache: list[Any] = []
+        for idx, layer in enumerate(self.model.language_model.layers):
+            pst = None if past_key_values is None else past_key_values[idx]
+            h, nst = layer(h, past_layer_state=pst)
+            if use_cache:
+                new_cache.append(nst)
+        h = self.model.language_model.norm(h)
+        logits = self.lm_head(h)
+        return {
+            "logits": logits,
+            "past_key_values": new_cache if use_cache else None,
+        }
