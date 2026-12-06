@@ -1,0 +1,11 @@
+{
+  "cases": 5000,
+  "relative_noise": 0.06,
+  "identity_checks": "<1e-11",
+  "amplitude_bound_fraction": 0.790218,
+  "phase_bound_fraction": 0.71578,
+  "exact_examples": {
+    "symmetric": "1/3",
+    "amplitude_tilt": "0 for cross-product, log(2) per adjacent ratio"
+  }
+}

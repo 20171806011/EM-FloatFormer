@@ -1,0 +1,5 @@
+'Orbit.constant_gain' depends on axioms: [propext, Quot.sound]
+'Orbit.affine_phase' depends on axioms: [propext, Quot.sound]
+'Orbit.affine_phase_invisible' depends on axioms: [propext, Quot.sound]
+'Orbit.real_tilt' depends on axioms: [propext]
+'Orbit.symmetric_cross_products' does not depend on any axioms
