@@ -1,14 +1,28 @@
 {
-  "schema": "stage14a_colab_launcher_meta_v1",
-  "started_utc": "2026-12-06T00:57:01.729127+00:00",
-  "finished_utc": "2026-12-06T01:02:14.880307+00:00",
-  "gpu_tier": "REUSED_BF16",
+  "schema": "stage14a_colab_launcher_meta_v2",
+  "started_utc": "2026-12-06T02:08:23.193821+00:00",
+  "finished_utc": "2026-12-06T02:18:27.409136+00:00",
+  "gpu_tier": "L4",
+  "drive_mounted": false,
   "out_dir_rel": "research/stage14_open_signal/results_stage14a_gpu",
-  "remote_rc": 1,
+  "download_ok": true,
+  "remote_rc": 0,
+  "report_present": true,
+  "telemetry_present": true,
+  "launcher_rc": 0,
   "probe_log": [
     {
-      "pool": "REUSED",
-      "status": "REUSED_EXISTING_SESSION"
+      "round": "1",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "41.4",
+      "note": "465adde7........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "PROVISIONED",
+      "elapsed_s": "6.2"
     }
   ]
 }

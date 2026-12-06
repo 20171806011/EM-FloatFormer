@@ -1,0 +1,41 @@
+{
+  "schema": "stage14a_step5_telemetry_v1",
+  "generated_utc": "2026-12-06T02:18:18.175429+00:00",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "gpu_name": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.0",
+  "kernel_probe": {
+    "causal_conv1d_installed": false,
+    "causal_conv1d_version": null,
+    "flash_linear_attention_installed": false,
+    "flash_linear_attention_version": null,
+    "qwen3_5_kernel_bindings": {
+      "causal_conv1d_fn": true,
+      "causal_conv1d_update": true,
+      "chunk_gated_delta_rule": false,
+      "fused_recurrent_gated_delta_rule": false
+    }
+  },
+  "clean_text_256_bypass": {
+    "passed": true,
+    "matched_step_hashes": 528,
+    "total_step_checks": 528,
+    "batch0_max_abs_diff": 0.0,
+    "batch0_max_kl": 0.0
+  },
+  "stage14b_15_train_microbench": {
+    "seq_len": 2048,
+    "supervised_answer_tokens": 128,
+    "warmup_steps": 10,
+    "timed_steps": 30,
+    "timed_wall_s": 179.92,
+    "tokens_per_sec": 341.5,
+    "peak_vram_gb": 10.08,
+    "vram_headroom_gb": 11.95,
+    "post_30step_isometry_err": 5.766299295828503e-07,
+    "passed": true
+  }
+}

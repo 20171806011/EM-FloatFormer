@@ -17,6 +17,8 @@ import argparse
 import datetime as dt
 import gc
 import hashlib
+import importlib
+import importlib.metadata
 import json
 import math
 import time
@@ -251,6 +253,43 @@ def _chunked_vocab_ce_loss(
     return loss_acc / float(total_n)
 
 
+def _probe_fast_kernels() -> dict[str, Any]:
+    """Inspect optional fast kernel packages and Qwen3.5 modeling kernel bindings."""
+    out: dict[str, Any] = {}
+    for key, dist_name in (
+        ("causal_conv1d", "causal-conv1d"),
+        ("flash_linear_attention", "flash-linear-attention"),
+    ):
+        try:
+            ver = importlib.metadata.version(dist_name)
+            out[f"{key}_installed"] = True
+            out[f"{key}_version"] = str(ver)
+        except Exception:
+            out[f"{key}_installed"] = False
+            out[f"{key}_version"] = None
+
+    bindings: dict[str, bool] = {}
+    try:
+        mod = importlib.import_module("transformers.models.qwen3_5.modeling_qwen3_5")
+        for fn_name in (
+            "causal_conv1d_fn",
+            "causal_conv1d_update",
+            "chunk_gated_delta_rule",
+            "fused_recurrent_gated_delta_rule",
+        ):
+            bindings[fn_name] = getattr(mod, fn_name, None) is not None
+    except Exception:
+        for fn_name in (
+            "causal_conv1d_fn",
+            "causal_conv1d_update",
+            "chunk_gated_delta_rule",
+            "fused_recurrent_gated_delta_rule",
+        ):
+            bindings[fn_name] = False
+    out["qwen3_5_kernel_bindings"] = bindings
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Real Qwen/Qwen3.5-4B Stage 14A BF16 Verification")
     ap.add_argument("--output-dir", type=str, required=True)
@@ -279,6 +318,9 @@ def main(argv: list[str] | None = None) -> int:
 
     from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
     import transformers
+
+    kernel_probe = _probe_fast_kernels()
+    print(f"[Stage14A-GPU] Kernels: {json.dumps(kernel_probe)}", flush=True)
 
     print(f"[Stage14A-GPU] Loading pinned {PINNED_MODEL_ID} @ {PINNED_REVISION[:10]} in BF16...", flush=True)
     t_load = time.perf_counter()
@@ -766,6 +808,7 @@ def main(argv: list[str] | None = None) -> int:
         "vram_gb": vram_gb,
         "torch_version": torch.__version__,
         "transformers_version": transformers.__version__,
+        "kernel_probe": kernel_probe,
         "load_s": load_s,
         "total_elapsed_s": round(time.perf_counter() - t_start, 2),
         "native_embed_norm_stats": emb_norm_stats,
@@ -778,7 +821,33 @@ def main(argv: list[str] | None = None) -> int:
     }
     out_file = out_dir / "stage14a_qwen_report.json"
     out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"[Stage14A-GPU] ALL_PASSED={all_passed} ({report['total_elapsed_s']}s) -> {out_file.name}", flush=True)
+
+    step5_telemetry = {
+        "schema": "stage14a_step5_telemetry_v1",
+        "generated_utc": report["generated_utc"],
+        "model_id": PINNED_MODEL_ID,
+        "model_revision": PINNED_REVISION,
+        "gpu_name": gpu_name,
+        "vram_gb": vram_gb,
+        "torch_version": torch.__version__,
+        "transformers_version": transformers.__version__,
+        "kernel_probe": kernel_probe,
+        "clean_text_256_bypass": {
+            "passed": bypass_report["passed"],
+            "matched_step_hashes": bypass_report["bitwise_exact_matches"],
+            "total_step_checks": bypass_report["total_full_logit_tensor_checks"],
+            "batch0_max_abs_diff": bypass_report["batch0_max_abs_diff"],
+            "batch0_max_kl": bypass_report["batch0_max_kl"],
+        },
+        "stage14b_15_train_microbench": bench_report,
+    }
+    telemetry_file = out_dir / "stage14a_step5_telemetry.json"
+    telemetry_file.write_text(json.dumps(step5_telemetry, indent=2), encoding="utf-8")
+
+    print(
+        f"[Stage14A-GPU] ALL_PASSED={all_passed} ({report['total_elapsed_s']}s) -> {out_file.name}, {telemetry_file.name}",
+        flush=True,
+    )
     return 0 if all_passed else 1
 
 

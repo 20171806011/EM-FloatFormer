@@ -21,6 +21,7 @@ import contextlib
 import contextvars
 import hashlib
 import math
+import threading
 from dataclasses import dataclass
 from typing import Any, Iterator, Literal, Sequence
 
@@ -115,14 +116,23 @@ class ModalityGateState:
         raise ValueError(f"Unsupported input tensor ndim={x.ndim}")
 
 
-_ACTIVE_GATE_STATE: contextvars.ContextVar[ModalityGateState | None] = contextvars.ContextVar(
+_UNSET: Any = object()
+_ACTIVE_GATE_STATE: contextvars.ContextVar[Any] = contextvars.ContextVar(
     "stage14_active_modality_gate_state",
-    default=None,
+    default=_UNSET,
 )
+_ACTIVE_GATE_LOCK = threading.RLock()
+_ACTIVE_GATE_FALLBACK_STACK: list[ModalityGateState | None] = []
 
 
 def get_active_gate_state() -> ModalityGateState | None:
-    return _ACTIVE_GATE_STATE.get()
+    val = _ACTIVE_GATE_STATE.get()
+    if val is not _UNSET:
+        return val
+    with _ACTIVE_GATE_LOCK:
+        if _ACTIVE_GATE_FALLBACK_STACK:
+            return _ACTIVE_GATE_FALLBACK_STACK[-1]
+    return None
 
 
 def build_causal_gate_mask(
@@ -184,12 +194,22 @@ def modality_gate_context(state: ModalityGateState | None) -> Iterator[None]:
 
     IMPORTANT: When activation / gradient checkpointing is enabled, ``loss.backward()`` MUST
     execute inside the same ``modality_gate_context(state)`` block so checkpoint recomputation
-    observes the exact same gate mask as the original forward pass.
+    observes the exact same gate mask as the original forward pass. Also maintains a thread-safe
+    fallback stack so PyTorch CUDA autograd worker threads (which do not inherit Python
+    ``contextvars``) observe the active gate state during checkpoint recomputation.
     """
     token = _ACTIVE_GATE_STATE.set(state)
+    with _ACTIVE_GATE_LOCK:
+        _ACTIVE_GATE_FALLBACK_STACK.append(state)
+        stack_idx = len(_ACTIVE_GATE_FALLBACK_STACK) - 1
     try:
         yield
     finally:
+        with _ACTIVE_GATE_LOCK:
+            if stack_idx < len(_ACTIVE_GATE_FALLBACK_STACK) and _ACTIVE_GATE_FALLBACK_STACK[stack_idx] is state:
+                _ACTIVE_GATE_FALLBACK_STACK.pop(stack_idx)
+            elif _ACTIVE_GATE_FALLBACK_STACK:
+                _ACTIVE_GATE_FALLBACK_STACK.pop()
         _ACTIVE_GATE_STATE.reset(token)
 
 

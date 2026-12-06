@@ -771,6 +771,25 @@ class CSIMetadata:
     subcarrier_spacing_hz: float | None = None
     center_freq_hz: float | None = None
     phase_reference_calibrated: bool = False
+    relative_packet_times_s: tuple[float, ...] | None = None
+    antenna_indices: tuple[int, ...] | None = None
+
+    def to_allowlist_dict(self) -> dict[str, Any]:
+        return {
+            "num_antennas": int(self.num_antennas),
+            "num_subcarriers": int(self.num_subcarriers),
+            "num_packets": int(self.num_packets),
+            "bandwidth_hz": None if self.bandwidth_hz is None else float(self.bandwidth_hz),
+            "subcarrier_spacing_hz": None if self.subcarrier_spacing_hz is None else float(self.subcarrier_spacing_hz),
+            "center_freq_hz": None if self.center_freq_hz is None else float(self.center_freq_hz),
+            "phase_reference_calibrated": bool(self.phase_reference_calibrated),
+            "relative_packet_times_s": None
+            if self.relative_packet_times_s is None
+            else [float(t) for t in self.relative_packet_times_s],
+            "antenna_indices": None
+            if self.antenna_indices is None
+            else [int(a) for a in self.antenna_indices],
+        }
 
 
 class TypedCSIEncoder(nn.Module):
