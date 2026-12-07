@@ -1,0 +1,8 @@
+'Corruption.costs_one_report' depends on axioms: [propext, Quot.sound]
+'Corruption.coupled_answer' depends on axioms: [propext, Quot.sound]
+'Corruption.prefix_coupled' depends on axioms: [propext, Quot.sound]
+'Corruption.truthful_prefix_determines_target' depends on axioms: [propext, Quot.sound]
+'Corruption.majority_after_corruption' depends on axioms: [propext, Quot.sound]
+'Corruption.ambiguous_majority_consumes_half' depends on axioms: [propext, Quot.sound]
+'Corruption.two_ambiguities_impossible' depends on axioms: [propext, Quot.sound]
+'Corruption.last_completion_remaining' depends on axioms: [propext, Quot.sound]
