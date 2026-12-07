@@ -1,0 +1,3 @@
+'RelativeGain.common_offset' depends on axioms: [propext, Quot.sound]
+'RelativeGain.gain_of_one_view_remains' depends on axioms: [propext, Quot.sound]
+'RelativeGain.two_tone_shape_erases_view_gain' depends on axioms: [propext, Quot.sound]
