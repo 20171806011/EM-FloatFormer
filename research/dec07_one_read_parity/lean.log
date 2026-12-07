@@ -1,0 +1,13 @@
+'OneRead.dot_add_right' depends on axioms: [propext]
+'OneRead.dot_pull' depends on axioms: [propext, Quot.sound]
+'OneRead.normalized_read' depends on axioms: [propext, Quot.sound]
+'OneRead.one_coordinate_decodes' depends on axioms: [propext, Quot.sound]
+'OneRead.zero_pull_no_read' depends on axioms: [propext, Quot.sound]
+'OneRead.pattern_slot_injective' does not depend on any axioms
+'OneRead.dot_unit' depends on axioms: [propext, Quot.sound]
+'OneRead.pairwise_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRead.rank_budget' depends on axioms: [propext]
+'OneRead.cache_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneRead.equal_read_translated' depends on axioms: [propext]
+'OneRead.parity_changes_translated' depends on axioms: [propext]
+'OneRead.obstruction_on_fixed_path' depends on axioms: [propext]
