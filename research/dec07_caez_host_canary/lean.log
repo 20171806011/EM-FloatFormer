@@ -1,0 +1,3 @@
+'GainCanary.reverse_non_tied' depends on axioms: [propext, Quot.sound]
+'GainCanary.switch_query_non_tied' depends on axioms: [propext, Quot.sound]
+'GainCanary.irrelevant_slots_preserve' does not depend on any axioms
