@@ -1,0 +1,6 @@
+'Design.gram_values' does not depend on any axioms
+'Design.candidates_count' does not depend on any axioms
+'Design.exact_candidate_lower' does not depend on any axioms
+'Design.selected_attains' does not depend on any axioms
+'Design.annihilated_calibration' depends on axioms: [propext]
+'Design.displacement' depends on axioms: [propext, Quot.sound]
