@@ -1,0 +1,13 @@
+'Panel.mass_mono' depends on axioms: [propext, Quot.sound]
+'Panel.old_event_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.changed_row_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.changed_row_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.unchanged_row_zero' depends on axioms: [propext, Quot.sound]
+'Panel.finite_aggregate' depends on axioms: [propext, Quot.sound]
+'Panel.example_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.strict_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.each_bit_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.panel_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.joint_mode_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Panel.margins_hide_flip_sign' does not depend on any axioms
+'Panel.retaining_old_cannot_hurt' depends on axioms: [propext]

@@ -1,0 +1,23 @@
+{
+  "example": {
+    "5": {
+      "each_bit_gain": "1/10",
+      "panel_drop": "1/10"
+    },
+    "10": {
+      "each_bit_gain": "1/20",
+      "panel_drop": "3/10"
+    },
+    "100": {
+      "each_bit_gain": "1/200",
+      "panel_drop": "12/25"
+    },
+    "10000": {
+      "each_bit_gain": "1/20000",
+      "panel_drop": "2499/5000"
+    }
+  },
+  "max_strict_example_drop_at_small_sizes": "4/11",
+  "strict_gain_tables": 99424,
+  "tables": 523275
+}
