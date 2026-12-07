@@ -1,0 +1,2507 @@
+{
+  "uji_previous_split": {
+    "n": 714,
+    "counts": {
+      "mask8": {
+        "correct": 602,
+        "answered": 714
+      },
+      "8x8": {
+        "correct": 654,
+        "answered": 714
+      },
+      "8x16": {
+        "correct": 651,
+        "answered": 714
+      },
+      "mask16": {
+        "correct": 562,
+        "answered": 714
+      },
+      "16x8": {
+        "correct": 602,
+        "answered": 714
+      },
+      "16x16": {
+        "correct": 621,
+        "answered": 714
+      }
+    },
+    "shortlist_true_label": [
+      714,
+      714
+    ],
+    "shortlist_median_size": [
+      512.0,
+      512.0
+    ],
+    "gained_lost": {
+      "8x8->16x16": [
+        22,
+        55
+      ],
+      "8x8->8x16": [
+        3,
+        6
+      ],
+      "8x8->16x8": [
+        19,
+        71
+      ],
+      "16x8->16x16": [
+        27,
+        8
+      ],
+      "8x16->16x16": [
+        27,
+        57
+      ],
+      "mask8->mask16": [
+        43,
+        83
+      ],
+      "mask8->8x8": [
+        57,
+        5
+      ],
+      "mask16->16x16": [
+        62,
+        3
+      ]
+    }
+  },
+  "leave_device": {
+    "all": {
+      "n": 4648,
+      "counts": {
+        "mask8": {
+          "correct": 3798,
+          "answered": 4636
+        },
+        "8x8": {
+          "correct": 3950,
+          "answered": 4636
+        },
+        "8x16": {
+          "correct": 3926,
+          "answered": 4636
+        },
+        "mask16": {
+          "correct": 3963,
+          "answered": 4648
+        },
+        "16x8": {
+          "correct": 4045,
+          "answered": 4648
+        },
+        "16x16": {
+          "correct": 4086,
+          "answered": 4648
+        }
+      },
+      "shortlist_true_label": [
+        4626,
+        4646
+      ],
+      "shortlist_median_size": [
+        376.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          392,
+          256
+        ],
+        "8x8->8x16": [
+          56,
+          80
+        ],
+        "8x8->16x8": [
+          394,
+          299
+        ],
+        "16x8->16x16": [
+          118,
+          77
+        ],
+        "8x16->16x16": [
+          411,
+          251
+        ],
+        "mask8->mask16": [
+          497,
+          332
+        ],
+        "mask8->8x8": [
+          323,
+          171
+        ],
+        "mask16->16x16": [
+          225,
+          102
+        ]
+      }
+    },
+    "stable_size": {
+      "n": 4631,
+      "counts": {
+        "mask8": {
+          "correct": 3789,
+          "answered": 4619
+        },
+        "8x8": {
+          "correct": 3937,
+          "answered": 4619
+        },
+        "8x16": {
+          "correct": 3913,
+          "answered": 4619
+        },
+        "mask16": {
+          "correct": 3952,
+          "answered": 4631
+        },
+        "16x8": {
+          "correct": 4035,
+          "answered": 4631
+        },
+        "16x16": {
+          "correct": 4075,
+          "answered": 4631
+        }
+      },
+      "shortlist_true_label": [
+        4609,
+        4629
+      ],
+      "shortlist_median_size": [
+        376.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          389,
+          251
+        ],
+        "8x8->8x16": [
+          56,
+          80
+        ],
+        "8x8->16x8": [
+          392,
+          294
+        ],
+        "16x8->16x16": [
+          117,
+          77
+        ],
+        "8x16->16x16": [
+          408,
+          246
+        ],
+        "mask8->mask16": [
+          494,
+          331
+        ],
+        "mask8->8x8": [
+          318,
+          170
+        ],
+        "mask16->16x16": [
+          225,
+          102
+        ]
+      }
+    },
+    "group_01": {
+      "n": 790,
+      "counts": {
+        "mask8": {
+          "correct": 572,
+          "answered": 778
+        },
+        "8x8": {
+          "correct": 568,
+          "answered": 778
+        },
+        "8x16": {
+          "correct": 566,
+          "answered": 778
+        },
+        "mask16": {
+          "correct": 590,
+          "answered": 790
+        },
+        "16x8": {
+          "correct": 613,
+          "answered": 790
+        },
+        "16x16": {
+          "correct": 630,
+          "answered": 790
+        }
+      },
+      "shortlist_true_label": [
+        768,
+        790
+      ],
+      "shortlist_median_size": [
+        337.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          104,
+          42
+        ],
+        "8x8->8x16": [
+          22,
+          24
+        ],
+        "8x8->16x8": [
+          105,
+          60
+        ],
+        "16x8->16x16": [
+          44,
+          27
+        ],
+        "8x16->16x16": [
+          104,
+          40
+        ],
+        "mask8->mask16": [
+          95,
+          77
+        ],
+        "mask8->8x8": [
+          44,
+          48
+        ],
+        "mask16->16x16": [
+          70,
+          30
+        ]
+      }
+    },
+    "group_02": {
+      "n": 664,
+      "counts": {
+        "mask8": {
+          "correct": 554,
+          "answered": 664
+        },
+        "8x8": {
+          "correct": 583,
+          "answered": 664
+        },
+        "8x16": {
+          "correct": 585,
+          "answered": 664
+        },
+        "mask16": {
+          "correct": 581,
+          "answered": 664
+        },
+        "16x8": {
+          "correct": 591,
+          "answered": 664
+        },
+        "16x16": {
+          "correct": 594,
+          "answered": 664
+        }
+      },
+      "shortlist_true_label": [
+        664,
+        663
+      ],
+      "shortlist_median_size": [
+        326.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          52,
+          41
+        ],
+        "8x8->8x16": [
+          8,
+          6
+        ],
+        "8x8->16x8": [
+          52,
+          44
+        ],
+        "16x8->16x16": [
+          11,
+          8
+        ],
+        "8x16->16x16": [
+          51,
+          42
+        ],
+        "mask8->mask16": [
+          78,
+          51
+        ],
+        "mask8->8x8": [
+          55,
+          26
+        ],
+        "mask16->16x16": [
+          25,
+          12
+        ]
+      }
+    },
+    "group_03": {
+      "n": 415,
+      "counts": {
+        "mask8": {
+          "correct": 317,
+          "answered": 415
+        },
+        "8x8": {
+          "correct": 347,
+          "answered": 415
+        },
+        "8x16": {
+          "correct": 336,
+          "answered": 415
+        },
+        "mask16": {
+          "correct": 337,
+          "answered": 415
+        },
+        "16x8": {
+          "correct": 355,
+          "answered": 415
+        },
+        "16x16": {
+          "correct": 355,
+          "answered": 415
+        }
+      },
+      "shortlist_true_label": [
+        415,
+        415
+      ],
+      "shortlist_median_size": [
+        487.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          39,
+          31
+        ],
+        "8x8->8x16": [
+          1,
+          12
+        ],
+        "8x8->16x8": [
+          38,
+          30
+        ],
+        "16x8->16x16": [
+          8,
+          8
+        ],
+        "8x16->16x16": [
+          46,
+          27
+        ],
+        "mask8->mask16": [
+          57,
+          37
+        ],
+        "mask8->8x8": [
+          45,
+          15
+        ],
+        "mask16->16x16": [
+          30,
+          12
+        ]
+      }
+    },
+    "group_04": {
+      "n": 409,
+      "counts": {
+        "mask8": {
+          "correct": 334,
+          "answered": 409
+        },
+        "8x8": {
+          "correct": 360,
+          "answered": 409
+        },
+        "8x16": {
+          "correct": 361,
+          "answered": 409
+        },
+        "mask16": {
+          "correct": 348,
+          "answered": 409
+        },
+        "16x8": {
+          "correct": 359,
+          "answered": 409
+        },
+        "16x16": {
+          "correct": 364,
+          "answered": 409
+        }
+      },
+      "shortlist_true_label": [
+        409,
+        409
+      ],
+      "shortlist_median_size": [
+        409.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          34,
+          30
+        ],
+        "8x8->8x16": [
+          5,
+          4
+        ],
+        "8x8->16x8": [
+          35,
+          36
+        ],
+        "16x8->16x16": [
+          12,
+          7
+        ],
+        "8x16->16x16": [
+          32,
+          29
+        ],
+        "mask8->mask16": [
+          48,
+          34
+        ],
+        "mask8->8x8": [
+          40,
+          14
+        ],
+        "mask16->16x16": [
+          24,
+          8
+        ]
+      }
+    },
+    "group_05": {
+      "n": 399,
+      "counts": {
+        "mask8": {
+          "correct": 325,
+          "answered": 399
+        },
+        "8x8": {
+          "correct": 345,
+          "answered": 399
+        },
+        "8x16": {
+          "correct": 346,
+          "answered": 399
+        },
+        "mask16": {
+          "correct": 343,
+          "answered": 399
+        },
+        "16x8": {
+          "correct": 358,
+          "answered": 399
+        },
+        "16x16": {
+          "correct": 359,
+          "answered": 399
+        }
+      },
+      "shortlist_true_label": [
+        399,
+        399
+      ],
+      "shortlist_median_size": [
+        341.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          35,
+          21
+        ],
+        "8x8->8x16": [
+          7,
+          6
+        ],
+        "8x8->16x8": [
+          37,
+          24
+        ],
+        "16x8->16x16": [
+          7,
+          6
+        ],
+        "8x16->16x16": [
+          33,
+          20
+        ],
+        "mask8->mask16": [
+          53,
+          35
+        ],
+        "mask8->8x8": [
+          30,
+          10
+        ],
+        "mask16->16x16": [
+          23,
+          7
+        ]
+      }
+    },
+    "group_06": {
+      "n": 330,
+      "counts": {
+        "mask8": {
+          "correct": 268,
+          "answered": 330
+        },
+        "8x8": {
+          "correct": 282,
+          "answered": 330
+        },
+        "8x16": {
+          "correct": 282,
+          "answered": 330
+        },
+        "mask16": {
+          "correct": 288,
+          "answered": 330
+        },
+        "16x8": {
+          "correct": 284,
+          "answered": 330
+        },
+        "16x16": {
+          "correct": 290,
+          "answered": 330
+        }
+      },
+      "shortlist_true_label": [
+        330,
+        330
+      ],
+      "shortlist_median_size": [
+        374.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          27,
+          19
+        ],
+        "8x8->8x16": [
+          3,
+          3
+        ],
+        "8x8->16x8": [
+          24,
+          22
+        ],
+        "16x8->16x16": [
+          9,
+          3
+        ],
+        "8x16->16x16": [
+          28,
+          20
+        ],
+        "mask8->mask16": [
+          36,
+          16
+        ],
+        "mask8->8x8": [
+          21,
+          7
+        ],
+        "mask16->16x16": [
+          11,
+          9
+        ]
+      }
+    },
+    "group_07": {
+      "n": 295,
+      "counts": {
+        "mask8": {
+          "correct": 244,
+          "answered": 295
+        },
+        "8x8": {
+          "correct": 250,
+          "answered": 295
+        },
+        "8x16": {
+          "correct": 249,
+          "answered": 295
+        },
+        "mask16": {
+          "correct": 262,
+          "answered": 295
+        },
+        "16x8": {
+          "correct": 259,
+          "answered": 295
+        },
+        "16x16": {
+          "correct": 262,
+          "answered": 295
+        }
+      },
+      "shortlist_true_label": [
+        295,
+        295
+      ],
+      "shortlist_median_size": [
+        370.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          22,
+          10
+        ],
+        "8x8->8x16": [
+          3,
+          4
+        ],
+        "8x8->16x8": [
+          23,
+          14
+        ],
+        "16x8->16x16": [
+          6,
+          3
+        ],
+        "8x16->16x16": [
+          23,
+          10
+        ],
+        "mask8->mask16": [
+          26,
+          8
+        ],
+        "mask8->8x8": [
+          16,
+          10
+        ],
+        "mask16->16x16": [
+          4,
+          4
+        ]
+      }
+    },
+    "group_08": {
+      "n": 261,
+      "counts": {
+        "mask8": {
+          "correct": 220,
+          "answered": 261
+        },
+        "8x8": {
+          "correct": 230,
+          "answered": 261
+        },
+        "8x16": {
+          "correct": 225,
+          "answered": 261
+        },
+        "mask16": {
+          "correct": 218,
+          "answered": 261
+        },
+        "16x8": {
+          "correct": 225,
+          "answered": 261
+        },
+        "16x16": {
+          "correct": 227,
+          "answered": 261
+        }
+      },
+      "shortlist_true_label": [
+        261,
+        260
+      ],
+      "shortlist_median_size": [
+        464.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          15,
+          18
+        ],
+        "8x8->8x16": [
+          0,
+          5
+        ],
+        "8x8->16x8": [
+          16,
+          21
+        ],
+        "16x8->16x16": [
+          5,
+          3
+        ],
+        "8x16->16x16": [
+          19,
+          17
+        ],
+        "mask8->mask16": [
+          22,
+          24
+        ],
+        "mask8->8x8": [
+          19,
+          9
+        ],
+        "mask16->16x16": [
+          14,
+          5
+        ]
+      }
+    },
+    "group_09": {
+      "n": 203,
+      "counts": {
+        "mask8": {
+          "correct": 178,
+          "answered": 203
+        },
+        "8x8": {
+          "correct": 188,
+          "answered": 203
+        },
+        "8x16": {
+          "correct": 185,
+          "answered": 203
+        },
+        "mask16": {
+          "correct": 188,
+          "answered": 203
+        },
+        "16x8": {
+          "correct": 190,
+          "answered": 203
+        },
+        "16x16": {
+          "correct": 189,
+          "answered": 203
+        }
+      },
+      "shortlist_true_label": [
+        203,
+        203
+      ],
+      "shortlist_median_size": [
+        496.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          8,
+          7
+        ],
+        "8x8->8x16": [
+          0,
+          3
+        ],
+        "8x8->16x8": [
+          8,
+          6
+        ],
+        "16x8->16x16": [
+          1,
+          2
+        ],
+        "8x16->16x16": [
+          11,
+          7
+        ],
+        "mask8->mask16": [
+          18,
+          8
+        ],
+        "mask8->8x8": [
+          12,
+          2
+        ],
+        "mask16->16x16": [
+          4,
+          3
+        ]
+      }
+    },
+    "group_10": {
+      "n": 201,
+      "counts": {
+        "mask8": {
+          "correct": 192,
+          "answered": 201
+        },
+        "8x8": {
+          "correct": 189,
+          "answered": 201
+        },
+        "8x16": {
+          "correct": 189,
+          "answered": 201
+        },
+        "mask16": {
+          "correct": 185,
+          "answered": 201
+        },
+        "16x8": {
+          "correct": 187,
+          "answered": 201
+        },
+        "16x16": {
+          "correct": 190,
+          "answered": 201
+        }
+      },
+      "shortlist_true_label": [
+        201,
+        201
+      ],
+      "shortlist_median_size": [
+        302.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          7,
+          6
+        ],
+        "8x8->8x16": [
+          0,
+          0
+        ],
+        "8x8->16x8": [
+          8,
+          10
+        ],
+        "16x8->16x16": [
+          4,
+          1
+        ],
+        "8x16->16x16": [
+          7,
+          6
+        ],
+        "mask8->mask16": [
+          6,
+          13
+        ],
+        "mask8->8x8": [
+          4,
+          7
+        ],
+        "mask16->16x16": [
+          6,
+          1
+        ]
+      }
+    },
+    "group_11": {
+      "n": 183,
+      "counts": {
+        "mask8": {
+          "correct": 161,
+          "answered": 183
+        },
+        "8x8": {
+          "correct": 156,
+          "answered": 183
+        },
+        "8x16": {
+          "correct": 154,
+          "answered": 183
+        },
+        "mask16": {
+          "correct": 169,
+          "answered": 183
+        },
+        "16x8": {
+          "correct": 167,
+          "answered": 183
+        },
+        "16x16": {
+          "correct": 166,
+          "answered": 183
+        }
+      },
+      "shortlist_true_label": [
+        183,
+        183
+      ],
+      "shortlist_median_size": [
+        377.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          17,
+          7
+        ],
+        "8x8->8x16": [
+          2,
+          4
+        ],
+        "8x8->16x8": [
+          18,
+          7
+        ],
+        "16x8->16x16": [
+          2,
+          3
+        ],
+        "8x16->16x16": [
+          19,
+          7
+        ],
+        "mask8->mask16": [
+          15,
+          7
+        ],
+        "mask8->8x8": [
+          6,
+          11
+        ],
+        "mask16->16x16": [
+          2,
+          5
+        ]
+      }
+    },
+    "group_12": {
+      "n": 165,
+      "counts": {
+        "mask8": {
+          "correct": 150,
+          "answered": 165
+        },
+        "8x8": {
+          "correct": 154,
+          "answered": 165
+        },
+        "8x16": {
+          "correct": 150,
+          "answered": 165
+        },
+        "mask16": {
+          "correct": 154,
+          "answered": 165
+        },
+        "16x8": {
+          "correct": 157,
+          "answered": 165
+        },
+        "16x16": {
+          "correct": 157,
+          "answered": 165
+        }
+      },
+      "shortlist_true_label": [
+        165,
+        165
+      ],
+      "shortlist_median_size": [
+        357.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          7,
+          4
+        ],
+        "8x8->8x16": [
+          0,
+          4
+        ],
+        "8x8->16x8": [
+          6,
+          3
+        ],
+        "16x8->16x16": [
+          2,
+          2
+        ],
+        "8x16->16x16": [
+          11,
+          4
+        ],
+        "mask8->mask16": [
+          11,
+          7
+        ],
+        "mask8->8x8": [
+          5,
+          1
+        ],
+        "mask16->16x16": [
+          3,
+          0
+        ]
+      }
+    },
+    "group_13": {
+      "n": 139,
+      "counts": {
+        "mask8": {
+          "correct": 120,
+          "answered": 139
+        },
+        "8x8": {
+          "correct": 121,
+          "answered": 139
+        },
+        "8x16": {
+          "correct": 122,
+          "answered": 139
+        },
+        "mask16": {
+          "correct": 131,
+          "answered": 139
+        },
+        "16x8": {
+          "correct": 132,
+          "answered": 139
+        },
+        "16x16": {
+          "correct": 132,
+          "answered": 139
+        }
+      },
+      "shortlist_true_label": [
+        139,
+        139
+      ],
+      "shortlist_median_size": [
+        457.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          16,
+          5
+        ],
+        "8x8->8x16": [
+          3,
+          2
+        ],
+        "8x8->16x8": [
+          16,
+          5
+        ],
+        "16x8->16x16": [
+          2,
+          2
+        ],
+        "8x16->16x16": [
+          15,
+          5
+        ],
+        "mask8->mask16": [
+          16,
+          5
+        ],
+        "mask8->8x8": [
+          7,
+          6
+        ],
+        "mask16->16x16": [
+          5,
+          4
+        ]
+      }
+    },
+    "group_14": {
+      "n": 96,
+      "counts": {
+        "mask8": {
+          "correct": 90,
+          "answered": 96
+        },
+        "8x8": {
+          "correct": 94,
+          "answered": 96
+        },
+        "8x16": {
+          "correct": 95,
+          "answered": 96
+        },
+        "mask16": {
+          "correct": 89,
+          "answered": 96
+        },
+        "16x8": {
+          "correct": 90,
+          "answered": 96
+        },
+        "16x16": {
+          "correct": 90,
+          "answered": 96
+        }
+      },
+      "shortlist_true_label": [
+        96,
+        96
+      ],
+      "shortlist_median_size": [
+        399.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          1,
+          5
+        ],
+        "8x8->8x16": [
+          1,
+          0
+        ],
+        "8x8->16x8": [
+          1,
+          5
+        ],
+        "16x8->16x16": [
+          2,
+          2
+        ],
+        "8x16->16x16": [
+          1,
+          6
+        ],
+        "mask8->mask16": [
+          4,
+          5
+        ],
+        "mask8->8x8": [
+          6,
+          2
+        ],
+        "mask16->16x16": [
+          2,
+          1
+        ]
+      }
+    },
+    "group_15": {
+      "n": 81,
+      "counts": {
+        "mask8": {
+          "correct": 64,
+          "answered": 81
+        },
+        "8x8": {
+          "correct": 70,
+          "answered": 81
+        },
+        "8x16": {
+          "correct": 68,
+          "answered": 81
+        },
+        "mask16": {
+          "correct": 69,
+          "answered": 81
+        },
+        "16x8": {
+          "correct": 68,
+          "answered": 81
+        },
+        "16x16": {
+          "correct": 70,
+          "answered": 81
+        }
+      },
+      "shortlist_true_label": [
+        81,
+        81
+      ],
+      "shortlist_median_size": [
+        444.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          5,
+          5
+        ],
+        "8x8->8x16": [
+          1,
+          3
+        ],
+        "8x8->16x8": [
+          5,
+          7
+        ],
+        "16x8->16x16": [
+          2,
+          0
+        ],
+        "8x16->16x16": [
+          8,
+          6
+        ],
+        "mask8->mask16": [
+          9,
+          4
+        ],
+        "mask8->8x8": [
+          8,
+          2
+        ],
+        "mask16->16x16": [
+          2,
+          1
+        ]
+      }
+    },
+    "macro_stable_size_correct_pct": {
+      "mask8": 84.316225,
+      "8x8": 87.515316,
+      "8x16": 86.844306,
+      "mask16": 87.768124,
+      "16x8": 89.027366,
+      "16x16": 89.73409
+    }
+  },
+  "leave_device_and_day": {
+    "all": {
+      "n": 4648,
+      "counts": {
+        "mask8": {
+          "correct": 3727,
+          "answered": 4636
+        },
+        "8x8": {
+          "correct": 3859,
+          "answered": 4636
+        },
+        "8x16": {
+          "correct": 3833,
+          "answered": 4636
+        },
+        "mask16": {
+          "correct": 3874,
+          "answered": 4648
+        },
+        "16x8": {
+          "correct": 3975,
+          "answered": 4648
+        },
+        "16x16": {
+          "correct": 4007,
+          "answered": 4648
+        }
+      },
+      "shortlist_true_label": [
+        4623,
+        4645
+      ],
+      "shortlist_median_size": [
+        332.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          425,
+          277
+        ],
+        "8x8->8x16": [
+          62,
+          88
+        ],
+        "8x8->16x8": [
+          431,
+          315
+        ],
+        "16x8->16x16": [
+          120,
+          88
+        ],
+        "8x16->16x16": [
+          447,
+          273
+        ],
+        "mask8->mask16": [
+          509,
+          362
+        ],
+        "mask8->8x8": [
+          332,
+          200
+        ],
+        "mask16->16x16": [
+          242,
+          109
+        ]
+      }
+    },
+    "stable_size": {
+      "n": 4631,
+      "counts": {
+        "mask8": {
+          "correct": 3718,
+          "answered": 4619
+        },
+        "8x8": {
+          "correct": 3846,
+          "answered": 4619
+        },
+        "8x16": {
+          "correct": 3820,
+          "answered": 4619
+        },
+        "mask16": {
+          "correct": 3863,
+          "answered": 4631
+        },
+        "16x8": {
+          "correct": 3965,
+          "answered": 4631
+        },
+        "16x16": {
+          "correct": 3996,
+          "answered": 4631
+        }
+      },
+      "shortlist_true_label": [
+        4606,
+        4628
+      ],
+      "shortlist_median_size": [
+        331.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          422,
+          272
+        ],
+        "8x8->8x16": [
+          62,
+          88
+        ],
+        "8x8->16x8": [
+          429,
+          310
+        ],
+        "16x8->16x16": [
+          119,
+          88
+        ],
+        "8x16->16x16": [
+          444,
+          268
+        ],
+        "mask8->mask16": [
+          506,
+          361
+        ],
+        "mask8->8x8": [
+          327,
+          199
+        ],
+        "mask16->16x16": [
+          242,
+          109
+        ]
+      }
+    },
+    "group_01": {
+      "n": 790,
+      "counts": {
+        "mask8": {
+          "correct": 567,
+          "answered": 778
+        },
+        "8x8": {
+          "correct": 567,
+          "answered": 778
+        },
+        "8x16": {
+          "correct": 567,
+          "answered": 778
+        },
+        "mask16": {
+          "correct": 592,
+          "answered": 790
+        },
+        "16x8": {
+          "correct": 614,
+          "answered": 790
+        },
+        "16x16": {
+          "correct": 628,
+          "answered": 790
+        }
+      },
+      "shortlist_true_label": [
+        768,
+        790
+      ],
+      "shortlist_median_size": [
+        293.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          105,
+          44
+        ],
+        "8x8->8x16": [
+          25,
+          25
+        ],
+        "8x8->16x8": [
+          106,
+          59
+        ],
+        "16x8->16x16": [
+          42,
+          28
+        ],
+        "8x16->16x16": [
+          102,
+          41
+        ],
+        "mask8->mask16": [
+          99,
+          74
+        ],
+        "mask8->8x8": [
+          45,
+          45
+        ],
+        "mask16->16x16": [
+          67,
+          31
+        ]
+      }
+    },
+    "group_02": {
+      "n": 664,
+      "counts": {
+        "mask8": {
+          "correct": 531,
+          "answered": 664
+        },
+        "8x8": {
+          "correct": 555,
+          "answered": 664
+        },
+        "8x16": {
+          "correct": 557,
+          "answered": 664
+        },
+        "mask16": {
+          "correct": 548,
+          "answered": 664
+        },
+        "16x8": {
+          "correct": 563,
+          "answered": 664
+        },
+        "16x16": {
+          "correct": 566,
+          "answered": 664
+        }
+      },
+      "shortlist_true_label": [
+        663,
+        663
+      ],
+      "shortlist_median_size": [
+        263.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          62,
+          51
+        ],
+        "8x8->8x16": [
+          9,
+          7
+        ],
+        "8x8->16x8": [
+          64,
+          56
+        ],
+        "16x8->16x16": [
+          17,
+          14
+        ],
+        "8x16->16x16": [
+          61,
+          52
+        ],
+        "mask8->mask16": [
+          79,
+          62
+        ],
+        "mask8->8x8": [
+          57,
+          33
+        ],
+        "mask16->16x16": [
+          34,
+          16
+        ]
+      }
+    },
+    "group_03": {
+      "n": 415,
+      "counts": {
+        "mask8": {
+          "correct": 306,
+          "answered": 415
+        },
+        "8x8": {
+          "correct": 326,
+          "answered": 415
+        },
+        "8x16": {
+          "correct": 318,
+          "answered": 415
+        },
+        "mask16": {
+          "correct": 323,
+          "answered": 415
+        },
+        "16x8": {
+          "correct": 342,
+          "answered": 415
+        },
+        "16x16": {
+          "correct": 343,
+          "answered": 415
+        }
+      },
+      "shortlist_true_label": [
+        415,
+        415
+      ],
+      "shortlist_median_size": [
+        404.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          46,
+          29
+        ],
+        "8x8->8x16": [
+          4,
+          12
+        ],
+        "8x8->16x8": [
+          45,
+          29
+        ],
+        "16x8->16x16": [
+          6,
+          5
+        ],
+        "8x16->16x16": [
+          50,
+          25
+        ],
+        "mask8->mask16": [
+          55,
+          38
+        ],
+        "mask8->8x8": [
+          41,
+          21
+        ],
+        "mask16->16x16": [
+          31,
+          11
+        ]
+      }
+    },
+    "group_04": {
+      "n": 409,
+      "counts": {
+        "mask8": {
+          "correct": 335,
+          "answered": 409
+        },
+        "8x8": {
+          "correct": 362,
+          "answered": 409
+        },
+        "8x16": {
+          "correct": 363,
+          "answered": 409
+        },
+        "mask16": {
+          "correct": 352,
+          "answered": 409
+        },
+        "16x8": {
+          "correct": 362,
+          "answered": 409
+        },
+        "16x16": {
+          "correct": 367,
+          "answered": 409
+        }
+      },
+      "shortlist_true_label": [
+        409,
+        409
+      ],
+      "shortlist_median_size": [
+        406.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          33,
+          28
+        ],
+        "8x8->8x16": [
+          5,
+          4
+        ],
+        "8x8->16x8": [
+          34,
+          34
+        ],
+        "16x8->16x16": [
+          11,
+          6
+        ],
+        "8x16->16x16": [
+          32,
+          28
+        ],
+        "mask8->mask16": [
+          46,
+          29
+        ],
+        "mask8->8x8": [
+          39,
+          12
+        ],
+        "mask16->16x16": [
+          23,
+          8
+        ]
+      }
+    },
+    "group_05": {
+      "n": 399,
+      "counts": {
+        "mask8": {
+          "correct": 308,
+          "answered": 399
+        },
+        "8x8": {
+          "correct": 322,
+          "answered": 399
+        },
+        "8x16": {
+          "correct": 317,
+          "answered": 399
+        },
+        "mask16": {
+          "correct": 315,
+          "answered": 399
+        },
+        "16x8": {
+          "correct": 333,
+          "answered": 399
+        },
+        "16x16": {
+          "correct": 331,
+          "answered": 399
+        }
+      },
+      "shortlist_true_label": [
+        397,
+        398
+      ],
+      "shortlist_median_size": [
+        271.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          39,
+          30
+        ],
+        "8x8->8x16": [
+          5,
+          10
+        ],
+        "8x8->16x8": [
+          39,
+          28
+        ],
+        "16x8->16x16": [
+          10,
+          12
+        ],
+        "8x16->16x16": [
+          44,
+          30
+        ],
+        "mask8->mask16": [
+          54,
+          47
+        ],
+        "mask8->8x8": [
+          34,
+          20
+        ],
+        "mask16->16x16": [
+          24,
+          8
+        ]
+      }
+    },
+    "group_06": {
+      "n": 330,
+      "counts": {
+        "mask8": {
+          "correct": 262,
+          "answered": 330
+        },
+        "8x8": {
+          "correct": 277,
+          "answered": 330
+        },
+        "8x16": {
+          "correct": 277,
+          "answered": 330
+        },
+        "mask16": {
+          "correct": 281,
+          "answered": 330
+        },
+        "16x8": {
+          "correct": 280,
+          "answered": 330
+        },
+        "16x16": {
+          "correct": 283,
+          "answered": 330
+        }
+      },
+      "shortlist_true_label": [
+        330,
+        330
+      ],
+      "shortlist_median_size": [
+        362.5,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          25,
+          19
+        ],
+        "8x8->8x16": [
+          3,
+          3
+        ],
+        "8x8->16x8": [
+          24,
+          21
+        ],
+        "16x8->16x16": [
+          8,
+          5
+        ],
+        "8x16->16x16": [
+          26,
+          20
+        ],
+        "mask8->mask16": [
+          37,
+          18
+        ],
+        "mask8->8x8": [
+          22,
+          7
+        ],
+        "mask16->16x16": [
+          14,
+          12
+        ]
+      }
+    },
+    "group_07": {
+      "n": 295,
+      "counts": {
+        "mask8": {
+          "correct": 248,
+          "answered": 295
+        },
+        "8x8": {
+          "correct": 248,
+          "answered": 295
+        },
+        "8x16": {
+          "correct": 245,
+          "answered": 295
+        },
+        "mask16": {
+          "correct": 266,
+          "answered": 295
+        },
+        "16x8": {
+          "correct": 264,
+          "answered": 295
+        },
+        "16x16": {
+          "correct": 267,
+          "answered": 295
+        }
+      },
+      "shortlist_true_label": [
+        295,
+        295
+      ],
+      "shortlist_median_size": [
+        308.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          26,
+          7
+        ],
+        "8x8->8x16": [
+          2,
+          5
+        ],
+        "8x8->16x8": [
+          27,
+          11
+        ],
+        "16x8->16x16": [
+          6,
+          3
+        ],
+        "8x16->16x16": [
+          29,
+          7
+        ],
+        "mask8->mask16": [
+          25,
+          7
+        ],
+        "mask8->8x8": [
+          16,
+          16
+        ],
+        "mask16->16x16": [
+          6,
+          5
+        ]
+      }
+    },
+    "group_08": {
+      "n": 261,
+      "counts": {
+        "mask8": {
+          "correct": 220,
+          "answered": 261
+        },
+        "8x8": {
+          "correct": 227,
+          "answered": 261
+        },
+        "8x16": {
+          "correct": 224,
+          "answered": 261
+        },
+        "mask16": {
+          "correct": 220,
+          "answered": 261
+        },
+        "16x8": {
+          "correct": 225,
+          "answered": 261
+        },
+        "16x16": {
+          "correct": 227,
+          "answered": 261
+        }
+      },
+      "shortlist_true_label": [
+        261,
+        260
+      ],
+      "shortlist_median_size": [
+        448.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          16,
+          16
+        ],
+        "8x8->8x16": [
+          0,
+          3
+        ],
+        "8x8->16x8": [
+          19,
+          21
+        ],
+        "16x8->16x16": [
+          5,
+          3
+        ],
+        "8x16->16x16": [
+          19,
+          16
+        ],
+        "mask8->mask16": [
+          22,
+          22
+        ],
+        "mask8->8x8": [
+          18,
+          11
+        ],
+        "mask16->16x16": [
+          13,
+          6
+        ]
+      }
+    },
+    "group_09": {
+      "n": 203,
+      "counts": {
+        "mask8": {
+          "correct": 171,
+          "answered": 203
+        },
+        "8x8": {
+          "correct": 176,
+          "answered": 203
+        },
+        "8x16": {
+          "correct": 176,
+          "answered": 203
+        },
+        "mask16": {
+          "correct": 173,
+          "answered": 203
+        },
+        "16x8": {
+          "correct": 180,
+          "answered": 203
+        },
+        "16x16": {
+          "correct": 178,
+          "answered": 203
+        }
+      },
+      "shortlist_true_label": [
+        203,
+        203
+      ],
+      "shortlist_median_size": [
+        389.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          17,
+          15
+        ],
+        "8x8->8x16": [
+          2,
+          2
+        ],
+        "8x8->16x8": [
+          17,
+          13
+        ],
+        "16x8->16x16": [
+          2,
+          4
+        ],
+        "8x16->16x16": [
+          18,
+          16
+        ],
+        "mask8->mask16": [
+          21,
+          19
+        ],
+        "mask8->8x8": [
+          12,
+          7
+        ],
+        "mask16->16x16": [
+          5,
+          0
+        ]
+      }
+    },
+    "group_10": {
+      "n": 201,
+      "counts": {
+        "mask8": {
+          "correct": 192,
+          "answered": 201
+        },
+        "8x8": {
+          "correct": 189,
+          "answered": 201
+        },
+        "8x16": {
+          "correct": 186,
+          "answered": 201
+        },
+        "mask16": {
+          "correct": 185,
+          "answered": 201
+        },
+        "16x8": {
+          "correct": 188,
+          "answered": 201
+        },
+        "16x16": {
+          "correct": 190,
+          "answered": 201
+        }
+      },
+      "shortlist_true_label": [
+        201,
+        201
+      ],
+      "shortlist_median_size": [
+        285.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          7,
+          6
+        ],
+        "8x8->8x16": [
+          0,
+          3
+        ],
+        "8x8->16x8": [
+          8,
+          9
+        ],
+        "16x8->16x16": [
+          3,
+          1
+        ],
+        "8x16->16x16": [
+          10,
+          6
+        ],
+        "mask8->mask16": [
+          6,
+          13
+        ],
+        "mask8->8x8": [
+          4,
+          7
+        ],
+        "mask16->16x16": [
+          6,
+          1
+        ]
+      }
+    },
+    "group_11": {
+      "n": 183,
+      "counts": {
+        "mask8": {
+          "correct": 157,
+          "answered": 183
+        },
+        "8x8": {
+          "correct": 157,
+          "answered": 183
+        },
+        "8x16": {
+          "correct": 155,
+          "answered": 183
+        },
+        "mask16": {
+          "correct": 170,
+          "answered": 183
+        },
+        "16x8": {
+          "correct": 167,
+          "answered": 183
+        },
+        "16x16": {
+          "correct": 167,
+          "answered": 183
+        }
+      },
+      "shortlist_true_label": [
+        183,
+        183
+      ],
+      "shortlist_median_size": [
+        339.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          17,
+          7
+        ],
+        "8x8->8x16": [
+          2,
+          4
+        ],
+        "8x8->16x8": [
+          18,
+          8
+        ],
+        "16x8->16x16": [
+          2,
+          2
+        ],
+        "8x16->16x16": [
+          19,
+          7
+        ],
+        "mask8->mask16": [
+          20,
+          7
+        ],
+        "mask8->8x8": [
+          9,
+          9
+        ],
+        "mask16->16x16": [
+          2,
+          5
+        ]
+      }
+    },
+    "group_12": {
+      "n": 165,
+      "counts": {
+        "mask8": {
+          "correct": 150,
+          "answered": 165
+        },
+        "8x8": {
+          "correct": 154,
+          "answered": 165
+        },
+        "8x16": {
+          "correct": 150,
+          "answered": 165
+        },
+        "mask16": {
+          "correct": 154,
+          "answered": 165
+        },
+        "16x8": {
+          "correct": 157,
+          "answered": 165
+        },
+        "16x16": {
+          "correct": 157,
+          "answered": 165
+        }
+      },
+      "shortlist_true_label": [
+        165,
+        165
+      ],
+      "shortlist_median_size": [
+        316.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          7,
+          4
+        ],
+        "8x8->8x16": [
+          0,
+          4
+        ],
+        "8x8->16x8": [
+          6,
+          3
+        ],
+        "16x8->16x16": [
+          2,
+          2
+        ],
+        "8x16->16x16": [
+          11,
+          4
+        ],
+        "mask8->mask16": [
+          11,
+          7
+        ],
+        "mask8->8x8": [
+          5,
+          1
+        ],
+        "mask16->16x16": [
+          3,
+          0
+        ]
+      }
+    },
+    "group_13": {
+      "n": 139,
+      "counts": {
+        "mask8": {
+          "correct": 119,
+          "answered": 139
+        },
+        "8x8": {
+          "correct": 124,
+          "answered": 139
+        },
+        "8x16": {
+          "correct": 125,
+          "answered": 139
+        },
+        "mask16": {
+          "correct": 128,
+          "answered": 139
+        },
+        "16x8": {
+          "correct": 132,
+          "answered": 139
+        },
+        "16x16": {
+          "correct": 133,
+          "answered": 139
+        }
+      },
+      "shortlist_true_label": [
+        139,
+        139
+      ],
+      "shortlist_median_size": [
+        394.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          13,
+          4
+        ],
+        "8x8->8x16": [
+          3,
+          2
+        ],
+        "8x8->16x8": [
+          13,
+          5
+        ],
+        "16x8->16x16": [
+          2,
+          1
+        ],
+        "8x16->16x16": [
+          12,
+          4
+        ],
+        "mask8->mask16": [
+          15,
+          6
+        ],
+        "mask8->8x8": [
+          8,
+          3
+        ],
+        "mask16->16x16": [
+          7,
+          2
+        ]
+      }
+    },
+    "group_14": {
+      "n": 96,
+      "counts": {
+        "mask8": {
+          "correct": 88,
+          "answered": 96
+        },
+        "8x8": {
+          "correct": 91,
+          "answered": 96
+        },
+        "8x16": {
+          "correct": 92,
+          "answered": 96
+        },
+        "mask16": {
+          "correct": 87,
+          "answered": 96
+        },
+        "16x8": {
+          "correct": 90,
+          "answered": 96
+        },
+        "16x16": {
+          "correct": 89,
+          "answered": 96
+        }
+      },
+      "shortlist_true_label": [
+        96,
+        96
+      ],
+      "shortlist_median_size": [
+        314.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          4,
+          6
+        ],
+        "8x8->8x16": [
+          2,
+          1
+        ],
+        "8x8->16x8": [
+          4,
+          5
+        ],
+        "16x8->16x16": [
+          1,
+          2
+        ],
+        "8x16->16x16": [
+          3,
+          6
+        ],
+        "mask8->mask16": [
+          6,
+          7
+        ],
+        "mask8->8x8": [
+          8,
+          5
+        ],
+        "mask16->16x16": [
+          5,
+          3
+        ]
+      }
+    },
+    "group_15": {
+      "n": 81,
+      "counts": {
+        "mask8": {
+          "correct": 64,
+          "answered": 81
+        },
+        "8x8": {
+          "correct": 71,
+          "answered": 81
+        },
+        "8x16": {
+          "correct": 68,
+          "answered": 81
+        },
+        "mask16": {
+          "correct": 69,
+          "answered": 81
+        },
+        "16x8": {
+          "correct": 68,
+          "answered": 81
+        },
+        "16x16": {
+          "correct": 70,
+          "answered": 81
+        }
+      },
+      "shortlist_true_label": [
+        81,
+        81
+      ],
+      "shortlist_median_size": [
+        411.0,
+        512.0
+      ],
+      "gained_lost": {
+        "8x8->16x16": [
+          5,
+          6
+        ],
+        "8x8->8x16": [
+          0,
+          3
+        ],
+        "8x8->16x8": [
+          5,
+          8
+        ],
+        "16x8->16x16": [
+          2,
+          0
+        ],
+        "8x16->16x16": [
+          8,
+          6
+        ],
+        "mask8->mask16": [
+          10,
+          5
+        ],
+        "mask8->8x8": [
+          9,
+          2
+        ],
+        "mask16->16x16": [
+          2,
+          1
+        ]
+      }
+    },
+    "macro_stable_size_correct_pct": {
+      "mask8": 83.005385,
+      "8x8": 85.97407,
+      "8x16": 85.190483,
+      "mask16": 86.087252,
+      "16x8": 87.91398,
+      "16x16": 88.449659
+    }
+  }
+}
