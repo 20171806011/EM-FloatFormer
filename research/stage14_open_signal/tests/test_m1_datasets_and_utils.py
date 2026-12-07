@@ -27,6 +27,9 @@ from research.stage14_open_signal.iq_frontend import (
     TypedCSIEncoder,
 )
 from research.stage14_open_signal.public_datasets import (
+    CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS,
+    CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS,
+    CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS,
     CAMRAS_OVERPASS_CATALOG,
     CTTC_RUN_CATALOG,
     DEFAULT_PAGE_HOP_SAMPLES,
@@ -39,6 +42,7 @@ from research.stage14_open_signal.public_datasets import (
     assert_allowlist_clean,
     assert_csi_allowlist_clean,
     assign_parent_group_split,
+    assign_public_asset_split,
     build_registry_split_manifest,
     compute_page_coverage,
     decode_cf32_le_pages,
@@ -47,12 +51,17 @@ from research.stage14_open_signal.public_datasets import (
     default_external_cache_dir,
     extract_tar_member_bytes,
     extract_zip_member_bytes,
+    get_camras_confirmatory_test_assets,
+    get_camras_confirmatory_test_clusters,
+    get_camras_utc_cluster_audit,
+    get_clean_camras_train_assets,
     load_caez_wifi_csi_tar,
     load_cttc_tar_pages,
     load_loradar_zip_pages,
     load_wideft_dir_pages,
     load_wideft_zip_pages,
     parse_loradar_manifest,
+    resolve_camras_utc_split,
     safe_extract_tar,
     safe_extract_zip,
     slice_iq_into_pages,
@@ -405,8 +414,9 @@ def test_wideft_registry_and_group_preserving_loader(tmp_path: Path) -> None:
 def test_camras_at_least_150_independent_dated_overpasses_and_test_groups() -> None:
     assert len(CAMRAS_OVERPASS_CATALOG) >= 150
     cam_assets = [a for a in PUBLIC_RF_ASSETS.values() if a.source_family == "CAMRAS_SatNOGS_Archive"]
-    assert len(cam_assets) == len(CAMRAS_OVERPASS_CATALOG)
-    assert len({a.parent_group_id for a in cam_assets}) == len(cam_assets)
+    assert len(cam_assets) == len(CAMRAS_OVERPASS_CATALOG) == 417
+    assert len({a.parent_group_id for a in cam_assets}) == 301
+    assert all(a.parent_group_id.startswith("camras_utc_") for a in cam_assets)
     for a in cam_assets:
         assert a.sample_rate_hz == 48_000.0
         assert a.binary_format == "ci16_le"
@@ -416,8 +426,138 @@ def test_camras_at_least_150_independent_dated_overpasses_and_test_groups() -> N
     assert manifest["zero_overlap_passed"] is True
     cam_counts = manifest["by_source_family"]["CAMRAS_SatNOGS_Archive"]
     assert cam_counts["train"] > 0 and cam_counts["dev"] > 0
-    assert cam_counts["test"] >= 42  # 61 test groups across 417 overpasses
-    assert manifest["loradar_181_sessions_split_counts"]["test"] >= 29  # 38 test groups
+    assert cam_counts["test"] >= 29
+    assert cam_counts == {"train": 246, "dev": 26, "test": 29}
+    assert manifest["loradar_181_sessions_split_counts"]["test"] >= 29  # 38 nominal test sessions
+
+    lor_audit = manifest["loradar_split_audit"]
+    assert lor_audit["verification_status"] == "pending_physical_archive_member_verification_before_m4_lock"
+    assert lor_audit["archive_parts_count"] == 18
+    assert lor_audit["archive_parts_split_counts"] == {"train": 16, "dev": 1, "test": 1}
+    assert lor_audit["nominal_session_ids_count"] == 181
+    assert lor_audit["nominal_session_split_counts"] == manifest["loradar_181_sessions_split_counts"]
+    assert lor_audit["physical_session_mapping_verified"] is False
+
+
+def test_camras_utc_cluster_grouping_exposure_exclusion_and_clean_helpers() -> None:
+    # 1. Verify exact 417 -> 301 UTC cluster decomposition (185 singletons + 116 pairs)
+    audit = get_camras_utc_cluster_audit()
+    assert audit["total_obs_ids"] == 417
+    assert audit["total_utc_clusters"] == 301
+    assert audit["singleton_utc_clusters"] == 185
+    assert audit["pair_utc_clusters"] == 116
+    assert audit["cluster_split_counts"] == {"train": 246, "dev": 26, "test": 29}
+    assert audit["historically_exposed_obs_ids_count"] == 16
+    assert audit["historically_exposed_utc_clusters_count"] == 15
+    assert audit["historically_exposed_cluster_obs_count"] == 21
+    assert audit["legacy_cluster_composition_counts"] == {
+        "train_only": 193,
+        "dev_only": 22,
+        "test_only": 29,
+        "test_train": 27,
+        "test_dev": 4,
+        "dev_train": 26,
+        "test_train_dev": 0,
+    }
+    assert audit["historical_test_conflict_utc_clusters_count"] == 31
+    assert audit["confirmatory_test_utc_clusters_count"] == 29
+    assert audit["confirmatory_test_obs_ids_count"] == 30
+    assert audit["clean_unexposed_train_only_clusters_count"] == 179
+    assert audit["clean_unexposed_train_both_clusters_count"] == 133
+
+    # 2. Verify zero cross-split UTC cluster overlap across all 417 CAMRAS assets
+    cam_assets = [a for a in PUBLIC_RF_ASSETS.values() if a.source_family == "CAMRAS_SatNOGS_Archive"]
+    rows = []
+    for asset in cam_assets:
+        sp_asset = assign_public_asset_split(asset)
+        sp_group = assign_parent_group_split(asset.source_family, asset.parent_group_id)
+        sp_utc = resolve_camras_utc_split(asset.parent_group_id)
+        assert sp_asset == sp_group == sp_utc
+        rows.append(
+            {
+                "source_family": asset.source_family,
+                "parent_group_id": asset.parent_group_id,
+                "split": sp_asset,
+            }
+        )
+    overlap_res = verify_zero_group_overlap(rows)
+    assert overlap_res["zero_overlap_passed"] is True
+    assert overlap_res["split_group_counts"] == {"train": 246, "dev": 26, "test": 29}
+
+    # 3. Verify 4554490 & 4554491 share camras_utc_2021-08-11T10:13:15Z, both resolve to train, and are excluded from dev/test
+    a_490 = PUBLIC_RF_ASSETS["camras_satnogs_4554490"]
+    a_491 = PUBLIC_RF_ASSETS["camras_satnogs_4554491"]
+    assert a_490.parent_group_id == "camras_utc_2021-08-11T10:13:15Z"
+    assert a_491.parent_group_id == "camras_utc_2021-08-11T10:13:15Z"
+    assert "2021-08-11T10:13:15Z" in CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS
+    assert "2021-08-11T10:13:15Z" in CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS
+    assert assign_public_asset_split(a_490) == "train"
+    assert assign_public_asset_split(a_491) == "train"
+
+    # 4. Verify zero historical M3A/14A leakage into dev/test (all 16 obs IDs & 15 UTC clusters -> train)
+    assert len(CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS) == 16
+    assert len(CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS) == 15
+    for obs_id in CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS:
+        assert assign_public_asset_split(f"camras_satnogs_{obs_id}") == "train"
+    for utc_str in CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS:
+        assert resolve_camras_utc_split(utc_str) == "train"
+
+    # 5. Verify all 27 test+train and 4 test+dev clusters are excluded from confirmatory test
+    conf_clusters = get_camras_confirmatory_test_clusters()
+    conf_assets = get_camras_confirmatory_test_assets()
+    assert len(conf_clusters) == 29
+    assert len(conf_assets) == 30
+    conf_set = set(conf_clusters)
+    assert conf_set.isdisjoint(CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS)
+    assert conf_set.isdisjoint(CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS)
+    for utc_str in CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS:
+        assert resolve_camras_utc_split(utc_str) in ("train", "dev")
+    for utc_str in conf_clusters:
+        assert resolve_camras_utc_split(utc_str) == "test"
+    for aid in conf_assets:
+        obs_id = aid.removeprefix("camras_satnogs_")
+        assert obs_id not in CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS
+        assert assign_public_asset_split(aid) == "test"
+        assert assign_parent_group_split("CAMRAS_SatNOGS_Archive", f"camras_overpass_{obs_id}") == "test"
+
+    # 6. Verify clean unexposed train helper (1 per UTC cluster, zero overlap with dev/test/M3A/mixed)
+    clean_133 = get_clean_camras_train_assets()
+    clean_179 = get_clean_camras_train_assets(require_raw_utc_hash_train=False)
+    clean_141 = get_clean_camras_train_assets(exclude_historical_exposed=False)
+    clean_231 = get_clean_camras_train_assets(require_raw_utc_hash_train=False, one_per_utc_cluster=False)
+    assert len(clean_133) == 133
+    assert len(clean_179) == 179
+    assert len(clean_141) == 141
+    assert len(clean_231) == 231
+    assert set(clean_133).issubset(set(clean_179))
+    assert "camras_satnogs_7883687" not in clean_133
+    assert "camras_satnogs_7883687" in clean_141
+
+    for clean_pool in (clean_133, clean_179):
+        seen_utcs: set[str] = set()
+        for aid in clean_pool:
+            asset = PUBLIC_RF_ASSETS[aid]
+            utc_str = asset.parent_group_id.removeprefix("camras_utc_")
+            assert utc_str not in seen_utcs
+            seen_utcs.add(utc_str)
+            assert utc_str not in CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS
+            assert utc_str not in CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS
+            assert assign_public_asset_split(asset) == "train"
+            obs_id = aid.removeprefix("camras_satnogs_")
+            assert obs_id not in CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS
+            assert assign_parent_group_split("CAMRAS_SatNOGS_Archive", f"camras_overpass_{obs_id}") == "train"
+
+    # 7. Verify pure SHA-256 preservation on legacy camras_overpass_*, synthetic IDs, and custom salts
+    assert assign_parent_group_split("CAMRAS_SatNOGS_Archive", "camras_overpass_4554490") == "test"
+    assert assign_parent_group_split("CAMRAS_SatNOGS_Archive", "camras_overpass_4554491") == "train"
+    assert assign_parent_group_split("CAMRAS_SatNOGS_Archive", "camras_utc_synthetic_999") in ("train", "dev", "test")
+    assert assign_parent_group_split(
+        "CAMRAS_SatNOGS_Archive",
+        "camras_utc_2021-08-11T10:13:15Z",
+        salt="custom_salt_test",
+    ) in ("train", "dev", "test")
+    with pytest.raises(KeyError):
+        resolve_camras_utc_split("1999-01-01T00:00:00Z")
 
 
 def test_eth_caez_csi_spec_and_loader(tmp_path: Path) -> None:

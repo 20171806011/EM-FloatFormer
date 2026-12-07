@@ -631,6 +631,8 @@ class ConversationSignalSession:
         backend_name: str = "pytorch_ref",
         prefix_template_hash: str = "",
         text_config: Any | None = None,
+        full_attn_layers: frozenset[int] | None = None,
+        expected_num_layers: int | None = None,
     ) -> None:
         if gate_mode not in VALID_GATE_MODES:
             raise ValueError(f"Invalid gate_mode={gate_mode!r}")
@@ -642,6 +644,21 @@ class ConversationSignalSession:
         self.backend_name = str(backend_name)
         self.prefix_template_hash = str(prefix_template_hash)
         self.text_config = text_config
+        self._explicit_full_attn_layers = full_attn_layers is not None
+        if full_attn_layers is not None:
+            self.full_attn_layers: frozenset[int] = frozenset(full_attn_layers)
+        elif text_config is not None and getattr(text_config, "layer_types", None) is not None:
+            self.full_attn_layers = frozenset(
+                i for i, lt in enumerate(text_config.layer_types) if lt == "full_attention"
+            )
+        else:
+            self.full_attn_layers = QWEN35_FULL_ATTN_LAYER_INDICES
+        if expected_num_layers is not None:
+            self.expected_num_layers: int | None = int(expected_num_layers)
+        elif text_config is not None and getattr(text_config, "num_hidden_layers", None) is not None:
+            self.expected_num_layers = int(text_config.num_hidden_layers)
+        else:
+            self.expected_num_layers = None
         self.attachment_hashes: list[str] = []
         self.metadata_hashes: list[str] = []
         self.latched: bool = False
@@ -709,13 +726,35 @@ class ConversationSignalSession:
         self,
         *,
         text_config: Any | None = None,
-        full_attn_layers: frozenset[int] = QWEN35_FULL_ATTN_LAYER_INDICES,
+        full_attn_layers: frozenset[int] | None = None,
         expected_num_layers: int | None = None,
     ) -> ConversationSignalSession:
         """Create a completely independent deep-cloned branch of this session's hybrid state."""
         if self.past_key_values is None or self.consumed_tokens <= 0:
             raise RuntimeError("Cannot fork ConversationSignalSession before prefill_root populates cache")
         cfg = text_config if text_config is not None else self.text_config
+        if full_attn_layers is not None:
+            eff_full_attn = frozenset(full_attn_layers)
+        elif (
+            text_config is not None
+            and getattr(text_config, "layer_types", None) is not None
+            and not self._explicit_full_attn_layers
+        ):
+            eff_full_attn = frozenset(
+                i for i, lt in enumerate(text_config.layer_types) if lt == "full_attention"
+            )
+        else:
+            eff_full_attn = self.full_attn_layers
+        if expected_num_layers is not None:
+            eff_exp_layers: int | None = int(expected_num_layers)
+        elif (
+            text_config is not None
+            and getattr(text_config, "num_hidden_layers", None) is not None
+            and self.expected_num_layers is None
+        ):
+            eff_exp_layers = int(text_config.num_hidden_layers)
+        else:
+            eff_exp_layers = self.expected_num_layers
         cloned = ConversationSignalSession(
             model_revision=self.model_revision,
             adapter_revision=self.adapter_revision,
@@ -725,6 +764,8 @@ class ConversationSignalSession:
             backend_name=self.backend_name,
             prefix_template_hash=self.prefix_template_hash,
             text_config=cfg,
+            full_attn_layers=eff_full_attn,
+            expected_num_layers=eff_exp_layers,
         )
         cloned.attachment_hashes = list(self.attachment_hashes)
         cloned.metadata_hashes = list(self.metadata_hashes)
@@ -738,8 +779,8 @@ class ConversationSignalSession:
         cloned.past_key_values = clone_session_cache(
             self.past_key_values,
             text_config=cfg,
-            full_attn_layers=full_attn_layers,
-            expected_num_layers=expected_num_layers,
+            full_attn_layers=eff_full_attn,
+            expected_num_layers=eff_exp_layers,
         )
         return cloned
 
@@ -751,6 +792,8 @@ class ConversationSignalSession:
         signal_token_mask: torch.Tensor | None = None,
         text_config: Any | None = None,
         gate_mode_override: GateMode | None = None,
+        full_attn_layers: frozenset[int] | None = None,
+        expected_num_layers: int | None = None,
     ) -> torch.Tensor:
         """Prefill question-free unpadded B=1 root prefix + signal embeddings and store hybrid cache."""
         if inputs_embeds.ndim != 3 or int(inputs_embeds.shape[0]) != 1:
@@ -782,16 +825,41 @@ class ConversationSignalSession:
         cfg = text_config if text_config is not None else self.text_config
         if cfg is not None:
             self.text_config = cfg
+        if full_attn_layers is not None:
+            self.full_attn_layers = frozenset(full_attn_layers)
+            self._explicit_full_attn_layers = True
+        elif not self._explicit_full_attn_layers and cfg is not None and getattr(cfg, "layer_types", None) is not None:
+            self.full_attn_layers = frozenset(
+                i for i, lt in enumerate(cfg.layer_types) if lt == "full_attention"
+            )
+        if expected_num_layers is not None:
+            self.expected_num_layers = int(expected_num_layers)
+        elif self.expected_num_layers is None and cfg is not None and getattr(cfg, "num_hidden_layers", None) is not None:
+            self.expected_num_layers = int(cfg.num_hidden_layers)
 
         kwargs: dict[str, Any] = {"inputs_embeds": inputs_embeds, "use_cache": True}
         if _module_accepts_kwarg(text_backbone, "attention_mask"):
             kwargs["attention_mask"] = torch.ones((1, seq_len), dtype=torch.int64, device=dev)
         if _module_accepts_kwarg(text_backbone, "position_ids"):
             kwargs["position_ids"] = torch.arange(0, seq_len, dtype=torch.int64, device=dev).unsqueeze(0)
-        if cfg is not None and _module_accepts_kwarg(text_backbone, "cache"):
-            from transformers.cache_utils import DynamicCache
+        if _module_accepts_kwarg(text_backbone, "cache"):
+            if cfg is not None:
+                try:
+                    from transformers.cache_utils import DynamicCache
 
-            kwargs["cache"] = DynamicCache(config=cfg, offloading=False)
+                    kwargs["cache"] = DynamicCache(config=cfg, offloading=False)
+                except ModuleNotFoundError:
+                    cache_cls = getattr(cfg, "cache_class", None)
+                    if cache_cls is not None:
+                        kwargs["cache"] = cache_cls(config=cfg, offloading=False)
+                    elif _module_accepts_kwarg(text_backbone, "past_key_values"):
+                        kwargs["past_key_values"] = None
+                    else:
+                        kwargs["cache"] = None
+            elif _module_accepts_kwarg(text_backbone, "past_key_values"):
+                kwargs["past_key_values"] = None
+        elif _module_accepts_kwarg(text_backbone, "past_key_values"):
+            kwargs["past_key_values"] = None
 
         with torch.inference_mode(), modality_gate_context(st):
             out = text_backbone(**kwargs)
@@ -1210,6 +1278,67 @@ class _StatefulMockFullAttn(nn.Module):
         return self.o_proj(ctx), (k, v)
 
 
+@torch.jit.script
+def _deltanet_recurrent_scan_jit(
+    q_t: torch.Tensor,
+    k_t: torch.Tensor,
+    v_t: torch.Tensor,
+    a_t: torch.Tensor,
+    b_t: torch.Tensor,
+    s_init: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    seqlen = q_t.shape[0]
+    bsz = q_t.shape[1]
+    nh = q_t.shape[2]
+    dh = q_t.shape[3]
+    bh = bsz * nh
+    q_b = q_t.reshape(seqlen, bh, dh, 1)
+    k_c = k_t.reshape(seqlen, bh, dh, 1)
+    k_r = k_t.reshape(seqlen, bh, 1, dh)
+    v_b = v_t.reshape(seqlen, bh, dh)
+    a_b = a_t.reshape(seqlen, bh, 1, 1)
+    b_b = b_t.reshape(seqlen, bh, 1, 1)
+    s_cur = s_init.reshape(bh, dh, dh)
+    outs: list[torch.Tensor] = []
+    for t in range(seqlen):
+        pred_v = torch.bmm(s_cur, k_c[t]).squeeze(-1)
+        delta_v = (v_b[t] - pred_v).unsqueeze(-1)
+        s_cur = a_b[t] * s_cur + b_b[t] * torch.bmm(delta_v, k_r[t])
+        yt = torch.bmm(s_cur, q_b[t]).squeeze(-1)
+        outs.append(yt)
+    return torch.stack(outs, dim=0).reshape(seqlen, bsz, nh, dh).transpose(0, 1).contiguous(), s_cur.reshape(bsz, nh, dh, dh)
+
+
+def _deltanet_recurrent_scan_py(
+    q_t: torch.Tensor,
+    k_t: torch.Tensor,
+    v_t: torch.Tensor,
+    a_t: torch.Tensor,
+    b_t: torch.Tensor,
+    s_init: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    seqlen = q_t.shape[0]
+    bsz = q_t.shape[1]
+    nh = q_t.shape[2]
+    dh = q_t.shape[3]
+    bh = bsz * nh
+    q_b = q_t.reshape(seqlen, bh, dh, 1)
+    k_c = k_t.reshape(seqlen, bh, dh, 1)
+    k_r = k_t.reshape(seqlen, bh, 1, dh)
+    v_b = v_t.reshape(seqlen, bh, dh)
+    a_b = a_t.reshape(seqlen, bh, 1, 1)
+    b_b = b_t.reshape(seqlen, bh, 1, 1)
+    s_cur = s_init.reshape(bh, dh, dh)
+    outs: list[torch.Tensor] = []
+    for t in range(seqlen):
+        pred_v = torch.bmm(s_cur, k_c[t]).squeeze(-1)
+        delta_v = (v_b[t] - pred_v).unsqueeze(-1)
+        s_cur = a_b[t] * s_cur + b_b[t] * torch.bmm(delta_v, k_r[t])
+        yt = torch.bmm(s_cur, q_b[t]).squeeze(-1)
+        outs.append(yt)
+    return torch.stack(outs, dim=0).reshape(seqlen, bsz, nh, dh).transpose(0, 1).contiguous(), s_cur.reshape(bsz, nh, dh, dh)
+
+
 class _StatefulMockDeltaNet(nn.Module):
     """Stateful Gated DeltaNet mock with conv history + recurrent matrix state S_t + a/b decay gates."""
 
@@ -1260,21 +1389,16 @@ class _StatefulMockDeltaNet(nn.Module):
         k_all = F.normalize(k_all.view(bsz, seqlen, self.num_heads, self.head_dim).float(), dim=-1)
         v_all = v_all.view(bsz, seqlen, self.num_heads, self.head_dim).float()
 
-        s_cur = rec_s
-        outs: list[torch.Tensor] = []
-        for t in range(seqlen):
-            qt = q_all[:, t]  # (B, H, Dh)
-            kt = k_all[:, t]
-            vt = v_all[:, t]
-            at = alpha_decay[:, t].float().view(bsz, self.num_heads, 1, 1)
-            bt = beta_write[:, t].float().view(bsz, self.num_heads, 1, 1)
-            # Delta rule update: S_t = a_t * S_{t-1} + b_t * (v_t - S_{t-1} k_t) k_t^T
-            pred_v = torch.einsum("bhij,bhj->bhi", s_cur, kt)
-            delta_v = vt - pred_v
-            s_cur = at * s_cur + bt * torch.einsum("bhi,bhj->bhij", delta_v, kt)
-            yt = torch.einsum("bhij,bhj->bhi", s_cur, qt)
-            outs.append(yt.reshape(bsz, self.hidden_size))
-        y_seq = torch.stack(outs, dim=1).to(dtype=x.dtype) * z_gate
+        q_t = q_all.transpose(0, 1).contiguous()
+        k_t = k_all.transpose(0, 1).contiguous()
+        v_t = v_all.transpose(0, 1).contiguous()
+        a_t = alpha_decay.float().transpose(0, 1).unsqueeze(-1).unsqueeze(-1).contiguous()
+        b_t = beta_write.float().transpose(0, 1).unsqueeze(-1).unsqueeze(-1).contiguous()
+        # Use bit-exact eager bmm scan: avoids TorchScript profiling-run vs FMA-fused-run
+        # 1-ULP drift (which breaks strict clean-bypass torch.equal) and use_reentrant=False
+        # checkpoint graph mismatches, while running faster on CPU (~25 ms vs ~46 ms).
+        y_heads, s_cur = _deltanet_recurrent_scan_py(q_t, k_t, v_t, a_t, b_t, rec_s)
+        y_seq = y_heads.reshape(bsz, seqlen, self.hidden_size).to(dtype=x.dtype) * z_gate
         return self.out_proj(y_seq), (new_conv_buf, s_cur)
 
 
@@ -1387,3 +1511,422 @@ class TinyHybridQwen35(nn.Module):
             "logits": logits,
             "past_key_values": new_cache if use_cache else None,
         }
+
+
+# ---------------------------------------------------------------------------
+# M3B.1c EBQ Candidate Log-Likelihood Margin, Neutral Gap & DeltaNet Gate Probe
+# ---------------------------------------------------------------------------
+def _tok_ids_no_special(tokenizer: Any, text: str) -> list[int]:
+    enc = tokenizer(text, add_special_tokens=False)
+    ids = enc["input_ids"] if isinstance(enc, dict) else enc.input_ids
+    return [int(x) for x in ids]
+
+
+def build_neutral_gap_ids(tokenizer: Any, gap_len: int) -> list[int]:
+    """Build deterministic neutral non-RF, non-delimiter filler token IDs of exact length ``gap_len``."""
+    g_len = int(gap_len)
+    if g_len < 0:
+        raise ValueError(f"gap_len must be >= 0, got {gap_len}")
+    if g_len == 0:
+        return []
+    unit_text = " Additional background context without any new signal measurements."
+    unit_ids = _tok_ids_no_special(tokenizer, unit_text)
+    if not unit_ids:
+        raise RuntimeError("Tokenizer produced empty IDs for neutral gap filler text")
+    reps = (g_len + len(unit_ids) - 1) // len(unit_ids)
+    out = (unit_ids * max(1, reps))[:g_len]
+    if len(out) != g_len:
+        raise RuntimeError(f"Expected {g_len} neutral gap tokens, got {len(out)}")
+    return out
+
+
+class DeltaNetGateProbe:
+    """Per-layer, per-head DeltaNet log-decay ``g`` and write ``beta`` telemetry collector."""
+
+    def __init__(self, layer_indices: Sequence[int], uses_real_qwen_params: Mapping[int, bool]) -> None:
+        self.layer_indices = list(layer_indices)
+        self.uses_real_qwen_params = dict(uses_real_qwen_params)
+        self.current_stage: str = "all"
+        self.token_stages: list[tuple[str, int]] | None = None
+        self._g_sum: dict[str, dict[int, torch.Tensor]] = {}
+        self._g_cnt: dict[str, dict[int, int]] = {}
+        self._g_seqs: dict[str, dict[int, int]] = {}
+        self._b_sum: dict[str, dict[int, torch.Tensor]] = {}
+        self._b_max: dict[str, dict[int, torch.Tensor]] = {}
+        self._b_cnt: dict[str, dict[int, int]] = {}
+        self._b_seqs: dict[str, dict[int, int]] = {}
+
+    def set_stage(self, stage: str) -> None:
+        self.current_stage = str(stage)
+        self.token_stages = None
+
+    def set_token_stages(self, stages: Sequence[tuple[str, int]] | None) -> None:
+        self.token_stages = [(str(k), int(v)) for k, v in stages if int(v) > 0] if stages else None
+
+    def _accum_g(self, stage: str, layer_idx: int, g_slice: torch.Tensor) -> None:
+        if g_slice.numel() == 0:
+            return
+        g_vec = g_slice.sum(dim=(0, 1)).detach().cpu()
+        seq_cnt = int(g_slice.shape[0])
+        cnt = seq_cnt * int(g_slice.shape[1])
+        st_d = self._g_sum.setdefault(stage, {})
+        cn_d = self._g_cnt.setdefault(stage, {})
+        sq_d = self._g_seqs.setdefault(stage, {})
+        st_d[layer_idx] = g_vec if layer_idx not in st_d else (st_d[layer_idx] + g_vec)
+        cn_d[layer_idx] = cn_d.get(layer_idx, 0) + cnt
+        sq_d[layer_idx] = sq_d.get(layer_idx, 0) + seq_cnt
+
+    def _accum_b(self, stage: str, layer_idx: int, b_slice: torch.Tensor) -> None:
+        if b_slice.numel() == 0:
+            return
+        b_vec = b_slice.sum(dim=(0, 1)).detach().cpu()
+        b_mx = b_slice.amax(dim=(0, 1)).detach().cpu()
+        seq_cnt = int(b_slice.shape[0])
+        cnt = seq_cnt * int(b_slice.shape[1])
+        st_d = self._b_sum.setdefault(stage, {})
+        mx_d = self._b_max.setdefault(stage, {})
+        cn_d = self._b_cnt.setdefault(stage, {})
+        sq_d = self._b_seqs.setdefault(stage, {})
+        st_d[layer_idx] = b_vec if layer_idx not in st_d else (st_d[layer_idx] + b_vec)
+        mx_d[layer_idx] = b_mx if layer_idx not in mx_d else torch.maximum(mx_d[layer_idx], b_mx)
+        cn_d[layer_idx] = cn_d.get(layer_idx, 0) + cnt
+        sq_d[layer_idx] = sq_d.get(layer_idx, 0) + seq_cnt
+
+    def record_a(self, layer_idx: int, g_step: torch.Tensor) -> None:
+        self._accum_g("all", layer_idx, g_step)
+        if self.token_stages:
+            seq_len = int(g_step.shape[1])
+            off = 0
+            for seg_name, seg_len in self.token_stages:
+                if off >= seq_len:
+                    break
+                end = min(seq_len, off + seg_len)
+                self._accum_g(seg_name, layer_idx, g_step[:, off:end, :])
+                off = end
+            if off < seq_len and self.current_stage != "all":
+                self._accum_g(self.current_stage, layer_idx, g_step[:, off:, :])
+        elif self.current_stage != "all":
+            self._accum_g(self.current_stage, layer_idx, g_step)
+
+    def record_b(self, layer_idx: int, beta_step: torch.Tensor) -> None:
+        self._accum_b("all", layer_idx, beta_step)
+        if self.token_stages:
+            seq_len = int(beta_step.shape[1])
+            off = 0
+            for seg_name, seg_len in self.token_stages:
+                if off >= seq_len:
+                    break
+                end = min(seq_len, off + seg_len)
+                self._accum_b(seg_name, layer_idx, beta_step[:, off:end, :])
+                off = end
+            if off < seq_len and self.current_stage != "all":
+                self._accum_b(self.current_stage, layer_idx, beta_step[:, off:, :])
+        elif self.current_stage != "all":
+            self._accum_b(self.current_stage, layer_idx, beta_step)
+
+    def merge(self, other: DeltaNetGateProbe) -> None:
+        """Merge another probe's per-stage sums, token counts, and sequence counts into this probe."""
+        for st, layer_map in other._g_sum.items():
+            dst_g = self._g_sum.setdefault(st, {})
+            dst_c = self._g_cnt.setdefault(st, {})
+            dst_s = self._g_seqs.setdefault(st, {})
+            src_c = other._g_cnt.get(st, {})
+            src_s = other._g_seqs.get(st, {})
+            for idx, vec in layer_map.items():
+                v_cpu = vec.detach().cpu()
+                dst_g[idx] = v_cpu.clone() if idx not in dst_g else (dst_g[idx] + v_cpu)
+                dst_c[idx] = dst_c.get(idx, 0) + int(src_c.get(idx, 0))
+                dst_s[idx] = dst_s.get(idx, 0) + int(src_s.get(idx, 0))
+        for st, layer_map in other._b_sum.items():
+            dst_b = self._b_sum.setdefault(st, {})
+            dst_m = self._b_max.setdefault(st, {})
+            dst_c = self._b_cnt.setdefault(st, {})
+            dst_s = self._b_seqs.setdefault(st, {})
+            src_m = other._b_max.get(st, {})
+            src_c = other._b_cnt.get(st, {})
+            src_s = other._b_seqs.get(st, {})
+            for idx, vec in layer_map.items():
+                v_cpu = vec.detach().cpu()
+                dst_b[idx] = v_cpu.clone() if idx not in dst_b else (dst_b[idx] + v_cpu)
+                if idx in src_m:
+                    m_cpu = src_m[idx].detach().cpu()
+                    dst_m[idx] = m_cpu.clone() if idx not in dst_m else torch.maximum(dst_m[idx], m_cpu)
+                dst_c[idx] = dst_c.get(idx, 0) + int(src_c.get(idx, 0))
+                dst_s[idx] = dst_s.get(idx, 0) + int(src_s.get(idx, 0))
+
+    def summarize_stage(self, stage: str = "all") -> dict[str, Any]:
+        g_d = self._g_sum.get(stage, {})
+        g_c = self._g_cnt.get(stage, {})
+        g_sq = self._g_seqs.get(stage, {})
+        b_d = self._b_sum.get(stage, {})
+        b_m = self._b_max.get(stage, {})
+        b_c = self._b_cnt.get(stage, {})
+        b_sq = self._b_seqs.get(stage, {})
+        per_layer: dict[str, Any] = {}
+        all_cum_g: list[float] = []
+        all_mean_g: list[float] = []
+        all_mean_beta: list[float] = []
+        all_ret: list[float] = []
+        for idx in self.layer_indices:
+            if idx not in g_d and idx not in b_d:
+                continue
+            row: dict[str, Any] = {"uses_real_qwen_params": bool(self.uses_real_qwen_params.get(idx, False))}
+            if idx in g_d:
+                n_g = max(1, g_c.get(idx, 1))
+                seq_cnt = max(1, g_sq.get(idx, 1))
+                per_seq_cum_g_t = g_d[idx] / float(seq_cnt)
+                cum_g = per_seq_cum_g_t.tolist()
+                total_cum_g = g_d[idx].tolist()
+                mean_g = (g_d[idx] / float(n_g)).tolist()
+                ret_g = torch.exp(per_seq_cum_g_t.clamp(min=-80.0)).tolist()
+                row["tokens_g"] = int(g_c.get(idx, 0))
+                row["num_sequences"] = int(g_sq.get(idx, 0))
+                row["cum_log_decay_per_head"] = [float(x) for x in cum_g]
+                row["total_cum_log_decay_sum_per_head"] = [float(x) for x in total_cum_g]
+                row["mean_log_decay_per_head"] = [float(x) for x in mean_g]
+                row["retention_exp_cum_g_per_head"] = [float(x) for x in ret_g]
+                all_cum_g.extend(float(x) for x in cum_g)
+                all_mean_g.extend(float(x) for x in mean_g)
+                all_ret.extend(float(x) for x in ret_g)
+            if idx in b_d:
+                n_b = max(1, b_c.get(idx, 1))
+                mean_b = (b_d[idx] / float(n_b)).tolist()
+                max_b = b_m[idx].tolist()
+                row["tokens_b"] = int(b_c.get(idx, 0))
+                if "num_sequences" not in row:
+                    row["num_sequences"] = int(b_sq.get(idx, 0))
+                row["mean_beta_per_head"] = [float(x) for x in mean_b]
+                row["max_beta_per_head"] = [float(x) for x in max_b]
+                all_mean_beta.extend(float(x) for x in mean_b)
+            per_layer[str(idx)] = row
+
+        return {
+            "stage": stage,
+            "num_deltanet_layers_observed": len(per_layer),
+            "all_real_qwen_params": bool(
+                self.layer_indices and all(self.uses_real_qwen_params.get(i, False) for i in self.layer_indices)
+            ),
+            "mean_cum_log_decay": float(sum(all_cum_g) / len(all_cum_g)) if all_cum_g else 0.0,
+            "min_cum_log_decay": float(min(all_cum_g)) if all_cum_g else 0.0,
+            "max_cum_log_decay": float(max(all_cum_g)) if all_cum_g else 0.0,
+            "mean_step_log_decay": float(sum(all_mean_g) / len(all_mean_g)) if all_mean_g else 0.0,
+            "mean_retention_exp_cum_g": float(sum(all_ret) / len(all_ret)) if all_ret else 1.0,
+            "mean_beta": float(sum(all_mean_beta) / len(all_mean_beta)) if all_mean_beta else 0.0,
+            "per_layer": per_layer,
+        }
+
+    def summary(self) -> dict[str, Any]:
+        stages = sorted(set(self._g_sum.keys()) | set(self._b_sum.keys()))
+        return {
+            "stages": {st: self.summarize_stage(st) for st in stages},
+            "all": self.summarize_stage("all"),
+        }
+
+
+@contextlib.contextmanager
+def deltanet_gate_probe_context(model: nn.Module) -> Iterator[DeltaNetGateProbe]:
+    """Temporarily hook DeltaNet ``in_proj_a`` / ``in_proj_b`` to record per-head ``g`` and ``beta``."""
+    target_root = getattr(model, "tiny", model)
+    _, layers = _locate_text_layers(target_root)
+    layer_indices: list[int] = []
+    uses_real: dict[int, bool] = {}
+    handles: list[Any] = []
+
+    for idx, layer in enumerate(layers):
+        lin = getattr(layer, "linear_attn", None)
+        if lin is None:
+            continue
+        if not (hasattr(lin, "in_proj_a") and hasattr(lin, "in_proj_b")):
+            continue
+        layer_indices.append(idx)
+        uses_real[idx] = bool(hasattr(lin, "A_log") and hasattr(lin, "dt_bias"))
+
+    probe = DeltaNetGateProbe(layer_indices, uses_real)
+    try:
+        for idx in layer_indices:
+            lin = getattr(layers[idx], "linear_attn")
+
+            def _make_hook_a(l_idx: int, mod_lin: nn.Module):
+                def _hook(_mod: nn.Module, _inp: Any, out: torch.Tensor) -> None:
+                    a = out.detach().float()
+                    if a.ndim == 2:
+                        a = a.unsqueeze(1)
+                    if hasattr(mod_lin, "A_log") and hasattr(mod_lin, "dt_bias"):
+                        a_log = mod_lin.A_log.detach().float().view(1, 1, -1)
+                        dt_b = mod_lin.dt_bias.detach().float().view(1, 1, -1)
+                        g_step = -torch.exp(a_log) * F.softplus(a + dt_b)
+                    else:
+                        g_step = -F.softplus(-a)
+                    probe.record_a(l_idx, g_step)
+
+                return _hook
+
+            def _make_hook_b(l_idx: int):
+                def _hook(_mod: nn.Module, _inp: Any, out: torch.Tensor) -> None:
+                    b = out.detach().float()
+                    if b.ndim == 2:
+                        b = b.unsqueeze(1)
+                    probe.record_b(l_idx, torch.sigmoid(b))
+
+                return _hook
+
+            handles.append(lin.in_proj_a.register_forward_hook(_make_hook_a(idx, lin)))
+            handles.append(lin.in_proj_b.register_forward_hook(_make_hook_b(idx)))
+        yield probe
+    finally:
+        for h in handles:
+            h.remove()
+
+
+def _score_lm_head_token_ids(
+    lm_head: nn.Module,
+    hidden_states: torch.Tensor,
+    target_ids: Sequence[int],
+    *,
+    chunk_size: int = 32,
+) -> tuple[float, float]:
+    """Compute exact FP32 sum log-likelihood and first-token log-prob over ``target_ids``."""
+    n_tok = len(target_ids)
+    if n_tok == 0:
+        return 0.0, 0.0
+    if int(hidden_states.shape[1]) != n_tok:
+        raise ValueError(f"hidden_states len {hidden_states.shape[1]} != target_ids len {n_tok}")
+    dev = hidden_states.device
+    tgt_t = torch.tensor(list(target_ids), dtype=torch.long, device=dev)
+    c_sz = max(1, int(chunk_size))
+    total_ll = 0.0
+    first_ll = 0.0
+    with torch.inference_mode():
+        for st in range(0, n_tok, c_sz):
+            en = min(st + c_sz, n_tok)
+            logits_c = lm_head(hidden_states[:, st:en, :]).float().squeeze(0)
+            log_p = F.log_softmax(logits_c, dim=-1)
+            picked = log_p.gather(1, tgt_t[st:en].unsqueeze(1)).squeeze(1)
+            if st == 0:
+                first_ll = float(picked[0].item())
+            total_ll += float(picked.sum().item())
+    return total_ll, first_ll
+
+
+def score_twin_candidate_ll_margin(
+    root_session: ConversationSignalSession,
+    text_backbone: nn.Module,
+    lm_head: nn.Module,
+    embed_layer: nn.Module,
+    tokenizer: Any,
+    continuation_embeds: torch.Tensor,
+    true_json: str,
+    opp_json: str,
+    *,
+    gate_mode_override: GateMode | None = None,
+    chunk_size: int = 32,
+    probe: DeltaNetGateProbe | None = None,
+    continuation_stages: Sequence[tuple[str, int]] | None = None,
+    full_attn_layers: frozenset[int] | None = None,
+    expected_num_layers: int | None = None,
+) -> dict[str, float]:
+    """Compute non-mutating candidate-answer log-likelihood margin from a prefilled EBQ root."""
+    if continuation_embeds.ndim != 3 or int(continuation_embeds.shape[0]) != 1:
+        raise ValueError(f"Expected (1, U, D) continuation_embeds, got {tuple(continuation_embeds.shape)}")
+    eos_id = getattr(tokenizer, "eos_token_id", None)
+    eos_tail = [int(eos_id)] if eos_id is not None else []
+    ids_true = _tok_ids_no_special(tokenizer, true_json) + eos_tail
+    ids_opp = _tok_ids_no_special(tokenizer, opp_json) + eos_tail
+    if not ids_true or not ids_opp:
+        raise ValueError("Candidate answer tokenization produced empty token sequence")
+    if ids_true == ids_opp:
+        raise ValueError("Twin candidate answers tokenized to identical IDs; margin is undefined")
+
+    lcp = 0
+    lim = min(len(ids_true), len(ids_opp))
+    while lcp < lim and ids_true[lcp] == ids_opp[lcp]:
+        lcp += 1
+    if lcp >= len(ids_true) or lcp >= len(ids_opp):
+        raise ValueError("One twin candidate answer is a strict prefix of the other")
+
+    dev = continuation_embeds.device
+    l_cont = int(continuation_embeds.shape[1])
+    eff_full_attn = root_session.full_attn_layers if full_attn_layers is None else frozenset(full_attn_layers)
+    eff_exp_layers = root_session.expected_num_layers if expected_num_layers is None else int(expected_num_layers)
+    base_fork = root_session.fork(
+        text_config=root_session.text_config,
+        full_attn_layers=eff_full_attn,
+        expected_num_layers=eff_exp_layers,
+    )
+
+    with torch.inference_mode():
+        try:
+            if lcp > 0:
+                lcp_t = torch.tensor(ids_true[:lcp], dtype=torch.long, device=dev).unsqueeze(0)
+                lcp_e = embed_layer(lcp_t).to(dtype=continuation_embeds.dtype)
+                pre_in = torch.cat([continuation_embeds, lcp_e], dim=1)
+            else:
+                pre_in = continuation_embeds
+
+            if probe is not None and continuation_stages is not None:
+                stages_full = list(continuation_stages) + ([("answer_prefix", lcp)] if lcp > 0 else [])
+                probe.set_token_stages(stages_full)
+            h_pre = base_fork.advance_continuation(
+                text_backbone,
+                pre_in,
+                signal_token_mask=None,
+                gate_mode_override=gate_mode_override,
+            )
+            if probe is not None:
+                probe.set_token_stages(None)
+
+            ll_prefix = 0.0
+            if lcp > 0:
+                h_lcp_pred = h_pre[:, l_cont - 1 : l_cont - 1 + lcp, :]
+                ll_prefix, _ = _score_lm_head_token_ids(
+                    lm_head,
+                    h_lcp_pred,
+                    ids_true[:lcp],
+                    chunk_size=chunk_size,
+                )
+
+            h_last = h_pre[:, -1:, :]
+
+            def _score_suffix(suf_ids: list[int]) -> tuple[float, float]:
+                if len(suf_ids) == 1:
+                    return _score_lm_head_token_ids(lm_head, h_last, suf_ids, chunk_size=chunk_size)
+                cand_fork = base_fork.fork(
+                    text_config=base_fork.text_config,
+                    full_attn_layers=eff_full_attn,
+                    expected_num_layers=eff_exp_layers,
+                )
+                suf_in_t = torch.tensor(suf_ids[:-1], dtype=torch.long, device=dev).unsqueeze(0)
+                suf_in_e = embed_layer(suf_in_t).to(dtype=continuation_embeds.dtype)
+                if probe is not None:
+                    probe.set_stage("answer_suffix")
+                try:
+                    h_suf = cand_fork.advance_continuation(
+                        text_backbone,
+                        suf_in_e,
+                        signal_token_mask=None,
+                        gate_mode_override=gate_mode_override,
+                    )
+                finally:
+                    if probe is not None:
+                        probe.set_stage("all")
+                h_pred = torch.cat([h_last, h_suf], dim=1)
+                return _score_lm_head_token_ids(lm_head, h_pred, suf_ids, chunk_size=chunk_size)
+
+            ll_true_suf, fd_true = _score_suffix(ids_true[lcp:])
+            ll_opp_suf, fd_opp = _score_suffix(ids_opp[lcp:])
+        finally:
+            if probe is not None:
+                probe.set_token_stages(None)
+                probe.set_stage("all")
+
+    ll_true = ll_prefix + ll_true_suf
+    ll_opp = ll_prefix + ll_opp_suf
+    return {
+        "ll_true": float(ll_true),
+        "ll_opp": float(ll_opp),
+        "ll_margin": float(ll_true - ll_opp),
+        "first_diff_margin": float(fd_true - fd_opp),
+        "lcp_len": float(lcp),
+        "true_len": float(len(ids_true)),
+        "opp_len": float(len(ids_opp)),
+    }

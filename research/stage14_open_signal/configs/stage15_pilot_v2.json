@@ -1,0 +1,298 @@
+{
+  "schema": "stage15_pilot_config_v2",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "dtype": "bfloat16",
+  "drop_visual_tower": true,
+  "stage14b_checkpoint": {
+    "ablation_mode": "full",
+    "expected_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "freeze_frontend": true,
+    "freeze_log_beta": true
+  },
+  "lora": {
+    "rank": 32,
+    "alpha": 32.0,
+    "dropout": 0.0,
+    "zero_init_b": true,
+    "expected_wrapped_modules": 200,
+    "expected_trainable_params": 60948480,
+    "freeze_in_proj_ab": true
+  },
+  "pilot": {
+    "arm": "prefix_latched",
+    "arms": [
+      "arm_a",
+      "arm_b"
+    ],
+    "seed": 15002,
+    "shared_lora_init": true,
+    "eval_frozen_control": true,
+    "eval_frozen_swaps": true,
+    "ebq_readout_subset_pairs": 40
+  },
+  "training": {
+    "target_student_tokens": 750000,
+    "max_target_student_tokens": 1500000,
+    "schedule_total_tokens": 1500000,
+    "grounded_student_tokens": 562500,
+    "anchor_student_tokens": 187500,
+    "max_grounded_student_tokens": 1125000,
+    "max_anchor_student_tokens": 375000,
+    "grounded_fraction": 0.75,
+    "anchor_fraction": 0.25,
+    "max_seq_len": 1024,
+    "microbatch_size": 1,
+    "grad_accum_target_tokens": 2048,
+    "chunk_size": 64,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "lora_lr": 0.0001,
+    "arm_b_frontend_lr": 3e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.01,
+    "warmup_tokens": 22500,
+    "lr_schedule": "cosine",
+    "min_lr_ratio": 0.1,
+    "grad_clip_norm": 1.0,
+    "checkpoints_at_tokens": [
+      250000,
+      500000,
+      750000,
+      1000000,
+      1250000,
+      1500000
+    ],
+    "use_gradient_checkpointing": true,
+    "use_reentrant": false,
+    "pack_conversations": false,
+    "enable_thinking": false,
+    "use_cache": false,
+    "train_seed": 15002,
+    "anchor_seed": 15002,
+    "train_twin_pairs": 4500,
+    "anchor_candidates_num": 4500,
+    "train_group_tag": "m3b_pilot",
+    "bridge_group_tag": "m3b_bridge",
+    "anchor_ce_weight": 1.0,
+    "anchor_kl_weight": 1.0,
+    "anchor_kl_temperature": 1.0,
+    "family_mix": {
+      "amplitude_ordering": 0.3,
+      "signed_frequency_offset": 0.3,
+      "c5_relative_phase": 0.3,
+      "timing_onset_offset_duration": 0.025,
+      "unit_conversion": 0.025,
+      "multisource_description": 0.025,
+      "unidentifiable_abstention": 0.025
+    },
+    "real_iq_train_assets": [
+      "camras_satnogs_10138296",
+      "camras_satnogs_10211042",
+      "camras_satnogs_10294873",
+      "camras_satnogs_10648017",
+      "camras_satnogs_11346110",
+      "camras_satnogs_12389865",
+      "camras_satnogs_12511719",
+      "camras_satnogs_12817180",
+      "camras_satnogs_12848679",
+      "camras_satnogs_12890310",
+      "camras_satnogs_13009022",
+      "camras_satnogs_13015958",
+      "camras_satnogs_13168691",
+      "camras_satnogs_13218955",
+      "camras_satnogs_13364515",
+      "camras_satnogs_13365320",
+      "camras_satnogs_13500061",
+      "camras_satnogs_13534521",
+      "camras_satnogs_14339864",
+      "camras_satnogs_1452356",
+      "camras_satnogs_14622142",
+      "camras_satnogs_14676725",
+      "camras_satnogs_1595349",
+      "camras_satnogs_4554304",
+      "camras_satnogs_4874636",
+      "camras_satnogs_5309210",
+      "camras_satnogs_5310614",
+      "camras_satnogs_5316592",
+      "camras_satnogs_5325782",
+      "camras_satnogs_5331615",
+      "camras_satnogs_5335890",
+      "camras_satnogs_5347194",
+      "cttc_indoor_rf_433_snr10_qpsk",
+      "cttc_indoor_rf_433_snr0_gaussian"
+    ],
+    "max_real_pages_per_asset": 128
+  },
+  "eval": {
+    "primary_families": [
+      "amplitude_ordering",
+      "signed_frequency_offset",
+      "c5_relative_phase"
+    ],
+    "curve_pairs_per_family": 200,
+    "qual_pairs_per_family": 500,
+    "continuous_angle_diag_pairs": 200,
+    "curve_seed": 152100,
+    "qual_seed": 152200,
+    "qual_bridge_seed": 152300,
+    "cont_angle_seed": 152400,
+    "ebq_pairs_per_family": 40,
+    "ebq_gap_tokens": [
+      0,
+      32,
+      96
+    ],
+    "eval_batch_size": 1,
+    "max_new_tokens": 96,
+    "greedy": true
+  },
+  "pilot_gates": {
+    "both_correct_min": 0.7,
+    "swap_lead_min": 0.15,
+    "frozen_lead_min": 0.15,
+    "qual_both_correct_min_count": 350,
+    "qual_lead_min_count": 75,
+    "auto_extend_min_delta_pp": 0.05,
+    "auto_extend_bootstrap_draws": 20000,
+    "auto_extend_bootstrap_alpha": 0.1,
+    "clean_bypass_max_abs_diff": 0.0,
+    "isometry_max": 0.0001,
+    "bf16_nrmse_lt_2pct_frac_min": 0.99,
+    "weak_30dbc_recovery_min": 0.95,
+    "ebq_fork_parity_required": true
+  },
+  "q7_kernel_admission": {
+    "selected_backend_by_gpu": {
+      "L4": "fast_stack",
+      "A100": "fast_stack"
+    },
+    "fast_stack_status_by_gpu": {
+      "L4": "partial_fla_only",
+      "A100": "partial_fla_only"
+    },
+    "stack_pins": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.24.0"
+    },
+    "fast_kernels": {
+      "flash_linear_attention": {
+        "installed": true,
+        "version": "0.6.1",
+        "fla_core_version": "0.6.1",
+        "wheel_sha256s": {
+          "fla_core-0.6.1-py3-none-any.whl": "e8834fdee5f7886e9bc71923916d0e6c3bb2a3ff8ce4538dcc16d1f4190f2dd7",
+          "flash_linear_attention-0.6.1-py3-none-any.whl": "9857672d954e3ac6e496b23c310a23bb9485eafecdcd66300962085a2dcc6633"
+        },
+        "dist_record_sha256": "8390e5dc727a2871fe1b14c1389c87e6f97812924f8af22f64d1d8be1db27726"
+      },
+      "causal_conv1d": {
+        "installed": false,
+        "version": null,
+        "wheel_sha256s": {},
+        "dist_record_sha256": null
+      }
+    },
+    "reports": {
+      "L4": "research/stage14_open_signal/results_stage15/q7_kernel_benchmark_l4.json",
+      "A100": "research/stage14_open_signal/results_stage15/q7_kernel_benchmark_a100.json",
+      "summary_md": "research/stage14_open_signal/results_stage15/q7_kernel_admission_summary.md"
+    }
+  },
+  "pretrain_artifacts": {
+    "external_cache_label": "em_floatformer_stage14/checkpoints/stage15_pilot_v2",
+    "shared_lora_init": {
+      "filename": "stage15_pilot_v2_shared_init.pt",
+      "seed": 15002,
+      "num_wrapped_modules": 200,
+      "total_lora_params": 60948480,
+      "file_sha256": "5211be8cae79c4d704274cc1d5df900defcb7a402943542633085067dec3e501",
+      "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678"
+    },
+    "pilot_stream_manifest": {
+      "filename": "m3b_pretokenized_stream_manifest.pt",
+      "file_sha256": "3b34fc2bae9e523106fc890eb6be031aebf6e548a181ccdec7be62597bbaeb89",
+      "manifest_sha256": "03d5bd39fb8e36017277d6e7405798cf6de918dd2c69e7e472938a7ce66144c8",
+      "num_windows": 689,
+      "accounting": {
+        "grounded_nonpad_tokens": 1125255,
+        "anchor_nonpad_tokens": 375070,
+        "total_nonpad_tokens": 1500325,
+        "grounded_sup_tokens": 184555,
+        "anchor_sup_tokens": 18423,
+        "total_sup_tokens": 202978,
+        "num_grounded_convs": 3747,
+        "num_anchor_convs": 2556,
+        "num_conversations": 6303,
+        "teacher_reprocessed_tokens": 137362,
+        "physical_value_tokens": 23092,
+        "unique_twin_pairs_count": 1874,
+        "grounded_overshoot_tokens": 255,
+        "anchor_overshoot_tokens": 70
+      }
+    },
+    "bridge_stream_manifest": {
+      "filename": "m3b_bridge_pretokenized_stream.pt",
+      "file_sha256": "cae01626a9130ce7035ae91e15e0370fbd33b487171f36c0e6c52792833d2130",
+      "manifest_sha256": "4b3d27ef279915b7934394edf2c3d48caa55b49eba81d148426567f88ae85b0a",
+      "num_windows": 690,
+      "accounting": {
+        "grounded_nonpad_tokens": 1125029,
+        "anchor_nonpad_tokens": 375006,
+        "total_nonpad_tokens": 1500035,
+        "grounded_sup_tokens": 183590,
+        "anchor_sup_tokens": 18418,
+        "total_sup_tokens": 202008,
+        "num_grounded_convs": 3737,
+        "num_anchor_convs": 2556,
+        "num_conversations": 6293,
+        "teacher_reprocessed_tokens": 137298,
+        "physical_value_tokens": 21711,
+        "unique_twin_pairs_count": 1869,
+        "grounded_overshoot_tokens": 29,
+        "anchor_overshoot_tokens": 6
+      },
+      "deterministic_seeds": {
+        "train_seed": 15002,
+        "bridge_group_tag": "m3b_bridge",
+        "flatten_seed": 15903,
+        "anchor_seed": 15002,
+        "anchor_attach_seed": 15904
+      }
+    },
+    "manifests_report": "research/stage14_open_signal/results_stage15/m3b_pretrain_manifests.json"
+  },
+  "b_gt_1_parity": {
+    "authoritative_ebq_batch_size": 1,
+    "authoritative_qualification_batch_size": 1,
+    "candidate_batch_size": 8,
+    "workloads": {
+      "intact": {
+        "selected_batch_size": 8,
+        "selected_equal_length_buckets": true,
+        "selected_strategy": "equal_len_scored_exact"
+      },
+      "swap": {
+        "selected_batch_size": 8,
+        "selected_equal_length_buckets": true,
+        "selected_strategy": "equal_len_scored_exact"
+      },
+      "retention_clean": {
+        "selected_batch_size": 8,
+        "selected_equal_length_buckets": true,
+        "selected_strategy": "equal_len_scored_exact"
+      },
+      "retention_attached": {
+        "selected_batch_size": 8,
+        "selected_equal_length_buckets": true,
+        "selected_strategy": "equal_len_scored_exact"
+      }
+    },
+    "report_path": "research/stage14_open_signal/results_stage15/b_gt_1_parity_report.json"
+  }
+}

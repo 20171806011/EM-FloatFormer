@@ -1,0 +1,1987 @@
+{
+  "schema": "q7_gpu_admission_v1",
+  "generated_utc": "2026-12-07T02:07:41.625978+00:00",
+  "gpu_tier": "A100",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "selected_backend": "fast_stack",
+  "fast_stack_admitted": true,
+  "fast_stack_status": "partial_fla_only",
+  "admission_reasons": [
+    "Admitted fast_stack (partial_fla_only): all gates passed and e2e_workload_speedup=1.1071x"
+  ],
+  "speedup_metrics": {
+    "step5_speedup": 2.5032,
+    "arm_a_train_speedup": 1.2551,
+    "arm_b_train_speedup": 1.2263,
+    "primary_gen_speedup": 1.0455,
+    "ebq_b1_speedup": 1.0642,
+    "e2e_workload_speedup": 1.1071
+  },
+  "pytorch_ref": {
+    "schema": "q7_backend_benchmark_v1",
+    "generated_utc": "2026-12-07T01:51:57.229066+00:00",
+    "backend": "pytorch_ref",
+    "gpu_tier": "A100",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 39.49,
+    "stack_versions": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.24.0"
+    },
+    "core_stack_pinned": true,
+    "wheel_info": {},
+    "model_id": "Qwen/Qwen3.5-4B",
+    "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "stage14b_frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "shared_lora_init_sha256": "5211be8cae79c4d704274cc1d5df900defcb7a402943542633085067dec3e501",
+    "shared_lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+    "real_pool_audit": {
+      "zero_overlap_passed": true,
+      "total_real_pages": 4352,
+      "num_train_assets_loaded": 34,
+      "assets": [
+        {
+          "asset_id": "camras_satnogs_10138296",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-08-29T14:35:24Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_10211042",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-09-09T13:18:57Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_10294873",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-09-24T08:07:30Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_10648017",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-11-24T13:23:45Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_11346110",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-04-03T09:14:06Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12389865",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-09-16T15:00:06Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12511719",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-10-06T10:43:07Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12817180",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-11-27T11:58:23Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12848679",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-01T11:31:14Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12890310",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-06T12:29:01Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13009022",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-19T09:03:53Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13015958",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-20T09:32:24Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13168691",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-01-08T19:38:27Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13218955",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-01-15T17:11:56Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13364515",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-02-09T07:05:25Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13365320",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-02-09T11:45:10Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13500061",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-03-01T12:29:30Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13534521",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-03-06T11:56:37Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_14339864",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-06-20T10:37:27Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_1452356",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2019-12-28T21:15:47Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_14622142",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-07-26T13:29:43Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_14676725",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-08-02T12:17:12Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_1595349",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2020-01-25T19:36:34Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_4554304",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2021-08-10T19:37:34Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_4874636",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2021-10-17T15:13:37Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5309210",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-16T14:14:02Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5310614",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-16T19:53:27Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5316592",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-17T23:07:20Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5325782",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-19T11:36:23Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5331615",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-21T09:42:56Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5335890",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-21T11:03:45Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5347194",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-23T15:15:37Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "cttc_indoor_rf_433_snr10_qpsk",
+          "source_family": "CTTC_Indoor_RF_Zenodo_4895133",
+          "parent_group_id": "cttc_433_snr10_qpsk",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "cttc_indoor_rf_433_snr0_gaussian",
+          "source_family": "CTTC_Indoor_RF_Zenodo_4895133",
+          "parent_group_id": "cttc_433_snr0_gaussian",
+          "pages_loaded": 128
+        }
+      ],
+      "fetch_warnings": []
+    },
+    "lora_module_audit": {
+      "num_wrapped_modules": 200,
+      "role_module_counts": {
+        "full_attn": 32,
+        "deltanet": 72,
+        "mlp": 96,
+        "other": 0
+      },
+      "role_lora_params": {
+        "full_attn": 6291456,
+        "deltanet": 18481152,
+        "mlp": 36175872,
+        "other": 0
+      },
+      "total_lora_params": 60948480,
+      "total_trainable_params": 60948480,
+      "total_model_params": 4600214016,
+      "forbidden_wrapped_hits": [],
+      "non_lora_trainable_params": [],
+      "skipped_deltanet_excluded": [
+        "model.language_model.layers.0.linear_attn.conv1d",
+        "model.language_model.layers.0.linear_attn.in_proj_b",
+        "model.language_model.layers.0.linear_attn.in_proj_a",
+        "model.language_model.layers.1.linear_attn.conv1d",
+        "model.language_model.layers.1.linear_attn.in_proj_b",
+        "model.language_model.layers.1.linear_attn.in_proj_a",
+        "model.language_model.layers.2.linear_attn.conv1d",
+        "model.language_model.layers.2.linear_attn.in_proj_b",
+        "model.language_model.layers.2.linear_attn.in_proj_a",
+        "model.language_model.layers.4.linear_attn.conv1d",
+        "model.language_model.layers.4.linear_attn.in_proj_b",
+        "model.language_model.layers.4.linear_attn.in_proj_a",
+        "model.language_model.layers.5.linear_attn.conv1d",
+        "model.language_model.layers.5.linear_attn.in_proj_b",
+        "model.language_model.layers.5.linear_attn.in_proj_a",
+        "model.language_model.layers.6.linear_attn.conv1d",
+        "model.language_model.layers.6.linear_attn.in_proj_b",
+        "model.language_model.layers.6.linear_attn.in_proj_a",
+        "model.language_model.layers.8.linear_attn.conv1d",
+        "model.language_model.layers.8.linear_attn.in_proj_b",
+        "model.language_model.layers.8.linear_attn.in_proj_a",
+        "model.language_model.layers.9.linear_attn.conv1d",
+        "model.language_model.layers.9.linear_attn.in_proj_b",
+        "model.language_model.layers.9.linear_attn.in_proj_a",
+        "model.language_model.layers.10.linear_attn.conv1d",
+        "model.language_model.layers.10.linear_attn.in_proj_b",
+        "model.language_model.layers.10.linear_attn.in_proj_a",
+        "model.language_model.layers.12.linear_attn.conv1d",
+        "model.language_model.layers.12.linear_attn.in_proj_b",
+        "model.language_model.layers.12.linear_attn.in_proj_a",
+        "model.language_model.layers.13.linear_attn.conv1d",
+        "model.language_model.layers.13.linear_attn.in_proj_b",
+        "model.language_model.layers.13.linear_attn.in_proj_a",
+        "model.language_model.layers.14.linear_attn.conv1d",
+        "model.language_model.layers.14.linear_attn.in_proj_b",
+        "model.language_model.layers.14.linear_attn.in_proj_a",
+        "model.language_model.layers.16.linear_attn.conv1d",
+        "model.language_model.layers.16.linear_attn.in_proj_b",
+        "model.language_model.layers.16.linear_attn.in_proj_a",
+        "model.language_model.layers.17.linear_attn.conv1d",
+        "model.language_model.layers.17.linear_attn.in_proj_b",
+        "model.language_model.layers.17.linear_attn.in_proj_a",
+        "model.language_model.layers.18.linear_attn.conv1d",
+        "model.language_model.layers.18.linear_attn.in_proj_b",
+        "model.language_model.layers.18.linear_attn.in_proj_a",
+        "model.language_model.layers.20.linear_attn.conv1d",
+        "model.language_model.layers.20.linear_attn.in_proj_b",
+        "model.language_model.layers.20.linear_attn.in_proj_a",
+        "model.language_model.layers.21.linear_attn.conv1d",
+        "model.language_model.layers.21.linear_attn.in_proj_b",
+        "model.language_model.layers.21.linear_attn.in_proj_a",
+        "model.language_model.layers.22.linear_attn.conv1d",
+        "model.language_model.layers.22.linear_attn.in_proj_b",
+        "model.language_model.layers.22.linear_attn.in_proj_a",
+        "model.language_model.layers.24.linear_attn.conv1d",
+        "model.language_model.layers.24.linear_attn.in_proj_b",
+        "model.language_model.layers.24.linear_attn.in_proj_a",
+        "model.language_model.layers.25.linear_attn.conv1d",
+        "model.language_model.layers.25.linear_attn.in_proj_b",
+        "model.language_model.layers.25.linear_attn.in_proj_a",
+        "model.language_model.layers.26.linear_attn.conv1d",
+        "model.language_model.layers.26.linear_attn.in_proj_b",
+        "model.language_model.layers.26.linear_attn.in_proj_a",
+        "model.language_model.layers.28.linear_attn.conv1d",
+        "model.language_model.layers.28.linear_attn.in_proj_b",
+        "model.language_model.layers.28.linear_attn.in_proj_a",
+        "model.language_model.layers.29.linear_attn.conv1d",
+        "model.language_model.layers.29.linear_attn.in_proj_b",
+        "model.language_model.layers.29.linear_attn.in_proj_a",
+        "model.language_model.layers.30.linear_attn.conv1d",
+        "model.language_model.layers.30.linear_attn.in_proj_b",
+        "model.language_model.layers.30.linear_attn.in_proj_a"
+      ],
+      "wrapped_module_names_sample": [
+        "model.language_model.layers.0.linear_attn.out_proj",
+        "model.language_model.layers.0.linear_attn.in_proj_qkv",
+        "model.language_model.layers.0.linear_attn.in_proj_z",
+        "model.language_model.layers.0.mlp.gate_proj",
+        "model.language_model.layers.0.mlp.up_proj",
+        "model.language_model.layers.0.mlp.down_proj",
+        "model.language_model.layers.1.linear_attn.out_proj",
+        "model.language_model.layers.1.linear_attn.in_proj_qkv",
+        "model.language_model.layers.1.linear_attn.in_proj_z",
+        "model.language_model.layers.1.mlp.gate_proj",
+        "model.language_model.layers.1.mlp.up_proj",
+        "model.language_model.layers.1.mlp.down_proj"
+      ],
+      "audit_passed": true
+    },
+    "gate_c": {
+      "num_prompts": 256,
+      "decode_steps": 32,
+      "batch_size": 16,
+      "total_full_logit_tensor_checks": 528,
+      "bitwise_exact_matches": 528,
+      "token_sequence_batch_matches": 16,
+      "total_batches": 16,
+      "batch0_max_abs_diff": 0.0,
+      "batch0_max_kl": 0.0,
+      "nonzero_lora_active_sanity_delta": 5.40625,
+      "native_capture_wall_s": 77.16,
+      "elapsed_s": 74.08,
+      "passed": true
+    },
+    "gate_d": {
+      "pre_signal_prefix_bitwise_equal": true,
+      "pre_signal_prefix_max_diff": 0.0,
+      "post_signal_active_delta": 13.625,
+      "native_followup_top1_match": 0.9411764740943909,
+      "adapted_followup_top1_match": 0.9411764740943909,
+      "two_sequential_attachments_top1_match": 1.0,
+      "replacement_cache_key_changed": true,
+      "replacement_output_delta": 5.234375,
+      "mixed_batch_clean_row_bitwise_equal": true,
+      "mixed_batch_clean_row_max_diff": 0.0,
+      "mixed_batch_signal_row_delta": 11.484375,
+      "mixed_batch_latched_flags": [
+        false,
+        true
+      ],
+      "passed": true
+    },
+    "gate_q1": {
+      "passed": true,
+      "total_distinct_pointers": 192,
+      "order_A_then_B": {
+        "total_distinct_pointers": 192,
+        "fork_a_vs_fresh_max_abs": 0.0,
+        "fork_b_vs_fresh_max_abs": 0.0,
+        "native_vs_adapted_readout_max_abs": 4.9453125
+      },
+      "order_B_then_A": {
+        "total_distinct_pointers": 192,
+        "fork_a_vs_fresh_max_abs": 0.0,
+        "fork_b_vs_fresh_max_abs": 0.0,
+        "native_vs_adapted_readout_max_abs": 4.9453125
+      }
+    },
+    "dispatch_trace": {
+      "num_linear_attn_modules": 24,
+      "model_use_kernels": false,
+      "bindings": {
+        "causal_conv1d_fn": {
+          "op_name": "causal_conv1d_fn",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": false,
+          "is_fast_kernel": false,
+          "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "impl_qualname": "causal_conv1d_fn",
+          "expected_origin_prefix": "causal_conv1d"
+        },
+        "causal_conv1d_update": {
+          "op_name": "causal_conv1d_update",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": false,
+          "is_fast_kernel": false,
+          "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "impl_qualname": "causal_conv1d_update",
+          "expected_origin_prefix": "causal_conv1d"
+        },
+        "torch_chunk_gated_delta_rule": {
+          "op_name": "torch_chunk_gated_delta_rule",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": false,
+          "is_fast_kernel": false,
+          "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "impl_qualname": "torch_chunk_gated_delta_rule",
+          "expected_origin_prefix": "fla"
+        },
+        "torch_recurrent_gated_delta_rule": {
+          "op_name": "torch_recurrent_gated_delta_rule",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": false,
+          "is_fast_kernel": false,
+          "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "impl_qualname": "torch_recurrent_gated_delta_rule",
+          "expected_origin_prefix": "fla"
+        }
+      },
+      "active_fast_kernels": {
+        "causal_conv1d_fn": false,
+        "causal_conv1d_update": false,
+        "torch_chunk_gated_delta_rule": false,
+        "torch_recurrent_gated_delta_rule": false
+      },
+      "fast_stack_status": "none",
+      "phases": {
+        "prefill": {
+          "phase": "prefill",
+          "linear_attn_calls": 24,
+          "linear_attn_seq_lens": [],
+          "model_use_kernels": false,
+          "ops": {
+            "causal_conv1d_fn": {
+              "calls": 24,
+              "seq_lens": [
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_fn",
+              "closure_found": true
+            },
+            "causal_conv1d_update": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_update",
+              "closure_found": true
+            },
+            "torch_chunk_gated_delta_rule": {
+              "calls": 24,
+              "seq_lens": [
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "torch_chunk_gated_delta_rule",
+              "closure_found": true
+            },
+            "torch_recurrent_gated_delta_rule": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "torch_recurrent_gated_delta_rule",
+              "closure_found": true
+            }
+          },
+          "fallback_warnings": []
+        },
+        "decode_1tok": {
+          "phase": "decode_1tok",
+          "linear_attn_calls": 48,
+          "linear_attn_seq_lens": [],
+          "model_use_kernels": false,
+          "ops": {
+            "causal_conv1d_fn": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_fn",
+              "closure_found": true
+            },
+            "causal_conv1d_update": {
+              "calls": 48,
+              "seq_lens": [
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_update",
+              "closure_found": true
+            },
+            "torch_chunk_gated_delta_rule": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "torch_chunk_gated_delta_rule",
+              "closure_found": true
+            },
+            "torch_recurrent_gated_delta_rule": {
+              "calls": 48,
+              "seq_lens": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "torch_recurrent_gated_delta_rule",
+              "closure_found": true
+            }
+          },
+          "fallback_warnings": []
+        },
+        "train_fwd_bwd": {
+          "phase": "train_fwd_bwd",
+          "linear_attn_calls": 48,
+          "linear_attn_seq_lens": [],
+          "model_use_kernels": false,
+          "ops": {
+            "causal_conv1d_fn": {
+              "calls": 48,
+              "seq_lens": [
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_fn",
+              "closure_found": true
+            },
+            "causal_conv1d_update": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_update",
+              "closure_found": true
+            },
+            "torch_chunk_gated_delta_rule": {
+              "calls": 48,
+              "seq_lens": [
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "torch_chunk_gated_delta_rule",
+              "closure_found": true
+            },
+            "torch_recurrent_gated_delta_rule": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "torch_recurrent_gated_delta_rule",
+              "closure_found": true
+            }
+          },
+          "fallback_warnings": []
+        }
+      }
+    },
+    "dispatch_eval": {
+      "passed": true,
+      "expected_backend": "pytorch_ref",
+      "fast_stack_status": "none",
+      "active_fast_kernels": {
+        "causal_conv1d_fn": false,
+        "causal_conv1d_update": false,
+        "torch_chunk_gated_delta_rule": false,
+        "torch_recurrent_gated_delta_rule": false
+      },
+      "routing_by_phase": {
+        "train_fwd_bwd": {
+          "linear_attn_calls": 48,
+          "op_calls": {
+            "causal_conv1d_fn": 48,
+            "causal_conv1d_update": 0,
+            "torch_chunk_gated_delta_rule": 48,
+            "torch_recurrent_gated_delta_rule": 0
+          },
+          "fallback_warnings": [],
+          "routing_passed": true
+        },
+        "prefill": {
+          "linear_attn_calls": 24,
+          "op_calls": {
+            "causal_conv1d_fn": 24,
+            "causal_conv1d_update": 0,
+            "torch_chunk_gated_delta_rule": 24,
+            "torch_recurrent_gated_delta_rule": 0
+          },
+          "fallback_warnings": [],
+          "routing_passed": true
+        },
+        "decode_1tok": {
+          "linear_attn_calls": 48,
+          "op_calls": {
+            "causal_conv1d_fn": 0,
+            "causal_conv1d_update": 48,
+            "torch_chunk_gated_delta_rule": 0,
+            "torch_recurrent_gated_delta_rule": 48
+          },
+          "fallback_warnings": [],
+          "routing_passed": true
+        }
+      },
+      "failures": []
+    },
+    "grad_determinism": {
+      "passed": true,
+      "arms": {
+        "arm_a_frozen_frontend": {
+          "passed": true,
+          "train_frontend": false,
+          "window_tokens": 2092,
+          "run1_loss": 0.374906,
+          "run2_loss": 0.374906,
+          "loss_max_abs_diff": 0.0,
+          "grad_max_abs_diff": 0.001103576272726059,
+          "lora_param_max_abs_diff": 0.00019993900787085295,
+          "frontend_q_max_abs_diff": 0.0,
+          "bitwise_equal": false,
+          "repeatable_within_tol": true,
+          "in_proj_ab_frozen_ok": true,
+          "log_beta_frozen_ok": true,
+          "log_beta_unchanged": true,
+          "lora_all_finite": true,
+          "nonzero_lora_b_grads": 200,
+          "frontend_grad_ok": true,
+          "frontend_sha_unchanged": true,
+          "max_q_delta": 0.0,
+          "post_isometry_max_error": 5.553607707042829e-07
+        },
+        "arm_b_joint_qr": {
+          "passed": true,
+          "train_frontend": true,
+          "window_tokens": 2092,
+          "run1_loss": 0.374906,
+          "run2_loss": 0.374906,
+          "loss_max_abs_diff": 0.0,
+          "grad_max_abs_diff": 0.0024203211069107056,
+          "lora_param_max_abs_diff": 0.00019985661492682993,
+          "frontend_q_max_abs_diff": 6.0891732573509216e-05,
+          "bitwise_equal": false,
+          "repeatable_within_tol": true,
+          "in_proj_ab_frozen_ok": true,
+          "log_beta_frozen_ok": true,
+          "log_beta_unchanged": true,
+          "lora_all_finite": true,
+          "nonzero_lora_b_grads": 200,
+          "frontend_grad_ok": true,
+          "frontend_sha_unchanged": false,
+          "max_q_delta": 0.0008710101246833801,
+          "post_isometry_max_error": 6.530624432343757e-07
+        }
+      }
+    },
+    "pristine_reload": {
+      "passed": true,
+      "after_gate_c_d_q1": {
+        "passed": true,
+        "frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+        "frontend_state_sha256": "387faf3f4dcc5335461c08adc23a9552baa289cdbae63dcb16224c9864a54c92",
+        "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+        "lora_b_strictly_zero": true,
+        "clean_bypass_max_abs_diff": 0.0,
+        "isometry_max_error": 5.553607707042829e-07
+      },
+      "after_grad_determinism": {
+        "passed": true,
+        "frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+        "frontend_state_sha256": "387faf3f4dcc5335461c08adc23a9552baa289cdbae63dcb16224c9864a54c92",
+        "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+        "lora_b_strictly_zero": true,
+        "clean_bypass_max_abs_diff": 0.0,
+        "isometry_max_error": 5.553607707042829e-07
+      },
+      "after_step5_microbench": {
+        "passed": true,
+        "frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+        "frontend_state_sha256": "387faf3f4dcc5335461c08adc23a9552baa289cdbae63dcb16224c9864a54c92",
+        "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+        "lora_b_strictly_zero": true,
+        "clean_bypass_max_abs_diff": 0.0,
+        "isometry_max_error": 5.553607707042829e-07
+      }
+    },
+    "step5": {
+      "seq_len": 2048,
+      "supervised_answer_tokens": 128,
+      "warmup_steps": 10,
+      "timed_steps": 30,
+      "timed_wall_s": 99.98,
+      "tokens_per_sec": 614.5,
+      "peak_vram_gb": 10.06,
+      "vram_headroom_gb": 29.43,
+      "post_30step_isometry_err": 5.920276180404471e-07,
+      "final_loss": 0.00097,
+      "passed": true
+    },
+    "workloads": {
+      "arm_a_frozen_frontend": {
+        "train_frontend": false,
+        "windows_timed": 3,
+        "tokens_timed": 6383,
+        "train_wall_s": 43.3217,
+        "train_tokens_per_sec": 147.34,
+        "num_lora_params": 60948480,
+        "primary_gen_examples": 12,
+        "primary_gen_wall_s": 54.8331,
+        "primary_gen_examples_per_sec": 0.22,
+        "ebq_b1_num_pairs": 3,
+        "ebq_b1_wall_s": 126.079,
+        "retention_clean_examples": 4,
+        "retention_clean_wall_s": 2.4645,
+        "retention_attached_examples": 4,
+        "retention_attached_wall_s": 12.4623
+      },
+      "arm_b_joint_qr": {
+        "train_frontend": true,
+        "windows_timed": 3,
+        "tokens_timed": 6383,
+        "train_wall_s": 41.7721,
+        "train_tokens_per_sec": 152.81,
+        "num_lora_params": 60948480
+      }
+    },
+    "e2e_summary": {
+      "setup_wall_s": 37.623,
+      "train_arm_a_tok_per_s": 147.34,
+      "train_arm_b_tok_per_s": 152.81,
+      "primary_gen_examples_per_sec": 0.22,
+      "ebq_b1_wall_s": 126.079,
+      "retention_clean_wall_s": 2.4645,
+      "retention_attached_wall_s": 12.4623,
+      "composite_measured_wall_s": 280.9327,
+      "projected_m3b_750k_hours": 20.32
+    },
+    "total_elapsed_s": 723.44,
+    "all_gates_passed": true
+  },
+  "fast_stack": {
+    "schema": "q7_backend_benchmark_v1",
+    "generated_utc": "2026-12-07T02:07:37.206715+00:00",
+    "backend": "fast_stack",
+    "gpu_tier": "A100",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "vram_gb": 39.49,
+    "stack_versions": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.24.0"
+    },
+    "core_stack_pinned": true,
+    "wheel_info": {
+      "schema": "q7_wheel_probe_v1",
+      "pre_stack": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.0"
+      },
+      "post_stack": {
+        "python": "3.13.16",
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0",
+        "transformers": "5.24.0"
+      },
+      "core_stack_pinned": true,
+      "causal_conv1d": {
+        "installed": false,
+        "version": null,
+        "wheel_filenames": [],
+        "wheel_sha256s": {},
+        "dist_record_sha256": null,
+        "note": "ERROR: No matching distribution found for causal-conv1d"
+      },
+      "flash_linear_attention": {
+        "installed": true,
+        "version": "0.6.1",
+        "fla_core_version": "0.6.1",
+        "wheel_filenames": [
+          "fla_core-0.6.1-py3-none-any.whl",
+          "flash_linear_attention-0.6.1-py3-none-any.whl"
+        ],
+        "wheel_sha256s": {
+          "fla_core-0.6.1-py3-none-any.whl": "e8834fdee5f7886e9bc71923916d0e6c3bb2a3ff8ce4538dcc16d1f4190f2dd7",
+          "flash_linear_attention-0.6.1-py3-none-any.whl": "9857672d954e3ac6e496b23c310a23bb9485eafecdcd66300962085a2dcc6633"
+        },
+        "dist_record_sha256": "8390e5dc727a2871fe1b14c1389c87e6f97812924f8af22f64d1d8be1db27726",
+        "fla_core_record_sha256": "db6cec70184ba9a27e8b188644fbb8df0771896277c082c6d5640a1921c6c86d",
+        "note": "installed_binary_wheel"
+      },
+      "triton_version": "3.8.0",
+      "errors": []
+    },
+    "model_id": "Qwen/Qwen3.5-4B",
+    "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "stage14b_frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "shared_lora_init_sha256": "5211be8cae79c4d704274cc1d5df900defcb7a402943542633085067dec3e501",
+    "shared_lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+    "real_pool_audit": {
+      "zero_overlap_passed": true,
+      "total_real_pages": 4352,
+      "num_train_assets_loaded": 34,
+      "assets": [
+        {
+          "asset_id": "camras_satnogs_10138296",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-08-29T14:35:24Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_10211042",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-09-09T13:18:57Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_10294873",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-09-24T08:07:30Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_10648017",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2024-11-24T13:23:45Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_11346110",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-04-03T09:14:06Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12389865",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-09-16T15:00:06Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12511719",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-10-06T10:43:07Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12817180",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-11-27T11:58:23Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12848679",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-01T11:31:14Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_12890310",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-06T12:29:01Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13009022",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-19T09:03:53Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13015958",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2025-12-20T09:32:24Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13168691",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-01-08T19:38:27Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13218955",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-01-15T17:11:56Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13364515",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-02-09T07:05:25Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13365320",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-02-09T11:45:10Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13500061",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-03-01T12:29:30Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_13534521",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-03-06T11:56:37Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_14339864",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-06-20T10:37:27Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_1452356",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2019-12-28T21:15:47Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_14622142",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-07-26T13:29:43Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_14676725",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2026-08-02T12:17:12Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_1595349",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2020-01-25T19:36:34Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_4554304",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2021-08-10T19:37:34Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_4874636",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2021-10-17T15:13:37Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5309210",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-16T14:14:02Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5310614",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-16T19:53:27Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5316592",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-17T23:07:20Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5325782",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-19T11:36:23Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5331615",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-21T09:42:56Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5335890",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-21T11:03:45Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "camras_satnogs_5347194",
+          "source_family": "CAMRAS_SatNOGS_Archive",
+          "parent_group_id": "camras_utc_2022-01-23T15:15:37Z",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "cttc_indoor_rf_433_snr10_qpsk",
+          "source_family": "CTTC_Indoor_RF_Zenodo_4895133",
+          "parent_group_id": "cttc_433_snr10_qpsk",
+          "pages_loaded": 128
+        },
+        {
+          "asset_id": "cttc_indoor_rf_433_snr0_gaussian",
+          "source_family": "CTTC_Indoor_RF_Zenodo_4895133",
+          "parent_group_id": "cttc_433_snr0_gaussian",
+          "pages_loaded": 128
+        }
+      ],
+      "fetch_warnings": []
+    },
+    "lora_module_audit": {
+      "num_wrapped_modules": 200,
+      "role_module_counts": {
+        "full_attn": 32,
+        "deltanet": 72,
+        "mlp": 96,
+        "other": 0
+      },
+      "role_lora_params": {
+        "full_attn": 6291456,
+        "deltanet": 18481152,
+        "mlp": 36175872,
+        "other": 0
+      },
+      "total_lora_params": 60948480,
+      "total_trainable_params": 60948480,
+      "total_model_params": 4600214016,
+      "forbidden_wrapped_hits": [],
+      "non_lora_trainable_params": [],
+      "skipped_deltanet_excluded": [
+        "model.language_model.layers.0.linear_attn.conv1d",
+        "model.language_model.layers.0.linear_attn.in_proj_b",
+        "model.language_model.layers.0.linear_attn.in_proj_a",
+        "model.language_model.layers.1.linear_attn.conv1d",
+        "model.language_model.layers.1.linear_attn.in_proj_b",
+        "model.language_model.layers.1.linear_attn.in_proj_a",
+        "model.language_model.layers.2.linear_attn.conv1d",
+        "model.language_model.layers.2.linear_attn.in_proj_b",
+        "model.language_model.layers.2.linear_attn.in_proj_a",
+        "model.language_model.layers.4.linear_attn.conv1d",
+        "model.language_model.layers.4.linear_attn.in_proj_b",
+        "model.language_model.layers.4.linear_attn.in_proj_a",
+        "model.language_model.layers.5.linear_attn.conv1d",
+        "model.language_model.layers.5.linear_attn.in_proj_b",
+        "model.language_model.layers.5.linear_attn.in_proj_a",
+        "model.language_model.layers.6.linear_attn.conv1d",
+        "model.language_model.layers.6.linear_attn.in_proj_b",
+        "model.language_model.layers.6.linear_attn.in_proj_a",
+        "model.language_model.layers.8.linear_attn.conv1d",
+        "model.language_model.layers.8.linear_attn.in_proj_b",
+        "model.language_model.layers.8.linear_attn.in_proj_a",
+        "model.language_model.layers.9.linear_attn.conv1d",
+        "model.language_model.layers.9.linear_attn.in_proj_b",
+        "model.language_model.layers.9.linear_attn.in_proj_a",
+        "model.language_model.layers.10.linear_attn.conv1d",
+        "model.language_model.layers.10.linear_attn.in_proj_b",
+        "model.language_model.layers.10.linear_attn.in_proj_a",
+        "model.language_model.layers.12.linear_attn.conv1d",
+        "model.language_model.layers.12.linear_attn.in_proj_b",
+        "model.language_model.layers.12.linear_attn.in_proj_a",
+        "model.language_model.layers.13.linear_attn.conv1d",
+        "model.language_model.layers.13.linear_attn.in_proj_b",
+        "model.language_model.layers.13.linear_attn.in_proj_a",
+        "model.language_model.layers.14.linear_attn.conv1d",
+        "model.language_model.layers.14.linear_attn.in_proj_b",
+        "model.language_model.layers.14.linear_attn.in_proj_a",
+        "model.language_model.layers.16.linear_attn.conv1d",
+        "model.language_model.layers.16.linear_attn.in_proj_b",
+        "model.language_model.layers.16.linear_attn.in_proj_a",
+        "model.language_model.layers.17.linear_attn.conv1d",
+        "model.language_model.layers.17.linear_attn.in_proj_b",
+        "model.language_model.layers.17.linear_attn.in_proj_a",
+        "model.language_model.layers.18.linear_attn.conv1d",
+        "model.language_model.layers.18.linear_attn.in_proj_b",
+        "model.language_model.layers.18.linear_attn.in_proj_a",
+        "model.language_model.layers.20.linear_attn.conv1d",
+        "model.language_model.layers.20.linear_attn.in_proj_b",
+        "model.language_model.layers.20.linear_attn.in_proj_a",
+        "model.language_model.layers.21.linear_attn.conv1d",
+        "model.language_model.layers.21.linear_attn.in_proj_b",
+        "model.language_model.layers.21.linear_attn.in_proj_a",
+        "model.language_model.layers.22.linear_attn.conv1d",
+        "model.language_model.layers.22.linear_attn.in_proj_b",
+        "model.language_model.layers.22.linear_attn.in_proj_a",
+        "model.language_model.layers.24.linear_attn.conv1d",
+        "model.language_model.layers.24.linear_attn.in_proj_b",
+        "model.language_model.layers.24.linear_attn.in_proj_a",
+        "model.language_model.layers.25.linear_attn.conv1d",
+        "model.language_model.layers.25.linear_attn.in_proj_b",
+        "model.language_model.layers.25.linear_attn.in_proj_a",
+        "model.language_model.layers.26.linear_attn.conv1d",
+        "model.language_model.layers.26.linear_attn.in_proj_b",
+        "model.language_model.layers.26.linear_attn.in_proj_a",
+        "model.language_model.layers.28.linear_attn.conv1d",
+        "model.language_model.layers.28.linear_attn.in_proj_b",
+        "model.language_model.layers.28.linear_attn.in_proj_a",
+        "model.language_model.layers.29.linear_attn.conv1d",
+        "model.language_model.layers.29.linear_attn.in_proj_b",
+        "model.language_model.layers.29.linear_attn.in_proj_a",
+        "model.language_model.layers.30.linear_attn.conv1d",
+        "model.language_model.layers.30.linear_attn.in_proj_b",
+        "model.language_model.layers.30.linear_attn.in_proj_a"
+      ],
+      "wrapped_module_names_sample": [
+        "model.language_model.layers.0.linear_attn.out_proj",
+        "model.language_model.layers.0.linear_attn.in_proj_qkv",
+        "model.language_model.layers.0.linear_attn.in_proj_z",
+        "model.language_model.layers.0.mlp.gate_proj",
+        "model.language_model.layers.0.mlp.up_proj",
+        "model.language_model.layers.0.mlp.down_proj",
+        "model.language_model.layers.1.linear_attn.out_proj",
+        "model.language_model.layers.1.linear_attn.in_proj_qkv",
+        "model.language_model.layers.1.linear_attn.in_proj_z",
+        "model.language_model.layers.1.mlp.gate_proj",
+        "model.language_model.layers.1.mlp.up_proj",
+        "model.language_model.layers.1.mlp.down_proj"
+      ],
+      "audit_passed": true
+    },
+    "gate_c": {
+      "num_prompts": 256,
+      "decode_steps": 32,
+      "batch_size": 16,
+      "total_full_logit_tensor_checks": 528,
+      "bitwise_exact_matches": 528,
+      "token_sequence_batch_matches": 16,
+      "total_batches": 16,
+      "batch0_max_abs_diff": 0.0,
+      "batch0_max_kl": 0.0,
+      "nonzero_lora_active_sanity_delta": 5.171875,
+      "native_capture_wall_s": 158.23,
+      "elapsed_s": 70.37,
+      "passed": true
+    },
+    "gate_d": {
+      "pre_signal_prefix_bitwise_equal": true,
+      "pre_signal_prefix_max_diff": 0.0,
+      "post_signal_active_delta": 13.25,
+      "native_followup_top1_match": 0.9411764740943909,
+      "adapted_followup_top1_match": 0.9411764740943909,
+      "two_sequential_attachments_top1_match": 1.0,
+      "replacement_cache_key_changed": true,
+      "replacement_output_delta": 5.31640625,
+      "mixed_batch_clean_row_bitwise_equal": true,
+      "mixed_batch_clean_row_max_diff": 0.0,
+      "mixed_batch_signal_row_delta": 12.140625,
+      "mixed_batch_latched_flags": [
+        false,
+        true
+      ],
+      "passed": true
+    },
+    "gate_q1": {
+      "passed": true,
+      "total_distinct_pointers": 192,
+      "order_A_then_B": {
+        "total_distinct_pointers": 192,
+        "fork_a_vs_fresh_max_abs": 0.0,
+        "fork_b_vs_fresh_max_abs": 0.0,
+        "native_vs_adapted_readout_max_abs": 5.00390625
+      },
+      "order_B_then_A": {
+        "total_distinct_pointers": 192,
+        "fork_a_vs_fresh_max_abs": 0.0,
+        "fork_b_vs_fresh_max_abs": 0.0,
+        "native_vs_adapted_readout_max_abs": 5.00390625
+      }
+    },
+    "dispatch_trace": {
+      "num_linear_attn_modules": 24,
+      "model_use_kernels": false,
+      "bindings": {
+        "causal_conv1d_fn": {
+          "op_name": "causal_conv1d_fn",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": false,
+          "is_fast_kernel": false,
+          "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "impl_qualname": "causal_conv1d_fn",
+          "expected_origin_prefix": "causal_conv1d"
+        },
+        "causal_conv1d_update": {
+          "op_name": "causal_conv1d_update",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": false,
+          "is_fast_kernel": false,
+          "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "impl_qualname": "causal_conv1d_update",
+          "expected_origin_prefix": "causal_conv1d"
+        },
+        "torch_chunk_gated_delta_rule": {
+          "op_name": "torch_chunk_gated_delta_rule",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": true,
+          "is_fast_kernel": true,
+          "impl_module": "fla.ops.gated_delta_rule.chunk",
+          "impl_qualname": "chunk_gated_delta_rule",
+          "expected_origin_prefix": "fla"
+        },
+        "torch_recurrent_gated_delta_rule": {
+          "op_name": "torch_recurrent_gated_delta_rule",
+          "callable_present": true,
+          "closure_found": true,
+          "is_new_implementation": true,
+          "is_fast_kernel": true,
+          "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+          "impl_qualname": "fused_recurrent_gated_delta_rule",
+          "expected_origin_prefix": "fla"
+        }
+      },
+      "active_fast_kernels": {
+        "causal_conv1d_fn": false,
+        "causal_conv1d_update": false,
+        "torch_chunk_gated_delta_rule": true,
+        "torch_recurrent_gated_delta_rule": true
+      },
+      "fast_stack_status": "partial_fla_only",
+      "phases": {
+        "prefill": {
+          "phase": "prefill",
+          "linear_attn_calls": 24,
+          "linear_attn_seq_lens": [],
+          "model_use_kernels": false,
+          "ops": {
+            "causal_conv1d_fn": {
+              "calls": 24,
+              "seq_lens": [
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_fn",
+              "closure_found": true
+            },
+            "causal_conv1d_update": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_update",
+              "closure_found": true
+            },
+            "torch_chunk_gated_delta_rule": {
+              "calls": 24,
+              "seq_lens": [
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104,
+                104
+              ],
+              "is_fast_kernel": true,
+              "is_new_implementation": true,
+              "impl_module": "fla.ops.gated_delta_rule.chunk",
+              "impl_qualname": "chunk_gated_delta_rule",
+              "closure_found": true
+            },
+            "torch_recurrent_gated_delta_rule": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": true,
+              "is_new_implementation": true,
+              "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+              "impl_qualname": "fused_recurrent_gated_delta_rule",
+              "closure_found": true
+            }
+          },
+          "fallback_warnings": []
+        },
+        "decode_1tok": {
+          "phase": "decode_1tok",
+          "linear_attn_calls": 48,
+          "linear_attn_seq_lens": [],
+          "model_use_kernels": false,
+          "ops": {
+            "causal_conv1d_fn": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_fn",
+              "closure_found": true
+            },
+            "causal_conv1d_update": {
+              "calls": 48,
+              "seq_lens": [
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_update",
+              "closure_found": true
+            },
+            "torch_chunk_gated_delta_rule": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": true,
+              "is_new_implementation": true,
+              "impl_module": "fla.ops.gated_delta_rule.chunk",
+              "impl_qualname": "chunk_gated_delta_rule",
+              "closure_found": true
+            },
+            "torch_recurrent_gated_delta_rule": {
+              "calls": 48,
+              "seq_lens": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "is_fast_kernel": true,
+              "is_new_implementation": true,
+              "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+              "impl_qualname": "fused_recurrent_gated_delta_rule",
+              "closure_found": true
+            }
+          },
+          "fallback_warnings": []
+        },
+        "train_fwd_bwd": {
+          "phase": "train_fwd_bwd",
+          "linear_attn_calls": 48,
+          "linear_attn_seq_lens": [],
+          "model_use_kernels": false,
+          "ops": {
+            "causal_conv1d_fn": {
+              "calls": 48,
+              "seq_lens": [
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192,
+                8192
+              ],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_fn",
+              "closure_found": true
+            },
+            "causal_conv1d_update": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": false,
+              "is_new_implementation": false,
+              "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+              "impl_qualname": "causal_conv1d_update",
+              "closure_found": true
+            },
+            "torch_chunk_gated_delta_rule": {
+              "calls": 48,
+              "seq_lens": [
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160,
+                160
+              ],
+              "is_fast_kernel": true,
+              "is_new_implementation": true,
+              "impl_module": "fla.ops.gated_delta_rule.chunk",
+              "impl_qualname": "chunk_gated_delta_rule",
+              "closure_found": true
+            },
+            "torch_recurrent_gated_delta_rule": {
+              "calls": 0,
+              "seq_lens": [],
+              "is_fast_kernel": true,
+              "is_new_implementation": true,
+              "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+              "impl_qualname": "fused_recurrent_gated_delta_rule",
+              "closure_found": true
+            }
+          },
+          "fallback_warnings": []
+        }
+      }
+    },
+    "dispatch_eval": {
+      "passed": true,
+      "expected_backend": "fast_stack",
+      "fast_stack_status": "partial_fla_only",
+      "active_fast_kernels": {
+        "causal_conv1d_fn": false,
+        "causal_conv1d_update": false,
+        "torch_chunk_gated_delta_rule": true,
+        "torch_recurrent_gated_delta_rule": true
+      },
+      "routing_by_phase": {
+        "train_fwd_bwd": {
+          "linear_attn_calls": 48,
+          "op_calls": {
+            "causal_conv1d_fn": 48,
+            "causal_conv1d_update": 0,
+            "torch_chunk_gated_delta_rule": 48,
+            "torch_recurrent_gated_delta_rule": 0
+          },
+          "fallback_warnings": [],
+          "routing_passed": true
+        },
+        "prefill": {
+          "linear_attn_calls": 24,
+          "op_calls": {
+            "causal_conv1d_fn": 24,
+            "causal_conv1d_update": 0,
+            "torch_chunk_gated_delta_rule": 24,
+            "torch_recurrent_gated_delta_rule": 0
+          },
+          "fallback_warnings": [],
+          "routing_passed": true
+        },
+        "decode_1tok": {
+          "linear_attn_calls": 48,
+          "op_calls": {
+            "causal_conv1d_fn": 0,
+            "causal_conv1d_update": 48,
+            "torch_chunk_gated_delta_rule": 0,
+            "torch_recurrent_gated_delta_rule": 48
+          },
+          "fallback_warnings": [],
+          "routing_passed": true
+        }
+      },
+      "failures": []
+    },
+    "grad_determinism": {
+      "passed": true,
+      "arms": {
+        "arm_a_frozen_frontend": {
+          "passed": true,
+          "train_frontend": false,
+          "window_tokens": 2092,
+          "run1_loss": 0.376673,
+          "run2_loss": 0.376673,
+          "loss_max_abs_diff": 0.0,
+          "grad_max_abs_diff": 0.0013382923789322376,
+          "lora_param_max_abs_diff": 0.00019989130669273436,
+          "frontend_q_max_abs_diff": 0.0,
+          "bitwise_equal": false,
+          "repeatable_within_tol": true,
+          "in_proj_ab_frozen_ok": true,
+          "log_beta_frozen_ok": true,
+          "log_beta_unchanged": true,
+          "lora_all_finite": true,
+          "nonzero_lora_b_grads": 200,
+          "frontend_grad_ok": true,
+          "frontend_sha_unchanged": true,
+          "max_q_delta": 0.0,
+          "post_isometry_max_error": 5.553607707042829e-07
+        },
+        "arm_b_joint_qr": {
+          "passed": true,
+          "train_frontend": true,
+          "window_tokens": 2092,
+          "run1_loss": 0.376673,
+          "run2_loss": 0.376673,
+          "loss_max_abs_diff": 0.0,
+          "grad_max_abs_diff": 0.0008869846351444721,
+          "lora_param_max_abs_diff": 0.00019980021170340478,
+          "frontend_q_max_abs_diff": 6.277300417423248e-05,
+          "bitwise_equal": false,
+          "repeatable_within_tol": true,
+          "in_proj_ab_frozen_ok": true,
+          "log_beta_frozen_ok": true,
+          "log_beta_unchanged": true,
+          "lora_all_finite": true,
+          "nonzero_lora_b_grads": 200,
+          "frontend_grad_ok": true,
+          "frontend_sha_unchanged": false,
+          "max_q_delta": 0.0008526332676410675,
+          "post_isometry_max_error": 5.879575724065944e-07
+        }
+      }
+    },
+    "pristine_reload": {
+      "passed": true,
+      "after_gate_c_d_q1": {
+        "passed": true,
+        "frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+        "frontend_state_sha256": "387faf3f4dcc5335461c08adc23a9552baa289cdbae63dcb16224c9864a54c92",
+        "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+        "lora_b_strictly_zero": true,
+        "clean_bypass_max_abs_diff": 0.0,
+        "isometry_max_error": 5.553607707042829e-07
+      },
+      "after_grad_determinism": {
+        "passed": true,
+        "frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+        "frontend_state_sha256": "387faf3f4dcc5335461c08adc23a9552baa289cdbae63dcb16224c9864a54c92",
+        "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+        "lora_b_strictly_zero": true,
+        "clean_bypass_max_abs_diff": 0.0,
+        "isometry_max_error": 5.553607707042829e-07
+      },
+      "after_step5_microbench": {
+        "passed": true,
+        "frontend_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+        "frontend_state_sha256": "387faf3f4dcc5335461c08adc23a9552baa289cdbae63dcb16224c9864a54c92",
+        "lora_state_sha256": "73e53c7b3fb9ec973b211044512864861dc7ffa734f600912c0e858fd825f678",
+        "lora_b_strictly_zero": true,
+        "clean_bypass_max_abs_diff": 0.0,
+        "isometry_max_error": 5.553607707042829e-07
+      }
+    },
+    "step5": {
+      "seq_len": 2048,
+      "supervised_answer_tokens": 128,
+      "warmup_steps": 10,
+      "timed_steps": 30,
+      "timed_wall_s": 39.94,
+      "tokens_per_sec": 1538.2,
+      "peak_vram_gb": 9.61,
+      "vram_headroom_gb": 29.88,
+      "post_30step_isometry_err": 5.830935947415128e-07,
+      "final_loss": 0.00089,
+      "passed": true
+    },
+    "workloads": {
+      "arm_a_frozen_frontend": {
+        "train_frontend": false,
+        "windows_timed": 3,
+        "tokens_timed": 6383,
+        "train_wall_s": 34.5158,
+        "train_tokens_per_sec": 184.93,
+        "num_lora_params": 60948480,
+        "primary_gen_examples": 12,
+        "primary_gen_wall_s": 52.5268,
+        "primary_gen_examples_per_sec": 0.23,
+        "ebq_b1_num_pairs": 3,
+        "ebq_b1_wall_s": 118.4708,
+        "retention_clean_examples": 4,
+        "retention_clean_wall_s": 2.2197,
+        "retention_attached_examples": 4,
+        "retention_attached_wall_s": 11.9607
+      },
+      "arm_b_joint_qr": {
+        "train_frontend": true,
+        "windows_timed": 3,
+        "tokens_timed": 6383,
+        "train_wall_s": 34.0627,
+        "train_tokens_per_sec": 187.39,
+        "num_lora_params": 60948480
+      }
+    },
+    "e2e_summary": {
+      "setup_wall_s": 5.2,
+      "train_arm_a_tok_per_s": 184.93,
+      "train_arm_b_tok_per_s": 187.39,
+      "primary_gen_examples_per_sec": 0.23,
+      "ebq_b1_wall_s": 118.4708,
+      "retention_clean_wall_s": 2.2197,
+      "retention_attached_wall_s": 11.9607,
+      "composite_measured_wall_s": 253.7565,
+      "projected_m3b_750k_hours": 18.89
+    },
+    "total_elapsed_s": 916.04,
+    "all_gates_passed": true
+  },
+  "wheel_info": {
+    "schema": "q7_wheel_probe_v1",
+    "pre_stack": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.24.0"
+    },
+    "post_stack": {
+      "python": "3.13.16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "5.24.0"
+    },
+    "core_stack_pinned": true,
+    "causal_conv1d": {
+      "installed": false,
+      "version": null,
+      "wheel_filenames": [],
+      "wheel_sha256s": {},
+      "dist_record_sha256": null,
+      "note": "ERROR: No matching distribution found for causal-conv1d"
+    },
+    "flash_linear_attention": {
+      "installed": true,
+      "version": "0.6.1",
+      "fla_core_version": "0.6.1",
+      "wheel_filenames": [
+        "fla_core-0.6.1-py3-none-any.whl",
+        "flash_linear_attention-0.6.1-py3-none-any.whl"
+      ],
+      "wheel_sha256s": {
+        "fla_core-0.6.1-py3-none-any.whl": "e8834fdee5f7886e9bc71923916d0e6c3bb2a3ff8ce4538dcc16d1f4190f2dd7",
+        "flash_linear_attention-0.6.1-py3-none-any.whl": "9857672d954e3ac6e496b23c310a23bb9485eafecdcd66300962085a2dcc6633"
+      },
+      "dist_record_sha256": "8390e5dc727a2871fe1b14c1389c87e6f97812924f8af22f64d1d8be1db27726",
+      "fla_core_record_sha256": "db6cec70184ba9a27e8b188644fbb8df0771896277c082c6d5640a1921c6c86d",
+      "note": "installed_binary_wheel"
+    },
+    "triton_version": "3.8.0",
+    "errors": []
+  }
+}

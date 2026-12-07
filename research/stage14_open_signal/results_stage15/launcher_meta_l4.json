@@ -1,0 +1,62 @@
+{
+  "schema": "stage15_m3b1d_colab_launcher_meta_v1",
+  "started_utc": "2026-12-07T03:07:38.249992+00:00",
+  "finished_utc": "2026-12-07T04:15:17.797620+00:00",
+  "gpu_tier_requested": "L4",
+  "gpu_tier_provisioned": "L4",
+  "drive_mounted": false,
+  "checkpoints_dir": "/content/checkpoints/stage15_pilot_v2",
+  "build_artifacts_on_session": false,
+  "shared_artifacts_downloaded": true,
+  "public_iq_cache_downloaded": true,
+  "init_sha256_verified": true,
+  "pilot_manifest_sha256_verified": true,
+  "bridge_manifest_sha256_verified": true,
+  "out_dir_rel": "research/stage14_open_signal/results_stage15",
+  "download_ok": true,
+  "remote_rc": 0,
+  "launcher_rc": 0,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "41.7",
+      "note": "e8b08e20........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "2",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "42.0",
+      "note": "b5242351........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "3",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "41.9",
+      "note": "5ae0b942........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "4",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "41.9",
+      "note": "0ba65bf6........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "5",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "41.8",
+      "note": "0e675f69........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "6",
+      "pool": "L4",
+      "status": "PROVISIONED",
+      "elapsed_s": "7.1"
+    }
+  ]
+}

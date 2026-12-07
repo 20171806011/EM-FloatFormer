@@ -135,6 +135,11 @@ CTTC_RUN_CATALOG: tuple[tuple[str, str, int, str, float, str], ...] = (
 )
 
 # Verified LoRadar Zenodo 16302856 archive parts: (asset_id, zip_filename, expected_bytes, md5)
+# NOTE: Dual representation pending physical archive-member verification before M4 lock:
+#   - PUBLIC_RF_ASSETS registers these 18 zip archive parts (16 train / 1 dev / 1 test).
+#   - LORADAR_SESSION_IDS lists 181 nominal session IDs (121 train / 22 dev / 38 test).
+# Physical archive-member-to-session/transmission mapping across zip parts is NOT yet verified
+# on downloaded archives; do not assume unverified 1:1 or cross-part mappings before M4 lock.
 LORADAR_PART_CATALOG: tuple[tuple[str, str, int, str], ...] = (
     ("loradar_part001", "lora_part001.zip", 259_075_952, "bd8faca381a29cf7269ef61bee69f40b"),
     ("loradar_part002", "lora_part002.zip", 491_745_518, "8f484a7a07d11c16309bf92b04539825"),
@@ -155,6 +160,7 @@ LORADAR_PART_CATALOG: tuple[tuple[str, str, int, str], ...] = (
     ("loradar_part017", "lora_part017.zip", 2_198_367_788, "1787fa8cdc5a294048207349355a0194"),
     ("loradar_part018", "lora_part018.zip", 1_964_757_492, "1aa6243bbc17ed42910ec396dc75de00"),
 )
+# Nominal 181 LoRadar session IDs (pending physical archive-member verification across the 18 zip parts before M4 lock).
 LORADAR_SESSION_IDS: tuple[str, ...] = tuple(f"loradar_session_{k:03d}" for k in range(1, 182))
 
 # All 417 verified 'good' .raw overpasses from https://data.camras.nl/satnogs/
@@ -580,6 +586,154 @@ CAMRAS_OVERPASS_CATALOG: tuple[tuple[str, str], ...] = (
 )
 
 
+# Historical CAMRAS observation IDs touched in Stage 14A (7883687) and Stage 15 Pilot M3A anchor_data_audit.
+# All UTC clusters containing any of these 16 obs IDs (15 UTC clusters / 21 obs IDs, including
+# 2021-08-11T10:13:15Z containing exposed 4554491 and legacy-test 4554490) are pinned to "train"
+# and strictly excluded from dev/test and confirmatory M4 field evaluation.
+CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS: frozenset[str] = frozenset(
+    {
+        "4554491",
+        "5331013",
+        "5356058",
+        "5407285",
+        "5813870",
+        "5959009",
+        "6216483",
+        "6268445",
+        "6291503",
+        "7883687",
+        "8589917",
+        "9614528",
+        "9614529",
+        "12511021",
+        "13357886",
+        "13481416",
+    }
+)
+
+
+def _sha256_parent_group_split(
+    source_family: str,
+    parent_group_id: str,
+    *,
+    train_frac: float = 0.70,
+    dev_frac: float = 0.15,
+    salt: str = "stage14_group_split_v1",
+) -> str:
+    """Pure SHA-256 hash split strictly at the parent-group level (no policy overrides)."""
+    if not (0.0 < train_frac < 1.0 and 0.0 <= dev_frac < 1.0 and train_frac + dev_frac < 1.0):
+        raise ValueError("Invalid split fractions")
+    digest = hashlib.sha256(f"{salt}|{source_family}|{parent_group_id}".encode("utf-8")).digest()
+    u = int.from_bytes(digest[:8], "big") / float(1 << 64)
+    if u < train_frac:
+        return "train"
+    if u < train_frac + dev_frac:
+        return "dev"
+    return "test"
+
+
+def _build_camras_utc_cluster_index() -> dict[str, Any]:
+    """Group CAMRAS_OVERPASS_CATALOG by UTC start timestamp and derive conservative cluster splits."""
+    utc_to_members: dict[str, list[tuple[str, str]]] = {}
+    all_obs_ids: set[str] = set()
+    for obs_id, utc_str in CAMRAS_OVERPASS_CATALOG:
+        all_obs_ids.add(obs_id)
+        legacy_sp = _sha256_parent_group_split("CAMRAS_SatNOGS_Archive", f"camras_overpass_{obs_id}")
+        utc_to_members.setdefault(utc_str, []).append((obs_id, legacy_sp))
+
+    missing_exposed = sorted(CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS - all_obs_ids)
+    if missing_exposed:
+        raise RuntimeError(f"CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS missing from catalog: {missing_exposed}")
+
+    utc_to_obs: dict[str, tuple[str, ...]] = {}
+    utc_to_split: dict[str, str] = {}
+    utc_to_legacy_splits: dict[str, frozenset[str]] = {}
+    exposed_utcs: set[str] = set()
+    test_conflict_utcs: set[str] = set()
+    composition_counts: dict[str, int] = {
+        "train_only": 0,
+        "dev_only": 0,
+        "test_only": 0,
+        "test_train": 0,
+        "test_dev": 0,
+        "dev_train": 0,
+        "test_train_dev": 0,
+    }
+    cluster_split_counts: dict[str, int] = {"train": 0, "dev": 0, "test": 0}
+    obs_split_counts: dict[str, int] = {"train": 0, "dev": 0, "test": 0}
+
+    for utc_str in sorted(utc_to_members):
+        members = sorted(utc_to_members[utc_str], key=lambda item: (int(item[0]), item[0]))
+        obs_tuple = tuple(oid for oid, _ in members)
+        leg_set = frozenset(sp for _, sp in members)
+        utc_to_obs[utc_str] = obs_tuple
+        utc_to_legacy_splits[utc_str] = leg_set
+
+        is_exposed = any(oid in CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS for oid in obs_tuple)
+        if is_exposed:
+            exposed_utcs.add(utc_str)
+
+        if leg_set == frozenset({"train"}):
+            composition_counts["train_only"] += 1
+        elif leg_set == frozenset({"dev"}):
+            composition_counts["dev_only"] += 1
+        elif leg_set == frozenset({"test"}):
+            composition_counts["test_only"] += 1
+        elif leg_set == frozenset({"test", "train"}):
+            composition_counts["test_train"] += 1
+            test_conflict_utcs.add(utc_str)
+        elif leg_set == frozenset({"test", "dev"}):
+            composition_counts["test_dev"] += 1
+            test_conflict_utcs.add(utc_str)
+        elif leg_set == frozenset({"dev", "train"}):
+            composition_counts["dev_train"] += 1
+        else:
+            composition_counts["test_train_dev"] += 1
+            test_conflict_utcs.add(utc_str)
+
+        # Conservative UTC cluster split rule:
+        #   1. Exposed to Stage 14A/M3A OR any member legacy "train" -> "train"
+        #   2. Else any member legacy "dev" -> "dev"
+        #   3. Else (unanimous legacy "test" AND zero historical exposure) -> "test"
+        if is_exposed or "train" in leg_set:
+            sp = "train"
+        elif "dev" in leg_set:
+            sp = "dev"
+        else:
+            sp = "test"
+        utc_to_split[utc_str] = sp
+        cluster_split_counts[sp] += 1
+        obs_split_counts[sp] += len(obs_tuple)
+
+    singletons = sum(1 for obs_t in utc_to_obs.values() if len(obs_t) == 1)
+    pairs = sum(1 for obs_t in utc_to_obs.values() if len(obs_t) == 2)
+    other_sizes = sum(1 for obs_t in utc_to_obs.values() if len(obs_t) not in (1, 2))
+    if other_sizes != 0:
+        raise RuntimeError(f"Unexpected CAMRAS UTC cluster size distribution: other_sizes={other_sizes}")
+
+    return {
+        "utc_to_obs": utc_to_obs,
+        "utc_to_split": utc_to_split,
+        "utc_to_legacy_splits": utc_to_legacy_splits,
+        "exposed_utcs": frozenset(exposed_utcs),
+        "test_conflict_utcs": frozenset(test_conflict_utcs),
+        "composition_counts": composition_counts,
+        "cluster_split_counts": cluster_split_counts,
+        "obs_split_counts": obs_split_counts,
+        "singleton_utc_clusters": singletons,
+        "pair_utc_clusters": pairs,
+    }
+
+
+_CAMRAS_UTC_INDEX: dict[str, Any] = _build_camras_utc_cluster_index()
+_CAMRAS_UTC_TO_OBS: dict[str, tuple[str, ...]] = _CAMRAS_UTC_INDEX["utc_to_obs"]
+_CAMRAS_UTC_CLUSTER_SPLITS: dict[str, str] = _CAMRAS_UTC_INDEX["utc_to_split"]
+_CAMRAS_UTC_TO_LEGACY_SPLITS: dict[str, frozenset[str]] = _CAMRAS_UTC_INDEX["utc_to_legacy_splits"]
+
+CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS: frozenset[str] = _CAMRAS_UTC_INDEX["exposed_utcs"]
+CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS: frozenset[str] = _CAMRAS_UTC_INDEX["test_conflict_utcs"]
+
+
 def _build_public_rf_assets() -> dict[str, PublicSourceAsset]:
     assets: dict[str, PublicSourceAsset] = {
         "intel_multix_csi_walk": PublicSourceAsset(
@@ -705,11 +859,11 @@ def _build_public_rf_assets() -> dict[str, PublicSourceAsset]:
             sample_rate_hz=4_000_000.0,
             center_freq_hz=401_000_000.0,
             binary_format="zip",
-            parent_group_policy="one_group_per_session_bin",
+            parent_group_policy="one_group_per_archive_part_pending_physical_member_verification",
             parent_group_id=f"{aid}_archive",
         )
 
-    for obs_id, _dt_str in CAMRAS_OVERPASS_CATALOG:
+    for obs_id, dt_str in CAMRAS_OVERPASS_CATALOG:
         aid = f"camras_satnogs_{obs_id}"
         assets[aid] = PublicSourceAsset(
             asset_id=aid,
@@ -723,8 +877,8 @@ def _build_public_rf_assets() -> dict[str, PublicSourceAsset]:
             sample_rate_hz=48_000.0,
             center_freq_hz=None,
             binary_format="ci16_le",
-            parent_group_policy="one_group_per_satellite_overpass",
-            parent_group_id=f"camras_overpass_{obs_id}",
+            parent_group_policy="one_group_per_utc_start_cluster",
+            parent_group_id=f"camras_utc_{dt_str}",
         )
 
     return assets
@@ -817,6 +971,21 @@ def default_external_cache_dir(repo_root: Path | None = None) -> Path:
     return cache
 
 
+def resolve_camras_utc_split(utc_str: str) -> str:
+    """Resolve the conservative UTC cluster split for a CAMRAS UTC timestamp (or ``camras_utc_<utc>`` ID).
+
+    Rule:
+      - If the UTC cluster touches ``CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS`` OR any member obs ID
+        hashed to ``"train"`` under legacy ``camras_overpass_<obs_id>`` -> ``"train"``.
+      - Else if any member obs ID hashed to ``"dev"`` -> ``"dev"``.
+      - Else (unanimous legacy ``"test"`` AND zero historical exposure) -> ``"test"``.
+    """
+    utc_key = utc_str[len("camras_utc_") :] if utc_str.startswith("camras_utc_") else utc_str
+    if utc_key not in _CAMRAS_UTC_CLUSTER_SPLITS:
+        raise KeyError(f"Unknown CAMRAS UTC cluster: {utc_str!r}")
+    return _CAMRAS_UTC_CLUSTER_SPLITS[utc_key]
+
+
 def assign_parent_group_split(
     source_family: str,
     parent_group_id: str,
@@ -825,16 +994,149 @@ def assign_parent_group_split(
     dev_frac: float = 0.15,
     salt: str = "stage14_group_split_v1",
 ) -> str:
-    """Deterministic hash split strictly at the parent-group level (before page slicing)."""
-    if not (0.0 < train_frac < 1.0 and 0.0 <= dev_frac < 1.0 and train_frac + dev_frac < 1.0):
-        raise ValueError("Invalid split fractions")
-    digest = hashlib.sha256(f"{salt}|{source_family}|{parent_group_id}".encode("utf-8")).digest()
-    u = int.from_bytes(digest[:8], "big") / float(1 << 64)
-    if u < train_frac:
-        return "train"
-    if u < train_frac + dev_frac:
-        return "dev"
-    return "test"
+    """Deterministic hash split strictly at the parent-group level (before page slicing).
+
+    For registered ``CAMRAS_SatNOGS_Archive`` UTC cluster IDs (``camras_utc_*``) under the
+    default Stage 14 split configuration, routes through ``resolve_camras_utc_split`` so that
+    historically exposed Stage 14A/M3A clusters and cross-split clusters never leak into
+    ``dev``/``test``. All other inputs (legacy ``camras_overpass_*``, synthetic tests, and
+    custom fractions/salts) use pure SHA-256 hashing.
+    """
+    if (
+        source_family == "CAMRAS_SatNOGS_Archive"
+        and parent_group_id.startswith("camras_utc_")
+        and train_frac == 0.70
+        and dev_frac == 0.15
+        and salt == "stage14_group_split_v1"
+    ):
+        utc_key = parent_group_id[len("camras_utc_") :]
+        if utc_key in _CAMRAS_UTC_CLUSTER_SPLITS:
+            return _CAMRAS_UTC_CLUSTER_SPLITS[utc_key]
+    return _sha256_parent_group_split(
+        source_family,
+        parent_group_id,
+        train_frac=train_frac,
+        dev_frac=dev_frac,
+        salt=salt,
+    )
+
+
+def assign_public_asset_split(
+    asset: PublicSourceAsset | str,
+    *,
+    train_frac: float = 0.70,
+    dev_frac: float = 0.15,
+    salt: str = "stage14_group_split_v1",
+) -> str:
+    """Assign split for a registered PublicSourceAsset (or asset_id string)."""
+    if isinstance(asset, str):
+        if asset not in PUBLIC_RF_ASSETS:
+            raise KeyError(f"Unknown public asset_id={asset!r}")
+        resolved = PUBLIC_RF_ASSETS[asset]
+    else:
+        resolved = asset
+    return assign_parent_group_split(
+        resolved.source_family,
+        resolved.parent_group_id,
+        train_frac=train_frac,
+        dev_frac=dev_frac,
+        salt=salt,
+    )
+
+
+def get_camras_confirmatory_test_clusters() -> tuple[str, ...]:
+    """Return sorted UTC timestamps of the clean, historically unexposed test-only CAMRAS clusters."""
+    return tuple(
+        sorted(
+            utc_str
+            for utc_str, sp in _CAMRAS_UTC_CLUSTER_SPLITS.items()
+            if sp == "test"
+            and utc_str not in CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS
+            and utc_str not in CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS
+        )
+    )
+
+
+def get_camras_confirmatory_test_assets() -> tuple[str, ...]:
+    """Return sorted ``camras_satnogs_<obs_id>`` asset IDs in confirmatory test UTC clusters."""
+    out: list[str] = []
+    for utc_str in get_camras_confirmatory_test_clusters():
+        for obs_id in _CAMRAS_UTC_TO_OBS[utc_str]:
+            out.append(f"camras_satnogs_{obs_id}")
+    return tuple(sorted(out))
+
+
+def get_clean_camras_train_assets(
+    *,
+    exclude_historical_exposed: bool = True,
+    require_raw_utc_hash_train: bool = True,
+    one_per_utc_cluster: bool = True,
+) -> tuple[str, ...]:
+    """Return deterministic sorted ``camras_satnogs_<obs_id>`` IDs from clean ``train``-only UTC clusters.
+
+    Restricts strictly to UTC clusters whose legacy members were unanimously ``"train"`` (never
+    touching any cluster containing legacy ``dev`` or ``test`` observations). When
+    ``exclude_historical_exposed=True`` (default), excludes all 15 Stage 14A/M3A UTC clusters.
+    When ``require_raw_utc_hash_train=True`` (default), additionally requires the raw
+    ``camras_utc_<utc>`` SHA-256 hash to resolve to ``"train"`` (yielding 133 clean assets, or 179
+    when ``False``). When ``one_per_utc_cluster=True`` (default), emits strictly one deterministic
+    representative observation per UTC cluster.
+    """
+    selected: list[str] = []
+    for utc_str in sorted(_CAMRAS_UTC_TO_OBS):
+        if _CAMRAS_UTC_CLUSTER_SPLITS[utc_str] != "train":
+            continue
+        if _CAMRAS_UTC_TO_LEGACY_SPLITS[utc_str] != frozenset({"train"}):
+            continue
+        if exclude_historical_exposed and utc_str in CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS:
+            continue
+        if require_raw_utc_hash_train:
+            raw_sp = _sha256_parent_group_split("CAMRAS_SatNOGS_Archive", f"camras_utc_{utc_str}")
+            if raw_sp != "train":
+                continue
+        obs_tuple = _CAMRAS_UTC_TO_OBS[utc_str]
+        chosen = (obs_tuple[0],) if one_per_utc_cluster else obs_tuple
+        for obs_id in chosen:
+            selected.append(f"camras_satnogs_{obs_id}")
+    return tuple(sorted(selected))
+
+
+def get_camras_utc_cluster_audit() -> dict[str, Any]:
+    """Return structured audit metrics for CAMRAS UTC cluster grouping and historical exclusions."""
+    conf_utcs = get_camras_confirmatory_test_clusters()
+    conf_assets = get_camras_confirmatory_test_assets()
+    clean_train_133 = get_clean_camras_train_assets(
+        exclude_historical_exposed=True,
+        require_raw_utc_hash_train=True,
+        one_per_utc_cluster=True,
+    )
+    clean_train_179 = get_clean_camras_train_assets(
+        exclude_historical_exposed=True,
+        require_raw_utc_hash_train=False,
+        one_per_utc_cluster=True,
+    )
+    exposed_obs_total = sum(len(_CAMRAS_UTC_TO_OBS[u]) for u in CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS)
+    return {
+        "total_obs_ids": len(CAMRAS_OVERPASS_CATALOG),
+        "total_utc_clusters": len(_CAMRAS_UTC_TO_OBS),
+        "singleton_utc_clusters": _CAMRAS_UTC_INDEX["singleton_utc_clusters"],
+        "pair_utc_clusters": _CAMRAS_UTC_INDEX["pair_utc_clusters"],
+        "cluster_split_counts": dict(_CAMRAS_UTC_INDEX["cluster_split_counts"]),
+        "obs_split_counts": dict(_CAMRAS_UTC_INDEX["obs_split_counts"]),
+        "historically_exposed_obs_ids_count": len(CAMRAS_HISTORICALLY_EXPOSED_OBS_IDS),
+        "historically_exposed_utc_clusters_count": len(CAMRAS_HISTORICALLY_EXPOSED_UTC_CLUSTERS),
+        "historically_exposed_cluster_obs_count": exposed_obs_total,
+        "legacy_cluster_composition_counts": dict(_CAMRAS_UTC_INDEX["composition_counts"]),
+        "historical_test_conflict_utc_clusters_count": len(CAMRAS_HISTORICAL_TEST_CONFLICT_UTC_CLUSTERS),
+        "confirmatory_test_utc_clusters_count": len(conf_utcs),
+        "confirmatory_test_obs_ids_count": len(conf_assets),
+        "clean_unexposed_train_only_clusters_count": len(clean_train_179),
+        "clean_unexposed_train_both_clusters_count": len(clean_train_133),
+        "confirmatory_test_utc_clusters": conf_utcs,
+        "confirmatory_test_parent_group_ids": tuple(f"camras_utc_{u}" for u in conf_utcs),
+        "confirmatory_test_asset_ids": conf_assets,
+        "clean_unexposed_train_both_assets": clean_train_133,
+    }
 
 
 def verify_zero_group_overlap(records_with_groups: Sequence[Mapping[str, str]]) -> dict[str, Any]:
@@ -865,7 +1167,14 @@ def build_registry_split_manifest(
     salt: str = "stage14_group_split_v1",
     include_loradar_sessions: bool = True,
 ) -> dict[str, Any]:
-    """Compute deterministic parent-group splits across registered assets and verify zero overlap."""
+    """Compute deterministic parent-group splits across registered assets and verify zero overlap.
+
+    Note on LoRadar dual representation:
+      ``PUBLIC_RF_ASSETS`` registers 18 zip archive parts (``loradar_part001..018`` -> 16/1/1),
+      while ``LORADAR_SESSION_IDS`` tracks 181 nominal session IDs (121/22/38). Both remain
+      marked ``pending_physical_archive_member_verification_before_m4_lock`` until actual zip
+      archive-member layouts and cross-part transmission boundaries are verified before M4 lock.
+    """
     reg = PUBLIC_RF_ASSETS if assets is None else assets
     rows: list[dict[str, str]] = []
     seen_groups: set[tuple[str, str]] = set()
@@ -876,9 +1185,8 @@ def build_registry_split_manifest(
         if key in seen_groups:
             continue
         seen_groups.add(key)
-        sp = assign_parent_group_split(
-            asset.source_family,
-            asset.parent_group_id,
+        sp = assign_public_asset_split(
+            asset,
             train_frac=train_frac,
             dev_frac=dev_frac,
             salt=salt,
@@ -892,6 +1200,10 @@ def build_registry_split_manifest(
         )
         fam_counts = by_family.setdefault(asset.source_family, {"train": 0, "dev": 0, "test": 0})
         fam_counts[sp] = fam_counts.get(sp, 0) + 1
+
+    loradar_archive_part_splits = dict(
+        by_family.get("LoRadar_Zenodo_16302856", {"train": 0, "dev": 0, "test": 0})
+    )
 
     loradar_session_splits: dict[str, int] = {"train": 0, "dev": 0, "test": 0}
     if include_loradar_sessions:
@@ -917,7 +1229,21 @@ def build_registry_split_manifest(
         "total_assets": len(reg),
         "total_unique_groups": len(rows),
         "by_source_family": by_family,
+        "camras_utc_audit": get_camras_utc_cluster_audit(),
         "loradar_181_sessions_split_counts": loradar_session_splits,
+        "loradar_split_audit": {
+            "verification_status": "pending_physical_archive_member_verification_before_m4_lock",
+            "archive_parts_count": len(LORADAR_PART_CATALOG),
+            "archive_parts_split_counts": loradar_archive_part_splits,
+            "nominal_session_ids_count": len(LORADAR_SESSION_IDS),
+            "nominal_session_split_counts": dict(loradar_session_splits),
+            "physical_session_mapping_verified": False,
+            "note": (
+                "PUBLIC_RF_ASSETS registers 18 Zenodo archive parts while LORADAR_SESSION_IDS "
+                "tracks 181 nominal session IDs; physical archive-member-to-session/transmission "
+                "mapping across zip parts must be verified before M4 confirmatory lock."
+            ),
+        },
         "overlap_audit": overlap_audit,
         "zero_overlap_passed": overlap_audit["zero_overlap_passed"],
     }
