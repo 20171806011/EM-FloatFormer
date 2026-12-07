@@ -1,0 +1,8 @@
+closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt
+closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt
+closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Offline/performance/run_1/spl.txt
+closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt
+closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt
+closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt
+closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt
+closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt

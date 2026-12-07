@@ -1,0 +1,504 @@
+{
+  "source_commit": "5ea4f62ef62536e6bf4d78a9b440fb9035ddfb4a",
+  "rng_seed": 20261207,
+  "jitter_draws_per_window": 1024,
+  "sources": [
+    {
+      "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+      "source_sha256": "eb9211c613d68752a45e57910ae39a0528ca368479a9546199ed972761f92d9d",
+      "detail_sha256": "1e4049937ca261e73f113f1e3b35991f5137595f7c0be8112213e9f3762042af",
+      "seconds": 2675,
+      "samples": 2991,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.001,
+      "mean_meter_w": 10404.9634
+    },
+    {
+      "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+      "source_sha256": "8e4bda23f2e8d798ea56f3be38e08937e0c243295c8d4c09ec505820b8faf0a6",
+      "detail_sha256": "b51d14efa9c5df212b6bbc4f440e47783c16bb9b05b47e1e0f4e5d04ab299c63",
+      "seconds": 2462,
+      "samples": 2787,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.002,
+      "mean_meter_w": 10436.2388
+    },
+    {
+      "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Offline/performance/run_1/spl.txt",
+      "source_sha256": "eb9211c613d68752a45e57910ae39a0528ca368479a9546199ed972761f92d9d",
+      "detail_sha256": "1e4049937ca261e73f113f1e3b35991f5137595f7c0be8112213e9f3762042af",
+      "seconds": 2675,
+      "samples": 2991,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.001,
+      "mean_meter_w": 10404.9634,
+      "identical_to": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt"
+    },
+    {
+      "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+      "source_sha256": "040c73a6453ca15a6ac3e498eb167537b9b71b3dc3f9b75bf61e517d0751ff34",
+      "detail_sha256": "294883e88d522484c56628f333ff19f0e4b2c945734ef9ffc836e8b6f50a77d9",
+      "seconds": 2463,
+      "samples": 2790,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.001,
+      "mean_meter_w": 10444.2323
+    },
+    {
+      "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+      "source_sha256": "259f81ac3ce64b17a50f9a929dc99199101039136cbe4326f541b69eda73b357",
+      "detail_sha256": "4cd42a5ad3839f81be1956296e8d2cd35990ee30b9bf62ed4254904a1e06651f",
+      "seconds": 3319,
+      "samples": 3605,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.001,
+      "mean_meter_w": 9893.4042
+    },
+    {
+      "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+      "source_sha256": "e152aba21efc85f87b2efb6eb6583964f33fb3a3fc6349290e577b5b659f53fb",
+      "detail_sha256": "a3824d9ec910ce74e2fe1e34ff392da59acfa01faefe07b6d701be3f46cf23a9",
+      "seconds": 4421,
+      "samples": 4674,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.001,
+      "mean_meter_w": 9567.4369
+    },
+    {
+      "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+      "source_sha256": "f10a6db8fa615d1c648a81c6d31b83af95bb1f7b19f0aa974a1674e7497d70af",
+      "detail_sha256": "86e196a817c1a17be7a0d401cac1ea930693af8ce958aa09ac359233c4473f1a",
+      "seconds": 639,
+      "samples": 781,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.001,
+      "mean_meter_w": 9444.7691
+    },
+    {
+      "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+      "source_sha256": "25d767eed67ecf45c61d48738bcbf8fb84d86e4311e2adb99d7bda3675cdde5d",
+      "detail_sha256": "639ecd64c46a2f62aab30e015f35ac47a3444ca56318a39a43c2627893627ebe",
+      "seconds": 602,
+      "samples": 758,
+      "logging_interval_median_s": 1.0,
+      "logging_gap_max_s": 1.005,
+      "mean_meter_w": 9012.0065
+    }
+  ],
+  "replays": [
+    {
+      "window_s": 20,
+      "cadence_s": 2,
+      "windows": 826,
+      "fixed_abs_p95_percent": 0.723996,
+      "fixed_abs_max_percent": 2.022151,
+      "jitter_abs_p95_percent": 1.049649,
+      "jitter_mean_conditional_rms_percent": 0.282354,
+      "counterfactual_phase_pair_reversals_or_ties": 6,
+      "counterfactual_phase_pairs": 3304,
+      "runs": [
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+          "windows": 133,
+          "fixed_abs_p95_percent": 0.062861,
+          "fixed_abs_max_percent": 1.593529,
+          "jitter_abs_p95_percent": 0.072284,
+          "counterfactual_reversals_or_ties": 1
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+          "windows": 123,
+          "fixed_abs_p95_percent": 0.030728,
+          "fixed_abs_max_percent": 0.97836,
+          "jitter_abs_p95_percent": 0.091355,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+          "windows": 123,
+          "fixed_abs_p95_percent": 0.09203,
+          "fixed_abs_max_percent": 1.634763,
+          "jitter_abs_p95_percent": 0.099947,
+          "counterfactual_reversals_or_ties": 1
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+          "windows": 165,
+          "fixed_abs_p95_percent": 0.258724,
+          "fixed_abs_max_percent": 1.17018,
+          "jitter_abs_p95_percent": 0.579212,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+          "windows": 221,
+          "fixed_abs_p95_percent": 0.989817,
+          "fixed_abs_max_percent": 1.677407,
+          "jitter_abs_p95_percent": 1.578492,
+          "counterfactual_reversals_or_ties": 3
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+          "windows": 31,
+          "fixed_abs_p95_percent": 0.052477,
+          "fixed_abs_max_percent": 2.022151,
+          "jitter_abs_p95_percent": 0.094967,
+          "counterfactual_reversals_or_ties": 1
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+          "windows": 30,
+          "fixed_abs_p95_percent": 0.607283,
+          "fixed_abs_max_percent": 1.039294,
+          "jitter_abs_p95_percent": 0.639252,
+          "counterfactual_reversals_or_ties": 0
+        }
+      ]
+    },
+    {
+      "window_s": 20,
+      "cadence_s": 5,
+      "windows": 826,
+      "fixed_abs_p95_percent": 2.78276,
+      "fixed_abs_max_percent": 11.178236,
+      "jitter_abs_p95_percent": 2.911563,
+      "jitter_mean_conditional_rms_percent": 0.768507,
+      "counterfactual_phase_pair_reversals_or_ties": 868,
+      "counterfactual_phase_pairs": 20650,
+      "runs": [
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+          "windows": 133,
+          "fixed_abs_p95_percent": 0.173057,
+          "fixed_abs_max_percent": 8.623455,
+          "jitter_abs_p95_percent": 0.161352,
+          "counterfactual_reversals_or_ties": 17
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+          "windows": 123,
+          "fixed_abs_p95_percent": 0.226033,
+          "fixed_abs_max_percent": 6.761924,
+          "jitter_abs_p95_percent": 0.230637,
+          "counterfactual_reversals_or_ties": 14
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+          "windows": 123,
+          "fixed_abs_p95_percent": 0.206517,
+          "fixed_abs_max_percent": 7.941751,
+          "jitter_abs_p95_percent": 0.231285,
+          "counterfactual_reversals_or_ties": 14
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+          "windows": 165,
+          "fixed_abs_p95_percent": 1.335228,
+          "fixed_abs_max_percent": 11.178236,
+          "jitter_abs_p95_percent": 1.534727,
+          "counterfactual_reversals_or_ties": 44
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+          "windows": 221,
+          "fixed_abs_p95_percent": 3.833745,
+          "fixed_abs_max_percent": 8.925318,
+          "jitter_abs_p95_percent": 4.332482,
+          "counterfactual_reversals_or_ties": 762
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+          "windows": 31,
+          "fixed_abs_p95_percent": 0.209246,
+          "fixed_abs_max_percent": 10.512555,
+          "jitter_abs_p95_percent": 0.216465,
+          "counterfactual_reversals_or_ties": 10
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+          "windows": 30,
+          "fixed_abs_p95_percent": 1.255655,
+          "fixed_abs_max_percent": 8.051866,
+          "jitter_abs_p95_percent": 1.464097,
+          "counterfactual_reversals_or_ties": 7
+        }
+      ]
+    },
+    {
+      "window_s": 20,
+      "cadence_s": 10,
+      "windows": 826,
+      "fixed_abs_p95_percent": 5.096393,
+      "fixed_abs_max_percent": 28.141255,
+      "jitter_abs_p95_percent": 5.038948,
+      "jitter_mean_conditional_rms_percent": 1.336056,
+      "counterfactual_phase_pair_reversals_or_ties": 6977,
+      "counterfactual_phase_pairs": 82600,
+      "runs": [
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+          "windows": 133,
+          "fixed_abs_p95_percent": 0.272779,
+          "fixed_abs_max_percent": 19.795041,
+          "jitter_abs_p95_percent": 0.256797,
+          "counterfactual_reversals_or_ties": 125
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+          "windows": 123,
+          "fixed_abs_p95_percent": 0.365013,
+          "fixed_abs_max_percent": 15.719366,
+          "jitter_abs_p95_percent": 0.384842,
+          "counterfactual_reversals_or_ties": 73
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+          "windows": 123,
+          "fixed_abs_p95_percent": 0.378404,
+          "fixed_abs_max_percent": 17.233255,
+          "jitter_abs_p95_percent": 0.397602,
+          "counterfactual_reversals_or_ties": 72
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+          "windows": 165,
+          "fixed_abs_p95_percent": 2.410593,
+          "fixed_abs_max_percent": 24.377712,
+          "jitter_abs_p95_percent": 2.566437,
+          "counterfactual_reversals_or_ties": 826
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+          "windows": 221,
+          "fixed_abs_p95_percent": 7.354292,
+          "fixed_abs_max_percent": 24.754857,
+          "jitter_abs_p95_percent": 7.280981,
+          "counterfactual_reversals_or_ties": 5765
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+          "windows": 31,
+          "fixed_abs_p95_percent": 0.342881,
+          "fixed_abs_max_percent": 28.141255,
+          "jitter_abs_p95_percent": 0.343774,
+          "counterfactual_reversals_or_ties": 44
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+          "windows": 30,
+          "fixed_abs_p95_percent": 2.028962,
+          "fixed_abs_max_percent": 20.335511,
+          "jitter_abs_p95_percent": 2.134608,
+          "counterfactual_reversals_or_ties": 72
+        }
+      ]
+    },
+    {
+      "window_s": 600,
+      "cadence_s": 2,
+      "windows": 26,
+      "fixed_abs_p95_percent": 0.089645,
+      "fixed_abs_max_percent": 0.123718,
+      "jitter_abs_p95_percent": 0.189152,
+      "jitter_mean_conditional_rms_percent": 0.057094,
+      "counterfactual_phase_pair_reversals_or_ties": 0,
+      "counterfactual_phase_pairs": 104,
+      "runs": [
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.037421,
+          "fixed_abs_max_percent": 0.037421,
+          "jitter_abs_p95_percent": 0.04753,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.024662,
+          "fixed_abs_max_percent": 0.024662,
+          "jitter_abs_p95_percent": 0.021254,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.050766,
+          "fixed_abs_max_percent": 0.050766,
+          "jitter_abs_p95_percent": 0.046157,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+          "windows": 5,
+          "fixed_abs_p95_percent": 0.048136,
+          "fixed_abs_max_percent": 0.048136,
+          "jitter_abs_p95_percent": 0.098284,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+          "windows": 7,
+          "fixed_abs_p95_percent": 0.123718,
+          "fixed_abs_max_percent": 0.123718,
+          "jitter_abs_p95_percent": 0.28029,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+          "windows": 1,
+          "fixed_abs_p95_percent": 0.039296,
+          "fixed_abs_max_percent": 0.039296,
+          "jitter_abs_p95_percent": 0.053762,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+          "windows": 1,
+          "fixed_abs_p95_percent": 0.007208,
+          "fixed_abs_max_percent": 0.007208,
+          "jitter_abs_p95_percent": 0.096376,
+          "counterfactual_reversals_or_ties": 0
+        }
+      ]
+    },
+    {
+      "window_s": 600,
+      "cadence_s": 5,
+      "windows": 26,
+      "fixed_abs_p95_percent": 0.469011,
+      "fixed_abs_max_percent": 0.63016,
+      "jitter_abs_p95_percent": 0.519586,
+      "jitter_mean_conditional_rms_percent": 0.163028,
+      "counterfactual_phase_pair_reversals_or_ties": 0,
+      "counterfactual_phase_pairs": 650,
+      "runs": [
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.132442,
+          "fixed_abs_max_percent": 0.182709,
+          "jitter_abs_p95_percent": 0.17842,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.199451,
+          "fixed_abs_max_percent": 0.209089,
+          "jitter_abs_p95_percent": 0.183226,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.15277,
+          "fixed_abs_max_percent": 0.250423,
+          "jitter_abs_p95_percent": 0.126599,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+          "windows": 5,
+          "fixed_abs_p95_percent": 0.274651,
+          "fixed_abs_max_percent": 0.423793,
+          "jitter_abs_p95_percent": 0.2952,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+          "windows": 7,
+          "fixed_abs_p95_percent": 0.56733,
+          "fixed_abs_max_percent": 0.63016,
+          "jitter_abs_p95_percent": 0.787666,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+          "windows": 1,
+          "fixed_abs_p95_percent": 0.218799,
+          "fixed_abs_max_percent": 0.220544,
+          "jitter_abs_p95_percent": 0.207065,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+          "windows": 1,
+          "fixed_abs_p95_percent": 0.334593,
+          "fixed_abs_max_percent": 0.355949,
+          "jitter_abs_p95_percent": 0.314323,
+          "counterfactual_reversals_or_ties": 0
+        }
+      ]
+    },
+    {
+      "window_s": 600,
+      "cadence_s": 10,
+      "windows": 26,
+      "fixed_abs_p95_percent": 0.762678,
+      "fixed_abs_max_percent": 2.004426,
+      "jitter_abs_p95_percent": 0.899366,
+      "jitter_mean_conditional_rms_percent": 0.293893,
+      "counterfactual_phase_pair_reversals_or_ties": 4,
+      "counterfactual_phase_pairs": 2600,
+      "runs": [
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Offline/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.387619,
+          "fixed_abs_max_percent": 0.412675,
+          "jitter_abs_p95_percent": 0.395365,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99.9/Server/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.385075,
+          "fixed_abs_max_percent": 0.506527,
+          "jitter_abs_p95_percent": 0.381632,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR680a_V3_B200SXMx8_TRT/llama2-70b-99/Server/performance/run_1/spl.txt",
+          "windows": 4,
+          "fixed_abs_p95_percent": 0.270249,
+          "fixed_abs_max_percent": 0.52179,
+          "jitter_abs_p95_percent": 0.2221,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Offline/performance/run_1/spl.txt",
+          "windows": 5,
+          "fixed_abs_p95_percent": 0.67129,
+          "fixed_abs_max_percent": 1.060417,
+          "jitter_abs_p95_percent": 0.631874,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-405b/Server/performance/run_1/spl.txt",
+          "windows": 7,
+          "fixed_abs_p95_percent": 1.203889,
+          "fixed_abs_max_percent": 2.004426,
+          "jitter_abs_p95_percent": 1.317321,
+          "counterfactual_reversals_or_ties": 4
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Offline/performance/run_1/spl.txt",
+          "windows": 1,
+          "fixed_abs_p95_percent": 0.458222,
+          "fixed_abs_max_percent": 0.499203,
+          "jitter_abs_p95_percent": 0.508976,
+          "counterfactual_reversals_or_ties": 0
+        },
+        {
+          "path": "closed/Lenovo/results/SR780a_V3_B200SXMx8_TRT/llama3.1-8b/Server/performance/run_1/spl.txt",
+          "windows": 1,
+          "fixed_abs_p95_percent": 0.480608,
+          "fixed_abs_max_percent": 0.594735,
+          "jitter_abs_p95_percent": 0.679345,
+          "counterfactual_reversals_or_ties": 0
+        }
+      ]
+    }
+  ]
+}
