@@ -1,0 +1,676 @@
+[
+  {
+    "event": "79",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "6c108c30e6cae8384f055cff202b728fe543bc92a6419591f03526a557869ddd",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 298
+      },
+      "BEDINA_SYS001": {
+        "sha256": "26963f1839ac16766026409c7852193ed983eb4acbfa502e24a23ac2880e6ede",
+        "nominal_rate": 5512.4902024,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 298
+      },
+      "BELIEG_SYS001": {
+        "sha256": "1e393df8cfd7bbcdf67b38ccd5501fee329f3ef974fa1ba775d758de133b0258",
+        "nominal_rate": 5512.636470825,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 43.658,
+      "sham_db": [
+        11.471,
+        16.913,
+        10.8,
+        41.307,
+        9.669,
+        13.589
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 12.208,
+      "sham_db": [
+        9.905,
+        10.162,
+        9.752,
+        10.777,
+        9.626,
+        9.886
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 43.658,
+      "sham_db": [
+        11.238,
+        16.913,
+        9.752,
+        41.307,
+        9.572,
+        13.589
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "105",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "65b41b1359221a1151bcee14f79c64e28641553c1e25f1297d14d7ca663bce4a",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 298
+      },
+      "BEDINA_SYS001": {
+        "sha256": "6f8498f0148f2b11e4ae8985f46ecc27d48051b43729122e831aa5f26feeb0db",
+        "nominal_rate": 5512.486208825,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "c1b288e69d95358893d5206ff0ff5883229d24a546c0878b0a890d50e91caa1d",
+        "nominal_rate": 5512.635373775,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 34.432,
+      "sham_db": [
+        20.516,
+        10.565,
+        10.618,
+        11.919,
+        11.211,
+        11.556
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 10.566,
+      "sham_db": [
+        17.419,
+        10.483,
+        10.257,
+        11.004,
+        9.97,
+        10.371
+      ],
+      "strict_wins": 4,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 34.432,
+      "sham_db": [
+        17.419,
+        10.565,
+        10.618,
+        11.004,
+        9.887,
+        9.53
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "188",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "d58fe31b56190165ec746f56492b7c38e0a03f29141664be73df72fe02548c02",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BEDINA_SYS001": {
+        "sha256": "1fd07f1c59b9cf37492040f41994a53bd61ade274e16325938e87be39a0fc937",
+        "nominal_rate": 5512.49107555,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "9b5f08c1fc81c4fbc6bd74023c6116496beb5c3e5e1f385147810a82775cfc9e",
+        "nominal_rate": 5512.6368988,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 26.181,
+      "sham_db": [
+        19.783,
+        11.46,
+        18.278,
+        13.612,
+        11.012,
+        11.6
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 25.622,
+      "sham_db": [
+        17.318,
+        11.287,
+        10.038,
+        10.31,
+        10.174,
+        9.997
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 25.622,
+      "sham_db": [
+        19.783,
+        11.46,
+        18.278,
+        13.612,
+        10.174,
+        11.6
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "477",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "0b96c80ee81fa9c0d3f3ca10b9946b8a1997ffb10f91bcc41d5b742b2ff234c8",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BEDINA_SYS001": {
+        "sha256": "e51488ea86d52175e599f5da92d9c73dea06e5f99d607febd9ef5216d9b16af6",
+        "nominal_rate": 5512.484536375,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "b8b2e242429935b254ef206c94696f2b427ae4253f5c3053e1902611a6026711",
+        "nominal_rate": 5512.633421425,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 31.723,
+      "sham_db": [
+        10.479,
+        10.516,
+        11.721,
+        11.737,
+        10.655,
+        11.433
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 18.424,
+      "sham_db": [
+        10.171,
+        9.763,
+        11.346,
+        10.189,
+        10.362,
+        10.054
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 31.723,
+      "sham_db": [
+        10.446,
+        10.337,
+        11.721,
+        9.82,
+        10.362,
+        9.543
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "532",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "40f66feb935bd8eb1a50505960376df3e67de397443b5b796eca232dfa680011",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BEDINA_SYS001": {
+        "sha256": "36faa2d82d107235d3bd1054ce4def79c2fda9be1c2cc95bfb2d55cefc05b999",
+        "nominal_rate": 5512.484109525,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "51e87a56c6b06534b1cf9a491c28df7561f2a65741297c2556d61eeb813c9a5f",
+        "nominal_rate": 5512.63504425,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 34.283,
+      "sham_db": [
+        12.777,
+        10.057,
+        23.539,
+        11.266,
+        17.532,
+        10.942
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 17.183,
+      "sham_db": [
+        9.678,
+        9.326,
+        9.868,
+        11.185,
+        10.461,
+        10.405
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 34.283,
+      "sham_db": [
+        12.777,
+        9.495,
+        23.539,
+        11.09,
+        17.532,
+        9.807
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "92",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "f6557e72f4c985356ed268a659aa7e5b5b2c5a933426f85ecca33908338c497b",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BEDINA_SYS001": {
+        "sha256": "96ed63bead1428dfbdc13b9314861c7178ab42f9593ee1d627c686c0ecc1db35",
+        "nominal_rate": 5512.602876075,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BEGENT_SYS001": {
+        "sha256": "e34bb4d0a5b2d5034369e52cb4e2d5f58ffd7f9b9436fd7f3ab99d22c9ee5700",
+        "nominal_rate": 5512.47935915,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BELIEG_SYS001": {
+        "sha256": "72c8980ca6f837a1dfa511bf80889b8e850504a37726ab530be43bbc082b2e2a",
+        "nominal_rate": 5512.642240875,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 28.429,
+      "sham_db": [
+        11.146,
+        9.943,
+        9.96,
+        10.243,
+        15.19,
+        10.88
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 22.209,
+      "sham_db": [
+        9.744,
+        9.87,
+        9.879,
+        9.982,
+        10.018,
+        9.688
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 28.429,
+      "sham_db": [
+        11.146,
+        9.922,
+        9.879,
+        9.982,
+        15.19,
+        9.688
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "39",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "63458afe47033c9a71c9acc46fb46609cf79109e5e9e968d9392e7bc46a3ae11",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 298
+      },
+      "BEDINA_SYS001": {
+        "sha256": "cf1def6ddbc82f6e3faf76f360d1b08bdfde298fd662b6d9b53bd276acadbb79",
+        "nominal_rate": 5512.60069995,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BEGENT_SYS001": {
+        "sha256": "e0c5c707894a7780bde75a04b19fd946f148cdfe539c1569cf962d0467b83def",
+        "nominal_rate": 5512.4788339,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "d76777eca586c08ca38318aee5e6c03535bac7fe09543ab9e50f6b0f9aa51ecd",
+        "nominal_rate": 5512.63993525,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      }
+    },
+    "strongest": {
+      "optical_db": 21.063,
+      "sham_db": [
+        35.651,
+        29.856,
+        29.532,
+        25.173,
+        22.941,
+        23.728
+      ],
+      "strict_wins": 0,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 11.361,
+      "sham_db": [
+        32.906,
+        27.564,
+        16.275,
+        13.082,
+        19.835,
+        21.612
+      ],
+      "strict_wins": 0,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 11.361,
+      "sham_db": [
+        35.651,
+        28.491,
+        16.275,
+        13.082,
+        22.941,
+        21.612
+      ],
+      "strict_wins": 0,
+      "ties": 0
+    }
+  },
+  {
+    "event": "49",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "c516bc20aff2825d4e246b1b1b89c76518cad967179f46075999d76372cf59bf",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BEDINA_SYS001": {
+        "sha256": "0180e520399352cdb3b53429548b2680f9b767890615fc45a547c3b7752482af",
+        "nominal_rate": 5512.601720975,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BEGENT_SYS001": {
+        "sha256": "08865400f0080a0f9a26c317d3fdf10d2d38fa94aa134c4bf854243b0d946474",
+        "nominal_rate": 5512.477680525,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BELIEG_SYS001": {
+        "sha256": "dfbebf6f29b00551a4397a40be54ff0f4462f0efd9dd088dd844a2a8b95f312b",
+        "nominal_rate": 5512.6392561,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      }
+    },
+    "strongest": {
+      "optical_db": 40.762,
+      "sham_db": [
+        12.84,
+        11.148,
+        11.843,
+        11.635,
+        12.289,
+        11.122
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 24.437,
+      "sham_db": [
+        11.836,
+        10.43,
+        10.379,
+        11.095,
+        9.841,
+        10.177
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 40.762,
+      "sham_db": [
+        12.84,
+        10.571,
+        10.413,
+        11.095,
+        9.654,
+        11.071
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "57",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "b910b4f6f473e3341834bd5d6a9e73d77258677215da028fd450c0362ae513d0",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BEDINA_SYS001": {
+        "sha256": "6a8d6cf0f0e3b4637ef71c397b92bfeca45f2a6003007c11d6b637789697b3f8",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      },
+      "BEGENT_SYS001": {
+        "sha256": "d58d3a1c8e4b9ec9086a698900c04780a2be9dbcad0d81976c15a6441bbf4d32",
+        "nominal_rate": 5512.4744174,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "d55b7d868e1a13bdbbb70d5f888c3961c5994afee8d34b14d427f7762507e694",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      },
+      "BELEUV_SYS001": {
+        "sha256": "968ac4fc88b65a7f539b710b264f881830d14cfe3e87a5504e9f0e1a17379ea4",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      },
+      "BEHASS_SYS001": {
+        "sha256": "9cbb7c19ff68ff43b821c6b08c739dc8e79611bed8dc8e34a849894d12adf681",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      }
+    },
+    "strongest": {
+      "optical_db": 41.235,
+      "sham_db": [
+        16.204,
+        18.326,
+        12.58,
+        16.419,
+        14.912,
+        16.567
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 36.235,
+      "sham_db": [
+        13.355,
+        10.968,
+        11.286,
+        11.524,
+        10.72,
+        15.564
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 22.964,
+      "sham_db": [
+        12.22,
+        18.326,
+        10.428,
+        10.249,
+        10.603,
+        15.564
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  },
+  {
+    "event": "166",
+    "sources": {
+      "BEHUMA_SYS001": {
+        "sha256": "6bc69a5ad580296cec6ab66e6fca8c19f95d9b233083d78abbdb09b06d088486",
+        "nominal_rate": 5512.5,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 300
+      },
+      "BEDINA_SYS001": {
+        "sha256": "f7d99ba13fb215c1c663bb35aae70ba6a917c71f3fc47db3e17585b200ce188c",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      },
+      "BEGENT_SYS001": {
+        "sha256": "c5ac807989f2cac9d5534bbbafe52fcc7844c4caeb967599cc5d1709a78ab6bd",
+        "nominal_rate": 5512.474430125,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 299
+      },
+      "BELIEG_SYS001": {
+        "sha256": "51a9970ec89925f4d6237aed1ab16d91ac4512af975048be89df56d03dd5dc9c",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1799
+      },
+      "BELEUV_SYS001": {
+        "sha256": "51af9483e5e6f67973a15836243df9fa1ffb6a61a4a1e85cba21601b233ef26f",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      },
+      "BEHASS_SYS001": {
+        "sha256": "34340efd29770033f47d07c3e5a36f52b3fdd25ee701e8b322649b97eb6ce4d9",
+        "nominal_rate": 6048.0,
+        "nominal_beacon_if_hz": 1000.0,
+        "pps_count": 1800
+      }
+    },
+    "strongest": {
+      "optical_db": 45.386,
+      "sham_db": [
+        17.368,
+        29.698,
+        12.262,
+        29.674,
+        13.642,
+        16.977
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "two_station": {
+      "optical_db": 38.485,
+      "sham_db": [
+        14.658,
+        22.665,
+        11.582,
+        11.884,
+        13.505,
+        12.327
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    },
+    "humain": {
+      "optical_db": 38.485,
+      "sham_db": [
+        12.743,
+        13.662,
+        12.262,
+        29.674,
+        13.642,
+        16.977
+      ],
+      "strict_wins": 6,
+      "ties": 0
+    }
+  }
+]
