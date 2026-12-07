@@ -1,0 +1,2 @@
+'AvailabilityCeiling.score_le_ceiling' depends on axioms: [propext]
+'AvailabilityCeiling.ceiling_attainable' depends on axioms: [propext]
