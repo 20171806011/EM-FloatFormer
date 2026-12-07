@@ -1,0 +1,342 @@
+{
+  "by_contiguous_quarter": [
+    {
+      "erased": {
+        "balanced_accuracy": [
+          0.5,
+          null
+        ],
+        "mean": 3.11134,
+        "median": 3.29189,
+        "n": 335,
+        "positive_rows": [
+          177,
+          0
+        ]
+      },
+      "full_waveform": {
+        "balanced_accuracy": [
+          0.474844,
+          null
+        ],
+        "mean": 2.884491,
+        "median": 2.541976,
+        "n": 335,
+        "positive_rows": [
+          177,
+          0
+        ]
+      },
+      "mismatch_half": {
+        "balanced_accuracy": [
+          0.487395,
+          null
+        ],
+        "mean": 3.208771,
+        "median": 3.105051,
+        "n": 335,
+        "positive_rows": [
+          177,
+          0
+        ]
+      },
+      "mismatch_quarter": {
+        "balanced_accuracy": [
+          0.478599,
+          null
+        ],
+        "mean": 3.381085,
+        "median": 3.208767,
+        "n": 335,
+        "positive_rows": [
+          177,
+          0
+        ]
+      }
+    },
+    {
+      "erased": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 2.340684,
+        "median": 2.089724,
+        "n": 335,
+        "positive_rows": [
+          335,
+          0
+        ]
+      },
+      "full_waveform": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 2.520547,
+        "median": 2.955358,
+        "n": 335,
+        "positive_rows": [
+          335,
+          0
+        ]
+      },
+      "mismatch_half": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 2.711302,
+        "median": 2.929466,
+        "n": 335,
+        "positive_rows": [
+          335,
+          0
+        ]
+      },
+      "mismatch_quarter": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 2.20179,
+        "median": 2.004968,
+        "n": 335,
+        "positive_rows": [
+          335,
+          0
+        ]
+      }
+    },
+    {
+      "erased": {
+        "balanced_accuracy": [
+          0.5,
+          null
+        ],
+        "mean": 2.760521,
+        "median": 3.536764,
+        "n": 335,
+        "positive_rows": [
+          160,
+          0
+        ]
+      },
+      "full_waveform": {
+        "balanced_accuracy": [
+          0.565982,
+          null
+        ],
+        "mean": 2.995137,
+        "median": 2.737873,
+        "n": 335,
+        "positive_rows": [
+          160,
+          0
+        ]
+      },
+      "mismatch_half": {
+        "balanced_accuracy": [
+          0.473214,
+          null
+        ],
+        "mean": 2.662776,
+        "median": 2.656126,
+        "n": 335,
+        "positive_rows": [
+          160,
+          0
+        ]
+      },
+      "mismatch_quarter": {
+        "balanced_accuracy": [
+          0.498571,
+          null
+        ],
+        "mean": 3.006485,
+        "median": 2.787601,
+        "n": 335,
+        "positive_rows": [
+          160,
+          0
+        ]
+      }
+    },
+    {
+      "erased": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 1.099879,
+        "median": 0.593772,
+        "n": 334,
+        "positive_rows": [
+          334,
+          0
+        ]
+      },
+      "full_waveform": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 1.72167,
+        "median": 1.525369,
+        "n": 334,
+        "positive_rows": [
+          334,
+          0
+        ]
+      },
+      "mismatch_half": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 1.791768,
+        "median": 1.594983,
+        "n": 334,
+        "positive_rows": [
+          334,
+          0
+        ]
+      },
+      "mismatch_quarter": {
+        "balanced_accuracy": [
+          null,
+          null
+        ],
+        "mean": 1.737073,
+        "median": 1.559597,
+        "n": 334,
+        "positive_rows": [
+          334,
+          0
+        ]
+      }
+    }
+  ],
+  "full": {
+    "erased": {
+      "balanced_accuracy": [
+        0.5,
+        null
+      ],
+      "mean": 2.329024,
+      "median": 2.589143,
+      "n": 1339,
+      "positive_rows": [
+        1006,
+        0
+      ]
+    },
+    "full_waveform": {
+      "balanced_accuracy": [
+        0.471757,
+        null
+      ],
+      "mean": 2.531065,
+      "median": 2.44311,
+      "n": 1339,
+      "positive_rows": [
+        1006,
+        0
+      ]
+    },
+    "mismatch_half": {
+      "balanced_accuracy": [
+        0.441779,
+        null
+      ],
+      "mean": 2.594253,
+      "median": 2.458229,
+      "n": 1339,
+      "positive_rows": [
+        1006,
+        0
+      ]
+    },
+    "mismatch_quarter": {
+      "balanced_accuracy": [
+        0.533711,
+        null
+      ],
+      "mean": 2.582239,
+      "median": 2.394162,
+      "n": 1339,
+      "positive_rows": [
+        1006,
+        0
+      ]
+    }
+  },
+  "mean_test_to_train_coordinate_distance": 0.851901,
+  "prefix_rows_each": 1792,
+  "prefix_sha": {
+    "1": "f601eec68060f204cb5d1e52f421e7cccc50dee505aec65c3e7da75a0743fd9b",
+    "2": "08864a3e477cbbfd709bc8f3c07b5c4fdc172c56b2fed334ee7d6ba52d46acaf"
+  },
+  "tail_sha": [
+    "feb10f7c2df0a505748853237597614570902dcf659b35c423119f2768c3ba7d",
+    "1ebd4287fa3baefd6311c7f26b90d885cb5ed3af8c907f3b89e2ba245f01b6e7"
+  ],
+  "test_rows": 1339,
+  "test_span_seconds": 89.5,
+  "train_rows": 967,
+  "train_span_seconds": 75.75,
+  "within_075m_train_coordinate": {
+    "erased": {
+      "balanced_accuracy": [
+        null,
+        null
+      ],
+      "mean": 1.563582,
+      "median": 1.569162,
+      "n": 689,
+      "positive_rows": [
+        689,
+        0
+      ]
+    },
+    "full_waveform": {
+      "balanced_accuracy": [
+        null,
+        null
+      ],
+      "mean": 1.869741,
+      "median": 1.526804,
+      "n": 689,
+      "positive_rows": [
+        689,
+        0
+      ]
+    },
+    "mismatch_half": {
+      "balanced_accuracy": [
+        null,
+        null
+      ],
+      "mean": 2.050031,
+      "median": 1.755934,
+      "n": 689,
+      "positive_rows": [
+        689,
+        0
+      ]
+    },
+    "mismatch_quarter": {
+      "balanced_accuracy": [
+        null,
+        null
+      ],
+      "mean": 1.905149,
+      "median": 1.727725,
+      "n": 689,
+      "positive_rows": [
+        689,
+        0
+      ]
+    }
+  }
+}
