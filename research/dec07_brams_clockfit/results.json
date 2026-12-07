@@ -1,0 +1,2211 @@
+{
+  "summary": {
+    "ALL": {
+      "5": {
+        "affine": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523596,
+            0.523806
+          ],
+          "per_wav_mean_hz": [
+            1.533613,
+            1.536332
+          ],
+          "fresh_better_wavs": 10
+        },
+        "causal_common": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523054,
+            0.523282
+          ],
+          "per_wav_mean_hz": [
+            1.526368,
+            1.529102
+          ],
+          "fresh_better_wavs": 9
+        },
+        "header": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.526213,
+            0.526417
+          ],
+          "per_wav_mean_hz": [
+            1.528751,
+            1.531464
+          ],
+          "fresh_better_wavs": 10
+        },
+        "local": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            1.147017,
+            0.653309
+          ],
+          "per_wav_mean_hz": [
+            2.168346,
+            1.693421
+          ],
+          "fresh_better_wavs": 16
+        },
+        "pybrams_011_rule": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.526852,
+            0.527057
+          ],
+          "per_wav_mean_hz": [
+            1.536256,
+            1.538971
+          ],
+          "fresh_better_wavs": 10
+        }
+      },
+      "30": {
+        "affine": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523959,
+            0.523806
+          ],
+          "per_wav_mean_hz": [
+            1.538659,
+            1.536332
+          ],
+          "fresh_better_wavs": 13
+        },
+        "causal_common": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523426,
+            0.523282
+          ],
+          "per_wav_mean_hz": [
+            1.531422,
+            1.529102
+          ],
+          "fresh_better_wavs": 12
+        },
+        "header": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.526439,
+            0.526417
+          ],
+          "per_wav_mean_hz": [
+            1.533657,
+            1.531464
+          ],
+          "fresh_better_wavs": 11
+        },
+        "local": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            1.102096,
+            0.653309
+          ],
+          "per_wav_mean_hz": [
+            2.330967,
+            1.693421
+          ],
+          "fresh_better_wavs": 17
+        },
+        "pybrams_011_rule": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.527085,
+            0.527057
+          ],
+          "per_wav_mean_hz": [
+            1.541197,
+            1.538971
+          ],
+          "fresh_better_wavs": 11
+        }
+      },
+      "60": {
+        "affine": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523788,
+            0.523806
+          ],
+          "per_wav_mean_hz": [
+            1.536755,
+            1.536332
+          ],
+          "fresh_better_wavs": 13
+        },
+        "causal_common": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523272,
+            0.523282
+          ],
+          "per_wav_mean_hz": [
+            1.529532,
+            1.529102
+          ],
+          "fresh_better_wavs": 13
+        },
+        "header": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.526255,
+            0.526417
+          ],
+          "per_wav_mean_hz": [
+            1.53175,
+            1.531464
+          ],
+          "fresh_better_wavs": 9
+        },
+        "local": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            1.117963,
+            0.653309
+          ],
+          "per_wav_mean_hz": [
+            2.308336,
+            1.693421
+          ],
+          "fresh_better_wavs": 18
+        },
+        "pybrams_011_rule": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.526912,
+            0.527057
+          ],
+          "per_wav_mean_hz": [
+            1.539291,
+            1.538971
+          ],
+          "fresh_better_wavs": 11
+        }
+      },
+      "120": {
+        "affine": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.524106,
+            0.523806
+          ],
+          "per_wav_mean_hz": [
+            1.54546,
+            1.536332
+          ],
+          "fresh_better_wavs": 11
+        },
+        "causal_common": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.523628,
+            0.523282
+          ],
+          "per_wav_mean_hz": [
+            1.538268,
+            1.529102
+          ],
+          "fresh_better_wavs": 12
+        },
+        "header": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.52662,
+            0.526417
+          ],
+          "per_wav_mean_hz": [
+            1.540485,
+            1.531464
+          ],
+          "fresh_better_wavs": 8
+        },
+        "local": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            1.185393,
+            0.653309
+          ],
+          "per_wav_mean_hz": [
+            2.152422,
+            1.693421
+          ],
+          "fresh_better_wavs": 18
+        },
+        "pybrams_011_rule": {
+          "n": 471,
+          "wavs": 20,
+          "mean_hz": [
+            0.527271,
+            0.527057
+          ],
+          "per_wav_mean_hz": [
+            1.548029,
+            1.538971
+          ],
+          "fresh_better_wavs": 9
+        }
+      }
+    },
+    "BEDINA_SYS001": {
+      "5": {
+        "affine": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.815244,
+            0.816619
+          ],
+          "per_wav_mean_hz": [
+            5.939419,
+            5.953154
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.815764,
+            0.817229
+          ],
+          "per_wav_mean_hz": [
+            5.939693,
+            5.953476
+          ],
+          "fresh_better_wavs": 1
+        },
+        "header": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.81517,
+            0.816551
+          ],
+          "per_wav_mean_hz": [
+            5.939377,
+            5.953115
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            2.572345,
+            1.184909
+          ],
+          "per_wav_mean_hz": [
+            6.878608,
+            6.150047
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.815245,
+            0.81662
+          ],
+          "per_wav_mean_hz": [
+            5.939417,
+            5.953152
+          ],
+          "fresh_better_wavs": 1
+        }
+      },
+      "30": {
+        "affine": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.817194,
+            0.816619
+          ],
+          "per_wav_mean_hz": [
+            5.96383,
+            5.953154
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.817774,
+            0.817229
+          ],
+          "per_wav_mean_hz": [
+            5.964136,
+            5.953476
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.817081,
+            0.816551
+          ],
+          "per_wav_mean_hz": [
+            5.963767,
+            5.953115
+          ],
+          "fresh_better_wavs": 2
+        },
+        "local": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            2.267684,
+            1.184909
+          ],
+          "per_wav_mean_hz": [
+            6.73914,
+            6.150047
+          ],
+          "fresh_better_wavs": 3
+        },
+        "pybrams_011_rule": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.817195,
+            0.81662
+          ],
+          "per_wav_mean_hz": [
+            5.963828,
+            5.953152
+          ],
+          "fresh_better_wavs": 2
+        }
+      },
+      "60": {
+        "affine": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.816077,
+            0.816619
+          ],
+          "per_wav_mean_hz": [
+            5.955788,
+            5.953154
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.816678,
+            0.817229
+          ],
+          "per_wav_mean_hz": [
+            5.956104,
+            5.953476
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.815967,
+            0.816551
+          ],
+          "per_wav_mean_hz": [
+            5.955726,
+            5.953115
+          ],
+          "fresh_better_wavs": 2
+        },
+        "local": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            2.324276,
+            1.184909
+          ],
+          "per_wav_mean_hz": [
+            6.761942,
+            6.150047
+          ],
+          "fresh_better_wavs": 3
+        },
+        "pybrams_011_rule": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.816078,
+            0.81662
+          ],
+          "per_wav_mean_hz": [
+            5.955786,
+            5.953152
+          ],
+          "fresh_better_wavs": 2
+        }
+      },
+      "120": {
+        "affine": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.818884,
+            0.816619
+          ],
+          "per_wav_mean_hz": [
+            5.999982,
+            5.953154
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.819533,
+            0.817229
+          ],
+          "per_wav_mean_hz": [
+            6.000325,
+            5.953476
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.818805,
+            0.816551
+          ],
+          "per_wav_mean_hz": [
+            5.999937,
+            5.953115
+          ],
+          "fresh_better_wavs": 2
+        },
+        "local": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            2.415382,
+            1.184909
+          ],
+          "per_wav_mean_hz": [
+            6.853331,
+            6.150047
+          ],
+          "fresh_better_wavs": 3
+        },
+        "pybrams_011_rule": {
+          "n": 62,
+          "wavs": 4,
+          "mean_hz": [
+            0.818885,
+            0.81662
+          ],
+          "per_wav_mean_hz": [
+            5.99998,
+            5.953152
+          ],
+          "fresh_better_wavs": 2
+        }
+      }
+    },
+    "BEHASS_SYS001": {
+      "5": {
+        "affine": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337214,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.178893,
+            0.178502
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337032,
+            0.336864
+          ],
+          "per_wav_mean_hz": [
+            0.179141,
+            0.178725
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337428,
+            0.337365
+          ],
+          "per_wav_mean_hz": [
+            0.180042,
+            0.17968
+          ],
+          "fresh_better_wavs": 2
+        },
+        "local": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            2.009938,
+            0.637569
+          ],
+          "per_wav_mean_hz": [
+            1.782951,
+            0.653687
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337214,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.178893,
+            0.178502
+          ],
+          "fresh_better_wavs": 2
+        }
+      },
+      "30": {
+        "affine": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337634,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.179728,
+            0.178502
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337449,
+            0.336864
+          ],
+          "per_wav_mean_hz": [
+            0.179974,
+            0.178725
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337928,
+            0.337365
+          ],
+          "per_wav_mean_hz": [
+            0.180918,
+            0.17968
+          ],
+          "fresh_better_wavs": 2
+        },
+        "local": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            1.732275,
+            0.637569
+          ],
+          "per_wav_mean_hz": [
+            2.915299,
+            0.653687
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337634,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.179728,
+            0.178502
+          ],
+          "fresh_better_wavs": 2
+        }
+      },
+      "60": {
+        "affine": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337047,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.176824,
+            0.178502
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.336861,
+            0.336864
+          ],
+          "per_wav_mean_hz": [
+            0.17707,
+            0.178725
+          ],
+          "fresh_better_wavs": 1
+        },
+        "header": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.3373,
+            0.337365
+          ],
+          "per_wav_mean_hz": [
+            0.177993,
+            0.17968
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            2.236173,
+            0.637569
+          ],
+          "per_wav_mean_hz": [
+            3.202541,
+            0.653687
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.337047,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.176824,
+            0.178502
+          ],
+          "fresh_better_wavs": 1
+        }
+      },
+      "120": {
+        "affine": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.336859,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.175752,
+            0.178502
+          ],
+          "fresh_better_wavs": 0
+        },
+        "causal_common": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.336929,
+            0.336864
+          ],
+          "per_wav_mean_hz": [
+            0.176131,
+            0.178725
+          ],
+          "fresh_better_wavs": 1
+        },
+        "header": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.33704,
+            0.337365
+          ],
+          "per_wav_mean_hz": [
+            0.176884,
+            0.17968
+          ],
+          "fresh_better_wavs": 0
+        },
+        "local": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            2.319565,
+            0.637569
+          ],
+          "per_wav_mean_hz": [
+            1.551418,
+            0.653687
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 30,
+          "wavs": 2,
+          "mean_hz": [
+            0.336859,
+            0.337096
+          ],
+          "per_wav_mean_hz": [
+            0.175752,
+            0.178502
+          ],
+          "fresh_better_wavs": 0
+        }
+      }
+    },
+    "BEHUMA_SYS001": {
+      "5": {
+        "affine": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316684,
+            0.316702
+          ],
+          "per_wav_mean_hz": [
+            0.316684,
+            0.316702
+          ],
+          "fresh_better_wavs": 5
+        },
+        "causal_common": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316683,
+            0.316701
+          ],
+          "per_wav_mean_hz": [
+            0.316683,
+            0.316701
+          ],
+          "fresh_better_wavs": 5
+        },
+        "header": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321971,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321971,
+            0.321981
+          ],
+          "fresh_better_wavs": 5
+        },
+        "local": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.325338,
+            0.318464
+          ],
+          "per_wav_mean_hz": [
+            0.325338,
+            0.318464
+          ],
+          "fresh_better_wavs": 8
+        },
+        "pybrams_011_rule": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321971,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321971,
+            0.321981
+          ],
+          "fresh_better_wavs": 5
+        }
+      },
+      "30": {
+        "affine": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316809,
+            0.316702
+          ],
+          "per_wav_mean_hz": [
+            0.316809,
+            0.316702
+          ],
+          "fresh_better_wavs": 6
+        },
+        "causal_common": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316808,
+            0.316701
+          ],
+          "per_wav_mean_hz": [
+            0.316808,
+            0.316701
+          ],
+          "fresh_better_wavs": 6
+        },
+        "header": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321886,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321886,
+            0.321981
+          ],
+          "fresh_better_wavs": 4
+        },
+        "local": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.325432,
+            0.318464
+          ],
+          "per_wav_mean_hz": [
+            0.325432,
+            0.318464
+          ],
+          "fresh_better_wavs": 8
+        },
+        "pybrams_011_rule": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321886,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321886,
+            0.321981
+          ],
+          "fresh_better_wavs": 4
+        }
+      },
+      "60": {
+        "affine": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316844,
+            0.316702
+          ],
+          "per_wav_mean_hz": [
+            0.316844,
+            0.316702
+          ],
+          "fresh_better_wavs": 7
+        },
+        "causal_common": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316841,
+            0.316701
+          ],
+          "per_wav_mean_hz": [
+            0.316841,
+            0.316701
+          ],
+          "fresh_better_wavs": 7
+        },
+        "header": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321916,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321916,
+            0.321981
+          ],
+          "fresh_better_wavs": 5
+        },
+        "local": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.323362,
+            0.318464
+          ],
+          "per_wav_mean_hz": [
+            0.323362,
+            0.318464
+          ],
+          "fresh_better_wavs": 9
+        },
+        "pybrams_011_rule": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321916,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321916,
+            0.321981
+          ],
+          "fresh_better_wavs": 5
+        }
+      },
+      "120": {
+        "affine": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316728,
+            0.316702
+          ],
+          "per_wav_mean_hz": [
+            0.316728,
+            0.316702
+          ],
+          "fresh_better_wavs": 6
+        },
+        "causal_common": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.316726,
+            0.316701
+          ],
+          "per_wav_mean_hz": [
+            0.316726,
+            0.316701
+          ],
+          "fresh_better_wavs": 6
+        },
+        "header": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321867,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321867,
+            0.321981
+          ],
+          "fresh_better_wavs": 4
+        },
+        "local": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.323967,
+            0.318464
+          ],
+          "per_wav_mean_hz": [
+            0.323967,
+            0.318464
+          ],
+          "fresh_better_wavs": 9
+        },
+        "pybrams_011_rule": {
+          "n": 290,
+          "wavs": 10,
+          "mean_hz": [
+            0.321867,
+            0.321981
+          ],
+          "per_wav_mean_hz": [
+            0.321867,
+            0.321981
+          ],
+          "fresh_better_wavs": 4
+        }
+      }
+    },
+    "BELEUV_SYS001": {
+      "5": {
+        "affine": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019109,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.019109,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019188,
+            0.019474
+          ],
+          "per_wav_mean_hz": [
+            0.019188,
+            0.019474
+          ],
+          "fresh_better_wavs": 0
+        },
+        "header": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019127,
+            0.019302
+          ],
+          "per_wav_mean_hz": [
+            0.019127,
+            0.019302
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            1.60672,
+            0.360329
+          ],
+          "per_wav_mean_hz": [
+            1.60672,
+            0.360329
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019109,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.019109,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        }
+      },
+      "30": {
+        "affine": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019104,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.019104,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019189,
+            0.019474
+          ],
+          "per_wav_mean_hz": [
+            0.019189,
+            0.019474
+          ],
+          "fresh_better_wavs": 0
+        },
+        "header": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019085,
+            0.019302
+          ],
+          "per_wav_mean_hz": [
+            0.019085,
+            0.019302
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            1.632562,
+            0.360329
+          ],
+          "per_wav_mean_hz": [
+            1.632562,
+            0.360329
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019104,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.019104,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        }
+      },
+      "60": {
+        "affine": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019054,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.019054,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019264,
+            0.019474
+          ],
+          "per_wav_mean_hz": [
+            0.019264,
+            0.019474
+          ],
+          "fresh_better_wavs": 1
+        },
+        "header": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.018961,
+            0.019302
+          ],
+          "per_wav_mean_hz": [
+            0.018961,
+            0.019302
+          ],
+          "fresh_better_wavs": 0
+        },
+        "local": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            1.582985,
+            0.360329
+          ],
+          "per_wav_mean_hz": [
+            1.582985,
+            0.360329
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019054,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.019054,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        }
+      },
+      "120": {
+        "affine": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.01929,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.01929,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019621,
+            0.019474
+          ],
+          "per_wav_mean_hz": [
+            0.019621,
+            0.019474
+          ],
+          "fresh_better_wavs": 1
+        },
+        "header": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.019259,
+            0.019302
+          ],
+          "per_wav_mean_hz": [
+            0.019259,
+            0.019302
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            1.911393,
+            0.360329
+          ],
+          "per_wav_mean_hz": [
+            1.911393,
+            0.360329
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 58,
+          "wavs": 2,
+          "mean_hz": [
+            0.01929,
+            0.019326
+          ],
+          "per_wav_mean_hz": [
+            0.01929,
+            0.019326
+          ],
+          "fresh_better_wavs": 1
+        }
+      }
+    },
+    "BELIEG_SYS001": {
+      "5": {
+        "affine": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.00018,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.675866,
+            1.675673
+          ],
+          "fresh_better_wavs": 1
+        },
+        "causal_common": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990948,
+            2.990936
+          ],
+          "per_wav_mean_hz": [
+            1.602556,
+            1.602363
+          ],
+          "fresh_better_wavs": 1
+        },
+        "header": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990385,
+            2.990371
+          ],
+          "per_wav_mean_hz": [
+            1.599731,
+            1.599521
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            4.287859,
+            3.285926
+          ],
+          "per_wav_mean_hz": [
+            2.909878,
+            2.027784
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.00018,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.675866,
+            1.675673
+          ],
+          "fresh_better_wavs": 1
+        }
+      },
+      "30": {
+        "affine": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.000224,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.676053,
+            1.675673
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990992,
+            2.990936
+          ],
+          "per_wav_mean_hz": [
+            1.602743,
+            1.602363
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990388,
+            2.990371
+          ],
+          "per_wav_mean_hz": [
+            1.599597,
+            1.599521
+          ],
+          "fresh_better_wavs": 2
+        },
+        "local": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            4.434143,
+            3.285926
+          ],
+          "per_wav_mean_hz": [
+            3.656363,
+            2.027784
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.000224,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.676053,
+            1.675673
+          ],
+          "fresh_better_wavs": 2
+        }
+      },
+      "60": {
+        "affine": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.000203,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.675881,
+            1.675673
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990971,
+            2.990936
+          ],
+          "per_wav_mean_hz": [
+            1.602571,
+            1.602363
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990378,
+            2.990371
+          ],
+          "per_wav_mean_hz": [
+            1.599515,
+            1.599521
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            4.186521,
+            3.285926
+          ],
+          "per_wav_mean_hz": [
+            3.157139,
+            2.027784
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.000203,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.675881,
+            1.675673
+          ],
+          "fresh_better_wavs": 2
+        }
+      },
+      "120": {
+        "affine": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.000243,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.675957,
+            1.675673
+          ],
+          "fresh_better_wavs": 2
+        },
+        "causal_common": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.991012,
+            2.990936
+          ],
+          "per_wav_mean_hz": [
+            1.602647,
+            1.602363
+          ],
+          "fresh_better_wavs": 2
+        },
+        "header": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            2.990407,
+            2.990371
+          ],
+          "per_wav_mean_hz": [
+            1.5995,
+            1.599521
+          ],
+          "fresh_better_wavs": 1
+        },
+        "local": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            4.328001,
+            3.285926
+          ],
+          "per_wav_mean_hz": [
+            2.73491,
+            2.027784
+          ],
+          "fresh_better_wavs": 2
+        },
+        "pybrams_011_rule": {
+          "n": 31,
+          "wavs": 2,
+          "mean_hz": [
+            3.000243,
+            3.000168
+          ],
+          "per_wav_mean_hz": [
+            1.675957,
+            1.675673
+          ],
+          "fresh_better_wavs": 2
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "event": "79",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.604545831,
+      "marker_count": 298,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052351,
+      "residual_5_50_95_ms": [
+        -0.081521,
+        0.000235,
+        0.08117
+      ]
+    },
+    {
+      "event": "79",
+      "station": "BEDINA_SYS001",
+      "n": 0,
+      "header_rate": 5512.4902024,
+      "fit_rate": 5512.488879542,
+      "marker_count": 298,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.055924,
+      "residual_5_50_95_ms": [
+        -0.087496,
+        0.00124,
+        0.089781
+      ]
+    },
+    {
+      "event": "79",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.636470825,
+      "fit_rate": 5512.63636372,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052062,
+      "residual_5_50_95_ms": [
+        -0.082565,
+        -0.00011,
+        0.082345
+      ]
+    },
+    {
+      "event": "105",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.60603068,
+      "marker_count": 298,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052256,
+      "residual_5_50_95_ms": [
+        -0.082003,
+        -1.7e-05,
+        0.082148
+      ]
+    },
+    {
+      "event": "105",
+      "station": "BEDINA_SYS001",
+      "n": 0,
+      "header_rate": 5512.486208825,
+      "fit_rate": 5512.486509845,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.055298,
+      "residual_5_50_95_ms": [
+        -0.084214,
+        -0.000366,
+        0.087435
+      ]
+    },
+    {
+      "event": "105",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.635373775,
+      "fit_rate": 5512.635983482,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052413,
+      "residual_5_50_95_ms": [
+        -0.082408,
+        -0.001118,
+        0.080845
+      ]
+    },
+    {
+      "event": "188",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.610652513,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052456,
+      "residual_5_50_95_ms": [
+        -0.081288,
+        -0.00011,
+        0.081746
+      ]
+    },
+    {
+      "event": "188",
+      "station": "BEDINA_SYS001",
+      "n": 0,
+      "header_rate": 5512.49107555,
+      "fit_rate": 5512.510915214,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.335961,
+      "residual_5_50_95_ms": [
+        -0.559505,
+        0.057153,
+        0.450517
+      ]
+    },
+    {
+      "event": "188",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.6368988,
+      "fit_rate": 5512.636375841,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.0522,
+      "residual_5_50_95_ms": [
+        -0.082089,
+        0.000311,
+        0.082735
+      ]
+    },
+    {
+      "event": "477",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.592215665,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052383,
+      "residual_5_50_95_ms": [
+        -0.081631,
+        0.00031,
+        0.081376
+      ]
+    },
+    {
+      "event": "477",
+      "station": "BEDINA_SYS001",
+      "n": 0,
+      "header_rate": 5512.484536375,
+      "fit_rate": 5512.480541404,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052739,
+      "residual_5_50_95_ms": [
+        -0.080848,
+        0.000307,
+        0.082294
+      ]
+    },
+    {
+      "event": "477",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.633421425,
+      "fit_rate": 5512.634944223,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052389,
+      "residual_5_50_95_ms": [
+        -0.081286,
+        -0.000337,
+        0.080761
+      ]
+    },
+    {
+      "event": "532",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.595562391,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.05231,
+      "residual_5_50_95_ms": [
+        -0.081361,
+        -0.000519,
+        0.080961
+      ]
+    },
+    {
+      "event": "532",
+      "station": "BEDINA_SYS001",
+      "n": 0,
+      "header_rate": 5512.484109525,
+      "fit_rate": 5512.48471415,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.054269,
+      "residual_5_50_95_ms": [
+        -0.084781,
+        -0.000466,
+        0.083523
+      ]
+    },
+    {
+      "event": "532",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.63504425,
+      "fit_rate": 5512.634964425,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052317,
+      "residual_5_50_95_ms": [
+        -0.081147,
+        -0.000419,
+        0.081601
+      ]
+    },
+    {
+      "event": "92",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.628533144,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052313,
+      "residual_5_50_95_ms": [
+        -0.082436,
+        -0.000375,
+        0.082173
+      ]
+    },
+    {
+      "event": "92",
+      "station": "BEDINA_SYS001",
+      "n": 0,
+      "header_rate": 5512.602876075,
+      "fit_rate": 5512.603208038,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052399,
+      "residual_5_50_95_ms": [
+        -0.081455,
+        -0.000536,
+        0.082145
+      ]
+    },
+    {
+      "event": "92",
+      "station": "BEGENT_SYS001",
+      "n": 0,
+      "header_rate": 5512.47935915,
+      "fit_rate": 5512.479043769,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052555,
+      "residual_5_50_95_ms": [
+        -0.081219,
+        -0.000233,
+        0.081771
+      ]
+    },
+    {
+      "event": "92",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.642240875,
+      "fit_rate": 5512.639728853,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.064396,
+      "residual_5_50_95_ms": [
+        -0.101021,
+        0.000103,
+        0.106523
+      ]
+    },
+    {
+      "event": "39",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.623680864,
+      "marker_count": 298,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052352,
+      "residual_5_50_95_ms": [
+        -0.081679,
+        0.000358,
+        0.080803
+      ]
+    },
+    {
+      "event": "39",
+      "station": "BEDINA_SYS001",
+      "n": 3,
+      "header_rate": 5512.60069995,
+      "fit_rate": 5512.601185793,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052613,
+      "residual_5_50_95_ms": [
+        -0.082323,
+        0.00043,
+        0.082107
+      ]
+    },
+    {
+      "event": "39",
+      "station": "BEGENT_SYS001",
+      "n": 0,
+      "header_rate": 5512.4788339,
+      "fit_rate": 5512.477429914,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052121,
+      "residual_5_50_95_ms": [
+        -0.080592,
+        0.000433,
+        0.081096
+      ]
+    },
+    {
+      "event": "39",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.63993525,
+      "fit_rate": 5512.639629553,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.05243,
+      "residual_5_50_95_ms": [
+        -0.081473,
+        0.000201,
+        0.081875
+      ]
+    },
+    {
+      "event": "49",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.625289839,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052374,
+      "residual_5_50_95_ms": [
+        -0.081895,
+        0.002518,
+        0.079555
+      ]
+    },
+    {
+      "event": "49",
+      "station": "BEDINA_SYS001",
+      "n": 1,
+      "header_rate": 5512.601720975,
+      "fit_rate": 5512.60114157,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052643,
+      "residual_5_50_95_ms": [
+        -0.082658,
+        1.7e-05,
+        0.082691
+      ]
+    },
+    {
+      "event": "49",
+      "station": "BEGENT_SYS001",
+      "n": 0,
+      "header_rate": 5512.477680525,
+      "fit_rate": 5512.477646198,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052619,
+      "residual_5_50_95_ms": [
+        -0.081501,
+        -0.000125,
+        0.081623
+      ]
+    },
+    {
+      "event": "49",
+      "station": "BELIEG_SYS001",
+      "n": 0,
+      "header_rate": 5512.6392561,
+      "fit_rate": 5512.639586543,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052386,
+      "residual_5_50_95_ms": [
+        -0.080914,
+        8.9e-05,
+        0.081356
+      ]
+    },
+    {
+      "event": "57",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.64733766,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052358,
+      "residual_5_50_95_ms": [
+        -0.081667,
+        -9e-06,
+        0.081448
+      ]
+    },
+    {
+      "event": "57",
+      "station": "BEDINA_SYS001",
+      "n": 29,
+      "header_rate": 6048.0,
+      "fit_rate": 6048.000212998,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.160572,
+      "residual_rms_ms": 6.909885,
+      "residual_5_50_95_ms": [
+        -9.519326,
+        -0.648298,
+        13.695168
+      ]
+    },
+    {
+      "event": "57",
+      "station": "BEGENT_SYS001",
+      "n": 0,
+      "header_rate": 5512.4744174,
+      "fit_rate": 5512.474518644,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052341,
+      "residual_5_50_95_ms": [
+        -0.081168,
+        0.000456,
+        0.081256
+      ]
+    },
+    {
+      "event": "57",
+      "station": "BELIEG_SYS001",
+      "n": 29,
+      "header_rate": 6048.0,
+      "fit_rate": 6047.999118521,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.165144,
+      "residual_rms_ms": 6.935693,
+      "residual_5_50_95_ms": [
+        -12.800326,
+        0.841564,
+        11.646009
+      ]
+    },
+    {
+      "event": "57",
+      "station": "BELEUV_SYS001",
+      "n": 29,
+      "header_rate": 6048.0,
+      "fit_rate": 6048.000756265,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.160475,
+      "residual_rms_ms": 7.211061,
+      "residual_5_50_95_ms": [
+        -9.756565,
+        -0.585101,
+        13.56615
+      ]
+    },
+    {
+      "event": "57",
+      "station": "BEHASS_SYS001",
+      "n": 29,
+      "header_rate": 6048.0,
+      "fit_rate": 6047.992685241,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.160539,
+      "residual_rms_ms": 6.909436,
+      "residual_5_50_95_ms": [
+        -9.675185,
+        -0.22456,
+        13.591796
+      ]
+    },
+    {
+      "event": "166",
+      "station": "BEHUMA_SYS001",
+      "n": 29,
+      "header_rate": 5512.5,
+      "fit_rate": 5512.651711688,
+      "marker_count": 300,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052379,
+      "residual_5_50_95_ms": [
+        -0.081161,
+        -0.000294,
+        0.081652
+      ]
+    },
+    {
+      "event": "166",
+      "station": "BEDINA_SYS001",
+      "n": 29,
+      "header_rate": 6048.0,
+      "fit_rate": 6047.990031674,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.160607,
+      "residual_rms_ms": 6.959851,
+      "residual_5_50_95_ms": [
+        -9.780043,
+        0.129775,
+        13.451614
+      ]
+    },
+    {
+      "event": "166",
+      "station": "BEGENT_SYS001",
+      "n": 0,
+      "header_rate": 5512.474430125,
+      "fit_rate": 5512.474594063,
+      "marker_count": 299,
+      "median_marker_spacing_s": 1.0,
+      "residual_rms_ms": 0.052356,
+      "residual_5_50_95_ms": [
+        -0.080938,
+        -0.000307,
+        0.080134
+      ]
+    },
+    {
+      "event": "166",
+      "station": "BELIEG_SYS001",
+      "n": 2,
+      "header_rate": 6048.0,
+      "fit_rate": 6046.149957103,
+      "marker_count": 1799,
+      "median_marker_spacing_s": 0.165293,
+      "residual_rms_ms": 29.353407,
+      "residual_5_50_95_ms": [
+        -44.83208,
+        -0.906641,
+        48.519474
+      ]
+    },
+    {
+      "event": "166",
+      "station": "BELEUV_SYS001",
+      "n": 29,
+      "header_rate": 6048.0,
+      "fit_rate": 6048.008553993,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.160492,
+      "residual_rms_ms": 7.10129,
+      "residual_5_50_95_ms": [
+        -9.735681,
+        -0.244375,
+        13.542599
+      ]
+    },
+    {
+      "event": "166",
+      "station": "BEHASS_SYS001",
+      "n": 1,
+      "header_rate": 6048.0,
+      "fit_rate": 6047.973979227,
+      "marker_count": 1800,
+      "median_marker_spacing_s": 0.160641,
+      "residual_rms_ms": 7.060694,
+      "residual_5_50_95_ms": [
+        -10.068041,
+        -0.291059,
+        13.401716
+      ]
+    }
+  ]
+}
