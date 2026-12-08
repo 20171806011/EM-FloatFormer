@@ -1,0 +1,521 @@
+{
+  "eligible": 34,
+  "scored": 32,
+  "missing": [
+    "20260812013455_lOeWQ",
+    "20260812014952_wYkJq"
+  ],
+  "median_db": {
+    "geometry": 22.194936,
+    "minus8": 13.34776,
+    "minus12": 13.195376,
+    "plus8": 16.122653,
+    "plus12": 13.421056
+  },
+  "geometry_minus_sham_median_db": 5.42773,
+  "geometry_beat_sham_median": 26,
+  "geometry_strict_top": 15,
+  "geometry_strict_bottom": 1,
+  "geometry_beat_optical_begin": 3,
+  "same_score_as_optical_begin": 26,
+  "geometry_minus_optical_median_db": 0.0,
+  "geo_ineligible_after_clip_pos": 0,
+  "clip_position_max_time_change_ms": 0.286476,
+  "clips_position_disagreement_m": {
+    "RAD_BEDOUR_20260812_0055_BEHUMA_SYS001.wav": 19.211509,
+    "RAD_BEDOUR_20260812_0100_BEHUMA_SYS001.wav": 0.0,
+    "RAD_BEDOUR_20260812_0105_BEHUMA_SYS001.wav": 4.225993,
+    "RAD_BEDOUR_20260812_0110_BEHUMA_SYS001.wav": 25.927875,
+    "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav": 19.574015,
+    "RAD_BEDOUR_20260812_0120_BEHUMA_SYS001.wav": 29.513545,
+    "RAD_BEDOUR_20260812_0125_BEHUMA_SYS001.wav": 48.196812,
+    "RAD_BEDOUR_20260812_0130_BEHUMA_SYS001.wav": 53.734689,
+    "RAD_BEDOUR_20260812_0135_BEHUMA_SYS001.wav": 45.355642,
+    "RAD_BEDOUR_20260812_0140_BEHUMA_SYS001.wav": 48.872885,
+    "RAD_BEDOUR_20260812_0145_BEHUMA_SYS001.wav": 48.856088,
+    "RAD_BEDOUR_20260812_0150_BEHUMA_SYS001.wav": 42.001963,
+    "RAD_BEDOUR_20260812_0155_BEHUMA_SYS001.wav": 23.337215,
+    "RAD_BEDOUR_20260812_0200_BEHUMA_SYS001.wav": 18.251348,
+    "RAD_BEDOUR_20260812_0205_BEHUMA_SYS001.wav": 4.820478,
+    "RAD_BEDOUR_20260812_0210_BEHUMA_SYS001.wav": 16.228739,
+    "RAD_BEDOUR_20260812_0215_BEHUMA_SYS001.wav": 12.711286,
+    "RAD_BEDOUR_20260812_0220_BEHUMA_SYS001.wav": 7.137924,
+    "RAD_BEDOUR_20260812_0225_BEHUMA_SYS001.wav": 7.977417,
+    "RAD_BEDOUR_20260812_0230_BEHUMA_SYS001.wav": 6.304964,
+    "RAD_BEDOUR_20260812_0235_BEHUMA_SYS001.wav": 30.268983,
+    "RAD_BEDOUR_20260812_0240_BEHUMA_SYS001.wav": 48.660142,
+    "RAD_BEDOUR_20260812_0245_BEHUMA_SYS001.wav": 51.339701,
+    "RAD_BEDOUR_20260812_0250_BEHUMA_SYS001.wav": 320.262791,
+    "RAD_BEDOUR_20260812_0255_BEHUMA_SYS001.wav": 100.80258
+  },
+  "files": {
+    "RAD_BEDOUR_20260812_0100_BEHUMA_SYS001.wav": "30b5eb3b4364f5cc32fe0a56a6278fdec05b055abd5fbd78d9576cbfb9c3c8da",
+    "RAD_BEDOUR_20260812_0105_BEHUMA_SYS001.wav": "1793e9dcdefc40e37b72457a736a7eb5a2f26933f7817b12d1a2d1d47b3a995e",
+    "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav": "982a23f84b6e35055b47054f8ac75849f9dcf023296e87a0acc5778ed9ee56ca",
+    "RAD_BEDOUR_20260812_0120_BEHUMA_SYS001.wav": "7e9ab01b9a9e1546c224778fd906532302b78cfdf0dd7c61294cf5c15102f930",
+    "RAD_BEDOUR_20260812_0130_BEHUMA_SYS001.wav": "d3846f6c4c773cafb2199956edd6fd5cf5daddbfe34f9b5ed23835943a9b39ac",
+    "RAD_BEDOUR_20260812_0135_BEHUMA_SYS001.wav": "cb766566f69cfe5cbcb1ba493cb25460484b5a1efa23fad02788e18b7f70471e",
+    "RAD_BEDOUR_20260812_0140_BEHUMA_SYS001.wav": "d6a9a49997a66c6be38fb8ca6bc59eb52f23cca6e17bd9b40bfab878c797ca0b",
+    "RAD_BEDOUR_20260812_0145_BEHUMA_SYS001.wav": "1e63688fad94d364ce9503858812f127af26c51c4957a4eb1932cd84bb5bad11",
+    "RAD_BEDOUR_20260812_0150_BEHUMA_SYS001.wav": "72ec43012ad0435ef9fc92c825b48634d0926ab055502f6577003907154eb8ae",
+    "RAD_BEDOUR_20260812_0155_BEHUMA_SYS001.wav": "8e6fd5e5dee5dc771d081d9a48c150d6c1913b810a652ee1706f5d23d860982f",
+    "RAD_BEDOUR_20260812_0205_BEHUMA_SYS001.wav": "2656e588f5f7c9cb178089be723d9d08da5d69b372e5a91a198ed6a86a7e6089",
+    "RAD_BEDOUR_20260812_0210_BEHUMA_SYS001.wav": "98e36a0c00a709e00e3fbf29fbd93b151a25a9ffe3a2265b5e250e23aa973693",
+    "RAD_BEDOUR_20260812_0215_BEHUMA_SYS001.wav": "79bdae5fbd1b65b51075ffcecb3027a6bc00fb88e11636af70902cd19ae63326",
+    "RAD_BEDOUR_20260812_0225_BEHUMA_SYS001.wav": "5734840d7fb24948f9fc427bae7d19fdaa64fab923b4619ab8cd30dc72712e36",
+    "RAD_BEDOUR_20260812_0230_BEHUMA_SYS001.wav": "f288c32322f47377dfb159d8e2054dd4435b4344e9e99fa675d8e4c58a18ce54",
+    "RAD_BEDOUR_20260812_0235_BEHUMA_SYS001.wav": "d21bbb36b383c79a0b071ec3246ecac6b78eda6f658300c69b5ed10a39d2e4f6",
+    "RAD_BEDOUR_20260812_0240_BEHUMA_SYS001.wav": "01bf8069f1fd288f81a4a3923afbe965d268666c5fb6e609a8743a96ae88a6ac",
+    "RAD_BEDOUR_20260812_0255_BEHUMA_SYS001.wav": "9f9f520111ddb08d7bfdacac49d838d43e8aead76bfcbd00b681f3d6cf5a5989"
+  },
+  "rows": [
+    {
+      "clip_position_time_change_ms": 0.0,
+      "id": "20260812010441_a2L19",
+      "clip": "RAD_BEDOUR_20260812_0100_BEHUMA_SYS001.wav",
+      "score": [
+        28.132311,
+        10.988114,
+        9.340227,
+        31.171624,
+        25.892787
+      ],
+      "optical_begin": 28.132311,
+      "delta_ms": 95.993
+    },
+    {
+      "clip_position_time_change_ms": 0.0,
+      "id": "20260812010442_YkYGW",
+      "clip": "RAD_BEDOUR_20260812_0100_BEHUMA_SYS001.wav",
+      "score": [
+        12.33729,
+        23.024926,
+        10.937431,
+        27.935421,
+        20.418408
+      ],
+      "optical_begin": 20.811271,
+      "delta_ms": 25.949
+    },
+    {
+      "clip_position_time_change_ms": -0.012268,
+      "id": "20260812010752_wzJr9",
+      "clip": "RAD_BEDOUR_20260812_0105_BEHUMA_SYS001.wav",
+      "score": [
+        15.760593,
+        17.852562,
+        17.133271,
+        14.081938,
+        10.395649
+      ],
+      "optical_begin": 15.760593,
+      "delta_ms": 223.897
+    },
+    {
+      "clip_position_time_change_ms": 0.214707,
+      "id": "20260812011558_ClZC9",
+      "clip": "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav",
+      "score": [
+        17.555422,
+        17.090789,
+        21.768315,
+        22.934,
+        22.561649
+      ],
+      "optical_begin": 17.555422,
+      "delta_ms": 50.291
+    },
+    {
+      "clip_position_time_change_ms": 0.059487,
+      "id": "20260812011721_GTlRH",
+      "clip": "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav",
+      "score": [
+        11.221251,
+        10.665453,
+        11.298292,
+        15.628778,
+        11.698752
+      ],
+      "optical_begin": 11.221251,
+      "delta_ms": 180.321
+    },
+    {
+      "clip_position_time_change_ms": 0.071787,
+      "id": "20260812011850_VQnD2",
+      "clip": "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav",
+      "score": [
+        38.075594,
+        19.891635,
+        19.27757,
+        41.249971,
+        36.881984
+      ],
+      "optical_begin": 31.765892,
+      "delta_ms": 606.135
+    },
+    {
+      "clip_position_time_change_ms": 0.114533,
+      "id": "20260812011910_7r62i",
+      "clip": "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav",
+      "score": [
+        28.277112,
+        38.185909,
+        40.557812,
+        19.443268,
+        19.283447
+      ],
+      "optical_begin": 28.277112,
+      "delta_ms": 50.671
+    },
+    {
+      "clip_position_time_change_ms": 0.100269,
+      "id": "20260812012241_356Eo",
+      "clip": "RAD_BEDOUR_20260812_0120_BEHUMA_SYS001.wav",
+      "score": [
+        19.962374,
+        19.825408,
+        6.916405,
+        10.850181,
+        27.824442
+      ],
+      "optical_begin": 19.962374,
+      "delta_ms": 118.081
+    },
+    {
+      "clip_position_time_change_ms": 0.165545,
+      "id": "20260812012253_RJvzs",
+      "clip": "RAD_BEDOUR_20260812_0120_BEHUMA_SYS001.wav",
+      "score": [
+        27.824442,
+        7.688265,
+        19.962374,
+        6.821787,
+        8.846755
+      ],
+      "optical_begin": 27.824442,
+      "delta_ms": 11.865
+    },
+    {
+      "clip_position_time_change_ms": 0.090689,
+      "id": "20260812012254_8qiJY",
+      "clip": "RAD_BEDOUR_20260812_0120_BEHUMA_SYS001.wav",
+      "score": [
+        34.174498,
+        12.258577,
+        18.428468,
+        6.255367,
+        7.207559
+      ],
+      "optical_begin": 20.186804,
+      "delta_ms": 184.662
+    },
+    {
+      "clip_position_time_change_ms": 0.282585,
+      "id": "20260812013200_Pwa7y",
+      "clip": "RAD_BEDOUR_20260812_0130_BEHUMA_SYS001.wav",
+      "score": [
+        22.511527,
+        14.436942,
+        15.670854,
+        16.616529,
+        16.001646
+      ],
+      "optical_begin": 22.511527,
+      "delta_ms": 135.076
+    },
+    {
+      "clip_position_time_change_ms": 0.034114,
+      "id": "20260812013334_RBA4n",
+      "clip": "RAD_BEDOUR_20260812_0130_BEHUMA_SYS001.wav",
+      "score": [
+        10.34344,
+        2.932856,
+        2.190445,
+        2.618101,
+        2.009772
+      ],
+      "optical_begin": 18.795003,
+      "delta_ms": 569.998
+    },
+    {
+      "clip_position_time_change_ms": 0.208434,
+      "id": "20260812013655_gsy0a",
+      "clip": "RAD_BEDOUR_20260812_0135_BEHUMA_SYS001.wav",
+      "score": [
+        39.46409,
+        10.680449,
+        9.734128,
+        8.46402,
+        9.105971
+      ],
+      "optical_begin": 42.079818,
+      "delta_ms": 443.108
+    },
+    {
+      "clip_position_time_change_ms": 0.286476,
+      "id": "20260812014208_3UZp9",
+      "clip": "RAD_BEDOUR_20260812_0140_BEHUMA_SYS001.wav",
+      "score": [
+        21.878345,
+        22.378521,
+        19.329133,
+        20.557334,
+        22.745882
+      ],
+      "optical_begin": 21.878345,
+      "delta_ms": 180.658
+    },
+    {
+      "clip_position_time_change_ms": 0.174156,
+      "id": "20260812014214_kwd9v",
+      "clip": "RAD_BEDOUR_20260812_0140_BEHUMA_SYS001.wav",
+      "score": [
+        19.182258,
+        19.82657,
+        20.798157,
+        24.411652,
+        30.116942
+      ],
+      "optical_begin": 19.182258,
+      "delta_ms": 62.544
+    },
+    {
+      "clip_position_time_change_ms": 0.189949,
+      "id": "20260812014239_y69TJ",
+      "clip": "RAD_BEDOUR_20260812_0140_BEHUMA_SYS001.wav",
+      "score": [
+        25.58135,
+        23.341048,
+        24.203724,
+        19.408615,
+        20.761599
+      ],
+      "optical_begin": 25.58135,
+      "delta_ms": 72.194
+    },
+    {
+      "clip_position_time_change_ms": 0.11509,
+      "id": "20260812014543_cCBBx",
+      "clip": "RAD_BEDOUR_20260812_0145_BEHUMA_SYS001.wav",
+      "score": [
+        29.270975,
+        18.342765,
+        12.459639,
+        19.428809,
+        15.00699
+      ],
+      "optical_begin": 29.270975,
+      "delta_ms": 258.379
+    },
+    {
+      "clip_position_time_change_ms": 0.116541,
+      "id": "20260812015116_Z9LFS",
+      "clip": "RAD_BEDOUR_20260812_0150_BEHUMA_SYS001.wav",
+      "score": [
+        29.588432,
+        29.879995,
+        31.290658,
+        25.618243,
+        22.129591
+      ],
+      "optical_begin": 29.588432,
+      "delta_ms": 115.628
+    },
+    {
+      "clip_position_time_change_ms": 0.144716,
+      "id": "20260812015142_XTdle",
+      "clip": "RAD_BEDOUR_20260812_0150_BEHUMA_SYS001.wav",
+      "score": [
+        10.949829,
+        18.06362,
+        15.977019,
+        11.8605,
+        10.797988
+      ],
+      "optical_begin": 10.949829,
+      "delta_ms": 163.657
+    },
+    {
+      "clip_position_time_change_ms": 0.125333,
+      "id": "20260812015446_5KRbY",
+      "clip": "RAD_BEDOUR_20260812_0150_BEHUMA_SYS001.wav",
+      "score": [
+        27.732946,
+        21.66697,
+        11.56911,
+        27.632226,
+        23.709239
+      ],
+      "optical_begin": 27.732946,
+      "delta_ms": 252.634
+    },
+    {
+      "clip_position_time_change_ms": 0.09488,
+      "id": "20260812015636_Pufzg",
+      "clip": "RAD_BEDOUR_20260812_0155_BEHUMA_SYS001.wav",
+      "score": [
+        26.377832,
+        22.993183,
+        16.56353,
+        19.85057,
+        22.203948
+      ],
+      "optical_begin": 26.377832,
+      "delta_ms": 272.872
+    },
+    {
+      "clip_position_time_change_ms": -0.007562,
+      "id": "20260812020602_feqxh",
+      "clip": "RAD_BEDOUR_20260812_0205_BEHUMA_SYS001.wav",
+      "score": [
+        22.551843,
+        10.805468,
+        11.581921,
+        11.196267,
+        11.851195
+      ],
+      "optical_begin": 22.551843,
+      "delta_ms": 593.709
+    },
+    {
+      "clip_position_time_change_ms": 0.02974,
+      "id": "20260812020938_LoZhD",
+      "clip": "RAD_BEDOUR_20260812_0205_BEHUMA_SYS001.wav",
+      "score": [
+        8.987073,
+        5.157606,
+        5.618426,
+        8.848789,
+        8.682641
+      ],
+      "optical_begin": 8.987073,
+      "delta_ms": 359.426
+    },
+    {
+      "clip_position_time_change_ms": 0.026246,
+      "id": "20260812020939_7PIcP",
+      "clip": "RAD_BEDOUR_20260812_0205_BEHUMA_SYS001.wav",
+      "score": [
+        8.908092,
+        4.549818,
+        5.823762,
+        9.433824,
+        8.769589
+      ],
+      "optical_begin": 8.908092,
+      "delta_ms": 378.613
+    },
+    {
+      "clip_position_time_change_ms": 0.074472,
+      "id": "20260812021315_56Xe8",
+      "clip": "RAD_BEDOUR_20260812_0210_BEHUMA_SYS001.wav",
+      "score": [
+        38.246786,
+        11.818531,
+        13.931113,
+        13.258496,
+        10.721852
+      ],
+      "optical_begin": 38.246786,
+      "delta_ms": 145.65
+    },
+    {
+      "clip_position_time_change_ms": 0.066075,
+      "id": "20260812021734_kc4n1",
+      "clip": "RAD_BEDOUR_20260812_0215_BEHUMA_SYS001.wav",
+      "score": [
+        26.616306,
+        19.913543,
+        18.500477,
+        15.107491,
+        15.463248
+      ],
+      "optical_begin": 26.616306,
+      "delta_ms": 55.32
+    },
+    {
+      "clip_position_time_change_ms": 0.014311,
+      "id": "20260812022903_G6LTc",
+      "clip": "RAD_BEDOUR_20260812_0225_BEHUMA_SYS001.wav",
+      "score": [
+        18.463031,
+        12.219234,
+        14.102616,
+        8.276722,
+        8.184623
+      ],
+      "optical_begin": 18.463031,
+      "delta_ms": 40.512
+    },
+    {
+      "clip_position_time_change_ms": 0.004583,
+      "id": "20260812023338_zjChO",
+      "clip": "RAD_BEDOUR_20260812_0230_BEHUMA_SYS001.wav",
+      "score": [
+        40.835165,
+        9.510914,
+        9.28661,
+        8.448488,
+        9.21922
+      ],
+      "optical_begin": 40.835165,
+      "delta_ms": 189.64
+    },
+    {
+      "clip_position_time_change_ms": 0.0446,
+      "id": "20260812023741_QxJ0u",
+      "clip": "RAD_BEDOUR_20260812_0235_BEHUMA_SYS001.wav",
+      "score": [
+        20.813895,
+        7.626133,
+        9.806517,
+        20.859563,
+        8.961666
+      ],
+      "optical_begin": 20.813895,
+      "delta_ms": 332.434
+    },
+    {
+      "clip_position_time_change_ms": 0.040616,
+      "id": "20260812023741_G23OG",
+      "clip": "RAD_BEDOUR_20260812_0235_BEHUMA_SYS001.wav",
+      "score": [
+        20.813895,
+        7.626133,
+        9.806517,
+        20.859563,
+        8.961666
+      ],
+      "optical_begin": 20.813895,
+      "delta_ms": 255.949
+    },
+    {
+      "clip_position_time_change_ms": 0.109827,
+      "id": "20260812024101_8eWC4",
+      "clip": "RAD_BEDOUR_20260812_0240_BEHUMA_SYS001.wav",
+      "score": [
+        14.789857,
+        9.411861,
+        9.150792,
+        9.379175,
+        14.990917
+      ],
+      "optical_begin": 12.831512,
+      "delta_ms": 234.772
+    },
+    {
+      "clip_position_time_change_ms": 0.09939,
+      "id": "20260812025923_NZr3P",
+      "clip": "RAD_BEDOUR_20260812_0255_BEHUMA_SYS001.wav",
+      "score": [
+        14.647609,
+        8.867496,
+        9.505481,
+        21.293434,
+        8.661798
+      ],
+      "optical_begin": 14.647609,
+      "delta_ms": 230.586
+    }
+  ]
+}

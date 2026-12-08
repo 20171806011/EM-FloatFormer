@@ -1,0 +1,252 @@
+[
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786496100277279,
+    "precise_end": 1786496400413152,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=00&minutes=55",
+    "wav_name": "RAD_BEDOUR_20260812_0055_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786496400407166,
+    "precise_end": 1786496700633742,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=00",
+    "wav_name": "RAD_BEDOUR_20260812_0100_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786496700627574,
+    "precise_end": 1786497000854150,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=05",
+    "wav_name": "RAD_BEDOUR_20260812_0105_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786497000847982,
+    "precise_end": 1786497301074558,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=10",
+    "wav_name": "RAD_BEDOUR_20260812_0110_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786497301068481,
+    "precise_end": 1786497600297325,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=15",
+    "wav_name": "RAD_BEDOUR_20260812_0115_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786497600291247,
+    "precise_end": 1786497900517823,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=20",
+    "wav_name": "RAD_BEDOUR_20260812_0120_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786497900511837,
+    "precise_end": 1786498200647710,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=25",
+    "wav_name": "RAD_BEDOUR_20260812_0125_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786498200641542,
+    "precise_end": 1786498500868118,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=30",
+    "wav_name": "RAD_BEDOUR_20260812_0130_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786498500861950,
+    "precise_end": 1786498801088526,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=35",
+    "wav_name": "RAD_BEDOUR_20260812_0135_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786498801082449,
+    "precise_end": 1786499100311293,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=40",
+    "wav_name": "RAD_BEDOUR_20260812_0140_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786499100305215,
+    "precise_end": 1786499400531791,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=45",
+    "wav_name": "RAD_BEDOUR_20260812_0145_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786499400525624,
+    "precise_end": 1786499700752200,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=50",
+    "wav_name": "RAD_BEDOUR_20260812_0150_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786499700746213,
+    "precise_end": 1786500000882086,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=01&minutes=55",
+    "wav_name": "RAD_BEDOUR_20260812_0155_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786500000875918,
+    "precise_end": 1786500301102494,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=00",
+    "wav_name": "RAD_BEDOUR_20260812_0200_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786500301096417,
+    "precise_end": 1786500600325261,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=05",
+    "wav_name": "RAD_BEDOUR_20260812_0205_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786500600319184,
+    "precise_end": 1786500900545760,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=10",
+    "wav_name": "RAD_BEDOUR_20260812_0210_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786500900539592,
+    "precise_end": 1786501200766168,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=15",
+    "wav_name": "RAD_BEDOUR_20260812_0215_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786501200760000,
+    "precise_end": 1786501500986576,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=20",
+    "wav_name": "RAD_BEDOUR_20260812_0220_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786501500980590,
+    "precise_end": 1786501800118731,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=25",
+    "wav_name": "RAD_BEDOUR_20260812_0225_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786501800112562,
+    "precise_end": 1786502100339138,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=30",
+    "wav_name": "RAD_BEDOUR_20260812_0230_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786502100333152,
+    "precise_end": 1786502400559728,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=35",
+    "wav_name": "RAD_BEDOUR_20260812_0235_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786502400553560,
+    "precise_end": 1786502700780136,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=40",
+    "wav_name": "RAD_BEDOUR_20260812_0240_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786502700774150,
+    "precise_end": 1786503001000726,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=45",
+    "wav_name": "RAD_BEDOUR_20260812_0245_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786503000994558,
+    "precise_end": 1786503300223402,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=50",
+    "wav_name": "RAD_BEDOUR_20260812_0250_BEHUMA_SYS001.wav"
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "day": 12,
+    "location_code": "BEHUMA",
+    "precise_start": 1786503300217415,
+    "precise_end": 1786503600353288,
+    "wav_url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=12&hours=02&minutes=55",
+    "wav_name": "RAD_BEDOUR_20260812_0255_BEHUMA_SYS001.wav"
+  }
+]
