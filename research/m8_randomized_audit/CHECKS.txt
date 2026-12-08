@@ -1,0 +1,6 @@
+k=2, n=2, d=1: exact-on-family lifetime error=1/2; AND minimax error=1/3
+k=3, n=2, d=2: exact-on-family lifetime error=1/2; AND minimax error=1/4
+k=4, n=2, d=3: exact-on-family lifetime error=1/2; AND minimax error=1/5
+k=3, n=3, d=2: exact-on-family lifetime error=2/3; AND minimax error=1/4
+k=5, n=2, d=4: exact-on-family lifetime error=1/2; AND minimax error=1/6
+22 depth/instance checks, all Bayes leaf counts and AND worst cases exact

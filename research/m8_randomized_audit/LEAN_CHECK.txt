@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean --trust=0 -DwarningAsError=true Risk.lean
+'M8Random.sum_le_mul' depends on axioms: [propext, Quot.sound]
+'M8Random.bag_bound' depends on axioms: [propext, Quot.sound]
+'M8Random.and_upper_match' depends on axioms: [propext, Quot.sound]
+'M8Random.and_weighted_lower' depends on axioms: [propext]
+'M8Random.and_third_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Random.missing_digit_half' depends on axioms: [propext, Quot.sound]
