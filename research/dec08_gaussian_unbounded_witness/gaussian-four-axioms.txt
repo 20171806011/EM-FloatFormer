@@ -1,0 +1,6 @@
+'GaussianFour.center_cert' does not depend on any axioms
+'GaussianFour.offcenter_cert' does not depend on any axioms
+'GaussianFour.monotone_cert' does not depend on any axioms
+'GaussianFour.bayes_cert' does not depend on any axioms
+'GaussianFour.norm_lower_pi22_7' does not depend on any axioms
+'GaussianFour.norm_upper_pi333_106' does not depend on any axioms

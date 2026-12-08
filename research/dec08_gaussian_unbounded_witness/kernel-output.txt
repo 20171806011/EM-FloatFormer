@@ -1,0 +1,5 @@
+'GaussianArity.tail_incompatibility' does not depend on any axioms
+'GaussianArity.uniform_slack_transfer' depends on axioms: [propext, Quot.sound]
+'GaussianArity.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianArity.obstruction_larger_than_k' does not depend on any axioms
+'GaussianArity.cluster_improves' depends on axioms: [propext, Quot.sound]
