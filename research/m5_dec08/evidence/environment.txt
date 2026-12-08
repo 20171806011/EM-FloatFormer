@@ -1,0 +1,11 @@
+Kernel and script replay, 2026-12-08 UTC
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Python 3.12.14
+Bash 5.2.37(1)-release
+Frozen parent 2d5cd0f13d3a798ff13c7b65d4b28e0cdb909f5a
+Reviewed followup c9440b04dfcd4764eaab95341e3e971eb6df3ba4
+Working command from repository root
+LEAN=/tmp/m5-lean/bin/lean bash research/m5_dec08/reproduce.sh --record
+LEAN=/tmp/m5-lean/bin/lean bash research/m5_dec08/reproduce.sh
+Portable command with pinned lean on PATH
+bash research/m5_dec08/reproduce.sh
