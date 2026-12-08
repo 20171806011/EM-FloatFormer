@@ -1,0 +1,11 @@
+{
+  "involution_and_direct_sum": 576,
+  "difference_reconstructions": 576,
+  "single_missing_active_moment_witnesses": 576,
+  "sharp_interval_endpoints": 1152,
+  "exact_equal_proper_marginals_in_example": 7,
+  "strict_recommendation_example_old_minus_new": [
+    "-1/8",
+    "1/8"
+  ]
+}
