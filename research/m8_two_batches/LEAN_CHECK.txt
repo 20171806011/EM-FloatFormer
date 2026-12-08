@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean --trust=0 -DwarningAsError=true Batch.lean
+'M8Batch.tail_step' does not depend on any axioms
+'M8Batch.tail_grows' depends on axioms: [propext, Quot.sound]
+'M8Batch.tail_monotone' depends on axioms: [propext, Quot.sound]
+'M8Batch.cost_at' depends on axioms: [propext, Quot.sound]
+'M8Batch.staircase_lower' depends on axioms: [propext, Quot.sound]
+'M8Batch.staircase_exact' depends on axioms: [propext, Quot.sound]
+'M8Batch.tail_twice' depends on axioms: [propext, Quot.sound]
+'M8Batch.save_dominates' depends on axioms: [propext, Quot.sound]
+'M8Batch.removing_partial_leaves' depends on axioms: [propext, Quot.sound]
+'M8Batch.removing_leaves_at_chosen_center' depends on axioms: [propext, Quot.sound]
+'M8Batch.swap_wholly_selected_star' depends on axioms: [propext, Quot.sound]
+'M8Batch.example_n7' depends on axioms: [propext, Quot.sound]
