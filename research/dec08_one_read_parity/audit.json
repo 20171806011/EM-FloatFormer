@@ -1,0 +1,132 @@
+{
+  "exhaustive_cells": [
+    {
+      "n": 0,
+      "subsets": 1,
+      "good": 1,
+      "max_cell": 1
+    },
+    {
+      "n": 1,
+      "subsets": 3,
+      "good": 3,
+      "max_cell": 2
+    },
+    {
+      "n": 2,
+      "subsets": 15,
+      "good": 10,
+      "max_cell": 2
+    },
+    {
+      "n": 3,
+      "subsets": 255,
+      "good": 46,
+      "max_cell": 4
+    },
+    {
+      "n": 4,
+      "subsets": 65535,
+      "good": 336,
+      "max_cell": 4
+    }
+  ],
+  "basis": [
+    {
+      "n": 0,
+      "cache": 0,
+      "masks": 1,
+      "decoder_checks": 1
+    },
+    {
+      "n": 1,
+      "cache": 0,
+      "masks": 2,
+      "decoder_checks": 4
+    },
+    {
+      "n": 2,
+      "cache": 1,
+      "masks": 4,
+      "decoder_checks": 16
+    },
+    {
+      "n": 3,
+      "cache": 1,
+      "masks": 8,
+      "decoder_checks": 64
+    },
+    {
+      "n": 4,
+      "cache": 2,
+      "masks": 16,
+      "decoder_checks": 256
+    },
+    {
+      "n": 5,
+      "cache": 3,
+      "masks": 32,
+      "decoder_checks": 1024
+    },
+    {
+      "n": 6,
+      "cache": 4,
+      "masks": 64,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 7,
+      "cache": 4,
+      "masks": 128,
+      "decoder_checks": 16384
+    },
+    {
+      "n": 8,
+      "cache": 5,
+      "masks": 256,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 9,
+      "cache": 6,
+      "masks": 512,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 10,
+      "cache": 7,
+      "masks": 1024,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 11,
+      "cache": 8,
+      "masks": 2048,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 12,
+      "cache": 9,
+      "masks": 4096,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 13,
+      "cache": 10,
+      "masks": 8192,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 14,
+      "cache": 11,
+      "masks": 16384,
+      "decoder_checks": 4096
+    },
+    {
+      "n": 15,
+      "cache": 11,
+      "masks": 32768,
+      "decoder_checks": 4096
+    }
+  ]
+}
