@@ -1,0 +1,4 @@
+1023 query unions checked; 55 contiguous equality cases
+18414 exact projection decompositions
+4356 exact log-density-ratio checks
+192 exact cutoff/balance checks
