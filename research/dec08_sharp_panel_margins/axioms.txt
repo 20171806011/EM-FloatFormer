@@ -1,0 +1,13 @@
+'Sharp.bsum_le_length' depends on axioms: [propext, Quot.sound]
+'Sharp.bsum_zero_or_positive' depends on axioms: [propext, Quot.sound]
+'Sharp.bsum_full' depends on axioms: [propext, Quot.sound]
+'Sharp.incidence' depends on axioms: [propext, Quot.sound]
+'Sharp.weighted_incidence' depends on axioms: [propext, Quot.sound]
+'Sharp.one_flip' depends on axioms: [propext, Quot.sound]
+'Sharp.disjoint_peak' depends on axioms: [propext, Quot.sound]
+'Sharp.right_monotone' depends on axioms: [propext, Quot.sound]
+'Sharp.union_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.intersection_bound' depends on axioms: [propext, Quot.sound]
+'Sharp.sum_min_mono' depends on axioms: [propext, Quot.sound]
+'Sharp.left_monotone' depends on axioms: [propext, Quot.sound]
+'Sharp.opposite_sign_same_marginals' does not depend on any axioms

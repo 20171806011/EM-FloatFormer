@@ -1,0 +1,12 @@
+{
+  "exact_rational_couplings": 24180,
+  "largest_support": 8,
+  "linear_programs": 1024,
+  "max_lp_discrepancy": 9.43689570931383e-16,
+  "example_exact_interval": [
+    "-13/20",
+    "1/20"
+  ],
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}
