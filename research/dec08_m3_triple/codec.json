@@ -1,0 +1,57 @@
+{
+  "formal_power": "11/12",
+  "tests": [
+    {
+      "K": 4,
+      "arbitrary_box_mesh_states": 210,
+      "max_abs_error_over_r": "0.015517404959",
+      "observed_query_cases": 3042,
+      "observed_word_count": 211,
+      "quotient_signs": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "r": "2^-88",
+      "states_encoded_to_one_word_in_structured_family": 128
+    },
+    {
+      "K": 11,
+      "arbitrary_box_mesh_states": 210,
+      "max_abs_error_over_r": "0.015555027336",
+      "observed_query_cases": 25848,
+      "observed_word_count": 211,
+      "quotient_signs": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "r": "2^-96",
+      "states_encoded_to_one_word_in_structured_family": 2662
+    }
+  ]
+}

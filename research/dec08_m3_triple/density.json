@@ -1,0 +1,42 @@
+{
+  "exhaustive_stages": 1533,
+  "planted": {
+    "edges": 5184,
+    "vertices": 288,
+    "D": "18",
+    "S": "5017600/9",
+    "rectangle_product": 1225,
+    "long_wedges": 0,
+    "low": 0,
+    "good": 5184,
+    "good_tiles": 4,
+    "best_density": "18",
+    "selected_edges": 1296
+  },
+  "subunit": {
+    "edges": 5184,
+    "vertices": 288,
+    "D": "18",
+    "S": "1/2",
+    "rectangle_product": 1225,
+    "long_wedges": 362880,
+    "low": 0,
+    "good": 0,
+    "good_tiles": 0,
+    "best_density": null,
+    "selected_edges": 0
+  },
+  "mixed": {
+    "edges": 5204,
+    "vertices": 308,
+    "D": "1301/77",
+    "S": "7/2",
+    "rectangle_product": 1225,
+    "long_wedges": 305568,
+    "low": 20,
+    "good": 5184,
+    "good_tiles": 324,
+    "best_density": "2",
+    "selected_edges": 16
+  }
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "max_abs_error_over_r": "0.015103219057",
+    "query_noise_cases": 6000,
+    "quotient_signs": [
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        1
+      ]
+    ],
+    "r": "2^-88",
+    "z_upper_endpoint_single_anchor": true
+  },
+  {
+    "max_abs_error_over_r": "0.015154092482",
+    "query_noise_cases": 6000,
+    "quotient_signs": [
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        0,
+        1
+      ]
+    ],
+    "r": "2^-96",
+    "z_upper_endpoint_single_anchor": true
+  }
+]
