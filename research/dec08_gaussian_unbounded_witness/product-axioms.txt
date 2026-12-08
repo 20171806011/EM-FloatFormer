@@ -1,0 +1,5 @@
+'GaussianArity.omit_range' depends on axioms: [propext, Quot.sound]
+'GaussianArity.insert_omit' depends on axioms: [propext, Quot.sound]
+'GaussianArity.box_compression_injective' depends on axioms: [propext, Quot.sound]
+'GaussianArity.cell_total_le' depends on axioms: [propext, Quot.sound]
+'GaussianArity.product_cover_bound' depends on axioms: [propext, Quot.sound]
