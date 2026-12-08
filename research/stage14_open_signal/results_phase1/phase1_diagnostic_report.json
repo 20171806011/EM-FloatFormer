@@ -1,0 +1,255 @@
+{
+  "schema": "phase1_legibility_diagnostic_v1",
+  "generated_utc": "2026-12-08T21:17:06.695437+00:00",
+  "wall_time_s": 3480.326,
+  "device": "cuda",
+  "checkpoint": {
+    "schema": "stage14b_frontend_checkpoint_v1",
+    "checkpoint_name": "stage14b_full_final.pt",
+    "sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "hidden_size": 2560,
+    "beta_init": 0.655774712562561,
+    "ablation_mode": "full",
+    "isometry_max_error": 6.682583943984355e-07
+  },
+  "external_readers_ship_with_candidate": false,
+  "max_reader_params_cap": 250000,
+  "probe_param_counts": {
+    "amplitude_ordering": {
+      "linear": 48641,
+      "shallow": 232129
+    },
+    "open_signed_frequency": {
+      "linear": 48641,
+      "shallow": 232129
+    },
+    "onset_and_offset": {
+      "linear": 97282,
+      "shallow": 232258
+    },
+    "continuous_c5_phase": {
+      "linear": 97282,
+      "shallow": 232258
+    }
+  },
+  "p0_stress": {
+    "passed": true,
+    "isometry_max_error": 6.682583943984355e-07,
+    "bf16_nrmse_lt_2pct_frac": 1.0,
+    "silence_max_abs": 0.0,
+    "weak_30dbc_recovery": 1.0,
+    "c5_sep_power_max_diff": 7.508322596549988e-06,
+    "c5_sep_full_mean_l2": 2.0047831535339355,
+    "c5_sep_power_equal_count": 32,
+    "c5_sep_full_diff_count": 32,
+    "c5_sep_total_pairs": 32,
+    "num_stress_pages": 1000,
+    "num_weak_cases": 200
+  },
+  "table_rows": {
+    "raw_dsp_reference": {
+      "amplitude_ordering": 1.0,
+      "open_signed_frequency": 1.0,
+      "onset_and_offset": 1.0,
+      "continuous_c5_phase": 1.0
+    },
+    "bf16_inverted_reference": {
+      "amplitude_ordering": 1.0,
+      "open_signed_frequency": 1.0,
+      "onset_and_offset": 1.0,
+      "continuous_c5_phase": 1.0
+    },
+    "qr_linear_probe": {
+      "amplitude_ordering": 0.82421875,
+      "open_signed_frequency": 0.072265625,
+      "onset_and_offset": 0.0,
+      "continuous_c5_phase": 0.0
+    },
+    "qr_shallow_probe": {
+      "amplitude_ordering": 0.0,
+      "open_signed_frequency": 0.79296875,
+      "onset_and_offset": 0.0,
+      "continuous_c5_phase": 0.0
+    },
+    "power_only": {
+      "amplitude_ordering": 0.0,
+      "open_signed_frequency": 0.50390625,
+      "onset_and_offset": 0.0,
+      "continuous_c5_phase": 0.0
+    },
+    "metadata_only": {
+      "amplitude_ordering": 0.0,
+      "open_signed_frequency": 0.0,
+      "onset_and_offset": 0.0,
+      "continuous_c5_phase": 0.0
+    },
+    "swap": {
+      "amplitude_ordering": 0.0,
+      "open_signed_frequency": 0.017578125,
+      "onset_and_offset": 0.0,
+      "continuous_c5_phase": 0.0
+    }
+  },
+  "endpoints": {
+    "amplitude_ordering": {
+      "num_train_pairs": 2048,
+      "num_promo_pairs": 512,
+      "raw_dsp_reference": 1.0,
+      "bf16_inverted_reference": 1.0,
+      "bf16_inversion_drop_pp": 0.0,
+      "qr_linear_fp32": 0.82421875,
+      "qr_linear_bf16": 0.82421875,
+      "qr_shallow_fp32": 0.0,
+      "qr_shallow_bf16": 0.0,
+      "bf16_degradation_pp": 0.0,
+      "power_only_bf16": 0.0,
+      "metadata_only_bf16": 0.0,
+      "swap_bf16": 0.0,
+      "qr_shallow_lcb90": 0.0,
+      "qr_shallow_lead_swap_lcb90": 0.0,
+      "qr_shallow_lead_meta_lcb90": 0.0,
+      "qr_shallow_lead_min_lcb90": 0.0,
+      "qr_shallow_lead_lcb90": 0.0,
+      "qr_shallow_sim_lcb90": 0.0,
+      "qr_shallow_lead_sim_lcb90": 0.0,
+      "qr_shallow_wilson_lcb90": 0.0,
+      "stronger_control": "swap",
+      "stronger_control_acc": 0.0,
+      "power_only_bf16_equal_all": true,
+      "meta_only_bf16_equal_all": true,
+      "probe_param_counts": {
+        "linear": 48641,
+        "shallow": 232129
+      }
+    },
+    "open_signed_frequency": {
+      "num_train_pairs": 2048,
+      "num_promo_pairs": 512,
+      "raw_dsp_reference": 1.0,
+      "bf16_inverted_reference": 1.0,
+      "bf16_inversion_drop_pp": 0.0,
+      "qr_linear_fp32": 0.07421875,
+      "qr_linear_bf16": 0.072265625,
+      "qr_shallow_fp32": 0.79296875,
+      "qr_shallow_bf16": 0.79296875,
+      "bf16_degradation_pp": 0.0,
+      "power_only_bf16": 0.50390625,
+      "metadata_only_bf16": 0.0,
+      "swap_bf16": 0.017578125,
+      "qr_shallow_lcb90": 0.771484375,
+      "qr_shallow_lead_swap_lcb90": 0.751953125,
+      "qr_shallow_lead_meta_lcb90": 0.771484375,
+      "qr_shallow_lead_min_lcb90": 0.751953125,
+      "qr_shallow_lead_lcb90": 0.751953125,
+      "qr_shallow_sim_lcb90": 0.7578125,
+      "qr_shallow_lead_sim_lcb90": 0.73828125,
+      "qr_shallow_wilson_lcb90": 0.7691014368351801,
+      "stronger_control": "swap",
+      "stronger_control_acc": 0.017578125,
+      "power_only_bf16_equal_all": true,
+      "meta_only_bf16_equal_all": true,
+      "probe_param_counts": {
+        "linear": 48641,
+        "shallow": 232129
+      }
+    },
+    "onset_and_offset": {
+      "num_train_pairs": 2048,
+      "num_promo_pairs": 512,
+      "raw_dsp_reference": 1.0,
+      "bf16_inverted_reference": 1.0,
+      "bf16_inversion_drop_pp": 0.0,
+      "qr_linear_fp32": 0.0,
+      "qr_linear_bf16": 0.0,
+      "qr_shallow_fp32": 0.0,
+      "qr_shallow_bf16": 0.0,
+      "bf16_degradation_pp": 0.0,
+      "power_only_bf16": 0.0,
+      "metadata_only_bf16": 0.0,
+      "swap_bf16": 0.0,
+      "qr_shallow_lcb90": 0.0,
+      "qr_shallow_lead_swap_lcb90": 0.0,
+      "qr_shallow_lead_meta_lcb90": 0.0,
+      "qr_shallow_lead_min_lcb90": 0.0,
+      "qr_shallow_lead_lcb90": 0.0,
+      "qr_shallow_sim_lcb90": 0.0,
+      "qr_shallow_lead_sim_lcb90": 0.0,
+      "qr_shallow_wilson_lcb90": 0.0,
+      "stronger_control": "swap",
+      "stronger_control_acc": 0.0,
+      "power_only_bf16_equal_all": true,
+      "meta_only_bf16_equal_all": true,
+      "probe_param_counts": {
+        "linear": 97282,
+        "shallow": 232258
+      }
+    },
+    "continuous_c5_phase": {
+      "num_train_pairs": 2048,
+      "num_promo_pairs": 512,
+      "raw_dsp_reference": 1.0,
+      "bf16_inverted_reference": 1.0,
+      "bf16_inversion_drop_pp": 0.0,
+      "qr_linear_fp32": 0.0,
+      "qr_linear_bf16": 0.0,
+      "qr_shallow_fp32": 0.0,
+      "qr_shallow_bf16": 0.0,
+      "bf16_degradation_pp": 0.0,
+      "power_only_bf16": 0.0,
+      "metadata_only_bf16": 0.0,
+      "swap_bf16": 0.0,
+      "qr_shallow_lcb90": 0.0,
+      "qr_shallow_lead_swap_lcb90": 0.0,
+      "qr_shallow_lead_meta_lcb90": 0.0,
+      "qr_shallow_lead_min_lcb90": 0.0,
+      "qr_shallow_lead_lcb90": 0.0,
+      "qr_shallow_sim_lcb90": 0.0,
+      "qr_shallow_lead_sim_lcb90": 0.0,
+      "qr_shallow_wilson_lcb90": 0.0,
+      "stronger_control": "swap",
+      "stronger_control_acc": 0.0,
+      "power_only_bf16_equal_all": true,
+      "meta_only_bf16_equal_all": true,
+      "probe_param_counts": {
+        "linear": 97282,
+        "shallow": 232258
+      }
+    }
+  },
+  "gate_verdict": {
+    "verdict": "UNLOCK_PHASE2_RELATIONAL_ENCODER",
+    "reason": "P0 preservation passed; QR shallow legibility failed on ['amplitude_ordering', 'onset_and_offset', 'continuous_c5_phase']",
+    "raw_reference_passed": true,
+    "raw_failed_endpoints": [],
+    "bf16_interface_passed": true,
+    "bf16_inv_failed_endpoints": [],
+    "p0_stress_passed": true,
+    "c5_power_only_equal_all": true,
+    "timing_meta_only_equal_all": true,
+    "qr_legibility_passed": false,
+    "blocking_endpoints": [
+      "amplitude_ordering",
+      "onset_and_offset",
+      "continuous_c5_phase"
+    ],
+    "endpoint_pass_map": {
+      "amplitude_ordering": false,
+      "open_signed_frequency": true,
+      "onset_and_offset": false,
+      "continuous_c5_phase": false
+    },
+    "external_readers_ship_with_candidate": false
+  },
+  "csi_hook": {
+    "status": "NOT_RUN_PENDING_MASKED_TILER_ADMISSION",
+    "modality_label": "IQ_ONLY",
+    "required_tiler_contract": "(B, T, A, K) masked tiling + reconstruct_csi_from_embeddings",
+    "csi_endpoints": [
+      "csi_packet_vs_subcarrier_change",
+      "csi_link_gain_ordering",
+      "csi_coherent_vs_unreferenced_phase"
+    ],
+    "rows": []
+  },
+  "out_dir_rel": "<EXTERNAL>/results_phase1"
+}

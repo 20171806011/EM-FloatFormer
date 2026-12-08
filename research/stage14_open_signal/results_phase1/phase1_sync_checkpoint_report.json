@@ -1,0 +1,23 @@
+{
+  "total_assets": 1,
+  "uploaded_count": 1,
+  "skipped_count": 0,
+  "uploaded": [
+    "inputs/stage14b_full_final.pt"
+  ],
+  "remote_verified": true,
+  "assets_manifest": {
+    "schema": "phase1_modal_assets_manifest_v1",
+    "verified_utc": "2026-12-08T20:17:53.992617+00:00",
+    "total_files": 1,
+    "total_bytes": 6582565,
+    "assets": [
+      {
+        "key": "stage14b_full_final",
+        "remote_rel": "inputs/stage14b_full_final.pt",
+        "size_bytes": 6582565,
+        "sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698"
+      }
+    ]
+  }
+}
