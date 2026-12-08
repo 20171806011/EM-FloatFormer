@@ -1,0 +1,31 @@
+{
+  "blocks": 64,
+  "directed_edges": 512,
+  "readers": {
+    "first_only": {
+      "factual": 64,
+      "joint": 128,
+      "scoped_edges": 256,
+      "sham_correct": 128,
+      "sham_stable": 256,
+      "strict_edges": 128
+    },
+    "physical": {
+      "factual": 64,
+      "joint": 256,
+      "scoped_edges": 512,
+      "sham_correct": 256,
+      "sham_stable": 256,
+      "strict_edges": 512
+    },
+    "proxy": {
+      "factual": 64,
+      "joint": 64,
+      "scoped_edges": 0,
+      "sham_correct": 64,
+      "sham_stable": 256,
+      "strict_edges": 0
+    }
+  },
+  "worlds": 256
+}
