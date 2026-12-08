@@ -1,0 +1,12 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean --trust=0 -DwarningAsError=true MovingScale.lean
+'M3MovingScale.moving_middle_observation' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.moving_middle_target' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.moving_far_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3MovingScale.scaled_guard_gap' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.scaled_far_nuisance' does not depend on any axioms
+'M3MovingScale.scaled_cross_row_gap' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.rectangle_extra_scale' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.wedge_pair_charge' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.cubic_loss_for_drop' depends on axioms: [propext, Quot.sound]
+'M3MovingScale.telescope_cubic_loss' depends on axioms: [propext, Quot.sound]
