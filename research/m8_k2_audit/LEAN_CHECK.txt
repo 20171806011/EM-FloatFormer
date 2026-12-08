@@ -1,0 +1,387 @@
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/Sharp.olean" Sharp.lean
+'M8Lifetime.lifetime_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.lifetime_unique' does not depend on any axioms
+'M8Lifetime.column_bounds' depends on axioms: [propext]
+'M8Lifetime.completion_fits' depends on axioms: [propext]
+'M8Lifetime.completion_before' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.completion_at' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.fixed_mask_iff' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.sharp_lifetime' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v Sharp
+replaying Sharp
+
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/Solver.olean" Solver.lean
+'M8Lifetime.mem_allMasks' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.candidateCheck_iff' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.mem_candidates_iff' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.aligned_values' depends on axioms: [propext]
+'M8Lifetime.disjoint_values' depends on axioms: [propext]
+'M8Lifetime.hole_values' depends on axioms: [propext]
+$ leanchecker -v Solver
+replaying Solver
+
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/PivotColumns.olean" PivotColumns.lean
+'M8Lifetime.writeCell_fits' depends on axioms: [propext]
+'M8Lifetime.single_row_count' depends on axioms: [propext, Quot.sound]
+'M8Lifetime.countRows_onlyRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.budget_one_iff_empty_or_onlyRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.pivot_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.pivot_one_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Lifetime.single_row_pivot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v PivotColumns
+replaying PivotColumns
+
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/Audit.olean" Audit.lean
+'M8Audit.distance_split' depends on axioms: [propext, Quot.sound]
+'M8Audit.audit_budget_iff' depends on axioms: [propext, Quot.sound]
+'M8Audit.audit_consistent_iff' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v Audit
+replaying Audit
+
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/Sampling.olean" Sampling.lean
+'M8Sampling.length_extendDraws' depends on axioms: [propext]
+'M8Sampling.total_draws' depends on axioms: [propext]
+'M8Sampling.all_clean_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.all_clean_draws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.clean_count' depends on axioms: [propext, Quot.sound]
+'M8Sampling.zero_findings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.false_certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.total_samples' depends on axioms: [propext]
+'M8Sampling.all_clean_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.choose_mono' depends on axioms: [propext, Quot.sound]
+'M8Sampling.zero_findings_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.distinct_false_certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.distinct_bound_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Sampling.first_d_bad' depends on axioms: [propext, Quot.sound]
+'M8Sampling.choose_pos' depends on axioms: [propext, Quot.sound]
+'M8Sampling.distinct_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Sampling
+replaying Sampling
+
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/TruthDesign.olean" TruthDesign.lean
+'M8Design.distance_count' depends on axioms: [propext, Quot.sound]
+'M8Design.distance_iff_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.decoder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.identifies_iff_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.lock_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.one_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.outside_iff' depends on axioms: [propext, Quot.sound]
+'M8Design.one_eq_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.minimal_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.true_horizon_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.unrestricted_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.audited_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Design.omission_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v TruthDesign
+replaying TruthDesign
+
+# cwd ../m8_lineage_lifetime
+$ lean -j 2 -DwarningAsError=true -o "$build/AdaptiveAudit.olean" AdaptiveAudit.lean
+'M8Adaptive.visits_le_depth' depends on axioms: [propext]
+'M8Adaptive.same_transcript' does not depend on any axioms
+'M8Adaptive.path_certificate' does not depend on any axioms
+'M8Adaptive.spent_all_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.minimax_iff' depends on axioms: [propext, Classical.choice]
+'M8Adaptive.run_readRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.static_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.mem_pivotRows' depends on axioms: [propext, Quot.sound]
+'M8Adaptive.proxy_in_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.pivot_depth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.pivot_depth_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.uniform_or_queries' depends on axioms: [propext, Quot.sound]
+'M8Adaptive.Twin.twin_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.Twin.twin_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.Twin.twin_depth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.Twin.twin_depth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.Twin.twin_proxy_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Adaptive.Twin.strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v AdaptiveAudit
+replaying AdaptiveAudit
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/Backbone.olean" Backbone.lean
+'M8Backbone.cleanCandidate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.cleanStop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.checkedOrder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.policy_iff_checked_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.clean_cons' depends on axioms: [propext, Quot.sound]
+'M8Backbone.clean_repeat' depends on axioms: [propext, Quot.sound]
+'M8Backbone.maxCost_le' depends on axioms: [propext, Quot.sound]
+'M8Backbone.offCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.bellman_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.policy_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Backbone
+replaying Backbone
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/SideFee.olean" SideFee.lean
+'M8Backbone.spent_first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.first_error_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.unpaid_depth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.unpaid_depth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.unpaid_depth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.exact_sideFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Backbone.radius_two_policy_iff_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.SideFee.0.M8Backbone.bellman_increase' does not depend on any axioms
+$ leanchecker -v SideFee
+replaying SideFee
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/GraphEnvelope.olean" GraphEnvelope.lean
+'M8GraphEnvelope.cap_formula' depends on axioms: [propext, Quot.sound]
+'M8GraphEnvelope.cover_size' depends on axioms: [propext, Quot.sound]
+'M8GraphEnvelope.visit_if_changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.edge_in_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.two_drop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.one_drop_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.single_deletion_censored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.double_deletion_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.incident_in_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.graph_depth_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphEnvelope.graph_static_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GraphEnvelope
+replaying GraphEnvelope
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/GraphOrder.olean" GraphOrder.lean
+'M8GraphOrder.no_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.no_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.ends_changed' depends on axioms: [propext]
+'M8GraphOrder.zero_iff_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.side_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.bellman_pad' does not depend on any axioms
+'M8GraphOrder.ordered_graph_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GraphOrder
+replaying GraphOrder
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/GraphOrderLower.olean" GraphOrderLower.lean
+'M8GraphOrder.mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.search_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.clean_order_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GraphOrderLower.0.M8GraphOrder.required_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.GraphOrderLower.0.M8GraphOrder.extract_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GraphOrderLower
+replaying GraphOrderLower
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/GraphOrderWitness.olean" GraphOrderWitness.lean
+'M8GraphOrder.fits_iff_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.budget_iff_cover_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.to_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.order_search_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GraphOrderWitness
+replaying GraphOrderWitness
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/GraphExamples.olean" GraphExamples.lean
+'M8GraphOrder.same_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8GraphOrder.graph_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v GraphExamples
+replaying GraphExamples
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/StairIndices.olean" StairIndices.lean
+'M8Stair.rows_cap' depends on axioms: [propext, Quot.sound]
+'M8Stair.row_count' depends on axioms: [propext, Quot.sound]
+'M8Stair.age_count' depends on axioms: [propext, Quot.sound]
+'M8Stair.ages_mono' depends on axioms: [propext, Quot.sound]
+'M8Stair.center_inj' depends on axioms: [propext, Quot.sound]
+'M8Stair.leaf_inj' depends on axioms: [propext, Quot.sound]
+'M8Stair.center_ne_leaf' depends on axioms: [propext, Quot.sound]
+'M8Stair.ageOf_inj' depends on axioms: [propext, Quot.sound]
+'M8Stair.owner_ageOf' depends on axioms: [propext, Quot.sound]
+'M8Stair.ageOf_covers' depends on axioms: [propext, Quot.sound]
+'M8Stair.no_isolates' depends on axioms: [propext, Quot.sound]
+'M8Stair.neighbors_length' depends on axioms: [propext, Quot.sound]
+'M8Stair.neighbor_mem' depends on axioms: [propext, Quot.sound]
+'M8Stair.neighbor_budget' depends on axioms: [propext, Quot.sound]
+'M8Stair.centers_cover' depends on axioms: [propext, Quot.sound]
+'M8Stair.local_cover' depends on axioms: [propext, Quot.sound]
+'M8Stair.neighbors_nodup' depends on axioms: [propext, Quot.sound]
+'M8Stair.neighbor_iff' depends on axioms: [propext, Quot.sound]
+'M8Stair.rows_formula' depends on axioms: [propext, Quot.sound]
+$ leanchecker -v StairIndices
+replaying StairIndices
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/Stair.olean" Stair.lean
+'M8Stair.cap_mono' depends on axioms: [propext, Quot.sound]
+'M8Stair.lower_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Stair.static_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Stair.static_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Stair.upper_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Stair.exact_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Stair.envelope_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Stair
+replaying Stair
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/TightMargin.olean" TightMargin.lean
+'M8Tight.degenerate_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Tight.row_triangle' depends on axioms: [propext, Quot.sound]
+'M8Tight.unaffected' depends on axioms: [propext, Quot.sound]
+'M8Tight.last_group_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Tight.tight_full_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TightMargin.0.M8Tight.cell_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TightMargin.0.M8Tight.prefix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TightMargin.0.M8Tight.pivot_votes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TightMargin.0.M8Tight.pivot_visited_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.TightMargin.0.M8Tight.all_rows_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v TightMargin
+replaying TightMargin
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/NonTight.olean" NonTight.lean
+'M8NonTight.mem_alters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8NonTight.length_alters' depends on axioms: [propext, Quot.sound]
+'M8NonTight.singleton_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8NonTight.active_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8NonTight.locked_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8NonTight.adverse_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8NonTight.loose_static_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v NonTight
+replaying NonTight
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/UniversalEnvelope.olean" UniversalEnvelope.lean
+'M8UniversalEnvelope.envelope_at_least_two' depends on axioms: [propext]
+'M8UniversalEnvelope.full_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8UniversalEnvelope.universal_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8UniversalEnvelope.depth_one_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v UniversalEnvelope
+replaying UniversalEnvelope
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/Extremum.olean" Extremum.lean
+'M8Extremum.count_first' depends on axioms: [propext, Quot.sound]
+'M8Extremum.tight_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Extremum.gap_twice' depends on axioms: [propext, Quot.sound]
+'M8Extremum.no_constant_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Extremum.list_distinct_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Extremum.worst_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Extremum
+replaying Extremum
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/ParFamily.olean" ParFamily.lean
+'ParFamily.scene_ball' depends on axioms: [propext]
+'ParFamily.proxy_ball' does not depend on any axioms
+'ParFamily.scene_off' depends on axioms: [propext]
+'ParFamily.scene_leaf_edge' depends on axioms: [propext, Quot.sound]
+'ParFamily.scene_center_edge' depends on axioms: [propext]
+'ParFamily.no_three' does not depend on any axioms
+'ParFamily.center_bad' depends on axioms: [propext]
+'ParFamily.leaf_bad' depends on axioms: [propext]
+'ParFamily.failed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.only_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.unique_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.scene_failed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.scene_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.static_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v ParFamily
+replaying ParFamily
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/StarBridge.olean" StarBridge.lean
+'StarBridge.answer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarBridge.static_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarBridge.static_original_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarBridge.at_id' depends on axioms: [propext, Quot.sound]
+'StarBridge.id_at' depends on axioms: [propext, Quot.sound]
+'StarBridge.row_at_id' depends on axioms: [propext, Quot.sound]
+'StarBridge.row_id_at' depends on axioms: [propext, Quot.sound]
+'StarBridge.decode_encode' depends on axioms: [propext, Quot.sound]
+'StarBridge.encode_decode' depends on axioms: [propext, Quot.sound]
+'StarBridge.row_reply_iff' depends on axioms: [propext, Quot.sound]
+'StarBridge.empty_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarBridge.lifetime_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.StarBridge.0.StarBridge.names_iff' depends on axioms: [propext, Quot.sound]
+'_private.StarBridge.0.StarBridge.range_nodup' depends on axioms: [propext, Quot.sound]
+'StarBridge.ball_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarBridge.static_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v StarBridge
+replaying StarBridge
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/StarLower.olean" StarLower.lean
+'ParFamily.star_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.reads_le_budget' does not depend on any axioms
+'ParFamily.hard_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.StarLower.0.ParFamily.follow' does not depend on any axioms
+'_private.StarLower.0.ParFamily.positive_of_separation' depends on axioms: [propext, Quot.sound]
+'_private.StarLower.0.ParFamily.leaves_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.StarLower.0.ParFamily.one_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.StarLower.0.ParFamily.distinct_finRange' depends on axioms: [propext, Quot.sound]
+'_private.StarLower.0.ParFamily.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.StarLower.0.ParFamily.truncate_run' depends on axioms: [propext]
+$ leanchecker -v StarLower
+replaying StarLower
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/StarUpper.olean" StarUpper.lean
+'ParFamily.scanLeaves_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.missing_iff' depends on axioms: [propext, Quot.sound]
+'ParFamily.cast_run' does not depend on any axioms
+'ParFamily.scanCenters_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParFamily.star_depth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v StarUpper
+replaying StarUpper
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/StarPolicyBridge.olean" StarPolicyBridge.lean
+'StarPolicyBridge.from_visits' depends on axioms: [propext, Quot.sound]
+'StarPolicyBridge.original_star_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarPolicyBridge.report_asAge' depends on axioms: [propext, Quot.sound]
+'StarPolicyBridge.to_run' depends on axioms: [propext]
+'StarPolicyBridge.from_run' depends on axioms: [propext, Quot.sound]
+'StarPolicyBridge.to_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarPolicyBridge.from_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarPolicyBridge.weaken_run' does not depend on any axioms
+'StarPolicyBridge.original_star_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v StarPolicyBridge
+replaying StarPolicyBridge
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/Interaction.olean" Interaction.lean
+'M8Interaction.pair_column_count' depends on axioms: [propext, Quot.sound]
+'M8Interaction.edge_iff_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.edge_symmetric' depends on axioms: [propext, Quot.sound]
+'M8Interaction.changed_on_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.pair_forces_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.clean_stop_iff_edge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.static_iff_incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.mem_incidentMask' depends on axioms: [propext, Quot.sound]
+'M8Interaction.minimal_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Interaction
+replaying Interaction
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/InteractionFee.olean" InteractionFee.lean
+'M8Interaction.mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.response_pivot_implies_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.edge_implies_adverse_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.edge_needs_different_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.sideFee_le_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.adverse_fee_eq_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.offCost_eq_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.InteractionFee.0.M8Interaction.mem_unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v InteractionFee
+replaying InteractionFee
+
+# cwd .
+$ lean -j 2 -DwarningAsError=true -o "$build/InteractionOrder.olean" InteractionOrder.lean
+'M8Interaction.price_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.budget_iff_cover_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.same_graph_same_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.checked_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Interaction.static_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v InteractionOrder
+replaying InteractionOrder
