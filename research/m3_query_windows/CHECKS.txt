@@ -1,0 +1,3 @@
+r=2^-88, K=4, states=338, same-word states=128, window queries=19, checks=19266, max abs error/r=0.232580520610
+r=2^-96, K=11, states=2872, same-word states=2662, window queries=19, checks=163704, max abs error/r=0.254492494432
+182970 deterministic one-read checks; not a Gaussian integral test
