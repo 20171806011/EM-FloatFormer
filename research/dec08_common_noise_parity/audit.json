@@ -1,0 +1,40 @@
+{
+  "masks": 64,
+  "shared_noise_decoder_cases": 8192,
+  "noise_testing_DP_cases": 1240,
+  "laws": [
+    {
+      "independent_mix": "0",
+      "marginal_flip": "1/10",
+      "pair_quotient_error": "0",
+      "weights_per_1000": {
+        "(0, 0)": 900,
+        "(0, 1)": 0,
+        "(1, 0)": 0,
+        "(1, 1)": 100
+      }
+    },
+    {
+      "independent_mix": "1/5",
+      "marginal_flip": "1/10",
+      "pair_quotient_error": "9/250",
+      "weights_per_1000": {
+        "(0, 0)": 882,
+        "(0, 1)": 18,
+        "(1, 0)": 18,
+        "(1, 1)": 82
+      }
+    },
+    {
+      "independent_mix": "1",
+      "marginal_flip": "1/10",
+      "pair_quotient_error": "9/50",
+      "weights_per_1000": {
+        "(0, 0)": 810,
+        "(0, 1)": 90,
+        "(1, 0)": 90,
+        "(1, 1)": 10
+      }
+    }
+  ]
+}
