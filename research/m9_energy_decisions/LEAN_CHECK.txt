@@ -1,0 +1,139 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BUILD is a fresh temporary directory. LEAN_PATH=$BUILD.
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Decision.olean Decision.lean
+'Dec08.Decision.common_trace_iff' depends on axioms: [propext, Quot.sound]
+'Dec08.Decision.decodes_iff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.mono_implies_adapt' depends on axioms: [propext]
+'Dec08.Decision.plan_implies_adapt' depends on axioms: [propext, Quot.sound]
+'Dec08.Decision.fixed_implies_adapt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.adapt_zero_iff_fixed' depends on axioms: [propext]
+'Dec08.Decision.adapt_one_iff_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.tree_cannot_split_overlap' does not depend on any axioms
+'Dec08.Decision.full_plan_decodes_of_adapt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.two_probes_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.mono_iff' depends on axioms: [propext, Quot.sound]
+'Dec08.Decision.leaf_solves_iff' depends on axioms: [propext]
+'Dec08.Decision.ask_solves_iff' depends on axioms: [propext]
+'Dec08.Decision.adapt_iff_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.empty_decodes_iff' depends on axioms: [propext]
+'Dec08.Decision.cons_decodes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.planPass_iff_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Decision.mem_plans_iff' depends on axioms: [propext, Quot.sound]
+'Dec08.Decision.fixed_iff_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Paths.olean Paths.lean
+'Dec08.Paths.mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Paths.mem_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Paths.height_bound' depends on axioms: [propext, Quot.sound]
+'Dec08.Paths.read_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Paths.fixed_read' depends on axioms: [propext]
+'Dec08.Paths.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Paths.both_zero_advantage' depends on axioms: [propext]
+'Dec08.Paths.short_paths_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Paths.threshold_forty_same_endpoints' depends on axioms: [propext]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Instance.olean Instance.lean
+'Dec08.Five.worlds_iff' depends on axioms: [propext, Quot.sound]
+'Dec08.Five.valid_read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Five.site_cases' depends on axioms: [propext, Quot.sound]
+'Dec08.Five.exact_profile_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Five.alphabet_complete' depends on axioms: [propext, Quot.sound]
+'Dec08.Five.rule_on_worlds' depends on axioms: [propext]
+'Dec08.Five.rule_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Five.decisions' depends on axioms: [propext]
+'Dec08.Five.fixed_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Five.minimax_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/ZeroMinimal.olean ZeroMinimal.lean
+'Dec08.ZeroMinimal.maximum_energy' does not depend on any axioms
+'Dec08.ZeroMinimal.high_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.ZeroMinimal.all_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.ZeroMinimal.first_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.ZeroMinimal.first_gain_zero_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Pivotal.olean Pivotal.lean
+'M9.Pivotal.minimum_valid' depends on axioms: [propext, Quot.sound]
+'M9.Pivotal.highest_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Pivotal.lower_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Pivotal.sum_drop' depends on axioms: [propext, Quot.sound]
+'M9.Pivotal.descending_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Pivotal.fiber_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Pivotal.fixed_iff_all_pivotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Pivotal.pinned_not_pivotal' depends on axioms: [propext, Quot.sound]
+'M9.Pivotal.mem_pivotalSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9.Pivotal.fixed_budget_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Four.olean Four.lean
+'Dec08.Four.hamming_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.inside_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.inside_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.inside_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.cube_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.indicator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.cube_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.cube_gate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.scan_eq' depends on axioms: [propext]
+'Dec08.Four.run_cast' does not depend on any axioms
+'Dec08.Four.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.cube_gate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.slope_bounds' depends on axioms: [propext, Quot.sound]
+'Dec08.Four.square_sum_le' depends on axioms: [propext, Quot.sound]
+'Dec08.Four.bits_energy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.le_nat_sum' depends on axioms: [propext, Quot.sound]
+'Dec08.Four.two_fails' depends on axioms: [propext, Quot.sound]
+'Dec08.Four.small_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.middle_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.middle_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.tent_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.middle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.threshold_four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.fixed_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.zero_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Four.one_site_zero' depends on axioms: [propext]
+'Dec08.Four.large_endpoint_exact' depends on axioms: [propext, Quot.sound]
+'Dec08.Four.one_site' depends on axioms: [propext]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Noise.olean Noise.lean
+'M9Noise.round_read' depends on axioms: [propext, Quot.sound]
+'M9Noise.scaled_small_recovery' depends on axioms: [propext, Quot.sound]
+'M9Noise.scaled_recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9Noise.overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9Noise.recoverable_iff_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9Noise.zero_noise_recoverable' depends on axioms: [propext, Quot.sound]
+'M9Noise.interpolate_zero' depends on axioms: [propext, Quot.sound]
+'M9Noise.interpolate_done' depends on axioms: [propext, Quot.sound]
+'M9Noise.interpolate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9Noise.interpolate_admissible' depends on axioms: [propext, Quot.sound]
+'M9Noise.finite_bound' depends on axioms: [propext, Quot.sound]
+'M9Noise.different_step' depends on axioms: [propext, Quot.sound]
+'M9Noise.opposite_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M9Noise.noisy_recoverable_iff_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/Coding.olean Coding.lean
+'Dec08.Coding.relay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Coding.adapt_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Coding.fixed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Coding.same_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Coding.sub_tick_menu_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Coding.sub_tick_full_menu_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Coding.full_menu_contains_all' depends on axioms: [propext, Quot.sound]
+$ lean --trust=0 -DwarningAsError=true -o $BUILD/NoisyExample.olean NoisyExample.lean
+'Dec08.Five.witness_energies' depends on axioms: [propext]
+'Dec08.Five.sensor_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Five.exact_gate_impossible_at_half_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08.Five.noisy_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Decision
+replaying Decision
+$ leanchecker -v Paths
+replaying Paths
+$ leanchecker -v Instance
+replaying Instance
+$ leanchecker -v ZeroMinimal
+replaying ZeroMinimal
+$ leanchecker -v Pivotal
+replaying Pivotal
+$ leanchecker -v Four
+replaying Four
+$ leanchecker -v Noise
+replaying Noise
+$ leanchecker -v Coding
+replaying Coding
+$ leanchecker -v NoisyExample
+replaying NoisyExample
+Kernel compilation, replay, and axiom audit passed for 106 named theorems.
+$ python3 -B verify.py --check verification.json
+PASS: exact policies, fixed sets, pivotal witnesses at thresholds 4/7/40, and 20 bounded-noise cases
