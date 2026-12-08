@@ -1,0 +1,206 @@
+{
+  "adaptive_cell_enumeration": [
+    {
+      "n": 1,
+      "nonempty_cells": 3,
+      "by_k": [
+        {
+          "k": 0,
+          "valid": 2,
+          "max_cell": 1,
+          "ball": 1
+        },
+        {
+          "k": 1,
+          "valid": 3,
+          "max_cell": 2,
+          "ball": 2
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "nonempty_cells": 15,
+      "by_k": [
+        {
+          "k": 0,
+          "valid": 4,
+          "max_cell": 1,
+          "ball": 1
+        },
+        {
+          "k": 1,
+          "valid": 10,
+          "max_cell": 2,
+          "ball": 3
+        },
+        {
+          "k": 2,
+          "valid": 15,
+          "max_cell": 4,
+          "ball": 4
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "nonempty_cells": 255,
+      "by_k": [
+        {
+          "k": 0,
+          "valid": 8,
+          "max_cell": 1,
+          "ball": 1
+        },
+        {
+          "k": 1,
+          "valid": 46,
+          "max_cell": 4,
+          "ball": 4
+        },
+        {
+          "k": 2,
+          "valid": 154,
+          "max_cell": 4,
+          "ball": 7
+        },
+        {
+          "k": 3,
+          "valid": 255,
+          "max_cell": 8,
+          "ball": 8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "nonempty_cells": 65535,
+      "by_k": [
+        {
+          "k": 0,
+          "valid": 16,
+          "max_cell": 1,
+          "ball": 1
+        },
+        {
+          "k": 1,
+          "valid": 336,
+          "max_cell": 4,
+          "ball": 5
+        },
+        {
+          "k": 2,
+          "valid": 4518,
+          "max_cell": 8,
+          "ball": 11
+        },
+        {
+          "k": 3,
+          "valid": 33506,
+          "max_cell": 8,
+          "ball": 15
+        },
+        {
+          "k": 4,
+          "valid": 65535,
+          "max_cell": 16,
+          "ball": 16
+        }
+      ]
+    }
+  ],
+  "linear_n8": {
+    "histogram": {
+      "22": 60,
+      "23": 60,
+      "24": 810,
+      "26": 660,
+      "28": 750,
+      "29": 260
+    },
+    "max_size": 29,
+    "witness": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      3,
+      5,
+      30
+    ]
+  },
+  "matched_blocks": [
+    {
+      "n": 3,
+      "k": 2,
+      "cache": 1,
+      "lower": 1,
+      "masks": 8
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "cache": 3,
+      "lower": 3,
+      "masks": 128
+    },
+    {
+      "n": 15,
+      "k": 2,
+      "cache": 9,
+      "lower": 9,
+      "masks": 32768
+    }
+  ],
+  "near_half": [
+    {
+      "n": 3,
+      "k": 1,
+      "cache": 1,
+      "masks": 8
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "cache": 1,
+      "masks": 32
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "cache": 1,
+      "masks": 128
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "cache": 1,
+      "masks": 512
+    },
+    {
+      "n": 11,
+      "k": 5,
+      "cache": 1,
+      "masks": 2048
+    },
+    {
+      "n": 13,
+      "k": 6,
+      "cache": 1,
+      "masks": 8192
+    },
+    {
+      "n": 15,
+      "k": 7,
+      "cache": 1,
+      "masks": 32768
+    },
+    {
+      "n": 17,
+      "k": 8,
+      "cache": 1,
+      "masks": 131072
+    }
+  ]
+}

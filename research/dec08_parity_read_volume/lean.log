@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'MultiRead.accepts_cons' does not depend on any axioms
+'MultiRead.any_none' does not depend on any axioms
+'MultiRead.filter_none' does not depend on any axioms
+'MultiRead.terms_bounded' depends on axioms: [propext, Quot.sound]
+'MultiRead.terms_eval' depends on axioms: [propext, Quot.sound]
+'MultiRead.split_additive' depends on axioms: [propext]
+'MultiRead.terms_count' depends on axioms: [propext, Quot.sound]
+'MultiRead.ball_examples' does not depend on any axioms
+'MultiRead.two_read_example_floors' does not depend on any axioms
+'MultiRead.eight_labels_no_full_cover' depends on axioms: [propext]
+'MultiRead.eight_label_witness' depends on axioms: [propext]
+'MultiRead.table_matches_basis' depends on axioms: [propext]
+'MultiRead.base_and_extras_match' depends on axioms: [propext]
