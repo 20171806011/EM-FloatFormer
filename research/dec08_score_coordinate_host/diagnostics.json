@@ -1,0 +1,38 @@
+{
+  "by_format": {
+    "db": {
+      "always_A": 120,
+      "erased_centered_correct": 60.0
+    },
+    "erased": {
+      "always_A": 120,
+      "erased_centered_correct": 60.0
+    },
+    "millidb": {
+      "always_A": 120,
+      "erased_centered_correct": 60.0
+    },
+    "shifted_db": {
+      "always_A": 120,
+      "erased_centered_correct": 60.0
+    }
+  },
+  "erased_bias": 3.0786362,
+  "shifted_by_sign": {
+    "both_negative": {
+      "magnitude_correct": 36.0,
+      "n": 36,
+      "signed_correct": 0.0
+    },
+    "both_positive": {
+      "magnitude_correct": 1.0,
+      "n": 1,
+      "signed_correct": 1.0
+    },
+    "cross_or_zero": {
+      "magnitude_correct": 11.0,
+      "n": 23,
+      "signed_correct": 12.0
+    }
+  }
+}
