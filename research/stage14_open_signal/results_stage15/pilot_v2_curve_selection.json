@@ -1,0 +1,462 @@
+{
+  "schema": "stage15_m3b_curve_selection_v1",
+  "generated_utc": "2026-12-08T13:58:07.743984+00:00",
+  "status": "CURVE_FAILED_BOTH",
+  "curve_selection": {
+    "found_pass": false,
+    "selected_arm": null,
+    "selected_dose_tokens": null,
+    "worst_margin": null
+  },
+  "auto_extend_500k_to_750k": {
+    "should_extend_to_1_5m": false,
+    "arms": {
+      "arm_a": {
+        "worst_margin_500k": -0.7,
+        "worst_margin_750k": -0.7,
+        "delta_margin_500k_to_750k": 0.0,
+        "bootstrap_lcb90": 0.0,
+        "bootstrap_ci90": [
+          0.0,
+          0.0
+        ],
+        "n_boot": 20000,
+        "alpha": 0.1,
+        "qualifies_for_extension": false
+      },
+      "arm_b": {
+        "worst_margin_500k": -0.7,
+        "worst_margin_750k": -0.7,
+        "delta_margin_500k_to_750k": 0.0,
+        "bootstrap_lcb90": 0.0,
+        "bootstrap_ci90": [
+          0.0,
+          0.0
+        ],
+        "n_boot": 20000,
+        "alpha": 0.1,
+        "qualifies_for_extension": false
+      }
+    }
+  },
+  "curve_margins_by_dose": {
+    "250000": {
+      "arm_a": {
+        "arm_type": "arm_a",
+        "worst_margin": -0.7,
+        "passed": false,
+        "per_family": {
+          "amplitude_ordering": {
+            "p": 0.075,
+            "s": 0.05,
+            "b": 0.015,
+            "margin": -0.625,
+            "passed": false
+          },
+          "signed_frequency_offset": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          },
+          "c5_relative_phase": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          }
+        }
+      },
+      "arm_b": {
+        "arm_type": "arm_b",
+        "worst_margin": -0.7,
+        "passed": false,
+        "per_family": {
+          "amplitude_ordering": {
+            "p": 0.14,
+            "s": 0.14,
+            "b": 0.015,
+            "margin": -0.5599999999999999,
+            "passed": false
+          },
+          "signed_frequency_offset": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          },
+          "c5_relative_phase": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          }
+        }
+      }
+    },
+    "500000": {
+      "arm_a": {
+        "arm_type": "arm_a",
+        "worst_margin": -0.7,
+        "passed": false,
+        "per_family": {
+          "amplitude_ordering": {
+            "p": 0.03,
+            "s": 0.025,
+            "b": 0.015,
+            "margin": -0.6699999999999999,
+            "passed": false
+          },
+          "signed_frequency_offset": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          },
+          "c5_relative_phase": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          }
+        }
+      },
+      "arm_b": {
+        "arm_type": "arm_b",
+        "worst_margin": -0.7,
+        "passed": false,
+        "per_family": {
+          "amplitude_ordering": {
+            "p": 0.115,
+            "s": 0.115,
+            "b": 0.015,
+            "margin": -0.585,
+            "passed": false
+          },
+          "signed_frequency_offset": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          },
+          "c5_relative_phase": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          }
+        }
+      }
+    },
+    "750000": {
+      "arm_a": {
+        "arm_type": "arm_a",
+        "worst_margin": -0.7,
+        "passed": false,
+        "per_family": {
+          "amplitude_ordering": {
+            "p": 0.01,
+            "s": 0.005,
+            "b": 0.015,
+            "margin": -0.69,
+            "passed": false
+          },
+          "signed_frequency_offset": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          },
+          "c5_relative_phase": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          }
+        }
+      },
+      "arm_b": {
+        "arm_type": "arm_b",
+        "worst_margin": -0.7,
+        "passed": false,
+        "per_family": {
+          "amplitude_ordering": {
+            "p": 0.12,
+            "s": 0.125,
+            "b": 0.015,
+            "margin": -0.58,
+            "passed": false
+          },
+          "signed_frequency_offset": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          },
+          "c5_relative_phase": {
+            "p": 0.0,
+            "s": 0.0,
+            "b": 0.0,
+            "margin": -0.7,
+            "passed": false
+          }
+        }
+      }
+    }
+  },
+  "failure_diagnosis": {
+    "diagnosis": "zero_gap_failure",
+    "best_arm": "arm_a",
+    "best_dose_tokens": 250000,
+    "best_worst_margin": -0.7,
+    "probe_evidence": [
+      {
+        "arm": "arm_a",
+        "dose_tokens": 750000,
+        "gap0_mean_ll_margin": 0.004301611331114449,
+        "gap0_both_margin_pos_rate": 0.125,
+        "gap0_ebq_both_acc": 0.0,
+        "gap32_margin_delta_vs_gap0": -0.0037404152269421807,
+        "gap96_margin_delta_vs_gap0": 0.004314545833343194,
+        "gap96_both_margin_pos_rate": 0.13333333333333333,
+        "useful_zero_gap": false,
+        "decayed_with_delay": false,
+        "indicated_diagnostic": "zero_gap_failure"
+      },
+      {
+        "arm": "arm_b",
+        "dose_tokens": 750000,
+        "gap0_mean_ll_margin": 0.01244134928820131,
+        "gap0_both_margin_pos_rate": 0.175,
+        "gap0_ebq_both_acc": 0.06666666666666667,
+        "gap32_margin_delta_vs_gap0": -0.01075896933786377,
+        "gap96_margin_delta_vs_gap0": -0.009586936784277593,
+        "gap96_both_margin_pos_rate": 0.15,
+        "useful_zero_gap": false,
+        "decayed_with_delay": false,
+        "indicated_diagnostic": "zero_gap_failure"
+      }
+    ]
+  },
+  "hardware_provenance": {
+    "arm_a_train": {
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "sm": "8.0",
+      "vram_gb": 39.52,
+      "source_file": "wheel_install_modal_train_arm_arm_a_tok750000.json"
+    },
+    "arm_b_train": {
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "sm": "8.0",
+      "vram_gb": 79.28,
+      "source_file": "wheel_install_modal_train_arm_arm_b_tok750000.json"
+    },
+    "frozen_baseline_active": {
+      "device_type": "cuda",
+      "gpu_name": "NVIDIA L4",
+      "sm": "8.9",
+      "vram_gb": 22.08,
+      "eval_batch_size": 8,
+      "eval_equal_length_buckets": true,
+      "eval_batch_strategy": "equal_len_scored_exact",
+      "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+      "source_file": "m3b_frozen_baseline.json"
+    },
+    "frozen_baseline_archived_a100": {
+      "device_type": "cuda",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "sm": "8.0",
+      "vram_gb": 39.52,
+      "provenance_file": "wheel_install_modal_frozen_baseline_a100.json",
+      "eval_batch_size": 1,
+      "eval_equal_length_buckets": true,
+      "eval_batch_strategy": "b1_authoritative",
+      "generated_utc": "2026-12-07T18:27:11.759623+00:00",
+      "source_file": "m3b_frozen_baseline_a100.json"
+    },
+    "eval_curve_gpus": [
+      "NVIDIA L4"
+    ],
+    "eval_curve_by_arm_dose": {
+      "arm_a_tok250000": {
+        "hardware": {
+          "device_type": "cuda",
+          "gpu_name": "NVIDIA L4",
+          "sm": "8.9",
+          "vram_gb": 22.08
+        },
+        "frozen_baseline_source": {
+          "source_type": "file",
+          "filename": "m3b_frozen_baseline.json",
+          "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+          "hardware": {
+            "device_type": "cuda",
+            "gpu_name": "NVIDIA L4",
+            "sm": "8.9",
+            "vram_gb": 22.08
+          },
+          "eval_batch_size": 8,
+          "eval_equal_length_buckets": true,
+          "eval_batch_strategy": "equal_len_scored_exact"
+        },
+        "eval_batch_size": 8,
+        "eval_equal_length_buckets": true,
+        "eval_batch_strategy": "equal_len_scored_exact",
+        "ebq_batch_size": 1
+      },
+      "arm_a_tok500000": {
+        "hardware": {
+          "device_type": "cuda",
+          "gpu_name": "NVIDIA L4",
+          "sm": "8.9",
+          "vram_gb": 22.08
+        },
+        "frozen_baseline_source": {
+          "source_type": "file",
+          "filename": "m3b_frozen_baseline.json",
+          "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+          "hardware": {
+            "device_type": "cuda",
+            "gpu_name": "NVIDIA L4",
+            "sm": "8.9",
+            "vram_gb": 22.08
+          },
+          "eval_batch_size": 8,
+          "eval_equal_length_buckets": true,
+          "eval_batch_strategy": "equal_len_scored_exact"
+        },
+        "eval_batch_size": 8,
+        "eval_equal_length_buckets": true,
+        "eval_batch_strategy": "equal_len_scored_exact",
+        "ebq_batch_size": 1
+      },
+      "arm_a_tok750000": {
+        "hardware": {
+          "device_type": "cuda",
+          "gpu_name": "NVIDIA L4",
+          "sm": "8.9",
+          "vram_gb": 22.08
+        },
+        "frozen_baseline_source": {
+          "source_type": "file",
+          "filename": "m3b_frozen_baseline.json",
+          "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+          "hardware": {
+            "device_type": "cuda",
+            "gpu_name": "NVIDIA L4",
+            "sm": "8.9",
+            "vram_gb": 22.08
+          },
+          "eval_batch_size": 8,
+          "eval_equal_length_buckets": true,
+          "eval_batch_strategy": "equal_len_scored_exact"
+        },
+        "eval_batch_size": 8,
+        "eval_equal_length_buckets": true,
+        "eval_batch_strategy": "equal_len_scored_exact",
+        "ebq_batch_size": 1
+      },
+      "arm_b_tok250000": {
+        "hardware": {
+          "device_type": "cuda",
+          "gpu_name": "NVIDIA L4",
+          "sm": "8.9",
+          "vram_gb": 22.08
+        },
+        "frozen_baseline_source": {
+          "source_type": "file",
+          "filename": "m3b_frozen_baseline.json",
+          "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+          "hardware": {
+            "device_type": "cuda",
+            "gpu_name": "NVIDIA L4",
+            "sm": "8.9",
+            "vram_gb": 22.08
+          },
+          "eval_batch_size": 8,
+          "eval_equal_length_buckets": true,
+          "eval_batch_strategy": "equal_len_scored_exact"
+        },
+        "eval_batch_size": 8,
+        "eval_equal_length_buckets": true,
+        "eval_batch_strategy": "equal_len_scored_exact",
+        "ebq_batch_size": 1
+      },
+      "arm_b_tok500000": {
+        "hardware": {
+          "device_type": "cuda",
+          "gpu_name": "NVIDIA L4",
+          "sm": "8.9",
+          "vram_gb": 22.08
+        },
+        "frozen_baseline_source": {
+          "source_type": "file",
+          "filename": "m3b_frozen_baseline.json",
+          "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+          "hardware": {
+            "device_type": "cuda",
+            "gpu_name": "NVIDIA L4",
+            "sm": "8.9",
+            "vram_gb": 22.08
+          },
+          "eval_batch_size": 8,
+          "eval_equal_length_buckets": true,
+          "eval_batch_strategy": "equal_len_scored_exact"
+        },
+        "eval_batch_size": 8,
+        "eval_equal_length_buckets": true,
+        "eval_batch_strategy": "equal_len_scored_exact",
+        "ebq_batch_size": 1
+      },
+      "arm_b_tok750000": {
+        "hardware": {
+          "device_type": "cuda",
+          "gpu_name": "NVIDIA L4",
+          "sm": "8.9",
+          "vram_gb": 22.08
+        },
+        "frozen_baseline_source": {
+          "source_type": "file",
+          "filename": "m3b_frozen_baseline.json",
+          "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+          "hardware": {
+            "device_type": "cuda",
+            "gpu_name": "NVIDIA L4",
+            "sm": "8.9",
+            "vram_gb": 22.08
+          },
+          "eval_batch_size": 8,
+          "eval_equal_length_buckets": true,
+          "eval_batch_strategy": "equal_len_scored_exact"
+        },
+        "eval_batch_size": 8,
+        "eval_equal_length_buckets": true,
+        "eval_batch_strategy": "equal_len_scored_exact",
+        "ebq_batch_size": 1
+      }
+    },
+    "sku_transparency_note": "Record exact provisioned GPU SKUs for train vs eval (e.g. A100-SXM4-40GB vs A100-SXM4-80GB vs L4); do not attribute cross-SKU throughput differences to QR alone."
+  },
+  "cross_device_frozen_baseline_parity": {
+    "artifact": "m3b_frozen_baseline_cross_device_parity.json",
+    "summary": {
+      "total_rows": 1600,
+      "total_pairs": 800,
+      "overall_correct_agreement_rate": 0.994375,
+      "overall_parsed_agreement_rate": 0.996875,
+      "overall_raw_output_exact_agreement_rate": 0.973125,
+      "overall_pair_both_correct_agreement_rate": 0.9975
+    }
+  }
+}

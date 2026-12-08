@@ -1,0 +1,282 @@
+{
+  "total_assets": 38,
+  "uploaded_count": 38,
+  "skipped_count": 0,
+  "uploaded": [
+    "inputs/stage14b_full_final.pt",
+    "shared_artifacts/stage15_pilot_v2_shared_init.pt",
+    "shared_artifacts/m3b_pretokenized_stream_manifest.pt",
+    "shared_artifacts/m3b_bridge_pretokenized_stream.pt",
+    "public_datasets/camras_iq_10138296.raw.part_4194304",
+    "public_datasets/camras_iq_10211042.raw.part_4194304",
+    "public_datasets/camras_iq_10294873.raw.part_4194304",
+    "public_datasets/camras_iq_10648017.raw.part_4194304",
+    "public_datasets/camras_iq_11346110.raw.part_4194304",
+    "public_datasets/camras_iq_12389865.raw.part_4194304",
+    "public_datasets/camras_iq_12511719.raw.part_4194304",
+    "public_datasets/camras_iq_12817180.raw.part_4194304",
+    "public_datasets/camras_iq_12848679.raw.part_4194304",
+    "public_datasets/camras_iq_12890310.raw.part_4194304",
+    "public_datasets/camras_iq_13009022.raw.part_4194304",
+    "public_datasets/camras_iq_13015958.raw.part_4194304",
+    "public_datasets/camras_iq_13168691.raw.part_4194304",
+    "public_datasets/camras_iq_13218955.raw.part_4194304",
+    "public_datasets/camras_iq_13364515.raw.part_4194304",
+    "public_datasets/camras_iq_13365320.raw.part_4194304",
+    "public_datasets/camras_iq_13500061.raw.part_4194304",
+    "public_datasets/camras_iq_13534521.raw.part_4194304",
+    "public_datasets/camras_iq_14339864.raw.part_4194304",
+    "public_datasets/camras_iq_1452356.raw.part_4194304",
+    "public_datasets/camras_iq_14622142.raw.part_4194304",
+    "public_datasets/camras_iq_14676725.raw.part_4194304",
+    "public_datasets/camras_iq_1595349.raw.part_4194304",
+    "public_datasets/camras_iq_4554304.raw.part_4194304",
+    "public_datasets/camras_iq_4874636.raw.part_4194304",
+    "public_datasets/camras_iq_5309210.raw.part_4194304",
+    "public_datasets/camras_iq_5310614.raw.part_4194304",
+    "public_datasets/camras_iq_5316592.raw.part_4194304",
+    "public_datasets/camras_iq_5325782.raw.part_4194304",
+    "public_datasets/camras_iq_5331615.raw.part_4194304",
+    "public_datasets/camras_iq_5335890.raw.part_4194304",
+    "public_datasets/camras_iq_5347194.raw.part_4194304",
+    "public_datasets/cttc_f433_snr10_qpsk.tar.gz",
+    "public_datasets/cttc_f433_snr0_gaussian.tar.gz"
+  ],
+  "remote_verified": true,
+  "assets_manifest": {
+    "schema": "stage15_modal_assets_manifest_v1",
+    "verified_utc": "2026-12-07T17:19:38.198795+00:00",
+    "total_files": 38,
+    "total_bytes": 797037728,
+    "assets": [
+      {
+        "key": "stage14b_full_final",
+        "remote_rel": "inputs/stage14b_full_final.pt",
+        "size_bytes": 6582565,
+        "sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698"
+      },
+      {
+        "key": "shared_lora_init",
+        "remote_rel": "shared_artifacts/stage15_pilot_v2_shared_init.pt",
+        "size_bytes": 243937069,
+        "sha256": "5211be8cae79c4d704274cc1d5df900defcb7a402943542633085067dec3e501"
+      },
+      {
+        "key": "pilot_stream_manifest",
+        "remote_rel": "shared_artifacts/m3b_pretokenized_stream_manifest.pt",
+        "size_bytes": 9132867,
+        "sha256": "3b34fc2bae9e523106fc890eb6be031aebf6e548a181ccdec7be62597bbaeb89"
+      },
+      {
+        "key": "bridge_stream_manifest",
+        "remote_rel": "shared_artifacts/m3b_bridge_pretokenized_stream.pt",
+        "size_bytes": 9449207,
+        "sha256": "cae01626a9130ce7035ae91e15e0370fbd33b487171f36c0e6c52792833d2130"
+      },
+      {
+        "key": "camras_satnogs_10138296",
+        "remote_rel": "public_datasets/camras_iq_10138296.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "d376732de746fb24fedbcdb1d6052be2be0afbecdd5cf94624a73d27e1c084f9"
+      },
+      {
+        "key": "camras_satnogs_10211042",
+        "remote_rel": "public_datasets/camras_iq_10211042.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "2a4d9777073a46d7fa4d2ab6653277e10ccb427d5484e971b10bc210dafd6143"
+      },
+      {
+        "key": "camras_satnogs_10294873",
+        "remote_rel": "public_datasets/camras_iq_10294873.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "a2eccd555304197219969f05a8056b08827bb6bf01be34f7da9fd1c399eff36f"
+      },
+      {
+        "key": "camras_satnogs_10648017",
+        "remote_rel": "public_datasets/camras_iq_10648017.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "7eb4104ad4afe0076d2c6f5e9b267a76d810bda02d1097b5dbc65441f9a41052"
+      },
+      {
+        "key": "camras_satnogs_11346110",
+        "remote_rel": "public_datasets/camras_iq_11346110.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "85072e2ee7812f0088f8998b0143f00c0e3f3bfbe432f0eeb339be05a4165149"
+      },
+      {
+        "key": "camras_satnogs_12389865",
+        "remote_rel": "public_datasets/camras_iq_12389865.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "220dca739c45fffb18958376efb39479eb15c533ac12f036b08557e18157201e"
+      },
+      {
+        "key": "camras_satnogs_12511719",
+        "remote_rel": "public_datasets/camras_iq_12511719.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "244c765ce8d9987666a7c3abbf1a4ceede5e44a829362c2a02a72fef95e628e3"
+      },
+      {
+        "key": "camras_satnogs_12817180",
+        "remote_rel": "public_datasets/camras_iq_12817180.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "7e9cab595324d00be65c3ee4caa016be2c149264357c9718b67d5372a1f1b1ac"
+      },
+      {
+        "key": "camras_satnogs_12848679",
+        "remote_rel": "public_datasets/camras_iq_12848679.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "5ab0f2d8a792035dea885d6d2bbfae3436a594316952af33e1647ab1d6d32a32"
+      },
+      {
+        "key": "camras_satnogs_12890310",
+        "remote_rel": "public_datasets/camras_iq_12890310.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "bdde73d136544ac9fafcf4e5a44a7f90a3a6e01dc30f567e6f7f7e73c2af3c5b"
+      },
+      {
+        "key": "camras_satnogs_13009022",
+        "remote_rel": "public_datasets/camras_iq_13009022.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "13aef5b435c9e385d65606c28fe71efb310371fa357ee8d470bb572fb0166d24"
+      },
+      {
+        "key": "camras_satnogs_13015958",
+        "remote_rel": "public_datasets/camras_iq_13015958.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "52a5534008d0a906a89fd950d503c54a1d41d6918b75e7466c4e9d77b3b858c6"
+      },
+      {
+        "key": "camras_satnogs_13168691",
+        "remote_rel": "public_datasets/camras_iq_13168691.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "8b104936ad8eebe9924876b73e541c123b84defe0ef089240fdbd9da860eeb56"
+      },
+      {
+        "key": "camras_satnogs_13218955",
+        "remote_rel": "public_datasets/camras_iq_13218955.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "f0cc3b23fdeea773f016397d606ed6a54a62a1d6475d00eacf4968e7c559adbf"
+      },
+      {
+        "key": "camras_satnogs_13364515",
+        "remote_rel": "public_datasets/camras_iq_13364515.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "c9df1df7d3625c819297772a7780e00553b79808221a0be92f9756d0c8f8b0e8"
+      },
+      {
+        "key": "camras_satnogs_13365320",
+        "remote_rel": "public_datasets/camras_iq_13365320.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "54505ce3358654f4ad96ae969eba6829cc232e833399c4a3294e4afe04cc9dec"
+      },
+      {
+        "key": "camras_satnogs_13500061",
+        "remote_rel": "public_datasets/camras_iq_13500061.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "7e62c599e5e5ab6a76a76f91d6c5aab25e81b261883c800d4311fa4ee4b7a727"
+      },
+      {
+        "key": "camras_satnogs_13534521",
+        "remote_rel": "public_datasets/camras_iq_13534521.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "ab8b850fd7a352332307bbb19140f58ef4d96f2811723acf9abba5ef35cf56c0"
+      },
+      {
+        "key": "camras_satnogs_14339864",
+        "remote_rel": "public_datasets/camras_iq_14339864.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "cbe0a04aa73791e6b9d23ae12ef6e4e255b930d3f7fabba791b1c6ccc83142b1"
+      },
+      {
+        "key": "camras_satnogs_1452356",
+        "remote_rel": "public_datasets/camras_iq_1452356.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "b7a6f71dadd0eb188b58d709a3ec2fb251265652b5a8d74ce4ff77ed10525699"
+      },
+      {
+        "key": "camras_satnogs_14622142",
+        "remote_rel": "public_datasets/camras_iq_14622142.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "cb3ffb36db48a0097edad05ccb06097be9c72ae51b87f5f5d1f1bc1cfc16ea46"
+      },
+      {
+        "key": "camras_satnogs_14676725",
+        "remote_rel": "public_datasets/camras_iq_14676725.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "f4221c3b3f30d17047f66f7bf194dd37cef6a3ec405bb464a8bbceed90bd33d4"
+      },
+      {
+        "key": "camras_satnogs_1595349",
+        "remote_rel": "public_datasets/camras_iq_1595349.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "ba1b386979924a798a3f230494cd949d21efbc82fa90eb4c53751ab61349cba9"
+      },
+      {
+        "key": "camras_satnogs_4554304",
+        "remote_rel": "public_datasets/camras_iq_4554304.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "665cfc6062b01f2c8eafdb95dee3cd38c183865a58da6ed40c7504b1bd88f538"
+      },
+      {
+        "key": "camras_satnogs_4874636",
+        "remote_rel": "public_datasets/camras_iq_4874636.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "9b48b9bd930e68924f6d856f5c41bf99799e6e59a6bd6d75782d96e21dd33764"
+      },
+      {
+        "key": "camras_satnogs_5309210",
+        "remote_rel": "public_datasets/camras_iq_5309210.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "d61ddad5e4dddaf0f1433ce3fd402cd4b4be228935d992367f17ed3e611dcac0"
+      },
+      {
+        "key": "camras_satnogs_5310614",
+        "remote_rel": "public_datasets/camras_iq_5310614.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "8640131ada09c42105a8d4b41a72842c19f9f7ec63589a75c4171d8b00d4e0dd"
+      },
+      {
+        "key": "camras_satnogs_5316592",
+        "remote_rel": "public_datasets/camras_iq_5316592.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "a4cdbbc5190e2ba35c685f7c7f5304771a10847027f2f1a6df3742942fa22c4b"
+      },
+      {
+        "key": "camras_satnogs_5325782",
+        "remote_rel": "public_datasets/camras_iq_5325782.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "465224cc844238802ed04121a3dddc043eb045c8a05496329d729f995fa3b422"
+      },
+      {
+        "key": "camras_satnogs_5331615",
+        "remote_rel": "public_datasets/camras_iq_5331615.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "30158d094b7255984419c6618cb2538cdb2c87e31840d2ac0e46e0f996092d61"
+      },
+      {
+        "key": "camras_satnogs_5335890",
+        "remote_rel": "public_datasets/camras_iq_5335890.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "8f688c50cd490318febb3838f5868e3a61cafd22360f01f6be085eee1bfa1537"
+      },
+      {
+        "key": "camras_satnogs_5347194",
+        "remote_rel": "public_datasets/camras_iq_5347194.raw.part_4194304",
+        "size_bytes": 4194304,
+        "sha256": "18504edb893f9f6ca04fb6d100d8fc7502a6f899d61f46001c8025c32dbc326e"
+      },
+      {
+        "key": "cttc_indoor_rf_433_snr10_qpsk",
+        "remote_rel": "public_datasets/cttc_f433_snr10_qpsk.tar.gz",
+        "size_bytes": 199205337,
+        "sha256": "2067a4fd82671d0b86fd47e8f3fab5f87573e8653c7dbc6321dcba23a701b5d4"
+      },
+      {
+        "key": "cttc_indoor_rf_433_snr0_gaussian",
+        "remote_rel": "public_datasets/cttc_f433_snr0_gaussian.tar.gz",
+        "size_bytes": 194512955,
+        "sha256": "639a4963a2a8c9a25e9b82258e41e9663626b4c484957b6bf3e7c5e3ed1b3e9f"
+      }
+    ]
+  }
+}

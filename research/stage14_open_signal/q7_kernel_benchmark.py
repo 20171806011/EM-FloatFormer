@@ -474,9 +474,37 @@ def evaluate_dispatch_trace(
         if fast_status != "none" or any(bool(v) for v in active_fast.values()):
             failures.append(f"pytorch_ref expected fast_stack_status='none', got {fast_status!r} ({active_fast})")
     elif expected_backend == "fast_stack":
-        pkg_info = installed_packages or {}
-        conv_inst = bool(pkg_info.get("causal_conv1d", {}).get("installed", False))
-        fla_inst = bool(pkg_info.get("flash_linear_attention", {}).get("installed", False))
+        def _norm_pkg_key(name: str) -> str:
+            return re.sub(r"[-_.]+", "_", str(name).strip().lower())
+
+        def _pkg_installed(entry: Any) -> bool:
+            if isinstance(entry, Mapping):
+                return bool(entry.get("installed", False))
+            return bool(entry)
+
+        if installed_packages:
+            norm_pkgs = {_norm_pkg_key(k): v for k, v in installed_packages.items()}
+            conv_inst = _pkg_installed(norm_pkgs.get("causal_conv1d"))
+            if "flash_linear_attention" in norm_pkgs:
+                fla_inst = _pkg_installed(norm_pkgs["flash_linear_attention"])
+            else:
+                fla_inst = _pkg_installed(norm_pkgs.get("fla_core"))
+            if not (conv_inst or fla_inst):
+                failures.append(
+                    "fast_stack requested with non-empty installed_packages, "
+                    "but neither flash-linear-attention/fla-core nor causal-conv1d is installed"
+                )
+        else:
+            conv_inst = (
+                fast_status in {"full", "partial_conv_only"}
+                or bool(active_fast.get("causal_conv1d_fn"))
+                or bool(active_fast.get("causal_conv1d_update"))
+            )
+            fla_inst = (
+                fast_status in {"full", "partial_fla_only"}
+                or bool(active_fast.get("torch_chunk_gated_delta_rule"))
+                or bool(active_fast.get("torch_recurrent_gated_delta_rule"))
+            )
         if fast_status == "none":
             failures.append("fast_stack has zero active fast kernels")
         if conv_inst and not (active_fast.get("causal_conv1d_fn") and active_fast.get("causal_conv1d_update")):
@@ -488,7 +516,12 @@ def evaluate_dispatch_trace(
             failures.append(f"flash-linear-attention installed but DeltaNet fast kernels inactive: {active_fast}")
         for w in all_warnings:
             low = w.lower()
-            if fla_inst and ("flash-linear-attention" in low or "chunk_gated_delta_rule" in low or "fused_recurrent_gated_delta_rule" in low):
+            if fla_inst and (
+                "flash-linear-attention" in low
+                or "flash_linear_attention" in low
+                or "chunk_gated_delta_rule" in low
+                or "fused_recurrent_gated_delta_rule" in low
+            ):
                 failures.append(f"fast_stack emitted DeltaNet fallback warning: {w}")
             if conv_inst and ("causal_conv1d" in low or "causal-conv1d" in low):
                 failures.append(f"fast_stack emitted causal_conv1d fallback warning: {w}")

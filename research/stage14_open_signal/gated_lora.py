@@ -1723,15 +1723,12 @@ class DeltaNetGateProbe:
         }
 
 
-@contextlib.contextmanager
-def deltanet_gate_probe_context(model: nn.Module) -> Iterator[DeltaNetGateProbe]:
-    """Temporarily hook DeltaNet ``in_proj_a`` / ``in_proj_b`` to record per-head ``g`` and ``beta``."""
+def inspect_deltanet_layers(model: nn.Module) -> tuple[list[int], dict[int, bool]]:
+    """Return DeltaNet layer indices and real-Qwen parameter flags for ``model``."""
     target_root = getattr(model, "tiny", model)
     _, layers = _locate_text_layers(target_root)
     layer_indices: list[int] = []
     uses_real: dict[int, bool] = {}
-    handles: list[Any] = []
-
     for idx, layer in enumerate(layers):
         lin = getattr(layer, "linear_attn", None)
         if lin is None:
@@ -1740,8 +1737,27 @@ def deltanet_gate_probe_context(model: nn.Module) -> Iterator[DeltaNetGateProbe]
             continue
         layer_indices.append(idx)
         uses_real[idx] = bool(hasattr(lin, "A_log") and hasattr(lin, "dt_bias"))
+    return layer_indices, uses_real
 
-    probe = DeltaNetGateProbe(layer_indices, uses_real)
+
+@contextlib.contextmanager
+def deltanet_gate_probe_context(
+    model: nn.Module,
+    *,
+    probe: DeltaNetGateProbe | None = None,
+) -> Iterator[DeltaNetGateProbe]:
+    """Temporarily hook DeltaNet ``in_proj_a`` / ``in_proj_b`` to record per-head ``g`` and ``beta``."""
+    target_root = getattr(model, "tiny", model)
+    _, layers = _locate_text_layers(target_root)
+    layer_indices, uses_real = inspect_deltanet_layers(model)
+    handles: list[Any] = []
+
+    if probe is None:
+        probe = DeltaNetGateProbe(layer_indices, uses_real)
+    elif list(probe.layer_indices) != layer_indices:
+        raise ValueError(
+            f"DeltaNetGateProbe layer_indices {probe.layer_indices} != model layer_indices {layer_indices}"
+        )
     try:
         for idx in layer_indices:
             lin = getattr(layers[idx], "linear_attn")

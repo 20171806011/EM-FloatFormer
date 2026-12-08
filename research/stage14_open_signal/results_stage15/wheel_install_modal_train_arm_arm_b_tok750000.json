@@ -1,0 +1,24 @@
+{
+  "schema": "stage15_modal_wheel_info_v1",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "sm": "8.0",
+  "vram_gb": 79.28,
+  "bf16_native": true,
+  "tf32_disabled": true,
+  "core_stack_pinned": true,
+  "stack_versions": {
+    "python": "3.13.3",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.24.0"
+  },
+  "causal_conv1d": {
+    "installed": false,
+    "version": null
+  },
+  "flash_linear_attention": {
+    "installed": true,
+    "version": "0.6.1",
+    "fla_core_version": "0.6.1"
+  }
+}

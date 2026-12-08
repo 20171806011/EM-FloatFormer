@@ -297,3 +297,125 @@ def test_launcher_pools_and_bundle_files_valid() -> None:
     assert len(bundle) >= 14
     for local_p, _arc in bundle:
         assert local_p.is_file(), f"Missing bundle file: {local_p}"
+
+
+def test_evaluate_dispatch_trace_hardened_none_and_pep503_normalization() -> None:
+    x_train = torch.randn(1, 32, 8)
+    x_dec = torch.randn(1, 1, 8)
+
+    def _collect_summary(*, fla_fast: bool, conv_fast: bool, emit_fla_warning: bool = False) -> dict:
+        mod = _make_mock_modeling_module(fla_fast=fla_fast, conv_fast=conv_fast, emit_fla_warning=emit_fla_warning)
+        model = _DummyQwen35Model(mod, num_linear_attn=24)
+        rec = q7.DispatchTraceRecorder(model, modeling_module=mod)
+        with rec.phase("train_fwd_bwd"):
+            _ = model(x_train, use_cache=False)
+        with rec.phase("prefill"):
+            _ = model(x_train, use_cache=True, has_prev_state=False)
+        with rec.phase("decode_1tok"):
+            _ = model(x_dec, use_cache=True, has_prev_state=True)
+        return rec.summary()
+
+    # 1. installed_packages=None and {} with partial_fla_only still reject DeltaNet fallback warning
+    warn_partial = _collect_summary(fla_fast=True, conv_fast=False, emit_fla_warning=True)
+    for empty_pkgs in (None, {}):
+        ev = q7.evaluate_dispatch_trace(
+            warn_partial,
+            expected_backend="fast_stack",
+            expected_num_linear_attn=24,
+            installed_packages=empty_pkgs,
+        )
+        assert ev["passed"] is False
+        assert any("DeltaNet fallback warning" in f for f in ev["failures"])
+
+    # 2. installed_packages=None with full fast_stack still rejects causal_conv1d fallback warning
+    full_ok = _collect_summary(fla_fast=True, conv_fast=True, emit_fla_warning=False)
+    full_ok["phases"]["prefill"]["fallback_warnings"] = ["causal-conv1d falling back to reference"]
+    ev_conv_warn = q7.evaluate_dispatch_trace(
+        full_ok,
+        expected_backend="fast_stack",
+        expected_num_linear_attn=24,
+        installed_packages=None,
+    )
+    assert ev_conv_warn["passed"] is False
+    assert any("causal_conv1d fallback warning" in f for f in ev_conv_warn["failures"])
+
+    # 3. Half-bound pair with installed_packages=None is rejected
+    half_bound = _collect_summary(fla_fast=True, conv_fast=False, emit_fla_warning=False)
+    half_bound["fast_stack_status"] = "none"
+    half_bound["active_fast_kernels"]["torch_recurrent_gated_delta_rule"] = False
+    ev_half = q7.evaluate_dispatch_trace(
+        half_bound,
+        expected_backend="fast_stack",
+        expected_num_linear_attn=24,
+        installed_packages=None,
+    )
+    assert ev_half["passed"] is False
+    assert any("DeltaNet fast kernels inactive" in f for f in ev_half["failures"])
+
+    # 4. PEP-503 normalization recognizes hyphenated & underscore package names
+    clean_partial = _collect_summary(fla_fast=True, conv_fast=False, emit_fla_warning=False)
+    for pkg_map in (
+        {"flash-linear-attention": {"installed": True}, "causal-conv1d": {"installed": False}},
+        {"fla-core": {"installed": True}, "causal_conv1d": {"installed": False}},
+        {"fla_core": {"installed": True}},
+    ):
+        ev_pep = q7.evaluate_dispatch_trace(
+            clean_partial,
+            expected_backend="fast_stack",
+            expected_num_linear_attn=24,
+            installed_packages=pkg_map,
+        )
+        assert ev_pep["passed"] is True, (pkg_map, ev_pep)
+
+    ev_hyphen_warn = q7.evaluate_dispatch_trace(
+        warn_partial,
+        expected_backend="fast_stack",
+        expected_num_linear_attn=24,
+        installed_packages={"flash-linear-attention": {"installed": True}, "causal-conv1d": {"installed": False}},
+    )
+    assert ev_hyphen_warn["passed"] is False
+    assert any("DeltaNet fallback warning" in f for f in ev_hyphen_warn["failures"])
+
+    # 5. Non-empty installed_packages with neither conv nor fla installed fails clearly
+    ev_none_inst = q7.evaluate_dispatch_trace(
+        clean_partial,
+        expected_backend="fast_stack",
+        expected_num_linear_attn=24,
+        installed_packages={"flash-linear-attention": {"installed": False}, "causal-conv1d": {"installed": False}},
+    )
+    assert ev_none_inst["passed"] is False
+    assert any("neither flash-linear-attention" in f for f in ev_none_inst["failures"])
+
+
+def test_stage15_pilot_v2_b8_parity_config_matches_q7_report() -> None:
+    s14_dir = Path(__file__).resolve().parents[1]
+    cfg = json.loads((s14_dir / "configs" / "stage15_pilot_v2.json").read_text(encoding="utf-8"))
+    parity_rep = json.loads((s14_dir / "results_stage15" / "b_gt_1_parity_report.json").read_text(encoding="utf-8"))
+
+    p_cfg = cfg["b_gt_1_parity"]
+    assert int(p_cfg["authoritative_ebq_batch_size"]) == 1
+    assert int(p_cfg["authoritative_qualification_batch_size"]) == 1
+    assert int(parity_rep["authoritative_ebq_batch_size"]) == 1
+    assert int(parity_rep["authoritative_qualification_batch_size"]) == 1
+
+    for w_name in ("intact", "swap"):
+        w_cfg = p_cfg["workloads"][w_name]
+        assert int(w_cfg["selected_batch_size"]) == 8
+        assert w_cfg["selected_equal_length_buckets"] is True
+        assert w_cfg["selected_strategy"] == "equal_len_scored_exact"
+
+    for gpu_key in ("L4", "A100"):
+        gpu_blk = parity_rep["by_gpu"][gpu_key]
+        assert gpu_blk["selected_backend"] == "fast_stack"
+        for mode_name in ("frozen", "prefix_latched"):
+            m_blk = gpu_blk["modes"][mode_name]
+            for w_name in ("intact", "swap"):
+                w_blk = m_blk["workloads"][w_name]
+                assert int(w_blk["selected_batch_size"]) == 8
+                assert w_blk["selected_equal_length_buckets"] is True
+                assert w_blk["selected_strategy"] == "equal_len_scored_exact"
+                eq_blk = w_blk["equal_len"]
+                assert eq_blk["admitted"] is True
+                assert eq_blk["score_agreement_rate"] == 1.0
+                assert eq_blk["parse_agreement_rate"] == 1.0
+

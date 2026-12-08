@@ -1,0 +1,8 @@
+{
+  "schema": "stage15_modal_ckpt_sync_manifest_v1",
+  "action_tag": "frozen_baseline",
+  "sub_action": "frozen_baseline",
+  "overall_rc": 0,
+  "finished_utc": "2026-12-07T18:27:13.823784+00:00",
+  "checkpoints": []
+}
