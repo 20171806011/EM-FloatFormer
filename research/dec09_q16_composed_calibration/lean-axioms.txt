@@ -1,0 +1,12 @@
+'ComposedCalibration.mixed_power_expansion' depends on axioms: [propext, Quot.sound]
+'ComposedCalibration.cancellation_keeps_only_second_harmonic' depends on axioms: [propext, Quot.sound]
+'ComposedCalibration.same_carrier_and_sideband_product_different_held_power' does not depend on any axioms
+'ComposedCalibration.odd_lift_difference' depends on axioms: [propext, Quot.sound]
+'ComposedCalibration.two_contrasts_force_zero_odd_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComposedCalibration.real_rotated_harmonics_drop_lift' depends on axioms: [propext]
+'ComposedCalibration.shift_pi_odd_term' depends on axioms: [propext, Quot.sound]
+'ComposedCalibration.two_point_minimax_lower' depends on axioms: [propext, Quot.sound]
+'ComposedCalibration.misaligned_phase_invariant' does not depend on any axioms
+'ComposedCalibration.independent_signs_are_not_required' does not depend on any axioms
