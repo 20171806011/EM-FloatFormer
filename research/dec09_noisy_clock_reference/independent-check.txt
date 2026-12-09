@@ -1,0 +1,1 @@
+17556 feasible unordered triple transcripts, 360080 old-cell × transcript checks (e=1…6)
