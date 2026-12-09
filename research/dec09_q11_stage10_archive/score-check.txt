@@ -1,0 +1,4 @@
+P paired transitions {'0->1': 4}
+N paired transitions {'0->0': 2, '1->1': 2}
+S_bundle paired transitions {'0->0': 2, '1->1': 2}
+strict parse or missing count: 0

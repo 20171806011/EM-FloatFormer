@@ -1,0 +1,38 @@
+All original/swapped counts below are byte census, not new host output.
+set | rows | orig accepted | fallback equal halves | swap same full flags | swap same trust | original: same coord diff flags/trust | exact P1 factorial groups
+gate1_blind_256 256 129 127/127 58/256 256/256 0/0 0
+  native exact bundles 1f2a:20,1f2b:18,1f2c:18,1f2d:17,1f2e:29,1f2f:27,2310:34,2710:46,2b10:35,6110:12
+  both bytes changed/flags0 only/flags1 only/neither: 00:58,01:109,10:89
+gate1_final_recheck_256 256 129 127/127 67/256 256/256 0/0 0
+  native exact bundles 1f2a:22,1f2b:21,1f2c:22,1f2d:22,1f2e:29,1f2f:13,2310:35,2710:58,2b10:22,6110:12
+  both bytes changed/flags0 only/flags1 only/neither: 00:67,01:102,10:87
+gate2_blind_512_batch1 512 258 254/254 133/512 512/512 0/0 0
+  native exact bundles 1f2a:42,1f2b:50,1f2c:45,1f2d:51,1f2e:30,1f2f:40,2310:56,2710:117,2b10:55,6110:26
+  both bytes changed/flags0 only/flags1 only/neither: 00:133,01:207,10:172
+gate2_causal_multi_query_128 128 69 59/59 0/0 0/0 0/0 0
+  native exact bundles 1f2a:9,1f2b:9,1f2c:11,1f2d:17,1f2e:13,1f2f:10,2310:13,2710:26,2b10:13,6110:7
+  causal blocks same_query_opposite_records:32,same_record_conflict:64,step_intervention:32
+  same-query opposite pairs 16 same flags 5 same trust 16 physical byte-diff min/median/max (26, 28.0, 28)
+  step donors 32 same flags 3 same trust 16
+dev_atomic 256 129 127/127 65/256 256/256 0/0 0
+  native exact bundles 1f2a:19,1f2b:18,1f2c:24,1f2d:19,1f2e:29,1f2f:20,2310:34,2710:56,2b10:28,6110:9
+  both bytes changed/flags0 only/flags1 only/neither: 00:65,01:103,10:88
+dev_composite 256 130 126/126 61/256 256/256 0/0 0
+  native exact bundles 1f2a:22,1f2b:22,1f2c:18,1f2d:20,1f2e:22,1f2f:26,2310:29,2710:52,2b10:32,6110:13
+  both bytes changed/flags0 only/flags1 only/neither: 00:61,01:107,10:88
+dev_causal_multi_query 64 35 29/29 0/0 0/0 0/0 0
+  native exact bundles 1f2a:7,1f2b:4,1f2c:2,1f2d:3,1f2e:8,1f2f:11,2310:4,2710:17,2b10:2,6110:6
+  causal blocks same_query_opposite_records:16,same_record_conflict:32,step_intervention:16
+  same-query opposite pairs 8 same flags 1 same trust 8 physical byte-diff min/median/max (26, 28.0, 28)
+  step donors 16 same flags 1 same trust 8
+pooled unique originals 1680 plausible old/new 1598 same-coord any-status / trust-overlap / e1 flips within same flags / strict factorial (0, 0, 0, 0)
+Pooled marginal e1 cells (plausible native bundles, trust + threshold) 00:419,01:324,10:505,11:350
+Pooled same-window bytes by trust 01:825,10:855
+Gate1 A5 swapped exactly an original Gate1 packet 256 / 256
+Gate1 exact repeated prompts = 0
+Gate1 archive-only posthoc A3 row census ('P1', 'all'):86,('P1', 'both archived outputs correct in that subset'):0,('P1', 'same flags'):19,('P1', 'same flags and A3 truth flip'):7,('P2', 'all'):85,('P2', 'same flags'):21,('P3', 'all'):85,('P3', 'same flags'):18
+Gate1 same-flag P1 cross-block A3 sign-flip IDs gate1_blind_256_0049,gate1_blind_256_0068,gate1_blind_256_0087,gate1_blind_256_0089,gate1_blind_256_0147,gate1_blind_256_0165,gate1_blind_256_0190
+results_phase1_option_a/phase1_option_a_per_pair_records.json schema phase1_option_a_per_pair_records_v1 unique pair ids 4096 fields pair_id:4096,pol_0:4096,target_0:4096,target_1:4096
+results_stage15/m3b_frozen_baseline.json schema stage15_m3b_frozen_baseline_v1 unique pair ids 800 fields pair_id:1600,raw_output:1600
+dec08_host_binding_relation/results.json schema unlabeled unique pair ids 0 fields -
+dec08_score_coordinate_host/results.json schema unlabeled unique pair ids 0 fields -

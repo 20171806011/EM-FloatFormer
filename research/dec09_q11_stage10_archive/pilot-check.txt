@@ -1,0 +1,4 @@
+8 synthetic Stage 10 full records: 4 physics pairs, 4 nuisance pairs, 4 status-bundle pairs.
+Integer P1 oracle agrees with pinned A3 in 8/8 cases; min amplitude margin 0.5.
+Coordinates identical across accepted/fallback status in 4/4 same-physics cases; raw U5 residual Q changes 0 ↔ 25/64.
+No language model called.
