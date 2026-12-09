@@ -1,0 +1,27 @@
+{
+  "binary_tag_maps_exhausted": 8,
+  "full_history_two_view_alias_cases": 780,
+  "half_turn_calibrated_max_adversarial_noise_strict": "1",
+  "half_turn_common_power": "2",
+  "half_turn_unknown_unit_phase_all_states_alias": true,
+  "quarter_turn_distinct_powers": {
+    "B_absent": "2",
+    "persistent": "0",
+    "swapped": "4"
+  },
+  "quarter_turn_unknown_gain_can_alias_swapped_and_B_absent": true,
+  "quarter_turn_unknown_unit_phase_max_adversarial_noise_strict": "1-1/sqrt(2)",
+  "report_examples": {
+    "gain_ratio_3/2_no_noise": "not guaranteed",
+    "gain_ratio_7/5_no_noise": "separable",
+    "unit_gain_eta_1/3": "not guaranteed",
+    "unit_gain_eta_1/4": "separable"
+  },
+  "scope": "exact synthetic fixture, not an RF acquisition or model evaluation",
+  "states": [
+    "persistent",
+    "swapped",
+    "B_absent"
+  ],
+  "unit_steering_phase_cases": 402
+}

@@ -1,0 +1,10 @@
+'CoherentSourceIdentity.sameTotal' does not depend on any axioms
+'CoherentSourceIdentity.noScalarClassifier' does not depend on any axioms
+'CoherentSourceIdentity.halfTurnIQInjective' does not depend on any axioms
+'CoherentSourceIdentity.halfTurnSameMagnitude' does not depend on any axioms
+'CoherentSourceIdentity.constantGainMakesIdentical' does not depend on any axioms
+'CoherentSourceIdentity.fullTransitionGaugeAlias' depends on axioms: [propext, Quot.sound]
+'CoherentSourceIdentity.quarterTurnDifferentPowers' does not depend on any axioms
+'CoherentSourceIdentity.sourceTaggedIQInjective' does not depend on any axioms
+'CoherentSourceIdentity.noBinaryLabelInjective' does not depend on any axioms
+'CoherentSourceIdentity.freeGainQuarterTurnAlias' does not depend on any axioms
