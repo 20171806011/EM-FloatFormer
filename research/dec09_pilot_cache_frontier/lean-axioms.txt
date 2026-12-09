@@ -1,0 +1,6 @@
+'PilotCache.forced_centers' does not depend on any axioms
+'PilotCache.blind_menu' does not depend on any axioms
+'PilotCache.need_three_for_one' depends on axioms: [propext]
+'PilotCache.need_four_for_two' depends on axioms: [propext]
+'PilotCache.hidden_bit_construction' does not depend on any axioms
+'PilotCache.three_old_two_contexts' does not depend on any axioms

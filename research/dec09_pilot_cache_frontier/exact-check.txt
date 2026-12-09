@@ -1,0 +1,7 @@
+203 old partitions; 12,992 independently evaluated old partition × bit assignments; 2,430 bits are functions of retained label.
+Minimum D for each exact old label count C=1,...,6:
+Blind: ['impossible', 'impossible', 'impossible', 'impossible', 'impossible', 3]
+Redundant feedback: ['impossible', 'impossible', 'impossible', 'impossible', 'impossible', 3]
+Fresh sensor-only bit: ['impossible', 'impossible', 4, 4, 4, 3]
+Fresh bit visible to both: ['impossible', 'impossible', 3, 3, 3, 3]
+At C=3, sensor-only bit: assignment count by minimal D: [(4, 36), (5, 36), (6, 48), ('impossible', 5640)]
