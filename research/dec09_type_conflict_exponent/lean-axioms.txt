@@ -1,0 +1,9 @@
+'TypeConflict.threshold_equivalence' depends on axioms: [propext]
+'TypeConflict.selected_witnesses' depends on axioms: [propext, Quot.sound]
+'TypeConflict.all_conflicts' depends on axioms: [propext]
+'TypeConflict.minimal_conflicts' depends on axioms: [propext]
+'TypeConflict.missing_center' depends on axioms: [propext]
+'TypeConflict.two_centers_cover' depends on axioms: [propext]
+'TypeConflict.pair_weight_certificates' does not depend on any axioms
+'TypeConflict.triple_weight_certificate' does not depend on any axioms
+'TypeConflict.strict_affinity_order' does not depend on any axioms
