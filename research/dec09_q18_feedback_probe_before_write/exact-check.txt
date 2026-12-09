@@ -1,0 +1,4 @@
+all 7 nonempty compatible cells: exact write envelopes 3/8,9/16,3/4; 448000 grid candidates
+100 crossed interval suites, exact irrational thresholds included; eta=3/8 gives crossed 2 vs solo 3
+exact signed unit input/analyzer checks: 6724 ; strict passive-cap and equal-sum control
+synthetic modal transfer only; no physical acquisition or model weight write
