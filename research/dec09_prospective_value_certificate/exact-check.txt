@@ -1,0 +1,10 @@
+120-row example: 15 exact completions, single audited cross-cell distinct in all
+conditional low-score (accuracy gain, Brier gain, actual probability change, Bayes accuracy gain)
+t=7: -1/10 -1/25 -1/10 0
+t=13: 1/10 1/50 1/5 1/10
+t=19: 3/10 2/25 1/2 3/10
+exact conditional ranges: ('-2/15', '1/3') ('-1/20', '9/100') ('-3/20', '11/20') ('0', '1/3')
+same pooled gains +1/10 accuracy, +1/50 Brier; complete marginal calibration and unlabeled score martingale
+small flow atlas: 729 capacity supports, 39366 fixed-margin panels, 139968 endpoint/identification checks
+interior exact-control test: 64 fixed-cell subsets, minimum audits 2
+saturated 2x2 apparent cycle: forced despite nonseparable objective
