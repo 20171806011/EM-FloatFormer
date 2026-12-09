@@ -1,0 +1,6 @@
+three 1,024-count positive populations: complete unlabeled replay + all six truth/pair tables match
+world 1: (agree,disagree)=('1/4', '-1/4'), frozen=('1/2', '5/8'), Bayes=('17/32', '5/8'), flips=('0', '1/2')
+world 2: (agree,disagree)=('-1/4', '-1/4'), frozen=('3/8', '1/2'), Bayes=('5/8', '17/32'), flips=('1/2', '0')
+world 3: (agree,disagree)=('1/4', '1/4'), frozen=('5/8', '1/2'), Bayes=('5/8', '17/32'), flips=('1/2', '0')
+W1/W2: every truth/disagreement detail agrees; W1/W3: every truth/agreement detail agrees
+scope: exact synthetic stationary sign errors; reference truth evaluated only in the mathematical audit
