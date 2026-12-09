@@ -1,0 +1,6 @@
+Synthetic only. Five groups: known quota two => adaptive 2 / fixed 3; same gain without quota => 5 / 5.
+Opposite-sign witnesses on every <=2 fixed mask: 16. Smallest-case unit checks: 2520.
+Quota exchange classes and threshold DP: 150; independent-cube cost checks: 150; block-quota arbitrary labels: 90.
+Scalable router truth/cost comparisons: 13009; all-zero-prefix opposite-sign certificates: 4919.
+Exact unequal setup-price companion: adaptive 10 / fixed 17; all guarantees conditional on endorsed quotas and homogeneous session truth.
+No RF data, independent reference acquisition, or empirical release claim.
