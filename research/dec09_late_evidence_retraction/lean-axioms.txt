@@ -1,0 +1,6 @@
+'Retraction.unaffected' depends on axioms: [propext, Quot.sound]
+'Retraction.recover' depends on axioms: [propext, Quot.sound]
+'Retraction.discriminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retraction.two_halves_no_retraction' does not depend on any axioms
+'Retraction.two_halves_one_retraction' does not depend on any axioms
+'Retraction.two_halves_two_retractions' does not depend on any axioms
