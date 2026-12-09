@@ -1,0 +1,4 @@
+Closed BPSK dot product / distinct diagonal: 349,524 pairs; 54 exact terminal interval-cover DP cases; 142,100 prefix occupancy checks
+Sequential rewind arm: 2,080 exact block-buffer pass plans
+Exact second/fourth moments and 1/12 two-sided tail: 13,040 binomial mass cells
+Paired marker-aware posterior volume bound: 210 exact partition checks
