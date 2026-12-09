@@ -1,0 +1,8 @@
+'CurvatureScale.signedQuadraticRectangle' depends on axioms: [propext, Quot.sound]
+'CurvatureScale.rectangleScaledDown' does not depend on any axioms
+'CurvatureScale.simpleBipartiteDensity' depends on axioms: [propext, Quot.sound]
+'CurvatureScale.middleSensor' depends on axioms: [propext, Quot.sound]
+'CurvatureScale.middleTarget' depends on axioms: [propext, Quot.sound]
+'CurvatureScale.farDecodesWithNuisance' depends on axioms: [propext, Quot.sound]
+'CurvatureScale.farTarget' depends on axioms: [propext, Quot.sound]
+'CurvatureScale.curvatureCrossover' depends on axioms: [propext, Classical.choice, Quot.sound]

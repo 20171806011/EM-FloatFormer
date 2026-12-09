@@ -1,0 +1,3 @@
+perturbed signed quadratic code: exact noise-guarded reads 108000
+signed mixed differences 432 simple graph density checks 33075 crossover rational powers 306
+source-specific finite arithmetic only; no fitted exponent or Gaussian/receiver experiment
