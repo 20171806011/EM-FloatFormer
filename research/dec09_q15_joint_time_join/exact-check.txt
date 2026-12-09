@@ -1,0 +1,2 @@
+PASS distinct singleton marginals with no common clock, joint singleton repair, optional skip, and nonconvex state necessity
+PASS 1,600 independent exhaustive assignment panels (384 realizable) with certificates, 266 joint-support checks; max interval fragments 3
