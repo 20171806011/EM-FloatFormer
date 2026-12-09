@@ -1,0 +1,3 @@
+three-bit fixed simulation: 43 exact angular menus, 29025 report pairs, 215325 virtual projection checks
+six-state control: active zero old bits; all 6 fixed schedules fail with zero bits; one bit suffices fixed
+synthetic exact arithmetic only; no device or signal run
