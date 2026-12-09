@@ -43,6 +43,43 @@ MODAL_SUB_ACTIONS: tuple[str, ...] = (
     "run_phase1_5",
     "sync_outputs_only",
 )
+MODAL_MODES: tuple[str, ...] = ("legacy", "dev-micro", "clean-rerun")
+
+MODE_CONFIGS: dict[str, dict[str, Any]] = {
+    "legacy": {
+        "out_dir": "research/stage14_open_signal/results_phase1_5",
+        "remote_subdir": "results_phase1_5",
+        "timeout_s": 4200,
+        "max_timeout_s": 4200,
+        "delta_cap_usd": 1.50,
+        "max_delta_cap_usd": 1.50,
+        "amp_allowed": True,
+        "sealed_split": "phase1_5_sealed",
+        "action_prefix": "phase1_5",
+    },
+    "dev-micro": {
+        "out_dir": "research/stage14_open_signal/results_phase1_5_dev_micro",
+        "remote_subdir": "results_phase1_5_dev_micro",
+        "timeout_s": 600,
+        "max_timeout_s": 600,
+        "delta_cap_usd": 0.40,
+        "max_delta_cap_usd": 0.40,
+        "amp_allowed": False,
+        "sealed_split": None,
+        "action_prefix": "phase1_5_dev_micro",
+    },
+    "clean-rerun": {
+        "out_dir": "research/stage14_open_signal/results_phase1_5_v2",
+        "remote_subdir": "results_phase1_5_v2",
+        "timeout_s": 4200,
+        "max_timeout_s": 4200,
+        "delta_cap_usd": 1.50,
+        "max_delta_cap_usd": 1.50,
+        "amp_allowed": True,
+        "sealed_split": "phase1_5_v2_sealed",
+        "action_prefix": "phase1_5_v2",
+    },
+}
 
 ALLOWED_GPUS: tuple[str, ...] = ("L4",)
 LEGACY_FORBIDDEN_VOLUMES: frozenset[str] = frozenset(
@@ -93,6 +130,10 @@ MODAL_IMAGE_IGNORE_PATTERNS: tuple[str, ...] = (
     "results_phase1_option_a_cpu/**",
     "results_phase1_5",
     "results_phase1_5/**",
+    "results_phase1_5_dev_micro",
+    "results_phase1_5_dev_micro/**",
+    "results_phase1_5_v2",
+    "results_phase1_5_v2/**",
     "*.pyc",
     "*.pyo",
     "*.pt",
@@ -514,19 +555,22 @@ def _sync_outputs_from_volume(
     work_vol: Any,
     out_dir: Path,
     max_file_bytes: int = MAX_SYNC_FILE_BYTES,
+    remote_results_subdir: str = "results_phase1_5",
 ) -> dict[str, Any]:
     """Download strictly .json/.md outputs <= 4 MiB, skipping _logs/, .log, .pt, .pth, .ckpt."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    remote_results = _volume_listdir_map(work_vol, "results_phase1_5", recursive=True)
+    subdir = str(remote_results_subdir).strip("/")
+    remote_results = _volume_listdir_map(work_vol, subdir, recursive=True)
     downloaded_results: list[str] = []
     skipped_files: list[str] = []
     allowed_suffixes = {".json", ".md"}
+    prefix_slash = f"{subdir}/"
 
     for rel, sz in sorted(remote_results.items()):
         rel_norm = rel.lstrip("/")
         sub_rel = (
-            rel_norm[len("results_phase1_5/") :]
-            if rel_norm.startswith("results_phase1_5/")
+            rel_norm[len(prefix_slash) :]
+            if rel_norm.startswith(prefix_slash)
             else Path(rel_norm).name
         )
         if not sub_rel or sub_rel.startswith("_tmp_") or sub_rel.startswith("_logs/") or "/_logs/" in sub_rel:
@@ -666,7 +710,7 @@ def _execute_remote_phase1_5_impl(run_payload: Mapping[str, Any], *, work_vol: A
     if str(code_root) not in sys.path:
         sys.path.insert(0, str(code_root))
 
-    out_dir = Path(MODAL_REMOTE_OUT_DIR)
+    out_dir = Path(str(run_payload.get("remote_out_dir", MODAL_REMOTE_OUT_DIR)))
     out_dir.mkdir(parents=True, exist_ok=True)
     action_tag = str(run_payload.get("action_tag", "phase1_5_run"))
     tmp_dir = Path("/tmp") if Path("/tmp").is_dir() else Path(tempfile.gettempdir())
@@ -756,16 +800,17 @@ def _locate_local_stage14b_checkpoint(repo: Path, explicit_path: str = "") -> Pa
 
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="EM-FloatFormer Phase 1.5 Modal L4 BF16 Launcher")
+    ap.add_argument("--mode", type=str, default="legacy", choices=list(MODAL_MODES))
     ap.add_argument("--sub-action", type=str, default="run_phase1_5", choices=list(MODAL_SUB_ACTIONS))
     ap.add_argument("--checkpoint", type=str, default="")
     ap.add_argument("--expected-sha256", type=str, default=STAGE14B_EXPECTED_SHA256)
     ap.add_argument("--include-amp-secondary", action="store_true")
     ap.add_argument("--amp-secondary-auto", action="store_true")
     ap.add_argument("--repo-root", type=str, default=str(Path(__file__).resolve().parents[2]))
-    ap.add_argument("--out-dir", type=str, default="research/stage14_open_signal/results_phase1_5")
+    ap.add_argument("--out-dir", type=str, default=None)
     ap.add_argument("--gpu", type=str, default=DEFAULT_GPU)
-    ap.add_argument("--timeout-s", type=int, default=DEFAULT_TIMEOUT_S)
-    ap.add_argument("--delta-cap-usd", type=float, default=DEFAULT_DELTA_CAP_USD)
+    ap.add_argument("--timeout-s", type=int, default=None)
+    ap.add_argument("--delta-cap-usd", type=float, default=None)
     ap.add_argument("--billing-cap-usd", type=float, default=DEFAULT_BILLING_CAP_USD)
     ap.add_argument("--work-volume", type=str, default=DEFAULT_WORK_VOLUME)
     ap.add_argument("--hf-volume", type=str, default=DEFAULT_HF_VOLUME)
@@ -779,6 +824,37 @@ def build_arg_parser() -> argparse.ArgumentParser:
 def parse_and_validate_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ap = build_arg_parser()
     args = ap.parse_args(argv)
+    mode = str(args.mode)
+    if mode not in MODE_CONFIGS:
+        raise ValueError(f"Unsupported --mode {mode!r}; expected one of {MODAL_MODES}")
+    cfg = MODE_CONFIGS[mode]
+
+    if args.out_dir is None:
+        args.out_dir = str(cfg["out_dir"])
+    if args.timeout_s is None:
+        args.timeout_s = int(cfg["timeout_s"])
+    if args.delta_cap_usd is None:
+        args.delta_cap_usd = float(cfg["delta_cap_usd"])
+
+    if mode in ("dev-micro", "clean-rerun"):
+        out_name = Path(str(args.out_dir)).name
+        if out_name == "results_phase1_5":
+            raise ValueError(
+                f"--mode {mode} refuses --out-dir resolving to legacy results_phase1_5 ({args.out_dir!r})"
+            )
+
+    if mode == "dev-micro":
+        if args.include_amp_secondary or args.amp_secondary_auto:
+            raise ValueError("--mode dev-micro forbids --include-amp-secondary and --amp-secondary-auto")
+        if float(args.delta_cap_usd) > float(cfg["max_delta_cap_usd"]) + 1e-12:
+            raise ValueError(
+                f"--mode dev-micro requires --delta-cap-usd <= {cfg['max_delta_cap_usd']:.2f}, got {args.delta_cap_usd!r}"
+            )
+        if int(args.timeout_s) > int(cfg["max_timeout_s"]):
+            raise ValueError(
+                f"--mode dev-micro requires --timeout-s <= {cfg['max_timeout_s']}, got {args.timeout_s!r}"
+            )
+
     args.gpu = _validate_gpu_choice(args.gpu)
     args.delta_cap_usd = _validate_delta_cap_usd(args.delta_cap_usd)
     args.billing_cap_usd = _validate_billing_cap_usd(args.billing_cap_usd)
@@ -794,11 +870,16 @@ def parse_and_validate_args(argv: Sequence[str] | None = None) -> argparse.Names
 
 
 def _build_remote_spa_argv(args: argparse.Namespace) -> list[str]:
-    wall_cap_s = max(300.0, float(args.timeout_s) - 120.0)
+    mode = str(getattr(args, "mode", "legacy"))
+    cfg = MODE_CONFIGS[mode]
+    remote_out_dir = f"{MODAL_REMOTE_WORK_ROOT}/{cfg['remote_subdir']}"
+    wall_cap_s = max(60.0, float(args.timeout_s) - min(120.0, 0.2 * float(args.timeout_s)))
     argv = [
+        "--mode",
+        mode,
         "--gpu-run",
         "--output-dir",
-        MODAL_REMOTE_OUT_DIR,
+        remote_out_dir,
         "--ckpt-path",
         f"{MODAL_REMOTE_INPUTS_DIR}/stage14b_full_final.pt",
         "--max-budget-usd",
@@ -827,14 +908,19 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
     if not out_dir.is_absolute():
         out_dir = repo / out_dir
 
+    mode = str(getattr(args, "mode", "legacy"))
+    cfg = MODE_CONFIGS[mode]
+    remote_subdir = str(cfg["remote_subdir"])
+    remote_out_dir = f"{MODAL_REMOTE_WORK_ROOT}/{remote_subdir}"
     sub_action = str(args.sub_action)
-    action_tag = f"phase1_5_{sub_action}"
+    action_tag = f"{cfg['action_prefix']}_{sub_action}"
     spa_argv = _build_remote_spa_argv(args)
     est_max_cost_usd = round(float(args.timeout_s) * RATE_USD_PER_S + OVERHEAD_USD, 6)
 
     if args.dry_run:
         plan = {
             "schema": "phase1_5_modal_dry_run_v1",
+            "mode": mode,
             "sub_action": sub_action,
             "action_tag": action_tag,
             "gpu": args.gpu,
@@ -845,16 +931,19 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
             "est_max_cost_usd": est_max_cost_usd,
             "delta_cap_usd": float(args.delta_cap_usd),
             "billing_cap_usd": float(args.billing_cap_usd),
+            "amp_allowed": bool(cfg["amp_allowed"]),
+            "sealed_split": cfg["sealed_split"],
             "app_name": args.app_name,
             "work_volume": args.work_volume,
             "hf_volume": args.hf_volume,
-            "remote_out_dir": MODAL_REMOTE_OUT_DIR,
+            "remote_out_dir": remote_out_dir,
             "stack_pins": EXPECTED_STACK_PINS,
             "causal_conv1d_installed": False,
             "allowed_sync_suffixes": [".json", ".md"],
             "max_sync_file_bytes": MAX_SYNC_FILE_BYTES,
             "concurrency": 0,
             "max_containers": 1,
+            "single_use_containers": True,
             "retries": 0,
             "serialized": False,
             "include_source": False,
@@ -871,8 +960,10 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
     hf_vol = modal_mod.Volume.from_name(args.hf_volume, create_if_missing=False)
 
     if sub_action == "sync_outputs_only":
-        sync_res = _sync_outputs_from_volume(work_vol=work_vol, out_dir=out_dir)
-        write_sanitized_json(out_dir / "phase1_5_sync_outputs_report.json", sync_res)
+        sync_res = _sync_outputs_from_volume(
+            work_vol=work_vol, out_dir=out_dir, remote_results_subdir=remote_subdir
+        )
+        write_sanitized_json(out_dir / f"{cfg['action_prefix']}_sync_outputs_report.json", sync_res)
         return 0
 
     ckpt_local = _locate_local_stage14b_checkpoint(repo, str(args.checkpoint or ""))
@@ -894,7 +985,7 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
         work_vol=work_vol, asset_specs=asset_specs, force=bool(args.force_sync_assets)
     )
     if sub_action == "sync_checkpoint":
-        write_sanitized_json(out_dir / "phase1_5_sync_checkpoint_report.json", sync_assets_res)
+        write_sanitized_json(out_dir / f"{cfg['action_prefix']}_sync_checkpoint_report.json", sync_assets_res)
         return 0
 
     billing_before = _check_modal_billing_guardrail(
@@ -904,8 +995,11 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
     )
 
     payload = {
+        "mode": mode,
         "sub_action": sub_action,
         "action_tag": action_tag,
+        "remote_out_dir": remote_out_dir,
+        "remote_results_subdir": remote_subdir,
         "work_volume": args.work_volume,
         "hf_volume": args.hf_volume,
         "checkpoint_remote_rel": "inputs/stage14b_full_final.pt",
@@ -943,7 +1037,9 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
         remote_exc_repr = repr(exc)
         print(f"[MODAL-PHASE1.5] Remote execution raised: {remote_exc_repr}", flush=True)
     finally:
-        sync_back = _sync_outputs_from_volume(work_vol=work_vol, out_dir=out_dir)
+        sync_back = _sync_outputs_from_volume(
+            work_vol=work_vol, out_dir=out_dir, remote_results_subdir=remote_subdir
+        )
 
     remote_rc = (
         int(remote_res["overall_rc"])
@@ -974,12 +1070,15 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
     rc = 0 if all_ok else (remote_rc if (remote_rc is not None and remote_rc != 0) else 1)
     meta_out = {
         "schema": "phase1_5_modal_launcher_meta_v1",
+        "mode": mode,
         "sub_action": sub_action,
         "action_tag": action_tag,
         "gpu": args.gpu,
         "timeout_s": int(args.timeout_s),
         "delta_cap_usd": float(args.delta_cap_usd),
         "billing_cap_usd": float(args.billing_cap_usd),
+        "remote_out_dir": remote_out_dir,
+        "sealed_split": cfg["sealed_split"],
         "compute_delta_usd": compute_delta_usd,
         "delta_within_cap": delta_within_cap,
         "billing_after_within_cap": billing_after_within_cap,

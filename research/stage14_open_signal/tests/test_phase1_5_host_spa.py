@@ -197,6 +197,178 @@ class _MockTinyBackbone(torch.nn.Module):
         return {"last_hidden_state": h, "past_key_values": new_cache if use_cache else None}
 
 
+class _PositionAwareMockTinyBackbone(torch.nn.Module):
+    """Position- and attention_mask-sensitive wrapper around TinyHybridQwen35 for falsifiable parity tests."""
+
+    def __init__(self, tiny: TinyHybridQwen35) -> None:
+        super().__init__()
+        self.tiny = tiny
+
+    def forward(
+        self,
+        *,
+        inputs_embeds: torch.Tensor,
+        attention_mask: torch.Tensor | None = None,
+        position_ids: torch.Tensor | None = None,
+        past_key_values: Any = None,
+        use_cache: bool = True,
+    ) -> dict[str, Any]:
+        seq_len = int(inputs_embeds.shape[1])
+        past_len = 0
+        if past_key_values is not None and len(past_key_values) > 0:
+            # Find Full-Attn layer (idx 3) KV sequence length
+            for idx, layer in enumerate(self.tiny.model.language_model.layers):
+                if getattr(layer, "is_full_attn", False):
+                    past_len = int(past_key_values[idx][0].shape[2])
+                    break
+        if attention_mask is not None:
+            exp_total = past_len + seq_len
+            if tuple(attention_mask.shape) != (int(inputs_embeds.shape[0]), exp_total):
+                raise ValueError(f"attention_mask shape {tuple(attention_mask.shape)} != ({inputs_embeds.shape[0]}, {exp_total})")
+            if not bool((attention_mask == 1).all().item()):
+                raise ValueError("attention_mask contains non-1 entries in unpadded B=1 path")
+
+        h = inputs_embeds
+        if position_ids is not None:
+            pos = position_ids.to(device=h.device, dtype=h.dtype)
+            # Apply deterministic rotary pair rotation keyed by position_ids
+            d_half = int(h.shape[-1]) // 2
+            freq = torch.arange(1, d_half + 1, device=h.device, dtype=h.dtype) * 0.05
+            ang = pos.unsqueeze(-1) * freq.view(1, 1, d_half)
+            cos_a, sin_a = torch.cos(ang), torch.sin(ang)
+            x_even = h[..., 0::2]
+            x_odd = h[..., 1::2]
+            h = torch.stack([x_even * cos_a - x_odd * sin_a, x_even * sin_a + x_odd * cos_a], dim=-1).reshape_as(h)
+
+        new_cache: list[Any] = []
+        for idx, layer in enumerate(self.tiny.model.language_model.layers):
+            pst = None if past_key_values is None else past_key_values[idx]
+            h, nst = layer(h, past_layer_state=pst)
+            if use_cache:
+                new_cache.append(nst)
+        h = self.tiny.model.language_model.norm(h)
+        return {"last_hidden_state": h, "past_key_values": new_cache if use_cache else None}
+
+
+class _MockDynFullAttnLayer:
+    def __init__(self) -> None:
+        self.keys: torch.Tensor | None = None
+        self.values: torch.Tensor | None = None
+
+
+class _MockDynDeltaLayer:
+    def __init__(self) -> None:
+        self.conv_states: dict[int, torch.Tensor] = {}
+        self.recurrent_states: dict[int, torch.Tensor] = {}
+        self.has_previous_state: dict[int, bool] = {0: False}
+        self.record_past: bool = False
+        self.conv_kernel_size: tuple[int, ...] = (4,)
+
+    def update_conv_state(self, state: torch.Tensor, *, state_idx: int = 0, conv_kernel_size: int = 4) -> None:
+        self.conv_states[int(state_idx)] = state
+        self.has_previous_state[int(state_idx)] = True
+        self.conv_kernel_size = (int(conv_kernel_size),)
+
+    def update_recurrent_state(self, state: torch.Tensor, *, state_idx: int = 0) -> None:
+        self.recurrent_states[int(state_idx)] = state
+        self.has_previous_state[int(state_idx)] = True
+
+
+class _MockDynamicCache:
+    """Faithful DynamicCache-layout mock compatible with clone_session_cache and extract_full_cache_snapshot."""
+
+    def __init__(self, *, config: Any, offloading: bool = False) -> None:
+        self.config = config
+        self.offloading = bool(offloading)
+        lt = list(getattr(config, "layer_types", ()))
+        self.layers: list[Any] = [
+            _MockDynFullAttnLayer() if t == "full_attention" else _MockDynDeltaLayer()
+            for t in lt
+        ]
+
+    def update(self, k: torch.Tensor, v: torch.Tensor, layer_idx: int) -> tuple[torch.Tensor, torch.Tensor]:
+        ly = self.layers[int(layer_idx)]
+        if ly.keys is None:
+            ly.keys = k
+            ly.values = v
+        else:
+            ly.keys = torch.cat([ly.keys, k], dim=2)
+            ly.values = torch.cat([ly.values, v], dim=2)
+        return ly.keys, ly.values
+
+    def get_seq_length(self, layer_idx: int | None = None) -> int:
+        if layer_idx is not None:
+            ly = self.layers[int(layer_idx)]
+            return int(ly.keys.shape[2]) if getattr(ly, "keys", None) is not None else 0
+        for ly in self.layers:
+            if getattr(ly, "keys", None) is not None:
+                return int(ly.keys.shape[2])
+        return 0
+
+
+class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
+    """Position-aware TinyHybridQwen35 wrapper storing state in _MockDynamicCache."""
+
+    def __init__(self, tiny: TinyHybridQwen35) -> None:
+        super().__init__(tiny)
+        self.text_config = SimpleNamespace(
+            num_hidden_layers=len(tiny.model.language_model.layers),
+            layer_types=[
+                ("full_attention" if getattr(ly, "is_full_attn", False) else "linear_attention")
+                for ly in tiny.model.language_model.layers
+            ],
+            cache_class=_MockDynamicCache,
+        )
+
+    def forward(
+        self,
+        *,
+        inputs_embeds: torch.Tensor,
+        attention_mask: torch.Tensor | None = None,
+        position_ids: torch.Tensor | None = None,
+        cache: _MockDynamicCache | None = None,
+        use_cache: bool = True,
+    ) -> dict[str, Any]:
+        seq_len = int(inputs_embeds.shape[1])
+        past_len = int(cache.get_seq_length()) if (cache is not None) else 0
+        if attention_mask is not None:
+            exp_total = past_len + seq_len
+            if tuple(attention_mask.shape) != (int(inputs_embeds.shape[0]), exp_total):
+                raise ValueError(f"attention_mask shape {tuple(attention_mask.shape)} != ({inputs_embeds.shape[0]}, {exp_total})")
+
+        h = inputs_embeds
+        if position_ids is not None:
+            pos = position_ids.to(device=h.device, dtype=h.dtype)
+            d_half = int(h.shape[-1]) // 2
+            freq = torch.arange(1, d_half + 1, device=h.device, dtype=h.dtype) * 0.05
+            ang = pos.unsqueeze(-1) * freq.view(1, 1, d_half)
+            cos_a, sin_a = torch.cos(ang), torch.sin(ang)
+            h = torch.stack([h[..., 0::2] * cos_a - h[..., 1::2] * sin_a, h[..., 0::2] * sin_a + h[..., 1::2] * cos_a], dim=-1).reshape_as(h)
+
+        out_cache = cache
+        if use_cache and out_cache is None:
+            out_cache = _MockDynamicCache(config=self.text_config, offloading=False)
+
+        for idx, layer in enumerate(self.tiny.model.language_model.layers):
+            if getattr(layer, "is_full_attn", False):
+                c_ly = out_cache.layers[idx] if out_cache is not None else None
+                pst = (c_ly.keys, c_ly.values) if (c_ly is not None and c_ly.keys is not None) else None
+                h, (k_full, v_full) = layer(h, past_layer_state=pst)
+                if use_cache and out_cache is not None:
+                    # layer returns concatenated (k_full, v_full); store directly as fresh tensors
+                    out_cache.layers[idx].keys = k_full
+                    out_cache.layers[idx].values = v_full
+            else:
+                c_ly = out_cache.layers[idx] if out_cache is not None else None
+                pst = (c_ly.conv_states[0], c_ly.recurrent_states[0]) if (c_ly is not None and 0 in c_ly.conv_states) else None
+                h, (new_conv, new_rec) = layer(h, past_layer_state=pst)
+                if use_cache and out_cache is not None:
+                    out_cache.layers[idx].update_conv_state(new_conv, state_idx=0, conv_kernel_size=4)
+                    out_cache.layers[idx].update_recurrent_state(new_rec, state_idx=0)
+        h = self.tiny.model.language_model.norm(h)
+        return {"last_hidden_state": h, "cache": out_cache if use_cache else None}
+
+
 # ---------------------------------------------------------------------------
 # Test 1: 16-Split Disjointness, Stratification, Unchanged Fact, Negative & Amp Controls
 # ---------------------------------------------------------------------------
@@ -1033,3 +1205,753 @@ def test_resolve_ckpt_deterministic_shuffle_shallow_p1_and_contract_clean(
     assert p15.check_gpu_fork_parity_ok({**good_par, "root_invariant": False}) is False
     assert p15.check_gpu_fork_parity_ok({**good_par, "hidden_max_abs_diff": 0.2}) is False
     assert p15.check_gpu_fork_parity_ok({**good_par, "logits_max_abs_diff": 0.8}) is False
+
+
+# ---------------------------------------------------------------------------
+# Test 8: Remediation 1 — 4-Way Fork Parity Ladder & 5 Falsifiable Corruptions
+# ---------------------------------------------------------------------------
+
+
+def test_4way_fork_parity_ladder_clean_and_5_falsifiable_corruptions(monkeypatch: pytest.MonkeyPatch) -> None:
+    from research.stage14_open_signal.gated_lora import inject_gated_lora_qwen35
+
+    torch.manual_seed(2026)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    dyn_bb = _StatefulDynamicCacheBackbone(tiny).eval()
+    embed = tiny.get_input_embeddings()
+    lm_head = tiny.lm_head
+
+    root_toks = torch.randint(10, 500, (1, 4 + TOTAL_PAGE_TOKENS))
+    root_emb = embed(root_toks)
+    root_smask = torch.zeros((1, 4 + TOTAL_PAGE_TOKENS), dtype=torch.bool)
+    root_smask[:, 4:] = True
+    suf_emb = embed(torch.randint(10, 500, (1, 8)))
+    lcp_emb = embed(torch.randint(10, 500, (1, 4)))
+
+    # 1. Clean FP64 pass across all 4 matrix cases + swapped order + repeatability
+    tiny.double()
+    res64 = p15.verify_4way_fork_parity_ladder(
+        text_backbone=dyn_bb,
+        lm_head=lm_head,
+        root_embeds=root_emb.double(),
+        root_signal_mask=root_smask,
+        suffix_embeds=suf_emb.double(),
+        lcp_embeds=lcp_emb.double(),
+        text_config=dyn_bb.text_config,
+        gate_mode="frozen",
+        tok_a=11,
+        tok_b=12,
+        ans_ids_0=[11, 13, 2],
+        ans_ids_1=[12, 13, 2],
+        embed_layer=embed,
+    )
+    assert p15.check_gpu_fork_parity_ok(res64) is True
+    assert res64["same_segment_fork_parity"]["passed"] is True
+    assert res64["same_segment_fork_parity"]["bitwise_equal"] is True
+    assert res64["same_segment_fork_parity"]["full_cache_equal"] is True
+    assert res64["same_segment_fork_parity"]["hidden_max_abs_diff"] == 0.0
+    assert res64["same_segment_fork_parity"]["logits_max_abs_diff"] == 0.0
+    assert res64["full_vs_segmented_arithmetic"]["passed"] is True
+    assert res64["hidden_max_abs_diff"] <= 1e-5
+    assert res64["logits_max_abs_diff"] <= 1e-5
+    assert res64["decision_flips"] == 0
+    assert res64["repeatability"]["repeat_3_hidden_max_abs"] == 0.0
+    assert res64["repeatability"]["repeat_4_hidden_max_abs"] == 0.0
+
+    # Clean FP32 pass + prefix_latched with non-zero LoRA
+    tiny.float()
+    inject_gated_lora_qwen35(tiny, rank=4, alpha=4.0)
+    with torch.no_grad():
+        for m in tiny.modules():
+            if hasattr(m, "lora_B"):
+                m.lora_B.normal_(mean=0.0, std=0.05)
+
+    res_latched = p15.verify_4way_fork_parity_ladder(
+        text_backbone=dyn_bb,
+        lm_head=lm_head,
+        root_embeds=root_emb,
+        root_signal_mask=root_smask,
+        suffix_embeds=suf_emb,
+        lcp_embeds=lcp_emb,
+        text_config=dyn_bb.text_config,
+        gate_mode="prefix_latched",
+        tok_a=11,
+        tok_b=12,
+        matrix_cases=("with_lcp_multi", "single_tok_cont"),
+    )
+    assert p15.check_gpu_fork_parity_ok(res_latched) is True
+    assert res_latched["same_segment_fork_parity"]["passed"] is True
+
+    # Reset LoRA to zero / keep non-zero for Mutation 4
+    orig_fork = p15.ConversationSignalSession.fork
+
+    # Mutation 1: Corrupt Full-Attn *new text* KV [sig_end:] in fork() while keeping old signal KV [sig_start:sig_end] identical
+    def _mut_new_text_kv(self, **kw):
+        cloned = orig_fork(self, **kw)
+        ly3 = cloned.past_key_values.layers[3]
+        if ly3.keys is not None and ly3.keys.shape[2] > 4 + TOTAL_PAGE_TOKENS:
+            ly3.keys[:, :, 4 + TOTAL_PAGE_TOKENS :, :] += 1.5
+        return cloned
+
+    with monkeypatch.context() as mp:
+        mp.setattr(p15.ConversationSignalSession, "fork", _mut_new_text_kv)
+        m1_res = p15.verify_4way_fork_parity_ladder(
+            text_backbone=dyn_bb,
+            lm_head=lm_head,
+            root_embeds=root_emb,
+            root_signal_mask=root_smask,
+            suffix_embeds=suf_emb,
+            lcp_embeds=lcp_emb,
+            text_config=dyn_bb.text_config,
+            gate_mode="frozen",
+            matrix_cases=("multi_tok_cont",),
+        )
+        assert p15.check_gpu_fork_parity_ok(m1_res) is False
+        assert m1_res["same_segment_fork_parity"]["passed"] is False
+        c34_1 = m1_res["cases"][0]["pair_comparisons"]["3_vs_4"]
+        assert c34_1["cache_comparison"]["old_signal_kv_equal"] is True
+        assert c34_1["cache_comparison"]["new_text_kv_equal"] is False
+        assert c34_1["first_diverging_layer_gt0"] == 3
+
+    # Mutation 2: Corrupt DeltaNet conv_states / recurrent_states in fork()
+    def _mut_deltanet_state(self, **kw):
+        cloned = orig_fork(self, **kw)
+        cloned.past_key_values.layers[0].conv_states[0] += 0.75
+        cloned.past_key_values.layers[0].recurrent_states[0] += 0.25
+        return cloned
+
+    with monkeypatch.context() as mp:
+        mp.setattr(p15.ConversationSignalSession, "fork", _mut_deltanet_state)
+        m2_res = p15.verify_4way_fork_parity_ladder(
+            text_backbone=dyn_bb,
+            lm_head=lm_head,
+            root_embeds=root_emb,
+            root_signal_mask=root_smask,
+            suffix_embeds=suf_emb,
+            lcp_embeds=lcp_emb,
+            text_config=dyn_bb.text_config,
+            gate_mode="frozen",
+            matrix_cases=("multi_tok_cont",),
+        )
+        assert p15.check_gpu_fork_parity_ok(m2_res) is False
+        assert m2_res["same_segment_fork_parity"]["passed"] is False
+        c34_2 = m2_res["cases"][0]["pair_comparisons"]["3_vs_4"]
+        assert c34_2["cache_comparison"]["deltanet_conv_equal"] is False
+        assert c34_2["cache_comparison"]["deltanet_rec_equal"] is False
+        assert c34_2["first_diverging_layer_gt0"] == 0
+
+    # Mutation 3: Corrupt position_ids in advance_continuation (resets to 0..U-1)
+    def _corrupt_cont_pos_hook(_mod, _args, kw):
+        c_obj = kw.get("cache")
+        if c_obj is not None and c_obj.get_seq_length() > 0 and kw.get("position_ids") is not None:
+            u_len = int(kw["inputs_embeds"].shape[1])
+            kw["position_ids"] = torch.arange(0, u_len, dtype=torch.int64, device=kw["inputs_embeds"].device).unsqueeze(0)
+
+    h_pos_corrupt = dyn_bb.register_forward_pre_hook(_corrupt_cont_pos_hook, with_kwargs=True)
+    try:
+        m3_res = p15.verify_4way_fork_parity_ladder(
+            text_backbone=dyn_bb,
+            lm_head=lm_head,
+            root_embeds=root_emb,
+            root_signal_mask=root_smask,
+            suffix_embeds=suf_emb,
+            lcp_embeds=lcp_emb,
+            text_config=dyn_bb.text_config,
+            gate_mode="frozen",
+            matrix_cases=("multi_tok_cont",),
+        )
+        assert p15.check_gpu_fork_parity_ok(m3_res) is False
+        assert m3_res["full_vs_segmented_arithmetic"]["resolved_positions_match"] is False
+        assert m3_res["full_vs_segmented_arithmetic"]["hidden_max_abs_diff"] > 0.1
+    finally:
+        h_pos_corrupt.remove()
+
+    # Mutation 4: Corrupt latched in fork() under prefix_latched with non-zero LoRA
+    def _mut_unlatch(self, **kw):
+        cloned = orig_fork(self, **kw)
+        cloned.latched = False
+        return cloned
+
+    with monkeypatch.context() as mp:
+        mp.setattr(p15.ConversationSignalSession, "fork", _mut_unlatch)
+        m4_res = p15.verify_4way_fork_parity_ladder(
+            text_backbone=dyn_bb,
+            lm_head=lm_head,
+            root_embeds=root_emb,
+            root_signal_mask=root_smask,
+            suffix_embeds=suf_emb,
+            lcp_embeds=lcp_emb,
+            text_config=dyn_bb.text_config,
+            gate_mode="prefix_latched",
+            matrix_cases=("multi_tok_cont",),
+        )
+        assert p15.check_gpu_fork_parity_ok(m4_res) is False
+        assert m4_res["same_segment_fork_parity"]["latched_equal"] is False
+        assert m4_res["same_segment_fork_parity"]["passed"] is False
+
+    # Mutation 5: Decision flip fails check_gpu_fork_parity_ok even when logits_max_abs_diff <= 0.5
+    assert p15.check_gpu_fork_parity_ok(
+        {
+            "ptrs_disjoint": True,
+            "storages_disjoint": True,
+            "root_invariant": True,
+            "hidden_max_abs_diff": 0.01,
+            "logits_max_abs_diff": 0.05,
+            "decision_flips": 1,
+        }
+    ) is False
+    # Never relax 0.1 hidden threshold to 0.375
+    assert p15.check_gpu_fork_parity_ok(
+        {
+            "ptrs_disjoint": True,
+            "storages_disjoint": True,
+            "root_invariant": True,
+            "hidden_max_abs_diff": 0.375,
+            "logits_max_abs_diff": 0.1875,
+            "decision_flips": 0,
+        }
+    ) is False
+
+
+# ---------------------------------------------------------------------------
+# Test 9: Remediation 2 — Genuine Donor Swap, Unchanged-Fact, Pearson None, NaN Guards, 21-Split Disjointness
+# ---------------------------------------------------------------------------
+
+
+def test_genuine_donor_vs_noop_distinct_code_paths_and_no_reuse(monkeypatch: pytest.MonkeyPatch) -> None:
+    torch.manual_seed(2027)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    pair = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev", num_pairs=4).pairs[0]
+    assert pair.member_0.prompt_F == pair.member_1.prompt_F
+    assert pair.member_0.metadata == pair.member_1.metadata
+
+    donor_calls: list[str] = []
+    noop_calls: list[int] = []
+    orig_donor = p15._run_genuine_donor_intervention
+    orig_noop = p15._run_noop_control
+
+    def _spy_donor(**kw):
+        donor_calls.append(str(kw["intervention_kind"]))
+        return orig_donor(**kw)
+
+    def _spy_noop(**kw):
+        noop_calls.append(1)
+        return orig_noop(**kw)
+
+    monkeypatch.setattr(p15, "_run_genuine_donor_intervention", _spy_donor)
+    monkeypatch.setattr(p15, "_run_noop_control", _spy_noop)
+
+    rec = p15._evaluate_pair_on_host(
+        pair=pair,
+        text_backbone=tb,
+        lm_head=tiny.lm_head,
+        embed_layer=tiny.get_input_embeddings(),
+        frontend=fe,
+        tokenizer=tok,
+        text_config=None,
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        gate_mode="frozen",
+        run_greedy=True,
+        max_greedy_tokens=4,
+        amp_routing_mode="none",
+    )
+    assert donor_calls == ["same_truth_donor", "anti_truth_donor"]
+    assert len(noop_calls) == 1
+    assert rec["anti_truth_donor_metrics"]["reused_intact_F"] is False
+    assert rec["anti_truth_greedy_reused_intact_F"] is False
+    assert rec["anti_truth_donor_metrics"]["genuine_donor_forward_executed"] is True
+    assert rec["noop_control"]["noop_max_abs_margin_drift"] <= 1e-5
+    assert rec["noop_control"]["noop_dual_win"] == rec["cond_metrics"]["F"]["dual_win_first_div"]
+
+    # Falsifiable negative mutant: corrupt donor_0 waveform to zeros ONLY during anti_truth_donor -> m_A must diverge from intact m_B!
+    def _corrupt_anti_donor(**kw):
+        if kw["intervention_kind"] == "anti_truth_donor":
+            from dataclasses import replace as dc_replace
+            kw["donor_0"] = dc_replace(kw["donor_0"], waveform=np.zeros_like(kw["donor_0"].waveform))
+        return orig_donor(**kw)
+
+    monkeypatch.setattr(p15, "_run_genuine_donor_intervention", _corrupt_anti_donor)
+    rec_mut = p15._evaluate_pair_on_host(
+        pair=pair,
+        text_backbone=tb,
+        lm_head=tiny.lm_head,
+        embed_layer=tiny.get_input_embeddings(),
+        frontend=fe,
+        tokenizer=tok,
+        text_config=None,
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        gate_mode="frozen",
+        run_greedy=False,
+        amp_routing_mode="none",
+    )
+    assert abs(rec_mut["anti_truth_donor_metrics"]["m_A"] - rec_mut["cond_metrics"]["F"]["m_B"]) > 1e-5
+
+
+def test_unchanged_fact_genuine_pre_post_still_correct_vs_still_identical(monkeypatch: pytest.MonkeyPatch) -> None:
+    torch.manual_seed(2028)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    pair = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev", num_pairs=4).pairs[0]
+
+    def _run_regime(pre_texts: tuple[str, str], post_texts: tuple[str, str]) -> dict[str, Any]:
+        def _fake_decode(*, session_p, **kw):
+            rev = getattr(session_p, "adapter_revision", "")
+            # Identify pre vs post anti-truth swap by adapter_revision!
+            if "anti_truth_donor" in rev:
+                idx = _fake_decode._post_i % 2
+                _fake_decode._post_i += 1
+                # First 2 calls on anti_truth_donor are swap_p0/1, next 2 are swap_u0/1
+                if _fake_decode._post_i <= 2:
+                    return {"text": "{}", "token_ids": [], "num_tokens": 1, "stop_reason": "eos"}
+                return {"text": post_texts[idx], "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+            if "same_truth_donor" in rev:
+                return {"text": "{}", "token_ids": [], "num_tokens": 1, "stop_reason": "eos"}
+            # Intact unchanged calls happen at idx 2, 3 of intact decodes (after raw_out_0, raw_out_1)
+            c = _fake_decode._pre_i
+            _fake_decode._pre_i += 1
+            if c in (2, 3):
+                return {"text": pre_texts[c - 2], "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+            return {"text": "{}", "token_ids": [], "num_tokens": 1, "stop_reason": "eos"}
+
+        _fake_decode._pre_i = 0
+        _fake_decode._post_i = 0
+        with monkeypatch.context() as mp:
+            mp.setattr(p15, "run_short_greedy_decode_with_info", _fake_decode)
+            return p15._evaluate_pair_on_host(
+                pair=pair,
+                text_backbone=tb,
+                lm_head=tiny.lm_head,
+                embed_layer=tiny.get_input_embeddings(),
+                frontend=fe,
+                tokenizer=tok,
+                text_config=None,
+                device=torch.device("cpu"),
+                embed_dtype=torch.float32,
+                gate_mode="frozen",
+                run_greedy=True,
+                max_greedy_tokens=4,
+                amp_routing_mode="none",
+            )
+
+    gold_u0 = pair.member_0.unchanged_gold_json
+    gold_u1 = pair.member_1.unchanged_gold_json
+    wrong_u = '{"v":1,"items":[{"slot":"active_samples","kind":"count","value":1}],"evidence":[[0,64]]}'
+
+    # Case A: True retention (pre=gold, post=gold)
+    rec_a = _run_regime((gold_u0, gold_u1), (gold_u0, gold_u1))
+    assert rec_a["unchanged_intact_both_correct"] is True
+    assert rec_a["unchanged_after_swap_both_correct"] is True
+    assert rec_a["unchanged_still_correct_both"] is True
+    assert rec_a["unchanged_still_identical_both"] is True
+
+    # Case B: Consistent collapse (pre=wrong, post=exact same wrong) -> still_identical=True, still_correct=False!
+    rec_b = _run_regime((wrong_u, wrong_u), (wrong_u, wrong_u))
+    assert rec_b["unchanged_still_identical_both"] is True
+    assert rec_b["unchanged_still_correct_both"] is False
+    assert rec_b["unchanged_after_swap_both_correct"] is False
+
+    # Case C: Donor corrupts unchanged fact (pre=gold, post=wrong) -> after_swap != intact, still_identical=False!
+    rec_c = _run_regime((gold_u0, gold_u1), (wrong_u, wrong_u))
+    assert rec_c["unchanged_intact_both_correct"] is True
+    assert rec_c["unchanged_after_swap_both_correct"] is False
+    assert rec_c["unchanged_after_swap_both_correct"] != rec_c["unchanged_intact_both_correct"]
+    assert rec_c["unchanged_still_correct_both"] is False
+    assert rec_c["unchanged_still_identical_both"] is False
+
+
+def test_zero_variance_pearson_returns_none_and_nonzero_returns_float() -> None:
+    def _mk_state(dz_s: float, dz_t: float, tdiff: float) -> dict[str, Any]:
+        vs = torch.zeros(8, dtype=torch.float32); vs[0] = dz_s
+        vt = torch.zeros(8, dtype=torch.float32); vt[0] = dz_t
+        z0 = torch.zeros(8, dtype=torch.float32)
+        return {
+            "target_diff": tdiff,
+            "states_m0": {
+                "S": {sp: vs for sp in p15.PHASE1_5_STATE_SPACES},
+                "F": {
+                    "P": {sp: vt for sp in p15.PHASE1_5_STATE_SPACES},
+                    "A": {sp: vt for sp in p15.PHASE1_5_STATE_SPACES},
+                },
+            },
+            "states_m1": {
+                "S": {sp: z0 for sp in p15.PHASE1_5_STATE_SPACES},
+                "F": {
+                    "P": {sp: z0 for sp in p15.PHASE1_5_STATE_SPACES},
+                    "A": {sp: z0 for sp in p15.PHASE1_5_STATE_SPACES},
+                },
+            },
+        }
+
+    dev_recs = [_mk_state(2.0, 2.0, 2.0), _mk_state(3.0, 3.0, 3.0)]
+    probe = p15.fit_per_space_probe_directions(dev_recs, suffix_cond="F")
+
+    # (a) Zero-variance target_diff (like amplitude_ordering ±1 pairs) -> None / "N/A"
+    const_t = [_mk_state(2.0, 1.0, 2.0), _mk_state(3.0, 2.5, 2.0)]
+    rt_a = p15.evaluate_per_space_rt(const_t, probe, suffix_conditions=("F",))
+    a_cell = rt_a["resid"]["conditions"]["F"]["A"]
+    assert a_cell["reread_pearson_r"] is None
+    assert a_cell["reread_pearson_defined"] is False
+    assert a_cell["reread_pearson_reason"] == "undefined_zero_variance_target_diff"
+    assert '"reread_pearson_r": null' in json.dumps(a_cell)
+    md = p15._build_markdown_report({"mode": "test", "per_space_rt": rt_a})
+    assert "N/A" in md
+
+    # (b) Constant projection -> None
+    const_p = [_mk_state(2.0, 1.5, 1.0), _mk_state(3.0, 1.5, 3.0)]
+    rt_b = p15.evaluate_per_space_rt(const_p, probe, suffix_conditions=("F",))
+    assert rt_b["resid"]["conditions"]["F"]["A"]["reread_pearson_r"] is None
+    assert rt_b["resid"]["conditions"]["F"]["A"]["reread_pearson_reason"] == "undefined_zero_variance_reread_proj"
+
+    # (c) All near-zero denom -> R_t_* is None and coverage == 0.0
+    zero_d = [_mk_state(1e-9, 1.0, 1.0), _mk_state(1e-9, 2.0, 2.0)]
+    rt_c = p15.evaluate_per_space_rt(zero_d, probe, suffix_conditions=("F",))
+    c_cell = rt_c["resid"]["conditions"]["F"]["A"]
+    assert c_cell["n_valid_denom"] == 0
+    assert c_cell["valid_denom_coverage"] == 0.0
+    assert c_cell["R_t_median"] is None
+    assert c_cell["R_t_mean"] is None
+
+    # (d) Monotone varying target_diff & projection -> Pearson r ~ 1.0
+    mono = [_mk_state(2.0, 1.0, 1.0), _mk_state(3.0, 2.0, 2.0), _mk_state(4.0, 3.0, 3.0)]
+    rt_d = p15.evaluate_per_space_rt(mono, probe, suffix_conditions=("F",))
+    d_cell = rt_d["resid"]["conditions"]["F"]["A"]
+    assert d_cell["reread_pearson_defined"] is True
+    assert isinstance(d_cell["reread_pearson_r"], float)
+    assert abs(d_cell["reread_pearson_r"] - 1.0) < 1e-6
+
+
+def test_nan_finite_guards_ce_and_budget_ledger_and_swap_naming() -> None:
+    lm = torch.nn.Linear(8, 16, bias=False)
+    with pytest.raises(ValueError):
+        p15.compute_4span_ce_breakdown(lm, torch.full((1, 4, 8), float("nan")), [1, 2, 3, 4], ["template"] * 4)
+    with pytest.raises(ValueError):
+        p15.compute_4span_ce_breakdown(lm, torch.full((1, 4, 8), float("inf")), [1, 2, 3, 4], ["template"] * 4)
+
+    ledger = p15.BudgetLedger()
+    for bad in (float("nan"), float("inf"), float("-inf"), -1.0):
+        with pytest.raises(ValueError):
+            ledger.current_cost(bad)
+        with pytest.raises(ValueError):
+            ledger.can_start_batch("x", elapsed_s=bad, est_batch_s=10.0)
+        with pytest.raises(ValueError):
+            ledger.can_start_batch("x", elapsed_s=10.0, est_batch_s=bad)
+        with pytest.raises(ValueError):
+            ledger.to_dict(final_elapsed_s=bad)
+    with pytest.raises(ValueError):
+        ledger.can_start_batch("x", elapsed_s=0.0, est_batch_s=10.0, budget_cap_override_usd=float("nan"))
+
+    # Verify p1_host_free naming fix (waveform_swap_recipient_acc vs waveform_swap_donor_truth_acc, no swap_donor_acc)
+    dev_f = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev", num_pairs=4)
+    seal_f = p15.generate_phase1_5_frequency_suite("phase1_5_v2_sealed", num_pairs=8)
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    p0_p1 = p15.evaluate_p0_and_host_free_p1(
+        dev_panel=dev_f, sealed_panel=seal_f, frontend=fe, run_stress=False, probe_train_pairs=16, probe_epochs=2, dry_run_mode=True
+    )
+    hf = p0_p1["p1_host_free"]
+    assert hf["probe_train_split"] == "phase1_5_v2_probe_train"
+    assert "swap_donor_acc" not in hf
+    assert "waveform_swap_recipient_acc" in hf
+    assert "waveform_swap_donor_truth_acc" in hf
+
+
+def test_phase1_5_clean_v2_21_split_disjointness_and_seal_guards(tmp_path: Path) -> None:
+    audit_21 = p15.verify_phase1_5_all_split_disjointness()
+    assert audit_21["passed"] is True
+    assert audit_21["total_splits"] == 21
+    assert audit_21["total_pair_checks"] == 210
+    assert audit_21["namespace_pools_disjoint"] is True
+
+    legacy_seal = p15.generate_phase1_5_frequency_suite("phase1_5_sealed")
+    leg_pids = {p.pair_id for p in legacy_seal.pairs}
+    leg_pgs = {m.parent_group_id for p in legacy_seal.pairs for m in (p.member_0, p.member_1)}
+    leg_fs_fc = {(float(m.metadata.sample_rate_hz), float(m.metadata.center_freq_hz)) for p in legacy_seal.pairs for m in (p.member_0, p.member_1)}
+    leg_nv = {int(m.n_valid) for p in legacy_seal.pairs for m in (p.member_0, p.member_1)}
+
+    for v2_sp in ("phase1_5_v2_probe_train", "phase1_5_v2_dev", "phase1_5_v2_dev_micro", "phase1_5_v2_sealed"):
+        v2_p = p15.generate_phase1_5_frequency_suite(v2_sp, num_pairs=8)
+        assert not (leg_pids & {p.pair_id for p in v2_p.pairs})
+        assert not (leg_pgs & {m.parent_group_id for p in v2_p.pairs for m in (p.member_0, p.member_1)})
+        assert not (leg_fs_fc & {(float(m.metadata.sample_rate_hz), float(m.metadata.center_freq_hz)) for p in v2_p.pairs for m in (p.member_0, p.member_1)})
+        assert not (leg_nv & {int(m.n_valid) for p in v2_p.pairs for m in (p.member_0, p.member_1)})
+
+    # Hard-block legacy split & legacy results_phase1_5 under dev-micro and clean-rerun
+    for m_name in ("dev-micro", "clean-rerun"):
+        with pytest.raises(ValueError):
+            p15.run_phase1_5_diagnostic(dry_run=True, output_dir=tmp_path / "out", mode=m_name, split_namespace="phase1_5_legacy_v1")
+        with pytest.raises(ValueError):
+            p15.run_phase1_5_diagnostic(dry_run=True, output_dir=tmp_path / "results_phase1_5", mode=m_name)
+
+
+# ---------------------------------------------------------------------------
+# Test 10: Remediation 3 — Falsifiable JSON/Unit/Evidence Scorer & 3-Tier Oracle
+# ---------------------------------------------------------------------------
+
+
+def test_scorer_falsifiable_gold_units_wrong_sign_unit_and_missing_evidence() -> None:
+    dev_f = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev", num_pairs=8)
+    for pair in dev_f.pairs:
+        for m in (pair.member_0, pair.member_1):
+            det_gold = p15.score_decoded_json_detailed(
+                m.gold_json,
+                required_slots=m.required_slots,
+                targets=m.targets,
+                gold_evidence=m.gold_evidence,
+                window_total_samples=PAGE_SAMPLES,
+                sample_rate_hz=m.metadata.sample_rate_hz,
+            )
+            assert det_gold["schema_valid"] is True
+            assert det_gold["required_slots_match"] is True
+            assert det_gold["gold_evidence_match"] is True
+            assert det_gold["value_correct"] is True
+            assert det_gold["correct"] is True
+
+            # Cross-unit valid conversion (Hz <-> kHz, Hz -> MHz) -> 100% pass
+            pay = json.loads(m.gold_json)
+            val = float(pay["items"][0]["value"])
+            if m.unit == "Hz":
+                pay["items"][0]["value"] = val / 1000.0
+                pay["items"][0]["unit"] = "kHz"
+            else:
+                pay["items"][0]["value"] = val * 1000.0
+                pay["items"][0]["unit"] = "Hz"
+            det_cu = p15.score_decoded_json_detailed(
+                json.dumps(pay),
+                required_slots=m.required_slots,
+                targets=m.targets,
+                gold_evidence=m.gold_evidence,
+                window_total_samples=PAGE_SAMPLES,
+                sample_rate_hz=m.metadata.sample_rate_hz,
+            )
+            assert det_cu["correct"] is True
+
+    m_test = dev_f.pairs[0].member_0
+    base_pay = json.loads(m_test.gold_json)
+
+    # Wrong sign -> FAIL
+    bad_sign = json.loads(m_test.gold_json)
+    bad_sign["items"][0]["value"] = -float(bad_sign["items"][0]["value"])
+    det_bs = p15.score_decoded_json_detailed(
+        json.dumps(bad_sign), required_slots=m_test.required_slots, targets=m_test.targets,
+        gold_evidence=m_test.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m_test.metadata.sample_rate_hz,
+    )
+    assert det_bs["schema_valid"] is True and det_bs["gold_evidence_match"] is True and det_bs["value_correct"] is False and det_bs["correct"] is False
+
+    # Wrong unit -> FAIL
+    for bad_u in ("dB", "samples", "bogus"):
+        bu = json.loads(m_test.gold_json)
+        bu["items"][0]["unit"] = bad_u
+        det_bu = p15.score_decoded_json_detailed(
+            json.dumps(bu), required_slots=m_test.required_slots, targets=m_test.targets,
+            gold_evidence=m_test.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m_test.metadata.sample_rate_hz,
+        )
+        assert det_bu["value_correct"] is False and det_bu["correct"] is False
+
+    # Missing / empty / wrong evidence -> FAIL
+    empty_ev = dict(base_pay, evidence=[])
+    det_ee = p15.score_decoded_json_detailed(
+        json.dumps(empty_ev), required_slots=m_test.required_slots, targets=m_test.targets,
+        gold_evidence=m_test.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m_test.metadata.sample_rate_hz,
+    )
+    assert det_ee["evidence_nonempty"] is False and det_ee["gold_evidence_match"] is False and det_ee["correct"] is False
+
+    wrong_ev = dict(base_pay, evidence=[[0, 64]])
+    det_we = p15.score_decoded_json_detailed(
+        json.dumps(wrong_ev), required_slots=m_test.required_slots, targets=m_test.targets,
+        gold_evidence=m_test.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m_test.metadata.sample_rate_hz,
+    )
+    assert det_we["evidence_exact_match"] is False and det_we["gold_evidence_match"] is False and det_we["correct"] is False
+
+    # Slot mismatch -> FAIL
+    bad_slot = json.loads(m_test.gold_json)
+    bad_slot["items"][0]["slot"] = "wrong_slot"
+    det_sl = p15.score_decoded_json_detailed(
+        json.dumps(bad_slot), required_slots=m_test.required_slots, targets=m_test.targets,
+        gold_evidence=m_test.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m_test.metadata.sample_rate_hz,
+    )
+    assert det_sl["required_slots_match"] is False and det_sl["correct"] is False
+
+
+def test_oracle_non_short_circuit_per_member_recording(monkeypatch: pytest.MonkeyPatch) -> None:
+    torch.manual_seed(2029)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    pair = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev", num_pairs=4).pairs[0]
+    m0, m1 = pair.member_0, pair.member_1
+
+    calls: list[str] = []
+
+    def _mock_decode(*, session_p, max_new_tokens, **kw):
+        # Differentiate Tier 2 vs Tier 3 via max_new_tokens (Tier 2 <= 16, Tier 3 == 64)
+        if int(max_new_tokens) <= 16:
+            return {"text": "A", "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+        idx = len(calls)
+        calls.append(f"m{idx}")
+        if idx == 0:
+            # Member 0 fails (invalid JSON + max_new_tokens truncation)
+            return {"text": '{"v":1,"start_sample":0}', "token_ids": [10] * 64, "num_tokens": 64, "stop_reason": "max_new_tokens"}
+        # Member 1 succeeds!
+        return {"text": m1.gold_json, "token_ids": [10, 11], "num_tokens": 2, "stop_reason": "eos"}
+
+    monkeypatch.setattr(p15, "run_short_greedy_decode_with_info", _mock_decode)
+    ores = p15._eval_oracle_pair_3tier(
+        m0=m0,
+        m1=m1,
+        text_backbone=tb,
+        lm_head=tiny.lm_head,
+        embed_layer=tiny.get_input_embeddings(),
+        tokenizer=tok,
+        text_config=None,
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        gate_mode="frozen",
+        max_greedy_tokens=64,
+    )
+    assert calls == ["m0", "m1"]  # Non-short-circuit: m1 evaluated despite m0 failure!
+    assert ores["oracle_m0"]["tier3"]["correct"] is False
+    assert ores["oracle_m0"]["tier3"]["stop_reason"] == "max_new_tokens"
+    assert ores["oracle_m1"]["tier3"]["correct"] is True
+    assert ores["oracle_m1"]["tier3"]["stop_reason"] == "eos"
+    assert ores["oracle_m1"]["tier3"]["required_slots_match"] is True
+    assert ores["oracle_m1"]["tier3"]["gold_evidence_match"] is True
+    assert ores["tier3_both_correct"] is False
+
+    rec = {
+        "pair_id": pair.pair_id,
+        "freq_pair_type": pair.freq_pair_type,
+        "oracle_m0": ores["oracle_m0"],
+        "oracle_m1": ores["oracle_m1"],
+    }
+    agg = p15.aggregate_oracle_3tier_metrics([rec])
+    assert agg["overall"]["tier3_member_acc"] == 0.5
+    assert agg["overall"]["tier3_pair_both_correct_acc"] == 0.0
+    assert agg["overall"]["tier3_max_new_tokens_trunc_rate"] == 0.5
+
+
+def test_oracle_3tier_same_sign_cross_sign_and_bpe_disclosure() -> None:
+    torch.manual_seed(2030)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    # _TinyVocabTokenizer has merge_digraphs=(":-", 'Hz"') -> triggers BPE cross-sign merge!
+    dev_f = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev", num_pairs=4)
+    same_p = next(p for p in dev_f.pairs if p.freq_pair_type == "same_sign")
+    cross_p = next(p for p in dev_f.pairs if p.freq_pair_type == "cross_sign")
+
+    # Constant "A"-biased LM head: Tier 1a fwd>0 but swp<0 -> swap_consistent_correct MUST be False!
+    id_A = p15._tokenize_ids(tok, "A")[0]
+    id_B = p15._tokenize_ids(tok, "B")[0]
+
+    class _BiasALM(torch.nn.Module):
+        def forward(self, h: torch.Tensor) -> torch.Tensor:
+            out = torch.zeros((h.shape[0], h.shape[1], 512), dtype=torch.float32)
+            out[:, :, id_A] = 3.0
+            out[:, :, id_B] = -3.0
+            return out
+
+    recs = []
+    for p in (same_p, cross_p):
+        ores = p15._eval_oracle_pair_3tier(
+            m0=p.member_0,
+            m1=p.member_1,
+            text_backbone=tb,
+            lm_head=_BiasALM(),
+            embed_layer=tiny.get_input_embeddings(),
+            tokenizer=tok,
+            text_config=None,
+            device=torch.device("cpu"),
+            embed_dtype=torch.float32,
+            gate_mode="frozen",
+            max_greedy_tokens=4,
+        )
+        assert ores["tier1a_both_correct"] is False
+        recs.append({"pair_id": p.pair_id, "freq_pair_type": p.freq_pair_type, **ores})
+
+    agg = p15.aggregate_oracle_3tier_metrics(recs)
+    assert agg["subgroups"]["same_sign"]["n_pairs"] == 1
+    assert agg["subgroups"]["cross_sign"]["n_pairs"] == 1
+    assert agg["bpe_disclosure"]["bpe_cross_sign_merge_count"] >= 1
+
+
+# ---------------------------------------------------------------------------
+# Test 11: Remediation 4 — --mode dev-micro & --mode clean-rerun CLI & Sync
+# ---------------------------------------------------------------------------
+
+
+def test_cli_modes_dev_micro_and_clean_rerun_guardrails_and_dry_run(tmp_path: Path) -> None:
+    # 1. dev-micro validation rejections
+    with pytest.raises(ValueError):
+        launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--timeout-s", "601", "--dry-run"])
+    with pytest.raises(ValueError):
+        launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--delta-cap-usd", "0.41", "--dry-run"])
+    with pytest.raises(ValueError):
+        launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--include-amp-secondary", "--dry-run"])
+    with pytest.raises(ValueError):
+        launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--amp-secondary-auto", "--dry-run"])
+    with pytest.raises(ValueError):
+        launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--out-dir", "research/stage14_open_signal/results_phase1_5", "--dry-run"])
+    with pytest.raises(ValueError):
+        launcher_p15.parse_and_validate_args(["--mode", "clean-rerun", "--out-dir", "research/stage14_open_signal/results_phase1_5", "--dry-run"])
+
+    # 2. Valid dev-micro & clean-rerun arg parsing + wall_cap_s
+    args_dm = launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--dry-run"])
+    assert args_dm.timeout_s == 600
+    assert args_dm.delta_cap_usd == 0.40
+    assert Path(args_dm.out_dir).name == "results_phase1_5_dev_micro"
+    argv_dm = launcher_p15._build_remote_spa_argv(args_dm)
+    assert "--mode" in argv_dm and "dev-micro" in argv_dm
+    assert "--max-wall-time-s" in argv_dm and "480.0" in argv_dm
+
+    args_cr = launcher_p15.parse_and_validate_args(["--mode", "clean-rerun", "--dry-run"])
+    assert args_cr.timeout_s == 4200
+    assert args_cr.delta_cap_usd == 1.50
+    assert Path(args_cr.out_dir).name == "results_phase1_5_v2"
+
+    # 3. Launcher --dry-run exits 0 for all modes
+    assert launcher_p15.main(["--mode", "dev-micro", "--dry-run"]) == 0
+    assert launcher_p15.main(["--mode", "clean-rerun", "--dry-run"]) == 0
+    assert launcher_p15.main(["--dry-run"]) == 0
+
+    # 4. Parameterized _sync_outputs_from_volume
+    class _MockModeVol:
+        def __init__(self, files: dict[str, bytes]) -> None:
+            self._files = files
+
+        def listdir(self, prefix: str, recursive: bool = True):
+            p_norm = prefix.strip("/") + "/"
+            return [SimpleNamespace(path=k, size=len(v), type=1) for k, v in self._files.items() if k.startswith(p_norm)]
+
+        def read_file_into_fileobj(self, rel: str, wf) -> None:
+            wf.write(self._files[rel])
+
+    vol = _MockModeVol(
+        {
+            "results_phase1_5_dev_micro/phase1_5_dev_micro_report.json": b'{"ok": true}\n',
+            "results_phase1_5_dev_micro/phase1_5_dev_micro_report.md": b"# Micro\n",
+            "results_phase1_5_v2/phase1_5_host_spa_report.json": b'{"v2": true}\n',
+        }
+    )
+    dm_sync = tmp_path / "dm_sync"
+    s_dm = launcher_p15._sync_outputs_from_volume(work_vol=vol, out_dir=dm_sync, remote_results_subdir="results_phase1_5_dev_micro")
+    assert set(s_dm["downloaded_results"]) == {"phase1_5_dev_micro_report.json", "phase1_5_dev_micro_report.md"}
+
+    # 5. phase1_5_host_spa --mode dev-micro & --mode clean-rerun --dry-run
+    out_dm = tmp_path / "p15_dm"
+    assert p15.main(["--mode", "dev-micro", "--dry-run", "--output-dir", str(out_dm)]) == 0
+    assert (out_dm / "phase1_5_dev_micro_report.json").is_file()
+    assert (out_dm / "phase1_5_dev_micro_report.md").is_file()
+    dm_rep = json.loads((out_dm / "phase1_5_dev_micro_report.json").read_text(encoding="utf-8"))
+    assert dm_rep["run_profile"] == "dev-micro" and dm_rep["sealed_split"] is None
+
+    out_cr = tmp_path / "p15_cr"
+    assert p15.main(["--mode", "clean-rerun", "--dry-run", "--output-dir", str(out_cr)]) == 0
+    assert (out_cr / "phase1_5_host_spa_report.json").is_file()
+    cr_rep = json.loads((out_cr / "phase1_5_host_spa_report.json").read_text(encoding="utf-8"))
+    assert cr_rep["run_profile"] == "clean-rerun" and cr_rep["sealed_split"] == "phase1_5_v2_sealed"
