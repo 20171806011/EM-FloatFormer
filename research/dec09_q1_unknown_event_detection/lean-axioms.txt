@@ -1,0 +1,10 @@
+'UnknownEvent.risingDenomControlsDimension' depends on axioms: [propext, Quot.sound]
+'UnknownEvent.risingDenomStep' depends on axioms: [propext, Quot.sound]
+'UnknownEvent.productWeightOrder' does not depend on any axioms
+'UnknownEvent.oneReferenceTruncCdfFactor' depends on axioms: [propext]
+'UnknownEvent.betaOneFiniteMixtureFactor' depends on axioms: [propext]
+'UnknownEvent.marginalBudgetAtLeastOneSmall' depends on axioms: [propext, Quot.sound]
+'UnknownEvent.equalSlotMassSurvival' depends on axioms: [propext, Quot.sound]
+'UnknownEvent.greedySurvivalDominance' depends on axioms: [propext, Quot.sound]
+'UnknownEvent.noReferenceChanceBound' depends on axioms: [propext, Quot.sound]
+'UnknownEvent.positiveMomentPartialSumMonotone' depends on axioms: [propext]
