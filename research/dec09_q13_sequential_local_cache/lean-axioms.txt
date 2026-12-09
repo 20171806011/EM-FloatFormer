@@ -1,0 +1,12 @@
+'supportNonnegative' depends on axioms: [propext, Quot.sound]
+'supportConcat' depends on axioms: [propext, Quot.sound]
+'withoutIDAppend' depends on axioms: [propext]
+'withoutMissing' depends on axioms: [propext, Quot.sound]
+'wouldDeleteNonincreasing' depends on axioms: [propext, Quot.sound]
+'twoLayerNumeric' depends on axioms: [propext, Quot.sound]
+'twoLayerLeaveOneOut' depends on axioms: [propext, Quot.sound]
+'certifiedDrop' depends on axioms: [propext, Quot.sound]
+'highDropCertified' depends on axioms: [propext, Quot.sound]
+'lowDropNotCertified' depends on axioms: [propext, Quot.sound]
+'localUntouched' depends on axioms: [propext]
+'sameWinnerDifferentMute' does not depend on any axioms

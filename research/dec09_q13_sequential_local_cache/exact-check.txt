@@ -1,0 +1,4 @@
+two-layer support/mute: 16 parent shapes, 13632 exact named exclusions, 247 certificates and 320 below-gate controls
+short history/backtracking: 162 old-ID audits from an immutable table
+rational phase lattice: 5928 separation controls; 3456 near-inward/far-inward masked effects; 13824 unchanged top-one checks
+no captures, models, physical paths or energy measurements
