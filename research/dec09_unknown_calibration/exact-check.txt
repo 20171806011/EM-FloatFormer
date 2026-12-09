@@ -1,0 +1,10 @@
+No calibration: 4 equivalence classes, all unsafe. Calibration pilot: 8 equivalence classes, all safe.
+104 exact Bayes comparisons; 4,264 adaptively interleaved posterior states.
+m=0, n=2: uniform-prior exact Bayes risk adaptive=1/2, fixed=1/2
+m=1, n=2: uniform-prior exact Bayes risk adaptive=17009/49152, fixed=133/384
+m=2, n=2: uniform-prior exact Bayes risk adaptive=17009/49152, fixed=133/384
+m=3, n=1: uniform-prior exact Bayes risk adaptive=263/768, fixed=263/768
+m=1, n=3: uniform-prior exact Bayes risk adaptive=126547/393216, fixed=21991/65536
+Calibration error after 0, 1, 2, 3 reads: ['1/2', '1/4', '1/4', '5/32']
+Optimized fixed-allocation total-read exponents: adaptive 0.071920518113; fixed 0.047947012075.
+Early/late calibration four certified rates: [0.091279259548, 0.095894024151, 0.079112569924, 0.082766906605]
