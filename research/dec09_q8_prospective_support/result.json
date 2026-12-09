@@ -1,0 +1,647 @@
+{
+  "cttc": {
+    "f2450_snr0_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 17,
+          "descriptive_held_best_fixed_correct": 24,
+          "descriptive_two_outcome_oracle_correct": 28,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 4,
+          "neither_correct": 4,
+          "other_captures_fixed_correct": 24,
+          "plus_only": 7,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            239,
+            241
+          ]
+        },
+        {
+          "both_correct": 17,
+          "descriptive_held_best_fixed_correct": 21,
+          "descriptive_two_outcome_oracle_correct": 24,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 3,
+          "neither_correct": 8,
+          "other_captures_fixed_correct": 20,
+          "plus_only": 4,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            233,
+            228
+          ]
+        },
+        {
+          "both_correct": 17,
+          "descriptive_held_best_fixed_correct": 22,
+          "descriptive_two_outcome_oracle_correct": 25,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 3,
+          "neither_correct": 7,
+          "other_captures_fixed_correct": 20,
+          "plus_only": 5,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            218,
+            209
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 51,
+        "descriptive_held_best_fixed_correct": 67,
+        "descriptive_two_outcome_oracle_correct": 77,
+        "minus_only": 10,
+        "neither_correct": 19,
+        "other_captures_fixed_correct": 64,
+        "plus_only": 16,
+        "queries": 96
+      }
+    },
+    "f2450_snr10_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 31,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 1,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            229,
+            233
+          ]
+        },
+        {
+          "both_correct": 25,
+          "descriptive_held_best_fixed_correct": 28,
+          "descriptive_two_outcome_oracle_correct": 29,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 3,
+          "neither_correct": 3,
+          "other_captures_fixed_correct": 28,
+          "plus_only": 1,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            225,
+            223
+          ]
+        },
+        {
+          "both_correct": 21,
+          "descriptive_held_best_fixed_correct": 23,
+          "descriptive_two_outcome_oracle_correct": 25,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 2,
+          "neither_correct": 7,
+          "other_captures_fixed_correct": 23,
+          "plus_only": 2,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            215,
+            208
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 77,
+        "descriptive_held_best_fixed_correct": 83,
+        "descriptive_two_outcome_oracle_correct": 86,
+        "minus_only": 5,
+        "neither_correct": 10,
+        "other_captures_fixed_correct": 83,
+        "plus_only": 4,
+        "queries": 96
+      }
+    },
+    "f2450_snr20_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            228,
+            233
+          ]
+        },
+        {
+          "both_correct": 31,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 1,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            221,
+            218
+          ]
+        },
+        {
+          "both_correct": 19,
+          "descriptive_held_best_fixed_correct": 19,
+          "descriptive_two_outcome_oracle_correct": 19,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 13,
+          "other_captures_fixed_correct": 19,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            219,
+            212
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 82,
+        "descriptive_held_best_fixed_correct": 83,
+        "descriptive_two_outcome_oracle_correct": 83,
+        "minus_only": 1,
+        "neither_correct": 13,
+        "other_captures_fixed_correct": 83,
+        "plus_only": 0,
+        "queries": 96
+      }
+    },
+    "f433_snr0_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 30,
+          "descriptive_held_best_fixed_correct": 31,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 1,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 31,
+          "plus_only": 1,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            229,
+            234
+          ]
+        },
+        {
+          "both_correct": 24,
+          "descriptive_held_best_fixed_correct": 26,
+          "descriptive_two_outcome_oracle_correct": 28,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 2,
+          "neither_correct": 4,
+          "other_captures_fixed_correct": 26,
+          "plus_only": 2,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            227,
+            223
+          ]
+        },
+        {
+          "both_correct": 25,
+          "descriptive_held_best_fixed_correct": 27,
+          "descriptive_two_outcome_oracle_correct": 28,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 1,
+          "neither_correct": 4,
+          "other_captures_fixed_correct": 26,
+          "plus_only": 2,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            212,
+            204
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 79,
+        "descriptive_held_best_fixed_correct": 84,
+        "descriptive_two_outcome_oracle_correct": 88,
+        "minus_only": 4,
+        "neither_correct": 8,
+        "other_captures_fixed_correct": 83,
+        "plus_only": 5,
+        "queries": 96
+      }
+    },
+    "f433_snr10_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 31,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 1,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            229,
+            233
+          ]
+        },
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            221,
+            217
+          ]
+        },
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            206,
+            199
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 95,
+        "descriptive_held_best_fixed_correct": 96,
+        "descriptive_two_outcome_oracle_correct": 96,
+        "minus_only": 0,
+        "neither_correct": 0,
+        "other_captures_fixed_correct": 96,
+        "plus_only": 1,
+        "queries": 96
+      }
+    },
+    "f433_snr20_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            228,
+            233
+          ]
+        },
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            221,
+            217
+          ]
+        },
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            206,
+            199
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 96,
+        "descriptive_held_best_fixed_correct": 96,
+        "descriptive_two_outcome_oracle_correct": 96,
+        "minus_only": 0,
+        "neither_correct": 0,
+        "other_captures_fixed_correct": 96,
+        "plus_only": 0,
+        "queries": 96
+      }
+    },
+    "f708_snr0_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 10,
+          "descriptive_held_best_fixed_correct": 18,
+          "descriptive_two_outcome_oracle_correct": 26,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 8,
+          "neither_correct": 6,
+          "other_captures_fixed_correct": 18,
+          "plus_only": 8,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            242,
+            247
+          ]
+        },
+        {
+          "both_correct": 13,
+          "descriptive_held_best_fixed_correct": 20,
+          "descriptive_two_outcome_oracle_correct": 26,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 7,
+          "neither_correct": 6,
+          "other_captures_fixed_correct": 20,
+          "plus_only": 6,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            233,
+            230
+          ]
+        },
+        {
+          "both_correct": 12,
+          "descriptive_held_best_fixed_correct": 24,
+          "descriptive_two_outcome_oracle_correct": 26,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 12,
+          "neither_correct": 6,
+          "other_captures_fixed_correct": 14,
+          "plus_only": 2,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            214,
+            217
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 35,
+        "descriptive_held_best_fixed_correct": 62,
+        "descriptive_two_outcome_oracle_correct": 78,
+        "minus_only": 27,
+        "neither_correct": 18,
+        "other_captures_fixed_correct": 52,
+        "plus_only": 16,
+        "queries": 96
+      }
+    },
+    "f708_snr10_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            228,
+            233
+          ]
+        },
+        {
+          "both_correct": 30,
+          "descriptive_held_best_fixed_correct": 31,
+          "descriptive_two_outcome_oracle_correct": 31,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 1,
+          "neither_correct": 1,
+          "other_captures_fixed_correct": 31,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            222,
+            219
+          ]
+        },
+        {
+          "both_correct": 29,
+          "descriptive_held_best_fixed_correct": 30,
+          "descriptive_two_outcome_oracle_correct": 31,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 1,
+          "neither_correct": 1,
+          "other_captures_fixed_correct": 30,
+          "plus_only": 1,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            208,
+            201
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 91,
+        "descriptive_held_best_fixed_correct": 93,
+        "descriptive_two_outcome_oracle_correct": 94,
+        "minus_only": 2,
+        "neither_correct": 2,
+        "other_captures_fixed_correct": 93,
+        "plus_only": 1,
+        "queries": 96
+      }
+    },
+    "f708_snr20_QPSK": {
+      "held_capture_rows": 32,
+      "per_query": [
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "plus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 0,
+          "training_pairs": 256,
+          "training_window_success": [
+            228,
+            233
+          ]
+        },
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 1,
+          "training_pairs": 256,
+          "training_window_success": [
+            221,
+            217
+          ]
+        },
+        {
+          "both_correct": 32,
+          "descriptive_held_best_fixed_correct": 32,
+          "descriptive_two_outcome_oracle_correct": 32,
+          "fixed_from_other_captures": "minus",
+          "minus_only": 0,
+          "neither_correct": 0,
+          "other_captures_fixed_correct": 32,
+          "plus_only": 0,
+          "queries": 32,
+          "query": 2,
+          "training_pairs": 256,
+          "training_window_success": [
+            206,
+            199
+          ]
+        }
+      ],
+      "totals": {
+        "both_correct": 96,
+        "descriptive_held_best_fixed_correct": 96,
+        "descriptive_two_outcome_oracle_correct": 96,
+        "minus_only": 0,
+        "neither_correct": 0,
+        "other_captures_fixed_correct": 96,
+        "plus_only": 0,
+        "queries": 96
+      }
+    }
+  },
+  "cttc_total": {
+    "both_correct": 702,
+    "descriptive_held_best_fixed_correct": 760,
+    "descriptive_two_outcome_oracle_correct": 794,
+    "minus_only": 49,
+    "neither_correct": 70,
+    "other_captures_fixed_correct": 746,
+    "plus_only": 43,
+    "queries": 864
+  },
+  "panel_sizes": {
+    "f2450_snr0_QPSK": 32,
+    "f2450_snr10_QPSK": 32,
+    "f2450_snr20_QPSK": 32,
+    "f433_snr0_QPSK": 32,
+    "f433_snr10_QPSK": 32,
+    "f433_snr20_QPSK": 32,
+    "f708_snr0_QPSK": 32,
+    "f708_snr10_QPSK": 32,
+    "f708_snr20_QPSK": 32,
+    "ofdm": 32,
+    "pluto": 32
+  },
+  "pinned_sha256": {
+    "routing.py": "26cb2b8573db3a3f5831b42bc9c6cf36b2e0709efc799732ed8e45f9e2db05db",
+    "routing_data.py": "2e91956e5c625527ddf00d6bfefc988dcf70957bdfc693b6c2b05bc7a291355d",
+    "routing_host.json": "4bc092f7c17713de180a8106ebc114744c4da93e3c7a2099223c9a2316509f1a",
+    "routing_truth.json": "9f3c72be83e780eeca5fb5639509b53982990bbaf7fa8ef2274dec67e6a454e8"
+  },
+  "public_pretruth_fields": [
+    "id",
+    "fold",
+    "cache1",
+    "cache2"
+  ],
+  "separate_adjudication_fields": [
+    "id",
+    "target_positive_I",
+    "correct"
+  ],
+  "support": {
+    "actual_new_sensor_read_committed_prospectively": false,
+    "missing_actual_fresh_read": "choice commit time and one subsequently acquired allowed sensor observation; the retained pair is two prior logged samples",
+    "missing_strict_held_capture_predictor": "raw/independently precomputed prefix observables keyed to row, with group-clean training provenance; supplied caches use their own capture's training region",
+    "paired_logged_distinct_pilots_with_separate_payload_truth": true,
+    "strict_held_capture_retraining_of_new_waveform_rule": false,
+    "train_only_other_capture_fixed_baseline": true,
+    "within_capture_fit_held_packet_replay": true
+  }
+}
