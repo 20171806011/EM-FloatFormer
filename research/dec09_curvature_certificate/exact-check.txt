@@ -1,0 +1,3 @@
+exact noisy conditional interval vs closed form checks: 1008
+identical local pilots, midpoint with saturated third: -17/8 -7/4
+identical local pilots, midpoint with flat third: -17/8 17/8
