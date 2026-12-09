@@ -1,0 +1,436 @@
+{
+  "schema": "stage15_modal_dispatch_assertion_v1",
+  "sub_action": "phase1_5_host_spa",
+  "action_tag": "phase1_5_run_phase1_5",
+  "dispatch_eval": {
+    "passed": true,
+    "expected_backend": "fast_stack",
+    "fast_stack_status": "partial_fla_only",
+    "active_fast_kernels": {
+      "causal_conv1d_fn": false,
+      "causal_conv1d_update": false,
+      "torch_chunk_gated_delta_rule": true,
+      "torch_recurrent_gated_delta_rule": true
+    },
+    "routing_by_phase": {
+      "train_fwd_bwd": {
+        "linear_attn_calls": 48,
+        "op_calls": {
+          "causal_conv1d_fn": 48,
+          "causal_conv1d_update": 0,
+          "torch_chunk_gated_delta_rule": 48,
+          "torch_recurrent_gated_delta_rule": 0
+        },
+        "fallback_warnings": [],
+        "routing_passed": true
+      },
+      "prefill": {
+        "linear_attn_calls": 24,
+        "op_calls": {
+          "causal_conv1d_fn": 24,
+          "causal_conv1d_update": 0,
+          "torch_chunk_gated_delta_rule": 24,
+          "torch_recurrent_gated_delta_rule": 0
+        },
+        "fallback_warnings": [
+          "`causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel."
+        ],
+        "routing_passed": true
+      },
+      "decode_1tok": {
+        "linear_attn_calls": 48,
+        "op_calls": {
+          "causal_conv1d_fn": 0,
+          "causal_conv1d_update": 48,
+          "torch_chunk_gated_delta_rule": 0,
+          "torch_recurrent_gated_delta_rule": 48
+        },
+        "fallback_warnings": [
+          "`causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel."
+        ],
+        "routing_passed": true
+      }
+    },
+    "failures": []
+  },
+  "clean_bypass_parity": {
+    "passed": true,
+    "clean_bypass_max_abs_diff": 0.0
+  },
+  "trace_summary": {
+    "num_linear_attn_modules": 24,
+    "model_use_kernels": false,
+    "bindings": {
+      "causal_conv1d_fn": {
+        "op_name": "causal_conv1d_fn",
+        "callable_present": true,
+        "closure_found": true,
+        "is_new_implementation": false,
+        "is_fast_kernel": false,
+        "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "impl_qualname": "causal_conv1d_fn",
+        "expected_origin_prefix": "causal_conv1d"
+      },
+      "causal_conv1d_update": {
+        "op_name": "causal_conv1d_update",
+        "callable_present": true,
+        "closure_found": true,
+        "is_new_implementation": false,
+        "is_fast_kernel": false,
+        "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "impl_qualname": "causal_conv1d_update",
+        "expected_origin_prefix": "causal_conv1d"
+      },
+      "torch_chunk_gated_delta_rule": {
+        "op_name": "torch_chunk_gated_delta_rule",
+        "callable_present": true,
+        "closure_found": true,
+        "is_new_implementation": true,
+        "is_fast_kernel": true,
+        "impl_module": "fla.ops.gated_delta_rule.chunk",
+        "impl_qualname": "chunk_gated_delta_rule",
+        "expected_origin_prefix": "fla"
+      },
+      "torch_recurrent_gated_delta_rule": {
+        "op_name": "torch_recurrent_gated_delta_rule",
+        "callable_present": true,
+        "closure_found": true,
+        "is_new_implementation": true,
+        "is_fast_kernel": true,
+        "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+        "impl_qualname": "fused_recurrent_gated_delta_rule",
+        "expected_origin_prefix": "fla"
+      }
+    },
+    "active_fast_kernels": {
+      "causal_conv1d_fn": false,
+      "causal_conv1d_update": false,
+      "torch_chunk_gated_delta_rule": true,
+      "torch_recurrent_gated_delta_rule": true
+    },
+    "fast_stack_status": "partial_fla_only",
+    "phases": {
+      "prefill": {
+        "phase": "prefill",
+        "linear_attn_calls": 24,
+        "linear_attn_seq_lens": [],
+        "model_use_kernels": false,
+        "ops": {
+          "causal_conv1d_fn": {
+            "calls": 24,
+            "seq_lens": [
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192
+            ],
+            "is_fast_kernel": false,
+            "is_new_implementation": false,
+            "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "impl_qualname": "causal_conv1d_fn",
+            "closure_found": true
+          },
+          "causal_conv1d_update": {
+            "calls": 0,
+            "seq_lens": [],
+            "is_fast_kernel": false,
+            "is_new_implementation": false,
+            "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "impl_qualname": "causal_conv1d_update",
+            "closure_found": true
+          },
+          "torch_chunk_gated_delta_rule": {
+            "calls": 24,
+            "seq_lens": [
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108,
+              108
+            ],
+            "is_fast_kernel": true,
+            "is_new_implementation": true,
+            "impl_module": "fla.ops.gated_delta_rule.chunk",
+            "impl_qualname": "chunk_gated_delta_rule",
+            "closure_found": true
+          },
+          "torch_recurrent_gated_delta_rule": {
+            "calls": 0,
+            "seq_lens": [],
+            "is_fast_kernel": true,
+            "is_new_implementation": true,
+            "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+            "impl_qualname": "fused_recurrent_gated_delta_rule",
+            "closure_found": true
+          }
+        },
+        "fallback_warnings": [
+          "`causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel."
+        ]
+      },
+      "decode_1tok": {
+        "phase": "decode_1tok",
+        "linear_attn_calls": 48,
+        "linear_attn_seq_lens": [],
+        "model_use_kernels": false,
+        "ops": {
+          "causal_conv1d_fn": {
+            "calls": 0,
+            "seq_lens": [],
+            "is_fast_kernel": false,
+            "is_new_implementation": false,
+            "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "impl_qualname": "causal_conv1d_fn",
+            "closure_found": true
+          },
+          "causal_conv1d_update": {
+            "calls": 48,
+            "seq_lens": [
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192
+            ],
+            "is_fast_kernel": false,
+            "is_new_implementation": false,
+            "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "impl_qualname": "causal_conv1d_update",
+            "closure_found": true
+          },
+          "torch_chunk_gated_delta_rule": {
+            "calls": 0,
+            "seq_lens": [],
+            "is_fast_kernel": true,
+            "is_new_implementation": true,
+            "impl_module": "fla.ops.gated_delta_rule.chunk",
+            "impl_qualname": "chunk_gated_delta_rule",
+            "closure_found": true
+          },
+          "torch_recurrent_gated_delta_rule": {
+            "calls": 48,
+            "seq_lens": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "is_fast_kernel": true,
+            "is_new_implementation": true,
+            "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+            "impl_qualname": "fused_recurrent_gated_delta_rule",
+            "closure_found": true
+          }
+        },
+        "fallback_warnings": [
+          "`causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel."
+        ]
+      },
+      "train_fwd_bwd": {
+        "phase": "train_fwd_bwd",
+        "linear_attn_calls": 48,
+        "linear_attn_seq_lens": [],
+        "model_use_kernels": false,
+        "ops": {
+          "causal_conv1d_fn": {
+            "calls": 48,
+            "seq_lens": [
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192,
+              8192
+            ],
+            "is_fast_kernel": false,
+            "is_new_implementation": false,
+            "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "impl_qualname": "causal_conv1d_fn",
+            "closure_found": true
+          },
+          "causal_conv1d_update": {
+            "calls": 0,
+            "seq_lens": [],
+            "is_fast_kernel": false,
+            "is_new_implementation": false,
+            "impl_module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "impl_qualname": "causal_conv1d_update",
+            "closure_found": true
+          },
+          "torch_chunk_gated_delta_rule": {
+            "calls": 48,
+            "seq_lens": [
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160,
+              160
+            ],
+            "is_fast_kernel": true,
+            "is_new_implementation": true,
+            "impl_module": "fla.ops.gated_delta_rule.chunk",
+            "impl_qualname": "chunk_gated_delta_rule",
+            "closure_found": true
+          },
+          "torch_recurrent_gated_delta_rule": {
+            "calls": 0,
+            "seq_lens": [],
+            "is_fast_kernel": true,
+            "is_new_implementation": true,
+            "impl_module": "fla.ops.gated_delta_rule.fused_recurrent",
+            "impl_qualname": "fused_recurrent_gated_delta_rule",
+            "closure_found": true
+          }
+        },
+        "fallback_warnings": []
+      }
+    }
+  }
+}

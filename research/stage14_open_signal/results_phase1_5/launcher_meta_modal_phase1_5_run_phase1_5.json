@@ -1,0 +1,49 @@
+{
+  "schema": "phase1_5_modal_launcher_meta_v1",
+  "sub_action": "run_phase1_5",
+  "action_tag": "phase1_5_run_phase1_5",
+  "gpu": "L4",
+  "timeout_s": 4200,
+  "delta_cap_usd": 1.5,
+  "billing_cap_usd": 27.5,
+  "compute_delta_usd": 0.59,
+  "delta_within_cap": true,
+  "billing_after_within_cap": true,
+  "started_utc": "2026-12-09T14:09:30.847646+00:00",
+  "finished_utc": "2026-12-09T14:49:54.775491+00:00",
+  "remote_rc": 0,
+  "remote_exception": null,
+  "downloaded_results": [
+    "dispatch_assertion_phase1_5_run_phase1_5.json",
+    "gpu_info_phase1_5_phase1_5_run_phase1_5.json",
+    "phase1_5_host_spa_report.json",
+    "phase1_5_host_spa_report.md"
+  ],
+  "skipped_files": [],
+  "container_check": {
+    "lingering_containers": 0,
+    "containers": [],
+    "lingering_apps": 0,
+    "running_apps": [],
+    "clean": true
+  },
+  "billing_before": {
+    "metered_cost_usd": 21.008474,
+    "volumes_cost_usd": 1.157894,
+    "free_storage_usd": -1.157894,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 19.85058,
+    "cap_usd": 27.5,
+    "delta_cap_usd": 1.5,
+    "headroom_usd": 7.64942,
+    "within_cap": true
+  },
+  "billing_after": {
+    "metered_cost_usd": 21.598474,
+    "volumes_cost_usd": 1.157894,
+    "free_storage_usd": -1.157894,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 20.44058
+  },
+  "launcher_rc": 0
+}
