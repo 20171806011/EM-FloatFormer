@@ -1,0 +1,7 @@
+arbitrary-depth finite replay: 1023 words x 8 baseline recordings x 2 output powers
+16 lawful non-null anchored twins; ordered provenance bins = 4 (H then D), 8 (D then H)
+2046 parent-word relative-edit controls invariant to common phase
+independent exact conflict coloring: 201 noise radii in three objectives
+signed read: numeric 2 always; H then D 2/4; D then H 2/4/6/8
+unsigned noiseless: numeric 2; H then D 2; D then H 4
+synthetic samples only; never opened a real or sealed recording
