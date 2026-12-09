@@ -1,0 +1,9 @@
+'CrossReceiver.signedGain' depends on axioms: [propext, Quot.sound]
+'CrossReceiver.splitRawMoment' depends on axioms: [propext, Quot.sound]
+'CrossReceiver.uncertainWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossReceiver.blendScaled' depends on axioms: [propext, Quot.sound]
+'CrossReceiver.exchange' does not depend on any axioms
+'CrossReceiver.swapTwice' does not depend on any axioms
+'CrossReceiver.finiteRawAndWitness' does not depend on any axioms
+'CrossReceiver.finiteRisks' does not depend on any axioms
+'CrossReceiver.rationalWorstGuard' depends on axioms: [propext, Quot.sound]
