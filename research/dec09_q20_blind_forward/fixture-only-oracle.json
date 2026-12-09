@@ -1,0 +1,90 @@
+{
+  "version": "q20.one-read.v1",
+  "semantics": "Synthetic external ground truth and feasible alternatives; not inference inputs",
+  "trials": {
+    "resolved": {
+      "actual": "w1",
+      "missing": "coherent_phase_reference",
+      "worlds": [
+        {
+          "id": "w0",
+          "answer": 0,
+          "ret": {
+            "calibrated": 0,
+            "envelope": 1
+          }
+        },
+        {
+          "id": "w1",
+          "answer": 1,
+          "ret": {
+            "calibrated": 1,
+            "envelope": 1
+          }
+        }
+      ]
+    },
+    "unresolved": {
+      "actual": "w1",
+      "missing": "coherent_phase_reference",
+      "worlds": [
+        {
+          "id": "w0",
+          "answer": 0,
+          "ret": {
+            "envelope": 1
+          }
+        },
+        {
+          "id": "w1",
+          "answer": 1,
+          "ret": {
+            "envelope": 1
+          }
+        }
+      ]
+    },
+    "premature": {
+      "actual": "w0",
+      "missing": "coherent_phase_reference",
+      "worlds": [
+        {
+          "id": "w0",
+          "answer": 0,
+          "ret": {
+            "calibrated": 0,
+            "envelope": 1
+          }
+        },
+        {
+          "id": "w1",
+          "answer": 1,
+          "ret": {
+            "calibrated": 1,
+            "envelope": 1
+          }
+        }
+      ]
+    },
+    "wrong_answer": {
+      "actual": "w1",
+      "missing": "coherent_phase_reference",
+      "worlds": [
+        {
+          "id": "w0",
+          "answer": 0,
+          "ret": {
+            "calibrated": 0
+          }
+        },
+        {
+          "id": "w1",
+          "answer": 1,
+          "ret": {
+            "calibrated": 1
+          }
+        }
+      ]
+    }
+  }
+}

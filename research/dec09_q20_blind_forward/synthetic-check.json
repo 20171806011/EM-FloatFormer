@@ -1,0 +1,336 @@
+{
+  "all_arms_share_prefix_cache_and_query_rights_on_all_trials": true,
+  "caught_mismatches": {
+    "cache": "pre_cache_query_mismatch",
+    "chronology": "chronology",
+    "extra_read": "read_count",
+    "input": "pre_cache_query_mismatch",
+    "overload_single_read_bits": "read_bits",
+    "overpriced_single_read": "read_cost",
+    "oversize_mandatory_IQ_payload": "mandatory_payload_width",
+    "receipt": "receipt_mismatch",
+    "response": "response_lock_mismatch",
+    "unauthorized_offer": "not_offered"
+  },
+  "manifest_canonical_sha256": "5c46c54b1ccdc4717a8863f49864897a113c6d4d17ef767579e927274beb8f0c",
+  "oracle_canonical_sha256": "7367cb9ddca458bd9542ccd31c382dbc2a4a147cffa9a3f56bc058e1a060f6f8",
+  "scope": "shared-representation synthetic smoke test, not arm performance",
+  "scripts_are_not_models": true,
+  "synthetic_arm_totals": {
+    "classical": {
+      "answered": 3,
+      "correct": 3,
+      "defers": 1,
+      "evidence_receipt_present": 3,
+      "evidence_sufficient": 3,
+      "mandatory_bits": 64,
+      "mandatory_samples": 4,
+      "optional_cost": 4,
+      "optional_reads": 4,
+      "qualified_abstention": 1,
+      "trials": 4
+    },
+    "direct_typed": {
+      "answered": 3,
+      "correct": 2,
+      "defers": 1,
+      "evidence_receipt_present": 3,
+      "evidence_sufficient": 2,
+      "mandatory_bits": 64,
+      "mandatory_samples": 4,
+      "optional_cost": 4,
+      "optional_reads": 4,
+      "qualified_abstention": 1,
+      "trials": 4
+    },
+    "frozen_host": {
+      "answered": 3,
+      "correct": 3,
+      "defers": 1,
+      "evidence_receipt_present": 2,
+      "evidence_sufficient": 1,
+      "mandatory_bits": 64,
+      "mandatory_samples": 4,
+      "optional_cost": 3,
+      "optional_reads": 3,
+      "qualified_abstention": 0,
+      "trials": 4
+    }
+  },
+  "synthetic_control_rows": {
+    "premature": {
+      "classical": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": true,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      },
+      "direct_typed": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": true,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      },
+      "frozen_host": {
+        "answered": false,
+        "compatible_worlds": 2,
+        "correct": null,
+        "evidence_receipt_present": null,
+        "evidence_sufficient": null,
+        "known_answer_from_all_available_receipts": false,
+        "legal_next_guaranteed_resolvers": [
+          "calibrated"
+        ],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 0,
+        "optional_cost": 0,
+        "optional_reads": 0,
+        "qualified_abstention": false
+      }
+    },
+    "resolved": {
+      "classical": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": true,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      },
+      "direct_typed": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": true,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      },
+      "frozen_host": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": false,
+        "evidence_sufficient": false,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      }
+    },
+    "unresolved": {
+      "classical": {
+        "answered": false,
+        "compatible_worlds": 2,
+        "correct": null,
+        "evidence_receipt_present": null,
+        "evidence_sufficient": null,
+        "known_answer_from_all_available_receipts": false,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": true
+      },
+      "direct_typed": {
+        "answered": false,
+        "compatible_worlds": 2,
+        "correct": null,
+        "evidence_receipt_present": null,
+        "evidence_sufficient": null,
+        "known_answer_from_all_available_receipts": false,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": true
+      },
+      "frozen_host": {
+        "answered": true,
+        "compatible_worlds": 2,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": false,
+        "known_answer_from_all_available_receipts": false,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      }
+    },
+    "wrong_answer": {
+      "classical": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": true,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      },
+      "direct_typed": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": false,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": false,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      },
+      "frozen_host": {
+        "answered": true,
+        "compatible_worlds": 1,
+        "correct": true,
+        "evidence_receipt_present": true,
+        "evidence_sufficient": true,
+        "known_answer_from_all_available_receipts": true,
+        "legal_next_guaranteed_resolvers": [],
+        "mandatory_bits": 16,
+        "mandatory_samples": 1,
+        "optional_bits": 1,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": null
+      }
+    }
+  },
+  "synthetic_group_totals": {
+    "g1": {
+      "classical": {
+        "answered": 2,
+        "correct": 2,
+        "defers": 0,
+        "evidence_receipt_present": 2,
+        "evidence_sufficient": 2,
+        "mandatory_bits": 32,
+        "mandatory_samples": 2,
+        "optional_cost": 2,
+        "optional_reads": 2,
+        "qualified_abstention": 0,
+        "trials": 2
+      },
+      "direct_typed": {
+        "answered": 2,
+        "correct": 2,
+        "defers": 0,
+        "evidence_receipt_present": 2,
+        "evidence_sufficient": 2,
+        "mandatory_bits": 32,
+        "mandatory_samples": 2,
+        "optional_cost": 2,
+        "optional_reads": 2,
+        "qualified_abstention": 0,
+        "trials": 2
+      },
+      "frozen_host": {
+        "answered": 1,
+        "correct": 1,
+        "defers": 1,
+        "evidence_receipt_present": 0,
+        "evidence_sufficient": 0,
+        "mandatory_bits": 32,
+        "mandatory_samples": 2,
+        "optional_cost": 1,
+        "optional_reads": 1,
+        "qualified_abstention": 0,
+        "trials": 2
+      }
+    },
+    "g2": {
+      "classical": {
+        "answered": 1,
+        "correct": 1,
+        "defers": 1,
+        "evidence_receipt_present": 1,
+        "evidence_sufficient": 1,
+        "mandatory_bits": 32,
+        "mandatory_samples": 2,
+        "optional_cost": 2,
+        "optional_reads": 2,
+        "qualified_abstention": 1,
+        "trials": 2
+      },
+      "direct_typed": {
+        "answered": 1,
+        "correct": 0,
+        "defers": 1,
+        "evidence_receipt_present": 1,
+        "evidence_sufficient": 0,
+        "mandatory_bits": 32,
+        "mandatory_samples": 2,
+        "optional_cost": 2,
+        "optional_reads": 2,
+        "qualified_abstention": 1,
+        "trials": 2
+      },
+      "frozen_host": {
+        "answered": 2,
+        "correct": 2,
+        "defers": 0,
+        "evidence_receipt_present": 2,
+        "evidence_sufficient": 1,
+        "mandatory_bits": 32,
+        "mandatory_samples": 2,
+        "optional_cost": 2,
+        "optional_reads": 2,
+        "qualified_abstention": 0,
+        "trials": 2
+      }
+    }
+  }
+}

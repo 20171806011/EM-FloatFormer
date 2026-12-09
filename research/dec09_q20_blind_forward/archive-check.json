@@ -1,0 +1,159 @@
+{
+  "cttc_group_counts": {
+    "f2450_snr0_QPSK": {
+      "fixed_minus_correct": 61,
+      "fixed_only_correct": 8,
+      "questions": 96,
+      "route_differs": 51,
+      "score_oracle_not_comparable": 77,
+      "two_bit_correct_not_comparable": 62,
+      "typed_onebit_correct": 64,
+      "typed_only_correct": 11
+    },
+    "f2450_snr10_QPSK": {
+      "fixed_minus_correct": 82,
+      "fixed_only_correct": 4,
+      "questions": 96,
+      "route_differs": 64,
+      "score_oracle_not_comparable": 86,
+      "two_bit_correct_not_comparable": 81,
+      "typed_onebit_correct": 80,
+      "typed_only_correct": 2
+    },
+    "f2450_snr20_QPSK": {
+      "fixed_minus_correct": 83,
+      "fixed_only_correct": 1,
+      "questions": 96,
+      "route_differs": 27,
+      "score_oracle_not_comparable": 83,
+      "two_bit_correct_not_comparable": 82,
+      "typed_onebit_correct": 82,
+      "typed_only_correct": 0
+    },
+    "f433_snr0_QPSK": {
+      "fixed_minus_correct": 83,
+      "fixed_only_correct": 4,
+      "questions": 96,
+      "route_differs": 86,
+      "score_oracle_not_comparable": 88,
+      "two_bit_correct_not_comparable": 83,
+      "typed_onebit_correct": 82,
+      "typed_only_correct": 3
+    },
+    "f433_snr10_QPSK": {
+      "fixed_minus_correct": 95,
+      "fixed_only_correct": 0,
+      "questions": 96,
+      "route_differs": 52,
+      "score_oracle_not_comparable": 96,
+      "two_bit_correct_not_comparable": 95,
+      "typed_onebit_correct": 95,
+      "typed_only_correct": 0
+    },
+    "f433_snr20_QPSK": {
+      "fixed_minus_correct": 96,
+      "fixed_only_correct": 0,
+      "questions": 96,
+      "route_differs": 0,
+      "score_oracle_not_comparable": 96,
+      "two_bit_correct_not_comparable": 96,
+      "typed_onebit_correct": 96,
+      "typed_only_correct": 0
+    },
+    "f708_snr0_QPSK": {
+      "fixed_minus_correct": 62,
+      "fixed_only_correct": 11,
+      "questions": 96,
+      "route_differs": 36,
+      "score_oracle_not_comparable": 78,
+      "two_bit_correct_not_comparable": 57,
+      "typed_onebit_correct": 56,
+      "typed_only_correct": 5
+    },
+    "f708_snr10_QPSK": {
+      "fixed_minus_correct": 93,
+      "fixed_only_correct": 1,
+      "questions": 96,
+      "route_differs": 66,
+      "score_oracle_not_comparable": 94,
+      "two_bit_correct_not_comparable": 93,
+      "typed_onebit_correct": 93,
+      "typed_only_correct": 1
+    },
+    "f708_snr20_QPSK": {
+      "fixed_minus_correct": 96,
+      "fixed_only_correct": 0,
+      "questions": 96,
+      "route_differs": 0,
+      "score_oracle_not_comparable": 96,
+      "two_bit_correct_not_comparable": 96,
+      "typed_onebit_correct": 96,
+      "typed_only_correct": 0
+    }
+  },
+  "cttc_total": {
+    "fixed_minus_correct": 751,
+    "fixed_only_correct": 29,
+    "questions": 864,
+    "route_differs": 382,
+    "score_oracle_not_comparable": 794,
+    "two_bit_correct_not_comparable": 745,
+    "typed_onebit_correct": 744,
+    "typed_only_correct": 22
+  },
+  "documented_old_encoder_samples": {
+    "known_reference": [
+      0
+    ],
+    "unknown_complex_symbols": [
+      16,
+      20,
+      24
+    ]
+  },
+  "envelope_comparability_checks": {
+    "fixed_minus_on_shared_inputs": [],
+    "invalid_count_selected_pilot_but_omit_target": [
+      "fixed_target_iq_samples"
+    ],
+    "invalid_hindsight_utility_comparison": [
+      "pre_query_truth_visible"
+    ],
+    "invalid_label_replay_as_live": [
+      "stage"
+    ],
+    "invalid_native_two_bit_comparison": [
+      "pre_query_cache_bits"
+    ],
+    "typed_onebit_on_shared_inputs": []
+  },
+  "evidence_or_qualified_abstention_scored_from_archive": false,
+  "new_arm_predictions_from_a_host": 0,
+  "old_prefix_samples_or_decoder_IQ_emitted_in_this_archive": false,
+  "optional_pilot_positions": [
+    126,
+    127
+  ],
+  "rights_per_question": {
+    "candidate_pilot_reads_max": 1,
+    "fixed_target_iq_samples": 1,
+    "pre_query_cache_bits": 1,
+    "pre_query_truth_visible": false,
+    "stage": "logged passive replay; routing only",
+    "train_context": "same-capture prefit one-bit codebook, frozen and shared"
+  },
+  "scope": "paired role-matched offers/cache at routing stage only, not old full pipelines or a classical/host showdown",
+  "selection_uses_logged_outcomes": false,
+  "shared_new_target_sample_positions": [
+    135,
+    167,
+    199
+  ],
+  "source_sha256": {
+    "routing.py": "26cb2b8573db3a3f5831b42bc9c6cf36b2e0709efc799732ed8e45f9e2db05db",
+    "routing_data.py": "2e91956e5c625527ddf00d6bfefc988dcf70957bdfc693b6c2b05bc7a291355d",
+    "routing_host.json": "4bc092f7c17713de180a8106ebc114744c4da93e3c7a2099223c9a2316509f1a",
+    "routing_truth.json": "9f3c72be83e780eeca5fb5639509b53982990bbaf7fa8ef2274dec67e6a454e8"
+  },
+  "unable_to_certify": "raw old sample equality between original pipelines, post-read payload receipts, and any model host outcome"
+}
