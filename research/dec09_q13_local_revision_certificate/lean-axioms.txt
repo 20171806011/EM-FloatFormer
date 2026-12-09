@@ -1,0 +1,10 @@
+'LocalRevision.gain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.strict_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.only_cap_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.no_late_strict_equal_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.two_strict_signs_require_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.unchanged_joint_witness_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.no_caps_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.same_feedback_opposite_certificates' does not depend on any axioms
+'LocalRevision.weak_metadata_cannot_certify_lineage' does not depend on any axioms
+'LocalRevision.midpoint_separates' depends on axioms: [propext, Classical.choice, Quot.sound]

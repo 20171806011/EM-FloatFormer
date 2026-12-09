@@ -1,0 +1,4 @@
+guard vs exact bounded truth cells: 200475 ; both strict signs require nesting in 390 settings; equal-cap nulls: 1065
+same old joint-support check: 30401 ; common gain 3.5 gives (+,+) vs (-,-); gain 1.5 valid vs inconsistent
+common-offset cache clique: sealed threshold conflicts 29260 ; n=2..56 exact gains
+synthetic mathematical replay only; no physical source or host scores
