@@ -1,0 +1,4 @@
+upper residue decoding: 750 panels, 57750 exact points, 5838 compatible same-label pairs
+lower common reports: 200 exact packings, 10702 total source points, largest 2145; 25787 exact sampled separated pairs
+circle tangent / thickness / exact bisector / full disk crossover controls: PASS
+synthetic exact arithmetic only; no captures, model, native contract run, or energy test
