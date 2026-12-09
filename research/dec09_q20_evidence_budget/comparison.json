@@ -1,0 +1,1179 @@
+{
+  "common_three_way_blind_results": 0,
+  "comparisons": [
+    {
+      "arms": [
+        {
+          "consumption": "one declared 34-byte native viewport; intervention varies by arm; actual internal cache not metered",
+          "execution": "native_frozen_host",
+          "id": "S3"
+        },
+        {
+          "consumption": "one declared 34-byte native viewport; intervention varies by arm; actual internal cache not metered",
+          "execution": "native_frozen_host",
+          "id": "A5_swapped"
+        },
+        {
+          "consumption": "one declared 34-byte native viewport; intervention varies by arm; actual internal cache not metered",
+          "execution": "native_frozen_host",
+          "id": "A5_erased_keep_flags"
+        },
+        {
+          "consumption": "one declared 34-byte native viewport; intervention varies by arm; actual internal cache not metered",
+          "execution": "native_frozen_host",
+          "id": "A5_erased"
+        },
+        {
+          "consumption": "one declared 34-byte native viewport; intervention varies by arm; actual internal cache not metered",
+          "execution": "direct_rule",
+          "id": "A3"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "no optional measurement",
+        "comparison_kind": "archived_protocol_arms",
+        "native_wire": "34-byte wire, 32 physical + 2 full status",
+        "persisted_state": "not an audited memory cap",
+        "prequery": "published native packet plus query",
+        "question_or_calibration": "Qwen3.5-4B frozen backbone with trained local gate; report separate from A3",
+        "scorer_only": "protocol truth and format check"
+      },
+      "coverage": [
+        {
+          "eligible": 256,
+          "excluded": 0,
+          "exclusion": "format failures retained as failures",
+          "parent": "stage10:gate1_opaque_panel",
+          "scored": 256
+        }
+      ],
+      "endpoint": "exact native output incl. grammar",
+      "evidence_class": "historical_native_host",
+      "fit_parents": null,
+      "group_sizes_reported": false,
+      "held_parents": null,
+      "host_observed": true,
+      "id": "stage10_gate1",
+      "identified": [
+        "official Gate 1 stop for this host/protocol",
+        "historical packet-erasure and whole-donor response contrasts"
+      ],
+      "not_identified": [
+        "complete status-matched single-coordinate effect",
+        "independently calibrated lab/RF truth",
+        "general host limitation"
+      ],
+      "oracle": {
+        "adjudicates": "blind protocol truth and A3 on canonical packet; original-record and donor truth distinct",
+        "does_not_adjudicate": "verified raw capture lineage or a physically sourced full-status counterfactual",
+        "kind": "native_packet_rule"
+      },
+      "per_run_lineage_verified": false,
+      "result": {
+        "arm_metrics": {
+          "A3": {
+            "ans_correct": 256,
+            "format_failures": 0,
+            "full_correct": 256,
+            "n": 256
+          },
+          "A5_erased": {
+            "ans_correct": 1,
+            "format_failures": 180,
+            "full_correct": 1,
+            "n": 256
+          },
+          "A5_erased_keep_flags": {
+            "ans_correct": 3,
+            "format_failures": 161,
+            "full_correct": 1,
+            "n": 256
+          },
+          "A5_swapped": {
+            "ans_correct": 69,
+            "format_failures": 53,
+            "full_correct": 25,
+            "n": 256
+          },
+          "S3": {
+            "ans_correct": 66,
+            "format_failures": 63,
+            "full_correct": 24,
+            "n": 256
+          }
+        },
+        "checkpoint": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "donor_dual_truth": {
+          "full_correct_against_donor": 19,
+          "full_correct_against_original": 25
+        },
+        "full_status_matched_swaps": [
+          58,
+          256
+        ],
+        "model": "Qwen/Qwen3.5-4B",
+        "verdict": "GATE1_STOP"
+      },
+      "sources": [
+        "stage_gate",
+        "stage_overlap",
+        "stage_native_aggregate",
+        "stage_verdict"
+      ],
+      "study": "stage10"
+    },
+    {
+      "arms": [
+        {
+          "consumption": "exact 34-byte wire; old coordinate intervention; identical safe vector and full flags",
+          "execution": "model_free_native_codec",
+          "id": "matched_shape"
+        },
+        {
+          "consumption": "same wire width, matched nuisance-only change",
+          "execution": "model_free_native_codec",
+          "id": "irrelevant_nuisance"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "no reads",
+        "comparison_kind": "synthetic_control",
+        "native_wire": "34-byte native carrier",
+        "persisted_state": "not part of this contrast",
+        "prequery": "one dev seed and controlled preimage, no source-file join",
+        "question_or_calibration": "same P1 in all four cells",
+        "scorer_only": "construction and signed predicate"
+      },
+      "coverage": [
+        {
+          "eligible": 4,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "stage10:dev_synthetic_four_cells",
+          "scored": 4
+        }
+      ],
+      "endpoint": "wire-level controlled feasibility",
+      "evidence_class": "codec_synthetic_dev",
+      "fit_parents": null,
+      "group_sizes_reported": true,
+      "held_parents": null,
+      "host_observed": false,
+      "id": "stage10_native_shape",
+      "identified": [
+        "valid fixed-status on-wire relevant/irrelevant contrast",
+        "non-neural typed oracle can return distinct answers"
+      ],
+      "not_identified": [
+        "any host behavior",
+        "acquisition realism",
+        "physical provenance"
+      ],
+      "oracle": {
+        "adjudicates": "native frozen U5/A3 arithmetic checked against separate signed-integer predicate",
+        "does_not_adjudicate": "observed RF event, missing host response or source-linked shape producer",
+        "kind": "synthetic_dual_calculation"
+      },
+      "per_run_lineage_verified": false,
+      "result": {
+        "equal_safe_bytes_and_full_flags": true,
+        "host_run_count": 0,
+        "nuisance_pair_count": 2,
+        "target_pair_count": 2,
+        "wire_target_changed_positions": [
+          2
+        ]
+      },
+      "sources": [
+        "stage_shape"
+      ],
+      "study": "stage10"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "later_scalar_reads": 1,
+            "persisted_bytes": 15,
+            "scalar_unit": "uncalibrated archive RSS",
+            "visible": "8\u00d76 indexed processed RSS; fit opposite date only"
+          },
+          "execution": "model_free",
+          "id": "fixed"
+        },
+        {
+          "consumption": {
+            "later_scalar_reads": 1,
+            "persisted_bytes": 15,
+            "scalar_unit": "uncalibrated archive RSS",
+            "visible": "8\u00d76 indexed processed RSS; fit opposite date only"
+          },
+          "execution": "model_free",
+          "id": "routed"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "one non-target source scalar per isolated target",
+        "comparison_kind": "equal_declared_cost",
+        "native_wire": "not a native wire test",
+        "persisted_state": 15,
+        "prequery": "48 processed RSS scalars; no held suffix exposed",
+        "question_or_calibration": "frozen common slope table",
+        "scorer_only": "target suffix value"
+      },
+      "coverage": [
+        {
+          "eligible": 390,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:3a255d7153ee8d79eacf34404cd22ecc73e3be172e1620da59256f06b2016f12",
+          "scored": 390
+        },
+        {
+          "eligible": 438,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:7dacc1d806f4cfc446dc6e3532eed82ff29da5be008714d2f94b45dd59e91b7d",
+          "scored": 438
+        },
+        {
+          "eligible": 12,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:f7a3149a43fea086fbd5e46fddf24bb5b9feb524a6400f9f5e1c1508737cc541",
+          "scored": 12
+        },
+        {
+          "eligible": 558,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:eedee279d3d559374f571433c67210ae3ec2a8c0557a224094da26e729ac086d",
+          "scored": 558
+        },
+        {
+          "eligible": 408,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:70ee206925f2db5a5112f6b55cfcc9281c020c1aa45107535958f6eab26721ee",
+          "scored": 408
+        },
+        {
+          "eligible": 384,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:27ac9f25f2726b51a54bd9444f6ddfe14e9ab6cd85a97feb766993e5dc9e6e5d",
+          "scored": 384
+        },
+        {
+          "eligible": 444,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:e4d2444b8b33219d901df7503382fce90f1ed57541ffbe477fc4c8f29d0f2226",
+          "scored": 444
+        },
+        {
+          "eligible": 468,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:1dbf242dd74c61bee0a0af59eb61894c33cf088c8c138b3e2c16f6e4a7148e50",
+          "scored": 468
+        },
+        {
+          "eligible": 468,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:15afdd2f8769dc8e8eb649a7d6fbaca35b1aaf98dcf3627d3fb71ccb148433be",
+          "scored": 468
+        },
+        {
+          "eligible": 438,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:417d276695e451b82f372b5d8251a203f05435d6d813833eb510b7d5af0fbaec",
+          "scored": 438
+        },
+        {
+          "eligible": 420,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:f0c99d1e2581f94079922e45c4538e3a862e2dc845f6118d8c38625fe78c710a",
+          "scored": 420
+        },
+        {
+          "eligible": 384,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:e562b6e3e93a7601c27c0ca3474b7123f02714de7204ab6aeedcd7374c92c1c5",
+          "scored": 384
+        },
+        {
+          "eligible": 360,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:5be815569f57939bf55729ea56ff8046c07c03059ee35dd3392556ab4e19b510",
+          "scored": 360
+        }
+      ],
+      "endpoint": "per-parent weighted RSS MSE",
+      "evidence_class": "whole_parent_archive_replay",
+      "fit_parents": [],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "powder:member:3a255d7153ee8d79eacf34404cd22ecc73e3be172e1620da59256f06b2016f12",
+        "powder:member:7dacc1d806f4cfc446dc6e3532eed82ff29da5be008714d2f94b45dd59e91b7d",
+        "powder:member:f7a3149a43fea086fbd5e46fddf24bb5b9feb524a6400f9f5e1c1508737cc541",
+        "powder:member:eedee279d3d559374f571433c67210ae3ec2a8c0557a224094da26e729ac086d",
+        "powder:member:70ee206925f2db5a5112f6b55cfcc9281c020c1aa45107535958f6eab26721ee",
+        "powder:member:27ac9f25f2726b51a54bd9444f6ddfe14e9ab6cd85a97feb766993e5dc9e6e5d",
+        "powder:member:e4d2444b8b33219d901df7503382fce90f1ed57541ffbe477fc4c8f29d0f2226",
+        "powder:member:1dbf242dd74c61bee0a0af59eb61894c33cf088c8c138b3e2c16f6e4a7148e50",
+        "powder:member:15afdd2f8769dc8e8eb649a7d6fbaca35b1aaf98dcf3627d3fb71ccb148433be",
+        "powder:member:417d276695e451b82f372b5d8251a203f05435d6d813833eb510b7d5af0fbaec",
+        "powder:member:f0c99d1e2581f94079922e45c4538e3a862e2dc845f6118d8c38625fe78c710a",
+        "powder:member:e562b6e3e93a7601c27c0ca3474b7123f02714de7204ab6aeedcd7374c92c1c5",
+        "powder:member:5be815569f57939bf55729ea56ff8046c07c03059ee35dd3392556ab4e19b510"
+      ],
+      "host_observed": false,
+      "id": "powder_routing",
+      "identified": [
+        "two routing policies compared at fixed recorded information budget",
+        "date mean benefit insufficient for universal per-parent no-harm"
+      ],
+      "not_identified": [
+        "synchronized fresh measurement",
+        "energy comparison",
+        "query-general host ability"
+      ],
+      "oracle": {
+        "adjudicates": "same recorded target-receiver suffix scalar under same archive key",
+        "does_not_adjudicate": "simultaneity of independent hardware clocks or external physical quantity",
+        "kind": "held_recorded_target"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "by_date": {
+          "2022-04-25": {
+            "avg_mse_archive_RSS_squared": {
+              "cache": 13.8232700653,
+              "fixed": 15.476221045,
+              "routed": 13.246941144,
+              "same_route_previous_key": 13.2388246051
+            },
+            "cache_regression_parent_count": 2,
+            "fixed_regression_parent_count": 1,
+            "forecasts": 840,
+            "full_parents": 3
+          },
+          "2022-11-23": {
+            "avg_mse_archive_RSS_squared": {
+              "cache": 26.849874885,
+              "fixed": 39.3072272293,
+              "routed": 35.0771317412,
+              "same_route_previous_key": 34.6229964853
+            },
+            "cache_regression_parent_count": 9,
+            "fixed_regression_parent_count": 2,
+            "forecasts": 4332,
+            "full_parents": 10
+          }
+        },
+        "each_fold_fits_other_date": {
+          "2022-04-25": [
+            "powder:member:eedee279d3d559374f571433c67210ae3ec2a8c0557a224094da26e729ac086d",
+            "powder:member:70ee206925f2db5a5112f6b55cfcc9281c020c1aa45107535958f6eab26721ee",
+            "powder:member:27ac9f25f2726b51a54bd9444f6ddfe14e9ab6cd85a97feb766993e5dc9e6e5d",
+            "powder:member:e4d2444b8b33219d901df7503382fce90f1ed57541ffbe477fc4c8f29d0f2226",
+            "powder:member:1dbf242dd74c61bee0a0af59eb61894c33cf088c8c138b3e2c16f6e4a7148e50",
+            "powder:member:15afdd2f8769dc8e8eb649a7d6fbaca35b1aaf98dcf3627d3fb71ccb148433be",
+            "powder:member:417d276695e451b82f372b5d8251a203f05435d6d813833eb510b7d5af0fbaec",
+            "powder:member:f0c99d1e2581f94079922e45c4538e3a862e2dc845f6118d8c38625fe78c710a",
+            "powder:member:e562b6e3e93a7601c27c0ca3474b7123f02714de7204ab6aeedcd7374c92c1c5",
+            "powder:member:5be815569f57939bf55729ea56ff8046c07c03059ee35dd3392556ab4e19b510"
+          ],
+          "2022-11-23": [
+            "powder:member:3a255d7153ee8d79eacf34404cd22ecc73e3be172e1620da59256f06b2016f12",
+            "powder:member:7dacc1d806f4cfc446dc6e3532eed82ff29da5be008714d2f94b45dd59e91b7d",
+            "powder:member:f7a3149a43fea086fbd5e46fddf24bb5b9feb524a6400f9f5e1c1508737cc541"
+          ]
+        },
+        "folds_reuse_the_other_fold_as_training": true,
+        "verdict": "NO_GO"
+      },
+      "sources": [
+        "powder",
+        "powder_commit"
+      ],
+      "study": "powder"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "later_scalar_reads": 1,
+            "persisted_bytes": 15,
+            "scalar_unit": "uncalibrated archive RSS",
+            "visible": "8\u00d76 indexed processed RSS; fit opposite date only"
+          },
+          "execution": "model_free",
+          "id": "routed"
+        },
+        {
+          "consumption": {
+            "later_scalar_reads": 0,
+            "persisted_bytes": 15,
+            "scalar_unit": "uncalibrated archive RSS",
+            "visible": "8\u00d76 indexed processed RSS; fit opposite date only"
+          },
+          "execution": "model_free",
+          "id": "keep_cache"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "routed has one, cache ablates it",
+        "comparison_kind": "offered_context_read_ablation",
+        "native_wire": "not a native wire test",
+        "persisted_state": 15,
+        "prequery": "same 48 processed RSS scalars",
+        "question_or_calibration": "same retained record and score panel",
+        "scorer_only": "target suffix value"
+      },
+      "coverage": [
+        {
+          "eligible": 390,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:3a255d7153ee8d79eacf34404cd22ecc73e3be172e1620da59256f06b2016f12",
+          "scored": 390
+        },
+        {
+          "eligible": 438,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:7dacc1d806f4cfc446dc6e3532eed82ff29da5be008714d2f94b45dd59e91b7d",
+          "scored": 438
+        },
+        {
+          "eligible": 12,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:f7a3149a43fea086fbd5e46fddf24bb5b9feb524a6400f9f5e1c1508737cc541",
+          "scored": 12
+        },
+        {
+          "eligible": 558,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:eedee279d3d559374f571433c67210ae3ec2a8c0557a224094da26e729ac086d",
+          "scored": 558
+        },
+        {
+          "eligible": 408,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:70ee206925f2db5a5112f6b55cfcc9281c020c1aa45107535958f6eab26721ee",
+          "scored": 408
+        },
+        {
+          "eligible": 384,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:27ac9f25f2726b51a54bd9444f6ddfe14e9ab6cd85a97feb766993e5dc9e6e5d",
+          "scored": 384
+        },
+        {
+          "eligible": 444,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:e4d2444b8b33219d901df7503382fce90f1ed57541ffbe477fc4c8f29d0f2226",
+          "scored": 444
+        },
+        {
+          "eligible": 468,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:1dbf242dd74c61bee0a0af59eb61894c33cf088c8c138b3e2c16f6e4a7148e50",
+          "scored": 468
+        },
+        {
+          "eligible": 468,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:15afdd2f8769dc8e8eb649a7d6fbaca35b1aaf98dcf3627d3fb71ccb148433be",
+          "scored": 468
+        },
+        {
+          "eligible": 438,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:417d276695e451b82f372b5d8251a203f05435d6d813833eb510b7d5af0fbaec",
+          "scored": 438
+        },
+        {
+          "eligible": 420,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:f0c99d1e2581f94079922e45c4538e3a862e2dc845f6118d8c38625fe78c710a",
+          "scored": 420
+        },
+        {
+          "eligible": 384,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:e562b6e3e93a7601c27c0ca3474b7123f02714de7204ab6aeedcd7374c92c1c5",
+          "scored": 384
+        },
+        {
+          "eligible": 360,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "powder:member:5be815569f57939bf55729ea56ff8046c07c03059ee35dd3392556ab4e19b510",
+          "scored": 360
+        }
+      ],
+      "endpoint": "per-parent weighted RSS MSE",
+      "evidence_class": "whole_parent_archive_replay",
+      "fit_parents": [],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "powder:member:3a255d7153ee8d79eacf34404cd22ecc73e3be172e1620da59256f06b2016f12",
+        "powder:member:7dacc1d806f4cfc446dc6e3532eed82ff29da5be008714d2f94b45dd59e91b7d",
+        "powder:member:f7a3149a43fea086fbd5e46fddf24bb5b9feb524a6400f9f5e1c1508737cc541",
+        "powder:member:eedee279d3d559374f571433c67210ae3ec2a8c0557a224094da26e729ac086d",
+        "powder:member:70ee206925f2db5a5112f6b55cfcc9281c020c1aa45107535958f6eab26721ee",
+        "powder:member:27ac9f25f2726b51a54bd9444f6ddfe14e9ab6cd85a97feb766993e5dc9e6e5d",
+        "powder:member:e4d2444b8b33219d901df7503382fce90f1ed57541ffbe477fc4c8f29d0f2226",
+        "powder:member:1dbf242dd74c61bee0a0af59eb61894c33cf088c8c138b3e2c16f6e4a7148e50",
+        "powder:member:15afdd2f8769dc8e8eb649a7d6fbaca35b1aaf98dcf3627d3fb71ccb148433be",
+        "powder:member:417d276695e451b82f372b5d8251a203f05435d6d813833eb510b7d5af0fbaec",
+        "powder:member:f0c99d1e2581f94079922e45c4538e3a862e2dc845f6118d8c38625fe78c710a",
+        "powder:member:e562b6e3e93a7601c27c0ca3474b7123f02714de7204ab6aeedcd7374c92c1c5",
+        "powder:member:5be815569f57939bf55729ea56ff8046c07c03059ee35dd3392556ab4e19b510"
+      ],
+      "host_observed": false,
+      "id": "powder_cache_reference",
+      "identified": [
+        "same targets, measurable optional-read harm under this policy"
+      ],
+      "not_identified": [
+        "equal consumed reads",
+        "new-capture freshness",
+        "universal avoid-reading claim"
+      ],
+      "oracle": {
+        "adjudicates": "same recorded target-receiver suffix scalar under same archive key",
+        "does_not_adjudicate": "simultaneity of independent hardware clocks or external physical quantity",
+        "kind": "held_recorded_target"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "by_date": {
+          "2022-04-25": {
+            "avg_mse_archive_RSS_squared": {
+              "cache": 13.8232700653,
+              "fixed": 15.476221045,
+              "routed": 13.246941144,
+              "same_route_previous_key": 13.2388246051
+            },
+            "cache_regression_parent_count": 2,
+            "fixed_regression_parent_count": 1,
+            "forecasts": 840,
+            "full_parents": 3
+          },
+          "2022-11-23": {
+            "avg_mse_archive_RSS_squared": {
+              "cache": 26.849874885,
+              "fixed": 39.3072272293,
+              "routed": 35.0771317412,
+              "same_route_previous_key": 34.6229964853
+            },
+            "cache_regression_parent_count": 9,
+            "fixed_regression_parent_count": 2,
+            "forecasts": 4332,
+            "full_parents": 10
+          }
+        },
+        "cache_worse_for_routed_parents": 11
+      },
+      "sources": [
+        "powder",
+        "powder_commit"
+      ],
+      "study": "powder"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "geometry": "same visible pose",
+            "north_power_scalars": 1,
+            "north_summary": "same-record or locked permutation"
+          },
+          "execution": "model_free",
+          "id": "north_residual"
+        },
+        {
+          "consumption": {
+            "geometry": "same visible pose",
+            "north_power_scalars": 1,
+            "north_summary": "same-record or locked permutation"
+          },
+          "execution": "model_free",
+          "id": "north_residual_shuffled"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "one scalar from same or frozen shuffled North view",
+        "comparison_kind": "equal_declared_cost",
+        "native_wire": "no native shared wire cap",
+        "persisted_state": "not established by the pinned aggregate",
+        "prequery": "shared fit/reference table and held pose",
+        "question_or_calibration": "same fixed open-fit residual regressor",
+        "scorer_only": "held South same-frame power"
+      },
+      "coverage": [
+        {
+          "eligible": 32,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "darus-3831:dc32",
+          "scored": 32
+        },
+        {
+          "eligible": 32,
+          "excluded": 3,
+          "exclusion": "position support only",
+          "parent": "darus-3831:dc42",
+          "scored": 29
+        }
+      ],
+      "endpoint": "South relative log power RMSE",
+      "evidence_class": "held_parent_excerpt",
+      "fit_parents": [
+        "darus-3831:dc31",
+        "darus-3831:dc41"
+      ],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "darus-3831:dc32",
+        "darus-3831:dc42"
+      ],
+      "host_observed": false,
+      "id": "dichasus_matched_vs_shuffled",
+      "identified": [
+        "packet pairing matters on blocker excerpt but not on the open repeat"
+      ],
+      "not_identified": [
+        "whole-record score",
+        "RF clock or phase cause",
+        "independent environments as replicates"
+      ],
+      "oracle": {
+        "adjudicates": "same-frame South relative log power, independent of prediction input",
+        "does_not_adjudicate": "calibrated phase, absolute power, new hardware, or obstacle cause",
+        "kind": "held_sensor_view"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "by_parent": {
+          "dc32": {
+            "eight_ordinal_groups_covered": true,
+            "nonchronological_steps": 9,
+            "ranking_eligibility": [
+              5,
+              16
+            ],
+            "rmse_relative_dB": {
+              "north_residual": 5.3278117938,
+              "north_residual_shuffled": 5.6389519566,
+              "position_only": 4.3784609214,
+              "shared_additive": 5.030343378
+            }
+          },
+          "dc42": {
+            "eight_ordinal_groups_covered": true,
+            "nonchronological_steps": 8,
+            "ranking_eligibility": [
+              10,
+              14
+            ],
+            "rmse_relative_dB": {
+              "north_residual": 5.3860357782,
+              "north_residual_shuffled": 5.2497395429,
+              "position_only": 4.4119211603,
+              "shared_additive": 5.4967969438
+            }
+          }
+        },
+        "verdict": "NO_GO"
+      },
+      "sources": [
+        "dcxx",
+        "dcxx_split"
+      ],
+      "study": "dichasus"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "geometry": "same visible pose",
+            "north_power_scalars": 1,
+            "north_summary": "same-record or locked permutation"
+          },
+          "execution": "model_free",
+          "id": "north_residual"
+        },
+        {
+          "consumption": {
+            "geometry": "same visible pose",
+            "north_power_scalars": 0,
+            "north_summary": "none"
+          },
+          "execution": "model_free",
+          "id": "position_only"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "one North scalar vs no North scalar",
+        "comparison_kind": "offered_context_read_ablation",
+        "native_wire": "no native shared wire cap",
+        "persisted_state": "not established by the pinned aggregate",
+        "prequery": "same visible pose and fitting representations",
+        "question_or_calibration": "fixed pose-only reference or fixed positive-information model",
+        "scorer_only": "held South same-frame power"
+      },
+      "coverage": [
+        {
+          "eligible": 32,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "darus-3831:dc32",
+          "scored": 32
+        },
+        {
+          "eligible": 32,
+          "excluded": 3,
+          "exclusion": "position support only",
+          "parent": "darus-3831:dc42",
+          "scored": 29
+        }
+      ],
+      "endpoint": "South relative log power RMSE",
+      "evidence_class": "held_parent_excerpt",
+      "fit_parents": [
+        "darus-3831:dc31",
+        "darus-3831:dc41"
+      ],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "darus-3831:dc32",
+        "darus-3831:dc42"
+      ],
+      "host_observed": false,
+      "id": "dichasus_position_reference",
+      "identified": [
+        "extra North scalar failed to beat pose-only on either locked excerpt"
+      ],
+      "not_identified": [
+        "matched consumed budget",
+        "failure of all transfer algorithms",
+        "calibrated absolute phase"
+      ],
+      "oracle": {
+        "adjudicates": "same-frame South relative log power, independent of prediction input",
+        "does_not_adjudicate": "calibrated phase, absolute power, new hardware, or obstacle cause",
+        "kind": "held_sensor_view"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "by_parent": {
+          "dc32": {
+            "eight_ordinal_groups_covered": true,
+            "nonchronological_steps": 9,
+            "ranking_eligibility": [
+              5,
+              16
+            ],
+            "rmse_relative_dB": {
+              "north_residual": 5.3278117938,
+              "north_residual_shuffled": 5.6389519566,
+              "position_only": 4.3784609214,
+              "shared_additive": 5.030343378
+            }
+          },
+          "dc42": {
+            "eight_ordinal_groups_covered": true,
+            "nonchronological_steps": 8,
+            "ranking_eligibility": [
+              10,
+              14
+            ],
+            "rmse_relative_dB": {
+              "north_residual": 5.3860357782,
+              "north_residual_shuffled": 5.2497395429,
+              "position_only": 4.4119211603,
+              "shared_additive": 5.4967969438
+            }
+          }
+        },
+        "verdict": "NO_GO"
+      },
+      "sources": [
+        "dcxx",
+        "dcxx_split"
+      ],
+      "study": "dichasus"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "directional_CFR_complex_samples": 320,
+            "selectable_read": "not part of this contrast"
+          },
+          "execution": "model_free",
+          "id": "correct_pair"
+        },
+        {
+          "consumption": {
+            "directional_CFR_complex_samples": 320,
+            "selectable_read": "not part of this contrast"
+          },
+          "execution": "model_free",
+          "id": "wrong_conjugation"
+        },
+        {
+          "consumption": {
+            "directional_CFR_complex_samples": 320,
+            "selectable_read": "not part of this contrast"
+          },
+          "execution": "model_free",
+          "id": "reverse_amplitude_only"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "no selectable reread",
+        "comparison_kind": "equal_declared_cost",
+        "native_wire": "not a shared native wire",
+        "persisted_state": "not part of this contrast",
+        "prequery": "160 complex per physical direction per matched exchange",
+        "question_or_calibration": "exact same two sweeps, equal pointwise magnitudes",
+        "scorer_only": "none for coherence; convention from publisher"
+      },
+      "coverage": [
+        {
+          "eligible": 441,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "mcpd-18153931:1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+          "scored": 441
+        },
+        {
+          "eligible": 403,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "mcpd-18153931:0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74",
+          "scored": 403
+        }
+      ],
+      "endpoint": "lag-one phase coherence",
+      "evidence_class": "paired_same_record_processing",
+      "fit_parents": [],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "mcpd-18153931:1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+        "mcpd-18153931:0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74"
+      ],
+      "host_observed": false,
+      "id": "mcpd_phase",
+      "identified": [
+        "correct handling raises phase consistency relative to equal-magnitude controls"
+      ],
+      "not_identified": [
+        "independent range truth",
+        "physical generalization or new acquisitions"
+      ],
+      "oracle": {
+        "adjudicates": "publisher conjugation convention and within-sweep adjacent coherence",
+        "does_not_adjudicate": "absolute phase, range correctness, or independent metrology",
+        "kind": "predeclared_manipulation"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "2": {
+          "coherence_medians": {
+            "correct_pair": 0.9931781597048975,
+            "reverse_amplitude_only": 0.4729789818236649,
+            "wrong_conjugation": 0.3911169296473963
+          },
+          "sweeps": 441
+        },
+        "3": {
+          "coherence_medians": {
+            "correct_pair": 0.9926064692138128,
+            "reverse_amplitude_only": 0.3905186633360848,
+            "wrong_conjugation": 0.5334229455559857
+          },
+          "sweeps": 403
+        }
+      },
+      "sources": [
+        "mcpd",
+        "mcpd_meta"
+      ],
+      "study": "mcpd"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "directional_contributors": 160,
+            "fit_corrected_CFR_complex_tones": 80
+          },
+          "execution": "model_free",
+          "id": "one_term"
+        },
+        {
+          "consumption": {
+            "directional_contributors": 160,
+            "fit_corrected_CFR_complex_tones": 80
+          },
+          "execution": "model_free",
+          "id": "three_terms"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "no selectable reread",
+        "comparison_kind": "equal_declared_cost",
+        "native_wire": "not a native shared wire",
+        "persisted_state": "not part of this contrast",
+        "prequery": "matched exchange with fixed inversion",
+        "question_or_calibration": "one or three fitted terms; same input, different model capacity",
+        "scorer_only": "80 held odd corrected tones"
+      },
+      "coverage": [
+        {
+          "eligible": 441,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "mcpd-18153931:1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+          "scored": 441
+        },
+        {
+          "eligible": 403,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "mcpd-18153931:0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74",
+          "scored": 403
+        }
+      ],
+      "endpoint": "odd-tone normalized squared complex prediction error",
+      "evidence_class": "paired_same_record_processing",
+      "fit_parents": [],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "mcpd-18153931:1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+        "mcpd-18153931:0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74"
+      ],
+      "host_observed": false,
+      "id": "mcpd_prediction",
+      "identified": [
+        "fixed richer model predicts unconsumed frequencies better after correcting frame"
+      ],
+      "not_identified": [
+        "number of true paths",
+        "generalization to unseen hardware or app",
+        "independent new physical observations"
+      ],
+      "oracle": {
+        "adjudicates": "same sweep withheld odd CFR tones after fixed conjugation",
+        "does_not_adjudicate": "independent capture, true propagation paths or absolute range",
+        "kind": "held_frequency"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "2": {
+          "odd_frequency_normalized_squared_loss_medians": {
+            "one_term_odd_nmse_sq": 0.36747566206410465,
+            "three_term_odd_nmse_sq": 0.1357613215047668
+          },
+          "sweeps": 441
+        },
+        "3": {
+          "odd_frequency_normalized_squared_loss_medians": {
+            "one_term_odd_nmse_sq": 0.39588457186509796,
+            "three_term_odd_nmse_sq": 0.12207292143300129
+          },
+          "sweeps": 403
+        }
+      },
+      "sources": [
+        "mcpd",
+        "mcpd_meta"
+      ],
+      "study": "mcpd"
+    },
+    {
+      "arms": [
+        {
+          "consumption": {
+            "directional_contributors": 160,
+            "fit_corrected_CFR_complex_tones": 80
+          },
+          "execution": "model_free",
+          "id": "one_term"
+        },
+        {
+          "consumption": {
+            "directional_contributors": 160,
+            "fit_corrected_CFR_complex_tones": 80
+          },
+          "execution": "model_free",
+          "id": "three_terms"
+        }
+      ],
+      "budget": {
+        "allowed_postreveal": "no selectable reread",
+        "comparison_kind": "equal_declared_cost",
+        "native_wire": "not a native shared wire",
+        "persisted_state": "not part of this contrast",
+        "prequery": "matched exchange with fixed inversion",
+        "question_or_calibration": "one or three fitted terms; same input, different model capacity",
+        "scorer_only": "external physical separation (not allocated to predictor)"
+      },
+      "coverage": [
+        {
+          "eligible": 441,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "mcpd-18153931:1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+          "scored": 441
+        },
+        {
+          "eligible": 403,
+          "excluded": 0,
+          "exclusion": "none",
+          "parent": "mcpd-18153931:0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74",
+          "scored": 403
+        }
+      ],
+      "endpoint": "independent separation \u00b10.75 m yes/no",
+      "evidence_class": "paired_same_record_processing",
+      "fit_parents": [],
+      "group_sizes_reported": true,
+      "held_parents": [
+        "mcpd-18153931:1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+        "mcpd-18153931:0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74"
+      ],
+      "host_observed": false,
+      "id": "mcpd_external_range",
+      "identified": [
+        "better spectral fit did not rescue 4-m physical range on these groups"
+      ],
+      "not_identified": [
+        "independent campaign replication",
+        "ground truth for specific reflection",
+        "causal exclusivity of residual error"
+      ],
+      "oracle": {
+        "adjudicates": "separately declared physical fixture separation; fixed documented 1.8 m correction",
+        "does_not_adjudicate": "individual reflection attribution; separate calibration receipt not released",
+        "kind": "published_external_geometry"
+      },
+      "per_run_lineage_verified": true,
+      "result": {
+        "2": {
+          "physical_distance_m": 3.0,
+          "range_hits_within_0p75m": [
+            441,
+            441
+          ],
+          "sweeps": 441
+        },
+        "3": {
+          "physical_distance_m": 4.0,
+          "range_hits_within_0p75m": [
+            0,
+            0
+          ],
+          "sweeps": 403
+        }
+      },
+      "sources": [
+        "mcpd",
+        "mcpd_meta"
+      ],
+      "study": "mcpd"
+    }
+  ],
+  "global_rank_or_score": null,
+  "schema": "emff_q20_existing_aggregate_envelopes_v1",
+  "source_pins": {
+    "dcxx": {
+      "commit": "29e5e77ce5ff500fe58c42d3c88109d29b798480",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/29e5e77ce5ff500fe58c42d3c88109d29b798480/research/dec09_q16_dcxx_held_excerpts/result.json",
+      "path": "research/dec09_q16_dcxx_held_excerpts/result.json",
+      "raw_sha256": "19115c9c3175a20cd9f2a547fe8bf5d65cecf978e664dbe532f514e8ce7d32c6"
+    },
+    "dcxx_split": {
+      "commit": "29e5e77ce5ff500fe58c42d3c88109d29b798480",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/29e5e77ce5ff500fe58c42d3c88109d29b798480/research/dec09_q16_dcxx_held_excerpts/split-readiness.json",
+      "path": "research/dec09_q16_dcxx_held_excerpts/split-readiness.json",
+      "raw_sha256": "fd43e9de877b787d35749b357a41c51efe79acb68c482b298a10c97594583e53"
+    },
+    "mcpd": {
+      "commit": "1538f6bb517119bf61fbadb92052edac3a074b5b",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/1538f6bb517119bf61fbadb92052edac3a074b5b/research/dec09_mcpd_power_phase_audit/result.json",
+      "path": "research/dec09_mcpd_power_phase_audit/result.json",
+      "raw_sha256": "c8e466e07656a747750ceb3c70a0acd7dbd604d3ae2f9a07a2e2965bc25bcddf"
+    },
+    "mcpd_meta": {
+      "commit": "1538f6bb517119bf61fbadb92052edac3a074b5b",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/1538f6bb517119bf61fbadb92052edac3a074b5b/research/dec09_mcpd_power_phase_audit/source-manifest.json",
+      "path": "research/dec09_mcpd_power_phase_audit/source-manifest.json",
+      "raw_sha256": "24d7ad2c0d697dbe5878d09612cf06a70962a7d3804a7a5b60028ec16d6e2a39"
+    },
+    "powder": {
+      "commit": "b25328e273cf09754103d1a74e96e969bef73548",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/b25328e273cf09754103d1a74e96e969bef73548/research/dec09_powder_registered_replay/registered_result.json",
+      "path": "research/dec09_powder_registered_replay/registered_result.json",
+      "raw_sha256": "859621235956bb80bed5a410d0ab9ca5bd244162ea592f715e003f7e1256f6de"
+    },
+    "powder_commit": {
+      "commit": "b25328e273cf09754103d1a74e96e969bef73548",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/b25328e273cf09754103d1a74e96e969bef73548/research/dec09_powder_registered_replay/decision_commitment.json",
+      "path": "research/dec09_powder_registered_replay/decision_commitment.json",
+      "raw_sha256": "3f6786c7b047bbe3621b8702bdc9ffb0cfa77a90354bbc5dd7742b6c0599eae6"
+    },
+    "stage_gate": {
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/verdict/README.md",
+      "path": "research/stage10/verdict/README.md",
+      "raw_sha256": "07680d2913333ed7ea3e1f157b20e564515fbedf1e28d3da4c6590bf1fe639fc"
+    },
+    "stage_native_aggregate": {
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/verdict/qwen_gate1_adjudication.json",
+      "path": "research/stage10/verdict/qwen_gate1_adjudication.json",
+      "raw_sha256": "7443dbdb2549efd1ac0b033bc4f4e700065c5999309e8f1222f13cb36e3f465c"
+    },
+    "stage_overlap": {
+      "commit": "4de215cb4fa461aedec3ce6b8e84b3edea78d9f0",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/4de215cb4fa461aedec3ce6b8e84b3edea78d9f0/research/dec09_q11_stage10_archive/README.md",
+      "path": "research/dec09_q11_stage10_archive/README.md",
+      "raw_sha256": "5ae18429048469fd6baeccbfdaf07b4a6ba664ccfc5bab1920234d90c122a756"
+    },
+    "stage_shape": {
+      "commit": "47fd727ed29a8456322f3a93ae8422fffc24c466",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/47fd727ed29a8456322f3a93ae8422fffc24c466/research/dec09_stage10_archive_readiness/readiness-check.json",
+      "path": "research/dec09_stage10_archive_readiness/readiness-check.json",
+      "raw_sha256": "67f69f79b2c6e8aa6987fe55224b1ad6743a28676279fbbf73897afd316b911d"
+    },
+    "stage_verdict": {
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/verdict/STAGE10_VERDICT.json",
+      "path": "research/stage10/verdict/STAGE10_VERDICT.json",
+      "raw_sha256": "f443f8e9c36ef131514b913ea751cc4817e6cf38147a8bfd1f265e72b8618cdd"
+    }
+  }
+}
