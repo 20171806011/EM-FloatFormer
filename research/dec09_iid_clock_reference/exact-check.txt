@@ -1,0 +1,4 @@
+Quotient: 3,305 arc/alias-incidence checks and 69,790 old/bridge partition pairs (no shape or encoder restriction).
+Fourier support: 4,444 binary profiles checked with exact Fourier inversion field F_97.
+Parity: 840 rational finite-q parameter checks, every common true phase plus unrestricted Bayes oracle.
+M=12, r=4, p=1/4, C=D=2: minimax success [(1, Fraction(19, 24)), (2, Fraction(19, 24)), (3, Fraction(155, 192)), (5, Fraction(2507, 3072)), (9, Fraction(648947, 786432))] ; limiting 5/6; zero-bit cap 3/4.
