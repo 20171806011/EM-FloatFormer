@@ -1,0 +1,50 @@
+{
+  "history/native": {
+    "chose_A": 32,
+    "edited": 8,
+    "fields": 16,
+    "joint": 4,
+    "retained": 8,
+    "unequal_joint": 0
+  },
+  "history/paired": {
+    "chose_A": 16,
+    "edited": 14,
+    "fields": 24,
+    "joint": 8,
+    "retained": 10,
+    "unequal_joint": 2
+  },
+  "routed/native": {
+    "chose_A": 32,
+    "edited": 8,
+    "fields": 16,
+    "joint": 4,
+    "retained": 8,
+    "unequal_joint": 0
+  },
+  "routed/paired": {
+    "chose_A": 16,
+    "edited": 16,
+    "fields": 32,
+    "joint": 16,
+    "retained": 16,
+    "unequal_joint": 8
+  },
+  "snapshot/native": {
+    "chose_A": 24,
+    "edited": 8,
+    "fields": 16,
+    "joint": 0,
+    "retained": 8,
+    "unequal_joint": 0
+  },
+  "snapshot/paired": {
+    "chose_A": 16,
+    "edited": 16,
+    "fields": 32,
+    "joint": 16,
+    "retained": 16,
+    "unequal_joint": 8
+  }
+}

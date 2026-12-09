@@ -1,0 +1,77 @@
+{
+  "protocol_sha256": "860182ce00fc514f2528855463ca85686c06054481625114fe9556ad549ae179",
+  "ids": {
+    "A": [
+      32
+    ],
+    "B": [
+      33
+    ]
+  },
+  "settings": {
+    "n_predict": 1,
+    "n_probs": 2,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0,
+    "min_p": 0.0,
+    "seed": 72819,
+    "cache_prompt": false,
+    "logit_bias": [
+      [
+        32,
+        100.0
+      ],
+      [
+        33,
+        100.0
+      ]
+    ]
+  },
+  "prompts": [
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: A\nMoss: A\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: A\nMoss: A\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: A\nMoss: B\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: A\nMoss: B\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: A\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: B\nMoss: A\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: B\nMoss: A\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: B\nMoss: B\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: B\nMoss: B\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nLark: B\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nMoss: A\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nCurrent records:\nMoss: B\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: A\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: A\nMoss: B\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: A\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Lark to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Lark to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Moss to A. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Lark?<|im_end|>\n<|im_start|>assistant\n",
+    "<|im_start|>system\nYou answer questions about labeled records. Reply with exactly A or B, with no explanation.<|im_end|>\n<|im_start|>user\nInitial records:\nLark: B\nMoss: B\nReplacement: set Moss to B. Leave the other record unchanged.\nWhat is the current label of Moss?<|im_end|>\n<|im_start|>assistant\n"
+  ]
+}
