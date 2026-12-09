@@ -1,0 +1,10 @@
+'ActivePilot.off_at_most_reads' depends on axioms: [propext, Quot.sound]
+'ActivePilot.late_error_count_bound' depends on axioms: [propext, Quot.sound]
+'ActivePilot.exists_late_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActivePilot.nominal_counts' depends on axioms: [propext, Quot.sound]
+'ActivePilot.least_read_group' depends on axioms: [propext, Quot.sound]
+'ActivePilot.parity_triples_conflict' does not depend on any axioms
+'ActivePilot.correct_two_stage_answer' does not depend on any axioms
+'ActivePilot.full_support_and_mass' does not depend on any axioms
+'ActivePilot.unidentifiable_pairs' does not depend on any axioms
+'ActivePilot.strict_cue_affinity' does not depend on any axioms
