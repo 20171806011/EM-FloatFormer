@@ -1,0 +1,10 @@
+'CommonOffset.clipped_first_report_moves_by_at_most_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonOffset.route_error_adds_first_meter_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonOffset.difference_offset' depends on axioms: [propext, Quot.sound]
+'CommonOffset.exact_common_offset_cancellation' depends on axioms: [propext, Quot.sound]
+'CommonOffset.independent_error_adds_to_required_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonOffset.same_second_report_under_common_offset' depends on axioms: [propext, Quot.sound]
+'CommonOffset.product_gap_for_collision' depends on axioms: [propext, Quot.sound]
+'CommonOffset.common_ambiguity_two_branches' depends on axioms: [propext, Quot.sound]
+'CommonOffset.indistinguishability_forces_half_gap' depends on axioms: [propext, Quot.sound]
+'CommonOffset.coordinate_box_inside_unit_disk' does not depend on any axioms
