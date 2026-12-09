@@ -1,0 +1,6 @@
+rational fixed-power paired offsets: 1356 checks; single-held sham gains 1975/169, monitor deviations (0,-1200/169)
+positive calibration bands: 180 independently minimized
+guard noise: 8191 report fibers; cap 1 passes at eta=1/8 and fails at eta=1/4
+finite cache oracle: 5115 viable-cell checks plus unrestricted partition DP
+continuous fixture at cap 1: 6 labels (3 bits); no finite zero-damage cache
+scope: exact synthetic arithmetic; no physical acquisition or model run
