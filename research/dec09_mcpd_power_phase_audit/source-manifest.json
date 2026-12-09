@@ -1,0 +1,68 @@
+{
+  "archive_docs_and_examples_sha256": {
+    "README.md": "dd28ae423064f9911c34f4d106237c286c0735fd502a1fb68364ba9a6bc90ef3",
+    "examples/1_usage_example.py.py": "77ef560374f3961b61b3738f40ab90d33548a59186bd840dc5e5782f9199e2d6",
+    "examples/3_plot_CIR.py": "c9e03f1beedc92ae1f658704849888d05e83a1a32eb289f20b8a860f1f8ca48b"
+  },
+  "ignored_interfered_members": [
+    "dataset_MCPD_TWCFR/data/interfered/setup_1_interference_ch19_bw2_sir2_0.json",
+    "dataset_MCPD_TWCFR/data/interfered/setup_2_interference_ch19_bw2_sir2_0.json",
+    "dataset_MCPD_TWCFR/data/interfered/setup_3_interference_ch19_bw2_sir2_0.json"
+  ],
+  "pair_key": "archive_zip_sha256, member_sha256, measurement_index, ordered tone ordinal; raw init/ref co-resident in same published measurement object",
+  "protocol_sha256": "9f1b375e5f91e299d88e878502964a066202da6ce75d2b134b1391008e73a4f3",
+  "source_groups": {
+    "1": {
+      "accepted_count": 106,
+      "declared_number": 106,
+      "directions_file_sha256": "a5f18dfa47251a18548c40c19be2356824bd0bf9cd1afa28280d722ee6a2cc08",
+      "excluded": [],
+      "group_role": "schema_development",
+      "index_range_inclusive": [
+        0,
+        105
+      ],
+      "member": "dataset_MCPD_TWCFR/data/raw/setup_1.json",
+      "member_sha256": "a514b7e631fa5e59c5619fd8c74a50700f4f4461b44b8e3ba32a6e6a309782d0",
+      "published_twcfr_exact_pairs": 106,
+      "publisher_product_max_absolute_difference": 0.0,
+      "repeated_direction_content_later_indices": [],
+      "timestamps_or_unit_serials": null
+    },
+    "2": {
+      "accepted_count": 441,
+      "declared_number": 441,
+      "directions_file_sha256": "ed945951fc87bab2b151060feb1d7dcdf7c58bea4c3a8a85299067c0d0046357",
+      "excluded": [],
+      "group_role": "held_entire_group",
+      "index_range_inclusive": [
+        0,
+        440
+      ],
+      "member": "dataset_MCPD_TWCFR/data/raw/setup_2.json",
+      "member_sha256": "1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2",
+      "published_twcfr_exact_pairs": 441,
+      "publisher_product_max_absolute_difference": 0.0,
+      "repeated_direction_content_later_indices": [],
+      "timestamps_or_unit_serials": null
+    },
+    "3": {
+      "accepted_count": 403,
+      "declared_number": 403,
+      "directions_file_sha256": "cb5a28da89e116972cc6fee94d72c7ba25a3f853489940f3119a0f82ba09e550",
+      "excluded": [],
+      "group_role": "held_entire_group",
+      "index_range_inclusive": [
+        0,
+        402
+      ],
+      "member": "dataset_MCPD_TWCFR/data/raw/setup_3.json",
+      "member_sha256": "0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74",
+      "published_twcfr_exact_pairs": 403,
+      "publisher_product_max_absolute_difference": 0.0,
+      "repeated_direction_content_later_indices": [],
+      "timestamps_or_unit_serials": null
+    }
+  },
+  "zip_sha256": "332dbb01d6e905717cd3c7bffb4f3b7dc09e21a121897358c6afedffd6bdd52d"
+}
