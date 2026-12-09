@@ -1,0 +1,4 @@
+Legal coherent panels=8, directed realisable single-window checks=16, witness effects window1/window2=8/8, directed legal reference edits exposing collateral flip=8, context-preserving online delta checks=32
+Four vertices: 16,384 exact audit/anchor/target queries matched exhaustive error tables
+44 polynomial support/rank designs through k=8; 16,436 exhaustive small legal reference audit menus agree with exact lower bounds
+k=8: arbitrary residual needs 255 tests, degree<=1 needs 8, degree<=2 needs 36, degree<=3 needs 92

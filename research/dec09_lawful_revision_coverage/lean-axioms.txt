@@ -1,0 +1,15 @@
+'RevisionValidity.append_walk' does not depend on any axioms
+'RevisionValidity.reverse_walk' does not depend on any axioms
+'RevisionValidity.residual_walk' does not depend on any axioms
+'RevisionValidity.xor_same_iff' does not depend on any axioms
+'RevisionValidity.compare_delta_iff_residual' does not depend on any axioms
+'RevisionValidity.residual_class_iff_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RevisionValidity.legal_single_keeps_ref' does not depend on any axioms
+'RevisionValidity.bad_baseline_correct' depends on axioms: [propext]
+'RevisionValidity.bad_passes_every_legal_single_delta' does not depend on any axioms
+'RevisionValidity.two_genuine_evidence_coordinates' does not depend on any axioms
+'RevisionValidity.coupled_reference_changes_only_A' does not depend on any axioms
+'RevisionValidity.coupled_reference_exposes_bad_B' does not depend on any axioms
+'RevisionValidity.every_reset_baseline_can_be_correct' depends on axioms: [propext]
+'RevisionValidity.history_patch_differs_from_reset_at_same_panel' does not depend on any axioms
+'RevisionValidity.higher_degree_coeff_isolated' does not depend on any axioms
