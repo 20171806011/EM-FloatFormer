@@ -1,0 +1,6 @@
+Exact differential signs: 87,380 word pairs; 334,962 counted within-digit duplicate port reads
+Full multilinear coefficient, widths 1..8: [1, 2, 4, 8, 16, 32, 64, 128]
+One register bit, all possible two-bit word truth tables:
+  fixed addresses: 21,216 reachable, comparison unreachable
+  gated addresses: 41,344 reachable, comparison needs exactly four beats
+Every single-literal restriction is nonaffine: 8 direct square checks

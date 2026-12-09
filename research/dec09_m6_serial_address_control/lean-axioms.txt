@@ -1,0 +1,11 @@
+'DigitComparator.distinct_is_xor' depends on axioms: [propext]
+'DigitComparator.even_const' does not depend on any axioms
+'DigitComparator.unary_preserves_even' depends on axioms: [propext]
+'DigitComparator.xor_of_even_four' does not depend on any axioms
+'DigitComparator.eval_perms_preserve' depends on axioms: [propext]
+'DigitComparator.nonperm_has_constant_literal' does not depend on any axioms
+'DigitComparator.eval_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitComparator.literal_square_witnesses' depends on axioms: [propext]
+'DigitComparator.comparator2_impossible_oblivious_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitComparator.adaptive_pair_is_exact_digit' does not depend on any axioms
+'DigitComparator.signed_delta_lexicographic' depends on axioms: [propext, Quot.sound]
