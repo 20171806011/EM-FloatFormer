@@ -1,0 +1,66 @@
+{
+  "bytes": 116165,
+  "evidence": {
+    "brams_ladder": {
+      "not_deployment": "synthetic role counts do not measure revisits",
+      "reuse": "preregistered controls",
+      "scripted_requests": 35
+    },
+    "cpu": {
+      "examined_first_total_cpu_median_win_q": 2,
+      "not_deployment": "no exogenous arrival process, admission lifetimes or target service clock",
+      "observed_fixed_query_counts": [
+        1,
+        2,
+        4,
+        8,
+        32
+      ],
+      "reuse": "fixture-equivalence and fixed round-robin CPU profiles only"
+    },
+    "native_stage10": {
+      "arms": 13,
+      "gate1_cases": 256,
+      "gate2_status": "REMAINS_SEALED",
+      "manifest_created_utc": "2026-12-02T23:57:54Z",
+      "not_deployment": "emission/adjudication timestamp is bundle metadata; cases/ablations are not an offered traffic cohort; RF burst tti=655 is measurement chronology",
+      "public_manifest_items": 16,
+      "reuse": "wire/model/operator and scored batch scope"
+    },
+    "powder": {
+      "not_deployment": "one issued forecast per target/source under an engineered replay; not user request load or equated Stage 10 decoder",
+      "parents_and_suffix_by_campaign": [
+        [
+          3,
+          140
+        ],
+        [
+          10,
+          722
+        ]
+      ],
+      "reuse": "recorded acquisition order, whole-parent grouping and old-state read budget"
+    },
+    "q13": {
+      "logit_replay_queries_per_subtest": 80,
+      "not_deployment": "named serial/concurrent subsets describe experimental repetitions, not real arrival, retire, preparation or wall clocks",
+      "reuse": "two scripted question roles and reproducibility diagnostics",
+      "scripted_episodes": 85
+    },
+    "q5_long_cache": {
+      "not_deployment": "numbered synthetic waveform windows are not query arrivals",
+      "reuse": "formal separation of retention/streaming peak"
+    }
+  },
+  "minimum_next_receipt": [
+    "scope-locked admitted record lifecycle including zero requests, censoring and warm-in",
+    "same exogenous offered query times and IDs in both arms",
+    "paired correct output, promotion boundary/CPU and offer-to-completion wall clocks",
+    "authenticated target stack/trace binding and actual payload lifetimes"
+  ],
+  "n_public_files": 11,
+  "new_host_or_rf_run": false,
+  "result": "BLOCKED_NO_OFFERED_BURST_AND_MATCHED_LATENCY_RECEIPT",
+  "scope": "11 commit-pinned, hash-checked public aggregate/protocol texts; not a universal repository absence claim",
+  "sealed_data_read": false
+}
