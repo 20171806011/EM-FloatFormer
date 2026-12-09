@@ -1,0 +1,5 @@
+'ElevenSlots.allQueriesThreeReads' depends on axioms: [propext]
+'ElevenSlots.identicalColumnsCostOne' does not depend on any axioms
+'ElevenSlots.allEightTypesWorst' depends on axioms: [propext]
+'ElevenSlots.sixCubeRadiusOneInsufficient' does not depend on any axioms
+'ElevenSlots.elevenBitDegreeTwoInsufficient' does not depend on any axioms
