@@ -1,0 +1,11 @@
+'CircleLabels.reflection_involution' depends on axioms: [propext, Quot.sound]
+'CircleLabels.reflection_composition_lift' depends on axioms: [propext, Quot.sound]
+'CircleLabels.reflect_keeps_two_opposite_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleLabels.two_swaps_leave_color_invariant' depends on axioms: [propext]
+'CircleLabels.complement_collision_identity' depends on axioms: [propext, Quot.sound]
+'CircleLabels.fixed_reflection_colour_defect' depends on axioms: [propext, Quot.sound]
+'CircleLabels.two_reflection_colour_defect' depends on axioms: [propext, Quot.sound]
+'CircleLabels.finite_net_forces_fold_mass' depends on axioms: [propext, Quot.sound]
+'CircleLabels.an_interior_reflection_pair_exists_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleLabels.fixed_tick_reflection_period_core' depends on axioms: [propext, Quot.sound]
+'CircleLabels.two_colors_cannot_have_odd_return' does not depend on any axioms

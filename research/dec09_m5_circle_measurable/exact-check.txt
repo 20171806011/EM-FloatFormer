@@ -1,0 +1,4 @@
+Rational mirrors: 12,341 two-axis finite-cycle and induced-subgraph colorings
+Illustrative coprime rotation grids [size, marker path, removed-near-edge path]: [[41, 37, 12], [99, 38, 16], [239, 43, 28], [577, 37, 28]]
+Exact defect/translation checks over finite binary circle partitions: 10,230
+Certified irrational-net sizes [cut limit, max K, three cross separations]: [[4, 225, [36, 28, 225]], [8, 249, [60, 52, 249]], [16, 264, [72, 139, 264]], [32, 270, [206, 168, 270]]]
