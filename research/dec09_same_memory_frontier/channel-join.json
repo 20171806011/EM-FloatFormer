@@ -1,0 +1,183 @@
+{
+  "metadata_only": true,
+  "layout_sources": {
+    "part1": {
+      "sha256": "29febeb676752bac7be546331fb390190901aff5497595598f228aa92fa2eba2",
+      "tensor_channels": 24
+    },
+    "part2": {
+      "sha256": "8590386e28bc2e8a8ba6a7d351cafad6f4610a0ed5da306ae989c96ad6befed1",
+      "tensor_channels": 21
+    }
+  },
+  "identical_documented_centers_orientations_spacings": true,
+  "declared_fields": [
+    "cfo",
+    "csi",
+    "gt-interp-age-tachy",
+    "pos-tachy",
+    "snr",
+    "time"
+  ],
+  "part1_parents": [
+    "cf12"
+  ],
+  "part2_parents": [
+    "cf13",
+    "cf14",
+    "cf15",
+    "cf16",
+    "cf20"
+  ],
+  "documented_slots": {
+    "part1": {
+      "A": 8,
+      "B": 5,
+      "C": 6,
+      "D": 5
+    },
+    "part2": {
+      "A": 8,
+      "B": 5,
+      "C": 5,
+      "D": 3
+    },
+    "physical_overlap": {
+      "A": 8,
+      "B": 5,
+      "C": 5,
+      "D": 3
+    }
+  },
+  "old_only_slots": [
+    "C11",
+    "D14",
+    "D21"
+  ],
+  "new_only_slots": [],
+  "same_integer_channel": {
+    "same_slot": [
+      0,
+      1
+    ],
+    "other_slot_same_array": [
+      3,
+      4,
+      7,
+      16
+    ],
+    "other_array": [
+      2,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "physical_overlap": {
+    "A11": [
+      4,
+      3
+    ],
+    "A12": [
+      1,
+      1
+    ],
+    "A13": [
+      11,
+      10
+    ],
+    "A14": [
+      13,
+      12
+    ],
+    "A21": [
+      20,
+      17
+    ],
+    "A22": [
+      3,
+      2
+    ],
+    "A23": [
+      5,
+      4
+    ],
+    "A24": [
+      9,
+      8
+    ],
+    "B13": [
+      16,
+      14
+    ],
+    "B14": [
+      10,
+      9
+    ],
+    "B21": [
+      22,
+      19
+    ],
+    "B23": [
+      15,
+      13
+    ],
+    "B24": [
+      18,
+      16
+    ],
+    "C13": [
+      0,
+      0
+    ],
+    "C14": [
+      7,
+      6
+    ],
+    "C22": [
+      8,
+      7
+    ],
+    "C23": [
+      23,
+      20
+    ],
+    "C24": [
+      21,
+      18
+    ],
+    "D12": [
+      6,
+      5
+    ],
+    "D23": [
+      17,
+      15
+    ],
+    "D24": [
+      12,
+      11
+    ]
+  },
+  "example_invalid_identity_join": {
+    "index": 2,
+    "part1_slot": "C11",
+    "part2_slot": "A22"
+  },
+  "example_correct_physical_join": {
+    "slot": "D12",
+    "part1_index": 6,
+    "part2_index": 5
+  }
+}
