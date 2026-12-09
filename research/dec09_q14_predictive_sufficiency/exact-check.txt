@@ -1,0 +1,4 @@
+Literal zero error on three nonconstant power-view targets: 2/256 binary codes (the two gain labels); both erase relative phase
+Held full joint law identifies relative sign only for verified simultaneous pairing; independently re-pairing gives identical four-cell table
+Separate marginals + calibrated in-phase energy identify all 455 integer posterior tables of mass 12
+Exact independent unlogged reference factor p*gamma^2/2: 3,840 binary-code/control cases
