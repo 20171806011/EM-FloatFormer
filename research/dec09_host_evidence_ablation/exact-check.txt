@@ -1,0 +1,7 @@
+Legacy: all three hosts have identical outputs; scores vs receiver truth on opposite swaps: [1, 0, 0.5, 0.5]
+All 16 Boolean continuations of the tested full-input cells have distinct physical-direction profiles.
+Balanced, valid full-factorial accuracy ranges from 1/2 to 1
+phy D_s on matched physics: [1, 1] nuisance-only at fixed P0: [0, 0]
+proxy D_s on matched physics: [0, 0] nuisance-only at fixed P0: [1, 1]
+gated D_s on matched physics: [1, 0] nuisance-only at fixed P0: [0, 1]
+768 exact missing-cell contrast bounds; sharp paired-correctness bounds across 384 marginal-count settings.
