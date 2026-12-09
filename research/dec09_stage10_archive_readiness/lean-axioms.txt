@@ -1,0 +1,8 @@
+'Stage10ShapeContrast.fixedSafeNumerator' depends on axioms: [propext, Quot.sound]
+'Stage10ShapeContrast.warpReflectOpposite' depends on axioms: [propext, Quot.sound]
+'Stage10ShapeContrast.residualLengthPreserved' depends on axioms: [propext, Quot.sound]
+'Stage10ShapeContrast.complexWarpPreserved' depends on axioms: [propext, Quot.sound]
+'Stage10ShapeContrast.archiveE1RealOnly' does not depend on any axioms
+'Stage10ShapeContrast.decodedOldThresholdFlip' does not depend on any axioms
+'Stage10ShapeContrast.archivedNuisanceReflection' does not depend on any axioms
+'Stage10ShapeContrast.fallbackDeltaKeepsFiveTimesNormNumerator' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,164 @@
+{
+  "all_eight_status_flags": {
+    "cone_pass": true,
+    "fallback_used": false,
+    "low_anchor_flag": false,
+    "reserved": false,
+    "residual_pass": true,
+    "update_accepted": true,
+    "valid_new": true,
+    "valid_old": true
+  },
+  "alpha_level": 12,
+  "archival_matching_shape_bundle_dev_rows": 24,
+  "archive_P1_candidates_passing_declared_old_real_byte_rule": [
+    "dev_atomic_0231"
+  ],
+  "archive_parent_example": "dev_atomic_0231",
+  "archive_parent_packet_hex": "2000ee01040ec82b2e19fef241e209f820001201fe0fd52ede0e0c020af2360e1f2c",
+  "archive_parent_prompt_reused": false,
+  "cases": [
+    {
+      "B_E": 3.733557703451,
+      "D": 3.733557703451,
+      "actual_L2_loss_delta": -334.859375,
+      "actual_target_error": 0.015625,
+      "certificate_upper_bound": -223.03125,
+      "d": 18.667788517256,
+      "example_id": "shape_cfb07087fb14fb7df1aa",
+      "largest_latent_fallback_component_abs": 11.102153507316,
+      "max_visible_complex_magnitude": 2.237159541137,
+      "nuisance_axis": 0,
+      "old_amp": 0.563367386791,
+      "safe_amp": 0.563367386791,
+      "target_axis": 0,
+      "truth": "S1:LO ANS:NO"
+    },
+    {
+      "B_E": 3.733557703451,
+      "D": 3.733557703451,
+      "actual_L2_loss_delta": -334.859375,
+      "actual_target_error": 0.015625,
+      "certificate_upper_bound": -223.03125,
+      "d": 18.667788517256,
+      "example_id": "shape_a87cafdc948ff0fa3133",
+      "largest_latent_fallback_component_abs": 11.102153507316,
+      "max_visible_complex_magnitude": 2.237159541137,
+      "nuisance_axis": 1,
+      "old_amp": 0.563367386791,
+      "safe_amp": 0.563367386791,
+      "target_axis": 0,
+      "truth": "S1:LO ANS:NO"
+    },
+    {
+      "B_E": 3.733557703451,
+      "D": 3.733557703451,
+      "actual_L2_loss_delta": -334.859375,
+      "actual_target_error": 0.015625,
+      "certificate_upper_bound": -223.03125,
+      "d": 18.667788517256,
+      "example_id": "shape_f50b45b2a37c36d6baa7",
+      "largest_latent_fallback_component_abs": 11.102153507316,
+      "max_visible_complex_magnitude": 2.237159541137,
+      "nuisance_axis": 0,
+      "old_amp": 1.687789327049,
+      "safe_amp": 0.563367386791,
+      "target_axis": 1,
+      "truth": "S1:HI ANS:YES"
+    },
+    {
+      "B_E": 3.733557703451,
+      "D": 3.733557703451,
+      "actual_L2_loss_delta": -334.859375,
+      "actual_target_error": 0.015625,
+      "certificate_upper_bound": -223.03125,
+      "d": 18.667788517256,
+      "example_id": "shape_dd1cf1827de1b367f4c9",
+      "largest_latent_fallback_component_abs": 11.102153507316,
+      "max_visible_complex_magnitude": 2.237159541137,
+      "nuisance_axis": 1,
+      "old_amp": 1.687789327049,
+      "safe_amp": 0.563367386791,
+      "target_axis": 1,
+      "truth": "S1:HI ANS:YES"
+    }
+  ],
+  "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+  "continuous_alpha": "4/5",
+  "dev_rows_read": 256,
+  "exact_reencoded_parent_bytes": true,
+  "input_canonical_sha256": "f7ed432a91aa5cd58c310aae3bb67f218d943cab65270f82581e36334bf7fb08",
+  "manifest_tracks_have_no_qwen_record_join": {
+    "csi": [
+      "research/stage10/csi/csi_emit_predictions.json",
+      "research/stage10/csi/csi_results.json",
+      "research/stage10/csi/predictor.py",
+      "research/stage10/csi/eval_dual.py",
+      "research/stage10/csi/verify.py",
+      "research/stage10/csi/README.md"
+    ],
+    "sdr": [
+      "research/stage10/sdr/emit_ofdm.jsonl",
+      "research/stage10/sdr/emit_pluto.jsonl",
+      "research/stage10/sdr/emit_cttc.jsonl",
+      "research/stage10/sdr/emit_controlled.jsonl",
+      "research/stage10/sdr/controlled_manifest.json"
+    ]
+  },
+  "matched_main_contrasts": [
+    [
+      2
+    ],
+    [
+      2
+    ]
+  ],
+  "max_pilot_warp_norm": 0,
+  "mode": 2,
+  "nuisance_only_contrasts": [
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "pinned_sha256": {
+    "common/contracts.py": "53170d118675e76313f3cb51d0953567257058221f2f45c82e046b5fcb10465b",
+    "csi/csi_emit_manifest.json": "ab3aaf1461fe13f10fc69e5cc649f29e46148168eb6241039b6169c82d6f6c4a",
+    "csi/predictor.py": "85a4f5b2f46d3ef753519cf18ed3b6fee552f281c9045e473e6ae89bc8cb8b22",
+    "qwen/baselines.py": "1489bc96c7ae2ca77728162decaebc33aa215da1a3e619e12f7b7174d4821b8a",
+    "qwen/blind_inputs/PUBLIC_MANIFEST.json": "05577ffc8e1ca6a1b999a33a4bff19b9901066dafa517ea4fc805ad282862f4f",
+    "qwen/blind_inputs/dev_atomic.jsonl": "e9c454e1eb5c39bc361619d0bd3a5f99199de3a98d57b596d11006354d803e1e",
+    "qwen/model_bridge.py": "8671c5574fd33b5b1ff8a70a7e0131b63cebf0f2f5064e9c8cf9cc0c2173f5a1",
+    "qwen/run_phase2a_colab.py": "03f61dee6e0a2b830870579009eaccc5241e38610804d5e605700c6f1c49a250",
+    "sdr/sdr_emit_manifest.json": "a4b11ba62be3d2546f3017cd4633ce13780de17bc4cd9591ff180657f075b4b6"
+  },
+  "readiness": {
+    "bench_carrier": "native 34-byte Stage10, actual A3 and diagonal arithmetic; no substitute text host",
+    "controlled_synthetic_preimage_ready": true,
+    "minimum_natural_pair_inputs": [
+      "two independently selected source-linked old/new tuples, or one pair produced by a logged legal upstream physical intervention",
+      "Qwen record IDs -> raw/source hash, capture/session, time/sample windows, declared eight mode coordinates and anchor reference",
+      "actual native pre-quant old/safe vector producer and per-case gate inputs/thresholds (or authentic reproducing generator + seed)",
+      "independent known truth for the fixed physical query and provenance of unchanged safe and nuisance coordinates",
+      "freeze condition and independent artifact receipt before executing a new native host benchmark; existing GATE1_STOP remains"
+    ],
+    "missing_from_bounded_public_archive": "original Qwen per-record preimage, physical window/reference provenance and replayable shape-update producer join",
+    "not_unlocked": [
+      "Gate 1 final recheck",
+      "Gate 2",
+      "native host replay"
+    ],
+    "original_acquisition_contrast_ready": false,
+    "within_pinned_qwen_dev_rows_verified": true
+  },
+  "safe_side_and_status_same_in_4": true,
+  "scope": "archive-anchored synthetic preimage; not a recovered original physical acquisition",
+  "sealed_gate_rows_read": 0,
+  "target_warp_norm": 0.015625,
+  "two_public_status_bytes": "1f2c",
+  "w_e_csi_gate": "actual pinned u5_safe_shrinkage_core; controlled inputs not native bakeoff provenance"
+}
