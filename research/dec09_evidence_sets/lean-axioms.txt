@@ -1,0 +1,11 @@
+'EvidenceSets.privateTestCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSets.darkSlotAliasedWhenEveryReadHasTwoReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSets.recoverFromVisibleZeroUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSets.aPoolAsInactiveWorldHasOneNegative' does not depend on any axioms
+'EvidenceSets.allPositiveTranscriptHasTwoWorlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceSets.eachDistinctNegativePoolFamilyNeedsTwoDifferences' does not depend on any axioms
+'EvidenceSets.sumAtLeastLengthTimes' depends on axioms: [propext, Quot.sound]
+'EvidenceSets.lowWeightBudget' depends on axioms: [propext, Quot.sound]
+'EvidenceSets.robustRepetitionLower' depends on axioms: [propext, Quot.sound]
+'EvidenceSets.twoDistinctPoolsAtRecommendedRepetition' depends on axioms: [propext, Quot.sound]
+'EvidenceSets.errorBallDisjoint' depends on axioms: [propext, Quot.sound]
