@@ -1,0 +1,11 @@
+columns A-field1 A-field2 A-joint B-field1 B-field2 B-joint, denominator 50
+blank 0 13 7 18 7 13 18
+blank 1 9 7 10 15 13 16
+blank 2 13 15 16 7 9 10
+blank 3 19 19 20 19 19 20
+old or fair blank coin 11 11 13 11 11 13
+exact worst deterministic (joint, field, relative vector): 8/25, 13/50, 2/25
+exact deterministic world-wise semantic TV floor 1/4; randomized floor 0
+known parent worst (joint, field): 1/5, 9/50; same edit truth prior in both parents
+64 deterministic policies and 969 rational blank mixes checked
+all checks passed; no model, measurements, or empirical Blackwell claim
