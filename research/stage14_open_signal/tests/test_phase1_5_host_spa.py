@@ -258,20 +258,29 @@ class _MockDynFullAttnLayer:
 
 class _MockDynDeltaLayer:
     def __init__(self) -> None:
-        self.conv_states: dict[int, torch.Tensor] = {}
-        self.recurrent_states: dict[int, torch.Tensor] = {}
+        self.conv_states: dict[int, torch.Tensor | None] = {0: None}
+        self.recurrent_states: dict[int, torch.Tensor | None] = {0: None}
         self.has_previous_state: dict[int, bool] = {0: False}
         self.record_past: bool = False
-        self.conv_kernel_size: tuple[int, ...] = (4,)
+        self.conv_kernel_size: dict[int, int | None] = {0: None}
 
-    def update_conv_state(self, state: torch.Tensor, *, state_idx: int = 0, conv_kernel_size: int = 4) -> None:
-        self.conv_states[int(state_idx)] = state
-        self.has_previous_state[int(state_idx)] = True
-        self.conv_kernel_size = (int(conv_kernel_size),)
+    def update_conv_state(
+        self, state: torch.Tensor, state_idx: int = 0, conv_kernel_size: int | None = None
+    ) -> torch.Tensor:
+        s_idx = int(state_idx)
+        self.conv_states[s_idx] = state
+        self.has_previous_state[s_idx] = True
+        if conv_kernel_size is not None:
+            self.conv_kernel_size[s_idx] = int(conv_kernel_size)
+        elif self.conv_kernel_size.get(s_idx) is None:
+            self.conv_kernel_size[s_idx] = int(state.shape[-1])
+        return state
 
-    def update_recurrent_state(self, state: torch.Tensor, *, state_idx: int = 0) -> None:
-        self.recurrent_states[int(state_idx)] = state
-        self.has_previous_state[int(state_idx)] = True
+    def update_recurrent_state(self, state: torch.Tensor, state_idx: int = 0) -> torch.Tensor:
+        s_idx = int(state_idx)
+        self.recurrent_states[s_idx] = state
+        self.has_previous_state[s_idx] = True
+        return state
 
 
 class _MockDynamicCache:
@@ -360,7 +369,15 @@ class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
                     out_cache.layers[idx].values = v_full
             else:
                 c_ly = out_cache.layers[idx] if out_cache is not None else None
-                pst = (c_ly.conv_states[0], c_ly.recurrent_states[0]) if (c_ly is not None and 0 in c_ly.conv_states) else None
+                pst = (
+                    (c_ly.conv_states[0], c_ly.recurrent_states[0])
+                    if (
+                        c_ly is not None
+                        and c_ly.conv_states.get(0) is not None
+                        and c_ly.recurrent_states.get(0) is not None
+                    )
+                    else None
+                )
                 h, (new_conv, new_rec) = layer(h, past_layer_state=pst)
                 if use_cache and out_cache is not None:
                     out_cache.layers[idx].update_conv_state(new_conv, state_idx=0, conv_kernel_size=4)
@@ -1955,3 +1972,478 @@ def test_cli_modes_dev_micro_and_clean_rerun_guardrails_and_dry_run(tmp_path: Pa
     assert (out_cr / "phase1_5_host_spa_report.json").is_file()
     cr_rep = json.loads((out_cr / "phase1_5_host_spa_report.json").read_text(encoding="utf-8"))
     assert cr_rep["run_profile"] == "clean-rerun" and cr_rep["sealed_split"] == "phase1_5_v2_sealed"
+
+
+# ---------------------------------------------------------------------------
+# Test 12: DynamicCache Schema Variants, JSON-Safe Mismatch & Carry-Forward Polishes
+# ---------------------------------------------------------------------------
+
+
+def test_extract_and_compare_full_cache_snapshot_all_conv_kernel_size_schemas(tmp_path: Path) -> None:
+    from research.stage14_open_signal.phase1_legibility_probe import write_phase1_sanitized_json
+
+    def _build_cache(
+        *,
+        cks: Any,
+        has_prev: Any = None,
+        record_past: Any = False,
+        include_record_past: bool = True,
+        conv_states: Any = "default",
+        rec_states: Any = "default",
+        keys: Any = "default",
+        values: Any = "default",
+        seq_len: int = 6,
+        conv_dim: int = 8,
+        extra_attn: bool = False,
+    ) -> Any:
+        dn = SimpleNamespace()
+        if conv_states == "default":
+            dn.conv_states = {0: torch.ones((1, conv_dim, 3), dtype=torch.float32)}
+        else:
+            dn.conv_states = conv_states
+        if rec_states == "default":
+            dn.recurrent_states = {0: torch.ones((1, 2, 4, 4), dtype=torch.float32) * 0.5}
+        else:
+            dn.recurrent_states = rec_states
+        dn.has_previous_state = {0: True} if has_prev is None else has_prev
+        if include_record_past:
+            dn.record_past = record_past
+        dn.conv_kernel_size = cks
+
+        attn = SimpleNamespace()
+        attn.keys = torch.ones((1, 2, seq_len, 4), dtype=torch.float32) if keys == "default" else keys
+        attn.values = torch.ones((1, 2, seq_len, 4), dtype=torch.float32) * 2.0 if values == "default" else values
+        layers = [dn, attn]
+        if extra_attn:
+            attn2 = SimpleNamespace(
+                keys=torch.ones((1, 2, seq_len, 4), dtype=torch.float32),
+                values=torch.ones((1, 2, seq_len, 4), dtype=torch.float32),
+            )
+            layers.append(attn2)
+        return SimpleNamespace(layers=layers, get_seq_length=lambda: seq_len)
+
+    fa_layers = frozenset({1})
+
+    # 1. All conv_kernel_size schema variants + lossless JSON round-trip
+    schema_cases = [
+        ({0: 4}, {"0": 4}),
+        ({1: 3, 0: 4}, {"0": 4, "1": 3}),
+        ({0: 4, 1: 3}, {"0": 4, "1": 3}),
+        ({0: None}, {"0": None}),
+        ({}, {}),
+        ((4,), [4]),
+        ([4], [4]),
+        ((), []),
+        ([], []),
+        (4, 4),
+        (torch.tensor(4), 4),
+        (torch.tensor([4, 2]), [4, 2]),
+        (None, None),
+    ]
+    snaps: list[dict[str, Any]] = []
+    for raw_cks, expected_cks in schema_cases:
+        c = _build_cache(cks=raw_cks)
+        snap = p15.extract_full_cache_snapshot(c, full_attn_layers=fa_layers, sig_start=2, sig_end=4)
+        got_cks = snap["deltanet"][0]["conv_kernel_size"]
+        assert got_cks == expected_cks
+        # Deterministic key order + lossless JSON round-trip
+        assert json.loads(json.dumps(got_cks)) == got_cks
+        if isinstance(got_cks, dict):
+            assert list(got_cks.keys()) == list(expected_cks.keys())
+        snaps.append(snap)
+
+    # 2. has_previous_state & missing/None tensor/record_past defensive variants
+    s_dict_t = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, has_prev={0: True}), full_attn_layers=fa_layers)
+    s_bool_t = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, has_prev=True), full_attn_layers=fa_layers)
+    s_list_t = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, has_prev=[True]), full_attn_layers=fa_layers)
+    s_call_t = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, has_prev=lambda: True), full_attn_layers=fa_layers)
+    s_call_arg = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, has_prev=lambda idx: idx == 0), full_attn_layers=fa_layers)
+    assert all(s["deltanet"][0]["has_previous_state"] is True for s in (s_dict_t, s_bool_t, s_list_t, s_call_t, s_call_arg))
+
+    s_none = p15.extract_full_cache_snapshot(
+        _build_cache(
+            cks={0: None},
+            has_prev={0: False},
+            include_record_past=False,
+            conv_states={0: None},
+            rec_states={0: None},
+            keys=None,
+            values=None,
+            seq_len=0,
+        ),
+        full_attn_layers=fa_layers,
+    )
+    assert s_none["deltanet"][0]["conv_state"] is None
+    assert s_none["deltanet"][0]["recurrent_state"] is None
+    assert s_none["deltanet"][0]["has_previous_state"] is False
+    assert s_none["deltanet"][0]["record_past"] is False
+    assert s_none["deltanet"][0]["conv_kernel_size"] == {"0": None}
+    assert s_none["full_attn"][1]["keys"] is None
+
+    # 3. Equality checks: {0:4} vs {0:4}, {1:3, 0:4} vs {0:4, 1:3}, (4,) vs [4]
+    cmp_dict = p15.compare_full_cache_snapshots(snaps[0], p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}), full_attn_layers=fa_layers))
+    assert cmp_dict["full_cache_equal"] is True
+    assert cmp_dict["deltanet_flags_equal"] is True
+    assert cmp_dict["first_diverging_cache_layer"] is None
+
+    cmp_perm = p15.compare_full_cache_snapshots(snaps[1], snaps[2])
+    assert cmp_perm["full_cache_equal"] is True
+    assert cmp_perm["deltanet_flags_equal"] is True
+
+    cmp_seq = p15.compare_full_cache_snapshots(snaps[5], snaps[6])
+    assert cmp_seq["full_cache_equal"] is True
+    assert cmp_seq["deltanet_flags_equal"] is True
+
+    # 4. Falsifiable mismatches: {0: 4} vs {0: 5}, {}, None, and has_previous_state False
+    snap_5 = p15.extract_full_cache_snapshot(_build_cache(cks={0: 5}), full_attn_layers=fa_layers)
+    for bad_snap in (snap_5, snaps[4], snaps[-1]):
+        cmp_bad = p15.compare_full_cache_snapshots(snaps[0], bad_snap)
+        assert cmp_bad["full_cache_equal"] is False
+        assert cmp_bad["deltanet_flags_equal"] is False
+        assert cmp_bad["first_diverging_cache_layer"] == 0
+
+    snap_prev_f = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, has_prev={0: False}), full_attn_layers=fa_layers)
+    cmp_pf = p15.compare_full_cache_snapshots(s_dict_t, snap_prev_f)
+    assert cmp_pf["full_cache_equal"] is False
+    assert cmp_pf["deltanet_flags_equal"] is False
+
+    # 5. Shape mismatch and missing layer key emit None (not inf) and serialize cleanly via write_phase1_sanitized_json
+    snap_shape_diff = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, seq_len=8, conv_dim=12), full_attn_layers=fa_layers, sig_start=2, sig_end=4)
+    cmp_shape = p15.compare_full_cache_snapshots(snaps[0], snap_shape_diff)
+    assert cmp_shape["full_cache_equal"] is False
+    assert cmp_shape["deltanet_conv_equal"] is False
+    assert cmp_shape["deltanet_conv_max_abs"] is None
+    assert cmp_shape["full_kv_max_abs"] is None
+    write_phase1_sanitized_json(tmp_path / "cmp_shape.json", cmp_shape)
+
+    snap_extra_layer = p15.extract_full_cache_snapshot(_build_cache(cks={0: 4}, extra_attn=True), full_attn_layers=frozenset({1, 2}), sig_start=2, sig_end=4)
+    cmp_layer = p15.compare_full_cache_snapshots(snaps[0], snap_extra_layer)
+    assert cmp_layer["full_cache_equal"] is False
+    assert cmp_layer["layers_equal"] is False
+    assert cmp_layer["full_kv_max_abs"] is None
+    assert cmp_layer["deltanet_conv_max_abs"] is None
+    write_phase1_sanitized_json(tmp_path / "cmp_layer.json", cmp_layer)
+
+    # 6. NaN and NaN+inf propagation across keys/values/conv_state/recurrent_state and multi-layer 0.0 follow-up
+    snap_nan_ref = {
+        "layout": "dynamic_cache",
+        "seq_length": 8,
+        "sig_start": 2,
+        "sig_end": 5,
+        "full_attn": {
+            3: {
+                "keys": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+                "values": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+            }
+        },
+        "deltanet": {
+            0: {
+                "conv_state": torch.zeros((1, 4, 3), dtype=torch.float32),
+                "recurrent_state": torch.zeros((1, 2, 4, 4), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            }
+        },
+    }
+    snap_nan_vals = {
+        "layout": "dynamic_cache",
+        "seq_length": 8,
+        "sig_start": 2,
+        "sig_end": 5,
+        "full_attn": {
+            3: {
+                "keys": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+                "values": torch.full((1, 2, 8, 4), float("nan"), dtype=torch.float32),
+            }
+        },
+        "deltanet": {
+            0: {
+                "conv_state": torch.zeros((1, 4, 3), dtype=torch.float32),
+                "recurrent_state": torch.full((1, 2, 4, 4), float("nan"), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            }
+        },
+    }
+    cmp_nan_vals = p15.compare_full_cache_snapshots(snap_nan_ref, snap_nan_vals)
+    assert cmp_nan_vals["full_cache_equal"] is False
+    assert cmp_nan_vals["full_kv_equal"] is False
+    assert cmp_nan_vals["pre_signal_kv_equal"] is False
+    assert cmp_nan_vals["old_signal_kv_equal"] is False
+    assert cmp_nan_vals["new_text_kv_equal"] is False
+    assert cmp_nan_vals["deltanet_conv_equal"] is True
+    assert cmp_nan_vals["deltanet_rec_equal"] is False
+    assert cmp_nan_vals["full_kv_max_abs"] is None
+    assert cmp_nan_vals["pre_signal_kv_max_abs"] is None
+    assert cmp_nan_vals["old_signal_kv_max_abs"] is None
+    assert cmp_nan_vals["new_text_kv_max_abs"] is None
+    assert cmp_nan_vals["deltanet_conv_max_abs"] == 0.0
+    assert cmp_nan_vals["deltanet_rec_max_abs"] is None
+    assert cmp_nan_vals["per_layer_max_abs"][3] is None
+    assert cmp_nan_vals["per_layer_max_abs"][0] is None
+    nan_vals_json = tmp_path / "cmp_nan_vals.json"
+    write_phase1_sanitized_json(nan_vals_json, cmp_nan_vals)
+    loaded_nan_vals = json.loads(nan_vals_json.read_text(encoding="utf-8"))
+    assert loaded_nan_vals["per_layer_max_abs"]["3"] is None
+    assert loaded_nan_vals["per_layer_max_abs"]["0"] is None
+
+    snap_nan_inf = {
+        "layout": "dynamic_cache",
+        "seq_length": 8,
+        "sig_start": 2,
+        "sig_end": 5,
+        "full_attn": {
+            3: {
+                "keys": torch.full((1, 2, 8, 4), float("nan"), dtype=torch.float32),
+                "values": torch.full((1, 2, 8, 4), float("inf"), dtype=torch.float32),
+            }
+        },
+        "deltanet": {
+            0: {
+                "conv_state": torch.full((1, 4, 3), float("nan"), dtype=torch.float32),
+                "recurrent_state": torch.full((1, 2, 4, 4), float("-inf"), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            }
+        },
+    }
+    cmp_nan_inf = p15.compare_full_cache_snapshots(snap_nan_ref, snap_nan_inf)
+    assert cmp_nan_inf["full_cache_equal"] is False
+    assert cmp_nan_inf["full_kv_max_abs"] is None
+    assert cmp_nan_inf["pre_signal_kv_max_abs"] is None
+    assert cmp_nan_inf["old_signal_kv_max_abs"] is None
+    assert cmp_nan_inf["new_text_kv_max_abs"] is None
+    assert cmp_nan_inf["deltanet_conv_max_abs"] is None
+    assert cmp_nan_inf["deltanet_rec_max_abs"] is None
+    assert cmp_nan_inf["per_layer_max_abs"][3] is None
+    assert cmp_nan_inf["per_layer_max_abs"][0] is None
+    write_phase1_sanitized_json(tmp_path / "cmp_nan_inf.json", cmp_nan_inf)
+
+    # Layer-0 NaN followed by Layer-1 0.0 diff (must not swallow NaN on subsequent layer),
+    # plus finite pre_signal/old_signal alongside NaN in new_text only.
+    val_new_only_nan = torch.ones((1, 2, 8, 4), dtype=torch.float32)
+    val_new_only_nan[:, :, 5:, :] = float("nan")
+    snap_multi_ref = {
+        "layout": "dynamic_cache",
+        "seq_length": 8,
+        "sig_start": 2,
+        "sig_end": 5,
+        "full_attn": {
+            0: {
+                "keys": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+                "values": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+            },
+            1: {
+                "keys": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+                "values": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+            },
+        },
+        "deltanet": {
+            2: {
+                "conv_state": torch.zeros((1, 4, 3), dtype=torch.float32),
+                "recurrent_state": torch.zeros((1, 2, 4, 4), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            },
+            3: {
+                "conv_state": torch.zeros((1, 4, 3), dtype=torch.float32),
+                "recurrent_state": torch.zeros((1, 2, 4, 4), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            },
+        },
+    }
+    snap_multi_nan = {
+        "layout": "dynamic_cache",
+        "seq_length": 8,
+        "sig_start": 2,
+        "sig_end": 5,
+        "full_attn": {
+            0: {
+                "keys": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+                "values": val_new_only_nan,
+            },
+            1: {
+                "keys": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+                "values": torch.ones((1, 2, 8, 4), dtype=torch.float32),
+            },
+        },
+        "deltanet": {
+            2: {
+                "conv_state": torch.full((1, 4, 3), float("nan"), dtype=torch.float32),
+                "recurrent_state": torch.zeros((1, 2, 4, 4), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            },
+            3: {
+                "conv_state": torch.zeros((1, 4, 3), dtype=torch.float32),
+                "recurrent_state": torch.zeros((1, 2, 4, 4), dtype=torch.float32),
+                "has_previous_state": True,
+                "record_past": False,
+                "conv_kernel_size": {"0": 4},
+            },
+        },
+    }
+    cmp_multi = p15.compare_full_cache_snapshots(snap_multi_ref, snap_multi_nan)
+    assert cmp_multi["full_cache_equal"] is False
+    assert cmp_multi["pre_signal_kv_equal"] is True
+    assert cmp_multi["pre_signal_kv_max_abs"] == 0.0
+    assert cmp_multi["old_signal_kv_equal"] is True
+    assert cmp_multi["old_signal_kv_max_abs"] == 0.0
+    assert cmp_multi["new_text_kv_equal"] is False
+    assert cmp_multi["new_text_kv_max_abs"] is None
+    assert cmp_multi["full_kv_equal"] is False
+    assert cmp_multi["full_kv_max_abs"] is None
+    assert cmp_multi["deltanet_conv_equal"] is False
+    assert cmp_multi["deltanet_conv_max_abs"] is None
+    assert cmp_multi["deltanet_rec_equal"] is True
+    assert cmp_multi["deltanet_rec_max_abs"] == 0.0
+    assert cmp_multi["per_layer_max_abs"] == {0: None, 1: 0.0, 2: None, 3: 0.0}
+    assert cmp_multi["first_diverging_cache_layer"] == 0
+    write_phase1_sanitized_json(tmp_path / "cmp_multi_nan.json", cmp_multi)
+
+    # 7. _coerce_slot0_bool edge cases (callable returning Mapping/list/Tensor, multi-element/empty Tensor)
+    assert p15._coerce_slot0_bool(lambda: {0: False}) is False
+    assert p15._coerce_slot0_bool(lambda: {"0": False}) is False
+    assert p15._coerce_slot0_bool(lambda: {0: True}) is True
+    assert p15._coerce_slot0_bool(lambda: [False]) is False
+    assert p15._coerce_slot0_bool(torch.tensor([False, True])) is False
+    assert p15._coerce_slot0_bool(torch.tensor([True, False])) is True
+    assert p15._coerce_slot0_bool(torch.empty((0,), dtype=torch.bool)) is False
+    assert p15._coerce_slot0_bool({0: torch.tensor([False, True])}) is False
+    assert p15._coerce_slot0_bool(torch.tensor(False)) is False
+    assert p15._coerce_slot0_bool({0: False}) is False
+    assert p15._coerce_slot0_bool({"0": False}) is False
+    assert p15._coerce_slot0_bool([False]) is False
+    assert p15._coerce_slot0_bool(None) is False
+
+
+def test_amp_secondary_unchanged_fact_evidence_and_dev_micro_contract_clean(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    torch.manual_seed(2031)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+
+    amp_pair = p15.generate_phase1_5_amplitude_suite("phase1_5_v2_dev", num_pairs=4).pairs[0]
+    m0, m1 = amp_pair.member_0, amp_pair.member_1
+    # Confirm amp_secondary primary gold_evidence is two burst intervals, distinct from unchanged_fact [[0, n_valid]]
+    assert m0.gold_evidence != ((0, int(m0.n_valid)),)
+    assert m1.gold_evidence != ((0, int(m1.n_valid)),)
+
+    def _run_amp_with_unchanged(unch_pair_texts: tuple[str, str]) -> dict[str, Any]:
+        # Track intact (2 primary + 2 unch + 2 noop_primary + 2 noop_unch) vs donor interventions via adapter_revision
+        counters = {"intact": 0, "same_truth_donor": 0, "anti_truth_donor": 0}
+
+        def _fake_decode(*, session_p, **kw):
+            rev = str(getattr(session_p, "adapter_revision", ""))
+            if "anti_truth_donor" in rev:
+                c = counters["anti_truth_donor"]
+                counters["anti_truth_donor"] += 1
+                if c < 2:
+                    return {"text": "{}", "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+                return {"text": unch_pair_texts[c - 2], "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+            if "same_truth_donor" in rev:
+                counters["same_truth_donor"] += 1
+                return {"text": "{}", "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+            c = counters["intact"]
+            counters["intact"] += 1
+            if c in (2, 3):
+                return {"text": unch_pair_texts[c - 2], "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+            if c in (6, 7):
+                return {"text": unch_pair_texts[c - 6], "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+            return {"text": "{}", "token_ids": [10], "num_tokens": 1, "stop_reason": "eos"}
+
+        with monkeypatch.context() as mp:
+            mp.setattr(p15, "run_short_greedy_decode_with_info", _fake_decode)
+            return p15._evaluate_pair_on_host(
+                pair=amp_pair,
+                text_backbone=tb,
+                lm_head=tiny.lm_head,
+                embed_layer=tiny.get_input_embeddings(),
+                frontend=fe,
+                tokenizer=tok,
+                text_config=None,
+                device=torch.device("cpu"),
+                embed_dtype=torch.float32,
+                gate_mode="frozen",
+                run_greedy=True,
+                max_greedy_tokens=4,
+                amp_routing_mode="none",
+            )
+
+    # Valid unchanged_gold_json (evidence [[0, n_valid]]) -> MUST PASS across intact, donor swap, and noop
+    rec_ok = _run_amp_with_unchanged((m0.unchanged_gold_json, m1.unchanged_gold_json))
+    assert rec_ok["unchanged_intact_both_correct"] is True
+    assert rec_ok["unchanged_after_swap_both_correct"] is True
+    assert rec_ok["unchanged_still_correct_both"] is True
+    assert rec_ok["noop_control"]["noop_unchanged_both_correct"] is True
+
+    # Falsifiable: replacing unchanged evidence with burst gold_evidence -> MUST FAIL
+    bad_u0 = json.loads(m0.unchanged_gold_json)
+    bad_u0["evidence"] = [[int(s), int(e)] for s, e in m0.gold_evidence]
+    bad_u1 = json.loads(m1.unchanged_gold_json)
+    bad_u1["evidence"] = [[int(s), int(e)] for s, e in m1.gold_evidence]
+    rec_bad = _run_amp_with_unchanged((json.dumps(bad_u0), json.dumps(bad_u1)))
+    assert rec_bad["unchanged_intact_both_correct"] is False
+    assert rec_bad["unchanged_after_swap_both_correct"] is False
+    assert rec_bad["unchanged_still_correct_both"] is False
+    assert rec_bad["noop_control"]["noop_unchanged_both_correct"] is False
+
+    # Verify dev-micro contract_clean rejects genuine_greedy_reused_count > 0
+    fake_model = SimpleNamespace(
+        eval=lambda: None,
+        model=SimpleNamespace(language_model=tb),
+        lm_head=tiny.lm_head,
+        get_input_embeddings=lambda: tiny.get_input_embeddings(),
+        config=SimpleNamespace(text_config=None),
+    )
+    fake_parity = {
+        "ptrs_disjoint": True,
+        "storages_disjoint": True,
+        "root_invariant": True,
+        "hidden_max_abs_diff": 0.0,
+        "logits_max_abs_diff": 0.0,
+        "decision_flips": 0,
+        "same_segment_fork_parity": {"passed": True},
+        "full_vs_segmented_arithmetic": {"passed": True},
+    }
+    monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(p15, "resolve_stage14b_checkpoint", lambda **kw: tmp_path / "dummy.pt")
+    monkeypatch.setattr(p15, "load_stage14b_frontend_checkpoint", lambda *a, **kw: (fe, {}))
+    monkeypatch.setattr(p15, "_load_frozen_qwen35", lambda **kw: (fake_model, tok, {}))
+    monkeypatch.setattr(p15, "_run_4way_parity_check_on_qwen", lambda **kw: dict(fake_parity))
+    monkeypatch.setattr(p15, "_evaluate_pair_on_host", lambda **kw: {"kv_bit_identical_across_S_P_A": True})
+    monkeypatch.setattr(p15, "fit_per_space_probe_directions", lambda *a, **kw: {})
+    monkeypatch.setattr(
+        p15,
+        "evaluate_per_space_rt",
+        lambda *a, **kw: {sp: {"conditions": {"F": {"A": {"reread_sign_acc": 0.0}}}} for sp in p15.PHASE1_5_STATE_SPACES},
+    )
+    monkeypatch.setattr(
+        p15,
+        "aggregate_donor_and_control_metrics",
+        lambda *a, **kw: {
+            "noop_max_abs_margin_drift": 0.0,
+            "genuine_reused_intact_F_count": 0,
+            "genuine_greedy_reused_count": 1,
+            "oracle_3tier_summary": {"overall": {"tier1a_swap_consistent_pair_acc": 1.0}},
+        },
+    )
+    rep_dm = p15.run_phase1_5_diagnostic(
+        dry_run=False,
+        output_dir=tmp_path / "dm_out",
+        mode="dev-micro",
+        ckpt_path=str(tmp_path / "dummy.pt"),
+    )
+    assert rep_dm["dev_micro_gates"]["contract_clean"] is False
+    assert rep_dm["dev_micro_gates"]["genuine_donor_executed"] is False
+    assert rep_dm["dev_micro_gates"]["ready_for_clean_rerun"] is False

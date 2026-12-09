@@ -543,6 +543,18 @@ def _make_unchanged_fact_prompt(n_valid: int) -> tuple[str, str, tuple[AtomicSlo
     return prompt, gold, target, ("active_samples",)
 
 
+def _unchanged_gold_evidence(mem: Phase1_5Member) -> tuple[tuple[int, int], ...]:
+    """Extract the ((0, n_valid),) evidence intervals from mem.unchanged_gold_json."""
+    try:
+        parsed = json.loads(mem.unchanged_gold_json)
+        ev_list = parsed.get("evidence", ())
+        if isinstance(ev_list, list) and ev_list:
+            return tuple((int(iv[0]), int(iv[1])) for iv in ev_list)
+    except Exception:
+        pass
+    return ((0, int(mem.n_valid)),)
+
+
 def _to_phase1_example(m: Phase1_5Member) -> Phase1Example:
     return Phase1Example(
         example_id=m.example_id,
@@ -1690,6 +1702,84 @@ def prefill_question_free_root(
     return sess, h_root
 
 
+def _canonicalize_conv_kernel_size(cks_raw: Any) -> Any:
+    """Canonicalize conv_kernel_size across dict/Mapping, list/tuple, tensor, int, and None losslessly for JSON."""
+    if cks_raw is None:
+        return None
+    if isinstance(cks_raw, Mapping):
+        def _sort_key(item: tuple[Any, Any]) -> tuple[int, Any]:
+            k_str = str(item[0])
+            try:
+                return (0, int(k_str))
+            except Exception:
+                return (1, k_str)
+
+        return {
+            str(k): _canonicalize_conv_kernel_size(v)
+            for k, v in sorted(cks_raw.items(), key=_sort_key)
+        }
+    if isinstance(cks_raw, (list, tuple)):
+        return [_canonicalize_conv_kernel_size(x) for x in cks_raw]
+    if torch.is_tensor(cks_raw):
+        if cks_raw.ndim == 0:
+            return int(cks_raw.item())
+        return [int(x) for x in cks_raw.reshape(-1).tolist()]
+    return int(cks_raw)
+
+
+def _extract_slot0_tensor_cpu(container: Any) -> torch.Tensor | None:
+    t: Any = None
+    if isinstance(container, Mapping):
+        t = container.get(0)
+    elif isinstance(container, (list, tuple)):
+        t = container[0] if len(container) > 0 else None
+    elif torch.is_tensor(container):
+        t = container
+    return t.detach().cpu().clone() if torch.is_tensor(t) else None
+
+
+def _coerce_slot0_bool(raw: Any) -> bool:
+    if callable(raw):
+        try:
+            res = raw()
+        except TypeError:
+            res = raw(0)
+        return bool(res) if callable(res) else _coerce_slot0_bool(res)
+    if isinstance(raw, Mapping):
+        if 0 in raw:
+            val = raw[0]
+        elif "0" in raw:
+            val = raw["0"]
+        else:
+            return False
+        return _coerce_slot0_bool(val) if torch.is_tensor(val) else bool(val)
+    if isinstance(raw, (list, tuple)):
+        if len(raw) == 0:
+            return False
+        val = raw[0]
+        return _coerce_slot0_bool(val) if torch.is_tensor(val) else bool(val)
+    if torch.is_tensor(raw):
+        return bool(raw.reshape(-1)[0].item()) if raw.numel() > 0 else False
+    return bool(raw) if raw is not None else False
+
+
+def _extract_has_previous_state_flag(layer: Any) -> bool:
+    return _coerce_slot0_bool(getattr(layer, "has_previous_state", None))
+
+
+def _finite_or_none(val: Any) -> float | None:
+    if val is None:
+        return None
+    f_val = float(val)
+    return f_val if math.isfinite(f_val) else None
+
+
+def _nan_max(*vals: float) -> float:
+    if not vals:
+        return 0.0
+    return float("nan") if any(math.isnan(v) for v in vals) else max(vals)
+
+
 def extract_full_cache_snapshot(
     cache: Any,
     *,
@@ -1698,52 +1788,58 @@ def extract_full_cache_snapshot(
     sig_end: int = 0,
 ) -> dict[str, Any]:
     """Snapshot Full-Attn (pre/old/new/full KV) + ALL DeltaNet conv/recurrent states & flags."""
-    full_attn: dict[int, dict[str, torch.Tensor]] = {}
+    full_attn: dict[int, dict[str, torch.Tensor | None]] = {}
     deltanet: dict[int, dict[str, Any]] = {}
-    seq_len: int | None = int(cache.get_seq_length()) if hasattr(cache, "get_seq_length") else None
+    if hasattr(cache, "get_seq_length"):
+        seq_raw = cache.get_seq_length()
+        if torch.is_tensor(seq_raw):
+            seq_len: int | None = int(seq_raw.item()) if seq_raw is not None else None
+        elif seq_raw is not None:
+            seq_len = int(seq_raw)
+        else:
+            seq_len = None
+    else:
+        seq_len = None
 
     if isinstance(cache, (list, tuple)):
         layout = "list"
         for idx, (t0, t1) in enumerate(cache):
             if idx in full_attn_layers:
-                k_c = t0.detach().cpu().clone()
-                v_c = t1.detach().cpu().clone()
-                if seq_len is None and k_c.ndim >= 3:
+                k_c = t0.detach().cpu().clone() if torch.is_tensor(t0) else None
+                v_c = t1.detach().cpu().clone() if torch.is_tensor(t1) else None
+                if seq_len is None and k_c is not None and k_c.ndim >= 3:
                     seq_len = int(k_c.shape[2])
                 full_attn[idx] = {"keys": k_c, "values": v_c}
             else:
-                c_c = t0.detach().cpu().clone()
-                r_c = t1.detach().cpu().clone()
+                c_c = t0.detach().cpu().clone() if torch.is_tensor(t0) else None
+                r_c = t1.detach().cpu().clone() if torch.is_tensor(t1) else None
                 deltanet[idx] = {
                     "conv_state": c_c,
                     "recurrent_state": r_c,
                     "has_previous_state": True,
                     "record_past": False,
-                    "conv_kernel_size": int(c_c.shape[-1] + 1) if c_c.ndim >= 1 else None,
+                    "conv_kernel_size": int(c_c.shape[-1] + 1) if (c_c is not None and c_c.ndim >= 1) else None,
                 }
     else:
         layout = "dynamic_cache"
-        for idx, layer in enumerate(cache.layers):
+        for idx, layer in enumerate(getattr(cache, "layers", ())):
             if idx in full_attn_layers:
-                k_c = layer.keys.detach().cpu().clone()
-                v_c = layer.values.detach().cpu().clone()
-                if seq_len is None and k_c.ndim >= 3:
+                k_raw = getattr(layer, "keys", None)
+                v_raw = getattr(layer, "values", None)
+                k_c = k_raw.detach().cpu().clone() if torch.is_tensor(k_raw) else None
+                v_c = v_raw.detach().cpu().clone() if torch.is_tensor(v_raw) else None
+                if seq_len is None and k_c is not None and k_c.ndim >= 3:
                     seq_len = int(k_c.shape[2])
                 full_attn[idx] = {"keys": k_c, "values": v_c}
             else:
-                cks_raw = getattr(layer, "conv_kernel_size", None)
-                if isinstance(cks_raw, (list, tuple)):
-                    cks_val: Any = tuple(int(x) for x in cks_raw)
-                elif cks_raw is not None:
-                    cks_val = int(cks_raw)
-                else:
-                    cks_val = None
+                rec_past_raw = getattr(layer, "record_past", False)
+                rec_past_val = bool(rec_past_raw()) if callable(rec_past_raw) else bool(rec_past_raw)
                 deltanet[idx] = {
-                    "conv_state": layer.conv_states[0].detach().cpu().clone(),
-                    "recurrent_state": layer.recurrent_states[0].detach().cpu().clone(),
-                    "has_previous_state": bool(layer.has_previous_state[0]),
-                    "record_past": bool(layer.record_past),
-                    "conv_kernel_size": cks_val,
+                    "conv_state": _extract_slot0_tensor_cpu(getattr(layer, "conv_states", None)),
+                    "recurrent_state": _extract_slot0_tensor_cpu(getattr(layer, "recurrent_states", None)),
+                    "has_previous_state": _extract_has_previous_state_flag(layer),
+                    "record_past": rec_past_val,
+                    "conv_kernel_size": _canonicalize_conv_kernel_size(getattr(layer, "conv_kernel_size", None)),
                 }
 
     return {
@@ -1770,8 +1866,8 @@ def compare_full_cache_snapshots(
     seq_b = snap_b.get("seq_length")
     seq_len_equal = (seq_a == seq_b)
 
-    fa_a: Mapping[int, Mapping[str, torch.Tensor]] = snap_a["full_attn"]
-    fa_b: Mapping[int, Mapping[str, torch.Tensor]] = snap_b["full_attn"]
+    fa_a: Mapping[int, Mapping[str, torch.Tensor | None]] = snap_a["full_attn"]
+    fa_b: Mapping[int, Mapping[str, torch.Tensor | None]] = snap_b["full_attn"]
     dn_a: Mapping[int, Mapping[str, Any]] = snap_a["deltanet"]
     dn_b: Mapping[int, Mapping[str, Any]] = snap_b["deltanet"]
 
@@ -1787,17 +1883,19 @@ def compare_full_cache_snapshots(
             "deltanet_conv_equal": False,
             "deltanet_rec_equal": False,
             "deltanet_flags_equal": False,
-            "pre_signal_kv_max_abs": float("inf"),
-            "old_signal_kv_max_abs": float("inf"),
-            "new_text_kv_max_abs": float("inf"),
-            "full_kv_max_abs": float("inf"),
-            "deltanet_conv_max_abs": float("inf"),
-            "deltanet_rec_max_abs": float("inf"),
+            "pre_signal_kv_max_abs": None,
+            "old_signal_kv_max_abs": None,
+            "new_text_kv_max_abs": None,
+            "full_kv_max_abs": None,
+            "deltanet_conv_max_abs": None,
+            "deltanet_rec_max_abs": None,
             "first_diverging_cache_layer": 0,
             "per_layer_max_abs": {},
         }
 
-    def _pair_diff(ta: torch.Tensor, tb: torch.Tensor) -> tuple[bool, float]:
+    def _pair_diff(ta: torch.Tensor | None, tb: torch.Tensor | None) -> tuple[bool, float]:
+        if ta is None or tb is None:
+            return (True, 0.0) if (ta is None and tb is None) else (False, float("inf"))
         if ta.shape != tb.shape:
             return False, float("inf")
         if ta.numel() == 0:
@@ -1810,7 +1908,7 @@ def compare_full_cache_snapshots(
     pre_max, old_max, new_max, full_max = 0.0, 0.0, 0.0, 0.0
     dn_conv_eq, dn_rec_eq, dn_flags_eq = True, True, True
     dn_conv_max, dn_rec_max = 0.0, 0.0
-    per_layer_max: dict[int, float] = {}
+    per_layer_max: dict[int, float | None] = {}
     diverged_layers: list[int] = []
 
     for idx in sorted(fa_a.keys()):
@@ -1819,29 +1917,44 @@ def compare_full_cache_snapshots(
         eq_k, mx_k = _pair_diff(ka, kb)
         eq_v, mx_v = _pair_diff(va, vb)
         layer_eq = eq_k and eq_v
-        layer_mx = max(mx_k, mx_v)
+        layer_mx = _nan_max(mx_k, mx_v)
         full_eq = full_eq and layer_eq
-        full_max = max(full_max, layer_mx)
+        full_max = _nan_max(full_max, layer_mx)
 
-        t_a = int(ka.shape[2]) if ka.ndim >= 3 else 0
-        t_b = int(kb.shape[2]) if kb.ndim >= 3 else 0
+        k_3d = ka is not None and kb is not None and ka.ndim >= 3 and kb.ndim >= 3
+        v_3d = va is not None and vb is not None and va.ndim >= 3 and vb.ndim >= 3
+        kv_3d = k_3d and v_3d
+        t_a = int(ka.shape[2]) if (ka is not None and ka.ndim >= 3) else 0
+        t_b = int(kb.shape[2]) if (kb is not None and kb.ndim >= 3) else 0
         if s0 > 0:
-            eq_pk, mx_pk = _pair_diff(ka[:, :, :s0, :], kb[:, :, :s0, :])
-            eq_pv, mx_pv = _pair_diff(va[:, :, :s0, :], vb[:, :, :s0, :])
-            pre_eq = pre_eq and eq_pk and eq_pv
-            pre_max = max(pre_max, mx_pk, mx_pv)
+            if kv_3d:
+                eq_pk, mx_pk = _pair_diff(ka[:, :, :s0, :], kb[:, :, :s0, :])
+                eq_pv, mx_pv = _pair_diff(va[:, :, :s0, :], vb[:, :, :s0, :])
+                pre_eq = pre_eq and eq_pk and eq_pv
+                pre_max = _nan_max(pre_max, mx_pk, mx_pv)
+            elif not layer_eq:
+                pre_eq = False
+                pre_max = _nan_max(pre_max, float("inf"))
         if s1 > s0:
-            eq_ok, mx_ok = _pair_diff(ka[:, :, s0:s1, :], kb[:, :, s0:s1, :])
-            eq_ov, mx_ov = _pair_diff(va[:, :, s0:s1, :], vb[:, :, s0:s1, :])
-            old_eq = old_eq and eq_ok and eq_ov
-            old_max = max(old_max, mx_ok, mx_ov)
+            if kv_3d:
+                eq_ok, mx_ok = _pair_diff(ka[:, :, s0:s1, :], kb[:, :, s0:s1, :])
+                eq_ov, mx_ov = _pair_diff(va[:, :, s0:s1, :], vb[:, :, s0:s1, :])
+                old_eq = old_eq and eq_ok and eq_ov
+                old_max = _nan_max(old_max, mx_ok, mx_ov)
+            elif not layer_eq:
+                old_eq = False
+                old_max = _nan_max(old_max, float("inf"))
         if max(t_a, t_b) > s1:
-            eq_nk, mx_nk = _pair_diff(ka[:, :, s1:, :], kb[:, :, s1:, :])
-            eq_nv, mx_nv = _pair_diff(va[:, :, s1:, :], vb[:, :, s1:, :])
-            new_eq = new_eq and eq_nk and eq_nv
-            new_max = max(new_max, mx_nk, mx_nv)
+            if kv_3d:
+                eq_nk, mx_nk = _pair_diff(ka[:, :, s1:, :], kb[:, :, s1:, :])
+                eq_nv, mx_nv = _pair_diff(va[:, :, s1:, :], vb[:, :, s1:, :])
+                new_eq = new_eq and eq_nk and eq_nv
+                new_max = _nan_max(new_max, mx_nk, mx_nv)
+            elif not layer_eq:
+                new_eq = False
+                new_max = _nan_max(new_max, float("inf"))
 
-        per_layer_max[int(idx)] = layer_mx
+        per_layer_max[int(idx)] = _finite_or_none(layer_mx)
         if not layer_eq:
             diverged_layers.append(int(idx))
 
@@ -1850,17 +1963,18 @@ def compare_full_cache_snapshots(
         eq_c, mx_c = _pair_diff(da["conv_state"], db["conv_state"])
         eq_r, mx_r = _pair_diff(da["recurrent_state"], db["recurrent_state"])
         f_eq = (
-            bool(da["has_previous_state"]) == bool(db["has_previous_state"])
-            and bool(da["record_past"]) == bool(db["record_past"])
-            and da["conv_kernel_size"] == db["conv_kernel_size"]
+            _coerce_slot0_bool(da.get("has_previous_state")) == _coerce_slot0_bool(db.get("has_previous_state"))
+            and bool(da.get("record_past", False)) == bool(db.get("record_past", False))
+            and _canonicalize_conv_kernel_size(da.get("conv_kernel_size"))
+            == _canonicalize_conv_kernel_size(db.get("conv_kernel_size"))
         )
         dn_conv_eq = dn_conv_eq and eq_c
         dn_rec_eq = dn_rec_eq and eq_r
         dn_flags_eq = dn_flags_eq and f_eq
-        dn_conv_max = max(dn_conv_max, mx_c)
-        dn_rec_max = max(dn_rec_max, mx_r)
-        layer_mx = max(mx_c, mx_r)
-        per_layer_max[int(idx)] = layer_mx
+        dn_conv_max = _nan_max(dn_conv_max, mx_c)
+        dn_rec_max = _nan_max(dn_rec_max, mx_r)
+        layer_mx = _nan_max(mx_c, mx_r)
+        per_layer_max[int(idx)] = _finite_or_none(layer_mx)
         if not (eq_c and eq_r and f_eq):
             diverged_layers.append(int(idx))
 
@@ -1878,12 +1992,12 @@ def compare_full_cache_snapshots(
         "deltanet_conv_equal": bool(dn_conv_eq),
         "deltanet_rec_equal": bool(dn_rec_eq),
         "deltanet_flags_equal": bool(dn_flags_eq),
-        "pre_signal_kv_max_abs": float(pre_max),
-        "old_signal_kv_max_abs": float(old_max),
-        "new_text_kv_max_abs": float(new_max),
-        "full_kv_max_abs": float(full_max),
-        "deltanet_conv_max_abs": float(dn_conv_max),
-        "deltanet_rec_max_abs": float(dn_rec_max),
+        "pre_signal_kv_max_abs": _finite_or_none(pre_max),
+        "old_signal_kv_max_abs": _finite_or_none(old_max),
+        "new_text_kv_max_abs": _finite_or_none(new_max),
+        "full_kv_max_abs": _finite_or_none(full_max),
+        "deltanet_conv_max_abs": _finite_or_none(dn_conv_max),
+        "deltanet_rec_max_abs": _finite_or_none(dn_rec_max),
         "first_diverging_cache_layer": min(diverged_layers) if diverged_layers else None,
         "per_layer_max_abs": per_layer_max,
     }
@@ -4632,11 +4746,11 @@ def _run_genuine_donor_intervention(
         unch_out_1 = du1["text"]
         u_sc0 = _score_decoded_json(
             unch_out_0, required_slots=recipient_0.unchanged_required_slots, targets=recipient_0.unchanged_targets,
-            gold_evidence=recipient_0.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_0.metadata.sample_rate_hz,
+            gold_evidence=_unchanged_gold_evidence(recipient_0), window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_0.metadata.sample_rate_hz,
         )
         u_sc1 = _score_decoded_json(
             unch_out_1, required_slots=recipient_1.unchanged_required_slots, targets=recipient_1.unchanged_targets,
-            gold_evidence=recipient_1.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_1.metadata.sample_rate_hz,
+            gold_evidence=_unchanged_gold_evidence(recipient_1), window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_1.metadata.sample_rate_hz,
         )
         unch_m0_ok = bool(u_sc0["correct"])
         unch_m1_ok = bool(u_sc1["correct"])
@@ -4749,11 +4863,11 @@ def _run_noop_control(
         noop_unch_still_ident = bool(nuo0.strip() == u_out_pre_0.strip() and nuo1.strip() == u_out_pre_1.strip())
         nsc0 = _score_decoded_json(
             nuo0, required_slots=recipient_0.unchanged_required_slots, targets=recipient_0.unchanged_targets,
-            gold_evidence=recipient_0.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_0.metadata.sample_rate_hz,
+            gold_evidence=_unchanged_gold_evidence(recipient_0), window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_0.metadata.sample_rate_hz,
         )
         nsc1 = _score_decoded_json(
             nuo1, required_slots=recipient_1.unchanged_required_slots, targets=recipient_1.unchanged_targets,
-            gold_evidence=recipient_1.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_1.metadata.sample_rate_hz,
+            gold_evidence=_unchanged_gold_evidence(recipient_1), window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_1.metadata.sample_rate_hz,
         )
         noop_unch_both_ok = bool(nsc0["correct"] and nsc1["correct"])
         del noop_u0, noop_u1
@@ -4996,11 +5110,11 @@ def _evaluate_pair_on_host(
         )
         u_sc0 = _score_decoded_json(
             u_out_pre_0, required_slots=m0.unchanged_required_slots, targets=m0.unchanged_targets,
-            gold_evidence=m0.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m0.metadata.sample_rate_hz,
+            gold_evidence=_unchanged_gold_evidence(m0), window_total_samples=PAGE_SAMPLES, sample_rate_hz=m0.metadata.sample_rate_hz,
         )
         u_sc1 = _score_decoded_json(
             u_out_pre_1, required_slots=m1.unchanged_required_slots, targets=m1.unchanged_targets,
-            gold_evidence=m1.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m1.metadata.sample_rate_hz,
+            gold_evidence=_unchanged_gold_evidence(m1), window_total_samples=PAGE_SAMPLES, sample_rate_hz=m1.metadata.sample_rate_hz,
         )
         u_pre_m0_ok = bool(u_sc0["correct"])
         u_pre_m1_ok = bool(u_sc1["correct"])
@@ -5756,6 +5870,7 @@ def run_phase1_5_diagnostic(
             gpu_fork_parity_ok
             and donor_summary["noop_max_abs_margin_drift"] < 1e-3
             and donor_summary["genuine_reused_intact_F_count"] == 0
+            and donor_summary["genuine_greedy_reused_count"] == 0
             and all(bool(r["kv_bit_identical_across_S_P_A"]) for r in micro_recs)
         )
         o3_ov = (donor_summary.get("oracle_3tier_summary") or {}).get("overall", {})
@@ -5763,7 +5878,10 @@ def run_phase1_5_diagnostic(
         dev_micro_gates = {
             "contract_clean": contract_clean,
             "tier1a_oracle_passed": tier1_ok,
-            "genuine_donor_executed": bool(donor_summary["genuine_reused_intact_F_count"] == 0),
+            "genuine_donor_executed": bool(
+                donor_summary["genuine_reused_intact_F_count"] == 0
+                and donor_summary["genuine_greedy_reused_count"] == 0
+            ),
             "within_budget_and_wall": bool(ledger.current_cost(time.monotonic() - t_start) <= eff_budget + 1e-12),
             "ready_for_clean_rerun": bool(contract_clean and tier1_ok),
         }
