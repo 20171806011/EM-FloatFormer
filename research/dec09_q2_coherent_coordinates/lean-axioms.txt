@@ -1,0 +1,7 @@
+'CoherentCoordinates.insideWindowUnchanged' depends on axioms: [propext, Quot.sound]
+'CoherentCoordinates.boundaryStepTransforms' depends on axioms: [propext, Quot.sound]
+'CoherentCoordinates.matchedReferenceCancels' depends on axioms: [propext, Quot.sound]
+'CoherentCoordinates.twoToneEliminatesLO' depends on axioms: [propext, Quot.sound]
+'CoherentCoordinates.identifiedRate' depends on axioms: [propext, Quot.sound]
+'CoherentCoordinates.oneToneHardwareAmbiguity' does not depend on any axioms
+'CoherentCoordinates.nominalMetadataBias' does not depend on any axioms
