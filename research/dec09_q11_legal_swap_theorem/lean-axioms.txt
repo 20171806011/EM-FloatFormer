@@ -1,0 +1,13 @@
+'LegalSwap.singleFoilProjection' depends on axioms: [propext]
+'LegalSwap.foilSameVisibleFields' does not depend on any axioms
+'LegalSwap.projectedPathTelescopes' does not depend on any axioms
+'LegalSwap.additiveBlockSwap' does not depend on any axioms
+'LegalSwap.componentFlipInvisible' does not depend on any axioms
+'LegalSwap.targetParityOverlay' does not depend on any axioms
+'LegalSwap.xorTerminalPair' does not depend on any axioms
+'LegalSwap.lawfulSixCycleNoRectangle' does not depend on any axioms
+'LegalSwap.lawfulCycleRejectsAllXorAdditiveReaders' does not depend on any axioms
+'LegalSwap.twoDirectionalPairsRefuteBothSingleBlocks' does not depend on any axioms
+'LegalSwap.onlyTwoSwapsCannotTouchEveryCycleCell' depends on axioms: [propext]
+'LegalSwap.splitCycleNonIdentifiableUntilBridge' does not depend on any axioms
+'LegalSwap.incompleteStatusCanFakeAStatusPreservingFlip' does not depend on any axioms
