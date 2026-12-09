@@ -1,0 +1,12 @@
+'AdaptiveRays.three_disjoint_nonreal_pairs_leave_four' does not depend on any axioms
+'AdaptiveRays.real_output_and_two_pairs_leave_two' does not depend on any axioms
+'AdaptiveRays.repeated_pair_and_other_nonreal_leave_two' does not depend on any axioms
+'AdaptiveRays.repeated_pair_and_real_leave_one' does not depend on any axioms
+'AdaptiveRays.one_nonreal_and_two_reals_leave_one' does not depend on any axioms
+'AdaptiveRays.pool_bigger_than_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRays.at_most_six_blocks_leave_a_seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveRays.three_fixed_rays_force_diagonal_scalar' depends on axioms: [propext, Quot.sound]
+'AdaptiveRays.quadratic_difference_factor' depends on axioms: [propext, Quot.sound]
+'AdaptiveRays.quadratic_three_distinct_affine_roots' depends on axioms: [propext, Quot.sound]
+'AdaptiveRays.distinct_extra_collisions_impossible' depends on axioms: [propext, Quot.sound]
+'AdaptiveRays.radius_margin' depends on axioms: [propext, Quot.sound]
