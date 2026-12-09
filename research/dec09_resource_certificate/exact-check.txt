@@ -1,0 +1,6 @@
+Pareto-maximal deterministic cache profiles [['1/2', '1/2', '7/8'], ['11/16', '11/16', '11/16'], ['7/8', '7/8', '1/2']]
+Pareto-maximal deterministic cache profiles [['1/2', '7/8', '7/8'], ['11/16', '11/16', '11/16'], ['7/8', '1/2', '1/2']]
+16 deterministic shared encoders, 4 per-task decoders and all 3 read menus checked per world.
+Uniform validation: baseline 1/2, cache 3/4, observation 3/4; every individual ceiling 7/8 vs 3/4.
+Deployment (2/5,2/5,1/5): A cache 4/5 > read 3/4; B cache 29/40 < read 3/4.
+Exact minimax regret: selector only 1/60; shared world-blind cache 1/30.

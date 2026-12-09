@@ -1,0 +1,9 @@
+'ResourceCertificate.one_bit_latent_budget' depends on axioms: [propext]
+'ResourceCertificate.each_latent_individually_exact' depends on axioms: [propext]
+'ResourceCertificate.identical_validation' depends on axioms: [propext]
+'ResourceCertificate.deployment_reversal' depends on axioms: [propext]
+'ResourceCertificate.individual_ceilings' depends on axioms: [propext]
+'ResourceCertificate.hidden_encoder_regret' depends on axioms: [propext, Quot.sound]
+'ResourceCertificate.hidden_encoder_attains' does not depend on any axioms
+'ResourceCertificate.hidden_chooser_regret' depends on axioms: [propext, Quot.sound]
+'ResourceCertificate.hidden_chooser_attains' does not depend on any axioms
