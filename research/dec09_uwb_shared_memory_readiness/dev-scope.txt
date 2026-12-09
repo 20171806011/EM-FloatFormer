@@ -1,0 +1,6 @@
+Only 3db_midas3/TAU_Hertsi fixed LOS1/NLOS1 are development-only for checking provenance.
+No train/validation/test (publisher split) member or other room's signal will be fetched.
+Read these two unaligned_processed_data.csv members once to determine whether their archived
+row distances and obstruction labels cross within the same true range. No scores, waveform
+derivation, feature comparisons, or models. If the two setup records are not distance
+matched or exact endpoint binding is unavailable, mark controlled dual-truth HOLDOUT BLOCKED.

@@ -1,0 +1,6 @@
+source	immutable_identifier	what_was_read
+https://zenodo.org/records/6984698	version_v1_zip_public_md5_4af779b67ed981d71b6297bce21420b9	metadata_and_bounded_ranges_only
+https://wi-fi.cs.pub.ro/~dniculescu/cercetare/upb/flueratoru_challenges.pdf	doi_10.1145/3556564.3558238	author_paper_sections_3_4
+https://zenodo.org/records/5996710/files/README.pdf	version_v2_publisher_md5_dca250d9709b453a55c580ba1a4d9638	published_lab_protocol_only
+https://github.com/marckolak/uwb-cirs-2018/tree/1a27f2175c6104e8ae14c5fa33d7358e617fff7c	git_1a27f2175c6104e8ae14c5fa33d7358e617fff7c	documentation_and_tree_no_logs
+https://arxiv.org/html/2404.15314v1#S5	arxiv_2404.15314v1	original_label_method
