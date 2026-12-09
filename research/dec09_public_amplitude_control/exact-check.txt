@@ -1,0 +1,10 @@
+Three complete public Git blobs verified; identical checkpoint SHA, separate CPU refit.
+opt_a_eval: GPU donor exact IDs checked=512, label orientations disagree=262, both-correct to either=0
+  CPU full/routed-only acute/unrouted acute both-correct: 473/510/174 of 512
+  CPU certified joint lower: full and routed, not unrouted >= 297
+  CPU routed acute A/B swap member flips 1019/1024; correct then both flip >= 505
+opt_a_heldout_tpl: GPU donor exact IDs checked=512, label orientations disagree=256, both-correct to either=0
+  CPU full/routed-only acute/unrouted acute both-correct: 303/484/0 of 512
+  CPU certified joint lower: full and routed, not unrouted >= 275
+  CPU routed acute A/B swap member flips 993/1024; correct then both flip >= 453
+CPU outputs not released by pair ID; these are lower bounds, not recovered per-ID results.

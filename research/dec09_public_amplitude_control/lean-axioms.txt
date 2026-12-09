@@ -1,0 +1,4 @@
+'MatchedCounts.overlap_certificate' depends on axioms: [propext, Quot.sound]
+'MatchedCounts.flip_certificate' depends on axioms: [propext, Quot.sound]
+'MatchedCounts.deterministic_cues_cannot_answer_opposites' depends on axioms: [propext]
+'MatchedCounts.pinned_integer_bounds' does not depend on any axioms
