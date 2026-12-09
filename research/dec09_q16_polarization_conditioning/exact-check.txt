@@ -1,0 +1,4 @@
+PASS exact complex quadratic interpolation: 1,800
+PASS two matching lower families (chordal/raw/analyzer): 1,881
+PASS exact optimal-trine distance identities: 626
+PASS perpendicular-side construction for arbitrary distinct rational Bloch triples: 1,800
