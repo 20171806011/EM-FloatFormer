@@ -1,0 +1,14 @@
+'AuditCut.lift_inner' does not depend on any axioms
+'AuditCut.walk_append' does not depend on any axioms
+'AuditCut.status_preserved_along_split_walk' does not depend on any axioms
+'AuditCut.no_cross_color_walk' does not depend on any axioms
+'AuditCut.terminal_separation_iff' does not depend on any axioms
+'AuditCut.keepColor_feasible' does not depend on any axioms
+'AuditCut.keepColor_cost' depends on axioms: [propext, Quot.sound]
+'AuditCut.each_compatible_choice_cost' depends on axioms: [propext, Quot.sound]
+'AuditCut.plan_matching_color_lower' depends on axioms: [propext, Quot.sound]
+'AuditCut.color_attains' depends on axioms: [propext, Quot.sound]
+'AuditCut.total_minus_kept' depends on axioms: [propext, Quot.sound]
+'AuditCut.component_balance' depends on axioms: [propext, Quot.sound]
+'AuditCut.distinct_brier_coefficients' depends on axioms: [propext, Quot.sound]
+'AuditCut.brier_truth_slope' depends on axioms: [propext, Quot.sound]

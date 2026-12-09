@@ -1,0 +1,6 @@
+2x3: 64 supports, 19683 objectives/audits vs direct truth worlds, 19227 exact reconstructions, 576 weighted two-color flow-cut matches
+3x3: 512 supports, 531441 objectives/audits vs direct truth worlds, 507669 exact reconstructions, 4608 weighted two-color flow-cut matches
+calibrated K2,6: accuracy needs 1 exact audit; accuracy+Brier needs 5; recovered [('accuracy', '1/12'), ('brier', '755/27648')]
+234 unequal-cost path-family optima agree with exhaustive audit subsets
+16x16 monochrome core plus one mixed-color detour: one audited cell vs 226 for full table
+saturated margins: realized exact objective needs zero, conservative interior graph needs one
