@@ -1,0 +1,16 @@
+'VirtualFresh.chosen_reports_all_zero' does not depend on any axioms
+'VirtualFresh.same_observation_if_unread_group' depends on axioms: [propext]
+'VirtualFresh.fresh_prediction_cancels' does not depend on any axioms
+'VirtualFresh.paired_read_bit_check' does not depend on any axioms
+'VirtualFresh.parity_distributes' does not depend on any axioms
+'VirtualFresh.parity_reconstruct' does not depend on any axioms
+'VirtualFresh.invariant_predictor_involutive' depends on axioms: [Quot.sound]
+'VirtualFresh.translate_injective' depends on axioms: [propext, Quot.sound]
+'VirtualFresh.shared_difference_collision' depends on axioms: [propext, Quot.sound]
+'VirtualFresh.no_nonzero_shared_difference' depends on axioms: [propext, Quot.sound]
+'VirtualFresh.total_parity_weight' depends on axioms: [propext, Quot.sound]
+'VirtualFresh.parity_weight_difference' depends on axioms: [propext, Quot.sound]
+'VirtualFresh.half_count' does not depend on any axioms
+'VirtualFresh.half_self_complement' depends on axioms: [propext]
+'VirtualFresh.half_translation_classes' depends on axioms: [propext]
+'VirtualFresh.gf4_five_complementary_pilots' depends on axioms: [propext]
