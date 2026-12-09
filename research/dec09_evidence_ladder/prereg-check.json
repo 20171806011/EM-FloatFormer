@@ -1,0 +1,28 @@
+{
+  "oracle_control_passed": true,
+  "physical_information": "not recoverable from the selected packet on these alternatives; raw waveform not tested",
+  "physical_interface_collisions": 2,
+  "primary_pairs": 8,
+  "request_batch_canonical_sha256": "06c2d96e7b501a5b0824ddbe09ef96b526fee845c76666cb951f3b7f065371c9",
+  "role_request_counts": {
+    "collision": 2,
+    "history": 16,
+    "snapshot": 8,
+    "supplied": 9
+  },
+  "scope": "prepared deterministic diagnostic; no new host, capture, or physical rescue run",
+  "score_key_canonical_sha256": "6db09cd61056176fd98d52771d606080f0baaa4e36854673221df32bd9d319d1",
+  "sealed_source_parents": [
+    "16-BEGENT",
+    "17-BEGENT"
+  ],
+  "source": "https://raw.githubusercontent.com/20171806011/EM-FloatFormer/34cfb6f11b08920fceaf97eaf9bddfbc72f393dd/research/dec09_brams_typed_revision/fixtures.json",
+  "source_sha256": "ec1dad3d44c9dfc9de2213e7e628e33bf29675466fad2202c6300bc71404ac17",
+  "synthetic_regression_outcomes": {
+    "flat_snapshot": "STOP_CURRENT_SNAPSHOT",
+    "missing_response": "INCONCLUSIVE_MISSING_OR_COLLATERAL_HISTORY",
+    "omission": "PRIMARY_HISTORY_FALSIFIER",
+    "stale": "PRIMARY_HISTORY_FALSIFIER",
+    "supplied_gate_failure": "STOP_OUTPUT_SEMANTICS"
+  }
+}
