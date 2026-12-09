@@ -1,0 +1,5 @@
+Named route sets with witness and YES-bound checks: 968
+Consecutive sets checked against exact skeptical blanks: 330
+Exact brute force named-site tree + arbitrary cache partition counts: 960
+Exact bit budget comparisons, b=0..4: 4800
+No physical reports, noise traces, or hardware inputs.
