@@ -1,0 +1,605 @@
+{
+  "inputs": [
+    {
+      "id": "16-BEGENT",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=16&hours=02&minutes=10",
+      "fs": 6048,
+      "sha256": "964ae9b4ce93693387f34b0bf819d7eea43e9ac393ca9be64503ebad7445aabc",
+      "locations": [
+        [
+          5,
+          8
+        ],
+        [
+          19,
+          7
+        ]
+      ],
+      "seed": "17646583841165442652"
+    },
+    {
+      "id": "16-BEHASS",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=16&hours=02&minutes=10",
+      "fs": 6048,
+      "sha256": "5cb9b667b24a00a0e39b0ef34a204fdc1c24010c153c2886b3154c8004940d51",
+      "locations": [
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          26
+        ]
+      ],
+      "seed": "6431933408198967430"
+    },
+    {
+      "id": "17-BEGENT",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=17&hours=02&minutes=10",
+      "fs": 6048,
+      "sha256": "e6dfe67a93f7b37a8fbf40f088d706f06b24fd359a4ee014a2e6502a1584fd80",
+      "locations": [
+        [
+          3,
+          19
+        ],
+        [
+          23,
+          19
+        ]
+      ],
+      "seed": "5498793533040400758"
+    },
+    {
+      "id": "17-BEHASS",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=17&hours=02&minutes=10",
+      "fs": 6048,
+      "sha256": "4f7ea1b0aac722ac7712cba708f883df770351f53b46658d0ca89ccba7a97907",
+      "locations": [
+        [
+          29,
+          18
+        ],
+        [
+          13,
+          23
+        ]
+      ],
+      "seed": "1758122093488716387"
+    }
+  ],
+  "missing": [],
+  "states": [
+    {
+      "id": "16-BEGENT",
+      "world": "00",
+      "truth": [
+        "A@05",
+        "A@51"
+      ],
+      "codes": [
+        10,
+        38
+      ],
+      "packed_hex": "8a09",
+      "read": [
+        "A@05",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "world": "01",
+      "truth": [
+        "A@05",
+        "B@39"
+      ],
+      "codes": [
+        10,
+        15
+      ],
+      "packed_hex": "ca03",
+      "read": [
+        "A@05",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "world": "10",
+      "truth": [
+        "B@08",
+        "A@51"
+      ],
+      "codes": [
+        17,
+        38
+      ],
+      "packed_hex": "9109",
+      "read": [
+        "B@08",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "world": "11",
+      "truth": [
+        "B@08",
+        "B@39"
+      ],
+      "codes": [
+        17,
+        15
+      ],
+      "packed_hex": "d103",
+      "read": [
+        "B@08",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "00",
+      "truth": [
+        "A@00",
+        "A@33"
+      ],
+      "codes": [
+        42,
+        11
+      ],
+      "packed_hex": "ea02",
+      "read": [
+        "A@21",
+        "B@37"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "01",
+      "truth": [
+        "A@00",
+        "B@58"
+      ],
+      "codes": [
+        42,
+        53
+      ],
+      "packed_hex": "6a0d",
+      "read": [
+        "A@21",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "10",
+      "truth": [
+        "B@15",
+        "A@33"
+      ],
+      "codes": [
+        31,
+        11
+      ],
+      "packed_hex": "df02",
+      "read": [
+        "B@15",
+        "B@37"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "11",
+      "truth": [
+        "B@15",
+        "B@58"
+      ],
+      "codes": [
+        31,
+        53
+      ],
+      "packed_hex": "5f0d",
+      "read": [
+        "B@15",
+        "B@58"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "00",
+      "truth": [
+        "A@03",
+        "A@55"
+      ],
+      "codes": [
+        6,
+        46
+      ],
+      "packed_hex": "860b",
+      "read": [
+        "A@03",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "01",
+      "truth": [
+        "A@03",
+        "B@51"
+      ],
+      "codes": [
+        6,
+        39
+      ],
+      "packed_hex": "c609",
+      "read": [
+        "A@03",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "10",
+      "truth": [
+        "B@19",
+        "A@55"
+      ],
+      "codes": [
+        39,
+        46
+      ],
+      "packed_hex": "a70b",
+      "read": [
+        "B@19",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "11",
+      "truth": [
+        "B@19",
+        "B@51"
+      ],
+      "codes": [
+        39,
+        39
+      ],
+      "packed_hex": "e709",
+      "read": [
+        "B@19",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "00",
+      "truth": [
+        "A@29",
+        "A@45"
+      ],
+      "codes": [
+        3,
+        24
+      ],
+      "packed_hex": "0306",
+      "read": [
+        "B@01",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "01",
+      "truth": [
+        "A@29",
+        "B@55"
+      ],
+      "codes": [
+        3,
+        24
+      ],
+      "packed_hex": "0306",
+      "read": [
+        "B@01",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "10",
+      "truth": [
+        "B@18",
+        "A@45"
+      ],
+      "codes": [
+        3,
+        24
+      ],
+      "packed_hex": "0306",
+      "read": [
+        "B@01",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "11",
+      "truth": [
+        "B@18",
+        "B@55"
+      ],
+      "codes": [
+        3,
+        24
+      ],
+      "packed_hex": "0306",
+      "read": [
+        "B@01",
+        "A@44"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "16-BEGENT",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "patch": "B@08",
+      "patch_code": 17
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "patch": "B@39",
+      "patch_code": 15
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "patch": "B@08",
+      "patch_code": 17
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "patch": "A@51",
+      "patch_code": 38
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "patch": "A@05",
+      "patch_code": 10
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "patch": "B@39",
+      "patch_code": 15
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "patch": "A@05",
+      "patch_code": 10
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "patch": "A@51",
+      "patch_code": 38
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "patch": "B@15",
+      "patch_code": 31
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "patch": "B@58",
+      "patch_code": 53
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "patch": "B@15",
+      "patch_code": 31
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "patch": "B@37",
+      "patch_code": 11
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "patch": "A@21",
+      "patch_code": 42
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "patch": "B@58",
+      "patch_code": 53
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "patch": "A@21",
+      "patch_code": 42
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "patch": "B@37",
+      "patch_code": 11
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "patch": "B@19",
+      "patch_code": 39
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "patch": "B@51",
+      "patch_code": 39
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "patch": "B@19",
+      "patch_code": 39
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "patch": "A@55",
+      "patch_code": 46
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "patch": "A@03",
+      "patch_code": 6
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "patch": "B@51",
+      "patch_code": 39
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "patch": "A@03",
+      "patch_code": 6
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "patch": "A@55",
+      "patch_code": 46
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "patch": "B@01",
+      "patch_code": 3
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "patch": "A@44",
+      "patch_code": 24
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "patch": "B@01",
+      "patch_code": 3
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "patch": "A@44",
+      "patch_code": 24
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "patch": "B@01",
+      "patch_code": 3
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "patch": "A@44",
+      "patch_code": 24
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "patch": "B@01",
+      "patch_code": 3
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "patch": "A@44",
+      "patch_code": 24
+    }
+  ]
+}

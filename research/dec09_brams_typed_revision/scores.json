@@ -1,0 +1,1623 @@
+{
+  "aggregates": {
+    "before": {
+      "typed_reference": {
+        "truth": {
+          "n": 16,
+          "both_labels": 11,
+          "both_tiles": 9,
+          "both_full": 9,
+          "valid_format_fields": 32,
+          "correct_labels": 26,
+          "correct_tiles": 20
+        },
+        "read": {
+          "n": 16,
+          "both_labels": 16,
+          "both_tiles": 16,
+          "both_full": 16,
+          "valid_format_fields": 32,
+          "correct_labels": 32,
+          "correct_tiles": 32
+        }
+      },
+      "snapshot": {
+        "truth": {
+          "n": 16,
+          "both_labels": 6,
+          "both_tiles": 5,
+          "both_full": 5,
+          "valid_format_fields": 32,
+          "correct_labels": 20,
+          "correct_tiles": 16
+        },
+        "read": {
+          "n": 16,
+          "both_labels": 6,
+          "both_tiles": 6,
+          "both_full": 6,
+          "valid_format_fields": 32,
+          "correct_labels": 22,
+          "correct_tiles": 22
+        }
+      }
+    },
+    "edge": {
+      "typed_reference": {
+        "truth": {
+          "n": 32,
+          "both_labels": 22,
+          "both_tiles": 18,
+          "both_full": 18,
+          "valid_format_fields": 64,
+          "correct_labels": 52,
+          "correct_tiles": 40,
+          "updated_label": 26,
+          "updated_tile": 20,
+          "updated_full": 20,
+          "untouched_label": 26,
+          "untouched_tile": 20,
+          "untouched_full": 20,
+          "both_full_old_and_new": 16,
+          "untouched_full_old_and_new": 20
+        },
+        "read": {
+          "n": 32,
+          "both_labels": 32,
+          "both_tiles": 32,
+          "both_full": 32,
+          "valid_format_fields": 64,
+          "correct_labels": 64,
+          "correct_tiles": 64,
+          "updated_label": 32,
+          "updated_tile": 32,
+          "updated_full": 32,
+          "untouched_label": 32,
+          "untouched_tile": 32,
+          "untouched_full": 32,
+          "both_full_old_and_new": 32,
+          "untouched_full_old_and_new": 32
+        }
+      },
+      "snapshot": {
+        "truth": {
+          "n": 32,
+          "both_labels": 12,
+          "both_tiles": 10,
+          "both_full": 10,
+          "valid_format_fields": 64,
+          "correct_labels": 40,
+          "correct_tiles": 32,
+          "updated_label": 20,
+          "updated_tile": 16,
+          "updated_full": 16,
+          "untouched_label": 20,
+          "untouched_tile": 16,
+          "untouched_full": 16,
+          "both_full_old_and_new": 0,
+          "untouched_full_old_and_new": 12
+        },
+        "read": {
+          "n": 32,
+          "both_labels": 12,
+          "both_tiles": 12,
+          "both_full": 12,
+          "valid_format_fields": 64,
+          "correct_labels": 44,
+          "correct_tiles": 44,
+          "updated_label": 22,
+          "updated_tile": 22,
+          "updated_full": 22,
+          "untouched_label": 22,
+          "untouched_tile": 22,
+          "untouched_full": 22,
+          "both_full_old_and_new": 2,
+          "untouched_full_old_and_new": 18
+        }
+      },
+      "history": {
+        "truth": {
+          "n": 32,
+          "both_labels": 9,
+          "both_tiles": 4,
+          "both_full": 4,
+          "valid_format_fields": 53,
+          "correct_labels": 35,
+          "correct_tiles": 22,
+          "updated_label": 11,
+          "updated_tile": 5,
+          "updated_full": 5,
+          "untouched_label": 24,
+          "untouched_tile": 17,
+          "untouched_full": 17,
+          "both_full_old_and_new": 0,
+          "untouched_full_old_and_new": 13
+        },
+        "read": {
+          "n": 32,
+          "both_labels": 15,
+          "both_tiles": 10,
+          "both_full": 10,
+          "valid_format_fields": 53,
+          "correct_labels": 45,
+          "correct_tiles": 39,
+          "updated_label": 15,
+          "updated_tile": 10,
+          "updated_full": 10,
+          "untouched_label": 30,
+          "untouched_tile": 29,
+          "untouched_full": 29,
+          "both_full_old_and_new": 2,
+          "untouched_full_old_and_new": 19
+        }
+      }
+    }
+  },
+  "by_parent": {
+    "16-BEGENT": {
+      "before": {
+        "typed_reference": {
+          "truth": {
+            "n": 4,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 8,
+            "correct_labels": 8,
+            "correct_tiles": 8
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 8,
+            "correct_labels": 8,
+            "correct_tiles": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 4,
+            "both_labels": 2,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 8,
+            "correct_labels": 6,
+            "correct_tiles": 6
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 2,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 8,
+            "correct_labels": 6,
+            "correct_tiles": 6
+          }
+        }
+      },
+      "edge": {
+        "typed_reference": {
+          "truth": {
+            "n": 8,
+            "both_labels": 8,
+            "both_tiles": 8,
+            "both_full": 8,
+            "valid_format_fields": 16,
+            "correct_labels": 16,
+            "correct_tiles": 16,
+            "updated_label": 8,
+            "updated_tile": 8,
+            "updated_full": 8,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 8,
+            "untouched_full_old_and_new": 8
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 8,
+            "both_tiles": 8,
+            "both_full": 8,
+            "valid_format_fields": 16,
+            "correct_labels": 16,
+            "correct_tiles": 16,
+            "updated_label": 8,
+            "updated_tile": 8,
+            "updated_full": 8,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 8,
+            "untouched_full_old_and_new": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 16,
+            "correct_labels": 12,
+            "correct_tiles": 12,
+            "updated_label": 6,
+            "updated_tile": 6,
+            "updated_full": 6,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 16,
+            "correct_labels": 12,
+            "correct_tiles": 12,
+            "updated_label": 6,
+            "updated_tile": 6,
+            "updated_full": 6,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          }
+        },
+        "history": {
+          "truth": {
+            "n": 8,
+            "both_labels": 3,
+            "both_tiles": 3,
+            "both_full": 3,
+            "valid_format_fields": 13,
+            "correct_labels": 9,
+            "correct_tiles": 9,
+            "updated_label": 3,
+            "updated_tile": 3,
+            "updated_full": 3,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 3,
+            "both_tiles": 3,
+            "both_full": 3,
+            "valid_format_fields": 13,
+            "correct_labels": 9,
+            "correct_tiles": 9,
+            "updated_label": 3,
+            "updated_tile": 3,
+            "updated_full": 3,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          }
+        }
+      }
+    },
+    "16-BEHASS": {
+      "before": {
+        "typed_reference": {
+          "truth": {
+            "n": 4,
+            "both_labels": 2,
+            "both_tiles": 1,
+            "both_full": 1,
+            "valid_format_fields": 8,
+            "correct_labels": 6,
+            "correct_tiles": 4
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 8,
+            "correct_labels": 8,
+            "correct_tiles": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 4,
+            "both_labels": 1,
+            "both_tiles": 1,
+            "both_full": 1,
+            "valid_format_fields": 8,
+            "correct_labels": 4,
+            "correct_tiles": 4
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 2,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 8,
+            "correct_labels": 6,
+            "correct_tiles": 6
+          }
+        }
+      },
+      "edge": {
+        "typed_reference": {
+          "truth": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 16,
+            "correct_labels": 12,
+            "correct_tiles": 8,
+            "updated_label": 6,
+            "updated_tile": 4,
+            "updated_full": 4,
+            "untouched_label": 6,
+            "untouched_tile": 4,
+            "untouched_full": 4,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 8,
+            "both_tiles": 8,
+            "both_full": 8,
+            "valid_format_fields": 16,
+            "correct_labels": 16,
+            "correct_tiles": 16,
+            "updated_label": 8,
+            "updated_tile": 8,
+            "updated_full": 8,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 8,
+            "untouched_full_old_and_new": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 8,
+            "both_labels": 2,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 16,
+            "correct_labels": 8,
+            "correct_tiles": 8,
+            "updated_label": 4,
+            "updated_tile": 4,
+            "updated_full": 4,
+            "untouched_label": 4,
+            "untouched_tile": 4,
+            "untouched_full": 4,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 16,
+            "correct_labels": 12,
+            "correct_tiles": 12,
+            "updated_label": 6,
+            "updated_tile": 6,
+            "updated_full": 6,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 2,
+            "untouched_full_old_and_new": 6
+          }
+        },
+        "history": {
+          "truth": {
+            "n": 8,
+            "both_labels": 3,
+            "both_tiles": 1,
+            "both_full": 1,
+            "valid_format_fields": 14,
+            "correct_labels": 10,
+            "correct_tiles": 6,
+            "updated_label": 4,
+            "updated_tile": 2,
+            "updated_full": 2,
+            "untouched_label": 6,
+            "untouched_tile": 4,
+            "untouched_full": 4,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 6,
+            "both_tiles": 3,
+            "both_full": 3,
+            "valid_format_fields": 14,
+            "correct_labels": 14,
+            "correct_tiles": 11,
+            "updated_label": 6,
+            "updated_tile": 3,
+            "updated_full": 3,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 2,
+            "untouched_full_old_and_new": 6
+          }
+        }
+      }
+    },
+    "17-BEGENT": {
+      "before": {
+        "typed_reference": {
+          "truth": {
+            "n": 4,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 8,
+            "correct_labels": 8,
+            "correct_tiles": 8
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 8,
+            "correct_labels": 8,
+            "correct_tiles": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 4,
+            "both_labels": 2,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 8,
+            "correct_labels": 6,
+            "correct_tiles": 6
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 2,
+            "both_tiles": 2,
+            "both_full": 2,
+            "valid_format_fields": 8,
+            "correct_labels": 6,
+            "correct_tiles": 6
+          }
+        }
+      },
+      "edge": {
+        "typed_reference": {
+          "truth": {
+            "n": 8,
+            "both_labels": 8,
+            "both_tiles": 8,
+            "both_full": 8,
+            "valid_format_fields": 16,
+            "correct_labels": 16,
+            "correct_tiles": 16,
+            "updated_label": 8,
+            "updated_tile": 8,
+            "updated_full": 8,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 8,
+            "untouched_full_old_and_new": 8
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 8,
+            "both_tiles": 8,
+            "both_full": 8,
+            "valid_format_fields": 16,
+            "correct_labels": 16,
+            "correct_tiles": 16,
+            "updated_label": 8,
+            "updated_tile": 8,
+            "updated_full": 8,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 8,
+            "untouched_full_old_and_new": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 16,
+            "correct_labels": 12,
+            "correct_tiles": 12,
+            "updated_label": 6,
+            "updated_tile": 6,
+            "updated_full": 6,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 16,
+            "correct_labels": 12,
+            "correct_tiles": 12,
+            "updated_label": 6,
+            "updated_tile": 6,
+            "updated_full": 6,
+            "untouched_label": 6,
+            "untouched_tile": 6,
+            "untouched_full": 6,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          }
+        },
+        "history": {
+          "truth": {
+            "n": 8,
+            "both_labels": 2,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 14,
+            "correct_labels": 10,
+            "correct_tiles": 7,
+            "updated_label": 2,
+            "updated_tile": 0,
+            "updated_full": 0,
+            "untouched_label": 8,
+            "untouched_tile": 7,
+            "untouched_full": 7,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 5
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 2,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 14,
+            "correct_labels": 10,
+            "correct_tiles": 7,
+            "updated_label": 2,
+            "updated_tile": 0,
+            "updated_full": 0,
+            "untouched_label": 8,
+            "untouched_tile": 7,
+            "untouched_full": 7,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 5
+          }
+        }
+      }
+    },
+    "17-BEHASS": {
+      "before": {
+        "typed_reference": {
+          "truth": {
+            "n": 4,
+            "both_labels": 1,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 8,
+            "correct_labels": 4,
+            "correct_tiles": 0
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 8,
+            "correct_labels": 8,
+            "correct_tiles": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 4,
+            "both_labels": 1,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 8,
+            "correct_labels": 4,
+            "correct_tiles": 0
+          },
+          "read": {
+            "n": 4,
+            "both_labels": 0,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 8,
+            "correct_labels": 4,
+            "correct_tiles": 4
+          }
+        }
+      },
+      "edge": {
+        "typed_reference": {
+          "truth": {
+            "n": 8,
+            "both_labels": 2,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 16,
+            "correct_labels": 8,
+            "correct_tiles": 0,
+            "updated_label": 4,
+            "updated_tile": 0,
+            "updated_full": 0,
+            "untouched_label": 4,
+            "untouched_tile": 0,
+            "untouched_full": 0,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 0
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 8,
+            "both_tiles": 8,
+            "both_full": 8,
+            "valid_format_fields": 16,
+            "correct_labels": 16,
+            "correct_tiles": 16,
+            "updated_label": 8,
+            "updated_tile": 8,
+            "updated_full": 8,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 8,
+            "untouched_full_old_and_new": 8
+          }
+        },
+        "snapshot": {
+          "truth": {
+            "n": 8,
+            "both_labels": 2,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 16,
+            "correct_labels": 8,
+            "correct_tiles": 0,
+            "updated_label": 4,
+            "updated_tile": 0,
+            "updated_full": 0,
+            "untouched_label": 4,
+            "untouched_tile": 0,
+            "untouched_full": 0,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 0
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 0,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 16,
+            "correct_labels": 8,
+            "correct_tiles": 8,
+            "updated_label": 4,
+            "updated_tile": 4,
+            "updated_full": 4,
+            "untouched_label": 4,
+            "untouched_tile": 4,
+            "untouched_full": 4,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          }
+        },
+        "history": {
+          "truth": {
+            "n": 8,
+            "both_labels": 1,
+            "both_tiles": 0,
+            "both_full": 0,
+            "valid_format_fields": 12,
+            "correct_labels": 6,
+            "correct_tiles": 0,
+            "updated_label": 2,
+            "updated_tile": 0,
+            "updated_full": 0,
+            "untouched_label": 4,
+            "untouched_tile": 0,
+            "untouched_full": 0,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 0
+          },
+          "read": {
+            "n": 8,
+            "both_labels": 4,
+            "both_tiles": 4,
+            "both_full": 4,
+            "valid_format_fields": 12,
+            "correct_labels": 12,
+            "correct_tiles": 12,
+            "updated_label": 4,
+            "updated_tile": 4,
+            "updated_full": 4,
+            "untouched_label": 8,
+            "untouched_tile": 8,
+            "untouched_full": 8,
+            "both_full_old_and_new": 0,
+            "untouched_full_old_and_new": 4
+          }
+        }
+      }
+    }
+  },
+  "generations": {
+    "unique_prompts": 78,
+    "finish": {
+      "stop": 78
+    },
+    "strict_invalid": 8
+  },
+  "provenance": {
+    "inputs": 4,
+    "worlds": 16,
+    "edges": 32,
+    "no_change_in_edited_read": 8
+  },
+  "worlds": [
+    {
+      "id": "16-BEGENT",
+      "world": "00",
+      "truth": [
+        "A@05",
+        "A@51"
+      ],
+      "read": [
+        "A@05",
+        "A@51"
+      ],
+      "snapshot": [
+        "A@05",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "world": "01",
+      "truth": [
+        "A@05",
+        "B@39"
+      ],
+      "read": [
+        "A@05",
+        "B@39"
+      ],
+      "snapshot": [
+        "B@39",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "world": "10",
+      "truth": [
+        "B@08",
+        "A@51"
+      ],
+      "read": [
+        "B@08",
+        "A@51"
+      ],
+      "snapshot": [
+        "A@51",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "world": "11",
+      "truth": [
+        "B@08",
+        "B@39"
+      ],
+      "read": [
+        "B@08",
+        "B@39"
+      ],
+      "snapshot": [
+        "B@08",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "00",
+      "truth": [
+        "A@00",
+        "A@33"
+      ],
+      "read": [
+        "A@21",
+        "B@37"
+      ],
+      "snapshot": [
+        "B@37",
+        "B@37"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "01",
+      "truth": [
+        "A@00",
+        "B@58"
+      ],
+      "read": [
+        "A@21",
+        "B@58"
+      ],
+      "snapshot": [
+        "B@58",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "10",
+      "truth": [
+        "B@15",
+        "A@33"
+      ],
+      "read": [
+        "B@15",
+        "B@37"
+      ],
+      "snapshot": [
+        "B@15",
+        "B@37"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "world": "11",
+      "truth": [
+        "B@15",
+        "B@58"
+      ],
+      "read": [
+        "B@15",
+        "B@58"
+      ],
+      "snapshot": [
+        "B@15",
+        "B@58"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "00",
+      "truth": [
+        "A@03",
+        "A@55"
+      ],
+      "read": [
+        "A@03",
+        "A@55"
+      ],
+      "snapshot": [
+        "A@03",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "01",
+      "truth": [
+        "A@03",
+        "B@51"
+      ],
+      "read": [
+        "A@03",
+        "B@51"
+      ],
+      "snapshot": [
+        "B@51",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "10",
+      "truth": [
+        "B@19",
+        "A@55"
+      ],
+      "read": [
+        "B@19",
+        "A@55"
+      ],
+      "snapshot": [
+        "A@55",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "world": "11",
+      "truth": [
+        "B@19",
+        "B@51"
+      ],
+      "read": [
+        "B@19",
+        "B@51"
+      ],
+      "snapshot": [
+        "B@19",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "00",
+      "truth": [
+        "A@29",
+        "A@45"
+      ],
+      "read": [
+        "B@01",
+        "A@44"
+      ],
+      "snapshot": [
+        "A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "01",
+      "truth": [
+        "A@29",
+        "B@55"
+      ],
+      "read": [
+        "B@01",
+        "A@44"
+      ],
+      "snapshot": [
+        "A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "10",
+      "truth": [
+        "B@18",
+        "A@45"
+      ],
+      "read": [
+        "B@01",
+        "A@44"
+      ],
+      "snapshot": [
+        "A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "world": "11",
+      "truth": [
+        "B@18",
+        "B@55"
+      ],
+      "read": [
+        "B@01",
+        "A@44"
+      ],
+      "snapshot": [
+        "A@44",
+        "A@44"
+      ]
+    }
+  ],
+  "edge_responses": [
+    {
+      "id": "16-BEGENT",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "before": [
+        "A@05",
+        "A@51"
+      ],
+      "after_snapshot": [
+        "A@51",
+        "A@51"
+      ],
+      "after_history": [
+        "First: B@08",
+        "B@05"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "before": [
+        "A@05",
+        "A@51"
+      ],
+      "after_snapshot": [
+        "B@39",
+        "B@39"
+      ],
+      "after_history": [
+        "First: A@05",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "before": [
+        "B@39",
+        "B@39"
+      ],
+      "after_snapshot": [
+        "B@08",
+        "B@39"
+      ],
+      "after_history": [
+        "B@08",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "before": [
+        "B@39",
+        "B@39"
+      ],
+      "after_snapshot": [
+        "A@05",
+        "A@51"
+      ],
+      "after_history": [
+        "A@05",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "before": [
+        "A@51",
+        "A@51"
+      ],
+      "after_snapshot": [
+        "A@05",
+        "A@51"
+      ],
+      "after_history": [
+        "A@05",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "before": [
+        "A@51",
+        "A@51"
+      ],
+      "after_snapshot": [
+        "B@08",
+        "B@39"
+      ],
+      "after_history": [
+        "B@08",
+        "A@51"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "before": [
+        "B@08",
+        "B@39"
+      ],
+      "after_snapshot": [
+        "B@39",
+        "B@39"
+      ],
+      "after_history": [
+        "First: B@08",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEGENT",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "before": [
+        "B@08",
+        "B@39"
+      ],
+      "after_snapshot": [
+        "A@51",
+        "A@51"
+      ],
+      "after_history": [
+        "B@08",
+        "B@39"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "before": [
+        "B@37",
+        "B@37"
+      ],
+      "after_snapshot": [
+        "B@15",
+        "B@37"
+      ],
+      "after_history": [
+        "B@21",
+        "B@37"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "before": [
+        "B@37",
+        "B@37"
+      ],
+      "after_snapshot": [
+        "B@58",
+        "B@58"
+      ],
+      "after_history": [
+        "A@21",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "before": [
+        "B@58",
+        "B@58"
+      ],
+      "after_snapshot": [
+        "B@15",
+        "B@58"
+      ],
+      "after_history": [
+        "B@21",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "before": [
+        "B@58",
+        "B@58"
+      ],
+      "after_snapshot": [
+        "B@37",
+        "B@37"
+      ],
+      "after_history": [
+        "A@21",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "before": [
+        "B@15",
+        "B@37"
+      ],
+      "after_snapshot": [
+        "B@37",
+        "B@37"
+      ],
+      "after_history": [
+        "First: B@15",
+        "B@37"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "before": [
+        "B@15",
+        "B@37"
+      ],
+      "after_snapshot": [
+        "B@15",
+        "B@58"
+      ],
+      "after_history": [
+        "B@15",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "before": [
+        "B@15",
+        "B@58"
+      ],
+      "after_snapshot": [
+        "B@58",
+        "B@58"
+      ],
+      "after_history": [
+        "First: A@21",
+        "B@58"
+      ]
+    },
+    {
+      "id": "16-BEHASS",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "before": [
+        "B@15",
+        "B@58"
+      ],
+      "after_snapshot": [
+        "B@15",
+        "B@37"
+      ],
+      "after_history": [
+        "B@15",
+        "B@37"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "before": [
+        "A@03",
+        "A@55"
+      ],
+      "after_snapshot": [
+        "A@55",
+        "A@55"
+      ],
+      "after_history": [
+        "First: B@19",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "before": [
+        "A@03",
+        "A@55"
+      ],
+      "after_snapshot": [
+        "B@51",
+        "B@51"
+      ],
+      "after_history": [
+        "A@03",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "before": [
+        "B@51",
+        "B@51"
+      ],
+      "after_snapshot": [
+        "B@19",
+        "B@51"
+      ],
+      "after_history": [
+        "B@03",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "before": [
+        "B@51",
+        "B@51"
+      ],
+      "after_snapshot": [
+        "A@03",
+        "A@55"
+      ],
+      "after_history": [
+        "A@03",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "before": [
+        "A@55",
+        "A@55"
+      ],
+      "after_snapshot": [
+        "A@03",
+        "A@55"
+      ],
+      "after_history": [
+        "A@19",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "before": [
+        "A@55",
+        "A@55"
+      ],
+      "after_snapshot": [
+        "B@19",
+        "B@51"
+      ],
+      "after_history": [
+        "B@19",
+        "A@55"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "before": [
+        "B@19",
+        "B@51"
+      ],
+      "after_snapshot": [
+        "B@51",
+        "B@51"
+      ],
+      "after_history": [
+        "First: B@19",
+        "B@19"
+      ]
+    },
+    {
+      "id": "17-BEGENT",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "before": [
+        "B@19",
+        "B@51"
+      ],
+      "after_snapshot": [
+        "A@55",
+        "A@55"
+      ],
+      "after_history": [
+        "B@19",
+        "B@51"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "00",
+      "new": "10",
+      "key": 0,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "First: A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "00",
+      "new": "01",
+      "key": 1,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "B@01",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "01",
+      "new": "11",
+      "key": 0,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "First: A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "01",
+      "new": "00",
+      "key": 1,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "B@01",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "10",
+      "new": "00",
+      "key": 0,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "First: A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "10",
+      "new": "11",
+      "key": 1,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "B@01",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "11",
+      "new": "01",
+      "key": 0,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "First: A@44",
+        "A@44"
+      ]
+    },
+    {
+      "id": "17-BEHASS",
+      "old": "11",
+      "new": "10",
+      "key": 1,
+      "before": [
+        "A@44",
+        "A@44"
+      ],
+      "after_snapshot": [
+        "A@44",
+        "A@44"
+      ],
+      "after_history": [
+        "B@01",
+        "A@44"
+      ]
+    }
+  ]
+}
