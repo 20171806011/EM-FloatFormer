@@ -1,0 +1,10 @@
+'AdaptiveCrossed.quadraticGap' depends on axioms: [propext, Quot.sound]
+'AdaptiveCrossed.atLeft' depends on axioms: [propext, Quot.sound]
+'AdaptiveCrossed.atRight' depends on axioms: [propext, Quot.sound]
+'AdaptiveCrossed.atVertex' depends on axioms: [propext, Quot.sound]
+'AdaptiveCrossed.dualAverageTimes32' depends on axioms: [propext, Quot.sound]
+'AdaptiveCrossed.signedInterval' does not depend on any axioms
+'AdaptiveCrossed.negativeSignedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveCrossed.allRawCells' does not depend on any axioms
+'AdaptiveCrossed.policyExact' does not depend on any axioms
+'AdaptiveCrossed.fixedBlendGap' depends on axioms: [propext, Quot.sound]

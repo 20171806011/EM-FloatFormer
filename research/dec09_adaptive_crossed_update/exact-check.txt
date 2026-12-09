@@ -1,0 +1,12 @@
+Identical report law: 32 equiprobable states/world, 30 raw cells.
+cap=1/2, dual coefficient=-15/4, step=0, count=2
+cap=1/2, dual coefficient=0, step=0, count=4
+cap=1/2, dual coefficient=2, step=1/2, count=8
+cap=1/2, dual coefficient=15/4, step=1/2, count=2
+cap=3/2, dual coefficient=1/4, step=1/8, count=4
+cap=3/2, dual coefficient=2, step=1, count=8
+cap=5/2, dual coefficient=1/4, step=1/8, count=4
+Policy-independent dual ceiling: 139/256
+Exact (s,contrast) gains: [((-1, -1), '139/256'), ((-1, 1), '139/256'), ((1, -1), '139/256'), ((1, 1), '139/256')]
+Best constant benchmark: 1/7 (lambda=2/7); aligned-only policy: 7/16.
+A reachable old-exact cell does worsen by 1/4 under the optimal population policy.
