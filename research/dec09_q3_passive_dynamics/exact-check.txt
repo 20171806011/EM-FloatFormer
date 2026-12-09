@@ -1,0 +1,4 @@
+PASS 2160 eliminated-recurrence outputs and 1080 all-pole-swap alias checks
+PASS 12960 finite waveform checks of the exact nuisance projection bound
+PASS 500 delayed-route and independent leakage-tap interval panels
+PASS one-pulse alias vs signed two-tick notch, exact terminal error threshold <1/8
