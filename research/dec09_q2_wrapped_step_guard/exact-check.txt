@@ -1,0 +1,6 @@
+1010 exact phase-shape comparisons; 101-slot grid unique |q|=71/100, margin 2059/10000
+|q|=1/2 aliases; |q|=1/4 margin 1/8; ideal irrational > .206, grid optimum < .206
+111 shared-base controls, 618 impossible winding/error tuples, 444 extra-tap perturbations
+constructive common report at grid contact eta1=2039/20000 turns
+one-percent area detuning: .71 still passes and .50 still fails at same errors
+scope: exact analytic phase/clock checks, no field data
