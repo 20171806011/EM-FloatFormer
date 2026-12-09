@@ -1,0 +1,6 @@
+Exact Q(sqrt(2)) joined extremizer and monotone profile checks: 402
+Optimal frequency fraction: (1+2*sqrt(2))/7
+Optimal normalized blind dip: (11-6*sqrt(2))/98
+Rational flat transcript: c/M=1/36; midpoint admits dip 169/6016
+Rational x=11/20 certifies lower residual = 199/360000 * M
+Scope: synthetic C^{1,1} residuals, exact anchors and paid coherent scalar

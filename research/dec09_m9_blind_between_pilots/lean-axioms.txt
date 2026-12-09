@@ -1,0 +1,10 @@
+'PilotClamp.left_closure' depends on axioms: [propext, Quot.sound]
+'PilotClamp.left_derivative' depends on axioms: [propext, Quot.sound]
+'PilotClamp.left_peak' depends on axioms: [propext, Quot.sound]
+'PilotClamp.right_peak' depends on axioms: [propext, Quot.sound]
+'PilotClamp.slope_gain' depends on axioms: [propext, Quot.sound]
+'PilotClamp.no_positive_write' depends on axioms: [propext, Quot.sound]
+'PilotClamp.safe_midpoint_guard' depends on axioms: [propext, Quot.sound]
+'PilotClamp.rational_gate_fixture' does not depend on any axioms
+'PilotClamp.critical_site_before_test_site' does not depend on any axioms
+'PilotClamp.site_difference_identity' depends on axioms: [propext, Quot.sound]
