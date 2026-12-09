@@ -1,0 +1,26 @@
+six slots, preceding A: structurally feasible; target proving global competitive lower
+AAABBB not identified
+AABABB common-A
+AABBAB common-A
+AABBBA common-A
+ABAABB common-B
+ABABAB not identified
+ABABBA common-A
+ABBAAB common-B
+ABBABA common-A
+ABBBAA common-B
+BAAABB common-B
+BAABAB not identified
+BAABBA sustained
+BABAAB not identified
+BABABA not identified
+BABBAA common-A
+BBAAAB common-B
+BBAABA common-B
+BBABAA common-A
+BBBAAA common-A
+exact six-slot contrast breakpoints 251
+exact four-reset-slot contrast breakpoints 38
+actual fixed-grid synthetic shared-counter records 24
+optimal uniform 6-slot radius min((21eta+13rho)/5,(24eta+12rho)/5)
+reset ABBA common-state 3eta+2rho; no measured joules
