@@ -1,0 +1,11 @@
+'AveragedReuse.retained_mass' depends on axioms: [propext, Quot.sound]
+'AveragedReuse.common_good_grid_gap' depends on axioms: [propext, Quot.sound]
+'AveragedReuse.two_query_subtract' depends on axioms: [propext, Quot.sound]
+'AveragedReuse.two_query_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AveragedReuse.shear_change' depends on axioms: [propext, Quot.sound]
+'AveragedReuse.coarse_to_fine' depends on axioms: [propext, Quot.sound]
+'AveragedReuse.likelihood_square' depends on axioms: [propext, Quot.sound]
+'AveragedReuse.bin_only_one_unmatched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AveragedReuse.all_odd_bins_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AveragedReuse.greedy_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AveragedReuse.kappa_eighth_powers' does not depend on any axioms
