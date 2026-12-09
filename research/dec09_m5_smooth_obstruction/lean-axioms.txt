@@ -1,0 +1,16 @@
+'SmoothM5.all_centers_unit' does not depend on any axioms
+'SmoothM5.all_pilots_unit' does not depend on any axioms
+'SmoothM5.projection_margins' depends on axioms: [propext]
+'SmoothM5.no_noise_positive_spacing' does not depend on any axioms
+'SmoothM5.initial_inphase_separates_arc_ids' does not depend on any axioms
+'SmoothM5.analytic_post_pilot_noncritical_near_each_center' does not depend on any axioms
+'SmoothM5.center_chord_over_one_fifth' does not depend on any axioms
+'SmoothM5.peripherals_blocked' depends on axioms: [propext, Quot.sound]
+'SmoothM5.every_proper_peripheral_subset_safe' depends on axioms: [propext, Quot.sound]
+'SmoothM5.center_with_peripheral_never_safe' depends on axioms: [propext, Quot.sound]
+'SmoothM5.single_query_exact_uses_two' depends on axioms: [propext, Quot.sound]
+'SmoothM5.shared_three_upper' depends on axioms: [propext, Quot.sound]
+'SmoothM5.shared_two_impossible' depends on axioms: [propext, Quot.sound]
+'SmoothM5.q0_disjoint_peripheral_reflection_conflicts' depends on axioms: [propext, Quot.sound]
+'SmoothM5.center_overlap_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothM5.eroded_separation' depends on axioms: [propext, Quot.sound]
