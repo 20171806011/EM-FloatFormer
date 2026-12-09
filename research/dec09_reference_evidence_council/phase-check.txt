@@ -1,0 +1,2 @@
+24 parameter choices; 34604 source vectors
+For M=256,n=3: relative/increment=16 bits; old and reset=24 bits

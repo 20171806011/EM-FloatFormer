@@ -1,0 +1,29 @@
+{
+  "endpoint": "amplitude_ordering",
+  "input_sha256": "ea204cbfb635498696fe0c95cface9d6bb281245f1d06a673ff7e3d997b568d4",
+  "reader": "calibrated_shallow_bf16",
+  "splits": {
+    "opt_a_eval": {
+      "decreasing": {
+        "printed_exact_optimum": 4,
+        "rounding_robust_upper": 23
+      },
+      "increasing": {
+        "printed_exact_optimum": 10,
+        "rounding_robust_upper": 31
+      },
+      "n_pairs": 512
+    },
+    "opt_a_heldout_tpl": {
+      "decreasing": {
+        "printed_exact_optimum": 8,
+        "rounding_robust_upper": 24
+      },
+      "increasing": {
+        "printed_exact_optimum": 6,
+        "rounding_robust_upper": 24
+      },
+      "n_pairs": 512
+    }
+  }
+}
