@@ -1,0 +1,16 @@
+r=1 bin, risks as failure counts out of 6; peak payload excludes public sample clock
+shared max 1 labels: [(3, 3)]
+shared max 2 labels: [(0, 2), (1, 1)]
+shared max 3 labels: [(0, 1), (1, 0)]
+shared max 4 labels: [(0, 0)]
+private fixed fields 0 bits: [(3, 3)]
+private fixed fields 1 bits: [(0, 3), (3, 1)]
+private fixed fields 2 bits: [(0, 1), (3, 0)]
+private fixed fields 3 bits: [(0, 0)]
+fixed-head stochastic routes: 202 exact checks, no shared seed; peak-state witnesses passed
+delay radius | L cover H cover all cover | shared zero labels bits | split zero bits
+0 | 3 3 5 | 6 3 | 4
+1 | 2 2 3 | 4 2 | 3
+2 | 2 1 2 | 3 2 | 2
+3 | 1 1 1 | 2 1 | 1
+203 partitions; all checks passed; no model, hardware or recording runs
