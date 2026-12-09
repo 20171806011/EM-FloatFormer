@@ -1,0 +1,9 @@
+'FreshPhase.equilateralSmall' depends on axioms: [propext, Quot.sound]
+'FreshPhase.equilateralLarge' depends on axioms: [propext, Quot.sound]
+'FreshPhase.equilateralSqWidth' depends on axioms: [propext, Quot.sound]
+'FreshPhase.commonReportCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshPhase.fourErrorWidth' depends on axioms: [propext, Quot.sound]
+'FreshPhase.sharedMidReportScaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreshPhase.spanReemissionBoundary' does not depend on any axioms
+'FreshPhase.spanExactCopyBoundary' does not depend on any axioms
+'FreshPhase.rotationPreservesInputPowerScaled' depends on axioms: [propext, Quot.sound]
