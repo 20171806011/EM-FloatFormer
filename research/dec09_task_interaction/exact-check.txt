@@ -1,0 +1,11 @@
+m=3 theta=-1: uniform mixture rates by bits 0..3 ['1/2', '1/4', '0', '0']; exact deterministic two-bit Pareto points=1
+m=3 theta=-3/4: uniform mixture rates by bits 0..3 ['1/2', '1/4', '1/24', '0']; exact deterministic two-bit Pareto points=15
+m=3 theta=-1/4: uniform mixture rates by bits 0..3 ['1/2', '1/4', '1/8', '0']; exact deterministic two-bit Pareto points=15
+m=3 theta=0: uniform mixture rates by bits 0..3 ['1/2', '1/4', '1/6', '0']; exact deterministic two-bit Pareto points=15
+m=3 theta=1/4: uniform mixture rates by bits 0..3 ['1/2', '1/4', '1/8', '0']; exact deterministic two-bit Pareto points=15
+m=3 theta=3/4: uniform mixture rates by bits 0..3 ['1/2', '1/4', '1/24', '0']; exact deterministic two-bit Pareto points=15
+m=3 theta=1: uniform mixture rates by bits 0..3 ['1/2', '1/4', '0', '0']; exact deterministic two-bit Pareto points=1
+812 complete proper-marginal tables; 189 adaptive transcript comparisons
+1351 deterministic neighbor-simplex witnesses, m=3..6
+308 exact weighted rate checks using 4140 partitions per m=3 bias
+checks passed; synthetic integer pilots only, no recordings or model calls
