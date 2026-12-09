@@ -1,0 +1,11 @@
+'Recombination.normDependentGcd' depends on axioms: [propext, Quot.sound]
+'Recombination.independentBatchesIntersection' depends on axioms: [propext]
+'Recombination.imageOrderBound' depends on axioms: [propext, Quot.sound]
+'Recombination.parityTripletAmbiguity' depends on axioms: [propext, Quot.sound]
+'Recombination.tripletPeriodThreeAmbiguity' depends on axioms: [propext, Quot.sound]
+'Recombination.periodTwoAndThreeClose' depends on axioms: [propext]
+'Recombination.thirdRayClosesDiagonal' depends on axioms: [propext]
+'Recombination.isAnIntegerSlope' depends on axioms: [propext, Quot.sound]
+'Recombination.signAliasEveryAlternatingTone' depends on axioms: [propext]
+'Recombination.plusAnalyzerSeparatesTarget' does not depend on any axioms
+'Recombination.sharpAnalyzerReportOverlap' depends on axioms: [propext, Quot.sound]
