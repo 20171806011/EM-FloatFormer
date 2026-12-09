@@ -1,0 +1,7 @@
+'TubeAudit.gainBudget' depends on axioms: [propext, Quot.sound]
+'TubeAudit.exactSquaredBiasCoefficient' does not depend on any axioms
+'TubeAudit.densityPolynomialIntegrals' does not depend on any axioms
+'TubeAudit.oracleScoreBudget' does not depend on any axioms
+'TubeAudit.rareOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TubeAudit.wideSeparation' depends on axioms: [propext, Quot.sound]
+'TubeAudit.cellBiasSquareSmall' depends on axioms: [propext, Quot.sound]

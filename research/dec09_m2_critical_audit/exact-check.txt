@@ -1,0 +1,5 @@
+fixed rational levels x width endpoints: all-query algebra checks 600
+bulk shape integral 8/15; dimensionless Fisher numerator 40
+reserved-cell MSE <= r^2, exact critical-strip slack and subquadratic width verified
+rare separation / (r sqrt(p)) = 1/(8 sqrt(r)); no Gaussian-tail sampling
+continuous score concentration and message-conditioning scope proved in README, not simulated
