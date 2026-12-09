@@ -1,0 +1,4 @@
+exact interval/optimal-weight checks: 2376
+balanced mix compatible at (main 2±1/2, mixed 3/2): transmitter receiver_gain
+1/4 mix case compatible at mixed 5/4±1/32: transmitter
+two distinct mixes resolve general case: 36 exact checks

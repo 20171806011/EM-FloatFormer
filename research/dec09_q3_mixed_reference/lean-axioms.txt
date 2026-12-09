@@ -1,0 +1,6 @@
+'MixedReference.weightStrictlyBetween' depends on axioms: [propext]
+'MixedReference.marginUpper' depends on axioms: [propext, Quot.sound]
+'MixedReference.marginAttained' depends on axioms: [propext, Quot.sound]
+'MixedReference.separatedNoiseIntervals' depends on axioms: [propext, Quot.sound]
+'MixedReference.simultaneousChangesAlias' does not depend on any axioms
+'MixedReference.balancedMixNoiseAlias' does not depend on any axioms
