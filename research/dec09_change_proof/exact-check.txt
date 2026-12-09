@@ -1,0 +1,11 @@
+1650 exact robust receipt cases, 2717 support-gap query cases, 12 old-cache signature families
+60 complete adaptive decision-tree optima; 182 exact all-subset worst-case replays
+m=101 no margin beyond sign, q=100: forced minimax 51/202; zero-wrong guaranteed coverage 50/101
+m=101 | promised score margin | first q for any guaranteed coverage | first q for forced error <= 1/20 | q for zero error
+101 | 1 | 51 | 101 | 101
+101 | 3 | 50 | 99 | 99
+101 | 11 | 46 | 71 | 91
+101 | 21 | 41 | 39 | 81
+101 | 41 | 31 | 13 | 61
+101 | 101 | 1 | 1 | 1
+all checks passed; synthetic panel only, no model or recording run
