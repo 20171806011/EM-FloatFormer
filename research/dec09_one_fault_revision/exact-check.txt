@@ -1,0 +1,5 @@
+vertices | cut guarantees | residual-world checks | leave-one-lineage-out branch checks
+2 | 3 | 10 | 10
+3 | 252 | 532 | 762
+4 | 27756 | 130184 | 175836
+toy: 2 opposite target worlds after trusted p-b=0; trusted b-w resolves both outcomes

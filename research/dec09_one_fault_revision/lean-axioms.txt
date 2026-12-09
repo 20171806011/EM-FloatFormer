@@ -1,0 +1,6 @@
+'OneFaultRevision.disagreementCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneFaultRevision.splitTwoLineages' depends on axioms: [propext]
+'OneFaultRevision.preservedEdgeMeansSameSide' does not depend on any axioms
+'OneFaultRevision.unsafeStrictPathMajority' does not depend on any axioms
+'OneFaultRevision.endpointRelationAlreadyCertified' does not depend on any axioms
+'OneFaultRevision.differentFreshPairCertifies' depends on axioms: [propext]
