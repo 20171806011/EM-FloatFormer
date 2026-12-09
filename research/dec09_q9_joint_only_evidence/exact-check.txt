@@ -1,0 +1,7 @@
+Exact one-fact-blind alphabet checks: 134; pairwise simplex budget checks: 56.
+Pairwise capped-noise attainments: 87380 exact joint cells across n=2..9.
+n=4,K=3: six exact duals, 288 inequalities, all 560 triples; primal and dual meet 5/32. Deterministic balanced cells: 11, minimum size 8.
+n=4 pairwise-blind frontier K=1,2,3,>=4: 1/16,1/8,5/32,1/6.
+Same full-support 16-symbol alphabet and exact Shannon ledger: MAP 1/31 versus 1/62.
+Attenuating the first lowers mutual information but leaves MAP 159/7936 > 1/62.
+Exact general-prior MAP stability checks: 203. No physical, host, or RF results.
