@@ -1,0 +1,8 @@
+'RevisionObjective.mixture_cap_all_masks' depends on axioms: [propext]
+'RevisionObjective.exact_hemisphere_maximizers' depends on axioms: [propext]
+'RevisionObjective.exact_risk_maximizers' depends on axioms: [propext]
+'RevisionObjective.all_wave_optima_erase_risk' depends on axioms: [propext]
+'RevisionObjective.effect_optima_erase_coherent_mean' depends on axioms: [propext]
+'RevisionObjective.adjacent_control' depends on axioms: [propext]
+'RevisionObjective.proper_loss_numerators' does not depend on any axioms
+'RevisionObjective.pmf_deltas' depends on axioms: [propext, Quot.sound]
