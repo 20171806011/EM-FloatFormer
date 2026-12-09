@@ -1,0 +1,17 @@
+'BudgetSynthesis.parity_add' does not depend on any axioms
+'BudgetSynthesis.parity_empty' does not depend on any axioms
+'BudgetSynthesis.parity_append' depends on axioms: [propext]
+'BudgetSynthesis.parity_filter_partition' depends on axioms: [propext]
+'BudgetSynthesis.filter_lengths_partition' depends on axioms: [propext, Quot.sound]
+'BudgetSynthesis.dropping_null_subset' depends on axioms: [propext]
+'BudgetSynthesis.minimum_read_plan_has_no_nonempty_null_subset' depends on axioms: [propext, Quot.sound]
+'BudgetSynthesis.affine_assembly' depends on axioms: [propext]
+'BudgetSynthesis.common_report_forces_cached_correction' depends on axioms: [propext]
+'BudgetSynthesis.zero_trajectory_independent_of_old' does not depend on any axioms
+'BudgetSynthesis.same_report_right_inverse' does not depend on any axioms
+'BudgetSynthesis.stable_query_ignores_fresh_change' does not depend on any axioms
+'BudgetSynthesis.mixed_affine_assembly' depends on axioms: [propext]
+'BudgetSynthesis.matching_old_and_fresh_shift_hides_old' depends on axioms: [Quot.sound]
+'BudgetSynthesis.complete_current_cannot_decide_conflicting_old_part' depends on axioms: [Quot.sound]
+'BudgetSynthesis.coupled_correction_pair' depends on axioms: [propext]
+'BudgetSynthesis.first_pilot_separate_corrections' depends on axioms: [propext]
