@@ -1,0 +1,15 @@
+'PassiveBlindProbe.gateChangeIdentity' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.gateSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveBlindProbe.autocorrelationReversal' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.internalConjugatePairAnnihilates' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.antiFactorAnnihilatesAtProbe' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.toyReversal' does not depend on any axioms
+'PassiveBlindProbe.toySameIntensity' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.toySameDC' does not depend on any axioms
+'PassiveBlindProbe.toySharedPilot' does not depend on any axioms
+'PassiveBlindProbe.toyDiscriminatingProbe' does not depend on any axioms
+'PassiveBlindProbe.toyTargetFlip' does not depend on any axioms
+'PassiveBlindProbe.toyPassivityAndGlobalMargin' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.toyScaledLossWitness' does not depend on any axioms
+'PassiveBlindProbe.quadraticSafetyTouch' depends on axioms: [propext, Quot.sound]
+'PassiveBlindProbe.exactWeakWitness' depends on axioms: [propext, Quot.sound]
