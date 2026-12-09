@@ -1,0 +1,7 @@
+affine atlas: 90 linear spaces, 372 affine supports; 5370 single-query and 1116 shared-query exact decoder checks
+25 archive menus (full and incomplete); 27628 sharp compatible cost bounds vs exhaustive affine laws
+8-block equal-rank couplings: same ≤3-read archive, trusted fresh cost 0 vs 4
+15-block rank-four simplex: all 121 pair-or-smaller apertures uniform, all 32768 parity masks need at most one read; shared pre-reveal cost four
+nonaffine address residual: m=1, exact true reads 2 adaptive vs 2 fixed
+nonaffine address residual: m=2, exact true reads 3 adaptive vs 4 fixed
+nonaffine address residual: m=3, exact true reads 4 adaptive vs 8 fixed

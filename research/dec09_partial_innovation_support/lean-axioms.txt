@@ -1,0 +1,16 @@
+'PartialInnovation.parity_xor' does not depend on any axioms
+'PartialInnovation.xor_twice' depends on axioms: [Quot.sound]
+'PartialInnovation.xor_commute' depends on axioms: [Quot.sound]
+'PartialInnovation.unchanged_read_when_direction_zero' does not depend on any axioms
+'PartialInnovation.flipped_query' does not depend on any axioms
+'PartialInnovation.identical_path_when_reads_agree' depends on axioms: [propext]
+'PartialInnovation.affine_closed_under_direction' depends on axioms: [Quot.sound]
+'PartialInnovation.affine_leaf_annihilates_unseen' depends on axioms: [propext, Quot.sound]
+'PartialInnovation.one_relation_no_new_observable_iff' depends on axioms: [Quot.sound]
+'PartialInnovation.audible_constraint_sign_same_on_observed' depends on axioms: [propext]
+'PartialInnovation.translation_pairs_opposite_signs' depends on axioms: [Quot.sound]
+'PartialInnovation.two_pow_at_least_one_more' depends on axioms: [propext, Quot.sound]
+'PartialInnovation.address_zero_branch_lower' depends on axioms: [propext, Quot.sound]
+'PartialInnovation.half_fixture_size' depends on axioms: [propext]
+'PartialInnovation.half_pair_witnesses' depends on axioms: [propext]
+'PartialInnovation.half_mask_distance' depends on axioms: [propext]
