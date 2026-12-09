@@ -1,0 +1,4 @@
+monotone-ramp mirrored full old/plateau/new phase observations: 5184
+bounded circular guard tests and both-slot midpoint reports: 1632
+numeric guard: contact g=1/8; W1=3/32,W2=1/32; exact full late pair aliases at 1/32-turn phase error
+synthetic phase-locked chirps only; no captures, tracking or source-identity field claim
