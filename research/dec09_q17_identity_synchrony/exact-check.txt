@@ -1,0 +1,3 @@
+PASS calibrated chiral tags, 6 matchings, 48 four-tag checks, 4374 linear target-waveform identities
+PASS phase tolerances 0, π/6, π/3: max squared correlations 9, 27, 36
+PASS 972 gain/distance identities, sharp midpoint and unreferenced-cycle boundary

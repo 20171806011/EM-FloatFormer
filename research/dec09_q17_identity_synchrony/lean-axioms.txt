@@ -1,0 +1,12 @@
+'IdentitySynchrony.root_of_unity' does not depend on any axioms
+'IdentitySynchrony.coherent_contact_is_unreferenced' does not depend on any axioms
+'IdentitySynchrony.chiral_cycles_hide_in_separate_gauges' does not depend on any axioms
+'IdentitySynchrony.cycle_gauges_differ' does not depend on any axioms
+'IdentitySynchrony.correlation_table_positive' does not depend on any axioms
+'IdentitySynchrony.correlation_table_negative' does not depend on any axioms
+'IdentitySynchrony.joint_correlation_norms' does not depend on any axioms
+'IdentitySynchrony.sixth_turn_boundary_pairs' does not depend on any axioms
+'IdentitySynchrony.four_tag_separate_symmetry_each' does not depend on any axioms
+'IdentitySynchrony.four_tag_symmetry_intersection' does not depend on any axioms
+'IdentitySynchrony.distance_completed_square' depends on axioms: [propext, Quot.sound]
+'IdentitySynchrony.no_common_cycle_gauge' depends on axioms: [propext, Quot.sound]
