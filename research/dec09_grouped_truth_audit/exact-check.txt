@@ -1,0 +1,8 @@
+two parents, one audit each: worst unsafe size / minimum safe power
+independent local alpha-approved ties: 1/8 / 9/64
+shared tie coin, exact monotone optimum: 1/4 / 9/32
+unrestricted exact optimum: 1/4 / 19/64 (includes release chance on both negatives)
+deterministic count-gate dominance: 736 exact monotone rules
+24 symmetric one-audit monotone optima at several group counts and levels
+77136 exact risk-ratio completions including zero deliveries; 4096 same-ID revealed-subset checks
+all checks passed; no model, receiver or live release used
