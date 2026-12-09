@@ -1,0 +1,4 @@
+# local path<TAB>immutable repo commit<TAB>repo path
+source/contracts.py	ea02fff70b1fe4009ba41ff39dd7fbd5619601ca	research/stage10/common/contracts.py
+source/m6-report.md	7381b5e2a1a8e77841a83488b09b590ee849a1c8	research/dec02_m6_math/REPORT.md
+source/cpu-gradient.md	e014c749ec2b3e95888aaee0fb1f2263d3b3385a	research/dec08_gradient_locality/README.md

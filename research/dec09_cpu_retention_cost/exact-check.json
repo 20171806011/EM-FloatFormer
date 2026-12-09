@@ -1,0 +1,35 @@
+{
+  "cost": {
+    "common_output_arrays_payload_B": 784,
+    "common_output_breakdown_B": {
+      "gate_input_34": 272,
+      "u_old": 128,
+      "u_real_32": 256,
+      "u_safe": 128
+    },
+    "compact_additional_numeric_decode_buffer_B": 256,
+    "expanded": {
+      "cpython_bytes_getsizeof_B_per_record": 291,
+      "cpython_index_plus_records_shallow_B_panel": 19176,
+      "persistent_payload_B_panel": 16512,
+      "persistent_payload_B_per_record": 258
+    },
+    "expanded_additional_numeric_decode_buffer_B": 0,
+    "metadata_heap_and_process_rss_in_scope": false,
+    "native_and_compact": {
+      "cpython_bytes_getsizeof_B_per_record": 67,
+      "cpython_index_plus_records_shallow_B_panel": 4840,
+      "persistent_payload_B_panel": 2176,
+      "persistent_payload_B_per_record": 34
+    }
+  },
+  "verification": {
+    "canonical_output_sha256": "3970c6daf5057ef27de798b642c2435a8708922242d7cb61b0b8ccc92b0c96ee",
+    "cases": 2048,
+    "fixture_probes_little_endian_sha256": "517d12a1712c36f6d1164d4aa775198c13fb3f5bd0c0dcabd5ef1de3b275ff86",
+    "fixture_wire_sha256": "274652fb6623be911937ed5f466c28bd0145d8d3657d49f3bbbc0f3e66c5f933",
+    "four_array_cross_arm_bit_patterns": 16384,
+    "input_negative_controls": 9,
+    "legal_coordinate_pairs": 65025
+  }
+}

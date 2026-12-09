@@ -1,0 +1,382 @@
+{
+  "both_launches_lower_total_CPU_Q": [
+    2,
+    4,
+    8,
+    32
+  ],
+  "first_tested_pass": 2,
+  "not_a_guaranteed_break_even": true,
+  "ratio_by_Q_and_launch": {
+    "1": [
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5238335543821767,
+            "median": 0.5663469360086768,
+            "max": 0.9198292386793521
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.562851346390138,
+            "median": 0.7366379629766863,
+            "max": 0.9472209517928465
+          },
+          "expanded_total_over_compact_total": {
+            "min": 1.0335011599782813,
+            "median": 1.2026541087119105,
+            "max": 1.6629905156568314
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5242244713550627,
+            "median": 0.5664215489656033,
+            "max": 0.9062294037681691
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.5624388643052233,
+            "median": 0.7363233360577094,
+            "max": 0.9483233035077995
+          },
+          "expanded_total_over_compact_total": {
+            "min": 1.0334591620987974,
+            "median": 1.203232543140955,
+            "max": 1.6616073356098222
+          }
+        }
+      },
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.49002286171834464,
+            "median": 0.5648846973638555,
+            "max": 0.7225825766871166
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.6882348386360579,
+            "median": 0.8627048634243838,
+            "max": 0.9781414740033766
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7255488701083961,
+            "median": 1.1035283453036748,
+            "max": 1.5620608219944783
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.48986996869475824,
+            "median": 0.564897419364898,
+            "max": 0.7230263215976787
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.6878617343713115,
+            "median": 0.8631664622180648,
+            "max": 0.9785855956365439
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.725150571322413,
+            "median": 1.1034711624892866,
+            "max": 1.5627145056545098
+          }
+        }
+      }
+    ],
+    "2": [
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.12702372873462897,
+            "median": 0.5665197097884992,
+            "max": 0.7163437531091698
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7739741017829164,
+            "median": 0.8488409155319546,
+            "max": 0.9565233337612259
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7650426227027067,
+            "median": 0.93139083358904,
+            "max": 1.107784876429788
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.1272083528452616,
+            "median": 0.5665929980514478,
+            "max": 0.7157129779327841
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.773697959233093,
+            "median": 0.8490445967439832,
+            "max": 0.9565900901839085
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7650477664580202,
+            "median": 0.9311571883085352,
+            "max": 1.107537175130157
+          }
+        }
+      },
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5745013554391691,
+            "median": 0.6149331133026381,
+            "max": 0.6856193658975719
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7429318840610991,
+            "median": 0.8735599151964046,
+            "max": 0.9229189496007001
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7578616371712439,
+            "median": 0.9646936222730287,
+            "max": 1.0402595312648866
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5745942807532596,
+            "median": 0.6148513387683588,
+            "max": 0.6854089819232168
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7428292904559721,
+            "median": 0.8734502589029327,
+            "max": 0.9230141966063343
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7577458099588809,
+            "median": 0.9648572914379872,
+            "max": 1.0402249003438955
+          }
+        }
+      }
+    ],
+    "4": [
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5116181199821707,
+            "median": 0.5983174242653856,
+            "max": 0.7322359739430955
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7612474544179647,
+            "median": 0.8290896984238134,
+            "max": 0.9809374615330874
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8683540077025202,
+            "median": 0.9173502100775569,
+            "max": 1.0091588146040815
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5115338442283992,
+            "median": 0.5983933309219409,
+            "max": 0.7396804306709271
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.761472164974657,
+            "median": 0.8286345303981273,
+            "max": 0.9813847290421259
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8687519435366248,
+            "median": 0.9171709148290426,
+            "max": 1.009381330007521
+          }
+        }
+      },
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5729885001721822,
+            "median": 0.5844448954698807,
+            "max": 0.6441879652368904
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7812159941573854,
+            "median": 0.8426521816389617,
+            "max": 0.9268197402931595
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8265784959639685,
+            "median": 0.911613704880459,
+            "max": 0.9554992126762979
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5730882961937099,
+            "median": 0.5844700597320699,
+            "max": 0.644361499242773
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7812068344791628,
+            "median": 0.842655237388121,
+            "max": 0.9268234175217649
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8264962984933505,
+            "median": 0.9118050945451189,
+            "max": 0.9556394090146202
+          }
+        }
+      }
+    ],
+    "8": [
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5317485194069034,
+            "median": 0.5742671377429138,
+            "max": 0.6567100818479974
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7547903875299303,
+            "median": 0.8488834051086197,
+            "max": 0.9523548913087736
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7822195870611578,
+            "median": 0.8904405681810703,
+            "max": 1.0101492296717378
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.49619170289916625,
+            "median": 0.5742688631082637,
+            "max": 0.6567474569324453
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7547631248963542,
+            "median": 0.8489907595060311,
+            "max": 1.6541316322664086
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.7822294716524623,
+            "median": 0.8904956572261271,
+            "max": 1.010267640908715
+          }
+        }
+      },
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.529067623484971,
+            "median": 0.570799253035213,
+            "max": 0.6496666585996602
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7810891640663143,
+            "median": 0.8745724411058109,
+            "max": 1.161619667504149
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.5439305092963848,
+            "median": 0.8720980435083555,
+            "max": 0.9459313475384423
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5290788864668571,
+            "median": 0.570830564499799,
+            "max": 0.6497244106916344
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7810391317737541,
+            "median": 0.8746106087494819,
+            "max": 1.1616187796054371
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.5439468299068937,
+            "median": 0.8721220816321371,
+            "max": 0.9460579979496382
+          }
+        }
+      }
+    ],
+    "32": [
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5560619223815612,
+            "median": 0.611337322754621,
+            "max": 0.6747666141541198
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7885378431236069,
+            "median": 0.8105249883059681,
+            "max": 0.8985547782915432
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8566440946898515,
+            "median": 0.8772665226030019,
+            "max": 1.008055170827937
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5560780793062592,
+            "median": 0.6113537691985246,
+            "max": 0.6746013582690138
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.7675284498364219,
+            "median": 0.8030730215306733,
+            "max": 0.8985213253912537
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8492957899578643,
+            "median": 0.8772771317879889,
+            "max": 1.0080477962415384
+          }
+        }
+      },
+      {
+        "thread_cpu_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5494611645692993,
+            "median": 0.5922167285659368,
+            "max": 0.6035833308675335
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.8300929995751658,
+            "median": 0.8502129103258479,
+            "max": 0.8619481677365594
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.8378472343612895,
+            "median": 0.8579409464476441,
+            "max": 0.8933259387348902
+          }
+        },
+        "wall_ns": {
+          "compact_online_over_native_online": {
+            "min": 0.5494729507116846,
+            "median": 0.5922373105780442,
+            "max": 0.6036058301063869
+          },
+          "expanded_online_over_compact_online": {
+            "min": 0.8301105706682795,
+            "median": 0.850210676062474,
+            "max": 0.8619656973952042
+          },
+          "expanded_total_over_compact_total": {
+            "min": 0.837856695896745,
+            "median": 0.8579949979649739,
+            "max": 0.8933333632408752
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2296 @@
+{
+  "allocations": {
+    "numpy_domain_sentinel_B": 1024,
+    "rows": {
+      "compact_wire": {
+        "live_return_above_entry_B": {
+          "max": 1368,
+          "median": 1248,
+          "min": 1248
+        },
+        "peak_above_entry_B": {
+          "max": 1848,
+          "median": 1728,
+          "min": 1728
+        },
+        "peak_excess_over_final_live_B": {
+          "max": 480,
+          "median": 480,
+          "min": 480
+        }
+      },
+      "expanded": {
+        "live_return_above_entry_B": {
+          "max": 1352,
+          "median": 1232,
+          "min": 1232
+        },
+        "peak_above_entry_B": {
+          "max": 1480,
+          "median": 1360,
+          "min": 1360
+        },
+        "peak_excess_over_final_live_B": {
+          "max": 128,
+          "median": 128,
+          "min": 128
+        }
+      },
+      "native_wire": {
+        "live_return_above_entry_B": {
+          "max": 1320,
+          "median": 1200,
+          "min": 1200
+        },
+        "peak_above_entry_B": {
+          "max": 2696,
+          "median": 2576,
+          "min": 2576
+        },
+        "peak_excess_over_final_live_B": {
+          "max": 1376,
+          "median": 1376,
+          "min": 1376
+        }
+      },
+      "promotion": {
+        "live_return_above_entry_B": {
+          "max": 411,
+          "median": 291,
+          "min": 291
+        },
+        "peak_above_entry_B": {
+          "max": 857,
+          "median": 737,
+          "min": 737
+        },
+        "peak_excess_over_final_live_B": {
+          "max": 446,
+          "median": 446,
+          "min": 446
+        }
+      }
+    }
+  },
+  "cost": {
+    "common_output_arrays_payload_B": 784,
+    "common_output_breakdown_B": {
+      "gate_input_34": 272,
+      "u_old": 128,
+      "u_real_32": 256,
+      "u_safe": 128
+    },
+    "compact_additional_numeric_decode_buffer_B": 256,
+    "expanded": {
+      "cpython_bytes_getsizeof_B_per_record": 291,
+      "cpython_index_plus_records_shallow_B_panel": 19176,
+      "persistent_payload_B_panel": 16512,
+      "persistent_payload_B_per_record": 258
+    },
+    "expanded_additional_numeric_decode_buffer_B": 0,
+    "metadata_heap_and_process_rss_in_scope": false,
+    "native_and_compact": {
+      "cpython_bytes_getsizeof_B_per_record": 67,
+      "cpython_index_plus_records_shallow_B_panel": 4840,
+      "persistent_payload_B_panel": 2176,
+      "persistent_payload_B_per_record": 34
+    }
+  },
+  "machine": {
+    "affinity": [
+      7
+    ],
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "thread_limits": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "runs": {
+    "1": {
+      "answers_per_block": 64,
+      "blocks": [
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 942446,
+              "wall_ns": 944620
+            },
+            "compact_total": {
+              "thread_cpu_ns": 585658,
+              "wall_ns": 586102
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 530457,
+              "wall_ns": 531291
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 704344,
+              "wall_ns": 705217
+            },
+            "native_online": {
+              "thread_cpu_ns": 1024588,
+              "wall_ns": 1042363
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 126397,
+              "wall_ns": 126776
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 692366,
+              "wall_ns": 693279
+            },
+            "compact_total": {
+              "thread_cpu_ns": 607770,
+              "wall_ns": 608234
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 502455,
+              "wall_ns": 502860
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 628131,
+              "wall_ns": 628585
+            },
+            "native_online": {
+              "thread_cpu_ns": 1321729,
+              "wall_ns": 1322485
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 155751,
+              "wall_ns": 156190
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 605657,
+              "wall_ns": 606192
+            },
+            "compact_total": {
+              "thread_cpu_ns": 603935,
+              "wall_ns": 604810
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 573691,
+              "wall_ns": 574866
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 787277,
+              "wall_ns": 787989
+            },
+            "native_online": {
+              "thread_cpu_ns": 1110716,
+              "wall_ns": 1111465
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 121370,
+              "wall_ns": 121679
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 597836,
+              "wall_ns": 598340
+            },
+            "compact_total": {
+              "thread_cpu_ns": 581943,
+              "wall_ns": 582246
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 519049,
+              "wall_ns": 519584
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 636353,
+              "wall_ns": 637017
+            },
+            "native_online": {
+              "thread_cpu_ns": 1089224,
+              "wall_ns": 1089963
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 124835,
+              "wall_ns": 125244
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 634961,
+              "wall_ns": 635474
+            },
+            "compact_total": {
+              "thread_cpu_ns": 601241,
+              "wall_ns": 601595
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 502995,
+              "wall_ns": 503441
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 637935,
+              "wall_ns": 638429
+            },
+            "native_online": {
+              "thread_cpu_ns": 1121152,
+              "wall_ns": 1121910
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 121450,
+              "wall_ns": 121749
+            }
+          },
+          "order": [
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 674710,
+              "wall_ns": 675384
+            },
+            "compact_total": {
+              "thread_cpu_ns": 619137,
+              "wall_ns": 619642
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 497017,
+              "wall_ns": 497301
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 877691,
+              "wall_ns": 878592
+            },
+            "native_online": {
+              "thread_cpu_ns": 1017287,
+              "wall_ns": 1017767
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 125706,
+              "wall_ns": 126005
+            }
+          },
+          "order": [
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 708911,
+              "wall_ns": 709744
+            },
+            "compact_total": {
+              "thread_cpu_ns": 653969,
+              "wall_ns": 654643
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 507081,
+              "wall_ns": 507446
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 895277,
+              "wall_ns": 896919
+            },
+            "native_online": {
+              "thread_cpu_ns": 1106209,
+              "wall_ns": 1107899
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 131504,
+              "wall_ns": 131864
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 601221,
+              "wall_ns": 601604
+            },
+            "compact_total": {
+              "thread_cpu_ns": 656222,
+              "wall_ns": 656866
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 503657,
+              "wall_ns": 504031
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 710543,
+              "wall_ns": 711456
+            },
+            "native_online": {
+              "thread_cpu_ns": 1114802,
+              "wall_ns": 1115601
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 125827,
+              "wall_ns": 126266
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 693287,
+              "wall_ns": 694281
+            },
+            "compact_total": {
+              "thread_cpu_ns": 632727,
+              "wall_ns": 634603
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 500431,
+              "wall_ns": 500776
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1052219,
+              "wall_ns": 1054461
+            },
+            "native_online": {
+              "thread_cpu_ns": 1108193,
+              "wall_ns": 1109171
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 125637,
+              "wall_ns": 126045
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        }
+      ],
+      "clocks": {
+        "thread_cpu_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 14725.71875,
+              "median": 10542.34375,
+              "min": 9341.1875
+            },
+            "compact_total": {
+              "max": 10253.46875,
+              "median": 9496.40625,
+              "min": 9092.859375
+            },
+            "expanded_online": {
+              "max": 8963.921875,
+              "median": 7869.640625,
+              "min": 7765.890625
+            },
+            "expanded_total": {
+              "max": 16440.921875,
+              "median": 11102.234375,
+              "min": 9814.546875
+            },
+            "native_online": {
+              "max": 20652.015625,
+              "median": 17315.515625,
+              "min": 15895.109375
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 2433.609375,
+            "median": 1964.15625,
+            "min": 1896.40625
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.9198292386793521,
+              "median": 0.5663469360086768,
+              "min": 0.5238335543821767
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9472209517928465,
+              "median": 0.7366379629766863,
+              "min": 0.562851346390138
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.6629905156568314,
+              "median": 1.2026541087119105,
+              "min": 1.0335011599782813
+            }
+          }
+        },
+        "wall_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 14759.6875,
+              "median": 10552.875,
+              "min": 9349.0625
+            },
+            "compact_total": {
+              "max": 10263.53125,
+              "median": 9503.65625,
+              "min": 9097.59375
+            },
+            "expanded_online": {
+              "max": 8982.28125,
+              "median": 7875.484375,
+              "min": 7770.328125
+            },
+            "expanded_total": {
+              "max": 16475.953125,
+              "median": 11116.5,
+              "min": 9821.640625
+            },
+            "native_online": {
+              "max": 20663.828125,
+              "median": 17330.796875,
+              "min": 15902.609375
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 2440.46875,
+            "median": 1969.453125,
+            "min": 1901.234375
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.9062294037681691,
+              "median": 0.5664215489656033,
+              "min": 0.5242244713550627
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9483233035077995,
+              "median": 0.7363233360577094,
+              "min": 0.5624388643052233
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.6616073356098222,
+              "median": 1.203232543140955,
+              "min": 1.0334591620987974
+            }
+          }
+        }
+      },
+      "fixed_checksum": 0.0
+    },
+    "2": {
+      "answers_per_block": 128,
+      "blocks": [
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1519181,
+              "wall_ns": 1520636
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1378533,
+              "wall_ns": 1379810
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1217014,
+              "wall_ns": 1217610
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1283953,
+              "wall_ns": 1284820
+            },
+            "native_online": {
+              "thread_cpu_ns": 2120743,
+              "wall_ns": 2124645
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 127078,
+              "wall_ns": 127457
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1199678,
+              "wall_ns": 1200325
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1404041,
+              "wall_ns": 1404987
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1147520,
+              "wall_ns": 1148219
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1174781,
+              "wall_ns": 1175769
+            },
+            "native_online": {
+              "thread_cpu_ns": 2117628,
+              "wall_ns": 2118496
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 127459,
+              "wall_ns": 127818
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1352915,
+              "wall_ns": 1354973
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1426684,
+              "wall_ns": 1427420
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1085159,
+              "wall_ns": 1085987
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1299746,
+              "wall_ns": 1300763
+            },
+            "native_online": {
+              "thread_cpu_ns": 10650884,
+              "wall_ns": 10651604
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 125877,
+              "wall_ns": 126365
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1302019,
+              "wall_ns": 1302696
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1207039,
+              "wall_ns": 1207897
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1105207,
+              "wall_ns": 1106047
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1221270,
+              "wall_ns": 1221887
+            },
+            "native_online": {
+              "thread_cpu_ns": 2358545,
+              "wall_ns": 2359780
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 231793,
+              "wall_ns": 232452
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1189943,
+              "wall_ns": 1190581
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1328469,
+              "wall_ns": 1329135
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1124056,
+              "wall_ns": 1125175
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1254109,
+              "wall_ns": 1255156
+            },
+            "native_online": {
+              "thread_cpu_ns": 2095395,
+              "wall_ns": 2096393
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 129081,
+              "wall_ns": 129510
+            }
+          },
+          "order": [
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1192607,
+              "wall_ns": 1193305
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1612169,
+              "wall_ns": 1613894
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1029576,
+              "wall_ns": 1030155
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1233378,
+              "wall_ns": 1234706
+            },
+            "native_online": {
+              "thread_cpu_ns": 2158228,
+              "wall_ns": 2159245
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 129722,
+              "wall_ns": 130192
+            }
+          },
+          "order": [
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1182833,
+              "wall_ns": 1183300
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1385083,
+              "wall_ns": 1386209
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1081192,
+              "wall_ns": 1081741
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1534374,
+              "wall_ns": 1535278
+            },
+            "native_online": {
+              "thread_cpu_ns": 2039002,
+              "wall_ns": 2039670
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 163812,
+              "wall_ns": 164342
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1197575,
+              "wall_ns": 1198253
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1266837,
+              "wall_ns": 1267584
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1009816,
+              "wall_ns": 1010296
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1324022,
+              "wall_ns": 1324969
+            },
+            "native_online": {
+              "thread_cpu_ns": 2808942,
+              "wall_ns": 2810123
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 167588,
+              "wall_ns": 168207
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 1320477,
+              "wall_ns": 1321464
+            },
+            "compact_total": {
+              "thread_cpu_ns": 1224735,
+              "wall_ns": 1226444
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 1022015,
+              "wall_ns": 1022414
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 1135273,
+              "wall_ns": 1135781
+            },
+            "native_online": {
+              "thread_cpu_ns": 2310473,
+              "wall_ns": 2311199
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 120919,
+              "wall_ns": 121278
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        }
+      ],
+      "clocks": {
+        "thread_cpu_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 11868.6015625,
+              "median": 9372.484375,
+              "min": 9240.8828125
+            },
+            "compact_total": {
+              "max": 12595.0703125,
+              "median": 10769.7890625,
+              "min": 9429.9921875
+            },
+            "expanded_online": {
+              "max": 9507.921875,
+              "median": 8477.8046875,
+              "min": 7889.1875
+            },
+            "expanded_total": {
+              "max": 11987.296875,
+              "median": 9797.7265625,
+              "min": 8869.3203125
+            },
+            "native_online": {
+              "max": 83210.03125,
+              "median": 16861.15625,
+              "min": 15929.703125
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 3621.765625,
+            "median": 2016.890625,
+            "min": 1889.359375
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.7163437531091698,
+              "median": 0.5665197097884992,
+              "min": 0.12702372873462897
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9565233337612259,
+              "median": 0.8488409155319546,
+              "min": 0.7739741017829164
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.107784876429788,
+              "median": 0.93139083358904,
+              "min": 0.7650426227027067
+            }
+          }
+        },
+        "wall_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 11879.96875,
+              "median": 9377.5390625,
+              "min": 9244.53125
+            },
+            "compact_total": {
+              "max": 12608.546875,
+              "median": 10779.765625,
+              "min": 9436.6953125
+            },
+            "expanded_online": {
+              "max": 9512.578125,
+              "median": 8484.2734375,
+              "min": 7892.9375
+            },
+            "expanded_total": {
+              "max": 11994.359375,
+              "median": 9805.90625,
+              "min": 8873.2890625
+            },
+            "native_online": {
+              "max": 83215.65625,
+              "median": 16869.1015625,
+              "min": 15934.921875
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 3632.0625,
+            "median": 2023.59375,
+            "min": 1894.96875
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.7157129779327841,
+              "median": 0.5665929980514478,
+              "min": 0.1272083528452616
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9565900901839085,
+              "median": 0.8490445967439832,
+              "min": 0.773697959233093
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.107537175130157,
+              "median": 0.9311571883085352,
+              "min": 0.7650477664580202
+            }
+          }
+        }
+      },
+      "fixed_checksum": -1.5625
+    },
+    "32": {
+      "answers_per_block": 2048,
+      "blocks": [
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 20854655,
+              "wall_ns": 21757989
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20347023,
+              "wall_ns": 20348176
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 16903219,
+              "wall_ns": 16904301
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 18044982,
+              "wall_ns": 18046651
+            },
+            "native_online": {
+              "thread_cpu_ns": 33549578,
+              "wall_ns": 33594707
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 180147,
+              "wall_ns": 180826
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 22866767,
+              "wall_ns": 22868132
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20186535,
+              "wall_ns": 20188241
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 18107554,
+              "wall_ns": 18108521
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 17292676,
+              "wall_ns": 17293944
+            },
+            "native_online": {
+              "thread_cpu_ns": 33888409,
+              "wall_ns": 33898734
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 182731,
+              "wall_ns": 183460
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 21464058,
+              "wall_ns": 22052763
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20226685,
+              "wall_ns": 20423026
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 16925222,
+              "wall_ns": 16926123
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 17344073,
+              "wall_ns": 17345190
+            },
+            "native_online": {
+              "thread_cpu_ns": 34870696,
+              "wall_ns": 34895981
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 134279,
+              "wall_ns": 134759
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 20692454,
+              "wall_ns": 20693965
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20154066,
+              "wall_ns": 20155212
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 16617461,
+              "wall_ns": 16618765
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 17750345,
+              "wall_ns": 17751487
+            },
+            "native_online": {
+              "thread_cpu_ns": 33847850,
+              "wall_ns": 33849411
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 219135,
+              "wall_ns": 220345
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 19273342,
+              "wall_ns": 19274487
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20136020,
+              "wall_ns": 20137206
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 16691215,
+              "wall_ns": 16692619
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 17742373,
+              "wall_ns": 17744287
+            },
+            "native_online": {
+              "thread_cpu_ns": 34660424,
+              "wall_ns": 34661476
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 282579,
+              "wall_ns": 283708
+            }
+          },
+          "order": [
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 20331499,
+              "wall_ns": 20332533
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20293794,
+              "wall_ns": 20295428
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 16616404,
+              "wall_ns": 16617850
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 17396460,
+              "wall_ns": 17398718
+            },
+            "native_online": {
+              "thread_cpu_ns": 32886725,
+              "wall_ns": 32887678
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 138355,
+              "wall_ns": 138874
+            }
+          },
+          "order": [
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 19481440,
+              "wall_ns": 19483394
+            },
+            "compact_total": {
+              "thread_cpu_ns": 19212802,
+              "wall_ns": 19213754
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 17505141,
+              "wall_ns": 17506245
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 16854748,
+              "wall_ns": 16855787
+            },
+            "native_online": {
+              "thread_cpu_ns": 35017223,
+              "wall_ns": 35018200
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 350419,
+              "wall_ns": 351587
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 20681458,
+              "wall_ns": 20682534
+            },
+            "compact_total": {
+              "thread_cpu_ns": 20282748,
+              "wall_ns": 20283938
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 16445140,
+              "wall_ns": 16445914
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 20446129,
+              "wall_ns": 20447179
+            },
+            "native_online": {
+              "thread_cpu_ns": 34609599,
+              "wall_ns": 34610356
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 134900,
+              "wall_ns": 135419
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 20344079,
+              "wall_ns": 20345479
+            },
+            "compact_total": {
+              "thread_cpu_ns": 19176427,
+              "wall_ns": 19185984
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 17140611,
+              "wall_ns": 17141637
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 16633329,
+              "wall_ns": 16634191
+            },
+            "native_online": {
+              "thread_cpu_ns": 33496148,
+              "wall_ns": 33497198
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 133247,
+              "wall_ns": 133797
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        }
+      ],
+      "clocks": {
+        "thread_cpu_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 11165.41357421875,
+              "median": 10098.3681640625,
+              "min": 9410.8115234375
+            },
+            "compact_total": {
+              "max": 9935.06982421875,
+              "median": 9856.70654296875,
+              "min": 9363.48974609375
+            },
+            "expanded_online": {
+              "max": 8841.5791015625,
+              "median": 8253.52490234375,
+              "min": 8029.853515625
+            },
+            "expanded_total": {
+              "max": 9983.46142578125,
+              "median": 8494.365234375,
+              "min": 8121.74267578125
+            },
+            "native_online": {
+              "max": 17098.25341796875,
+              "median": 16547.07470703125,
+              "min": 16057.97119140625
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 5475.296875,
+            "median": 2814.796875,
+            "min": 2081.984375
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.6747666141541198,
+              "median": 0.611337322754621,
+              "min": 0.5560619223815612
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.8985547782915432,
+              "median": 0.8105249883059681,
+              "min": 0.7885378431236069
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.008055170827937,
+              "median": 0.8772665226030019,
+              "min": 0.8566440946898515
+            }
+          }
+        },
+        "wall_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 11166.080078125,
+              "median": 10098.8935546875,
+              "min": 9411.37060546875
+            },
+            "compact_total": {
+              "max": 9972.1806640625,
+              "median": 9857.53955078125,
+              "min": 9368.15625
+            },
+            "expanded_online": {
+              "max": 8842.05126953125,
+              "median": 8254.05322265625,
+              "min": 8030.2314453125
+            },
+            "expanded_total": {
+              "max": 9983.97412109375,
+              "median": 8495.4677734375,
+              "min": 8122.16357421875
+            },
+            "native_online": {
+              "max": 17098.73046875,
+              "median": 16552.1162109375,
+              "min": 16058.4365234375
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 5493.546875,
+            "median": 2825.40625,
+            "min": 2090.578125
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.6746013582690138,
+              "median": 0.6113537691985246,
+              "min": 0.5560780793062592
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.8985213253912537,
+              "median": 0.8030730215306733,
+              "min": 0.7675284498364219
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.0080477962415384,
+              "median": 0.8772771317879889,
+              "min": 0.8492957899578643
+            }
+          }
+        }
+      },
+      "fixed_checksum": 26.6328125
+    },
+    "4": {
+      "answers_per_block": 256,
+      "blocks": [
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2763315,
+              "wall_ns": 2765598
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2427167,
+              "wall_ns": 2428361
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2291036,
+              "wall_ns": 2291670
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2242864,
+              "wall_ns": 2244361
+            },
+            "native_online": {
+              "thread_cpu_ns": 4665795,
+              "wall_ns": 4671551
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 127259,
+              "wall_ns": 127758
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2797115,
+              "wall_ns": 2798045
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2757907,
+              "wall_ns": 2759518
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2259328,
+              "wall_ns": 2260595
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2446686,
+              "wall_ns": 2447510
+            },
+            "native_online": {
+              "thread_cpu_ns": 4357317,
+              "wall_ns": 4359221
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 129632,
+              "wall_ns": 130021
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2526795,
+              "wall_ns": 2527848
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2491652,
+              "wall_ns": 2492235
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2031791,
+              "wall_ns": 2032980
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2163636,
+              "wall_ns": 2165134
+            },
+            "native_online": {
+              "thread_cpu_ns": 4223168,
+              "wall_ns": 4224392
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 125486,
+              "wall_ns": 125845
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2680101,
+              "wall_ns": 2681084
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2596448,
+              "wall_ns": 2597280
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2370442,
+              "wall_ns": 2371037
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2338976,
+              "wall_ns": 2339700
+            },
+            "native_online": {
+              "thread_cpu_ns": 4503263,
+              "wall_ns": 4504304
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 131214,
+              "wall_ns": 131653
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 3197829,
+              "wall_ns": 3231112
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2582867,
+              "wall_ns": 2583429
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2756084,
+              "wall_ns": 2757135
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2606523,
+              "wall_ns": 2607665
+            },
+            "native_online": {
+              "thread_cpu_ns": 4367211,
+              "wall_ns": 4368254
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 158375,
+              "wall_ns": 158934
+            }
+          },
+          "order": [
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2404664,
+              "wall_ns": 2405337
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2492795,
+              "wall_ns": 2493547
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2358825,
+              "wall_ns": 2360561
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2222753,
+              "wall_ns": 2224332
+            },
+            "native_online": {
+              "thread_cpu_ns": 4700115,
+              "wall_ns": 4702205
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 189561,
+              "wall_ns": 190460
+            }
+          },
+          "order": [
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2573904,
+              "wall_ns": 2574967
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2627363,
+              "wall_ns": 2628666
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2163496,
+              "wall_ns": 2165795
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2410212,
+              "wall_ns": 2410936
+            },
+            "native_online": {
+              "thread_cpu_ns": 4441342,
+              "wall_ns": 4442483
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 126047,
+              "wall_ns": 126476
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2721964,
+              "wall_ns": 2724747
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2518812,
+              "wall_ns": 2519866
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2216825,
+              "wall_ns": 2217672
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2468408,
+              "wall_ns": 2469572
+            },
+            "native_online": {
+              "thread_cpu_ns": 4351809,
+              "wall_ns": 4352992
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 129171,
+              "wall_ns": 129711
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 2830885,
+              "wall_ns": 2832726
+            },
+            "compact_total": {
+              "thread_cpu_ns": 2575878,
+              "wall_ns": 2576469
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 2155004,
+              "wall_ns": 2157042
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 2419485,
+              "wall_ns": 2421721
+            },
+            "native_online": {
+              "thread_cpu_ns": 4385829,
+              "wall_ns": 4387152
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 129622,
+              "wall_ns": 130031
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        }
+      ],
+      "clocks": {
+        "thread_cpu_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 12491.51953125,
+              "median": 10632.671875,
+              "min": 9393.21875
+            },
+            "compact_total": {
+              "max": 10773.07421875,
+              "median": 10062.0234375,
+              "min": 9481.12109375
+            },
+            "expanded_online": {
+              "max": 10765.953125,
+              "median": 8825.5,
+              "min": 7936.68359375
+            },
+            "expanded_total": {
+              "max": 10181.73046875,
+              "median": 9414.890625,
+              "min": 8451.703125
+            },
+            "native_online": {
+              "max": 18359.82421875,
+              "median": 17132.14453125,
+              "min": 16496.75
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 2961.890625,
+            "median": 2025.34375,
+            "min": 1960.71875
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.7322359739430955,
+              "median": 0.5983174242653856,
+              "min": 0.5116181199821707
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9809374615330874,
+              "median": 0.8290896984238134,
+              "min": 0.7612474544179647
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.0091588146040815,
+              "median": 0.9173502100775569,
+              "min": 0.8683540077025202
+            }
+          }
+        },
+        "wall_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 12621.53125,
+              "median": 10643.54296875,
+              "min": 9395.84765625
+            },
+            "compact_total": {
+              "max": 10779.3671875,
+              "median": 10064.33203125,
+              "min": 9485.78515625
+            },
+            "expanded_online": {
+              "max": 10770.05859375,
+              "median": 8830.44921875,
+              "min": 7941.328125
+            },
+            "expanded_total": {
+              "max": 10186.19140625,
+              "median": 9417.71875,
+              "min": 8457.5546875
+            },
+            "native_online": {
+              "max": 18367.98828125,
+              "median": 17137.3125,
+              "min": 16501.53125
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 2975.9375,
+            "median": 2031.578125,
+            "min": 1966.328125
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.7396804306709271,
+              "median": 0.5983933309219409,
+              "min": 0.5115338442283992
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9813847290421259,
+              "median": 0.8286345303981273,
+              "min": 0.761472164974657
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.009381330007521,
+              "median": 0.9171709148290426,
+              "min": 0.8687519435366248
+            }
+          }
+        }
+      },
+      "fixed_checksum": 8.1875
+    },
+    "8": {
+      "answers_per_block": 512,
+      "blocks": [
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5431889,
+              "wall_ns": 5432870
+            },
+            "compact_total": {
+              "thread_cpu_ns": 5516846,
+              "wall_ns": 5517675
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4929815,
+              "wall_ns": 4930712
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4315385,
+              "wall_ns": 4316088
+            },
+            "native_online": {
+              "thread_cpu_ns": 8588047,
+              "wall_ns": 8593439
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 168319,
+              "wall_ns": 168668
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5101335,
+              "wall_ns": 5167259
+            },
+            "compact_total": {
+              "thread_cpu_ns": 5215559,
+              "wall_ns": 5217033
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4071234,
+              "wall_ns": 4072429
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4353862,
+              "wall_ns": 4354534
+            },
+            "native_online": {
+              "thread_cpu_ns": 8558333,
+              "wall_ns": 8559288
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 209851,
+              "wall_ns": 210489
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 4789117,
+              "wall_ns": 4789935
+            },
+            "compact_total": {
+              "thread_cpu_ns": 5328134,
+              "wall_ns": 6477146
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4560939,
+              "wall_ns": 7923183
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 5034243,
+              "wall_ns": 6341587
+            },
+            "native_online": {
+              "thread_cpu_ns": 9006357,
+              "wall_ns": 9653396
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 129762,
+              "wall_ns": 130232
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5347845,
+              "wall_ns": 5348747
+            },
+            "compact_total": {
+              "thread_cpu_ns": 4739473,
+              "wall_ns": 4740232
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4036502,
+              "wall_ns": 4037037
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4787575,
+              "wall_ns": 4788903
+            },
+            "native_online": {
+              "thread_cpu_ns": 8143388,
+              "wall_ns": 8144298
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 154048,
+              "wall_ns": 154727
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 4752033,
+              "wall_ns": 4752540
+            },
+            "compact_total": {
+              "thread_cpu_ns": 4806844,
+              "wall_ns": 4807581
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4342204,
+              "wall_ns": 4343277
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4184861,
+              "wall_ns": 4186217
+            },
+            "native_online": {
+              "thread_cpu_ns": 8274952,
+              "wall_ns": 8275810
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 126848,
+              "wall_ns": 127357
+            }
+          },
+          "order": [
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5016815,
+              "wall_ns": 5018130
+            },
+            "compact_total": {
+              "thread_cpu_ns": 4846432,
+              "wall_ns": 4847089
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4258691,
+              "wall_ns": 4260346
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4409785,
+              "wall_ns": 4410767
+            },
+            "native_online": {
+              "thread_cpu_ns": 8954911,
+              "wall_ns": 8955801
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 133147,
+              "wall_ns": 133546
+            }
+          },
+          "order": [
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online",
+            "native_online",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5112917,
+              "wall_ns": 5114011
+            },
+            "compact_total": {
+              "thread_cpu_ns": 4974341,
+              "wall_ns": 4974967
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4337538,
+              "wall_ns": 4338882
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4689580,
+              "wall_ns": 4690388
+            },
+            "native_online": {
+              "thread_cpu_ns": 9303688,
+              "wall_ns": 9304805
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 132647,
+              "wall_ns": 133066
+            }
+          },
+          "order": [
+            "native_online",
+            "compact_online",
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5280996,
+              "wall_ns": 5282089
+            },
+            "compact_total": {
+              "thread_cpu_ns": 5314266,
+              "wall_ns": 5315057
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4440821,
+              "wall_ns": 4441762
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 4699013,
+              "wall_ns": 4700002
+            },
+            "native_online": {
+              "thread_cpu_ns": 8695726,
+              "wall_ns": 8696670
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 131044,
+              "wall_ns": 131554
+            }
+          },
+          "order": [
+            "native_online",
+            "promotion_only",
+            "expanded_total",
+            "compact_total",
+            "expanded_online",
+            "compact_online"
+          ]
+        },
+        {
+          "cells": {
+            "compact_online": {
+              "thread_cpu_ns": 5163042,
+              "wall_ns": 5163845
+            },
+            "compact_total": {
+              "thread_cpu_ns": 5622081,
+              "wall_ns": 5623019
+            },
+            "expanded_online": {
+              "thread_cpu_ns": 4879040,
+              "wall_ns": 4880337
+            },
+            "expanded_total": {
+              "thread_cpu_ns": 5006129,
+              "wall_ns": 5007274
+            },
+            "native_online": {
+              "thread_cpu_ns": 9075609,
+              "wall_ns": 9076629
+            },
+            "promotion_only": {
+              "thread_cpu_ns": 132176,
+              "wall_ns": 132635
+            }
+          },
+          "order": [
+            "expanded_online",
+            "compact_total",
+            "expanded_total",
+            "promotion_only",
+            "native_online",
+            "compact_online"
+          ]
+        }
+      ],
+      "clocks": {
+        "thread_cpu_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 10609.158203125,
+              "median": 9986.166015625,
+              "min": 9281.314453125
+            },
+            "compact_total": {
+              "max": 10980.626953125,
+              "median": 10186.638671875,
+              "min": 9256.783203125
+            },
+            "expanded_online": {
+              "max": 9628.544921875,
+              "median": 8480.8671875,
+              "min": 7883.79296875
+            },
+            "expanded_total": {
+              "max": 9832.505859375,
+              "median": 9159.3359375,
+              "min": 8173.556640625
+            },
+            "native_online": {
+              "max": 18171.265625,
+              "median": 16983.83984375,
+              "min": 15905.0546875
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 3278.921875,
+            "median": 2072.609375,
+            "min": 1982.0
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.6567100818479974,
+              "median": 0.5742671377429138,
+              "min": 0.5317485194069034
+            },
+            "expanded_online_over_compact_online": {
+              "max": 0.9523548913087736,
+              "median": 0.8488834051086197,
+              "min": 0.7547903875299303
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.0101492296717378,
+              "median": 0.8904405681810703,
+              "min": 0.7822195870611578
+            }
+          }
+        },
+        "wall_ns": {
+          "ns_per_answer": {
+            "compact_online": {
+              "max": 10611.07421875,
+              "median": 10085.634765625,
+              "min": 9282.3046875
+            },
+            "compact_total": {
+              "max": 12650.67578125,
+              "median": 10189.517578125,
+              "min": 9258.265625
+            },
+            "expanded_online": {
+              "max": 15474.966796875,
+              "median": 8482.962890625,
+              "min": 7884.837890625
+            },
+            "expanded_total": {
+              "max": 12385.912109375,
+              "median": 9160.9140625,
+              "min": 8176.205078125
+            },
+            "native_online": {
+              "max": 18854.2890625,
+              "median": 16985.68359375,
+              "min": 15906.83203125
+            }
+          },
+          "ns_promotion_per_record": {
+            "max": 3288.890625,
+            "median": 2079.15625,
+            "min": 1989.953125
+          },
+          "paired_ratio": {
+            "compact_online_over_native_online": {
+              "max": 0.6567474569324453,
+              "median": 0.5742688631082637,
+              "min": 0.49619170289916625
+            },
+            "expanded_online_over_compact_online": {
+              "max": 1.6541316322664086,
+              "median": 0.8489907595060311,
+              "min": 0.7547631248963542
+            },
+            "expanded_total_over_compact_total": {
+              "max": 1.010267640908715,
+              "median": 0.8904956572261271,
+              "min": 0.7822294716524623
+            }
+          }
+        }
+      },
+      "fixed_checksum": -3.18359375
+    }
+  },
+  "verification": {
+    "canonical_output_sha256": "3970c6daf5057ef27de798b642c2435a8708922242d7cb61b0b8ccc92b0c96ee",
+    "cases": 2048,
+    "fixture_probes_little_endian_sha256": "517d12a1712c36f6d1164d4aa775198c13fb3f5bd0c0dcabd5ef1de3b275ff86",
+    "fixture_wire_sha256": "274652fb6623be911937ed5f466c28bd0145d8d3657d49f3bbbc0f3e66c5f933",
+    "four_array_cross_arm_bit_patterns": 16384,
+    "input_negative_controls": 9,
+    "legal_coordinate_pairs": 65025
+  }
+}
