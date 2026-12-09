@@ -1,0 +1,9 @@
+range witnesses (honest and omitted changes): 93983
+proposed empty-delta group verifier arms: 9898
+exact decision-tree capacity checks: 90
+n=1024 | max source reads | minimal extra bits | minimal witness IDs
+1024 | 2 | 9 | 512
+1024 | 3 | 8 | 171
+1024 | 5 | 6 | 35
+1024 | 8 | 3 | 5
+1024 | 11 | 0 | 1
