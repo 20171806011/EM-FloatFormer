@@ -1,0 +1,12 @@
+'OutageCache.change_first_mask' does not depend on any axioms
+'OutageCache.change_second_mask' does not depend on any axioms
+'OutageCache.change_both_masks' does not depend on any axioms
+'OutageCache.recover_with_fixed_root' depends on axioms: [Quot.sound]
+'OutageCache.other_component_known_mask' depends on axioms: [propext, Quot.sound]
+'OutageCache.independent_masks_need_no_anchor' depends on axioms: [Quot.sound]
+'OutageCache.same_label_sites_root_and_other' depends on axioms: [Quot.sound]
+'OutageCache.triangle_any_pair_shares_one_bridge' does not depend on any axioms
+'OutageCache.gauge_flip_invisibility' does not depend on any axioms
+'OutageCache.even_missing_pair_claim' does not depend on any axioms
+'OutageCache.one_binary_read_collides' does not depend on any axioms
+'OutageCache.crossing_one_outage_changes_other_node' does not depend on any axioms
