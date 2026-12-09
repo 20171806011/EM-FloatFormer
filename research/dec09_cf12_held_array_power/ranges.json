@@ -1,0 +1,98 @@
+[
+  {
+    "window": 0,
+    "first_record": 1146,
+    "first_byte": 225775752,
+    "last_byte": 228927943,
+    "bytes": 3152192,
+    "sha256": "049dd24983f4b899e4837102f5554121e3759765fe780375a4701e34855bc50e"
+  },
+  {
+    "window": 1,
+    "first_record": 3438,
+    "first_byte": 677327256,
+    "last_byte": 680479447,
+    "bytes": 3152192,
+    "sha256": "6d2420dadba5dc882a289b3b0602511752acf8731c06c1e6d35caaedaa0946a7"
+  },
+  {
+    "window": 2,
+    "first_record": 5731,
+    "first_byte": 1129075772,
+    "last_byte": 1132227963,
+    "bytes": 3152192,
+    "sha256": "54881b8c38e61855d40f1424b438f5bf3bada201d53ad5254b66f9d6349d7218"
+  },
+  {
+    "window": 3,
+    "first_record": 8023,
+    "first_byte": 1580627276,
+    "last_byte": 1583779467,
+    "bytes": 3152192,
+    "sha256": "cc9d9b4e13193731ffbdb9facde79d547baa79ffb2f8be56e86de1c3d485f461"
+  },
+  {
+    "window": 4,
+    "first_record": 10316,
+    "first_byte": 2032375792,
+    "last_byte": 2035527983,
+    "bytes": 3152192,
+    "sha256": "f3945d260bacf007825aebcfc62e8959b439d91c5a9d2e17940eeac9fe4d55e7"
+  },
+  {
+    "window": 5,
+    "first_record": 12608,
+    "first_byte": 2483927296,
+    "last_byte": 2487079487,
+    "bytes": 3152192,
+    "sha256": "7f05ac5021c1ae05629fe76532f36a4b7574df2eec636705c8258bab668e6863"
+  },
+  {
+    "window": 6,
+    "first_record": 14901,
+    "first_byte": 2935675812,
+    "last_byte": 2938828003,
+    "bytes": 3152192,
+    "sha256": "fd1a582a689e29792ad50f2d12ad5a728b3c54917a7922bc9924e2ff64b0a74b"
+  },
+  {
+    "window": 7,
+    "first_record": 17193,
+    "first_byte": 3387227316,
+    "last_byte": 3390379507,
+    "bytes": 3152192,
+    "sha256": "c190f36516d763bafa9e6af7c7041ec80fc78e9162bd7b8068264fa023c34433"
+  },
+  {
+    "window": 8,
+    "first_record": 19486,
+    "first_byte": 3838975832,
+    "last_byte": 3842128023,
+    "bytes": 3152192,
+    "sha256": "0acc48c15cecf7cddaf4d82bcc0d7ba95f6a724127dd30465a52ee8cd43d0a0a"
+  },
+  {
+    "window": 9,
+    "first_record": 21778,
+    "first_byte": 4290527336,
+    "last_byte": 4293679527,
+    "bytes": 3152192,
+    "sha256": "9f087d03acdc1f8f8a6d9f28849b324bc8c198429c35427b0e78528d3fc28087"
+  },
+  {
+    "window": 10,
+    "first_record": 24071,
+    "first_byte": 4742275852,
+    "last_byte": 4745428043,
+    "bytes": 3152192,
+    "sha256": "d8b2f7302154c25b096de1e150a0e45a3697cff8ddbb38f8feff59d2613666d0"
+  },
+  {
+    "window": 11,
+    "first_record": 26363,
+    "first_byte": 5193827356,
+    "last_byte": 5196979547,
+    "bytes": 3152192,
+    "sha256": "c7bcfea809ee4542322f1a31ecc6f5e8b8d5c0a946ac5bae5d42bd76d5110bc3"
+  }
+]
