@@ -1,0 +1,15 @@
+'Requests.parity_agree' depends on axioms: [propext]
+'Requests.parity_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.flipOne_here' depends on axioms: [propext]
+'Requests.flipOne_else' depends on axioms: [propext]
+'Requests.parity_resolves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.parity_zero' depends on axioms: [propext]
+'Requests.required_coordinate_precludes_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.tree_agrees_on_path' depends on axioms: [propext]
+'Requests.exact_tree_reads_each_required_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Requests.request_signature_injective' does not depend on any axioms
+'Requests.coordinate_requests_identify_columns' depends on axioms: [Quot.sound]
+'Requests.linear_character_pair' does not depend on any axioms
+'Requests.nine_edge_graph_no_rectangle' depends on axioms: [propext]
+'Requests.nine_edge_graph_has_nine_edges' depends on axioms: [propext]
+'Requests.pair_budget_at_most_nine' depends on axioms: [propext, Quot.sound]
