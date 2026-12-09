@@ -1,0 +1,227 @@
+{
+  "gates": {
+    "affine_counter_witness_mixed_difference": 4,
+    "location_erased_pair_equal": true,
+    "reference_twins": 4,
+    "reset_and_online_direct_control_agree": true
+  },
+  "logic_recipes": 9,
+  "negative_controls": {
+    "collateral": {
+      "class": "REVISION_MISMATCH",
+      "collateral": [
+        "p",
+        "re_prod"
+      ],
+      "intended": [
+        "corr_n",
+        "re_conj"
+      ],
+      "missed_or_wrong": []
+    },
+    "fabricated_acquisition_id": "PILOT_EVENT_LINK_MISMATCH",
+    "magnitude_sign_leak": "MAGNITUDE_LEAK",
+    "malformed": {
+      "class": "FORMAT_DIAGNOSTIC"
+    },
+    "missed": {
+      "class": "REVISION_MISMATCH",
+      "collateral": [],
+      "intended": [
+        "corr_n",
+        "re_conj"
+      ],
+      "missed_or_wrong": [
+        "corr_n"
+      ]
+    },
+    "mutated_seal": "SEAL_MUTATED",
+    "position_hint": "BUSINESS_SIDE_CHANNEL",
+    "prehidden_ref_field": "PRESEAL_FIELD_LEAK",
+    "prehidden_ref_in_valid_word": "PREFLIGHT_REFERENCE_TWIN_DIVERGED",
+    "read_before_reveal": "PILOT_BEFORE_REVEAL",
+    "replayed_ref": "PILOT_NOT_NEW",
+    "second_read": "READ_BUDGET_EXCEEDED",
+    "wrong_arithmetic_not_format": {
+      "class": "READOUT_MISMATCH",
+      "keys": [
+        "re_conj"
+      ]
+    },
+    "wrong_epoch": "REFERENCE_LINEAGE_MISMATCH",
+    "wrong_parent": "REFERENCE_LINEAGE_MISMATCH",
+    "wrong_ref_sign": "SIMULATION_REFERENCE_TRUTH_MISMATCH"
+  },
+  "nonindependent_simulation_arms": {
+    "magnitude": 9,
+    "no_read": 9,
+    "signed": 9
+  },
+  "plan_sha256": "ad6861d92bc3aa98bab563f99cdd554db17b3fdf3c6b84d9aee595ceea370b10",
+  "predicted_exact_digital_records": [
+    {
+      "recipe": "r0",
+      "requires_revision": [
+        "corr_n",
+        "re_conj"
+      ],
+      "truth": {
+        "corr_n": -4,
+        "p": 1,
+        "re_conj": -2,
+        "re_prod": 0
+      },
+      "word": "0010010001"
+    },
+    {
+      "recipe": "r1",
+      "requires_revision": [],
+      "truth": {
+        "corr_n": 4,
+        "p": 1,
+        "re_conj": 2,
+        "re_prod": 0
+      },
+      "word": "0010010001"
+    },
+    {
+      "recipe": "r2",
+      "requires_revision": [
+        "corr_n",
+        "re_prod"
+      ],
+      "truth": {
+        "corr_n": -4,
+        "p": 1,
+        "re_conj": 0,
+        "re_prod": -2
+      },
+      "word": "1010010001"
+    },
+    {
+      "recipe": "r3",
+      "requires_revision": [],
+      "truth": {
+        "corr_n": 4,
+        "p": 1,
+        "re_conj": 0,
+        "re_prod": 2
+      },
+      "word": "1010010001"
+    },
+    {
+      "recipe": "r4",
+      "requires_revision": [
+        "corr_n",
+        "re_prod"
+      ],
+      "truth": {
+        "corr_n": -4,
+        "p": 1,
+        "re_conj": 0,
+        "re_prod": -2
+      },
+      "word": "0110010001"
+    },
+    {
+      "recipe": "r5",
+      "requires_revision": [],
+      "truth": {
+        "corr_n": 4,
+        "p": 1,
+        "re_conj": 0,
+        "re_prod": 2
+      },
+      "word": "0110010001"
+    },
+    {
+      "recipe": "r6",
+      "requires_revision": [
+        "corr_n",
+        "re_conj"
+      ],
+      "truth": {
+        "corr_n": -4,
+        "p": 1,
+        "re_conj": -2,
+        "re_prod": 0
+      },
+      "word": "1110010001"
+    },
+    {
+      "recipe": "r7",
+      "requires_revision": [],
+      "truth": {
+        "corr_n": 4,
+        "p": 1,
+        "re_conj": 2,
+        "re_prod": 0
+      },
+      "word": "1110010001"
+    },
+    {
+      "recipe": "r8",
+      "requires_revision": [],
+      "truth": {
+        "corr_n": 4,
+        "p": 6,
+        "re_conj": 2,
+        "re_prod": 0
+      },
+      "word": "0010010110"
+    }
+  ],
+  "recorded_rf_status": "BLOCKED_NO_HARDWARE_RECEIPT",
+  "scope": {
+    "budget": {
+      "frozen_word_bits": 10,
+      "hardware_acquisitions": 0,
+      "host_calls": 0,
+      "optional_simulated_symbols_per_trial": 1
+    },
+    "evidence": {
+      "corr_n": {
+        "requires": [
+          "raw_mismatch_count",
+          "signed_same_epoch_pilot_if_nonzero"
+        ],
+        "unit": "signed_correlation_times_8"
+      },
+      "p": {
+        "pilot_can_revise": false,
+        "requires": [
+          "old_marker_position"
+        ],
+        "unit": "old_slot_zero_based"
+      },
+      "re_conj": {
+        "requires": [
+          "u,v,t",
+          "signed_same_epoch_pilot_if_1_plus_vt_nonzero"
+        ],
+        "unit": "integer_real_part"
+      },
+      "re_prod": {
+        "requires": [
+          "u,v,t",
+          "signed_same_epoch_pilot_if_1_minus_vt_nonzero"
+        ],
+        "unit": "integer_real_part"
+      }
+    },
+    "kind": "simulation",
+    "ordering": [
+      "old_and_remote_data",
+      "seal",
+      "reveal",
+      "optional_simulated_read",
+      "answer"
+    ],
+    "required_hardware_only": [
+      "independent_signed_truth",
+      "actual_source_to_word_receipt",
+      "actual_acquisition"
+    ]
+  },
+  "status": "SIMULATION_GATE_PASS"
+}
