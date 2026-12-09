@@ -1,0 +1,4 @@
+PASS raw Bernoulli tails and both same-power brackets: 1,232
+PASS independent integrated beta tails: 567
+PASS positive ROC recursion vs independent formal coefficient expansion: 14,175
+PASS exact rational two-Gamma tilt identities: 567

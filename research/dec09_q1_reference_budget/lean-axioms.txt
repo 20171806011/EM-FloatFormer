@@ -1,0 +1,6 @@
+'ReferenceBudget.chooseVanishing' depends on axioms: [propext, Quot.sound]
+'ReferenceBudget.tailVanishing' depends on axioms: [propext, Quot.sound]
+'ReferenceBudget.firstTermBelowTail' depends on axioms: [propext, Quot.sound]
+'ReferenceBudget.tailBelowSubsetMoment' depends on axioms: [propext, Quot.sound]
+'ReferenceBudget.samePowerTailBracket' depends on axioms: [propext, Quot.sound]
+'ReferenceBudget.telescopingDiscreteGuard' depends on axioms: [propext, Quot.sound]

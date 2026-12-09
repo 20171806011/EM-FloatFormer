@@ -1,0 +1,19 @@
+SciPy 1.17.0, local power=0.80; purely numerical, no recordings
+r=16, L=9.210340, known-scale energy=26.3728
+  b=    1  energy=257482  /known=9763.17
+  b=    4  energy=399.185  /known=15.1363
+  b=   16  energy=63.4995  /known=2.40777
+  b=   25  energy=48.0272  /known=1.82109
+  b=   64  energy=34.0674  /known=1.29176
+r=4096, L=20.000000, known-scale energy=447.084
+  b=   20  energy=22637.7  /known=50.6342
+  b=   64  energy=6468.65  /known=14.4685
+  b=  512  energy=1573.72  /known=3.51996
+  b= 4096  energy=655.598  /known=1.46639
+  b=16384  energy=505.312  /known=1.13024
+r=2, L=60.000000, known-scale energy=72.5099
+  b=    1  energy=3.67598e+26  /known=5.06963e+24
+  b=    4  energy=2.69593e+07  /known=371802
+  b=   15  energy=1173.34  /known=16.1818
+  b=   60  energy=129.757  /known=1.7895
+  b=  180  energy=87.1225  /known=1.20153
