@@ -1,0 +1,5 @@
+100 slots: per-record false budget 1/100; known-time 9/10; exact blind time-localization optimum 9/1000.
+Presence only: alarm on count greater than 4, randomize at 4 with probability 0.439553188851; optimum 0.040607982358.
+Null strict count tail at this cutoff = 0.003432321588; the tie uses the rest of the false budget exactly.
+30 exact small pattern-LP comparisons validate both count optimality and scheduled causal optimal localization.
+Rare marker closure (same n, α, q): p=1/10000, causal first-hit worst exact-localization 0.891133518174.
