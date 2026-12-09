@@ -1,0 +1,14 @@
+'OrderDiagnostic.weylPhaseCount' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.wholeWordGaugeAlias' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.sameWordSlopeDoesNotSeeOrder' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.relativeGaugeCancel' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.pairRelativeMod' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.amplitudeGuardExclusive' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.optimalFiniteTernaryGrid' does not depend on any axioms
+'OrderDiagnostic.antipodalSignAlias' does not depend on any axioms
+'OrderDiagnostic.aSmallestGapAtMostAThird' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.maxMinGuardBalance' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.beforeBalanceFirstControls' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.afterBalanceSecondControls' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.equalLaneDriftErodesPairwiseGap' depends on axioms: [propext, Quot.sound]
+'OrderDiagnostic.driftPairExactGap' depends on axioms: [propext, Classical.choice, Quot.sound]

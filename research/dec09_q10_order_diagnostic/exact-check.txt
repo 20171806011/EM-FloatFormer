@@ -1,0 +1,5 @@
+guarded modulation/shift and one-word gauge checks=19845
+rational wrapped phase-arc checks=15210; hardware-grid checks=2223
+ideal per-lane protected margin: 1/3 turn relative; raw-complex error radius <1/2
+unit sign at opposite relative sectors: half-turn aliases, thirds separate
+uncertainty rho=1/3: continuous gap=1/5 turn, M=12 d=1 best permitted gap=1/9 turn
