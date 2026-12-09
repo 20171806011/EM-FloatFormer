@@ -1,0 +1,11 @@
+'CoherentFrontier.signed_hybrid' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.diagonal_split' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.one_small_eigendirection' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.one_large_coordinate' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.common_score_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoherentFrontier.affine_symmetric_corner_floor' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.rotated_power_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoherentFrontier.fixed_circle_one_read' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.product_noise_expansion' depends on axioms: [propext, Quot.sound]
+'CoherentFrontier.two_old_bits_needed' depends on axioms: [propext]
+'CoherentFrontier.noise_margin_in_256ths' does not depend on any axioms
