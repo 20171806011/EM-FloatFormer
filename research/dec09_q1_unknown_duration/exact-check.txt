@@ -1,0 +1,4 @@
+PASS 27832 feasible nested BPSK means, all required terminal answer intervals disjoint
+PASS 8890 pure end/continuation witness placements; 3248 last-length strictly early endings
+PASS 324 exact early-confirmation error allocations (finite witness Bernoulli law)
+PASS 690 exact scale-allocation checks, no separate log(number of scales) tax for warning
