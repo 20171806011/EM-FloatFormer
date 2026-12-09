@@ -1,0 +1,12 @@
+'residualIdentity' depends on axioms: [propext, Quot.sound]
+'activeExact' does not depend on any axioms
+'sharedReport' depends on axioms: [propext, Quot.sound]
+'sameReportGap' depends on axioms: [propext, Quot.sound]
+'fixedWorstGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disjointAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'attainedTargetErrSplit' depends on axioms: [propext, Quot.sound]
+'excludedIntervalLength' depends on axioms: [propext, Quot.sound]
+'shiftedUniformOverlap' depends on axioms: [propext, Quot.sound]
+'phaseInnovationCommon' depends on axioms: [propext, Quot.sound]
+'countingSLack' depends on axioms: [propext, Quot.sound]
+'latePositivePowerGuard' depends on axioms: [propext, Quot.sound]
