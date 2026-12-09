@@ -1,0 +1,7 @@
+'ThreeLabels.guarded_positive' depends on axioms: [propext, Quot.sound]
+'ThreeLabels.guarded_negative' depends on axioms: [propext, Quot.sound]
+'ThreeLabels.label_two_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeLabels.first_reader_or_small' depends on axioms: [propext, Quot.sound]
+'ThreeLabels.second_reader_or_small' depends on axioms: [propext, Quot.sound]
+'ThreeLabels.side_strips_disjoint' depends on axioms: [propext, Quot.sound]
+'ThreeLabels.signed_magnitude_bound' depends on axioms: [propext, Quot.sound]
