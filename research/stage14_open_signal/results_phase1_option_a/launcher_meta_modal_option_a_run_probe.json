@@ -1,0 +1,54 @@
+{
+  "schema": "phase1_option_a_modal_launcher_meta_v1",
+  "sub_action": "run_probe",
+  "action_tag": "option_a_run_probe",
+  "gpu": "L4",
+  "timeout_s": 3600,
+  "delta_cap_usd": 1.0,
+  "billing_cap_usd": 27.5,
+  "compute_delta_usd": 0.43,
+  "delta_within_cap": true,
+  "billing_after_within_cap": true,
+  "app_name": "em-floatformer-phase1-option-a",
+  "work_volume": "stage15-open-signal-work",
+  "started_utc": "2026-12-08T23:21:06.361317+00:00",
+  "finished_utc": "2026-12-08T23:46:51.542761+00:00",
+  "out_dir_rel": "research/stage14_open_signal/results_phase1_option_a",
+  "remote_rc": 1,
+  "remote_exception": null,
+  "downloaded_results": [
+    "gpu_info_phase1_option_a_option_a_run_probe.json",
+    "phase1_option_a_per_pair_records.json",
+    "phase1_option_a_report.json",
+    "phase1_option_a_report.md"
+  ],
+  "skipped_files": [
+    "_logs/modal_option_a_run_probe.log"
+  ],
+  "container_check": {
+    "lingering_containers": 0,
+    "containers": [],
+    "lingering_apps": 0,
+    "running_apps": [],
+    "clean": true
+  },
+  "billing_before": {
+    "metered_cost_usd": 20.505187,
+    "volumes_cost_usd": 1.014608,
+    "free_storage_usd": -1.014608,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 19.49058,
+    "cap_usd": 27.5,
+    "delta_cap_usd": 1.0,
+    "headroom_usd": 8.00942,
+    "within_cap": true
+  },
+  "billing_after": {
+    "metered_cost_usd": 20.935187,
+    "volumes_cost_usd": 1.014608,
+    "free_storage_usd": -1.014608,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 19.92058
+  },
+  "launcher_rc": 1
+}
