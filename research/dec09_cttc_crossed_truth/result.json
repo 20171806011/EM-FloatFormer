@@ -1,0 +1,2919 @@
+{
+  "all_published_packet_groups": {
+    "f2450_snr0_QPSK": 32,
+    "f2450_snr10_QPSK": 32,
+    "f2450_snr20_QPSK": 32,
+    "f433_snr0_QPSK": 32,
+    "f433_snr10_QPSK": 32,
+    "f433_snr20_QPSK": 32,
+    "f708_snr0_QPSK": 32,
+    "f708_snr10_QPSK": 32,
+    "f708_snr20_QPSK": 32,
+    "ofdm": 32,
+    "pluto": 32
+  },
+  "bit_outcome_scope": "binary transmitted I sign at same archived target, both scored alternatives after their own single-pilot read",
+  "groups_scope": "cache1 coded within capture; do not transfer labels or train a new policy from these outcomes",
+  "negative_manifest_guards_checked": {
+    "duplicate/crossed packet ID": "missing/duplicate/noncanonical adjudication ID",
+    "lost label": "missing/malformed target or correctness marker",
+    "missing marker": "missing/malformed target or correctness marker",
+    "missing pre-read group key": "missing/duplicate/noncanonical host ID",
+    "nonbinary marker": "missing/malformed target or correctness marker",
+    "unknown action order": "two arm ordering or schema missing"
+  },
+  "pooled_descriptive_only": {
+    "cache_group_accuracy_gain_count_sum": -6,
+    "fixed_minus_correct": 751,
+    "fixed_plus_correct": 745,
+    "paired_queries": 864
+  },
+  "protocol_lock_sha256": "f61833cee58103445f46cc183b09f9c90397c0a50e3ccd384130b92587385080",
+  "scoped_summary": {
+    "actual_equal_strata": 27,
+    "actual_harm_strata": 9,
+    "actual_strict_improvement_strata": 12,
+    "cache_groups_nonempty": 48,
+    "cache_groups_total_predeclared": 54,
+    "empty_group_undefined": 6,
+    "gain_numeric_unidentified_before_group_subtotal": 18,
+    "identified_negative": 4,
+    "identified_positive": 3,
+    "identified_zero": 23,
+    "negative_all_completions_value_not_identified": 2,
+    "nonnegative_but_strict_gain_not_identified": 2,
+    "nonunique_cross_tables_after_one_count": 9,
+    "nonunique_cross_tables_coarsened": 10,
+    "panels_with_a_cache_group_strict_sign_reversal_possible": 7,
+    "panels_with_nonidentified_cache_group_gain": 9,
+    "parent_query_panels": 27,
+    "positive_all_completions_value_not_identified": 1,
+    "sign_reversal_negative_to_positive_feasible": 13,
+    "strict_improvement_decision_ambiguous_before_group_subtotal": 15
+  },
+  "separate_stage10_sdr_aggregate_support": {
+    "exact_crosswalk_to_stage9a_panel_in_inspected_aggregate": false,
+    "frozen_old_probability_also_requires_later_mandatory_payload": true,
+    "per_model_per_capture_fields": [
+      "acc",
+      "ber",
+      "ber_ge_half",
+      "bits",
+      "nll",
+      "ties"
+    ],
+    "producer_supports_packet_keyed_probability_vectors_in_its_emission": true,
+    "published_summary_has_row_scores_crossed_truth_or_pre_read_groups": false,
+    "scorer_source_has_packet_id_to_transmitted_bit_vector_join": true,
+    "source_scope": "Step1B SDR aggregate and function source only, separate from native Qwen; no emit/isolated-truth rows accessed",
+    "status": "AGGREGATE_BLOCKED_FROM_CROSSED_PROBABILITY_FLOW_AND_AS_ACQUIRED_PREFIX_TIMING",
+    "sync_modes": {
+      "causal_sync": {
+        "captures": 9,
+        "published_nine_capture_packet_count": 4484,
+        "scored_bit_count": 17936
+      },
+      "offline_upper_bound": {
+        "captures": 9,
+        "published_nine_capture_packet_count": 4484,
+        "scored_bit_count": 17936
+      }
+    }
+  },
+  "shared_binary_trial_missing_or_malformed_markers": 0,
+  "source_pins": {
+    "crossed_truth_theorem": {
+      "bytes": 18272,
+      "path": "research/dec09_prospective_value_certificate/README.md",
+      "pinned_commit": "c91257a852b3825899b2d8fd0f13a9697401ce66",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/c91257a852b3825899b2d8fd0f13a9697401ce66/research/dec09_prospective_value_certificate/README.md",
+      "sha256": "dc966fce9bd077e53e640fe38bb4ae55fa27c985c577ff2a9dc19e9aed0f7b9e"
+    },
+    "cttc_prior": {
+      "bytes": 40248,
+      "path": "research/realdata_cttc_qpsk/REPORT.md",
+      "pinned_commit": "1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/1887aee6de9649bc0dd8a4f05fe3c4542f3f6d77/research/realdata_cttc_qpsk/REPORT.md",
+      "sha256": "5adbc67daae3d3c628cb420793688df958d4a2d72f1b56fde0b035ff7a29b163"
+    },
+    "routing": {
+      "bytes": 5431,
+      "path": "research/stage9a/routing.py",
+      "pinned_commit": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ec55c0e41d31148d236a37461aff4e0a0fe74fe9/research/stage9a/routing.py",
+      "sha256": "26cb2b8573db3a3f5831b42bc9c6cf36b2e0709efc799732ed8e45f9e2db05db"
+    },
+    "routing_data": {
+      "bytes": 5284,
+      "path": "research/stage9a/routing_data.py",
+      "pinned_commit": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ec55c0e41d31148d236a37461aff4e0a0fe74fe9/research/stage9a/routing_data.py",
+      "sha256": "2e91956e5c625527ddf00d6bfefc988dcf70957bdfc693b6c2b05bc7a291355d"
+    },
+    "routing_host": {
+      "bytes": 44566,
+      "path": "research/stage9a/routing_host.json",
+      "pinned_commit": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ec55c0e41d31148d236a37461aff4e0a0fe74fe9/research/stage9a/routing_host.json",
+      "sha256": "4bc092f7c17713de180a8106ebc114744c4da93e3c7a2099223c9a2316509f1a"
+    },
+    "routing_protocol": {
+      "bytes": 2901,
+      "path": "research/stage9a/ROUTING_PROTOCOL.md",
+      "pinned_commit": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ec55c0e41d31148d236a37461aff4e0a0fe74fe9/research/stage9a/ROUTING_PROTOCOL.md",
+      "sha256": "34be287e43b007330a48daf2e002ac1fe84f4702e3bde2d3d50d9d3d1fe5bf7d"
+    },
+    "routing_report": {
+      "bytes": 6006,
+      "path": "research/stage9a/ROUTING.md",
+      "pinned_commit": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ec55c0e41d31148d236a37461aff4e0a0fe74fe9/research/stage9a/ROUTING.md",
+      "sha256": "b6e69c47cb468ec970e2fe9bc96b258c2ef9e95f7043b37bc43d95d9b00c0ede"
+    },
+    "routing_truth": {
+      "bytes": 98276,
+      "path": "research/stage9a/routing_truth.json",
+      "pinned_commit": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ec55c0e41d31148d236a37461aff4e0a0fe74fe9/research/stage9a/routing_truth.json",
+      "sha256": "9f3c72be83e780eeca5fb5639509b53982990bbaf7fa8ef2274dec67e6a454e8"
+    },
+    "sdr_operator": {
+      "bytes": 45054,
+      "path": "research/stage10/sdr/u5_operators.py",
+      "pinned_commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/u5_operators.py",
+      "sha256": "1ca00167795aa13711bacc5f3c0fd8911ce0625815e6eda36e0cb8bb3973d243"
+    },
+    "sdr_paired_score": {
+      "bytes": 36118,
+      "path": "research/stage10/sdr/blind_score.py",
+      "pinned_commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/blind_score.py",
+      "sha256": "e5fa5a2661e50e5968772390df07aabc57135573f80909d380a9f63752852355"
+    },
+    "sdr_readiness": {
+      "bytes": 14627,
+      "path": "research/stage10/sdr/README.md",
+      "pinned_commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/README.md",
+      "sha256": "68a581d3d669b9fa73220a7fc220ad5dcba5b246fa84778d9090c927478624a0"
+    },
+    "sdr_results": {
+      "bytes": 261787,
+      "path": "research/stage10/sdr/sdr_results.json",
+      "pinned_commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "public_reference": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/sdr_results.json",
+      "sha256": "b32f6cecac0cc55dfd4e6fe6c41b01fca0e52723422337e62c74e8b01f4a7f32"
+    }
+  },
+  "status": {
+    "equal_budget_fixed_pilot_substitution_cross_truth": "SUPPORTED_ON_ARCHIVED_ALIGNMENT",
+    "fresh_sensor_commitment_or_unseen_capture_route": "NOT_ESTABLISHED",
+    "sequential_pre_read_vs_after_read_probability_flow": "BLOCKED_NO_PAIRED_TARGET_FORECASTS"
+  },
+  "strata_by_capture_and_query": {
+    "f2450_snr0_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 3,
+        "coarsened_total_accuracy_gain_numerator": 3,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            4,
+            2
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 9,
+        "positive_TX_col_margins_pooled_over_cache": [
+          1,
+          16
+        ],
+        "positive_TX_row_margins": [
+          2,
+          7,
+          3,
+          5
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "2/15",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "2/15"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              2
+            ],
+            "coarsened_subtotal_endpoints": [
+              8,
+              9
+            ],
+            "crossed_truth_gain_numerator": 2,
+            "denominator": 15,
+            "gain_numerator_after_single_audited_count": 2,
+            "gain_sign_support": "nonnegative_but_strict_gain_not_identified",
+            "minus_correct": 11,
+            "plus_correct": 13,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "1/17",
+            "coarsened_fraction_endpoints": [
+              "1/17",
+              "3/17"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              1,
+              3
+            ],
+            "coarsened_subtotal_endpoints": [
+              7,
+              8
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 17,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "positive_all_completions_value_not_identified",
+            "minus_correct": 10,
+            "plus_correct": 11,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": true,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 2
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 8,
+        "coarsened_total_accuracy_gain_numerator": 1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            6,
+            2
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 7,
+        "positive_TX_col_margins_pooled_over_cache": [
+          6,
+          11
+        ],
+        "positive_TX_row_margins": [
+          3,
+          6,
+          4,
+          4
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "-2/15",
+              "2/15"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -2,
+              2
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              8
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 15,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 11,
+            "plus_correct": 11,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "1/17",
+            "coarsened_fraction_endpoints": [
+              "-1/17",
+              "3/17"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              3
+            ],
+            "coarsened_subtotal_endpoints": [
+              3,
+              5
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 17,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 9,
+            "plus_correct": 10,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 3
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 9,
+        "coarsened_total_accuracy_gain_numerator": 2,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 5,
+        "positive_TX_col_margins_pooled_over_cache": [
+          3,
+          10
+        ],
+        "positive_TX_row_margins": [
+          2,
+          5,
+          2,
+          4
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/15",
+            "coarsened_fraction_endpoints": [
+              "-1/15",
+              "1/5"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              3
+            ],
+            "coarsened_subtotal_endpoints": [
+              4,
+              6
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 15,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 8,
+            "plus_correct": 9,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "1/17",
+            "coarsened_fraction_endpoints": [
+              "-1/17",
+              "3/17"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              3
+            ],
+            "coarsened_subtotal_endpoints": [
+              4,
+              6
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 17,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 12,
+            "plus_correct": 13,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 4
+      }
+    },
+    "f2450_snr10_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 11,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          1,
+          10,
+          0,
+          6
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/16",
+            "coarsened_fraction_endpoints": [
+              "1/16",
+              "1/16"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              1,
+              1
+            ],
+            "coarsened_subtotal_endpoints": [
+              11,
+              11
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 16,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "identified_positive",
+            "minus_correct": 15,
+            "plus_correct": 16,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": true,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 16,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 16,
+            "plus_correct": 16,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": -2,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            7,
+            2
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 7,
+        "positive_TX_col_margins_pooled_over_cache": [
+          4,
+          13
+        ],
+        "positive_TX_row_margins": [
+          2,
+          6,
+          1,
+          8
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              7,
+              7
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 16,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 13,
+            "plus_correct": 13,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "-1/8",
+            "coarsened_fraction_endpoints": [
+              "-1/8",
+              "-1/8"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -2,
+              -2
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": -2,
+            "denominator": 16,
+            "gain_numerator_after_single_audited_count": -2,
+            "gain_sign_support": "identified_negative",
+            "minus_correct": 15,
+            "plus_correct": 13,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 4,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            7,
+            1
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 5,
+        "positive_TX_col_margins_pooled_over_cache": [
+          3,
+          10
+        ],
+        "positive_TX_row_margins": [
+          2,
+          5,
+          0,
+          6
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "-1/8",
+              "1/8"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -2,
+              2
+            ],
+            "coarsened_subtotal_endpoints": [
+              4,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 16,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 11,
+            "plus_correct": 11,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "-1/8",
+              "1/8"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -2,
+              2
+            ],
+            "coarsened_subtotal_endpoints": [
+              4,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 16,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 12,
+            "plus_correct": 12,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 2
+      }
+    },
+    "f2450_snr20_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            15
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 2,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          2,
+          0,
+          15
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              2,
+              2
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 5,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 5,
+            "plus_correct": 5,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              15,
+              15
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 27,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 27,
+            "plus_correct": 27,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": -1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 5,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          5,
+          0,
+          12
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              5,
+              5
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 5,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 5,
+            "plus_correct": 5,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "-1/27",
+            "coarsened_fraction_endpoints": [
+              "-1/27",
+              "-1/27"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              -1
+            ],
+            "coarsened_subtotal_endpoints": [
+              12,
+              12
+            ],
+            "crossed_truth_gain_numerator": -1,
+            "denominator": 27,
+            "gain_numerator_after_single_audited_count": -1,
+            "gain_sign_support": "identified_negative",
+            "minus_correct": 27,
+            "plus_correct": 26,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 1,
+        "positive_TX_col_margins_pooled_over_cache": [
+          4,
+          9
+        ],
+        "positive_TX_row_margins": [
+          1,
+          1,
+          3,
+          8
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              1,
+              1
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 5,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 3,
+            "plus_correct": 3,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              8,
+              8
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 27,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 16,
+            "plus_correct": 16,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      }
+    },
+    "f433_snr0_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            3,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            18,
+            0
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            8
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 2,
+        "positive_TX_col_margins_pooled_over_cache": [
+          1,
+          10
+        ],
+        "positive_TX_row_margins": [
+          1,
+          1,
+          0,
+          9
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/5",
+            "coarsened_fraction_endpoints": [
+              "1/5",
+              "1/5"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              1,
+              1
+            ],
+            "coarsened_subtotal_endpoints": [
+              2,
+              2
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 5,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "identified_positive",
+            "minus_correct": 4,
+            "plus_correct": 5,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": true,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "-1/27",
+            "coarsened_fraction_endpoints": [
+              "-1/27",
+              "-1/27"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              -1
+            ],
+            "coarsened_subtotal_endpoints": [
+              8,
+              8
+            ],
+            "crossed_truth_gain_numerator": -1,
+            "denominator": 27,
+            "gain_numerator_after_single_audited_count": -1,
+            "gain_sign_support": "identified_negative",
+            "minus_correct": 27,
+            "plus_correct": 26,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 4,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            2,
+            15
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            13
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 2,
+        "positive_TX_col_margins_pooled_over_cache": [
+          3,
+          16
+        ],
+        "positive_TX_row_margins": [
+          0,
+          2,
+          2,
+          15
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/5",
+            "coarsened_fraction_endpoints": [
+              "-1/5",
+              "1/5"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              1
+            ],
+            "coarsened_subtotal_endpoints": [
+              1,
+              2
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 5,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 3,
+            "plus_correct": 4,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "-1/27",
+            "coarsened_fraction_endpoints": [
+              "-1/27",
+              "1/27"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              1
+            ],
+            "coarsened_subtotal_endpoints": [
+              14,
+              15
+            ],
+            "crossed_truth_gain_numerator": -1,
+            "denominator": 27,
+            "gain_numerator_after_single_audited_count": -1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 23,
+            "plus_correct": 22,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 2
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 3,
+        "coarsened_total_accuracy_gain_numerator": 1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            1,
+            13
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 3,
+        "positive_TX_col_margins_pooled_over_cache": [
+          3,
+          15
+        ],
+        "positive_TX_row_margins": [
+          0,
+          3,
+          3,
+          12
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/5",
+            "coarsened_fraction_endpoints": [
+              "-1/5",
+              "1/5"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              1
+            ],
+            "coarsened_subtotal_endpoints": [
+              2,
+              3
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 5,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 4,
+            "plus_correct": 5,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "2/27"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              2
+            ],
+            "coarsened_subtotal_endpoints": [
+              12,
+              13
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 27,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "nonnegative_but_strict_gain_not_identified",
+            "minus_correct": 22,
+            "plus_correct": 22,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 2
+      }
+    },
+    "f433_snr10_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            3,
+            0
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 8,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          8,
+          0,
+          9
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/12",
+            "coarsened_fraction_endpoints": [
+              "1/12",
+              "1/12"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              1,
+              1
+            ],
+            "coarsened_subtotal_endpoints": [
+              8,
+              8
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 12,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "identified_positive",
+            "minus_correct": 11,
+            "plus_correct": 12,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": true,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              9,
+              9
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 20,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 20,
+            "plus_correct": 20,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 6,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          6,
+          0,
+          11
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 12,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 12,
+            "plus_correct": 12,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              11,
+              11
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 20,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 20,
+            "plus_correct": 20,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 4,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          13
+        ],
+        "positive_TX_row_margins": [
+          0,
+          4,
+          0,
+          9
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              4,
+              4
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 12,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 12,
+            "plus_correct": 12,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              9,
+              9
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 20,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 20,
+            "plus_correct": 20,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      }
+    },
+    "f433_snr20_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            21,
+            0
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 11,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          11
+        ],
+        "positive_TX_row_margins": [
+          0,
+          11,
+          0,
+          0
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              11,
+              11
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 32,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 32,
+            "plus_correct": 32,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              0,
+              0
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 0,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "empty_group_undefined",
+            "minus_correct": 0,
+            "plus_correct": 0,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": null,
+            "strict_gain_ruled_out_before_subtotal": null
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            13,
+            0
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 19,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          19
+        ],
+        "positive_TX_row_margins": [
+          0,
+          19,
+          0,
+          0
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              19,
+              19
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 32,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 32,
+            "plus_correct": 32,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              0,
+              0
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 0,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "empty_group_undefined",
+            "minus_correct": 0,
+            "plus_correct": 0,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": null,
+            "strict_gain_ruled_out_before_subtotal": null
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            14,
+            0
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 18,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          18
+        ],
+        "positive_TX_row_margins": [
+          0,
+          18,
+          0,
+          0
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              18,
+              18
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 32,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 32,
+            "plus_correct": 32,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              0,
+              0
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 0,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "empty_group_undefined",
+            "minus_correct": 0,
+            "plus_correct": 0,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": null,
+            "strict_gain_ruled_out_before_subtotal": null
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      }
+    },
+    "f708_snr0_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 20,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            7,
+            7
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 5,
+        "positive_TX_col_margins_pooled_over_cache": [
+          6,
+          11
+        ],
+        "positive_TX_row_margins": [
+          4,
+          3,
+          1,
+          9
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/7",
+            "coarsened_fraction_endpoints": [
+              "-1/7",
+              "3/7"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -2,
+              6
+            ],
+            "coarsened_subtotal_endpoints": [
+              3,
+              7
+            ],
+            "crossed_truth_gain_numerator": 2,
+            "denominator": 14,
+            "gain_numerator_after_single_audited_count": 2,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 6,
+            "plus_correct": 8,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "-1/9",
+            "coarsened_fraction_endpoints": [
+              "-1/3",
+              "1/9"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -6,
+              2
+            ],
+            "coarsened_subtotal_endpoints": [
+              4,
+              8
+            ],
+            "crossed_truth_gain_numerator": -2,
+            "denominator": 18,
+            "gain_numerator_after_single_audited_count": -2,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 12,
+            "plus_correct": 10,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 6
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 32,
+        "coarsened_total_accuracy_gain_numerator": -1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            5,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 6,
+        "positive_TX_col_margins_pooled_over_cache": [
+          7,
+          10
+        ],
+        "positive_TX_row_margins": [
+          3,
+          5,
+          4,
+          5
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "1/14",
+            "coarsened_fraction_endpoints": [
+              "-5/14",
+              "3/14"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -5,
+              3
+            ],
+            "coarsened_subtotal_endpoints": [
+              3,
+              7
+            ],
+            "crossed_truth_gain_numerator": 1,
+            "denominator": 14,
+            "gain_numerator_after_single_audited_count": 1,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 10,
+            "plus_correct": 11,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          },
+          {
+            "actual_gain_as_fraction": "-1/9",
+            "coarsened_fraction_endpoints": [
+              "-2/9",
+              "2/9"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -4,
+              4
+            ],
+            "coarsened_subtotal_endpoints": [
+              3,
+              7
+            ],
+            "crossed_truth_gain_numerator": -2,
+            "denominator": 18,
+            "gain_numerator_after_single_audited_count": -2,
+            "gain_sign_support": "sign_reversal_negative_to_positive_feasible",
+            "minus_correct": 10,
+            "plus_correct": 8,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": false
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 8
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 6,
+        "coarsened_total_accuracy_gain_numerator": -10,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 2,
+        "positive_TX_col_margins_pooled_over_cache": [
+          7,
+          6
+        ],
+        "positive_TX_row_margins": [
+          2,
+          5,
+          0,
+          6
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "-3/7",
+            "coarsened_fraction_endpoints": [
+              "-3/7",
+              "-1/7"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -6,
+              -2
+            ],
+            "coarsened_subtotal_endpoints": [
+              2,
+              4
+            ],
+            "crossed_truth_gain_numerator": -6,
+            "denominator": 14,
+            "gain_numerator_after_single_audited_count": -6,
+            "gain_sign_support": "negative_all_completions_value_not_identified",
+            "minus_correct": 10,
+            "plus_correct": 4,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "-2/9",
+            "coarsened_fraction_endpoints": [
+              "-4/9",
+              "-2/9"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -8,
+              -4
+            ],
+            "coarsened_subtotal_endpoints": [
+              2,
+              4
+            ],
+            "crossed_truth_gain_numerator": -4,
+            "denominator": 18,
+            "gain_numerator_after_single_audited_count": -4,
+            "gain_sign_support": "negative_all_completions_value_not_identified",
+            "minus_correct": 14,
+            "plus_correct": 10,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      }
+    },
+    "f708_snr10_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            11
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 6,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          6,
+          0,
+          11
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 15,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 15,
+            "plus_correct": 15,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              11,
+              11
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 17,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 17,
+            "plus_correct": 17,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": -1,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            8,
+            0
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 6,
+        "positive_TX_col_margins_pooled_over_cache": [
+          2,
+          15
+        ],
+        "positive_TX_row_margins": [
+          0,
+          7,
+          1,
+          9
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "-1/15",
+            "coarsened_fraction_endpoints": [
+              "-1/15",
+              "-1/15"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              -1,
+              -1
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": -1,
+            "denominator": 15,
+            "gain_numerator_after_single_audited_count": -1,
+            "gain_sign_support": "identified_negative",
+            "minus_correct": 15,
+            "plus_correct": 14,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              9,
+              9
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 17,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 16,
+            "plus_correct": 16,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 2,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 6,
+        "positive_TX_col_margins_pooled_over_cache": [
+          1,
+          12
+        ],
+        "positive_TX_row_margins": [
+          0,
+          6,
+          1,
+          6
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 15,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 15,
+            "plus_correct": 15,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              6,
+              6
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 17,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 15,
+            "plus_correct": 15,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 2
+      }
+    },
+    "f708_snr20_QPSK": {
+      "0": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 17,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              17,
+              17
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 32,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 32,
+            "plus_correct": 32,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              0,
+              0
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 0,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "empty_group_undefined",
+            "minus_correct": 0,
+            "plus_correct": 0,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": null,
+            "strict_gain_ruled_out_before_subtotal": null
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "1": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            15,
+            0
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 17,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          17
+        ],
+        "positive_TX_row_margins": [
+          0,
+          17,
+          0,
+          0
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              17,
+              17
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 32,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 32,
+            "plus_correct": 32,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              0,
+              0
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 0,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "empty_group_undefined",
+            "minus_correct": 0,
+            "plus_correct": 0,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": null,
+            "strict_gain_ruled_out_before_subtotal": null
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      },
+      "2": {
+        "coarsened_feasible_truth_table_count": 1,
+        "coarsened_total_accuracy_gain_numerator": 0,
+        "counts_by_sorted_rows_cache_then_minus_and_cols_plus_0_1": [
+          [
+            19,
+            0
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "full_crossed_truth_aggregate_counts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_audited_count_TX_positive_plus_positive_cache0": 13,
+        "positive_TX_col_margins_pooled_over_cache": [
+          0,
+          13
+        ],
+        "positive_TX_row_margins": [
+          0,
+          13,
+          0,
+          0
+        ],
+        "pre_read_cache_groups": [
+          {
+            "actual_gain_as_fraction": "0",
+            "coarsened_fraction_endpoints": [
+              "0",
+              "0"
+            ],
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              13,
+              13
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 32,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "identified_zero",
+            "minus_correct": 32,
+            "plus_correct": 32,
+            "pre_read_cache1": 0,
+            "strict_gain_ruled_in_before_subtotal": false,
+            "strict_gain_ruled_out_before_subtotal": true
+          },
+          {
+            "coarsened_gain_numerator_endpoints": [
+              0,
+              0
+            ],
+            "coarsened_subtotal_endpoints": [
+              0,
+              0
+            ],
+            "crossed_truth_gain_numerator": 0,
+            "denominator": 0,
+            "gain_numerator_after_single_audited_count": 0,
+            "gain_sign_support": "empty_group_undefined",
+            "minus_correct": 0,
+            "plus_correct": 0,
+            "pre_read_cache1": 1,
+            "strict_gain_ruled_in_before_subtotal": null,
+            "strict_gain_ruled_out_before_subtotal": null
+          }
+        ],
+        "truth_table_count_after_one_audited_subtotal": 1
+      }
+    }
+  }
+}
