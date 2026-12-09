@@ -1,0 +1,6 @@
+Walsh feature/target orthogonality pairs 8385 8128
+Hamming-distance Gram kernels 130 56 14 -4 -6 0 6 4 -14 -56
+exact full cube Gram pairs 262144 translated unit-ball intersections 512
+independent example-code ordered-pair receipts 67 synthetic depth-three tree extensions 640
+ordered-near bound 1024; off-diagonal energy 200704; necessary trace >= 4258/4225 > 1
+four-read complement identity, exact 16384 input/query cases; no encoder search or timing run
