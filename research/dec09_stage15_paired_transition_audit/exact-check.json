@@ -1,0 +1,301 @@
+{
+  "blob_sha1": {
+    "atomic_suite.py": "0b7c785cbce07a6b261b3beb0184c7b647514176",
+    "b250.json": "64c4c6a8862ac830f9000759c6ddd67f3389759e",
+    "closure.md": "e658268a8da41e78c3b817419e645a091dbf9c26",
+    "config.json": "21a617405b74e08472b1b7c48b0b7e30cf2a7c2b",
+    "opened.json": "b6b23f354033a85f88d8b14a8ecddd1588c418a5",
+    "stage14b_align.py": "cfe3e9cf322679032a9367ea9a02bd5abbd4c7f8",
+    "stage15_train.py": "193a21cbb3f6ac333bc5c982d292c5f9e400018f"
+  },
+  "checkpoint_sha256": "c24112db6e12092114859f97bf300962405f234cd8e51a9b3ffbbc5fd20c6546",
+  "chip": "NVIDIA L4",
+  "cross_family_common_pair_ids": 0,
+  "eval_batch_size": 8,
+  "families": {
+    "amplitude_ordering": {
+      "both_correct_intact": 28,
+      "both_correct_swap_recipient_truth": 28,
+      "decoded_members_per_arm": 400,
+      "donor_matches_that_fail_donor_truth_lower_bound": 192,
+      "net_intact_minus_swap": 0,
+      "num_pairs": 200,
+      "paired_flags_intact_frozen_14b": {
+        "0,0": 170,
+        "0,1": 2,
+        "1,0": 27,
+        "1,1": 1
+      },
+      "paired_flags_intact_frozen_same_frontend": {
+        "0,0": 172,
+        "0,1": 0,
+        "1,0": 28,
+        "1,1": 0
+      },
+      "paired_flags_intact_swap": {
+        "0,0": 146,
+        "0,1": 26,
+        "1,0": 26,
+        "1,1": 2
+      },
+      "published_donor_truth_both_correct": 27,
+      "raw_output_exact_donor_matches": 396,
+      "seed": 152100,
+      "strata_intact_swap": {
+        "curve_amplitude_ordering_s00_fs50000_medium": {
+          "0,0": 15,
+          "0,1": 3,
+          "1,0": 1,
+          "1,1": 1
+        },
+        "curve_amplitude_ordering_s01_fs300000_medium": {
+          "0,0": 14,
+          "0,1": 2,
+          "1,0": 4,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s02_fs1200000_medium": {
+          "0,0": 12,
+          "0,1": 4,
+          "1,0": 3,
+          "1,1": 1
+        },
+        "curve_amplitude_ordering_s03_fs3200000_medium": {
+          "0,0": 17,
+          "0,1": 2,
+          "1,0": 1,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s04_fs9000000_medium": {
+          "0,0": 10,
+          "0,1": 5,
+          "1,0": 5,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s05_fs50000_high": {
+          "0,0": 19,
+          "0,1": 0,
+          "1,0": 1,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s06_fs300000_high": {
+          "0,0": 15,
+          "0,1": 2,
+          "1,0": 3,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s07_fs1200000_high": {
+          "0,0": 13,
+          "0,1": 4,
+          "1,0": 3,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s08_fs3200000_high": {
+          "0,0": 17,
+          "0,1": 2,
+          "1,0": 1,
+          "1,1": 0
+        },
+        "curve_amplitude_ordering_s09_fs9000000_high": {
+          "0,0": 14,
+          "0,1": 2,
+          "1,0": 4,
+          "1,1": 0
+        }
+      },
+      "swap_members_correct_on_donor_truth": 204
+    },
+    "c5_relative_phase": {
+      "both_correct_intact": 0,
+      "both_correct_swap_recipient_truth": 0,
+      "decoded_members_per_arm": 400,
+      "donor_matches_that_fail_donor_truth_lower_bound": 400,
+      "net_intact_minus_swap": 0,
+      "num_pairs": 200,
+      "paired_flags_intact_frozen_14b": {
+        "0,0": 200,
+        "0,1": 0,
+        "1,0": 0,
+        "1,1": 0
+      },
+      "paired_flags_intact_frozen_same_frontend": {
+        "0,0": 200,
+        "0,1": 0,
+        "1,0": 0,
+        "1,1": 0
+      },
+      "paired_flags_intact_swap": {
+        "0,0": 200,
+        "0,1": 0,
+        "1,0": 0,
+        "1,1": 0
+      },
+      "published_donor_truth_both_correct": 0,
+      "raw_output_exact_donor_matches": 400,
+      "seed": 152300,
+      "strata_intact_swap": {
+        "curve_c5_relative_phase_s00_fs50000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s01_fs300000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s02_fs1200000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s03_fs3200000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s04_fs9000000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s05_fs50000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s06_fs300000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s07_fs1200000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s08_fs3200000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_c5_relative_phase_s09_fs9000000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        }
+      },
+      "swap_members_correct_on_donor_truth": 0
+    },
+    "signed_frequency_offset": {
+      "both_correct_intact": 0,
+      "both_correct_swap_recipient_truth": 0,
+      "decoded_members_per_arm": 400,
+      "donor_matches_that_fail_donor_truth_lower_bound": 219,
+      "net_intact_minus_swap": 0,
+      "num_pairs": 200,
+      "paired_flags_intact_frozen_14b": {
+        "0,0": 200,
+        "0,1": 0,
+        "1,0": 0,
+        "1,1": 0
+      },
+      "paired_flags_intact_frozen_same_frontend": {
+        "0,0": 200,
+        "0,1": 0,
+        "1,0": 0,
+        "1,1": 0
+      },
+      "paired_flags_intact_swap": {
+        "0,0": 200,
+        "0,1": 0,
+        "1,0": 0,
+        "1,1": 0
+      },
+      "published_donor_truth_both_correct": 0,
+      "raw_output_exact_donor_matches": 219,
+      "seed": 152200,
+      "strata_intact_swap": {
+        "curve_signed_frequency_offset_s00_fs50000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s01_fs300000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s02_fs1200000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s03_fs3200000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s04_fs9000000_medium": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s05_fs50000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s06_fs300000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s07_fs1200000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s08_fs3200000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        },
+        "curve_signed_frequency_offset_s09_fs9000000_high": {
+          "0,0": 20,
+          "0,1": 0,
+          "1,0": 0,
+          "1,1": 0
+        }
+      },
+      "swap_members_correct_on_donor_truth": 0
+    }
+  },
+  "family_generator": "separate synthetic curve draws per family; sampling seed +100 each",
+  "host_invocations": 0,
+  "new_signal_acquisitions": 0,
+  "published_report_timestamp": "2026-12-08T09:26:04.764286+00:00",
+  "qual_bridge_opened": false,
+  "qual_opened": false,
+  "source_check": "recipient metadata/prompt/windows/evidence/targets fixed; donor pages change",
+  "source_commit": "51bf031b44ea2054afb2f67a49a4c967644511fc"
+}
