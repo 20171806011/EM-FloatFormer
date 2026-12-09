@@ -1,0 +1,12 @@
+'MCPDGauge.observed_pair_invariant' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.wrapped_observed_pair_invariant' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.matched_sum_cancels_reference' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.physical_difference_changes' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.crossed_observation_offset' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.crossed_target_gauge' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.reference_difference_recovers_cross' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.doubled_reference_recovers_late' depends on axioms: [propext, Quot.sound]
+'MCPDGauge.reciprocal_sign_alias' depends on axioms: [propext]
+'MCPDGauge.reciprocal_sign_keeps_two_way' depends on axioms: [propext]
+'MCPDGauge.reciprocal_sign_changes_cross' depends on axioms: [propext]
+'MCPDGauge.two_distinct_truths_no_same_exact_prediction' does not depend on any axioms

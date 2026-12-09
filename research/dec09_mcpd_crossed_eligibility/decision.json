@@ -1,0 +1,29 @@
+{
+  "archive": "MCPD two-way CFR v1",
+  "archive_record": "https://zenodo.org/records/18153931",
+  "decision": "stop_before_signal_access",
+  "development_only": {
+    "accepted_sweeps_prior_manifest": 106,
+    "data_member": "dataset_MCPD_TWCFR/data/raw/setup_1.json",
+    "exact_publisher_product_prior_manifest": 106,
+    "member_sha256_prior_manifest": "a514b7e631fa5e59c5619fd8c74a50700f4f4461b44b8e3ba32a6e6a309782d0",
+    "measurement_index_inclusive": [0, 105]
+  },
+  "eligibility": {
+    "common_frame_endpoint_truth": "not established; publisher explicitly documents unobserved per-frequency offsets",
+    "different_exchange_cross_truth": "not established; no independent relative-reference receipt",
+    "independent_parent_trials": "not established; paired role and measurement_index do not establish independent parent acquisition",
+    "same_exchange_pair_identity": "verified by prior pinned manifest",
+    "same_exchange_twcfr_label": "computed from the same input directions",
+    "separated_one_bit_enforceable_syntactically": true
+  },
+  "ordinary_physical_score": null,
+  "sealed_signal_members_opened": 0,
+  "source_manifest": "https://github.com/20171806011/EM-FloatFormer/blob/1538f6bb517119bf61fbadb92052edac3a074b5b/research/dec09_mcpd_power_phase_audit/source-manifest.json",
+  "theory_base": "https://github.com/20171806011/EM-FloatFormer/commit/19fbcb7a2472115256b3d24c27ed193bcacba1e7",
+  "crossed_physical_score": null,
+  "new_acquisitions": 0,
+  "replayed_pairs": 0,
+  "unvalidated_distinct_exchange_fraction_under_proof_gate": 1,
+  "unsupported_physics_fraction_empirical_estimate": null
+}
