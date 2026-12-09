@@ -1,0 +1,10 @@
+'TwoSpares.relation_group_flips_even' does not depend on any axioms
+'TwoSpares.even_pattern_is_admitted' depends on axioms: [propext]
+'TwoSpares.odd_preference_pays_cheapest_one' depends on axioms: [propext, Quot.sound]
+'TwoSpares.even_preference_pays_nothing' depends on axioms: [propext, Quot.sound]
+'TwoSpares.correction_at_most_parity_bonus' depends on axioms: [propext, Quot.sound]
+'TwoSpares.concrete_linear_minimum_two_spares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSpares.systematic_overlap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSpares.two_local_partitions_range' depends on axioms: [propext, Quot.sound]
+'TwoSpares.two_fives_cannot_match_two_balanced_relations' does not depend on any axioms
+'TwoSpares.residual_read_adversary_adds' depends on axioms: [propext, Quot.sound]
