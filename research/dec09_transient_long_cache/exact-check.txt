@@ -1,0 +1,5 @@
+9 windows, lag 6: marker 8 classes, relationship 5 classes, linked joint 8, independent joint 40.
+Lag-6 reset classes (candidate boundaries): [[1], [2], [3, 4, 5, 6], [7], [8]]
+All 128 waveform states: peak 6-bit independent protocol exact on all terminal tasks; linked marker-only protocol uses 3 bits.
+Per-task-family marginal distributions identical, including phase-query answer vectors; strongest window retains only the initial sign.
+Independent phase-chain enumeration: 946 timing settings and 27,434 reset locations.

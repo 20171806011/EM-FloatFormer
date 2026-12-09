@@ -1,0 +1,11 @@
+'TransientLong.interval_description' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransientLong.long_lag_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransientLong.phase_flip_crosses' depends on axioms: [propext, Quot.sound]
+'TransientLong.five_long_classes' does not depend on any axioms
+'TransientLong.peak_budget_and_streaming_correct' does not depend on any axioms
+'TransientLong.joint_independent_40' does not depend on any axioms
+'TransientLong.joint_linked_8' does not depend on any axioms
+'TransientLong.strongest_window_independent' does not depend on any axioms
+'TransientLong.marker_only_not_relation' does not depend on any axioms
+'TransientLong.long_only_not_marker' does not depend on any axioms
+'TransientLong.bit_widths' does not depend on any axioms
