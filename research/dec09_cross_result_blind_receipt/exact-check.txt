@@ -1,0 +1,6 @@
+gain: supported abstention ['edit'] -> ["('direct', 'gain_only')"]; resolving ['clamp'] -> ['direct', 'gain_only']
+route: supported abstention ['disagree'] -> ["('left', 'right')"]; resolving ['disagree', 'agree'] -> ['left', 'right']
+coherent: supported abstention ['even'] -> ["('10/36', '2/36')", "('4/36', '8/36')"]; resolving ['real', 'imag'] -> ['10/36', '2/36', '4/36', '8/36']
+10 false passes rejected: lucky specificity, altered seal, gain mismatch, epoch, cue, wrong role, wrong phase scope, early read, missing, malformed
+Q8: 8 sealed conditional answers; duplicate/unchosen signs rejected; calibration not a live read
+SIMULATION SEMANTICS ONLY; native Stage10: GATE1_STOP; actual reader evidence use: NOT_TESTED
