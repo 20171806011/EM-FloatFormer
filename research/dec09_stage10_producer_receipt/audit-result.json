@@ -1,0 +1,357 @@
+{
+  "cross_manifest_artifact_path_intersections": {
+    "csi∩sdr": [],
+    "qwen∩csi": [],
+    "qwen∩sdr": []
+  },
+  "csi_source_sha256_only_dataset_level": "a0f9b73e7532d10a87113f2d276572925ef6070da200742d2a9c61355ccd0e88",
+  "fixed_native_stage10_head": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+  "historical_gate": "GATE1_STOP",
+  "independently_joined_native_candidate_rows": 0,
+  "missing_receipt_edges": {
+    "producer_to_wire_and_cases": {
+      "already_covered": "public exact 34-byte codec, full flags contract, dev file commitment, checked synthetic constant safe bytes and two flags",
+      "missing": "authentic matched acquired pair or declared acquired-source intervention, byte-exact old/safe+both flags, threshold margins and nuisance scope tied to committed manifest"
+    },
+    "reference_truth_to_same_query": {
+      "already_covered": "Qwen packet rule; CSI held bins; separate SDR transmitted symbol scoring",
+      "missing": "separately captured/calibrated old e1 normalized amplitude reference with clock/anchor/uncertainty and same acquisition/window/query identity; independent of wire, fallback and host"
+    },
+    "source_to_frozen_shape_producer": {
+      "already_covered": "8-complex wire codec, anchor conventions, legitimate synthetic producer execution; separate CSI and SDR pipeline source code",
+      "missing": "actual original source-facing native 8-mode recipe, measured prequant old/safe and U5 gate inputs with hashes; per-case replay receipt or original authentic reproducible generator attestation"
+    },
+    "source_to_qwen_row": {
+      "already_covered": "Qwen labelled example IDs and dataset file digests; separate SDR capture and packet/TTI/cutoff fields",
+      "missing": "exact maps from Qwen record IDs and old/safe role to parent acquisition digest and sample/window/clock, with held split membership"
+    }
+  },
+  "native_public_dev_atomic_file_hash_bound_to_prior_dev_audit": "e9c454e1eb5c39bc361619d0bd3a5f99199de3a98d57b596d11006354d803e1e",
+  "native_public_manifest_entry_fields": [
+    "bytes",
+    "path",
+    "role",
+    "rows",
+    "sha256"
+  ],
+  "native_runner_input_assign_lines": [
+    551,
+    552,
+    553,
+    554
+  ],
+  "native_runner_packet_passthrough_lines": [
+    106
+  ],
+  "native_runner_static_subscript_fields": [
+    "example_id",
+    "gate_input_34_reported",
+    "h_pre",
+    "input_ids",
+    "packet_hex",
+    "prompt",
+    "prompt_len",
+    "q_t_real_16",
+    "step_ids",
+    "target",
+    "u_t_reported_real_32"
+  ],
+  "newer_typed_map": {
+    "entries": 8,
+    "factor_fields": [
+      "N",
+      "P",
+      "Q",
+      "S",
+      "alpha"
+    ],
+    "source_acquisition_window_or_native_record_join": false
+  },
+  "read_modes": "public metadata, text code parsed but never run, no held row/prediction/model/raw source",
+  "sdr_visible_view_schema_fields": {
+    "CttcPacketView": [
+      "capture_id",
+      "packet_id",
+      "split",
+      "sync_mode",
+      "loop_id",
+      "operator_version",
+      "decision_cutoff",
+      "rx_old_0",
+      "tx_old_0",
+      "rx_new_pilots",
+      "tx_new_pilots",
+      "rx_payload",
+      "payload_offsets",
+      "causal_silent_noise_var",
+      "swapped_old_h0"
+    ],
+    "OfdmTtiView": [
+      "capture_id",
+      "tti",
+      "split",
+      "operator_version",
+      "decision_cutoff",
+      "pilot_scs",
+      "pilot_tx",
+      "rx_pilots",
+      "causal_guard_sym02_var",
+      "causal_guard_prior_tti_var",
+      "rx_payload_sym8_used",
+      "used_scs",
+      "carriers_4_used_pos"
+    ],
+    "PlutoFramePairView": [
+      "capture_id",
+      "pair_id",
+      "split",
+      "sync_mode",
+      "col_old",
+      "col_new",
+      "operator_version",
+      "decision_cutoff",
+      "lock_ok_old",
+      "lock_ok_new",
+      "start_old",
+      "start_new",
+      "lock_sample_index_old",
+      "lock_sample_index_new",
+      "first_payload_sample_index_new",
+      "causal_lock_ok",
+      "causal_margin_samples",
+      "lock_score_new",
+      "header_tx_21",
+      "rx_old_hdr_21",
+      "new_pilot_indices",
+      "new_pilot_tx",
+      "rx_new_pilots",
+      "payload_indices",
+      "rx_new_payload",
+      "causal_old_hdr_resid_var"
+    ]
+  },
+  "seed_20261001_scope": "model wrapper initialization, not packet data producer seed",
+  "source_artifact_count": 23,
+  "source_bytes_total": 399565,
+  "source_pins": {
+    "archive_binary": {
+      "bytes": 4571,
+      "commit": "ba09b93e05cc10e7802f92738961a384c5dee107",
+      "repo_path": "research/dec09_q11_binary_cpu/README.md",
+      "sha256": "d02b5da7677aaeb775e689eb500b56edd5e5369690379b9291743a83fca4ccd6",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ba09b93e05cc10e7802f92738961a384c5dee107/research/dec09_q11_binary_cpu/README.md"
+    },
+    "archive_q11": {
+      "bytes": 10468,
+      "commit": "4de215cb4fa461aedec3ce6b8e84b3edea78d9f0",
+      "repo_path": "research/dec09_q11_stage10_archive/README.md",
+      "sha256": "5ae18429048469fd6baeccbfdaf07b4a6ba664ccfc5bab1920234d90c122a756",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/4de215cb4fa461aedec3ce6b8e84b3edea78d9f0/research/dec09_q11_stage10_archive/README.md"
+    },
+    "archive_shape": {
+      "bytes": 6357,
+      "commit": "47fd727ed29a8456322f3a93ae8422fffc24c466",
+      "repo_path": "research/dec09_stage10_archive_readiness/readiness-check.json",
+      "sha256": "67f69f79b2c6e8aa6987fe55224b1ad6743a28676279fbbf73897afd316b911d",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/47fd727ed29a8456322f3a93ae8422fffc24c466/research/dec09_stage10_archive_readiness/readiness-check.json"
+    },
+    "archive_typed": {
+      "bytes": 5176,
+      "commit": "48a4a1d31fa8cef81802afb1f38cd07bc6a6afb9",
+      "repo_path": "research/dec09_q11_typed_cpu/README.md",
+      "sha256": "c71be5a812a3a1581cc189c6a7ce8ef836297e6d11d721547f0078c5b744529a",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/48a4a1d31fa8cef81802afb1f38cd07bc6a6afb9/research/dec09_q11_typed_cpu/README.md"
+    },
+    "archive_typed_map": {
+      "bytes": 791,
+      "commit": "48a4a1d31fa8cef81802afb1f38cd07bc6a6afb9",
+      "repo_path": "research/dec09_q11_typed_cpu/source_key.json",
+      "sha256": "b71851db98f7c52558e1f5c0bbec9b3037cd0b6357e27e5e9df7a7050798546c",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/48a4a1d31fa8cef81802afb1f38cd07bc6a6afb9/research/dec09_q11_typed_cpu/source_key.json"
+    },
+    "csi_evaluator_source": {
+      "bytes": 45370,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/csi/eval_dual.py",
+      "sha256": "439d2451b7c9dd7f03fb5e0780e285fe51909a5cd7cfd0f6e216c66d005ea8e2",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/csi/eval_dual.py"
+    },
+    "csi_manifest": {
+      "bytes": 2268,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/csi/csi_emit_manifest.json",
+      "sha256": "ab3aaf1461fe13f10fc69e5cc649f29e46148168eb6241039b6169c82d6f6c4a",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/csi/csi_emit_manifest.json"
+    },
+    "csi_report": {
+      "bytes": 20977,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/csi/README.md",
+      "sha256": "5b0a1a05f56bb45e7ca1ba901d84e0efca209b9f58e1c0f484db0813e9f5395a",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/csi/README.md"
+    },
+    "native_lock": {
+      "bytes": 1016,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/LOCKFILE.json",
+      "sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/LOCKFILE.json"
+    },
+    "native_output_manifest": {
+      "bytes": 4968,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/qwen/gate1_emit_manifest.json",
+      "sha256": "c3a1572949f95143ac215450ea623cb3fe9cdabbd427cc36da9942c2880514d9",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/qwen/gate1_emit_manifest.json"
+    },
+    "native_protocol": {
+      "bytes": 9868,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/qwen/blind_inputs/PROTOCOL_SPEC.md",
+      "sha256": "38eaf7a6c09408d4ea02042f6d8460169b1b4b8982af11f89af124563a552b01",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/qwen/blind_inputs/PROTOCOL_SPEC.md"
+    },
+    "native_public_manifest": {
+      "bytes": 3689,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/qwen/blind_inputs/PUBLIC_MANIFEST.json",
+      "sha256": "05577ffc8e1ca6a1b999a33a4bff19b9901066dafa517ea4fc805ad282862f4f",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/qwen/blind_inputs/PUBLIC_MANIFEST.json"
+    },
+    "native_runner": {
+      "bytes": 55626,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/qwen/run_phase2a_colab.py",
+      "sha256": "03f61dee6e0a2b830870579009eaccc5241e38610804d5e605700c6f1c49a250",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/qwen/run_phase2a_colab.py"
+    },
+    "native_track": {
+      "bytes": 8861,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/README.md",
+      "sha256": "3b9c6d6b34b573c25fe58d44120585eb47ffcce6fd9c3123b214e4c8efc85c36",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/README.md"
+    },
+    "native_wire": {
+      "bytes": 36173,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/common/contracts.py",
+      "sha256": "53170d118675e76313f3cb51d0953567257058221f2f45c82e046b5fcb10465b",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/common/contracts.py"
+    },
+    "receipt_binding": {
+      "bytes": 5199,
+      "commit": "47d6eba9cff0518f61e1740f2d3b68248536c47f",
+      "repo_path": "research/dec07_receipt_binding/README.md",
+      "sha256": "251be9f774fb3b0499130c186ff29bc25eeec99801dd1062bd0758f0fd87fcd6",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/47d6eba9cff0518f61e1740f2d3b68248536c47f/research/dec07_receipt_binding/README.md"
+    },
+    "sdr_controlled_manifest": {
+      "bytes": 2514,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/sdr/controlled_manifest.json",
+      "sha256": "0fc201d9515129f0041da4c49d36733a52f293d2ab2fb289bd3bba161c4079b6",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/controlled_manifest.json"
+    },
+    "sdr_manifest": {
+      "bytes": 25672,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/sdr/sdr_emit_manifest.json",
+      "sha256": "a4b11ba62be3d2546f3017cd4633ce13780de17bc4cd9591ff180657f075b4b6",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/sdr_emit_manifest.json"
+    },
+    "sdr_report": {
+      "bytes": 14627,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/sdr/README.md",
+      "sha256": "68a581d3d669b9fa73220a7fc220ad5dcba5b246fa84778d9090c927478624a0",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/README.md"
+    },
+    "sdr_score_source": {
+      "bytes": 36118,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/sdr/blind_score.py",
+      "sha256": "e5fa5a2661e50e5968772390df07aabc57135573f80909d380a9f63752852355",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/blind_score.py"
+    },
+    "sdr_visible_source": {
+      "bytes": 50669,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/sdr/visible_views.py",
+      "sha256": "2fd19dbfa4db8e77fe7fd4d38eec5f3dd2e438ab393f002df200233b2915ef01",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/sdr/visible_views.py"
+    },
+    "stage15_csi_audit": {
+      "bytes": 16885,
+      "commit": "1cf93ea907d31edcc685f36b4581e9d9f833fbf7",
+      "repo_path": "research/stage14_open_signal/results_stage15/DOT_TASK_A_PHASE2_ENCODER_CSI_AUDIT.md",
+      "sha256": "76cedf1415dfbcf07a26b0b9b58edae88ede8ab406dd157152f693b2a02b2b19",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/1cf93ea907d31edcc685f36b4581e9d9f833fbf7/research/stage14_open_signal/results_stage15/DOT_TASK_A_PHASE2_ENCODER_CSI_AUDIT.md"
+    },
+    "verdict": {
+      "bytes": 31702,
+      "commit": "ea02fff70b1fe4009ba41ff39dd7fbd5619601ca",
+      "repo_path": "research/stage10/verdict/STAGE10_VERDICT.json",
+      "sha256": "f443f8e9c36ef131514b913ea751cc4817e6cf38147a8bfd1f265e72b8618cdd",
+      "source": "https://github.com/20171806011/EM-FloatFormer/blob/ea02fff70b1fe4009ba41ff39dd7fbd5619601ca/research/stage10/verdict/STAGE10_VERDICT.json"
+    }
+  },
+  "statements_about_missing_fields_restricted_to_inspected_public_pins": true,
+  "status": "BLOCKED_NO_SOURCE_TO_NATIVE_WIRE_TRUTH_RECEIPT",
+  "three_emit_manifests": [
+    {
+      "artifact_roles": [
+        "gate0_invariance_report",
+        "gate1_blind_pred_A3",
+        "gate1_blind_pred_A5_erased",
+        "gate1_blind_pred_A5_erased_keep_flags",
+        "gate1_blind_pred_A5_swapped",
+        "gate1_blind_pred_S0",
+        "gate1_blind_pred_S2",
+        "gate1_blind_pred_S3",
+        "gate1_blind_pred_S3_alpha_only",
+        "gate1_blind_pred_S3_beta_only",
+        "gate1_blind_pred_S3_both_gates_off",
+        "gate1_blind_pred_S3_fixed_qt",
+        "gate1_blind_pred_S3_no_dynamic_read",
+        "gate1_blind_pred_S3_static_prefix_only",
+        "internal_kernel_audit",
+        "param_whitelist_audit"
+      ],
+      "git_commit": "a2f665f2eed0fc1735e5d210b6b3b1c7583613f8",
+      "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+      "run_id": "stage10_qwen4b_phase2a_gate0_gate1_v1",
+      "stage9a_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+      "track": "qwen"
+    },
+    {
+      "artifact_roles": [
+        "dual_evaluation_report",
+        "dual_evaluator_code",
+        "emit_predictions",
+        "scientific_report",
+        "shared_predictor_code",
+        "verification_suite"
+      ],
+      "git_commit": "a2f665f2eed0fc1735e5d210b6b3b1c7583613f8",
+      "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+      "run_id": "stage10_csi_step1a_v1",
+      "stage9a_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+      "track": "csi"
+    },
+    {
+      "artifact_roles": [
+        "controlled_manifest",
+        "emit_controlled",
+        "emit_cttc",
+        "emit_ofdm",
+        "emit_pluto"
+      ],
+      "git_commit": "a2f665f2eed0fc1735e5d210b6b3b1c7583613f8",
+      "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+      "run_id": "stage10-step1b-sdr-causal-v1",
+      "stage9a_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+      "track": "sdr"
+    }
+  ]
+}
