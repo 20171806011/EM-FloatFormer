@@ -9,7 +9,8 @@ More generally the necessary and achievable leading exponent of
 K at cache coefficient beta is **2(1−beta)** for 7/8≤beta≤1 on
 fixed rational grids. The converse uses only two endpoint queries
 and therefore also applies to the full continuum. The upper
-does not. The unrestricted all-real-query interval stays [7/8,1].
+does not. For the full continuum, the separate uniform-growing-grid
+converse already forces coefficient 1, without a reader restriction.
 
 ## Baselines and unchanged experiment
 
@@ -18,6 +19,19 @@ bound](https://github.com/20171806011/EM-FloatFormer/blob/c1cac030e44977b923accf
 [rational-grid cache and bounded affine formula obstruction](https://github.com/20171806011/EM-FloatFormer/blob/5396999567076eea25ea9a7e5d99c20fbb5f5cf9/research/one_read_continuum/README.md);
 [arbitrary encoder / raw polynomial degree frontier](https://github.com/20171806011/EM-FloatFormer/blob/802b9ea3e34f0f433cbeb0c99989f2fe8b7cd996/research/joint_cache_degree/UNIVERSAL_DEGREE.md);
 [actual-cell counterexample to the sufficiency of fixed true bins](https://github.com/20171806011/EM-FloatFormer/blob/fa76ca6b2f8dceac4d497c18bcf35fd5ef7f9e22/research/sensor_bin_certificates/POSTERIOR_AND_LIMITS.md).
+**All-real-query status.** The separate [uniform-grid converse](https://github.com/20171806011/EM-FloatFormer/blob/cf5cc23829f279710d94004e9ec3676197f4dc7b/research/m2_m3_exact_frontier/NO_LOG_PROOF.md)
+applies to this exact source, observation model, and per-query
+mean-squared risk, allowing arbitrary measurable readers. It gives
+\(N\ge c\varepsilon^{-1}\sqrt{\sigma P}\) for a uniform grid with
+\(P\ge256\) and \(\sigma P\le2\). The continuum contains the grid
+with \(P=\lceil1/\sigma
+ceil\); direct storage of quantized
+\(z,F(s)\) supplies the matching upper bound. Thus the unrestricted
+continuum bit cost is \(\log_2(1/\varepsilon)+O(1)\), not the
+older endpoint-only gap. That separate continuous proof is written.
+The new claim here is a matching fixed-grid / reader-regularity
+frontier and an endpoint-only obstruction.
+
 The new control is derivative regularity, not a count of roots,
 affine formulas, approximation parameters, or network units. A
 fixed bounded output-variation assumption is also insufficient:
@@ -255,7 +269,7 @@ readout; a shrinking plateau spacing carries genuine increasing
 derivative regularity cost. This rules out an **endpoint-only**
 argument that uses just those weaker regularity assumptions to
 improve 7/8. It does not provide a fixed-grid bound uniformly in
-Q→infinity, an unrestricted full-continuum gap closure, or a bound
+Q→infinity, an alternative proof of the unrestricted continuum converse, or a bound
 on latency, finite coefficient precision, network parameters, or
 energy consumption.
 
