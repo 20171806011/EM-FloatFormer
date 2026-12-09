@@ -1,0 +1,5 @@
+PASS 880624 old-prefix interval reconstructions
+PASS 41824 genuinely shifted burst windows isolate the pre-burst hidden bit
+PASS 78774 causal deadline/ring-cut checks
+PASS 168 pre/post pure-vote score winners and 150 exact walk-risk checks
+PASS two opposite bursts induce the identical full magnitude-scan law, not the signed relation
