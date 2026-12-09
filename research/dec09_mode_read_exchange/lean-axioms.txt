@@ -1,0 +1,9 @@
+'ModeExchange.factors_through_proxy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeExchange.mixed_overlap' depends on axioms: [propext, Quot.sound]
+'ModeExchange.carry_difference' does not depend on any axioms
+'ModeExchange.constant_cycle_edge' does not depend on any axioms
+'ModeExchange.hard_reachable_kills' does not depend on any axioms
+'ModeExchange.crossed_two_mode_decode' does not depend on any axioms
+'ModeExchange.two_cycles_all_masks' depends on axioms: [propext]
+'ModeExchange.seven_matched_reads' does not depend on any axioms
+'ModeExchange.equal_marginal_different_floor' does not depend on any axioms
