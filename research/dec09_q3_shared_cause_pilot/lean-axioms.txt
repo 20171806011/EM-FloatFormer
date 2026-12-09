@@ -1,0 +1,8 @@
+'SharedCause.intervalClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCause.samePathAlias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCause.opposedBeatsBypassByGap' depends on axioms: [propext, Quot.sound]
+'SharedCause.mismatchConsumesGap' depends on axioms: [propext, Quot.sound]
+'SharedCause.commonHardwareGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCause.equalizedReportsScaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedCause.conditionalExample' does not depend on any axioms
+'SharedCause.threePhysicalCoefficients' does not depend on any axioms
