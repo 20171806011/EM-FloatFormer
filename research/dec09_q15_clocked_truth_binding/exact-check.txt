@@ -1,0 +1,3 @@
+PASS sharp two-ended anchors at 7,525 ticks (1,095 random feasible, 1,105 inconsistent panels), with single-clock event witnesses
+PASS 120-second identical-end-anchor two-event alias, center pulse repair, and blocked presence controls
+PASS 6,460 anchor layouts, tight adaptive-zero-tape radius and strict equality cases

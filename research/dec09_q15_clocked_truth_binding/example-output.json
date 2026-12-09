@@ -1,0 +1,13 @@
+{
+  "common_time_core": null,
+  "compatible_ids": [
+    "earlier",
+    "later"
+  ],
+  "guaranteed_time_ids": [],
+  "possible_time_union": [
+    "599930001/10000000",
+    "600069999/10000000"
+  ],
+  "status": "ambiguous_time_binding"
+}
