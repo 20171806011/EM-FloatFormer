@@ -1,0 +1,4 @@
+safe-chart exact feasible-observation/target checks: 1914
+safe trial prior B=pi/8: adjacent grid radius 3*pi/16, edge grid radius pi/16
+alias boundary prior B=7*pi/16: adjacent grid radius 3*pi/16, edge grid radius at least pi/2
+same boundary readout: exact midpoint radius pi/2, exact radius at k=4 is 3*pi/16
