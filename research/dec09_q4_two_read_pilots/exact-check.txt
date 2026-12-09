@@ -1,0 +1,3 @@
+exact discrete orbit/projected-fiber checks: 3072
+calibrated-anchor largest common pilot-error bound (strict): symmetric pi/8, one-sided pi/12, wide pi/26
+equal anchor and pilot errors: symmetric and nearest one-sided tolerance both pi/16
