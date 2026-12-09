@@ -1,0 +1,8 @@
+{
+  "beta": 0.9330438688,
+  "held_candidate_eligible": {
+    "dc32": 32,
+    "dc42": 29
+  },
+  "prediction_commit_sha256": "f0547f3c469fee07fc2035c5af0aca31c1e035101433067046c1085d1c1f0813"
+}
