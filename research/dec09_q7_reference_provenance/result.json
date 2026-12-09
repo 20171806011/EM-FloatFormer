@@ -1,0 +1,168 @@
+{
+  "certain_shared_full_eligible_rows": 464,
+  "distinct_manifest_WAV_hashes": 39,
+  "eligibility_parent_histogram": {
+    "0": 19,
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "29": 16
+  },
+  "eligible_each_axis": 471,
+  "hash_pins": {
+    "local.json": "b53e1eb52c25712a84ce78e802db545934f1a24a5e315756f9e41472bc717ed3",
+    "nominal.json": "2a500e826eeba32cc8b329805af87ec08aea2a19517470ecd47be8096771b209",
+    "parent.json": "466932fbe4cddbd973c19feb02cb5c955ecfd585cec3f9f0a6bf8fb15b1e4e01",
+    "parent_wav.py": "e312612f4a0dab43b428a1590e18d572bdbffe8d31a951fec990f5298493cf5b",
+    "replay.py": "7e812d638b5846da59f0e9773c90b86476c3b219bbb5a016931bcb81f53b0b6d"
+  },
+  "intersection_bounds_from_counts_only": [
+    464,
+    471
+  ],
+  "partial_count_counterexample": {
+    "eligible_target_offsets": [
+      [
+        220
+      ],
+      [
+        230
+      ]
+    ],
+    "missing_beacon_offsets": [
+      [
+        35,
+        50,
+        70,
+        75,
+        90,
+        125,
+        130,
+        140,
+        165,
+        175,
+        195,
+        200,
+        205,
+        210,
+        235,
+        255
+      ],
+      [
+        0,
+        45,
+        50,
+        75,
+        95,
+        105,
+        120,
+        125,
+        140,
+        145,
+        155,
+        175,
+        190,
+        210,
+        250,
+        270
+      ]
+    ],
+    "parent": {
+      "event": "166",
+      "n": 1,
+      "reference_hz": 1000.0,
+      "station": "BEHASS_SYS001",
+      "valid_beacon_bins": 40,
+      "valid_calibrator_bins": 56
+    },
+    "scope": "hypothetical valid-bin masks matching this archived row's published counters only"
+  },
+  "pooled_current_reference_mean_hz": {
+    "local_clock": 0.653309,
+    "nominal": 0.526417
+  },
+  "pooled_old_120s_mean_hz": {
+    "local_clock": 1.185393,
+    "nominal": 0.52662
+  },
+  "receipt_cases": {
+    "same_capture_older_window": {
+      "container": "same_manifest_file_bytes",
+      "independent_acquisition": "unknown",
+      "live_read_reacquired": "not_observed_in_replay",
+      "payload_copied_vs_recomputed": "unknown",
+      "physical_state_equality": "unknown",
+      "receiver_match_to_request": "declared_receiver_matches",
+      "recorded_support": "disjoint_windows_in_same_recording",
+      "same_analysis_band": true,
+      "same_declared_receiver": true,
+      "same_processing": true,
+      "sample_noise_independence": "unknown",
+      "slice_content": "unknown",
+      "stale_for_task": "unknown"
+    },
+    "same_configured_if_different_station": {
+      "container": "different_manifest_file_bytes",
+      "independent_acquisition": "unknown",
+      "live_read_reacquired": "not_observed_in_replay",
+      "payload_copied_vs_recomputed": "unknown",
+      "physical_state_equality": "unknown",
+      "receiver_match_to_request": "declared_receiver_mismatch",
+      "recorded_support": "unknown",
+      "same_analysis_band": true,
+      "same_declared_receiver": false,
+      "same_processing": false,
+      "sample_noise_independence": "unknown",
+      "slice_content": "unknown",
+      "stale_for_task": "unknown"
+    },
+    "same_window_axis_change": {
+      "container": "same_manifest_file_bytes",
+      "independent_acquisition": "unknown",
+      "live_read_reacquired": "not_observed_in_replay",
+      "payload_copied_vs_recomputed": "unknown",
+      "physical_state_equality": "unknown",
+      "receiver_match_to_request": "declared_receiver_matches",
+      "recorded_support": "same_recorded_window",
+      "same_analysis_band": true,
+      "same_declared_receiver": true,
+      "same_processing": false,
+      "sample_noise_independence": "unknown",
+      "slice_content": "unknown",
+      "stale_for_task": "unknown"
+    },
+    "same_window_other_tone": {
+      "container": "same_manifest_file_bytes",
+      "independent_acquisition": "unknown",
+      "live_read_reacquired": "not_observed_in_replay",
+      "payload_copied_vs_recomputed": "unknown",
+      "physical_state_equality": "unknown",
+      "receiver_match_to_request": "declared_receiver_matches",
+      "recorded_support": "same_recorded_window",
+      "same_analysis_band": false,
+      "same_declared_receiver": true,
+      "same_processing": true,
+      "sample_noise_independence": "unknown",
+      "slice_content": "unknown",
+      "stale_for_task": "unknown"
+    },
+    "unknown_parent_or_span": {
+      "container": "unknown",
+      "independent_acquisition": "unknown",
+      "live_read_reacquired": "not_observed_in_replay",
+      "payload_copied_vs_recomputed": "unknown",
+      "physical_state_equality": "unknown",
+      "receiver_match_to_request": "unknown",
+      "recorded_support": "unknown",
+      "same_analysis_band": null,
+      "same_declared_receiver": null,
+      "same_processing": null,
+      "sample_noise_independence": "unknown",
+      "slice_content": "unknown",
+      "stale_for_task": "unknown"
+    }
+  },
+  "recording_sources": 39,
+  "same_published_file_counters": true,
+  "scheduled_target_pairs": 1131
+}
