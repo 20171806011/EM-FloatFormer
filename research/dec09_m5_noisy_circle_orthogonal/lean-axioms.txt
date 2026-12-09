@@ -1,0 +1,8 @@
+'NoisyClosure.orthogonal_after_antipode' depends on axioms: [propext, Quot.sound]
+'NoisyClosure.orthogonal_before_antipode' depends on axioms: [propext, Quot.sound]
+'NoisyClosure.shared_axis_overlap_forbidden' does not depend on any axioms
+'NoisyClosure.orthogonal_axis_overlap_forbidden' does not depend on any axioms
+'NoisyClosure.disjoint_fold_bands_exclude_overlap' does not depend on any axioms
+'NoisyClosure.scalar_intervals_overlap_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyClosure.expanded_half_circle_two_roots' depends on axioms: [propext, Quot.sound]
+'NoisyClosure.opposite_root_same_receiver_coordinate' depends on axioms: [propext, Quot.sound]
