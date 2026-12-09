@@ -1,0 +1,6 @@
+m=1: 16 exact input pairs; all normalized means, and every component at 0.25 MSE for 3m frozen gates
+m=2: 256 exact input pairs; all normalized means, and every component at 0.25 MSE for 3m frozen gates
+m=3: 4096 exact input pairs; all normalized means, and every component at 0.25 MSE for 3m frozen gates
+4368 input pairs, 147 exact bank/per-component risk equalities
+224 exact Walsh coefficients of nonlinear separable gates factor as scalar outer products
+90 rational active-form bases: kill m gates with every complex block invertible (103 parameter trials)

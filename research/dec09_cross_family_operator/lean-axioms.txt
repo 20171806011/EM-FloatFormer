@@ -1,0 +1,14 @@
+'CrossOperator.gauss_lower_side_assembly' depends on axioms: [propext, Quot.sound]
+'CrossOperator.gauss_conjugate_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossOperator.joint_targets_invert_product_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossOperator.rotated_bank_fully_supported_coordinate_assembly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CrossOperator.rotated_drop_same_squared_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossOperator.sum_mul_factor_left' depends on axioms: [propext]
+'CrossOperator.separated_character_sum_factors' depends on axioms: [propext, Quot.sound]
+'CrossOperator.complex_block_determinant' depends on axioms: [propext]
+'CrossOperator.complex_block_determinant_nonzero' depends on axioms: [propext, Quot.sound]
+'CrossOperator.cross_rank_one_has_zero_minor' depends on axioms: [propext]
+'CrossOperator.gates_after_zeroing_m_forms' depends on axioms: [propext, Quot.sound]
+'CrossOperator.rotated_basis_norm_check' does not depend on any axioms
