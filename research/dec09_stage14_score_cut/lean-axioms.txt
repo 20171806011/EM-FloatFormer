@@ -1,0 +1,3 @@
+'oneBitElim_upper' depends on axioms: [propext, Quot.sound]
+'oneBitElim_attained' depends on axioms: [propext, Quot.sound]
+'selfPairImpossible' does not depend on any axioms
