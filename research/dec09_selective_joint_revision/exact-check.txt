@@ -1,0 +1,10 @@
+ports | old signed states | legal update checks | history-pair conflict checks
+2 | 3 | 4 | 3
+3 | 11 | 48 | 55
+4 | 49 | 456 | 1176
+5 | 257 | 4160 | 32896
+ports | fixed isolated probe bits | late isolated probe bits | arbitrary-pair delta bits | locations-only bits
+4 | 5 | 6 | 6 | 4
+8 | 12 | 17 | 17 | 13
+16 | 24 | 43 | 43 | 34
+32 | 50 | 108 | 108 | 87
