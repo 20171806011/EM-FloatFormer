@@ -1,0 +1,57 @@
+{
+  "cfr_header": {
+    "body_sha256": "d2fa5155a817faead298d8c6abd81c3d56a4f0ffae1cdd89be7e03467a3ad7ef",
+    "bytes": 512,
+    "content_range": "bytes 0-511/4600901448",
+    "media": "application/octet-stream",
+    "security_interstitial": false,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072/derivates/refodat_derivate_00000004/contents/rhino/Tx_0_to_Rx_0-350/Data/FrequencyResponses.h5",
+    "status": 206,
+    "storage": "hdf5"
+  },
+  "dir": {
+    "body_sha256": "452292cf20e7e50a108c3700c95c0679ea54755e303f5ee62caadecd0464cf86",
+    "bytes": 767,
+    "media": "application/xml",
+    "security_interstitial": false,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072/derivates/refodat_derivate_00000004/contents/",
+    "status": 200,
+    "storage": "directory_listing"
+  },
+  "rx": {
+    "body_sha256": "a18e91b6db23d039c1bc9809fdb47f39f3558e8cd9913744ba3b019a12050545",
+    "bytes": 16200,
+    "media": "application/octet-stream",
+    "security_interstitial": false,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072/derivates/refodat_derivate_00000004/contents/rhino/Tx_0_to_Rx_0-350/Data/LocationRx.h5",
+    "status": 200,
+    "storage": "hdf5"
+  },
+  "sphere1": {
+    "body_sha256": "35fc92418282edcd9d73f3171cbfb5b3ca66c34ae0ad1b98004721c912d7f33b",
+    "bytes": 640384,
+    "media": "application/octet-stream",
+    "security_interstitial": false,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072/derivates/refodat_derivate_00000004/contents/rhino/Sphere_1/Data/Location.h5",
+    "status": 200,
+    "storage": "hdf5"
+  },
+  "sphere2": {
+    "body_sha256": "449507f01edc2cbe53f60f0d4ce856ec19e507324e60ad25d81cba5dda4babe8",
+    "bytes": 640384,
+    "media": "application/octet-stream",
+    "security_interstitial": false,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072/derivates/refodat_derivate_00000004/contents/rhino/Sphere_2/Data/Location.h5",
+    "status": 200,
+    "storage": "hdf5"
+  },
+  "tx": {
+    "body_sha256": "8e4f07126ee6ddd02e89757bc9c02de0a151b0f257cc125b74fe050ac4803061",
+    "bytes": 16200,
+    "media": "application/octet-stream",
+    "security_interstitial": false,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072/derivates/refodat_derivate_00000004/contents/rhino/Tx_0_to_Rx_0-350/Data/LocationTx.h5",
+    "status": 200,
+    "storage": "hdf5"
+  }
+}
