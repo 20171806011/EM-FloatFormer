@@ -1,0 +1,13 @@
+Both complete public Git blobs verified; signed roundtrip on difference ticks: 833225
+opt_a_eval: pairs=512 negative_before_round=255 median_binary32_ticks=0
+  same_export=275; paired difference nonzero=53, -0.0=102, +0.0=120
+  certified bounds: pre-export equal within-pair [2,120], distinct among same-export [155,273]
+  persisted archive: shallow 0/512 (both input formats), linear same-token+coord+mask 473/512, inverted DSP 512/512
+  concrete export alias: opt_a_eval_pair_amplitude_ordering_00003 equal decimal 0.002148 pair delta -0.000001
+  row-local +0.0 both lifts: opt_a_eval_pair_amplitude_ordering_00007 using tick pairs (9028021,9028021) and (9028021,9028020)
+opt_a_heldout_tpl: pairs=512 negative_before_round=254 median_binary32_ticks=16
+  same_export=244; paired difference nonzero=40, -0.0=97, +0.0=107
+  certified bounds: pre-export equal within-pair [0,2], distinct among same-export [242,244]
+  persisted archive: shallow 0/512 (both input formats), linear same-token+coord+mask 303/512, inverted DSP 512/512
+  concrete export alias: opt_a_htpl_pair_amplitude_ordering_00016 equal decimal 0.00211 pair delta 0.000001
+  row-local +0.0 both lifts: opt_a_htpl_pair_amplitude_ordering_00006 using tick pairs (8950712,8950712) and (8950712,8950711)

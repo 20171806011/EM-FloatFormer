@@ -1,0 +1,4 @@
+'SignedMedian.zero_average_after_negative_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedMedian.positive_average_caps_zero_indices' depends on axioms: [propext, Quot.sound]
+'SignedMedian.ordinary_middle_cert' does not depend on any axioms
+'SignedMedian.held_middle_cert' does not depend on any axioms
