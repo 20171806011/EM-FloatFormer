@@ -1,0 +1,8 @@
+'FiniteAudit.five_label_adaptive_exact' does not depend on any axioms
+'FiniteAudit.five_label_fixed_exact' does not depend on any axioms
+'FiniteAudit.certified_five_label_exact' does not depend on any axioms
+'FiniteAudit.no_early_posterior_certificate' does not depend on any axioms
+'FiniteAudit.parity_signed_mass' depends on axioms: [propext, Quot.sound]
+'FiniteAudit.extra_label_gain_numerator' does not depend on any axioms
+'FiniteAudit.full_five_routing_and_cover_conversion' does not depend on any axioms
+'FiniteAudit.unanimous_both_thresholds' does not depend on any axioms

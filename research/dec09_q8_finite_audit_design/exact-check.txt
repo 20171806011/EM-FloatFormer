@@ -1,0 +1,8 @@
+exact minimax route success with 2 labels: adaptive 17/32, fixed 17/32
+exact minimax route success with 3 labels: adaptive 17/32, fixed 17/32
+exact minimax route success with 4 labels: adaptive 559/1024, fixed 559/1024
+exact minimax route success with 5 labels: adaptive 287/512, fixed 559/1024
+five-label 35% posterior route-error gate: maximal coverage 323/2048, error 225/646 on certified paths
+at most one agreeing opportunity: this gate issues no route; independent fresh labels: 5, not a raw row count
+12 independent disputed opportunities supply 3+3 candidates with probability 1969/2048
+scope: exact synthetic independent adjudications; no captures, host trials or field conclusions
