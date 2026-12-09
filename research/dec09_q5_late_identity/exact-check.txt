@@ -1,0 +1,5 @@
+exact classifier covers [(2, 0, 2), (3, 0, 3), (4, 0, 4), (5, 0, 4), (6, 0, 4), (7, 0, 5), (4, 1, 2), (5, 1, 4), (6, 1, 6), (7, 1, 6), (6, 2, 2), (7, 2, 4), (8, 2, 6), (9, 2, 8)] ; 16572 candidate truth tables
+universal constructive cases: 344 ; 135770 ordered pair/band guarantees
+distinct-tag ambiguous report instances: 996
+separate noiseless streaming prefix construction: 8990 ordered exact tag pairs
+n=4 and n=6 at r=1: exactly 2 and 6 labels; no live RF or native behavior

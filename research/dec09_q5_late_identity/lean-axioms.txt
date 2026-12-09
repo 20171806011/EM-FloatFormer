@@ -1,0 +1,12 @@
+'LateIdentity.close_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateIdentity.far_disjoint' depends on axioms: [propext, Quot.sound]
+'LateIdentity.cut_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateIdentity.touching_pair_forces_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateIdentity.opposite_switch_impossible' depends on axioms: [propext, Quot.sound]
+'LateIdentity.nearby_switch_impossible' depends on axioms: [propext, Quot.sound]
+'LateIdentity.near_positive_periodic' depends on axioms: [propext, Quot.sound]
+'LateIdentity.near_negative_periodic' depends on axioms: [propext, Quot.sound]
+'LateIdentity.far_shift_at_most_one_boundary' depends on axioms: [propext, Quot.sound]
+'LateIdentity.distance_no_one_block' depends on axioms: [propext, Quot.sound]
+'LateIdentity.same_prefix_group_separators_distinct' does not depend on any axioms
+'LateIdentity.incompatible_frequency_signature' does not depend on any axioms
