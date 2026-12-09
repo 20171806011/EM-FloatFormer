@@ -1,0 +1,8 @@
+one mode: 41664 three-slot gate banks, 28 exact; phases 1/2/3 counts 12/12/4; minimum degrees 3/2/3
+one fixed product type kind=1: 2016 two-slot banks impossible, 28 three-slot banks exact
+one fixed product type kind=-1: 2016 two-slot banks impossible, 28 three-slot banks exact
+all 256 crossed phase quadruples: 32 joint-equality cases preserve the left parity
+4680 exact quotient triples across 1–4 modes; both budget-matched nonlinear reconstructions
+100 arbitrary signed one-hot evaluation matrices: rank exactly 1+3m
+36 exact phase-basis and arbitrary local-sign modulation controls: no shared quadratic decoder
+unrestricted one-gate injection uses exact growing precision; 16 raw-pair values already at one mode
