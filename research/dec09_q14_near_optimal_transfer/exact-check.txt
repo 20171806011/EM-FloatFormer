@@ -1,0 +1,6 @@
+PASS hidden-coin closed form: 6336 clipped polytopes, 13750 grid kernels
+PASS physical Bernoulli/optimal Brier and sign heads: 3456 comparisons
+PASS same-probe-quota orientation: 11408 exact designs, 768 codec pairs
+PASS matched and anti-matched exact optimum Brier score distributions coincide
+Balanced independent: loss=55/144, hidden chance-error gap=0; matched: loss=5/18, gap=5/48
+Common full-record loss=19/72; all laws have full support
