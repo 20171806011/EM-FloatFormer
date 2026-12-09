@@ -1,0 +1,12 @@
+'ClockedFrontier.lower_ref_increase' depends on axioms: [propext, Quot.sound]
+'ClockedFrontier.upper_ref_increase' depends on axioms: [propext, Quot.sound]
+'ClockedFrontier.target_read_increase' depends on axioms: [propext, Quot.sound]
+'ClockedFrontier.single_ref_alias' does not depend on any axioms
+'ClockedFrontier.two_ref_affine_lock' depends on axioms: [propext, Quot.sound]
+'ClockedFrontier.old_collision_changes_delta' depends on axioms: [propext]
+'ClockedFrontier.fresh_collision_changes_delta' does not depend on any axioms
+'ClockedFrontier.labelled_remote_decodes' depends on axioms: [propext]
+'ClockedFrontier.requested_cache_is_wrong_field' depends on axioms: [propext]
+'ClockedFrontier.aligned_old_label_injective' depends on axioms: [propext]
+'ClockedFrontier.hz_tolerances_disjoint' depends on axioms: [propext, Quot.sound]
+'ClockedFrontier.twenty_hz_separation' depends on axioms: [propext, Quot.sound]

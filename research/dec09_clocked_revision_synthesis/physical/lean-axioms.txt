@@ -1,0 +1,5 @@
+'CrossClockRevision.lateQueryForcesInjective' depends on axioms: [propext]
+'CrossClockRevision.cannotRecoverUnobservedCurrent' depends on axioms: [propext, Quot.sound]
+'CrossClockRevision.sharedRateCalibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossClockRevision.exactNumericAliasingBeforeSecondReference' does not depend on any axioms
+'CrossClockRevision.mixPreservesRatioBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
