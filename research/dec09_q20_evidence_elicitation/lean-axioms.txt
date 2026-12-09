@@ -1,0 +1,10 @@
+'EvidenceElicitation.scaledBrierRegret' depends on axioms: [propext, Quot.sound]
+'EvidenceElicitation.weightedNonnegativeRegret' depends on axioms: [propext]
+'EvidenceElicitation.positiveAuditCannotCancel' depends on axioms: [propext, Quot.sound]
+'EvidenceElicitation.positivePilotGapCannotCancel' depends on axioms: [propext, Quot.sound]
+'EvidenceElicitation.commonPriorFixture' depends on axioms: [propext]
+'EvidenceElicitation.oppositeRoutingRankFixture' depends on axioms: [propext]
+'EvidenceElicitation.everyPositiveWeightHasScaledReversal' depends on axioms: [propext, Quot.sound]
+'EvidenceElicitation.hiddenPilotDifferentJointSameTruth' does not depend on any axioms
+'EvidenceElicitation.identicalObjectiveCannotStrictlyElicitBoth' depends on axioms: [propext, Quot.sound]
+'EvidenceElicitation.omissionRankingReversal' depends on axioms: [propext]

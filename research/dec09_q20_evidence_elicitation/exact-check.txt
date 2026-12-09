@@ -1,0 +1,7 @@
+business net gains A=1/256, B=-1/256; rank A > no read > B
+terminal Brier gains A=1/252, B=1/64
+naive unit-weight Brier+business ranks B > A: 195/256 > 12223/16128
+full-support reversals over exact rational weights=1024
+same visible joint (Y,chosen A) in both worlds; hidden B joint differs, independent referee retained
+enumerated report/action/terminal policy combinations=1575; unique optimum=1
+conditional cherry-pick=9/10, full answered baseline=3/4; genuine defer depends on external payoff
