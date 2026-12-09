@@ -1,0 +1,5 @@
+crossed complete-law parameter checks 630 at four relative-phase settings
+shared-error/common alias: late loss 1/4 vs 7/20, opposed breaks
+private-error/single-arm aliases: common 1/4 vs 7/20; opposed 1/4 vs 35/116
+non-exogenous stratum: both arms full-law alias at losses 0 and 1/2
+known 2-age panel fixture; no real data, digital provenance, or earned lifetime estimate

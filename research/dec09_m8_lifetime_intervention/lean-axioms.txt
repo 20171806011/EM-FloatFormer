@@ -1,0 +1,9 @@
+'LifetimeMasks.crossedArms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifetimeMasks.equalProductsOpposed' depends on axioms: [propext, Quot.sound]
+'LifetimeMasks.numberOfFresh' depends on axioms: [propext, Quot.sound]
+'LifetimeMasks.mixedTermsCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifetimeMasks.firstMomentCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LifetimeMasks.commonModeAlias' does not depend on any axioms
+'LifetimeMasks.unequalModeAlias' does not depend on any axioms
+'LifetimeMasks.lifetimePositiveDenominator' depends on axioms: [propext, Quot.sound]
+'LifetimeMasks.pairLawInversion' depends on axioms: [propext, Classical.choice, Quot.sound]
