@@ -1,0 +1,5 @@
+Exact physical circle, own-quadrature parity, and local reflection pairs: 12
+All deterministic 1-bit banks on finite circle, matched-window obstruction: 4096
+Exact squared-magnitude perturbation tests: 1156
+Exact near-fold separated-window geometry tests: 76
+No RF or Monte Carlo; finite algebra/geometry replay, not continuum risk enumeration.
