@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime as dt
+import gc
 import hashlib
 import importlib
 import importlib.metadata
@@ -698,9 +699,264 @@ def _assert_container_l4_bf16_gpu(*, out_dir: Path, action_tag: str) -> dict[str
     return info
 
 
+def _restore_pristine_frozen_qwen35(model: Any) -> dict[str, Any]:
+    """Restore a probe-mutated Qwen3.5 host model to 100% pristine frozen eval state."""
+    import torch
+
+    from .gated_lora import PrefixLatchedLoRALinear
+    from .phase1_5_host_spa import validate_pristine_frozen_host_model
+
+    for parent in model.modules():
+        for child_name, child_mod in list(parent.named_children()):
+            if isinstance(child_mod, PrefixLatchedLoRALinear):
+                setattr(parent, child_name, child_mod.base_layer)
+
+    if hasattr(model, "gradient_checkpointing_disable"):
+        model.gradient_checkpointing_disable()
+    if hasattr(model, "disable_input_require_grads"):
+        model.disable_input_require_grads()
+    for mod in model.modules():
+        if hasattr(mod, "gradient_checkpointing"):
+            mod.gradient_checkpointing = False
+        mod_dict = getattr(mod, "__dict__", None)
+        if isinstance(mod_dict, dict) and "_gradient_checkpointing_func" in mod_dict:
+            del mod_dict["_gradient_checkpointing_func"]
+        elif hasattr(mod, "_gradient_checkpointing_func"):
+            try:
+                delattr(mod, "_gradient_checkpointing_func")
+            except Exception:
+                try:
+                    setattr(mod, "_gradient_checkpointing_func", None)
+                except Exception:
+                    pass
+
+    if hasattr(model, "zero_grad"):
+        model.zero_grad(set_to_none=True)
+    for p in model.parameters():
+        p.requires_grad_(False)
+        p.grad = None
+    model.eval()
+
+    validate_pristine_frozen_host_model(model)
+
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+    with torch.no_grad():
+        emb_w = model.get_input_embeddings().weight.detach().float()
+        emb_norms = emb_w.norm(dim=-1)
+        emb_stats = {
+            "vocab_size": int(emb_w.shape[0]),
+            "hidden_size": int(emb_w.shape[1]),
+            "mean_l2_norm": float(emb_norms.mean().item()),
+            "median_l2_norm": float(emb_norms.median().item()),
+        }
+    return emb_stats
+
+
+def _run_phase1_5_dispatch_and_bypass_probe(
+    *,
+    cfg: Mapping[str, Any],
+    wheel_info: Mapping[str, Any],
+    out_dir: Path,
+    sub_action: str,
+    action_tag: str,
+    reuse_host_out: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Run 3-phase DispatchTraceRecorder (partial_fla_only) & clean-bypass parity, optionally restoring host for reuse."""
+    import torch
+    from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
+    import transformers.models.qwen3_5.modeling_qwen3_5 as modeling_qwen3_5
+
+    from .gated_lora import (
+        ConversationSignalSession,
+        build_causal_gate_mask,
+        inject_gated_lora_qwen35,
+        modality_gate_context,
+    )
+    from .iq_frontend import TOTAL_PAGE_TOKENS
+    from .q7_kernel_benchmark import DispatchTraceRecorder, evaluate_dispatch_trace
+    from .run_stage14a_qwen_verify import _chunked_vocab_ce_loss
+    from .stage15_train import verify_clean_bypass_parity
+
+    lora_cfg = cfg["lora"]
+    device = torch.device("cuda")
+    dtype = torch.bfloat16
+
+    probe_tok = AutoTokenizer.from_pretrained(
+        str(cfg["model_id"]),
+        revision=str(cfg["model_revision"]),
+        trust_remote_code=False,
+    )
+    probe_tok.padding_side = "left"
+    if probe_tok.pad_token_id is None:
+        probe_tok.pad_token_id = probe_tok.eos_token_id or 0
+
+    try:
+        probe_model = Qwen3_5ForConditionalGeneration.from_pretrained(
+            str(cfg["model_id"]),
+            revision=str(cfg["model_revision"]),
+            dtype=dtype,
+            low_cpu_mem_usage=True,
+            trust_remote_code=False,
+        )
+    except TypeError:
+        probe_model = Qwen3_5ForConditionalGeneration.from_pretrained(
+            str(cfg["model_id"]),
+            revision=str(cfg["model_revision"]),
+            torch_dtype=dtype,
+            low_cpu_mem_usage=True,
+            trust_remote_code=False,
+        )
+    probe_model = probe_model.to(device=device, dtype=dtype)
+    inject_gated_lora_qwen35(
+        probe_model,
+        rank=int(lora_cfg["rank"]),
+        alpha=float(lora_cfg["alpha"]),
+        dropout=float(lora_cfg["dropout"]),
+        freeze_base=True,
+    )
+    if hasattr(probe_model, "model") and hasattr(probe_model.model, "visual"):
+        probe_model.model.visual = None
+    if hasattr(probe_model, "visual"):
+        probe_model.visual = None
+
+    emb_layer = probe_model.get_input_embeddings()
+    h_dim = int(emb_layer.embedding_dim)
+    recorder = DispatchTraceRecorder(probe_model, modeling_module=modeling_qwen3_5)
+
+    probe_model.eval()
+    with torch.inference_mode():
+        p_ids = torch.randint(100, 10000, (1, 16), device=device)
+        p_emb = emb_layer(p_ids).to(dtype=dtype)
+        sig_emb = (torch.randn((1, TOTAL_PAGE_TOKENS, h_dim), device=device, dtype=torch.float32) * 0.05).to(dtype=dtype)
+        root_emb = torch.cat([p_emb, sig_emb], dim=1)
+        root_smask = torch.zeros((1, int(root_emb.shape[1])), dtype=torch.bool, device=device)
+        root_smask[:, 16:] = True
+        q_ids = torch.randint(100, 10000, (1, 4), device=device)
+        q_emb = emb_layer(q_ids).to(dtype=dtype)
+
+        ebq_sess = ConversationSignalSession(
+            model_revision=str(cfg["model_revision"])[:10],
+            adapter_revision=f"modal_{action_tag}",
+            gate_mode="prefix_latched",
+            text_config=probe_model.config.text_config,
+        )
+        with recorder.phase("prefill"):
+            _ = ebq_sess.prefill_root(
+                probe_model.model.language_model,
+                root_emb,
+                signal_token_mask=root_smask,
+                text_config=probe_model.config.text_config,
+            )
+        with recorder.phase("decode_1tok"):
+            _ = ebq_sess.advance_continuation(probe_model.model.language_model, q_emb[:, 0:1, :])
+            _ = ebq_sess.advance_continuation(probe_model.model.language_model, q_emb[:, 1:2, :])
+
+    probe_model.train()
+    if hasattr(probe_model, "gradient_checkpointing_enable"):
+        probe_model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        if hasattr(probe_model, "disable_input_require_grads"):
+            probe_model.disable_input_require_grads()
+    tr_seq = 160
+    tr_ids = torch.randint(100, 10000, (1, tr_seq - TOTAL_PAGE_TOKENS), device=device)
+    tr_lbl = torch.full((1, tr_seq), -100, dtype=torch.long, device=device)
+    tr_lbl[:, -16:] = torch.randint(100, 10000, (1, 16), device=device)
+    tr_smask = torch.zeros((1, tr_seq), dtype=torch.bool, device=device)
+    tr_smask[:, 16 : 16 + TOTAL_PAGE_TOKENS] = True
+    st_tr, _ = build_causal_gate_mask(
+        "prefix_latched", batch_size=1, seq_len=tr_seq, signal_token_mask=tr_smask, device=device
+    )
+    probe_model.zero_grad(set_to_none=True)
+    with torch.no_grad():
+        tr_txt_e = emb_layer(tr_ids).to(dtype=dtype)
+    tr_inp_e = torch.cat([tr_txt_e[:, :16, :], sig_emb, tr_txt_e[:, 16:, :]], dim=1)
+    with recorder.phase("train_fwd_bwd"):
+        with modality_gate_context(st_tr):
+            h_tr = probe_model.model.language_model(inputs_embeds=tr_inp_e, use_cache=False).last_hidden_state
+            l_tr = _chunked_vocab_ce_loss(h_tr, probe_model.lm_head, tr_lbl, chunk_size=64)
+            l_tr.backward()
+    probe_model.zero_grad(set_to_none=True)
+
+    trace_summary = recorder.summary()
+    dispatch_eval = evaluate_dispatch_trace(
+        trace_summary,
+        expected_backend="fast_stack",
+        expected_num_linear_attn=24,
+        installed_packages=wheel_info,
+    )
+    if not dispatch_eval["passed"]:
+        raise RuntimeError(f"fast_stack dispatch assertion failed: {dispatch_eval}")
+    if dispatch_eval["fast_stack_status"] != "partial_fla_only":
+        raise RuntimeError(
+            f"Expected fast_stack_status=='partial_fla_only', got {dispatch_eval['fast_stack_status']!r}"
+        )
+
+    bypass_res = verify_clean_bypass_parity(
+        probe_model,
+        probe_tok,
+        emb_layer,
+        device=device,
+        embed_dtype=dtype,
+        sample_prompt="Modal pre-run clean bypass parity check.",
+        gate_mode="prefix_latched",
+    )
+    if not bypass_res["passed"] or float(bypass_res["clean_bypass_max_abs_diff"]) != 0.0:
+        raise RuntimeError(f"Clean bypass parity failed: {bypass_res}")
+
+    assertion_payload = {
+        "schema": "stage15_modal_dispatch_assertion_v1",
+        "sub_action": sub_action,
+        "action_tag": action_tag,
+        "dispatch_eval": dispatch_eval,
+        "clean_bypass_parity": bypass_res,
+        "trace_summary": trace_summary,
+    }
+    write_sanitized_json(out_dir / f"dispatch_assertion_{action_tag}.json", assertion_payload)
+
+    del (
+        ebq_sess,
+        recorder,
+        emb_layer,
+        h_tr,
+        l_tr,
+        st_tr,
+        tr_inp_e,
+        tr_txt_e,
+        tr_ids,
+        tr_lbl,
+        tr_smask,
+        root_emb,
+        root_smask,
+        sig_emb,
+        p_emb,
+        p_ids,
+        q_emb,
+        q_ids,
+    )
+    if reuse_host_out is not None:
+        emb_stats = _restore_pristine_frozen_qwen35(probe_model)
+        reuse_host_out.clear()
+        reuse_host_out.update(
+            {
+                "model": probe_model,
+                "tokenizer": probe_tok,
+                "emb_stats": emb_stats,
+            }
+        )
+    else:
+        del probe_model, probe_tok
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    return assertion_payload
+
+
 def _execute_remote_phase1_5_impl(run_payload: Mapping[str, Any], *, work_vol: Any) -> dict[str, Any]:
     t_container_start = time.monotonic()
-    from .launch_modal_stage15 import _run_container_dispatch_and_bypass_probe
+    from . import launch_modal_stage15 as _lms15
+    from .gated_lora import _module_accepts_kwarg
     from .phase1_5_host_spa import main as p15_main
 
     if work_vol is not None:
@@ -719,6 +975,7 @@ def _execute_remote_phase1_5_impl(run_payload: Mapping[str, Any], *, work_vol: A
     overall_rc = 1
     gpu_info: dict[str, Any] = {}
     dispatch_res: dict[str, Any] = {}
+    reused_host: dict[str, Any] = {}
     with tmp_log_p.open("w", encoding="utf-8", errors="replace") as log_fp:
         tee_out = _TeeStream(sys.stdout, log_fp)
         tee_err = _TeeStream(sys.stderr, log_fp)
@@ -741,22 +998,63 @@ def _execute_remote_phase1_5_impl(run_payload: Mapping[str, Any], *, work_vol: A
                     "model_revision": str(run_payload.get("revision", PINNED_REVISION)),
                     "lora": {"rank": 32, "alpha": 32.0, "dropout": 0.0},
                 }
-                dispatch_res = _run_container_dispatch_and_bypass_probe(
-                    cfg=cfg_dispatch,
-                    wheel_info=gpu_info,
-                    out_dir=out_dir,
-                    sub_action="phase1_5_host_spa",
-                    action_tag=action_tag,
+                s15_probe = getattr(_lms15, "_run_container_dispatch_and_bypass_probe", None)
+                s15_is_custom = (
+                    s15_probe is not None
+                    and (
+                        getattr(s15_probe, "__module__", None) != _lms15.__name__
+                        or getattr(s15_probe, "__qualname__", None) != "_run_container_dispatch_and_bypass_probe"
+                        or not hasattr(s15_probe, "__code__")
+                        or Path(s15_probe.__code__.co_filename).resolve() != Path(_lms15.__file__).resolve()
+                    )
                 )
+                if s15_is_custom:
+                    probe_kw: dict[str, Any] = {
+                        "cfg": cfg_dispatch,
+                        "wheel_info": gpu_info,
+                        "out_dir": out_dir,
+                        "sub_action": "phase1_5_host_spa",
+                        "action_tag": action_tag,
+                    }
+                    if _module_accepts_kwarg(s15_probe, "reuse_host_out"):
+                        probe_kw["reuse_host_out"] = reused_host
+                    dispatch_res = s15_probe(**probe_kw)
+                else:
+                    dispatch_res = _run_phase1_5_dispatch_and_bypass_probe(
+                        cfg=cfg_dispatch,
+                        wheel_info=gpu_info,
+                        out_dir=out_dir,
+                        sub_action="phase1_5_host_spa",
+                        action_tag=action_tag,
+                        reuse_host_out=reused_host,
+                    )
                 spa_argv = [str(x) for x in run_payload.get("spa_argv", [])]
                 prior_elapsed_s = max(0.0, time.monotonic() - t_container_start)
                 spa_argv.extend(["--prior-elapsed-s", f"{prior_elapsed_s:.3f}"])
-                overall_rc = int(p15_main(spa_argv))
+                if reused_host.get("model") is not None:
+                    overall_rc = int(
+                        p15_main(
+                            spa_argv,
+                            preloaded_model=reused_host["model"],
+                            preloaded_tokenizer=reused_host["tokenizer"],
+                            preloaded_emb_stats=reused_host.get("emb_stats"),
+                        )
+                    )
+                else:
+                    overall_rc = int(p15_main(spa_argv))
             except Exception as exc:
                 print(f"[MODAL-PHASE1.5] Remote exception: {exc!r}", flush=True)
                 traceback.print_exc()
                 overall_rc = 1
             finally:
+                reused_host.clear()
+                gc.collect()
+                try:
+                    import torch
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+                except Exception:
+                    pass
                 if work_vol is not None:
                     work_vol.commit()
 
@@ -873,7 +1171,8 @@ def _build_remote_spa_argv(args: argparse.Namespace) -> list[str]:
     mode = str(getattr(args, "mode", "legacy"))
     cfg = MODE_CONFIGS[mode]
     remote_out_dir = f"{MODAL_REMOTE_WORK_ROOT}/{cfg['remote_subdir']}"
-    wall_cap_s = max(60.0, float(args.timeout_s) - min(120.0, 0.2 * float(args.timeout_s)))
+    wall_reserve_s = min(120.0, max(45.0, 0.1 * float(args.timeout_s)))
+    wall_cap_s = max(60.0, float(args.timeout_s) - wall_reserve_s)
     argv = [
         "--mode",
         mode,

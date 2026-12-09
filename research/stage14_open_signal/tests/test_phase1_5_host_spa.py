@@ -1924,7 +1924,7 @@ def test_cli_modes_dev_micro_and_clean_rerun_guardrails_and_dry_run(tmp_path: Pa
     assert Path(args_dm.out_dir).name == "results_phase1_5_dev_micro"
     argv_dm = launcher_p15._build_remote_spa_argv(args_dm)
     assert "--mode" in argv_dm and "dev-micro" in argv_dm
-    assert "--max-wall-time-s" in argv_dm and "480.0" in argv_dm
+    assert "--max-wall-time-s" in argv_dm and "540.0" in argv_dm
 
     args_cr = launcher_p15.parse_and_validate_args(["--mode", "clean-rerun", "--dry-run"])
     assert args_cr.timeout_s == 4200
@@ -2447,3 +2447,415 @@ def test_amp_secondary_unchanged_fact_evidence_and_dev_micro_contract_clean(
     assert rep_dm["dev_micro_gates"]["contract_clean"] is False
     assert rep_dm["dev_micro_gates"]["genuine_donor_executed"] is False
     assert rep_dm["dev_micro_gates"]["ready_for_clean_rerun"] is False
+
+
+# ---------------------------------------------------------------------------
+# Test 13: Single-Load Zero-Mutation Host Restoration & Calibrated BudgetLedger
+# ---------------------------------------------------------------------------
+
+
+def test_single_load_host_restore_zero_mutation_and_preloaded_reuse(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from research.stage14_open_signal import launch_modal_stage15 as launcher_s15
+    from research.stage14_open_signal.gated_lora import (
+        PrefixLatchedLoRALinear,
+        build_causal_gate_mask,
+        inject_gated_lora_qwen35,
+        modality_gate_context,
+    )
+
+    torch.manual_seed(2032)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    for p in tiny.parameters():
+        p.requires_grad_(False)
+    tiny.model.visual = None
+
+    pre_params = {k: v.detach().clone() for k, v in tiny.named_parameters()}
+    pre_buffers = {k: v.detach().clone() for k, v in tiny.named_buffers()}
+    pre_module_types = {k: type(m) for k, m in tiny.named_modules()}
+    pre_state_keys = list(tiny.state_dict().keys())
+
+    # Apply the exact mutations executed inside _run_phase1_5_dispatch_and_bypass_probe
+    inject_gated_lora_qwen35(tiny, rank=32, alpha=32.0, dropout=0.0, freeze_base=True)
+    assert sum(1 for m in tiny.modules() if isinstance(m, PrefixLatchedLoRALinear)) > 0
+
+    tiny.train()
+    for ly in tiny.model.language_model.layers:
+        ly.gradient_checkpointing = True
+        ly._gradient_checkpointing_func = lambda fn, *a, **kw: fn(*a, **kw)
+
+    hook_calls: list[int] = []
+    h_handle = tiny.model.language_model.layers[0].register_forward_hook(lambda _m, _inp, _out: hook_calls.append(1))
+    inp_ids = torch.randint(10, 500, (1, 16))
+    smask = torch.zeros((1, 16), dtype=torch.bool)
+    smask[:, 4:8] = True
+    st_tr, _ = build_causal_gate_mask("prefix_latched", batch_size=1, seq_len=16, signal_token_mask=smask)
+    with modality_gate_context(st_tr):
+        out = tiny(input_ids=inp_ids, use_cache=False)
+        loss = out["logits"].float().pow(2).mean()
+        loss.backward()
+    assert len(hook_calls) == 1
+    h_handle.remove()
+
+    # Leave model in train() with non-zero LoRA grads to verify _restore_pristine_frozen_qwen35 cleans all state
+    emb_stats = launcher_p15._restore_pristine_frozen_qwen35(tiny)
+
+    assert list(tiny.state_dict().keys()) == pre_state_keys
+    assert {k: type(m) for k, m in tiny.named_modules()} == pre_module_types
+    assert sum(1 for m in tiny.modules() if isinstance(m, PrefixLatchedLoRALinear)) == 0
+    assert tiny.training is False
+    assert all(not m.training for m in tiny.modules())
+    assert all((not p.requires_grad) and (p.grad is None) for p in tiny.parameters())
+    for k, v in tiny.named_parameters():
+        assert torch.equal(v, pre_params[k]), f"Parameter mutated: {k}"
+    for k, v in tiny.named_buffers():
+        assert torch.equal(v, pre_buffers[k]), f"Buffer mutated: {k}"
+    for m in tiny.modules():
+        assert getattr(m, "gradient_checkpointing", False) is False
+        assert "_gradient_checkpointing_func" not in getattr(m, "__dict__", {})
+        for hook_attr in ("_forward_hooks", "_forward_pre_hooks", "_backward_hooks", "_backward_pre_hooks"):
+            assert not getattr(m, hook_attr, None)
+    assert emb_stats["vocab_size"] == 512 and emb_stats["hidden_size"] == 320
+    assert emb_stats["mean_l2_norm"] > 0.0 and emb_stats["median_l2_norm"] > 0.0
+
+    # Falsifiable negative controls on preloaded_model validation
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    with pytest.raises(ValueError, match="preloaded_tokenizer"):
+        p15.run_phase1_5_diagnostic(dry_run=True, output_dir=tmp_path / "neg_notok", mode="dev-micro", preloaded_model=tiny)
+
+    tiny_train = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).train()
+    for p in tiny_train.parameters():
+        p.requires_grad_(False)
+    with pytest.raises((ValueError, RuntimeError)):
+        p15.run_phase1_5_diagnostic(
+            dry_run=True, output_dir=tmp_path / "neg_train", mode="dev-micro", preloaded_model=tiny_train, preloaded_tokenizer=tok
+        )
+
+    tiny_lora = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    inject_gated_lora_qwen35(tiny_lora, rank=4, alpha=4.0, freeze_base=True)
+    for p in tiny_lora.parameters():
+        p.requires_grad_(False)
+    with pytest.raises((ValueError, RuntimeError)):
+        p15.run_phase1_5_diagnostic(
+            dry_run=True, output_dir=tmp_path / "neg_lora", mode="dev-micro", preloaded_model=tiny_lora, preloaded_tokenizer=tok
+        )
+
+    tiny_req = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    with pytest.raises((ValueError, RuntimeError)):
+        p15.run_phase1_5_diagnostic(
+            dry_run=True, output_dir=tmp_path / "neg_req", mode="dev-micro", preloaded_model=tiny_req, preloaded_tokenizer=tok
+        )
+
+    tiny_grad = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    for p in tiny_grad.parameters():
+        p.requires_grad_(False)
+    tiny_grad.lm_head.weight.grad = torch.zeros_like(tiny_grad.lm_head.weight)
+    with pytest.raises((ValueError, RuntimeError)):
+        p15.run_phase1_5_diagnostic(
+            dry_run=True, output_dir=tmp_path / "neg_grad", mode="dev-micro", preloaded_model=tiny_grad, preloaded_tokenizer=tok
+        )
+
+    tiny_hook = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    for p in tiny_hook.parameters():
+        p.requires_grad_(False)
+    hk = tiny_hook.lm_head.register_forward_hook(lambda _m, _i, _o: None)
+    try:
+        with pytest.raises((ValueError, RuntimeError)):
+            p15.run_phase1_5_diagnostic(
+                dry_run=True, output_dir=tmp_path / "neg_hook", mode="dev-micro", preloaded_model=tiny_hook, preloaded_tokenizer=tok
+            )
+    finally:
+        hk.remove()
+
+    # Zero-duplicate-load proof: _load_frozen_qwen35 MUST NOT be called when preloaded_model is supplied
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    fake_parity = {
+        "ptrs_disjoint": True,
+        "storages_disjoint": True,
+        "root_invariant": True,
+        "hidden_max_abs_diff": 0.0,
+        "logits_max_abs_diff": 0.0,
+        "decision_flips": 0,
+        "same_segment_fork_parity": {"passed": True},
+        "full_vs_segmented_arithmetic": {"passed": True},
+    }
+    monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(p15, "resolve_stage14b_checkpoint", lambda **kw: tmp_path / "dummy.pt")
+    monkeypatch.setattr(p15, "load_stage14b_frontend_checkpoint", lambda *a, **kw: (fe, {"sha256": "stub"}))
+    monkeypatch.setattr(
+        p15,
+        "_load_frozen_qwen35",
+        lambda **kw: (_ for _ in ()).throw(AssertionError("duplicate _load_frozen_qwen35 call")),
+    )
+    monkeypatch.setattr(p15, "_run_4way_parity_check_on_qwen", lambda **kw: dict(fake_parity))
+    monkeypatch.setattr(p15, "_evaluate_pair_on_host", lambda **kw: {"kv_bit_identical_across_S_P_A": True})
+    monkeypatch.setattr(p15, "fit_per_space_probe_directions", lambda *a, **kw: {})
+    monkeypatch.setattr(
+        p15,
+        "evaluate_per_space_rt",
+        lambda *a, **kw: {sp: {"conditions": {"F": {"A": {"reread_sign_acc": 0.0}}}} for sp in p15.PHASE1_5_STATE_SPACES},
+    )
+    monkeypatch.setattr(
+        p15,
+        "aggregate_donor_and_control_metrics",
+        lambda *a, **kw: {
+            "noop_max_abs_margin_drift": 0.0,
+            "genuine_reused_intact_F_count": 0,
+            "genuine_greedy_reused_count": 0,
+            "oracle_3tier_summary": {"overall": {"tier1a_swap_consistent_pair_acc": 1.0}},
+        },
+    )
+
+    out_preloaded = tmp_path / "preloaded_dm"
+    rc_pre = p15.main(
+        ["--mode", "dev-micro", "--gpu-run", "--output-dir", str(out_preloaded), "--ckpt-path", str(tmp_path / "dummy.pt")],
+        preloaded_model=tiny,
+        preloaded_tokenizer=tok,
+        preloaded_emb_stats=emb_stats,
+    )
+    assert rc_pre == 0
+    rep_pre = json.loads((out_preloaded / "phase1_5_dev_micro_report.json").read_text(encoding="utf-8"))
+    assert rep_pre["emb_stats"] == emb_stats
+    assert (out_preloaded / "dev_micro_preflight_snapshot.json").is_file()
+
+    # Remote launcher wiring forwards restored model/tokenizer/emb_stats once & preserves monkeypatch compat
+    forwarded: dict[str, Any] = {}
+
+    def _fake_p15_main(argv=None, *, preloaded_model=None, preloaded_tokenizer=None, preloaded_emb_stats=None):
+        forwarded["argv"] = list(argv or [])
+        forwarded["preloaded_model"] = preloaded_model
+        forwarded["preloaded_tokenizer"] = preloaded_tokenizer
+        forwarded["preloaded_emb_stats"] = preloaded_emb_stats
+        return 0
+
+    with monkeypatch.context() as mp:
+        mp.setattr(launcher_p15, "_assert_container_l4_bf16_gpu", lambda **kw: {"gpu_name": "NVIDIA L4"})
+        mp.setattr(p15, "main", _fake_p15_main)
+        mp.setattr(
+            launcher_p15,
+            "_run_phase1_5_dispatch_and_bypass_probe",
+            lambda *, reuse_host_out=None, **kw: (
+                reuse_host_out.update({"model": tiny, "tokenizer": tok, "emb_stats": emb_stats}) if reuse_host_out is not None else None,
+                {"dispatch_eval": {"passed": True}, "clean_bypass_parity": {"clean_bypass_max_abs_diff": 0.0}},
+            )[1],
+        )
+        res_impl = launcher_p15._execute_remote_phase1_5_impl(
+            {"remote_out_dir": str(tmp_path / "rem_out"), "action_tag": "dm_test", "spa_argv": ["--mode", "dev-micro"]},
+            work_vol=None,
+        )
+        assert res_impl["overall_rc"] == 0
+        assert forwarded["preloaded_model"] is tiny
+        assert forwarded["preloaded_tokenizer"] is tok
+        assert forwarded["preloaded_emb_stats"] == emb_stats
+
+        # Backwards-compat: monkeypatching launch_modal_stage15._run_container_dispatch_and_bypass_probe (no reuse_host_out) still works
+        forwarded.clear()
+        s15_calls: list[str] = []
+        mp.setattr(
+            launcher_s15,
+            "_run_container_dispatch_and_bypass_probe",
+            lambda **kw: (
+                s15_calls.append(kw["action_tag"]),
+                {"dispatch_eval": {"passed": True}, "clean_bypass_parity": {"clean_bypass_max_abs_diff": 0.0}},
+            )[1],
+        )
+        res_compat = launcher_p15._execute_remote_phase1_5_impl(
+            {"remote_out_dir": str(tmp_path / "rem_compat"), "action_tag": "dm_compat", "spa_argv": ["--mode", "dev-micro"]},
+            work_vol=None,
+        )
+        assert res_compat["overall_rc"] == 0 and s15_calls == ["dm_compat"]
+        assert forwarded["preloaded_model"] is None
+
+    # Standalone dry-run & preloaded_model=None paths remain unchanged
+    out_dry = tmp_path / "standalone_dry"
+    assert p15.main(["--mode", "dev-micro", "--dry-run", "--output-dir", str(out_dry)]) == 0
+    assert (out_dry / "phase1_5_dev_micro_report.json").is_file()
+
+
+def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 1. Wall cap formula: 540.0s at timeout_s=600 (dev-micro) and 4080.0s at timeout_s=4200 (legacy/clean-rerun)
+    args_dm = launcher_p15.parse_and_validate_args(["--mode", "dev-micro", "--dry-run"])
+    argv_dm = launcher_p15._build_remote_spa_argv(args_dm)
+    assert argv_dm[argv_dm.index("--max-wall-time-s") + 1] == "540.0"
+
+    for m_full in ("legacy", "clean-rerun"):
+        args_full = launcher_p15.parse_and_validate_args(["--mode", m_full, "--dry-run"])
+        argv_full = launcher_p15._build_remote_spa_argv(args_full)
+        assert argv_full[argv_full.index("--max-wall-time-s") + 1] == "4080.0"
+
+    # Shared tiny mocks with fake monotonic clock to exercise real calibration + Ledger logic deterministically
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    for p in tiny.parameters():
+        p.requires_grad_(False)
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    fake_parity = {
+        "ptrs_disjoint": True,
+        "storages_disjoint": True,
+        "root_invariant": True,
+        "hidden_max_abs_diff": 0.0,
+        "logits_max_abs_diff": 0.0,
+        "decision_flips": 0,
+        "same_segment_fork_parity": {"passed": True},
+        "full_vs_segmented_arithmetic": {"passed": True},
+    }
+
+    clock = {"t": 1000.0}
+    eval_phase = {"idx": 0}
+    cal_dt = {"per_pair": 22.0}
+    eval_dt = {"per_pair": 27.5}
+
+    def _fake_eval_pair(**kw):
+        if kw.get("run_greedy"):
+            clock["t"] += float(eval_dt["per_pair"])
+        else:
+            clock["t"] += float(cal_dt["per_pair"])
+        eval_phase["idx"] += 1
+        return {"kv_bit_identical_across_S_P_A": True}
+
+    monkeypatch.setattr(p15.time, "monotonic", lambda: clock["t"])
+    monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(p15, "resolve_stage14b_checkpoint", lambda **kw: tmp_path / "dummy.pt")
+    monkeypatch.setattr(p15, "load_stage14b_frontend_checkpoint", lambda *a, **kw: (fe, {}))
+    monkeypatch.setattr(p15, "_run_4way_parity_check_on_qwen", lambda **kw: dict(fake_parity))
+    monkeypatch.setattr(p15, "_evaluate_pair_on_host", _fake_eval_pair)
+    monkeypatch.setattr(p15, "fit_per_space_probe_directions", lambda *a, **kw: {})
+    monkeypatch.setattr(
+        p15,
+        "evaluate_per_space_rt",
+        lambda *a, **kw: {sp: {"conditions": {"F": {"A": {"reread_sign_acc": 0.0}}}} for sp in p15.PHASE1_5_STATE_SPACES},
+    )
+    monkeypatch.setattr(
+        p15,
+        "aggregate_donor_and_control_metrics",
+        lambda *a, **kw: {
+            "noop_max_abs_margin_drift": 0.0,
+            "genuine_reused_intact_F_count": 0,
+            "genuine_greedy_reused_count": 0,
+            "oracle_3tier_summary": {"overall": {"tier1a_swap_consistent_pair_acc": 1.0}},
+        },
+    )
+
+    # 2. Realistic single-load timing: prior=130s, cal=88s (22s/pair -> floor 35s/pair -> est_eval=140s <= 540s), eval=110s -> PASS
+    clock["t"] = 1000.0
+    cal_dt["per_pair"] = 22.0
+    eval_dt["per_pair"] = 27.5
+    out_ok = tmp_path / "dm_ok"
+    rep_ok = p15.run_phase1_5_diagnostic(
+        dry_run=False,
+        output_dir=out_ok,
+        mode="dev-micro",
+        prior_elapsed_s=130.0,
+        max_wall_time_s=540.0,
+        max_budget_usd=0.40,
+        ckpt_path=str(tmp_path / "dummy.pt"),
+        preloaded_model=tiny,
+        preloaded_tokenizer=tok,
+    )
+    snap_ok = json.loads((out_ok / "dev_micro_preflight_snapshot.json").read_text(encoding="utf-8"))
+    assert snap_ok["cal_wall_s"] == 88.0
+    assert snap_ok["est_eval_batch_s"] == 140.0
+    assert snap_ok["eval_allowed"] is True
+    assert rep_ok["dev_micro_gates"]["within_budget_and_wall"] is True
+    for st in ("host_ready", "p0_micro", "4way_fork_parity", "dev_micro_cal", "probe_fit", "dev_micro_eval", "report_written"):
+        assert st in rep_ok["stage_timings_s"]
+    assert rep_ok["budget_ledger"]["events"][-1]["batch"] == "dev_micro_eval"
+    assert rep_ok["budget_ledger"]["events"][-1]["allowed"] is True
+
+    # 3. Slow cal_wall_s (120 s/pair -> 120*1.35*4 = 648s > 540s) -> fail-fast BEFORE eval & STILL emits preflight snapshot
+    clock["t"] = 2000.0
+    cal_dt["per_pair"] = 120.0
+    out_slow = tmp_path / "dm_slow"
+    with pytest.raises(RuntimeError, match="BudgetLedger aborted before dev_micro_eval batch"):
+        p15.run_phase1_5_diagnostic(
+            dry_run=False,
+            output_dir=out_slow,
+            mode="dev-micro",
+            prior_elapsed_s=100.0,
+            max_wall_time_s=540.0,
+            max_budget_usd=0.40,
+            ckpt_path=str(tmp_path / "dummy.pt"),
+            preloaded_model=tiny,
+            preloaded_tokenizer=tok,
+        )
+    snap_slow = json.loads((out_slow / "dev_micro_preflight_snapshot.json").read_text(encoding="utf-8"))
+    assert snap_slow["cal_wall_s"] == 480.0
+    assert snap_slow["est_eval_batch_s"] == pytest.approx(648.0, abs=1e-3)
+    assert snap_slow["eval_allowed"] is False
+    assert snap_slow["budget_ledger"]["events"][-1]["allowed"] is False
+
+    # 4. Large prior_elapsed_s: 395s clears cal (395+140=535<=540) then +20s cal -> 415+140=555>540 aborts at eval + snapshot;
+    #    and 410s aborts at cal + snapshot; and over-$0.24 budget aborts at eval + snapshot
+    clock["t"] = 3000.0
+    cal_dt["per_pair"] = 5.0
+    out_prior_eval = tmp_path / "dm_prior_eval"
+    with pytest.raises(RuntimeError, match="BudgetLedger aborted before dev_micro_eval batch"):
+        p15.run_phase1_5_diagnostic(
+            dry_run=False,
+            output_dir=out_prior_eval,
+            mode="dev-micro",
+            prior_elapsed_s=395.0,
+            max_wall_time_s=540.0,
+            max_budget_usd=0.40,
+            ckpt_path=str(tmp_path / "dummy.pt"),
+            preloaded_model=tiny,
+            preloaded_tokenizer=tok,
+        )
+    assert (out_prior_eval / "dev_micro_preflight_snapshot.json").is_file()
+
+    clock["t"] = 3500.0
+    out_prior_cal = tmp_path / "dm_prior_cal"
+    with pytest.raises(RuntimeError, match="BudgetLedger aborted before dev_micro_cal batch"):
+        p15.run_phase1_5_diagnostic(
+            dry_run=False,
+            output_dir=out_prior_cal,
+            mode="dev-micro",
+            prior_elapsed_s=410.0,
+            max_wall_time_s=540.0,
+            max_budget_usd=0.40,
+            ckpt_path=str(tmp_path / "dummy.pt"),
+            preloaded_model=tiny,
+            preloaded_tokenizer=tok,
+        )
+    assert (out_prior_cal / "dev_micro_preflight_snapshot.json").is_file()
+
+    clock["t"] = 3800.0
+    cal_dt["per_pair"] = 25.0
+    out_overbudget = tmp_path / "dm_overbudget"
+    with pytest.raises(RuntimeError, match="BudgetLedger aborted before dev_micro_eval batch"):
+        p15.run_phase1_5_diagnostic(
+            dry_run=False,
+            output_dir=out_overbudget,
+            mode="dev-micro",
+            prior_elapsed_s=100.0,
+            max_wall_time_s=540.0,
+            max_budget_usd=0.24,
+            ckpt_path=str(tmp_path / "dummy.pt"),
+            preloaded_model=tiny,
+            preloaded_tokenizer=tok,
+        )
+    snap_ob = json.loads((out_overbudget / "dev_micro_preflight_snapshot.json").read_text(encoding="utf-8"))
+    assert snap_ob["eval_allowed"] is False and snap_ob["eval_projected_usd"] > 0.24
+
+    # 5. within_budget_and_wall MUST be False if final_elapsed_s > max_wall_time_s even when cost <= $0.40
+    clock["t"] = 4000.0
+    cal_dt["per_pair"] = 20.0
+    eval_dt["per_pair"] = 90.0  # pre-eval 130+80=210; 210+140=350<=540 (allowed), but actual eval takes 360 -> 570>540!
+    out_overwall = tmp_path / "dm_overwall"
+    rep_ow = p15.run_phase1_5_diagnostic(
+        dry_run=False,
+        output_dir=out_overwall,
+        mode="dev-micro",
+        prior_elapsed_s=130.0,
+        max_wall_time_s=540.0,
+        max_budget_usd=0.40,
+        ckpt_path=str(tmp_path / "dummy.pt"),
+        preloaded_model=tiny,
+        preloaded_tokenizer=tok,
+    )
+    assert rep_ow["budget_ledger"]["final_estimated_cost_usd"] <= 0.40
+    assert rep_ow["budget_ledger"]["final_elapsed_s"] > 540.0
+    assert rep_ow["dev_micro_gates"]["within_budget_and_wall"] is False

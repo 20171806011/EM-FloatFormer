@@ -5666,6 +5666,47 @@ def _compute_revised_u_and_unlock(
     return u_bit, u_gate_details, unlock_checks
 
 
+def validate_pristine_frozen_host_model(model: nn.Module) -> None:
+    """Strictly verify that a preloaded host model is 100% frozen, eval, unwrapped, and hook/grad-free."""
+    from .gated_lora import PrefixLatchedLoRALinear
+
+    if not isinstance(model, nn.Module):
+        raise ValueError(f"preloaded_model must be an nn.Module, got {type(model).__name__}")
+    if bool(getattr(model, "training", False)):
+        raise ValueError("preloaded_model must have training=False")
+    for mod_name, mod in model.named_modules():
+        if isinstance(mod, PrefixLatchedLoRALinear):
+            raise ValueError(f"preloaded_model contains PrefixLatchedLoRALinear at {mod_name!r}")
+        if bool(getattr(mod, "training", False)):
+            raise ValueError(f"preloaded_model submodule {mod_name!r} has training=True")
+        if bool(getattr(mod, "gradient_checkpointing", False)):
+            raise ValueError(f"preloaded_model submodule {mod_name!r} has gradient_checkpointing=True")
+        mod_dict = getattr(mod, "__dict__", None)
+        if isinstance(mod_dict, dict) and mod_dict.get("_gradient_checkpointing_func") is not None:
+            raise ValueError(f"preloaded_model submodule {mod_name!r} still has _gradient_checkpointing_func")
+        for hook_attr in ("_forward_hooks", "_forward_pre_hooks", "_backward_hooks", "_backward_pre_hooks"):
+            hooks = getattr(mod, hook_attr, None)
+            if hooks:
+                raise ValueError(f"preloaded_model submodule {mod_name!r} has {len(hooks)} leftover {hook_attr}")
+    for p_name, p in model.named_parameters():
+        if bool(getattr(p, "requires_grad", False)):
+            raise ValueError(f"preloaded_model parameter {p_name!r} has requires_grad=True")
+        if getattr(p, "grad", None) is not None:
+            raise ValueError(f"preloaded_model parameter {p_name!r} has non-None .grad")
+
+
+def _compute_embed_stats(model: nn.Module) -> dict[str, Any]:
+    with torch.no_grad():
+        emb_w = model.get_input_embeddings().weight.detach().float()
+        emb_norms = emb_w.norm(dim=-1)
+        return {
+            "vocab_size": int(emb_w.shape[0]),
+            "hidden_size": int(emb_w.shape[1]),
+            "mean_l2_norm": float(emb_norms.mean().item()),
+            "median_l2_norm": float(emb_norms.median().item()),
+        }
+
+
 def run_phase1_5_diagnostic(
     *,
     dry_run: bool,
@@ -5684,6 +5725,9 @@ def run_phase1_5_diagnostic(
     model_id: str = PINNED_MODEL_ID,
     revision: str = PINNED_REVISION,
     repo_root: Path | None = None,
+    preloaded_model: nn.Module | None = None,
+    preloaded_tokenizer: Any | None = None,
+    preloaded_emb_stats: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     eff_mode = str(mode)
     if eff_mode not in PHASE1_5_MODES:
@@ -5729,6 +5773,11 @@ def run_phase1_5_diagnostic(
         report_basename = "phase1_5_host_spa_report"
         eff_ns = str(split_namespace or "phase1_5_legacy_v1")
 
+    if preloaded_model is not None:
+        if preloaded_tokenizer is None:
+            raise ValueError("preloaded_model requires preloaded_tokenizer")
+        validate_pristine_frozen_host_model(preloaded_model)
+
     t_start = time.monotonic() - max(0.0, float(prior_elapsed_s))
     ledger = BudgetLedger(
         max_budget_usd=eff_budget,
@@ -5736,6 +5785,18 @@ def run_phase1_5_diagnostic(
         overhead_usd=overhead_usd,
         max_wall_time_s=eff_wall,
     )
+    stage_timings_s: dict[str, float] = {}
+    t_stage_prev = time.monotonic()
+
+    def _mark_stage(stage_name: str) -> float:
+        nonlocal t_stage_prev
+        now = time.monotonic()
+        elapsed = max(0.0, now - t_start)
+        dt_s = max(0.0, now - t_stage_prev)
+        t_stage_prev = now
+        stage_timings_s[stage_name] = round(elapsed, 3)
+        print(f"[PHASE1.5] stage={stage_name} elapsed_s={elapsed:.2f} dt_s={dt_s:.2f}", flush=True)
+        return elapsed
 
     # ------------------------------------------------------------------
     # Dedicated --mode dev-micro path (no sealed split, no P1 probe fit)
@@ -5806,14 +5867,21 @@ def run_phase1_5_diagnostic(
         frontend, fe_meta = load_stage14b_frontend_checkpoint(
             resolved_ckpt, expected_sha256=STAGE14B_EXPECTED_SHA256, device=device, freeze_all=True
         )
-        model, tokenizer, emb_stats = _load_frozen_qwen35(model_id=model_id, revision=revision, device=device)
+        if preloaded_model is not None:
+            model = preloaded_model
+            tokenizer = preloaded_tokenizer
+            emb_stats = dict(preloaded_emb_stats) if preloaded_emb_stats is not None else _compute_embed_stats(model)
+        else:
+            model, tokenizer, emb_stats = _load_frozen_qwen35(model_id=model_id, revision=revision, device=device)
         model.eval()
         text_backbone = model.model.language_model
         lm_head = model.lm_head
         embed_layer = model.get_input_embeddings()
         text_cfg = getattr(getattr(model, "config", None), "text_config", None)
+        _mark_stage("host_ready")
 
         p0_micro = evaluate_dsp_references_for_suite(dev_micro_panel.phase1_suite_view, frontend, batch_size=32)
+        _mark_stage("p0_micro")
         gpu_fork_parity = _run_4way_parity_check_on_qwen(
             member=dev_micro_panel.pairs[0].member_0,
             opp_member=dev_micro_panel.pairs[0].member_1,
@@ -5827,14 +5895,34 @@ def run_phase1_5_diagnostic(
         )
         gpu_fork_parity_ok = check_gpu_fork_parity_ok(gpu_fork_parity)
         gpu_fork_parity["passed"] = gpu_fork_parity_ok
+        _mark_stage("4way_fork_parity")
 
-        ok_cal, _ = ledger.can_start_batch(
+        ok_cal, proj_cal = ledger.can_start_batch(
             "dev_micro_cal",
             elapsed_s=time.monotonic() - t_start,
             est_batch_s=PHASE1_5_EST_SEC_PER_PAIR_PRIMARY * float(len(dev_cal_panel.pairs)),
         )
         if not ok_cal:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            write_phase1_sanitized_json(
+                out_dir / "dev_micro_preflight_snapshot.json",
+                {
+                    "schema": "phase1_5_dev_micro_preflight_snapshot_v1",
+                    "mode": "gpu_run",
+                    "run_profile": eff_mode,
+                    "split_namespace": eff_ns,
+                    "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    "abort_stage": "dev_micro_cal",
+                    "p0_micro": p0_micro,
+                    "gpu_fork_parity": gpu_fork_parity,
+                    "cal_wall_s": None,
+                    "cal_projected_usd": round(float(proj_cal), 6),
+                    "stage_timings_s": dict(stage_timings_s),
+                    "budget_ledger": ledger.to_dict(final_elapsed_s=time.monotonic() - t_start),
+                },
+            )
             raise RuntimeError("BudgetLedger aborted before dev_micro_cal batch")
+        t_cal0 = time.monotonic()
         cal_recs = [
             _evaluate_pair_on_host(
                 pair=p, text_backbone=text_backbone, lm_head=lm_head, embed_layer=embed_layer,
@@ -5843,12 +5931,39 @@ def run_phase1_5_diagnostic(
             )
             for p in dev_cal_panel.pairs
         ]
+        cal_wall_s = max(0.0, time.monotonic() - t_cal0)
+        _mark_stage("dev_micro_cal")
         probe_bundle = fit_per_space_probe_directions(cal_recs, suffix_cond="F")
+        _mark_stage("probe_fit")
 
-        ok_eval, _ = ledger.can_start_batch(
+        cal_sec_per_pair = cal_wall_s / max(1, len(dev_cal_panel.pairs))
+        est_eval_sec_per_pair = max(PHASE1_5_EST_SEC_PER_PAIR_PRIMARY, cal_sec_per_pair * 1.35)
+        est_eval_s = est_eval_sec_per_pair * float(len(dev_micro_panel.pairs))
+        ok_eval, proj_eval = ledger.can_start_batch(
             "dev_micro_eval",
             elapsed_s=time.monotonic() - t_start,
-            est_batch_s=PHASE1_5_EST_SEC_PER_PAIR_PRIMARY * float(len(dev_micro_panel.pairs)),
+            est_batch_s=est_eval_s,
+        )
+        out_dir.mkdir(parents=True, exist_ok=True)
+        write_phase1_sanitized_json(
+            out_dir / "dev_micro_preflight_snapshot.json",
+            {
+                "schema": "phase1_5_dev_micro_preflight_snapshot_v1",
+                "mode": "gpu_run",
+                "run_profile": eff_mode,
+                "split_namespace": eff_ns,
+                "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "p0_micro": p0_micro,
+                "gpu_fork_parity": gpu_fork_parity,
+                "cal_wall_s": round(cal_wall_s, 3),
+                "cal_sec_per_pair": round(cal_sec_per_pair, 3),
+                "est_eval_sec_per_pair": round(est_eval_sec_per_pair, 3),
+                "est_eval_batch_s": round(est_eval_s, 3),
+                "eval_allowed": bool(ok_eval),
+                "eval_projected_usd": round(float(proj_eval), 6),
+                "stage_timings_s": dict(stage_timings_s),
+                "budget_ledger": ledger.to_dict(final_elapsed_s=time.monotonic() - t_start),
+            },
         )
         if not ok_eval:
             raise RuntimeError("BudgetLedger aborted before dev_micro_eval batch")
@@ -5863,6 +5978,7 @@ def run_phase1_5_diagnostic(
             )
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
+        _mark_stage("dev_micro_eval")
 
         rt_results = evaluate_per_space_rt(micro_recs, probe_bundle)
         donor_summary = aggregate_donor_and_control_metrics(micro_recs)
@@ -5875,6 +5991,11 @@ def run_phase1_5_diagnostic(
         )
         o3_ov = (donor_summary.get("oracle_3tier_summary") or {}).get("overall", {})
         tier1_ok = bool(o3_ov.get("tier1a_swap_consistent_pair_acc", 0.0) >= 0.75)
+        final_elapsed_s = max(0.0, time.monotonic() - t_start)
+        within_budget_and_wall = bool(
+            ledger.current_cost(final_elapsed_s) <= eff_budget + 1e-12
+            and (eff_wall is None or final_elapsed_s <= eff_wall + 1e-9)
+        )
         dev_micro_gates = {
             "contract_clean": contract_clean,
             "tier1a_oracle_passed": tier1_ok,
@@ -5882,7 +6003,7 @@ def run_phase1_5_diagnostic(
                 donor_summary["genuine_reused_intact_F_count"] == 0
                 and donor_summary["genuine_greedy_reused_count"] == 0
             ),
-            "within_budget_and_wall": bool(ledger.current_cost(time.monotonic() - t_start) <= eff_budget + 1e-12),
+            "within_budget_and_wall": within_budget_and_wall,
             "ready_for_clean_rerun": bool(contract_clean and tier1_ok),
         }
         pru_micro = evaluate_pru_decision_table(
@@ -5894,6 +6015,7 @@ def run_phase1_5_diagnostic(
             bf16_inv_passed=bool(p0_micro["bf16_inversion_drop_pp"] <= 2.0),
             contract_clean=contract_clean,
         )
+        _mark_stage("report_written")
         report = {
             "schema": "phase1_5_dev_micro_report_v1",
             "mode": "gpu_run",
@@ -5912,8 +6034,10 @@ def run_phase1_5_diagnostic(
             "donor_summary": donor_summary,
             "dev_micro_gates": dev_micro_gates,
             "pru_decision": pru_micro,
+            "cal_wall_s": round(cal_wall_s, 3),
+            "stage_timings_s": dict(stage_timings_s),
             "micro_pair_records": [_strip_heavy_states(r) for r in micro_recs],
-            "budget_ledger": ledger.to_dict(final_elapsed_s=time.monotonic() - t_start),
+            "budget_ledger": ledger.to_dict(final_elapsed_s=final_elapsed_s),
         }
         _write_reports(out_dir, report, report_basename=report_basename)
         return report
@@ -6018,12 +6142,18 @@ def run_phase1_5_diagnostic(
         device=device,
         freeze_all=True,
     )
-    model, tokenizer, emb_stats = _load_frozen_qwen35(model_id=model_id, revision=revision, device=device)
+    if preloaded_model is not None:
+        model = preloaded_model
+        tokenizer = preloaded_tokenizer
+        emb_stats = dict(preloaded_emb_stats) if preloaded_emb_stats is not None else _compute_embed_stats(model)
+    else:
+        model, tokenizer, emb_stats = _load_frozen_qwen35(model_id=model_id, revision=revision, device=device)
     model.eval()
     text_backbone = model.model.language_model
     lm_head = model.lm_head
     embed_layer = model.get_input_embeddings()
     text_cfg = getattr(getattr(model, "config", None), "text_config", None)
+    _mark_stage("host_ready")
 
     p0_p1_res = evaluate_p0_and_host_free_p1(
         dev_panel=dev_freq,
@@ -6032,6 +6162,7 @@ def run_phase1_5_diagnostic(
         run_stress=True,
         probe_train_split=ptrain_split,
     )
+    _mark_stage("p0_p1")
 
     gpu_fork_parity = _run_4way_parity_check_on_qwen(
         member=dev_freq.pairs[0].member_0,
@@ -6044,6 +6175,7 @@ def run_phase1_5_diagnostic(
         text_cfg=text_cfg,
         device=device,
     )
+    _mark_stage("4way_fork_parity")
 
     est_dev_s = PHASE1_5_EST_SEC_PER_PAIR_PRIMARY * float(len(dev_freq.pairs))
     ok_dev, _ = ledger.can_start_batch("dev", elapsed_s=time.monotonic() - t_start, est_batch_s=est_dev_s)
@@ -6073,8 +6205,10 @@ def run_phase1_5_diagnostic(
             torch.cuda.empty_cache()
     dev_wall_s = time.monotonic() - t_dev0
     sec_per_pair_greedy = dev_wall_s / max(1, len(dev_freq.pairs))
+    _mark_stage("dev_eval")
 
     probe_bundle = fit_per_space_probe_directions(dev_recs, suffix_cond="F")
+    _mark_stage("probe_fit")
 
     est_sealed_greedy_s = sec_per_pair_greedy * float(len(sealed_freq.pairs))
     ok_sealed_greedy, _ = ledger.can_start_batch(
@@ -6128,6 +6262,7 @@ def run_phase1_5_diagnostic(
         )
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+    _mark_stage("sealed_eval")
 
     rt_results = evaluate_per_space_rt(sealed_recs, probe_bundle)
     donor_summary = aggregate_donor_and_control_metrics(sealed_recs)
@@ -6246,6 +6381,7 @@ def run_phase1_5_diagnostic(
         else:
             amp_secondary_res["skipped_reason"] = f"projected_cost_${proj_amp:.4f}_exceeds_cap"
 
+    _mark_stage("report_written")
     report = {
         "schema": "phase1_5_host_spa_report_v1",
         "mode": "gpu_run",
@@ -6268,6 +6404,7 @@ def run_phase1_5_diagnostic(
         "training_unlock_checks": training_unlock_checks,
         "amp_secondary": amp_secondary_res,
         "pru_decision": pru_res,
+        "stage_timings_s": dict(stage_timings_s),
         "sealed_pair_records": [_strip_heavy_states(r) for r in sealed_recs],
         "dev_wall_s": round(dev_wall_s, 3),
         "budget_ledger": ledger.to_dict(final_elapsed_s=time.monotonic() - t_start),
@@ -6297,7 +6434,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
     return ap
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    preloaded_model: nn.Module | None = None,
+    preloaded_tokenizer: Any | None = None,
+    preloaded_emb_stats: Mapping[str, Any] | None = None,
+) -> int:
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     os.environ.setdefault("MKL_NUM_THREADS", "1")
     os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
@@ -6332,6 +6475,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         ckpt_path=str(args.ckpt_path),
         model_id=str(args.model_id),
         revision=str(args.revision),
+        preloaded_model=preloaded_model,
+        preloaded_tokenizer=preloaded_tokenizer,
+        preloaded_emb_stats=preloaded_emb_stats,
     )
     print(json.dumps({"mode": report["mode"], "run_profile": report.get("run_profile"), "pru": report["pru_decision"], "budget": report["budget_ledger"]}, indent=2))
     return 0
