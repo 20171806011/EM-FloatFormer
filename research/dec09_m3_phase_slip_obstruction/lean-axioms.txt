@@ -1,0 +1,8 @@
+'PhaseSlip.upwardThreshold' depends on axioms: [propext, Quot.sound]
+'PhaseSlip.downwardThreshold' depends on axioms: [propext, Quot.sound]
+'PhaseSlip.noBothSmallDrift' depends on axioms: [propext, Quot.sound]
+'PhaseSlip.adjacentChordEndpointGap' depends on axioms: [propext, Quot.sound]
+'PhaseSlip.targetWrongWrap' depends on axioms: [propext, Quot.sound]
+'PhaseSlip.noiseAliasClearsDenominator' depends on axioms: [propext, Quot.sound]
+'PhaseSlip.overlapAtLeastHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseSlip.querySumPaysOneWitness' depends on axioms: [propext, Quot.sound]
