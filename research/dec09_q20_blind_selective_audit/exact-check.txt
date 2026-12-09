@@ -1,0 +1,4 @@
+PASS 2100 sharp selective score intervals, 16800 endpoint worlds
+PASS equal-coverage one-label indistinguishable worlds: calibration gain ±1/32
+PASS independent same-parent receipt distinguishes; copying or unidentified coupling does not
+PASS one-stratum exact randomized minimax ≤1/20 at 170 pairs, not 169; boundary count 96
