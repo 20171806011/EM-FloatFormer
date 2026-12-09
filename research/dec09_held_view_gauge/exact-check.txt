@@ -1,0 +1,3 @@
+gauge-invariant exact Gaussian-rational transformations: 6144
+flat-power opposite closures: (0,1) (0,-1)
+equal anchors (0,2); different midpoint: (1,0) (-1,0)
