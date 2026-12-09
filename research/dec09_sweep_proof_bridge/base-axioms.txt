@@ -1,0 +1,9 @@
+'SweepBlocks.pair_from_two' does not depend on any axioms
+'SweepBlocks.second_neighbor' does not depend on any axioms
+'SweepBlocks.self_loop_forces_pair' does not depend on any axioms
+'SweepBlocks.loopless_forces_four_cycle' does not depend on any axioms
+'SweepBlocks.unordered_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBlocks.four_block_unitary' depends on axioms: [propext]
+'SweepBlocks.four_block_equal_balanced_gram' does not depend on any axioms
+'SweepBlocks.four_block_decisive_switch' depends on axioms: [propext]
+'SweepBlocks.one_imbalance_gap' depends on axioms: [propext, Quot.sound]
