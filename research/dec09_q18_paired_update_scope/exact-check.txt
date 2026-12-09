@@ -1,0 +1,7 @@
+opposite-side alias (1, -1): both=(Fraction(1, 32), Fraction(-1, 32)), true held B slopes +1/32 vs -1/32
+opposite-side alias (-1, 1): both=(Fraction(-1, 32), Fraction(1, 32)), true held B slopes +1/32 vs -1/32
+raw report / gauge checks=12500
+factorial subset ranks=16
+full adaptive-path-compatible aliases by ordered two-arm sequence=16
+bounded-error corners=1536; centered zero-fiber lattice checks=28210
+exact four-arm consistency checks=7203
