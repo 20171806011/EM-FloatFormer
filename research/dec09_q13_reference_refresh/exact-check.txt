@@ -1,0 +1,5 @@
+circular binomial posterior and no-wrap threshold: 459 exact time panels
+greedy signed-quality refresh versus integer optimum: 6138 exact chronological traces
+sequential all-citations success: 2660 exact Bellman panels
+bi-anchored history: 505 hypergeometric allocations; 4725 exact persistent-bias modulo guards
+simulated calibrated receipts only; no real observations, receiver or power test

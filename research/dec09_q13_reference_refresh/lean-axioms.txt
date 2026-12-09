@@ -1,0 +1,11 @@
+'incrInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'foldInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'countFromSegments' depends on axioms: [propext, Quot.sound]
+'completedGreedyCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointExponentStep' depends on axioms: [propext, Quot.sound]
+'noAnchorExponent' depends on axioms: [propext, Quot.sound]
+'zeroModulusSlipInvisible' depends on axioms: [propext]
+'oneSlipDistinct' depends on axioms: [propext, Quot.sound]
+'anchorPhaseRiskyFirstDistinct' does not depend on any axioms
+'twoAnchorsDoNotFixInterior' does not depend on any axioms
+'scheduleSeparationExample' does not depend on any axioms
