@@ -1,0 +1,6 @@
+directed exact-zero geometries: 6561 exhaustive profiles and attained inverse certificates
+directed rational heterogeneity: 1024 region checks and attained inverse certificates
+zero within-group: balanced rank two = 1/2; directed rank two = 950/181; same-block symmetric rank two = 50
+positive within-group: same rank one = 10000, same rank three = 10000/40401; balanced rank two <= 1/2, directed excludes 1
+balanced/directed and symmetry frontiers: 512 exact analytic instances; exclusion 9999/10000>2081/5000
+synthetic exact arithmetic only; no trained patch, RF acquisition, or energy run
