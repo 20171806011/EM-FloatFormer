@@ -1,0 +1,10 @@
+'ClockBits.successor_closed_all' depends on axioms: [propext, Quot.sound]
+'ClockBits.successor_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBits.cardinal_growth' depends on axioms: [propext, Quot.sound]
+'ClockBits.plus_period' depends on axioms: [propext]
+'ClockBits.short_arc_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBits.modular_representatives' depends on axioms: [propext]
+'ClockBits.span_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBits.interval_coding_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBits.exact_budget_256' does not depend on any axioms
+'ClockBits.example_pairs' does not depend on any axioms
