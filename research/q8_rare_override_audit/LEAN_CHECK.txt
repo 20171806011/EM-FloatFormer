@@ -1,0 +1,36 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Score
+'Q8RareAudit.centered_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.every_unbiased_is_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.tied_centers_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.centered_exact_all_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.hard_tie_prior_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.minimum_rare_override_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.exact_centered_tie_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Score
+building Design
+'Q8RareAudit.orthogonal_row_projection_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.pooled_hard_prior_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.reciprocal_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.reciprocal_allocation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.equal_small_override_budget_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.fair_override_unconstrained_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.uniform_risk_attains_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Design
+building Quota
+'Q8RareAudit.binary_finite_variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.binary_balanced_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.neyman_moment_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.fixed_quota_variance_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.fixed_quota_tied_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.quota_binary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.fixed_quota_and_independent_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Quota
+building Coupling
+'Q8RareAudit.feasible_pair_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.gain_not_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.onlyA_same_marginals_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q8RareAudit.paired_saturation_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Coupling
+rare overrides, quota risks and paired-claim fixtures byte-match
