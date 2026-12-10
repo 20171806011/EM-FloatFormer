@@ -1,0 +1,150 @@
+{
+  "distance_of_selected_disjoint_witness": {
+    "3": 72,
+    "4": 16,
+    "5": 187,
+    "6": 537
+  },
+  "exceptional_profiles": [
+    [
+      7,
+      11,
+      13
+    ],
+    [
+      7,
+      11,
+      14
+    ],
+    [
+      7,
+      13,
+      14
+    ],
+    [
+      11,
+      13,
+      14
+    ]
+  ],
+  "four_query_witness": {
+    "common_directions_for_all_four_triples": [],
+    "menus": [
+      [
+        48,
+        63
+      ],
+      [
+        80,
+        95
+      ],
+      [
+        96,
+        111
+      ],
+      [
+        112,
+        127
+      ]
+    ],
+    "queries": [
+      51,
+      83,
+      99,
+      115
+    ],
+    "three_query_codes": [
+      {
+        "matching_direction": 14,
+        "physical_normals": [
+          48,
+          80,
+          111
+        ],
+        "queries": [
+          51,
+          83,
+          99
+        ],
+        "raw_xors": [
+          3,
+          3,
+          12
+        ]
+      },
+      {
+        "matching_direction": 1,
+        "physical_normals": [
+          48,
+          80,
+          112
+        ],
+        "queries": [
+          51,
+          83,
+          115
+        ],
+        "raw_xors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "matching_direction": 1,
+        "physical_normals": [
+          48,
+          96,
+          112
+        ],
+        "queries": [
+          51,
+          99,
+          115
+        ],
+        "raw_xors": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "matching_direction": 1,
+        "physical_normals": [
+          80,
+          96,
+          112
+        ],
+        "queries": [
+          83,
+          99,
+          115
+        ],
+        "raw_xors": [
+          3,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "primary": {
+    "empty menu": 51,
+    "simplex": 4,
+    "two disjoint nonempty menus": 761
+  },
+  "profiles": 816,
+  "secondary_allowed_directions": {
+    "0": 187,
+    "6": 220,
+    "7": 136,
+    "8": 225,
+    "9": 48
+  },
+  "secondary_minimum_hitting_number": {
+    "2": 172,
+    "4": 187,
+    "5": 270
+  },
+  "total_allowed_directions": 4504
+}

@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+CPU canonical certificate, full hit census and example tables match
+building Packed
+replaying Packed
+building Leaf
+'M6Closure.every_control_lifts' does not depend on any axioms
+'M6Closure.whole_side_in_half' does not depend on any axioms
+'M6Closure.sides_are_hyperplanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6Closure.nonempty_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6Closure.full_side_not_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6Closure.affine_from_value_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6Closure.distinct_physical_slots' does not depend on any axioms
+'M6Closure.collision_refutes_leaf' does not depend on any axioms
+replaying Leaf
+building Census
+'M6Closure.weight_lookup' depends on axioms: [propext]
+'M6Closure.all_slices' depends on axioms: [propext]
+'M6Closure.valid_profile' depends on axioms: [propext, Quot.sound]
+'M6Closure.hard_pair_disjoint' depends on axioms: [propext, Quot.sound]
+'M6Closure.hard_at_both_ends' depends on axioms: [propext]
+'M6Closure.simplex_cut' depends on axioms: [propext, Quot.sound]
+'M6Closure.simplex_no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Census
+building Four
+'M6Closure.four_hard' depends on axioms: [propext]
+'M6Closure.exact_four_menus' depends on axioms: [propext]
+'M6Closure.triples_work' depends on axioms: [propext]
+'M6Closure.no_common_translation' depends on axioms: [propext]
+replaying Four
+checked four modules, nineteen printed mathematical declarations
