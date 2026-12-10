@@ -1,0 +1,126 @@
+{
+  "architecture": {
+    "c_complex": 64,
+    "c_real": 64,
+    "d_rel": 192,
+    "encoder_mode": "global_4layer",
+    "heads": 4,
+    "hidden": 2560,
+    "orth_mode": "joint",
+    "rho": 0.5
+  },
+  "audit_parent": "66e0fde2b5a08fe8061a71329b4749d36a8b65c1",
+  "data_seed": 202612100820,
+  "encoder_seed": 24101,
+  "measured_device": "cpu",
+  "native": "eff5d5f08f3f39185478efd8acab157f76599fcd",
+  "numpy": "2.3.5",
+  "results": {
+    "bf16": {
+      "bitwise": {
+        "metadata_token_bytes": true,
+        "mixed_spectral_token_bytes_identical": false,
+        "pre_mix_meta": true,
+        "pre_mix_raw": true,
+        "pre_mix_spectral": true,
+        "raw_token_bytes": true
+      },
+      "cell_counts": {
+        "A": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 16,
+          "raw_dsp_max_error_rad": 0.000844828,
+          "raw_dsp_recipient_within_pi4": 16
+        },
+        "B": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 16,
+          "raw_dsp_max_error_rad": 0.001424466,
+          "raw_dsp_recipient_within_pi4": 16
+        },
+        "C": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 0,
+          "raw_dsp_max_error_rad": 0.000844828,
+          "raw_dsp_recipient_within_pi4": 16
+        },
+        "D": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 0,
+          "raw_dsp_max_error_rad": 0.001424466,
+          "raw_dsp_recipient_within_pi4": 16
+        }
+      },
+      "changed_mixed_rows": {
+        "AC": 384,
+        "BD": 384
+      },
+      "difference_per_pair_h_frobenius_min": 0.014403518289327621,
+      "max_abs_change_in_recovered_s_at_fixed_iq": 0.0002682074555195868,
+      "max_abs_h_recovery_error": 0.0003209225833415985,
+      "max_relative_frobenius_error_recovered_s": 0.0006321646505966783,
+      "orthogonal_mixes": 6,
+      "raw_dsp_angle_bytes_identical_at_fixed_iq": true,
+      "relation_forwards": 2
+    },
+    "fp32": {
+      "bitwise": {
+        "metadata_token_bytes": true,
+        "mixed_spectral_token_bytes_identical": false,
+        "pre_mix_meta": true,
+        "pre_mix_raw": true,
+        "pre_mix_spectral": true,
+        "raw_token_bytes": true
+      },
+      "cell_counts": {
+        "A": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 16,
+          "raw_dsp_max_error_rad": 3.91e-07,
+          "raw_dsp_recipient_within_pi4": 16
+        },
+        "B": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 16,
+          "raw_dsp_max_error_rad": 2.65e-07,
+          "raw_dsp_recipient_within_pi4": 16
+        },
+        "C": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 0,
+          "raw_dsp_max_error_rad": 3.91e-07,
+          "raw_dsp_recipient_within_pi4": 16
+        },
+        "D": {
+          "canary_follows_h_donor": 16,
+          "canary_ties": 0,
+          "raw_dsp_h_donor_within_pi4": 0,
+          "raw_dsp_max_error_rad": 2.65e-07,
+          "raw_dsp_recipient_within_pi4": 16
+        }
+      },
+      "changed_mixed_rows": {
+        "AC": 384,
+        "BD": 384
+      },
+      "difference_per_pair_h_frobenius_min": 0.014403518289327621,
+      "max_abs_change_in_recovered_s_at_fixed_iq": 8.940696716308594e-08,
+      "max_abs_h_recovery_error": 1.4901161193847656e-07,
+      "max_relative_frobenius_error_recovered_s": 3.2138140682036465e-07,
+      "orthogonal_mixes": 6,
+      "raw_dsp_angle_bytes_identical_at_fixed_iq": true,
+      "relation_forwards": 2
+    }
+  },
+  "reverse_order_pairs": 8,
+  "synthetic_pairs": 16,
+  "torch": "2.8.0+cpu",
+  "weight_origin": "deterministic random initialization of native relational and legacy frontend; not trained; no weights loaded"
+}
