@@ -34,6 +34,12 @@ import traceback
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
+if __package__ in (None, ""):
+    _pkg_root = str(Path(__file__).resolve().parents[2])
+    if _pkg_root not in sys.path:
+        sys.path.insert(0, _pkg_root)
+    __package__ = "research.stage14_open_signal"
+
 from .colab_utils import repo_rel_posix, sanitize_for_hygiene, sanitize_log_file
 from .phase1_option_a_cpu_controls import STAGE14B_EXPECTED_SHA256
 from .public_datasets import default_external_cache_dir
@@ -1031,17 +1037,22 @@ def _execute_remote_phase1_5_impl(run_payload: Mapping[str, Any], *, work_vol: A
                 spa_argv = [str(x) for x in run_payload.get("spa_argv", [])]
                 prior_elapsed_s = max(0.0, time.monotonic() - t_container_start)
                 spa_argv.extend(["--prior-elapsed-s", f"{prior_elapsed_s:.3f}"])
+                disp_json_p = out_dir / f"dispatch_assertion_{action_tag}.json"
+                if disp_json_p.is_file() and "--dispatch-assertion-json" not in spa_argv:
+                    spa_argv.extend(["--dispatch-assertion-json", str(disp_json_p)])
+                receipt_content = run_payload.get("receipt_content")
+                if isinstance(receipt_content, Mapping) and "--receipt-path" not in spa_argv:
+                    staged_rcpt = out_dir / "staged_dev_micro_ready_receipt.json"
+                    write_sanitized_json(staged_rcpt, dict(receipt_content))
+                    spa_argv.extend(["--receipt-path", str(staged_rcpt)])
+                main_kw: dict[str, Any] = {}
                 if reused_host.get("model") is not None:
-                    overall_rc = int(
-                        p15_main(
-                            spa_argv,
-                            preloaded_model=reused_host["model"],
-                            preloaded_tokenizer=reused_host["tokenizer"],
-                            preloaded_emb_stats=reused_host.get("emb_stats"),
-                        )
-                    )
-                else:
-                    overall_rc = int(p15_main(spa_argv))
+                    main_kw["preloaded_model"] = reused_host["model"]
+                    main_kw["preloaded_tokenizer"] = reused_host["tokenizer"]
+                    main_kw["preloaded_emb_stats"] = reused_host.get("emb_stats")
+                if _module_accepts_kwarg(p15_main, "dispatch_summary"):
+                    main_kw["dispatch_summary"] = dispatch_res
+                overall_rc = int(p15_main(spa_argv, **main_kw))
             except Exception as exc:
                 print(f"[MODAL-PHASE1.5] Remote exception: {exc!r}", flush=True)
                 traceback.print_exc()
@@ -1115,6 +1126,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--app-name", type=str, default=DEFAULT_APP_NAME)
     ap.add_argument("--skip-billing-check", action="store_true")
     ap.add_argument("--force-sync-assets", action="store_true")
+    ap.add_argument("--receipt-path", type=str, default=None)
+    ap.add_argument("--declared-backend-pin", type=str, default="partial_fla_only")
     ap.add_argument("--dry-run", action="store_true")
     return ap
 
@@ -1202,6 +1215,12 @@ def _build_remote_spa_argv(args: argparse.Namespace) -> list[str]:
 
 
 def _run_modal_phase1_5(args: argparse.Namespace) -> int:
+    from .phase1_5_host_spa import (
+        PHASE1_5_DEFAULT_RECEIPT_FILENAME,
+        collect_phase1_5_provenance,
+        verify_clean_rerun_receipt,
+    )
+
     repo = Path(args.repo_root).resolve()
     out_dir = Path(args.out_dir)
     if not out_dir.is_absolute():
@@ -1214,7 +1233,40 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
     sub_action = str(args.sub_action)
     action_tag = f"{cfg['action_prefix']}_{sub_action}"
     spa_argv = _build_remote_spa_argv(args)
+    decl_pin = str(getattr(args, "declared_backend_pin", "partial_fla_only"))
+    if "--declared-backend-pin" not in spa_argv:
+        spa_argv.extend(["--declared-backend-pin", decl_pin])
     est_max_cost_usd = round(float(args.timeout_s) * RATE_USD_PER_S + OVERHEAD_USD, 6)
+
+    receipt_gate: dict[str, Any] | None = None
+    receipt_payload_for_remote: dict[str, Any] | None = None
+    if mode == "clean-rerun" and sub_action == "run_phase1_5":
+        receipt_arg = getattr(args, "receipt_path", None)
+        if receipt_arg:
+            rp = Path(str(receipt_arg))
+            if not rp.is_absolute():
+                rp = repo / rp
+        else:
+            rp = repo / "research" / "stage14_open_signal" / "results_phase1_5_dev_micro" / PHASE1_5_DEFAULT_RECEIPT_FILENAME
+        cur_prov = collect_phase1_5_provenance(
+            repo_root=repo,
+            model_id=PINNED_MODEL_ID,
+            revision=PINNED_REVISION,
+            split_namespace="phase1_5_clean_v2",
+            dev_split="phase1_5_v2_dev",
+            sealed_split="phase1_5_v2_sealed",
+            probe_train_split="phase1_5_v2_probe_train",
+            declared_backend_pin=decl_pin,
+            enforce_runtime_pins=False,
+        )
+        receipt_gate = verify_clean_rerun_receipt(rp, current_provenance=cur_prov)
+        if (not args.dry_run) and (not receipt_gate["passed"]):
+            raise RuntimeError(
+                f"Modal clean-rerun refused ($0.00 GPU spend): dev_micro receipt failed ({rp}): "
+                f"{receipt_gate.get('reason')}"
+            )
+        if receipt_gate["passed"] and rp.is_file():
+            receipt_payload_for_remote = json.loads(rp.read_text(encoding="utf-8"))
 
     if args.dry_run:
         plan = {
@@ -1246,6 +1298,7 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
             "retries": 0,
             "serialized": False,
             "include_source": False,
+            "receipt_gate": receipt_gate,
             "out_dir_rel": repo_rel_posix(out_dir, repo) if out_dir.is_relative_to(repo) else out_dir.name,
             "spa_argv": spa_argv,
         }
@@ -1306,6 +1359,7 @@ def _run_modal_phase1_5(args: argparse.Namespace) -> int:
         "model_id": PINNED_MODEL_ID,
         "revision": PINNED_REVISION,
         "spa_argv": spa_argv,
+        "receipt_content": receipt_payload_for_remote,
     }
     image = _build_phase1_5_modal_image(repo, modal_mod=modal_mod)
     app = modal_mod.App(args.app_name)
@@ -1407,4 +1461,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if __package__ in (None, "") or _modal_gpu_entry.__module__ != "research.stage14_open_signal.launch_modal_phase1_5":
+        _pkg_mod = importlib.import_module("research.stage14_open_signal.launch_modal_phase1_5")
+        raise SystemExit(_pkg_mod.main())
     raise SystemExit(main())

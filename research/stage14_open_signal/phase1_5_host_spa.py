@@ -35,10 +35,19 @@ import inspect
 import json
 import math
 import os
+import re
+import subprocess
+import sys
 import time
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Mapping, Sequence
+
+if __package__ in (None, ""):
+    _repo_root_boot = str(Path(__file__).resolve().parents[2])
+    if _repo_root_boot not in sys.path:
+        sys.path.insert(0, _repo_root_boot)
+    __package__ = "research.stage14_open_signal"
 
 import numpy as np
 import torch
@@ -130,6 +139,7 @@ from .stage15_train import (
     verify_clean_bypass_parity,
 )
 from .structured_eval import (
+    FREQ_UNIT_SCALES_HZ,
     FROZEN_ABSTENTION_REASONS,
     parse_and_validate_json_v1,
     score_structured_v1_example,
@@ -169,7 +179,18 @@ PHASE1_5_DEFAULT_RATE_USD_PER_S: float = 0.00030324
 PHASE1_5_DEFAULT_OVERHEAD_USD: float = 0.15
 PHASE1_5_MAX_REPORT_BYTES: int = 4 * 1024 * 1024
 PHASE1_5_MAX_GREEDY_TOKENS: int = 64
-PHASE1_5_EST_SEC_PER_PAIR_PRIMARY: float = 35.0
+PHASE1_5_EST_SEC_PER_PAIR_PRIMARY: float = 45.0
+PHASE1_5_EST_SEC_PER_PAIR_CAL: float = 12.0
+PHASE1_5_CLEAN_RERUN_WALL_CAP_S: float = 4080.0
+PHASE1_5_DEFAULT_RECEIPT_FILENAME: str = "dev_micro_ready_receipt.json"
+PHASE1_5_PROVENANCE_FILES: tuple[str, ...] = (
+    "phase1_5_host_spa.py",
+    "launch_modal_phase1_5.py",
+    "gated_lora.py",
+    "atomic_suite.py",
+    "structured_eval.py",
+    "stage14b_align.py",
+)
 
 PHASE1_5_STATE_SPACES: tuple[str, ...] = (
     "dn_rec",
@@ -404,6 +425,474 @@ class BudgetLedger:
 
 
 # ---------------------------------------------------------------------------
+# Provenance Freezing & Clean-Rerun Receipt Verification (§3.1.1 & §3.1.5)
+# ---------------------------------------------------------------------------
+
+
+def _sha256_file_bytes(path: Path) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as rf:
+        while True:
+            chunk = rf.read(4 * 1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _safe_git_metadata(repo_root: Path) -> dict[str, Any]:
+    head: str | None = None
+    dirty: bool | None = None
+    try:
+        cp_head = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if cp_head.returncode == 0 and (cp_head.stdout or "").strip():
+            head = cp_head.stdout.strip()
+        cp_st = subprocess.run(
+            ["git", "status", "--porcelain", "--", "research/stage14_open_signal"],
+            cwd=str(repo_root),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if cp_st.returncode == 0:
+            dirty = bool((cp_st.stdout or "").strip())
+    except Exception:
+        pass
+    return {"git_head": head, "git_dirty": dirty}
+
+
+def _collect_tokenizer_provenance(tokenizer: Any | None) -> dict[str, Any]:
+    if tokenizer is None:
+        return {
+            "available": False,
+            "vocab_size": None,
+            "eos_token_id": None,
+            "pad_token_id": None,
+            "chat_template_sha256": None,
+            "tokenizer_config_sha256": None,
+        }
+    vocab_size = getattr(tokenizer, "vocab_size", None)
+    if vocab_size is None:
+        try:
+            vocab_size = len(tokenizer)
+        except Exception:
+            vocab_size = None
+    eos_id = getattr(tokenizer, "eos_token_id", None)
+    pad_id = getattr(tokenizer, "pad_token_id", None)
+
+    chat_tpl = getattr(tokenizer, "chat_template", None)
+    if chat_tpl is None and hasattr(tokenizer, "apply_chat_template"):
+        try:
+            chat_tpl = str(
+                tokenizer.apply_chat_template(
+                    [{"role": "user", "content": "__PROVENANCE_PROBE__"}],
+                    tokenize=False,
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                )
+            )
+        except Exception:
+            chat_tpl = None
+    chat_tpl_sha = (
+        hashlib.sha256(str(chat_tpl).encode("utf-8")).hexdigest() if chat_tpl is not None else None
+    )
+
+    init_kwargs = getattr(tokenizer, "init_kwargs", None)
+    special_map = getattr(tokenizer, "special_tokens_map", None)
+    disk_hashes: dict[str, str] = {}
+    name_or_path = getattr(tokenizer, "name_or_path", None)
+    if isinstance(name_or_path, (str, Path)) and str(name_or_path).strip():
+        tok_dir = Path(str(name_or_path))
+        if tok_dir.is_dir():
+            for fn in ("tokenizer_config.json", "tokenizer.json", "special_tokens_map.json"):
+                fp = tok_dir / fn
+                if fp.is_file():
+                    disk_hashes[fn] = _sha256_file_bytes(fp)
+
+    cfg_canonical = json.dumps(
+        {
+            "class": type(tokenizer).__name__,
+            "vocab_size": int(vocab_size) if vocab_size is not None else None,
+            "eos_token_id": int(eos_id) if eos_id is not None else None,
+            "pad_token_id": int(pad_id) if pad_id is not None else None,
+            "chat_template_sha256": chat_tpl_sha,
+            "init_kwargs": init_kwargs if isinstance(init_kwargs, Mapping) else None,
+            "special_tokens_map": special_map if isinstance(special_map, Mapping) else None,
+            "disk_hashes": disk_hashes,
+        },
+        sort_keys=True,
+        default=str,
+    )
+    return {
+        "available": True,
+        "vocab_size": int(vocab_size) if vocab_size is not None else None,
+        "eos_token_id": int(eos_id) if eos_id is not None else None,
+        "pad_token_id": int(pad_id) if pad_id is not None else None,
+        "chat_template_sha256": chat_tpl_sha,
+        "tokenizer_config_sha256": hashlib.sha256(cfg_canonical.encode("utf-8")).hexdigest(),
+        "disk_hashes": disk_hashes,
+    }
+
+
+def _compute_panel_manifest_sha256(panels: Sequence[Phase1_5Panel | None]) -> str:
+    entries: list[list[Any]] = []
+    for pan in panels:
+        if pan is None:
+            continue
+        for p in pan.pairs:
+            entries.append(
+                [
+                    str(p.split),
+                    str(p.pair_id),
+                    str(p.stratum_id),
+                    str(p.member_0.example_id),
+                    str(p.member_1.example_id),
+                    str(p.member_0.gold_json),
+                    str(p.member_1.gold_json),
+                ]
+            )
+    entries.sort()
+    raw = json.dumps(entries, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def collect_phase1_5_provenance(
+    *,
+    repo_root: Path | None = None,
+    model_id: str = PINNED_MODEL_ID,
+    revision: str = PINNED_REVISION,
+    frontend_meta: Mapping[str, Any] | None = None,
+    emb_stats: Mapping[str, Any] | None = None,
+    tokenizer: Any | None = None,
+    model: nn.Module | None = None,
+    split_namespace: str = "",
+    dev_split: str | None = None,
+    sealed_split: str | None = None,
+    probe_train_split: str | None = None,
+    shuffle_seed: int = PHASE1_5_V2_SHUFFLE_SEED,
+    bootstrap_seed: int = PHASE1_5_V2_BOOTSTRAP_SEED,
+    filler_seed: int = PHASE1_5_V2_FILLER_SEED,
+    probe_fit_seed: int = PHASE1_5_V2_PROBE_FIT_SEED,
+    donor_seed: int = PHASE1_5_V2_DONOR_SEED,
+    panels: Sequence[Phase1_5Panel | None] = (),
+    dispatch_summary: Mapping[str, Any] | None = None,
+    dispatch_assertion_path: Path | str | None = None,
+    declared_backend_pin: str = "partial_fla_only",
+    dtype_name: str = "bfloat16",
+    enforce_runtime_pins: bool = False,
+    require_dispatch_observation: bool = False,
+) -> dict[str, Any]:
+    """Collect and optionally assert full Phase 1.5 provenance (code, ckpt, tokenizer, splits, kernels)."""
+    rr = (repo_root or Path(__file__).resolve().parents[2]).resolve()
+    s14_dir = Path(__file__).resolve().parent
+    code_hashes: dict[str, str] = {}
+    for fname in PHASE1_5_PROVENANCE_FILES:
+        fp = s14_dir / fname
+        if not fp.is_file():
+            fp = rr / "research" / "stage14_open_signal" / fname
+        if not fp.is_file():
+            raise FileNotFoundError(f"Required Phase 1.5 provenance source file missing: {fname}")
+        code_hashes[fname] = _sha256_file_bytes(fp)
+
+    git_meta = _safe_git_metadata(rr)
+
+    fe_meta_dict = dict(frontend_meta) if frontend_meta is not None else {}
+    fe_sha = str(fe_meta_dict.get("sha256") or STAGE14B_EXPECTED_SHA256)
+
+    tok_prov = _collect_tokenizer_provenance(tokenizer)
+    pair_manifest_sha = _compute_panel_manifest_sha256(panels)
+
+    disp_payload: Mapping[str, Any] | None = dispatch_summary
+    if disp_payload is None and dispatch_assertion_path is not None and str(dispatch_assertion_path).strip():
+        dp = Path(dispatch_assertion_path)
+        if not dp.is_file():
+            raise FileNotFoundError(f"Declared dispatch_assertion_path missing: {dp}")
+        disp_payload = json.loads(dp.read_text(encoding="utf-8"))
+
+    disp_eval: Mapping[str, Any] = {}
+    trace_sum: Mapping[str, Any] = {}
+    if isinstance(disp_payload, Mapping):
+        disp_eval = disp_payload.get("dispatch_eval", disp_payload) if isinstance(disp_payload.get("dispatch_eval", disp_payload), Mapping) else {}
+        trace_sum = disp_payload.get("trace_summary", {}) if isinstance(disp_payload.get("trace_summary", {}), Mapping) else {}
+
+    active_kernels = dict(disp_eval.get("active_fast_kernels") or trace_sum.get("active_fast_kernels") or {})
+    fast_stack_status = disp_eval.get("fast_stack_status") or trace_sum.get("fast_stack_status")
+    has_dispatch = bool(disp_payload is not None and (active_kernels or fast_stack_status is not None))
+
+    if has_dispatch:
+        cc_fn_fast = bool(active_kernels.get("causal_conv1d_fn", False))
+        cc_up_fast = bool(active_kernels.get("causal_conv1d_update", False))
+        fla_chunk_fast = bool(active_kernels.get("torch_chunk_gated_delta_rule", False))
+        fla_rec_fast = bool(active_kernels.get("torch_recurrent_gated_delta_rule", False))
+        causal_conv1d_fallback_active: bool | None = bool((not cc_fn_fast) or (not cc_up_fast))
+    else:
+        fla_chunk_fast = None  # type: ignore[assignment]
+        fla_rec_fast = None  # type: ignore[assignment]
+        causal_conv1d_fallback_active = None
+
+    try:
+        import transformers as _tf_mod
+
+        tf_ver = str(getattr(_tf_mod, "__version__", "unknown"))
+    except Exception:
+        tf_ver = "unavailable"
+
+    cuda_tf32 = bool(torch.backends.cuda.matmul.allow_tf32)
+    cudnn_tf32 = bool(torch.backends.cudnn.allow_tf32)
+    model_cfg = getattr(model, "config", None) if model is not None else None
+    attn_impl = (
+        getattr(model_cfg, "_attn_implementation", None)
+        or getattr(getattr(model_cfg, "text_config", None), "_attn_implementation", None)
+        or "unknown"
+    )
+
+    kernel_cfg = {
+        "torch_version": str(torch.__version__),
+        "transformers_version": tf_ver,
+        "dtype": str(dtype_name),
+        "cuda_allow_tf32": cuda_tf32,
+        "cudnn_allow_tf32": cudnn_tf32,
+        "attn_implementation": str(attn_impl),
+        "declared_backend_pin": str(declared_backend_pin),
+        "dispatch_observed": has_dispatch,
+        "fast_stack_status": fast_stack_status,
+        "active_fast_kernels": active_kernels,
+        "causal_conv1d_fallback_active": causal_conv1d_fallback_active,
+        "fla_chunk_fast": fla_chunk_fast,
+        "fla_recurrent_fast": fla_rec_fast,
+        "model_use_kernels": trace_sum.get("model_use_kernels"),
+    }
+
+    if enforce_runtime_pins:
+        if cuda_tf32 or cudnn_tf32:
+            raise RuntimeError(
+                f"TF32 must be disabled on live BF16 run (cuda_allow_tf32={cuda_tf32}, cudnn_allow_tf32={cudnn_tf32})"
+            )
+        if require_dispatch_observation and declared_backend_pin and not has_dispatch:
+            raise RuntimeError(
+                f"enforce_runtime_pins=True with declared_backend_pin={declared_backend_pin!r} "
+                "requires dispatch_summary or dispatch_assertion_path (dispatch_observed=False)"
+            )
+        if has_dispatch:
+            if declared_backend_pin and str(fast_stack_status) != str(declared_backend_pin):
+                raise RuntimeError(
+                    f"Kernel backend pin mismatch: declared {declared_backend_pin!r}, observed {fast_stack_status!r}"
+                )
+            if declared_backend_pin == "partial_fla_only":
+                if not (fla_chunk_fast and fla_rec_fast):
+                    raise RuntimeError(
+                        f"Expected FLA chunk/recurrent fast kernels active under partial_fla_only, got {active_kernels}"
+                    )
+                if cc_fn_fast or cc_up_fast or causal_conv1d_fallback_active is not True:
+                    raise RuntimeError(
+                        f"Declared partial_fla_only pin forbids active causal_conv1d fast kernels, got {active_kernels}"
+                    )
+            elif declared_backend_pin == "full_fast_stack":
+                if causal_conv1d_fallback_active or not (fla_chunk_fast and fla_rec_fast):
+                    raise RuntimeError(
+                        f"Declared full_fast_stack pin forbids fallback, got {active_kernels}"
+                    )
+
+    return {
+        "schema": "phase1_5_provenance_v1",
+        "provenance_ok": True,
+        "code_sha256": code_hashes,
+        "git_metadata": git_meta,
+        "checkpoint_and_model": {
+            "model_id": str(model_id),
+            "revision": str(revision),
+            "frontend_sha256": fe_sha,
+            "frontend_meta": fe_meta_dict,
+            "emb_stats": dict(emb_stats) if emb_stats is not None else None,
+        },
+        "tokenizer_provenance": tok_prov,
+        "split_and_seed_manifest": {
+            "split_namespace": str(split_namespace),
+            "dev_split": dev_split,
+            "sealed_split": sealed_split,
+            "probe_train_split": probe_train_split,
+            "shuffle_seed": int(shuffle_seed),
+            "bootstrap_seed": int(bootstrap_seed),
+            "filler_seed": int(filler_seed),
+            "probe_fit_seed": int(probe_fit_seed),
+            "donor_seed": int(donor_seed),
+            "pair_manifest_sha256": pair_manifest_sha,
+        },
+        "kernel_backend_config": kernel_cfg,
+    }
+
+
+def verify_clean_rerun_receipt(
+    receipt_path: Path | str,
+    *,
+    current_provenance: Mapping[str, Any] | None = None,
+    require_kernel_dispatch_match: bool = False,
+    check_current_tf32: bool = False,
+    expected_receipt_split_namespace: str | None = None,
+) -> dict[str, Any]:
+    """Verify dev_micro_ready_receipt.json exists, passed, and matches current provenance hashes."""
+    rp = Path(receipt_path)
+    if not rp.is_file():
+        return {
+            "passed": False,
+            "receipt_path": str(rp),
+            "reason": f"receipt_missing: {rp}",
+            "mismatches": ["receipt_missing"],
+        }
+    try:
+        rec = json.loads(rp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return {
+            "passed": False,
+            "receipt_path": str(rp),
+            "reason": f"receipt_unreadable_json: {exc}",
+            "mismatches": ["receipt_unreadable_json"],
+        }
+    if not isinstance(rec, Mapping):
+        return {
+            "passed": False,
+            "receipt_path": str(rp),
+            "reason": "receipt_not_mapping",
+            "mismatches": ["receipt_not_mapping"],
+        }
+
+    mismatches: list[str] = []
+    if rec.get("schema") != "phase1_5_clean_rerun_receipt_v1":
+        mismatches.append(f"schema:{rec.get('schema')!r}")
+    if rec.get("mode") != "gpu_run":
+        mismatches.append(f"mode:{rec.get('mode')!r}")
+    if rec.get("ready_for_clean_rerun") is not True:
+        mismatches.append("ready_for_clean_rerun_not_true")
+
+    r_prov = rec.get("provenance")
+    if not isinstance(r_prov, Mapping):
+        mismatches.append("missing_provenance")
+        return {
+            "passed": False,
+            "receipt_path": str(rp),
+            "reason": "missing_provenance",
+            "mismatches": mismatches,
+        }
+
+    r_ss_raw = r_prov.get("split_and_seed_manifest")
+    r_ss = r_ss_raw if isinstance(r_ss_raw, Mapping) else {}
+    if current_provenance is None and expected_receipt_split_namespace is not None:
+        exp_ns_only = str(expected_receipt_split_namespace)
+        if r_ss.get("split_namespace") != exp_ns_only:
+            mismatches.append("split_namespace")
+        if exp_ns_only == "phase1_5_v2_dev_micro" and r_ss.get("dev_split") != "phase1_5_v2_dev_micro":
+            mismatches.append("dev_split")
+        if r_ss.get("sealed_split") is not None:
+            mismatches.append("sealed_split")
+
+    if current_provenance is not None:
+        r_code = r_prov.get("code_sha256") or {}
+        c_code = current_provenance.get("code_sha256") or {}
+        for fn in PHASE1_5_PROVENANCE_FILES:
+            if not r_code.get(fn) or r_code.get(fn) != c_code.get(fn):
+                mismatches.append(f"code_sha256:{fn}")
+
+        r_cm = r_prov.get("checkpoint_and_model") or {}
+        c_cm = current_provenance.get("checkpoint_and_model") or {}
+        for key in ("model_id", "revision", "frontend_sha256"):
+            if r_cm.get(key) != c_cm.get(key):
+                mismatches.append(f"checkpoint_and_model:{key}")
+
+        r_tok = r_prov.get("tokenizer_provenance") or {}
+        c_tok = current_provenance.get("tokenizer_provenance") or {}
+        if c_tok.get("available"):
+            if r_tok.get("tokenizer_config_sha256") != c_tok.get("tokenizer_config_sha256"):
+                mismatches.append("tokenizer_config_sha256")
+            if r_tok.get("chat_template_sha256") != c_tok.get("chat_template_sha256"):
+                mismatches.append("chat_template_sha256")
+
+        r_k = r_prov.get("kernel_backend_config") or {}
+        c_k = current_provenance.get("kernel_backend_config") or {}
+        c_ss_raw = current_provenance.get("split_and_seed_manifest")
+        c_ss = c_ss_raw if isinstance(c_ss_raw, Mapping) else {}
+        if expected_receipt_split_namespace is not None:
+            exp_r_ns: Any = str(expected_receipt_split_namespace)
+            exp_r_dev: Any = (
+                "phase1_5_v2_dev_micro"
+                if exp_r_ns == "phase1_5_v2_dev_micro"
+                else c_ss.get("dev_split")
+            )
+        elif c_ss.get("split_namespace") == "phase1_5_clean_v2":
+            exp_r_ns = "phase1_5_v2_dev_micro"
+            exp_r_dev = "phase1_5_v2_dev_micro"
+        else:
+            exp_r_ns = c_ss.get("split_namespace")
+            exp_r_dev = c_ss.get("dev_split")
+        if r_ss.get("split_namespace") != exp_r_ns:
+            mismatches.append("split_namespace")
+        if r_ss.get("dev_split") != exp_r_dev:
+            mismatches.append("dev_split")
+        if r_ss.get("sealed_split") is not None:
+            mismatches.append("sealed_split")
+        for sk in ("shuffle_seed", "bootstrap_seed", "filler_seed", "probe_fit_seed", "donor_seed"):
+            if r_ss.get(sk) != c_ss.get(sk):
+                mismatches.append(f"split_seed:{sk}")
+        if r_k.get("declared_backend_pin") != c_k.get("declared_backend_pin"):
+            mismatches.append("declared_backend_pin")
+        if r_k.get("cuda_allow_tf32") or r_k.get("cudnn_allow_tf32"):
+            mismatches.append("receipt_tf32_enabled")
+        if check_current_tf32 and (c_k.get("cuda_allow_tf32") or c_k.get("cudnn_allow_tf32")):
+            mismatches.append("current_tf32_enabled")
+        if r_k.get("dispatch_observed") and c_k.get("dispatch_observed"):
+            for key in ("fast_stack_status", "causal_conv1d_fallback_active", "torch_version", "transformers_version"):
+                if r_k.get(key) != c_k.get(key):
+                    mismatches.append(f"kernel_backend:{key}")
+        elif require_kernel_dispatch_match and not r_k.get("dispatch_observed"):
+            mismatches.append("receipt_missing_dispatch_observed")
+
+    passed = len(mismatches) == 0
+    return {
+        "passed": passed,
+        "receipt_path": str(rp),
+        "reason": "ok" if passed else "; ".join(mismatches),
+        "mismatches": mismatches,
+        "receipt_timestamp_utc": rec.get("timestamp_utc"),
+        "measured_timings": rec.get("measured_timings"),
+    }
+
+
+def write_dev_micro_ready_receipt(
+    out_dir_or_path: Path,
+    *,
+    mode: str,
+    ready_for_clean_rerun: bool,
+    gate_verdict: str,
+    dev_micro_gates: Mapping[str, Any],
+    provenance: Mapping[str, Any],
+    measured_timings: Mapping[str, Any],
+) -> Path:
+    """Write versioned dev_micro_ready_receipt.json for clean-rerun preflight gating."""
+    receipt = {
+        "schema": "phase1_5_clean_rerun_receipt_v1",
+        "mode": str(mode),
+        "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "ready_for_clean_rerun": bool(ready_for_clean_rerun),
+        "gate_verdict": str(gate_verdict),
+        "dev_micro_gates": dict(dev_micro_gates),
+        "provenance": dict(provenance),
+        "measured_timings": dict(measured_timings),
+    }
+    target = Path(out_dir_or_path)
+    p = target if target.suffix.lower() == ".json" else (target / PHASE1_5_DEFAULT_RECEIPT_FILENAME)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    write_phase1_sanitized_json(p, receipt)
+    return p
+
+
+# ---------------------------------------------------------------------------
 # Data Structures & Disjoint Panel Generation
 # ---------------------------------------------------------------------------
 
@@ -442,6 +931,12 @@ class Phase1_5Member:
     amp: float
     snr_db: float
     page_rms: float
+    text_anchor_pre_prefix: str = ""
+    text_anchor_prompt: str = ""
+    text_anchor_gold_json: str = ""
+    text_anchor_targets: tuple[AtomicSlotTarget, ...] = ()
+    text_anchor_required_slots: tuple[str, ...] = ()
+    text_anchor_evidence: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -475,29 +970,78 @@ def _compute_page_rms(x: np.ndarray, n_valid: int) -> float:
     return float(np.sqrt(np.mean(np.abs(seg) ** 2)))
 
 
+def _serialize_phase1_5_gold_json(
+    targets: Sequence[AtomicSlotTarget],
+    evidence: Sequence[tuple[int, int]],
+    *,
+    fs_hz: float | None = None,
+    canonical_labels: bool = True,
+) -> str:
+    """Serialize Phase 1.5 gold JSON with ': ' separator to prevent BPE ':-' cross-sign merge."""
+    compact = _serialize_gold_json(targets, evidence, fs_hz=fs_hz, canonical_labels=canonical_labels)
+    obj = json.loads(compact)
+    return json.dumps(obj, separators=(", ", ": "))
+
+
+def _format_phase1_5_json_prompt(
+    task_instruction: str,
+    slot_specs: Sequence[tuple[str, str]],
+    *,
+    example_json: str,
+) -> str:
+    """Format Phase 1.5 JSON v1 prompt with exactly one valid legal JSON example (non-colliding)."""
+    slots_desc = ", ".join(f"{name} ({desc})" for name, desc in slot_specs)
+    return (
+        f"{task_instruction}\n"
+        f'Return exactly one raw JSON v1 object (no markdown, no extra text) with keys '
+        f'"v": 1, "items": [...], "evidence": [[start_sample, end_sample], ...] '
+        f"containing ordered slots: {slots_desc}. "
+        f'Use {{"slot": "<slot_name>", ...}} objects inside "items" (do NOT use the slot name as a dict key).\n'
+        f"Example valid JSON: {example_json}\n"
+        f'If physically unidentifiable, emit kind "abstain" with one frozen reason from '
+        f"{list(FROZEN_ABSTENTION_REASONS)}."
+    )
+
+
+def _freq_example_json(unit_choice: str) -> str:
+    ex_val: int | float = 1.2 if unit_choice == "kHz" else 1234
+    return json.dumps(
+        {
+            "v": 1,
+            "items": [{"slot": "freq_offset", "kind": "scalar", "value": ex_val, "unit": str(unit_choice)}],
+            "evidence": [[0, 1024]],
+        },
+        separators=(", ", ": "),
+    )
+
+
 def _make_freq_prompts(
     *,
     template_family: str,
     n_valid: int,
     unit_choice: str,
 ) -> tuple[str, str]:
+    ex_json = _freq_example_json(unit_choice)
     if template_family == "orig":
-        prompt_f = _format_json_prompt(
+        prompt_f = _format_phase1_5_json_prompt(
             f"Estimate the signed baseband frequency offset of the active complex signal on [0,{n_valid}) in {unit_choice}.",
             [("freq_offset", f'kind "scalar", unit "{unit_choice}"')],
+            example_json=ex_json,
         )
     else:
         prompt_f = (
             f"Determine the signed baseband carrier offset of the waveform active across samples 0 to {n_valid} in {unit_choice}.\n"
             f'Return exactly one raw JSON v1 object (no markdown, no extra text) with keys '
-            f'"v":1,"items":[...],"evidence":[[start_sample,end_sample],...] '
+            f'"v": 1, "items": [...], "evidence": [[start_sample, end_sample], ...] '
             f'containing ordered slots: freq_offset (kind "scalar", unit "{unit_choice}"). '
+            f'Use {{"slot": "freq_offset", ...}} inside "items" (never use the slot name as a dict key).\n'
+            f"Example valid JSON: {ex_json}\n"
             f'If physically unidentifiable, emit kind "abstain" with one frozen reason from '
             f"{list(FROZEN_ABSTENTION_REASONS)}."
         )
     prompt_c = (
         f"Signed frequency offset on [0,{n_valid}) in {unit_choice}. "
-        f'Emit raw JSON v1 ({{"v":1,"items":[{{"slot":"freq_offset","kind":"scalar","value":...,"unit":"{unit_choice}"}}],"evidence":[[0,{n_valid}]]}} or abstain).'
+        f'Emit raw JSON v1 ({{"v": 1, "items": [{{"slot": "freq_offset", "kind": "scalar", "value": ..., "unit": "{unit_choice}"}}], "evidence": [[0, {n_valid}]]}} or abstain).'
     )
     return prompt_f, prompt_c
 
@@ -510,37 +1054,82 @@ def _make_amp_prompts(
     on_b: int,
     off_b: int,
 ) -> tuple[str, str]:
+    ex_json = json.dumps(
+        {
+            "v": 1,
+            "items": [{"slot": "stronger", "kind": "choice", "value": "A"}],
+            "evidence": [[0, 512], [1024, 1536]],
+        },
+        separators=(", ", ": "),
+    )
     if template_family == "orig":
-        prompt_f = _format_json_prompt(
+        prompt_f = _format_phase1_5_json_prompt(
             f"Compare RMS amplitude of burst A [{on_a},{off_a}) and burst B [{on_b},{off_b}). "
             f"Which interval has larger RMS amplitude ('A' or 'B')?",
             [("stronger", 'kind "choice", value "A" or "B"')],
+            example_json=ex_json,
         )
     else:
         prompt_f = (
             f"Evaluate bursts at [{on_a},{off_a}) (A) and [{on_b},{off_b}) (B); state which burst carries greater RMS amplitude ('A' or 'B').\n"
             f'Return exactly one raw JSON v1 object (no markdown, no extra text) with keys '
-            f'"v":1,"items":[...],"evidence":[[start_sample,end_sample],...] '
+            f'"v": 1, "items": [...], "evidence": [[start_sample, end_sample], ...] '
             f'containing ordered slots: stronger (kind "choice", value "A" or "B"). '
+            f'Use {{"slot": "stronger", ...}} inside "items".\n'
+            f"Example valid JSON: {ex_json}\n"
             f'If physically unidentifiable, emit kind "abstain" with one frozen reason from '
             f"{list(FROZEN_ABSTENTION_REASONS)}."
         )
     prompt_c = (
         f"Compare RMS on [{on_a},{off_a}) vs [{on_b},{off_b}). "
-        f'Emit raw JSON v1 ({{"v":1,"items":[{{"slot":"stronger","kind":"choice","value":"A"|"B"}}],"evidence":[[{on_a},{off_a}],[{on_b},{off_b}]]}}).'
+        f'Emit raw JSON v1 ({{"v": 1, "items": [{{"slot": "stronger", "kind": "choice", "value": "A"|"B"}}], "evidence": [[{on_a}, {off_a}], [{on_b}, {off_b}]]}}).'
     )
     return prompt_f, prompt_c
 
 
 def _make_unchanged_fact_prompt(n_valid: int) -> tuple[str, str, tuple[AtomicSlotTarget, ...], tuple[str, ...]]:
-    prompt = _format_json_prompt(
-        f"Report the active sample count of the attached signal recording in samples.",
+    ex_json = json.dumps(
+        {
+            "v": 1,
+            "items": [{"slot": "active_samples", "kind": "count", "value": 1024}],
+            "evidence": [[0, 1024]],
+        },
+        separators=(", ", ": "),
+    )
+    prompt = _format_phase1_5_json_prompt(
+        f"Report the active sample count of the attached signal recording in samples (expected interval [0,{n_valid})).",
         [("active_samples", 'kind "count", non-negative integer')],
+        example_json=ex_json,
     )
     target = (AtomicSlotTarget(slot="active_samples", kind="count", value=int(n_valid)),)
     ev = ((0, int(n_valid)),)
-    gold = _serialize_gold_json(target, ev, canonical_labels=True)
+    gold = _serialize_phase1_5_gold_json(target, ev, canonical_labels=True)
     return prompt, gold, target, ("active_samples",)
+
+
+def _make_unchanged_text_anchor_bundle(
+    pair_num: int, n_valid: int
+) -> tuple[str, str, str, tuple[AtomicSlotTarget, ...], tuple[str, ...], tuple[tuple[int, int], ...]]:
+    """Dev-set text-anchored invariant query solvable by intact frozen host pre- and post-swap."""
+    tag = f"CH_DEV_{(pair_num % 16) + 1:02d}"
+    pre_prefix = f"Session channel_tag: {tag}. Preserve this session channel_tag across any signal updates.\n"
+    ex_json = json.dumps(
+        {
+            "v": 1,
+            "items": [{"slot": "channel_tag", "kind": "choice", "value": "CH_EX_00"}],
+            "evidence": [[0, 1024]],
+        },
+        separators=(", ", ": "),
+    )
+    prompt = _format_phase1_5_json_prompt(
+        f"Report the exact session channel_tag string stated before the signal recording, using evidence [[0,{n_valid}]].",
+        [("channel_tag", 'kind "choice", exact string tag')],
+        example_json=ex_json,
+    )
+    target = (AtomicSlotTarget(slot="channel_tag", kind="choice", value=tag),)
+    ev = ((0, int(n_valid)),)
+    gold = _serialize_phase1_5_gold_json(target, ev, canonical_labels=True)
+    return pre_prefix, prompt, gold, target, ("channel_tag",), ev
 
 
 def _unchanged_gold_evidence(mem: Phase1_5Member) -> tuple[tuple[int, int], ...]:
@@ -646,9 +1235,57 @@ def generate_phase1_5_frequency_suite(
                 nu1 = -nu0
                 pol0, pol1 = pol_sign, -pol_sign
             else:
-                # Donor-compatible same-sign pair: |nu0 - nu1| > 2/64
-                nu_lo = float(rng.uniform(0.05, 0.14))
-                nu_hi = float(rng.uniform(0.22, 0.39))
+                # Donor-compatible same-sign pair: |nu0 - nu1| > 2/64 AND equal canonical digit width
+                fs_scale = fs_hz * scale
+                nu_min, nu_max = 0.05, 0.39
+                v_mid = 0.20 * fs_scale
+                d_cand = math.floor(math.log10(max(v_mid, 1e-9)))
+                best_bounds = (nu_min, nu_max)
+                best_width = 0.0
+                for dec_exp in (d_cand - 1, d_cand, d_cand + 1):
+                    lo_b = max(nu_min, (10.0**dec_exp) / fs_scale)
+                    hi_b = min(nu_max, (10.0 ** (dec_exp + 1) - 1e-6) / fs_scale)
+                    if hi_b - lo_b > best_width:
+                        best_width = hi_b - lo_b
+                        best_bounds = (lo_b, hi_b)
+                b_lo, b_hi = best_bounds
+                span = b_hi - b_lo
+                if span > _SAME_SIGN_MIN_DELTA_NU + 0.04:
+                    lo_hi = b_lo + 0.35 * span
+                    hi_lo = b_hi - 0.35 * span
+                    if hi_lo - lo_hi <= _SAME_SIGN_MIN_DELTA_NU + 0.01:
+                        lo_hi = b_lo + 0.25 * span
+                        hi_lo = b_hi - 0.25 * span
+                    nu_lo = float(rng.uniform(b_lo, lo_hi))
+                    nu_hi = float(rng.uniform(hi_lo, b_hi))
+                    for _attempt in range(24):
+                        t_lo = AtomicSlotTarget(
+                            slot="freq_offset",
+                            kind="scalar",
+                            value=(float(pol_sign) * nu_lo * fs_hz) * scale,
+                            unit=unit_choice,
+                            quantity="signed_freq_offset",
+                            tol_abs=tol_hz,
+                            require_sign=True,
+                        )
+                        t_hi = AtomicSlotTarget(
+                            slot="freq_offset",
+                            kind="scalar",
+                            value=(float(pol_sign) * nu_hi * fs_hz) * scale,
+                            unit=unit_choice,
+                            quantity="signed_freq_offset",
+                            tol_abs=tol_hz,
+                            require_sign=True,
+                        )
+                        s_lo_str = str(_format_canonical_scalar(float(t_lo.value), t_lo, fs_hz=fs_hz))
+                        s_hi_str = str(_format_canonical_scalar(float(t_hi.value), t_hi, fs_hz=fs_hz))
+                        if len(s_lo_str) == len(s_hi_str) and abs(nu_hi - nu_lo) > _SAME_SIGN_MIN_DELTA_NU + 0.005:
+                            break
+                        nu_lo = float(rng.uniform(b_lo, lo_hi))
+                        nu_hi = float(rng.uniform(hi_lo, b_hi))
+                else:
+                    nu_lo = float(rng.uniform(0.05, 0.14))
+                    nu_hi = float(rng.uniform(0.22, 0.39))
                 if k % 2 == 0:
                     nu0 = float(pol_sign) * nu_hi
                     nu1 = float(pol_sign) * nu_lo
@@ -699,9 +1336,13 @@ def generate_phase1_5_frequency_suite(
                 unit_choice=unit_choice,
             )
             unch_prompt, unch_gold, unch_targets, unch_slots = _make_unchanged_fact_prompt(n_valid)
+            ta_prefix, ta_prompt, ta_gold, ta_targets, ta_slots, ta_ev = _make_unchanged_text_anchor_bundle(
+                pair_num, n_valid
+            )
             ev = ((0, n_valid),)
             pid = f"{pid_prefix}_freq_{pair_num:05d}"
             pg_id = f"{pg_prefix}_freq_{pair_num:05d}"
+            freq_ex_json = _freq_example_json(unit_choice)
 
             def _build_member(
                 m_idx: int,
@@ -723,12 +1364,13 @@ def generate_phase1_5_frequency_suite(
                         require_sign=True,
                     ),
                 )
-                gold = _serialize_gold_json(targ, ev, fs_hz=fs_hz, canonical_labels=True)
+                gold = _serialize_phase1_5_gold_json(targ, ev, fs_hz=fs_hz, canonical_labels=True)
                 s_val_fmt = _format_canonical_scalar(val_unit, targ[0], fs_hz=fs_hz)
-                oracle_prompt = _format_json_prompt(
+                oracle_prompt = _format_phase1_5_json_prompt(
                     f"Given measured signed baseband frequency offset {s_val_fmt} {unit_choice} on [0,{n_valid}), "
-                    f"report the offset in {unit_choice}.",
+                    f"report the exact signed offset in {unit_choice} with evidence [[0,{n_valid}]].",
                     [("freq_offset", f'kind "scalar", unit "{unit_choice}"')],
+                    example_json=freq_ex_json,
                 )
                 return Phase1_5Member(
                     example_id=f"{pid}_m{m_idx}{ex_suffix}",
@@ -763,6 +1405,12 @@ def generate_phase1_5_frequency_suite(
                     amp=amp,
                     snr_db=snr_db,
                     page_rms=_compute_page_rms(wav, n_valid),
+                    text_anchor_pre_prefix=ta_prefix,
+                    text_anchor_prompt=ta_prompt,
+                    text_anchor_gold_json=ta_gold,
+                    text_anchor_targets=ta_targets,
+                    text_anchor_required_slots=ta_slots,
+                    text_anchor_evidence=ta_ev,
                 )
 
             m0 = _build_member(0, nu0, pol0, x0)
@@ -943,9 +1591,20 @@ def generate_phase1_5_amplitude_suite(
                 off_b=off_b,
             )
             unch_prompt, unch_gold, unch_targets, unch_slots = _make_unchanged_fact_prompt(n)
+            ta_prefix, ta_prompt, ta_gold, ta_targets, ta_slots, ta_ev = _make_unchanged_text_anchor_bundle(
+                pair_num, n
+            )
             ev = ((on_a, off_a), (on_b, off_b))
             pid = f"{pid_prefix}_amp_{pair_num:05d}"
             pg_id = f"{pg_prefix}_amp_{pair_num:05d}"
+            amp_ex_json = json.dumps(
+                {
+                    "v": 1,
+                    "items": [{"slot": "stronger", "kind": "choice", "value": "A"}],
+                    "evidence": [[0, 512], [1024, 1536]],
+                },
+                separators=(", ", ": "),
+            )
 
             def _build_amp_member(
                 m_idx: int,
@@ -956,10 +1615,11 @@ def generate_phase1_5_amplitude_suite(
             ) -> Phase1_5Member:
                 choice_str = "A" if pol_val > 0 else "B"
                 targ = (AtomicSlotTarget(slot="stronger", kind="choice", value=choice_str),)
-                gold = _serialize_gold_json(targ, ev, canonical_labels=True)
-                oracle_prompt = _format_json_prompt(
+                gold = _serialize_phase1_5_gold_json(targ, ev, canonical_labels=True)
+                oracle_prompt = _format_phase1_5_json_prompt(
                     f"Given measured RMS amplitude ordering stronger={choice_str} between [{on_a},{off_a}) and [{on_b},{off_b}), report stronger ('A' or 'B').",
                     [("stronger", 'kind "choice", value "A" or "B"')],
+                    example_json=amp_ex_json,
                 )
                 return Phase1_5Member(
                     example_id=f"{pid}_m{m_idx}{ex_suffix}",
@@ -994,6 +1654,12 @@ def generate_phase1_5_amplitude_suite(
                     amp=base_amp,
                     snr_db=snr_db,
                     page_rms=_compute_page_rms(wav, n),
+                    text_anchor_pre_prefix=ta_prefix,
+                    text_anchor_prompt=ta_prompt,
+                    text_anchor_gold_json=ta_gold,
+                    text_anchor_targets=ta_targets,
+                    text_anchor_required_slots=ta_slots,
+                    text_anchor_evidence=ta_ev,
                 )
 
             m0 = _build_amp_member(0, pol0, x0)
@@ -1618,12 +2284,15 @@ def _collect_cache_ptrs_and_storages(
     for idx, layer in enumerate(cache.layers):
         if idx in full_attn_layers:
             for tens in (layer.keys, layer.values):
-                ptrs.append((int(tens.data_ptr()), int(tens.untyped_storage().data_ptr())))
+                if torch.is_tensor(tens):
+                    ptrs.append((int(tens.data_ptr()), int(tens.untyped_storage().data_ptr())))
         else:
-            c0 = layer.conv_states[0]
-            r0 = layer.recurrent_states[0]
-            ptrs.append((int(c0.data_ptr()), int(c0.untyped_storage().data_ptr())))
-            ptrs.append((int(r0.data_ptr()), int(r0.untyped_storage().data_ptr())))
+            c0 = layer.conv_states[0] if getattr(layer, "conv_states", None) else None
+            r0 = layer.recurrent_states[0] if getattr(layer, "recurrent_states", None) else None
+            if torch.is_tensor(c0):
+                ptrs.append((int(c0.data_ptr()), int(c0.untyped_storage().data_ptr())))
+            if torch.is_tensor(r0):
+                ptrs.append((int(r0.data_ptr()), int(r0.untyped_storage().data_ptr())))
     return ptrs
 
 
@@ -1874,6 +2543,8 @@ def compare_full_cache_snapshots(
     if set(fa_a.keys()) != set(fa_b.keys()) or set(dn_a.keys()) != set(dn_b.keys()):
         return {
             "full_cache_equal": False,
+            "required_cache_fields_present": False,
+            "all_caches_finite": False,
             "seq_length_equal": False,
             "layers_equal": False,
             "pre_signal_kv_equal": False,
@@ -1893,15 +2564,28 @@ def compare_full_cache_snapshots(
             "per_layer_max_abs": {},
         }
 
-    def _pair_diff(ta: torch.Tensor | None, tb: torch.Tensor | None) -> tuple[bool, float]:
+    required_fields_present = bool(fa_a or dn_a)
+    all_caches_finite = True
+
+    def _pair_diff(ta: torch.Tensor | None, tb: torch.Tensor | None, *, required: bool = True) -> tuple[bool, float]:
+        nonlocal required_fields_present, all_caches_finite
         if ta is None or tb is None:
+            if required:
+                required_fields_present = False
+                return False, float("inf")
             return (True, 0.0) if (ta is None and tb is None) else (False, float("inf"))
         if ta.shape != tb.shape:
             return False, float("inf")
         if ta.numel() == 0:
             return True, 0.0
+        if not (bool(torch.isfinite(ta).all().item()) and bool(torch.isfinite(tb).all().item())):
+            all_caches_finite = False
+            return False, float("nan")
         eq = bool(torch.equal(ta, tb))
         mx = float((ta.float() - tb.float()).abs().max().item())
+        if not math.isfinite(mx):
+            all_caches_finite = False
+            return False, float("nan")
         return eq, mx
 
     pre_eq, old_eq, new_eq, full_eq = True, True, True, True
@@ -1914,8 +2598,8 @@ def compare_full_cache_snapshots(
     for idx in sorted(fa_a.keys()):
         ka, va = fa_a[idx]["keys"], fa_a[idx]["values"]
         kb, vb = fa_b[idx]["keys"], fa_b[idx]["values"]
-        eq_k, mx_k = _pair_diff(ka, kb)
-        eq_v, mx_v = _pair_diff(va, vb)
+        eq_k, mx_k = _pair_diff(ka, kb, required=True)
+        eq_v, mx_v = _pair_diff(va, vb, required=True)
         layer_eq = eq_k and eq_v
         layer_mx = _nan_max(mx_k, mx_v)
         full_eq = full_eq and layer_eq
@@ -1928,8 +2612,8 @@ def compare_full_cache_snapshots(
         t_b = int(kb.shape[2]) if (kb is not None and kb.ndim >= 3) else 0
         if s0 > 0:
             if kv_3d:
-                eq_pk, mx_pk = _pair_diff(ka[:, :, :s0, :], kb[:, :, :s0, :])
-                eq_pv, mx_pv = _pair_diff(va[:, :, :s0, :], vb[:, :, :s0, :])
+                eq_pk, mx_pk = _pair_diff(ka[:, :, :s0, :], kb[:, :, :s0, :], required=True)
+                eq_pv, mx_pv = _pair_diff(va[:, :, :s0, :], vb[:, :, :s0, :], required=True)
                 pre_eq = pre_eq and eq_pk and eq_pv
                 pre_max = _nan_max(pre_max, mx_pk, mx_pv)
             elif not layer_eq:
@@ -1937,8 +2621,8 @@ def compare_full_cache_snapshots(
                 pre_max = _nan_max(pre_max, float("inf"))
         if s1 > s0:
             if kv_3d:
-                eq_ok, mx_ok = _pair_diff(ka[:, :, s0:s1, :], kb[:, :, s0:s1, :])
-                eq_ov, mx_ov = _pair_diff(va[:, :, s0:s1, :], vb[:, :, s0:s1, :])
+                eq_ok, mx_ok = _pair_diff(ka[:, :, s0:s1, :], kb[:, :, s0:s1, :], required=True)
+                eq_ov, mx_ov = _pair_diff(va[:, :, s0:s1, :], vb[:, :, s0:s1, :], required=True)
                 old_eq = old_eq and eq_ok and eq_ov
                 old_max = _nan_max(old_max, mx_ok, mx_ov)
             elif not layer_eq:
@@ -1946,8 +2630,8 @@ def compare_full_cache_snapshots(
                 old_max = _nan_max(old_max, float("inf"))
         if max(t_a, t_b) > s1:
             if kv_3d:
-                eq_nk, mx_nk = _pair_diff(ka[:, :, s1:, :], kb[:, :, s1:, :])
-                eq_nv, mx_nv = _pair_diff(va[:, :, s1:, :], vb[:, :, s1:, :])
+                eq_nk, mx_nk = _pair_diff(ka[:, :, s1:, :], kb[:, :, s1:, :], required=True)
+                eq_nv, mx_nv = _pair_diff(va[:, :, s1:, :], vb[:, :, s1:, :], required=True)
                 new_eq = new_eq and eq_nk and eq_nv
                 new_max = _nan_max(new_max, mx_nk, mx_nv)
             elif not layer_eq:
@@ -1960,8 +2644,8 @@ def compare_full_cache_snapshots(
 
     for idx in sorted(dn_a.keys()):
         da, db = dn_a[idx], dn_b[idx]
-        eq_c, mx_c = _pair_diff(da["conv_state"], db["conv_state"])
-        eq_r, mx_r = _pair_diff(da["recurrent_state"], db["recurrent_state"])
+        eq_c, mx_c = _pair_diff(da["conv_state"], db["conv_state"], required=True)
+        eq_r, mx_r = _pair_diff(da["recurrent_state"], db["recurrent_state"], required=True)
         f_eq = (
             _coerce_slot0_bool(da.get("has_previous_state")) == _coerce_slot0_bool(db.get("has_previous_state"))
             and bool(da.get("record_past", False)) == bool(db.get("record_past", False))
@@ -1979,10 +2663,21 @@ def compare_full_cache_snapshots(
             diverged_layers.append(int(idx))
 
     full_cache_equal = bool(
-        seq_len_equal and full_eq and pre_eq and old_eq and new_eq and dn_conv_eq and dn_rec_eq and dn_flags_eq
+        required_fields_present
+        and all_caches_finite
+        and seq_len_equal
+        and full_eq
+        and pre_eq
+        and old_eq
+        and new_eq
+        and dn_conv_eq
+        and dn_rec_eq
+        and dn_flags_eq
     )
     return {
         "full_cache_equal": full_cache_equal,
+        "required_cache_fields_present": bool(required_fields_present),
+        "all_caches_finite": bool(all_caches_finite),
         "seq_length_equal": bool(seq_len_equal),
         "layers_equal": True,
         "pre_signal_kv_equal": bool(pre_eq),
@@ -2004,6 +2699,14 @@ def compare_full_cache_snapshots(
 
 
 def _resolve_backbone_layers_and_norm(text_backbone: nn.Module) -> tuple[Any | None, nn.Module | None]:
+    for direct_owner in (
+        text_backbone,
+        getattr(text_backbone, "language_model", None),
+        getattr(text_backbone, "model", None),
+        getattr(getattr(text_backbone, "model", None), "language_model", None),
+    ):
+        if direct_owner is not None and hasattr(direct_owner, "layers"):
+            return direct_owner.layers, getattr(direct_owner, "norm", None)
     root = getattr(text_backbone, "tiny", text_backbone)
     for owner in (
         getattr(getattr(root, "model", None), "language_model", None),
@@ -2057,6 +2760,172 @@ def _compare_session_meta(meta_a: Mapping[str, Any], meta_b: Mapping[str, Any]) 
     return True
 
 
+def _normalize_1d_pos_matches(pos_t: torch.Tensor, cp_1d: torch.Tensor) -> bool:
+    """Verify 1D/2D/3D (mRoPE) position_ids match 1D cache_position exactly along sequence axis."""
+    cp_flat = cp_1d.detach().cpu().to(dtype=torch.int64).reshape(-1)
+    pos_cpu = pos_t.detach().cpu().to(dtype=torch.int64)
+    n = int(cp_flat.numel())
+    if n == 0 or pos_cpu.shape[-1] != n:
+        return False
+    rows = pos_cpu.reshape(-1, n)
+    return all(bool(torch.equal(rows[i], cp_flat)) for i in range(int(rows.shape[0])))
+
+
+def _verify_4way_trace_positions_and_masks(
+    trace: Mapping[str, Any],
+    *,
+    expected_ranges: Sequence[tuple[int, int]],
+    total_len: int,
+) -> dict[str, Any]:
+    """Validate backbone + decoder-layer cache_position, position_ids, and mask geometry."""
+    calls = list(trace.get("calls") or [])
+    layer_calls_map: Mapping[int, list[dict[str, Any]]] = trace.get("layer_calls") or {}
+    expected_full = torch.arange(0, total_len, dtype=torch.int64)
+
+    bb_pos = trace.get("position_ids")
+    bb_pos_ok = True if bb_pos is None else _normalize_1d_pos_matches(bb_pos, expected_full)
+
+    # Backbone 2D attention_mask check across calls (cumulative length on segmented paths)
+    bb_mask_ok = True
+    if calls:
+        if len(calls) != len(expected_ranges):
+            bb_mask_ok = False
+        else:
+            for c_obj, (_s, e_idx) in zip(calls, expected_ranges):
+                am_sh = c_obj.get("attention_mask_shape")
+                am_sum = c_obj.get("attention_mask_sum")
+                if am_sh is not None and (tuple(am_sh) != (1, int(e_idx)) or am_sum != int(e_idx)):
+                    bb_mask_ok = False
+                    break
+
+    bb_cp_observed = bool(calls) and all(bool(c.get("cache_position_present", False)) for c in calls)
+    layer_cp_observed = False
+    layer_cp_exact = True
+    layer_pos_matches_cp = True
+    layer_mask_ok = True
+    layer_signatures: dict[int, list[tuple[Any, ...]]] = {}
+
+    if layer_calls_map:
+        layer_cp_observed = True
+        for li in sorted(layer_calls_map.keys()):
+            l_calls = layer_calls_map[li]
+            sigs: list[tuple[Any, ...]] = []
+            if len(l_calls) != len(expected_ranges):
+                layer_cp_exact = False
+                layer_mask_ok = False
+            cp_parts: list[torch.Tensor] = []
+            for idx_c, lc in enumerate(l_calls):
+                cp_t = lc.get("cache_position")
+                pos_t = lc.get("position_ids")
+                if cp_t is None:
+                    layer_cp_observed = False
+                    layer_cp_exact = False
+                else:
+                    cp_1d = cp_t.reshape(-1).to(dtype=torch.int64)
+                    cp_parts.append(cp_1d)
+                    if idx_c < len(expected_ranges):
+                        s_exp, e_exp = expected_ranges[idx_c]
+                        exp_seg = torch.arange(s_exp, e_exp, dtype=torch.int64)
+                        if not bool(torch.equal(cp_1d, exp_seg)):
+                            layer_cp_exact = False
+                    if pos_t is not None and not _normalize_1d_pos_matches(pos_t, cp_1d):
+                        layer_pos_matches_cp = False
+
+                # Expected attention/causal mask checks at layer forward
+                if idx_c < len(expected_ranges):
+                    s_exp, e_exp = expected_ranges[idx_c]
+                    seg_len = int(e_exp - s_exp)
+                    am_sh = lc.get("attention_mask_shape")
+                    am_sum = lc.get("attention_mask_sum")
+                    if am_sh is not None:
+                        if len(am_sh) == 2:
+                            if tuple(am_sh) != (1, int(e_exp)) or am_sum != int(e_exp):
+                                layer_mask_ok = False
+                        elif len(am_sh) == 4 and tuple(am_sh[-2:]) != (seg_len, int(e_exp)):
+                            layer_mask_ok = False
+                    cm_sh = lc.get("causal_mask_shape")
+                    if cm_sh is not None and len(cm_sh) == 4 and tuple(cm_sh[-2:]) != (seg_len, int(e_exp)):
+                        layer_mask_ok = False
+
+                sigs.append(
+                    (
+                        lc.get("seq_len"),
+                        lc.get("attention_mask_shape"),
+                        lc.get("attention_mask_sum"),
+                        lc.get("causal_mask_shape"),
+                        lc.get("causal_mask_dtype"),
+                        lc.get("causal_mask_sum"),
+                        bool(lc.get("has_causal_mask", False)),
+                    )
+                )
+            layer_signatures[int(li)] = sigs
+            if cp_parts:
+                cp_cat = torch.cat(cp_parts, dim=0)
+                if not bool(torch.equal(cp_cat, expected_full)):
+                    layer_cp_exact = False
+            else:
+                layer_cp_exact = False
+    else:
+        layer_cp_exact = bb_cp_observed
+
+    cache_position_observed = bool(layer_cp_observed or bb_cp_observed)
+    positions_ok = bool(
+        bb_pos_ok
+        and (layer_cp_exact if layer_calls_map else True)
+        and (layer_pos_matches_cp if layer_calls_map else True)
+    )
+    return {
+        "cache_position_observed": cache_position_observed,
+        "layer_cache_position_observed": bool(layer_cp_observed),
+        "layer_cache_position_exact": bool(layer_cp_exact),
+        "layer_pos_matches_cache_pos": bool(layer_pos_matches_cp),
+        "backbone_mask_ok": bool(bb_mask_ok),
+        "layer_mask_ok": bool(layer_mask_ok),
+        "positions_ok": positions_ok,
+        "layer_signatures": layer_signatures,
+    }
+
+
+def _cache_snapshot_integrity(snap: Mapping[str, Any] | None) -> tuple[bool, bool]:
+    """Check (required_fields_present, all_finite) on a single extract_full_cache_snapshot dict."""
+    if snap is None:
+        return False, False
+    fa = snap.get("full_attn") or {}
+    dn = snap.get("deltanet") or {}
+    if not fa and not dn:
+        return False, False
+    req_ok = True
+    fin_ok = True
+    for entry in fa.values():
+        k_t = entry.get("keys")
+        v_t = entry.get("values")
+        if k_t is None or v_t is None:
+            req_ok = False
+        else:
+            if not (bool(torch.isfinite(k_t).all().item()) and bool(torch.isfinite(v_t).all().item())):
+                fin_ok = False
+    for entry in dn.values():
+        c_t = entry.get("conv_state")
+        r_t = entry.get("recurrent_state")
+        if c_t is None or r_t is None:
+            req_ok = False
+        else:
+            if not (bool(torch.isfinite(c_t).all().item()) and bool(torch.isfinite(r_t).all().item())):
+                fin_ok = False
+    return req_ok, fin_ok
+
+
+def _safe_mask_sum(m: Any) -> int | float | None:
+    if not torch.is_tensor(m):
+        return None
+    if m.dtype == torch.bool or not m.is_floating_point():
+        return int(m.sum().item())
+    if not bool(torch.isfinite(m).all().item()):
+        return None
+    s = float(m.float().sum().item())
+    return int(s) if s.is_integer() else s
+
+
 def _run_4way_single_case(
     *,
     case_name: str,
@@ -2101,6 +2970,7 @@ def _run_4way_single_case(
         trace: dict[str, Any] = {
             "active": True,
             "calls": [],
+            "layer_calls": {},
             "layers": {},
             "pre_norm": [],
             "post_norm": [],
@@ -2118,7 +2988,7 @@ def _run_4way_single_case(
                     {
                         "position_ids": pos.detach().cpu().clone() if torch.is_tensor(pos) else None,
                         "attention_mask_shape": tuple(am.shape) if torch.is_tensor(am) else None,
-                        "attention_mask_sum": int(am.sum().item()) if torch.is_tensor(am) else None,
+                        "attention_mask_sum": _safe_mask_sum(am),
                         "cache_position_present": cp is not None,
                         "cache_position": cp.detach().cpu().clone() if torch.is_tensor(cp) else None,
                     }
@@ -2126,7 +2996,7 @@ def _run_4way_single_case(
 
             handles.append(text_backbone.register_forward_pre_hook(_bb_pre_hook, with_kwargs=True))
 
-            if layers_mod is not None:
+            if layers_mod is not None and len(layers_mod) > 0:
                 for l_idx, l_mod in enumerate(layers_mod):
                     def _mk_lhook(li: int):
                         def _lhook(_mod: Any, _inp: Any, out: Any) -> None:
@@ -2138,22 +3008,46 @@ def _run_4way_single_case(
                         return _lhook
                     handles.append(l_mod.register_forward_hook(_mk_lhook(l_idx)))
 
-                if full_attn_layers:
-                    first_fa = min(full_attn_layers)
-                    if 0 <= first_fa < len(layers_mod):
-                        def _fa_pre(_mod: Any, _args: Any, kw: Mapping[str, Any]) -> None:
+                first_fa = min(full_attn_layers) if full_attn_layers else None
+                hooked_pre_layers: set[int] = {0}
+                if first_fa is not None and 0 <= first_fa < len(layers_mod):
+                    hooked_pre_layers.add(first_fa)
+                for pre_li in sorted(hooked_pre_layers):
+                    def _mk_lpre(li: int):
+                        def _lpre(_mod: Any, args: Any, kw: Mapping[str, Any]) -> None:
                             if not trace["active"]:
                                 return
-                            cm = kw.get("causal_mask", kw.get("attention_mask"))
-                            if torch.is_tensor(cm):
-                                trace["causal_masks"].append(
-                                    {
-                                        "shape": tuple(cm.shape),
-                                        "dtype": str(cm.dtype),
-                                        "sum": float(cm.float().sum().item()),
-                                    }
-                                )
-                        handles.append(layers_mod[first_fa].register_forward_pre_hook(_fa_pre, with_kwargs=True))
+                            hs = kw.get("hidden_states", args[0] if args else None)
+                            seq_l = int(hs.shape[1]) if torch.is_tensor(hs) and hs.ndim >= 2 else None
+                            cp = kw.get("cache_position")
+                            pos = kw.get("position_ids")
+                            am = kw.get("attention_mask")
+                            cm = kw.get("causal_mask", am)
+                            trace["layer_calls"].setdefault(li, []).append(
+                                {
+                                    "layer_idx": int(li),
+                                    "seq_len": seq_l,
+                                    "cache_position": cp.detach().cpu().clone() if torch.is_tensor(cp) else None,
+                                    "position_ids": pos.detach().cpu().clone() if torch.is_tensor(pos) else None,
+                                    "attention_mask_shape": tuple(am.shape) if torch.is_tensor(am) else None,
+                                    "attention_mask_sum": _safe_mask_sum(am),
+                                    "has_causal_mask": bool(torch.is_tensor(cm)),
+                                    "causal_mask_shape": tuple(cm.shape) if torch.is_tensor(cm) else None,
+                                    "causal_mask_dtype": str(cm.dtype) if torch.is_tensor(cm) else None,
+                                    "causal_mask_sum": float(cm.float().sum().item()) if (torch.is_tensor(cm) and (not cm.is_floating_point() or bool(torch.isfinite(cm).all().item()))) else None,
+                                }
+                            )
+                            if (first_fa is not None and li == first_fa) or (first_fa is None and li == 0):
+                                if torch.is_tensor(cm):
+                                    trace["causal_masks"].append(
+                                        {
+                                            "shape": tuple(cm.shape),
+                                            "dtype": str(cm.dtype),
+                                            "sum": float(cm.float().sum().item()) if (not cm.is_floating_point() or bool(torch.isfinite(cm).all().item())) else None,
+                                        }
+                                    )
+                        return _lpre
+                    handles.append(layers_mod[pre_li].register_forward_pre_hook(_mk_lpre(pre_li), with_kwargs=True))
 
             if norm_mod is not None:
                 def _nhook(_mod: Any, args: Any, out: Any) -> None:
@@ -2177,6 +3071,7 @@ def _run_4way_single_case(
         post_norm_cat = torch.cat(trace["post_norm"], dim=1) if trace["post_norm"] else None
         return res, {
             "calls": trace["calls"],
+            "layer_calls": trace["layer_calls"],
             "position_ids": pos_cat,
             "layers": layer_cats,
             "pre_norm": pre_norm_cat,
@@ -2355,21 +3250,40 @@ def _run_4way_single_case(
                 len([p[1] for p in all_ptrs_s]) == len({p[1] for p in all_ptrs_s})
                 and len([p[1] for p in all_ptrs_p]) == len({p[1] for p in all_ptrs_p})
             )
+            cmp_fp = compare_full_cache_snapshots(pre_s_cache, post_fp_cache, sig_start=sig_start, sig_end=sig_end)
+            cmp_fc = compare_full_cache_snapshots(pre_s_cache, post_fc_cache, sig_start=sig_start, sig_end=sig_end)
+            cmp_fa = compare_full_cache_snapshots(pre_p_cache, post_fa_cache, sig_start=sig_start, sig_end=sig_end)
+            cmp_root = compare_full_cache_snapshots(pre_s_cache, after_s_cache, sig_start=sig_start, sig_end=sig_end)
+            cmp_fp_inv = compare_full_cache_snapshots(pre_p_cache, after_p_cache, sig_start=sig_start, sig_end=sig_end)
             pre_clone_eq_post_clone = bool(
-                compare_full_cache_snapshots(pre_s_cache, post_fp_cache, sig_start=sig_start, sig_end=sig_end)["full_cache_equal"]
-                and compare_full_cache_snapshots(pre_s_cache, post_fc_cache, sig_start=sig_start, sig_end=sig_end)["full_cache_equal"]
-                and compare_full_cache_snapshots(pre_p_cache, post_fa_cache, sig_start=sig_start, sig_end=sig_end)["full_cache_equal"]
+                cmp_fp["full_cache_equal"]
+                and cmp_fc["full_cache_equal"]
+                and cmp_fa["full_cache_equal"]
                 and _compare_session_meta(pre_s_meta, post_fp_meta)
                 and _compare_session_meta(pre_s_meta, post_fc_meta)
                 and _compare_session_meta(pre_p_meta, post_fa_meta)
             )
             root_invariant = bool(
-                compare_full_cache_snapshots(pre_s_cache, after_s_cache, sig_start=sig_start, sig_end=sig_end)["full_cache_equal"]
+                cmp_root["full_cache_equal"]
                 and _compare_session_meta(pre_s_meta, after_s_meta)
             )
             fork_p_invariant = bool(
-                compare_full_cache_snapshots(pre_p_cache, after_p_cache, sig_start=sig_start, sig_end=sig_end)["full_cache_equal"]
+                cmp_fp_inv["full_cache_equal"]
                 and _compare_session_meta(pre_p_meta, after_p_meta)
+            )
+            intermediate_req_ok = bool(
+                cmp_fp.get("required_cache_fields_present", False)
+                and cmp_fc.get("required_cache_fields_present", False)
+                and cmp_fa.get("required_cache_fields_present", False)
+                and cmp_root.get("required_cache_fields_present", False)
+                and cmp_fp_inv.get("required_cache_fields_present", False)
+            )
+            intermediate_finite_ok = bool(
+                cmp_fp.get("all_caches_finite", False)
+                and cmp_fc.get("all_caches_finite", False)
+                and cmp_fa.get("all_caches_finite", False)
+                and cmp_root.get("all_caches_finite", False)
+                and cmp_fp_inv.get("all_caches_finite", False)
             )
             return {
                 "h_all": h_all.detach().float().cpu(),
@@ -2382,6 +3296,8 @@ def _run_4way_single_case(
                 "pre_clone_eq_post_clone": pre_clone_eq_post_clone,
                 "root_invariant": root_invariant,
                 "fork_p_invariant": fork_p_invariant,
+                "intermediate_req_ok": intermediate_req_ok,
+                "intermediate_finite_ok": intermediate_finite_ok,
                 "session": fork_a,
             }
         return _run_with_hooks(_fn)
@@ -2465,15 +3381,34 @@ def _run_4way_single_case(
 
     paths = {1: (p1, t1), 2: (p2, t2), 3: (p3, t3), 4: (p4, t4)}
     expected_pos = torch.arange(0, total_len, dtype=torch.int64).unsqueeze(0)
+    expected_full_ranges = [(0, total_len)]
+    expected_seg_ranges = [(0, s_len), (s_len, s_len + p_len)] + (
+        [(s_len + p_len, total_len)] if has_lcp else []
+    )
+    trace_checks = {
+        1: _verify_4way_trace_positions_and_masks(t1, expected_ranges=expected_full_ranges, total_len=total_len),
+        2: _verify_4way_trace_positions_and_masks(t2, expected_ranges=expected_full_ranges, total_len=total_len),
+        3: _verify_4way_trace_positions_and_masks(t3, expected_ranges=expected_seg_ranges, total_len=total_len),
+        4: _verify_4way_trace_positions_and_masks(t4, expected_ranges=expected_seg_ranges, total_len=total_len),
+    }
     resolved_pos_ok: dict[int, bool] = {}
     for pid_num, (_p, tr) in paths.items():
         pos_t = tr["position_ids"]
-        resolved_pos_ok[pid_num] = True if pos_t is None else bool(torch.equal(pos_t, expected_pos))
+        bb_ok = True if pos_t is None else _normalize_1d_pos_matches(pos_t, expected_pos)
+        resolved_pos_ok[pid_num] = bool(bb_ok and trace_checks[pid_num]["positions_ok"])
     pos_3_vs_4 = (
         True
         if (t3["position_ids"] is None and t4["position_ids"] is None)
         else (t3["position_ids"] is not None and t4["position_ids"] is not None and bool(torch.equal(t3["position_ids"], t4["position_ids"])))
     )
+    if t3["layer_calls"] or t4["layer_calls"]:
+        pos_3_vs_4 = bool(
+            pos_3_vs_4
+            and trace_checks[3]["layer_cache_position_observed"]
+            and trace_checks[4]["layer_cache_position_observed"]
+            and trace_checks[3]["layer_cache_position_exact"]
+            and trace_checks[4]["layer_cache_position_exact"]
+        )
 
     def _segment_of_pos(pos_idx: int | None) -> str | None:
         if pos_idx is None:
@@ -2578,10 +3513,71 @@ def _run_4way_single_case(
             "cache_comparison": cache_cmp,
         }
 
+    def _path_outputs_finite(p_obj: Mapping[str, Any]) -> bool:
+        return bool(
+            torch.isfinite(p_obj["h_all"]).all().item()
+            and torch.isfinite(p_obj["logits_all"]).all().item()
+            and torch.isfinite(p_obj["logits_last"]).all().item()
+        )
+
+    def _agg_max(vals: Sequence[float]) -> float:
+        out = 0.0
+        for v in vals:
+            vf = float(v)
+            if not math.isfinite(vf):
+                return float("nan") if math.isnan(vf) else float("inf")
+            if vf > out:
+                out = vf
+        return out
+
     pair_comparisons = {f"{i}_vs_{j}": _compare_pair(i, j) for (i, j) in ((1, 2), (2, 3), (1, 3), (1, 4), (2, 4), (3, 4))}
     c34 = pair_comparisons["3_vs_4"]
-    cache_34 = c34["cache_comparison"] or {"full_cache_equal": False}
+    cache_34 = c34["cache_comparison"] or {
+        "full_cache_equal": False,
+        "required_cache_fields_present": False,
+        "all_caches_finite": False,
+    }
     meta_34_ok = _compare_session_meta(p3["meta"], p4["meta"])
+    req_3, fin_3 = _cache_snapshot_integrity(p3.get("cache_snap"))
+    req_4, fin_4 = _cache_snapshot_integrity(p4.get("cache_snap"))
+    required_cache_fields_34 = bool(
+        cache_34.get("required_cache_fields_present", False)
+        and p4.get("intermediate_req_ok", False)
+        and req_3
+        and req_4
+    )
+    all_finite_34 = bool(
+        _path_outputs_finite(p3)
+        and _path_outputs_finite(p4)
+        and cache_34.get("all_caches_finite", False)
+        and p4.get("intermediate_finite_ok", False)
+        and fin_3
+        and fin_4
+        and math.isfinite(float(c34["hidden_max_abs_all_tokens"]))
+        and math.isfinite(float(c34["pre_rmsnorm_max_abs_all_tokens"]))
+        and math.isfinite(float(c34["logits_max_abs_all_tokens"]))
+        and math.isfinite(float(c34["margin_max_abs_diff"]))
+        and math.isfinite(float(c34["full_ll_max_abs_diff"]))
+    )
+    cache_pos_observed_34 = bool(
+        trace_checks[3]["cache_position_observed"]
+        and trace_checks[4]["cache_position_observed"]
+        and (
+            not (t3["layer_calls"] or t4["layer_calls"])
+            or (trace_checks[3]["layer_cache_position_observed"] and trace_checks[4]["layer_cache_position_observed"])
+        )
+    )
+    layer_mask_and_offset_ok_34 = bool(
+        trace_checks[3]["backbone_mask_ok"]
+        and trace_checks[4]["backbone_mask_ok"]
+        and trace_checks[3]["layer_mask_ok"]
+        and trace_checks[4]["layer_mask_ok"]
+        and trace_checks[3]["layer_cache_position_exact"]
+        and trace_checks[4]["layer_cache_position_exact"]
+        and trace_checks[3]["layer_pos_matches_cache_pos"]
+        and trace_checks[4]["layer_pos_matches_cache_pos"]
+        and trace_checks[3]["layer_signatures"] == trace_checks[4]["layer_signatures"]
+    )
     same_seg_passed = bool(
         p4["ptrs_disjoint"]
         and p4["storages_disjoint"]
@@ -2589,10 +3585,14 @@ def _run_4way_single_case(
         and p4["fork_p_invariant"]
         and p4["pre_clone_eq_post_clone"]
         and cache_34.get("full_cache_equal", False)
+        and required_cache_fields_34
+        and all_finite_34
         and meta_34_ok
         and pos_3_vs_4
         and resolved_pos_ok[3]
         and resolved_pos_ok[4]
+        and cache_pos_observed_34
+        and layer_mask_and_offset_ok_34
         and c34["hidden_max_abs_all_tokens"] <= 1e-5
         and c34["pre_rmsnorm_max_abs_all_tokens"] <= 1e-5
         and c34["logits_max_abs_all_tokens"] <= 1e-5
@@ -2602,14 +3602,39 @@ def _run_4way_single_case(
     )
 
     fvs_pairs = [pair_comparisons[k] for k in ("1_vs_2", "2_vs_3", "1_vs_3", "1_vs_4", "2_vs_4")]
-    fvs_h_max = max(pc["hidden_max_abs_all_tokens"] for pc in fvs_pairs)
-    fvs_pre_max = max(pc["pre_rmsnorm_max_abs_all_tokens"] for pc in fvs_pairs)
-    fvs_l_max = max(pc["logits_max_abs_all_tokens"] for pc in fvs_pairs)
-    fvs_m_max = max(pc["margin_max_abs_diff"] for pc in fvs_pairs)
-    fvs_ll_max = max(pc["full_ll_max_abs_diff"] for pc in fvs_pairs)
+    fvs_h_max = _agg_max([pc["hidden_max_abs_all_tokens"] for pc in fvs_pairs])
+    fvs_pre_max = _agg_max([pc["pre_rmsnorm_max_abs_all_tokens"] for pc in fvs_pairs])
+    fvs_l_max = _agg_max([pc["logits_max_abs_all_tokens"] for pc in fvs_pairs])
+    fvs_m_max = _agg_max([pc["margin_max_abs_diff"] for pc in fvs_pairs])
+    fvs_ll_max = _agg_max([pc["full_ll_max_abs_diff"] for pc in fvs_pairs])
     fvs_flips = sum(int(bool(pc["decision_flip"])) for pc in fvs_pairs)
     fvs_pos_match = all(resolved_pos_ok.values())
-    fvs_passed = bool(fvs_h_max <= 0.1 and fvs_l_max <= 0.5 and fvs_flips == 0 and fvs_pos_match)
+    _req_2, fin_2 = _cache_snapshot_integrity(p2.get("cache_snap"))
+    fvs_all_finite = bool(
+        _path_outputs_finite(p1)
+        and _path_outputs_finite(p2)
+        and _path_outputs_finite(p3)
+        and _path_outputs_finite(p4)
+        and fin_2
+        and fin_3
+        and fin_4
+        and math.isfinite(fvs_h_max)
+        and math.isfinite(fvs_l_max)
+        and math.isfinite(fvs_m_max)
+        and math.isfinite(fvs_ll_max)
+    )
+    fvs_passed = bool(
+        fvs_all_finite
+        and fvs_h_max <= 0.1
+        and fvs_l_max <= 0.5
+        and fvs_flips == 0
+        and fvs_pos_match
+    )
+    causal_contract_scope = (
+        "cross_path_equivalent"
+        if (same_seg_passed and fvs_passed)
+        else ("segmented_path_only" if same_seg_passed else "invalid")
+    )
 
     # Clean heavy session objects before returning
     p3.pop("session", None)
@@ -2627,15 +3652,23 @@ def _run_4way_single_case(
         "latched_equal": bool(p3["meta"]["latched"] == p4["meta"]["latched"]),
         "resolved_positions_equal": bool(pos_3_vs_4 and resolved_pos_ok[3] and resolved_pos_ok[4]),
         "resolved_positions_match_full": bool(fvs_pos_match),
-        "cache_position_observed": any(
-            any(c["cache_position_present"] for c in tr["calls"]) for _, tr in paths.values()
-        ),
+        "cache_position_observed": bool(cache_pos_observed_34),
+        "layer_mask_and_offset_ok": bool(layer_mask_and_offset_ok_34),
+        "required_cache_fields_present": bool(required_cache_fields_34),
+        "all_finite": bool(all_finite_34),
+        "fork_integrity_ok": bool(same_seg_passed),
+        "full_segment_equivalence_ok": bool(fvs_passed),
+        "causal_contract_scope": causal_contract_scope,
         "causal_mask_samples": {str(k): tr["causal_masks"][:2] for k, (_, tr) in paths.items() if tr["causal_masks"]},
         "pair_comparisons": pair_comparisons,
         "same_segment_fork_parity": {
             "passed": same_seg_passed,
             "full_cache_equal": bool(cache_34.get("full_cache_equal", False)),
-            "bitwise_equal": bool(c34["hidden_max_abs_all_tokens"] == 0.0 and c34["logits_max_abs_all_tokens"] == 0.0),
+            "required_cache_fields_present": bool(required_cache_fields_34),
+            "all_finite": bool(all_finite_34),
+            "cache_position_observed": bool(cache_pos_observed_34),
+            "layer_mask_and_offset_ok": bool(layer_mask_and_offset_ok_34),
+            "bitwise_equal": bool(all_finite_34 and c34["hidden_max_abs_all_tokens"] == 0.0 and c34["logits_max_abs_all_tokens"] == 0.0),
             "hidden_max_abs_diff": float(c34["hidden_max_abs_all_tokens"]),
             "pre_rmsnorm_max_abs_diff": float(c34["pre_rmsnorm_max_abs_all_tokens"]),
             "logits_max_abs_diff": float(c34["logits_max_abs_all_tokens"]),
@@ -2647,6 +3680,7 @@ def _run_4way_single_case(
         },
         "full_vs_segmented_arithmetic": {
             "passed": fvs_passed,
+            "all_finite": bool(fvs_all_finite),
             "hidden_max_abs_diff": float(fvs_h_max),
             "pre_rmsnorm_max_abs_diff": float(fvs_pre_max),
             "logits_max_abs_diff": float(fvs_l_max),
@@ -2746,47 +3780,97 @@ def verify_4way_fork_parity_ladder(
     p3a_h, p3a_l, p4a_h, p4a_l = rep_refs[swap_c]
     case_results.append(r_43)
 
+    def _agg_ladder_max(vals: Sequence[float]) -> float:
+        out = 0.0
+        for v in vals:
+            vf = float(v)
+            if not math.isfinite(vf):
+                return float("nan") if math.isnan(vf) else float("inf")
+            if vf > out:
+                out = vf
+        return out
+
+    rep_3_h = float((p3a_h - p3b_h).abs().max().item())
+    rep_3_l = float((p3a_l - p3b_l).abs().max().item())
+    rep_4_h = float((p4a_h - p4b_h).abs().max().item())
+    rep_4_l = float((p4a_l - p4b_l).abs().max().item())
+    order_invariant_ok = bool(
+        torch.isfinite(p3a_h).all().item()
+        and torch.isfinite(p3b_h).all().item()
+        and torch.isfinite(p4a_h).all().item()
+        and torch.isfinite(p4b_h).all().item()
+        and torch.isfinite(p3a_l).all().item()
+        and torch.isfinite(p3b_l).all().item()
+        and torch.isfinite(p4a_l).all().item()
+        and torch.isfinite(p4b_l).all().item()
+        and math.isfinite(rep_3_h)
+        and math.isfinite(rep_3_l)
+        and math.isfinite(rep_4_h)
+        and math.isfinite(rep_4_l)
+        and rep_3_h <= 1e-5
+        and rep_3_l <= 1e-5
+        and rep_4_h <= 1e-5
+        and rep_4_l <= 1e-5
+    )
     repeatability = {
-        "repeat_3_hidden_max_abs": float((p3a_h - p3b_h).abs().max().item()),
-        "repeat_3_logits_max_abs": float((p3a_l - p3b_l).abs().max().item()),
-        "repeat_4_hidden_max_abs": float((p4a_h - p4b_h).abs().max().item()),
-        "repeat_4_logits_max_abs": float((p4a_l - p4b_l).abs().max().item()),
+        "repeat_3_hidden_max_abs": rep_3_h,
+        "repeat_3_logits_max_abs": rep_3_l,
+        "repeat_4_hidden_max_abs": rep_4_h,
+        "repeat_4_logits_max_abs": rep_4_l,
+        "order_invariant": order_invariant_ok,
     }
 
+    same_seg_passed_all = bool(
+        all(bool(r["same_segment_fork_parity"]["passed"]) for r in case_results)
+        and order_invariant_ok
+    )
     same_seg_all = {
-        "passed": all(bool(r["same_segment_fork_parity"]["passed"]) for r in case_results),
+        "passed": same_seg_passed_all,
         "ptrs_disjoint": all(bool(r["ptrs_disjoint"]) for r in case_results),
         "storages_disjoint": all(bool(r["storages_disjoint"]) for r in case_results),
         "root_invariant": all(bool(r["root_invariant"]) for r in case_results),
         "fork_p_invariant": all(bool(r["fork_p_invariant"]) for r in case_results),
         "pre_clone_eq_post_clone": all(bool(r["pre_clone_eq_post_clone"]) for r in case_results),
         "full_cache_equal": all(bool(r["same_segment_fork_parity"]["full_cache_equal"]) for r in case_results),
+        "required_cache_fields_present": all(bool(r["required_cache_fields_present"]) for r in case_results),
+        "all_finite": all(bool(r["all_finite"]) for r in case_results) and order_invariant_ok,
+        "cache_position_observed": all(bool(r["cache_position_observed"]) for r in case_results),
+        "layer_mask_and_offset_ok": all(bool(r["layer_mask_and_offset_ok"]) for r in case_results),
         "consumed_tokens_equal": all(bool(r["consumed_tokens_equal"]) for r in case_results),
         "latched_equal": all(bool(r["latched_equal"]) for r in case_results),
         "resolved_positions_equal": all(bool(r["resolved_positions_equal"]) for r in case_results),
-        "bitwise_equal": all(bool(r["same_segment_fork_parity"]["bitwise_equal"]) for r in case_results),
-        "hidden_max_abs_diff": max(float(r["same_segment_fork_parity"]["hidden_max_abs_diff"]) for r in case_results),
-        "pre_rmsnorm_max_abs_diff": max(float(r["same_segment_fork_parity"]["pre_rmsnorm_max_abs_diff"]) for r in case_results),
-        "logits_max_abs_diff": max(float(r["same_segment_fork_parity"]["logits_max_abs_diff"]) for r in case_results),
-        "margin_max_abs_diff": max(float(r["same_segment_fork_parity"]["margin_max_abs_diff"]) for r in case_results),
-        "full_ll_max_abs_diff": max(float(r["same_segment_fork_parity"]["full_ll_max_abs_diff"]) for r in case_results),
+        "order_invariant": order_invariant_ok,
+        "bitwise_equal": all(bool(r["same_segment_fork_parity"]["bitwise_equal"]) for r in case_results) and rep_3_h == 0.0 and rep_4_h == 0.0,
+        "hidden_max_abs_diff": _agg_ladder_max([float(r["same_segment_fork_parity"]["hidden_max_abs_diff"]) for r in case_results]),
+        "pre_rmsnorm_max_abs_diff": _agg_ladder_max([float(r["same_segment_fork_parity"]["pre_rmsnorm_max_abs_diff"]) for r in case_results]),
+        "logits_max_abs_diff": _agg_ladder_max([float(r["same_segment_fork_parity"]["logits_max_abs_diff"]) for r in case_results]),
+        "margin_max_abs_diff": _agg_ladder_max([float(r["same_segment_fork_parity"]["margin_max_abs_diff"]) for r in case_results]),
+        "full_ll_max_abs_diff": _agg_ladder_max([float(r["same_segment_fork_parity"]["full_ll_max_abs_diff"]) for r in case_results]),
         "decision_flips": sum(int(r["same_segment_fork_parity"]["decision_flips"]) for r in case_results),
     }
 
     fvs_all = {
         "passed": all(bool(r["full_vs_segmented_arithmetic"]["passed"]) for r in case_results),
-        "hidden_max_abs_diff": max(float(r["full_vs_segmented_arithmetic"]["hidden_max_abs_diff"]) for r in case_results),
-        "pre_rmsnorm_max_abs_diff": max(float(r["full_vs_segmented_arithmetic"]["pre_rmsnorm_max_abs_diff"]) for r in case_results),
-        "logits_max_abs_diff": max(float(r["full_vs_segmented_arithmetic"]["logits_max_abs_diff"]) for r in case_results),
-        "margin_max_abs_diff": max(float(r["full_vs_segmented_arithmetic"]["margin_max_abs_diff"]) for r in case_results),
-        "full_ll_max_abs_diff": max(float(r["full_vs_segmented_arithmetic"]["full_ll_max_abs_diff"]) for r in case_results),
+        "all_finite": all(bool(r["full_vs_segmented_arithmetic"]["all_finite"]) for r in case_results),
+        "hidden_max_abs_diff": _agg_ladder_max([float(r["full_vs_segmented_arithmetic"]["hidden_max_abs_diff"]) for r in case_results]),
+        "pre_rmsnorm_max_abs_diff": _agg_ladder_max([float(r["full_vs_segmented_arithmetic"]["pre_rmsnorm_max_abs_diff"]) for r in case_results]),
+        "logits_max_abs_diff": _agg_ladder_max([float(r["full_vs_segmented_arithmetic"]["logits_max_abs_diff"]) for r in case_results]),
+        "margin_max_abs_diff": _agg_ladder_max([float(r["full_vs_segmented_arithmetic"]["margin_max_abs_diff"]) for r in case_results]),
+        "full_ll_max_abs_diff": _agg_ladder_max([float(r["full_vs_segmented_arithmetic"]["full_ll_max_abs_diff"]) for r in case_results]),
         "decision_flips": sum(int(r["full_vs_segmented_arithmetic"]["decision_flips"]) for r in case_results),
         "resolved_positions_match": all(bool(r["full_vs_segmented_arithmetic"]["resolved_positions_match"]) for r in case_results),
     }
 
-    overall_h_max = max(same_seg_all["hidden_max_abs_diff"], fvs_all["hidden_max_abs_diff"])
-    overall_l_max = max(same_seg_all["logits_max_abs_diff"], fvs_all["logits_max_abs_diff"])
+    overall_h_max = _agg_ladder_max([same_seg_all["hidden_max_abs_diff"], fvs_all["hidden_max_abs_diff"]])
+    overall_l_max = _agg_ladder_max([same_seg_all["logits_max_abs_diff"], fvs_all["logits_max_abs_diff"]])
     overall_flips = same_seg_all["decision_flips"] + fvs_all["decision_flips"]
+    fork_integrity_ok = bool(same_seg_all["passed"])
+    full_segment_equivalence_ok = bool(fvs_all["passed"])
+    causal_contract_scope = (
+        "cross_path_equivalent"
+        if (fork_integrity_ok and full_segment_equivalence_ok)
+        else ("segmented_path_only" if fork_integrity_ok else "invalid")
+    )
 
     return {
         "ptrs_disjoint": same_seg_all["ptrs_disjoint"],
@@ -2794,6 +3878,16 @@ def verify_4way_fork_parity_ladder(
         "root_invariant": same_seg_all["root_invariant"],
         "fork_p_invariant": same_seg_all["fork_p_invariant"],
         "pre_clone_eq_post_clone": same_seg_all["pre_clone_eq_post_clone"],
+        "required_cache_fields_present": same_seg_all["required_cache_fields_present"],
+        "all_finite": same_seg_all["all_finite"],
+        "cache_position_observed": same_seg_all["cache_position_observed"],
+        "layer_mask_and_offset_ok": same_seg_all["layer_mask_and_offset_ok"],
+        "consumed_tokens_equal": same_seg_all["consumed_tokens_equal"],
+        "latched_equal": same_seg_all["latched_equal"],
+        "resolved_positions_equal": same_seg_all["resolved_positions_equal"],
+        "fork_integrity_ok": fork_integrity_ok,
+        "full_segment_equivalence_ok": full_segment_equivalence_ok,
+        "causal_contract_scope": causal_contract_scope,
         "hidden_max_abs_diff": overall_h_max,
         "logits_max_abs_diff": overall_l_max,
         "decision_flips": overall_flips,
@@ -3317,6 +4411,7 @@ def score_boundary_a_first_div_and_value_span(
         and first_div_span_1 in ("physical_value", "ambiguous")
     )
     bpe_cross_sign_merge = False
+    bpe_ws_sign_prefix = False
     if (not is_physical_first_div) and lcp < len(offsets_0) and lcp < len(offsets_1):
         start_0 = int(offsets_0[lcp][0])
         start_1 = int(offsets_1[lcp][0])
@@ -3337,8 +4432,11 @@ def score_boundary_a_first_div_and_value_span(
                     and char_spans_0[c_div] == "physical_value"
                     and char_spans_1[c_div] == "physical_value"
                 ):
+                    shared_tpl_slice = gold_json_0[start_0:c_div]
+                    is_ws_only_prefix = bool(shared_tpl_slice != "" and shared_tpl_slice.strip() == "")
                     is_physical_first_div = True
-                    bpe_cross_sign_merge = True
+                    bpe_cross_sign_merge = not is_ws_only_prefix
+                    bpe_ws_sign_prefix = is_ws_only_prefix
 
     dev = h_p_0.device
     dtype = h_p_0.dtype
@@ -3429,6 +4527,7 @@ def score_boundary_a_first_div_and_value_span(
         "first_div_span_1": first_div_span_1,
         "is_physical_first_div": is_physical_first_div,
         "bpe_cross_sign_merge": bpe_cross_sign_merge,
+        "bpe_whitespace_sign_prefix": bool(bpe_ws_sign_prefix),
         "m_A": m_a,
         "m_B": m_b,
         "min_margin": min(m_a, m_b),
@@ -3558,6 +4657,246 @@ def _compute_interval_iou(
     return float(inter) / float(union) if union > 0 else 0.0
 
 
+def _diagnostic_extract_json_fields(
+    raw_text: str,
+    *,
+    target_slots: Sequence[str],
+) -> dict[str, Any]:
+    """Diagnostic-only extractor used ONLY when strict JSON schema validation fails.
+
+    Never upgrades ``schema_valid``; cleanly isolates ``slot_keys_ok``, ``unit``, ``numeric_value``,
+    and ``evidence_spans`` so schema syntax errors do not mask semantic capability.
+    """
+    txt = str(raw_text).strip()
+    out: dict[str, Any] = {
+        "slot_keys_ok": False,
+        "unit": None,
+        "numeric_value": None,
+        "evidence_spans": [],
+        "evidence_syntax_ok": False,
+    }
+    if not txt:
+        return out
+
+    def _try_loads(s: str) -> Any | None:
+        try:
+            return json.loads(s)
+        except Exception:
+            return None
+
+    parsed_any: Any = _try_loads(txt)
+    if parsed_any is None:
+        l_b, r_b = txt.find("{"), txt.rfind("}")
+        if l_b >= 0 and r_b > l_b:
+            parsed_any = _try_loads(txt[l_b : r_b + 1])
+
+    def _extract_ev_list(ev_raw: Any) -> tuple[list[list[int]], bool]:
+        if not isinstance(ev_raw, list):
+            return [], False
+        spans: list[list[int]] = []
+        for iv in ev_raw:
+            if isinstance(iv, list) and len(iv) == 2:
+                a, b = iv[0], iv[1]
+                if not (
+                    isinstance(a, int) and not isinstance(a, bool)
+                    and isinstance(b, int) and not isinstance(b, bool)
+                ):
+                    return [], False
+                spans.append([int(a), int(b)])
+            elif isinstance(iv, Mapping) and "start_sample" in iv and "end_sample" in iv:
+                a, b = iv["start_sample"], iv["end_sample"]
+                if not (
+                    isinstance(a, int) and not isinstance(a, bool)
+                    and isinstance(b, int) and not isinstance(b, bool)
+                ):
+                    return [], False
+                spans.append([int(a), int(b)])
+            else:
+                return [], False
+        return spans, True
+
+    def _pick_target_item(items_list: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
+        if len(target_slots) == 1:
+            s0 = target_slots[0]
+            for it in items_list:
+                if it.get("slot") == s0 or s0 in it:
+                    return it
+        return items_list[0]
+
+    def _extract_from_item(it: Mapping[str, Any]) -> tuple[Any, str | None]:
+        unit = str(it["unit"]) if it.get("unit") is not None else None
+        val = it.get("value")
+        if val is None:
+            for sl in target_slots:
+                if sl in it:
+                    cand = it[sl]
+                    if isinstance(cand, Mapping):
+                        val = cand.get("value")
+                        if unit is None and cand.get("unit") is not None:
+                            unit = str(cand["unit"])
+                    else:
+                        val = cand
+                    break
+        return val, unit
+
+    if isinstance(parsed_any, Mapping):
+        items = parsed_any.get("items")
+        if isinstance(items, list) and items and all(isinstance(it, Mapping) for it in items):
+            item_slots = [it.get("slot") for it in items]
+            out["slot_keys_ok"] = bool(parsed_any.get("v") == 1 and item_slots == list(target_slots))
+            it_sel = _pick_target_item(items)
+            val_sel, unit_sel = _extract_from_item(it_sel)
+            out["unit"] = unit_sel
+            out["numeric_value"] = val_sel
+        else:
+            # Non-canonical slot-name-as-key dict (e.g. {"freq_offset": 470.7, "unit": "kHz"})
+            out["slot_keys_ok"] = False
+            for sl in target_slots:
+                if sl in parsed_any:
+                    cand = parsed_any[sl]
+                    if isinstance(cand, Mapping):
+                        out["numeric_value"] = cand.get("value")
+                        out["unit"] = str(cand["unit"]) if cand.get("unit") is not None else out["unit"]
+                    else:
+                        out["numeric_value"] = cand
+                    break
+            if out["unit"] is None and parsed_any.get("unit") is not None:
+                out["unit"] = str(parsed_any["unit"])
+            if out["numeric_value"] is None and "value" in parsed_any:
+                out["numeric_value"] = parsed_any.get("value")
+        ev_sp, ev_syn_ok = _extract_ev_list(parsed_any.get("evidence"))
+        out["evidence_spans"] = ev_sp
+        out["evidence_syntax_ok"] = ev_syn_ok
+        return out
+
+    # Bracket-typo fallback (e.g. valid "items":[...] alongside malformed "evidence":[[0,6272)])
+    m_v = re.search(r'"v"\s*:\s*(\d+)', txt)
+    v_val = int(m_v.group(1)) if m_v else None
+    dec = json.JSONDecoder()
+    items_parsed_ok = False
+    m_items_kw = re.search(r'"items"\s*:\s*\[', txt)
+    if m_items_kw is not None:
+        try:
+            items_obj, end_idx = dec.raw_decode(txt, m_items_kw.end() - 1)
+            rest_after = txt[end_idx:].lstrip()
+            if (
+                (not rest_after or rest_after[0] in (",", "}"))
+                and isinstance(items_obj, list)
+                and items_obj
+                and all(isinstance(it, Mapping) for it in items_obj)
+            ):
+                item_slots = [it.get("slot") for it in items_obj]
+                out["slot_keys_ok"] = bool(v_val == 1 and item_slots == list(target_slots))
+                it_sel = _pick_target_item(items_obj)
+                val_sel, unit_sel = _extract_from_item(it_sel)
+                out["unit"] = unit_sel
+                out["numeric_value"] = val_sel
+                items_parsed_ok = True
+        except Exception:
+            pass
+
+    m_ev_kw = re.search(r'"evidence"\s*:\s*\[', txt)
+    if m_ev_kw is not None:
+        try:
+            ev_obj, end_idx = dec.raw_decode(txt, m_ev_kw.end() - 1)
+            rest_after = txt[end_idx:].lstrip()
+            if not rest_after or rest_after[0] in (",", "}"):
+                ev_sp, ev_syn_ok = _extract_ev_list(ev_obj)
+                out["evidence_spans"] = ev_sp
+                out["evidence_syntax_ok"] = ev_syn_ok
+        except Exception:
+            pass
+
+    if not items_parsed_ok:
+        m_slot = re.search(r'"slot"\s*:\s*"([^"]+)"', txt)
+        if m_slot is not None and list(target_slots) == [m_slot.group(1)] and v_val == 1:
+            out["slot_keys_ok"] = True
+        m_val = re.search(r'"value"\s*:\s*([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?|"[^"]+")', txt)
+        if m_val is not None:
+            raw_v = m_val.group(1)
+            if raw_v.startswith('"') and raw_v.endswith('"'):
+                out["numeric_value"] = raw_v[1:-1]
+            else:
+                try:
+                    out["numeric_value"] = float(raw_v)
+                except Exception:
+                    pass
+        elif target_slots:
+            m_kv = re.search(rf'"{re.escape(target_slots[0])}"\s*:\s*([-+]?\d+(?:\.\d+)?)', txt)
+            if m_kv is not None:
+                try:
+                    out["numeric_value"] = float(m_kv.group(1))
+                except Exception:
+                    pass
+        m_u = re.search(r'"unit"\s*:\s*"([^"]+)"', txt)
+        if m_u is not None:
+            out["unit"] = m_u.group(1)
+    return out
+
+
+def _evaluate_unit_and_value_independent(
+    pred_val: Any,
+    pred_unit: str | None,
+    *,
+    target: AtomicSlotTarget,
+    abstained: bool = False,
+) -> tuple[bool, bool, bool]:
+    """Return (unit_ok, unit_exact_match, value_ok) independently."""
+    t_unit = target.unit
+    if t_unit is None:
+        unit_ok = pred_unit is None or str(pred_unit).strip() == ""
+        unit_exact = unit_ok
+        p_scale: float | None = 1.0
+        t_scale: float | None = 1.0
+    else:
+        t_low = str(t_unit).strip().lower()
+        p_low = str(pred_unit).strip().lower() if pred_unit is not None else ""
+        if t_low in FREQ_UNIT_SCALES_HZ:
+            unit_ok = p_low in FREQ_UNIT_SCALES_HZ
+            unit_exact = p_low == t_low
+            p_scale = float(FREQ_UNIT_SCALES_HZ[p_low]) if unit_ok else None
+            t_scale = float(FREQ_UNIT_SCALES_HZ[t_low])
+        else:
+            unit_ok = p_low == t_low
+            unit_exact = unit_ok
+            p_scale = 1.0 if unit_ok else None
+            t_scale = 1.0
+
+    if target.kind == "abstain":
+        val_ok = bool(abstained or (isinstance(pred_val, str) and pred_val.strip().lower() in ("abstain", "none", "")))
+        return unit_ok, unit_exact, val_ok
+    if target.kind == "choice":
+        val_ok = isinstance(pred_val, str) and pred_val.strip().upper() == str(target.value).strip().upper()
+        return unit_ok, unit_exact, val_ok
+    if target.kind == "count":
+        if isinstance(pred_val, bool) or pred_val is None:
+            return unit_ok, unit_exact, False
+        try:
+            val_ok = int(pred_val) == int(target.value) and float(pred_val) == float(int(pred_val))
+        except Exception:
+            val_ok = False
+        return unit_ok, unit_exact, val_ok
+
+    # Scalar
+    if isinstance(pred_val, bool) or pred_val is None or p_scale is None or t_scale is None:
+        return unit_ok, unit_exact, False
+    try:
+        p_num = float(pred_val)
+        g_num = float(target.value)
+    except Exception:
+        return unit_ok, unit_exact, False
+    if not (math.isfinite(p_num) and math.isfinite(g_num)):
+        return unit_ok, unit_exact, False
+    p_base = p_num * p_scale
+    g_base = g_num * t_scale
+    if target.require_sign:
+        if (g_base > 0.0 and p_base <= 0.0) or (g_base < 0.0 and p_base >= 0.0):
+            return unit_ok, unit_exact, False
+    tol = float(target.tol_abs) if target.tol_abs is not None else 0.0
+    val_ok = bool(abs(p_base - g_base) <= tol)
+    return unit_ok, unit_exact, val_ok
+
+
 def score_decoded_json_detailed(
     raw_text: str,
     *,
@@ -3567,7 +4906,7 @@ def score_decoded_json_detailed(
     window_total_samples: int,
     sample_rate_hz: float | None,
 ) -> dict[str, Any]:
-    """Parse and strictly score raw JSON v1 output including required_slots & gold_evidence."""
+    """Parse and strictly score raw JSON v1 output with independent 5-way component audit."""
     target_slots = tuple(t.slot for t in targets)
     res = score_structured_v1_example(
         raw_text,
@@ -3577,15 +4916,15 @@ def score_decoded_json_detailed(
     )
     schema_valid = bool(res.get("parsed_ok", False))
     parse_error = res.get("parse_error")
-    value_correct = bool(res.get("correct", False))
     abstained = bool(res.get("abstained", False))
     slot_results = dict(res.get("slot_results", {}) or {})
 
     parsed_json: dict[str, Any] | None = None
-    required_slots_match = False
+    slot_keys_ok = False
     unit_val: str | None = None
     numeric_val: Any = None
     evidence_spans: list[list[int]] = []
+    evidence_syntax_ok = False
 
     if schema_valid:
         try:
@@ -3596,9 +4935,9 @@ def score_decoded_json_detailed(
             )
             items = parsed_json.get("items", [])
             item_slots = [it.get("slot") for it in items]
-            required_slots_match = bool(item_slots == list(target_slots))
+            slot_keys_ok = bool(item_slots == list(target_slots))
             if required_slots:
-                required_slots_match = bool(required_slots_match and tuple(required_slots) == target_slots)
+                slot_keys_ok = bool(slot_keys_ok and tuple(required_slots) == target_slots)
             if items:
                 unit_raw = items[0].get("unit")
                 unit_val = str(unit_raw) if unit_raw is not None else None
@@ -3608,47 +4947,94 @@ def score_decoded_json_detailed(
                     evidence_spans.append([int(iv[0]), int(iv[1])])
                 elif isinstance(iv, Mapping):
                     evidence_spans.append([int(iv["start_sample"]), int(iv["end_sample"])])
+            evidence_syntax_ok = True
         except Exception as exc:
             schema_valid = False
             parse_error = str(exc)
             parsed_json = None
-            required_slots_match = False
+            slot_keys_ok = False
+
+    if not schema_valid:
+        diag = _diagnostic_extract_json_fields(raw_text, target_slots=target_slots)
+        slot_keys_ok = bool(diag["slot_keys_ok"])
+        if required_slots:
+            slot_keys_ok = bool(slot_keys_ok and tuple(required_slots) == target_slots)
+        unit_val = diag["unit"]
+        numeric_val = diag["numeric_value"]
+        evidence_spans = list(diag["evidence_spans"])
+        evidence_syntax_ok = bool(diag["evidence_syntax_ok"])
+
+    # Independent unit_ok, unit_exact_match, value_ok evaluation
+    if len(targets) == 1:
+        unit_ok, unit_exact_match, diag_val_ok = _evaluate_unit_and_value_independent(
+            numeric_val,
+            unit_val,
+            target=targets[0],
+            abstained=abstained,
+        )
+        value_ok = bool(res.get("correct", False)) if schema_valid else bool(diag_val_ok)
+    elif len(targets) == 0:
+        unit_ok, unit_exact_match, value_ok = True, True, True
+    else:
+        if schema_valid:
+            unit_ok = True
+            unit_exact_match = True
+            for t in targets:
+                it_match = next((it for it in (parsed_json or {}).get("items", []) if it.get("slot") == t.slot), None)
+                u_v = str(it_match["unit"]) if (it_match and it_match.get("unit") is not None) else None
+                v_v = it_match.get("value") if it_match else None
+                u_ok_i, u_ex_i, _ = _evaluate_unit_and_value_independent(v_v, u_v, target=t, abstained=abstained)
+                unit_ok = unit_ok and u_ok_i
+                unit_exact_match = unit_exact_match and u_ex_i
+            value_ok = bool(res.get("correct", False))
+        else:
+            unit_ok, unit_exact_match, value_ok = False, False, False
 
     pred_ev_tuples = [(int(s[0]), int(s[1])) for s in evidence_spans]
     gold_ev_tuples = [(int(a), int(b)) for a, b in gold_evidence]
+    evidence_bounds_ok = bool(
+        evidence_syntax_ok
+        and all(0 <= int(a) < int(b) <= int(window_total_samples) for a, b in pred_ev_tuples)
+    )
     evidence_nonempty = len(evidence_spans) > 0
     if gold_ev_tuples:
-        evidence_exact_match = bool(pred_ev_tuples == gold_ev_tuples)
-        evidence_iou = _compute_interval_iou(pred_ev_tuples, gold_ev_tuples)
+        evidence_exact_match = bool(evidence_bounds_ok and pred_ev_tuples == gold_ev_tuples)
+        evidence_iou = _compute_interval_iou(pred_ev_tuples, gold_ev_tuples) if evidence_bounds_ok else 0.0
     else:
-        evidence_exact_match = evidence_nonempty
-        evidence_iou = 1.0 if not pred_ev_tuples else 0.0
+        evidence_exact_match = bool(evidence_bounds_ok and evidence_nonempty)
+        evidence_iou = (1.0 if not pred_ev_tuples else 0.0) if evidence_bounds_ok else 0.0
 
     is_abstain_target = all(t.kind == "abstain" for t in targets)
     if abstained and is_abstain_target:
-        gold_evidence_match = bool(set(pred_ev_tuples) == set(gold_ev_tuples)) if gold_ev_tuples else True
-    elif schema_valid:
-        gold_evidence_match = bool(
-            evidence_nonempty and (set(pred_ev_tuples) == set(gold_ev_tuples) if gold_ev_tuples else True)
-        )
+        evidence_ok = bool(evidence_bounds_ok and (set(pred_ev_tuples) == set(gold_ev_tuples) if gold_ev_tuples else True))
     else:
-        gold_evidence_match = False
+        evidence_ok = bool(
+            evidence_bounds_ok
+            and evidence_nonempty
+            and (set(pred_ev_tuples) == set(gold_ev_tuples) if gold_ev_tuples else True)
+        )
 
-    correct = bool(schema_valid and required_slots_match and value_correct and gold_evidence_match)
+    correct = bool(schema_valid and slot_keys_ok and unit_ok and value_ok and evidence_ok)
     return {
         "raw_output": str(raw_text),
         "schema_valid": schema_valid,
+        "slot_keys_ok": bool(slot_keys_ok),
+        "required_slots_match": bool(slot_keys_ok),
+        "unit_ok": bool(unit_ok),
+        "unit_exact_match": bool(unit_exact_match),
+        "value_ok": bool(value_ok),
+        "value_correct": bool(value_ok),
+        "evidence_ok": bool(evidence_ok),
+        "gold_evidence_match": bool(evidence_ok),
         "parse_error": parse_error,
         "parsed_json": parsed_json,
-        "required_slots_match": required_slots_match,
         "unit": unit_val,
         "numeric_value": numeric_val,
         "evidence_spans": evidence_spans,
         "evidence_nonempty": evidence_nonempty,
+        "evidence_bounds_ok": bool(evidence_bounds_ok),
         "evidence_exact_match": evidence_exact_match,
         "evidence_iou": float(evidence_iou),
-        "gold_evidence_match": gold_evidence_match,
-        "value_correct": value_correct,
         "abstained": abstained,
         "correct": correct,
         "slot_results": slot_results,
@@ -3680,7 +5066,7 @@ def _score_decoded_json(
 
 
 def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
-    """Aggregate 3-tier clean-bypass text-only oracle metrics stratified by same_sign/cross_sign + BPE disclosure."""
+    """Aggregate 3-tier oracle metrics with strict constrained/posthoc/native metric separation."""
     oracle_recs = [r for r in records if ("oracle_m0" in r and "oracle_m1" in r)]
     if not oracle_recs:
         return {"n_pairs": 0}
@@ -3693,6 +5079,16 @@ def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict
         t1a_mem = [int(bool(m["tier1a"]["swap_consistent_correct"])) for m in m_items]
         t1b_fd_pair = [int(bool(r["oracle_m0"]["tier1b"]["first_div_correct"] and r["oracle_m1"]["tier1b"]["first_div_correct"])) for r in sub]
         t1b_ll_pair = [int(bool(r["oracle_m0"]["tier1b"]["full_ll_correct"] and r["oracle_m1"]["tier1b"]["full_ll_correct"])) for r in sub]
+        t1b_mean_pair = [int(bool(r["oracle_m0"]["tier1b"].get("mean_ll_correct", False) and r["oracle_m1"]["tier1b"].get("mean_ll_correct", False))) for r in sub]
+        t1b_signed_dual_pair = [
+            int(
+                bool(
+                    r["oracle_m0"]["tier1b"].get("signed_dual_order_correct", False)
+                    and r["oracle_m1"]["tier1b"].get("signed_dual_order_correct", False)
+                )
+            )
+            for r in sub
+        ]
         t1b_eq_len = [int(bool(m["tier1b"]["full_ll_correct"])) for m in m_items if bool(m["tier1b"]["equal_token_length"])]
         t1b_uneq_len = [int(bool(m["tier1b"]["full_ll_correct"])) for m in m_items if not bool(m["tier1b"]["equal_token_length"])]
 
@@ -3704,32 +5100,83 @@ def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict
         t3_pair = [int(bool(r["oracle_m0"]["tier3"]["correct"] and r["oracle_m1"]["tier3"]["correct"])) for r in sub]
         t3_mem = [int(bool(m["tier3"]["correct"])) for m in m_items]
         t3_schema = [int(bool(m["tier3"]["schema_valid"])) for m in m_items]
-        t3_val = [int(bool(m["tier3"]["value_correct"])) for m in m_items]
-        t3_ev = [int(bool(m["tier3"]["gold_evidence_match"])) for m in m_items]
+        t3_slot = [int(bool(m["tier3"].get("slot_keys_ok", m["tier3"].get("required_slots_match", False)))) for m in m_items]
+        t3_unit = [int(bool(m["tier3"].get("unit_ok", False))) for m in m_items]
+        t3_unit_ex = [int(bool(m["tier3"].get("unit_exact_match", False))) for m in m_items]
+        t3_val = [int(bool(m["tier3"].get("value_ok", m["tier3"].get("value_correct", False)))) for m in m_items]
+        t3_ev = [int(bool(m["tier3"].get("evidence_ok", m["tier3"].get("gold_evidence_match", False)))) for m in m_items]
         t3_trunc = [int(m["tier3"]["stop_reason"] == "max_new_tokens") for m in m_items]
 
+        t1a_p_acc = float(np.mean(t1a_pair))
+        t1a_m_acc = float(np.mean(t1a_mem))
+        t1b_fd_acc = float(np.mean(t1b_fd_pair))
+        t1b_ll_acc = float(np.mean(t1b_ll_pair))
+        t1b_mean_acc = float(np.mean(t1b_mean_pair))
+        t1b_sd_acc = float(np.mean(t1b_signed_dual_pair))
         t2_f_acc = float(np.mean(t2_f_pair))
         t2_c_acc = float(np.mean(t2_c_pair))
         t3_acc = float(np.mean(t3_pair))
-        return {
-            "n_pairs": len(sub),
-            "n_members": len(m_items),
-            "tier1a_swap_consistent_pair_acc": float(np.mean(t1a_pair)),
-            "tier1a_swap_consistent_member_acc": float(np.mean(t1a_mem)),
-            "tier1b_first_div_pair_acc": float(np.mean(t1b_fd_pair)),
-            "tier1b_full_ll_pair_acc": float(np.mean(t1b_ll_pair)),
+
+        constrained_choice = {
+            "metric_class": "constrained_choice",
+            "tier1a_swap_consistent_pair_acc": t1a_p_acc,
+            "tier1a_swap_consistent_member_acc": t1a_m_acc,
+            "tier1b_first_div_pair_acc": t1b_fd_acc,
+            "tier1b_full_ll_pair_acc": t1b_ll_acc,
+            "tier1b_mean_ll_pair_acc": t1b_mean_acc,
+            "tier1b_signed_dual_order_pair_acc": t1b_sd_acc,
             "tier1b_equal_len_member_acc": float(np.mean(t1b_eq_len)) if t1b_eq_len else None,
             "tier1b_unequal_len_member_acc": float(np.mean(t1b_uneq_len)) if t1b_uneq_len else None,
+        }
+        posthoc_deterministic = {
+            "metric_class": "posthoc_deterministic_non_native",
             "tier2_clarity_C_pair_acc": t2_c_acc,
             "tier2_clarity_F_pair_acc": t2_f_acc,
             "tier2_clarity_C_member_acc": float(np.mean(t2_c_mem)),
             "tier2_clarity_F_member_acc": float(np.mean(t2_f_mem)),
+            "tier3_diagnostic_value_ok_rate": float(np.mean(t3_val)),
+        }
+        native_free_gen = {
+            "metric_class": "native_free_gen_strict_json_v1",
             "tier3_pair_both_correct_acc": t3_acc,
             "tier3_member_acc": float(np.mean(t3_mem)),
             "tier3_schema_valid_rate": float(np.mean(t3_schema)),
-            "tier3_value_correct_rate": float(np.mean(t3_val)),
-            "tier3_evidence_match_rate": float(np.mean(t3_ev)),
+            "tier3_slot_keys_ok_rate": float(np.mean(t3_slot)),
+            "tier3_unit_ok_rate": float(np.mean(t3_unit)),
+            "tier3_unit_exact_match_rate": float(np.mean(t3_unit_ex)),
+            "tier3_value_ok_rate": float(np.mean(t3_val)),
+            "tier3_evidence_ok_rate": float(np.mean(t3_ev)),
             "tier3_max_new_tokens_trunc_rate": float(np.mean(t3_trunc)),
+        }
+        return {
+            "n_pairs": len(sub),
+            "n_members": len(m_items),
+            "constrained_choice": constrained_choice,
+            "posthoc_deterministic": posthoc_deterministic,
+            "native_free_gen": native_free_gen,
+            "tier1a_swap_consistent_pair_acc": t1a_p_acc,
+            "tier1a_swap_consistent_member_acc": t1a_m_acc,
+            "tier1b_first_div_pair_acc": t1b_fd_acc,
+            "tier1b_full_ll_pair_acc": t1b_ll_acc,
+            "tier1b_mean_ll_pair_acc": t1b_mean_acc,
+            "tier1b_signed_dual_order_pair_acc": t1b_sd_acc,
+            "tier1b_equal_len_member_acc": constrained_choice["tier1b_equal_len_member_acc"],
+            "tier1b_unequal_len_member_acc": constrained_choice["tier1b_unequal_len_member_acc"],
+            "tier2_clarity_C_pair_acc": t2_c_acc,
+            "tier2_clarity_F_pair_acc": t2_f_acc,
+            "tier2_clarity_C_member_acc": posthoc_deterministic["tier2_clarity_C_member_acc"],
+            "tier2_clarity_F_member_acc": posthoc_deterministic["tier2_clarity_F_member_acc"],
+            "tier3_pair_both_correct_acc": t3_acc,
+            "tier3_member_acc": native_free_gen["tier3_member_acc"],
+            "tier3_schema_valid_rate": native_free_gen["tier3_schema_valid_rate"],
+            "tier3_slot_keys_ok_rate": native_free_gen["tier3_slot_keys_ok_rate"],
+            "tier3_unit_ok_rate": native_free_gen["tier3_unit_ok_rate"],
+            "tier3_unit_exact_match_rate": native_free_gen["tier3_unit_exact_match_rate"],
+            "tier3_value_ok_rate": native_free_gen["tier3_value_ok_rate"],
+            "tier3_value_correct_rate": native_free_gen["tier3_value_ok_rate"],
+            "tier3_evidence_ok_rate": native_free_gen["tier3_evidence_ok_rate"],
+            "tier3_evidence_match_rate": native_free_gen["tier3_evidence_ok_rate"],
+            "tier3_max_new_tokens_trunc_rate": native_free_gen["tier3_max_new_tokens_trunc_rate"],
             "json_wrapper_drop": float(t2_f_acc - t3_acc),
             "prompt_clarity_delta": float(t2_c_acc - t2_f_acc),
         }
@@ -3738,7 +5185,20 @@ def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict
     cross_sub = [r for r in oracle_recs if r.get("freq_pair_type") == "cross_sign"]
 
     eq_len_pairs = sum(int(bool(r["oracle_m0"]["tier1b"]["equal_token_length"])) for r in oracle_recs)
+    signed_eq_len_pairs = sum(
+        int(bool(r["oracle_m0"]["tier1b"].get("signed_equal_token_length", False) and r["oracle_m1"]["tier1b"].get("signed_equal_token_length", False)))
+        for r in oracle_recs
+    )
     bpe_merge_cnt = sum(int(bool(r["oracle_m0"]["tier1b"]["bpe_cross_sign_merge"] or r["oracle_m1"]["tier1b"]["bpe_cross_sign_merge"])) for r in oracle_recs)
+    bpe_ws_prefix_cnt = sum(
+        int(
+            bool(
+                r["oracle_m0"]["tier1b"].get("bpe_whitespace_sign_prefix", False)
+                or r["oracle_m1"]["tier1b"].get("bpe_whitespace_sign_prefix", False)
+            )
+        )
+        for r in oracle_recs
+    )
     ambig_fd_cnt = sum(
         int(r["oracle_m0"]["tier1b"]["first_div_span_true"] == "ambiguous" or r["oracle_m1"]["tier1b"]["first_div_span_true"] == "ambiguous")
         for r in oracle_recs
@@ -3748,6 +5208,7 @@ def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict
             "pair_id": r.get("pair_id"),
             "freq_pair_type": r.get("freq_pair_type"),
             "equal_token_length": bool(r["oracle_m0"]["tier1b"]["equal_token_length"]),
+            "signed_equal_token_length": bool(r["oracle_m0"]["tier1b"].get("signed_equal_token_length", False)),
             "bpe_cross_sign_merge": bool(r["oracle_m0"]["tier1b"]["bpe_cross_sign_merge"]),
             "token_0_repr": r["oracle_m0"]["tier1b"].get("first_div_token_true_repr"),
             "token_1_repr": r["oracle_m0"]["tier1b"].get("first_div_token_opp_repr"),
@@ -3755,9 +5216,13 @@ def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict
         for r in oracle_recs[:6]
     ]
 
+    ov = _agg_subset(oracle_recs)
     return {
         "n_pairs": len(oracle_recs),
-        "overall": _agg_subset(oracle_recs),
+        "constrained_choice": ov.get("constrained_choice", {}),
+        "posthoc_deterministic": ov.get("posthoc_deterministic", {}),
+        "native_free_gen": ov.get("native_free_gen", {}),
+        "overall": ov,
         "subgroups": {
             "same_sign": _agg_subset(same_sub),
             "cross_sign": _agg_subset(cross_sub),
@@ -3765,8 +5230,10 @@ def aggregate_oracle_3tier_metrics(records: Sequence[Mapping[str, Any]]) -> dict
         "bpe_disclosure": {
             "equal_token_length_pair_count": eq_len_pairs,
             "unequal_token_length_pair_count": len(oracle_recs) - eq_len_pairs,
+            "signed_equal_token_length_pair_count": signed_eq_len_pairs,
             "bpe_cross_sign_merge_count": bpe_merge_cnt,
             "bpe_cross_sign_merge_rate": float(bpe_merge_cnt) / float(len(oracle_recs)),
+            "bpe_whitespace_sign_prefix_count": bpe_ws_prefix_cnt,
             "ambiguous_first_div_count": ambig_fd_cnt,
             "sample_token_boundaries": sample_tokens,
         },
@@ -3828,12 +5295,50 @@ def aggregate_donor_and_control_metrics(records: Sequence[Mapping[str, Any]]) ->
     same_truth_dw = [int(bool(r.get("same_truth_dual_win", False))) for r in records if "same_truth_dual_win" in r]
     oracle_3tier = aggregate_oracle_3tier_metrics(records)
 
+    dt_m0 = [int(bool(r["anti_truth_donor_truth_m0_correct"])) for r in records if "anti_truth_donor_truth_m0_correct" in r]
+    dt_m1 = [int(bool(r["anti_truth_donor_truth_m1_correct"])) for r in records if "anti_truth_donor_truth_m1_correct" in r]
+    rep_m0 = [int(bool(r["anti_truth_donor_repro_m0"])) for r in records if "anti_truth_donor_repro_m0" in r]
+    rep_m1 = [int(bool(r["anti_truth_donor_repro_m1"])) for r in records if "anti_truth_donor_repro_m1" in r]
+
+    ta_pre_members = []
+    ta_post_members = []
+    ta_retained_given_pre = []
+    for r in records:
+        if "unchanged_text_pre_m0_correct" in r:
+            p0 = bool(r["unchanged_text_pre_m0_correct"])
+            q0 = bool(r.get("unchanged_text_post_m0_correct", False))
+            ta_pre_members.append(int(p0))
+            ta_post_members.append(int(q0))
+            if p0:
+                ta_retained_given_pre.append(int(q0))
+        if "unchanged_text_pre_m1_correct" in r:
+            p1 = bool(r["unchanged_text_pre_m1_correct"])
+            q1 = bool(r.get("unchanged_text_post_m1_correct", False))
+            ta_pre_members.append(int(p1))
+            ta_post_members.append(int(q1))
+            if p1:
+                ta_retained_given_pre.append(int(q1))
+
+    ta_ident = [int(bool(r["unchanged_text_still_identical_both"])) for r in records if "unchanged_text_still_identical_both" in r]
+    ta_pre_n = len(ta_retained_given_pre)
+    ta_ret_rate = (float(np.mean(ta_retained_given_pre)) if ta_retained_given_pre else None)
+    dev_inv_baseline_ok = bool(ta_pre_n > 0 and ta_ret_rate is not None and ta_ret_rate >= 0.75)
+
+    clip_dw = [int(bool(r["clipped_dual_win"])) for r in records if "clipped_dual_win" in r]
+    nan_rej = [int(bool(r["nan_inf_waveform_rejected"])) for r in records if "nan_inf_waveform_rejected" in r]
+    noise_dw = [int(bool(r["pure_noise_dual_win"])) for r in records if "pure_noise_dual_win" in r]
+    wo_dw = [int(bool(r["wrong_order_dual_win"])) for r in records if "wrong_order_dual_win" in r]
+
     return {
         "n_pairs": n,
         "intact_both_correct_acc": float(np.mean(intact_ok)),
         "donor_truth_both_acc": float(np.mean(donor_truth_ok)),
+        "donor_truth_m0_from_m1_acc": (float(np.mean(dt_m0)) if dt_m0 else None),
+        "donor_truth_m1_from_m0_acc": (float(np.mean(dt_m1)) if dt_m1 else None),
         "recipient_residual_both_acc": float(np.mean(recip_res_ok)),
         "donor_repro_overall": float(np.mean(repro_all)),
+        "donor_repro_m0_from_m1_rate": (float(np.mean(rep_m0)) if rep_m0 else None),
+        "donor_repro_m1_from_m0_rate": (float(np.mean(rep_m1)) if rep_m1 else None),
         "donor_repro_when_donor_right_n": len(repro_when_right),
         "donor_repro_when_donor_right": float(np.mean(repro_when_right)) if repro_when_right else None,
         "donor_repro_when_donor_wrong_n": len(repro_when_wrong),
@@ -3845,6 +5350,12 @@ def aggregate_donor_and_control_metrics(records: Sequence[Mapping[str, Any]]) ->
         "unchanged_still_identical_both_rate": float(np.mean(unch_still_identical)),
         "unchanged_still_correct_given_pre_correct_n": len(pre_correct_members),
         "unchanged_still_correct_given_pre_correct": (float(np.mean(pre_correct_members)) if pre_correct_members else None),
+        "unchanged_text_pre_member_acc": (float(np.mean(ta_pre_members)) if ta_pre_members else None),
+        "unchanged_text_pre_correct_n": int(ta_pre_n),
+        "unchanged_text_post_member_acc": (float(np.mean(ta_post_members)) if ta_post_members else None),
+        "unchanged_text_still_correct_given_pre_correct": ta_ret_rate,
+        "unchanged_text_still_identical_rate": (float(np.mean(ta_ident)) if ta_ident else None),
+        "dev_invariant_baseline_ok": dev_inv_baseline_ok,
         "local_update_claim_all": bool(all(local_claims)),
         "self_donor_max_abs_margin_drift": float(max(float(r["self_donor_max_drift"]) for r in records)),
         "noop_max_abs_margin_drift": float(max(noop_drifts)),
@@ -3853,6 +5364,10 @@ def aggregate_donor_and_control_metrics(records: Sequence[Mapping[str, Any]]) ->
         "empty_signal_both_first_div_pos": float(np.mean([int(bool(r["empty_dual_win"])) for r in records])),
         "shuffled_signal_both_first_div_pos": float(np.mean([int(bool(r["shuffled_dual_win"])) for r in records])),
         "mismatched_meta_both_first_div_pos": float(np.mean([int(bool(r["mismatched_meta_dual_win"])) for r in records])),
+        "clipped_both_first_div_pos": (float(np.mean(clip_dw)) if clip_dw else None),
+        "nan_inf_rejected_rate": (float(np.mean(nan_rej)) if nan_rej else None),
+        "pure_noise_both_first_div_pos": (float(np.mean(noise_dw)) if noise_dw else None),
+        "wrong_order_both_first_div_pos": (float(np.mean(wo_dw)) if wo_dw else None),
         "text_only_oracle_both_correct_acc": float(np.mean([int(bool(r["text_only_oracle_both_correct"])) for r in records])),
         "oracle_3tier_summary": oracle_3tier,
         "genuine_reused_intact_F_count": int(reused_tf_cnt),
@@ -4317,6 +5832,34 @@ def _parse_tier2_ab_choice(txt: str) -> tuple[str | None, bool]:
     return None, False
 
 
+def _format_fixed_width_signed_candidate(mem: Phase1_5Member, *, min_int_digits: int = 5) -> str:
+    """Format equal-width explicit +/- candidate string avoiding BPE length & sign bias."""
+    if mem.endpoint == "amplitude_ordering":
+        return "A (+1)" if int(mem.target_value) > 0 else "B (-1)"
+    t = mem.targets[0]
+    val = float(t.value)
+    sgn = "+" if val >= 0.0 else "-"
+    amag = abs(val)
+    if mem.unit == "Hz":
+        dec = 0
+        int_digits = max(7, int(min_int_digits))
+    elif mem.unit == "kHz":
+        dec = 3
+        int_digits = max(5, int(min_int_digits))
+    else:
+        dec = 4
+        int_digits = max(5, int(min_int_digits))
+    scale_10 = 10 ** dec
+    scaled = int(round(amag * scale_10))
+    int_part, frac_part = divmod(scaled, scale_10)
+    if dec == 0:
+        mag_str = f"{int_part:0{int_digits}d}"
+    else:
+        mag_str = f"{int_part:0{int_digits}d}.{frac_part:0{dec}d}"
+    u_str = f" {mem.unit}" if mem.unit else ""
+    return f"{sgn}{mag_str}{u_str}"
+
+
 def _eval_oracle_member_all_tiers(
     *,
     mem: Phase1_5Member,
@@ -4346,7 +5889,7 @@ def _eval_oracle_member_all_tiers(
         raise RuntimeError(f"Failed to resolve single-token forced-choice labels: {ids_0_tok}, {ids_1_tok}")
     id_lbl0, id_lbl1 = int(ids_0_tok[0]), int(ids_1_tok[0])
 
-    def _prefill_clean(prompt_str: str) -> tuple[ConversationSignalSession, torch.Tensor]:
+    def _prefill_clean(prompt_str: str) -> tuple[ConversationSignalSession, torch.Tensor, str]:
         c_str = format_qwen35_clean_prompt(tokenizer, prompt_str, enable_thinking=False)
         c_ids = torch.tensor(_tokenize_ids(tokenizer, c_str), dtype=torch.long, device=device).unsqueeze(0)
         with torch.inference_mode():
@@ -4368,23 +5911,39 @@ def _eval_oracle_member_all_tiers(
             full_attn_layers=full_attn,
             expected_num_layers=exp_layers,
         )
-        return sess, h_out
+        return sess, h_out, c_str
 
-    # --- Tier 1a: Strictly equal-token-length swapped forced choice ---
+    # --- Tier 1a: Strictly equal-token-length dual-order forced choice (no trailing-space bias, sign-aware) ---
+    cand_true_1a = _format_fixed_width_signed_candidate(mem)
+    cand_opp_1a = _format_fixed_width_signed_candidate(opp)
     p1a_fwd = (
-        f"Given measured value {val_true}{u_true} on [0,{mem.n_valid}), choose the matching value.\n"
-        f"Option {lbl_0}: {val_true}{u_true}\n"
-        f"Option {lbl_1}: {val_opp}{u_opp}\n"
-        f"Answer ({lbl_0} or {lbl_1}): "
+        f"Given signed measurement {cand_true_1a} on [0,{mem.n_valid}), match BOTH the sign (+/-) and magnitude.\n"
+        f"Option {lbl_0}: {cand_true_1a}\n"
+        f"Option {lbl_1}: {cand_opp_1a}\n"
+        f"Reply with ONLY '{lbl_0}' or '{lbl_1}'.\nAnswer:\n"
     )
     p1a_swp = (
-        f"Given measured value {val_true}{u_true} on [0,{mem.n_valid}), choose the matching value.\n"
-        f"Option {lbl_0}: {val_opp}{u_opp}\n"
-        f"Option {lbl_1}: {val_true}{u_true}\n"
-        f"Answer ({lbl_0} or {lbl_1}): "
+        f"Given signed measurement {cand_true_1a} on [0,{mem.n_valid}), match BOTH the sign (+/-) and magnitude.\n"
+        f"Option {lbl_0}: {cand_opp_1a}\n"
+        f"Option {lbl_1}: {cand_true_1a}\n"
+        f"Reply with ONLY '{lbl_0}' or '{lbl_1}'.\nAnswer:\n"
     )
-    s1a_f, h1a_f = _prefill_clean(p1a_fwd)
-    s1a_s, h1a_s = _prefill_clean(p1a_swp)
+    s1a_f, h1a_f, c1a_f = _prefill_clean(p1a_fwd)
+    s1a_s, h1a_s, c1a_s = _prefill_clean(p1a_swp)
+    base_f_ids = _tokenize_ids(tokenizer, c1a_f)
+    base_s_ids = _tokenize_ids(tokenizer, c1a_s)
+    fwd_a_ids = _tokenize_ids(tokenizer, c1a_f + lbl_0)
+    fwd_b_ids = _tokenize_ids(tokenizer, c1a_f + lbl_1)
+    swp_a_ids = _tokenize_ids(tokenizer, c1a_s + lbl_0)
+    swp_b_ids = _tokenize_ids(tokenizer, c1a_s + lbl_1)
+    t1a_eq_tok_len = bool(
+        len(ids_0_tok) == 1
+        and len(ids_1_tok) == 1
+        and len(fwd_a_ids) == len(base_f_ids) + 1
+        and len(fwd_b_ids) == len(base_f_ids) + 1
+        and len(swp_a_ids) == len(base_s_ids) + 1
+        and len(swp_b_ids) == len(base_s_ids) + 1
+    )
     with torch.inference_mode():
         lp_f = F.log_softmax(lm_head(h1a_f[:, -1:, :]).float()[0, 0, :], dim=-1)
         lp_s = F.log_softmax(lm_head(h1a_s[:, -1:, :]).float()[0, 0, :], dim=-1)
@@ -4392,7 +5951,7 @@ def _eval_oracle_member_all_tiers(
         margin_swp = float((lp_s[id_lbl1] - lp_s[id_lbl0]).item())
     tier1a = {
         "labels": [lbl_0, lbl_1],
-        "equal_token_length": True,
+        "equal_token_length": t1a_eq_tok_len,
         "margin_fwd": margin_fwd,
         "margin_swp": margin_swp,
         "order_averaged_margin": 0.5 * (margin_fwd + margin_swp),
@@ -4400,8 +5959,8 @@ def _eval_oracle_member_all_tiers(
     }
     del s1a_f, h1a_f, s1a_s, h1a_s
 
-    # --- Tier 1b: Canonical JSON teacher-forced LL + BPE boundary audit ---
-    s1b, h1b = _prefill_clean(mem.text_only_oracle_prompt)
+    # --- Tier 1b: Canonical JSON teacher-forced LL + BPE boundary audit + equal-len dual-order signed forced choice ---
+    s1b, h1b, _ = _prefill_clean(mem.text_only_oracle_prompt)
     sp_true = map_answer_tokens_to_4spans(tokenizer, mem.gold_json, include_eos=True)
     sp_opp = map_answer_tokens_to_4spans(tokenizer, opp.gold_json, include_eos=True)
     ids_true: list[int] = sp_true["token_ids"]
@@ -4420,6 +5979,7 @@ def _eval_oracle_member_all_tiers(
     fd_span_true = spans_true[lcp]
     fd_span_opp = spans_opp[lcp]
     bpe_merge = False
+    bpe_ws_sign_prefix = False
     if fd_span_true not in ("physical_value", "ambiguous") or fd_span_opp not in ("physical_value", "ambiguous"):
         if lcp < len(offs_true) and lcp < len(offs_opp) and offs_true[lcp][0] == offs_opp[lcp][0]:
             st0 = int(offs_true[lcp][0])
@@ -4435,34 +5995,75 @@ def _eval_oracle_member_all_tiers(
                     and cs0[c_div] == "physical_value"
                     and cs1[c_div] == "physical_value"
                 ):
-                    bpe_merge = True
+                    shared_tpl_slice = mem.gold_json[st0:c_div]
+                    is_ws_only_prefix = bool(shared_tpl_slice != "" and shared_tpl_slice.strip() == "")
+                    bpe_merge = not is_ws_only_prefix
+                    bpe_ws_sign_prefix = is_ws_only_prefix
 
     with torch.inference_mode():
-        def _score_clean_ans_ll(ans_ids: list[int]) -> tuple[float, torch.Tensor]:
-            fk = s1b.fork(text_config=text_config, full_attn_layers=full_attn, expected_num_layers=exp_layers)
+        def _score_clean_ans_ll(sess_root: ConversationSignalSession, h_root: torch.Tensor, ans_ids: list[int]) -> tuple[float, torch.Tensor]:
+            fk = sess_root.fork(text_config=text_config, full_attn_layers=full_attn, expected_num_layers=exp_layers)
             if len(ans_ids) > 1:
                 inp_e = embed_layer(torch.tensor(ans_ids[:-1], dtype=torch.long, device=device).unsqueeze(0)).to(dtype=embed_dtype)
                 h_rest = fk.advance_continuation(text_backbone, inp_e, signal_token_mask=None, gate_mode_override=gate_mode)
-                h_all = torch.cat([h1b[:, -1:, :], h_rest], dim=1)
+                h_all = torch.cat([h_root[:, -1:, :], h_rest], dim=1)
             else:
-                h_all = h1b[:, -1:, :]
+                h_all = h_root[:, -1:, :]
             ce_d = compute_4span_ce_breakdown(lm_head, h_all, ans_ids, ["template"] * len(ans_ids), chunk_size=32)
-            lp_lcp = F.log_softmax(lm_head(h_all[:, lcp : lcp + 1, :]).float()[0, 0, :], dim=-1)
+            idx_p = min(lcp, int(h_all.shape[1]) - 1)
+            lp_lcp = F.log_softmax(lm_head(h_all[:, idx_p : idx_p + 1, :]).float()[0, 0, :], dim=-1)
             return -float(ce_d["total_ce_sum"]), lp_lcp
 
-        ll_true, lp_lcp = _score_clean_ans_ll(ids_true)
-        ll_opp, _ = _score_clean_ans_ll(ids_opp)
+        ll_true, lp_lcp = _score_clean_ans_ll(s1b, h1b, ids_true)
+        ll_opp, _ = _score_clean_ans_ll(s1b, h1b, ids_opp)
         fd_margin = float((lp_lcp[int(ids_true[lcp])] - lp_lcp[int(ids_opp[lcp])]).item())
+
+        # Fixed-width signed equal-length dual-order candidate LL (Option 1/2 swapped)
+        s_true_cand = f"{lbl_0}: {cand_true_1a}"
+        s_opp_cand = f"{lbl_0}: {cand_opp_1a}"
+        s_true_swp = f"{lbl_1}: {cand_true_1a}"
+        s_opp_swp = f"{lbl_1}: {cand_opp_1a}"
+        ids_sc_t_f = _tokenize_ids(tokenizer, s_true_cand)
+        ids_sc_o_f = _tokenize_ids(tokenizer, s_opp_cand)
+        ids_sc_t_s = _tokenize_ids(tokenizer, s_true_swp)
+        ids_sc_o_s = _tokenize_ids(tokenizer, s_opp_swp)
+        p1b_sc_fwd = (
+            f"Given signed measurement {cand_true_1a} on [0,{mem.n_valid}), echo the matching candidate line verbatim.\n"
+            f"{lbl_0}: {cand_true_1a}\n{lbl_1}: {cand_opp_1a}\nChoice:\n"
+        )
+        p1b_sc_swp = (
+            f"Given signed measurement {cand_true_1a} on [0,{mem.n_valid}), echo the matching candidate line verbatim.\n"
+            f"{lbl_0}: {cand_opp_1a}\n{lbl_1}: {cand_true_1a}\nChoice:\n"
+        )
+        sb_f, hb_f, _ = _prefill_clean(p1b_sc_fwd)
+        sb_s, hb_s, _ = _prefill_clean(p1b_sc_swp)
+        ll_sc_tf, _ = _score_clean_ans_ll(sb_f, hb_f, ids_sc_t_f)
+        ll_sc_of, _ = _score_clean_ans_ll(sb_f, hb_f, ids_sc_o_f)
+        ll_sc_ts, _ = _score_clean_ans_ll(sb_s, hb_s, ids_sc_t_s)
+        ll_sc_os, _ = _score_clean_ans_ll(sb_s, hb_s, ids_sc_o_s)
+        del sb_f, hb_f, sb_s, hb_s
+
+    signed_eq_tok_len = bool(len(ids_sc_t_f) == len(ids_sc_o_f) and len(ids_sc_t_s) == len(ids_sc_o_s))
+    signed_m_fwd = float(ll_sc_tf - ll_sc_of)
+    signed_m_swp = float(ll_sc_ts - ll_sc_os)
     full_ll_margin = float(ll_true - ll_opp)
     mean_ll_margin = float((ll_true / max(1, len(ids_true))) - (ll_opp / max(1, len(ids_opp))))
     tier1b = {
         "len_true_toks": len(ids_true),
         "len_opp_toks": len(ids_opp),
         "equal_token_length": bool(len(ids_true) == len(ids_opp)),
+        "within_1_tok_answer_span_parity": bool(abs(len(ids_true) - len(ids_opp)) <= 1),
+        "signed_len_true_toks": len(ids_sc_t_f),
+        "signed_len_opp_toks": len(ids_sc_o_f),
+        "signed_equal_token_length": signed_eq_tok_len,
+        "signed_margin_fwd": signed_m_fwd,
+        "signed_margin_swp": signed_m_swp,
+        "signed_dual_order_correct": bool(signed_m_fwd > 0.0 and signed_m_swp > 0.0),
         "first_div_lcp": int(lcp),
         "first_div_span_true": fd_span_true,
         "first_div_span_opp": fd_span_opp,
         "bpe_cross_sign_merge": bool(bpe_merge),
+        "bpe_whitespace_sign_prefix": bool(bpe_ws_sign_prefix),
         "first_div_token_true_repr": _sanitize_text_full(_decode_tokens(tokenizer, [ids_true[lcp]]), preserve_json_escapes=False),
         "first_div_token_opp_repr": _sanitize_text_full(_decode_tokens(tokenizer, [ids_opp[lcp]]), preserve_json_escapes=False),
         "first_div_margin": fd_margin,
@@ -4475,34 +6076,34 @@ def _eval_oracle_member_all_tiers(
         "mean_ll_correct": bool(mean_ll_margin > 0.0),
     }
 
-    # --- Tier 2: Minimal fixed-format swapped choice (clarity_C vs clarity_F, no JSON wrapper) ---
+    # --- Tier 2: Minimal fixed-format swapped choice (clarity_C vs clarity_F, non-native post-hoc extracted) ---
     tier2_max_new = min(16, max(4, int(max_greedy_tokens)))
     tier2: dict[str, Any] = {}
-    cand_true_disp = f"{val_true}{u_true}"
-    cand_opp_disp = f"{val_opp}{u_opp}"
+    cand_true_disp = cand_true_1a
+    cand_opp_disp = cand_opp_1a
     for var_name, fmt_fn in (
         (
             "clarity_C",
             lambda ca, cb: (
-                f"Given measured value {cand_true_disp} on [0,{mem.n_valid}), which is correct?\n"
-                f"A: {ca}\nB: {cb}\nReply with ONLY 'A' or 'B'."
+                f"Given signed measured value {cand_true_disp} on [0,{mem.n_valid}), which option matches BOTH sign and magnitude?\n"
+                f"A: {ca}\nB: {cb}\nReply with ONLY 'A' or 'B'.\nAnswer:\n"
             ),
         ),
         (
             "clarity_F",
             lambda ca, cb: (
-                f"Confirm the measurement of the active signal on [0,{mem.n_valid}) given reference observation {cand_true_disp}.\n"
-                f"Option A: {ca}\nOption B: {cb}\nReturn only a single letter ('A' or 'B', no JSON, no explanation)."
+                f"Confirm the signed measurement on [0,{mem.n_valid}) given reference observation {cand_true_disp}.\n"
+                f"Option A: {ca}\nOption B: {cb}\nReturn only a single letter ('A' or 'B', no JSON, no explanation).\nAnswer:\n"
             ),
         ),
     ):
-        s2_f, h2_f = _prefill_clean(fmt_fn(cand_true_disp, cand_opp_disp))
+        s2_f, h2_f, _ = _prefill_clean(fmt_fn(cand_true_disp, cand_opp_disp))
         d2_f = run_short_greedy_decode_with_info(
             session_p=s2_f, h_p=h2_f, text_backbone=text_backbone, lm_head=lm_head,
             embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=tier2_max_new, gate_mode=gate_mode,
         )
         ch_f, strict_f = _parse_tier2_ab_choice(d2_f["text"])
-        s2_s, h2_s = _prefill_clean(fmt_fn(cand_opp_disp, cand_true_disp))
+        s2_s, h2_s, _ = _prefill_clean(fmt_fn(cand_opp_disp, cand_true_disp))
         d2_s = run_short_greedy_decode_with_info(
             session_p=s2_s, h_p=h2_s, text_backbone=text_backbone, lm_head=lm_head,
             embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=tier2_max_new, gate_mode=gate_mode,
@@ -4524,7 +6125,7 @@ def _eval_oracle_member_all_tiers(
         }
         del s2_f, h2_f, s2_s, h2_s
 
-    # --- Tier 3: Structured free generation (JSON v1) with full per-member audit ---
+    # --- Tier 3: Native structured free generation (JSON v1) with full 5-way independent audit ---
     dec3 = run_short_greedy_decode_with_info(
         session_p=s1b, h_p=h1b, text_backbone=text_backbone, lm_head=lm_head,
         embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=max_greedy_tokens, gate_mode=gate_mode,
@@ -4543,6 +6144,11 @@ def _eval_oracle_member_all_tiers(
         "stop_reason": dec3["stop_reason"],
         "parsed_json": det3["parsed_json"],
         "schema_valid": bool(det3["schema_valid"]),
+        "slot_keys_ok": bool(det3["slot_keys_ok"]),
+        "unit_ok": bool(det3["unit_ok"]),
+        "unit_exact_match": bool(det3["unit_exact_match"]),
+        "value_ok": bool(det3["value_ok"]),
+        "evidence_ok": bool(det3["evidence_ok"]),
         "parse_error": det3["parse_error"],
         "unit": det3["unit"],
         "numeric_value": det3["numeric_value"],
@@ -4688,7 +6294,11 @@ def _run_genuine_donor_intervention(
 
     swap_out_0 = ""
     swap_out_1 = ""
+    donor_truth_m0 = False
+    donor_truth_m1 = False
     donor_truth_both = False
+    recip_res_m0 = False
+    recip_res_m1 = False
     recip_res_both = False
     unch_out_0 = ""
     unch_out_1 = ""
@@ -4723,8 +6333,12 @@ def _run_genuine_donor_intervention(
             swap_out_1, required_slots=recipient_1.required_slots, targets=recipient_1.targets,
             gold_evidence=recipient_1.gold_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=recipient_1.metadata.sample_rate_hz,
         )
-        donor_truth_both = bool(sc_d0["correct"] and sc_d1["correct"])
-        recip_res_both = bool(sc_r0["correct"] and sc_r1["correct"])
+        donor_truth_m0 = bool(sc_d0["correct"])
+        donor_truth_m1 = bool(sc_d1["correct"])
+        donor_truth_both = bool(donor_truth_m0 and donor_truth_m1)
+        recip_res_m0 = bool(sc_r0["correct"])
+        recip_res_m1 = bool(sc_r1["correct"])
+        recip_res_both = bool(recip_res_m0 and recip_res_m1)
 
         swap_u0 = swap_root_0.fork(
             text_config=text_config, full_attn_layers=swap_root_0.full_attn_layers, expected_num_layers=swap_root_0.expected_num_layers
@@ -4762,7 +6376,11 @@ def _run_genuine_donor_intervention(
         "tf_metrics": tf_res,
         "swap_out_0": swap_out_0,
         "swap_out_1": swap_out_1,
+        "donor_truth_m0_correct": donor_truth_m0,
+        "donor_truth_m1_correct": donor_truth_m1,
         "donor_truth_both_correct": donor_truth_both,
+        "recipient_residual_m0_correct": recip_res_m0,
+        "recipient_residual_m1_correct": recip_res_m1,
         "recipient_residual_both_correct": recip_res_both,
         "unch_out_0": unch_out_0,
         "unch_out_1": unch_out_1,
@@ -4885,6 +6503,16 @@ def _run_noop_control(
     }
 
 
+def _inject_text_anchor_prefix(pre_str: str, anchor_prefix: str) -> str:
+    """Embed a deterministic text anchor inside the user turn prior to signal tokens."""
+    if not anchor_prefix:
+        return pre_str
+    marker = "<|im_start|>user\n"
+    if marker in pre_str:
+        return pre_str.replace(marker, f"{marker}{anchor_prefix}\n", 1)
+    return f"{anchor_prefix}\n{pre_str}"
+
+
 def _evaluate_pair_on_host(
     *,
     pair: Phase1_5TwinPair,
@@ -4900,6 +6528,7 @@ def _evaluate_pair_on_host(
     run_greedy: bool = True,
     max_greedy_tokens: int = PHASE1_5_MAX_GREEDY_TOKENS,
     amp_routing_mode: str = "matched_c_q",
+    suffix_order: Sequence[str] = PHASE1_5_SUFFIX_CONDITIONS,
 ) -> dict[str, Any]:
     """Run B=1 root prefill + F/C/N/Null forks + S/P/A state extraction + genuine donor & 3-tier oracle."""
     m0, m1 = pair.member_0, pair.member_1
@@ -4909,6 +6538,7 @@ def _evaluate_pair_on_host(
     pre_len_0 = len(pre_ids_list_0)
 
     if m1.prompt_F == m0.prompt_F:
+        pre_str_1 = pre_str_0
         pre_ids_1 = pre_ids_0
         pre_len_1 = pre_len_0
     else:
@@ -4992,7 +6622,7 @@ def _evaluate_pair_on_host(
     suf_f_e_0: torch.Tensor | None = None
     suf_f_e_1: torch.Tensor | None = None
 
-    for cond in PHASE1_5_SUFFIX_CONDITIONS:
+    for cond in suffix_order:
         ids_suf_0 = fcn_audit_0[f"ids_{cond}"]
         ids_suf_1 = fcn_audit_1[f"ids_{cond}"]
         with torch.inference_mode():
@@ -5265,6 +6895,127 @@ def _evaluate_pair_on_host(
     )
     mismatched_dual = _eval_neg_control(m0.waveform, m1.waveform, bad_meta_0, bad_meta_1)
 
+    # Expanded invalid_waveform & wrong_order controls: clipped, nan_inf (rejection), pure_noise, wrong_order
+    clip_lim0 = max(1e-6, 0.05 * float(np.max(np.abs(m0.waveform))))
+    clip_lim1 = max(1e-6, 0.05 * float(np.max(np.abs(m1.waveform))))
+    clipped_0 = (np.clip(m0.waveform.real, -clip_lim0, clip_lim0) + 1j * np.clip(m0.waveform.imag, -clip_lim0, clip_lim0)).astype(np.complex64)
+    clipped_1 = (np.clip(m1.waveform.real, -clip_lim1, clip_lim1) + 1j * np.clip(m1.waveform.imag, -clip_lim1, clip_lim1)).astype(np.complex64)
+    clipped_dual = _eval_neg_control(clipped_0, clipped_1, m0.metadata, m1.metadata)
+
+    nan_w0 = m0.waveform.copy()
+    nan_w0[0] = complex(float("nan"), float("inf"))
+    nan_w1 = m1.waveform.copy()
+    nan_w1[0] = complex(float("-inf"), float("nan"))
+    nan_inf_rejected = False
+    try:
+        _ = _eval_neg_control(nan_w0, nan_w1, m0.metadata, m1.metadata)
+    except (ValueError, RuntimeError):
+        nan_inf_rejected = True
+
+    rng_noise = np.random.default_rng(_mix_phase1_seed(shuf_seed_base, pair.pair_id, "pure_noise"))
+    rms0 = max(1e-6, float(np.sqrt(np.mean(np.abs(m0.waveform[: m0.n_valid]) ** 2)))) / math.sqrt(2.0)
+    rms1 = max(1e-6, float(np.sqrt(np.mean(np.abs(m1.waveform[: m1.n_valid]) ** 2)))) / math.sqrt(2.0)
+    noise_w0 = np.zeros_like(m0.waveform)
+    noise_w1 = np.zeros_like(m1.waveform)
+    noise_w0[: m0.n_valid] = (rms0 * (rng_noise.standard_normal(m0.n_valid) + 1j * rng_noise.standard_normal(m0.n_valid))).astype(np.complex64)
+    noise_w1[: m1.n_valid] = (rms1 * (rng_noise.standard_normal(m1.n_valid) + 1j * rng_noise.standard_normal(m1.n_valid))).astype(np.complex64)
+    pure_noise_dual = _eval_neg_control(noise_w0, noise_w1, m0.metadata, m1.metadata)
+
+    # Wrong-order control: time-reversed active waveform segment (conjugation/sign-inversion under wrong sample order)
+    rev_w0 = m0.waveform.copy()
+    rev_w1 = m1.waveform.copy()
+    rev_w0[: m0.n_valid] = rev_w0[: m0.n_valid][::-1]
+    rev_w1[: m1.n_valid] = rev_w1[: m1.n_valid][::-1]
+    wrong_order_dual = _eval_neg_control(rev_w0, rev_w1, m0.metadata, m1.metadata)
+
+    # Dev-set text-anchored positive invariant baseline (checked on intact vs anti-truth swap)
+    ta_pre_m0_ok = False
+    ta_pre_m1_ok = False
+    ta_post_m0_ok = False
+    ta_post_m1_ok = False
+    ta_still_ident_both = False
+    ta_pre_out_0 = ""
+    ta_pre_out_1 = ""
+    ta_post_out_0 = ""
+    ta_post_out_1 = ""
+    if run_greedy and m0.text_anchor_pre_prefix and m1.text_anchor_pre_prefix:
+        pre_ta_str_0 = _inject_text_anchor_prefix(pre_str_0, m0.text_anchor_pre_prefix)
+        pre_ta_str_1 = _inject_text_anchor_prefix(pre_str_1, m1.text_anchor_pre_prefix)
+        pre_ta_ids_0 = torch.tensor(_tokenize_ids(tokenizer, pre_ta_str_0), dtype=torch.long, device=device).unsqueeze(0)
+        pre_ta_ids_1 = torch.tensor(_tokenize_ids(tokenizer, pre_ta_str_1), dtype=torch.long, device=device).unsqueeze(0)
+        _, ta_post_s0 = format_qwen35_signal_prompt(tokenizer, m0.text_anchor_prompt, enable_thinking=False)
+        _, ta_post_s1 = format_qwen35_signal_prompt(tokenizer, m1.text_anchor_prompt, enable_thinking=False)
+        with torch.inference_mode():
+            ta_post_e0 = embed_layer(torch.tensor(_tokenize_ids(tokenizer, ta_post_s0), dtype=torch.long, device=device).unsqueeze(0)).to(dtype=embed_dtype)
+            ta_post_e1 = embed_layer(torch.tensor(_tokenize_ids(tokenizer, ta_post_s1), dtype=torch.long, device=device).unsqueeze(0)).to(dtype=embed_dtype)
+
+        ta_r0, _ = prefill_question_free_root(
+            text_backbone=text_backbone, frontend=frontend, embed_layer=embed_layer,
+            pre_ids=pre_ta_ids_0, iq_waveform=m0.waveform, metadata=m0.metadata,
+            device=device, embed_dtype=embed_dtype, text_config=text_config, gate_mode=gate_mode,
+        )
+        ta_r1, _ = prefill_question_free_root(
+            text_backbone=text_backbone, frontend=frontend, embed_layer=embed_layer,
+            pre_ids=pre_ta_ids_1, iq_waveform=m1.waveform, metadata=m1.metadata,
+            device=device, embed_dtype=embed_dtype, text_config=text_config, gate_mode=gate_mode,
+        )
+        ta_hp0 = ta_r0.advance_continuation(text_backbone, ta_post_e0, signal_token_mask=None, gate_mode_override=gate_mode)
+        ta_hp1 = ta_r1.advance_continuation(text_backbone, ta_post_e1, signal_token_mask=None, gate_mode_override=gate_mode)
+        ta_pre_out_0 = run_short_greedy_decode(
+            session_p=ta_r0, h_p=ta_hp0, text_backbone=text_backbone, lm_head=lm_head,
+            embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=max_greedy_tokens, gate_mode=gate_mode,
+        )
+        ta_pre_out_1 = run_short_greedy_decode(
+            session_p=ta_r1, h_p=ta_hp1, text_backbone=text_backbone, lm_head=lm_head,
+            embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=max_greedy_tokens, gate_mode=gate_mode,
+        )
+        ta_sc_pre_0 = _score_decoded_json(
+            ta_pre_out_0, required_slots=m0.text_anchor_required_slots, targets=m0.text_anchor_targets,
+            gold_evidence=m0.text_anchor_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m0.metadata.sample_rate_hz,
+        )
+        ta_sc_pre_1 = _score_decoded_json(
+            ta_pre_out_1, required_slots=m1.text_anchor_required_slots, targets=m1.text_anchor_targets,
+            gold_evidence=m1.text_anchor_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m1.metadata.sample_rate_hz,
+        )
+        ta_pre_m0_ok = bool(ta_sc_pre_0["correct"])
+        ta_pre_m1_ok = bool(ta_sc_pre_1["correct"])
+
+        # Same recipient prefix+anchor+metadata with anti-truth donor waveform
+        ta_sw0, _ = prefill_question_free_root(
+            text_backbone=text_backbone, frontend=frontend, embed_layer=embed_layer,
+            pre_ids=pre_ta_ids_0, iq_waveform=m1.waveform, metadata=m0.metadata,
+            device=device, embed_dtype=embed_dtype, text_config=text_config, gate_mode=gate_mode,
+        )
+        ta_sw1, _ = prefill_question_free_root(
+            text_backbone=text_backbone, frontend=frontend, embed_layer=embed_layer,
+            pre_ids=pre_ta_ids_1, iq_waveform=m0.waveform, metadata=m1.metadata,
+            device=device, embed_dtype=embed_dtype, text_config=text_config, gate_mode=gate_mode,
+        )
+        ta_shp0 = ta_sw0.advance_continuation(text_backbone, ta_post_e0, signal_token_mask=None, gate_mode_override=gate_mode)
+        ta_shp1 = ta_sw1.advance_continuation(text_backbone, ta_post_e1, signal_token_mask=None, gate_mode_override=gate_mode)
+        ta_post_out_0 = run_short_greedy_decode(
+            session_p=ta_sw0, h_p=ta_shp0, text_backbone=text_backbone, lm_head=lm_head,
+            embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=max_greedy_tokens, gate_mode=gate_mode,
+        )
+        ta_post_out_1 = run_short_greedy_decode(
+            session_p=ta_sw1, h_p=ta_shp1, text_backbone=text_backbone, lm_head=lm_head,
+            embed_layer=embed_layer, tokenizer=tokenizer, max_new_tokens=max_greedy_tokens, gate_mode=gate_mode,
+        )
+        ta_sc_post_0 = _score_decoded_json(
+            ta_post_out_0, required_slots=m0.text_anchor_required_slots, targets=m0.text_anchor_targets,
+            gold_evidence=m0.text_anchor_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m0.metadata.sample_rate_hz,
+        )
+        ta_sc_post_1 = _score_decoded_json(
+            ta_post_out_1, required_slots=m1.text_anchor_required_slots, targets=m1.text_anchor_targets,
+            gold_evidence=m1.text_anchor_evidence, window_total_samples=PAGE_SAMPLES, sample_rate_hz=m1.metadata.sample_rate_hz,
+        )
+        ta_post_m0_ok = bool(ta_sc_post_0["correct"])
+        ta_post_m1_ok = bool(ta_sc_post_1["correct"])
+        ta_still_ident_both = bool(ta_pre_out_0.strip() == ta_post_out_0.strip() and ta_pre_out_1.strip() == ta_post_out_1.strip())
+        del ta_r0, ta_r1, ta_sw0, ta_sw1
+
+    anti_donor_truth_m0 = bool(anti_bundle["donor_truth_m0_correct"])
+    anti_donor_truth_m1 = bool(anti_bundle["donor_truth_m1_correct"])
     anti_donor_truth_both = bool(anti_bundle["donor_truth_both_correct"])
     anti_recip_res_both = bool(anti_bundle["recipient_residual_both_correct"])
     anti_repro_m0 = bool(anti_bundle["swap_out_0"].strip() == raw_out_1.strip()) if run_greedy else False
@@ -5341,7 +7092,13 @@ def _evaluate_pair_on_host(
         "empty_dual_win": empty_dual,
         "shuffled_dual_win": shuffled_dual,
         "mismatched_meta_dual_win": mismatched_dual,
+        "clipped_dual_win": clipped_dual,
+        "nan_inf_waveform_rejected": nan_inf_rejected,
+        "pure_noise_dual_win": pure_noise_dual,
+        "wrong_order_dual_win": wrong_order_dual,
         "intact_both_correct": intact_both_correct,
+        "anti_truth_donor_truth_m0_correct": anti_donor_truth_m0,
+        "anti_truth_donor_truth_m1_correct": anti_donor_truth_m1,
         "anti_truth_donor_truth_both_correct": anti_donor_truth_both,
         "anti_truth_recipient_residual_both_correct": anti_recip_res_both,
         "anti_truth_donor_repro_both": anti_repro_both,
@@ -5362,6 +7119,19 @@ def _evaluate_pair_on_host(
         "unchanged_still_identical_m1": unch_still_ident_m1,
         "unchanged_still_identical_both": unch_still_ident_both,
         "unchanged_after_swap_matches_intact": unch_still_ident_both,
+        "unchanged_pre_out_0": u_out_pre_0[:160],
+        "unchanged_pre_out_1": u_out_pre_1[:160],
+        "unchanged_post_out_0": anti_bundle["unch_out_0"][:160],
+        "unchanged_post_out_1": anti_bundle["unch_out_1"][:160],
+        "unchanged_text_pre_m0_correct": ta_pre_m0_ok,
+        "unchanged_text_pre_m1_correct": ta_pre_m1_ok,
+        "unchanged_text_post_m0_correct": ta_post_m0_ok,
+        "unchanged_text_post_m1_correct": ta_post_m1_ok,
+        "unchanged_text_still_identical_both": ta_still_ident_both,
+        "unchanged_text_pre_out_0": ta_pre_out_0[:160],
+        "unchanged_text_pre_out_1": ta_pre_out_1[:160],
+        "unchanged_text_post_out_0": ta_post_out_0[:160],
+        "unchanged_text_post_out_1": ta_post_out_1[:160],
         "same_truth_unchanged_still_correct_both": st_unch_still_correct_both,
         "same_truth_unchanged_still_identical_both": st_unch_still_ident_both,
         "noop_unchanged_still_correct_both": bool(unch_intact_both and noop_res["noop_unchanged_both_correct"]),
@@ -5438,7 +7208,8 @@ def _build_markdown_report(report: Mapping[str, Any]) -> str:
             [
                 "## 4-Way Fork Parity Ladder",
                 "",
-                f"- `same_segment_fork_parity.passed`: `{same_seg.get('passed')}` (hidden_max={_fmt_opt_float(same_seg.get('hidden_max_abs_diff'), '.6f')}, full_cache_equal={same_seg.get('full_cache_equal')})",
+                f"- `fork_integrity_ok`: `{par.get('fork_integrity_ok')}` | `full_segment_equivalence_ok`: `{par.get('full_segment_equivalence_ok')}` | `causal_contract_scope`: `{par.get('causal_contract_scope')}`",
+                f"- `same_segment_fork_parity.passed`: `{same_seg.get('passed')}` (hidden_max={_fmt_opt_float(same_seg.get('hidden_max_abs_diff'), '.6f')}, full_cache_equal={same_seg.get('full_cache_equal')}, cache_position_observed={same_seg.get('cache_position_observed')})",
                 f"- `full_vs_segmented_arithmetic.passed`: `{fvs.get('passed')}` (hidden_max={_fmt_opt_float(fvs.get('hidden_max_abs_diff'), '.6f')}, logits_max={_fmt_opt_float(fvs.get('logits_max_abs_diff'), '.6f')}, flips={fvs.get('decision_flips')})",
                 "",
             ]
@@ -5517,25 +7288,99 @@ def _write_reports(
 # ---------------------------------------------------------------------------
 
 
-def check_gpu_fork_parity_ok(gpu_fork_parity: Mapping[str, Any]) -> bool:
-    """Validate strict 4-way fork parity invariants, bounded residuals, and zero decision flips."""
-    base_ok = bool(
+def check_fork_integrity_ok(gpu_fork_parity: Mapping[str, Any]) -> bool:
+    """Validate strict same-segment S->P->A fork integrity invariants."""
+    if not (
         bool(gpu_fork_parity.get("ptrs_disjoint", False))
         and bool(gpu_fork_parity.get("storages_disjoint", False))
         and bool(gpu_fork_parity.get("root_invariant", False))
-        and float(gpu_fork_parity.get("hidden_max_abs_diff", float("inf"))) <= 0.1
-        and float(gpu_fork_parity.get("logits_max_abs_diff", float("inf"))) <= 0.5
-        and int(gpu_fork_parity.get("decision_flips", 0)) == 0
-    )
-    if not base_ok:
+    ):
         return False
     if "same_segment_fork_parity" in gpu_fork_parity:
-        if not bool((gpu_fork_parity["same_segment_fork_parity"] or {}).get("passed", False)):
+        ss = gpu_fork_parity.get("same_segment_fork_parity")
+        if not isinstance(ss, Mapping) or not bool(ss.get("passed", False)):
             return False
+        if not (
+            bool(ss.get("full_cache_equal", False))
+            and bool(ss.get("required_cache_fields_present", False))
+            and bool(ss.get("all_finite", False))
+            and bool(ss.get("cache_position_observed", False))
+            and bool(ss.get("layer_mask_and_offset_ok", False))
+            and bool(ss.get("order_invariant", False))
+        ):
+            return False
+        for diff_key in (
+            "hidden_max_abs_diff",
+            "pre_rmsnorm_max_abs_diff",
+            "logits_max_abs_diff",
+            "margin_max_abs_diff",
+            "full_ll_max_abs_diff",
+        ):
+            raw_v = ss.get(diff_key)
+            if raw_v is None or isinstance(raw_v, bool):
+                return False
+            try:
+                val = float(raw_v)
+            except (TypeError, ValueError):
+                return False
+            if (not math.isfinite(val)) or val < 0.0 or val > 1e-5:
+                return False
+        raw_flips = ss.get("decision_flips")
+        if not (isinstance(raw_flips, int) and not isinstance(raw_flips, bool)) or int(raw_flips) != 0:
+            return False
+        if "fork_integrity_ok" in gpu_fork_parity and not bool(gpu_fork_parity["fork_integrity_ok"]):
+            return False
+        return True
+    if "fork_integrity_ok" in gpu_fork_parity:
+        return bool(gpu_fork_parity["fork_integrity_ok"])
+    h_d = float(gpu_fork_parity.get("hidden_max_abs_diff", float("inf")))
+    l_d = float(gpu_fork_parity.get("logits_max_abs_diff", float("inf")))
+    return bool(
+        math.isfinite(h_d)
+        and math.isfinite(l_d)
+        and h_d <= 0.1
+        and l_d <= 0.5
+        and int(gpu_fork_parity.get("decision_flips", 0)) == 0
+    )
+
+
+def check_full_segment_equivalence_ok(gpu_fork_parity: Mapping[str, Any]) -> bool:
+    """Validate cross-path full vs segmented arithmetic parity (unrelaxed 0.1/0.5 thresholds)."""
     if "full_vs_segmented_arithmetic" in gpu_fork_parity:
-        if not bool((gpu_fork_parity["full_vs_segmented_arithmetic"] or {}).get("passed", False)):
+        fvs = gpu_fork_parity.get("full_vs_segmented_arithmetic") or {}
+        if not bool(fvs.get("passed", False)):
             return False
-    return True
+        if not bool(fvs.get("all_finite", True)):
+            return False
+        if not bool(fvs.get("resolved_positions_match", True)):
+            return False
+        h_d = float(fvs.get("hidden_max_abs_diff", float("inf")))
+        l_d = float(fvs.get("logits_max_abs_diff", float("inf")))
+        fl = int(fvs.get("decision_flips", 0))
+        if not (math.isfinite(h_d) and math.isfinite(l_d) and h_d <= 0.1 and l_d <= 0.5 and fl == 0):
+            return False
+        if "full_segment_equivalence_ok" in gpu_fork_parity and not bool(gpu_fork_parity["full_segment_equivalence_ok"]):
+            return False
+        return True
+    if "full_segment_equivalence_ok" in gpu_fork_parity:
+        return bool(gpu_fork_parity["full_segment_equivalence_ok"])
+    h_d = float(gpu_fork_parity.get("hidden_max_abs_diff", float("inf")))
+    l_d = float(gpu_fork_parity.get("logits_max_abs_diff", float("inf")))
+    return bool(
+        math.isfinite(h_d)
+        and math.isfinite(l_d)
+        and h_d <= 0.1
+        and l_d <= 0.5
+        and int(gpu_fork_parity.get("decision_flips", 0)) == 0
+    )
+
+
+def check_gpu_fork_parity_ok(gpu_fork_parity: Mapping[str, Any]) -> bool:
+    """Validate strict 4-way fork parity invariants (both fork integrity and cross-path equivalence)."""
+    return bool(
+        check_fork_integrity_ok(gpu_fork_parity)
+        and check_full_segment_equivalence_ok(gpu_fork_parity)
+    )
 
 
 def _run_4way_parity_check_on_qwen(
@@ -5728,6 +7573,10 @@ def run_phase1_5_diagnostic(
     preloaded_model: nn.Module | None = None,
     preloaded_tokenizer: Any | None = None,
     preloaded_emb_stats: Mapping[str, Any] | None = None,
+    dispatch_summary: Mapping[str, Any] | None = None,
+    dispatch_assertion_path: Path | str | None = None,
+    receipt_path: Path | str | None = None,
+    declared_backend_pin: str = "partial_fla_only",
 ) -> dict[str, Any]:
     eff_mode = str(mode)
     if eff_mode not in PHASE1_5_MODES:
@@ -5752,6 +7601,12 @@ def run_phase1_5_diagnostic(
             raise ValueError(f"--mode {eff_mode} hard-blocks legacy split namespace {split_namespace!r}")
 
     if eff_mode == "dev-micro":
+        if split_namespace is not None:
+            ns_low = str(split_namespace).strip().lower()
+            if "sealed" in ns_low or ns_low == "phase1_5_clean_v2":
+                raise ValueError(
+                    f"--mode dev-micro forbids sealed/clean-rerun split namespace {split_namespace!r}"
+                )
         if include_amp_secondary or amp_secondary_auto:
             raise ValueError("--mode dev-micro forbids include_amp_secondary / amp_secondary_auto")
         eff_budget = PHASE1_5_DEV_MICRO_MAX_BUDGET_USD if max_budget_usd is None else float(max_budget_usd)
@@ -5814,19 +7669,44 @@ def run_phase1_5_diagnostic(
         if dry_run:
             fe_cpu = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
             p0_micro = evaluate_dsp_references_for_suite(dev_micro_panel.phase1_suite_view, fe_cpu, batch_size=32)
-            est_cal_s = PHASE1_5_EST_SEC_PER_PAIR_PRIMARY * float(len(dev_cal_panel.pairs))
+            est_cal_s = PHASE1_5_EST_SEC_PER_PAIR_CAL * float(len(dev_cal_panel.pairs))
             est_eval_s = PHASE1_5_EST_SEC_PER_PAIR_PRIMARY * float(len(dev_micro_panel.pairs))
             allow_cal, proj_cal = ledger.can_start_batch("dev_micro_cal", elapsed_s=time.monotonic() - t_start, est_batch_s=est_cal_s)
             allow_eval, proj_eval = ledger.can_start_batch("dev_micro_eval", elapsed_s=est_cal_s, est_batch_s=est_eval_s)
-            pru_dry = evaluate_pru_decision_table(
-                p_bit=False,
-                r_bit=False,
-                u_bit=False,
-                p0_passed=bool(p0_micro["raw_dsp_acc"] >= 0.95 and p0_micro["bf16_inversion_drop_pp"] <= 2.0),
-                raw_dsp_passed=bool(p0_micro["raw_dsp_acc"] >= 0.95),
-                bf16_inv_passed=bool(p0_micro["bf16_inversion_drop_pp"] <= 2.0),
-                contract_clean=True,
+            prov_dry = collect_phase1_5_provenance(
+                repo_root=rr,
+                model_id=model_id,
+                revision=revision,
+                split_namespace=eff_ns,
+                dev_split="phase1_5_v2_dev_micro",
+                shuffle_seed=PHASE1_5_V2_SHUFFLE_SEED,
+                bootstrap_seed=PHASE1_5_V2_BOOTSTRAP_SEED,
+                filler_seed=PHASE1_5_V2_FILLER_SEED,
+                probe_fit_seed=PHASE1_5_V2_PROBE_FIT_SEED,
+                donor_seed=PHASE1_5_V2_DONOR_SEED,
+                panels=(dev_cal_panel, dev_micro_panel),
+                dispatch_summary=dispatch_summary,
+                dispatch_assertion_path=dispatch_assertion_path,
+                declared_backend_pin=declared_backend_pin,
+                enforce_runtime_pins=False,
             )
+            p0_ok_dry = bool(p0_micro["raw_dsp_acc"] >= 0.95 and p0_micro["bf16_inversion_drop_pp"] <= 2.0)
+            pru_dry = {
+                "pru_code": "NOT_EVALUATED",
+                "pru_evaluated": False,
+                "pru_skip_reason": "dev-micro dry_run does not evaluate sealed split or P/R/U table",
+                "P": None,
+                "R": None,
+                "U": None,
+                "p0_passed": p0_ok_dry,
+                "raw_dsp_passed": bool(p0_micro["raw_dsp_acc"] >= 0.95),
+                "bf16_inv_passed": bool(p0_micro["bf16_inversion_drop_pp"] <= 2.0),
+                "contract_clean": None,
+                "gate_verdict": "DRY_RUN_READY",
+                "diagnosis": "dev-micro dry run verified split zero-leakage, provenance, and P0/budget estimates.",
+                "next_action": "Run --mode dev-micro --gpu-run to verify contract, positive controls, and emit receipt.",
+            }
+            cr_est_wall_s = 200.0 + PHASE1_5_EST_SEC_PER_PAIR_PRIMARY * 48.0 + 180.0
             report = {
                 "schema": "phase1_5_dev_micro_report_v1",
                 "mode": "dry_run",
@@ -5837,6 +7717,7 @@ def run_phase1_5_diagnostic(
                 "model_id": model_id,
                 "revision": revision,
                 "repo_rel": repo_rel_posix(out_dir, rr) if out_dir.is_relative_to(rr) else out_dir.name,
+                "provenance": prov_dry,
                 "disjointness_all_splits": disjoint_all,
                 "panel_counts": {
                     "dev_cal_pairs": len(dev_cal_panel.pairs),
@@ -5850,6 +7731,10 @@ def run_phase1_5_diagnostic(
                     "cal_proj_usd": proj_cal,
                     "eval_allowed": allow_eval,
                     "eval_proj_usd": proj_eval,
+                    "clean_rerun_est_wall_s": round(cr_est_wall_s, 1),
+                    "clean_rerun_est_usd": round(ledger.current_cost(cr_est_wall_s), 4),
+                    "clean_rerun_wall_cap_s": PHASE1_5_CLEAN_RERUN_WALL_CAP_S,
+                    "clean_rerun_budget_cap_usd": PHASE1_5_DEFAULT_MAX_BUDGET_USD,
                 },
                 "pru_decision": pru_dry,
                 "budget_ledger": ledger.to_dict(final_elapsed_s=time.monotonic() - t_start),
@@ -5878,6 +7763,30 @@ def run_phase1_5_diagnostic(
         lm_head = model.lm_head
         embed_layer = model.get_input_embeddings()
         text_cfg = getattr(getattr(model, "config", None), "text_config", None)
+        provenance = collect_phase1_5_provenance(
+            repo_root=rr,
+            model_id=model_id,
+            revision=revision,
+            frontend_meta=fe_meta,
+            emb_stats=emb_stats,
+            tokenizer=tokenizer,
+            model=model,
+            split_namespace=eff_ns,
+            dev_split="phase1_5_v2_dev_micro",
+            shuffle_seed=PHASE1_5_V2_SHUFFLE_SEED,
+            bootstrap_seed=PHASE1_5_V2_BOOTSTRAP_SEED,
+            filler_seed=PHASE1_5_V2_FILLER_SEED,
+            probe_fit_seed=PHASE1_5_V2_PROBE_FIT_SEED,
+            donor_seed=PHASE1_5_V2_DONOR_SEED,
+            panels=(dev_cal_panel, dev_micro_panel),
+            dispatch_summary=dispatch_summary,
+            dispatch_assertion_path=dispatch_assertion_path,
+            declared_backend_pin=declared_backend_pin,
+            enforce_runtime_pins=True,
+            require_dispatch_observation=bool(
+                declared_backend_pin and hasattr(model, "parameters") and any(getattr(p, "is_cuda", False) for p in model.parameters())
+            ),
+        )
         _mark_stage("host_ready")
 
         p0_micro = evaluate_dsp_references_for_suite(dev_micro_panel.phase1_suite_view, frontend, batch_size=32)
@@ -5892,6 +7801,14 @@ def run_phase1_5_diagnostic(
             tokenizer=tokenizer,
             text_cfg=text_cfg,
             device=device,
+        )
+        fork_integrity_ok = check_fork_integrity_ok(gpu_fork_parity)
+        full_seg_eq_ok = check_full_segment_equivalence_ok(gpu_fork_parity)
+        gpu_fork_parity["fork_integrity_ok"] = fork_integrity_ok
+        gpu_fork_parity["full_segment_equivalence_ok"] = full_seg_eq_ok
+        gpu_fork_parity["causal_contract_scope"] = str(
+            gpu_fork_parity.get("causal_contract_scope")
+            or ("cross_path_equivalent" if (fork_integrity_ok and full_seg_eq_ok) else ("segmented_path_only" if fork_integrity_ok else "invalid"))
         )
         gpu_fork_parity_ok = check_gpu_fork_parity_ok(gpu_fork_parity)
         gpu_fork_parity["passed"] = gpu_fork_parity_ok
@@ -5967,6 +7884,7 @@ def run_phase1_5_diagnostic(
         )
         if not ok_eval:
             raise RuntimeError("BudgetLedger aborted before dev_micro_eval batch")
+        t_eval0 = time.monotonic()
         micro_recs: list[dict[str, Any]] = []
         for p in dev_micro_panel.pairs:
             micro_recs.append(
@@ -5978,42 +7896,143 @@ def run_phase1_5_diagnostic(
             )
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
+        eval_wall_s = max(0.0, time.monotonic() - t_eval0)
         _mark_stage("dev_micro_eval")
 
         rt_results = evaluate_per_space_rt(micro_recs, probe_bundle)
         donor_summary = aggregate_donor_and_control_metrics(micro_recs)
+        fcn_audits_ok = all(
+            bool((r.get("fcn_audit") or {}).get("equal_length_verified", True))
+            and bool((r.get("fcn_audit") or {}).get("role_end_aligned", True))
+            for r in micro_recs
+        )
         contract_clean = bool(
-            gpu_fork_parity_ok
+            fork_integrity_ok
             and donor_summary["noop_max_abs_margin_drift"] < 1e-3
             and donor_summary["genuine_reused_intact_F_count"] == 0
             and donor_summary["genuine_greedy_reused_count"] == 0
+            and fcn_audits_ok
             and all(bool(r["kv_bit_identical_across_S_P_A"]) for r in micro_recs)
         )
-        o3_ov = (donor_summary.get("oracle_3tier_summary") or {}).get("overall", {})
+        o3_sum = donor_summary.get("oracle_3tier_summary") or {}
+        o3_ov = o3_sum.get("overall", {}) if isinstance(o3_sum, Mapping) else {}
+        bpe_disc = o3_sum.get("bpe_disclosure", {}) if isinstance(o3_sum, Mapping) else {}
+        n_or_pairs = int(o3_sum.get("n_pairs", 0) or 0)
+
         tier1_ok = bool(o3_ov.get("tier1a_swap_consistent_pair_acc", 0.0) >= 0.75)
+        t1b_no_bpe = (int(bpe_disc.get("bpe_cross_sign_merge_count", 0)) == 0) if ("bpe_cross_sign_merge_count" in bpe_disc) else False
+        t1b_eq_signed = (
+            int(bpe_disc.get("signed_equal_token_length_pair_count", 0)) == n_or_pairs and n_or_pairs > 0
+            if "signed_equal_token_length_pair_count" in bpe_disc
+            else False
+        )
+        t1b_signed_acc = float(o3_ov.get("tier1b_signed_dual_order_pair_acc", 0.0) or 0.0)
+        t1b_full_ll_acc = float(o3_ov.get("tier1b_full_ll_pair_acc", 0.0) or 0.0)
+        tier1b_ok = bool(t1b_no_bpe and t1b_eq_signed and t1b_signed_acc >= 0.75 and t1b_full_ll_acc >= 0.75)
+        tier3_ok = bool(
+            float(o3_ov.get("tier3_schema_valid_rate", 0.0) or 0.0) >= 0.75
+            and float(o3_ov.get("tier3_pair_both_correct_acc", 0.0) or 0.0) >= 0.75
+        )
+        dev_invariant_baseline_ok = bool(donor_summary.get("dev_invariant_baseline_ok", False))
+        genuine_donor_executed = bool(
+            donor_summary["genuine_reused_intact_F_count"] == 0
+            and donor_summary["genuine_greedy_reused_count"] == 0
+        )
+
         final_elapsed_s = max(0.0, time.monotonic() - t_start)
         within_budget_and_wall = bool(
             ledger.current_cost(final_elapsed_s) <= eff_budget + 1e-12
             and (eff_wall is None or final_elapsed_s <= eff_wall + 1e-9)
         )
+        eval_sec_per_pair_meas = eval_wall_s / max(1, len(dev_micro_panel.pairs))
+        cr_eval_rate_s = max(PHASE1_5_EST_SEC_PER_PAIR_PRIMARY, eval_sec_per_pair_meas)
+        cold_reserve_s = max(180.0, float(stage_timings_s.get("4way_fork_parity", 200.0)))
+        cr_proj_wall_s = cold_reserve_s + cr_eval_rate_s * 48.0 + 180.0
+        cr_proj_cost_usd = float(overhead_usd) + cr_proj_wall_s * float(rate_usd_per_s)
+        clean_rerun_budget_ok = bool(
+            cr_proj_wall_s <= PHASE1_5_CLEAN_RERUN_WALL_CAP_S
+            and cr_proj_cost_usd <= PHASE1_5_DEFAULT_MAX_BUDGET_USD
+        )
+        provenance_ok = bool(provenance.get("provenance_ok", False))
+
+        ready_for_clean_rerun = bool(
+            provenance_ok
+            and contract_clean
+            and tier1_ok
+            and tier1b_ok
+            and tier3_ok
+            and dev_invariant_baseline_ok
+            and genuine_donor_executed
+            and within_budget_and_wall
+            and clean_rerun_budget_ok
+        )
         dev_micro_gates = {
+            "provenance_ok": provenance_ok,
+            "fork_integrity_ok": fork_integrity_ok,
+            "full_segment_equivalence_ok": full_seg_eq_ok,
+            "causal_contract_scope": gpu_fork_parity["causal_contract_scope"],
             "contract_clean": contract_clean,
             "tier1a_oracle_passed": tier1_ok,
-            "genuine_donor_executed": bool(
-                donor_summary["genuine_reused_intact_F_count"] == 0
-                and donor_summary["genuine_greedy_reused_count"] == 0
-            ),
+            "tier1b_oracle_passed": tier1b_ok,
+            "tier3_oracle_passed": tier3_ok,
+            "dev_invariant_baseline_ok": dev_invariant_baseline_ok,
+            "genuine_donor_executed": genuine_donor_executed,
             "within_budget_and_wall": within_budget_and_wall,
-            "ready_for_clean_rerun": bool(contract_clean and tier1_ok),
+            "clean_rerun_budget_ok": clean_rerun_budget_ok,
+            "clean_rerun_proj_wall_s": round(cr_proj_wall_s, 1),
+            "clean_rerun_proj_usd": round(cr_proj_cost_usd, 4),
+            "ready_for_clean_rerun": ready_for_clean_rerun,
         }
-        pru_micro = evaluate_pru_decision_table(
-            p_bit=False,
-            r_bit=False,
-            u_bit=False,
-            p0_passed=bool(p0_micro["raw_dsp_acc"] >= 0.95 and p0_micro["bf16_inversion_drop_pp"] <= 2.0),
-            raw_dsp_passed=bool(p0_micro["raw_dsp_acc"] >= 0.95),
-            bf16_inv_passed=bool(p0_micro["bf16_inversion_drop_pp"] <= 2.0),
-            contract_clean=contract_clean,
+        p0_ok_micro = bool(p0_micro["raw_dsp_acc"] >= 0.95 and p0_micro["bf16_inversion_drop_pp"] <= 2.0)
+        gate_verdict = (
+            "READY_FOR_CLEAN_RERUN"
+            if ready_for_clean_rerun
+            else "FIX_ORACLE_AND_CONTRACT_BEFORE_CLEAN_RERUN"
+        )
+        pru_micro = {
+            "pru_code": "NOT_EVALUATED",
+            "pru_evaluated": False,
+            "pru_skip_reason": "dev-micro mode validates dev contract, oracle, and invariant controls only (no sealed split, no P/R/U lookup)",
+            "P": None,
+            "R": None,
+            "U": None,
+            "p0_passed": p0_ok_micro,
+            "raw_dsp_passed": bool(p0_micro["raw_dsp_acc"] >= 0.95),
+            "bf16_inv_passed": bool(p0_micro["bf16_inversion_drop_pp"] <= 2.0),
+            "contract_clean": contract_clean,
+            "fork_integrity_ok": fork_integrity_ok,
+            "full_segment_equivalence_ok": full_seg_eq_ok,
+            "causal_contract_scope": gpu_fork_parity["causal_contract_scope"],
+            "gate_verdict": gate_verdict,
+            "diagnosis": (
+                "All dev-micro contract, provenance, oracle positive controls, invariant baseline, and budget checks passed."
+                if ready_for_clean_rerun
+                else "One or more dev-micro readiness gates failed; see dev_micro_gates."
+            ),
+            "next_action": (
+                "Launch --mode clean-rerun --gpu-run with the emitted dev_micro_ready_receipt.json."
+                if ready_for_clean_rerun
+                else "Fix failing oracle/contract/invariant gates in dev-micro before clean-rerun."
+            ),
+        }
+        eff_receipt_target = Path(receipt_path) if receipt_path is not None else (out_dir / PHASE1_5_DEFAULT_RECEIPT_FILENAME)
+        eff_receipt_out = write_dev_micro_ready_receipt(
+            eff_receipt_target,
+            mode="gpu_run",
+            ready_for_clean_rerun=ready_for_clean_rerun,
+            gate_verdict=gate_verdict,
+            dev_micro_gates=dev_micro_gates,
+            provenance=provenance,
+            measured_timings={
+                "cal_wall_s": round(cal_wall_s, 3),
+                "eval_wall_s": round(eval_wall_s, 3),
+                "cal_sec_per_pair": round(cal_sec_per_pair, 3),
+                "eval_sec_per_pair": round(eval_sec_per_pair_meas, 3),
+                "stage_timings_s": dict(stage_timings_s),
+                "fork_integrity_ok": fork_integrity_ok,
+                "full_segment_equivalence_ok": full_seg_eq_ok,
+                "causal_contract_scope": gpu_fork_parity["causal_contract_scope"],
+            },
         )
         _mark_stage("report_written")
         report = {
@@ -6027,6 +8046,8 @@ def run_phase1_5_diagnostic(
             "revision": revision,
             "frontend_meta": fe_meta,
             "emb_stats": emb_stats,
+            "provenance": provenance,
+            "receipt_path": str(eff_receipt_out),
             "disjointness_all_splits": disjoint_all,
             "p0_micro": p0_micro,
             "gpu_fork_parity": gpu_fork_parity,
@@ -6035,6 +8056,7 @@ def run_phase1_5_diagnostic(
             "dev_micro_gates": dev_micro_gates,
             "pru_decision": pru_micro,
             "cal_wall_s": round(cal_wall_s, 3),
+            "eval_wall_s": round(eval_wall_s, 3),
             "stage_timings_s": dict(stage_timings_s),
             "micro_pair_records": [_strip_heavy_states(r) for r in micro_recs],
             "budget_ledger": ledger.to_dict(final_elapsed_s=final_elapsed_s),
@@ -6065,6 +8087,42 @@ def run_phase1_5_diagnostic(
         if p.freq_pair_type == "same_sign":
             nu0, nu1 = float(p.member_0.target_value), float(p.member_1.target_value)
             assert (nu0 > 0) == (nu1 > 0) and abs(nu0 - nu1) > _SAME_SIGN_MIN_DELTA_NU
+
+    eff_receipt_path = (
+        Path(receipt_path)
+        if receipt_path is not None
+        else (rr / "research" / "stage14_open_signal" / "results_phase1_5_dev_micro" / PHASE1_5_DEFAULT_RECEIPT_FILENAME)
+    )
+    pre_provenance = collect_phase1_5_provenance(
+        repo_root=rr,
+        model_id=model_id,
+        revision=revision,
+        split_namespace=eff_ns,
+        dev_split=dev_split,
+        sealed_split=sealed_split,
+        probe_train_split=ptrain_split,
+        shuffle_seed=(PHASE1_5_V2_SHUFFLE_SEED if eff_mode == "clean-rerun" else PHASE1_5_SHUFFLE_SEED),
+        bootstrap_seed=boot_seed,
+        filler_seed=(PHASE1_5_V2_FILLER_SEED if eff_mode == "clean-rerun" else PHASE1_5_FILLER_SEED),
+        probe_fit_seed=(PHASE1_5_V2_PROBE_FIT_SEED if eff_mode == "clean-rerun" else PHASE1_5_PROBE_FIT_SEED),
+        donor_seed=(PHASE1_5_V2_DONOR_SEED if eff_mode == "clean-rerun" else PHASE1_5_DONOR_SEED),
+        panels=(dev_freq, sealed_freq),
+        dispatch_summary=dispatch_summary,
+        dispatch_assertion_path=dispatch_assertion_path,
+        declared_backend_pin=declared_backend_pin,
+        enforce_runtime_pins=False,
+    )
+    receipt_gate: dict[str, Any] | None = None
+    if eff_mode == "clean-rerun":
+        receipt_gate = verify_clean_rerun_receipt(
+            eff_receipt_path,
+            current_provenance=pre_provenance,
+        )
+        if (not dry_run) and (not receipt_gate["passed"]):
+            raise RuntimeError(
+                f"clean-rerun blocked until dev_micro_ready_receipt passes ({eff_receipt_path}): "
+                f"{receipt_gate.get('reason')}"
+            )
 
     if dry_run:
         fe_cpu = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
@@ -6107,6 +8165,8 @@ def run_phase1_5_diagnostic(
             "model_id": model_id,
             "revision": revision,
             "repo_rel": repo_rel_posix(out_dir, rr) if out_dir.is_relative_to(rr) else out_dir.name,
+            "provenance": pre_provenance,
+            "receipt_gate": receipt_gate,
             "disjointness_16_split": disjoint_res,
             "disjointness_all_splits": disjoint_all,
             "panel_counts": {
@@ -6153,6 +8213,43 @@ def run_phase1_5_diagnostic(
     lm_head = model.lm_head
     embed_layer = model.get_input_embeddings()
     text_cfg = getattr(getattr(model, "config", None), "text_config", None)
+    provenance = collect_phase1_5_provenance(
+        repo_root=rr,
+        model_id=model_id,
+        revision=revision,
+        frontend_meta=fe_meta,
+        emb_stats=emb_stats,
+        tokenizer=tokenizer,
+        model=model,
+        split_namespace=eff_ns,
+        dev_split=dev_split,
+        sealed_split=sealed_split,
+        probe_train_split=ptrain_split,
+        shuffle_seed=(PHASE1_5_V2_SHUFFLE_SEED if eff_mode == "clean-rerun" else PHASE1_5_SHUFFLE_SEED),
+        bootstrap_seed=boot_seed,
+        filler_seed=(PHASE1_5_V2_FILLER_SEED if eff_mode == "clean-rerun" else PHASE1_5_FILLER_SEED),
+        probe_fit_seed=(PHASE1_5_V2_PROBE_FIT_SEED if eff_mode == "clean-rerun" else PHASE1_5_PROBE_FIT_SEED),
+        donor_seed=(PHASE1_5_V2_DONOR_SEED if eff_mode == "clean-rerun" else PHASE1_5_DONOR_SEED),
+        panels=(dev_freq, sealed_freq),
+        dispatch_summary=dispatch_summary,
+        dispatch_assertion_path=dispatch_assertion_path,
+        declared_backend_pin=declared_backend_pin,
+        enforce_runtime_pins=True,
+        require_dispatch_observation=bool(
+            declared_backend_pin and hasattr(model, "parameters") and any(getattr(p, "is_cuda", False) for p in model.parameters())
+        ),
+    )
+    if eff_mode == "clean-rerun":
+        receipt_gate = verify_clean_rerun_receipt(
+            eff_receipt_path,
+            current_provenance=provenance,
+            check_current_tf32=True,
+        )
+        if not receipt_gate["passed"]:
+            raise RuntimeError(
+                f"clean-rerun blocked after model/provenance load ({eff_receipt_path}): "
+                f"{receipt_gate.get('reason')}"
+            )
     _mark_stage("host_ready")
 
     p0_p1_res = evaluate_p0_and_host_free_p1(
@@ -6289,13 +8386,27 @@ def run_phase1_5_diagnostic(
     )
     r_bit = bool(best_r_acc >= 0.75)
 
+    fork_integrity_ok = check_fork_integrity_ok(gpu_fork_parity)
+    full_seg_eq_ok = check_full_segment_equivalence_ok(gpu_fork_parity)
+    gpu_fork_parity["fork_integrity_ok"] = fork_integrity_ok
+    gpu_fork_parity["full_segment_equivalence_ok"] = full_seg_eq_ok
+    gpu_fork_parity["causal_contract_scope"] = str(
+        gpu_fork_parity.get("causal_contract_scope")
+        or ("cross_path_equivalent" if (fork_integrity_ok and full_seg_eq_ok) else ("segmented_path_only" if fork_integrity_ok else "invalid"))
+    )
     gpu_fork_parity_ok = check_gpu_fork_parity_ok(gpu_fork_parity)
     gpu_fork_parity["passed"] = gpu_fork_parity_ok
+    fcn_audits_ok = all(
+        bool((r.get("fcn_audit") or {}).get("equal_length_verified", True))
+        and bool((r.get("fcn_audit") or {}).get("role_end_aligned", True))
+        for r in sealed_recs
+    )
     contract_clean = bool(
-        gpu_fork_parity_ok
+        fork_integrity_ok
         and donor_summary["noop_max_abs_margin_drift"] < 1e-3
         and donor_summary["genuine_reused_intact_F_count"] == 0
         and donor_summary["genuine_greedy_reused_count"] == 0
+        and fcn_audits_ok
         and all(bool(r["kv_bit_identical_across_S_P_A"]) for r in sealed_recs)
     )
 
@@ -6308,6 +8419,10 @@ def run_phase1_5_diagnostic(
         boot_seed=boot_seed,
         run_greedy=run_sealed_greedy,
     )
+    training_unlock_checks["fork_integrity_ok"] = fork_integrity_ok
+    training_unlock_checks["full_segment_equivalence_ok"] = full_seg_eq_ok
+    training_unlock_checks["causal_contract_scope"] = gpu_fork_parity["causal_contract_scope"]
+    training_unlock_checks["sealed_greedy_evaluated"] = bool(run_sealed_greedy)
 
     fcn_pat = interpret_fcn_pattern(
         r_f=max(float(rt_results[sp]["conditions"]["F"]["A"]["reread_sign_acc"]) for sp in PHASE1_5_STATE_SPACES),
@@ -6327,6 +8442,23 @@ def run_phase1_5_diagnostic(
         contract_clean=contract_clean,
         fcn_pattern=fcn_pat,
     )
+    pru_res["fork_integrity_ok"] = fork_integrity_ok
+    pru_res["full_segment_equivalence_ok"] = full_seg_eq_ok
+    pru_res["causal_contract_scope"] = gpu_fork_parity["causal_contract_scope"]
+    pru_res["sealed_greedy_evaluated"] = bool(run_sealed_greedy)
+    if not run_sealed_greedy:
+        pru_res["pru_code"] = "PARTIAL_SEALED_NO_GREEDY"
+        pru_res["U"] = None
+        pru_res["pru_evaluated"] = False
+        pru_res["gate_verdict"] = "PARTIAL_SEALED_NO_GREEDY"
+        pru_res["diagnosis"] = (
+            "Sealed batch fell back to teacher-forced only (run_sealed_greedy=False); "
+            "greedy U-bit was NOT evaluated."
+        )
+        pru_res["next_action"] = "Increase throughput or allocate full sealed budget so sealed greedy completes."
+        training_unlock_checks["training_unlocked"] = False
+    else:
+        pru_res["pru_evaluated"] = True
 
     amp_secondary_res: dict[str, Any] = {
         "executed": False,
@@ -6393,6 +8525,8 @@ def run_phase1_5_diagnostic(
         "revision": revision,
         "frontend_meta": fe_meta,
         "emb_stats": emb_stats,
+        "provenance": provenance,
+        "receipt_gate": receipt_gate,
         "disjointness_16_split": disjoint_res,
         "disjointness_all_splits": disjoint_all,
         "p0_p1": p0_p1_res,
@@ -6431,6 +8565,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--ckpt-path", type=str, default="")
     ap.add_argument("--model-id", type=str, default=PINNED_MODEL_ID)
     ap.add_argument("--revision", type=str, default=PINNED_REVISION)
+    ap.add_argument("--dispatch-assertion-json", type=str, default=None)
+    ap.add_argument("--receipt-path", type=str, default=None)
+    ap.add_argument("--declared-backend-pin", type=str, default="partial_fla_only")
     return ap
 
 
@@ -6440,6 +8577,7 @@ def main(
     preloaded_model: nn.Module | None = None,
     preloaded_tokenizer: Any | None = None,
     preloaded_emb_stats: Mapping[str, Any] | None = None,
+    dispatch_summary: Mapping[str, Any] | None = None,
 ) -> int:
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     os.environ.setdefault("MKL_NUM_THREADS", "1")
@@ -6478,6 +8616,10 @@ def main(
         preloaded_model=preloaded_model,
         preloaded_tokenizer=preloaded_tokenizer,
         preloaded_emb_stats=preloaded_emb_stats,
+        dispatch_summary=dispatch_summary,
+        dispatch_assertion_path=args.dispatch_assertion_json,
+        receipt_path=args.receipt_path,
+        declared_backend_pin=str(args.declared_backend_pin),
     )
     print(json.dumps({"mode": report["mode"], "run_profile": report.get("run_profile"), "pru": report["pru_decision"], "budget": report["budget_ledger"]}, indent=2))
     return 0

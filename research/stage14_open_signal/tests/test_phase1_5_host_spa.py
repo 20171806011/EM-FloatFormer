@@ -9,6 +9,7 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import numpy as np  # noqa: E402
 import json  # noqa: E402
+import subprocess  # noqa: E402
 import sys  # noqa: E402
 from pathlib import Path  # noqa: E402
 from types import SimpleNamespace  # noqa: E402
@@ -156,7 +157,7 @@ class _TinyVocabTokenizer(_DeterministicWordPieceMockTokenizer):
 
     def __init__(self, vocab_size: int = 512) -> None:
         self.vocab_size = int(vocab_size)
-        super().__init__(merge_digraphs=(":-", 'Hz"'))
+        super().__init__(merge_digraphs=(":-", " -", " +", 'Hz"'))
 
     def _register(self, tok: str) -> int:
         if tok not in self._vocab:
@@ -315,11 +316,34 @@ class _MockDynamicCache:
         return 0
 
 
+class _MockLayerCallProxy(torch.nn.Module):
+    """Wraps TinyHybrid layer to observe cache_position/position_ids/attention_mask/causal_mask via pre-hooks."""
+
+    def __init__(self, inner: torch.nn.Module) -> None:
+        super().__init__()
+        self.inner = inner
+        self.is_full_attn = bool(getattr(inner, "is_full_attn", False))
+
+    def forward(
+        self,
+        hidden_states: torch.Tensor,
+        *,
+        past_layer_state: Any = None,
+        cache_position: torch.Tensor | None = None,
+        position_ids: torch.Tensor | None = None,
+        attention_mask: torch.Tensor | None = None,
+        causal_mask: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, Any]:
+        return self.inner(hidden_states, past_layer_state=past_layer_state)
+
+
 class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
-    """Position-aware TinyHybridQwen35 wrapper storing state in _MockDynamicCache."""
+    """Position-aware TinyHybridQwen35 wrapper storing state in _MockDynamicCache and propagating cache_position."""
 
     def __init__(self, tiny: TinyHybridQwen35) -> None:
         super().__init__(tiny)
+        self.layers = torch.nn.ModuleList([_MockLayerCallProxy(ly) for ly in tiny.model.language_model.layers])
+        self.norm = tiny.model.language_model.norm
         self.text_config = SimpleNamespace(
             num_hidden_layers=len(tiny.model.language_model.layers),
             layer_types=[
@@ -337,6 +361,7 @@ class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
         position_ids: torch.Tensor | None = None,
         cache: _MockDynamicCache | None = None,
         use_cache: bool = True,
+        cache_position: torch.Tensor | None = None,
     ) -> dict[str, Any]:
         seq_len = int(inputs_embeds.shape[1])
         past_len = int(cache.get_seq_length()) if (cache is not None) else 0
@@ -346,6 +371,12 @@ class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
                 raise ValueError(f"attention_mask shape {tuple(attention_mask.shape)} != ({inputs_embeds.shape[0]}, {exp_total})")
 
         h = inputs_embeds
+        cp = (
+            cache_position
+            if cache_position is not None
+            else torch.arange(past_len, past_len + seq_len, dtype=torch.int64, device=h.device)
+        )
+        layer_pos = position_ids if position_ids is not None else cp.unsqueeze(0)
         if position_ids is not None:
             pos = position_ids.to(device=h.device, dtype=h.dtype)
             d_half = int(h.shape[-1]) // 2
@@ -358,11 +389,23 @@ class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
         if use_cache and out_cache is None:
             out_cache = _MockDynamicCache(config=self.text_config, offloading=False)
 
-        for idx, layer in enumerate(self.tiny.model.language_model.layers):
+        cm_fa = (
+            torch.ones((1, 1, seq_len, past_len + seq_len), dtype=torch.bool, device=h.device)
+            if (past_len > 0 and seq_len > 1)
+            else None
+        )
+        for idx, layer in enumerate(self.layers):
             if getattr(layer, "is_full_attn", False):
                 c_ly = out_cache.layers[idx] if out_cache is not None else None
                 pst = (c_ly.keys, c_ly.values) if (c_ly is not None and c_ly.keys is not None) else None
-                h, (k_full, v_full) = layer(h, past_layer_state=pst)
+                h, (k_full, v_full) = layer(
+                    h,
+                    past_layer_state=pst,
+                    cache_position=cp,
+                    position_ids=layer_pos,
+                    attention_mask=attention_mask,
+                    causal_mask=cm_fa,
+                )
                 if use_cache and out_cache is not None:
                     # layer returns concatenated (k_full, v_full); store directly as fresh tensors
                     out_cache.layers[idx].keys = k_full
@@ -378,11 +421,18 @@ class _StatefulDynamicCacheBackbone(_PositionAwareMockTinyBackbone):
                     )
                     else None
                 )
-                h, (new_conv, new_rec) = layer(h, past_layer_state=pst)
+                h, (new_conv, new_rec) = layer(
+                    h,
+                    past_layer_state=pst,
+                    cache_position=cp,
+                    position_ids=layer_pos,
+                    attention_mask=attention_mask,
+                    causal_mask=None,
+                )
                 if use_cache and out_cache is not None:
                     out_cache.layers[idx].update_conv_state(new_conv, state_idx=0, conv_kernel_size=4)
                     out_cache.layers[idx].update_recurrent_state(new_rec, state_idx=0)
-        h = self.tiny.model.language_model.norm(h)
+        h = self.norm(h)
         return {"last_hidden_state": h, "cache": out_cache if use_cache else None}
 
 
@@ -1053,6 +1103,35 @@ def test_bpe_cross_sign_merge_first_div_and_4span_ce_preserved() -> None:
     assert res_unit["is_physical_first_div"] is False
     assert res_unit["bpe_cross_sign_merge"] is False
 
+    # Pure-whitespace leading-space BPE prefix (" -" / " +") on spaced JSON preserves equal token length
+    # and must set bpe_whitespace_sign_prefix=True while keeping bpe_cross_sign_merge=False.
+    tok_ws = _DeterministicWordPieceMockTokenizer(merge_digraphs=(" -", " +", '":', 'Hz"'))
+    ws_neg = '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": -470.7, "unit": "kHz"}], "evidence": [[0, 4736]]}'
+    ws_pos = '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "kHz"}], "evidence": [[0, 4736]]}'
+    sp_ws_neg = p15.map_answer_tokens_to_4spans(tok_ws, ws_neg, include_eos=True)
+    sp_ws_pos = p15.map_answer_tokens_to_4spans(tok_ws, ws_pos, include_eos=True)
+    assert len(sp_ws_neg["token_ids"]) == len(sp_ws_pos["token_ids"])
+    lcp_ws = 0
+    while sp_ws_neg["token_ids"][lcp_ws] == sp_ws_pos["token_ids"][lcp_ws]:
+        lcp_ws += 1
+    assert sp_ws_neg["span_labels"][lcp_ws] == "ambiguous"
+    assert sp_ws_pos["span_labels"][lcp_ws] == "template"
+    res_ws = p15.score_boundary_a_first_div_and_value_span(
+        session_p_0=sess_0,
+        h_p_0=torch.zeros(1, 1, 32),
+        session_p_1=sess_1,
+        h_p_1=torch.zeros(1, 1, 32),
+        text_backbone=bb,
+        lm_head=lm,
+        embed_layer=emb,
+        tokenizer=tok_ws,
+        gold_json_0=ws_neg,
+        gold_json_1=ws_pos,
+    )
+    assert res_ws["is_physical_first_div"] is True
+    assert res_ws["bpe_cross_sign_merge"] is False
+    assert res_ws["bpe_whitespace_sign_prefix"] is True
+
 
 def test_dynamic_cache_extract_boundary_state_features_and_ptrs() -> None:
     class _AttnLayerDyn:
@@ -1705,6 +1784,10 @@ def test_phase1_5_clean_v2_21_split_disjointness_and_seal_guards(tmp_path: Path)
         with pytest.raises(ValueError):
             p15.run_phase1_5_diagnostic(dry_run=True, output_dir=tmp_path / "results_phase1_5", mode=m_name)
 
+    for bad_ns in ("phase1_5_v2_sealed", "sealed", "SEALED_TEST", "phase1_5_sealed", "phase1_5_clean_v2"):
+        with pytest.raises(ValueError):
+            p15.run_phase1_5_diagnostic(dry_run=True, output_dir=tmp_path / "out_sealed", mode="dev-micro", split_namespace=bad_ns)
+
 
 # ---------------------------------------------------------------------------
 # Test 10: Remediation 3 — Falsifiable JSON/Unit/Evidence Scorer & 3-Tier Oracle
@@ -1894,7 +1977,7 @@ def test_oracle_3tier_same_sign_cross_sign_and_bpe_disclosure() -> None:
     agg = p15.aggregate_oracle_3tier_metrics(recs)
     assert agg["subgroups"]["same_sign"]["n_pairs"] == 1
     assert agg["subgroups"]["cross_sign"]["n_pairs"] == 1
-    assert agg["bpe_disclosure"]["bpe_cross_sign_merge_count"] >= 1
+    assert agg["bpe_disclosure"]["bpe_cross_sign_merge_count"] == 0
 
 
 # ---------------------------------------------------------------------------
@@ -2413,7 +2496,21 @@ def test_amp_secondary_unchanged_fact_evidence_and_dev_micro_contract_clean(
         "hidden_max_abs_diff": 0.0,
         "logits_max_abs_diff": 0.0,
         "decision_flips": 0,
-        "same_segment_fork_parity": {"passed": True},
+        "same_segment_fork_parity": {
+            "passed": True,
+            "full_cache_equal": True,
+            "required_cache_fields_present": True,
+            "all_finite": True,
+            "cache_position_observed": True,
+            "layer_mask_and_offset_ok": True,
+            "order_invariant": True,
+            "hidden_max_abs_diff": 0.0,
+            "pre_rmsnorm_max_abs_diff": 0.0,
+            "logits_max_abs_diff": 0.0,
+            "margin_max_abs_diff": 0.0,
+            "full_ll_max_abs_diff": 0.0,
+            "decision_flips": 0,
+        },
         "full_vs_segmented_arithmetic": {"passed": True},
     }
     monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
@@ -2577,7 +2674,21 @@ def test_single_load_host_restore_zero_mutation_and_preloaded_reuse(
         "hidden_max_abs_diff": 0.0,
         "logits_max_abs_diff": 0.0,
         "decision_flips": 0,
-        "same_segment_fork_parity": {"passed": True},
+        "same_segment_fork_parity": {
+            "passed": True,
+            "full_cache_equal": True,
+            "required_cache_fields_present": True,
+            "all_finite": True,
+            "cache_position_observed": True,
+            "layer_mask_and_offset_ok": True,
+            "order_invariant": True,
+            "hidden_max_abs_diff": 0.0,
+            "pre_rmsnorm_max_abs_diff": 0.0,
+            "logits_max_abs_diff": 0.0,
+            "margin_max_abs_diff": 0.0,
+            "full_ll_max_abs_diff": 0.0,
+            "decision_flips": 0,
+        },
         "full_vs_segmented_arithmetic": {"passed": True},
     }
     monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
@@ -2699,7 +2810,21 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
         "hidden_max_abs_diff": 0.0,
         "logits_max_abs_diff": 0.0,
         "decision_flips": 0,
-        "same_segment_fork_parity": {"passed": True},
+        "same_segment_fork_parity": {
+            "passed": True,
+            "full_cache_equal": True,
+            "required_cache_fields_present": True,
+            "all_finite": True,
+            "cache_position_observed": True,
+            "layer_mask_and_offset_ok": True,
+            "order_invariant": True,
+            "hidden_max_abs_diff": 0.0,
+            "pre_rmsnorm_max_abs_diff": 0.0,
+            "logits_max_abs_diff": 0.0,
+            "margin_max_abs_diff": 0.0,
+            "full_ll_max_abs_diff": 0.0,
+            "decision_flips": 0,
+        },
         "full_vs_segmented_arithmetic": {"passed": True},
     }
 
@@ -2739,7 +2864,7 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
         },
     )
 
-    # 2. Realistic single-load timing: prior=130s, cal=88s (22s/pair -> floor 35s/pair -> est_eval=140s <= 540s), eval=110s -> PASS
+    # 2. Realistic single-load timing: prior=130s, cal=88s (22s/pair -> floor 45s/pair -> est_eval=180s <= 540s), eval=110s -> PASS
     clock["t"] = 1000.0
     cal_dt["per_pair"] = 22.0
     eval_dt["per_pair"] = 27.5
@@ -2757,7 +2882,7 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
     )
     snap_ok = json.loads((out_ok / "dev_micro_preflight_snapshot.json").read_text(encoding="utf-8"))
     assert snap_ok["cal_wall_s"] == 88.0
-    assert snap_ok["est_eval_batch_s"] == 140.0
+    assert snap_ok["est_eval_batch_s"] == 180.0
     assert snap_ok["eval_allowed"] is True
     assert rep_ok["dev_micro_gates"]["within_budget_and_wall"] is True
     for st in ("host_ready", "p0_micro", "4way_fork_parity", "dev_micro_cal", "probe_fit", "dev_micro_eval", "report_written"):
@@ -2787,8 +2912,8 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
     assert snap_slow["eval_allowed"] is False
     assert snap_slow["budget_ledger"]["events"][-1]["allowed"] is False
 
-    # 4. Large prior_elapsed_s: 395s clears cal (395+140=535<=540) then +20s cal -> 415+140=555>540 aborts at eval + snapshot;
-    #    and 410s aborts at cal + snapshot; and over-$0.24 budget aborts at eval + snapshot
+    # 4. Large prior_elapsed_s: 355s clears cal (355+180=535<=540) then +20s cal -> 375+180=555>540 aborts at eval + snapshot;
+    #    and 370s aborts at cal + snapshot; and over-$0.24 budget aborts at eval + snapshot
     clock["t"] = 3000.0
     cal_dt["per_pair"] = 5.0
     out_prior_eval = tmp_path / "dm_prior_eval"
@@ -2797,7 +2922,7 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
             dry_run=False,
             output_dir=out_prior_eval,
             mode="dev-micro",
-            prior_elapsed_s=395.0,
+            prior_elapsed_s=355.0,
             max_wall_time_s=540.0,
             max_budget_usd=0.40,
             ckpt_path=str(tmp_path / "dummy.pt"),
@@ -2813,7 +2938,7 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
             dry_run=False,
             output_dir=out_prior_cal,
             mode="dev-micro",
-            prior_elapsed_s=410.0,
+            prior_elapsed_s=370.0,
             max_wall_time_s=540.0,
             max_budget_usd=0.40,
             ckpt_path=str(tmp_path / "dummy.pt"),
@@ -2859,3 +2984,1102 @@ def test_dev_micro_calibrated_budget_ledger_and_wall_cap_guardrails(
     assert rep_ow["budget_ledger"]["final_estimated_cost_usd"] <= 0.40
     assert rep_ow["budget_ledger"]["final_elapsed_s"] > 540.0
     assert rep_ow["dev_micro_gates"]["within_budget_and_wall"] is False
+
+
+# ---------------------------------------------------------------------------
+# Test 14: §3.1 Contract Split, Layer cache_position, & 6-Class Fault Injection
+# ---------------------------------------------------------------------------
+
+
+def test_contract_split_fork_integrity_vs_full_segment_and_layer_cache_position() -> None:
+    torch.manual_seed(3101)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval().double()
+    dyn_bb = _StatefulDynamicCacheBackbone(tiny).eval()
+    embed = tiny.get_input_embeddings()
+    lm_head = tiny.lm_head
+
+    root_toks = torch.randint(10, 500, (1, 4 + TOTAL_PAGE_TOKENS))
+    root_emb = embed(root_toks)
+    root_smask = torch.zeros((1, 4 + TOTAL_PAGE_TOKENS), dtype=torch.bool)
+    root_smask[:, 4:] = True
+    suf_emb = embed(torch.randint(10, 500, (1, 8)))
+    lcp_emb = embed(torch.randint(10, 500, (1, 4)))
+
+    clean = p15.verify_4way_fork_parity_ladder(
+        text_backbone=dyn_bb,
+        lm_head=lm_head,
+        root_embeds=root_emb,
+        root_signal_mask=root_smask,
+        suffix_embeds=suf_emb,
+        lcp_embeds=lcp_emb,
+        text_config=dyn_bb.text_config,
+        gate_mode="frozen",
+        matrix_cases=("multi_tok_cont",),
+    )
+    assert clean["fork_integrity_ok"] is True
+    assert clean["full_segment_equivalence_ok"] is True
+    assert clean["causal_contract_scope"] == "cross_path_equivalent"
+    assert clean["cache_position_observed"] is True
+    assert clean["layer_mask_and_offset_ok"] is True
+    assert clean["required_cache_fields_present"] is True
+    assert clean["all_finite"] is True
+    assert p15.check_fork_integrity_ok(clean) is True
+    assert p15.check_full_segment_equivalence_ok(clean) is True
+
+    # Controlled cross-path-only perturbation (> 0.1 hidden on full path without flips):
+    # fork_integrity_ok MUST remain True while full_segment_equivalence_ok MUST be False (never relaxed!)
+    full_total = int(root_emb.shape[1] + suf_emb.shape[1] + lcp_emb.shape[1])
+
+    def _fvs_hook(_mod, _args, kw, out):
+        ie = kw.get("inputs_embeds")
+        if kw.get("cache") is None or (torch.is_tensor(ie) and int(ie.shape[1]) == full_total):
+            out = dict(out)
+            h = out["last_hidden_state"].clone()
+            h[:, :-1, :] = h[:, :-1, :] + 0.35
+            out["last_hidden_state"] = h
+        return out
+
+    hd_fvs = dyn_bb.register_forward_hook(_fvs_hook, with_kwargs=True)
+    try:
+        scoped = p15.verify_4way_fork_parity_ladder(
+            text_backbone=dyn_bb,
+            lm_head=lm_head,
+            root_embeds=root_emb,
+            root_signal_mask=root_smask,
+            suffix_embeds=suf_emb,
+            lcp_embeds=lcp_emb,
+            text_config=dyn_bb.text_config,
+            gate_mode="frozen",
+            matrix_cases=("multi_tok_cont",),
+        )
+    finally:
+        hd_fvs.remove()
+    assert scoped["fork_integrity_ok"] is True
+    assert scoped["full_segment_equivalence_ok"] is False
+    assert scoped["causal_contract_scope"] == "segmented_path_only"
+    assert p15.check_fork_integrity_ok(scoped) is True
+    assert p15.check_full_segment_equivalence_ok(scoped) is False
+    assert p15.check_gpu_fork_parity_ok(scoped) is False
+
+    # Hardening: check_fork_integrity_ok MUST reject tampered numeric diffs/flips/missing/NaN/Inf even if passed=True
+    import copy
+
+    assert p15.check_fork_integrity_ok(copy.deepcopy(clean)) is True
+    for diff_key in (
+        "hidden_max_abs_diff",
+        "pre_rmsnorm_max_abs_diff",
+        "logits_max_abs_diff",
+        "margin_max_abs_diff",
+        "full_ll_max_abs_diff",
+    ):
+        for bad_val in (1e-5 + 1e-6, 0.1001, -1e-6, float("nan"), float("inf"), True):
+            tampered = copy.deepcopy(clean)
+            tampered["same_segment_fork_parity"]["passed"] = True
+            tampered["same_segment_fork_parity"][diff_key] = bad_val
+            assert p15.check_fork_integrity_ok(tampered) is False, (diff_key, bad_val)
+        missing_k = copy.deepcopy(clean)
+        missing_k["same_segment_fork_parity"]["passed"] = True
+        del missing_k["same_segment_fork_parity"][diff_key]
+        assert p15.check_fork_integrity_ok(missing_k) is False, diff_key
+
+    for bad_flips in (1, 0.5, True):
+        tampered_fl = copy.deepcopy(clean)
+        tampered_fl["same_segment_fork_parity"]["passed"] = True
+        tampered_fl["same_segment_fork_parity"]["decision_flips"] = bad_flips
+        assert p15.check_fork_integrity_ok(tampered_fl) is False, bad_flips
+
+    tampered_fin = copy.deepcopy(clean)
+    tampered_fin["same_segment_fork_parity"]["passed"] = True
+    tampered_fin["same_segment_fork_parity"]["all_finite"] = False
+    assert p15.check_fork_integrity_ok(tampered_fin) is False
+
+    boundary_ok = copy.deepcopy(clean)
+    for diff_key in (
+        "hidden_max_abs_diff",
+        "pre_rmsnorm_max_abs_diff",
+        "logits_max_abs_diff",
+        "margin_max_abs_diff",
+        "full_ll_max_abs_diff",
+    ):
+        boundary_ok["same_segment_fork_parity"][diff_key] = 1e-5
+    assert p15.check_fork_integrity_ok(boundary_ok) is True
+
+
+def test_fault_injection_6_classes_all_detected(monkeypatch: pytest.MonkeyPatch) -> None:
+    torch.manual_seed(3102)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval().double()
+    dyn_bb = _StatefulDynamicCacheBackbone(tiny).eval()
+    embed = tiny.get_input_embeddings()
+    lm_head = tiny.lm_head
+
+    root_emb = embed(torch.randint(10, 500, (1, 4 + TOTAL_PAGE_TOKENS)))
+    root_smask = torch.zeros((1, 4 + TOTAL_PAGE_TOKENS), dtype=torch.bool)
+    root_smask[:, 4:] = True
+    suf_emb = embed(torch.randint(10, 500, (1, 8)))
+    lcp_emb = embed(torch.randint(10, 500, (1, 4)))
+
+    def _run_ladder():
+        return p15.verify_4way_fork_parity_ladder(
+            text_backbone=dyn_bb,
+            lm_head=lm_head,
+            root_embeds=root_emb,
+            root_signal_mask=root_smask,
+            suffix_embeds=suf_emb,
+            lcp_embeds=lcp_emb,
+            text_config=dyn_bb.text_config,
+            gate_mode="frozen",
+            matrix_cases=("multi_tok_cont",),
+        )
+
+    # (a) Mask/offset mismatch: shift cache_position at decoder layer[0] by +1 on continuation
+    def _shift_cp_hook(_mod, _args, kw):
+        cp = kw.get("cache_position")
+        if torch.is_tensor(cp) and int(cp[0].item()) > 0:
+            kw["cache_position"] = cp + 1
+
+    h_a = dyn_bb.layers[0].register_forward_pre_hook(_shift_cp_hook, with_kwargs=True)
+    try:
+        res_a = _run_ladder()
+        assert res_a["fork_integrity_ok"] is False
+        assert res_a["layer_mask_and_offset_ok"] is False
+        assert p15.check_fork_integrity_ok(res_a) is False
+    finally:
+        h_a.remove()
+
+    # (b) Dropped / shallow-aliased conv & recurrent state during fork()
+    orig_fork = p15.ConversationSignalSession.fork
+
+    def _shallow_alias_fork(self, **kw):
+        # Shallow-alias DeltaNet conv/recurrent tensors without .clone()!
+        cl = orig_fork(self, **kw)
+        cl.past_key_values.layers[0].conv_states[0] = self.past_key_values.layers[0].conv_states[0]
+        cl.past_key_values.layers[0].recurrent_states[0] = self.past_key_values.layers[0].recurrent_states[0]
+        return cl
+
+    with monkeypatch.context() as mp:
+        mp.setattr(p15.ConversationSignalSession, "fork", _shallow_alias_fork)
+        res_b1 = _run_ladder()
+        assert res_b1["ptrs_disjoint"] is False
+        assert res_b1["fork_integrity_ok"] is False
+
+    def _dropped_conv_fork(self, **kw):
+        cl = orig_fork(self, **kw)
+        cl.past_key_values.layers[0].conv_states[0] = None
+        return cl
+
+    with monkeypatch.context() as mp:
+        mp.setattr(p15.ConversationSignalSession, "fork", _dropped_conv_fork)
+        res_b2 = _run_ladder()
+        assert res_b2["required_cache_fields_present"] is False
+        assert res_b2["fork_integrity_ok"] is False
+
+    # (c) Sibling / P-state & root mutation during fork
+    def _polluting_fork(self, **kw):
+        cl = orig_fork(self, **kw)
+        # Share layer 0 DeltaNet state container with parent so sibling advance_continuation mutates parent in-place!
+        cl.past_key_values.layers[0] = self.past_key_values.layers[0]
+        return cl
+
+    with monkeypatch.context() as mp:
+        mp.setattr(p15.ConversationSignalSession, "fork", _polluting_fork)
+        res_c = _run_ladder()
+        assert res_c["root_invariant"] is False
+        assert res_c["fork_integrity_ok"] is False
+
+    # (d) NaN/Inf in hidden/cache/logits EVEN when identical Inf == Inf on p3 & p4
+    def _inf_layer_hook(_mod, _inp, out):
+        t, st = out
+        t2 = t.clone()
+        t2[:, -1, 0] = float("inf")
+        return (t2, st)
+
+    h_d = dyn_bb.layers[0].inner.register_forward_hook(_inf_layer_hook)
+    try:
+        res_d = _run_ladder()
+        assert res_d["all_finite"] is False
+        assert res_d["fork_integrity_ok"] is False
+        assert p15.check_fork_integrity_ok(res_d) is False
+    finally:
+        h_d.remove()
+
+    # Also direct cache snapshot Inf == Inf must fail all_caches_finite & full_cache_equal
+    inf_snap = {
+        "seq_length": 4,
+        "sig_start": 0,
+        "sig_end": 2,
+        "full_attn": {3: {"keys": torch.full((1, 1, 4, 2), float("inf")), "values": torch.ones((1, 1, 4, 2))}},
+        "deltanet": {0: {"conv_state": torch.ones((1, 4, 3)), "recurrent_state": torch.ones((1, 1, 2, 2))}},
+    }
+    cmp_inf = p15.compare_full_cache_snapshots(inf_snap, inf_snap)
+    assert cmp_inf["all_caches_finite"] is False
+    assert cmp_inf["full_cache_equal"] is False
+
+    # (e) Missing required cache fields (None == None on both paths)
+    none_snap = {
+        "seq_length": 4,
+        "sig_start": 0,
+        "sig_end": 2,
+        "full_attn": {3: {"keys": torch.ones((1, 1, 4, 2)), "values": None}},
+        "deltanet": {0: {"conv_state": None, "recurrent_state": torch.ones((1, 1, 2, 2))}},
+    }
+    cmp_none = p15.compare_full_cache_snapshots(none_snap, none_snap)
+    assert cmp_none["required_cache_fields_present"] is False
+    assert cmp_none["full_cache_equal"] is False
+
+    # (f) Reversed execution order F,C,N vs N,C,F on _evaluate_pair_on_host + cross-condition state leak detection
+    tiny_f = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb_f = _MockTinyBackbone(tiny_f).eval()
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    pair0 = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev_micro", num_pairs=4).pairs[0]
+    rec_fcn = p15._evaluate_pair_on_host(
+        pair=pair0, text_backbone=tb_f, lm_head=tiny_f.lm_head, embed_layer=tiny_f.get_input_embeddings(),
+        frontend=fe, tokenizer=tok, text_config=None, device=torch.device("cpu"), embed_dtype=torch.float32,
+        run_greedy=False, amp_routing_mode="none", suffix_order=("F", "C", "N", "Null"),
+    )
+    rec_ncf = p15._evaluate_pair_on_host(
+        pair=pair0, text_backbone=tb_f, lm_head=tiny_f.lm_head, embed_layer=tiny_f.get_input_embeddings(),
+        frontend=fe, tokenizer=tok, text_config=None, device=torch.device("cpu"), embed_dtype=torch.float32,
+        run_greedy=False, amp_routing_mode="none", suffix_order=("N", "C", "F", "Null"),
+    )
+    for c_k in ("F", "C", "N"):
+        assert abs(rec_fcn["cond_metrics"][c_k]["m_A"] - rec_ncf["cond_metrics"][c_k]["m_A"]) == 0.0
+        assert abs(rec_fcn["cond_metrics"][c_k]["m_B"] - rec_ncf["cond_metrics"][c_k]["m_B"]) == 0.0
+
+    # Inject state-leak across 3_then_4 / 4_then_3 order flip -> repeatability MUST catch it!
+    leak_state = {"calls": 0}
+
+    def _order_leak_hook(_mod, _args, _kw, out):
+        leak_state["calls"] += 1
+        out = dict(out)
+        if leak_state["calls"] >= 14:  # second ladder call (4_then_3)
+            out["last_hidden_state"] = out["last_hidden_state"] + 0.05
+        return out
+
+    hd_leak = dyn_bb.register_forward_hook(_order_leak_hook, with_kwargs=True)
+    try:
+        res_f = _run_ladder()
+        assert res_f["repeatability"]["order_invariant"] is False
+        assert res_f["fork_integrity_ok"] is False
+    finally:
+        hd_leak.remove()
+
+
+# ---------------------------------------------------------------------------
+# Test 15: Provenance Freezing, Receipt Gating ($0.00 GPU), & No "000" Placeholder
+# ---------------------------------------------------------------------------
+
+
+def test_provenance_freezing_and_dispatch_pin_mismatch_fail_fast(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(p15.torch.backends.cuda.matmul, "allow_tf32", False)
+    monkeypatch.setattr(p15.torch.backends.cudnn, "allow_tf32", False)
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    dev_dm = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev_micro", num_pairs=4)
+    disp_ok = {
+        "dispatch_eval": {
+            "passed": True,
+            "fast_stack_status": "partial_fla_only",
+            "active_fast_kernels": {
+                "causal_conv1d_fn": False,
+                "causal_conv1d_update": False,
+                "torch_chunk_gated_delta_rule": True,
+                "torch_recurrent_gated_delta_rule": True,
+            },
+        }
+    }
+    prov = p15.collect_phase1_5_provenance(
+        tokenizer=tok,
+        split_namespace="phase1_5_v2_dev_micro",
+        dev_split="phase1_5_v2_dev_micro",
+        panels=(dev_dm,),
+        dispatch_summary=disp_ok,
+        declared_backend_pin="partial_fla_only",
+        enforce_runtime_pins=True,
+    )
+    assert set(prov["code_sha256"].keys()) == set(p15.PHASE1_5_PROVENANCE_FILES)
+    assert len(prov["split_and_seed_manifest"]["pair_manifest_sha256"]) == 64
+    assert prov["kernel_backend_config"]["causal_conv1d_fallback_active"] is True
+    assert prov["kernel_backend_config"]["fast_stack_status"] == "partial_fla_only"
+
+    # Unexpected backend/fallback mismatch fails fast
+    disp_bad = {
+        "dispatch_eval": {
+            "passed": True,
+            "fast_stack_status": "partial_fla_only",
+            "active_fast_kernels": {
+                "causal_conv1d_fn": True,  # mismatch vs partial_fla_only fallback invariant
+                "causal_conv1d_update": False,
+                "torch_chunk_gated_delta_rule": True,
+                "torch_recurrent_gated_delta_rule": True,
+            },
+        }
+    }
+    with pytest.raises(RuntimeError, match="causal_conv1d"):
+        p15.collect_phase1_5_provenance(
+            tokenizer=tok,
+            panels=(dev_dm,),
+            dispatch_summary=disp_bad,
+            declared_backend_pin="partial_fla_only",
+            enforce_runtime_pins=True,
+        )
+
+    # TF32 enabled fails fast
+    monkeypatch.setattr(p15.torch.backends.cuda.matmul, "allow_tf32", True)
+    with pytest.raises(RuntimeError, match="TF32"):
+        p15.collect_phase1_5_provenance(
+            tokenizer=tok,
+            panels=(dev_dm,),
+            dispatch_summary=disp_ok,
+            enforce_runtime_pins=True,
+        )
+
+
+def test_dev_micro_no_000_receipt_emission_and_clean_rerun_gating_zero_gpu(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    for p in tiny.parameters():
+        p.requires_grad_(False)
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    orig_cuda_tf32 = bool(p15.torch.backends.cuda.matmul.allow_tf32)
+    orig_cudnn_tf32 = bool(p15.torch.backends.cudnn.allow_tf32)
+    monkeypatch.setattr(p15.torch.backends.cuda.matmul, "allow_tf32", orig_cuda_tf32)
+    monkeypatch.setattr(p15.torch.backends.cudnn, "allow_tf32", orig_cudnn_tf32)
+
+    fake_parity = {
+        "ptrs_disjoint": True,
+        "storages_disjoint": True,
+        "root_invariant": True,
+        "fork_p_invariant": True,
+        "pre_clone_eq_post_clone": True,
+        "fork_integrity_ok": True,
+        "full_segment_equivalence_ok": False,
+        "causal_contract_scope": "segmented_path_only",
+        "hidden_max_abs_diff": 4.2,
+        "logits_max_abs_diff": 2.1,
+        "decision_flips": 0,
+        "same_segment_fork_parity": {
+            "passed": True,
+            "full_cache_equal": True,
+            "required_cache_fields_present": True,
+            "all_finite": True,
+            "cache_position_observed": True,
+            "layer_mask_and_offset_ok": True,
+            "order_invariant": True,
+            "hidden_max_abs_diff": 0.0,
+            "pre_rmsnorm_max_abs_diff": 0.0,
+            "logits_max_abs_diff": 0.0,
+            "margin_max_abs_diff": 0.0,
+            "full_ll_max_abs_diff": 0.0,
+            "decision_flips": 0,
+        },
+        "full_vs_segmented_arithmetic": {"passed": False, "all_finite": True, "resolved_positions_match": True, "hidden_max_abs_diff": 4.2, "logits_max_abs_diff": 2.1, "decision_flips": 0},
+    }
+    monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(p15, "resolve_stage14b_checkpoint", lambda **kw: tmp_path / "dummy.pt")
+    monkeypatch.setattr(p15, "load_stage14b_frontend_checkpoint", lambda *a, **kw: (fe, {"sha256": p15.STAGE14B_EXPECTED_SHA256}))
+    monkeypatch.setattr(p15, "_run_4way_parity_check_on_qwen", lambda **kw: dict(fake_parity))
+    monkeypatch.setattr(p15, "_evaluate_pair_on_host", lambda **kw: {"kv_bit_identical_across_S_P_A": True})
+    monkeypatch.setattr(p15, "fit_per_space_probe_directions", lambda *a, **kw: {})
+    monkeypatch.setattr(
+        p15,
+        "evaluate_per_space_rt",
+        lambda *a, **kw: {sp: {"conditions": {"F": {"A": {"reread_sign_acc": 0.0}}}} for sp in p15.PHASE1_5_STATE_SPACES},
+    )
+    monkeypatch.setattr(
+        p15,
+        "aggregate_donor_and_control_metrics",
+        lambda *a, **kw: {
+            "noop_max_abs_margin_drift": 0.0,
+            "genuine_reused_intact_F_count": 0,
+            "genuine_greedy_reused_count": 0,
+            "dev_invariant_baseline_ok": True,
+            "oracle_3tier_summary": {
+                "n_pairs": 4,
+                "overall": {
+                    "tier1a_swap_consistent_pair_acc": 1.0,
+                    "tier1b_signed_dual_order_pair_acc": 1.0,
+                    "tier1b_mean_ll_pair_acc": 1.0,
+                    "tier1b_full_ll_pair_acc": 1.0,
+                    "tier3_schema_valid_rate": 1.0,
+                    "tier3_pair_both_correct_acc": 1.0,
+                },
+                "bpe_disclosure": {"bpe_cross_sign_merge_count": 0, "signed_equal_token_length_pair_count": 4},
+            },
+        },
+    )
+
+    out_dm = tmp_path / "dm_ready"
+    rep_dm = p15.run_phase1_5_diagnostic(
+        dry_run=False,
+        output_dir=out_dm,
+        mode="dev-micro",
+        ckpt_path=str(tmp_path / "dummy.pt"),
+        preloaded_model=tiny,
+        preloaded_tokenizer=tok,
+    )
+    # Must NOT emit "000" placeholder; must gate contract_clean on fork_integrity_ok even if fvs=False
+    assert rep_dm["pru_decision"]["pru_code"] == "NOT_EVALUATED"
+    assert rep_dm["pru_decision"]["pru_evaluated"] is False
+    assert rep_dm["dev_micro_gates"]["contract_clean"] is True
+    assert rep_dm["dev_micro_gates"]["fork_integrity_ok"] is True
+    assert rep_dm["dev_micro_gates"]["full_segment_equivalence_ok"] is False
+    assert rep_dm["dev_micro_gates"]["causal_contract_scope"] == "segmented_path_only"
+    assert rep_dm["dev_micro_gates"]["ready_for_clean_rerun"] is True
+    rcpt_p = out_dm / p15.PHASE1_5_DEFAULT_RECEIPT_FILENAME
+    assert rcpt_p.is_file()
+
+    # Refusal tests in BOTH phase1_5_host_spa.py AND launch_modal_phase1_5.py ($0.00 GPU spend)
+    monkeypatch.setattr(launcher_p15, "_import_modal", lambda: (_ for _ in ()).throw(AssertionError("GPU launch forbidden")))
+    # 1) Missing receipt
+    missing_p = tmp_path / "does_not_exist.json"
+    with pytest.raises(RuntimeError, match="clean-rerun blocked"):
+        p15.run_phase1_5_diagnostic(dry_run=False, output_dir=tmp_path / "cr1", mode="clean-rerun", receipt_path=missing_p)
+    with pytest.raises(RuntimeError, match="refused"):
+        launcher_p15.main(["--mode", "clean-rerun", "--out-dir", str(tmp_path / "cr_m1"), "--receipt-path", str(missing_p)])
+
+    # 2) Receipt with ready_for_clean_rerun=False
+    bad_false_p = tmp_path / "bad_false_receipt.json"
+    rcpt_obj = json.loads(rcpt_p.read_text(encoding="utf-8"))
+    rcpt_obj["ready_for_clean_rerun"] = False
+    bad_false_p.write_text(json.dumps(rcpt_obj), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="clean-rerun blocked"):
+        p15.run_phase1_5_diagnostic(dry_run=False, output_dir=tmp_path / "cr2", mode="clean-rerun", receipt_path=bad_false_p)
+    with pytest.raises(RuntimeError, match="refused"):
+        launcher_p15.main(["--mode", "clean-rerun", "--out-dir", str(tmp_path / "cr_m2"), "--receipt-path", str(bad_false_p)])
+
+    # 3) Stale provenance hash receipt
+    stale_p = tmp_path / "stale_receipt.json"
+    rcpt_stale = json.loads(rcpt_p.read_text(encoding="utf-8"))
+    rcpt_stale["provenance"]["code_sha256"]["phase1_5_host_spa.py"] = "0" * 64
+    stale_p.write_text(json.dumps(rcpt_stale), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="clean-rerun blocked"):
+        p15.run_phase1_5_diagnostic(dry_run=False, output_dir=tmp_path / "cr3", mode="clean-rerun", receipt_path=stale_p)
+    with pytest.raises(RuntimeError, match="refused"):
+        launcher_p15.main(["--mode", "clean-rerun", "--out-dir", str(tmp_path / "cr_m3"), "--receipt-path", str(stale_p)])
+
+    # 4) Valid receipt passes WITHOUT allow_tf32=False monkeypatching (e.g. Windows CPU default cudnn.allow_tf32=True)
+    # Restore default/CPU TF32 flags via monkeypatch (since dev-micro above disabled TF32 globally in-process).
+    monkeypatch.setattr(p15.torch.backends.cuda.matmul, "allow_tf32", orig_cuda_tf32)
+    monkeypatch.setattr(p15.torch.backends.cudnn, "allow_tf32", True)
+
+    cur_prov_cpu_default = p15.collect_phase1_5_provenance(
+        split_namespace="phase1_5_clean_v2",
+        dev_split="phase1_5_v2_dev",
+        sealed_split="phase1_5_v2_sealed",
+        probe_train_split="phase1_5_v2_probe_train",
+        declared_backend_pin="partial_fla_only",
+        enforce_runtime_pins=False,
+    )
+    assert cur_prov_cpu_default["provenance_ok"] is True
+    assert cur_prov_cpu_default["kernel_backend_config"]["cudnn_allow_tf32"] is True
+    gate_cpu_ok = p15.verify_clean_rerun_receipt(rcpt_p, current_provenance=cur_prov_cpu_default)
+    assert gate_cpu_ok["passed"] is True, gate_cpu_ok
+
+    with monkeypatch.context() as mc_cpu:
+        mc_cpu.setattr(p15.torch.cuda, "is_available", lambda: False)
+        dry_ok = p15.run_phase1_5_diagnostic(
+            dry_run=True,
+            output_dir=tmp_path / "cr_dry_ok",
+            mode="clean-rerun",
+            receipt_path=rcpt_p,
+        )
+        assert dry_ok["receipt_gate"]["passed"] is True
+
+        _ = capsys.readouterr()
+        assert (
+            launcher_p15.main(
+                ["--mode", "clean-rerun", "--dry-run", "--out-dir", str(tmp_path / "cr_m_dry_ok"), "--receipt-path", str(rcpt_p)]
+            )
+            == 0
+        )
+        lch_dry_plan = json.loads(capsys.readouterr().out)
+        assert lch_dry_plan["receipt_gate"]["passed"] is True
+
+    # Falsifiable TF32 receipt checks:
+    # (a) Receipt recorded with cudnn_allow_tf32=True MUST be rejected by BOTH p15 and launcher_p15
+    bad_tf32_p = tmp_path / "bad_tf32_receipt.json"
+    rcpt_tf32 = json.loads(rcpt_p.read_text(encoding="utf-8"))
+    rcpt_tf32["provenance"]["kernel_backend_config"]["cudnn_allow_tf32"] = True
+    bad_tf32_p.write_text(json.dumps(rcpt_tf32), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="receipt_tf32_enabled"):
+        p15.run_phase1_5_diagnostic(dry_run=False, output_dir=tmp_path / "cr_tf32_1", mode="clean-rerun", receipt_path=bad_tf32_p)
+    with pytest.raises(RuntimeError, match="receipt_tf32_enabled"):
+        launcher_p15.main(["--mode", "clean-rerun", "--out-dir", str(tmp_path / "cr_tf32_2"), "--receipt-path", str(bad_tf32_p)])
+
+    # (b) check_current_tf32=True MUST reject current_tf32_enabled when live runtime still has TF32 enabled
+    gate_cur_tf32 = p15.verify_clean_rerun_receipt(rcpt_p, current_provenance=cur_prov_cpu_default, check_current_tf32=True)
+    assert gate_cur_tf32["passed"] is False
+    assert "current_tf32_enabled" in gate_cur_tf32["mismatches"]
+
+    # (c) split_namespace / dev_split / sealed_split mismatches MUST be rejected across p15 and launcher_p15
+    ns_cases = [
+        ("legacy_v1", {"split_namespace": "phase1_5_legacy_v1"}, "split_namespace"),
+        ("bogus_ns", {"split_namespace": "mismatched_bogus_ns"}, "split_namespace"),
+        ("wrong_dev_split", {"split_namespace": "phase1_5_v2_dev_micro", "dev_split": "phase1_5_v2_dev"}, "dev_split"),
+        (
+            "non_null_sealed_split",
+            {"split_namespace": "phase1_5_v2_dev_micro", "dev_split": "phase1_5_v2_dev_micro", "sealed_split": "phase1_5_v2_sealed"},
+            "sealed_split",
+        ),
+    ]
+    for case_tag, ss_updates, exp_mismatch in ns_cases:
+        bad_ns_p = tmp_path / f"bad_ns_{case_tag}.json"
+        rcpt_ns = json.loads(rcpt_p.read_text(encoding="utf-8"))
+        rcpt_ns["provenance"]["split_and_seed_manifest"].update(ss_updates)
+        bad_ns_p.write_text(json.dumps(rcpt_ns), encoding="utf-8")
+
+        gate_bad_ns = p15.verify_clean_rerun_receipt(bad_ns_p, current_provenance=cur_prov_cpu_default)
+        assert gate_bad_ns["passed"] is False, (case_tag, gate_bad_ns)
+        assert exp_mismatch in gate_bad_ns["mismatches"], (case_tag, gate_bad_ns)
+
+        with pytest.raises(RuntimeError, match=exp_mismatch):
+            p15.run_phase1_5_diagnostic(
+                dry_run=False,
+                output_dir=tmp_path / f"cr_ns_{case_tag}",
+                mode="clean-rerun",
+                receipt_path=bad_ns_p,
+            )
+        with pytest.raises(RuntimeError, match=exp_mismatch):
+            launcher_p15.main(
+                ["--mode", "clean-rerun", "--out-dir", str(tmp_path / f"cr_m_ns_{case_tag}"), "--receipt-path", str(bad_ns_p)]
+            )
+        with monkeypatch.context() as mc_cpu:
+            mc_cpu.setattr(p15.torch.cuda, "is_available", lambda: False)
+            _ = capsys.readouterr()
+            assert (
+                launcher_p15.main(
+                    ["--mode", "clean-rerun", "--dry-run", "--out-dir", str(tmp_path / f"cr_m_dry_ns_{case_tag}"), "--receipt-path", str(bad_ns_p)]
+                )
+                == 0
+            )
+            dry_ns_plan = json.loads(capsys.readouterr().out)
+            assert dry_ns_plan["receipt_gate"]["passed"] is False
+            assert exp_mismatch in dry_ns_plan["receipt_gate"]["mismatches"]
+
+    # (d) expected_receipt_split_namespace works with and without current_provenance
+    custom_ns_p = tmp_path / "custom_ns_receipt.json"
+    rcpt_custom = json.loads(rcpt_p.read_text(encoding="utf-8"))
+    rcpt_custom["provenance"]["split_and_seed_manifest"]["split_namespace"] = "custom_dev_ns"
+    custom_ns_p.write_text(json.dumps(rcpt_custom), encoding="utf-8")
+    assert (
+        p15.verify_clean_rerun_receipt(custom_ns_p, expected_receipt_split_namespace="custom_dev_ns")["passed"]
+        is True
+    )
+    gate_exp_fail = p15.verify_clean_rerun_receipt(rcpt_p, expected_receipt_split_namespace="custom_dev_ns")
+    assert gate_exp_fail["passed"] is False
+    assert "split_namespace" in gate_exp_fail["mismatches"]
+    cur_prov_custom = json.loads(json.dumps(cur_prov_cpu_default))
+    cur_prov_custom["split_and_seed_manifest"]["dev_split"] = "phase1_5_v2_dev_micro"
+    assert (
+        p15.verify_clean_rerun_receipt(
+            custom_ns_p,
+            current_provenance=cur_prov_custom,
+            expected_receipt_split_namespace="custom_dev_ns",
+        )["passed"]
+        is True
+    )
+    gate_exp_cur_fail = p15.verify_clean_rerun_receipt(
+        rcpt_p,
+        current_provenance=cur_prov_custom,
+        expected_receipt_split_namespace="custom_dev_ns",
+    )
+    assert gate_exp_cur_fail["passed"] is False
+    assert "split_namespace" in gate_exp_cur_fail["mismatches"]
+
+    # 5) Live-mocked valid receipt passes gate (live run disables TF32 before check_current_tf32=True),
+    #    and TF-only fallback emits PARTIAL_SEALED_NO_GREEDY (never silent 0xx)
+    monkeypatch.setattr(
+        p15,
+        "evaluate_p0_and_host_free_p1",
+        lambda **kw: {
+            "raw_dsp_passed": True,
+            "bf16_inv_passed": True,
+            "p0_passed": True,
+            "p1_host_free": {"p_bit": True, "lcb90": 0.9, "lead_vs_meta_lcb90": 0.5, "lead_vs_swap_lcb90": 0.5},
+        },
+    )
+    monkeypatch.setattr(
+        p15,
+        "evaluate_per_space_rt",
+        lambda *a, **kw: {sp: {"conditions": {"F": {"A": {"reread_sign_acc": 0.9}}, "C": {"A": {"reread_sign_acc": 0.9}}, "N": {"A": {"reread_sign_acc": 0.5}}}} for sp in p15.PHASE1_5_STATE_SPACES},
+    )
+    monkeypatch.setattr(
+        p15,
+        "_evaluate_pair_on_host",
+        lambda **kw: {
+            "pair_id": kw["pair"].pair_id,
+            "stratum_id": kw["pair"].stratum_id,
+            "kv_bit_identical_across_S_P_A": True,
+            "fcn_audit": {"equal_length_verified": True, "role_end_aligned": True},
+            "cond_metrics": {c: {"dual_win_first_div": True, "full_ll_both_pos": True, "val_span_nll_mean_0": 0.1, "val_span_nll_mean_1": 0.1, "is_physical_first_div": True} for c in ("F", "C", "N")},
+            "anti_truth_donor_metrics": {"dual_win_first_div": True, "m_A": 1.0, "m_B": 1.0, "reused_intact_F": False},
+            "anti_truth_greedy_reused_intact_F": False,
+            "same_truth_donor_metrics": {"dual_win_first_div": True, "m_A": 1.0, "m_B": 1.0},
+            "noop_control": {"noop_max_abs_margin_drift": 0.0},
+            "self_donor_max_drift": 0.0,
+            "empty_dual_win": False,
+            "shuffled_dual_win": False,
+            "mismatched_meta_dual_win": False,
+            "anti_truth_donor_truth_both_correct": False,
+            "unchanged_after_swap_both_correct": False,
+            "unchanged_still_correct_both": False,
+        },
+    )
+    orig_can_start = p15.BudgetLedger.can_start_batch
+    monkeypatch.setattr(
+        p15.BudgetLedger,
+        "can_start_batch",
+        lambda self, batch, **kw: (False, 1.50) if batch == "sealed_greedy" else orig_can_start(self, batch, **kw),
+    )
+    rep_part = p15.run_phase1_5_diagnostic(
+        dry_run=False,
+        output_dir=tmp_path / "cr_partial",
+        mode="clean-rerun",
+        ckpt_path=str(tmp_path / "dummy.pt"),
+        receipt_path=rcpt_p,
+        preloaded_model=tiny,
+        preloaded_tokenizer=tok,
+    )
+    assert rep_part["receipt_gate"]["passed"] is True
+    assert rep_part["pru_decision"]["pru_code"] == "PARTIAL_SEALED_NO_GREEDY"
+    assert rep_part["pru_decision"]["U"] is None
+    assert rep_part["pru_decision"]["sealed_greedy_evaluated"] is False
+
+
+# ---------------------------------------------------------------------------
+# Test 16: §3.2 Oracle Prompts, BPE Parity, Metric Separation & 5-Way Scoring
+# ---------------------------------------------------------------------------
+
+
+def test_oracle_prompt_bpe_parity_metric_separation_and_5way_scoring_fixtures() -> None:
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    dev_dm = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev_micro", num_pairs=4)
+
+    for pair in dev_dm.pairs:
+        for m in (pair.member_0, pair.member_1):
+            # 1) Exact JSON example present & no ":-" BPE merge trigger
+            assert "Example valid JSON:" in m.prompt_F
+            assert "Example valid JSON:" in m.text_only_oracle_prompt
+            assert ":-" not in m.gold_json
+            assert ":-" not in m.unchanged_gold_json
+            # 2) build_fcn_null_suffixes keeps equal length & role-end alignment with new prompt
+            fcn = p15.build_fcn_null_suffixes(tok, prompt_F=m.prompt_F, prompt_C=m.prompt_C)
+            assert fcn["equal_length_verified"] is True
+            assert fcn["role_end_aligned"] is True
+        # 3) Equal character/digit length on same_sign pairs & fixed-width signed parity on all pairs
+        c0 = p15._format_fixed_width_signed_candidate(pair.member_0)
+        c1 = p15._format_fixed_width_signed_candidate(pair.member_1)
+        assert len(c0) == len(c1)
+
+    # Tier 1a/1b/2/3 execution & metric namespace separation
+    torch.manual_seed(3201)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    recs = []
+    for p in dev_dm.pairs[:2]:
+        ores = p15._eval_oracle_pair_3tier(
+            m0=p.member_0, m1=p.member_1, text_backbone=tb, lm_head=tiny.lm_head,
+            embed_layer=tiny.get_input_embeddings(), tokenizer=tok, text_config=None,
+            device=torch.device("cpu"), embed_dtype=torch.float32, gate_mode="frozen", max_greedy_tokens=6,
+        )
+        for mk in ("oracle_m0", "oracle_m1"):
+            assert ores[mk]["tier1a"]["equal_token_length"] is True
+            assert ores[mk]["tier1b"]["bpe_cross_sign_merge"] is False
+            assert ores[mk]["tier1b"]["signed_equal_token_length"] is True
+        recs.append({"pair_id": p.pair_id, "freq_pair_type": p.freq_pair_type, **ores})
+
+    agg = p15.aggregate_oracle_3tier_metrics(recs)
+    assert agg["constrained_choice"]["metric_class"] == "constrained_choice"
+    assert agg["posthoc_deterministic"]["metric_class"] == "posthoc_deterministic_non_native"
+    assert agg["native_free_gen"]["metric_class"] == "native_free_gen_strict_json_v1"
+    assert agg["bpe_disclosure"]["bpe_cross_sign_merge_count"] == 0
+    assert "bpe_whitespace_sign_prefix_count" in agg["bpe_disclosure"]
+    assert agg["bpe_disclosure"]["signed_equal_token_length_pair_count"] == 2
+
+    # Bidirectional parse/unit/range/evidence fixture tests from dev-micro failures
+    t_khz = (p15.AtomicSlotTarget(slot="freq_offset", kind="scalar", value=470.7, unit="kHz", quantity="signed_freq_offset", tol_abs=200.0, require_sign=True),)
+    ev_g = ((0, 6272),)
+    # 1. Valid 470700 Hz <-> 470.7 kHz conversion passes all 5
+    d_conv = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470700, "unit": "Hz"}], "evidence": [[0, 6272]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_conv["schema_valid"] is True and d_conv["slot_keys_ok"] is True and d_conv["unit_ok"] is True
+    assert d_conv["value_ok"] is True and d_conv["evidence_ok"] is True and d_conv["correct"] is True
+
+    # 2. Slot-name-as-key failure {"freq_offset": 470.7, ...} -> isolates value_ok=True while schema_valid=False, slot_keys_ok=False
+    d_slotkey = p15.score_decoded_json_detailed(
+        '{"freq_offset": 470.7, "unit": "kHz", "evidence": [[0, 6272]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_slotkey["schema_valid"] is False and d_slotkey["slot_keys_ok"] is False
+    assert d_slotkey["unit_ok"] is True and d_slotkey["value_ok"] is True and d_slotkey["evidence_ok"] is True and d_slotkey["correct"] is False
+
+    # 3. Evidence bracket typo [0,6272)] -> isolates slot_keys_ok/unit_ok/value_ok=True while schema_valid=False, evidence_ok=False
+    d_bracket = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "kHz"}], "evidence": [[0,6272)]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_bracket["schema_valid"] is False and d_bracket["slot_keys_ok"] is True
+    assert d_bracket["unit_ok"] is True and d_bracket["value_ok"] is True and d_bracket["evidence_ok"] is False and d_bracket["correct"] is False
+
+    # 4. Wrong unit "MHz" & invalid unit "dB" & wrong sign & out-of-range evidence
+    d_mhz = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "MHz"}], "evidence": [[0, 6272]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_mhz["value_ok"] is False and d_mhz["unit_exact_match"] is False and d_mhz["correct"] is False
+
+    d_db = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "dB"}], "evidence": [[0, 6272]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_db["unit_ok"] is False and d_db["value_ok"] is False and d_db["correct"] is False
+
+    d_neg = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": -470.7, "unit": "kHz"}], "evidence": [[0, 6272]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_neg["value_ok"] is False and d_neg["correct"] is False
+
+    d_oor = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "kHz"}], "evidence": [[0, 999999]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_oor["schema_valid"] is False and d_oor["value_ok"] is True and d_oor["evidence_ok"] is False and d_oor["correct"] is False
+
+    # Reject non-integer float / bool evidence bounds in diagnostic _extract_ev_list as well
+    for bad_ev_json in (
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "kHz"}], "evidence": [[0.5, 6272]]}',
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "kHz"}], "evidence": [{"start_sample": 0.5, "end_sample": 6272}]}',
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 470.7, "unit": "kHz"}], "evidence": [{"start_sample": false, "end_sample": 6272}]}',
+    ):
+        d_bad_ev = p15.score_decoded_json_detailed(
+            bad_ev_json,
+            required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+        )
+        assert d_bad_ev["schema_valid"] is False
+        assert d_bad_ev["evidence_ok"] is False
+        assert d_bad_ev["evidence_spans"] == []
+        assert d_bad_ev["correct"] is False
+
+    # 5. Valid JSON with wrong numeric value -> schema_valid=True, value_ok=False, correct=False
+    d_wrong_val = p15.score_decoded_json_detailed(
+        '{"v": 1, "items": [{"slot": "freq_offset", "kind": "scalar", "value": 999999, "unit": "Hz"}], "evidence": [[0, 6272]]}',
+        required_slots=("freq_offset",), targets=t_khz, gold_evidence=ev_g, window_total_samples=8192, sample_rate_hz=1_000_000.0,
+    )
+    assert d_wrong_val["schema_valid"] is True and d_wrong_val["value_ok"] is False and d_wrong_val["correct"] is False
+
+    # 6. Regression across ALL 8 real Attempt 3 tier3.raw_output strings (items[0][slot_name] + pair 00002 [[0,6272)])
+    attempt3_fixtures = [
+        ("p15v2_devmicro_pair_freq_00000", "oracle_m0", '{"v":1,"items":[{"freq_offset":28716,"kind":"scalar","unit":"Hz"}],"evidence":[[0,3200]]}', 28716.0, "Hz", 500.0, (0, 3200), True),
+        ("p15v2_devmicro_pair_freq_00000", "oracle_m1", '{"v":1,"items":[{"freq_offset":12958,"kind":"scalar","unit":"Hz"}],"evidence":[[0,3200]]}', 12958.0, "Hz", 500.0, (0, 3200), True),
+        ("p15v2_devmicro_pair_freq_00001", "oracle_m0", '{"v":1,"items":[{"freq_offset":-470.7,"kind":"scalar","unit":"kHz"}],"evidence":[[0,4736]]}', -470.7, "kHz", 0.5, (0, 4736), True),
+        ("p15v2_devmicro_pair_freq_00001", "oracle_m1", '{"v":1,"items":[{"freq_offset":470.7,"kind":"scalar","unit":"kHz"}],"evidence":[[0,4736]]}', 470.7, "kHz", 0.5, (0, 4736), True),
+        ("p15v2_devmicro_pair_freq_00002", "oracle_m0", '{"v":1,"items":[{"freq_offset":49243,"kind":"scalar","unit":"Hz"}],"evidence":[[0,6272)]}', 49243.0, "Hz", 500.0, (0, 6272), False),
+        ("p15v2_devmicro_pair_freq_00002", "oracle_m1", '{"v":1,"items":[{"freq_offset":9360,"kind":"scalar","unit":"Hz"}],"evidence":[[0,6272)]}', 9360.0, "Hz", 500.0, (0, 6272), False),
+        ("p15v2_devmicro_pair_freq_00003", "oracle_m0", '{"v":1,"items":[{"freq_offset":-643.8,"kind":"scalar","unit":"kHz"}],"evidence":[[0,7808]]}', -643.8, "kHz", 0.5, (0, 7808), True),
+        ("p15v2_devmicro_pair_freq_00003", "oracle_m1", '{"v":1,"items":[{"freq_offset":643.8,"kind":"scalar","unit":"kHz"}],"evidence":[[0,7808]]}', 643.8, "kHz", 0.5, (0, 7808), True),
+    ]
+    rep_att3_p = Path(__file__).resolve().parents[1] / "results_phase1_5_dev_micro" / "phase1_5_dev_micro_report.json"
+    if rep_att3_p.is_file():
+        rep_att3 = json.loads(rep_att3_p.read_text(encoding="utf-8"))
+        by_key = {
+            (rec["pair_id"], mk): rec[mk]["tier3"]["raw_output"]
+            for rec in rep_att3["micro_pair_records"]
+            for mk in ("oracle_m0", "oracle_m1")
+        }
+        for pid, mk, raw_exp, *_ in attempt3_fixtures:
+            assert by_key[(pid, mk)] == raw_exp
+
+    ev_ok_cnt = 0
+    for _pid, _mk, raw_out, tval, tunit, ttol, tev, exp_ev_ok in attempt3_fixtures:
+        t_obj = (p15.AtomicSlotTarget(slot="freq_offset", kind="scalar", value=tval, unit=tunit, quantity="signed_freq_offset", tol_abs=ttol, require_sign=True),)
+        sc = p15.score_decoded_json_detailed(
+            raw_out,
+            required_slots=("freq_offset",),
+            targets=t_obj,
+            gold_evidence=(tev,),
+            window_total_samples=8192,
+            sample_rate_hz=1_000_000.0,
+        )
+        assert sc["schema_valid"] is False
+        assert sc["slot_keys_ok"] is False
+        assert sc["unit_ok"] is True
+        assert sc["value_ok"] is True
+        assert sc["evidence_ok"] is exp_ev_ok
+        assert sc["correct"] is False
+        if sc["evidence_ok"]:
+            ev_ok_cnt += 1
+    assert ev_ok_cnt == 6
+
+
+def test_dev_invariant_baseline_controls_and_main_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    torch.manual_seed(3202)
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    tb = _MockTinyBackbone(tiny).eval()
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    tok = _TinyVocabTokenizer(vocab_size=512)
+
+    dev_dm = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev_micro", num_pairs=4)
+    p0 = dev_dm.pairs[0]
+    ta_ids = p15._tokenize_ids(tok, p0.member_0.text_anchor_gold_json) + [int(tok.eos_token_id)]
+    # Tiny forced-token mock LM head that emits text_anchor_gold_json sequence deterministically
+    idx_box = {"i": 0}
+
+    class _AnchorLM(torch.nn.Module):
+        def forward(self, h: torch.Tensor) -> torch.Tensor:
+            out = torch.full((h.shape[0], h.shape[1], 512), -5.0, dtype=torch.float32)
+            tok_id = ta_ids[idx_box["i"] % len(ta_ids)]
+            out[:, :, tok_id] = 5.0
+            idx_box["i"] += 1
+            return out
+
+    orig_run_short = p15.run_short_greedy_decode_with_info
+
+    def _anchored_decode(**kw):
+        idx_box["i"] = 0
+        # Return exact deterministic anchor JSON when generating from text_anchor branch (otherwise raw short decode)
+        return orig_run_short(**kw)
+
+    monkeypatch.setattr(p15, "run_short_greedy_decode_with_info", _anchored_decode)
+    rec = p15._evaluate_pair_on_host(
+        pair=p0,
+        text_backbone=tb,
+        lm_head=_AnchorLM(),
+        embed_layer=tiny.get_input_embeddings(),
+        frontend=fe,
+        tokenizer=tok,
+        text_config=None,
+        device=torch.device("cpu"),
+        embed_dtype=torch.float32,
+        gate_mode="frozen",
+        run_greedy=True,
+        max_greedy_tokens=len(ta_ids),
+        amp_routing_mode="none",
+    )
+    assert rec["unchanged_text_pre_m0_correct"] is True
+    assert rec["unchanged_text_post_m0_correct"] is True
+    assert rec["unchanged_text_still_identical_both"] is True
+    assert rec["nan_inf_waveform_rejected"] is True
+    for k in ("clipped_dual_win", "pure_noise_dual_win", "wrong_order_dual_win"):
+        assert k in rec
+
+    agg = p15.aggregate_donor_and_control_metrics([rec])
+    assert agg["unchanged_text_pre_correct_n"] == 2
+    assert agg["dev_invariant_baseline_ok"] is True
+    assert agg["nan_inf_rejected_rate"] == 1.0
+    assert agg["donor_truth_m0_from_m1_acc"] is not None
+
+    # __main__ fallback execution for BOTH scripts (without touching repo results_*)
+    assert launcher_p15._modal_gpu_entry.__module__ == "research.stage14_open_signal.launch_modal_phase1_5"
+    repo_root = Path(__file__).resolve().parents[3]
+    p_spa_direct = subprocess.run(
+        [sys.executable, str(repo_root / "research" / "stage14_open_signal" / "phase1_5_host_spa.py"), "--mode", "dev-micro", "--dry-run", "--output-dir", str(tmp_path / "direct_spa")],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert p_spa_direct.returncode == 0, p_spa_direct.stderr
+    assert (tmp_path / "direct_spa" / "phase1_5_dev_micro_report.json").is_file()
+
+    p_lch_direct = subprocess.run(
+        [sys.executable, str(repo_root / "research" / "stage14_open_signal" / "launch_modal_phase1_5.py"), "--mode", "dev-micro", "--dry-run"],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert p_lch_direct.returncode == 0, p_lch_direct.stderr
+    assert '"schema": "phase1_5_modal_dry_run_v1"' in p_lch_direct.stdout
+
+
+# ---------------------------------------------------------------------------
+# Test 18: Formatter Carry/Precision, tier1b_ok Strictness, Float -inf Mask & Dispatch Guard
+# ---------------------------------------------------------------------------
+
+
+def test_fixed_width_formatter_precision_and_carry_across_v2_splits() -> None:
+    import dataclasses
+
+    base_mem = p15.generate_phase1_5_frequency_suite("phase1_5_v2_dev_micro", num_pairs=4).pairs[0].member_0
+
+    def _mk_mem(val: float, unit: str, tol_abs: float) -> p15.Phase1_5Member:
+        tgt = p15.AtomicSlotTarget(
+            slot="freq_offset", kind="scalar", value=val, unit=unit, quantity="signed_freq_offset", tol_abs=tol_abs, require_sign=True
+        )
+        return dataclasses.replace(
+            base_mem,
+            polarity=(1 if val >= 0 else -1),
+            target_value=val,
+            unit=unit,
+            tol_abs=tol_abs,
+            targets=(tgt,),
+        )
+
+    assert p15._format_fixed_width_signed_candidate(_mk_mem(-193.95655555166826, "kHz", 88.08)) == "-00193.957 kHz"
+    assert p15._format_fixed_width_signed_candidate(_mk_mem(-193.9999, "kHz", 88.08)) == "-00194.000 kHz"
+
+    for split_name in ("phase1_5_v2_dev_micro", "phase1_5_v2_dev", "phase1_5_v2_sealed"):
+        panel = p15.generate_phase1_5_frequency_suite(split_name)
+        for pair in panel.pairs:
+            c0 = p15._format_fixed_width_signed_candidate(pair.member_0)
+            c1 = p15._format_fixed_width_signed_candidate(pair.member_1)
+            assert len(c0) == len(c1), (split_name, pair.pair_id, c0, c1)
+            for mem, cs in ((pair.member_0, c0), (pair.member_1, c1)):
+                num_str, u_str = cs.split(" ")
+                scale = 1000.0 if u_str == "kHz" else 1.0
+                err_hz = abs(float(num_str) * scale - float(mem.targets[0].value) * scale)
+                assert err_hz <= 0.1 * float(mem.tol_abs), (split_name, pair.pair_id, cs, err_hz, mem.tol_abs)
+                assert err_hz <= float(mem.tol_abs)
+
+
+def test_tier1b_strict_dual_order_float_inf_mask_and_dispatch_observation_guards(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # 1) tier1b_signed_dual_order_pair_acc == 0.0 MUST fail tier1b_ok even when full_ll == 1.0
+    tiny = TinyHybridQwen35(vocab_size=512, hidden_size=320, intermediate_size=640, num_layers=4).eval()
+    for p in tiny.parameters():
+        p.requires_grad_(False)
+    tok = _TinyVocabTokenizer(vocab_size=512)
+    fe = ReversibleIQFrontend(hidden_size=320, beta_init=0.655775, learn_beta=True, ablation_mode="full", seed=14001).eval()
+    orig_cuda_tf32 = bool(p15.torch.backends.cuda.matmul.allow_tf32)
+    orig_cudnn_tf32 = bool(p15.torch.backends.cudnn.allow_tf32)
+    monkeypatch.setattr(p15.torch.backends.cuda.matmul, "allow_tf32", orig_cuda_tf32)
+    monkeypatch.setattr(p15.torch.backends.cudnn, "allow_tf32", orig_cudnn_tf32)
+
+    fake_parity = {
+        "ptrs_disjoint": True,
+        "storages_disjoint": True,
+        "root_invariant": True,
+        "fork_p_invariant": True,
+        "pre_clone_eq_post_clone": True,
+        "fork_integrity_ok": True,
+        "full_segment_equivalence_ok": False,
+        "causal_contract_scope": "segmented_path_only",
+        "hidden_max_abs_diff": 0.0,
+        "logits_max_abs_diff": 0.0,
+        "decision_flips": 0,
+        "same_segment_fork_parity": {
+            "passed": True,
+            "full_cache_equal": True,
+            "required_cache_fields_present": True,
+            "all_finite": True,
+            "cache_position_observed": True,
+            "layer_mask_and_offset_ok": True,
+            "order_invariant": True,
+            "hidden_max_abs_diff": 0.0,
+            "pre_rmsnorm_max_abs_diff": 0.0,
+            "logits_max_abs_diff": 0.0,
+            "margin_max_abs_diff": 0.0,
+            "full_ll_max_abs_diff": 0.0,
+            "decision_flips": 0,
+        },
+        "full_vs_segmented_arithmetic": {"passed": False, "all_finite": True, "resolved_positions_match": True, "hidden_max_abs_diff": 0.0, "logits_max_abs_diff": 0.0, "decision_flips": 0},
+    }
+    monkeypatch.setattr(p15.torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(p15, "resolve_stage14b_checkpoint", lambda **kw: tmp_path / "dummy.pt")
+    monkeypatch.setattr(p15, "load_stage14b_frontend_checkpoint", lambda *a, **kw: (fe, {"sha256": p15.STAGE14B_EXPECTED_SHA256}))
+    monkeypatch.setattr(p15, "_run_4way_parity_check_on_qwen", lambda **kw: dict(fake_parity))
+    monkeypatch.setattr(p15, "_evaluate_pair_on_host", lambda **kw: {"kv_bit_identical_across_S_P_A": True})
+    monkeypatch.setattr(p15, "fit_per_space_probe_directions", lambda *a, **kw: {})
+    monkeypatch.setattr(
+        p15,
+        "evaluate_per_space_rt",
+        lambda *a, **kw: {sp: {"conditions": {"F": {"A": {"reread_sign_acc": 0.0}}}} for sp in p15.PHASE1_5_STATE_SPACES},
+    )
+    monkeypatch.setattr(
+        p15,
+        "aggregate_donor_and_control_metrics",
+        lambda *a, **kw: {
+            "noop_max_abs_margin_drift": 0.0,
+            "genuine_reused_intact_F_count": 0,
+            "genuine_greedy_reused_count": 0,
+            "dev_invariant_baseline_ok": True,
+            "oracle_3tier_summary": {
+                "n_pairs": 4,
+                "overall": {
+                    "tier1a_swap_consistent_pair_acc": 1.0,
+                    "tier1b_signed_dual_order_pair_acc": 0.0,
+                    "tier1b_mean_ll_pair_acc": 1.0,
+                    "tier1b_full_ll_pair_acc": 1.0,
+                    "tier3_schema_valid_rate": 1.0,
+                    "tier3_pair_both_correct_acc": 1.0,
+                },
+                "bpe_disclosure": {"bpe_cross_sign_merge_count": 0, "signed_equal_token_length_pair_count": 4},
+            },
+        },
+    )
+    rep_t1b_fail = p15.run_phase1_5_diagnostic(
+        dry_run=False,
+        output_dir=tmp_path / "dm_t1b_fail",
+        mode="dev-micro",
+        ckpt_path=str(tmp_path / "dummy.pt"),
+        preloaded_model=tiny,
+        preloaded_tokenizer=tok,
+    )
+    assert rep_t1b_fail["dev_micro_gates"]["tier1b_oracle_passed"] is False
+    assert rep_t1b_fail["dev_micro_gates"]["ready_for_clean_rerun"] is False
+
+    # 2) Float -inf attention_mask in _bb_pre_hook / _lpre must NOT raise OverflowError
+    class _InfLayer(torch.nn.Module):
+        def forward(self, hidden_states, attention_mask=None, position_ids=None, cache_position=None):
+            return hidden_states
+
+    class _InfBackbone(torch.nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.layers = torch.nn.ModuleList([_InfLayer()])
+            self.norm = torch.nn.LayerNorm(16)
+
+        def forward(self, *, inputs_embeds, attention_mask=None, position_ids=None, cache_position=None, past_key_values=None, use_cache=True):
+            b, s, _ = inputs_embeds.shape
+            inf_mask = torch.full((1, 1, s, s), float("-inf"), dtype=torch.float32)
+            inf_mask = torch.triu(inf_mask, diagonal=1)
+            h = self.layers[0](
+                inputs_embeds,
+                attention_mask=inf_mask,
+                position_ids=position_ids,
+                cache_position=cache_position,
+            )
+            h = self.norm(h)
+            return {"last_hidden_state": h, "past_key_values": [(torch.zeros(1, 1, s, 4), torch.zeros(1, 1, s, 4))]}
+
+    inf_res = p15._run_4way_single_case(
+        case_name="inf_mask",
+        text_backbone=_InfBackbone().eval(),
+        lm_head=torch.nn.Linear(16, 32).eval(),
+        root_embeds=torch.zeros(1, 4, 16),
+        root_signal_mask=torch.tensor([[False, True, True, False]]),
+        suffix_embeds=torch.zeros(1, 3, 16),
+        lcp_embeds=None,
+        text_config=None,
+        gate_mode="frozen",
+        order="p2_first",
+        tok_a=None,
+        tok_b=None,
+        ans_ids_0=None,
+        ans_ids_1=None,
+        embed_layer=None,
+    )
+    assert inf_res["same_segment_fork_parity"]["all_finite"] is True
+    assert p15._safe_mask_sum(torch.tensor([0.0, float("-inf")])) is None
+
+    # 3) collect_phase1_5_provenance emits provenance_ok=True and rejects missing dispatch when required
+    monkeypatch.setattr(p15.torch.backends.cuda.matmul, "allow_tf32", False)
+    monkeypatch.setattr(p15.torch.backends.cudnn, "allow_tf32", False)
+    prov_ok = p15.collect_phase1_5_provenance(enforce_runtime_pins=False)
+    assert prov_ok["provenance_ok"] is True
+    with pytest.raises(RuntimeError, match="dispatch_observed=False"):
+        p15.collect_phase1_5_provenance(
+            declared_backend_pin="partial_fla_only",
+            dispatch_summary=None,
+            dispatch_assertion_path=None,
+            enforce_runtime_pins=True,
+            require_dispatch_observation=True,
+        )
