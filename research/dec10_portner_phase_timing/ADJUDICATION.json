@@ -1,0 +1,11 @@
+{
+  "phase_evidence_status": "BLOCKED_PHASE_POSITIVE_TRUTH",
+  "numeric_diagnostic_status": "NO_GO",
+  "numeric_gate_scope": "Preserved threshold and per-device results only, not estimates of misses or false physical alarms.",
+  "phase_command_reason": "The exact recorded group reports modified_idx=-16 and scale=2 but not the complex modulation coefficient. The public complex-mask script has a different schedule name and is not independently bound to those archive records.",
+  "timing_result_independent_of_phase_labels": "Both Intel receivers remain admissible for archive-keyed comparison. IWL5300/X310 fails the prelocked formal-run timing check after early warm-up offset; its timestamp matches include two wrong keys.",
+  "phase_positive_or_alternative_stimulus_test_run": false,
+  "host_run": false,
+  "retune": false,
+  "reopen_native_gate": false
+}
