@@ -1,0 +1,144 @@
+{
+  "audit": [
+    {
+      "decimal": "0.300000000",
+      "independent_disagreement_reads": 1,
+      "minimax_error": "3/10"
+    },
+    {
+      "decimal": "0.300000000",
+      "independent_disagreement_reads": 2,
+      "minimax_error": "3/10"
+    },
+    {
+      "decimal": "0.216000000",
+      "independent_disagreement_reads": 3,
+      "minimax_error": "27/125"
+    },
+    {
+      "decimal": "0.163080000",
+      "independent_disagreement_reads": 5,
+      "minimax_error": "4077/25000"
+    },
+    {
+      "decimal": "0.098808660",
+      "independent_disagreement_reads": 9,
+      "minimax_error": "4940433/50000000"
+    },
+    {
+      "decimal": "0.062375212",
+      "independent_disagreement_reads": 13,
+      "minimax_error": "77969014749/1250000000000"
+    }
+  ],
+  "brier": {
+    "log_midpoint": {
+      "encodings_checked": 625,
+      "minimum": "21/50",
+      "optimal_bits": "both"
+    },
+    "log_strict": {
+      "encodings_checked": 625,
+      "minimum": "3/8",
+      "optimal_bits": "V"
+    },
+    "masked": {
+      "encodings_checked": 625,
+      "minimum": "7/32",
+      "optimal_bits": "V"
+    },
+    "true_U": {
+      "encodings_checked": 625,
+      "minimum": "8/25",
+      "optimal_bits": "U"
+    },
+    "true_V": {
+      "encodings_checked": 625,
+      "minimum": "8/25",
+      "optimal_bits": "V"
+    }
+  },
+  "data": "synthetic rational fixtures, no receivers or trained models",
+  "finite_permutation_witnesses": [
+    {
+      "case": "blind_threshold",
+      "fixtures": [
+        {
+          "variant": 1,
+          "visible_positive_counts": [
+            63,
+            35,
+            35,
+            7
+          ],
+          "wrong_row_fraction": "1/7"
+        },
+        {
+          "variant": -1,
+          "visible_positive_counts": [
+            35,
+            63,
+            7,
+            35
+          ],
+          "wrong_row_fraction": "1/7"
+        }
+      ],
+      "rows_per_world_per_variant": 280
+    },
+    {
+      "case": "strict_wrong_objectives",
+      "fixtures": [
+        {
+          "variant": 1,
+          "visible_positive_counts": [
+            63,
+            28,
+            42,
+            7
+          ],
+          "wrong_row_fraction": "3/14"
+        },
+        {
+          "variant": -1,
+          "visible_positive_counts": [
+            28,
+            63,
+            7,
+            42
+          ],
+          "wrong_row_fraction": "3/14"
+        }
+      ],
+      "rows_per_world_per_variant": 280
+    },
+    {
+      "case": "outcome_selected_threshold",
+      "fixtures": [
+        {
+          "variant": 1,
+          "visible_positive_counts": [
+            63,
+            35,
+            35,
+            7
+          ],
+          "wrong_row_fraction": "1/10"
+        },
+        {
+          "variant": -1,
+          "visible_positive_counts": [
+            35,
+            63,
+            7,
+            35
+          ],
+          "wrong_row_fraction": "1/10"
+        }
+      ],
+      "rows_per_world_per_variant": 280
+    }
+  ],
+  "interval_overlap_cell_checks": 8649,
+  "wrong_true_U_regret": "4/25"
+}

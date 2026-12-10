@@ -1,0 +1,47 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Mixing
+'Q14PairAudit.fits_is_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.fixed_table_cell_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.discordant_overlap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.pooled_overlap_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.two_worlds_row_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.two_public_variants_pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.cap_overlap_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.exact_agreement_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.mirror_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.strict_shortcut_common_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.pooled_overlap_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.adaptive_link_pooled_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.adaptive_link_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.opposite_worlds_have_same_label_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Mixing
+building OneBit
+'Q14PairAudit.conditional_mean_explained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.public_sign_cancels_cross_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.hadamard_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.code_variance_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.denominator_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.hadamard_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.dominant_U_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.zeros_of_dominant_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.binary_endpoints_at_zero_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.every_U_optimum_stores_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.dominant_U_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.swap_in_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.swap_explained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.every_V_optimum_stores_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.dominant_V_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.axes_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.polluted_row_favors_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.true_V_code_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OneBit
+building Audit
+'Q14PairAudit.raw_reply_means_equal_on_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.clean_audit_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.clean_audit_disagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.majorities_are_exact_likelihood_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.no_finite_zero_error_with_full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q14PairAudit.strict_counterexample_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Audit
+paired lineage, one-bit Brier, and matched-audit fixtures byte-match
