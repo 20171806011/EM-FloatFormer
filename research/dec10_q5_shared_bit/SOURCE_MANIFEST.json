@@ -1,0 +1,175 @@
+{
+  "archive": "BRAMS BIRA-IASB, doi:10.18758/x620ti37, CC BY 4.0",
+  "upstream_commit": "274cdd6dd73b19f0ecd0a23b8a3f1213bc942858",
+  "source_path": "research/dec09_brams_localizer_holdout/results.json",
+  "inputs": [
+    {
+      "day": 10,
+      "station": "BEGENT",
+      "sample_rate_hz": 6048,
+      "sha256": "b995936e38a70146913f88a1c961770ba3c485c9fdaf751f5380831c9ae3e666",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 10,
+      "station": "BEHASS",
+      "sample_rate_hz": 6048,
+      "sha256": "7e24a873a6da9d3188734bce54ae689e43c4e2f3222d24b6ba016b925309a844",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 10,
+      "station": "BEHUMA",
+      "sample_rate_hz": 5512,
+      "sha256": "a6f4b105c8ee9eaa589af484213d03409d36b149dcb6c1a67511dc8c4370a505",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 10,
+      "station": "BELEUV",
+      "sample_rate_hz": 6048,
+      "sha256": "22e790454674bb6c220f80ed7e30816ebfd2d33774e12f75b33d5afa885d9693",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELEUV_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 10,
+      "station": "BELIEG",
+      "sample_rate_hz": 6048,
+      "sha256": "223a383e690bb803f62eb327d8bd679404c515bba4a627410ae0d438040a0325",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 10,
+      "station": "BEOUDS",
+      "sample_rate_hz": 6048,
+      "sha256": "96bb8466410d57af67de0e4334f27db5c1a9b458e379a86bbae50c836d80886e",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEOUDS_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "station": "BEGENT",
+      "sample_rate_hz": 6048,
+      "sha256": "6db0c9af7145f2192f8e8ce6f45e8734301d0446b38d0a65155c427064625fa0",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "station": "BEHASS",
+      "sample_rate_hz": 6048,
+      "sha256": "f8d044b79de711639cd24fa6a360f867f9d10ff523403eb5ab949dc0c3cf7e84",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "station": "BEHUMA",
+      "sample_rate_hz": 5512,
+      "sha256": "2da17a40cdfcf92c6eb851131e84558a2ce104c9adfe9efacda59f7180f96e5a",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "station": "BELEUV",
+      "sample_rate_hz": 6048,
+      "sha256": "d7c4fcf481d8903f6adf8b6be8aaff75f1b0099fab06b5b974194f6f777336de",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELEUV_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "station": "BELIEG",
+      "sample_rate_hz": 6048,
+      "sha256": "78a4b4740074c0588c41cc11cd9ff957499b2946bd87b2f94f780491a8ce24e6",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "station": "BEOUDS",
+      "sample_rate_hz": 6048,
+      "sha256": "0c0b07402d17fa7fe3262df2d070c4720d2921f1ae6eeec150885ade74e632c5",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEOUDS_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "station": "BEGENT",
+      "sample_rate_hz": 6048,
+      "sha256": "777eb4b195bd2f9597fc04bdd430f44d8b9f69e52a5692fee032a8fd45fa076c",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "station": "BEHASS",
+      "sample_rate_hz": 6048,
+      "sha256": "4868f588b4b773d560f5503e9a1102eac71e6a8fd9466395a44506d8298095d2",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "station": "BEHUMA",
+      "sample_rate_hz": 5512,
+      "sha256": "2f647aef07687a1d7293b1d0b9f954002e18aaf56bb3262809bc902de7f33ce0",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "station": "BELEUV",
+      "sample_rate_hz": 6048,
+      "sha256": "4467d329024e9a40203d7a5f9e912ba26144bee52b55913b23da732d9248e33c",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELEUV_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "station": "BELIEG",
+      "sample_rate_hz": 6048,
+      "sha256": "07685e43347ec0c4c27441a6e5f37807d4831ab42814162f52c8313cb535d436",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "station": "BEOUDS",
+      "sample_rate_hz": 6048,
+      "sha256": "a1fbb13a9f160e20aff322431fdb89817a6fbb17741923bd5836a42817c4d3f6",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEOUDS_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "station": "BEGENT",
+      "sample_rate_hz": 6048,
+      "sha256": "85230cc153c1deaad6191f3367984b36720e740b1ac119d4646ea6b9247c09d7",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "station": "BEHASS",
+      "sample_rate_hz": 6048,
+      "sha256": "8b6c68a8aeb627b0e1628647f86ee5c2bb9054b7523b941e732d32693c7a3ef2",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "station": "BEHUMA",
+      "sample_rate_hz": 5512,
+      "sha256": "6165712d6561cf7bebfa29882ff101923fc09e0690e172117b2f6ff64fb2931f",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHUMA_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "station": "BELEUV",
+      "sample_rate_hz": 6048,
+      "sha256": "2c019324d32eca6d3f8ac12e8999cce1b0fd19e177cb583a7c46599e72209527",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELEUV_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "station": "BELIEG",
+      "sample_rate_hz": 6048,
+      "sha256": "12de7485cf58e4d0ec67cef7c32bb7fd3e254c0cc4ecdd4b8d0888cbcf07ffa4",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "station": "BEOUDS",
+      "sample_rate_hz": 6048,
+      "sha256": "9d483c8c2c8240897f27a7b8bca02a0451211de87fc562ad2f26711f2fff7ff5",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEOUDS_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    }
+  ]
+}
