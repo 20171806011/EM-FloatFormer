@@ -1,0 +1,7 @@
+'JointPilotFixture.independent_min_gap' does not depend on any axioms
+'JointPilotFixture.separate_min_gap' does not depend on any axioms
+'JointPilotFixture.same_phase_mixed_worlds_identical' does not depend on any axioms
+'JointPilotFixture.quadrature_centers' does not depend on any axioms
+'JointPilotFixture.quadrature_min_gap' does not depend on any axioms
+'JointPilotFixture.reading_budget_reversal' does not depend on any axioms
+'JointPilotFixture.shared_offset_recovers_alias' does not depend on any axioms
