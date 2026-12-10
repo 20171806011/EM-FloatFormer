@@ -1,0 +1,16 @@
+'PhaseIslands.footprint_excludes_distinct_islands' depends on axioms: [propext, Quot.sound]
+'PhaseIslands.max_footprint' does not depend on any axioms
+'PhaseIslands.same_sign_product' depends on axioms: [propext]
+'PhaseIslands.compatible_sign_product' depends on axioms: [propext]
+'PhaseIslands.indistinguishable_objective' does not depend on any axioms
+'PhaseIslands.both_codes_onto' does not depend on any axioms
+'PhaseIslands.good_recovers' does not depend on any axioms
+'PhaseIslands.bad_one_hit' does not depend on any axioms
+'PhaseIslands.singleton_can_fit' does not depend on any axioms
+'PhaseIslands.same_edge_iff' does not depend on any axioms
+'PhaseIslands.gap_fixed_on_walk' does not depend on any axioms
+'PhaseIslands.connected_recovers_all' does not depend on any axioms
+'PhaseIslands.exact_pair_identifiability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseIslands.anchored_target' does not depend on any axioms
+'PhaseIslands.all_late_queries_need_all_bits' depends on axioms: [Quot.sound]
+'PhaseIslands.two_anchor_reads_give_pair' does not depend on any axioms
