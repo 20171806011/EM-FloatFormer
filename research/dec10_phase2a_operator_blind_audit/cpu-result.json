@@ -1,0 +1,139 @@
+{
+  "artifact": "synthetic positive-control and exact row-index audit; not a trained checkpoint, native neural probe or P0 pass",
+  "batch_size": 128,
+  "splits": {
+    "phase2_heldout_tpl": {
+      "actual_pairs": 512,
+      "constant_prediction_no_inputs": {
+        "both_correct": 0,
+        "correct_members": 269,
+        "max_wrapped_error": 3.140329636,
+        "pairs": 512
+      },
+      "corrected_alignment": {
+        "length": 0.075723302,
+        "phase_rad": -2.038381338
+      },
+      "corrected_common_donor_parent_pairs": 512,
+      "corrected_donor_only_probe_fit_on_train": {
+        "both_correct": 140,
+        "correct_members": 280,
+        "max_wrapped_error": 3.139519326,
+        "pairs": 512
+      },
+      "corrected_same_parent_rows": 0,
+      "native_alignment": {
+        "length": 0.04301561,
+        "phase_rad": 1.813662189
+      },
+      "native_common_donor_parent_pairs": 512,
+      "native_donor_only_probe_fit_on_train": {
+        "both_correct": 141,
+        "correct_members": 282,
+        "max_wrapped_error": 3.138356859,
+        "pairs": 512
+      },
+      "native_same_parent_by_member": [
+        0,
+        0
+      ],
+      "native_same_parent_rows": 0,
+      "templates": 8,
+      "waveform_proxy_alone": {
+        "both_correct": 512,
+        "correct_members": 1024,
+        "max_wrapped_error": 2e-08,
+        "pairs": 512
+      }
+    },
+    "phase2_probe_train": {
+      "actual_pairs": 2048,
+      "constant_prediction_no_inputs": {
+        "both_correct": 0,
+        "correct_members": 1026,
+        "max_wrapped_error": 3.140355024,
+        "pairs": 2048
+      },
+      "corrected_alignment": {
+        "length": 0.006586989,
+        "phase_rad": -1.293667461
+      },
+      "corrected_common_donor_parent_pairs": 2048,
+      "corrected_donor_only_probe_fit_on_train": {
+        "both_correct": 491,
+        "correct_members": 982,
+        "max_wrapped_error": 3.141342639,
+        "pairs": 2048
+      },
+      "corrected_same_parent_rows": 0,
+      "native_alignment": {
+        "length": 0.500710525,
+        "phase_rad": 3.116053939
+      },
+      "native_common_donor_parent_pairs": 0,
+      "native_donor_only_probe_fit_on_train": {
+        "both_correct": 500,
+        "correct_members": 2548,
+        "max_wrapped_error": 3.134015902,
+        "pairs": 2048
+      },
+      "native_same_parent_by_member": [
+        2048,
+        0
+      ],
+      "native_same_parent_rows": 2048,
+      "templates": 8,
+      "waveform_proxy_alone": {
+        "both_correct": 2048,
+        "correct_members": 4096,
+        "max_wrapped_error": 2.5e-08,
+        "pairs": 2048
+      }
+    },
+    "phase2_promotion": {
+      "actual_pairs": 512,
+      "constant_prediction_no_inputs": {
+        "both_correct": 0,
+        "correct_members": 257,
+        "max_wrapped_error": 3.137318141,
+        "pairs": 512
+      },
+      "corrected_alignment": {
+        "length": 0.035349128,
+        "phase_rad": 1.037336042
+      },
+      "corrected_common_donor_parent_pairs": 512,
+      "corrected_donor_only_probe_fit_on_train": {
+        "both_correct": 111,
+        "correct_members": 222,
+        "max_wrapped_error": 3.129130559,
+        "pairs": 512
+      },
+      "corrected_same_parent_rows": 0,
+      "native_alignment": {
+        "length": 0.039622423,
+        "phase_rad": 0.612288485
+      },
+      "native_common_donor_parent_pairs": 512,
+      "native_donor_only_probe_fit_on_train": {
+        "both_correct": 129,
+        "correct_members": 258,
+        "max_wrapped_error": 3.133349003,
+        "pairs": 512
+      },
+      "native_same_parent_by_member": [
+        0,
+        0
+      ],
+      "native_same_parent_rows": 0,
+      "templates": 8,
+      "waveform_proxy_alone": {
+        "both_correct": 512,
+        "correct_members": 1024,
+        "max_wrapped_error": 2.3e-08,
+        "pairs": 512
+      }
+    }
+  },
+  "upstream": "eff5d5f08f3f39185478efd8acab157f76599fcd"
+}

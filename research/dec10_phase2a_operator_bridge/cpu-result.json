@@ -1,0 +1,33 @@
+{
+  "functional_fixture": {
+    "largest_alignment_residual": 3.552713678800501e-15,
+    "smallest_abs_visible_cross_edge": 7.999999999999998,
+    "twin_readout_correct_of_8": {
+      "forget": 4,
+      "keep": 8
+    }
+  },
+  "pinned_commit": "eff5d5f08f3f39185478efd8acab157f76599fcd",
+  "schedule": {
+    "15360": {
+      "c5_both_supports_entire_in_positive_overlap": 399,
+      "c5_both_supports_in_positive_overlap": 813,
+      "c5_both_supports_somewhere_in_overlap": 1137,
+      "c5_gap_at_least_1280": 2749,
+      "c5_parents": 2979,
+      "c5_skipped_by_artificial_phase_jump": 764,
+      "physical_reset_parents": 2979,
+      "physical_reset_still_positive": 2228
+    },
+    "8192": {
+      "c5_both_supports_entire_in_positive_overlap": 1376,
+      "c5_both_supports_in_positive_overlap": 2159,
+      "c5_both_supports_somewhere_in_overlap": 2901,
+      "c5_gap_at_least_1280": 2687,
+      "c5_parents": 2979,
+      "c5_skipped_by_artificial_phase_jump": 752,
+      "physical_reset_parents": 2979,
+      "physical_reset_still_positive": 2235
+    }
+  }
+}

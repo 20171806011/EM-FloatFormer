@@ -1,0 +1,5 @@
+'Phase2DonorLayout.train_zero_receives_its_twin' depends on axioms: [propext, Quot.sound]
+'Phase2DonorLayout.train_one_receives_another' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase2DonorLayout.cyc_other' depends on axioms: [propext, Quot.sound]
+'Phase2DonorLayout.eval_shared_other_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase2DonorLayout.pair_level_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
