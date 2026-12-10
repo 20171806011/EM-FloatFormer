@@ -1,0 +1,9 @@
+'SixPilot.flip_gap' depends on axioms: [propext, Quot.sound]
+'SixPilot.monotone' depends on axioms: [propext, Quot.sound]
+'SixPilot.same_span' depends on axioms: [propext, Quot.sound]
+'SixPilot.cross_order' depends on axioms: [propext, Quot.sound]
+'SixPilot.coordinate_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPilot.cannot_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPilot.explicit_energy' does not depend on any axioms
+'SixPilot.cannot_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixPilot.explicit_one_feedback' does not depend on any axioms

@@ -1,0 +1,115 @@
+{
+  "dark_comparison_cases": 80802,
+  "eta_ticks": 100,
+  "fixed_infimum_ticks": 1200,
+  "one_feedback_protocol": {
+    "energy_ticks": 1158,
+    "first_amplitudes": [
+      151,
+      151,
+      151,
+      151,
+      151,
+      201
+    ],
+    "first_shot_cases": 46656,
+    "followup_amplitude": 202,
+    "maximal_ambiguity_biases": [
+      -51,
+      51
+    ],
+    "maximal_ambiguity_candidates": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "maximal_ambiguity_report": [
+      0,
+      102,
+      102,
+      102,
+      102,
+      152
+    ],
+    "maximum_candidates": 2,
+    "maximum_feedback_count": 1,
+    "minimum_feedback_count": 0
+  },
+  "two_feedback_protocol": {
+    "energy_ticks": 1185,
+    "first_amplitudes": [
+      126,
+      126,
+      126,
+      126,
+      126,
+      151
+    ],
+    "first_shot_cases": 46656,
+    "followup_amplitude": 202,
+    "maximal_ambiguity_biases": [
+      -103,
+      -51,
+      51,
+      103
+    ],
+    "maximal_ambiguity_candidates": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    ],
+    "maximal_ambiguity_report": [
+      -77,
+      -77,
+      -25,
+      77,
+      77,
+      0
+    ],
+    "maximum_candidates": 4,
+    "maximum_feedback_count": 2,
+    "minimum_feedback_count": 0
+  }
+}
