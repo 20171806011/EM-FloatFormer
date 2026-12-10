@@ -106,6 +106,46 @@ theorem chainCard (l k d b : Int) (hd : 0 < d)
   · have hh := Int.mul_le_mul_of_nonneg_right (show k+1 ≤ l by omega) (Int.le_of_lt hd)
     omega
 
+/-- Finite or infinite index types: under the chain's explicit per-coordinate
+before/after time bands, ONE complete vector fits ALL worlds, including
+axes outside the flip set. This is not merely edgewise overlap. -/
+theorem chainFullReport {I W : Type} (a : I → Int) (z : W → Int)
+    (flipped : I → W → Bool) (lo hi e : Int) (hspan : hi-lo ≤ 2*e)
+    (ha : ∀ i, 0 ≤ a i) (hz : ∀ w, lo ≤ z w ∧ z w ≤ hi)
+    (bands : ∀ i, (∀ w, flipped i w = false) ∨ ∃ p q : Int,
+      lo ≤ p ∧ p ≤ q ∧ q ≤ hi ∧ 2*excess (a i) e ≤ q-p ∧
+      (∀ w, flipped i w = false → z w ≤ p) ∧
+      (∀ w, flipped i w = true → q ≤ z w)) :
+    ∃ y : I → Int, ∀ i w, let u := if flipped i w then -(a i) else a i;
+      -e ≤ y i-(u+z w) ∧ y i-(u+z w) ≤ e := by
+  have per : ∀ i, ∃ v : Int, ∀ w, let u := if flipped i w then -(a i) else a i;
+      -e ≤ v-(u+z w) ∧ v-(u+z w) ≤ e := by
+    intro i
+    cases bands i with
+    | inl h =>
+      obtain ⟨v,hv⟩ := chainUnchangedReport (a i) e lo hi hspan
+      refine ⟨v, ?_⟩
+      intro w
+      simpa only [h w, Bool.false_eq_true, if_false] using hv (z w) (hz w).1 (hz w).2
+    | inr h =>
+      obtain ⟨p,q,hlp,hpq,hqh,hjump,hbefore,hafter⟩ := h
+      obtain ⟨v,pre,post⟩ := chainFlipReport (a i) e lo p q hi (ha i) hlp hpq hqh hspan hjump
+      refine ⟨v, fun w => ?_⟩
+      cases hw : flipped i w with
+      | false => simpa only [hw, Bool.false_eq_true, if_false]
+          using pre (z w) (hz w).1 (hbefore w hw)
+      | true => simpa only [hw, if_true] using post (z w) (hafter w hw) (hz w).2
+  exact ⟨fun i => Classical.choose (per i), fun i w => Classical.choose_spec (per i) w⟩
+
+/-- Once a common zero path encounters a shot dearer than the cheaper
+axis, one edge remains viable in this shot and no later shot can afford
+that edge's price. x and y are this shot's two costs. -/
+theorem expensiveForcesPair (x y remaining c1 c2 : Int)
+    (hx : 0 ≤ x) (hr : 0 ≤ remaining)
+    (hcost : x+y+remaining ≤ c1+c2) (hfirst : c1 < x+y) :
+    (y ≤ c2 ∧ remaining < c2) ∨ (x ≤ c1 ∧ remaining < c1) := by
+  omega
+
 end TwoShot
 
 #print axioms TwoShot.chainFlipReport
@@ -118,3 +158,6 @@ end TwoShot
 #print axioms TwoShot.cheapSum
 #print axioms TwoShot.switchGap
 #print axioms TwoShot.chainCard
+
+#print axioms TwoShot.chainFullReport
+#print axioms TwoShot.expensiveForcesPair

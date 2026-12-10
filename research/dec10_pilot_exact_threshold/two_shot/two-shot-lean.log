@@ -9,3 +9,5 @@ Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 'TwoShot.cheapSum' depends on axioms: [propext, Quot.sound]
 'TwoShot.switchGap' depends on axioms: [propext, Quot.sound]
 'TwoShot.chainCard' depends on axioms: [propext, Quot.sound]
+'TwoShot.chainFullReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoShot.expensiveForcesPair' depends on axioms: [propext, Classical.choice, Quot.sound]
