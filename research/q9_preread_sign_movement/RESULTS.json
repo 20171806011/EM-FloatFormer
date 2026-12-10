@@ -1,0 +1,659 @@
+{
+  "folds": [
+    {
+      "cal": 2,
+      "calibration_profiles": {
+        "conf": {
+          "0": {
+            "calibration_counts": [
+              0,
+              66,
+              1
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              72,
+              2
+            ]
+          },
+          "1": {
+            "calibration_counts": [
+              7,
+              26,
+              6
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              8,
+              32,
+              7
+            ]
+          }
+        },
+        "global": {
+          "all": {
+            "calibration_counts": [
+              7,
+              92,
+              7
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              8,
+              98,
+              8
+            ]
+          }
+        },
+        "main": {
+          "00": {
+            "calibration_counts": [
+              0,
+              32,
+              1
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              38,
+              2
+            ]
+          },
+          "01": {
+            "calibration_counts": [
+              0,
+              34,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              40,
+              1
+            ]
+          },
+          "10": {
+            "calibration_counts": [
+              4,
+              13,
+              3
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              5,
+              19,
+              4
+            ]
+          },
+          "11": {
+            "calibration_counts": [
+              3,
+              13,
+              3
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              4,
+              19,
+              4
+            ]
+          }
+        }
+      },
+      "candidate_same": 92,
+      "commit_sha256": "c1b3953795896ca9b0513857aec1eea7ba8ab84453fcce60e4c05f5cbb09ba21",
+      "confusions": {
+        "main": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            1,
+            97,
+            6
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        },
+        "old_conf": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            1,
+            97,
+            6
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        },
+        "unconditional_cal": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            1,
+            97,
+            6
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "env": 3,
+      "fit": 1,
+      "n": 104,
+      "offered_sha256": "bf8cb33fff03a71ce1fc504674b84034349ff3e965401b013d4381a73fc880c6",
+      "old_correct": 65,
+      "policy": {
+        "always": {
+          "correct": 70,
+          "harm": 1,
+          "help": 6,
+          "net": 5,
+          "reads": 104,
+          "tied": 97
+        },
+        "keep": {
+          "correct": 65,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "main": {
+          "correct": 65,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "old_conf": {
+          "correct": 65,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "raw_low_confidence": {
+          "correct": 69,
+          "harm": 1,
+          "help": 5,
+          "net": 4,
+          "reads": 27,
+          "tied": 21
+        },
+        "unconditional_cal": {
+          "correct": 65,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        }
+      },
+      "test_truth_counts": [
+        46,
+        33,
+        0,
+        25
+      ]
+    },
+    {
+      "cal": 3,
+      "calibration_profiles": {
+        "conf": {
+          "0": {
+            "calibration_counts": [
+              1,
+              83,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              2,
+              89,
+              1
+            ]
+          },
+          "1": {
+            "calibration_counts": [
+              0,
+              17,
+              3
+            ],
+            "declared_sign": 1,
+            "posterior_counts": [
+              1,
+              23,
+              4
+            ]
+          }
+        },
+        "global": {
+          "all": {
+            "calibration_counts": [
+              1,
+              100,
+              3
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              2,
+              106,
+              4
+            ]
+          }
+        },
+        "main": {
+          "00": {
+            "calibration_counts": [
+              1,
+              40,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              2,
+              46,
+              1
+            ]
+          },
+          "01": {
+            "calibration_counts": [
+              0,
+              43,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              49,
+              1
+            ]
+          },
+          "10": {
+            "calibration_counts": [
+              0,
+              9,
+              2
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              15,
+              3
+            ]
+          },
+          "11": {
+            "calibration_counts": [
+              0,
+              8,
+              1
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              14,
+              2
+            ]
+          }
+        }
+      },
+      "candidate_same": 68,
+      "commit_sha256": "d36dba831aeaca426489faeed657898d375f67756eed57d26ef53f6397715c9e",
+      "confusions": {
+        "main": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            1,
+            68,
+            0
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        },
+        "old_conf": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            0,
+            67,
+            0
+          ],
+          "1": [
+            1,
+            1,
+            0
+          ]
+        },
+        "unconditional_cal": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            1,
+            68,
+            0
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "env": 1,
+      "fit": 2,
+      "n": 69,
+      "offered_sha256": "6d52c0ef08f57631808abc117424dd7e344bc6c83ec769558c9b79d40fcb94c5",
+      "old_correct": 52,
+      "policy": {
+        "always": {
+          "correct": 51,
+          "harm": 1,
+          "help": 0,
+          "net": -1,
+          "reads": 69,
+          "tied": 68
+        },
+        "keep": {
+          "correct": 52,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "main": {
+          "correct": 52,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "old_conf": {
+          "correct": 51,
+          "harm": 1,
+          "help": 0,
+          "net": -1,
+          "reads": 2,
+          "tied": 1
+        },
+        "raw_low_confidence": {
+          "correct": 51,
+          "harm": 1,
+          "help": 0,
+          "net": -1,
+          "reads": 2,
+          "tied": 1
+        },
+        "unconditional_cal": {
+          "correct": 52,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        }
+      },
+      "test_truth_counts": [
+        24,
+        1,
+        13,
+        31
+      ]
+    },
+    {
+      "cal": 1,
+      "calibration_profiles": {
+        "conf": {
+          "0": {
+            "calibration_counts": [
+              0,
+              62,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              68,
+              1
+            ]
+          },
+          "1": {
+            "calibration_counts": [
+              0,
+              5,
+              2
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              11,
+              3
+            ]
+          }
+        },
+        "global": {
+          "all": {
+            "calibration_counts": [
+              0,
+              67,
+              2
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              73,
+              3
+            ]
+          }
+        },
+        "main": {
+          "00": {
+            "calibration_counts": [
+              0,
+              31,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              37,
+              1
+            ]
+          },
+          "01": {
+            "calibration_counts": [
+              0,
+              31,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              37,
+              1
+            ]
+          },
+          "10": {
+            "calibration_counts": [
+              0,
+              3,
+              0
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              9,
+              1
+            ]
+          },
+          "11": {
+            "calibration_counts": [
+              0,
+              2,
+              2
+            ],
+            "declared_sign": 0,
+            "posterior_counts": [
+              1,
+              8,
+              3
+            ]
+          }
+        }
+      },
+      "candidate_same": 91,
+      "commit_sha256": "58ab9eb21a82838415b7e985a1760cc86bacd3971dae29d5abef78aa51eb77bf",
+      "confusions": {
+        "main": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            8,
+            93,
+            5
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        },
+        "old_conf": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            8,
+            93,
+            5
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        },
+        "unconditional_cal": {
+          "-1": [
+            0,
+            0,
+            0
+          ],
+          "0": [
+            8,
+            93,
+            5
+          ],
+          "1": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "env": 2,
+      "fit": 3,
+      "n": 106,
+      "offered_sha256": "0896862480d611060f9ccd8f7d6152c4518df7b31e65ea90bacd8a8269ffa739",
+      "old_correct": 70,
+      "policy": {
+        "always": {
+          "correct": 67,
+          "harm": 8,
+          "help": 5,
+          "net": -3,
+          "reads": 106,
+          "tied": 93
+        },
+        "keep": {
+          "correct": 70,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "main": {
+          "correct": 70,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "old_conf": {
+          "correct": 70,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        },
+        "raw_low_confidence": {
+          "correct": 65,
+          "harm": 7,
+          "help": 2,
+          "net": -5,
+          "reads": 16,
+          "tied": 7
+        },
+        "unconditional_cal": {
+          "correct": 70,
+          "harm": 0,
+          "help": 0,
+          "net": 0,
+          "reads": 0,
+          "tied": 0
+        }
+      },
+      "test_truth_counts": [
+        35,
+        6,
+        23,
+        42
+      ]
+    }
+  ],
+  "promotion_rule_pass": false
+}
