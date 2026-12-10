@@ -1,0 +1,6 @@
+'AreaRobust.idealResidueMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaRobust.idealResidueWithError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaRobust.closedErrorBallsSeparate' depends on axioms: [propext, Quot.sound]
+'AreaRobust.thresholdContact' depends on axioms: [propext, Quot.sound]
+'AreaRobust.outerEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AreaRobust.parityExhaustive' depends on axioms: [propext, Quot.sound]
