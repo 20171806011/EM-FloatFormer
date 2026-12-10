@@ -1,0 +1,55 @@
+{
+  "calibration": {
+    "exact_direction_pairs": 49,
+    "opposite_reports_errors_at_plus": [
+      "-1/16",
+      "-1/16"
+    ],
+    "orthogonal_common_zero_theta_plus": [
+      "1/16",
+      "1/16"
+    ],
+    "radius_noise_cases": 441,
+    "risk_floor_two_probes": "1/128"
+  },
+  "fixture_parameters": {
+    "R": "1/4",
+    "a": "1/8",
+    "b": "1/4",
+    "eta": "1/16"
+  },
+  "readout": {
+    "affine_functions_per_theta": 81,
+    "controlled_theta_cases": 9,
+    "independent_sign_combinations": 8,
+    "worst_case_energy_without_ports": {
+      "affine_and_without_FRESH": "9/64",
+      "affine_with_FRESH": "5/64",
+      "curved_with_FRESH_no_feedback_or_one": "1/16",
+      "curved_with_FRESH_two_feedback": "1/128",
+      "curved_without_FRESH": "1/8"
+    }
+  },
+  "release": {
+    "exact_boundary": {
+      "axis_lower": "1",
+      "mean_gain_floor": "1",
+      "nonzero_test_patches_fail_some_group": 8,
+      "radius_squared": "2"
+    },
+    "positive_weak": {
+      "axis_lower": "1/8",
+      "mean_gain_floor": "1/64",
+      "nonzero_test_patches_fail_some_group": 8,
+      "radius_squared": "1/16"
+    },
+    "strong": {
+      "aperture": "3/20",
+      "axis_lower": "1/5",
+      "mean_gain_floor": "1/25",
+      "model_coordinate_grid_cases": 8,
+      "per_group_gain_floor": "1/400",
+      "radius": "1/4"
+    }
+  }
+}

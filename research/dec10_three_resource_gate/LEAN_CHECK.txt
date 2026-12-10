@@ -1,0 +1,44 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building WalshRisk
+'ThreeInterfaces.score_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.loss_without_new_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.loss_without_old_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.affine_reader_exact_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.polynomial_reader_exact_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.opposite_couplings_same_feedback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.opposite_couplings_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.zero_new_mode_write_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.baseline_gain_only_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.new_innovation_floor_is_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.dropped_old_y_floor_is_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.affine_floor_is_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying WalshRisk
+building Calibration
+'ThreeInterfaces.n2_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.dot_sc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.dot_neg_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.n2_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.symmetric_zero_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.one_unit_probe_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.bisector_nonnegative_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.two_unit_vectors_small_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.two_unit_probe_common_zero_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.orthogonal_two_probe_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.adaptive_two_real_feedback_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.one_real_feedback_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Calibration
+building Patch
+'ThreeInterfaces.axis_feedback_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.exact_signed_axis_mean_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.signed_axis_perpendicular_still_forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.if_axis_bound_small_no_nonzero_pointwise_write' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeInterfaces.aperture_bound_of_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.axis_max_pointwise_release_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeInterfaces.axis_interval_includes_zero_no_mean_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying Patch
+three-interface calibration and permission fixtures byte-match
