@@ -1,0 +1,29 @@
+{
+  "distinct_error_triples": 33,
+  "distinct_flip_probabilities": 33,
+  "feasible_exact_LP_vertices_checked": 1096,
+  "nondominated_error_counts_out_of_four": [
+    [
+      0,
+      2,
+      2
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      0,
+      2
+    ],
+    [
+      2,
+      2,
+      0
+    ]
+  ],
+  "one_bit_tables": 1024,
+  "pair_law_cases": 6
+}

@@ -1,0 +1,28 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'Q6Parity.two_prototype_certificate' does not depend on any axioms
+'Q6Parity.one_bit_arbitrary_encoder' depends on axioms: [propext, Quot.sound]
+'Q6Parity.deterministic_choice_bound' depends on axioms: [propext, Quot.sound]
+'Q6Parity.singleton_counts' does not depend on any axioms
+'Q6Parity.intact_parity_counts' does not depend on any axioms
+'Q6Parity.two_bit_counts' does not depend on any axioms
+'Q6Parity.no_wave_counts' does not depend on any axioms
+'Q6Parity.every_pair_uniform_each_flip' does not depend on any axioms
+'Q6Parity.independent_flip_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.irreducible_future_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.mixture_preserves_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.normalized_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.shared_mixed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.shared_mixed_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.shared_deterministic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.singleton_deterministic_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.private_mixed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.private_mixed_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.strict_shared_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q6Parity.shared_private_equal_unpredictable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ParityCache
+independent exact code and LP check byte-matches
+replay.py: OK
+PROTOCOL.md: OK
+prefix-only identical receipt; fixed field isolation; flipped suffix changes only true forecasting scores
+RSS real and synthetic labels replay byte-matches
