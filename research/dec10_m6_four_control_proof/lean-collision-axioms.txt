@@ -1,0 +1,5 @@
+'Collision.sixteen_in_eight' depends on axioms: [propext, Quot.sound]
+'Collision.cutting_depth' depends on axioms: [propext]
+'Collision.cutting_correct' depends on axioms: [propext, Quot.sound]
+'Collision.high_read_budget' depends on axioms: [propext, Quot.sound]
+'Collision.shared_label_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]

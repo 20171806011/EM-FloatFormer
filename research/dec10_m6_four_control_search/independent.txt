@@ -1,0 +1,15 @@
+routed truth table [0, 5, 7, 6, 7, 2, 2, 3, 4, 7, 3, 1, 2, 1, 1, 3] full adaptive/fixed 71 65 max affine on controls (7, 28, 31, 20)
+  adaptive only [23, 31, 39, 47, 71, 79] obtained affine misses [15, 79]
+  q 23 full replay tree (3, (4, (7, 0, 1), (7, 1, 0)), (4, (8, 0, 1), (8, 1, 0))) fixed collisions 120
+  q 31 full replay tree (3, (4, (7, 0, 1), (7, 1, 0)), (4, (8, 1, 0), (8, 0, 1))) fixed collisions 120
+  q 39 full replay tree (3, (5, (7, 0, 1), (7, 1, 0)), (5, (8, 0, 1), (8, 1, 0))) fixed collisions 120
+  q 47 full replay tree (3, (5, (7, 0, 1), (7, 1, 0)), (5, (8, 1, 0), (8, 0, 1))) fixed collisions 120
+  q 71 full replay tree (3, (6, (7, 0, 1), (7, 1, 0)), (6, (8, 0, 1), (8, 1, 0))) fixed collisions 120
+  q 79 full replay tree (3, (6, (7, 0, 1), (7, 1, 0)), (6, (8, 1, 0), (8, 0, 1))) fixed collisions 120
+same first lanes, third erased truth table [0, 1, 3, 2, 3, 2, 2, 3, 0, 3, 3, 1, 2, 1, 1, 3] full adaptive/fixed 71 65 max affine on controls (9, 26, 31, 0)
+  adaptive only [23, 31, 39, 47, 71, 79] obtained affine misses [15, 79]
+GF4-product/control truth table [0, 0, 0, 0, 0, 1, 2, 3, 0, 2, 3, 1, 0, 3, 1, 2] full adaptive/fixed 64 64 max affine on controls (7, 30, 31, 0)
+  adaptive only [] obtained affine misses []
+mixed 4-control truth table [0, 1, 7, 2, 4, 7, 1, 6, 4, 3, 3, 5, 5, 2, 6, 0] adaptive/fixed 78 66 gains [15, 79, 107, 127] adaptive-only [15, 47, 71, 75, 77, 78, 95, 103, 107, 109, 110, 127]
+  eight doubletons; observed directions [3, 7, 9, 12, 14, 15] all within theoretical menu
+  saturated comparator (11, 14, 29) control agreement 8 mixed full contrast 23 XOR 87 = 64; full moment -32

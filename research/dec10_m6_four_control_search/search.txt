@@ -1,0 +1,5 @@
+potential_affine_collision_sets=32
+tested=32768 rank_mod_affine_3=32704 affine_cap_at_most_8=22080 strict_affine_cap_pass=768
+adaptive/fixed histogram 71/65:768
+max_total w=798 F=[0,5,7,6,7,2,2,3,4,7,3,1,2,1,1,3] adaptive/fixed=71/65 small= 1/1 5/5 13/11 16/16
+max_gap_then_total w=798 F=[0,5,7,6,7,2,2,3,4,7,3,1,2,1,1,3] adaptive/fixed=71/65 small= 1/1 5/5 13/11 16/16
