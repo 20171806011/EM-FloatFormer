@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'TwoShot.chainFlipReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoShot.chainUnchangedReport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoShot.sortedBudget' depends on axioms: [propext, Quot.sound]
+'TwoShot.weakAdjustment' depends on axioms: [propext, Quot.sound]
+'TwoShot.singleEdgeOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoShot.singleEdgeOnlyIf' depends on axioms: [propext, Quot.sound]
+'TwoShot.zeroCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoShot.cheapSum' depends on axioms: [propext, Quot.sound]
+'TwoShot.switchGap' depends on axioms: [propext, Quot.sound]
+'TwoShot.chainCard' depends on axioms: [propext, Quot.sound]
