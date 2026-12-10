@@ -1,0 +1,15 @@
+'MultiportStable.pairwise_anchor_decomposition' depends on axioms: [propext, Quot.sound]
+'MultiportStable.same_squared_modulus_terms_cancel' depends on axioms: [propext, Quot.sound]
+'MultiportStable.reciprocal_stability_identity' depends on axioms: [propext, Quot.sound]
+'MultiportStable.scaled_edge_certificate' depends on axioms: [propext, Quot.sound]
+'MultiportStable.bounded_readouts_sum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiportStable.imbalance_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiportStable.intervention_rank_cancels_interaction' depends on axioms: [propext, Quot.sound]
+'MultiportStable.full_support_unitary_pair' does not depend on any axioms
+'MultiportStable.exact_balanced_product_alias' does not depend on any axioms
+'MultiportStable.anchor_still_nonzero_gap' does not depend on any axioms
+'MultiportStable.noisy_anchor_midpoint_compatible' does not depend on any axioms
+'MultiportStable.opposite_indexed_ranks' does not depend on any axioms
+'MultiportStable.pilot_separates_at_eta_one_twentieth' does not depend on any axioms
+'MultiportStable.single_phase_anchor_stencil' depends on axioms: [propext, Quot.sound]
+'MultiportStable.bounded_stencil_four_times_error' depends on axioms: [propext, Classical.choice, Quot.sound]

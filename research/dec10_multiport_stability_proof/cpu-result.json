@@ -1,0 +1,23 @@
+{
+  "admissible_old_anchor_radius": "1/25",
+  "common_anchor_midpoint_error_squared": "49/31250",
+  "exact_family_pair_replays": 273,
+  "grouped_stencil_coefficients_checked": 40,
+  "old_anchor_gap": "56/125",
+  "one_nonzero_pilot_powers": [
+    "14661/21125",
+    "10496/21125"
+  ],
+  "one_pilot_gap": "833/4225",
+  "one_pilot_noisy_power_estimate_bound": "869/11900",
+  "opposite_indexed_power_drop_ranks": [
+    [
+      "384/625",
+      "1011/2500"
+    ],
+    [
+      "1011/2500",
+      "384/625"
+    ]
+  ]
+}
