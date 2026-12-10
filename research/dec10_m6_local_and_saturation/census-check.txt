@@ -1,0 +1,2 @@
+'Census.concrete_example' depends on axioms: [propext, Quot.sound]
+profiles=54264; missing=22948; full=31316; doubly covered=0
