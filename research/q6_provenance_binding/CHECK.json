@@ -1,0 +1,232 @@
+{
+  "matched_physical_fixture": {
+    "binary_membership_reads": 1776,
+    "controlled_old_records": 459,
+    "identical_old_forked_future_pairs": 1142,
+    "matched_two_layout_example": [
+      {
+        "exact_bound_location_world_0_vs_1": [
+          0,
+          1
+        ],
+        "membership_bit_of_first_window_in_the_two_worlds": [
+          true,
+          false
+        ],
+        "n": 2,
+        "separate_occupied_supports": [
+          0,
+          1
+        ],
+        "tag0_content_and_link": [
+          1,
+          0
+        ]
+      }
+    ],
+    "same_sign_alias_not_resolved_by_unlabeled_sign_or_power": {
+      "left_membership": [
+        true,
+        false
+      ],
+      "occupied": [
+        1,
+        3
+      ],
+      "same_address_sorted_sign_and_power": [
+        [
+          1,
+          1,
+          8
+        ],
+        [
+          3,
+          1,
+          8
+        ]
+      ],
+      "tag0_location_left_vs_right": [
+        1,
+        3
+      ]
+    }
+  },
+  "method": "exact finite graph, catalogue and integer Walsh waveform synthesis",
+  "pair_code": {
+    "0": {
+      "bits_without_one_read": [
+        0,
+        0
+      ],
+      "catalogue_messages": 1,
+      "layouts": 1,
+      "layouts_per_message": 1,
+      "relative_bits_save": 0
+    },
+    "1": {
+      "bits_without_one_read": [
+        2,
+        2
+      ],
+      "catalogue_messages": 1,
+      "layouts": 1,
+      "layouts_per_message": 1,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1",
+        "1"
+      ],
+      "relative_bits_save": 0
+    },
+    "2": {
+      "bits_without_one_read": [
+        5,
+        4
+      ],
+      "catalogue_messages": 1,
+      "layouts": 2,
+      "layouts_per_message": 2,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/2",
+        "1"
+      ],
+      "relative_bits_save": 1
+    },
+    "3": {
+      "bits_without_one_read": [
+        9,
+        8
+      ],
+      "catalogue_messages": 3,
+      "layouts": 6,
+      "layouts_per_message": 2,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/3",
+        "2/3"
+      ],
+      "relative_bits_save": 1
+    },
+    "4": {
+      "bits_without_one_read": [
+        13,
+        11
+      ],
+      "catalogue_messages": 6,
+      "layouts": 24,
+      "layouts_per_message": 4,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/4",
+        "1/2"
+      ],
+      "relative_bits_save": 2
+    },
+    "5": {
+      "bits_without_one_read": [
+        17,
+        15
+      ],
+      "catalogue_messages": 30,
+      "layouts": 120,
+      "layouts_per_message": 4,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/5",
+        "2/5"
+      ],
+      "relative_bits_save": 2
+    },
+    "6": {
+      "bits_without_one_read": [
+        22,
+        19
+      ],
+      "catalogue_messages": 90,
+      "layouts": 720,
+      "layouts_per_message": 8,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/6",
+        "1/3"
+      ],
+      "relative_bits_save": 3
+    },
+    "7": {
+      "bits_without_one_read": [
+        27,
+        24
+      ],
+      "catalogue_messages": 630,
+      "layouts": 5040,
+      "layouts_per_message": 8,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/7",
+        "2/7"
+      ],
+      "relative_bits_save": 3
+    },
+    "8": {
+      "bits_without_one_read": [
+        32,
+        28
+      ],
+      "catalogue_messages": 2520,
+      "layouts": 40320,
+      "layouts_per_message": 16,
+      "marginal_profile_only_binding_accuracy_no_one_read": [
+        "1/8",
+        "1/4"
+      ],
+      "relative_bits_save": 4
+    }
+  },
+  "two_choices": {
+    "1": {
+      "families": 1,
+      "histogram": {
+        "1": 1
+      },
+      "maximum": 1
+    },
+    "2": {
+      "families": 4,
+      "histogram": {
+        "1": 3,
+        "2": 1
+      },
+      "maximum": 2
+    },
+    "3": {
+      "families": 27,
+      "histogram": {
+        "1": 16,
+        "2": 11
+      },
+      "maximum": 2
+    },
+    "4": {
+      "families": 256,
+      "histogram": {
+        "1": 125,
+        "2": 128,
+        "4": 3
+      },
+      "maximum": 4
+    },
+    "5": {
+      "families": 3125,
+      "histogram": {
+        "1": 1296,
+        "2": 1734,
+        "4": 95
+      },
+      "maximum": 4
+    },
+    "6": {
+      "families": 46656,
+      "histogram": {
+        "1": 16807,
+        "2": 27409,
+        "4": 2425,
+        "8": 15
+      },
+      "maximum": 8
+    }
+  }
+}
