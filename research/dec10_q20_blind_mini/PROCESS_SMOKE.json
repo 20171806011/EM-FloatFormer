@@ -1,0 +1,1 @@
+{"isolated_reference_process_per_exchange": {"FINAL": 320, "PRE": 256}, "no_external_host": true, "parents": 8, "scope": "fresh trusted process/cwd, no hostile-worker sandbox", "selected_old_variants": 16}

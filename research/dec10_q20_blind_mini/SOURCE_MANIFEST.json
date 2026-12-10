@@ -1,0 +1,63 @@
+{
+  "archive": "BRAMS BIRA-IASB, doi:10.18758/x620ti37, CC BY 4.0",
+  "inputs": [
+    {
+      "day": 10,
+      "sample_rate_hz": 6048,
+      "sha256": "b995936e38a70146913f88a1c961770ba3c485c9fdaf751f5380831c9ae3e666",
+      "station": "BEGENT",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 10,
+      "sample_rate_hz": 6048,
+      "sha256": "7e24a873a6da9d3188734bce54ae689e43c4e2f3222d24b6ba016b925309a844",
+      "station": "BEHASS",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "sample_rate_hz": 6048,
+      "sha256": "6db0c9af7145f2192f8e8ce6f45e8734301d0446b38d0a65155c427064625fa0",
+      "station": "BEGENT",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "sample_rate_hz": 6048,
+      "sha256": "f8d044b79de711639cd24fa6a360f867f9d10ff523403eb5ab949dc0c3cf7e84",
+      "station": "BEHASS",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "sample_rate_hz": 6048,
+      "sha256": "777eb4b195bd2f9597fc04bdd430f44d8b9f69e52a5692fee032a8fd45fa076c",
+      "station": "BEGENT",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "sample_rate_hz": 6048,
+      "sha256": "4868f588b4b773d560f5503e9a1102eac71e6a8fd9466395a44506d8298095d2",
+      "station": "BEHASS",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "sample_rate_hz": 6048,
+      "sha256": "85230cc153c1deaad6191f3367984b36720e740b1ac119d4646ea6b9247c09d7",
+      "station": "BEGENT",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "sample_rate_hz": 6048,
+      "sha256": "8b6c68a8aeb627b0e1628647f86ee5c2bb9054b7523b941e732d32693c7a3ef2",
+      "station": "BEHASS",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEHASS_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    }
+  ],
+  "source_path": "research/dec09_brams_localizer_holdout/results.json",
+  "upstream_commit": "274cdd6dd73b19f0ecd0a23b8a3f1213bc942858"
+}
