@@ -1,0 +1,11 @@
+'TwoRate.pointBound' depends on axioms: [propext]
+'TwoRate.shortAll' depends on axioms: [propext]
+'TwoRate.longAll' depends on axioms: [propext]
+'TwoRate.attainingShort' does not depend on any axioms
+'TwoRate.attainingLong' does not depend on any axioms
+'TwoRate.envBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRate.compareEnvelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRate.totals' depends on axioms: [propext]
+'TwoRate.sharedClock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRate.fixedHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoRate.shortBeatsAnyUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
