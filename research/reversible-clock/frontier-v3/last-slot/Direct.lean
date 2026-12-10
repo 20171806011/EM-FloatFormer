@@ -110,7 +110,18 @@ theorem slack_cutoff :
   · apply (sq_lt_sq₀ (by positivity) (by positivity)).mp
     nlinarith
 
+def live3 (s : Nat) : Nat := (List.range 3).countP (fun i => s.testBit i)
+def smallReach : List Nat := [0,1,2,3,6]
+
+theorem cap_two_three_nodes_certificate :
+    0 ∈ smallReach ∧ 4 ∉ smallReach ∧
+    smallReach.all (fun s => (List.range 3).all (fun i =>
+      let t := Nat.xor s (2^i)
+      (!(i == 0 || s.testBit (i-1)) || !(live3 t ≤ 2) || smallReach.contains t))) = true := by
+  decide
+
 end FirstSwitch
+#print axioms FirstSwitch.cap_two_three_nodes_certificate
 #print axioms FirstSwitch.spine_step
 #print axioms FirstSwitch.leg_excess
 #print axioms FirstSwitch.two_legs_at_price

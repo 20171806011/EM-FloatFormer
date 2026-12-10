@@ -1,3 +1,4 @@
+'FirstSwitch.cap_two_three_nodes_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirstSwitch.spine_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FirstSwitch.leg_excess' depends on axioms: [propext, Quot.sound]
 'FirstSwitch.two_legs_at_price' depends on axioms: [propext, Classical.choice, Quot.sound]

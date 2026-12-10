@@ -104,6 +104,18 @@ def crossing(n):
  assert cmp(n,lo)=='A' and cmp(n,hi)=='B'
  return str(lo),str(hi)
 if __name__=='__main__':
+ for n in range(3,257):
+  ss,_=trace(backup(n))
+  assert max(x.bit_count() for x in ss)==max(n-1,3)
+ cap_two={0,1,2,3,6}
+ assert 4 not in cap_two
+ for st in cap_two:
+  for i in range(3):
+   if i==0 or st>>(i-1)&1:
+    nxt=st^(1<<i)
+    if nxt.bit_count()<=2:
+     assert nxt in cap_two
+ print('cap boundary: N=3 cap two misses goal; B peak max(N-1,3) through N=256')
  for n in range(3,6): print('all simple paths',n,sorted(graphcheck(n).items()))
  wins=''.join(cmp(n,12) for n in range(3,33));assert wins=='A'*6+'B'*12+'A'*12
  print('D=12, N=3..32:',wins)
