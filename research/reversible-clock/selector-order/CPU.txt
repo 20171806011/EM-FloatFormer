@@ -1,0 +1,2 @@
+8 deterministic maps; 68921 private channels on the 1/40 grid
+deterministic=0.666666666667; private_blind=0.459147917027; hidden_seed=0.333333333333; private_visible=0.666666666667
