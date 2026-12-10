@@ -1,0 +1,32 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building LatestJoin
+'LatestJoin.replay_slots_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.once_slots_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.current_bounded' depends on axioms: [propext, Quot.sound]
+'LatestJoin.completes_inj' depends on axioms: [propext, Quot.sound]
+'LatestJoin.probe_within' depends on axioms: [propext, Quot.sound]
+'LatestJoin.profile_pair_distinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.durable_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.min_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.shape_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.shape_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.shape_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.min_replay_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.min_once_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.complete_after' depends on axioms: [propext]
+'LatestJoin.latest_unique' depends on axioms: [propext, Quot.sound]
+'LatestJoin.unchanged_latest' depends on axioms: [propext]
+'LatestJoin.commit_latest' depends on axioms: [propext, Quot.sound]
+'LatestJoin.old_receipt_no_advance' depends on axioms: [propext]
+'LatestJoin.insertion_order_irrel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.parity_change_exact' does not depend on any axioms
+'LatestJoin.invisible_version_exact' does not depend on any axioms
+'LatestJoin.colliding_tags_hide_binding' depends on axioms: [propext]
+'LatestJoin.one_shot_forget_side' depends on axioms: [propext, Quot.sound]
+'LatestJoin.replay_min_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.once_min_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatestJoin.equal_book_equal_version' depends on axioms: [propext, Quot.sound]
+'LatestJoin.audit_eliminates_valid_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LatestJoin
+PASS: one module compiled and kernel-replayed
