@@ -1,0 +1,3 @@
+normalized chains: 10632 decoded hidden words/configurations: 170832
+n=30, b=1/2: two-shot infimum 38 three-shot infimum upper 147/4 explicit budget 151/4
+n=4095, b=1/2: two-shot infimum 311121/74 minimizer 36 adaptive infimum upper 4113
