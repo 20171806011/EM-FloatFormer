@@ -1,0 +1,21 @@
+{
+  "common_bias_collision_checks": 49150,
+  "distinct_common_bias_point_sets": 4094,
+  "hetero_degree_example": {
+    "limit": 60,
+    "optimal_phase": 115,
+    "requested_budget": 50,
+    "right_angle_limit": 35
+  },
+  "shared_bias_cases": {
+    "allowed_shared_bias_degrees": 30,
+    "each_report_tolerance_degrees": 15,
+    "individually_possible": true,
+    "jointly_possible": false,
+    "nominal_donor_degrees": [
+      30,
+      -30
+    ]
+  },
+  "single_hyperparameter_cases": 29920
+}
