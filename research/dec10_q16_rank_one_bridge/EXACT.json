@@ -1,0 +1,40 @@
+{
+  "A_and_B_one_half": {
+    "0": "0",
+    "1/4": "1",
+    "1/8": "1/4"
+  },
+  "compatible_bridge_pairs_checked": 230216,
+  "graph_cases_with_constructed_extrema": 1392,
+  "graph_generated_world_point_checks": 20000,
+  "noise_panels_with_exact_attainment": 980,
+  "rankone_box_realization_checks": 33467,
+  "within_component_reference_no_change_vs_reverse_connection": [
+    [
+      [
+        "-1/2",
+        "-1/4"
+      ],
+      [
+        "1/4",
+        "1/2"
+      ]
+    ],
+    [
+      [
+        "-1/2",
+        "-1/4"
+      ],
+      [
+        "1/4",
+        "1/2"
+      ]
+    ],
+    [
+      [
+        "1/2",
+        "1/2"
+      ]
+    ]
+  ]
+}
