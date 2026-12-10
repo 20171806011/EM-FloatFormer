@@ -1,0 +1,54 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Anchor
+'Q10Power.bar_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.unit_mul_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.three_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.four_reflection_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.fourth_phase_set_by_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.fourth_gain_reflection_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.fourth_dc_reflection_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.five_with_same_second_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.fifth_middle_w_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.equal_product_if_enough_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Anchor
+building Spectrum
+'Q10Power.mix_conj_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.wave_poly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.reflected_poly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.spectrum_times_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.polynomial_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.no_finite_angle_alias_for_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.equal_product_has_all_same_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.coefficient_is_autocorrelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Spectrum
+building Flip
+'Q10Power.unit_mixed_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.evaluate_reflected_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.four_reflection_preserves_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.eval_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.preserve_power_under_common_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.finite_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.scalar_compares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.finite_answers_at_negative_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.finite_power_at_negative_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.not_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.unit_double_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.center_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.family_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.family_same_all_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.family_diff_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Flip
+building FixedRead
+'Q10Power.real_axis_has_unit_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.family_mid_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.fixed_real_probe_has_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.adaptive_exact_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FixedRead
+building FiniteCode
+'Q10Power.negative_one_signatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.signed_example_needs_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.power_example_two_are_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Power.power_example_needs_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FiniteCode
+independent anchored small-block grid, factor family and finite code replay byte-match
