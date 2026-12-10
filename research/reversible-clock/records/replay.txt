@@ -1,0 +1,88 @@
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
++ python3 -E -B clock/check.py
+M1/M2 2187 deterministic numerical cases and exact rational identity passed.
++ python3 -E -B paths/check.py
+A: best uniform E=sqrt(5474); adaptive saving=4.304726%
+A: 17 steps, peak 9, T=9.3775302874, E=70.8015700027
+B: best uniform E=sqrt(5434); adaptive saving=4.547838%
+B: 19 steps, peak 8, T=11.5894401728, E=70.3632010189
+D=10.05076726: A wins by disjoint rational energy intervals
+D=10.05076727: B wins by disjoint rational energy intervals
++ python3 -E -B paths/dominance.py
+N=1: unconstrained A strictly best (no first departure)
+N=2: unconstrained A strictly best (gap >= 2828427124743/1000000000000)
+N=3: unconstrained A strictly best (gap >= 2828427124741/1000000000000)
+N=4: unconstrained A strictly best (gap >= 2828427124739/1000000000000)
+N=5: unconstrained A strictly best (gap >= 2738253431655/1000000000000)
+N=6: unconstrained A strictly best (gap >= 1842703286245/1000000000000)
+N=7: unconstrained A strictly best (gap >= 1025495778705/1000000000000)
+N=8: unconstrained A strictly best (gap >= 269083655785/1000000000000)
+Time dominance sanity: all walks, sizes 1..9, lambda in {0, 1/2, 10}.
++ python3 -E -B cert/verify.py
+N=9  M=9  states=512  directed_edges=2560
+minimum_hops=17  number_of_minimum_hop_paths=1
+cutoff=35401/500  surviving_prefixes_including_endpoints=35  completed_walks=2
+17 toggles [1, 2, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+  peak=9  counts(k=0..8)=[1, 2, 2, 2, 2, 2, 2, 2, 2]  E0=[70.801570, 70.801571]  T0=[9.377530, 9.377531]
+19 toggles [1, 2, 1, 3, 4, 5, 6, 7, 8, 9, 8, 7, 6, 5, 4, 3, 1, 2, 1]
+  peak=8  counts(k=0..8)=[1, 4, 4, 2, 2, 2, 2, 2, 0]  E0=[70.363201, 70.363202]  T0=[11.589440, 11.589441]
+D=12 global minimizer: 19 toggles; feasible at its unconstrained optimal clock.
+D=10 global minimizer: 17 toggles; 19-toggle lower bound at lambda=1/2 lies in [70.809059, 70.809060].
+D=10 common-price dual upper certificate in [70.723761, 70.723762]; primal in [70.801570, 70.801571].
+For D >= T_17(0), the sole crossover is D* in [10.050767, 10.050768].
++ python3 -E -B cert/dual.py
+lambda=0 bidirectional edge certificate
+  retained directed edges=19; surviving walks=1; minimum excluded edge excess over cutoff in [0.438368983, 0.438368984]
+lambda*=(-25+sqrt(688))/6 in [0.204959016, 0.204959017]
+  retained directed edges=32; surviving walks=2; minimum excluded edge excess over cutoff in [1.120604194, 1.120604195]
+  T_A(lambda*) in [8.907972793, 8.907972794]; T_B(lambda*) in [10.977845039, 10.977845040]
+D=10 attained common-price dual maximum in [70.623375480, 70.623375482]; primal minus dual in [0.178194521, 0.178194522]
++ python3 -E -B cert/sweep.py
+N | shortest hops | optimal hops | peak | global free-clock E | shortest free-clock E minus global | optimal free-clock T | D=12 at free clock
+ 3 |  5 |  5 |  3 | [12.637748, 12.637749] | [0.000000, 0.000000] | [4.312117, 4.312118] | attains global minimum
+ 4 |  7 |  7 |  4 | [20.121063, 20.121064] | [0.000000, 0.000000] | [5.381162, 5.381163] | attains global minimum
+ 5 |  9 |  9 |  5 | [28.606344, 28.606345] | [0.000000, 0.000000] | [6.323971, 6.323972] | attains global minimum
+ 6 | 11 | 11 |  6 | [37.987176, 37.987177] | [0.000000, 0.000000] | [7.176774, 7.176775] | attains global minimum
+ 7 | 13 | 13 |  7 | [48.185215, 48.185216] | [0.000000, 0.000000] | [7.961239, 7.961240] | attains global minimum
+ 8 | 15 | 15 |  8 | [59.139666, 59.139667] | [0.000000, 0.000000] | [8.691535, 8.691536] | attains global minimum
+ 9 | 17 | 19 |  8 | [70.363201, 70.363202] | [0.438368, 0.438369] | [11.589440, 11.589441] | attains global minimum
+10 | 19 | 21 |  9 | [82.025104, 82.025105] | [1.105293, 1.105294] | [12.275434, 12.275435] | infeasible at free clock
+11 | 21 | 23 | 10 | [94.353932, 94.353933] | [1.737946, 1.737947] | [12.924320, 12.924321] | infeasible at free clock
+12 | 23 | 25 | 11 | [107.315414, 107.315415] | [2.341125, 2.341126] | [13.541533, 13.541534] | infeasible at free clock
+13 | 25 | 27 | 12 | [120.880074, 120.880075] | [2.918600, 2.918601] | [14.131301, 14.131302] | infeasible at free clock
+Binding D=12 | optimal hops | surviving candidates | global E(12) | shortest E(12) minus global E(12)
+10 | 21 | 1 | [82.036445, 82.036446] | [1.093952, 1.093953]
+11 | 23 | 1 | [94.493463, 94.493464] | [1.598416, 1.598417]
+12 | 25 | 1 | [107.736030, 107.736031] | [1.920509, 1.920510]
+13 | 27 | 3 | [121.745930, 121.745931] | [2.052744, 2.052745]
++ python3 -E -B exact/check.py
+M4 exact graph tests OK (libz3 4.13.3.0); diamond=17/3; unsupported optimum=11/2; both duals=16/3.
++ bash lean/check.sh
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'ReversibleClock.scalar_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.trial_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.uniform_savings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.price_exists_in_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.price_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.sqrt_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.path_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.complementary_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.clock_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.uniform_tie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Clock
+'Pebbles.clocks_meet_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.direct_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.checkpoint_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.trace_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.nine_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.gap_negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Pebbles
+'ReversibleClock.TimedWalk.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.TimedWalk.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.TimedWalk.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.TimedWalk.deadline_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.edge_price_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Certificate
+PASS (all)

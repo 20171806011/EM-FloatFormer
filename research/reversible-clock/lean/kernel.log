@@ -1,0 +1,27 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'ReversibleClock.scalar_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.trial_price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.uniform_savings_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.price_exists_in_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.price_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.sqrt_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.path_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.complementary_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.clock_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.uniform_tie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Clock
+'Pebbles.clocks_meet_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.direct_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.checkpoint_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.trace_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.nine_energy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pebbles.gap_negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Pebbles
+'ReversibleClock.TimedWalk.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.TimedWalk.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.TimedWalk.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.TimedWalk.deadline_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleClock.edge_price_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Certificate
