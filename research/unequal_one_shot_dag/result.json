@@ -1,0 +1,309 @@
+{
+  "boundary_cost_B15": "45/4",
+  "boundary_radii234_B15": [
+    "5",
+    "7",
+    "11"
+  ],
+  "exact_chain_crosscheck_cases": 324,
+  "fixtures": [
+    {
+      "B": "0",
+      "cap_witness": "B",
+      "closed_lattice_panels": 220,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "18",
+      "initial_chain": [],
+      "no": [
+        2,
+        3,
+        4
+      ],
+      "strict_rational_panel": [
+        "129/64",
+        "193/64",
+        "257/64"
+      ],
+      "w": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "B": "2",
+      "cap_witness": "B",
+      "closed_lattice_panels": 969,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "32",
+      "initial_chain": [],
+      "no": [
+        2,
+        3,
+        4
+      ],
+      "strict_rational_panel": [
+        "257/64",
+        "321/64",
+        "385/64"
+      ],
+      "w": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "B": "3",
+      "cap_witness": "B",
+      "closed_lattice_panels": 1330,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "36",
+      "initial_chain": [
+        0
+      ],
+      "no": [
+        2,
+        3,
+        4
+      ],
+      "strict_rational_panel": [
+        "321/64",
+        "321/64",
+        "385/64"
+      ],
+      "w": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "B": "15",
+      "cap_witness": 0,
+      "closed_lattice_panels": 2444,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "45",
+      "initial_chain": [
+        0,
+        1,
+        2
+      ],
+      "no": [
+        2,
+        3,
+        4
+      ],
+      "strict_rational_panel": [
+        "321/64",
+        "449/64",
+        "353/32"
+      ],
+      "w": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "B": "inf",
+      "cap_witness": 0,
+      "closed_lattice_panels": 2444,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "45",
+      "initial_chain": [
+        0,
+        1,
+        2
+      ],
+      "no": [
+        2,
+        3,
+        4
+      ],
+      "strict_rational_panel": [
+        "321/64",
+        "449/64",
+        "353/32"
+      ],
+      "w": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "B": "inf",
+      "cap_witness": 1,
+      "closed_lattice_panels": 1,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "0",
+      "initial_chain": [
+        0
+      ],
+      "no": [
+        0,
+        0
+      ],
+      "strict_rational_panel": [
+        "1/32",
+        "1/64"
+      ],
+      "w": [
+        1,
+        3
+      ]
+    },
+    {
+      "B": "inf",
+      "cap_witness": 0,
+      "closed_lattice_panels": 26,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "10",
+      "initial_chain": [
+        0,
+        1
+      ],
+      "no": [
+        0,
+        2
+      ],
+      "strict_rational_panel": [
+        "129/64",
+        "129/32"
+      ],
+      "w": [
+        3,
+        1
+      ]
+    },
+    {
+      "B": "1",
+      "cap_witness": "B",
+      "closed_lattice_panels": 15,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "7",
+      "initial_chain": [
+        0
+      ],
+      "no": [
+        0,
+        2
+      ],
+      "strict_rational_panel": [
+        "65/64",
+        "129/64"
+      ],
+      "w": [
+        1,
+        3
+      ]
+    },
+    {
+      "B": "inf",
+      "cap_witness": 1,
+      "closed_lattice_panels": 53,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "9",
+      "initial_chain": [
+        0
+      ],
+      "no": [
+        0,
+        1,
+        2
+      ],
+      "strict_rational_panel": [
+        "65/32",
+        "65/64",
+        "129/64"
+      ],
+      "w": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "B": "inf",
+      "cap_witness": 0,
+      "closed_lattice_panels": 141,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "24",
+      "initial_chain": [
+        1
+      ],
+      "no": [
+        1,
+        1,
+        1
+      ],
+      "strict_rational_panel": [
+        "129/64",
+        "129/32",
+        "129/64"
+      ],
+      "w": [
+        3,
+        2,
+        5
+      ]
+    },
+    {
+      "B": "3",
+      "cap_witness": "B",
+      "closed_lattice_panels": 1974,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "33",
+      "initial_chain": [
+        0
+      ],
+      "no": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "strict_rational_panel": [
+        "257/64",
+        "129/64",
+        "193/64",
+        "257/64"
+      ],
+      "w": [
+        2,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "B": "inf",
+      "cap_witness": 1,
+      "closed_lattice_panels": 1974,
+      "direct_exact_just_above_cap": 0,
+      "infimum": "33",
+      "initial_chain": [
+        0
+      ],
+      "no": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "strict_rational_panel": [
+        "129/32",
+        "129/64",
+        "193/64",
+        "257/64"
+      ],
+      "w": [
+        2,
+        4,
+        3,
+        2
+      ]
+    }
+  ]
+}
