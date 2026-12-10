@@ -1,0 +1,104 @@
+{
+  "arc_world_checks": 57690,
+  "certificate": {
+    "grouped": {
+      "bundle": [
+        1,
+        [
+          "bundle"
+        ]
+      ],
+      "one_tone": {
+        "unresolved_cut": [
+          1,
+          1,
+          [
+            0
+          ]
+        ]
+      },
+      "separate": [
+        2,
+        [
+          "single0",
+          "single1"
+        ]
+      ]
+    },
+    "same_two_tone_closure_target_needs": 0,
+    "single_query": {
+      "adaptive": {
+        "first": "1->6@1",
+        "inside": {
+          "answer": 28
+        },
+        "outside": {
+          "answer": 4
+        },
+        "reported_half": [
+          6,
+          18
+        ]
+      },
+      "closure_ticks": [
+        4,
+        12
+      ],
+      "fixed": [
+        1,
+        [
+          "1->6@1"
+        ]
+      ],
+      "target_values": [
+        4,
+        28
+      ],
+      "untrusted_or_wrong_session_excluded": [
+        "outdated"
+      ],
+      "world_count": 9
+    },
+    "zero_closure_needs": 0
+  },
+  "exhaustive_fixed_ring_small_plans": 8108,
+  "fixed_and_adaptive": {
+    "3": [
+      2,
+      2
+    ],
+    "4": [
+      2,
+      2
+    ],
+    "5": [
+      3,
+      3
+    ],
+    "6": [
+      3,
+      3
+    ],
+    "7": [
+      4,
+      3
+    ],
+    "8": [
+      "large",
+      3
+    ],
+    "9": [
+      "large",
+      4
+    ],
+    "10": [
+      "large",
+      4
+    ],
+    "11": [
+      "large",
+      4
+    ]
+  },
+  "grouped_cut_bit_world_fixtures": 72
+}

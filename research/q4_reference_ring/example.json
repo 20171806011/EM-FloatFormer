@@ -1,0 +1,108 @@
+{
+  "archive": [
+    [
+      7,
+      9
+    ],
+    [
+      12,
+      20
+    ],
+    [
+      17,
+      31
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      27,
+      21
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      10,
+      22
+    ],
+    [
+      0,
+      16
+    ]
+  ],
+  "menu": [
+    {
+      "a": 0,
+      "acquisition": "fresh",
+      "authenticated": true,
+      "b": 1,
+      "cost": 1,
+      "eta_ticks": 4,
+      "id": "0->1@0",
+      "session": "certified-T",
+      "tone": 0
+    },
+    {
+      "a": 0,
+      "acquisition": "fresh",
+      "authenticated": true,
+      "b": 1,
+      "cost": 1,
+      "eta_ticks": 4,
+      "id": "0->1@1",
+      "session": "certified-T",
+      "tone": 1
+    },
+    {
+      "a": 1,
+      "acquisition": "fresh",
+      "authenticated": true,
+      "b": 6,
+      "cost": 1,
+      "eta_ticks": 4,
+      "id": "1->6@0",
+      "session": "certified-T",
+      "tone": 0
+    },
+    {
+      "a": 1,
+      "acquisition": "fresh",
+      "authenticated": true,
+      "b": 6,
+      "cost": 1,
+      "eta_ticks": 4,
+      "id": "1->6@1",
+      "session": "certified-T",
+      "tone": 1
+    },
+    {
+      "a": 1,
+      "acquisition": "fresh",
+      "authenticated": true,
+      "b": 6,
+      "cost": 1,
+      "eta_ticks": 0,
+      "id": "archive-donor",
+      "session": "other-T",
+      "tone": 1
+    }
+  ],
+  "modulus": 32,
+  "target": {
+    "a": 1,
+    "b": 6,
+    "coeff": [
+      -1,
+      1
+    ],
+    "kind": "contrast"
+  },
+  "target_session": "certified-T"
+}
