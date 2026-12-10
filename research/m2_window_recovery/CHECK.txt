@@ -1,0 +1,8 @@
+Exact anti-diagonal guard: 161874 ordered same-color pairs, max 16 real branches per color.
+Gaussian score and monotone cross moment, h=0.06, w=0.50; doubling diff 5.91e-04:
+0.078185/0.00000000 0.078336/0.00000860 0.074792/0.00003328 0.065943/0.00006362
+Gaussian score and monotone cross moment, h=0.50, w=0.06; doubling diff 3.72e-04:
+0.578365/0.00000000 0.384862/0.00385143 0.111002/0.00526286 0.084599/0.00553119
+Gaussian score and monotone cross moment, h=0.24, w=0.24; doubling diff 2.81e-04:
+0.148245/0.00000000 0.136835/0.00033654 0.082908/0.00129655 0.057633/0.00186384
+Quadrature is illustrative, not a uniform continuum bound.
