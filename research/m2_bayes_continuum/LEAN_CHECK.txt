@@ -1,0 +1,79 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Assembly
+'M2Assembly.likelihood_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Assembly.flatten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Assembly.posterior_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Assembly.ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Assembly.query_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Assembly
+building BayesHarmonic
+'M2BayesHarmonic.ratio_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesHarmonic.translate_as_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesHarmonic.smoothing_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesHarmonic.physical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesHarmonic.normal_abs_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesHarmonic.physical_remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BayesHarmonic
+building Boundary
+'M2BayesBoundary.integrable_abs_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesBoundary.full_v_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesBoundary.ratio_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesBoundary.weighted_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesBoundary.localized_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Boundary
+building Complementary
+'M2Complementary.row_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.signed_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.eval_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.eval_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.one_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.cell_cosine_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.cell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.cell_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.eval_take_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.wave_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.wave_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.micro_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.projected_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Complementary.projected_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Complementary
+building Gain
+'M2BayesGain.bias_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.signed_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.eight_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.favorable_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.band_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.band_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.band_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.band_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.band_lower_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesGain.source_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Gain
+building GaussianCarrier
+'M2GaussianCarrier.exponential_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianCarrier.exponential_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianCarrier.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianCarrier.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianCarrier.tilted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianCarrier.flat_denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianCarrier.flat_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GaussianCarrier
+building PosteriorExpansion
+'M2PosteriorExpansion.smoothed_sine_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PosteriorExpansion.derivative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PosteriorExpansion.ratio_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PosteriorExpansion
+building Score
+'M2GaussianScore.density_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianScore.translated_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianScore.tilted_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianScore.unit_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianScore.sensor_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Score
+PASS: all local sources compiled and replayed
