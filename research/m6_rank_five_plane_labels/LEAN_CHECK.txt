@@ -1,0 +1,23 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+independent CPU label, local pass, false-global, and zero-root checks match
+building Root
+'M6RankFive.nonzero_root_flattens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6RankFive.bool_unary_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M6RankFive.split_then_one' depends on axioms: [propext]
+'M6RankFive.even_quotient_capacity' does not depend on any axioms
+'M6RankFive.ordinary_quotient_capacity' does not depend on any axioms
+'M6RankFive.same_direction_period' does not depend on any axioms
+replaying Root
+building Witness
+'M6RankFive.short_masks_exact' depends on axioms: [propext]
+'M6RankFive.classes_are_partition' depends on axioms: [propext]
+'M6RankFive.affine_planes' depends on axioms: [propext]
+'M6RankFive.all_local_tasks_pass' depends on axioms: [propext]
+'M6RankFive.not_affine_labels' depends on axioms: [propext]
+'M6RankFive.exact_period_kernel' depends on axioms: [propext]
+'M6RankFive.global_query39_fails' depends on axioms: [propext]
+'M6RankFive.zero_root_works' depends on axioms: [propext]
+'M6RankFive.no_fixed_two_on_gated_old' depends on axioms: [propext]
+replaying Witness
+two modules, fifteen audited declarations
