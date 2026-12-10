@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "common_stamp_marks": 7056,
+    "local_joint_absence": 144,
+    "one_sided_pairs": 252,
+    "oracle_models": 144,
+    "oracle_pair_search": 3456,
+    "reciprocal_fixture": 1
+  },
+  "toy_instantaneous_Hz": {
+    "absolute_radius": "250/13",
+    "extremes": [
+      "12500/13",
+      "1000"
+    ]
+  }
+}
