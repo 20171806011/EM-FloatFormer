@@ -1,0 +1,11 @@
+'DAGMarginal.prereqMonotone' does not depend on any axioms
+'DAGMarginal.keepCommutes' depends on axioms: [propext, Quot.sound]
+'DAGMarginal.oneLifetimeInterval' does not depend on any axioms
+'DAGMarginal.inversePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DAGMarginal.scalarGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DAGMarginal.deletionSavings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DAGMarginal.deadlineStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DAGMarginal.routes' depends on axioms: [propext]
+'DAGMarginal.smallGainGap' depends on axioms: [propext, Quot.sound]
+'DAGMarginal.bigGainRatio' depends on axioms: [propext, Quot.sound]
+'DAGMarginal.bellmanPotential' depends on axioms: [propext, Classical.choice, Quot.sound]

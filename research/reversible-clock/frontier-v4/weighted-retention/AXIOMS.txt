@@ -1,0 +1,2 @@
+'WeightedRetention.pair_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRetention.weighted_gain' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,18 @@
+parents masks [0, 1, 3, 4, 8, 24] deadline 100 denominator 1000000000000
+M 1 reachable 2 energy numerator interval None zero-based witness []
+M 2 reachable 4 energy numerator interval None zero-based witness []
+M 3 reachable 14 energy numerator interval None zero-based witness []
+M 4 reachable 52 energy numerator interval (45152468041605, 45152468041620) zero-based witness [0, 1, 2, 1, 0, 3, 4, 5, 4, 3, 0, 1, 2, 1, 0]
+M 5 reachable 63 energy numerator interval (42414214609941, 42414214609954) zero-based witness [0, 1, 2, 1, 3, 4, 5, 4, 3, 1, 2, 1, 0]
+M 6 reachable 64 energy numerator interval (37987176035705, 37987176035716) zero-based witness [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0]
+later-gain minus earlier-gain numerator interval (1688785142546, 1688785142598)
+later gain more than 8/5 of first gain
+10-node D=100 M 6 energy numerator interval (96853289977157, 96853289977184) reachable 845 moves 27
+10-node D=100 M 7 energy numerator interval (95827794198439, 95827794198464) reachable 968 moves 25
+10-node D=100 M 8 energy numerator interval (88916132454657, 88916132454680) reachable 1013 moves 23
+ten-node later gain more than six times first
+at n 1 topological all-ancestor DAGs 1 feasible triples 0 largest upper endpoint None
+at n 2 topological all-ancestor DAGs 1 feasible triples 0 largest upper endpoint None
+at n 3 topological all-ancestor DAGs 3 feasible triples 0 largest upper endpoint None
+at n 4 topological all-ancestor DAGs 13 feasible triples 0 largest upper endpoint None
+at n 5 topological all-ancestor DAGs 83 feasible triples 0 largest upper endpoint None
