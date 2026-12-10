@@ -1,0 +1,45 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Clique
+'Q12WidthKernel.bit_cancel' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.bit_eq_of_add_zero' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.edge_comm' depends on axioms: [Quot.sound]
+'Q12WidthKernel.clique_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.zero_star_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.four_distinct_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.tri_swap' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.shared_vertex_triangle' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.all_anchor_triangles_agree' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.affine_cut_representation' depends on axioms: [propext, Quot.sound]
+replaying Clique
+building Classify
+'Q12WidthKernel.star_sum_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.choose_pair_succ' depends on axioms: [propext]
+'Q12WidthKernel.true_clique_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.complete_width_forces_affine_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.odd_factor_width_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.even_width_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.flat_is_affine' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.even_factor_width_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.choose_pair_four_period' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.choose_pair_mod_four' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.cut_star_kills' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.affine_star_nonstar_kills' depends on axioms: [propext, Quot.sound]
+replaying Classify
+building Budget
+'Q12WidthKernel.buildAffine_diag' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.buildAffine_matches' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.affine_adds' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.normalize_label_at_anchor' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.affine_triangle_exposes_constant' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.anchored_parameters_no_alias' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.width_four_residue' depends on axioms: [propext, Quot.sound]
+'Q12WidthKernel.zero_path_requires_at_least_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.k3_pair_basis_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.k4_one_pair_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.k5_pair_basis_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.k6_plate_already_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.hidden_pivot_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q12WidthKernel.targeted_pair_not_redundant' depends on axioms: [propext, Quot.sound]
+replaying Budget
+equal-width kernels and signed coherent fixtures byte-match
