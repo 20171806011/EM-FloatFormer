@@ -1,0 +1,107 @@
+3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
++ python3 -E -B layer/check.py
+fixed-price ordered endpoint instances=33672; tick-budget ordered endpoint entries=151524
+N=5 cap=4 endpoints=24,29 D=4 (8 half-ticks): best=39/2, never remove node 5=59/2
+continuous-time always-on lower bound at price zero: 29353876/1000000 > 39/2
++ python3 -E -B recursive/check.py
+N=9 recursive-tree minimum (free clock), steps=19, peak=8, E~70.363201019, hist=(1, 4, 4, 2, 2, 2, 2, 2)
+N=13 recursive-tree minimum (free clock), steps=27, peak=12, E~120.880074178, hist=(1, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+N=14 recursive-tree minimum (free clock), steps=31, peak=12, E~134.687944271, hist=(1, 4, 6, 4, 2, 2, 2, 2, 2, 2, 2, 2)
+N=21 recursive-tree minimum (free clock), steps=51, peak=16, E~240.251642701, hist=(1, 4, 8, 10, 6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+N=32 recursive-tree minimum (free clock), steps=83, peak=22, E~432.192147298, hist=(1, 4, 8, 12, 16, 10, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+N=14, D=12: B strictly wins between B and C (rational enclosures).
+N=14, D=14.97447437: B strictly wins between B and C (rational enclosures).
+N=14, D=14.97447439: C strictly wins between B and C (rational enclosures).
+N=14, D=17: C strictly wins between B and C (rational enclosures).
++ python3 -E -B recursive/asymmetry.py
+N=64, unrestricted tree minimum in [1115868357270587, 1115868357270774]/1000000000000
+N=64, mirrored-root tree minimum in [1116148745034373, 1116148745034556]/1000000000000
+Root mirroring penalty >= 280387763599/1000000000000
+Upper witness uses root k=9, 187 toggles and peak 35
+Build histogram (1, 4, 4, 2, 2, 2, 2, 2); restoration histogram (1, 2, 2, 2, 2, 2, 2, 2, 2)
+Natural total time <= 72560067668664/1000000000000; witness fits D=73, M=35.
++ python3 -E -B search/frontier.py
+c++ (Debian 14.2.0-19) 14.2.0
+N=14 D=free states=16384 arcs=122880 kept_prefixes=61 walks=2 histograms=1 winners=2 path=C steps=31 E=[134.687944,134.687945] B_minus_best=[0.334265,0.334266] free_T=[16.465257,16.465258]
+  winning histogram (1, 4, 6, 4, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0) finite-slack D=25
+N=14 D=12 states=16384 arcs=122880 kept_prefixes=30 walks=1 histograms=1 winners=1 path=B steps=29 E=[136.507621,136.507622] B_minus_best=[0.000000,0.000000] free_T=[14.696986,14.696987]
+N=15 D=12 states=32768 arcs=262144 kept_prefixes=32 walks=1 histograms=1 winners=1 path=B steps=31 E=[152.007995,152.007996] B_minus_best=[0.000000,0.000000] free_T=[15.241317,15.241318]
+N=16 D=12 states=65536 arcs=557056 kept_prefixes=34 walks=1 histograms=1 winners=1 path=B steps=33 E=[168.236077,168.236078] B_minus_best=[0.000000,0.000000] free_T=[15.766543,15.766544]
+N=17 D=12 states=131072 arcs=1179648 kept_prefixes=36 walks=1 histograms=1 winners=1 path=B steps=35 E=[185.182706,185.182707] B_minus_best=[0.000000,0.000000] free_T=[16.274544,16.274545]
+N=18 D=12 states=262144 arcs=2490368 kept_prefixes=38 walks=1 histograms=1 winners=1 path=B steps=37 E=[202.840240,202.840241] B_minus_best=[0.000000,0.000000] free_T=[16.766910,16.766911]
+N=19 D=12 states=524288 arcs=5242880 kept_prefixes=40 walks=1 histograms=1 winners=1 path=B steps=39 E=[221.202303,221.202304] B_minus_best=[0.000000,0.000000] free_T=[17.245001,17.245002]
+N=20 D=12 states=1048576 arcs=11010048 kept_prefixes=42 walks=1 histograms=1 winners=1 path=B steps=41 E=[240.263562,240.263563] B_minus_best=[0.000000,0.000000] free_T=[17.709992,17.709993]
+N=21 D=12 states=2097152 arcs=23068672 kept_prefixes=83 walks=2 histograms=2 winners=1 path=A steps=41 E=[259.979622,259.979623] B_minus_best=[0.039926,0.039927] free_T=[15.706724,15.706725]
++ python3 -E -B asymptotic/check.py
+M6 OK: 320 constructed paths, 110708 legal toggles; 24 full-block histograms; n=1..5 simple path counts [1, 1, 2, 16, 6280]
+  critical N=16384, c=4, peak=12320, L=40895; feasible E/N^(3/2) in [2.343069, 2.343070], limit 7/3
+  critical N=16384, c=2, peak=16384, L=32767; feasible E/N^(3/2) in [2.958241, 2.958242], limit 71/24
+  N=64, b=2, L=729, peak=7, uniform D=12 energy=177363/4
+  N=64, b=4, L=343, peak=10, uniform D=12 energy=829231/84
+  N=64, b=8, L=225, peak=15, uniform D=12 energy=86287/20
+  N=64, b=64, L=127, peak=64, uniform D=12 energy=2638135/1524
++ python3 -E -B risk/check.py
+M7 joint deadline/hazard optimum 3 at times (1, 1/2), prices (1, 1).
+Separate constraints and nonunique multiplier example verified with exact fractions.
++ python3 -E -B erasure/check.py
+M8 N=3 M=3 D=12: 16 labelled simple paths. Histogram columns for m=1/2,3/2,5/2:
+  erasures=0 histogram=(1, 2, 2) count=1
+  erasures=0 histogram=(1, 4, 2) count=1
+  erasures=1 histogram=(1, 2, 2) count=3
+  erasures=1 histogram=(1, 4, 0) count=1
+  erasures=1 histogram=(1, 4, 2) count=3
+  erasures=2 histogram=(1, 2, 2) count=2
+  erasures=2 histogram=(1, 4, 0) count=1
+  erasures=2 histogram=(1, 4, 2) count=3
+  erasures=3 histogram=(1, 4, 2) count=1
+Unique one-erase program below switch for positive toll; unique zero-erase above.
+Two optimal labelled programs at kappa=0; two at the positive switch.
+1.4255758347 < kappa* = 2(sqrt(10)-sqrt(6)) < 1.4255758348.
++ python3 -E -B dag/check.py
+M9/M10 fork-join DAG: 4 global finite-menu checks, 8 source assignments.
+Default: 7 XOR gates; clean output 01110001; peak 7; time 11/2; energy 329/12.
++ bash lean/check.sh
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'CleanRecursion.balanced_midpoint_polynomial' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.Plan.width_pos' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.weight_append' depends on axioms: [propext]
+'CleanRecursion.weight_reverse' depends on axioms: [propext]
+'CleanRecursion.Plan.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CleanRecursion.balanced_width' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.balanced_length' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.balanced_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Recursion
+'FrontierClock.weightedPower_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.homogeneous_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.retention_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.ratio_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.short_time_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.work_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.proportional_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.exclude_heavier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.all_deadlines_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ShortTime
+'FrontierRelaxation.parametrize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierRelaxation.interior_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierRelaxation.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierRelaxation.clipped_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Critical
+'HazardClock.example_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HazardClock.joint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HazardClock.joint_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HazardClock.positive_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hazards
+'Erasure.winning_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.count_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.zero_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.unsupported_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FeeEnvelope
+'ClockErasure.complete_table' depends on axioms: [propext]
+'ClockErasure.three_witnesses' depends on axioms: [propext]
+replaying Erasure
+'GateCompiler.xor_preserves' depends on axioms: [propext]
+'GateCompiler.program_sound' depends on axioms: [propext]
+'GateCompiler.clean_output' depends on axioms: [propext]
+replaying Compiler
+PASS (all)

@@ -1,0 +1,43 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'CleanRecursion.balanced_midpoint_polynomial' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.Plan.width_pos' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.weight_append' depends on axioms: [propext]
+'CleanRecursion.weight_reverse' depends on axioms: [propext]
+'CleanRecursion.Plan.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CleanRecursion.balanced_width' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.balanced_length' depends on axioms: [propext, Quot.sound]
+'CleanRecursion.balanced_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Recursion
+'FrontierClock.weightedPower_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.homogeneous_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.retention_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.ratio_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.short_time_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.work_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.proportional_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.exclude_heavier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierClock.all_deadlines_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ShortTime
+'FrontierRelaxation.parametrize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierRelaxation.interior_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierRelaxation.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierRelaxation.clipped_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Critical
+'HazardClock.example_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HazardClock.joint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HazardClock.joint_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HazardClock.positive_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hazards
+'Erasure.winning_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.count_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.zero_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erasure.unsupported_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FeeEnvelope
+'ClockErasure.complete_table' depends on axioms: [propext]
+'ClockErasure.three_witnesses' depends on axioms: [propext]
+replaying Erasure
+'GateCompiler.xor_preserves' depends on axioms: [propext]
+'GateCompiler.program_sound' depends on axioms: [propext]
+'GateCompiler.clean_output' depends on axioms: [propext]
+replaying Compiler

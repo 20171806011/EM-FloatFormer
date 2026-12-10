@@ -1,0 +1,58 @@
+{
+  "inputs": [
+    "x",
+    "y",
+    "z"
+  ],
+  "cap": 8,
+  "deadline_ticks": 12,
+  "tick": "1/2",
+  "period_ticks": [
+    1,
+    2,
+    3
+  ],
+  "nodes": [
+    {
+      "name": "u",
+      "sources": [
+        "x",
+        "y"
+      ],
+      "table": "0110",
+      "width": 1,
+      "alpha": "1"
+    },
+    {
+      "name": "v",
+      "sources": [
+        "u",
+        "x"
+      ],
+      "table": "0001",
+      "width": 3,
+      "alpha": "2"
+    },
+    {
+      "name": "w",
+      "sources": [
+        "u",
+        "z"
+      ],
+      "table": "0111",
+      "width": 2,
+      "alpha": "1/2"
+    },
+    {
+      "name": "out",
+      "sources": [
+        "v",
+        "w"
+      ],
+      "table": "0110",
+      "width": 1,
+      "alpha": "3/2"
+    }
+  ],
+  "output": "out"
+}
