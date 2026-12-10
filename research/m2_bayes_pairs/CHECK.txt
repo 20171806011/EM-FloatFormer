@@ -1,0 +1,8 @@
+Exact three-row check: 624 nonzero integer inputs, 389376 ordered pairs with a common row.
+Finite physical-posterior diagnostic, exponential V prior, gamma=1/4.
+Each mass uses the same tag and residual for both queries.
+Common threshold sqrt(n)*(1-q'/d_i) >= 0.008; sampled bias cutoff 2*Delta.
+n   equal      near       middle     far        largest bias bound/Delta
+128 0.237285  0.237285  0.169800  0.067101    0.670704
+256 0.222680  0.222680  0.101933  0.103583    0.668803
+Mesh doubling: maximum change in scaled gain at one state = 0.00000571.
