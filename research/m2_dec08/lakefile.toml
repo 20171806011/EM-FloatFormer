@@ -1,0 +1,7 @@
+name = "m2_dec08"
+version = "0.1.0"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

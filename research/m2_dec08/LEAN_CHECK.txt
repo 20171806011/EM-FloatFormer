@@ -1,0 +1,185 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building BayesCut
+'M2BayesCut.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesCut.source_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BayesCut.violates_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BayesCut
+building BinCode
+'M2BinCode.recover_sensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.joint_size' depends on axioms: [propext]
+'M2BinCode.nearest_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.nearest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.residue_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.exact_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.level_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.level_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.residual_word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.residual_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinCode.octave_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BinCode
+building BinTail
+'M2BinTail.gaussian_two_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinTail.bin_failure_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2BinTail.failure_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BinTail
+building Binary
+'M2Dec08.Binary.posterior_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.posterior_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.risk_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.folded_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.folded_risks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.certified_bit_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.bounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.likelihood_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.suffix_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.coarse_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.perturbation_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.Binary.scalar_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Binary
+building CantorFamily
+'M2CantorFamily.code_append' depends on axioms: [propext]
+'M2CantorFamily.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.half_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.shrink_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.tail_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.hard_interval_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.clip_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.exact_curve_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.grid_tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.folded_query_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CantorFamily.folded_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CantorFamily
+building GaussianTube
+'M2Dec08.GaussianTube.action_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.reference_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.square_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.continuous_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.tube_risk_of_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.gaussian_tube_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.curve_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Dec08.GaussianTube.curved_gaussian_tube_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GaussianTube
+building Lift
+'M2Lift.weighted_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.weighted_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.weighted_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.weighted_sq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.wrong_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.mean_near_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.square_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.forced_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.success_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.conditional_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Lift.integrated_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lift
+building LiftMeasure
+'M2LiftMeasure.success_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2LiftMeasure.clipped_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2LiftMeasure.noise_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2LiftMeasure.joint_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LiftMeasure
+building Mass
+'M2Mass.horizontal_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.transport_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.marginal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.all_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.fold_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.fold_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.identity_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Mass.pooled_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Mass
+building MultiscaleCantor
+'M2Cantor.value_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Cantor.value_injective_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Cantor.digits_length' depends on axioms: [propext]
+'M2Cantor.digits_injective' depends on axioms: [propext, Quot.sound]
+'M2Cantor.distinct_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Cantor.lower_digits_bound' depends on axioms: [propext, Quot.sound]
+'M2Cantor.group_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Cantor.exponent_identity' depends on axioms: [propext, Quot.sound]
+'M2Cantor.coarse_detection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Cantor.thickened_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Cantor.restore_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MultiscaleCantor
+building PackingBudget
+'M2PackingBudget.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PackingBudget
+building PackingRisk
+'M2PackingRisk.retained_mass_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PackingRisk
+building PackingVolume
+'M2PackingVolume.sensor_preserves_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PackingVolume.source_cover_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PackingVolume.measurable_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PackingVolume.slice_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PackingVolume.volume_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PackingVolume.volume_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PackingVolume.retained_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PackingVolume
+building Perfect
+'M2Perfect.digit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.digit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.block_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.block_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.prefix_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.prefix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Perfect.prefix_fourth' depends on axioms: [propext]
+replaying Perfect
+building ShiftRisk
+'M2Shift.rounded_sensor_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shift.readout_shift_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shift.density_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shift.density_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shift.shifted_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Shift.translated_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ShiftRisk
+building Sine
+'Dec08Sine.phase_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Sine.negative_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Sine.favorable_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Sine.bulk_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Sine.strip_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sine
+building SineGaussian
+'Dec08SineGaussian.sine_normal_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08SineGaussian.shifted_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08SineGaussian.smoothed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08SineGaussian.smoothed_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08SineGaussian.smoothed_abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SineGaussian
+building StripMass
+'M2StripMass.cover_from_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2StripMass.sheared_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2StripMass.small_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2StripMass.retained_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2StripMass.two_mean_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2StripMass.screen_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2StripMass.grid_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StripMass
+building TubeMass
+'M2TubeMass.measurable_openTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.open_slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.open_volume_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.open_prior_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.measurable_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.volume_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.volume_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TubeMass.prior_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TubeMass
+building Variation
+'Dec08Variation.geometric_prefix' depends on axioms: [propext, Quot.sound]
+'Dec08Variation.dyadic_cancel' depends on axioms: [propext, Quot.sound]
+'Dec08Variation.tot_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Variation.tot_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Variation.finite_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Variation.dyadic_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Variation.two_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dec08Variation.one_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Variation
+PASS: all local sources compiled and replayed

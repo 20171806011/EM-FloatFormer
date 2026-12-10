@@ -1,0 +1,6 @@
+general radix: b=2 K=512 W=2048 delta=1/1048577
+general radix: b=8 K=2048 W=32768 delta=1/268435457
+general radix: b=1024 K=262144 W=536870912 delta=1/72057594037927937
+sup x^2 H(x) <= 971311/1000000
+oracle RMS upper = 55177457/68250000 ; tail second moment upper = 33/12500
+midpoint diagnostic: 88 state-scale pairs, maximum squared error 0.479258411
