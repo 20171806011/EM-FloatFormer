@@ -1,0 +1,488 @@
+{
+  "brute_force_contracts": 441,
+  "enumerated_coupled_worlds": 284256,
+  "fixture_bounds": {
+    "certificate_survives_small_unmatched_mass": {
+      "corners": [
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "lower": "9/200",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "29/200"
+        },
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "lower": "9/200",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "29/200"
+        },
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "lower": "9/200",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "29/200"
+        },
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "19/20",
+            "unmatched": "1/20"
+          },
+          "lower": "9/200",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "29/200"
+        }
+      ],
+      "decision": "SWITCH_STRICT",
+      "lower": "9/200",
+      "upper": "29/200"
+    },
+    "one_missing_projected_label": {
+      "corners": [
+        {
+          "high_cut_negated": "-1/10",
+          "high_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "low_cut": "-4/5",
+          "low_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "lower": "-1/8",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "1/40"
+        },
+        {
+          "high_cut_negated": "-1/10",
+          "high_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "low_cut": "-4/5",
+          "low_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "lower": "-1/8",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "1/40"
+        },
+        {
+          "high_cut_negated": "-1/10",
+          "high_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "low_cut": "-4/5",
+          "low_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "lower": "-1/8",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "1/40"
+        },
+        {
+          "high_cut_negated": "-1/10",
+          "high_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "low_cut": "-4/5",
+          "low_weights": {
+            "known": "3/4",
+            "late": "1/4"
+          },
+          "lower": "-1/8",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "1/40"
+        }
+      ],
+      "decision": "KEEP_UNCERTIFIED",
+      "lower": "-1/8",
+      "upper": "1/40"
+    },
+    "opposed_shared_directions": {
+      "corners": [
+        {
+          "high_cut_negated": "-9/5",
+          "high_weights": {
+            "a": "2/5",
+            "b": "3/5"
+          },
+          "low_cut": "-2/5",
+          "low_weights": {
+            "a": "3/5",
+            "b": "2/5"
+          },
+          "lower": "9/25",
+          "offset": [
+            "-1/2",
+            "0"
+          ],
+          "upper": "23/25"
+        },
+        {
+          "high_cut_negated": "-9/5",
+          "high_weights": {
+            "a": "2/5",
+            "b": "3/5"
+          },
+          "low_cut": "-2/5",
+          "low_weights": {
+            "a": "3/5",
+            "b": "2/5"
+          },
+          "lower": "9/25",
+          "offset": [
+            "-1/2",
+            "0"
+          ],
+          "upper": "23/25"
+        },
+        {
+          "high_cut_negated": "-8/5",
+          "high_weights": {
+            "a": "3/5",
+            "b": "2/5"
+          },
+          "low_cut": "-1/2",
+          "low_weights": {
+            "a": "2/5",
+            "b": "3/5"
+          },
+          "lower": "17/50",
+          "offset": [
+            "1/2",
+            "0"
+          ],
+          "upper": "22/25"
+        },
+        {
+          "high_cut_negated": "-8/5",
+          "high_weights": {
+            "a": "3/5",
+            "b": "2/5"
+          },
+          "low_cut": "-1/2",
+          "low_weights": {
+            "a": "2/5",
+            "b": "3/5"
+          },
+          "lower": "17/50",
+          "offset": [
+            "1/2",
+            "0"
+          ],
+          "upper": "22/25"
+        }
+      ],
+      "decision": "SWITCH_STRICT",
+      "lower": "17/50",
+      "upper": "23/25"
+    },
+    "unmatched_mass_exact_tie": {
+      "corners": [
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "lower": "0",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "2/11"
+        },
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "lower": "0",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "2/11"
+        },
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "lower": "0",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "2/11"
+        },
+        {
+          "high_cut_negated": "-1",
+          "high_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "low_cut": "-1",
+          "low_weights": {
+            "covered": "10/11",
+            "unmatched": "1/11"
+          },
+          "lower": "0",
+          "offset": [
+            "0",
+            "0"
+          ],
+          "upper": "2/11"
+        }
+      ],
+      "decision": "KEEP_UNCERTIFIED",
+      "lower": "0",
+      "upper": "2/11"
+    }
+  },
+  "fixture_contracts": {
+    "certificate_survives_small_unmatched_mass": {
+      "radii": [
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "gain": [
+            "1/10",
+            "1/10"
+          ],
+          "id": "covered",
+          "share": [
+            "19/20",
+            "1"
+          ],
+          "trend": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gain": [
+            "-1",
+            "1"
+          ],
+          "id": "unmatched",
+          "share": [
+            "0",
+            "1/20"
+          ],
+          "trend": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    "one_missing_projected_label": {
+      "radii": [
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "gain": [
+            "1/10",
+            "1/10"
+          ],
+          "id": "known",
+          "share": [
+            "3/4",
+            "3/4"
+          ],
+          "trend": [
+            "2",
+            "0"
+          ]
+        },
+        {
+          "gain": [
+            "-4/5",
+            "-1/5"
+          ],
+          "id": "late",
+          "share": [
+            "1/4",
+            "1/4"
+          ],
+          "trend": [
+            "2",
+            "0"
+          ]
+        }
+      ]
+    },
+    "opposed_shared_directions": {
+      "radii": [
+        "1/2",
+        "0"
+      ],
+      "rows": [
+        {
+          "gain": [
+            "3/5",
+            "3/5"
+          ],
+          "id": "a",
+          "share": [
+            "2/5",
+            "3/5"
+          ],
+          "trend": [
+            "2",
+            "0"
+          ]
+        },
+        {
+          "gain": [
+            "1/2",
+            "4/5"
+          ],
+          "id": "b",
+          "share": [
+            "2/5",
+            "3/5"
+          ],
+          "trend": [
+            "-2",
+            "0"
+          ]
+        }
+      ]
+    },
+    "unmatched_mass_exact_tie": {
+      "radii": [
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "gain": [
+            "1/10",
+            "1/10"
+          ],
+          "id": "covered",
+          "share": [
+            "10/11",
+            "1"
+          ],
+          "trend": [
+            "0",
+            "0"
+          ]
+        },
+        {
+          "gain": [
+            "-1",
+            "1"
+          ],
+          "id": "unmatched",
+          "share": [
+            "0",
+            "1/11"
+          ],
+          "trend": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    }
+  },
+  "same_projection_joint_accuracy_witness": [
+    [
+      "11/20",
+      true,
+      false
+    ],
+    [
+      "11/20",
+      false,
+      true
+    ]
+  ]
+}

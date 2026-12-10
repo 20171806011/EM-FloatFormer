@@ -1,0 +1,48 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Projection
+'Q9PhysicalSwitch.exact_common_truth_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.same_projection_same_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.projection_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.projection_read_exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.projection_read_tie_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.sign_identical_different_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.four_frame_missing_axis_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Projection
+building Shared
+'Q9PhysicalSwitch.adverse_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.adverse_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.all_products_above_adverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.all_products_below_favorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.utility_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.utility_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.utility_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.lower_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.upper_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.exact_fixed_share_strict_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.no_reference_needed_for_cancelled_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Shared
+building Corner
+'Q9PhysicalSwitch.ordered_fill_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.ordered_fill_maximizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.corner_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.adverse_is_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.favorable_is_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.four_corner_necessary_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.min4_le_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.case_le_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.exact_corner_lower_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.exact_corner_upper_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.global_envelope_given_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.global_extreme_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Corner
+building Witness
+'Q9PhysicalSwitch.opposed_direction_common_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.opposed_direction_common_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.independent_shifts_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9PhysicalSwitch.identical_squared_gain_opposite_joint_accuracy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Q9PhysicalSwitch.missing_axis_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Witness
+physical switch bounds and exact-rational witnesses byte-match
