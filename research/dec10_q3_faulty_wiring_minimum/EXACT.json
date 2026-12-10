@@ -1,0 +1,115 @@
+{
+  "conditional_three": {
+    "clean_triples_decisive": 4,
+    "inconsistent_triples_need_both_remaining_in_worst_case": 4
+  },
+  "grouped_campaign": {
+    "all_or_tx_or_path_can_be_recovered": false,
+    "rx_adaptive_minimax_wires": 4,
+    "rx_fixed_sufficient_sets": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  "real_log_error": {
+    "alias_shared_bias": "3/4",
+    "median_panels": 34992,
+    "radius_two_eta_world_pairs": 4
+  },
+  "total_can_be_faulty": {
+    "adaptive_subproblems": 713,
+    "fixed_sufficient_sets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "legal_world_report_vectors": 56,
+    "minimax_fresh_wirings": 6,
+    "remaining_depth_by_first_wiring_and_its_bit": {
+      "0": [
+        5,
+        5
+      ],
+      "1": [
+        5,
+        5
+      ],
+      "2": [
+        5,
+        5
+      ],
+      "3": [
+        5,
+        5
+      ],
+      "4": [
+        5,
+        5
+      ],
+      "5": [
+        5,
+        5
+      ]
+    },
+    "worlds": 8
+  },
+  "trusted_total": {
+    "adaptive_subproblems": 227,
+    "fixed_sufficient_sets": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "legal_world_report_vectors": 24,
+    "minimax_fresh_wirings": 5,
+    "remaining_depth_by_first_wiring_and_its_bit": {
+      "0": [
+        4,
+        4
+      ],
+      "1": [
+        4,
+        4
+      ],
+      "2": [
+        4,
+        4
+      ],
+      "3": [
+        4,
+        4
+      ],
+      "4": [
+        4,
+        4
+      ]
+    },
+    "worlds": 4
+  }
+}
