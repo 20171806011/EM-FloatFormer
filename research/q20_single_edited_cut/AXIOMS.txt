@@ -1,0 +1,18 @@
+'EditedCut.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.boxSumFull' depends on axioms: [propext, Quot.sound]
+'EditedCut.editedAnswer' depends on axioms: [propext, Quot.sound]
+'EditedCut.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.lowIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.lowNested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.everyCentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.centerRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.encInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.centralInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.exactAlphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.exactWidth' does not depend on any axioms
+'EditedCut.rawWidth' does not depend on any axioms
+'EditedCut.templateTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.equalLowOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.signedDigitBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.editedDyadicBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EditedCut.positiveGap' depends on axioms: [propext, Quot.sound]
