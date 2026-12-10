@@ -1,0 +1,4 @@
+'ReversibleFrontierV3.compression_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleFrontierV3.small_deadline_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleFrontierV3.normalize_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReversibleFrontierV3.square_clock_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

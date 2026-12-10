@@ -1,0 +1,26 @@
+all simple paths 3 [('Beq', 1), ('all', 2), ('single', 2)]
+all simple paths 4 [('Beq', 1), ('all', 16), ('single', 16)]
+all simple paths 5 [('Beq', 1), ('all', 6280), ('single', 1916)]
+D=12, N=3..32: AAAAAABBBBBBBBBBBBAAAAAAAAAAAA
+unique switch brackets, exact strict endpoints: 9 2010153/200000 10050769/1000000
+unique switch brackets, exact strict endpoints: 10 9954067/1000000 9954071/1000000
+unique switch brackets, exact strict endpoints: 12 10198593/1000000 10198597/1000000
+unique switch brackets, exact strict endpoints: 16 1097429/100000 5487147/500000
+unique switch brackets, exact strict endpoints: 20 5905891/500000 5905893/500000
+unique switch brackets, exact strict endpoints: 21 12019383/1000000 12019387/1000000
+unique switch brackets, exact strict endpoints: 22 12225319/1000000 12225323/1000000
+unique switch brackets, exact strict endpoints: 23 3107341/250000 1553671/125000
+unique switch brackets, exact strict endpoints: 24 6315687/500000 6315689/500000
+unique switch brackets, exact strict endpoints: 25 6415629/500000 6415631/500000
+unique switch brackets, exact strict endpoints: 26 2605793/200000 13028969/1000000
+unique switch brackets, exact strict endpoints: 27 6612237/500000 6612239/500000
+unique switch brackets, exact strict endpoints: 32 88559/6250 3542361/250000
+unique switch brackets, exact strict endpoints: 64 19224319/1000000 19224323/1000000
+unique switch brackets, exact strict endpoints: 128 26647479/1000000 26647483/1000000
+unique switch brackets, exact strict endpoints: 256 37314469/1000000 37314473/1000000
+D=12 gap B-A, floor/ceiling in 1e-8: 9 -43836899 -43836898
+D=12 gap B-A, floor/ceiling in 1e-8: 20 -37395294 -37395293
+D=12 gap B-A, floor/ceiling in 1e-8: 21 3992646 3992647
+D=12 gap B-A, floor/ceiling in 1e-8: 22 47943318 47943319
+D=12 gap B-A, floor/ceiling in 1e-8: 23 94111715 94111716
+D=12 gap B-A, floor/ceiling in 1e-8: 24 142208894 142208895

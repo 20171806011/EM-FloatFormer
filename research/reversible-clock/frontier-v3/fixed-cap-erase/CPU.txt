@@ -1,0 +1,5 @@
+exact finite oracle: 356 optimum paths; projected good / interior-min / far gaps: 2838 356 0
+sample cap, fee, bulk density, min and max finite remainder: [(2, 0, '16', '-11', '-11'), (2, 4, '20', '-19', '-19'), (2, 15, '31', '-41', '-41'), (2, 39, '55', '-89', '-89'), (3, 0, '16', '-11', '-11'), (3, 4, '20', '-19', '-19'), (3, 15, '51/2', '-71/2', '-30'), (3, 39, '75/2', '-73', '-54'), (4, 0, '16', '-11', '-11'), (4, 4, '20', '-19', '-19'), (4, 15, '51/2', '-71/2', '-30'), (4, 39, '101/3', '-203/3', '-139/3'), (5, 0, '16', '-11', '-11'), (5, 4, '20', '-19', '-19'), (5, 15, '51/2', '-71/2', '-30'), (5, 39, '101/3', '-203/3', '-139/3')]
+simple full path projection checks (N=6,M=4, L<=13): 5283
+explicit separated deep bad cells: 2 witnesses; cap 10 length 53
+rational tie certificate: price 5/18, density 20/3, elapsed per site 27/20 < sqrt(2) < 3/2

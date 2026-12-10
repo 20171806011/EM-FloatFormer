@@ -1,0 +1,8 @@
+'FixedCapBulk.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCapBulk.removeProtected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCapBulk.badCellGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCapBulk.suffixOnset' depends on axioms: [propext, Quot.sound]
+'FixedCapBulk.badMass' depends on axioms: [propext, Quot.sound]
+'FixedCapBulk.twoTile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCapBulk.witnessPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCapBulk.witnessStraddle' depends on axioms: [propext, Classical.choice, Quot.sound]
