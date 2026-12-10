@@ -1,0 +1,4 @@
+'Profiles.unbalanced3' depends on axioms: [propext]
+'Profiles.balanced4' depends on axioms: [propext]
+'Profiles.unused_case' depends on axioms: [propext]
+obstructed sorted profiles=330

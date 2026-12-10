@@ -1,0 +1,5 @@
+Independent row-set oracle: affine 120/120; pinned 83/83; highest-total 99/91; largest-gap 95/83 (adaptive/fixed). All returned trees replayed on all 128 rows.
+mask 79 tree [3, [4, [7, 0, 1], [7, 1, 0]], [5, [8, 1, 0], [8, 0, 1]]] three-address collision pairs 120
+mask 127 tree [3, [5, [7, 0, 1], [7, 1, 0]], [4, [8, 1, 0], [8, 0, 1]]] three-address collision pairs 120
+The 83 queries are exactly the XORs of at most three always-affine columns. Bent sample banks: same 83/83. Best affine agreements: GF(4) 7/16; 99-query table 5/8.
+Sharp-boundary routed code: affine maximum 16/32 (64/128), adaptive/fixed 91/83, recovered baseline omissions 79 and 127; all fixed triples collide for both.

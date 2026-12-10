@@ -1,0 +1,12 @@
+'M6Grader.grader_exact' depends on axioms: [propext]
+'M6Grader.leaf_character' does not depend on any axioms
+'M6Witness.switches79' depends on axioms: [propext]
+'M6Witness.switches127' depends on axioms: [propext]
+'M6Witness.fixedFails79' depends on axioms: [propext, Quot.sound]
+'M6Witness.fixedFails127' depends on axioms: [propext, Quot.sound]
+'M6Product.cap' depends on axioms: [propext]
+'M6Product.attained' depends on axioms: [propext]
+'M6Routed.switches79' depends on axioms: [propext]
+'M6Routed.switches127' depends on axioms: [propext]
+'M6Routed.cap' depends on axioms: [propext]
+'M6Routed.sharp' depends on axioms: [propext]
