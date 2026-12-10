@@ -1,0 +1,4 @@
+Exact signed stripe/window length checks: 2340
+Physically interior rational chart states under replacement tags: 95616
+Non-refinement tag controls, crossing old quotients / old remainders: 117 126
+Joint sensor/target windows under rational inverse surrogate: 43729
