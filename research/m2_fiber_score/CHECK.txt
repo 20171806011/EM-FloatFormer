@@ -1,0 +1,3 @@
+Exact three-piece fiber replays: 4096 schedules, including descending pieces, jumps, ties and constant branches.
+Full turn and jump reset: deleted mass 1/2. For all 64 short-return cases the deleted mass is exactly the return time and retained variation is 1.
+Exact-collision error exponents: 88, 88, 7948; target-normalized cache coefficient 385/512.

@@ -1,0 +1,34 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building frozen PieceBudget
+replaying PieceBudget
+building AffineChart
+'M2AffineChart.action_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.action_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.restricted_action_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.preimage_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.retained_action_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.no_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.first_near_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2AffineChart.boundary_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AffineChart
+building FiberMix
+'M2FiberMix.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.first_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.second_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.cross_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.measurable_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.winners_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FiberMix.winner_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FiberMix
+building KeptBudget
+'M2KeptBudget.retained_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2KeptBudget.retained_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2KeptBudget.mass_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying KeptBudget
+building TargetFibers
+'M2TargetFibers.F_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2TargetFibers.state_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TargetFibers
+PASS: four new source modules compiled and kernel-replayed

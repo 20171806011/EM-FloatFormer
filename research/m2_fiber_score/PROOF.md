@@ -1,0 +1,48 @@
+# Fiber pairing and variation on the retained chart
+
+## 1. High pieces and the exact-action coupling
+
+Freeze the seeds and a message, and ignore the finitely many partition knots (zero time). Fix $w>0$. A high piece is one with $|k_j|\ge w$; zero and low slope pieces are excluded from the following fibers. Write $R_j\subset[0,1]$ for the image of the **open** high interval under its affine action, $t_j:R_j\to I_j$ for the inverse, and
+$$u_j(a)=\mathbf1_{R_j}(a)/|k_j|,\qquad U(a)=\sum_j u_j(a).$$
+The law of a uniform query restricted to piece $j$, pushed to action space, has density $u_j(a)\,da$ by affine substitution (valid for either orientation). This is a subprobability law over all high pieces; its mass is the total high query length. For low pieces, couple each time to itself; no density on action space is needed on those pieces, even for constant actions.
+
+On high pieces first integrate action $a$ against $U(a)\,da$ and, **given that same action**, draw two indices independently with probabilities $u_j(a)/U(a)$. Send the two queries to their inverse times. The probability density for a pair of high branches $j,k$ is $u_j u_k/U$, taken as zero whenever $U=0$. Each marginal on branch $j$ is exactly $u_j(a)\,da$, hence each time marginal is uniform when combined with the diagonal low part. With measurable dependence of schedules on message and seeds this defines a measurable coupling; one can use finitely many branches with zero padding at every fixed $r$. Both marginals are uniform **conditional on the entire original state and seeds** (whose only effect here is through the frozen message and schedule), so uniform-query risk does not increase. Fresh reading noise is drawn independently of the choice of pair. This is a construction for the proof only; the decoder is not given a second reading. Neither query marginal has ever been tilted toward a high-risk query chosen after the state was observed.
+
+Separate the coupling from the choice of times to keep. In each nonempty fiber, retain precisely a branch with greatest density $u_j$, resolving ties by the smallest index. These are measurable choices (finite interval indicators and finite comparisons). Let $K_j$ be the action values won by $j$; the $K_j$ are disjoint, measurable, and contained in $R_j$. Keep times $t_j(K_j)$ and discard all other high times along with the earlier excluded low times. Conditional on message and seeds, the discarded **high** query mass is
+$$p_{\rm dup}(M,\omega)=\int_0^1(U(a)-\max_j u_j(a))\,da.$$
+This quantity is dominated by the cross-branch mass of the actual coupling: at $U>0$ the latter's density is
+$$ U-\frac{\sum_j u_j^2}{U}\ \ge\ U-\max_j u_j.$$
+The inequality follows term by term from $u_j^2\le(\max_k u_k)u_j$. The winner rule may remove disjoint subintervals inside one branch; it does not assert that a retained whole segment must be affine under some different schedule.
+
+## 2. Geometry forces the deleted mass to be small if the cache is small
+
+Use the cross-branch event of the coupling above. If $t,u$ are in different open partition intervals and $|t-u|<\delta$, the first time $t$ must be within distance $\delta$ of at least one original knot: the segment joining $t$ and $u$ contains a common boundary or an intervening knot. Because its first marginal stays uniform at every fixed message and seed, this costs at most $2J_r\delta$ time probability, not $J_r^2\delta$. The remaining pairs have separation at least $\delta$ and **exactly** identical actions. 
+
+For any such fixed pair with common action value, use the **same** Gaussian draw $G$ for the two hypothetical answers. The marginal risk at either query is unchanged (no assertion of conditional independence was needed). Let $y$ be its common reading. Conditional on the pair, the message and $y$, the two decoder outputs are fixed. The event that both actual absolute errors are at most $Ar$ restricts the allowed $(s,z)$ at that $y$ to area at most $C A^2r^2/b$, where $b=|u-t|$. To see this, subtract the two target equations: $F(s)$ lies in a strip of width $4Ar/b$. Since $F'\ge2$, allowed $s$ have total length at most $2Ar/b$, and at fixed $s$ the first equation restricts $z$ to an interval of length at most $2Ar$. Use this bound on the original bounded prior density (drop the message indicator), and integrate the Gaussian likelihood of the one reading over $v$, costing at most one. Integrating over $|y|\le3$ costs a fixed factor. Its complement has probability $O(e^{-c/r^2})$ under either unchanged observation marginal. The excluded actual errors cost $2/A^2$ by the original expected risks. Integrate the bound at each fixed query pair against the pair law of its own message/frozen seed, sum the unnormalized source masses across messages and average seeds. This gives the simpler exact-collision estimate
+$$ p_{\rm dup}:=\mathbb E_{M,\omega}p_{\rm dup}(M,\omega)
+\le 2J_r\delta+2/A^2+C N A^2r^2\delta^{-1}+C e^{-c/r^2}. \tag{D}$$
+In particular if the left side is at least $\theta>0$, take $\delta=\theta/(8J_r)$ and $A$ a constant chosen from $\theta$, then obtain $N\ge c_\theta r^{-2}/J_r$ for $rJ_r$ sufficiently small. This conclusion works for any $w>0$, including a choice depending on $r$.
+
+For general piece schedules neither (D) nor the low-slope bound can be replaced by a statement about the maximum overlap of two ranges: ranges carry densities depending on the absolute slopes. To treat low segments, use the distinct, half-interval translation coupling from the preceding report; that proof did **not** use the upper bound on variation. With $p_{\rm low}=\Pr(|k_M(t)|<w)$ it gives
+$$ p_{\rm low}\le 2J_r\delta+2/A^2+C N A^2r^2
+(\delta^{-1}+\sqrt{w/(r\delta)})\sqrt{1+Ar/\delta+Aw}. \tag{L}$$
+The first term removes low pieces shorter than $2\delta$ because they have almost no query mass. The pair law is different and the estimates are applied separately; no probability assertion combines their noises or reuses one estimate.
+
+## 3. Effective variation of the kept times is automatically at most one
+
+Conditional on a message and seed, the set $\mathcal K$ of kept times satisfies
+$$\int_{\mathcal K}|k_M(t)|\,dt=\sum_j |K_j|\le1.$$
+Indeed the piecewise change of variable on each selected high inverse branch cancels $|k_j|$, and the action sets $K_j$ are disjoint subsets of $[0,1]$. This inequality is pointwise at every frozen schedule, regardless of the original total variation; it does not include its jumps. It compares different queries at exactly the same action and does not require the code's fibers in source space to be connected.
+
+Partition $S$ by source bins as in the earlier proof, and use the signed gain $g=d_i/k_M(t)$ on $\mathcal K$, zero otherwise, where $d_i=F'(s_i)$ is the left-anchor derivative for the source bin containing $S$. Integrate the earlier global tangent $k^{-2}\ge3-2k$, $k>0$, on the kept set: if $p(M,\omega)$ is the discarded time length, then
+$$\int g^2dt\ge d_i^2\left(3(1-p(M,\omega))-2\int_{\mathcal K}|k_M(t)|dt\right)
+\ge d_i^2(1-3p(M,\omega)).$$
+No pointwise upper bound on slopes is used; a negative lower bound for a particular message is allowed. Average over original states and seeds and use $d_i\le3$, $\mathbb E d_i^2\ge D^2-C h$ to get
+$$\mathbb E g^2\ge D^2-C[h+p_{\rm low}+p_{\rm dup}]. \tag{B}$$
+The original decoder is not required to use gain $g$ or know the source bin. It is an analytical baseline for the original risk identity.
+
+## 4. Return to the original Gaussian risk
+
+Apply the [previous risk and Fourier argument, sec. 2–4](https://github.com/20171806011/EM-FloatFormer/blob/26214a12ce22bf916b7e379dc40245e8c6293f33/research/m2_piecewise_score/PROOF.md#2-variation-preserves-the-critical-floor-after-filtering) with $\mathcal K$ in place of the full high-slope union. The only change in its risk floor is (B) with $p=p_{\rm low}+p_{\rm dup}$. The proof-only observation $Q=T_t-g(V-a_M(t)S)+\lambda E$ exists on $\mathcal K$; neither $Q$ nor any additional observation is given to the original decoder. The old per-interval Fourier norm bound remains valid on each retained subset, since the squared norm integrated over a subset is at most its integral over the full interval (there is **no** differentiation in $t$). Each cache cell/source bin participates in at most $J_r$ such bounds even when it has many disconnected kept pieces within an interval. The total time length in the tube estimate still sums to at most one for any fixed cache cell/bin. Its risk identity still uses $\mathbb E(f-T_t)^2\le r^2$ for the **original** decoder, with only the cross term evaluated by conditioning on the proof oracle. Every discarded-time contribution to the baseline enters through (B).
+
+For clarity, with $x=r^{1/16384}$, assume $N\le x^{-24640}$, $J_r\le C_0x^{-4}$, $w=x^{576}$, $\delta=x^{92}$, $A=x^{-44}$. The first three terms of (D) are $O(x^{88})$, $O(x^{88})$, and $O(x^{7948})$, and the last is exponentially small; the four terms of (L) on expansion are $O(x^{88})$, $O(x^{88})$, $O(x^{7948})$, and $O(x^{90})$. Thus $p=O(x^{88})$ as required in the preceding closure. Keep its source-bin width $h=x^{4417}$ and proof-oracle noise scale $\lambda=x^{16428}$. Its derived averaged squared smoothed bias bound is $B\le Cx^{32856}$, while the unconditional two-query curvature lower bound is $B\ge cN^{-4/3}\ge c x^{98560/3}$. The exponent gap is $8/3$ in the $x$ variable. This contradicts the assumed cache cap at sufficiently small $r$, with constants uniform in the location, orientation, and range of the affine intervals. Since the original target precision is $\varepsilon=r^2$, the bit coefficient is $(3/2+1/256)/2=385/512$.
