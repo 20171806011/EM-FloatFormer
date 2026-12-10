@@ -1,0 +1,2 @@
+all binary receipts on 1..9 ordered offsets: 1022 fixed banks vs subset search; adaptive vs full split DP
+7 separated forbidden singleton ticks: runs 15 fixed 14 adaptive 4

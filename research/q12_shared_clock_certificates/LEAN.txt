@@ -1,0 +1,9 @@
+'SealedAlignment.overlap_iff' depends on axioms: [propext, Quot.sound]
+'SealedAlignment.point_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SealedAlignment.positive_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SealedAlignment.impossible_iff_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SealedAlignment.universal_iff_no_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SealedAlignment.greedy_pivots_separated' depends on axioms: [propext]
+'SealedAlignment.packing_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SealedAlignment.full_singleton_misses_impossible' does not depend on any axioms
+'SealedAlignment.proper_singleton_misses_possible' does not depend on any axioms

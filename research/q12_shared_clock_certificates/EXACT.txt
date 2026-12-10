@@ -1,0 +1,6 @@
+canonical signed reports through four rows and four offset ticks: {'ambiguous': 3859, 'identified_false': 8792, 'identified_true': 20}
+ordered physical non-point/point source and reference pairs: {'ambiguous': 2724, 'identified_false': 2339, 'identified_true': 121}
+irredundant negative singleton covers: n=2,...,10
+three negative citations, all pairs feasible: ('identified_false', None, 0, (0, 1, 2))
+mixed true/false receipt, smallest conflicting subset: (0, 1, 2, 3)
+Large-span stress: endpoint arithmetic only; no grid expansion (D = +/-10^120).
