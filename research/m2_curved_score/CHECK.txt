@@ -1,0 +1,6 @@
+Finite risk audit: 2500 equiprobable source/query/noise states; 2308 conditioning fibers, 10 with strictly intermediate absolute score.
+Signed gain-error interaction = projected interaction = -16391/10000.
+Original risk = 17532363057/32768000000; side-noise squared increment = 1/16.
+Uniform-slope exponent check: resonant derivative -1; tube 4/25; bias 52/25; normalized cache 39/50.
+All-affine check: low mass exponent 3/640, score/slope 3/320, needed bias gain 1/240; normalized cache 481/640.
+101 near-collision width checks; matching 6/7 forces maximum concentration exponent 3/7.
