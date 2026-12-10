@@ -1,0 +1,157 @@
+{
+  "schema": "phase2_ssl_screen_config_v1",
+  "stage14b_checkpoint": {
+    "expected_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "hidden_size": 2560,
+    "ablation_mode": "full",
+    "freeze_legacy_raw_meta": true,
+    "freeze_legacy_spec": true
+  },
+  "architecture": {
+    "c_complex": 64,
+    "c_real": 64,
+    "d_rel": 192,
+    "num_heads": 4,
+    "num_blocks": 4,
+    "r_loc": 3,
+    "rho": 0.5,
+    "orth_mode": "joint",
+    "learn_u": false,
+    "patch_samples": 128,
+    "local_only_receptive_field_patches": 12,
+    "local_only_receptive_field_samples": 1536,
+    "promo_c5_min_spacing_patches": 21,
+    "promo_c5_min_spacing_samples": 2688,
+    "stft_scales": [64, 256, 1024],
+    "mae_decoder_hidden": 256
+  },
+  "training": {
+    "total_steps": 2048,
+    "tiles_per_step": 32,
+    "exposures_per_arm": 65536,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.999],
+    "eps": 1e-08,
+    "lr_schedule": "warmup_cosine",
+    "warmup_steps": 128,
+    "min_lr_ratio": 0.05,
+    "grad_clip": 1.0,
+    "allow_tf32": false,
+    "amp_dtype": "bfloat16",
+    "fp32_numerical_islands": [
+      "orthogonal_qr",
+      "fft_stft",
+      "global_complex_rms",
+      "complex_radial_gate",
+      "softmax_norm_projections",
+      "loss_accumulation"
+    ],
+    "save_every_steps": 512,
+    "log_every_steps": 64,
+    "collapse_std_min": 0.001
+  },
+  "seeds": {
+    "enc_seed_1": 24101,
+    "enc_seed_2": 24202,
+    "data_seed": 2141000,
+    "calib_seed": 2241000,
+    "dev_seed": 2341000,
+    "hw_transform_seed": 2141700,
+    "mask_seed": 2141800,
+    "nuisance_seed": 24501
+  },
+  "calibration": {
+    "calib_batches": 32,
+    "calib_batch_size": 32,
+    "calib_split": "phase2_ssl_calib"
+  },
+  "data": {
+    "train_split": "phase2_ssl_train",
+    "dev_split": "phase2_ssl_dev",
+    "parent_lengths": [8192, 15360],
+    "mask_ratio_range": [0.25, 0.55],
+    "min_keep_samples": 512,
+    "incoherent_neg_frac": 0.25,
+    "real_rf_mix_ratio": 0.2,
+    "synthetic_mix_ratio": 0.8,
+    "real_rf_policy": {
+      "camras_exclude_historical_exposed": true,
+      "camras_require_raw_utc_hash_train": true,
+      "camras_one_per_utc_cluster": true,
+      "include_cttc_train": true,
+      "exclude_madrid_adsb": true,
+      "exclude_csi": true,
+      "exclude_unverified_loradar": true,
+      "max_pages_per_asset": 128
+    }
+  },
+  "screen_steps": {
+    "step1": {
+      "description": "QR (rho=0) and same-rho=0.5 nuisance controls vs global_4layer + EM-MAE",
+      "controls": ["qr_rho0", "const_nuisance", "rand_nuisance", "shuffled_mismatch"],
+      "trained_arms": ["global_recon_only"],
+      "exposures_per_trained_arm": 65536
+    },
+    "step2": {
+      "description": "global_recon_only vs global_recon_plus_op at equal 65,536 exposures",
+      "trained_arms": ["global_recon_only", "global_recon_plus_op"],
+      "exposures_per_trained_arm": 65536
+    },
+    "step3": {
+      "description": "winning objective global_4layer vs parameter-matched local_only (r_loc=3)",
+      "trained_arms": ["global_winning_obj", "local_only_winning_obj"],
+      "exposures_per_trained_arm": 65536
+    },
+    "step4": {
+      "description": "winning recipe synthetic-only vs 80/20 synthetic + clean train-pool real RF",
+      "trained_arms": ["winning_synth_only", "winning_mixed_80_20_real"],
+      "exposures_per_trained_arm": 65536
+    },
+    "seed2": {
+      "description": "independent 2nd encoder seed verification of selected winner",
+      "seed_key": "enc_seed_2",
+      "exposures_per_trained_arm": 65536
+    }
+  },
+  "winner_selection": {
+    "win_op_losses": null,
+    "win_encoder_mode": null,
+    "win_real_rf_mix": null,
+    "default_win_op_losses": false,
+    "default_win_encoder_mode": "global_4layer",
+    "default_win_real_rf_mix": false,
+    "auto_select_from_summaries": true,
+    "auto_min_rel_mae_gain": 0.01,
+    "prefer_simpler_on_tie": true
+  },
+  "phase2_gates": {
+    "raw_dsp_min": 0.95,
+    "bf16_inv_max_drop_pp": 2.0,
+    "p0_nrmse_lt_2pct_min": 0.99,
+    "p0_weak_30dbc_min": 0.95,
+    "shallow_lcb90_min": 0.75,
+    "shallow_lead_lcb90_min": 0.15,
+    "bf16_legibility_max_drop_pp": 2.0,
+    "blocking_endpoints": [
+      "amplitude_ordering",
+      "onset_and_offset",
+      "continuous_c5_phase"
+    ],
+    "non_blocking_endpoints": [
+      "open_signed_frequency"
+    ],
+    "gain_over_qr_min": 0.1,
+    "paired_lcb_over_qr_min": 0.0,
+    "max_other_endpoint_drop": 0.03,
+    "alpha_boot": 0.1,
+    "n_boot": 20000,
+    "require_no_constant_pair_output": true,
+    "require_lead_over_same_rho_nuisance": true,
+    "prefer_simpler_on_tie_or_no_increment": true,
+    "power_only_relation_calls_max": 0,
+    "zero_task_heads_required": true,
+    "external_readers_ship_with_candidate": false
+  }
+}
