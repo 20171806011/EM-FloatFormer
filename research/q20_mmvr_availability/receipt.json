@@ -1,0 +1,52 @@
+{
+  "central_directory_size": 55640345,
+  "dev_member_counts_in_capped_partial_directory": {
+    "bbox": 561,
+    "mask": 575,
+    "meta": 553,
+    "pose": 558,
+    "radar": 557
+  },
+  "development_npz_header_only": {
+    "global_frame_id.npy": {
+      "dtype": "<U5",
+      "fortran": false,
+      "shape": []
+    }
+  },
+  "members": {
+    "README.md": {
+      "bytes": 12019,
+      "sha256": "07f5e47f97ce566c918d2ec26f0646105cc7077a788224e774f5aee7c179a65f"
+    },
+    "d1s1/029/00133_meta.npz": {
+      "bytes": 235,
+      "sha256": "b85e4146176e5a2a486c0fd51ad1994b1454b5a39190280c7abcf1f6812bf9e7"
+    },
+    "data_split.npz": {
+      "bytes": 14186,
+      "sha256": "54e467c8b767f846539967bda6f8675231d300304f7fd149fd9440769d4d3c26"
+    }
+  },
+  "metadata_bytes_fetched": 335624,
+  "provider_archive_bytes": 24808906821,
+  "readme_sync_words": {
+    "confidence": 2,
+    "dropped": 0,
+    "meta": 10,
+    "residual": 0,
+    "sync": 0,
+    "timestamp": 0,
+    "validity": 0
+  },
+  "split_npz_header_only": {
+    "data_split_dict.npy": {
+      "dtype": "|O",
+      "fortran": false,
+      "shape": [
+        1
+      ]
+    }
+  },
+  "zip_entries": 539645
+}
