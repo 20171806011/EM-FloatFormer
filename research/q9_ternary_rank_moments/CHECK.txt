@@ -1,0 +1,6 @@
+Exhaustive ternary candidate/truth vectors with 1-14 ranks: 52087
+Finite strict reversals (rows, old item points, new item points, two net group gains): ((5, 4, 5, 1, -1), (9, 7, 13, 1, -1))
+Intel trace: 43 arm-by-candidate-shape strata, no label above pair order.
+Whole correctness reconstructed from those strata: old 174, new 142, net -32.
+With independent retained old whole-truth flag: repaired 37, retained 105, damaged 69.
+Number of distinct nonconstant degree-two terms per row (arm,count): [((0, 1), 68), ((0, 2), 62), ((0, 3), 227), ((0, 4), 397), ((1, 0), 129), ((1, 1), 207), ((1, 2), 46), ((1, 3), 146), ((1, 4), 226)]
