@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+exact two- and three-task contingency replay and full selected-log fixtures match
+'SessionHarm.safe_shadow_upward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SessionHarm.safe_shadow_contains' does not depend on any axioms
+'SessionHarm.safe_shadow_saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SessionHarm.damage_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SessionHarm.damage_saturate_union' does not depend on any axioms
+'SessionHarm.down_union_eq' depends on axioms: [propext, Quot.sound]
+'SessionHarm.upward_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SessionHarm.forced_safe_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SessionHarm.indistinguishable_positive_gain_pair' depends on axioms: [propext]
+'SessionHarm.forced_harm_endpoints' depends on axioms: [propext]
+'SessionHarm.each_task_gains_but_all_right_loses' depends on axioms: [propext]
+replaying Harm
+eleven audited mathematical declarations

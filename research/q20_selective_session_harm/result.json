@@ -1,0 +1,65 @@
+{
+  "both_tasks_gain_three_types": true,
+  "exhaustive": [
+    {
+      "couplings": 16,
+      "marginal_pairs": 16,
+      "mass": 1,
+      "tasks": 2
+    },
+    {
+      "couplings": 136,
+      "marginal_pairs": 100,
+      "mass": 2,
+      "tasks": 2
+    },
+    {
+      "couplings": 816,
+      "marginal_pairs": 400,
+      "mass": 3,
+      "tasks": 2
+    },
+    {
+      "couplings": 3876,
+      "marginal_pairs": 1225,
+      "mass": 4,
+      "tasks": 2
+    },
+    {
+      "couplings": 15504,
+      "marginal_pairs": 3136,
+      "mass": 5,
+      "tasks": 2
+    },
+    {
+      "couplings": 54264,
+      "marginal_pairs": 7056,
+      "mass": 6,
+      "tasks": 2
+    },
+    {
+      "couplings": 64,
+      "marginal_pairs": 64,
+      "mass": 1,
+      "tasks": 3
+    },
+    {
+      "couplings": 2080,
+      "marginal_pairs": 1296,
+      "mass": 2,
+      "tasks": 3
+    },
+    {
+      "couplings": 45760,
+      "marginal_pairs": 14400,
+      "mass": 3,
+      "tasks": 3
+    }
+  ],
+  "forced_positive_harm_eighths": [
+    2,
+    4
+  ],
+  "sampled_probability_fixture": "3/8 for challenger, 5/8 for baseline",
+  "two_types_same_complete_selected_law": true
+}
