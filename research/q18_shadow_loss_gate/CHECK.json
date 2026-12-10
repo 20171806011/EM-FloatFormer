@@ -1,0 +1,87 @@
+{
+  "calibrated_amplitude_cap_cases": 1476,
+  "closed_interval_overlap_cross_checks": 38150,
+  "factor_two_old_amplitude_interval": {
+    "auth_boundary_q_37_over_16": {
+      "compatible": [
+        "D",
+        "T"
+      ],
+      "disposition": "NO_CERTIFIED_SHARED_WRITE",
+      "write_odd_slope": 0
+    },
+    "bands_at_authorization_offset": {
+      "D": [
+        "1/16",
+        "25/16"
+      ],
+      "E": [
+        "9/16",
+        "9/16"
+      ],
+      "T": [
+        "49/16",
+        "121/16"
+      ]
+    },
+    "plan": {
+      "safe_gap": "3/2",
+      "safe_offset": "3/4",
+      "tri_gap": 0,
+      "tri_offset": "1/2"
+    },
+    "safe_unique_q_4_at_eta_7_over_10": {
+      "compatible": [
+        "T"
+      ],
+      "disposition": "WRITE_SHARED",
+      "write_odd_slope": 1
+    }
+  },
+  "point_amplitude": {
+    "auth_boundary_q_5_over_4": {
+      "compatible": [
+        "D",
+        "E",
+        "T"
+      ],
+      "disposition": "NO_CERTIFIED_SHARED_WRITE",
+      "write_odd_slope": 0
+    },
+    "bands_at_authorization_offset": {
+      "D": [
+        "1/4",
+        "1/4"
+      ],
+      "E": [
+        "1/4",
+        "1/4"
+      ],
+      "T": [
+        "9/4",
+        "9/4"
+      ]
+    },
+    "bands_at_diagnostic_offset": {
+      "D": [
+        "25/36",
+        "25/36"
+      ],
+      "E": [
+        "1/36",
+        "1/36"
+      ],
+      "T": [
+        "49/36",
+        "49/36"
+      ]
+    },
+    "plan": {
+      "safe_gap": 2,
+      "safe_offset": "1/2",
+      "tri_gap": "2/3",
+      "tri_offset": "1/6"
+    }
+  },
+  "signed_offset_geometry_comparisons": 24306
+}
