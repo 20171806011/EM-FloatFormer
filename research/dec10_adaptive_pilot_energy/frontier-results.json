@@ -1,0 +1,55 @@
+{
+  "common_first_vector": [
+    -6,
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6
+  ],
+  "eight_cutoffs_allowed_bias_intervals": {
+    "0": [
+      -20,
+      -7
+    ],
+    "1": [
+      -5,
+      -5
+    ],
+    "2": [
+      -3,
+      -3
+    ],
+    "3": [
+      -1,
+      -1
+    ],
+    "4": [
+      1,
+      1
+    ],
+    "5": [
+      3,
+      3
+    ],
+    "6": [
+      5,
+      5
+    ],
+    "7": [
+      7,
+      20
+    ]
+  },
+  "energy": 270,
+  "eta_ticks": 20,
+  "exact_absolute_reference_cases": 1558,
+  "exact_dark_reference_cases": 16810,
+  "exact_small_fixed_pair_witnesses": 67992,
+  "first_amplitude_ticks": 21,
+  "first_shot_cartesian_cases": 279936,
+  "fixed_infimum": 280,
+  "followup_amplitude_ticks": 41,
+  "max_targeted_followups": 3
+}

@@ -1,0 +1,13 @@
+'PilotFrontier.weakPath_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotFrontier.sameWeakTranscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotFrontier.fixed_signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotFrontier.cross_order' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.tied_order_pure' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.sorted_labels' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.cutoff_exists' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.locate_correct' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.dark_pos' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.dark_neg' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.abs_pos' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.abs_neg' depends on axioms: [propext, Quot.sound]
+'PilotFrontier.fixed_vs_adaptive_seven' does not depend on any axioms
