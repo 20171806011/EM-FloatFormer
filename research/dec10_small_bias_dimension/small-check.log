@@ -1,0 +1,8 @@
+'SmallZero.quietPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallZero.dropBudget' depends on axioms: [propext]
+'SmallZero.expensiveDrop' depends on axioms: [propext, Quot.sound]
+'SmallZero.pairingDrop' depends on axioms: [propext, Quot.sound]
+'SmallZero.spendingStep' depends on axioms: [propext, Quot.sound]
+'SmallZero.idleStep' depends on axioms: [propext, Quot.sound]
+'SmallZero.noUniformSquare' depends on axioms: [propext, Quot.sound]
+'SmallZero.witnessPrice' depends on axioms: [propext, Quot.sound]
