@@ -1,0 +1,32 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building ProxyMargin
+'ProxyMargin.env_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.env_one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.env_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.env_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.intervals_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.gap_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.exact_uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.uniform_error_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.reject_from_calibrated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.any_reader_when_proxy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.invisible_after_input_projection' does not depend on any axioms
+'ProxyMargin.raw_shift_hidden_by_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.named_is_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.bounded_proxy_rejected_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.bounded_proxy_fits_at_closed_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.unrestricted_proxy_same_taps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.fixed_label_blind_in_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.one_nonempty_score_never_rejects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.input_factors_through_proxy' does not depend on any axioms
+'ProxyMargin.matching_proxy_refutes_without_smoothness' does not depend on any axioms
+'ProxyMargin.fine_tap_requires_at_least_slope_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.slope_via_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.tap_rejection_with_proxy_distance_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.same_proxy_typed_visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.synthetic_two_phasors_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProxyMargin.normalized_imag_preserves_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ProxyMargin
+PASS: one module compiled and kernel-replayed
