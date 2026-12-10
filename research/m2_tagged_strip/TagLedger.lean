@@ -137,6 +137,20 @@ theorem fineBandRisk (risk baseline Pf penalty saving r2 : R)
     (hb : baseline ≤ r2) (hr : risk≤baseline+penalty-saving)
     (hp : 4096*penalty≤2*Pf) (hs : Pf≤576*saving) (hf : 0<Pf) : risk<r2 := by grind
 
+/-- After quantizer loss, finite-codebook cost, and the lower-order boundary
+remainder each pay at most a prescribed fraction, the fine-source share
+must pay a nonvanishing part of the global risk budget. -/
+theorem fineMassNeeded (B rare quant cost edge : R)
+    (budget : B≤rare+quant+cost+edge)
+    (hq : 8*quant≤B) (hc : 8*cost≤B) (he : 4*edge≤B) : B≤2*rare := by grind
+
+/-- If three excluded tails each cost at most one eighth of the known
+small-anchor source mass, the simultaneously two-scale core has positive mass. -/
+theorem pruneFineCore (all core largeDelta smallDelta smallAnchor : R)
+    (cover : all≤core+largeDelta+smallDelta+smallAnchor)
+    (h1 : 8*largeDelta≤all) (h2 : 8*smallDelta≤all)
+    (h3 : 8*smallAnchor≤all) : 5*all≤8*core := by grind
+
 end Order
 section Balances
 variable {R : Type} [Field R]
@@ -170,3 +184,6 @@ end EMTagLedger
 #print axioms EMTagLedger.globalAbsorb
 #print axioms EMTagLedger.nonuniformExp
 #print axioms EMTagLedger.fineBandRisk
+
+#print axioms EMTagLedger.fineMassNeeded
+#print axioms EMTagLedger.pruneFineCore

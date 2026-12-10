@@ -20,4 +20,6 @@ Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246c
 'EMTagLedger.globalAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EMTagLedger.nonuniformExp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EMTagLedger.fineBandRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMTagLedger.fineMassNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EMTagLedger.pruneFineCore' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying TagLedger
