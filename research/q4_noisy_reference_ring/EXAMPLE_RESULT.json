@@ -1,0 +1,300 @@
+{
+  "direct_read_resolves_branches_more_accurately_than_its_own_radius": {
+    "action": "ONE",
+    "allowed_error": "1/5",
+    "old_closure": 6,
+    "options": [
+      {
+        "id": "pair_0_2",
+        "status": "CERTIFIED",
+        "witness": {
+          "diameter": "2/5",
+          "shared_read": 0,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                "1/5",
+                0,
+                "-1/10",
+                "-1/10"
+              ],
+              "probe": "1/5",
+              "target": "1/5"
+            },
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                "-1/5",
+                0,
+                "1/10",
+                "1/10"
+              ],
+              "probe": "-1/5",
+              "target": "-1/5"
+            }
+          ]
+        },
+        "worst_radius": "1/5"
+      }
+    ],
+    "prior_interval_hull": [
+      "-1/5",
+      "31/5"
+    ],
+    "prior_radius": "16/5",
+    "requested_reference": "pair_0_2"
+  },
+  "same_archive_error_on_edge_2": {
+    "action": "ONE",
+    "allowed_error": "5/2",
+    "old_closure": 0,
+    "options": [
+      {
+        "id": "pair_0_3",
+        "status": "NO_UNIFORM_GUARANTEE",
+        "witness": {
+          "diameter": 6,
+          "shared_read": 0,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                3,
+                0,
+                -2,
+                -1
+              ],
+              "probe": 1,
+              "target": 3
+            },
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                -3,
+                0,
+                2,
+                1
+              ],
+              "probe": -1,
+              "target": -3
+            }
+          ]
+        },
+        "worst_radius": 3
+      },
+      {
+        "id": "pair_2_3",
+        "status": "CERTIFIED",
+        "witness": {
+          "diameter": 5,
+          "shared_read": -1,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                3,
+                0,
+                -2,
+                -1
+              ],
+              "probe": -2,
+              "target": 3
+            },
+            {
+              "allowed_bad_file": 3,
+              "current_edges": [
+                -1,
+                -1,
+                0,
+                2
+              ],
+              "probe": 0,
+              "target": -2
+            }
+          ]
+        },
+        "worst_radius": "5/2"
+      }
+    ],
+    "prior_interval_hull": [
+      -3,
+      3
+    ],
+    "prior_radius": 3,
+    "requested_reference": "pair_2_3"
+  },
+  "same_archive_error_on_edge_3": {
+    "action": "ONE",
+    "allowed_error": "5/2",
+    "old_closure": 0,
+    "options": [
+      {
+        "id": "pair_0_3",
+        "status": "CERTIFIED",
+        "witness": {
+          "diameter": 5,
+          "shared_read": 2,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                3,
+                0,
+                -1,
+                -2
+              ],
+              "probe": 2,
+              "target": 3
+            },
+            {
+              "allowed_bad_file": 2,
+              "current_edges": [
+                -1,
+                -1,
+                4,
+                -2
+              ],
+              "probe": 2,
+              "target": -2
+            }
+          ]
+        },
+        "worst_radius": "5/2"
+      },
+      {
+        "id": "pair_2_3",
+        "status": "NO_UNIFORM_GUARANTEE",
+        "witness": {
+          "diameter": 6,
+          "shared_read": 0,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                3,
+                0,
+                -1,
+                -2
+              ],
+              "probe": -1,
+              "target": 3
+            },
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                -3,
+                0,
+                1,
+                2
+              ],
+              "probe": 1,
+              "target": -3
+            }
+          ]
+        },
+        "worst_radius": 3
+      }
+    ],
+    "prior_interval_hull": [
+      -3,
+      3
+    ],
+    "prior_radius": 3,
+    "requested_reference": "pair_0_3"
+  },
+  "useful_pair_unavailable_in_this_session": {
+    "action": "ABSTAIN_WITHIN_ONE_READ",
+    "allowed_error": "5/2",
+    "old_closure": 0,
+    "options": [
+      {
+        "id": "pair_0_3",
+        "status": "NO_UNIFORM_GUARANTEE",
+        "witness": {
+          "diameter": 6,
+          "shared_read": 0,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                3,
+                0,
+                -2,
+                -1
+              ],
+              "probe": 1,
+              "target": 3
+            },
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                -3,
+                0,
+                2,
+                1
+              ],
+              "probe": -1,
+              "target": -3
+            }
+          ]
+        },
+        "worst_radius": 3
+      },
+      {
+        "id": "pair_2_3_stale",
+        "status": "EXCLUDED_PROVENANCE"
+      },
+      {
+        "id": "noisy_pair_0_2",
+        "status": "NO_UNIFORM_GUARANTEE",
+        "witness": {
+          "diameter": 6,
+          "shared_read": 0,
+          "worlds": [
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                3,
+                0,
+                -2,
+                -1
+              ],
+              "probe": 3,
+              "target": 3
+            },
+            {
+              "allowed_bad_file": 0,
+              "current_edges": [
+                -3,
+                0,
+                2,
+                1
+              ],
+              "probe": -3,
+              "target": -3
+            }
+          ]
+        },
+        "worst_radius": 3
+      }
+    ],
+    "prior_interval_hull": [
+      -3,
+      3
+    ],
+    "prior_radius": 3
+  },
+  "zero_reads_at_wider_budget": {
+    "action": "ZERO",
+    "allowed_error": 3,
+    "answer": 0,
+    "old_closure": 0,
+    "options": [],
+    "prior_interval_hull": [
+      -3,
+      3
+    ],
+    "prior_radius": 3
+  }
+}

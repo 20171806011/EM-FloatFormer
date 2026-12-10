@@ -1,0 +1,9 @@
+{
+  "all_pairs_at_once_comparisons": 324,
+  "independent_integer_worlds": 4850,
+  "menu_worst_posterior_comparisons": 2052,
+  "posterior_realized_hull_comparisons": 4104,
+  "rational_demo_scenarios": 5,
+  "reconstructed_worst_two_world_certificates": 2052,
+  "three_to_five_chain_panels": 81
+}
