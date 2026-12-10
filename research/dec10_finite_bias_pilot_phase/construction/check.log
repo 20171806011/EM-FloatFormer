@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'FiniteBias.exact_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBias.low_cost' depends on axioms: [propext, Quot.sound]
+'FiniteBias.high_cost' depends on axioms: [propext, Quot.sound]
+'FiniteBias.low_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBias.high_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBias.low_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteBias.high_near' depends on axioms: [propext, Classical.choice, Quot.sound]
