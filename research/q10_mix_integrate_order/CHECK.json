@@ -1,0 +1,6 @@
+{
+  "atomic_pair_transform_checks": 375,
+  "complex_exact_rank_checks": 1752,
+  "integer_subset_cover_checks": 635,
+  "power_counterexample": true
+}

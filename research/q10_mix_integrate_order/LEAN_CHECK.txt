@@ -1,0 +1,42 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building MixOrder
+'Q10Mix.two_taps_identified' does not depend on any axioms
+'Q10Mix.first_sample_primitive' depends on axioms: [propext]
+'Q10Mix.late_mix_zero_tag' depends on axioms: [propext]
+'Q10Mix.one_mid_sample_suffices' depends on axioms: [propext, Quot.sound]
+'Q10Mix.mix_diff_with_equal_atoms' depends on axioms: [propext, Quot.sound]
+'Q10Mix.no_rotation_control' depends on axioms: [propext]
+'Q10Mix.any_nontrivial_phase_recovers_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.same_atomic_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.computed_quarter_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.computed_quarter_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.a_power_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.b_power_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.normalized_witness_late_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.not_only_a_global_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.no_estimator_from_same_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.midpoint_optimal_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.same_axis_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MixOrder
+building ResidualRank
+'Q10Mix.residual_two_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.residual_from_same_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.eval_double_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.isolator_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.isolator_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.isolator_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.isolator_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.blend_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.blend_eval_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.blend_atoms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.blend_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.min_linear_record_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.enough_frequencies_force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q10Mix.finite_support_cardinal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ResidualRank
+independent exact rank and covers match
+replay.py: OK
+PROTOCOL.md: OK
+INPUTS.json: OK
+4 original BRAMS audio-file replays byte-match
