@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building HalfShift
+'M2HalfShift.measurable_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2HalfShift.plus_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2HalfShift.minus_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2HalfShift.exchange_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2HalfShift.partition_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2HalfShift.relative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying HalfShift
+building PieceBudget
+'M2PieceBudget.global_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.surviving_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.conditional_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.average_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.anchor_weighted_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.radius_bootstrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.monotone_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PieceBudget.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PieceBudget
+PASS: two source modules compiled and kernel-replayed

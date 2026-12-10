@@ -1,0 +1,17 @@
+# M2: a bounded number of changes of slope cannot restore the noiseless exponent
+
+**中文摘要。** 上轮排除了“传感方向跟着查询线性变化就能达到无噪声缓存成本”。这次允许它按缓存、随机种子与精度各自决定：方向表可有折点、平台、任意短段，某些段甚至可以比 $a=t$ 转得任意快。只要每张表仍单调，且段数有限（更宽松地，可增长到 $O(r^{-1/4096})$），缓存首项仍严格大于无噪声的 $3/4$。关键不是逐点限制动作转速，而是转得快必然消耗全程的变化额度。证明还适用于某些真正非单调甚至跳变的表；完全任意日程的指数仍在 $[3/4,6/7]$。
+
+Use the curved M2 model exactly as in the [pinned score result](https://github.com/20171806011/EM-FloatFormer/blob/17b1c3ae7463493b89ad7b158db8e18ab64d3c4f/research/m2_curved_score/README.md). State $(S,V,Z)$ is known to the encoder, $F(s)=s+e^s$, $d=F'$, $D^2=19/3$, $r=\sqrt\varepsilon$, $\sigma=r/D$. The cache $M$ has at most $N$ labels before the query $t\in[0,1]$ is revealed. The decoder chooses a single action $a_M(t)\in[0,1]$ and sees $Y=V-a_M(t)S+\sigma G$. Its expected squared error for $T_t=Z-tF(S)$ is at most $r^2$ at each $t$, under either of the original priors. Encoders and decoders can be arbitrary jointly measurable functions and can use independent shared/private seeds.
+
+## The theorem
+
+For each frozen seed and cache message, suppose the action is affine on the interiors of a partition of $[0,1]$ into at most $J_r$ intervals, with lengths $\ell_j$ and signed slopes $k_j$. The partition and slopes may depend measurably on $r$, the message and all frozen seeds. No lower bound on lengths, no lower or upper bound on the absolute slopes, and no continuity at the knots are assumed. Write $V_M=\sum_j\ell_j|k_j|$ for the **sum of within-interval variation**, not counting jumps. Assume
+$$ J_r\le C_0 r^{-1/4096},\qquad \mathbb E[d(S)^2 V_M]\le D^2. \tag{H}$$
+Every pointwise monotone legal schedule satisfies the expectation condition: the total variation including jumps is at most one, and the sum within intervals is no larger. The more general condition (H) can hold despite nonmonotonicity or individual messages with $V_M>1$.
+
+Then, for sufficiently small $r$, no such protocol has $N\le r^{-3/2-1/256}$. Thus the normalized lower bit exponent is **$385/512>3/4$** for this class. The upper bound $6/7$ continues to hold (the existing scheme has one affine segment). Even without imposing the weighted variation bound, a protocol below that cache threshold in the same piece-count class must have $\mathbb E[d(S)^2V_M]\ge D^2+c r^{1/192}$ for sufficiently small $r$. The exponent is a conservative choice with explicit slack in the proof, not a claimed optimum. For $a=t$ the previous $39/50$ lower bound is stronger. The unconditional interval for general measurable actions remains **$[3/4,6/7]$**.
+
+**Why this isn't a per-piece application of the old theorem.** The old baseline needed slopes individually at most one. A legal monotone schedule can spend all its variation in a very short high-slope piece. Instead, integrate the global inequality $k^{-2}\ge3-2k$ on the surviving times. Low-slope times that might otherwise dominate the critical risk floor are shown to be scarce: within every segment, exchange its two halves to couple two uniform queries while preserving their original risks. On low-slope segments these paired questions require almost the same action relative to their separation, yet their two targets constrain both physical coordinates. Very short low segments are instead accounted for by total query length. Finally the earlier curved Fourier/Schur estimate applies separately on every surviving affine interval, including very short high-slope intervals.
+
+[Proof with quantitative exponents](PROOF.md) · [What Lean verifies, and exact replay](COVERAGE.md)
