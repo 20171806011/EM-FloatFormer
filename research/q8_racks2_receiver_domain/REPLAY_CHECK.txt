@@ -1,0 +1,5 @@
+LOCK.md: OK
+trial.py: OK
+old.json: OK
+actions.json: OK
+PASS: old-only locks, all held scores and post-score numerical audit reproduce.
