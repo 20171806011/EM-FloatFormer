@@ -1,0 +1,16 @@
+{
+  "product_graphs": 400,
+  "product_counterexamples": 309,
+  "product_seen_states": 1319,
+  "pebble_budget_fixtures": 63,
+  "concrete_admissions": 37,
+  "grid_verdicts": 567,
+  "minimal_failing_length": 3,
+  "cap": 2,
+  "zero_erase_quotient_moves": 3,
+  "zero_erase_concrete_moves": null,
+  "one_erase_quotient_moves": 3,
+  "one_erase_concrete_moves": 5,
+  "abstract_tight_clock_coefficient": 9,
+  "concrete_one_erase_tight_clock_coefficient": 25
+}

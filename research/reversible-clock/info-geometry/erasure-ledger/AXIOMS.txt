@@ -1,0 +1,15 @@
+'InfoReset.weightedLogChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.weightedLogChainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.hiddenLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.unchangedSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.sumNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.endpointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.sumZeroIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.posteriorAddress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.canonicalLossless' does not depend on any axioms
+'InfoReset.heatLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.bathLeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.finiteBathNoExact' does not depend on any axioms
+'InfoReset.swapsOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InfoReset.someTable' depends on axioms: [propext, Classical.choice, Quot.sound]

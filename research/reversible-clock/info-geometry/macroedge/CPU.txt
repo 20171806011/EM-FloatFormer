@@ -1,0 +1,4 @@
+certified monotone variance and two-sided defect checks: 3150
+exact rational-root variance identities: 450
+example hard-deadline switch bounds / 1e8: 72894011 72894014
+exact spectrum recovery regression at 4 finite supports

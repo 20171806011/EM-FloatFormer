@@ -1,0 +1,6 @@
+state transfer 1/8 → 1/4, time 1, trial Sigma in millionths (86336, 86337)
+same distance-squared Fisher approximation in millionths (105163, 105390)
+slow coefficient (decimal diagnostic) forward 0.0283718151 0.0283675058
+slow coefficient (decimal diagnostic) reverse -0.0283718151 -0.0283761250
+finite actuator clipped grid counts [0, 183, 513]
+finite actuator minimum time and positive cost (decimal) 0.60613580 0.13488184

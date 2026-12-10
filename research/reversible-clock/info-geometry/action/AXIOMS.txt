@@ -1,0 +1,6 @@
+'ComputationGeometry.action_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationGeometry.pointwise_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationGeometry.pointwise_price_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationGeometry.chart_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationGeometry.calibration_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComputationGeometry.capacity_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

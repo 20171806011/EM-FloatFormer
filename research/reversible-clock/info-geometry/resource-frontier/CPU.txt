@@ -1,0 +1,4 @@
+affine prices identical for all lambdas via coefficients; hidden B strictly unsupported
+B feasible upper 433/12; old certified lower 217/6; common support at D=3 gives 36
+exact mixture: two A plus one C, mean time 3, mean energy 36, peak 13
+exact rational hard-clock checks: 6750 ; path algebra cap/association checks: 66

@@ -1,0 +1,15 @@
+'CheckpointQuotient.omit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointQuotient.edge_clock_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointQuotient.equal_clock_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckpointQuotient.observe_correct' does not depend on any axioms
+'CheckpointQuotient.observe_append' does not depend on any axioms
+'CheckpointQuotient.project_walk' does not depend on any axioms
+'CheckpointQuotient.lift_walk' does not depend on any axioms
+'CheckpointQuotient.accept_observe' does not depend on any axioms
+'CheckpointQuotient.quotient_exact_iff' does not depend on any axioms
+'CheckpointQuotient.path_invariant' does not depend on any axioms
+'CheckpointQuotient.sealed_invariant' depends on axioms: [propext]
+'CheckpointQuotient.cannot_finish' depends on axioms: [propext]
+'CheckpointQuotient.false_exact_word' depends on axioms: [propext]
+'CheckpointQuotient.clean_one_erasure' depends on axioms: [propext]
+'CheckpointQuotient.clock_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

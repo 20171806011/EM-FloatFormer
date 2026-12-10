@@ -1,0 +1,4 @@
+paired generators: exact balance, four independent eigenvectors, stationary law, Fisher information, mid activity: 196
+exact terminal envelope comparisons: 101
+a=100,b=1,D=4: slow lower, fast upper, ratio lower 1/4 1/175 175/4
+conditional scratch support sizes: [1, 1] [2, 2]

@@ -1,0 +1,4 @@
+reset charge and deterministic address 13824 joint tables 512 randomized support screens 10290
+fresh Gibbs and controlled access exact ledgers 9000 reused bath 9000
+same retained joint distribution: beta Q 1/4 ln 3 (blind), -1/4 ln 3 (using retained bit)
+parity address charge 2 ln 2 coordinate address charge 1 ln 2
