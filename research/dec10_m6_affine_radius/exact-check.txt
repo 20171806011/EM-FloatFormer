@@ -1,0 +1,5 @@
+systematic sorted profiles: 3432 maximum short syndromes: 120
+relation-code full-rank sorted profiles: 17592 maximum short syndromes: 120
+extremizing bank masks: 1,2,4,8,16,32,64,85,102,120
+missed queries: 15,27,43,63,79,91,107,127
+input/query uniform, any deterministic decoder after <=3 adaptive bit reads: exactly 64 hits per missed query

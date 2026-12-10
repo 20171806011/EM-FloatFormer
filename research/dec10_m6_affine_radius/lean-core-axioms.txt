@@ -1,0 +1,6 @@
+'AffineRadius.rankOne_implies_linear_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineRadius.seven_ten_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineRadius.bias_gives_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineRadius.affine_agreement_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineRadius.nonzero_coeff' depends on axioms: [propext, Quot.sound]
+'AffineRadius.rankOne_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
