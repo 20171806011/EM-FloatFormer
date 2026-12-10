@@ -1,0 +1,14 @@
+{
+  "weighted_graph_cases": 232,
+  "dijkstra_states_popped": 292506,
+  "identity_dense_witnesses": 27,
+  "vector_exact_bfs_cases": 14,
+  "greedy_hamming_sizes": {
+    "4": 16,
+    "8": 128,
+    "12": 256,
+    "16": 2048
+  },
+  "exact_relative_checks": 256,
+  "certified_approximation_factor": "23/20"
+}
