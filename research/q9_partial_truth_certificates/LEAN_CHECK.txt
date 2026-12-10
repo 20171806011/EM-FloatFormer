@@ -1,0 +1,24 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building RankCertificate
+'Q9Rank.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9Rank.critical_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9Rank.critical_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9Rank.old_distinguished' depends on axioms: [propext]
+'Q9Rank.new_distinguished' depends on axioms: [propext]
+'Q9Rank.same_trace' does not depend on any axioms
+'Q9Rank.both_pay_split' does not depend on any axioms
+'Q9Rank.critical_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9Rank.adaptive_card_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9Rank.static_match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RankCertificate
+building CliqueBound
+'Q9Clique.overlap_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q9Clique.realize_count' depends on axioms: [propext, Quot.sound]
+'Q9Clique.greedy_clear' depends on axioms: [propext, Quot.sound]
+'Q9Clique.greedy_telescope' depends on axioms: [propext, Quot.sound]
+'Q9Clique.reserve_cells' depends on axioms: [propext, Quot.sound]
+'Q9Clique.reserve_lower_bridge' depends on axioms: [propext, Quot.sound]
+'Q9Clique.net_difference' depends on axioms: [propext, Quot.sound]
+'Q9Clique.sum_interval' depends on axioms: [propext, Quot.sound]
+replaying CliqueBound
