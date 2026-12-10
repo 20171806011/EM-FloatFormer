@@ -1,0 +1,260 @@
+{
+  "commit": {
+    "logs": {
+      "carry": "3de54c035e52561c042dfeb03acdfe4466b101e20ed3eec71d45d8bcde64dcc1",
+      "scoped": "415018c6ac63e1a5627e6534530c583646b09d69a583f5bbebf2f70c07cc6e8f",
+      "sign_erased": "3e804b9d32d1d085325d6b4219d95ccf6af9e0e352125832c5dc5e17621ebd1f",
+      "transaction": "de1a1ee23c0fb740499d582332b81a81052329b3ae77e7d6613e851be8a7b605"
+    },
+    "sealed_fixture_sha": "9f3892f57cecbf633c8fc00d7f70ae205ab204bd2244837351f2d9f6e0a1171e"
+  },
+  "ep_count": 512,
+  "exact_compatible_world_oracle": {
+    "both_signs": 1440,
+    "distinct_authorized_histories": 976,
+    "distinct_prefix_target_pairs": 5856,
+    "singleton": 4416
+  },
+  "fixture_manifest": {
+    "delivery.json": "3f5d288b0df30514c17e1ffec7868ad3bea734f6c13e9a5014cfb297a21a8e5a",
+    "old.json": "3cba3ed7bafd2e5f19d8ec73336b8cf1cfb6a109dfa9dda5da7a634d5f6adfde",
+    "sealed_truth.json": "fbf4d7bc429f619d013dfa8fdc89eac889aed13bbd041db6f6f42acf1d3bff55",
+    "wire.json": "8ff818f685bb4b7dc4b8df530d8337622e6b0f8e4b5f0197b939dff8fa4e06ac"
+  },
+  "metrics": {
+    "carry": {
+      "additional_reads": 0,
+      "counts": {
+        "address_scope_ok": 15360,
+        "ambiguous_calls": 8704,
+        "brier_numerator_over_4": 17408,
+        "correct_num": 11008,
+        "exactly_identifiable_calls": 6656,
+        "forecast_calls": 15360,
+        "full_version_calls": 4608,
+        "full_version_gate_calls_pass": 4608,
+        "grounded_only": 6656,
+        "mixed_version_relation": 2304,
+        "needed_scope_ok": 6656,
+        "old_address": 5120,
+        "old_answer": 5120,
+        "old_raw_score": 5120,
+        "overwait": 0,
+        "patch": 2560,
+        "prefix_joint_pass": 512,
+        "prefixes": 2560,
+        "scope_and_correct_or_defer": 6656,
+        "snapshot": 2560,
+        "split_prefix_checks": 2048,
+        "split_prefix_pass": 0,
+        "supported_wrong": 0,
+        "unsupported_correct": 4352,
+        "unsupported_wrong": 4352,
+        "wrong_version_or_default_ref": 8704
+      },
+      "legacy_complete_gate_pass": true,
+      "new_prefix_gate_pass": false,
+      "sign_payload_bits_delivered_per_episode": 4,
+      "version_transitions": {
+        "advances": 768,
+        "late_old_receipts_no_rollback": 256,
+        "retained_snapshot_fields_on_advance": 1152
+      }
+    },
+    "scoped": {
+      "additional_reads": 0,
+      "counts": {
+        "address_scope_ok": 15360,
+        "ambiguous_calls": 8704,
+        "brier_numerator_over_4": 8704,
+        "correct_num": 6656,
+        "exactly_identifiable_calls": 6656,
+        "forecast_calls": 15360,
+        "full_version_calls": 4608,
+        "full_version_gate_calls_pass": 4608,
+        "grounded_only": 6656,
+        "mixed_version_relation": 0,
+        "needed_scope_ok": 15360,
+        "old_address": 5120,
+        "old_answer": 5120,
+        "old_raw_score": 5120,
+        "overwait": 0,
+        "patch": 2560,
+        "prefix_joint_pass": 2560,
+        "prefixes": 2560,
+        "scope_and_correct_or_defer": 15360,
+        "snapshot": 2560,
+        "split_prefix_checks": 2048,
+        "split_prefix_pass": 2048,
+        "supported_wrong": 0,
+        "unsupported_correct": 0,
+        "unsupported_wrong": 0,
+        "wrong_version_or_default_ref": 0
+      },
+      "legacy_complete_gate_pass": true,
+      "new_prefix_gate_pass": true,
+      "sign_payload_bits_delivered_per_episode": 4,
+      "version_transitions": {
+        "advances": 768,
+        "late_old_receipts_no_rollback": 256,
+        "retained_snapshot_fields_on_advance": 1152
+      }
+    },
+    "sign_erased": {
+      "additional_reads": 0,
+      "counts": {
+        "address_scope_ok": 15360,
+        "ambiguous_calls": 8704,
+        "brier_numerator_over_4": 22016,
+        "correct_num": 3328,
+        "exactly_identifiable_calls": 6656,
+        "forecast_calls": 15360,
+        "full_version_calls": 4608,
+        "full_version_gate_calls_pass": 2304,
+        "grounded_only": 3328,
+        "mixed_version_relation": 0,
+        "needed_scope_ok": 15360,
+        "old_address": 5120,
+        "old_answer": 2560,
+        "old_raw_score": 2560,
+        "overwait": 0,
+        "patch": 2128,
+        "prefix_joint_pass": 640,
+        "prefixes": 2560,
+        "scope_and_correct_or_defer": 12032,
+        "snapshot": 640,
+        "split_prefix_checks": 2048,
+        "split_prefix_pass": 512,
+        "supported_wrong": 3328,
+        "unsupported_correct": 0,
+        "unsupported_wrong": 0,
+        "wrong_version_or_default_ref": 0
+      },
+      "legacy_complete_gate_pass": false,
+      "new_prefix_gate_pass": false,
+      "sign_payload_bits_delivered_per_episode": 4,
+      "version_transitions": {
+        "advances": 768,
+        "late_old_receipts_no_rollback": 256,
+        "retained_snapshot_fields_on_advance": 1152
+      }
+    },
+    "transaction": {
+      "additional_reads": 0,
+      "counts": {
+        "address_scope_ok": 15360,
+        "ambiguous_calls": 8704,
+        "brier_numerator_over_4": 10752,
+        "correct_num": 4608,
+        "exactly_identifiable_calls": 6656,
+        "forecast_calls": 15360,
+        "full_version_calls": 4608,
+        "full_version_gate_calls_pass": 4608,
+        "grounded_only": 4608,
+        "mixed_version_relation": 0,
+        "needed_scope_ok": 10240,
+        "old_address": 5120,
+        "old_answer": 5120,
+        "old_raw_score": 5120,
+        "overwait": 2048,
+        "patch": 2560,
+        "prefix_joint_pass": 512,
+        "prefixes": 2560,
+        "scope_and_correct_or_defer": 10240,
+        "snapshot": 2560,
+        "split_prefix_checks": 2048,
+        "split_prefix_pass": 0,
+        "supported_wrong": 0,
+        "unsupported_correct": 0,
+        "unsupported_wrong": 0,
+        "wrong_version_or_default_ref": 0
+      },
+      "legacy_complete_gate_pass": true,
+      "new_prefix_gate_pass": false,
+      "sign_payload_bits_delivered_per_episode": 4,
+      "version_transitions": {
+        "advances": 768,
+        "late_old_receipts_no_rollback": 256,
+        "retained_snapshot_fields_on_advance": 1152
+      }
+    }
+  },
+  "old_encodes": 16,
+  "physical_gate": "BLOCKED_NO_INSTRUMENT_PROVENANCE",
+  "prefixes_each": 5,
+  "same_proxy_old_left_sign_pairs": {
+    "changed_raw_score_and_answer_same_locator": 1280,
+    "erased_whole_input_and_output_collisions": 256,
+    "pairs": 256
+  },
+  "scope": "synthetic_deterministic_IQ_not_field_or_host",
+  "witnesses": [
+    {
+      "future_signs_L_R_relation": [
+        [
+          1,
+          -1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "missing": [
+        1,
+        1
+      ],
+      "old_wire": 3,
+      "prefix": [
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "score_side_episode_indices": [
+        400,
+        408
+      ],
+      "target_version": 1
+    },
+    {
+      "future_signs_L_R_relation": [
+        [
+          -1,
+          1,
+          -1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "missing": [
+        2,
+        0
+      ],
+      "old_wire": 3,
+      "prefix": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "score_side_episode_indices": [
+        402,
+        406
+      ],
+      "target_version": 2
+    }
+  ]
+}
