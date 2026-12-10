@@ -1,0 +1,3 @@
+Reverse-chart test: 49664 exact times, 128 permutations, exact bijections including knots.
+Signed covariance: 58 conditioning fibers (32 genuinely ambiguous); projected and raw covariance both 1.
+Toy continuous Gaussian tube, r^3 times derivative energy at three resolutions: 0.10899334, 0.12008531, 0.13656540

@@ -1,0 +1,30 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building frozen AffineChart
+replaying AffineChart
+building GaussianScaling
+'M2GaussianScaling.square_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianScaling.derivative_one_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2GaussianScaling.derivative_two_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GaussianScaling
+building Permutation
+'M2Permutation.interval_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Permutation.coarse_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Permutation.leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Permutation.wrong_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Permutation.risk_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Permutation
+building ScoreObstruction
+'M2ScoreObstruction.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ScoreObstruction.covariance_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ScoreObstruction.cell_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ScoreObstruction.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2ScoreObstruction.exponent_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ScoreObstruction
+building Stability
+'M2PermutedStability.center_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PermutedStability.unnormalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PermutedStability.mass_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PermutedStability.power_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Stability
+PASS: four new source modules compiled and kernel-replayed
