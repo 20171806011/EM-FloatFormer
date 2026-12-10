@@ -1,0 +1,91 @@
+{
+  "audit_version": "Oxford Radar RobotCar 2019 physical row-level Q12/Q20 intake v1",
+  "reviewed": "2026-12-10 UTC",
+  "result": "NO_GO_PHYSICAL",
+  "raw_or_held_data_bytes": 0,
+  "archive_opened": false,
+  "source_urls": {
+    "extension_paper": "https://arxiv.org/pdf/1909.01300v3",
+    "original_robotcar_paper": "https://ori.ox.ac.uk/media/6058/robotcar_ijrr.pdf",
+    "ticsync_paper": "https://www.robots.ox.ac.uk/~mobile/Papers/2011ICRA_arh.pdf",
+    "rtk_paper": "https://robotcar-dataset.robots.ox.ac.uk/images/RCD_RTK.pdf",
+    "official_home": "https://oxford-robotics-institute.github.io/radar-robotcar-dataset/",
+    "official_docs": "https://oxford-robotics-institute.github.io/radar-robotcar-dataset/documentation",
+    "official_registration": "https://oxford-robotics-institute.github.io/radar-robotcar-dataset/registration",
+    "official_downloads": "https://oxford-robotics-institute.github.io/radar-robotcar-dataset/downloads",
+    "official_traversal_index": "https://oxford-robotics-institute.github.io/radar-robotcar-dataset/datasets"
+  },
+  "sdk": {
+    "repository": "ori-mrg/robotcar-dataset-sdk",
+    "ref": "16ce3329223ca418fe5106277b91aea8d9b672b2",
+    "files": {
+      "python/radar.py": {
+        "git_blob": "b539964c40d80184ae2edbe3a010115c518a3b62",
+        "sha256": "016b64d9e32b86feba65860e374f1a500d83a18e47479a210f72dc8ee108ee26"
+      },
+      "matlab/LoadRadar.m": {
+        "git_blob": "984f514ce76bc3ea4cc1572ba96b9c0e539bf717",
+        "sha256": "c5f85ffdc22ac540a5059be194bc742f94f97106bd9dd7475d09834281f7621d"
+      },
+      "python/interpolate_poses.py": {
+        "git_blob": "a637d982e7c38bf904a3539b1449835a59a1eb12",
+        "sha256": "e365608277b82700d6599d29386b24c75cea1619b5072dbf98021a6dd0ae0aa0"
+      }
+    }
+  },
+  "traversal_metadata_only": [
+    {
+      "id": "2019-01-14-14-15-12-radar-oxford-10k",
+      "scale_um": 43200,
+      "radar_scan_count": 7780,
+      "listed_ins_hz": "50.00"
+    },
+    {
+      "id": "2019-01-17-14-03-00-radar-oxford-10k",
+      "scale_um": 43200,
+      "radar_scan_count": 8724,
+      "listed_ins_hz": "50.00"
+    },
+    {
+      "id": "2019-01-18-15-20-12-radar-oxford-10k",
+      "scale_um": 43200,
+      "radar_scan_count": 8283,
+      "listed_ins_hz": "49.99"
+    }
+  ],
+  "format": {
+    "row_timestamp_type": "int64 UNIX microseconds",
+    "azimuth_counter_type": "uint16",
+    "azimuth_encoder_ticks": 5600,
+    "valid_type": "uint8",
+    "sdk_accepts_valid_byte": 255,
+    "row_return_observable": "polar radar power, not coherent I/Q",
+    "scope": "Navtech CTS350-X Oxford Radar RobotCar release",
+    "radar_nominal_sweep_hz": 4,
+    "azimuths_per_sweep": 400,
+    "range_bins": 3768
+  },
+  "range_resolutions_um": {
+    "sdk_pinned": 43200,
+    "three_named_first_party_traversals": 43200,
+    "overview_and_extension_paper": 43800
+  },
+  "public_gate_evidence": {
+    "label_independent_radar_free": "separate_gps_ins_candidate",
+    "old_vs_new_timing_independent_bound": "not_found",
+    "label_motion_uncertainty_envelope": "not_registered",
+    "trajectory_independent_of_train_hold_graph": "not_audited",
+    "whole_traversal_prelocked": "not_registered"
+  },
+  "dataset_license": "CC BY-NC-SA 4.0; producer says intended for noncommercial academic use",
+  "held_selection": "None. Cited traversal pages are source checks, not a declared train/test split.",
+  "not_done": [
+    "registration",
+    "sample or archive download",
+    "read RF power or GPS/INS value",
+    "held reveal",
+    "policy/model inference",
+    "scoring",
+    "true live next measurement"
+  ]
+}
