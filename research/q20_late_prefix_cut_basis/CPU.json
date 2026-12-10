@@ -1,0 +1,36 @@
+{
+  "examples": {
+    "1,1,1,253": {
+      "scalar_alphabet": 281474976710656,
+      "scalar_bits": 48,
+      "two_axis_joint_bits": 96
+    },
+    "128,128": {
+      "scalar_alphabet": 8388481,
+      "scalar_bits": 23,
+      "two_axis_joint_bits": 46
+    },
+    "64,64,64,64": {
+      "scalar_alphabet": 49189100947746157761,
+      "scalar_bits": 66,
+      "two_axis_joint_bits": 131
+    },
+    "85,85,86": {
+      "scalar_alphabet": 23454109013206,
+      "scalar_bits": 45,
+      "two_axis_joint_bits": 89
+    }
+  },
+  "native": {
+    "blob": "b358a3359c88e73a2f71247db9d163f68be8c249",
+    "complete_wires": 5904,
+    "raw_edited_cut_identities": 13680,
+    "unaligned_same_wire_same_raw_cut_edited_delta": "-1/128"
+  },
+  "small": {
+    "levels": 2218,
+    "pointwise_transfers": 4452,
+    "profiles": 340,
+    "words": 11110
+  }
+}
