@@ -1,0 +1,80 @@
+[
+  {
+    "file": "log.txt",
+    "bytes": 2909,
+    "sha256": "ca68973a3ae780a7a0d5b09da86f91c58d12187123875d33729e4a83b8622868",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny_results_v1.3/cd605ea0981306693c9e19765a15801c776988dc/closed/STMicroelectronics/results/NUCLEO_L4R5ZI-P/kws/energy/log.txt"
+  },
+  {
+    "file": "results.txt",
+    "bytes": 1082,
+    "sha256": "e08435ad44acf2bf04944dd773ce7cbd17e099b5bf82c39ce05f7f4672bc3833",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny_results_v1.3/cd605ea0981306693c9e19765a15801c776988dc/closed/STMicroelectronics/results/NUCLEO_L4R5ZI-P/kws/energy/results.txt"
+  },
+  {
+    "file": "results.json",
+    "bytes": 722355,
+    "sha256": "b440ffb3fd66787282c4ea57e062dc5453b308d9c6dbf80263462dc389a2ac54",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny_results_v1.3/cd605ea0981306693c9e19765a15801c776988dc/closed/STMicroelectronics/results/NUCLEO_L4R5ZI-P/kws/energy/results.json"
+  },
+  {
+    "file": "hookup.pdf",
+    "bytes": 1132158,
+    "sha256": "1e188417d1701ada0ae34d808748b6a483f9285f1d0d1cf3a2609f0c82515dca",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny_results_v1.3/cd605ea0981306693c9e19765a15801c776988dc/closed/STMicroelectronics/systems/Energy-Hookup.pdf"
+  },
+  {
+    "file": "system.json",
+    "bytes": 1406,
+    "sha256": "94a545a41ba2106bcee0ca24b9d15a14d614dd0eea6eb6a119cac575d2c701dc",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny_results_v1.3/cd605ea0981306693c9e19765a15801c776988dc/closed/STMicroelectronics/systems/NUCLEO_L4R5ZI-P.json"
+  },
+  {
+    "file": "official_README.md",
+    "bytes": 21133,
+    "sha256": "b04d6c53d0bd15a615441bfcf7fd71e967dc8b512b8e71515428b4329f95ab2e",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/README.md"
+  },
+  {
+    "file": "official_main.py",
+    "bytes": 15804,
+    "sha256": "e218f46c09835fd92157a464bd5a803018b4d3977d9e347d8c31d3b9dc0c935c",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/main.py"
+  },
+  {
+    "file": "official_script.py",
+    "bytes": 20062,
+    "sha256": "dbb9059f167ee8a37d505edf4d5dadbd73dc620916d5677edd0a9dd0046de1bc",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/script.py"
+  },
+  {
+    "file": "official_runner_utils.py",
+    "bytes": 1223,
+    "sha256": "d55d4fecf21e7ea7239931337fcd0277db0e9ea9d8033f1a98577d045e809268",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/runner_utils.py"
+  },
+  {
+    "file": "official_devices_kws_ic_vww.yaml",
+    "bytes": 876,
+    "sha256": "855a9cb96db54d17995a1723d3dc79691d5486b92475ec7d193df0a5c5932ea4",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/devices_kws_ic_vww.yaml"
+  },
+  {
+    "file": "official_power_manager.py",
+    "bytes": 2747,
+    "sha256": "5b86e0ade4322da2341e61a0091c4dd4f8eab53ec956f6dae97f483df3812ed4",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/power_manager/power_manager.py"
+  },
+  {
+    "file": "official_power_manager_js220.py",
+    "bytes": 10104,
+    "sha256": "e2f8fadf15d44916ece497edcbcd9b04b6357c5c6e54d0ad3d63bab120444e18",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/power_manager/power_manager_js220.py"
+  },
+  {
+    "file": "official_power_manager_lpm.py",
+    "bytes": 21552,
+    "sha256": "6ed1181bf80bbf143a8c261623762ebbca6360c24e40a493b7bf25ea136e195b",
+    "url": "https://raw.githubusercontent.com/mlcommons/tiny/904de6f8652d97a9e1ff73a050aab6b0335457f4/benchmark/runner/power_manager/power_manager_lpm.py"
+  }
+]

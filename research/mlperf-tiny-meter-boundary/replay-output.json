@@ -1,0 +1,138 @@
+{
+  "trials": [
+    {
+      "trial": 0,
+      "filename": "tst_000000_Stop_7.bin",
+      "events": [
+        [
+          "00",
+          2068
+        ],
+        [
+          "01",
+          4042
+        ],
+        [
+          "02",
+          14928
+        ]
+      ],
+      "n_samples": 15044,
+      "measured_iterations": 250,
+      "warmups": 1,
+      "elapsed_s": "10.886",
+      "active_uJ": "357855.49000000",
+      "mean_mW": "32.873001",
+      "active_uJ_per_inf": "1431.42196000",
+      "full_capture_uJ": "431195.815000000",
+      "pre_uJ": "71285.255000000",
+      "post_uJ": "2055.07000000",
+      "full_divided_by_250_uJ": "1724.783260000"
+    },
+    {
+      "trial": 1,
+      "filename": "tst_000001_Left_2.bin",
+      "events": [
+        [
+          "03",
+          1780
+        ],
+        [
+          "04",
+          12659
+        ]
+      ],
+      "n_samples": 12771,
+      "measured_iterations": 250,
+      "warmups": 1,
+      "elapsed_s": "10.879",
+      "active_uJ": "357667.03000000",
+      "mean_mW": "32.876830",
+      "active_uJ_per_inf": "1430.66812000",
+      "full_capture_uJ": "405362.84000000",
+      "pre_uJ": "45746.04000000",
+      "post_uJ": "1949.77000000",
+      "full_divided_by_250_uJ": "1621.45136000"
+    },
+    {
+      "trial": 2,
+      "filename": "tst_000002_Right_6.bin",
+      "events": [
+        [
+          "05",
+          1782
+        ],
+        [
+          "06",
+          12655
+        ]
+      ],
+      "n_samples": 12766,
+      "measured_iterations": 250,
+      "warmups": 1,
+      "elapsed_s": "10.873",
+      "active_uJ": "357475.43000000",
+      "mean_mW": "32.877350",
+      "active_uJ_per_inf": "1429.90172000",
+      "full_capture_uJ": "404928.40000000",
+      "pre_uJ": "45522.42000000",
+      "post_uJ": "1930.55000000",
+      "full_divided_by_250_uJ": "1619.71360000"
+    },
+    {
+      "trial": 3,
+      "filename": "tst_000003_Up_8.bin",
+      "events": [
+        [
+          "07",
+          1797
+        ],
+        [
+          "08",
+          12687
+        ]
+      ],
+      "n_samples": 12798,
+      "measured_iterations": 250,
+      "warmups": 1,
+      "elapsed_s": "10.89",
+      "active_uJ": "357824.65000000",
+      "mean_mW": "32.858095",
+      "active_uJ_per_inf": "1431.29860000",
+      "full_capture_uJ": "405998.66000000",
+      "pre_uJ": "46246.13000000",
+      "post_uJ": "1927.88000000",
+      "full_divided_by_250_uJ": "1623.99464000"
+    },
+    {
+      "trial": 4,
+      "filename": "tst_000004_On_5.bin",
+      "events": [
+        [
+          "09",
+          1789
+        ],
+        [
+          "10",
+          12654
+        ]
+      ],
+      "n_samples": 12767,
+      "measured_iterations": 250,
+      "warmups": 1,
+      "elapsed_s": "10.865",
+      "active_uJ": "357414.78000000",
+      "mean_mW": "32.895976",
+      "active_uJ_per_inf": "1429.65912000",
+      "full_capture_uJ": "405397.06000000",
+      "pre_uJ": "46012.28000000",
+      "post_uJ": "1970.00000000",
+      "full_divided_by_250_uJ": "1621.58824000"
+    }
+  ],
+  "exact_active_median_uJ_per_inf": "1430.66812000",
+  "median_capture_divided_by_250_uJ": "1621.58824000",
+  "capture_vs_active_ratio_of_medians_pct": "13.344822",
+  "trial0_first_two_instead_of_last_two_uJ_divided_by_250": "201.34496000",
+  "exact_total_energy_matches": 5
+}
