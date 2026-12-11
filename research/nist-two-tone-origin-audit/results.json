@@ -1,0 +1,338 @@
+{
+  "bin_width_hz": 19.073486328125,
+  "calibration_files_sha256": {
+    "measurement_space_50Omega_term.json": "bb0d0f8e685be727ec169a32c3400ea30936f0f0355ba007ddea7aa8401e7d26",
+    "measurement_space_fundemental.json": "89f8b359de807a01f1d6cb9fc4c6da4dfd6ad8d29f3903ed68a8b120fa09173f",
+    "measurement_space_imd3_imd2.json": "c480ddfcba32084b9c26d137fb7c9d71a9293fbbe9fd4fd3df63ab617686d047",
+    "sdr0.json": "596ef7cd6fc3b7a07086aef3bb0a8db13403ac44e4cf16ba0ad3d37618bdc391"
+  },
+  "captures": {
+    "direct": {
+      "full": {
+        "direct": {
+          "above_local_median_db": 12.974,
+          "narrow_db_au": -108.344,
+          "peak_db_au": -105.53,
+          "peak_hz": 1000823.975
+        },
+        "mirror": {
+          "above_local_median_db": 3.758,
+          "narrow_db_au": -118.439,
+          "peak_db_au": -117.024,
+          "peak_hz": -999202.728
+        },
+        "product": {
+          "above_local_median_db": 14.139,
+          "narrow_db_au": -108.191,
+          "peak_db_au": -104.346,
+          "peak_hz": 1001110.077
+        },
+        "segments": 19
+      },
+      "halves": [
+        {
+          "direct": {
+            "above_local_median_db": 13.658,
+            "narrow_db_au": -116.207,
+            "peak_db_au": -106.383,
+            "peak_hz": 1000995.636
+          },
+          "mirror": {
+            "above_local_median_db": 4.407,
+            "narrow_db_au": -118.237,
+            "peak_db_au": -116.561,
+            "peak_hz": -999202.728
+          },
+          "product": {
+            "above_local_median_db": 14.831,
+            "narrow_db_au": -116.966,
+            "peak_db_au": -105.217,
+            "peak_hz": 1001110.077
+          },
+          "segments": 9
+        },
+        {
+          "direct": {
+            "above_local_median_db": 14.771,
+            "narrow_db_au": -89.141,
+            "peak_db_au": -87.79,
+            "peak_hz": 1000995.636
+          },
+          "mirror": {
+            "above_local_median_db": 5.352,
+            "narrow_db_au": -118.136,
+            "peak_db_au": -115.399,
+            "peak_hz": -1000728.607
+          },
+          "product": {
+            "above_local_median_db": 14.933,
+            "narrow_db_au": -88.899,
+            "peak_db_au": -87.629,
+            "peak_hz": 1001071.93
+          },
+          "segments": 9
+        }
+      ],
+      "member": "fundemental/test_0.bin",
+      "parameters": {
+        "index": 0,
+        "nisg_0_freq": 702500000.0,
+        "nisg_0_power": -30.0,
+        "nisg_1_freq": 702000000.0,
+        "nisg_1_power": -1000.0,
+        "powermeter_0_power": -30.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -30.0
+      },
+      "samples": 5000000,
+      "sha256": "82c5e55b8bf8bb999029774d72c8a2459cb1f3511bfdf1a3df828d390157ac17"
+    },
+    "terminated": {
+      "full": {
+        "direct": {
+          "above_local_median_db": 1.922,
+          "narrow_db_au": -120.858,
+          "peak_db_au": -119.193,
+          "peak_hz": 999774.933
+        },
+        "mirror": {
+          "above_local_median_db": 1.948,
+          "narrow_db_au": -120.368,
+          "peak_db_au": -119.199,
+          "peak_hz": -1000022.888
+        },
+        "product": {
+          "above_local_median_db": 1.908,
+          "narrow_db_au": -120.787,
+          "peak_db_au": -119.193,
+          "peak_hz": 999774.933
+        },
+        "segments": 19
+      },
+      "halves": [
+        {
+          "direct": {
+            "above_local_median_db": 3.152,
+            "narrow_db_au": -120.651,
+            "peak_db_au": -118.076,
+            "peak_hz": 1000690.46
+          },
+          "mirror": {
+            "above_local_median_db": 3.537,
+            "narrow_db_au": -119.979,
+            "peak_db_au": -117.672,
+            "peak_hz": -1000022.888
+          },
+          "product": {
+            "above_local_median_db": 3.104,
+            "narrow_db_au": -120.152,
+            "peak_db_au": -118.076,
+            "peak_hz": 1000690.46
+          },
+          "segments": 9
+        },
+        {
+          "direct": {
+            "above_local_median_db": 2.847,
+            "narrow_db_au": -121.001,
+            "peak_db_au": -118.398,
+            "peak_hz": 1000194.55
+          },
+          "mirror": {
+            "above_local_median_db": 2.635,
+            "narrow_db_au": -120.505,
+            "peak_db_au": -118.752,
+            "peak_hz": -1001052.856
+          },
+          "product": {
+            "above_local_median_db": 2.851,
+            "narrow_db_au": -118.739,
+            "peak_db_au": -118.398,
+            "peak_hz": 1000194.55
+          },
+          "segments": 9
+        }
+      ],
+      "member": "50_omega_term/test_0.bin",
+      "parameters": {
+        "index": 0,
+        "nisg_0_freq": 702500000.0,
+        "nisg_0_power": -1000.0,
+        "nisg_1_freq": 702000000.0,
+        "nisg_1_power": -1000.0,
+        "powermeter_0_power": -30.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -30.0
+      },
+      "samples": 4999680,
+      "sha256": "4b4417153ba505c2272f4b6510fc577fb0b743792b1fac0f16341df4ebbccf40"
+    },
+    "two_high": {
+      "full": {
+        "direct": {
+          "above_local_median_db": 1.946,
+          "narrow_db_au": -120.624,
+          "peak_db_au": -119.082,
+          "peak_hz": 999832.153
+        },
+        "mirror": {
+          "above_local_median_db": 2.389,
+          "narrow_db_au": -119.553,
+          "peak_db_au": -118.749,
+          "peak_hz": -999336.243
+        },
+        "product": {
+          "above_local_median_db": 1.956,
+          "narrow_db_au": -119.245,
+          "peak_db_au": -119.082,
+          "peak_hz": 999832.153
+        },
+        "segments": 19
+      },
+      "halves": [
+        {
+          "direct": {
+            "above_local_median_db": 3.074,
+            "narrow_db_au": -120.974,
+            "peak_db_au": -118.146,
+            "peak_hz": 999832.153
+          },
+          "mirror": {
+            "above_local_median_db": 3.664,
+            "narrow_db_au": -119.226,
+            "peak_db_au": -117.587,
+            "peak_hz": -999336.243
+          },
+          "product": {
+            "above_local_median_db": 4.18,
+            "narrow_db_au": -118.573,
+            "peak_db_au": -117.077,
+            "peak_hz": 1001071.93
+          },
+          "segments": 9
+        },
+        {
+          "direct": {
+            "above_local_median_db": 2.601,
+            "narrow_db_au": -118.984,
+            "peak_db_au": -118.612,
+            "peak_hz": 999565.125
+          },
+          "mirror": {
+            "above_local_median_db": 2.693,
+            "narrow_db_au": -118.661,
+            "peak_db_au": -118.51,
+            "peak_hz": -999336.243
+          },
+          "product": {
+            "above_local_median_db": 2.569,
+            "narrow_db_au": -120.627,
+            "peak_db_au": -118.612,
+            "peak_hz": 999565.125
+          },
+          "segments": 9
+        }
+      ],
+      "member": "2f1-f2/test_14.bin",
+      "parameters": {
+        "index": 14,
+        "nisg_0_freq": 1702500000.0,
+        "nisg_0_power": -6.0,
+        "nisg_1_freq": 2702499877.9222364,
+        "nisg_1_power": -6.0,
+        "powermeter_0_power": -3.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -3.0
+      },
+      "samples": 5000000,
+      "sha256": "81e01e307b87f544eefc1cc9b9f6cad105bb0b189b3c55075edadf6a80b7493a"
+    },
+    "two_low": {
+      "full": {
+        "direct": {
+          "above_local_median_db": 2.357,
+          "narrow_db_au": -120.169,
+          "peak_db_au": -118.871,
+          "peak_hz": 999526.978
+        },
+        "mirror": {
+          "above_local_median_db": 2.184,
+          "narrow_db_au": -119.811,
+          "peak_db_au": -119.041,
+          "peak_hz": -1000900.269
+        },
+        "product": {
+          "above_local_median_db": 2.355,
+          "narrow_db_au": -120.826,
+          "peak_db_au": -118.871,
+          "peak_hz": 999526.978
+        },
+        "segments": 19
+      },
+      "halves": [
+        {
+          "direct": {
+            "above_local_median_db": 3.837,
+            "narrow_db_au": -120.089,
+            "peak_db_au": -117.509,
+            "peak_hz": 999412.537
+          },
+          "mirror": {
+            "above_local_median_db": 3.102,
+            "narrow_db_au": -119.939,
+            "peak_db_au": -118.291,
+            "peak_hz": -1000900.269
+          },
+          "product": {
+            "above_local_median_db": 3.827,
+            "narrow_db_au": -119.84,
+            "peak_db_au": -117.509,
+            "peak_hz": 999412.537
+          },
+          "segments": 9
+        },
+        {
+          "direct": {
+            "above_local_median_db": 2.571,
+            "narrow_db_au": -119.157,
+            "peak_db_au": -118.616,
+            "peak_hz": 1000671.387
+          },
+          "mirror": {
+            "above_local_median_db": 3.968,
+            "narrow_db_au": -119.834,
+            "peak_db_au": -117.336,
+            "peak_hz": -999717.712
+          },
+          "product": {
+            "above_local_median_db": 2.557,
+            "narrow_db_au": -120.285,
+            "peak_db_au": -118.616,
+            "peak_hz": 1000671.387
+          },
+          "segments": 9
+        }
+      ],
+      "member": "2f1-f2/test_0.bin",
+      "parameters": {
+        "index": 0,
+        "nisg_0_freq": 1702500000.0,
+        "nisg_0_power": -21.0,
+        "nisg_1_freq": 2702499877.9222364,
+        "nisg_1_power": -21.0,
+        "powermeter_0_power": -18.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -18.0
+      },
+      "samples": 5000000,
+      "sha256": "8858dcdb842d488bcd50b3e04f70deef06cdc50795b9df3d1d35b97ef5229f7e"
+    }
+  },
+  "format": "GNU Radio complex float32 I,Q little endian",
+  "sample_rate_hz": 5000000.0,
+  "segment_samples": 262144
+}

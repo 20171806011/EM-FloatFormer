@@ -1,0 +1,228 @@
+{
+  "bin_hz": 19.073486328125,
+  "calibration_measured_peak_hz": 1001701.3549804688,
+  "calibration_nominal_baseband_hz": 1000000.0,
+  "calibrator": "fundemental/test_0.bin",
+  "calibrator_sha256": "82c5e55b8bf8bb999029774d72c8a2459cb1f3511bfdf1a3df828d390157ac17",
+  "files": {
+    "control_low": {
+      "halves": [
+        {
+          "above_local_median_db": 3.817,
+          "peak_db_au": -117.53,
+          "peak_hz": 1001739.502,
+          "rank_among_positive_bins_above_20khz": 979
+        },
+        {
+          "above_local_median_db": 4.175,
+          "peak_db_au": -117.032,
+          "peak_hz": 1002197.266,
+          "rank_among_positive_bins_above_20khz": 494
+        }
+      ],
+      "member": "2f1-f2/test_0.bin",
+      "mirror": {
+        "above_local_median_db": 2.225,
+        "peak_db_au": -118.964,
+        "peak_hz": -1002178.192,
+        "rank_among_positive_bins_above_20khz": null
+      },
+      "parameters": {
+        "index": 0,
+        "nisg_0_freq": 1702500000.0,
+        "nisg_0_power": -21.0,
+        "nisg_1_freq": 2702499877.9222364,
+        "nisg_1_power": -21.0,
+        "powermeter_0_power": -18.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -18.0
+      },
+      "passes_both_halves": false,
+      "positive": {
+        "above_local_median_db": 2.782,
+        "peak_db_au": -118.475,
+        "peak_hz": 1001701.355,
+        "rank_among_positive_bins_above_20khz": 1646
+      },
+      "samples": 5000000,
+      "sha256": "8858dcdb842d488bcd50b3e04f70deef06cdc50795b9df3d1d35b97ef5229f7e"
+    },
+    "exploratory_high": {
+      "halves": [
+        {
+          "above_local_median_db": 38.338,
+          "peak_db_au": -82.955,
+          "peak_hz": 1001529.694,
+          "rank_among_positive_bins_above_20khz": 1
+        },
+        {
+          "above_local_median_db": 38.63,
+          "peak_db_au": -82.6,
+          "peak_hz": 1001529.694,
+          "rank_among_positive_bins_above_20khz": 1
+        }
+      ],
+      "member": "2f1-f2/test_14.bin",
+      "mirror": {
+        "above_local_median_db": 31.204,
+        "peak_db_au": -89.89,
+        "peak_hz": -1001529.694,
+        "rank_among_positive_bins_above_20khz": null
+      },
+      "parameters": {
+        "index": 14,
+        "nisg_0_freq": 1702500000.0,
+        "nisg_0_power": -6.0,
+        "nisg_1_freq": 2702499877.9222364,
+        "nisg_1_power": -6.0,
+        "powermeter_0_power": -3.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -3.0
+      },
+      "passes_both_halves": true,
+      "positive": {
+        "above_local_median_db": 38.361,
+        "peak_db_au": -82.741,
+        "peak_hz": 1001529.694,
+        "rank_among_positive_bins_above_20khz": 1
+      },
+      "samples": 5000000,
+      "sha256": "81e01e307b87f544eefc1cc9b9f6cad105bb0b189b3c55075edadf6a80b7493a"
+    },
+    "holdout_11": {
+      "halves": [
+        {
+          "above_local_median_db": 31.383,
+          "peak_db_au": -89.95,
+          "peak_hz": 1001529.694,
+          "rank_among_positive_bins_above_20khz": 1
+        },
+        {
+          "above_local_median_db": 31.501,
+          "peak_db_au": -89.681,
+          "peak_hz": 1001529.694,
+          "rank_among_positive_bins_above_20khz": 1
+        }
+      ],
+      "member": "2f1-f2/test_11.bin",
+      "mirror": {
+        "above_local_median_db": 26.27,
+        "peak_db_au": -94.909,
+        "peak_hz": -1001529.694,
+        "rank_among_positive_bins_above_20khz": null
+      },
+      "parameters": {
+        "index": 11,
+        "nisg_0_freq": 1702500000.0,
+        "nisg_0_power": -8.0,
+        "nisg_1_freq": 2702499877.9222364,
+        "nisg_1_power": -8.0,
+        "powermeter_0_power": -5.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -5.0
+      },
+      "passes_both_halves": true,
+      "positive": {
+        "above_local_median_db": 31.331,
+        "peak_db_au": -89.824,
+        "peak_hz": 1001529.694,
+        "rank_among_positive_bins_above_20khz": 1
+      },
+      "samples": 5000000,
+      "sha256": "0b60874af0716241423cf7e8aef818abfed75ccf7f9163d699cc36d4837efd37"
+    },
+    "holdout_12": {
+      "halves": [
+        {
+          "above_local_median_db": 31.492,
+          "peak_db_au": -89.904,
+          "peak_hz": 1001529.694,
+          "rank_among_positive_bins_above_20khz": 1
+        },
+        {
+          "above_local_median_db": 31.716,
+          "peak_db_au": -89.611,
+          "peak_hz": 1001529.694,
+          "rank_among_positive_bins_above_20khz": 1
+        }
+      ],
+      "member": "2f1-f2/test_12.bin",
+      "mirror": {
+        "above_local_median_db": 26.796,
+        "peak_db_au": -94.419,
+        "peak_hz": -1001529.694,
+        "rank_among_positive_bins_above_20khz": null
+      },
+      "parameters": {
+        "index": 12,
+        "nisg_0_freq": 1702500000.0,
+        "nisg_0_power": -8.0,
+        "nisg_1_freq": 2702499877.9222364,
+        "nisg_1_power": -8.0,
+        "powermeter_0_power": -5.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -5.0
+      },
+      "passes_both_halves": true,
+      "positive": {
+        "above_local_median_db": 31.539,
+        "peak_db_au": -89.672,
+        "peak_hz": 1001529.694,
+        "rank_among_positive_bins_above_20khz": 1
+      },
+      "samples": 5000000,
+      "sha256": "b6873a04b6f3ae615247c68f156945a172e57db5ed51053486f4d33834e4a011"
+    },
+    "term": {
+      "halves": [
+        {
+          "above_local_median_db": 3.51,
+          "peak_db_au": -117.67,
+          "peak_hz": 1002140.045,
+          "rank_among_positive_bins_above_20khz": 1215
+        },
+        {
+          "above_local_median_db": 2.925,
+          "peak_db_au": -118.308,
+          "peak_hz": 1002349.854,
+          "rank_among_positive_bins_above_20khz": 2914
+        }
+      ],
+      "member": "50_omega_term/test_0.bin",
+      "mirror": {
+        "above_local_median_db": 1.914,
+        "peak_db_au": -119.229,
+        "peak_hz": -1002025.604,
+        "rank_among_positive_bins_above_20khz": null
+      },
+      "parameters": {
+        "index": 0,
+        "nisg_0_freq": 702500000.0,
+        "nisg_0_power": -1000.0,
+        "nisg_1_freq": 702000000.0,
+        "nisg_1_power": -1000.0,
+        "powermeter_0_power": -30.0,
+        "sdr0_center_freq": 701500000.0,
+        "sdr0_gain": 15.0,
+        "sdr0_power": -30.0
+      },
+      "passes_both_halves": false,
+      "positive": {
+        "above_local_median_db": 2.01,
+        "peak_db_au": -119.118,
+        "peak_hz": 1002140.045,
+        "rank_among_positive_bins_above_20khz": 4304
+      },
+      "samples": 4999680,
+      "sha256": "4b4417153ba505c2272f4b6510fc577fb0b743792b1fac0f16341df4ebbccf40"
+    }
+  },
+  "gate_center_hz": 1001823.4327440262,
+  "gate_half_width_hz": 750,
+  "offset_hz": 1701.35498046875,
+  "uncorrected_product_hz": 1000122.0777635574
+}
