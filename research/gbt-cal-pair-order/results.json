@@ -1,0 +1,192 @@
+{
+  "files": [
+    {
+      "bytes": 10558080,
+      "sha256": "36780935fdb4912150087b38b8f5889313c4661ce202c7e86c16cd75b8347f69",
+      "source": "testdata/TGBT21A_501_11/NGC2782/TGBT21A_501_11_NGC2782.raw.vegas.A.fits",
+      "split": "dev",
+      "stats": {
+        "adjacent_switch_opposite_same_path_ignoring_date": 40,
+        "adjacent_switch_same_date": 40,
+        "both_orders": {
+          "median_hits": 80,
+          "median_ties": 0,
+          "presentations": 80,
+          "slot_hits": 40
+        },
+        "cal_inventory": {
+          "F": 40,
+          "T": 40
+        },
+        "dates": [
+          "2021-02-10"
+        ],
+        "distinct_eligible_integration_timestamps": 4,
+        "duration_s_range": [
+          1.999285,
+          1.999285
+        ],
+        "eligible_pairs": 40,
+        "exposure_s_range": [
+          1.9671294689178467,
+          1.9769161939620972
+        ],
+        "first_on": 0,
+        "frontend": [
+          "Rcvr1_2"
+        ],
+        "group_sizes": {
+          "2": 40
+        },
+        "groups": 40,
+        "median_hits": 40,
+        "median_misses": 0,
+        "median_ties": 0,
+        "offset_positions_range": [
+          1,
+          1
+        ],
+        "order_hits": 40,
+        "order_rule_is_first_on": false,
+        "rejected_rows": {},
+        "rows": 80,
+        "same_DATE_OBS_for_eligible": 40,
+        "same_scan_timestamp_field": 40,
+        "scans": [
+          156,
+          157,
+          158,
+          159
+        ],
+        "stored_channels": [
+          32768
+        ]
+      }
+    },
+    {
+      "bytes": 5362560,
+      "sha256": "32d0189af94fea96763526a09d1576cbe700dd3de13a16b53c43f7cb3b4c06d4",
+      "source": "testdata/AGBT06C_035_01/AGBT06C_035_01.raw.acs/AGBT06C_035_01.raw.acs.fits",
+      "split": "held",
+      "stats": {
+        "adjacent_switch_opposite_same_path_ignoring_date": 80,
+        "adjacent_switch_same_date": 80,
+        "both_orders": {
+          "median_hits": 160,
+          "median_ties": 0,
+          "presentations": 160,
+          "slot_hits": 80
+        },
+        "cal_inventory": {
+          "F": 80,
+          "T": 80
+        },
+        "dates": [
+          "2006-10-14"
+        ],
+        "distinct_eligible_integration_timestamps": 10,
+        "duration_s_range": [
+          15.014999999999999,
+          15.014999999999999
+        ],
+        "eligible_pairs": 80,
+        "exposure_s_range": [
+          14.493029594421387,
+          14.639424324035645
+        ],
+        "first_on": 80,
+        "frontend": [
+          "Rcvr18_26"
+        ],
+        "group_sizes": {
+          "2": 80
+        },
+        "groups": 80,
+        "median_hits": 80,
+        "median_misses": 0,
+        "median_ties": 0,
+        "offset_positions_range": [
+          1,
+          1
+        ],
+        "order_hits": 0,
+        "order_rule_is_first_on": false,
+        "rejected_rows": {},
+        "rows": 160,
+        "same_DATE_OBS_for_eligible": 80,
+        "same_scan_timestamp_field": 80,
+        "scans": [
+          38,
+          39
+        ],
+        "stored_channels": [
+          8192
+        ]
+      }
+    },
+    {
+      "bytes": 4066560,
+      "sha256": "fed0f27227acfb141f01a3ae0ade0e19f06b11c2689d562793fe63bddfe87a9a",
+      "source": "testdata/AGBT17B_456_03/AGBT17B_456_03.raw.vegas.testtrim.fits",
+      "split": "held",
+      "stats": {
+        "adjacent_switch_opposite_same_path_ignoring_date": 0,
+        "adjacent_switch_same_date": 0,
+        "both_orders": {
+          "median_hits": 0,
+          "median_ties": 0,
+          "presentations": 0,
+          "slot_hits": 0
+        },
+        "cal_inventory": {
+          "F": 61
+        },
+        "dates": [
+          "2018-04-12"
+        ],
+        "distinct_eligible_integration_timestamps": 0,
+        "duration_s_range": null,
+        "eligible_pairs": 0,
+        "exposure_s_range": null,
+        "first_on": 0,
+        "frontend": [
+          "RcvrArray75_115"
+        ],
+        "group_sizes": {
+          "1": 61
+        },
+        "groups": 61,
+        "median_hits": 0,
+        "median_misses": 0,
+        "median_ties": 0,
+        "offset_positions_range": null,
+        "order_hits": 0,
+        "order_rule_is_first_on": false,
+        "rejected_rows": {
+          "not_two_group_size_1": 61
+        },
+        "rows": 61,
+        "same_DATE_OBS_for_eligible": 0,
+        "same_scan_timestamp_field": 0,
+        "scans": [
+          20
+        ],
+        "stored_channels": [
+          16384
+        ]
+      }
+    }
+  ],
+  "pairing_keys": [
+    "DATE-OBS",
+    "SCAN",
+    "IFNUM",
+    "PLNUM",
+    "FDNUM",
+    "SIG",
+    "SUBREF_STATE",
+    "SAMPLER",
+    "FRONTEND"
+  ],
+  "source_git_commit": "5e1d3cdf2530fa32a76177fb76b28c27e95f48be"
+}
