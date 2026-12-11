@@ -1,0 +1,62 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o Deficiency.olean Deficiency.lean
+'AddressAudit.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.weight_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.posterior_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.entropy_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.cross_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.φ_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.entropy_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.potential_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.exists_face_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.mass_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.perturb_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.φ_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.perturb_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.gain_zero_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.φ_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.gain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.active_or_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.active_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.realize_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.fixed_route_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.route_family_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Deficiency
+Deficiency: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o RouteRealization.olean RouteRealization.lean
+'AddressAudit.prune_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.kernel_to_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.lift_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.diagram_to_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.risk_from_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.no_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.causal_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker RouteRealization
+RouteRealization: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o CellCapacity.olean CellCapacity.lean
+'AddressAudit.size_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.equal_in_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.posterior_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.equalizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.fixed_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.uniform_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker CellCapacity
+CellCapacity: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o ThreeAddresses.olean ThreeAddresses.lean
+'AddressAudit.size_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.three_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.three_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.cycle_diagram' depends on axioms: [propext, Quot.sound]
+'AddressAudit.cycle_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.cycle_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.three_dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.one_partition' depends on axioms: [propext, Quot.sound]
+'AddressAudit.latch_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.three_latched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddressAudit.three_risks' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker ThreeAddresses
+ThreeAddresses: checked

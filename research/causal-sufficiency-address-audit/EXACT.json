@@ -1,0 +1,48 @@
+{
+  "exact_rotations_k_through_32": 528,
+  "sample_period_and_bill": {
+    "10/6": [
+      5,
+      160
+    ],
+    "3/2": [
+      3,
+      12
+    ],
+    "5/2": [
+      5,
+      540
+    ],
+    "6/4": [
+      3,
+      24
+    ],
+    "8/3": [
+      4,
+      432
+    ]
+  },
+  "three_address": {
+    "error_saved": "5/408",
+    "latch_bill_counts": {
+      "17": 6,
+      "81": 2
+    },
+    "latch_error": "8/17",
+    "latch_hit": "1/17",
+    "rewrite_error": "11/24",
+    "rewrite_hit": "1/12",
+    "uniform_equalizers_at_cap": 48,
+    "unrestricted_diagrams": 512,
+    "volume_ties": 216
+  },
+  "two_round": {
+    "diagrams": 22964,
+    "eight_addresses_two_cells_bills": {
+      "1+7": 26,
+      "4+4": 16,
+      "blank": 32
+    },
+    "restricted_menus": 2924
+  }
+}
