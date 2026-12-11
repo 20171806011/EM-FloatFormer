@@ -1,0 +1,5 @@
+'Audit.signed_cross_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.same_label_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.different_label_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.uniform_mixture_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.detectable_moment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
