@@ -1,0 +1,227 @@
+{
+  "geometry": {
+    "covers_all_six": 50,
+    "exactly_one_easy_when_feasible": 30,
+    "physical_readers": 4900,
+    "two_easy_but_failed_all_six": 216
+  },
+  "private": {
+    "frontier_examples": [
+      {
+        "d": 1,
+        "deterministic_write_states": 5,
+        "private_achievable_error": "1/6",
+        "private_states": 5
+      },
+      {
+        "d": 2,
+        "deterministic_write_states": 9,
+        "private_achievable_error": "3/14",
+        "private_states": 7
+      },
+      {
+        "d": 3,
+        "deterministic_write_states": 17,
+        "private_achievable_error": "5/22",
+        "private_states": 9
+      },
+      {
+        "d": 4,
+        "deterministic_write_states": 33,
+        "private_achievable_error": "7/30",
+        "private_states": 11
+      },
+      {
+        "d": 5,
+        "deterministic_write_states": 65,
+        "private_achievable_error": "9/38",
+        "private_states": 13
+      },
+      {
+        "d": 6,
+        "deterministic_write_states": 129,
+        "private_achievable_error": "11/46",
+        "private_states": 15
+      },
+      {
+        "d": 7,
+        "deterministic_write_states": 257,
+        "private_achievable_error": "13/54",
+        "private_states": 17
+      },
+      {
+        "d": 8,
+        "deterministic_write_states": 513,
+        "private_achievable_error": "15/62",
+        "private_states": 19
+      },
+      {
+        "d": 9,
+        "deterministic_write_states": 1025,
+        "private_achievable_error": "17/70",
+        "private_states": 21
+      },
+      {
+        "d": 10,
+        "deterministic_write_states": 2049,
+        "private_achievable_error": "19/78",
+        "private_states": 23
+      }
+    ],
+    "words": 2046,
+    "world_challenge_bit_checks": 110604
+  },
+  "seed_law": {
+    "balanced": 3560,
+    "heavy": 1284,
+    "seed_vectors": 4844
+  },
+  "shared": {
+    "all_nonempty_codebooks": 65808,
+    "budget_checks": 82,
+    "per_input_checks": 10680,
+    "rate_distortion": [
+      {
+        "D_from_one_center": [
+          1,
+          0
+        ],
+        "d": 1,
+        "errors_from_K3": [
+          "1/6",
+          "1/6",
+          "1/12",
+          "0"
+        ]
+      },
+      {
+        "D_from_one_center": [
+          4,
+          2,
+          1,
+          0
+        ],
+        "d": 2,
+        "errors_from_K3": [
+          "1/6",
+          "1/6",
+          "1/6",
+          "1/8",
+          "5/48",
+          "1/12",
+          "1/16",
+          "1/24",
+          "1/48",
+          "0"
+        ]
+      },
+      {
+        "D_from_one_center": [
+          12,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "d": 3,
+        "errors_from_K3": [
+          "1/6",
+          "1/6",
+          "1/6",
+          "1/8",
+          "17/144",
+          "1/9",
+          "5/48",
+          "7/72",
+          "13/144",
+          "1/12",
+          "11/144",
+          "5/72",
+          "1/16",
+          "1/18",
+          "7/144",
+          "1/24",
+          "5/144",
+          "1/36",
+          "1/48",
+          "1/72",
+          "1/144",
+          "0"
+        ]
+      },
+      {
+        "D_from_one_center": [
+          32,
+          20,
+          16,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "d": 4,
+        "errors_from_K3": [
+          "1/6",
+          "1/6",
+          "1/6",
+          "5/32",
+          "7/48",
+          "13/96",
+          "1/8",
+          "11/96",
+          "5/48",
+          "3/32",
+          "35/384",
+          "17/192",
+          "11/128",
+          "1/12",
+          "31/384",
+          "5/64",
+          "29/384",
+          "7/96",
+          "9/128",
+          "13/192",
+          "25/384",
+          "1/16",
+          "23/384",
+          "11/192",
+          "7/128",
+          "5/96",
+          "19/384",
+          "3/64",
+          "17/384",
+          "1/24",
+          "5/128",
+          "7/192",
+          "13/384",
+          "1/32",
+          "11/384",
+          "5/192",
+          "3/128",
+          "1/48",
+          "7/384",
+          "1/64",
+          "5/384",
+          "1/96",
+          "1/128",
+          "1/192",
+          "1/384",
+          "0"
+        ]
+      }
+    ],
+    "seed_input_interactions": 1815696
+  }
+}
