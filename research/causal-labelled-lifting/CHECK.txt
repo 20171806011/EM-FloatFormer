@@ -1,0 +1,2 @@
+leanchecker Labelled: exit 0
+leanchecker Gauge: exit 0
