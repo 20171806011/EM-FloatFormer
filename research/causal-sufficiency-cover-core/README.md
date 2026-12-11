@@ -1,0 +1,48 @@
+# Causal sufficiency, first exact case: knowing where a useful observation is possible
+
+This is a **scoped first theorem**, not the proposed Universal Causal Sufficiency and Realization Theorem in full. It distinguishes a law of answer values from a law of **labelled experimental capabilities**. Even if every history induces the same answer law and the same minimum number of reads with full history, compressing the history can remove the ability to find a useful read.
+
+## Model
+
+Let H be finite nonempty old histories and A a finite action menu. The old encoder sees h in H. Afterwards a fresh hidden bit b is drawn; both values are possible at every h (and for a posterior comparison it can be independent fair). With no old reread, a physical action a reveals b if h belongs to its capability set S_a, otherwise it returns one explicit erasure symbol. The erasure does not depend on b and is not a transport failure. States, actions and history supports are public, but the current h has no side channel. All observed responses within a run refer to the **same** b. The decoder may adapt, stop early, and compute without cost. It must answer b exactly in every world using at most r reads. It need not name a provably optimal request before experimenting. Persistent memory budget is m possible labels before the future starts; computation and in-query workspace are unpriced in this theorem.
+
+### Exact structure, including adaptive reads
+
+For any block C of histories represented by one cache label, a zero-error causal decision rule with the read budget exists **if and only if** a list of at most r capability sets covers C. Take the all-erasure history of the prospective decision rule. Until the union of its actions covers C, this history is realizable in an uncovered old state for **both** b values. The rule cannot stop correctly there. Consequently its first r actions along that branch, or the shorter prefix up to coverage, must cover C. Conversely, use a covering list and stop at the first non-erasure. This proves necessity without enumerating policy trees; outcome-dependent choices after the first non-erasure cannot add power to this exact feasibility question. Randomized zero-error policies cannot improve it: in a finite collection of input worlds, intersect the probability-one correctness and hard-budget constraints and fix a common random tape.
+
+Let κ denote the least size of a cover of H by the capability sets, or infinity when there is no cover. With one late request and r≥1:
+    
+    feasible(m,r) iff κ ≤ m r
+    B*(r) = ceil(log2(ceil(κ/r)))           if κ < infinity
+
+Necessity: merge at most r witnesses per label. Sufficiency: split any size-κ cover into groups of at most r actions and assign each history a group containing it. This gives a deterministic encoder and decoder; ties arbitrary. At r=0 the task is impossible in this model. With per-action **known nonnegative hard cost vectors**, replace r by the requirement that each list has a componentwise feasible total, including read count if desired. Necessity takes the all-erasure prefix until the first coverage of its block. The last action in that prefix is charged on a world still unresolved immediately before it, so the entire vector is feasible. Sufficiency is immediate by nonnegative costs. In heterogeneous budgets the condition is a budgeted grouping of an action cover, not generally the scalar product above. This extension prices only additive read charges defined by the model, not hardware Joules or private computation.
+
+The single-query cover may be ordinary set cover, not a simple effective dimension. Realize an arbitrary finite cover instance by treating each element as a history and each set as an eligible observation capability. Thus even testing zero persistent information under given r contains [Karp's set-cover decision problem](https://web.stanford.edu/class/archive/cs/cs103/cs103.1132/lectures/27/Small27.pdf) as a special case. Any broad realization theorem must allow hard instances; a structural criterion need not be an efficiently computable scalar.
+
+### Three things that fail to summarize the optimal cache
+
+1. **Answer posterior and individual read count.** On three histories, action sets {0,1}, {0,2}, {1,2} make each history individually solvable in one read; b has the same independent fair law throughout. With one read, every pair can share one label. The whole triple cannot. Exact cost is one old bit at one read and zero old bits at two reads. The construction generalizes to k histories and actions omitting one each: all proper subsets share a label, the k-way obstruction cannot be found by any smaller subset. More broadly, when r=1, arbitrary hypergraph incompatibilities arise by taking the maximal feasible subsets as the action sets. The minimum label count is its chromatic number, not a graph constructed only from state pairs.
+2. **Separate optimal footprints for late questions.** Let h=(i,j) with i,j∈{0,1}, each late request asking for its own independent fresh bit. If both requests offer actions that work on the two i-fibers, the shared cache needs two labels with one read. If the second instead offers the two j-fibers, the shared cache needs four: any common label must be contained in an i-fiber and a j-fiber, hence a singleton. In both systems the full answer law, per-request capability-cover count (two), and full-history observation cost (one) match. The joint partition structure is what changes. These comparisons use cloned copies of the old memory for distinct queries, not accumulated observations from previous answers.
+3. **Equal representational count versus update realization.** The theorem supplies a *one-time* encoder, with each compression label specific to a declared action menu and physical contract. It does not provide a streaming implementation that can update such labels from their old value and one fresh sample, nor establish that late policies can read/write this abstract label at zero cost. Exact compatibility of state sets can be nontransitive here (the triple test), so a minimal causal equivalence relation for reproducing **all** action-response laws is not by itself the right representation for attaining **some** resource-constrained decision policy.
+
+For multiple requests with known query-specific action sets, the exact generalization in this model is a common partition of H, such that for every part and every allowed query separately some feasible capability list covers that part. No payoff or observation from one query is retained for the next in this statement. This differs from closed streaming covers and from expected-error policies. More general finite horizons would have to propagate compatible history sets and successor constraints; approximate settings must control shared-policy risk rather than rely on pairwise indistinguishability.
+
+## Place in the larger program
+
+The project's [minimum missing-evidence result](https://github.com/20171806011/EM-FloatFormer/tree/research/dec09-minimum-evidence-requests/research/dec09_minimum_evidence_requests) proves an old calibration-memory cost even for identifying the correct minimum request before a read. Our example allows experimentation, early stopping, and unused requests, and still requires retention under a hard cap. The [affine information-budget synthesis](https://github.com/20171806011/EM-FloatFormer/tree/research/dec09-information-budget-synthesis/research/dec09_information_budget_synthesis) derives a rank for a different signed-parity experiment. Exact probabilistic prediction has a different target: see the original [input-output causal state paper](https://arxiv.org/abs/1412.2690) and [predictive representations of state](https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html). We use familiar set-cover machinery and do not claim novelty for it.
+
+A candidate structure for the wider seven-part program is a **causal system of feasible continuation sets**, labelled by actions, observations, query dependencies and explicit resource counters. Exact closed representation should be the part that answers when a history may be forgotten. The observation of interest here is that closure for *optimal action choice* can involve covers of compatible histories, not only equivalence classes. Continuous geometry would need scale-specific covers plus online lifting; irreversible writes and energy require an explicit computational and physical implementation. An observable law cannot determine Joules for devices with identical outputs and different leakage or time-energy schedules. No power measurement, asymptotic law or proof of universal realizability is claimed.
+
+## Reproduce
+
+Python standard library; on 1,656 small finite architecture cases the oracle exhausts memory partitions, actions and all three possible observation branches without using the all-erasure reduction. It separately checks a higher-order obstruction and aligned versus crossed late-query partitions.
+
+```bash
+python3 -B replay.py | cmp - EXACT.json
+lean --trust=0 -DwarningAsError=true -o CoverCore.olean CoverCore.lean > actual-axioms.txt
+cmp actual-axioms.txt LEAN.txt
+LEAN_PATH=".${LEAN_PATH:+:$LEAN_PATH}" leanchecker CoverCore
+sha256sum -c SHA256SUMS
+```
+
+Lean 4.36.0 (611c117), mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; use a matching LEAN_PATH. Five checked statements include partition-plan reindexing into m·r slots and erasure indistinguishability. The adaptive all-erasure path, weighted variant, exact formulas in rounded bits, and generalization to multiple late tasks are written arguments, not claimed end-to-end Lean.

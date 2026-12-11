@@ -1,0 +1,5 @@
+'CausalCover.blocksEquivProduct' depends on axioms: [Classical.choice]
+'CausalCover.reindex' depends on axioms: [Quot.sound]
+'CausalCover.blocksEquivSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalCover.sameIfAllErased' depends on axioms: [propext, Quot.sound]
+'CausalCover.decoderCannotDoBoth' depends on axioms: [propext]

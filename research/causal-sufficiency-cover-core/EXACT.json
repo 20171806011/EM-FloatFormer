@@ -1,0 +1,10 @@
+{
+  "architecture_checks": 1656,
+  "per_request_minimum_actions": 2,
+  "shared_messages_aligned_vs_crossed": [
+    2,
+    4
+  ],
+  "three_history_every_pair_passes": true,
+  "uncoverable_menus": 23
+}
