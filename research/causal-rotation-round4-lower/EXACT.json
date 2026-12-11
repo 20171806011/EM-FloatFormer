@@ -1,0 +1,104 @@
+{
+  "admissible_constants": [
+    {
+      "J": 6,
+      "S": 52,
+      "T": 2690,
+      "U": 2,
+      "grid_side": 25,
+      "h": 42,
+      "n": 16
+    },
+    {
+      "J": 8,
+      "S": 167,
+      "T": 27686,
+      "U": 4,
+      "grid_side": 5748,
+      "h": 52,
+      "n": 133
+    },
+    {
+      "J": 8,
+      "S": 175,
+      "T": 30376,
+      "U": 4,
+      "grid_side": 7256,
+      "h": 52,
+      "n": 146
+    },
+    {
+      "J": 8,
+      "S": 241,
+      "T": 58062,
+      "U": 5,
+      "grid_side": 36634,
+      "h": 52,
+      "n": 279
+    }
+  ],
+  "cyclic_growth_checks": 2211,
+  "edge_reuse": {
+    "T": 2690,
+    "edge": [
+      674,
+      840
+    ],
+    "note": "Tests only; the proof for all real words uses orthogonality.",
+    "shared": [
+      0,
+      0
+    ],
+    "six_tick_words": 729
+  },
+  "geometric_collisions": [
+    {
+      "T": 2690,
+      "best_kept": 20,
+      "hits": 1,
+      "lengths": 32,
+      "ordered_tests": 3200,
+      "p": 10
+    },
+    {
+      "T": 27686,
+      "best_kept": 20,
+      "hits": 1,
+      "lengths": 32,
+      "ordered_tests": 3200,
+      "p": 10
+    },
+    {
+      "T": 30376,
+      "best_kept": 20,
+      "hits": 1,
+      "lengths": 32,
+      "ordered_tests": 3200,
+      "p": 10
+    },
+    {
+      "T": 58062,
+      "best_kept": 20,
+      "hits": 1,
+      "lengths": 32,
+      "ordered_tests": 3200,
+      "p": 10
+    }
+  ],
+  "record_limit": 50000,
+  "strict_records": [
+    1,
+    3,
+    7,
+    10,
+    17,
+    44,
+    61,
+    166,
+    393,
+    1345,
+    13843,
+    15188,
+    29031
+  ]
+}
