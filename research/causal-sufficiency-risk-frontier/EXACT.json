@@ -1,0 +1,147 @@
+{
+  "assay_grid_denominators": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    16,
+    32
+  ],
+  "assay_grids": {
+    "1/2": [
+      "1",
+      "1/2",
+      "1/3",
+      "1/2",
+      "3/8",
+      "3/8",
+      "11/32"
+    ],
+    "1/3": [
+      "1",
+      "1/2",
+      "2/3",
+      "1/2",
+      "1/2",
+      "7/16",
+      "13/32"
+    ],
+    "3/4": [
+      "1",
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/4",
+      "1/4",
+      "7/32"
+    ]
+  },
+  "common_suffix": [
+    {
+      "depth": 3,
+      "distinct_exact": 161,
+      "exact_opt": "13/24",
+      "grid7_opt": "5/7",
+      "programs_direct": 5832,
+      "terminal_unsafe": false,
+      "unsafe_profiles": 0,
+      "widths_exact": [
+        9,
+        90,
+        161
+      ],
+      "widths_grid7": [
+        9,
+        42,
+        44
+      ],
+      "zero_maxima": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "depth": 3,
+      "distinct_exact": 228,
+      "exact_opt": "13/24",
+      "grid7_opt": "5/7",
+      "programs_direct": 5832,
+      "terminal_unsafe": true,
+      "unsafe_profiles": 161,
+      "widths_exact": [
+        2,
+        20,
+        68
+      ],
+      "widths_grid7": [
+        2,
+        17,
+        25
+      ],
+      "zero_maxima": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "shared_seed": {
+    "equal_weight_three_slots": [
+      [
+        "1/2",
+        [
+          "1"
+        ]
+      ],
+      [
+        "1/3",
+        [
+          "2/3",
+          "1/3"
+        ]
+      ],
+      [
+        "1/4",
+        [
+          "1/2",
+          "1/4",
+          "1/4"
+        ]
+      ]
+    ],
+    "heterogeneous": [
+      [
+        "4/17",
+        [
+          "1"
+        ]
+      ],
+      [
+        "4/25",
+        [
+          "17/25",
+          "8/25"
+        ]
+      ],
+      [
+        "4/29",
+        [
+          "17/29",
+          "8/29",
+          "4/29"
+        ]
+      ]
+    ],
+    "one_seed_distinct_profiles": 108,
+    "two_seed_profile_mixtures": 46656,
+    "weighted_profiles": 3282
+  }
+}
