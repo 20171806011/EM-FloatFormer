@@ -1,0 +1,80 @@
+{
+  "bipartite_decisions_for_closed_and_strict_thresholds": 126,
+  "exact_regular_24_source_projector_grid_menus": 63,
+  "examples_degrees": {
+    "0": {
+      "edges_above": 97,
+      "edges_at_or_above": 105,
+      "threshold_times_eight_coeffs_1_sqrt2_sqrt3_sqrt6": [
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "0,30": {
+      "edges_above": 95,
+      "edges_at_or_above": 99,
+      "threshold_times_eight_coeffs_1_sqrt2_sqrt3_sqrt6": [
+        4,
+        -1,
+        0,
+        1
+      ]
+    },
+    "0,30,60,90,120,150": {
+      "edges_above": 6,
+      "edges_at_or_above": 30,
+      "threshold_times_eight_coeffs_1_sqrt2_sqrt3_sqrt6": [
+        4,
+        1,
+        0,
+        1
+      ]
+    },
+    "0,60": {
+      "edges_above": 83,
+      "edges_at_or_above": 89,
+      "threshold_times_eight_coeffs_1_sqrt2_sqrt3_sqrt6": [
+        6,
+        0,
+        0,
+        0
+      ]
+    },
+    "0,60,120": {
+      "edges_above": 27,
+      "edges_at_or_above": 39,
+      "threshold_times_eight_coeffs_1_sqrt2_sqrt3_sqrt6": [
+        4,
+        0,
+        2,
+        0
+      ]
+    },
+    "0,90": {
+      "edges_above": 50,
+      "edges_at_or_above": 58,
+      "threshold_times_eight_coeffs_1_sqrt2_sqrt3_sqrt6": [
+        4,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "integer_menus_per_projective_grid": {
+    "1": 1,
+    "10": 1023,
+    "2": 3,
+    "3": 7,
+    "4": 15,
+    "5": 31,
+    "6": 63,
+    "7": 127,
+    "8": 255,
+    "9": 511
+  },
+  "menus_total": 2036,
+  "orientations_up_to_global_sign": 44281
+}
