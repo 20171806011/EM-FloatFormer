@@ -1,0 +1,152 @@
+{
+  "doi": "10.5281/zenodo.7686085",
+  "members": {
+    "bramstrajectories-main/TrajectoryComputation/Compute043.m": {
+      "range": "code",
+      "sha256": "12c631ae7cd84b0ee2f07163ce9375ecd8fb48f998d3e731c0d917979a97c150",
+      "size": 10167
+    },
+    "bramstrajectories-main/TrajectoryComputation/GetMeteorTimingCAMS.m": {
+      "range": "code",
+      "sha256": "21f01fede3c374b8dc016beb42bb6d1e89d83004467bf5db559718fd747b9e2b",
+      "size": 1996
+    },
+    "bramstrajectories-main/TrajectoryComputation/GetTimeStamps.m": {
+      "range": "code",
+      "sha256": "ef2f7cea3e1920c89279ac3a750b0a2ef923d7c34f9b56ffd70f03df74bb87ac",
+      "size": 2148
+    },
+    "bramstrajectories-main/TrajectoryComputation/TimeExtraction.m": {
+      "range": "code",
+      "sha256": "fa752321b404074dd5760aab12f51d7ddb12f1516bbaa03b0df52b83b40a72b8",
+      "size": 4280
+    },
+    "bramstrajectories-main/TrajectoryComputation/bramstimestamps.py": {
+      "range": "code",
+      "sha256": "c860f6cdabddecd35cfbd32637f935175243f2e68ae4b76f863a87e2fc1c6494",
+      "size": 7083
+    },
+    "bramstrajectories-main/WAV/Trajectory105/RAD_BEDOUR_20200729_2335_BEHUMA_SYS001.wav": {
+      "range": "Trajectory105.part",
+      "sha256": "65b41b1359221a1151bcee14f79c64e28641553c1e25f1297d14d7ca663bce4a",
+      "size": 3304452
+    },
+    "bramstrajectories-main/WAV/Trajectory188/RAD_BEDOUR_20200730_0050_BEHUMA_SYS001.wav": {
+      "range": "Trajectory188.part",
+      "sha256": "d58fe31b56190165ec746f56492b7c38e0a03f29141664be73df72fe02548c02",
+      "size": 3315468
+    },
+    "bramstrajectories-main/WAV/Trajectory282/RAD_BEDOUR_20200730_0140_BEHUMA_SYS001.wav": {
+      "range": "Trajectory282.part",
+      "sha256": "ce07f2a6ce0d8694469c1c09cd35c225b4eee872d0dab055d9c35750b1715fd6",
+      "size": 3315468
+    },
+    "bramstrajectories-main/WAV/Trajectory477/RAD_BEDOUR_20200730_2205_BEHUMA_SYS001.wav": {
+      "range": "Trajectory477.part",
+      "sha256": "0b96c80ee81fa9c0d3f3ca10b9946b8a1997ffb10f91bcc41d5b742b2ff234c8",
+      "size": 3315468
+    },
+    "bramstrajectories-main/WAV/Trajectory532/RAD_BEDOUR_20200730_2300_BEHUMA_SYS001.wav": {
+      "range": "Trajectory532.part",
+      "sha256": "40f66feb935bd8eb1a50505960376df3e67de397443b5b796eca232dfa680011",
+      "size": 3314468
+    },
+    "bramstrajectories-main/WAV/Trajectory536/RAD_BEDOUR_20200730_2305_BEHUMA_SYS001.wav": {
+      "range": "Trajectory536.part",
+      "sha256": "1d1a69d11905199ea6bbba6dff5bbfc34d71f815a4bb7b0856532420f45f3e54",
+      "size": 3315468
+    },
+    "bramstrajectories-main/WAV/Trajectory598/RAD_BEDOUR_20200730_2340_BEHUMA_SYS001.wav": {
+      "range": "Trajectory598.part",
+      "sha256": "603c80c720a56708b91c80e5806ddf6e9533df93f892f333c8dce7c3a949635a",
+      "size": 3304452
+    },
+    "bramstrajectories-main/WAV/Trajectory709/RAD_BEDOUR_20200731_0045_BEHUMA_SYS001.wav": {
+      "range": "Trajectory709.part",
+      "sha256": "8cddc7c1aa5db6a926d2294420e5a76b6976d9e441d40484afff6d2537c11b52",
+      "size": 3314484
+    },
+    "bramstrajectories-main/WAV/Trajectory773/RAD_BEDOUR_20200731_0125_BEHUMA_SYS001.wav": {
+      "range": "Trajectory773.part",
+      "sha256": "ffdc1d78e8b6b9fdb7e1e54986d455e38b29b7fa9de41861b3247c80c381d37f",
+      "size": 3315468
+    },
+    "bramstrajectories-main/WAV/Trajectory79/RAD_BEDOUR_20200729_2310_BEHUMA_SYS001.wav": {
+      "range": "Trajectory79.part",
+      "sha256": "6c108c30e6cae8384f055cff202b728fe543bc92a6419591f03526a557869ddd",
+      "size": 3304452
+    },
+    "bramstrajectories-main/XLS/Data_ALL_BeNeLux_2020_07.xlsx": {
+      "range": "z2tail",
+      "sha256": "eb97cd7fa9be7a25f1251c1cd820aac492a992bdcf4dbfd798d7e68046978206",
+      "size": 12005
+    }
+  },
+  "ranges": {
+    "Trajectory105.part": {
+      "first": 65918092,
+      "last": 69094916,
+      "sha256": "7b581fa8424e899f369ca9b222087b1ebe821a188ae019de8853f1232e3cdf71"
+    },
+    "Trajectory188.part": {
+      "first": 160283838,
+      "last": 163490109,
+      "sha256": "279e7efde60112cd47c8432f8632e72b7a13b6453f523536fff5d21d4afba47e"
+    },
+    "Trajectory282.part": {
+      "first": 258209690,
+      "last": 261416314,
+      "sha256": "9a3abc661f73e4b73a1989f1d448a54edbcb018d69bab90d5092ae4e27712bb1"
+    },
+    "Trajectory477.part": {
+      "first": 355746672,
+      "last": 358912323,
+      "sha256": "6d1e3505a15fdb498ae4ec3c74a5f37bf59344ca97e7794c689629a98b238c58"
+    },
+    "Trajectory532.part": {
+      "first": 453056478,
+      "last": 456226881,
+      "sha256": "bc337afc32c54564bee02a8b1e67b7f29356216ff39fe7461c242cf3c83b2701"
+    },
+    "Trajectory536.part": {
+      "first": 550381411,
+      "last": 553555125,
+      "sha256": "af4d847eef83f0723df27779eedbf2621a422b8ae89aec8f16a3f7d554f3707a"
+    },
+    "Trajectory598.part": {
+      "first": 647887467,
+      "last": 651072158,
+      "sha256": "72d694c3863aba8ac2df7abcea389509517e879ab8e954ae2a7628e8fc7c4188"
+    },
+    "Trajectory709.part": {
+      "first": 745368206,
+      "last": 748567391,
+      "sha256": "7903bf37b633d13c288c19bb667e620a3873c9987477dca1d7e06ed52a3bfde7"
+    },
+    "Trajectory773.part": {
+      "first": 842977428,
+      "last": 846189159,
+      "sha256": "04f9437c66c718b0c14d91f42534b760f24e08db2ae1f06bef3184bfeb0a453e"
+    },
+    "Trajectory79.part": {
+      "first": 940868532,
+      "last": 944042195,
+      "sha256": "245918a6ad1188e21f6f48d2c7d929e0030427349f0384e926a9c0be5319ed18"
+    },
+    "code": {
+      "first": 49527775,
+      "last": 49564000,
+      "sha256": "e8d154fa32568995eb06933f6344f66a4e9670c29445cc82643790d0c8e0e10a"
+    },
+    "z2tail": {
+      "first": 1021741470,
+      "last": 1021872541,
+      "sha256": "fe6ffebbece7c03adbc27225a4de051e5ae3c0e9e2dd1f5c0c6a48c382f63b23"
+    }
+  },
+  "size": 1021872542,
+  "url": "https://zenodo.org/api/records/7686085/files/bramstrajectories-main.zip/content",
+  "version": "1.1",
+  "zenodo_md5": "3f3a6404965df8cb0ce65b8f33dc1d2c",
+  "zip_comment": "f74a40ae54ecb4186a36740974baeec9f51db4c7"
+}
