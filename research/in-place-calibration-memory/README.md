@@ -1,0 +1,57 @@
+# A cache that answers a revised question need not be a cache that can absorb revisions
+
+A terminal decoder can use **three symbols** to tell which of two adjacent bins is present on a five-position phase dial. Even one exact reference update still fits those three symbols in place. But two consecutive updates can require four symbols, and four updates already require five. For two five-position dials, **eight symbols** suffice and are necessary if the terminal decoder may replay the reference log; **25 symbols** are necessary and sufficient for repeated in-place operation with that log discarded (3 versus 5 fixed bits). No precision, noise, physical input, or final question family changed.
+
+## Observation contract
+
+The encoder initially sees the register vector x in G, a product of cyclic bin counters. A receipt says **hold** or **increment counter i by one**, modulo its range. It is an exact incremental correction of one reference coordinate, not a new unambiguous absolute reading; every receipt is admissible in every physical state. Given a channel i and a later instrument label j, the true *current* bin x_i is promised to be one of j and j+1 modulo n_i; the requested answer is which. The label may be any truthful one, without a probability model. Such a two-bin ambiguity is an idealized quantized-reference interface, not an assertion about any fielded receiver. An immutable payload or other unaffected dials do not change when a patch arrives.
+
+* **Replay:** the terminal decoder gets the stored old symbol, query, and the cumulative correction or the full list of receipts. This external information is **not included** in the reported replay alphabet. The query can be moved back to the old reference frame. Empty history is permitted.
+* **In-place:** the initial encoder writes one symbol. Every receipt transforms only that symbol into another symbol from the same bounded alphabet. At question time no receipt history, cumulative correction, raw x, past answer, or independent phase clock is available. Arbitrary transient computation is allowed; nothing else may persist. Even knowing the number of past receipts and allowing a different transition/decoder at every step is allowed. Holds make that clock different from knowing their contents. We require deterministic zero error at any allowed stopping point. For the finite-horizon tests this means up to the stated number of receipts, and transitions may know the horizon. Further queries after an answer need not help; an adversary can withhold its first query. Upper-bound implementations can answer non-destructively.
+
+This is an accounting distinction, not evidence one physical implementation consumes fewer joules. An externally maintained *net* correction is already sufficient for replay: the full raw event log is unnecessary.
+
+## General group result
+
+Let G be any finite abelian group. Assume the query is an exact finite-valued function with a promise domain for each instrument label. Two states conflict if there exists a label legal for both with different answers. Suppose this undirected graph is translation invariant, with forbidden differences D=−D not containing 0. Patches are known additions, including identity, generating G; there is a common finite length L in which each translation can be effected (pad by holds). For replay, assume final information provides the net translation and current query; no further restrictions on the queries are needed.
+
+**Theorem.** The exact minimum replay alphabet is the graph chromatic number χ(Cay(G,D)). The exact minimum in-place alphabet for arbitrarily many receipts is
+
+    min { [G:H] : H a subgroup of G, H ∩ D = ∅ }.
+
+*Replay.* Each independent color class remains independent after any known translation. On any query its translated members satisfying the promise have the same answer. Empty history forces every encoder class to be independent. This argument assumes single-valued exact outputs: pairwise nonconflict would not generally imply joint acceptability for set-valued output tolerances.
+
+*In-place upper bound.* Store x+H for any admissible H. Adding g updates the coset; because H avoids forbidden differences, testing its compatible members answers any query.
+
+*In-place lower bound.* For each absolute time t and internal symbol m, form the possible-state set B(t,m) after *all* sequences that end with this symbol. These sets may overlap. Each is independent because the independent reader sees the same (t,m) and query. Choose a nonempty B=B(t,m) of largest cardinality over all times and labels; a largest attained size exists because G is finite. For every translation g feed a length-L sequence realizing it. All members of B route to the same symbol m_g under that specific sequence. Thus B+g is contained in B(t+L,m_g), and equal size maximality forces equality, not just containment. Distinct translates therefore require distinct symbols at the **same time**. The translations fixing B form a subgroup H; its index is the number of distinct translates (two shifts coincide precisely when their difference fixes B). For x∈B, every x+h with h∈H also belongs to B, hence H misses D. This lower bound applies even to nonlinear encoders, time-varying protocols, overlapping reachable sets, and arbitrary code transitions that are not themselves permutations. The minimal design can nevertheless use a group quotient.
+
+**Finite stopping certificate.** Let q be below that subgroup minimum and α the largest independent-set size. At any layer with largest block size b, its translates occupy more than q distinct blocks as sets. At time t+L at least two distinct b-member translates have to fit in one symbol, making the largest block at least b+1. Initial b is at least ceil(|G|/q). Thus if q still works initially it must fail no later than L(α−ceil(|G|/q)+1) receipts. This crude explicit upper bound is not the exact finite-horizon answer.
+
+## Cyclic registers: which part of the old phase must survive?
+
+For k channels of sizes n_i≥2, D consists of differences with **some** coordinate +1 or −1. Write p_i for the least prime divisor of n_i. Every admissible subgroup projects to a proper subgroup in every coordinate: otherwise that projection contains 1. Conversely, every subgroup with this property is admissible. Each proper subgroup in the i-th cyclic factor has at most n_i/p_i elements, and the product of their maximal subgroups achieves all those bounds at once. The exact in-place alphabet is **the product of the p_i**, attained by tracking each current bin modulo p_i. If every n_i is prime, no nontrivial translation symmetry remains and **every last register value must be retained**. Composite dials need not retain everything: a 15-bin dial only needs its residue modulo 3. A two-bin query that sometimes compares non-neighboring bins changes D and can change the result.
+
+For one dial the replay graph is a cycle: two colors for even n (including n=2), three for odd n. Alternate two colors with a separate color for the final vertex on odd cycles; two colors alone cannot close an odd cycle. For k equal odd prime p≥5 the separate color encoders use at most 3^k symbols; the repeat-use exact alphabet is p^k. Joint replay coding may improve on 3^k.
+
+**Two five-bin dials, exact replay width.** Each independent set projects on each axis to an independent subset of a pentagon, of size at most two. At each fixed first coordinate, five possible second coordinates require at least three labels; each label meets at most two rows. Hence there must be at least ceil(15/2)=8 labels. Put P(a)={a,a+2} modulo 5. The eight rectangles P(a)×P(b) with lower anchors
+
+    (0,0), (0,1), (3,2), (1,0), (1,1), (4,2), (2,4), (2,3)
+
+cover all 25 states. Assign any containing rectangle and test its translated possibilities at query time. Both coverage and absence of neighbors inside a projection are kernel checked. Independent per-coordinate coding would use 9 symbols, i.e. 4 fixed bits rather than 3.
+
+**One five-bin dial, exact short horizon (enumerated).** With the hold and +1 receipts the required symbols for horizons 0,1,2,3,4+ are respectively **3,3,4,4,5**. The oracle enumerates all covers of all five possible states by at most q distinct nonempty independent subsets, not only partitions. A cover F supports one more layer into F′ iff for every B∈F, both B and B+1 are contained in (possibly different) members of F′. Working backwards from every legal final cover computes every viable starting cover. Necessity uses the reachable supports; duplicate equal supports can be treated as one by following a representative's choice. Sufficiency assigns any containing start label and uses the containment witnesses as update transitions. This realizes arbitrary absolute-time-dependent machines, so a failed cover test is not just a test of stationary updates.
+
+## Scope and prior work
+
+The static side-information coloring principle is classical: [Witsenhausen, IEEE Transactions on Information Theory (1976)](https://doi.org/10.1109/TIT.1976.1055607). Compatible-state cover techniques for incomplete sequential machines also predate this work: [Paull and Unger, IEEE Transactions on Electronic Computers (1959)](https://doi.org/10.1109/TEC.1959.5222697). No priority claim is made for the abstract principle. Relative to the project's [retained-state study](https://github.com/20171806011/EM-FloatFormer/tree/research/reversible-clock-retained-state/research/reversible-clock/retained-state), [composition-depth example](https://github.com/20171806011/EM-FloatFormer/commit/156c71281b224f34db5b11f3c042db8587864c13) and [Q13 release gate](https://github.com/20171806011/EM-FloatFormer/commit/7aade8e8b3adccfe2e1dfc23f2436b83f0cd2c26), this example does not reveal exponentially many new old observables as programs get longer: **the same small replay alphabet answers arbitrarily many revisions already**. What costs more is keeping it operational after discarding incoming patches, under exactly the same late queries. It is not a compression bound if an external component silently retains the accumulated reference, a claim about Bayesian average error, or a measured RF performance result.
+
+## Replay and formalization
+
+    python3 -B verify.py | diff - EXACT.json
+    sha256sum -c SHA256SUMS
+    # Lean 4.36.0 / mathlib4 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+    lake env lean -DwarningAsError=true --trust=0 -o Closure.olean Closure.lean | diff - LEAN.txt
+    # With the pinned mathlib and dependencies already on LEAN_PATH:
+    LEAN_PATH="$PWD:$LEAN_PATH" leanchecker Closure
+
+The exact script checks 177 nonempty cyclic conflict graphs (all symmetric difference sets for n=2…12), 11,904 compatible blocks, all possible safe blocks for the two-pentagon problem (250), 2,500 terminal replay queries, and the finite-horizon cover recursion on one 5-bin dial at four widths. The generic orbit containment-to-injection lemma, prime-vector no-period result, explicit rectangle cover, and subsidiary lemmas are proved by the 14 listed Lean declarations. Extracting the maximum support from arbitrary time-varying machines, the full arbitrary-group subgroup characterization, general product-factor lower bound, row-incidence counting, and the finite-horizon automaton equivalence remain written proofs or executable checks, not an end-to-end formalization. No training, physical measurement, or charging model.
