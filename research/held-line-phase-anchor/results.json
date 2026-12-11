@@ -1,0 +1,219 @@
+{
+  "source_commit": "fb73c1c563bec2c82749ad005df73cfd7c5ff29e",
+  "development_lengths_um": [
+    200,
+    1800,
+    5250
+  ],
+  "reference_length_um": 200,
+  "held_lengths_um": [
+    450,
+    900,
+    3500
+  ],
+  "measured_freq_count": 750,
+  "tested_freq_count": 451,
+  "tested_band_ghz": [
+    10,
+    100
+  ],
+  "dev_delay_coefficient_ps_per_um": 0.00763647,
+  "measured_band_linear_phase_delay_relative_to_ref_ps": [
+    1.821146712,
+    5.299886008,
+    25.117892616
+  ],
+  "predictions": {
+    "power_full": {
+      "held_nominal_length_predictions_um": [
+        363.395909456,
+        820.767626397,
+        3415.01339548
+      ],
+      "abs_errors_um": [
+        86.604090544,
+        79.232373603,
+        84.98660452
+      ],
+      "mae_um": 83.607689555,
+      "strict_order_correct_of_3": 3,
+      "tied_of_3": 0
+    },
+    "power_shape": {
+      "held_nominal_length_predictions_um": [
+        263.665414049,
+        734.708588493,
+        3322.301288272
+      ],
+      "abs_errors_um": [
+        186.334585951,
+        165.291411507,
+        177.698711728
+      ],
+      "mae_um": 176.441569728,
+      "strict_order_correct_of_3": 3,
+      "tied_of_3": 0
+    },
+    "phase_slope": {
+      "held_nominal_length_predictions_um": [
+        438.480183171,
+        894.023044898,
+        3489.202123856
+      ],
+      "abs_errors_um": [
+        11.519816829,
+        5.976955102,
+        10.797876144
+      ],
+      "mae_um": 9.431549358,
+      "strict_order_correct_of_3": 3,
+      "tied_of_3": 0
+    },
+    "principal_single_phase_10ghz": {
+      "held_nominal_length_predictions_um": [
+        436.864335195,
+        897.574993444,
+        3487.415354614
+      ],
+      "abs_errors_um": [
+        13.135664805,
+        2.425006556,
+        12.584645386
+      ],
+      "mae_um": 9.381772249,
+      "strict_order_correct_of_3": 3,
+      "tied_of_3": 0,
+      "held_principal_rad": [
+        0.113843693,
+        0.335274254,
+        1.580024714
+      ],
+      "dev_phase_rad_per_um": 0.000480628,
+      "model_period_um": 13072.858719228
+    },
+    "principal_single_phase_60ghz": {
+      "held_nominal_length_predictions_um": [
+        438.2640413,
+        895.757222426,
+        -892.03596392
+      ],
+      "abs_errors_um": [
+        11.7359587,
+        4.242777574,
+        4392.03596392
+      ],
+      "mae_um": 1469.338233398,
+      "strict_order_correct_of_3": 1,
+      "tied_of_3": 0,
+      "held_principal_rad": [
+        0.683411776,
+        1.995637597,
+        -3.132282291
+      ],
+      "dev_phase_rad_per_um": 0.002868296,
+      "model_period_um": 2190.563840186
+    },
+    "no_content_dev_mean": {
+      "held_nominal_length_predictions_um": [
+        2416.666666667,
+        2416.666666667,
+        2416.666666667
+      ],
+      "abs_errors_um": [
+        1966.666666667,
+        1516.666666667,
+        1083.333333333
+      ],
+      "mae_um": 1522.222222222,
+      "strict_order_correct_of_3": 0,
+      "tied_of_3": 3
+    },
+    "leaking_header_only": {
+      "held_nominal_length_predictions_um": [
+        450.0,
+        900.0,
+        3500.0
+      ],
+      "abs_errors_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mae_um": 0.0,
+      "strict_order_correct_of_3": 3,
+      "tied_of_3": 0
+    }
+  },
+  "acquisition_order_control": {
+    "common_date": "2021-09-16",
+    "hh_mm_ss_in_order_of_increasing_nominal_length": [
+      "11:50:06",
+      "11:47:30",
+      "11:37:52",
+      "11:28:36",
+      "11:22:12",
+      "11:14:59"
+    ],
+    "learned_sign": -1,
+    "strict_order_correct_of_3": 3
+  },
+  "symmetric_db_overlap": [
+    {
+      "held_um": [
+        450,
+        900
+      ],
+      "half_length_separation_um": 225.0,
+      "level_calibrated": {
+        "min_symmetric_radius_db": 0.105073656,
+        "shift_applied_to_first_trace_db": 0.0,
+        "witness_max_residual_first_db": 0.105073656,
+        "witness_max_residual_second_db": 0.105073656
+      },
+      "free_relative_level": {
+        "min_symmetric_radius_db": 0.049891588,
+        "shift_applied_to_first_trace_db": -0.110364137,
+        "witness_max_residual_first_db": 0.049891588,
+        "witness_max_residual_second_db": 0.049891588
+      }
+    },
+    {
+      "held_um": [
+        450,
+        3500
+      ],
+      "half_length_separation_um": 1525.0,
+      "level_calibrated": {
+        "min_symmetric_radius_db": 0.557338288,
+        "shift_applied_to_first_trace_db": 0.0,
+        "witness_max_residual_first_db": 0.557338288,
+        "witness_max_residual_second_db": 0.557338288
+      },
+      "free_relative_level": {
+        "min_symmetric_radius_db": 0.229561558,
+        "shift_applied_to_first_trace_db": -0.655553461,
+        "witness_max_residual_first_db": 0.229561558,
+        "witness_max_residual_second_db": 0.229561558
+      }
+    },
+    {
+      "held_um": [
+        900,
+        3500
+      ],
+      "half_length_separation_um": 1300.0,
+      "level_calibrated": {
+        "min_symmetric_radius_db": 0.459112873,
+        "shift_applied_to_first_trace_db": 0.0,
+        "witness_max_residual_first_db": 0.459112873,
+        "witness_max_residual_second_db": 0.459112873
+      },
+      "free_relative_level": {
+        "min_symmetric_radius_db": 0.189756954,
+        "shift_applied_to_first_trace_db": -0.538711837,
+        "witness_max_residual_first_db": 0.189756954,
+        "witness_max_residual_second_db": 0.189756954
+      }
+    }
+  ]
+}
