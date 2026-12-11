@@ -1,0 +1,15 @@
+{
+  "components": 38432,
+  "continuous_two_label_errors": {
+    "weights_1_1": "5/8",
+    "weights_1_half": "1/2",
+    "weights_half_1": "7/16"
+  },
+  "distinct_support_families": 8017,
+  "dyadic_precision_horizon_cases": 1320,
+  "grid_instances": 1554,
+  "permutation_instances": 512,
+  "union_and_block_instances": 22620,
+  "update_tables_mod_label_swap": 42730,
+  "variable_compared_to_exact_real": 1554
+}
