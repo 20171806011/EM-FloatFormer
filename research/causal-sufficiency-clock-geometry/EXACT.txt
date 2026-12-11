@@ -1,0 +1,7 @@
+mutants rejected (early switch; extra residue factor), n,h,P: (12, 5, 32)
+coarse/fine grid trials, including reported-coordinate seam crossings: (1968000, 153216)
+large-grid exact integer trials with endpoint noise: 101280
+three-date two-action assignments; plus powers 2^16 through 2^2048: 16384
+small-slice accepted differences checked: 1448
+large sensor-outlier path inequalities: 1152
+four-state minimum cache alphabet (none, fixed, late): (4, 2, 1)
