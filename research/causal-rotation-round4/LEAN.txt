@@ -1,0 +1,5 @@
+'R4Holdout.threshold_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R4Holdout.rational_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R4Holdout.grid_margin_noise' depends on axioms: [propext]
+'R4Holdout.grid_margin_target' depends on axioms: [propext]
+'R4Holdout.no_read_sole_pair' depends on axioms: [propext]
