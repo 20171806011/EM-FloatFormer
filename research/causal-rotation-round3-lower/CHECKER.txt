@@ -1,0 +1,1 @@
+leanchecker RotatingLower: exit 0
