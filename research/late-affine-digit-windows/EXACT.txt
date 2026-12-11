@@ -1,0 +1,4 @@
+p=3 k=2: 81 raw worlds; 8 menus; 72 shape/menus; 2592 pair comparisons; 972 decoder receipts; max joint colors/shape 9
+p=3 k=3: 729 raw worlds; 64 menus; 1728 shape/menus; 606528 pair comparisons; 139968 decoder receipts; max joint colors/shape 27
+one-trit adjacent windows jointly require 27 colors per shape; full fixed alphabet 729 (single mode 81; old only 27).
+p=5 k=2: 625 raw worlds; 8 menus; 200 shape/menus; 60000 pair comparisons; 7500 decoder receipts; max joint colors/shape 25

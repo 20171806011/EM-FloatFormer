@@ -1,0 +1,8 @@
+'AffineWindows.decode_prefix' depends on axioms: [propext, Quot.sound]
+'AffineWindows.packed_safe' depends on axioms: [propext, Quot.sound]
+'AffineWindows.collision_on_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineWindows.slice_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineWindows.gain_residue_iff' depends on axioms: [propext, Quot.sound]
+'AffineWindows.absolute_shift' depends on axioms: [propext, Quot.sound]
+'AffineWindows.pivot_shift' depends on axioms: [propext, Quot.sound]
+'AffineWindows.common_gain_shift' depends on axioms: [propext, Quot.sound]
