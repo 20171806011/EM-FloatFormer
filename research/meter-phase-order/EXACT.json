@@ -1,0 +1,50 @@
+{
+  "exhaustive_one_bin_instances": 12509,
+  "binary_cell_assignments": 149216,
+  "random_phase_oracle_comparisons": 500,
+  "edge_only_false_positive": {
+    "edge_lower": [
+      "1",
+      "1",
+      "1"
+    ],
+    "interior_at_2": [
+      "-1",
+      "3"
+    ],
+    "true_global": [
+      "-1",
+      "3"
+    ]
+  },
+  "common_clock": {
+    "shared": [
+      "1",
+      "3"
+    ],
+    "independent": [
+      "-1",
+      "5"
+    ]
+  },
+  "non_saturated_clock": {
+    "shared": [
+      "7/10",
+      "3"
+    ],
+    "independent": [
+      "-11/10",
+      "24/5"
+    ]
+  },
+  "overlap_on_one_trace": {
+    "shared": [
+      "-1",
+      "1"
+    ],
+    "independent": [
+      "-3",
+      "3"
+    ]
+  }
+}
