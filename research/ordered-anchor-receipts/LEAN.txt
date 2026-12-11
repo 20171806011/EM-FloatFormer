@@ -1,0 +1,19 @@
+'OrderedReceipts.safe_refl' depends on axioms: [propext]
+'OrderedReceipts.safe_antisymm' depends on axioms: [propext]
+'OrderedReceipts.safe_trans' depends on axioms: [propext]
+'OrderedReceipts.decoder_iff_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedReceipts.monotone_bin_convex' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.thickened_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedReceipts.thickened_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedReceipts.append_link' does not depend on any axioms
+'OrderedReceipts.component_partition' does not depend on any axioms
+'OrderedReceipts.path_forces_equal' does not depend on any axioms
+'OrderedReceipts.full_interval_conflict' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.doubled_contrast' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.all_thresholds_separate' depends on axioms: [propext]
+'OrderedReceipts.single_split_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedReceipts.larger_bin' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.boundary_free' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.twice_tri' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.balanced_total' depends on axioms: [propext, Quot.sound]
+'OrderedReceipts.endpoint_merge_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]

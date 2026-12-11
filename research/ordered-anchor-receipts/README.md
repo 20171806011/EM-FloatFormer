@@ -1,0 +1,61 @@
+# A late threshold reading: exact cache cost from the order of possible origins
+
+**Decision.** For a single hidden scalar offset after exact inter-channel contrasts have been kept, a late threshold reading has a different geometry from a wrapped residue. If every possible received code is compatible with an interval of offsets, the minimum *one-shot, fixed-length, zero-error* cache alphabet is exactly a sum of finite poset widths. This remains true for overlapping intervals, arbitrary nonlinear requested answers, and any deterministic encoder. The maximum ambiguity of a single question can be much too small: with two 8-level channels and a balanced one-bit observation, the optimal whole cache uses 22 messages for a given interior alarm, but 48 when the alarm threshold is revealed late. The latter takes the same six fixed bits as storing both raw readings.
+
+## 1. Model and optimal code
+
+Old integer registers range over a finite allowed set. Original contrasts x_j−x_0 must be answerable without new information upon request. Thus different shapes D=(x_j−x_0)_j cannot share a message. Within a shape the common origin u=x_0 ranges over a known finite totally ordered set U_D; it need not be gapless. The old shape need not be stored in literal fields. Encoding is once before the mode is known. No variable-length expected rate, block code, message-dependent rerouting, or shared prior distribution.
+
+A receipt r records the public late query/mode, including any named channel or correction group, and the observed code in that mode. In the slice D, write I_r for its feasible origins and f_r(u) for the exact requested response on that receipt. Mode choices are public, not selected by the encoder or decoder from the cache. The receiver sees just its actual receipt, not a menu's worth of simultaneous samples. For worst-case observation noise, several receipts in one mode may be possible on the same origin; all must work. Assume I_r is order-convex: if it contains x and z, it contains every feasible y between them. Empty fibers and saturation at the ends are harmless.
+
+Distinct x,y conflict if some receipt possible at both demands different answers. Orient every **nonconflicting** pair from smaller to larger; add equality. This is a partial order P_D. For if x≤y≤z and x,z share a receipt, y also admits it. Safe pairs x,y and y,z imply f_r(x)=f_r(y)=f_r(z). This argument does not require f_r itself to be monotone. The messages in a correct code form a partition into chains of P_D; conversely, for each chain and receipt all feasible answers agree, so the decoder is well-defined. [Dilworth's theorem](https://mathweb.ucsd.edu/~asuk/dilworth.pdf) gives
+
+    minimum alphabet = sum_D width(P_D);      bits = ceil(log2(minimum alphabet)).
+
+The sum is essential because of the old no-side contrast queries. Width is the largest set of mutually conflicting origins; its members need not all be witnessed by the same question or receipt. Given an explicit slice of s states, build a bipartite graph with a left/right copy of the states and edges x_left→y_right when x<y are safe. A maximum matching of size b gives exactly s−b codewords on that slice: its edges stitch into disjoint chains, and a c-chain cover supplies a matching of size s−c. For a finite explicit receipt list, building the graph and running bipartite matching is polynomial in the explicit input; this is not a polynomial guarantee in the bit-length of a succinct register model. General one-shot side-information coloring is classical ([Witsenhausen, 1976](https://ieeexplore.ieee.org/document/1055607/)); the ordered receipt contract is the simplifying restriction here.
+
+**Physical interpretation.** A named monotone threshold ADC at x_h=u+D_h with known thresholds has contiguous preimages ([Analog Devices, transfer function](https://www.analog.com/en/resources/technical-articles/inldnl-measurements-for-types-of-highspeed-adcs.html)). The model is an integer abstraction, not a claim about a particular converter's noise. With a deterministic bin [l,h] and additive adversarial pre-ADC error e in every integer between −B and B, the feasible old values instead satisfy l−B≤u+D_h≤h+B. In a finite source, clipped saturating end bins can use the physical extrema extended by B, or the corresponding half-lines. Thickened fibers may overlap but remain order-convex. The optimum need not be unchanged! On {0,1}, the threshold at 1 determines u without storage when B=0; with B=1 the two origins can yield the same readout and exact u needs two messages. No claim for stochastic mean error, unbounded errors, or general continuous-source bit rates.
+
+If the response is injective on each feasible receipt, every receipt interval is a clique, and *largest receipt size* indeed equals the slice width: the extrema of any nontrivial clique share a distinguishing receipt that must contain the entire clique. This includes a nonzero unsaturated cross-group correction where the corrected contrast is one-to-one in u. Treat singleton slices or no informative pairs as width one. This shortcut fails for threshold-valued targets, whereas the poset formula still holds.
+
+## 2. A balanced physical alarm with a growing separation
+
+Take x_0,x_1 independently ranging over all integer levels 0,...,2m−1 (m≥1; full Cartesian product, no prior). Store enough for the original contrast; use d=x_1−x_0. A late reading returns the *high* bit z=1{x_0≥m}; the two cells are equally large. A selective software correction doubles only channel 0 in widened arithmetic, without clipping. Its change in contrast is
+
+    (2x_0−x_1)−(x_0−x_1) = x_0.
+
+The public task is just the binary alarm “is this change at least t?”. The digital correction is not an extra measurement. The input registers are bounded; the correction is not a wrapping or saturating gain applied to an amplitude ADC. For m≥2:
+
+| Questions the same cache must support, in addition to original contrasts | Exact number of messages |
+|---|---:|
+| none; or only t=m, t≤0 or t≥2m | 4m−1 |
+| any one preselected t with 1≤t≤2m−1 and t≠m | 6m−2 |
+| every integer threshold, chosen after caching | 3m² |
+
+The cases in the second row cross **inside** a bin. For fixed d, feasible u form J_d=[max(0,−d), min(2m−1,2m−1−d)]. A particular interior t needs two symbols instead of one precisely if t−1 and t lie in J_d; they are then in the same ADC bin. There are 2m−1 such shapes, d from 1−t through 2m−1−t, hence (4m−1)+(2m−1). At t=m the side bit already is the answer.
+
+For all thresholds any two distinct u in one bin conflict: threshold t=max(u,v) separates them. Across bins there is no common receipt. Per shape, send the rank of u *within its bin and that shape*, reusing symbols across the two bins. The exact width is max_z |J_d intersect bin z| = min(m,2m−|d|), because J_d is a prefix or a suffix. The central shape contributes m, and each shorter length l=1,...,2m−1 occurs twice. Total = m + 2 sum_{l=1}^{2m−1} min(l,m) = 3m². For m=1 no interior non-boundary alarm exists and all three possible shapes suffice.
+
+At m=4 the old / single interior / all / raw alphabets are 15 / 22 / 48 / 64. In general a full late menu needs nearly twice as many bits asymptotically as a single alarm (2 log₂ m + O(1) versus log₂ m + O(1)). At powers of two m the all-menu code saves 25% in alphabet relative to the raw pair but **no whole fixed bit**. Without the original no-side queries the sum-over-shapes lower bound disappears. No hardware or energy saving is inferred.
+
+## 3. Sharpness of the order requirement
+
+There is an exact finite *realizability* test, not just the necessary transitive orientation. Fix a proposed conflict graph and the natural order on one slice. For each proposed conflict i<j, restrict its complementary safe-edge graph to [i,j]. Then:
+
+* With arbitrary target functions, interval receipts realize the graph **iff i,j are in different connected components for every proposed conflict**. A receipt witnessing i,j has to include the entire interval; any safe path in it forces equal answers. Conversely use one public mode for each conflict, with the full [i,j] as one ADC bin and every external value in its own singleton bin. Output one binary label for the component containing i and another for all others. It separates the desired pair and never creates a conflict on a designated safe pair. Reusing the numerical ADC code across different modes does not identify the receipts.
+* If every target must be monotone on origins for its actual receipt (e.g. binary thresholds), replace the component condition with existence of a **cut** k between i and j such that no safe pair in [i,j] spans that cut. A monotone output that separates the endpoints must change somewhere with this property. Conversely use the same special bin and the binary threshold right after such a cut. Both “if” constructions are abstract threshold menus, not a promise that one fixed commercial ADC implements arbitrary menus.
+
+For four ordered origins 0,1,2,3, proposed conflicts {01,03,23} pass the transitive-orientation check but are impossible: the outer pair 03 forces a common receipt containing the safe path 0–2–1–3. Separately, {01,03,12,23} is attainable via alternating binary answers in one interval, but not by monotone answers (safe pairs 02 and 13 block every cut for 03). Neither distinction can occur on fewer than four vertices: inside [i,j] of size at most three, an intermediate safe path between conflicting endpoints would already violate transitivity, and any realizable separation permits a threshold cut. These are statements about a **fixed acquisition order**.
+
+Conversely, without contiguous receipt fibers any finite simple graph can occur: for each desired edge i<j use one mode with precisely i and j merged into a code, all other points singleton, and target 1{u≥j}. A five-cycle then needs three cache symbols despite its largest pairwise-conflicting set having size two. No single quantizer in this construction is asserted monotone. Interval structure is sufficient, not logically necessary for a particular graph to be perfect.
+
+## Verification and limits
+
+    python3 verify.py > fresh-exact.txt && cmp EXACT.txt fresh-exact.txt
+    lean --version  # Lean 4.19.0
+    lean --trust=0 -DwarningAsError=true OrderedReceipts.lean > fresh-lean.txt && cmp LEAN.txt fresh-lean.txt
+    sha256sum -c SHA256SUMS
+
+Nineteen Lean declarations check ordered-safe reflexivity/antisymmetry/transitivity, pairwise consistency iff existence of an arbitrary deterministic decoder, monotone fiber convexity, integer error expansion, interval and safe-path equalities, binary component separation, selective gain identity, fixed-threshold shape inequalities, balanced-bin and summation identities, and the noncontiguous graph construction's endpoint characterization. Exact axiom output is included. Dilworth is cited, not re-proved in Lean. Constructing finite chain covers from matching, counting shapes, quantized-mode assembly and the complete finite minimum-cardinality statement are written arguments, not an end-to-end machine-checked ADC theorem.
+
+The CPU checker independently enumerates conflict-graph unions of interval receipts using **all binary assignments** on each interval, or all monotone cuts. It separately tests the component and cut characterizations for every fixed ordered graph with 1–6 vertices (33,867 total), then computes matching-based codebooks, verifies every chain and compares to independent maximum-clique search for every attained arbitrary-target graph. Through 5 vertices it also computes unrestricted chromatic number by set-partition DP, independently of the order. Enumeration of the actual two-channel readings checks old-only, every single alarm, and the entire menu at m=1,...,8. Another 234 clipped, bounded-error cases use receipt-dependent nonlinear answers and 2,240 distinct feasible receipts counted with their origin and experimental conditions. No model, distribution, RF recording or extra measurement performance is being claimed. Unlike [the modular digit-window result](https://github.com/20171806011/EM-FloatFormer/commit/f449752b27b79b65996816129385291926fcd804), the disclosed reading here is a monotone coarse bin, not a congruence class.

@@ -1,0 +1,16 @@
+ordered n=1: graphs=1 transitive_safe=1 interval_binary=1 interval_threshold=1
+ordered n=2: graphs=2 transitive_safe=2 interval_binary=2 interval_threshold=2
+ordered n=3: graphs=8 transitive_safe=7 interval_binary=7 interval_threshold=7
+ordered n=4: graphs=64 transitive_safe=40 interval_binary=39 interval_threshold=38
+ordered n=5: graphs=1024 transitive_safe=357 interval_binary=323 interval_threshold=295
+ordered n=6: graphs=32768 transitive_safe=4824 interval_binary=3780 interval_threshold=3098
+fragmented two-point bins reproduce C5: clique=2, colors=3; 4-point safe-path obstruction verified
+balanced m=1: old=3 single-alphabets=[3] all=3 raw=4
+balanced m=2: old=7 single-alphabets=[7, 10] all=12 raw=16
+balanced m=3: old=11 single-alphabets=[11, 16] all=27 raw=36
+balanced m=4: old=15 single-alphabets=[15, 22] all=48 raw=64
+balanced m=5: old=19 single-alphabets=[19, 28] all=75 raw=100
+balanced m=6: old=23 single-alphabets=[23, 34] all=108 raw=144
+balanced m=7: old=27 single-alphabets=[27, 40] all=147 raw=196
+balanced m=8: old=31 single-alphabets=[31, 46] all=192 raw=256
+bounded-error clipped measurements: 234 cases; 2240 distinct feasible (shape,mode,u,code) across cases
