@@ -1,0 +1,147 @@
+{
+  "both_conditions_each_side": 0,
+  "exact_design_matched_pairs_preload": [
+    [
+      "2_4ghz_bluetooth.csv",
+      "2_4ghz_outdoor.csv"
+    ]
+  ],
+  "exact_design_matched_pairs_with_load": [],
+  "exhaustive_nonempty_ordered_wholefile_splits": 30,
+  "indoor_prescribed_positive_groups": 0,
+  "kind": "protocol support, not measured waveform/event performance",
+  "official_dataset": "https://doi.org/10.18434/mds2-2731",
+  "official_protocol": "https://doi.org/10.6028/NIST.TN.2237",
+  "rows": [
+    {
+      "bytes": 350,
+      "frequency_hz": 2437000000,
+      "gain_db": 13,
+      "metadata_file": "2_4ghz_indoor.csv",
+      "prescribed_bluetooth": false,
+      "rate_hz": 30000000,
+      "receiver_location": "indoor",
+      "reported_captures": 180,
+      "sha256": "58d802790b01e6cb5dd7c2bb241cf41c4e8c08610931c77ce23d9b238e7cfe4f",
+      "sidecar_fields": [
+        "Antenna Gain",
+        "Antenna Model",
+        "Bandwidth",
+        "Bitdepth",
+        "Center Frequency",
+        "Hardware",
+        "Hardware S/N",
+        "Impedance",
+        "Latitude",
+        "Longitude",
+        "Receive Gain",
+        "Sampling Rate"
+      ],
+      "target_wifi_mbps": 50
+    },
+    {
+      "bytes": 350,
+      "frequency_hz": 2437000000,
+      "gain_db": 55,
+      "metadata_file": "2_4ghz_outdoor.csv",
+      "prescribed_bluetooth": false,
+      "rate_hz": 30000000,
+      "receiver_location": "outdoor",
+      "reported_captures": 180,
+      "sha256": "fe660364f9aeb9a7a19a9df16c8d7f542c4b1375d8c912d161623e06a7d7086b",
+      "sidecar_fields": [
+        "Antenna Gain",
+        "Antenna Model",
+        "Bandwidth",
+        "Bitdepth",
+        "Center Frequency",
+        "Hardware",
+        "Hardware S/N",
+        "Impedance",
+        "Latitude",
+        "Longitude",
+        "Receive Gain",
+        "Sampling Rate"
+      ],
+      "target_wifi_mbps": 50
+    },
+    {
+      "bytes": 350,
+      "frequency_hz": 5825000000,
+      "gain_db": 30,
+      "metadata_file": "5ghz_indoor.csv",
+      "prescribed_bluetooth": false,
+      "rate_hz": 30000000,
+      "receiver_location": "indoor",
+      "reported_captures": 180,
+      "sha256": "2d92963550789c457cdd77a818cf8e840b85249a4137cf9e8fdfcfb2332b470f",
+      "sidecar_fields": [
+        "Antenna Gain",
+        "Antenna Model",
+        "Bandwidth",
+        "Bitdepth",
+        "Center Frequency",
+        "Hardware",
+        "Hardware S/N",
+        "Impedance",
+        "Latitude",
+        "Longitude",
+        "Receive Gain",
+        "Sampling Rate"
+      ],
+      "target_wifi_mbps": 50
+    },
+    {
+      "bytes": 350,
+      "frequency_hz": 5825000000,
+      "gain_db": 65,
+      "metadata_file": "5ghz_outdoor.csv",
+      "prescribed_bluetooth": false,
+      "rate_hz": 30000000,
+      "receiver_location": "outdoor",
+      "reported_captures": 180,
+      "sha256": "3569900c63785a591ae00bb0b48e691e97d075b677bc110809e8ad487b119b1d",
+      "sidecar_fields": [
+        "Antenna Gain",
+        "Antenna Model",
+        "Bandwidth",
+        "Bitdepth",
+        "Center Frequency",
+        "Hardware",
+        "Hardware S/N",
+        "Impedance",
+        "Latitude",
+        "Longitude",
+        "Receive Gain",
+        "Sampling Rate"
+      ],
+      "target_wifi_mbps": 50
+    },
+    {
+      "bytes": 350,
+      "frequency_hz": 2437000000,
+      "gain_db": 60,
+      "metadata_file": "2_4ghz_bluetooth.csv",
+      "prescribed_bluetooth": true,
+      "rate_hz": 30000000,
+      "receiver_location": "outdoor",
+      "reported_captures": 180,
+      "sha256": "446e74820404e2e9dc31dd5b4487a3d318b9fede8ab0e9ba895207972f335e27",
+      "sidecar_fields": [
+        "Antenna Gain",
+        "Antenna Model",
+        "Bandwidth",
+        "Bitdepth",
+        "Center Frequency",
+        "Hardware",
+        "Hardware S/N",
+        "Impedance",
+        "Latitude",
+        "Longitude",
+        "Receive Gain",
+        "Sampling Rate"
+      ],
+      "target_wifi_mbps": 30
+    }
+  ]
+}
