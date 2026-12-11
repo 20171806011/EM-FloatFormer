@@ -1,0 +1,4 @@
+4095 integer schedule checks; 18 exact transcript smoke tests
+K=20; explicit conservative hard cap=44053
+K=100; explicit conservative hard cap=220762
+K=1000; explicit conservative hard cap=2192495

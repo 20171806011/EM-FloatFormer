@@ -1,0 +1,4 @@
+'AdaptiveAudit.eliminated_bad_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAudit.geometric_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAudit.kl_reverse_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveAudit.adaptive_rate_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
