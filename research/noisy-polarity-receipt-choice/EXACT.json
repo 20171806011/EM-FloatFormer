@@ -1,0 +1,424 @@
+{
+  "certified_subproblems": 6402,
+  "independent_named_mode_checks": 64,
+  "independent_rational_joint_checks": 64,
+  "loss": "whole-vector 0-1",
+  "menu": {
+    "1": "A",
+    "2": "B",
+    "3": "A XOR B"
+  },
+  "result": "exact probability of success, not error",
+  "table": {
+    "tree": [
+      {
+        "adaptive_coeff": [
+          1
+        ],
+        "best_fixed_word": [],
+        "fixed_coeff": [
+          1
+        ],
+        "n": 0,
+        "quarter_success": [
+          "1/4",
+          "1/4"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          2,
+          2
+        ],
+        "best_fixed_word": [
+          1
+        ],
+        "fixed_coeff": [
+          2,
+          2
+        ],
+        "n": 1,
+        "quarter_success": [
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          4,
+          8,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          4,
+          8,
+          4
+        ],
+        "n": 2,
+        "quarter_success": [
+          "9/16",
+          "9/16"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          8,
+          20,
+          16,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          8,
+          20,
+          16,
+          4
+        ],
+        "n": 3,
+        "quarter_success": [
+          "9/16",
+          "9/16"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          16,
+          52,
+          60,
+          28,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          16,
+          52,
+          60,
+          28,
+          4
+        ],
+        "n": 4,
+        "quarter_success": [
+          "81/128",
+          "81/128"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          32,
+          124,
+          184,
+          128,
+          40,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          32,
+          120,
+          172,
+          116,
+          36,
+          4
+        ],
+        "n": 5,
+        "quarter_success": [
+          "351/512",
+          "81/128"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          64,
+          288,
+          516,
+          464,
+          216,
+          48,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "fixed_coeff": [
+          64,
+          288,
+          516,
+          464,
+          216,
+          48,
+          4
+        ],
+        "n": 6,
+        "quarter_success": [
+          "729/1024",
+          "729/1024"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          128,
+          660,
+          1400,
+          1564,
+          976,
+          332,
+          56,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "fixed_coeff": [
+          128,
+          640,
+          1320,
+          1444,
+          896,
+          312,
+          56,
+          4
+        ],
+        "n": 7,
+        "quarter_success": [
+          "6237/8192",
+          "729/1024"
+        ]
+      }
+    ],
+    "triangle": [
+      {
+        "adaptive_coeff": [
+          1
+        ],
+        "best_fixed_word": [],
+        "fixed_coeff": [
+          1
+        ],
+        "n": 0,
+        "quarter_success": [
+          "1/4",
+          "1/4"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          2,
+          2
+        ],
+        "best_fixed_word": [
+          1
+        ],
+        "fixed_coeff": [
+          2,
+          2
+        ],
+        "n": 1,
+        "quarter_success": [
+          "3/8",
+          "3/8"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          4,
+          8,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          4,
+          8,
+          4
+        ],
+        "n": 2,
+        "quarter_success": [
+          "9/16",
+          "9/16"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          8,
+          20,
+          16,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          8,
+          20,
+          16,
+          4
+        ],
+        "n": 3,
+        "quarter_success": [
+          "9/16",
+          "9/16"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          16,
+          52,
+          60,
+          28,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "fixed_coeff": [
+          16,
+          52,
+          60,
+          28,
+          4
+        ],
+        "n": 4,
+        "quarter_success": [
+          "81/128",
+          "81/128"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          32,
+          124,
+          184,
+          128,
+          40,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "fixed_coeff": [
+          32,
+          124,
+          184,
+          128,
+          40,
+          4
+        ],
+        "n": 5,
+        "quarter_success": [
+          "351/512",
+          "351/512"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          64,
+          288,
+          516,
+          464,
+          216,
+          48,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "fixed_coeff": [
+          64,
+          288,
+          516,
+          464,
+          216,
+          48,
+          4
+        ],
+        "n": 6,
+        "quarter_success": [
+          "729/1024",
+          "729/1024"
+        ]
+      },
+      {
+        "adaptive_coeff": [
+          128,
+          660,
+          1400,
+          1564,
+          976,
+          332,
+          56,
+          4
+        ],
+        "best_fixed_word": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "fixed_coeff": [
+          128,
+          652,
+          1368,
+          1516,
+          944,
+          324,
+          56,
+          4
+        ],
+        "n": 7,
+        "quarter_success": [
+          "6237/8192",
+          "6075/8192"
+        ]
+      }
+    ]
+  }
+}
