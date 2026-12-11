@@ -1,0 +1,402 @@
+{
+  "71294": {
+    "anchor": 1,
+    "counts": {
+      "markers": 19588,
+      "pairs": 612,
+      "pairs_with_success": 237,
+      "positions": 61200,
+      "serial_stamp_given_correct_source_slot_correct": 204,
+      "serial_stamp_given_correct_source_slot_whole_positive_pair_exact": 0,
+      "tx_fall_correct": 19422,
+      "tx_fall_repeated_candidate_count": 0,
+      "tx_fall_unordered_id_overlap": 19450,
+      "tx_fall_whole_positive_pair_exact": 194,
+      "tx_rise_correct": 210,
+      "tx_rise_off_by_plus_one": 19219,
+      "tx_rise_repeated_candidate_count": 195,
+      "tx_rise_unordered_id_overlap": 17309,
+      "tx_rise_whole_positive_pair_exact": 0
+    },
+    "example": {
+      "decoded_index": 1,
+      "nearest_fall_index": 1,
+      "nearest_rise_index": 2,
+      "receiver": 7,
+      "rx_minus_decoded_tx_off_ticks": 640,
+      "rx_minus_decoded_tx_on_ticks": 4433,
+      "source": 20
+    },
+    "excluded": [
+      [
+        11,
+        32,
+        "count mismatch",
+        0,
+        1,
+        1
+      ],
+      [
+        11,
+        3,
+        "count mismatch",
+        61,
+        62,
+        62
+      ],
+      [
+        11,
+        17,
+        "count mismatch",
+        39,
+        40,
+        40
+      ],
+      [
+        26,
+        13,
+        "count mismatch",
+        43,
+        45,
+        45
+      ],
+      [
+        23,
+        10,
+        "count mismatch",
+        35,
+        36,
+        36
+      ],
+      [
+        23,
+        24,
+        "count mismatch",
+        90,
+        91,
+        91
+      ],
+      [
+        23,
+        25,
+        "count mismatch",
+        53,
+        55,
+        55
+      ],
+      [
+        8,
+        "source traces",
+        111,
+        111
+      ],
+      [
+        19,
+        7,
+        "count mismatch",
+        70,
+        71,
+        71
+      ],
+      [
+        25,
+        14,
+        "invalid trailing bits",
+        "0100"
+      ],
+      [
+        25,
+        10,
+        "count mismatch",
+        88,
+        89,
+        89
+      ],
+      [
+        6,
+        15,
+        "count mismatch",
+        61,
+        62,
+        62
+      ],
+      [
+        7,
+        20,
+        "count mismatch",
+        81,
+        83,
+        83
+      ],
+      [
+        17,
+        16,
+        "count mismatch",
+        0,
+        1,
+        1
+      ]
+    ],
+    "intervals_min_median_max_100ns": {
+      "next_tx_on_minus_this_tx_on_ticks": [
+        6906,
+        6907.0,
+        9382
+      ],
+      "rx_minus_tx_fall_ticks": [
+        -199477,
+        648.0,
+        42091
+      ],
+      "rx_minus_tx_rise_ticks": [
+        -195686,
+        4440.0,
+        45884
+      ],
+      "tx_high_duration_ticks": [
+        3791,
+        3792.0,
+        6267
+      ]
+    },
+    "largest_event_count_identical_receiver_and_serial_time": 543,
+    "largest_positive_source_collision": 6,
+    "member_sha256": {
+      "gpiotracing.csv": "248048f0d6343b96f112498b617a16b878d47f7142424b844a893c48031c9b66",
+      "serial.csv": "ee5fdadf04042f25cd9f23e17f2476b6b8a6fe956e68f7136caf3a7b6cc84e77"
+    },
+    "n_anchor_candidates": 26,
+    "n_sources": 26,
+    "possible_directed_links": 650,
+    "serial_groups_with_multiple_positive_sources": 69,
+    "source_serial_minus_own_last_tx_fall_minmax_100ns": [
+      2021696,
+      27255566
+    ]
+  },
+  "71295": {
+    "anchor": 1,
+    "counts": {
+      "markers": 18611,
+      "pairs": 606,
+      "pairs_with_success": 228,
+      "positions": 60600,
+      "serial_stamp_given_correct_source_slot_correct": 186,
+      "serial_stamp_given_correct_source_slot_whole_positive_pair_exact": 0,
+      "tx_fall_correct": 18422,
+      "tx_fall_repeated_candidate_count": 0,
+      "tx_fall_unordered_id_overlap": 18449,
+      "tx_fall_whole_positive_pair_exact": 181,
+      "tx_rise_correct": 199,
+      "tx_rise_off_by_plus_one": 18237,
+      "tx_rise_repeated_candidate_count": 175,
+      "tx_rise_unordered_id_overlap": 16361,
+      "tx_rise_whole_positive_pair_exact": 0
+    },
+    "example": {
+      "decoded_index": 0,
+      "nearest_fall_index": 0,
+      "nearest_rise_index": 1,
+      "receiver": 23,
+      "rx_minus_decoded_tx_off_ticks": 640,
+      "rx_minus_decoded_tx_on_ticks": 4432,
+      "source": 6
+    },
+    "excluded": [
+      [
+        6,
+        2,
+        "count mismatch",
+        24,
+        25,
+        25
+      ],
+      [
+        6,
+        15,
+        "count mismatch",
+        27,
+        28,
+        28
+      ],
+      [
+        4,
+        6,
+        "count mismatch",
+        60,
+        61,
+        61
+      ],
+      [
+        16,
+        8,
+        "count mismatch",
+        68,
+        69,
+        69
+      ],
+      [
+        28,
+        24,
+        "count mismatch",
+        40,
+        41,
+        41
+      ],
+      [
+        7,
+        10,
+        "count mismatch",
+        3,
+        6,
+        6
+      ],
+      [
+        7,
+        20,
+        "count mismatch",
+        66,
+        67,
+        67
+      ],
+      [
+        26,
+        7,
+        "count mismatch",
+        2,
+        3,
+        3
+      ],
+      [
+        14,
+        7,
+        "count mismatch",
+        26,
+        27,
+        27
+      ],
+      [
+        27,
+        28,
+        "count mismatch",
+        81,
+        83,
+        83
+      ],
+      [
+        13,
+        7,
+        "count mismatch",
+        56,
+        57,
+        57
+      ],
+      [
+        3,
+        23,
+        "count mismatch",
+        84,
+        85,
+        85
+      ],
+      [
+        3,
+        1,
+        "count mismatch",
+        1,
+        4,
+        4
+      ],
+      [
+        22,
+        6,
+        "count mismatch",
+        80,
+        81,
+        81
+      ],
+      [
+        22,
+        33,
+        "count mismatch",
+        84,
+        85,
+        85
+      ],
+      [
+        19,
+        26,
+        "count mismatch",
+        58,
+        59,
+        59
+      ],
+      [
+        8,
+        "source traces",
+        111,
+        111
+      ],
+      [
+        25,
+        14,
+        "count mismatch",
+        58,
+        59,
+        59
+      ],
+      [
+        24,
+        3,
+        "count mismatch",
+        69,
+        70,
+        70
+      ],
+      [
+        24,
+        17,
+        "count mismatch",
+        64,
+        65,
+        65
+      ]
+    ],
+    "intervals_min_median_max_100ns": {
+      "next_tx_on_minus_this_tx_on_ticks": [
+        6865,
+        6907,
+        6957
+      ],
+      "rx_minus_tx_fall_ticks": [
+        -54428,
+        649,
+        90434
+      ],
+      "rx_minus_tx_rise_ticks": [
+        -50637,
+        4440,
+        94227
+      ],
+      "tx_high_duration_ticks": [
+        3749,
+        3792,
+        3842
+      ]
+    },
+    "largest_event_count_identical_receiver_and_serial_time": 634,
+    "largest_positive_source_collision": 7,
+    "member_sha256": {
+      "gpiotracing.csv": "87b52c4f4fe4e9cc638ab276db7f056ca0574df19b81c4869b16989760188001",
+      "serial.csv": "ca8449c2d21d0dfaab3dce4b256ae958ce48a4697a21440c6cf1e917b56c4079"
+    },
+    "n_anchor_candidates": 26,
+    "n_sources": 26,
+    "possible_directed_links": 650,
+    "serial_groups_with_multiple_positive_sources": 60,
+    "source_serial_minus_own_last_tx_fall_minmax_100ns": [
+      2158094,
+      27242640
+    ]
+  }
+}
