@@ -1,0 +1,43 @@
+{
+  "bridge_clique": {
+    "all_named_hidden_cost": 3,
+    "erased_masks": 262144,
+    "h4_cost_if_all_bridges_already_lost": 15,
+    "k": 6,
+    "minimizer_count_by_missing": [
+      1,
+      1,
+      6,
+      35,
+      15,
+      1,
+      1
+    ],
+    "minimum_cost_by_missing": [
+      0,
+      3,
+      8,
+      12,
+      14,
+      15,
+      18
+    ],
+    "w": 3
+  },
+  "clique_partitions": {
+    "k_h_cells": 119,
+    "partitions": 682
+  },
+  "old_receipts": {
+    "adaptive_trees_vs_menu_certificates": 5103,
+    "one_missing_bit_chain_reads": 3,
+    "one_missing_bit_direct_reads": 1,
+    "unreachable_cases": 537
+  },
+  "posteriors": {
+    "graphs": 1024,
+    "named_query_groups_checked": 439328,
+    "posterior_groups_checked": 205935,
+    "terminal_menus": 15360
+  }
+}
