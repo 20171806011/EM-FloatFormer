@@ -1,0 +1,24 @@
+{
+  "arbitrary_old_cell_masks_checked_tiny": 4096,
+  "distinct_preanchor_analog_pairs": 56,
+  "full_encoder_cells_directly_observed_valid": 666,
+  "independent_raw_square_cases": 81,
+  "mode_square_parameter_cases": 14,
+  "packing_pairs_directly_impossible": 15054,
+  "raw_noise_gain_reference_pilot_worlds": 432,
+  "source": "synthetic exact signed calibration",
+  "tiny_minimum_messages": {
+    "sharp:0": 9,
+    "sharp:1": 9,
+    "sharp:2": 4,
+    "sharp:3": 4,
+    "width:0": 9,
+    "width:1": 4,
+    "width:2": 4,
+    "width:3": 1
+  },
+  "weak_pilot_at_touch_same_analog_3_minus3_and_zero_scores": [
+    2,
+    -2
+  ]
+}
