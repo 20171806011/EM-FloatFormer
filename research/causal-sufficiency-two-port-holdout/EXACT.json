@@ -1,0 +1,90 @@
+[
+  {
+    "k": 1,
+    "flip": false,
+    "read": true,
+    "programs": 1,
+    "success": 0,
+    "best": null
+  },
+  {
+    "k": 2,
+    "flip": false,
+    "read": true,
+    "programs": 400,
+    "success": 0,
+    "best": null
+  },
+  {
+    "k": 3,
+    "flip": false,
+    "read": true,
+    "programs": 131301,
+    "success": 72,
+    "best": [
+      3,
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "k": 4,
+    "flip": true,
+    "read": true,
+    "programs": 131301,
+    "success": 144,
+    "best": [
+      4,
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          2,
+          3,
+          0
+        ]
+      ]
+    ]
+  },
+  {
+    "k": 4,
+    "flip": true,
+    "read": false,
+    "programs": 131301,
+    "success": 0,
+    "best": null
+  }
+]
