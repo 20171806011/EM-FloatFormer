@@ -1,0 +1,98 @@
+{
+  "bellman": {
+    "both_widths_blocked": 90,
+    "instances": 144,
+    "policy_model_checks": 10368,
+    "positive_excess_widths": 207,
+    "second_mode_necessary": 27,
+    "zero_excess_widths": 81
+  },
+  "counterexamples": {
+    "partial_merge_AB_AC_BC": [
+      true,
+      false,
+      true
+    ],
+    "prediction_distinct_rows": 3,
+    "prediction_rank": 2,
+    "triple_pairwise_no_joint": true
+  },
+  "cuts": {
+    "adaptive_reply_combinations": 120320,
+    "divisible": 63,
+    "nondivisible": 18,
+    "nondivisible_witness": {
+      "best_early_by_column_slots": {
+        "3": 31,
+        "4": 34,
+        "5": 37,
+        "6": 30
+      },
+      "d": 2,
+      "late_modes": 3,
+      "minimum": 30,
+      "physical_dictionaries": 76076,
+      "r": 10,
+      "read_cap": 2,
+      "reduced_column_menus": 84,
+      "s": 3
+    },
+    "one_read_3_by_2": [
+      {
+        "challenges": 1,
+        "late_2_modes": 6,
+        "late_2_modes_bits": 3,
+        "late_3_modes": 3,
+        "two_reads_1_mode": 3
+      },
+      {
+        "challenges": 2,
+        "late_2_modes": 12,
+        "late_2_modes_bits": 4,
+        "late_3_modes": 3,
+        "two_reads_1_mode": 3
+      },
+      {
+        "challenges": 3,
+        "late_2_modes": 24,
+        "late_2_modes_bits": 5,
+        "late_3_modes": 3,
+        "two_reads_1_mode": 3
+      },
+      {
+        "challenges": 8,
+        "late_2_modes": 768,
+        "late_2_modes_bits": 10,
+        "late_3_modes": 3,
+        "two_reads_1_mode": 3
+      },
+      {
+        "challenges": 32,
+        "late_2_modes": 12884901888,
+        "late_2_modes_bits": 34,
+        "late_3_modes": 3,
+        "two_reads_1_mode": 3
+      }
+    ],
+    "reduced_column_menus": 579,
+    "terminal_dictionaries": 39666,
+    "verified_instances": 81
+  },
+  "independent": {
+    "optima_width_1_to_3": [
+      null,
+      12,
+      3
+    ],
+    "tag_consistent_partitions": 3375
+  },
+  "support": {
+    "checked_tuples": 18432,
+    "distinct_unpruned_tuples": 4613,
+    "games": 96,
+    "horizons": 288,
+    "nonempty_frontiers": 283,
+    "retained_maxima": 641,
+    "unsafe_coordinate_unions": 178
+  }
+}
