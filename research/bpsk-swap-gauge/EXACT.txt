@@ -1,0 +1,6 @@
+connected simple bipartite supports (1..3 payload/1..3 receivers): 253
+delta/target/budget checks: 188112 ; counts [unsupported,unchanged-only,flip-only,both]: [119592, 15737, 15737, 37046]
+min-edit optimization checks against literal waveform-support oracle: 2832
+full ordered packet-pair/target/budget checks, including illegal second endpoints: 8192
+all labelled 2/4-vertex bisection graphs and enumerated physical changes: (66, 11676)
+matched K2,3 flip-only/unchanged-only edge masks then K2,4 budget-switch mask: (7, 56, 60)

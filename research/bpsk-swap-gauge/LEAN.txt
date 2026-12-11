@@ -1,0 +1,15 @@
+PacketSwitch.support_forced {V : Type} (q : V) {E : V → V → Prop} {d : V → V → Bool} {a : V → Bool}
+  (reach : ∀ (i : V), Path E q i) (ha : Fits E d a) (hq : a q = true) (R : List V) (k : Nat) (z : Bool) :
+  (∃ b, Fits E d b ∧ b q = z ∧ ones b R ≤ k) ↔ (if z = true then ones a R else R.length - ones a R) ≤ k
+'PacketSwitch.edge_gauge' does not depend on any axioms
+'PacketSwitch.path_gauge' does not depend on any axioms
+'PacketSwitch.negate_fits' does not depend on any axioms
+'PacketSwitch.equal_iff_bit' does not depend on any axioms
+'PacketSwitch.opposite_iff_bit' does not depend on any axioms
+'PacketSwitch.all_fits' depends on axioms: [Quot.sound]
+'PacketSwitch.complement_cost' depends on axioms: [propext, Quot.sound]
+'PacketSwitch.support_forced' depends on axioms: [propext, Quot.sound]
+'PacketSwitch.edge_item_min' does not depend on any axioms
+'PacketSwitch.half_budget' depends on axioms: [propext, Quot.sound]
+'PacketSwitch.force_bisection' depends on axioms: [propext, Quot.sound]
+'PacketSwitch.paired_edge' does not depend on any axioms
