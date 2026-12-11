@@ -1,0 +1,51 @@
+{
+  "fixed_margin_classes": 425,
+  "exact_residual_interval_checks": 24870,
+  "graph_supports": 64,
+  "adaptive_budget_comparisons": 2187,
+  "maximum_cost_on_2x3": 2,
+  "fixture": [
+    {
+      "upward_positives": 2,
+      "downward_positives": 2,
+      "up_net": -6,
+      "down_net": 6
+    },
+    {
+      "upward_positives": 3,
+      "downward_positives": 3,
+      "up_net": -4,
+      "down_net": 4
+    },
+    {
+      "upward_positives": 4,
+      "downward_positives": 4,
+      "up_net": -2,
+      "down_net": 2
+    },
+    {
+      "upward_positives": 5,
+      "downward_positives": 5,
+      "up_net": 0,
+      "down_net": 0
+    },
+    {
+      "upward_positives": 6,
+      "downward_positives": 6,
+      "up_net": 2,
+      "down_net": -2
+    },
+    {
+      "upward_positives": 7,
+      "downward_positives": 7,
+      "up_net": 4,
+      "down_net": -4
+    },
+    {
+      "upward_positives": 8,
+      "downward_positives": 8,
+      "up_net": 6,
+      "down_net": -6
+    }
+  ]
+}
