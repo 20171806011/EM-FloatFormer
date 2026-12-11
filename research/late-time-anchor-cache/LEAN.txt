@@ -1,0 +1,16 @@
+'LateAnchor.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.row_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.constant_feasible' does not depend on any axioms
+'LateAnchor.bounded_prior_witnesses' does not depend on any axioms
+'LateAnchor.anchored_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.anchored_not_certain_is_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.same_message_same_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.endpoint_notch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.upper_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.lower_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.posterior_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.posterior_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateAnchor.midpoint_no_information' depends on axioms: [propext, Quot.sound]
+'LateAnchor.upper_clip' depends on axioms: [propext, Quot.sound]
+'LateAnchor.lower_clip' depends on axioms: [propext, Quot.sound]
+'LateAnchor.combine_cutoffs' depends on axioms: [propext, Quot.sound]

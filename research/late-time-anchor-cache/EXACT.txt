@@ -1,0 +1,6 @@
+n=2 h=1: matrices=4, candidate worlds=36, posterior intervals=48, anchor designs=21, deadline palettes=8
+n=2 h=2: matrices=9, candidate worlds=225, posterior intervals=180, anchor designs=93, deadline palettes=32
+n=2 h=3: matrices=16, candidate worlds=784, posterior intervals=448, anchor designs=381, deadline palettes=128
+n=3 h=1: matrices=64, candidate worlds=1728, posterior intervals=1728, anchor designs=49, deadline palettes=8
+n=3 h=2: matrices=729, candidate worlds=91125, posterior intervals=32805, anchor designs=217, deadline palettes=32
+TOTAL 822 93898 35209 761 208
