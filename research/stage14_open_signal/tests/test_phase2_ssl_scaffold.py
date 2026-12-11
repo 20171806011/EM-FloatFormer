@@ -1000,3 +1000,918 @@ def test_two_step_cpu_smoke_and_checkpoint_resume_parity(tmp_path: Path) -> None
     w_cli = p2_pre.resolve_phase2_winner(cfg_ov, output_dir=ws_dir, win_encoder_mode="global_4layer")
     assert w_cli["sources"]["win_encoder_mode"] == "cli"
     assert w_cli["win_encoder_mode"] == "global_4layer"
+
+
+def test_launcher_eval_forwarding_full_pipeline_dry_run_and_incremental_sync(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import hashlib
+
+    # 1. --step eval forwards --eval-split, --report-stem, --extra-candidate-ckpts, --eval-dev-real-transfer
+    eval_dry_dir = tmp_path / "eval_fwd_dry"
+    rc_ev = launcher_p2.main(
+        [
+            "--repo-root", str(_REPO_ROOT),
+            "--out-dir", str(eval_dry_dir),
+            "--step", "eval",
+            "--candidate-ckpt", "win_s1.pt",
+            "--candidate-seed2-ckpt", "win_s2.pt",
+            "--extra-candidate-ckpts", "qr_rho0=qr.pt", "local_only.pt",
+            "--eval-split", "phase2_heldout_tpl",
+            "--report-stem", "custom_heldout_stem",
+            "--eval-dev-real-transfer",
+            "--dry-run",
+        ]
+    )
+    assert rc_ev == 0
+    ev_plan = json.loads((eval_dry_dir / "phase2_launcher_dry_run.json").read_text(encoding="utf-8"))
+    ev_argv = ev_plan["remote_argv"]
+    assert ev_plan["eval_split"] == "phase2_heldout_tpl"
+    assert ev_plan["report_stem"] == "custom_heldout_stem"
+    assert ev_plan["extra_candidate_ckpts_count"] == 2
+    assert ev_plan["eval_dev_real_transfer"] is True
+    assert "--eval-split" in ev_argv and "phase2_heldout_tpl" in ev_argv
+    assert "--report-stem" in ev_argv and "custom_heldout_stem" in ev_argv
+    assert "--extra-candidate-ckpts" in ev_argv and "qr_rho0=qr.pt" in ev_argv and "local_only.pt" in ev_argv
+    assert "--eval-dev-real-transfer" in ev_argv
+
+    # Missing extra ckpt in live --step eval fails fast BEFORE ColabBF16Session
+    c1_real = tmp_path / "c1.pt"
+    c2_real = tmp_path / "c2.pt"
+    c1_real.write_bytes(b"c1")
+    c2_real.write_bytes(b"c2")
+    monkeypatch.setattr(
+        launcher_p2,
+        "ColabBF16Session",
+        lambda *a, **kw: (_ for _ in ()).throw(AssertionError("ColabBF16Session must not start on missing extra ckpt")),
+    )
+    with pytest.raises(FileNotFoundError, match="Extra Phase 2"):
+        launcher_p2.main(
+            [
+                "--repo-root", str(_REPO_ROOT),
+                "--out-dir", str(tmp_path / "missing_extra_live"),
+                "--step", "eval",
+                "--candidate-ckpt", str(c1_real),
+                "--candidate-seed2-ckpt", str(c2_real),
+                "--extra-candidate-ckpts", f"qr_rho0={tmp_path / 'missing_extra.pt'}",
+            ]
+        )
+
+    # 2. --step full_pipeline --dry-run compiles full-pipeline driver & emits all stages
+    fp_dir = tmp_path / "full_pipeline_dry"
+    rc_fp = launcher_p2.main(
+        [
+            "--repo-root", str(_REPO_ROOT),
+            "--out-dir", str(fp_dir),
+            "--step", "full_pipeline",
+            "--resume",
+            "--dry-run",
+        ]
+    )
+    assert rc_fp == 0
+    fp_plan = json.loads((fp_dir / "phase2_launcher_dry_run.json").read_text(encoding="utf-8"))
+    assert fp_plan["step"] == "full_pipeline"
+    assert fp_plan["pools"] == ["L4"]
+    assert fp_plan["gpu_launched"] is False
+    assert fp_plan["incremental_sync_queue"] == launcher_p2.REMOTE_SYNC_QUEUE_DIR
+    assert fp_plan["driver_bytes"] > 2000
+    assert fp_plan["pipeline_stages"] == [
+        "step1_pretrain",
+        "step2_pretrain_global_recon_plus_op",
+        "step12_eval_phase2_step12_screen_report",
+        "step3_pretrain_local_only_winning_obj",
+        "step3_eval_phase2_step3_screen_report",
+        "step4_pretrain_winning_mixed_80_20_real",
+        "step4_eval_phase2_step4_screen_report_with_dev_transfer",
+        "seed2_pretrain_winner_seed2",
+        "final_eval_phase2_promotion",
+        "final_eval_phase2_heldout_tpl",
+        "final_eval_phase2_ssl_eval_proxy",
+    ]
+
+    # 3. Incremental sync queue manifest parsing (single-file, chunked parts, dedup, sanitize, path traversal rejection)
+    remote_store: dict[str, bytes] = {}
+    download_calls: list[str] = []
+
+    def _fake_run_cmd(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        if len(cmd) >= 6 and cmd[1] == "download":
+            rem_path = cmd[4]
+            loc_path = Path(cmd[5])
+            download_calls.append(rem_path)
+            if rem_path not in remote_store:
+                return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="not found")
+            loc_path.parent.mkdir(parents=True, exist_ok=True)
+            loc_path.write_bytes(remote_store[rem_path])
+            return subprocess.CompletedProcess(cmd, 0, stdout="ok", stderr="")
+        return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(launcher_p2, "run_cmd", _fake_run_cmd)
+
+    small_ckpt_bytes = b"PHASE2_SMALL_CKPT_V1"
+    part0 = b"PART0_AAA_"
+    part1 = b"PART1_BBB_"
+    chunked_full = part0 + part1
+    fake_priv = "".join([chr(67), ":", chr(92), "Us", "ers", chr(92), "TestUser", chr(92), "secret"])
+    rep_bytes = json.dumps({"schema": "phase2_promotion_report_v1", "note": fake_priv}).encode("utf-8")
+
+    remote_store["/content/phase2_ckpts/phase2_qr_rho0_s24101_exported.pt"] = small_ckpt_bytes
+    remote_store["/content/_phase2_ckpt_sync_parts/phase2_big_s24101_resume.pt.part_000"] = part0
+    remote_store["/content/_phase2_ckpt_sync_parts/phase2_big_s24101_resume.pt.part_001"] = part1
+    remote_store["/content/phase2_out/phase2_step12_screen_report.json"] = rep_bytes
+
+    manifest_1 = {
+        "schema": "phase2_sync_queue_v1",
+        "seq": 1,
+        "tag": "step12_eval",
+        "checkpoints": [
+            {
+                "filename": "phase2_qr_rho0_s24101_exported.pt",
+                "size_bytes": len(small_ckpt_bytes),
+                "sha256": hashlib.sha256(small_ckpt_bytes).hexdigest(),
+                "remote_path": "/content/phase2_ckpts/phase2_qr_rho0_s24101_exported.pt",
+                "parts": [],
+            },
+            {
+                "filename": "phase2_big_s24101_resume.pt",
+                "size_bytes": len(chunked_full),
+                "sha256": hashlib.sha256(chunked_full).hexdigest(),
+                "remote_path": "/content/phase2_ckpts/phase2_big_s24101_resume.pt",
+                "parts": [
+                    "phase2_big_s24101_resume.pt.part_000",
+                    "phase2_big_s24101_resume.pt.part_001",
+                ],
+                "parts_dir": "/content/_phase2_ckpt_sync_parts",
+            },
+        ],
+        "artifacts": [
+            {
+                "rel_path": "phase2_step12_screen_report.json",
+                "size_bytes": len(rep_bytes),
+                "sha256": hashlib.sha256(rep_bytes).hexdigest(),
+                "remote_path": "/content/phase2_out/phase2_step12_screen_report.json",
+            }
+        ],
+    }
+
+    sync_out = tmp_path / "sync_out"
+    sync_ckpt = tmp_path / "sync_ckpt"
+    synced_hashes: dict[str, str] = {}
+    ev1 = launcher_p2.sync_incremental_queue_manifest(
+        colab_exe="colab",
+        session_name="phase2_l4_full_pipeline",
+        manifest=manifest_1,
+        out_dir=sync_out,
+        ext_ckpt_dir=sync_ckpt,
+        synced_hashes=synced_hashes,
+    )
+    assert ev1["seq"] == 1
+    assert all(c["verified"] for c in ev1["checkpoints"])
+    assert all(a["verified"] for a in ev1["artifacts"])
+    assert (sync_ckpt / "phase2_qr_rho0_s24101_exported.pt").read_bytes() == small_ckpt_bytes
+    assert (sync_ckpt / "phase2_big_s24101_resume.pt").read_bytes() == chunked_full
+    sanitized_rep = json.loads((sync_out / "phase2_step12_screen_report.json").read_text(encoding="utf-8"))
+    assert sanitized_rep["note"] == "<LOCAL_PATH>"
+
+    # Re-polling unchanged manifest skips all downloads
+    calls_before = len(download_calls)
+    ev2 = launcher_p2.sync_incremental_queue_manifest(
+        colab_exe="colab",
+        session_name="phase2_l4_full_pipeline",
+        manifest=manifest_1,
+        out_dir=sync_out,
+        ext_ckpt_dir=sync_ckpt,
+        synced_hashes=synced_hashes,
+    )
+    assert len(download_calls) == calls_before
+    assert ev2["checkpoints"] == [] and ev2["artifacts"] == []
+
+    # Path traversal in manifest must be rejected
+    bad_manifest = {
+        "schema": "phase2_sync_queue_v1",
+        "seq": 2,
+        "tag": "bad",
+        "checkpoints": [],
+        "artifacts": [
+            {
+                "rel_path": "../escape.json",
+                "size_bytes": 2,
+                "sha256": hashlib.sha256(b"{}").hexdigest(),
+            }
+        ],
+    }
+    with pytest.raises(ValueError, match="Unsafe sync relative path"):
+        launcher_p2.sync_incremental_queue_manifest(
+            colab_exe="colab",
+            session_name="phase2_l4_full_pipeline",
+            manifest=bad_manifest,
+            out_dir=sync_out,
+            ext_ckpt_dir=sync_ckpt,
+            synced_hashes=synced_hashes,
+        )
+
+
+def test_full_pipeline_driver_isolated_cwd_import_and_finally_packaging(tmp_path: Path) -> None:
+    import hashlib
+    import tarfile
+
+    content_root = tmp_path / "sim_content"
+    work_dir = content_root / "phase2_work"
+    pkg_dir = work_dir / "research" / "stage14_open_signal"
+    pkg_dir.mkdir(parents=True)
+    (work_dir / "research" / "__init__.py").write_text("", encoding="utf-8")
+    (pkg_dir / "__init__.py").write_text("", encoding="utf-8")
+    (pkg_dir / "phase2_eval.py").write_text(
+        "import json, os, sys\n"
+        "from pathlib import Path\n"
+        "Path(__file__).with_name('import_probe.json').write_text("
+        "json.dumps({'cwd': os.getcwd(), 'sys_path': sys.path}), encoding='utf-8')\n"
+        "def select_phase2_step_winner_from_report(*a, **k):\n"
+        "    return False\n",
+        encoding="utf-8",
+    )
+
+    iso_cwd = tmp_path / "isolated_cwd"
+    iso_cwd.mkdir(parents=True)
+
+    clean_env = {k: v for k, v in os.environ.items() if k.upper() != "PYTHONPATH"}
+
+    # Case 1: Missing stage14b ckpt fails inside try:, never raises ModuleNotFoundError, and finally: emits archive & markers
+    fake_sha = hashlib.sha256(b"dummy_stage14b_bytes").hexdigest()
+    src_missing_ckpt = _build_src_with_tmp_content(
+        launcher_p2._build_full_pipeline_driver_source(
+            public_cache_dir="/content/public_datasets",
+            cfg_remote="/content/phase2_work/cfg.json",
+            enc_seed_1=24101,
+            enc_seed_2=24202,
+            resume=False,
+            stage14b_sha256=fake_sha,
+        ),
+        content_root,
+    )
+    drv_p = iso_cwd / "_driver_phase2.py"
+    drv_p.write_text(src_missing_ckpt, encoding="utf-8")
+    cp1 = subprocess.run(
+        [sys.executable, "-u", str(drv_p)],
+        cwd=str(iso_cwd),
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp1.returncode != 0
+    assert "ModuleNotFoundError" not in cp1.stderr
+    assert "ModuleNotFoundError" not in cp1.stdout
+    assert "Missing uploaded checkpoint" in cp1.stdout
+    assert (content_root / "phase2_out" / "remote_exit_code.txt").read_text(encoding="utf-8").strip() == "1"
+    assert json.loads((content_root / "phase2_out" / "_driver_done.json").read_text(encoding="utf-8")) == {"rc": 1}
+    assert (content_root / "phase2_out.tar.gz").is_file()
+
+    # Case 2: With valid stage14b ckpt, import inside try: succeeds from isolated cwd via sys.path/chdir before step1 fails
+    inputs_dir = content_root / "phase2_inputs"
+    inputs_dir.mkdir(parents=True, exist_ok=True)
+    (inputs_dir / "stage14b_full_final.pt").write_bytes(b"dummy_stage14b_bytes")
+
+    cp2 = subprocess.run(
+        [sys.executable, "-u", str(drv_p)],
+        cwd=str(iso_cwd),
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp2.returncode != 0
+    assert "ModuleNotFoundError" not in cp2.stderr
+    assert "ModuleNotFoundError" not in cp2.stdout
+    probe_rec = json.loads((pkg_dir / "import_probe.json").read_text(encoding="utf-8"))
+    assert Path(probe_rec["cwd"]).resolve() == work_dir.resolve()
+    assert any(Path(p).resolve() == work_dir.resolve() for p in probe_rec["sys_path"] if p)
+    with tarfile.open(content_root / "phase2_out.tar.gz", "r:gz") as tf:
+        assert "remote_exit_code.txt" in tf.getnames()
+
+    # Case 3: REMOTE_PHASE2_DRIVER_TEMPLATE also handles missing ckpt inside try:/finally:
+    src_single = _build_src_with_tmp_content(
+        launcher_p2._build_remote_driver_source(
+            public_cache_dir="/content/public_datasets",
+            remote_module="research.stage14_open_signal.phase2_eval",
+            remote_argv=["--dry-run"],
+            stage14b_sha256="0" * 64,
+        ),
+        content_root,
+    )
+    drv_single = iso_cwd / "_driver_single.py"
+    drv_single.write_text(src_single, encoding="utf-8")
+    cp3 = subprocess.run(
+        [sys.executable, "-u", str(drv_single)],
+        cwd=str(iso_cwd),
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp3.returncode != 0
+    assert "Stage 14B SHA mismatch" in cp3.stdout
+    assert (content_root / "phase2_out" / "remote_exit_code.txt").read_text(encoding="utf-8").strip() == "1"
+
+
+def _build_src_with_tmp_content(src: str, content_root: Path) -> str:
+    prefix = content_root.as_posix().rstrip("/") + "/"
+    return src.replace("/content/", prefix)
+
+
+def test_full_pipeline_resume_skips_valid_eval_reports_and_reruns_incomplete(tmp_path: Path) -> None:
+    import hashlib
+
+    content_root = tmp_path / "sim_resume_content"
+    work_dir = content_root / "phase2_work"
+    pkg_dir = work_dir / "research" / "stage14_open_signal"
+    out_dir = content_root / "phase2_out"
+    ckpt_dir = content_root / "phase2_ckpts"
+    inputs_dir = content_root / "phase2_inputs"
+    iso_cwd = tmp_path / "iso_resume_cwd"
+    for d in (pkg_dir, out_dir, ckpt_dir, inputs_dir, iso_cwd):
+        d.mkdir(parents=True, exist_ok=True)
+
+    (work_dir / "research" / "__init__.py").write_text("", encoding="utf-8")
+    (pkg_dir / "__init__.py").write_text("", encoding="utf-8")
+    s14b_bytes = b"mock_stage14b_ckpt_payload"
+    (inputs_dir / "stage14b_full_final.pt").write_bytes(s14b_bytes)
+    s14b_sha = hashlib.sha256(s14b_bytes).hexdigest()
+
+    invocations_path = tmp_path / "eval_invocations.jsonl"
+
+    # Mock phase2_ssl_pretrain ensuring all required exported ckpts exist
+    (pkg_dir / "phase2_ssl_pretrain.py").write_text(
+        "import argparse\n"
+        "from pathlib import Path\n"
+        "ap = argparse.ArgumentParser()\n"
+        "ap.add_argument('--step', required=True)\n"
+        "ap.add_argument('--ckpt-dir', required=True)\n"
+        "args, _ = ap.parse_known_args()\n"
+        "cd = Path(args.ckpt_dir)\n"
+        "cd.mkdir(parents=True, exist_ok=True)\n"
+        "arm_map = {\n"
+        "    'step1': ['qr_rho0', 'const_nuisance', 'rand_nuisance', 'shuffled_mismatch', 'global_recon_only'],\n"
+        "    'step2': ['global_recon_plus_op'],\n"
+        "    'step3': ['local_only_winning_obj'],\n"
+        "    'step4': ['winning_mixed_80_20_real'],\n"
+        "}\n"
+        "if args.step == 'seed2':\n"
+        "    (cd / 'phase2_winner_seed2_s24202_exported.pt').write_bytes(b's2')\n"
+        "else:\n"
+        "    for a in arm_map.get(args.step, []):\n"
+        "        (cd / f'phase2_{a}_s24101_exported.pt').write_bytes(a.encode('utf-8'))\n",
+        encoding="utf-8",
+    )
+
+    # Mock phase2_eval: supports select_phase2_step_winner_from_report + CLI invocation logging
+    (pkg_dir / "phase2_eval.py").write_text(
+        f"import argparse, hashlib, json\n"
+        f"from pathlib import Path\n"
+        f"LOG_P = Path({invocations_path.as_posix()!r})\n"
+        "def _sha(p):\n"
+        "    return hashlib.sha256(Path(p).read_bytes()).hexdigest()\n"
+        "def select_phase2_step_winner_from_report(report_or_path, *, step, **kwargs):\n"
+        "    if step == 'step2':\n"
+        "        return True\n"
+        "    if step == 'step3':\n"
+        "        return 'global_4layer'\n"
+        "    if step == 'step4':\n"
+        "        return True\n"
+        "    raise ValueError(step)\n"
+        "if __name__ == '__main__':\n"
+        "    ap = argparse.ArgumentParser()\n"
+        "    ap.add_argument('--candidate-ckpt', required=True)\n"
+        "    ap.add_argument('--candidate-seed2-ckpt', default='')\n"
+        "    ap.add_argument('--stage14b-ckpt', default='')\n"
+        "    ap.add_argument('--extra-candidate-ckpts', nargs='*', default=[])\n"
+        "    ap.add_argument('--output-dir', required=True)\n"
+        "    ap.add_argument('--eval-split', required=True)\n"
+        "    ap.add_argument('--report-stem', required=True)\n"
+        "    ap.add_argument('--skip-seed2', action='store_true')\n"
+        "    ap.add_argument('--eval-dev-real-transfer', action='store_true')\n"
+        "    args, _ = ap.parse_known_args()\n"
+        "    with LOG_P.open('a', encoding='utf-8') as wf:\n"
+        "        wf.write(json.dumps({'report_stem': args.report_stem, 'eval_split': args.eval_split, 'skip_seed2': args.skip_seed2}) + '\\n')\n"
+        "    primary_arm = Path(args.candidate_ckpt).name.replace('phase2_', '').replace('_s24101_exported.pt', '')\n"
+        "    arms = [primary_arm]\n"
+        "    shas = {primary_arm: _sha(args.candidate_ckpt)}\n"
+        "    if args.candidate_seed2_ckpt:\n"
+        "        shas[f'{primary_arm}__seed2'] = _sha(args.candidate_seed2_ckpt)\n"
+        "    if args.stage14b_ckpt:\n"
+        "        shas['__stage14b__'] = _sha(args.stage14b_ckpt)\n"
+        "    for spec in args.extra_candidate_ckpts:\n"
+        "        ex_arm, ex_p = spec.split('=', 1)\n"
+        "        arms.append(ex_arm)\n"
+        "        shas[ex_arm] = _sha(ex_p)\n"
+        "    pp_name = 'phase2_per_pair_records.json' if args.report_stem == 'phase2_promotion_report' else f'{args.report_stem}_per_pair_records.json'\n"
+        "    rep = {\n"
+        "        'schema': 'phase2_promotion_report_v1',\n"
+        "        'eval_split': args.eval_split,\n"
+        "        'report_stem': args.report_stem,\n"
+        "        'primary_arm': primary_arm,\n"
+        "        'evaluated_ckpt_sha256s': shas,\n"
+        "        'verdict': 'SINGLE_SEED_SCREEN_ONLY' if args.skip_seed2 else 'PROMOTE_TO_PHASE3',\n"
+        "        'seed2_skipped': bool(args.skip_seed2),\n"
+        "        'per_pair_records_file': pp_name,\n"
+        "        'arm_results': {a: {'single_seed_passed': True} for a in arms},\n"
+        "    }\n"
+        "    if args.eval_dev_real_transfer:\n"
+        "        rep['dev_real_transfer'] = {'status': 'ok'}\n"
+        "    out_p = Path(args.output_dir)\n"
+        "    out_p.mkdir(parents=True, exist_ok=True)\n"
+        "    (out_p / pp_name).write_text(json.dumps({'schema': 'phase2_per_pair_records_v1'}), encoding='utf-8')\n"
+        "    (out_p / f'{args.report_stem}.json').write_text(json.dumps(rep), encoding='utf-8')\n"
+        "    (out_p / f'{args.report_stem}.md').write_text('# mock\\n', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+
+    # Pre-create all checkpoints in ckpt_dir
+    all_s1_arms = (
+        "qr_rho0",
+        "const_nuisance",
+        "rand_nuisance",
+        "shuffled_mismatch",
+        "global_recon_only",
+        "global_recon_plus_op",
+        "local_only_winning_obj",
+        "winning_mixed_80_20_real",
+    )
+    arm_shas: dict[str, str] = {}
+    for a in all_s1_arms:
+        cp_a = ckpt_dir / f"phase2_{a}_s24101_exported.pt"
+        cp_a.write_bytes(a.encode("utf-8"))
+        arm_shas[a] = hashlib.sha256(a.encode("utf-8")).hexdigest()
+    s2_cp = ckpt_dir / "phase2_winner_seed2_s24202_exported.pt"
+    s2_cp.write_bytes(b"s2")
+    s2_sha = hashlib.sha256(b"s2").hexdigest()
+
+    # Pre-populate 3 valid completed reports and 2 invalid reports (plus 1 missing: step4)
+    s12_arms = ("global_recon_only", "qr_rho0", "const_nuisance", "rand_nuisance", "shuffled_mismatch", "global_recon_plus_op")
+    (out_dir / "phase2_step12_screen_report.json").write_text(
+        json.dumps({
+            "schema": "phase2_promotion_report_v1",
+            "eval_split": "phase2_promotion",
+            "report_stem": "phase2_step12_screen_report",
+            "primary_arm": "global_recon_only",
+            "evaluated_ckpt_sha256s": {**{a: arm_shas[a] for a in s12_arms}, "__stage14b__": s14b_sha},
+            "verdict": "SINGLE_SEED_SCREEN_ONLY",
+            "seed2_skipped": True,
+            "per_pair_records_file": "phase2_step12_screen_report_per_pair_records.json",
+            "arm_results": {a: {"single_seed_passed": True} for a in s12_arms},
+        }),
+        encoding="utf-8",
+    )
+    (out_dir / "phase2_step12_screen_report.md").write_text("# s12\n", encoding="utf-8")
+    (out_dir / "phase2_step12_screen_report_per_pair_records.json").write_text("{}", encoding="utf-8")
+
+    s3_arms = ("local_only_winning_obj", "global_recon_plus_op", "qr_rho0", "const_nuisance", "rand_nuisance", "shuffled_mismatch")
+    (out_dir / "phase2_step3_screen_report.json").write_text(
+        json.dumps({
+            "schema": "phase2_promotion_report_v1",
+            "eval_split": "phase2_promotion",
+            "report_stem": "phase2_step3_screen_report",
+            "primary_arm": "local_only_winning_obj",
+            "evaluated_ckpt_sha256s": {**{a: arm_shas[a] for a in s3_arms}, "__stage14b__": s14b_sha},
+            "verdict": "SINGLE_SEED_SCREEN_ONLY",
+            "seed2_skipped": True,
+            "per_pair_records_file": "phase2_step3_screen_report_per_pair_records.json",
+            "arm_results": {a: {"single_seed_passed": True} for a in s3_arms},
+        }),
+        encoding="utf-8",
+    )
+    (out_dir / "phase2_step3_screen_report.md").write_text("# s3\n", encoding="utf-8")
+    (out_dir / "phase2_step3_screen_report_per_pair_records.json").write_text("{}", encoding="utf-8")
+
+    # phase2_step4_screen_report.json intentionally MISSING -> must run
+    # phase2_promotion_report.json valid (incl dev_real_transfer, provenance & non-skip-seed2) -> must skip
+    (out_dir / "phase2_promotion_report.json").write_text(
+        json.dumps({
+            "schema": "phase2_promotion_report_v1",
+            "eval_split": "phase2_promotion",
+            "report_stem": "phase2_promotion_report",
+            "primary_arm": "winning_mixed_80_20_real",
+            "evaluated_ckpt_sha256s": {
+                **{a: arm_shas[a] for a in all_s1_arms},
+                "winning_mixed_80_20_real__seed2": s2_sha,
+                "__stage14b__": s14b_sha,
+            },
+            "verdict": "PROMOTE_TO_PHASE3",
+            "seed2_skipped": False,
+            "dev_real_transfer": {"status": "ok"},
+            "per_pair_records_file": "phase2_per_pair_records.json",
+            "arm_results": {a: {"single_seed_passed": True} for a in all_s1_arms},
+        }),
+        encoding="utf-8",
+    )
+    (out_dir / "phase2_promotion_report.md").write_text("# promo\n", encoding="utf-8")
+    (out_dir / "phase2_per_pair_records.json").write_text("{}", encoding="utf-8")
+
+    # phase2_heldout_tpl_report.json has mismatched eval_split -> must re-run!
+    (out_dir / "phase2_heldout_tpl_report.json").write_text(
+        json.dumps({
+            "schema": "phase2_promotion_report_v1",
+            "eval_split": "phase2_promotion",
+            "report_stem": "phase2_heldout_tpl_report",
+            "primary_arm": "winning_mixed_80_20_real",
+            "evaluated_ckpt_sha256s": {
+                **{a: arm_shas[a] for a in all_s1_arms},
+                "winning_mixed_80_20_real__seed2": s2_sha,
+                "__stage14b__": s14b_sha,
+            },
+            "verdict": "PROMOTE_TO_PHASE3",
+            "arm_results": {a: {"single_seed_passed": True} for a in all_s1_arms},
+        }),
+        encoding="utf-8",
+    )
+    # phase2_ssl_eval_proxy_report.json has SINGLE_SEED_SCREEN_ONLY -> must re-run!
+    (out_dir / "phase2_ssl_eval_proxy_report.json").write_text(
+        json.dumps({
+            "schema": "phase2_promotion_report_v1",
+            "eval_split": "phase2_ssl_eval_proxy",
+            "report_stem": "phase2_ssl_eval_proxy_report",
+            "primary_arm": "winning_mixed_80_20_real",
+            "evaluated_ckpt_sha256s": {
+                **{a: arm_shas[a] for a in all_s1_arms},
+                "winning_mixed_80_20_real__seed2": s2_sha,
+                "__stage14b__": s14b_sha,
+            },
+            "verdict": "SINGLE_SEED_SCREEN_ONLY",
+            "seed2_skipped": True,
+            "arm_results": {a: {"single_seed_passed": True} for a in all_s1_arms},
+        }),
+        encoding="utf-8",
+    )
+
+    clean_env = {k: v for k, v in os.environ.items() if k.upper() != "PYTHONPATH"}
+    src_resume = _build_src_with_tmp_content(
+        launcher_p2._build_full_pipeline_driver_source(
+            public_cache_dir="/content/public_datasets",
+            cfg_remote="/content/phase2_work/cfg.json",
+            enc_seed_1=24101,
+            enc_seed_2=24202,
+            resume=True,
+            stage14b_sha256=s14b_sha,
+        ),
+        content_root,
+    )
+    drv_res = iso_cwd / "_driver_resume.py"
+    drv_res.write_text(src_resume, encoding="utf-8")
+    cp_res = subprocess.run(
+        [sys.executable, "-u", str(drv_res)],
+        cwd=str(iso_cwd),
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp_res.returncode == 0, f"STDOUT:\n{cp_res.stdout}\nSTDERR:\n{cp_res.stderr}"
+    assert "[PHASE2-RESUME] skipping completed eval phase2_step12_screen_report.json" in cp_res.stdout
+    assert "[PHASE2-RESUME] skipping completed eval phase2_step3_screen_report.json" in cp_res.stdout
+    assert "[PHASE2-RESUME] skipping completed eval phase2_promotion_report.json" in cp_res.stdout
+
+    ran_stems = [
+        json.loads(line)["report_stem"]
+        for line in invocations_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert ran_stems == [
+        "phase2_step4_screen_report",
+        "phase2_heldout_tpl_report",
+        "phase2_ssl_eval_proxy_report",
+    ]
+
+    # Flip primary_arm on phase2_promotion_report.json (keeping all 8 arm_results) -> must NOT skip on --resume!
+    promo_rep_obj = json.loads((out_dir / "phase2_promotion_report.json").read_text(encoding="utf-8"))
+    promo_rep_obj["primary_arm"] = "global_recon_only"
+    (out_dir / "phase2_promotion_report.json").write_text(json.dumps(promo_rep_obj), encoding="utf-8")
+    invocations_path.unlink()
+    cp_stale = subprocess.run(
+        [sys.executable, "-u", str(drv_res)],
+        cwd=str(iso_cwd),
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp_stale.returncode == 0, f"STDOUT:\n{cp_stale.stdout}\nSTDERR:\n{cp_stale.stderr}"
+    assert "[PHASE2-RESUME] skipping completed eval phase2_promotion_report.json" not in cp_stale.stdout
+    ran_stale = [
+        json.loads(line)["report_stem"]
+        for line in invocations_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert ran_stale == ["phase2_promotion_report"]
+    promo_refreshed = json.loads((out_dir / "phase2_promotion_report.json").read_text(encoding="utf-8"))
+    assert promo_refreshed["primary_arm"] == "winning_mixed_80_20_real"
+
+    # Now run with resume=False: must re-run all 6 evals
+    invocations_path.unlink()
+    src_fresh = _build_src_with_tmp_content(
+        launcher_p2._build_full_pipeline_driver_source(
+            public_cache_dir="/content/public_datasets",
+            cfg_remote="/content/phase2_work/cfg.json",
+            enc_seed_1=24101,
+            enc_seed_2=24202,
+            resume=False,
+            stage14b_sha256=s14b_sha,
+        ),
+        content_root,
+    )
+    drv_fresh = iso_cwd / "_driver_fresh.py"
+    drv_fresh.write_text(src_fresh, encoding="utf-8")
+    cp_fresh = subprocess.run(
+        [sys.executable, "-u", str(drv_fresh)],
+        cwd=str(iso_cwd),
+        env=clean_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert cp_fresh.returncode == 0, f"STDOUT:\n{cp_fresh.stdout}\nSTDERR:\n{cp_fresh.stderr}"
+    assert "[PHASE2-RESUME] skipping completed eval" not in cp_fresh.stdout
+    ran_fresh = [
+        json.loads(line)["report_stem"]
+        for line in invocations_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert ran_fresh == [
+        "phase2_step12_screen_report",
+        "phase2_step3_screen_report",
+        "phase2_step4_screen_report",
+        "phase2_promotion_report",
+        "phase2_heldout_tpl_report",
+        "phase2_ssl_eval_proxy_report",
+    ]
+
+
+def test_resume_stale_primary_arm_ckpt_sha_missing_provenance_and_sibling_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import hashlib
+    import re
+    from types import SimpleNamespace
+
+    # 1. Extract _sha256 and _is_completed_eval_report directly from REMOTE_PHASE2_FULL_PIPELINE_DRIVER_TEMPLATE
+    tpl = launcher_p2._REMOTE_SYNC_HELPERS_SNIPPET + "\n" + launcher_p2.REMOTE_PHASE2_FULL_PIPELINE_DRIVER_TEMPLATE
+    m_sha = re.search(r"def _sha256\(p: Path\) -> str:[\s\S]*?return h\.hexdigest\(\)", tpl)
+    m_chk = re.search(r"def _is_completed_eval_report\([\s\S]*?\n\) -> bool:[\s\S]*?\n    return True", tpl)
+    assert m_sha is not None and m_chk is not None
+    ns: dict[str, Any] = {"hashlib": hashlib, "json": json, "Path": Path}
+    exec(m_sha.group(0) + "\n\n" + m_chk.group(0), ns)
+    is_completed = ns["_is_completed_eval_report"]
+
+    all_s1_arms = (
+        "qr_rho0",
+        "const_nuisance",
+        "rand_nuisance",
+        "shuffled_mismatch",
+        "global_recon_only",
+        "global_recon_plus_op",
+        "local_only_winning_obj",
+        "winning_mixed_80_20_real",
+    )
+    ckpt_dir = tmp_path / "ckpts"
+    out_dir = tmp_path / "out"
+    ckpt_dir.mkdir(parents=True)
+    out_dir.mkdir(parents=True)
+
+    ckpt_paths = {a: ckpt_dir / f"phase2_{a}_s24101_exported.pt" for a in all_s1_arms}
+    for a, p in ckpt_paths.items():
+        p.write_bytes(f"ckpt_{a}".encode("utf-8"))
+    s2_ckpt = ckpt_dir / "phase2_winner_seed2_s24202_exported.pt"
+    s2_ckpt.write_bytes(b"ckpt_seed2")
+    s14_sha = hashlib.sha256(b"s14").hexdigest()
+
+    shas_old = {a: hashlib.sha256(p.read_bytes()).hexdigest() for a, p in ckpt_paths.items()}
+    shas_old["global_recon_only__seed2"] = hashlib.sha256(s2_ckpt.read_bytes()).hexdigest()
+    shas_old["__stage14b__"] = s14_sha
+
+    rep_path = out_dir / "phase2_promotion_report.json"
+    md_path = out_dir / "phase2_promotion_report.md"
+    pp_path = out_dir / "phase2_per_pair_records.json"
+    md_path.write_text("# report\n", encoding="utf-8")
+    pp_path.write_text("{}", encoding="utf-8")
+
+    base_rep = {
+        "schema": "phase2_promotion_report_v1",
+        "eval_split": "phase2_promotion",
+        "report_stem": "phase2_promotion_report",
+        "primary_arm": "global_recon_only",
+        "evaluated_ckpt_sha256s": dict(shas_old),
+        "verdict": "PROMOTE_TO_PHASE3",
+        "seed2_skipped": False,
+        "dev_real_transfer": {"status": "ok"},
+        "per_pair_records_file": "phase2_per_pair_records.json",
+        "arm_results": {a: {"single_seed_passed": True} for a in all_s1_arms},
+    }
+    rep_path.write_text(json.dumps(base_rep), encoding="utf-8")
+
+    req_arms_old = ["global_recon_only", *[a for a in all_s1_arms if a != "global_recon_only"]]
+    req_ckpts = [ckpt_paths[a] for a in all_s1_arms] + [s2_ckpt]
+    assert (
+        is_completed(
+            rep_path,
+            expected_eval_split="phase2_promotion",
+            expected_report_stem="phase2_promotion_report",
+            required_arms=req_arms_old,
+            required_ckpts=req_ckpts,
+            expected_primary_arm="global_recon_only",
+            expected_ckpt_sha256s=shas_old,
+            require_seed2=True,
+            require_dev_transfer=True,
+        )
+        is True
+    )
+
+    # (a) Mismatched primary_arm even with identical 8 arm_results -> MUST return False!
+    req_arms_new = ["global_recon_plus_op", *[a for a in all_s1_arms if a != "global_recon_plus_op"]]
+    shas_new = {a: hashlib.sha256(p.read_bytes()).hexdigest() for a, p in ckpt_paths.items()}
+    shas_new["global_recon_plus_op__seed2"] = hashlib.sha256(s2_ckpt.read_bytes()).hexdigest()
+    shas_new["__stage14b__"] = s14_sha
+    stale_primary_arm_bypass = is_completed(
+        rep_path,
+        expected_eval_split="phase2_promotion",
+        expected_report_stem="phase2_promotion_report",
+        required_arms=req_arms_new,
+        required_ckpts=req_ckpts,
+        expected_primary_arm="global_recon_plus_op",
+        expected_ckpt_sha256s=shas_new,
+        require_seed2=True,
+        require_dev_transfer=True,
+    )
+    assert stale_primary_arm_bypass is False
+
+    # (b) Modified .pt bytes at the same path (SHA-256 mismatch) -> MUST return False!
+    s2_ckpt.write_bytes(b"ckpt_seed2_retrained_v2")
+    shas_retrained = dict(shas_old)
+    shas_retrained["global_recon_only__seed2"] = hashlib.sha256(s2_ckpt.read_bytes()).hexdigest()
+    assert (
+        is_completed(
+            rep_path,
+            expected_eval_split="phase2_promotion",
+            expected_report_stem="phase2_promotion_report",
+            required_arms=req_arms_old,
+            required_ckpts=req_ckpts,
+            expected_primary_arm="global_recon_only",
+            expected_ckpt_sha256s=shas_retrained,
+            require_seed2=True,
+            require_dev_transfer=True,
+        )
+        is False
+    )
+    # Even without explicit expected_ckpt_sha256s, required_ckpts SHA check catches modified bytes
+    assert (
+        is_completed(
+            rep_path,
+            expected_eval_split="phase2_promotion",
+            expected_report_stem="phase2_promotion_report",
+            required_arms=req_arms_old,
+            required_ckpts=req_ckpts,
+            expected_primary_arm="global_recon_only",
+            require_seed2=True,
+            require_dev_transfer=True,
+        )
+        is False
+    )
+    s2_ckpt.write_bytes(b"ckpt_seed2")
+
+    # (c) Missing primary_arm or missing evaluated_ckpt_sha256s -> MUST return False!
+    for missing_key in ("primary_arm", "evaluated_ckpt_sha256s"):
+        bad_rep = dict(base_rep)
+        bad_rep.pop(missing_key)
+        rep_path.write_text(json.dumps(bad_rep), encoding="utf-8")
+        assert (
+            is_completed(
+                rep_path,
+                expected_eval_split="phase2_promotion",
+                expected_report_stem="phase2_promotion_report",
+                required_arms=req_arms_old,
+                required_ckpts=req_ckpts,
+                expected_primary_arm="global_recon_only",
+                expected_ckpt_sha256s=shas_old,
+                require_seed2=True,
+                require_dev_transfer=True,
+            )
+            is False
+        )
+        assert (
+            is_completed(
+                rep_path,
+                expected_eval_split="phase2_promotion",
+                expected_report_stem="phase2_promotion_report",
+                required_arms=req_arms_old,
+                required_ckpts=req_ckpts,
+                require_seed2=True,
+                require_dev_transfer=True,
+            )
+            is False
+        )
+
+    # (d) Missing sibling .md or per_pair_records_file when recorded -> MUST return False!
+    rep_path.write_text(json.dumps(base_rep), encoding="utf-8")
+    md_path.unlink()
+    assert (
+        is_completed(
+            rep_path,
+            expected_eval_split="phase2_promotion",
+            expected_report_stem="phase2_promotion_report",
+            required_arms=req_arms_old,
+            required_ckpts=req_ckpts,
+            expected_primary_arm="global_recon_only",
+            expected_ckpt_sha256s=shas_old,
+            require_seed2=True,
+            require_dev_transfer=True,
+        )
+        is False
+    )
+    md_path.write_text("# report\n", encoding="utf-8")
+    pp_path.unlink()
+    assert (
+        is_completed(
+            rep_path,
+            expected_eval_split="phase2_promotion",
+            expected_report_stem="phase2_promotion_report",
+            required_arms=req_arms_old,
+            required_ckpts=req_ckpts,
+            expected_primary_arm="global_recon_only",
+            expected_ckpt_sha256s=shas_old,
+            require_seed2=True,
+            require_dev_transfer=True,
+        )
+        is False
+    )
+    pp_path.write_text("{}", encoding="utf-8")
+
+    # 2. Verify full_pipeline --resume prior artifact upload includes .md & *per_pair_records.json
+    repo_mock = tmp_path / "repo_mock"
+    s14_dir = repo_mock / "research" / "stage14_open_signal" / "configs"
+    s14_dir.mkdir(parents=True)
+    cfg_src = Path(_REPO_ROOT) / "research" / "stage14_open_signal" / "configs" / "phase2_ssl_screen.json"
+    (s14_dir / "phase2_ssl_screen.json").write_text(cfg_src.read_text(encoding="utf-8"), encoding="utf-8")
+    for fn in ("__init__.py", "iq_frontend.py", "phase2_relational_encoder.py", "phase2_ssl_data.py", "phase2_ssl_pretrain.py", "phase2_eval.py", "phase1_legibility_probe.py", "phase1_option_a_probe.py", "analytic_sim.py", "atomic_suite.py", "public_datasets.py", "colab_utils.py"):
+        (repo_mock / "research" / "stage14_open_signal" / fn).write_text("# stub\n", encoding="utf-8")
+
+    ext_root = tmp_path / "ext_cache"
+    s14b_file = ext_root / "checkpoints" / "stage14b" / "stage14b_full_final.pt"
+    s14b_file.parent.mkdir(parents=True)
+    s14b_file.write_bytes(b"s14b")
+    monkeypatch.setattr(launcher_p2, "default_external_cache_dir", lambda *_a, **_k: ext_root)
+    monkeypatch.setattr(launcher_p2, "EXPECTED_STAGE14B_FULL_SHA256", hashlib.sha256(b"s14b").hexdigest())
+    monkeypatch.setattr(launcher_p2, "resolve_colab_exe", lambda: "colab")
+
+    up_out = tmp_path / "up_out"
+    up_out.mkdir(parents=True)
+    for fn in (
+        "phase2_step12_screen_report.json",
+        "phase2_step12_screen_report.md",
+        "phase2_step12_screen_report_per_pair_records.json",
+        "phase2_promotion_report.json",
+        "phase2_promotion_report.md",
+        "phase2_per_pair_records.json",
+        "train_summary_step1_s24101.json",
+    ):
+        (up_out / fn).write_text("{}", encoding="utf-8")
+
+    uploaded_batches: list[list[tuple[str, str]]] = []
+
+    class _FakeColabSess:
+        def __init__(self, *a: Any, **kw: Any) -> None:
+            self.gpu_tier = "L4"
+            self.probe_log = []
+            self.session = "fake_sess"
+
+        def __enter__(self) -> "_FakeColabSess":
+            return self
+
+        def __exit__(self, *a: Any) -> None:
+            return None
+
+    def _rec_upload(_exe: Any, _sess: Any, items: list[tuple[Path, str]], **_kw: Any) -> None:
+        uploaded_batches.append([(Path(lp).name, rp) for lp, rp in items])
+
+    monkeypatch.setattr(launcher_p2, "ColabBF16Session", _FakeColabSess)
+    monkeypatch.setattr(launcher_p2, "setup_remote_cache", lambda *a, **kw: SimpleNamespace(public_cache_dir="/content/public_datasets"))
+    monkeypatch.setattr(launcher_p2, "run_remote_prep", lambda *a, **kw: None)
+    monkeypatch.setattr(launcher_p2, "upload_tar_bundle_with_retries", lambda *a, **kw: None)
+    monkeypatch.setattr(launcher_p2, "upload_files_with_retries", _rec_upload)
+    monkeypatch.setattr(launcher_p2, "run_cmd", lambda *a, **kw: subprocess.CompletedProcess([], 0, stdout='__POLL_META__={"offset":0,"done":true,"alive":false,"chunk_b64":"","sync_manifest_b64":""}\n', stderr=""))
+    monkeypatch.setattr(launcher_p2, "download_tar_and_extract", lambda *a, **kw: (True, 0))
+    monkeypatch.setattr(launcher_p2, "_sync_remote_checkpoints", lambda *a, **kw: [])
+
+    rc_up = launcher_p2.main(
+        [
+            "--repo-root", str(repo_mock),
+            "--out-dir", str(up_out),
+            "--step", "full_pipeline",
+            "--resume",
+        ]
+    )
+    assert rc_up == 0
+    flat_uploaded = {rp for batch in uploaded_batches for _, rp in batch}
+    assert "/content/phase2_out/phase2_step12_screen_report.json" in flat_uploaded
+    assert "/content/phase2_out/phase2_step12_screen_report.md" in flat_uploaded
+    assert "/content/phase2_out/phase2_step12_screen_report_per_pair_records.json" in flat_uploaded
+    assert "/content/phase2_out/phase2_promotion_report.json" in flat_uploaded
+    assert "/content/phase2_out/phase2_promotion_report.md" in flat_uploaded
+    assert "/content/phase2_out/phase2_per_pair_records.json" in flat_uploaded
+    assert "/content/phase2_out/train_summary_step1_s24101.json" in flat_uploaded

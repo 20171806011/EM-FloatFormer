@@ -1,0 +1,51 @@
+{
+  "schema": "phase2_modal_ckpt_sync_manifest_v1",
+  "action_tag": "phase2_step12_eval",
+  "sub_action": "step12_eval",
+  "overall_rc": 0,
+  "budget_halted_resumable": false,
+  "halted_before_stage": null,
+  "finished_utc": "2026-12-10T17:06:40.037367+00:00",
+  "checkpoints": [
+    {
+      "filename": "phase2_const_nuisance_s24101_exported.pt",
+      "size_bytes": 24469851,
+      "sha256": "5f4c6558df101abbd1655a557eeb49fd1439ebbc8f077840f377e8f48041431d"
+    },
+    {
+      "filename": "phase2_global_recon_only_s24101_exported.pt",
+      "size_bytes": 24471211,
+      "sha256": "a203f56aa7b822976cc71f3b0c6013399ee47479cb7c03e71d6ec4f9a098053e"
+    },
+    {
+      "filename": "phase2_global_recon_only_s24101_resume.pt",
+      "size_bytes": 14908139,
+      "sha256": "9186db1d514492ff7dd5730d09d253d509f178fbceb7fd44209d309fe2877614"
+    },
+    {
+      "filename": "phase2_global_recon_plus_op_s24101_exported.pt",
+      "size_bytes": 24471931,
+      "sha256": "22011296228dbddd07c0939b631f5515e3726a9ca45a000a35fc5dc9fd559f07"
+    },
+    {
+      "filename": "phase2_global_recon_plus_op_s24101_resume.pt",
+      "size_bytes": 15614746,
+      "sha256": "ffda1b19fcce8475217f2d2408396de0c6e3e2110d0da17580eb2236f38d2cd4"
+    },
+    {
+      "filename": "phase2_qr_rho0_s24101_exported.pt",
+      "size_bytes": 24468043,
+      "sha256": "a0b99e4efb9d831dc952c093763d6490266a0e638c4962883e9a7ff9fc394c38"
+    },
+    {
+      "filename": "phase2_rand_nuisance_s24101_exported.pt",
+      "size_bytes": 24469483,
+      "sha256": "3e80dc795d5c8c1e5dfaf54b205a4eb91ed85060be59d0a5558b73cc62264d4d"
+    },
+    {
+      "filename": "phase2_shuffled_mismatch_s24101_exported.pt",
+      "size_bytes": 24470571,
+      "sha256": "02258a457282cf13341bf824a86894edda38f927db3bb2a02425de170386166b"
+    }
+  ]
+}

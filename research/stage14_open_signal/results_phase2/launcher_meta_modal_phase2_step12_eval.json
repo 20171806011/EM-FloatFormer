@@ -1,0 +1,92 @@
+{
+  "schema": "phase2_modal_launcher_meta_v1",
+  "sub_action": "step12_eval",
+  "action_tag": "phase2_step12_eval",
+  "resume": true,
+  "gpu": "L4",
+  "timeout_s": 6000,
+  "wall_cap_s": 5880.0,
+  "delta_cap_usd": 1.5,
+  "billing_cap_usd": 27.5,
+  "llm_mounted": false,
+  "work_volume": "stage15-open-signal-work",
+  "remote_out_dir": "/vol_work/results_phase2",
+  "remote_ckpt_dir": "/vol_work/checkpoints/phase2_ssl",
+  "compute_delta_usd": 0.63,
+  "delta_within_cap": true,
+  "billing_after_within_cap": true,
+  "started_utc": "2026-12-10T16:27:15.068178+00:00",
+  "finished_utc": "2026-12-10T17:07:11.709769+00:00",
+  "remote_rc": 0,
+  "remote_exception": null,
+  "budget_halted_resumable": false,
+  "halted_before_stage": null,
+  "completed_stages": [
+    "step12_eval"
+  ],
+  "skipped_resume_stages": [],
+  "sync_assets_summary": {
+    "total_assets": 39,
+    "uploaded_count": 4,
+    "skipped_count": 35
+  },
+  "resume_upload_summary": {
+    "uploaded_count": 0,
+    "uploaded_rels": []
+  },
+  "downloaded_results": [
+    "_ckpt_sync_manifest_phase2.json",
+    "gpu_info_phase2_phase2_full_pipeline.json",
+    "gpu_info_phase2_phase2_step12_eval.json",
+    "phase2_modal_run_state.json",
+    "phase2_ssl_screen_step1.json",
+    "phase2_ssl_screen_step2.json",
+    "phase2_step12_screen_report.json",
+    "phase2_step12_screen_report.md",
+    "phase2_step12_screen_report_per_pair_records.json",
+    "phase2_sync_assets_report.json",
+    "train_summary_global_recon_only_s24101.json",
+    "train_summary_global_recon_plus_op_s24101.json"
+  ],
+  "skipped_files": [
+    "_tmp_phase2_eval_cache/phase2_promotion__arm_const_nuisance.json",
+    "_tmp_phase2_eval_cache/phase2_promotion__arm_global_recon_only.json",
+    "_tmp_phase2_eval_cache/phase2_promotion__arm_global_recon_plus_op.json",
+    "_tmp_phase2_eval_cache/phase2_promotion__arm_qr_rho0.json",
+    "_tmp_phase2_eval_cache/phase2_promotion__arm_rand_nuisance.json",
+    "_tmp_phase2_eval_cache/phase2_promotion__arm_shuffled_mismatch.json",
+    "_tmp_phase2_eval_cache/phase2_promotion__qr_baseline_s2241900.json"
+  ],
+  "synced_checkpoints_count": 8,
+  "synced_logs": [
+    "phase2_phase2_full_pipeline.log",
+    "phase2_phase2_step12_eval.log"
+  ],
+  "container_check": {
+    "lingering_containers": 0,
+    "containers": [],
+    "lingering_apps": 0,
+    "running_apps": [],
+    "clean": true
+  },
+  "billing_before": {
+    "metered_cost_usd": 24.601764,
+    "volumes_cost_usd": 1.301184,
+    "free_storage_usd": -1.301184,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 23.30058,
+    "cap_usd": 27.5,
+    "delta_cap_usd": 1.5,
+    "headroom_usd": 4.19942,
+    "within_cap": true
+  },
+  "billing_after": {
+    "metered_cost_usd": 25.231764,
+    "volumes_cost_usd": 1.301184,
+    "free_storage_usd": -1.301184,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 23.93058
+  },
+  "all_ok": true,
+  "launcher_rc": 0
+}

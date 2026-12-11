@@ -40,17 +40,19 @@ import argparse
 import copy
 import datetime as dt
 import gc
+import hashlib
 import inspect
 import json
 import math
 import time
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from .analytic_sim import (
     _hann_pulse,
@@ -71,6 +73,8 @@ from .iq_frontend import (
     NUM_SPEC_TOKENS,
     PAGE_SAMPLES,
     ReversibleIQFrontend,
+    TOTAL_PAGE_TOKENS,
+    _as_complex_page_tensor,
 )
 from .phase1_legibility_probe import (
     PHASE1_ENDPOINTS,
@@ -82,7 +86,9 @@ from .phase1_legibility_probe import (
     Phase1TwinPair,
     TypedCSIProbeSpec,
     _build_targets_tensor,
+    _compute_probe_loss,
     _encode_meta_only_batch,
+    _encode_power_only_batch,
     _endpoint_out_dim,
     _equalize_timing_twin_meta_only_bf16,
     _make_raised_cosine_envelope,
@@ -157,6 +163,65 @@ VERDICT_PROMOTE_TO_PHASE3 = "PROMOTE_TO_PHASE3"
 VERDICT_DEMOTE_TO_SIMPLER_AND_PROMOTE = "DEMOTE_TO_SIMPLER_AND_PROMOTE"
 VERDICT_STOP_FAILED = "STOP_AT_P0_P1_PHASE2_FAILED"
 VERDICT_SINGLE_SEED_SCREEN_ONLY = "SINGLE_SEED_SCREEN_ONLY"
+
+PHASE2_EVAL_SPLITS: tuple[str, ...] = (
+    "phase2_promotion",
+    "phase2_heldout_tpl",
+    "phase2_ssl_eval_proxy",
+)
+
+
+def default_report_stem_for_split(eval_split: str) -> str:
+    """Return canonical default report file stem for a Phase 2 eval split."""
+    if eval_split == "phase2_promotion":
+        return "phase2_promotion_report"
+    if eval_split not in PHASE2_EVAL_SPLITS:
+        raise ValueError(f"eval_split must be in {PHASE2_EVAL_SPLITS}, got {eval_split!r}")
+    return f"{eval_split}_report"
+
+
+def _sha256_file(path: Path | str) -> str:
+    h = hashlib.sha256()
+    with Path(path).open("rb") as rf:
+        while True:
+            chunk = rf.read(8 * 1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _validate_report_stem(report_stem: str) -> str:
+    stem = str(report_stem).strip()
+    if stem.endswith(".json"):
+        stem = stem[: -len(".json")]
+    elif stem.endswith(".md"):
+        stem = stem[: -len(".md")]
+    if not stem or "/" in stem or "\\" in stem or ".." in stem or ":" in stem:
+        raise ValueError(f"Invalid report_stem: {report_stem!r}")
+    return stem
+
+
+def _report_filenames(report_stem: str) -> tuple[str, str, str]:
+    stem = _validate_report_stem(report_stem)
+    if stem == "phase2_promotion_report":
+        return ("phase2_promotion_report.json", "phase2_promotion_report.md", "phase2_per_pair_records.json")
+    return (f"{stem}.json", f"{stem}.md", f"{stem}_per_pair_records.json")
+
+
+def _parse_extra_candidate_ckpt_spec(spec: str) -> tuple[str | None, str]:
+    """Parse ``arm_name=/path/to/ckpt.pt`` or ``/path/to/ckpt.pt`` cleanly on POSIX/Windows."""
+    s = str(spec).strip()
+    if not s:
+        raise ValueError("Empty --extra-candidate-ckpts entry")
+    if "=" in s:
+        arm_part, path_part = s.split("=", 1)
+        arm_name = arm_part.strip()
+        ckpt_path = path_part.strip()
+        if not arm_name or not ckpt_path:
+            raise ValueError(f"Invalid --extra-candidate-ckpts entry: {spec!r}")
+        return arm_name, ckpt_path
+    return None, s
 
 PHASE2_SPLIT_NAMESPACES: dict[str, dict[str, Any]] = {
     "phase2_ssl_eval_proxy": {
@@ -1135,6 +1200,351 @@ def load_phase2_candidate_checkpoint(
     return cand_fe, qr_fe, meta
 
 
+on_arm_complete: Callable[[Mapping[str, Any]], None] | None = None
+_ORIG_FIT_OPT_A_PROBE = fit_opt_a_probe
+
+
+@dataclass
+class _Phase2EvalCache:
+    """In-memory, zero-semantic-change evaluation cache shared across arms in a single eval run."""
+
+    qr_factors: dict[
+        tuple[str, str],
+        tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor],
+    ] = field(default_factory=dict)
+    orth_u_cache: dict[tuple[str, str], torch.Tensor] = field(default_factory=dict)
+    legacy_feats_cache: dict[tuple[Any, ...], tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = field(
+        default_factory=dict
+    )
+    legacy_emb_ep_key: Any = None
+    legacy_emb_ep_cache: dict[tuple[Any, ...], tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = field(
+        default_factory=dict
+    )
+    rel_h_cache: dict[tuple[Any, ...], torch.Tensor] = field(default_factory=dict)
+    dsp_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    ablation_ctrl_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    lane_probe_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    full_probe_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    p0_legacy_stress_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    p0_stress_suite_cache: dict[int, tuple[np.ndarray, list[AcquisitionMetadata], list[Any]]] = field(
+        default_factory=dict
+    )
+    p0_stress_feats_cache: dict[tuple[Any, ...], tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = field(
+        default_factory=dict
+    )
+    p0_leg_stress_emb_cache: dict[tuple[Any, ...], tuple[torch.Tensor, np.ndarray]] = field(
+        default_factory=dict
+    )
+    p0_c5_dict_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    p0_ctrl_suites_cache: dict[tuple[Any, ...], dict[str, Any]] = field(default_factory=dict)
+    coord_mask_cache: dict[
+        tuple[Any, ...],
+        tuple[
+            torch.Tensor,
+            torch.Tensor,
+            torch.Tensor,
+            torch.Tensor,
+            torch.Tensor,
+            torch.Tensor,
+            torch.Tensor,
+        ],
+    ] = field(default_factory=dict)
+
+
+def _tensor_sha256(t: torch.Tensor) -> str:
+    tc = t.detach().cpu().contiguous()
+    if tc.dtype == torch.bfloat16:
+        arr = tc.view(torch.uint8).numpy()
+    elif tc.dtype == torch.bool:
+        arr = tc.to(torch.uint8).numpy()
+    else:
+        arr = tc.numpy()
+    h = hashlib.sha256()
+    h.update(f"{tuple(tc.shape)}:{tc.dtype}:".encode("utf-8"))
+    h.update(arr.tobytes())
+    return h.hexdigest()
+
+
+def _module_state_sha256(mod: nn.Module) -> str:
+    h = hashlib.sha256()
+    for name, val in sorted(mod.state_dict().items(), key=lambda kv: str(kv[0])):
+        h.update(str(name).encode("utf-8"))
+        h.update(_tensor_sha256(val).encode("ascii"))
+    return h.hexdigest()
+
+
+def _get_cached_legacy_qr(
+    legacy: ReversibleIQFrontend,
+    eval_cache: _Phase2EvalCache | None,
+    legacy_sha: str,
+    dev: torch.device,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+    key = (legacy_sha, str(dev))
+    if eval_cache is not None and key in eval_cache.qr_factors:
+        return eval_cache.qr_factors[key]
+    with torch.inference_mode():
+        q_r = legacy.raw_proj.orthogonal_weight().detach()
+        q_s = legacy.spec_proj.orthogonal_weight().detach()
+        q_m = legacy.meta_proj.orthogonal_weight().detach()
+        beta_r = legacy.raw_proj.beta.detach()
+        beta_s = legacy.spec_proj.beta.detach()
+        beta_m = legacy.meta_proj.beta.detach()
+    bundle = (q_r, q_s, q_m, beta_r, beta_s, beta_m)
+    if eval_cache is not None:
+        eval_cache.qr_factors[key] = bundle
+    return bundle
+
+
+def _get_cached_orth_u(
+    fe: Phase2ProtectedRelationalFrontend,
+    eval_cache: _Phase2EvalCache | None,
+    legacy_sha: str,
+    dev: torch.device,
+) -> tuple[torch.Tensor, str]:
+    u_param_sha = _tensor_sha256(fe.orth_proj.raw_u_weight)
+    u_key_str = f"{legacy_sha}:{fe.orth_proj.orth_mode}:{int(fe.d_rel)}:{u_param_sha}"
+    cache_key = (u_key_str, str(dev))
+    if eval_cache is not None and cache_key in eval_cache.orth_u_cache:
+        return eval_cache.orth_u_cache[cache_key], u_key_str
+    with torch.inference_mode():
+        u = fe.orth_proj.orthogonal_u().detach()
+    if eval_cache is not None:
+        eval_cache.orth_u_cache[cache_key] = u
+    return u, u_key_str
+
+
+def _fit_opt_a_probe_fast(
+    *,
+    endpoint: str,
+    probe_kind: str,
+    train_tokens: torch.Tensor,
+    train_coords: torch.Tensor,
+    train_mask: torch.Tensor,
+    train_examples: Sequence[Phase1Example],
+    d_model: int,
+    coord_scale: float = 1.0,
+    initial_state_dict: Mapping[str, torch.Tensor] | None = None,
+    device: torch.device | str = "cpu",
+    epochs: int = 40,
+    batch_size: int = 128,
+    lr: float = 1e-3,
+    weight_decay: float = 1e-2,
+    seed: int = 2_241_900,
+    y_all: torch.Tensor | None = None,
+) -> tuple[nn.Module, dict[str, Any]]:
+    """Zero-semantic-change fast path for ``fit_opt_a_probe`` deferring CUDA ``.item()`` syncs."""
+    if fit_opt_a_probe is not _ORIG_FIT_OPT_A_PROBE:
+        return fit_opt_a_probe(
+            endpoint=endpoint,
+            probe_kind=probe_kind,
+            train_tokens=train_tokens,
+            train_coords=train_coords,
+            train_mask=train_mask,
+            train_examples=train_examples,
+            d_model=d_model,
+            coord_scale=coord_scale,
+            initial_state_dict=initial_state_dict,
+            device=device,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=lr,
+            weight_decay=weight_decay,
+            seed=seed,
+            y_all=y_all,
+        )
+
+    torch.manual_seed(int(seed))
+    dev = torch.device(device)
+    out_dim = _endpoint_out_dim(endpoint)
+    if probe_kind == "linear":
+        probe: nn.Module = Phase1LinearProbe(d_model=d_model, out_dim=out_dim)
+    elif probe_kind == "shallow":
+        probe = CalibratedPhase1ShallowProbe(d_model=d_model, out_dim=out_dim, coord_scale=coord_scale)
+    else:
+        raise ValueError(f"Unknown probe_kind={probe_kind!r}")
+
+    if initial_state_dict is not None:
+        sd_to_load = {k: v.clone() for k, v in initial_state_dict.items()}
+        if isinstance(probe, CalibratedPhase1ShallowProbe) and "coord_scale" in sd_to_load:
+            sd_to_load["coord_scale"] = torch.tensor(float(coord_scale), dtype=torch.float32)
+        probe.load_state_dict(sd_to_load, strict=True)
+        if isinstance(probe, CalibratedPhase1ShallowProbe):
+            probe.set_coord_scale(float(coord_scale))
+
+    n_params = count_trainable_params(probe)
+    if n_params > PHASE1_MAX_READER_PARAMS:
+        raise ValueError(f"Probe param count {n_params} exceeded cap {PHASE1_MAX_READER_PARAMS}")
+
+    probe.to(dev)
+    probe.train()
+    n_samples = int(train_tokens.shape[0])
+
+    own_tokens = train_tokens.device != dev
+    own_coords = train_coords.device != dev
+    own_mask = train_mask.device != dev
+    staged_tokens = train_tokens.to(dev) if own_tokens else train_tokens
+    staged_coords = train_coords.to(dev) if own_coords else train_coords
+    staged_mask = train_mask.to(dev) if own_mask else train_mask
+    if y_all is None:
+        y_src = _build_targets_tensor(endpoint, train_examples)
+        own_y = True
+        staged_y = y_src.to(dev) if y_src.device != dev else y_src
+    else:
+        own_y = y_all.device != dev
+        staged_y = y_all.to(dev) if own_y else y_all
+
+    opt = torch.optim.AdamW(probe.parameters(), lr=float(lr), weight_decay=float(weight_decay))
+    bsz = max(1, int(batch_size))
+    n_epochs = max(1, int(epochs))
+    steps_per_ep = max(1, (n_samples + bsz - 1) // bsz)
+    total_steps = n_epochs * steps_per_ep
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=total_steps, eta_min=float(lr) * 0.05)
+
+    gen = torch.Generator(device="cpu").manual_seed(int(seed))
+    is_shallow = isinstance(probe, CalibratedPhase1ShallowProbe)
+    loss_vec = torch.empty((total_steps,), dtype=torch.float32, device=dev)
+    tw_vec = torch.empty((total_steps,), dtype=torch.float32, device=dev) if is_shallow else None
+    tb_vec = torch.empty((total_steps,), dtype=torch.float32, device=dev) if is_shallow else None
+    cw_vec = torch.empty((total_steps,), dtype=torch.float32, device=dev) if is_shallow else None
+    zero_scalar = torch.zeros((), dtype=torch.float32, device=dev)
+
+    step_idx = 0
+    try:
+        for _ep_idx in range(1, n_epochs + 1):
+            perm = torch.randperm(n_samples, generator=gen)
+            if dev.type != "cpu":
+                perm = perm.to(dev)
+            for st in range(0, n_samples, bsz):
+                idx0 = step_idx
+                step_idx += 1
+                idx = perm[st : st + bsz]
+                bx = staged_tokens[idx]
+                bc = staged_coords[idx]
+                bm = staged_mask[idx]
+                by = staged_y[idx]
+
+                opt.zero_grad(set_to_none=True)
+                pred = probe(bx, bc, bm)
+                loss = _compute_probe_loss(endpoint, pred, by)
+                loss_vec[idx0] = loss.detach()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(probe.parameters(), 1.0)
+
+                if is_shallow:
+                    assert tw_vec is not None and tb_vec is not None and cw_vec is not None
+                    tw_vec[idx0] = (
+                        probe.tok_proj.weight.grad.norm()
+                        if probe.tok_proj.weight.grad is not None
+                        else zero_scalar
+                    )
+                    tb_vec[idx0] = (
+                        probe.tok_proj.bias.grad.norm()
+                        if probe.tok_proj.bias.grad is not None
+                        else zero_scalar
+                    )
+                    cw_vec[idx0] = (
+                        probe.coord_proj.weight.grad.norm()
+                        if probe.coord_proj.weight.grad is not None
+                        else zero_scalar
+                    )
+
+                opt.step()
+                sched.step()
+
+        all_finite_t = torch.isfinite(loss_vec).all()
+        if is_shallow:
+            assert tw_vec is not None and tb_vec is not None and cw_vec is not None
+            all_finite_t = (
+                all_finite_t
+                & torch.isfinite(tw_vec).all()
+                & torch.isfinite(tb_vec).all()
+                & torch.isfinite(cw_vec).all()
+            )
+        all_finite = bool(all_finite_t.item())
+    finally:
+        if own_tokens:
+            del staged_tokens
+        if own_coords:
+            del staged_coords
+        if own_mask:
+            del staged_mask
+        if own_y:
+            del staged_y
+        if dev.type == "cuda" and own_tokens:
+            torch.cuda.empty_cache()
+
+    if not all_finite:
+        return fit_opt_a_probe(
+            endpoint=endpoint,
+            probe_kind=probe_kind,
+            train_tokens=train_tokens,
+            train_coords=train_coords,
+            train_mask=train_mask,
+            train_examples=train_examples,
+            d_model=d_model,
+            coord_scale=coord_scale,
+            initial_state_dict=initial_state_dict,
+            device=device,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=lr,
+            weight_decay=weight_decay,
+            seed=seed,
+            y_all=y_all,
+        )
+
+    probe.eval()
+    for p in probe.parameters():
+        p.requires_grad_(False)
+
+    final_loss = float(loss_vec[-1].item())
+    grad_snapshots: dict[str, dict[str, float]] = {}
+    mean_tw = 0.0
+    mean_tb = 0.0
+    mean_cw = 0.0
+    if is_shallow:
+        assert tw_vec is not None and tb_vec is not None and cw_vec is not None
+        tw_arr = tw_vec.detach().cpu().numpy().astype(np.float64)
+        tb_arr = tb_vec.detach().cpu().numpy().astype(np.float64)
+        cw_arr = cw_vec.detach().cpu().numpy().astype(np.float64)
+        mean_tw = float(np.mean(tw_arr)) if len(tw_arr) > 0 else 0.0
+        mean_tb = float(np.mean(tb_arr)) if len(tb_arr) > 0 else 0.0
+        mean_cw = float(np.mean(cw_arr)) if len(cw_arr) > 0 else 0.0
+
+        def _snap(i: int) -> dict[str, float]:
+            g_tw = float(tw_arr[i])
+            g_tb = float(tb_arr[i])
+            g_cw = float(cw_arr[i])
+            return {
+                "tok_proj_weight": g_tw,
+                "tok_proj_bias": g_tb,
+                "coord_proj_weight": g_cw,
+                "ratio_tok_to_coord": g_tw / max(g_cw, 1e-12),
+            }
+
+        if total_steps >= 1:
+            grad_snapshots["step_1"] = _snap(0)
+        milestone_epochs = {1, max(1, n_epochs // 2), n_epochs}
+        for ep_idx in sorted(milestone_epochs):
+            last_idx = ep_idx * steps_per_ep - 1
+            if 0 <= last_idx < total_steps:
+                grad_snapshots[f"epoch_{ep_idx}"] = _snap(last_idx)
+
+    telemetry = {
+        "n_params": int(n_params),
+        "total_steps": int(step_idx),
+        "final_loss": float(final_loss),
+        "grad_snapshots": grad_snapshots,
+        "grad_mean": {
+            "tok_proj_weight": mean_tw,
+            "tok_proj_bias": mean_tb,
+            "coord_proj_weight": mean_cw,
+            "ratio_tok_to_coord": mean_tw / max(mean_cw, 1e-12),
+        },
+    }
+    return probe, telemetry
+
+
 def run_phase2_p0_preservation_audit(
     frontend: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend,
     *,
@@ -1143,21 +1553,38 @@ def run_phase2_p0_preservation_audit(
     num_c5_pairs: int = 32,
     batch_size: int = 64,
     split_for_controls: str = "phase2_promotion",
+    eval_cache: _Phase2EvalCache | None = None,
+    use_eval_cache: bool = True,
 ) -> dict[str, Any]:
     """Run P0 preservation & structural invariant audit for Phase 2 (delegating legacy P0 stress)."""
     frontend.eval()
     legacy = _unwrap_legacy_frontend(frontend)
     dev = _frontend_device(frontend)
     is_phase2 = isinstance(frontend, Phase2ProtectedRelationalFrontend)
+    cache = eval_cache if (use_eval_cache and eval_cache is not None) else None
+    legacy_sha = _module_state_sha256(legacy) if cache is not None else ""
 
-    # 1. Delegate legacy P0 stress checks strictly to legacy_frontend
-    legacy_stress = run_phase1_p0_stress_checks(
-        legacy,
-        num_stress_pages=int(num_stress_pages),
-        num_weak_cases=int(num_weak_cases),
-        num_c5_pairs=int(num_c5_pairs),
-        batch_size=int(batch_size),
+    # 1. Delegate legacy P0 stress checks strictly to legacy_frontend (cached across arms)
+    stress_key = (
+        legacy_sha,
+        int(num_stress_pages),
+        int(num_weak_cases),
+        int(num_c5_pairs),
+        int(batch_size),
+        str(dev),
     )
+    if cache is not None and stress_key in cache.p0_legacy_stress_cache:
+        legacy_stress = copy.deepcopy(cache.p0_legacy_stress_cache[stress_key])
+    else:
+        legacy_stress = run_phase1_p0_stress_checks(
+            legacy,
+            num_stress_pages=int(num_stress_pages),
+            num_weak_cases=int(num_weak_cases),
+            num_c5_pairs=int(num_c5_pairs),
+            batch_size=int(batch_size),
+        )
+        if cache is not None:
+            cache.p0_legacy_stress_cache[stress_key] = copy.deepcopy(legacy_stress)
 
     clones = clone_phase2_ablation_modes(frontend, device=dev)
     fe_full = clones["full"]
@@ -1179,38 +1606,177 @@ def run_phase2_p0_preservation_audit(
         orth_ok = bool(orth_report["passed"])
 
     # 2. Verify bitwise BF16 raw+meta equality & reconstruction parity + Phase 2 NRMSE/silence
-    pages, metas, recs = generate_stress_suite_1000(num_pages=int(num_stress_pages), seed=14001)
+    n_stress_i = int(num_stress_pages)
+    if cache is not None and n_stress_i in cache.p0_stress_suite_cache:
+        pages, metas, recs = cache.p0_stress_suite_cache[n_stress_i]
+    else:
+        pages, metas, recs = generate_stress_suite_1000(num_pages=n_stress_i, seed=14001)
+        if cache is not None:
+            cache.p0_stress_suite_cache[n_stress_i] = (pages, metas, recs)
+
+    bsz_stress = max(1, int(batch_size))
+    leg_emb_key = (legacy_sha, n_stress_i, bsz_stress, str(dev))
+    feats_key = (legacy_sha, n_stress_i, bsz_stress)
+
+    if cache is not None and leg_emb_key in cache.p0_leg_stress_emb_cache:
+        emb_leg_cpu, recon_leg_np = cache.p0_leg_stress_emb_cache[leg_emb_key]
+    else:
+        emb_leg_chunks: list[torch.Tensor] = []
+        recon_leg_np = np.zeros_like(pages)
+        with torch.inference_mode():
+            for st in range(0, len(pages), bsz_stress):
+                en = min(st + bsz_stress, len(pages))
+                emb_leg_b = legacy(pages[st:en], metas[st:en], out_dtype=torch.bfloat16)
+                rec_leg_b = legacy.reconstruct_raw_from_embeddings(emb_leg_b)
+                emb_leg_chunks.append(emb_leg_b.cpu())
+                recon_leg_np[st:en] = rec_leg_b.cpu().numpy()
+        emb_leg_cpu = torch.cat(emb_leg_chunks, dim=0)
+        if cache is not None:
+            cache.p0_leg_stress_emb_cache[leg_emb_key] = (emb_leg_cpu, recon_leg_np)
+
     recon_p2 = np.zeros_like(pages)
     raw_meta_bf16_equal = True
     recon_bitwise_equal = True
+    meta_st = NUM_RAW_TOKENS + NUM_SPEC_TOKENS
+
+    is_qr_equiv_full = (not is_phase2) or (
+        isinstance(fe_full, Phase2ProtectedRelationalFrontend) and float(fe_full.rho) == 0.0
+    )
 
     with torch.inference_mode():
-        for st in range(0, len(pages), max(1, int(batch_size))):
-            en = min(st + max(1, int(batch_size)), len(pages))
-            sub_p = pages[st:en]
-            sub_m = metas[st:en]
-            emb_p2 = fe_full(sub_p, sub_m, out_dtype=torch.bfloat16)
-            emb_leg = legacy(sub_p, sub_m, out_dtype=torch.bfloat16)
+        can_shortcut_qr_full = False
+        if cache is not None and is_qr_equiv_full and len(pages) > 0:
+            en0 = min(bsz_stress, len(pages))
+            emb_p2_0 = fe_full(pages[:en0], metas[:en0], out_dtype=torch.bfloat16).cpu()
+            rec_p2_0 = fe_full.reconstruct_raw_from_embeddings(emb_p2_0.to(dev)).cpu().numpy()
+            if torch.equal(emb_p2_0, emb_leg_cpu[:en0]) and np.array_equal(rec_p2_0, recon_leg_np[:en0]):
+                can_shortcut_qr_full = True
+                raw_meta_bf16_equal = True
+                recon_bitwise_equal = True
+                recon_p2 = recon_leg_np.copy()
 
-            raw_eq = torch.equal(emb_p2[:, :NUM_RAW_TOKENS, :], emb_leg[:, :NUM_RAW_TOKENS, :])
-            raw_int_eq = torch.equal(
-                emb_p2[:, :NUM_RAW_TOKENS, :].contiguous().view(torch.int16),
-                emb_leg[:, :NUM_RAW_TOKENS, :].contiguous().view(torch.int16),
-            )
-            meta_st = NUM_RAW_TOKENS + NUM_SPEC_TOKENS
-            meta_eq = torch.equal(emb_p2[:, meta_st:, :], emb_leg[:, meta_st:, :])
-            meta_int_eq = torch.equal(
-                emb_p2[:, meta_st:, :].contiguous().view(torch.int16),
-                emb_leg[:, meta_st:, :].contiguous().view(torch.int16),
-            )
-            if not (raw_eq and raw_int_eq and meta_eq and meta_int_eq):
-                raw_meta_bf16_equal = False
+        if not can_shortcut_qr_full:
+            if cache is not None and isinstance(fe_full, Phase2ProtectedRelationalFrontend) and float(fe_full.rho) > 0.0:
+                q_r, q_s, q_m, beta_r, beta_s, beta_m = _get_cached_legacy_qr(legacy, cache, legacy_sha, dev)
+                u, _ = _get_cached_orth_u(fe_full, cache, legacy_sha, dev)
+                if feats_key in cache.p0_stress_feats_cache:
+                    rf_all, sf_all, mf_all = cache.p0_stress_feats_cache[feats_key]
+                else:
+                    rf_l, sf_l, mf_l = [], [], []
+                    for st in range(0, len(pages), bsz_stress):
+                        en = min(st + bsz_stress, len(pages))
+                        iq_t = _as_complex_page_tensor(pages[st:en], device=dev)
+                        rf_b, sf_b, mf_b = legacy.encode_features(iq_t, metas[st:en])
+                        rf_l.append(rf_b.cpu())
+                        sf_l.append(sf_b.cpu())
+                        mf_l.append(mf_b.cpu())
+                    rf_all = torch.cat(rf_l, dim=0)
+                    sf_all = torch.cat(sf_l, dim=0)
+                    mf_all = torch.cat(mf_l, dim=0)
+                    cache.p0_stress_feats_cache[feats_key] = (rf_all, sf_all, mf_all)
 
-            rec_p2_t = fe_full.reconstruct_raw_from_embeddings(emb_p2)
-            rec_leg_t = legacy.reconstruct_raw_from_embeddings(emb_leg)
-            if not torch.equal(rec_p2_t, rec_leg_t):
-                recon_bitwise_equal = False
-            recon_p2[st:en] = rec_p2_t.cpu().numpy()
+                rel_sha_p0 = (
+                    _module_state_sha256(fe_full.relational_encoder)
+                    if fe_full.lane_mode in ("relational", "shuffled_mismatch")
+                    else ""
+                )
+                rel_key_p0 = ("p0_stress", rel_sha_p0, n_stress_i, bsz_stress)
+                h_stress_all: torch.Tensor | None = None
+                if fe_full.lane_mode in ("relational", "shuffled_mismatch"):
+                    if rel_key_p0 in cache.rel_h_cache:
+                        h_stress_all = cache.rel_h_cache[rel_key_p0]
+                    else:
+                        h_chunks: list[torch.Tensor] = []
+                        for st in range(0, len(pages), bsz_stress):
+                            en = min(st + bsz_stress, len(pages))
+                            iq_t = _as_complex_page_tensor(pages[st:en], device=dev)
+                            valid_s = torch.tensor(
+                                [max(0, min(PAGE_SAMPLES, int(m.valid_samples))) for m in metas[st:en]],
+                                device=dev,
+                                dtype=torch.long,
+                            )
+                            h_b = fe_full.relational_encoder(
+                                iq_t.unsqueeze(1),
+                                valid_samples=valid_s.unsqueeze(1),
+                                metadata_pages=[[m] for m in metas[st:en]],
+                            )
+                            h_chunks.append(h_b.cpu())
+                        h_stress_all = torch.cat(h_chunks, dim=0)
+                        cache.rel_h_cache[rel_key_p0] = h_stress_all
+
+                a = math.sqrt(1.0 - float(fe_full.rho) ** 2)
+                for st in range(0, len(pages), bsz_stress):
+                    en = min(st + bsz_stress, len(pages))
+                    cur_bsz = en - st
+                    raw_emb_b = F.linear(rf_all[st:en].to(dev, dtype=torch.float32), q_r) * beta_r
+                    meta_emb_b = F.linear(mf_all[st:en].to(dev, dtype=torch.float32), q_m) * beta_m
+                    spec_base_b = F.linear(sf_all[st:en].to(dev, dtype=torch.float32), q_s)
+                    if fe_full.lane_mode == "relational":
+                        assert h_stress_all is not None
+                        h_b = h_stress_all[st:en].to(dev)
+                    elif fe_full.lane_mode == "shuffled_mismatch":
+                        assert h_stress_all is not None
+                        perm = torch.tensor([(b + 1) % cur_bsz for b in range(cur_bsz)], device=dev, dtype=torch.long)
+                        h_b = h_stress_all[st:en].to(dev).index_select(0, perm)
+                    elif fe_full.lane_mode == "constant":
+                        base = fe_full.const_nuisance.to(device=dev, dtype=torch.float32)
+                        h_b = base.unsqueeze(0).expand(cur_bsz, NUM_SPEC_TOKENS, fe_full.d_rel)
+                    else:
+                        gen = torch.Generator(device="cpu").manual_seed(fe_full.nuisance_seed)
+                        raw_h = torch.randn((cur_bsz, NUM_SPEC_TOKENS, fe_full.d_rel), generator=gen, dtype=torch.float32)
+                        h_b = (raw_h / raw_h.norm(dim=-1, keepdim=True).clamp(min=1e-12)).to(device=dev)
+                    rel_orth_b = F.linear(h_b.to(dtype=torch.float32), u)
+                    spec_emb_b = beta_s * (a * spec_base_b + float(fe_full.rho) * rel_orth_b)
+                    emb_p2 = torch.cat([raw_emb_b, spec_emb_b, meta_emb_b], dim=1).to(dtype=torch.bfloat16)
+                    emb_leg = emb_leg_cpu[st:en].to(dev)
+
+                    raw_eq = torch.equal(emb_p2[:, :NUM_RAW_TOKENS, :], emb_leg[:, :NUM_RAW_TOKENS, :])
+                    raw_int_eq = torch.equal(
+                        emb_p2[:, :NUM_RAW_TOKENS, :].contiguous().view(torch.int16),
+                        emb_leg[:, :NUM_RAW_TOKENS, :].contiguous().view(torch.int16),
+                    )
+                    meta_eq = torch.equal(emb_p2[:, meta_st:, :], emb_leg[:, meta_st:, :])
+                    meta_int_eq = torch.equal(
+                        emb_p2[:, meta_st:, :].contiguous().view(torch.int16),
+                        emb_leg[:, meta_st:, :].contiguous().view(torch.int16),
+                    )
+                    if not (raw_eq and raw_int_eq and meta_eq and meta_int_eq):
+                        raw_meta_bf16_equal = False
+
+                    if st == 0 or not (raw_eq and raw_int_eq):
+                        rec_p2_t = fe_full.reconstruct_raw_from_embeddings(emb_p2)
+                        rec_p2_np = rec_p2_t.cpu().numpy()
+                        if not np.array_equal(rec_p2_np, recon_leg_np[st:en]):
+                            recon_bitwise_equal = False
+                        recon_p2[st:en] = rec_p2_np
+                    else:
+                        recon_p2[st:en] = recon_leg_np[st:en]
+            else:
+                for st in range(0, len(pages), bsz_stress):
+                    en = min(st + bsz_stress, len(pages))
+                    sub_p = pages[st:en]
+                    sub_m = metas[st:en]
+                    emb_p2 = fe_full(sub_p, sub_m, out_dtype=torch.bfloat16)
+                    emb_leg = emb_leg_cpu[st:en].to(dev)
+
+                    raw_eq = torch.equal(emb_p2[:, :NUM_RAW_TOKENS, :], emb_leg[:, :NUM_RAW_TOKENS, :])
+                    raw_int_eq = torch.equal(
+                        emb_p2[:, :NUM_RAW_TOKENS, :].contiguous().view(torch.int16),
+                        emb_leg[:, :NUM_RAW_TOKENS, :].contiguous().view(torch.int16),
+                    )
+                    meta_eq = torch.equal(emb_p2[:, meta_st:, :], emb_leg[:, meta_st:, :])
+                    meta_int_eq = torch.equal(
+                        emb_p2[:, meta_st:, :].contiguous().view(torch.int16),
+                        emb_leg[:, meta_st:, :].contiguous().view(torch.int16),
+                    )
+                    if not (raw_eq and raw_int_eq and meta_eq and meta_int_eq):
+                        raw_meta_bf16_equal = False
+
+                    rec_p2_t = fe_full.reconstruct_raw_from_embeddings(emb_p2)
+                    rec_p2_np = rec_p2_t.cpu().numpy()
+                    if not np.array_equal(rec_p2_np, recon_leg_np[st:en]):
+                        recon_bitwise_equal = False
+                    recon_p2[st:en] = rec_p2_np
 
     nz_nrmse = [
         float(
@@ -1230,69 +1796,152 @@ def run_phase2_p0_preservation_audit(
     if isinstance(fe_meta, Phase2ProtectedRelationalFrontend):
         fe_meta.reset_call_counters()
 
-    c5_dict = generate_c5_phase_collision_pairs(num_pairs=max(4, int(num_c5_pairs)), seed=14555)
-    sp_p, sp_m, sp_meta = c5_dict["separated_pulse_pairs"]
-    with torch.inference_mode():
-        ep0_f32 = fe_pow(sp_p, sp_meta)
-        ep1_f32 = fe_pow(sp_m, sp_meta)
-        ef0_bf16 = fe_full(sp_p, sp_meta, out_dtype=torch.bfloat16)
-        ef1_bf16 = fe_full(sp_m, sp_meta, out_dtype=torch.bfloat16)
-        c5_sep_power_max_diff = float((ep0_f32 - ep1_f32).abs().max().item())
-        c5_sep_full_mean_l2 = float((ef0_bf16.float() - ef1_bf16.float()).flatten(1).norm(dim=-1).mean().item())
+    n_c5_req = max(4, int(num_c5_pairs))
+    c5_dict_key = (legacy_sha, n_c5_req, str(dev))
+    if cache is not None and c5_dict_key in cache.p0_c5_dict_cache:
+        c5_cached = cache.p0_c5_dict_cache[c5_dict_key]
+        sp_p, sp_m, sp_meta = c5_cached["sp"]
+        ep0_f32_cached, ep1_f32_cached = c5_cached["ep_pow"]
+        with torch.inference_mode():
+            ep0_chk = fe_pow(sp_p[:1], sp_meta[:1])
+            if torch.equal(ep0_chk.cpu(), ep0_f32_cached[:1].cpu()):
+                c5_sep_power_max_diff = float(c5_cached["c5_sep_power_max_diff"])
+            else:
+                ep0_f32 = fe_pow(sp_p, sp_meta)
+                ep1_f32 = fe_pow(sp_m, sp_meta)
+                c5_sep_power_max_diff = float((ep0_f32 - ep1_f32).abs().max().item())
+            ef0_bf16 = fe_full(sp_p, sp_meta, out_dtype=torch.bfloat16)
+            ef1_bf16 = fe_full(sp_m, sp_meta, out_dtype=torch.bfloat16)
+            c5_sep_full_mean_l2 = float((ef0_bf16.float() - ef1_bf16.float()).flatten(1).norm(dim=-1).mean().item())
+    else:
+        c5_dict = generate_c5_phase_collision_pairs(num_pairs=n_c5_req, seed=14555)
+        sp_p, sp_m, sp_meta = c5_dict["separated_pulse_pairs"]
+        with torch.inference_mode():
+            ep0_f32 = fe_pow(sp_p, sp_meta)
+            ep1_f32 = fe_pow(sp_m, sp_meta)
+            ef0_bf16 = fe_full(sp_p, sp_meta, out_dtype=torch.bfloat16)
+            ef1_bf16 = fe_full(sp_m, sp_meta, out_dtype=torch.bfloat16)
+            c5_sep_power_max_diff = float((ep0_f32 - ep1_f32).abs().max().item())
+            c5_sep_full_mean_l2 = float((ef0_bf16.float() - ef1_bf16.float()).flatten(1).norm(dim=-1).mean().item())
+        if cache is not None:
+            cache.p0_c5_dict_cache[c5_dict_key] = {
+                "sp": (sp_p, sp_m, sp_meta),
+                "ep_pow": (ep0_f32.cpu(), ep1_f32.cpu()),
+                "c5_sep_power_max_diff": c5_sep_power_max_diff,
+            }
 
-    c5_suite = generate_phase2_endpoint_suite(
-        "continuous_c5_phase",
-        split=split_for_controls,
-        num_pairs=max(16, int(num_c5_pairs)),
-        fe_power_check=fe_pow,
-    )
-    c5_m0 = [p.member_0 for p in c5_suite.pairs]
-    c5_m1 = [p.member_1 for p in c5_suite.pairs]
-    c5_c0 = build_phase1_coord_features(c5_m0)
-    c5_c1 = build_phase1_coord_features(c5_m1)
-    c5_mk0 = build_phase1_token_valid_mask(c5_m0)
-    c5_mk1 = build_phase1_token_valid_mask(c5_m1)
-    with torch.inference_mode():
-        c5_p0 = fe_pow(np.stack([e.waveform for e in c5_m0], axis=0), [e.metadata for e in c5_m0], out_dtype=torch.bfloat16).cpu()
-        c5_p1 = fe_pow(np.stack([e.waveform for e in c5_m1], axis=0), [e.metadata for e in c5_m1], out_dtype=torch.bfloat16).cpu()
-    c5_pow_bf16_eq_all = all(
-        torch.equal(c5_p0[i], c5_p1[i]) and torch.equal(c5_mk0[i], c5_mk1[i]) and torch.equal(c5_c0[i], c5_c1[i])
-        for i in range(len(c5_suite.pairs))
-    )
+    ctrl_key = (legacy_sha, split_for_controls, max(16, int(num_c5_pairs)), str(dev))
+    if cache is not None and ctrl_key in cache.p0_ctrl_suites_cache:
+        cs = cache.p0_ctrl_suites_cache[ctrl_key]
+        c5_m0, c5_m1 = cs["c5_m0"], cs["c5_m1"]
+        tm_m0, tm_m1 = cs["tm_m0"], cs["tm_m1"]
+        with torch.inference_mode():
+            b_chk = min(len(c5_m0), bsz_stress)
+            c5_p0_chk = fe_pow(
+                np.stack([e.waveform for e in c5_m0[:b_chk]], axis=0),
+                [e.metadata for e in c5_m0[:b_chk]],
+                out_dtype=torch.bfloat16,
+            ).cpu()
+            tm_e0_chk = fe_meta(
+                np.stack([e.waveform for e in tm_m0[:b_chk]], axis=0),
+                [e.metadata for e in tm_m0[:b_chk]],
+                out_dtype=torch.bfloat16,
+            ).cpu()
+        if torch.equal(c5_p0_chk, cs["c5_p0"][:b_chk]):
+            c5_pow_bf16_eq_all = bool(cs["c5_pow_bf16_eq_all"])
+        else:
+            with torch.inference_mode():
+                c5_p0 = fe_pow(np.stack([e.waveform for e in c5_m0], axis=0), [e.metadata for e in c5_m0], out_dtype=torch.bfloat16).cpu()
+                c5_p1 = fe_pow(np.stack([e.waveform for e in c5_m1], axis=0), [e.metadata for e in c5_m1], out_dtype=torch.bfloat16).cpu()
+            c5_pow_bf16_eq_all = all(
+                torch.equal(c5_p0[i], c5_p1[i]) and torch.equal(cs["c5_mk0"][i], cs["c5_mk1"][i]) and torch.equal(cs["c5_c0"][i], cs["c5_c1"][i])
+                for i in range(len(c5_m0))
+            )
+        if torch.equal(tm_e0_chk, cs["tm_e0"][:b_chk]):
+            timing_meta_bf16_eq_all = bool(cs["timing_meta_bf16_eq_all"])
+        else:
+            with torch.inference_mode():
+                tm_e0 = fe_meta(np.stack([e.waveform for e in tm_m0], axis=0), [e.metadata for e in tm_m0], out_dtype=torch.bfloat16).cpu()
+                tm_e1 = fe_meta(np.stack([e.waveform for e in tm_m1], axis=0), [e.metadata for e in tm_m1], out_dtype=torch.bfloat16).cpu()
+            timing_meta_bf16_eq_all = all(
+                torch.equal(tm_e0[i], tm_e1[i]) and torch.equal(cs["tm_mk0"][i], cs["tm_mk1"][i]) and torch.equal(cs["tm_c0"][i], cs["tm_c1"][i])
+                for i in range(len(tm_m0))
+            )
+        coords_10_14_zero_leak_ok = bool(cs["coords_10_14_zero_leak_ok"])
+    else:
+        c5_suite = generate_phase2_endpoint_suite(
+            "continuous_c5_phase",
+            split=split_for_controls,
+            num_pairs=max(16, int(num_c5_pairs)),
+            fe_power_check=fe_pow,
+        )
+        c5_m0 = [p.member_0 for p in c5_suite.pairs]
+        c5_m1 = [p.member_1 for p in c5_suite.pairs]
+        c5_c0 = build_phase1_coord_features(c5_m0)
+        c5_c1 = build_phase1_coord_features(c5_m1)
+        c5_mk0 = build_phase1_token_valid_mask(c5_m0)
+        c5_mk1 = build_phase1_token_valid_mask(c5_m1)
+        with torch.inference_mode():
+            c5_p0 = fe_pow(np.stack([e.waveform for e in c5_m0], axis=0), [e.metadata for e in c5_m0], out_dtype=torch.bfloat16).cpu()
+            c5_p1 = fe_pow(np.stack([e.waveform for e in c5_m1], axis=0), [e.metadata for e in c5_m1], out_dtype=torch.bfloat16).cpu()
+        c5_pow_bf16_eq_all = all(
+            torch.equal(c5_p0[i], c5_p1[i]) and torch.equal(c5_mk0[i], c5_mk1[i]) and torch.equal(c5_c0[i], c5_c1[i])
+            for i in range(len(c5_suite.pairs))
+        )
 
-    timing_suite = generate_phase2_endpoint_suite(
-        "onset_and_offset",
-        split=split_for_controls,
-        num_pairs=max(16, int(num_c5_pairs)),
-        fe_meta_check=fe_meta,
-    )
-    tm_m0 = [p.member_0 for p in timing_suite.pairs]
-    tm_m1 = [p.member_1 for p in timing_suite.pairs]
-    tm_c0 = build_phase1_coord_features(tm_m0)
-    tm_c1 = build_phase1_coord_features(tm_m1)
-    tm_mk0 = build_phase1_token_valid_mask(tm_m0)
-    tm_mk1 = build_phase1_token_valid_mask(tm_m1)
-    with torch.inference_mode():
-        tm_e0 = fe_meta(np.stack([e.waveform for e in tm_m0], axis=0), [e.metadata for e in tm_m0], out_dtype=torch.bfloat16).cpu()
-        tm_e1 = fe_meta(np.stack([e.waveform for e in tm_m1], axis=0), [e.metadata for e in tm_m1], out_dtype=torch.bfloat16).cpu()
-    timing_meta_bf16_eq_all = all(
-        torch.equal(tm_e0[i], tm_e1[i]) and torch.equal(tm_mk0[i], tm_mk1[i]) and torch.equal(tm_c0[i], tm_c1[i])
-        for i in range(len(timing_suite.pairs))
-    )
+        timing_suite = generate_phase2_endpoint_suite(
+            "onset_and_offset",
+            split=split_for_controls,
+            num_pairs=max(16, int(num_c5_pairs)),
+            fe_meta_check=fe_meta,
+        )
+        tm_m0 = [p.member_0 for p in timing_suite.pairs]
+        tm_m1 = [p.member_1 for p in timing_suite.pairs]
+        tm_c0 = build_phase1_coord_features(tm_m0)
+        tm_c1 = build_phase1_coord_features(tm_m1)
+        tm_mk0 = build_phase1_token_valid_mask(tm_m0)
+        tm_mk1 = build_phase1_token_valid_mask(tm_m1)
+        with torch.inference_mode():
+            tm_e0 = fe_meta(np.stack([e.waveform for e in tm_m0], axis=0), [e.metadata for e in tm_m0], out_dtype=torch.bfloat16).cpu()
+            tm_e1 = fe_meta(np.stack([e.waveform for e in tm_m1], axis=0), [e.metadata for e in tm_m1], out_dtype=torch.bfloat16).cpu()
+        timing_meta_bf16_eq_all = all(
+            torch.equal(tm_e0[i], tm_e1[i]) and torch.equal(tm_mk0[i], tm_mk1[i]) and torch.equal(tm_c0[i], tm_c1[i])
+            for i in range(len(timing_suite.pairs))
+        )
 
-    freq_suite = generate_phase2_endpoint_suite(
-        "open_signed_frequency",
-        split=split_for_controls,
-        num_pairs=max(16, int(num_c5_pairs)),
-    )
-    fr_c0 = build_phase1_coord_features([p.member_0 for p in freq_suite.pairs])
-    fr_c1 = build_phase1_coord_features([p.member_1 for p in freq_suite.pairs])
-    coords_10_14_zero_leak_ok = bool(
-        float(tm_c0[:, :, 10:14].abs().max().item()) == 0.0
-        and float(tm_c1[:, :, 10:14].abs().max().item()) == 0.0
-        and float(fr_c0[:, :, 10:14].abs().max().item()) == 0.0
-        and float(fr_c1[:, :, 10:14].abs().max().item()) == 0.0
-    )
+        freq_suite = generate_phase2_endpoint_suite(
+            "open_signed_frequency",
+            split=split_for_controls,
+            num_pairs=max(16, int(num_c5_pairs)),
+        )
+        fr_c0 = build_phase1_coord_features([p.member_0 for p in freq_suite.pairs])
+        fr_c1 = build_phase1_coord_features([p.member_1 for p in freq_suite.pairs])
+        coords_10_14_zero_leak_ok = bool(
+            float(tm_c0[:, :, 10:14].abs().max().item()) == 0.0
+            and float(tm_c1[:, :, 10:14].abs().max().item()) == 0.0
+            and float(fr_c0[:, :, 10:14].abs().max().item()) == 0.0
+            and float(fr_c1[:, :, 10:14].abs().max().item()) == 0.0
+        )
+        if cache is not None:
+            cache.p0_ctrl_suites_cache[ctrl_key] = {
+                "c5_m0": c5_m0,
+                "c5_m1": c5_m1,
+                "c5_c0": c5_c0,
+                "c5_c1": c5_c1,
+                "c5_mk0": c5_mk0,
+                "c5_mk1": c5_mk1,
+                "c5_p0": c5_p0,
+                "c5_pow_bf16_eq_all": c5_pow_bf16_eq_all,
+                "tm_m0": tm_m0,
+                "tm_m1": tm_m1,
+                "tm_c0": tm_c0,
+                "tm_c1": tm_c1,
+                "tm_mk0": tm_mk0,
+                "tm_mk1": tm_mk1,
+                "tm_e0": tm_e0,
+                "timing_meta_bf16_eq_all": timing_meta_bf16_eq_all,
+                "coords_10_14_zero_leak_ok": coords_10_14_zero_leak_ok,
+            }
 
     pow_rel_calls = int(fe_pow.relation_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
     pow_orth_calls = int(fe_pow.orth_mix_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
@@ -1370,6 +2019,222 @@ def _encode_phase2_examples(
             if dev.type == "cuda":
                 del emb
     return torch.cat(chunks, dim=0)
+
+
+def _encode_phase2_examples_cached(
+    frontend: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend,
+    examples: Sequence[Phase1Example],
+    *,
+    out_dtype: torch.dtype,
+    row_mode: str,
+    batch_size: int = 128,
+    eval_cache: _Phase2EvalCache | None = None,
+    suite_role_key: tuple[Any, ...] | None = None,
+    legacy_sha: str | None = None,
+) -> torch.Tensor:
+    """Zero-semantic-change cached encoder reusing QR, U, legacy feats/embs, and h_full."""
+    if (
+        eval_cache is None
+        or suite_role_key is None
+        or not isinstance(frontend, (ReversibleIQFrontend, Phase2ProtectedRelationalFrontend))
+    ):
+        return _encode_phase2_examples(
+            frontend,
+            examples,
+            out_dtype=out_dtype,
+            row_mode=row_mode,
+            batch_size=batch_size,
+        )
+
+    dev = _frontend_device(frontend)
+    legacy = _unwrap_legacy_frontend(frontend)
+    l_sha = legacy_sha or _module_state_sha256(legacy)
+    bsz = max(2, int(batch_size))
+    if len(examples) > 1 and (len(examples) % bsz) == 1:
+        bsz = max(2, bsz - 1)
+
+    is_p2 = isinstance(frontend, Phase2ProtectedRelationalFrontend)
+    ablation = str(frontend.ablation_mode)
+
+    # 1. Early-cutoff paths (power_only / meta_only / raw_only / rho == 0.0)
+    if ablation == "power_only":
+        if getattr(legacy, "ablation_mode", None) != "power_only":
+            return _encode_phase2_examples(
+                frontend, examples, out_dtype=out_dtype, row_mode=row_mode, batch_size=batch_size
+            )
+        with torch.inference_mode():
+            sub0 = examples[: min(bsz, len(examples))]
+            bx0 = np.stack([ex.waveform for ex in sub0], axis=0)
+            bm0 = [ex.metadata for ex in sub0]
+            chk_wrap = frontend(bx0, bm0, out_dtype=out_dtype)
+            chk_fast = _encode_power_only_batch(legacy, bx0, bm0, out_dtype=out_dtype)
+            if not torch.equal(chk_wrap, chk_fast):
+                return _encode_phase2_examples(
+                    frontend, examples, out_dtype=out_dtype, row_mode=row_mode, batch_size=batch_size
+                )
+            chunks = [apply_probe_row_mask(chk_fast, row_mode).cpu()]
+            for st in range(bsz, len(examples), bsz):
+                sub = examples[st : st + bsz]
+                bx = np.stack([ex.waveform for ex in sub], axis=0)
+                bm = [ex.metadata for ex in sub]
+                emb = _encode_power_only_batch(legacy, bx, bm, out_dtype=out_dtype)
+                emb = apply_probe_row_mask(emb, row_mode)
+                chunks.append(emb.cpu())
+        return torch.cat(chunks, dim=0)
+
+    if ablation == "meta_only":
+        if getattr(legacy, "ablation_mode", None) != "meta_only":
+            return _encode_phase2_examples(
+                frontend, examples, out_dtype=out_dtype, row_mode=row_mode, batch_size=batch_size
+            )
+        with torch.inference_mode():
+            sub0 = examples[: min(bsz, len(examples))]
+            bx0 = np.stack([ex.waveform for ex in sub0], axis=0)
+            bm0 = [ex.metadata for ex in sub0]
+            chk_wrap = frontend(bx0, bm0, out_dtype=out_dtype)
+            chk_fast = _encode_meta_only_batch(legacy, bx0, bm0, out_dtype=out_dtype)
+            if not torch.equal(chk_wrap, chk_fast):
+                return _encode_phase2_examples(
+                    frontend, examples, out_dtype=out_dtype, row_mode=row_mode, batch_size=batch_size
+                )
+            chunks = [apply_probe_row_mask(chk_fast, row_mode).cpu()]
+            for st in range(bsz, len(examples), bsz):
+                sub = examples[st : st + bsz]
+                bx = np.stack([ex.waveform for ex in sub], axis=0)
+                bm = [ex.metadata for ex in sub]
+                emb = _encode_meta_only_batch(legacy, bx, bm, out_dtype=out_dtype)
+                emb = apply_probe_row_mask(emb, row_mode)
+                chunks.append(emb.cpu())
+        return torch.cat(chunks, dim=0)
+
+    if ablation == "raw_only":
+        return _encode_phase2_examples(
+            frontend, examples, out_dtype=out_dtype, row_mode=row_mode, batch_size=batch_size
+        )
+
+    # Full mode (either legacy/rho==0.0 or active Phase 2 rho > 0.0)
+    q_r, q_s, q_m, beta_r, beta_s, beta_m = _get_cached_legacy_qr(legacy, eval_cache, l_sha, dev)
+    feats_key = (l_sha, suite_role_key, bsz)
+
+    with torch.inference_mode():
+        if feats_key in eval_cache.legacy_feats_cache:
+            rf_all, sf_all, mf_all = eval_cache.legacy_feats_cache[feats_key]
+        else:
+            rf_l, sf_l, mf_l = [], [], []
+            for st in range(0, len(examples), bsz):
+                sub = examples[st : st + bsz]
+                bx = np.stack([ex.waveform for ex in sub], axis=0)
+                bm = [ex.metadata for ex in sub]
+                rf_b, sf_b, mf_b = legacy.encode_features(bx, bm)
+                rf_l.append(rf_b.cpu())
+                sf_l.append(sf_b.cpu())
+                mf_l.append(mf_b.cpu())
+            rf_all = torch.cat(rf_l, dim=0)
+            sf_all = torch.cat(sf_l, dim=0)
+            mf_all = torch.cat(mf_l, dim=0)
+            eval_cache.legacy_feats_cache[feats_key] = (rf_all, sf_all, mf_all)
+
+        emb_key = (l_sha, suite_role_key, bsz, str(dev))
+        if emb_key in eval_cache.legacy_emb_ep_cache:
+            raw_emb_all, spec_base_all, meta_emb_all = eval_cache.legacy_emb_ep_cache[emb_key]
+        else:
+            raw_l, sb_l, meta_l = [], [], []
+            for st in range(0, len(examples), bsz):
+                en = min(st + bsz, len(examples))
+                re_b = F.linear(rf_all[st:en].to(dev, dtype=torch.float32), q_r) * beta_r
+                sb_b = F.linear(sf_all[st:en].to(dev, dtype=torch.float32), q_s)
+                me_b = F.linear(mf_all[st:en].to(dev, dtype=torch.float32), q_m) * beta_m
+                raw_l.append(re_b.cpu())
+                sb_l.append(sb_b.cpu())
+                meta_l.append(me_b.cpu())
+            raw_emb_all = torch.cat(raw_l, dim=0)
+            spec_base_all = torch.cat(sb_l, dim=0)
+            meta_emb_all = torch.cat(meta_l, dim=0)
+            eval_cache.legacy_emb_ep_cache[emb_key] = (raw_emb_all, spec_base_all, meta_emb_all)
+
+        is_qr_full = (not is_p2) or (float(frontend.rho) == 0.0)
+        if is_qr_full:
+            chunks = []
+            for st in range(0, len(examples), bsz):
+                en = min(st + bsz, len(examples))
+                spec_emb_b = spec_base_all[st:en].to(dev) * beta_s
+                emb_b = torch.cat(
+                    [raw_emb_all[st:en].to(dev), spec_emb_b, meta_emb_all[st:en].to(dev)],
+                    dim=1,
+                )
+                if out_dtype is not None:
+                    emb_b = emb_b.to(dtype=out_dtype)
+                emb_b = apply_probe_row_mask(emb_b, row_mode)
+                chunks.append(emb_b.cpu())
+            return torch.cat(chunks, dim=0)
+
+        assert isinstance(frontend, Phase2ProtectedRelationalFrontend)
+        u, _ = _get_cached_orth_u(frontend, eval_cache, l_sha, dev)
+        h_all: torch.Tensor | None = None
+        if frontend.lane_mode in ("relational", "shuffled_mismatch"):
+            rel_sha = _module_state_sha256(frontend.relational_encoder)
+            rel_key = (rel_sha, suite_role_key, bsz)
+            if rel_key in eval_cache.rel_h_cache:
+                h_all = eval_cache.rel_h_cache[rel_key]
+            else:
+                h_chunks: list[torch.Tensor] = []
+                for st in range(0, len(examples), bsz):
+                    sub = examples[st : st + bsz]
+                    bx = np.stack([ex.waveform for ex in sub], axis=0)
+                    bm = [ex.metadata for ex in sub]
+                    iq_t = _as_complex_page_tensor(bx, device=dev)
+                    valid_s = torch.tensor(
+                        [max(0, min(PAGE_SAMPLES, int(m.valid_samples))) for m in bm],
+                        device=dev,
+                        dtype=torch.long,
+                    )
+                    h_b = frontend.relational_encoder(
+                        iq_t.unsqueeze(1),
+                        valid_samples=valid_s.unsqueeze(1),
+                        metadata_pages=[[m] for m in bm],
+                    )
+                    h_chunks.append(h_b.cpu())
+                h_all = torch.cat(h_chunks, dim=0)
+                eval_cache.rel_h_cache[rel_key] = h_all
+
+        a = math.sqrt(1.0 - float(frontend.rho) ** 2)
+        rho_f = float(frontend.rho)
+        chunks = []
+        for st in range(0, len(examples), bsz):
+            en = min(st + bsz, len(examples))
+            cur_bsz = en - st
+            if frontend.lane_mode == "relational":
+                assert h_all is not None
+                h_b = h_all[st:en].to(dev)
+            elif frontend.lane_mode == "shuffled_mismatch":
+                assert h_all is not None
+                if cur_bsz < 2:
+                    raise ValueError(f"shuffled_mismatch nuisance lane requires batch_size >= 2, got {cur_bsz}")
+                perm = torch.tensor([(b + 1) % cur_bsz for b in range(cur_bsz)], device=dev, dtype=torch.long)
+                h_b = h_all[st:en].to(dev).index_select(0, perm)
+            elif frontend.lane_mode == "constant":
+                base = frontend.const_nuisance.to(device=dev, dtype=torch.float32)
+                h_b = base.unsqueeze(0).expand(cur_bsz, NUM_SPEC_TOKENS, frontend.d_rel)
+            elif frontend.lane_mode == "random":
+                gen = torch.Generator(device="cpu").manual_seed(frontend.nuisance_seed)
+                raw_h = torch.randn((cur_bsz, NUM_SPEC_TOKENS, frontend.d_rel), generator=gen, dtype=torch.float32)
+                h_b = (raw_h / raw_h.norm(dim=-1, keepdim=True).clamp(min=1e-12)).to(device=dev)
+            else:
+                raise ValueError(f"Unknown lane_mode={frontend.lane_mode!r}")
+
+            rel_orth_b = F.linear(h_b.to(dtype=torch.float32), u)
+            spec_emb_b = beta_s * (a * spec_base_all[st:en].to(dev) + rho_f * rel_orth_b)
+            emb_b = torch.cat(
+                [raw_emb_all[st:en].to(dev), spec_emb_b, meta_emb_all[st:en].to(dev)],
+                dim=1,
+            )
+            if out_dtype is not None:
+                emb_b = emb_b.to(dtype=out_dtype)
+            emb_b = apply_probe_row_mask(emb_b, row_mode)
+            chunks.append(emb_b.cpu())
+            if dev.type == "cuda":
+                del emb_b
+        return torch.cat(chunks, dim=0)
 
 
 def _compact_control_records(
@@ -1591,6 +2456,86 @@ def compute_phase2_paired_comparison(
     }
 
 
+def _reconstruct_shallow_probe_from_sd(
+    sd: Mapping[str, torch.Tensor],
+    *,
+    d_model: int,
+    out_dim: int,
+    coord_scale: float,
+    dev: torch.device,
+) -> CalibratedPhase1ShallowProbe:
+    probe = CalibratedPhase1ShallowProbe(d_model=d_model, out_dim=out_dim, coord_scale=coord_scale)
+    sd_load = {k: v.clone() for k, v in sd.items()}
+    if "coord_scale" in sd_load:
+        sd_load["coord_scale"] = torch.tensor(float(coord_scale), dtype=torch.float32)
+    probe.load_state_dict(sd_load, strict=True)
+    probe.set_coord_scale(float(coord_scale))
+    probe.to(dev)
+    probe.eval()
+    for p in probe.parameters():
+        p.requires_grad_(False)
+    return probe
+
+
+def _lane_probe_cache_key(
+    fe_obj: Phase2ProtectedRelationalFrontend,
+    *,
+    legacy_sha: str,
+    orth_u_key: str,
+    rel_enc_sha: str | None,
+    const_buf_sha: str | None,
+    train_split: str,
+    eval_split: str,
+    ep: str,
+    n_train_exs: int,
+    n_eval_m0: int,
+    probe_fit_seed: int,
+    epochs: int,
+    batch_size: int,
+    lr: float,
+    weight_decay: float,
+    alpha_min: float,
+    alpha_max: float,
+    eps: float,
+) -> tuple[Any, ...]:
+    lm = str(fe_obj.lane_mode)
+    if lm == "constant":
+        lane_sig: Any = ("constant", const_buf_sha or _tensor_sha256(fe_obj.const_nuisance))
+    elif lm == "random":
+        lane_sig = ("random", int(fe_obj.nuisance_seed), int(fe_obj.d_rel), int(batch_size))
+    elif lm == "shuffled_mismatch":
+        lane_sig = (
+            "shuffled_mismatch",
+            rel_enc_sha or _module_state_sha256(fe_obj.relational_encoder),
+            int(batch_size),
+        )
+    else:
+        lane_sig = (
+            "relational",
+            rel_enc_sha or _module_state_sha256(fe_obj.relational_encoder),
+            int(batch_size),
+        )
+    return (
+        legacy_sha,
+        orth_u_key,
+        round(float(fe_obj.rho), 12),
+        lane_sig,
+        train_split,
+        eval_split,
+        ep,
+        int(n_train_exs),
+        int(n_eval_m0),
+        int(probe_fit_seed),
+        int(epochs),
+        int(batch_size),
+        float(lr),
+        float(weight_decay),
+        float(alpha_min),
+        float(alpha_max),
+        float(eps),
+    )
+
+
 def evaluate_frontend_legibility(
     frontend: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend,
     *,
@@ -1612,6 +2557,9 @@ def evaluate_frontend_legibility(
     eval_ablation_controls: bool = True,
     qr_baseline_frontend: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend | None = None,
     suites_cache: Mapping[tuple[str, str], Phase1EndpointSuite] | None = None,
+    precomputed_qr_legibility: Mapping[str, Any] | None = None,
+    eval_cache: _Phase2EvalCache | None = None,
+    use_eval_cache: bool = True,
 ) -> dict[str, Any]:
     """Evaluate frozen-token legibility for a Phase 2 or QR frontend with matched probes & controls."""
     frontend.eval()
@@ -1625,10 +2573,40 @@ def evaluate_frontend_legibility(
     is_phase2_active = isinstance(frontend, Phase2ProtectedRelationalFrontend) and float(frontend.rho) > 0.0
     run_nuisance = bool(is_phase2_active if eval_nuisance_lanes is None else eval_nuisance_lanes)
 
+    cache = (eval_cache if eval_cache is not None else _Phase2EvalCache()) if use_eval_cache else None
+    fit_fn = _fit_opt_a_probe_fast if use_eval_cache else fit_opt_a_probe
+    legacy_sha = _module_state_sha256(legacy) if cache is not None else ""
+
     clones = clone_phase2_ablation_modes(frontend, device=dev)
     fe_full = clones["full"]
     fe_pow = clones["power_only"]
     fe_meta = clones["meta_only"]
+    legacy_pow_ref: ReversibleIQFrontend | None = None
+    legacy_meta_ref: ReversibleIQFrontend | None = None
+    if eval_ablation_controls and cache is not None:
+        legacy_pow_ref = copy.deepcopy(legacy)
+        legacy_pow_ref.ablation_mode = "power_only"
+        legacy_pow_ref.to(dev)
+        legacy_pow_ref.eval()
+        for param in legacy_pow_ref.parameters():
+            param.requires_grad_(False)
+        legacy_meta_ref = copy.deepcopy(legacy)
+        legacy_meta_ref.ablation_mode = "meta_only"
+        legacy_meta_ref.to(dev)
+        legacy_meta_ref.eval()
+        for param in legacy_meta_ref.parameters():
+            param.requires_grad_(False)
+
+    is_qr_equiv_full = isinstance(fe_full, ReversibleIQFrontend) or (
+        isinstance(fe_full, Phase2ProtectedRelationalFrontend) and float(fe_full.rho) == 0.0
+    )
+    orth_u_key = ""
+    rel_enc_sha = ""
+    const_buf_sha = ""
+    if cache is not None and isinstance(fe_full, Phase2ProtectedRelationalFrontend) and float(fe_full.rho) > 0.0:
+        _, orth_u_key = _get_cached_orth_u(fe_full, cache, legacy_sha, dev)
+        rel_enc_sha = _module_state_sha256(fe_full.relational_encoder)
+        const_buf_sha = _tensor_sha256(fe_full.const_nuisance)
 
     nuisance_frontends: dict[str, Phase2ProtectedRelationalFrontend] = {}
     if run_nuisance:
@@ -1682,12 +2660,33 @@ def evaluate_frontend_legibility(
         sw_m0 = [p.member_0 for p in ev_suite.swapped_pairs]
         sw_m1 = [p.member_1 for p in ev_suite.swapped_pairs]
 
-        tr_coords = build_phase1_coord_features(tr_exs)
-        tr_mask = build_phase1_token_valid_mask(tr_exs)
-        ev_c0 = build_phase1_coord_features(ev_m0)
-        ev_c1 = build_phase1_coord_features(ev_m1)
-        ev_mk0 = build_phase1_token_valid_mask(ev_m0)
-        ev_mk1 = build_phase1_token_valid_mask(ev_m1)
+        if cache is not None:
+            ep_scope_key = (train_split, eval_split, ep, len(tr_exs), len(ev_m0))
+            if cache.legacy_emb_ep_key != ep_scope_key:
+                cache.legacy_emb_ep_cache.clear()
+                cache.legacy_emb_ep_key = ep_scope_key
+
+        cm_key = (train_split, eval_split, ep, len(tr_exs), len(ev_m0), len(ev_m1))
+        if cache is not None and cm_key in cache.coord_mask_cache:
+            tr_coords, tr_mask, ev_c0, ev_c1, ev_mk0, ev_mk1, tr_y_all = cache.coord_mask_cache[cm_key]
+        else:
+            tr_coords = build_phase1_coord_features(tr_exs)
+            tr_mask = build_phase1_token_valid_mask(tr_exs)
+            ev_c0 = build_phase1_coord_features(ev_m0)
+            ev_c1 = build_phase1_coord_features(ev_m1)
+            ev_mk0 = build_phase1_token_valid_mask(ev_m0)
+            ev_mk1 = build_phase1_token_valid_mask(ev_m1)
+            tr_y_all = _build_targets_tensor(ep, tr_exs)
+            if cache is not None:
+                cache.coord_mask_cache[cm_key] = (
+                    tr_coords,
+                    tr_mask,
+                    ev_c0,
+                    ev_c1,
+                    ev_mk0,
+                    ev_mk1,
+                    tr_y_all,
+                )
 
         coords_10_14_zero_leak_ok = True
         if ep in ("onset_and_offset", "open_signed_frequency"):
@@ -1708,7 +2707,6 @@ def evaluate_frontend_legibility(
         init_lin_probe = Phase1LinearProbe(d_model=d_model, out_dim=_endpoint_out_dim(ep))
         shared_lin_sd = {k: v.detach().cpu().clone() for k, v in init_lin_probe.state_dict().items()}
 
-        tr_y_all = _build_targets_tensor(ep, tr_exs)
         tr_coords_dev = tr_coords if dev.type == "cpu" else tr_coords.to(dev)
         tr_mask_dev = tr_mask if dev.type == "cpu" else tr_mask.to(dev)
         tr_y_dev = tr_y_all if dev.type == "cpu" else tr_y_all.to(dev)
@@ -1718,138 +2716,321 @@ def evaluate_frontend_legibility(
         ev_mk1_dev = ev_mk1 if dev.type == "cpu" else ev_mk1.to(dev)
 
         # 1. Full path: FP32 train, FP32 + BF16 eval, BF16 swap, DSP references
-        tr_full_fp32 = _encode_phase2_examples(fe_full, tr_exs, out_dtype=torch.float32, row_mode="full", batch_size=batch_size)
-        ev0_full_fp32 = _encode_phase2_examples(fe_full, ev_m0, out_dtype=torch.float32, row_mode="full", batch_size=batch_size)
-        ev1_full_fp32 = _encode_phase2_examples(fe_full, ev_m1, out_dtype=torch.float32, row_mode="full", batch_size=batch_size)
-        ev0_full_bf16 = ev0_full_fp32.to(dtype=torch.bfloat16)
-        ev1_full_bf16 = ev1_full_fp32.to(dtype=torch.bfloat16)
+        full_key = (
+            legacy_sha,
+            train_split,
+            eval_split,
+            ep,
+            len(tr_exs),
+            len(ev_m0),
+            int(probe_fit_seed),
+            int(epochs),
+            int(batch_size),
+            float(lr),
+            float(weight_decay),
+            float(alpha_min),
+            float(alpha_max),
+            float(eps),
+        )
+        dsp_key = (eval_split, ep, len(ev_suite.pairs), int(batch_size), legacy_sha)
 
-        dsp_res = evaluate_dsp_references_for_suite(
-            ev_suite,
-            legacy,
-            batch_size=batch_size,
-            bf16_emb_m0=ev0_full_bf16,
-            bf16_emb_m1=ev1_full_bf16,
-        )
+        if cache is not None and is_qr_equiv_full and full_key in cache.full_probe_cache:
+            cf = cache.full_probe_cache[full_key]
+            dsp_res = cache.dsp_cache[dsp_key]
+            calib_full = copy.deepcopy(cf["calib_full"])
+            alpha_full = float(calib_full["alpha"])
+            sh_tel = copy.deepcopy(cf["sh_tel"])
+            lin_tel = copy.deepcopy(cf["lin_tel"])
+            sh_fp32 = copy.deepcopy(cf["sh_fp32"])
+            sh_bf16 = copy.deepcopy(cf["sh_bf16"])
+            lin_fp32 = copy.deepcopy(cf["lin_fp32"])
+            lin_bf16 = copy.deepcopy(cf["lin_bf16"])
+            sh_swap = None
+            if eval_ablation_controls:
+                sh_probe = _reconstruct_shallow_probe_from_sd(
+                    cf["sh_probe_sd"],
+                    d_model=d_model,
+                    out_dim=_endpoint_out_dim(ep),
+                    coord_scale=alpha_full,
+                    dev=dev,
+                )
+                sw0_full_bf16 = _encode_phase2_examples_cached(
+                    fe_full,
+                    sw_m0,
+                    out_dtype=torch.bfloat16,
+                    row_mode="full",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "sw_m0", len(sw_m0)),
+                    legacy_sha=legacy_sha,
+                )
+                sw1_full_bf16 = _encode_phase2_examples_cached(
+                    fe_full,
+                    sw_m1,
+                    out_dtype=torch.bfloat16,
+                    row_mode="full",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "sw_m1", len(sw_m1)),
+                    legacy_sha=legacy_sha,
+                )
+                sh_swap = evaluate_opt_a_probe_on_pairs(
+                    endpoint=ep,
+                    probe=sh_probe,
+                    pairs=ev_suite.swapped_pairs,
+                    tokens_m0=sw0_full_bf16,
+                    tokens_m1=sw1_full_bf16,
+                    coords_m0=ev_c0_dev,
+                    coords_m1=ev_c1_dev,
+                    mask_m0=ev_mk0_dev,
+                    mask_m1=ev_mk1_dev,
+                    collect_ln_diagnostics=False,
+                )
+                del sw0_full_bf16, sw1_full_bf16, sh_probe
+        else:
+            tr_full_fp32 = _encode_phase2_examples_cached(
+                fe_full,
+                tr_exs,
+                out_dtype=torch.float32,
+                row_mode="full",
+                batch_size=batch_size,
+                eval_cache=cache,
+                suite_role_key=(train_split, ep, "tr_exs", len(tr_exs)),
+                legacy_sha=legacy_sha,
+            )
+            ev0_full_fp32 = _encode_phase2_examples_cached(
+                fe_full,
+                ev_m0,
+                out_dtype=torch.float32,
+                row_mode="full",
+                batch_size=batch_size,
+                eval_cache=cache,
+                suite_role_key=(eval_split, ep, "ev_m0", len(ev_m0)),
+                legacy_sha=legacy_sha,
+            )
+            ev1_full_fp32 = _encode_phase2_examples_cached(
+                fe_full,
+                ev_m1,
+                out_dtype=torch.float32,
+                row_mode="full",
+                batch_size=batch_size,
+                eval_cache=cache,
+                suite_role_key=(eval_split, ep, "ev_m1", len(ev_m1)),
+                legacy_sha=legacy_sha,
+            )
+            ev0_full_bf16 = ev0_full_fp32.to(dtype=torch.bfloat16)
+            ev1_full_bf16 = ev1_full_fp32.to(dtype=torch.bfloat16)
 
-        calib_full = compute_train_only_coord_scale(
-            init_sh_probe,
-            tr_full_fp32,
-            tr_coords,
-            tr_mask,
-            eps=eps,
-            alpha_min=alpha_min,
-            alpha_max=alpha_max,
-            calib_split_id=train_split,
-        )
-        alpha_full = float(calib_full["alpha"])
+            if cache is not None and dsp_key in cache.dsp_cache:
+                dsp_res = cache.dsp_cache[dsp_key]
+            else:
+                dsp_res = evaluate_dsp_references_for_suite(
+                    ev_suite,
+                    legacy,
+                    batch_size=batch_size,
+                    bf16_emb_m0=ev0_full_bf16,
+                    bf16_emb_m1=ev1_full_bf16,
+                )
+                if cache is not None:
+                    cache.dsp_cache[dsp_key] = dsp_res
 
-        tr_full_dev = tr_full_fp32 if dev.type == "cpu" else tr_full_fp32.to(dev)
-        sh_probe, sh_tel = fit_opt_a_probe(
-            endpoint=ep,
-            probe_kind="shallow",
-            train_tokens=tr_full_dev,
-            train_coords=tr_coords_dev,
-            train_mask=tr_mask_dev,
-            train_examples=tr_exs,
-            d_model=d_model,
-            coord_scale=alpha_full,
-            initial_state_dict=shared_sh_sd,
-            device=dev,
-            epochs=epochs,
-            batch_size=batch_size,
-            lr=lr,
-            weight_decay=weight_decay,
-            seed=int(probe_fit_seed),
-            y_all=tr_y_dev,
-        )
-        lin_probe, lin_tel = fit_opt_a_probe(
-            endpoint=ep,
-            probe_kind="linear",
-            train_tokens=tr_full_dev,
-            train_coords=tr_coords_dev,
-            train_mask=tr_mask_dev,
-            train_examples=tr_exs,
-            d_model=d_model,
-            initial_state_dict=shared_lin_sd,
-            device=dev,
-            epochs=epochs,
-            batch_size=batch_size,
-            lr=lr,
-            weight_decay=weight_decay,
-            seed=int(probe_fit_seed),
-            y_all=tr_y_dev,
-        )
-        del tr_full_dev, tr_full_fp32
+            full_lane_key = (
+                _lane_probe_cache_key(
+                    fe_full,
+                    legacy_sha=legacy_sha,
+                    orth_u_key=orth_u_key,
+                    rel_enc_sha=rel_enc_sha,
+                    const_buf_sha=const_buf_sha,
+                    train_split=train_split,
+                    eval_split=eval_split,
+                    ep=ep,
+                    n_train_exs=len(tr_exs),
+                    n_eval_m0=len(ev_m0),
+                    probe_fit_seed=int(probe_fit_seed),
+                    epochs=int(epochs),
+                    batch_size=int(batch_size),
+                    lr=float(lr),
+                    weight_decay=float(weight_decay),
+                    alpha_min=float(alpha_min),
+                    alpha_max=float(alpha_max),
+                    eps=float(eps),
+                )
+                if (cache is not None and isinstance(fe_full, Phase2ProtectedRelationalFrontend) and float(fe_full.rho) > 0.0)
+                else None
+            )
 
-        sh_fp32 = evaluate_opt_a_probe_on_pairs(
-            endpoint=ep,
-            probe=sh_probe,
-            pairs=ev_suite.pairs,
-            tokens_m0=ev0_full_fp32,
-            tokens_m1=ev1_full_fp32,
-            coords_m0=ev_c0_dev,
-            coords_m1=ev_c1_dev,
-            mask_m0=ev_mk0_dev,
-            mask_m1=ev_mk1_dev,
-        )
-        lin_fp32 = evaluate_opt_a_probe_on_pairs(
-            endpoint=ep,
-            probe=lin_probe,
-            pairs=ev_suite.pairs,
-            tokens_m0=ev0_full_fp32,
-            tokens_m1=ev1_full_fp32,
-            coords_m0=ev_c0_dev,
-            coords_m1=ev_c1_dev,
-            mask_m0=ev_mk0_dev,
-            mask_m1=ev_mk1_dev,
-            collect_ln_diagnostics=False,
-        )
-        del ev0_full_fp32, ev1_full_fp32
+            tr_full_dev = tr_full_fp32 if dev.type == "cpu" else tr_full_fp32.to(dev)
+            if cache is not None and full_lane_key is not None and full_lane_key in cache.lane_probe_cache:
+                cl = cache.lane_probe_cache[full_lane_key]
+                calib_full = {**cl["calib"], "calib_split_id": str(train_split)}
+                alpha_full = float(calib_full["alpha"])
+                sh_tel = copy.deepcopy(cl["sh_tel"])
+                sh_probe = _reconstruct_shallow_probe_from_sd(
+                    cl["sh_probe_sd"],
+                    d_model=d_model,
+                    out_dim=_endpoint_out_dim(ep),
+                    coord_scale=alpha_full,
+                    dev=dev,
+                )
+            else:
+                calib_full = compute_train_only_coord_scale(
+                    init_sh_probe,
+                    tr_full_fp32,
+                    tr_coords,
+                    tr_mask,
+                    eps=eps,
+                    alpha_min=alpha_min,
+                    alpha_max=alpha_max,
+                    calib_split_id=train_split,
+                )
+                alpha_full = float(calib_full["alpha"])
+                sh_probe, sh_tel = fit_fn(
+                    endpoint=ep,
+                    probe_kind="shallow",
+                    train_tokens=tr_full_dev,
+                    train_coords=tr_coords_dev,
+                    train_mask=tr_mask_dev,
+                    train_examples=tr_exs,
+                    d_model=d_model,
+                    coord_scale=alpha_full,
+                    initial_state_dict=shared_sh_sd,
+                    device=dev,
+                    epochs=epochs,
+                    batch_size=batch_size,
+                    lr=lr,
+                    weight_decay=weight_decay,
+                    seed=int(probe_fit_seed),
+                    y_all=tr_y_dev,
+                )
 
-        sh_bf16 = evaluate_opt_a_probe_on_pairs(
-            endpoint=ep,
-            probe=sh_probe,
-            pairs=ev_suite.pairs,
-            tokens_m0=ev0_full_bf16,
-            tokens_m1=ev1_full_bf16,
-            coords_m0=ev_c0_dev,
-            coords_m1=ev_c1_dev,
-            mask_m0=ev_mk0_dev,
-            mask_m1=ev_mk1_dev,
-        )
-        lin_bf16 = evaluate_opt_a_probe_on_pairs(
-            endpoint=ep,
-            probe=lin_probe,
-            pairs=ev_suite.pairs,
-            tokens_m0=ev0_full_bf16,
-            tokens_m1=ev1_full_bf16,
-            coords_m0=ev_c0_dev,
-            coords_m1=ev_c1_dev,
-            mask_m0=ev_mk0_dev,
-            mask_m1=ev_mk1_dev,
-            collect_ln_diagnostics=False,
-        )
-        del ev0_full_bf16, ev1_full_bf16
+            lin_probe, lin_tel = fit_fn(
+                endpoint=ep,
+                probe_kind="linear",
+                train_tokens=tr_full_dev,
+                train_coords=tr_coords_dev,
+                train_mask=tr_mask_dev,
+                train_examples=tr_exs,
+                d_model=d_model,
+                initial_state_dict=shared_lin_sd,
+                device=dev,
+                epochs=epochs,
+                batch_size=batch_size,
+                lr=lr,
+                weight_decay=weight_decay,
+                seed=int(probe_fit_seed),
+                y_all=tr_y_dev,
+            )
+            del tr_full_dev, tr_full_fp32
 
-        sh_swap: dict[str, Any] | None = None
-        if eval_ablation_controls:
-            sw0_full_bf16 = _encode_phase2_examples(fe_full, sw_m0, out_dtype=torch.bfloat16, row_mode="full", batch_size=batch_size)
-            sw1_full_bf16 = _encode_phase2_examples(fe_full, sw_m1, out_dtype=torch.bfloat16, row_mode="full", batch_size=batch_size)
-            sh_swap = evaluate_opt_a_probe_on_pairs(
+            sh_fp32 = evaluate_opt_a_probe_on_pairs(
                 endpoint=ep,
                 probe=sh_probe,
-                pairs=ev_suite.swapped_pairs,
-                tokens_m0=sw0_full_bf16,
-                tokens_m1=sw1_full_bf16,
+                pairs=ev_suite.pairs,
+                tokens_m0=ev0_full_fp32,
+                tokens_m1=ev1_full_fp32,
+                coords_m0=ev_c0_dev,
+                coords_m1=ev_c1_dev,
+                mask_m0=ev_mk0_dev,
+                mask_m1=ev_mk1_dev,
+            )
+            lin_fp32 = evaluate_opt_a_probe_on_pairs(
+                endpoint=ep,
+                probe=lin_probe,
+                pairs=ev_suite.pairs,
+                tokens_m0=ev0_full_fp32,
+                tokens_m1=ev1_full_fp32,
                 coords_m0=ev_c0_dev,
                 coords_m1=ev_c1_dev,
                 mask_m0=ev_mk0_dev,
                 mask_m1=ev_mk1_dev,
                 collect_ln_diagnostics=False,
             )
-            del sw0_full_bf16, sw1_full_bf16
-        del sh_probe, lin_probe
+            del ev0_full_fp32, ev1_full_fp32
+
+            sh_bf16 = evaluate_opt_a_probe_on_pairs(
+                endpoint=ep,
+                probe=sh_probe,
+                pairs=ev_suite.pairs,
+                tokens_m0=ev0_full_bf16,
+                tokens_m1=ev1_full_bf16,
+                coords_m0=ev_c0_dev,
+                coords_m1=ev_c1_dev,
+                mask_m0=ev_mk0_dev,
+                mask_m1=ev_mk1_dev,
+            )
+            lin_bf16 = evaluate_opt_a_probe_on_pairs(
+                endpoint=ep,
+                probe=lin_probe,
+                pairs=ev_suite.pairs,
+                tokens_m0=ev0_full_bf16,
+                tokens_m1=ev1_full_bf16,
+                coords_m0=ev_c0_dev,
+                coords_m1=ev_c1_dev,
+                mask_m0=ev_mk0_dev,
+                mask_m1=ev_mk1_dev,
+                collect_ln_diagnostics=False,
+            )
+            del ev0_full_bf16, ev1_full_bf16
+
+            if cache is not None:
+                sh_probe_sd_cpu = {k: v.detach().cpu().clone() for k, v in sh_probe.state_dict().items()}
+                if is_qr_equiv_full and full_key not in cache.full_probe_cache:
+                    cache.full_probe_cache[full_key] = {
+                        "calib_full": copy.deepcopy(calib_full),
+                        "sh_tel": copy.deepcopy(sh_tel),
+                        "lin_tel": copy.deepcopy(lin_tel),
+                        "sh_fp32": copy.deepcopy(sh_fp32),
+                        "sh_bf16": copy.deepcopy(sh_bf16),
+                        "lin_fp32": copy.deepcopy(lin_fp32),
+                        "lin_bf16": copy.deepcopy(lin_bf16),
+                        "sh_probe_sd": sh_probe_sd_cpu,
+                    }
+                if full_lane_key is not None and full_lane_key not in cache.lane_probe_cache:
+                    cache.lane_probe_cache[full_lane_key] = {
+                        "alpha": float(alpha_full),
+                        "calib": copy.deepcopy(calib_full),
+                        "sh_tel": copy.deepcopy(sh_tel),
+                        "sh_probe_sd": sh_probe_sd_cpu,
+                        "bf16_acc": float(sh_bf16["both_correct_acc"]),
+                        "pair_outcomes": list(sh_bf16["pair_outcomes"]),
+                    }
+
+            sh_swap = None
+            if eval_ablation_controls:
+                sw0_full_bf16 = _encode_phase2_examples_cached(
+                    fe_full,
+                    sw_m0,
+                    out_dtype=torch.bfloat16,
+                    row_mode="full",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "sw_m0", len(sw_m0)),
+                    legacy_sha=legacy_sha,
+                )
+                sw1_full_bf16 = _encode_phase2_examples_cached(
+                    fe_full,
+                    sw_m1,
+                    out_dtype=torch.bfloat16,
+                    row_mode="full",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "sw_m1", len(sw_m1)),
+                    legacy_sha=legacy_sha,
+                )
+                sh_swap = evaluate_opt_a_probe_on_pairs(
+                    endpoint=ep,
+                    probe=sh_probe,
+                    pairs=ev_suite.swapped_pairs,
+                    tokens_m0=sw0_full_bf16,
+                    tokens_m1=sw1_full_bf16,
+                    coords_m0=ev_c0_dev,
+                    coords_m1=ev_c1_dev,
+                    mask_m0=ev_mk0_dev,
+                    mask_m1=ev_mk1_dev,
+                    collect_ln_diagnostics=False,
+                )
+                del sw0_full_bf16, sw1_full_bf16
+            del sh_probe, lin_probe
 
         pow_bf16: dict[str, Any] | None = None
         pow_rel_calls = 0
@@ -1862,139 +3043,373 @@ def evaluate_frontend_legibility(
         timing_meta_eq_all: bool | None = None
 
         if eval_ablation_controls:
-            # 2. power_only early-cutoff control
+            ctrl_key = (
+                legacy_sha,
+                train_split,
+                eval_split,
+                ep,
+                len(tr_exs),
+                len(ev_m0),
+                int(probe_fit_seed),
+                int(epochs),
+                int(batch_size),
+                float(lr),
+                float(weight_decay),
+                float(alpha_min),
+                float(alpha_max),
+                float(eps),
+            )
+            bsz_chk = max(2, int(batch_size))
+            if len(ev_m0) > 1 and (len(ev_m0) % bsz_chk) == 1:
+                bsz_chk = max(2, bsz_chk - 1)
+            n_chk = min(bsz_chk, len(ev_m0))
+
+            # 2. power_only early-cutoff control (1-batch wrapper verification + shared cache)
             if isinstance(fe_pow, Phase2ProtectedRelationalFrontend):
                 fe_pow.reset_call_counters()
-            tr_pow_fp32 = _encode_phase2_examples(fe_pow, tr_exs, out_dtype=torch.float32, row_mode="power_only", batch_size=batch_size)
-            ev0_pow_bf16 = _encode_phase2_examples(fe_pow, ev_m0, out_dtype=torch.bfloat16, row_mode="power_only", batch_size=batch_size)
-            ev1_pow_bf16 = _encode_phase2_examples(fe_pow, ev_m1, out_dtype=torch.bfloat16, row_mode="power_only", batch_size=batch_size)
+            fe_pow_leg = _unwrap_legacy_frontend(fe_pow)
+            pow_mode_ok = (
+                getattr(fe_pow, "ablation_mode", None) == "power_only"
+                and getattr(fe_pow_leg, "ablation_mode", None) == "power_only"
+            )
+            bx0_chk = np.stack([ex.waveform for ex in ev_m0[:n_chk]], axis=0)
+            bm0_chk = [ex.metadata for ex in ev_m0[:n_chk]]
+            pow_cache_hit = False
+            if cache is not None and ("power_only", *ctrl_key) in cache.ablation_ctrl_cache:
+                if pow_mode_ok:
+                    assert legacy_pow_ref is not None
+                    with torch.inference_mode():
+                        ep0_wrap = fe_pow(bx0_chk, bm0_chk, out_dtype=torch.bfloat16)
+                        ep0_fast = _encode_power_only_batch(fe_pow_leg, bx0_chk, bm0_chk, out_dtype=torch.bfloat16)
+                        ep0_ref = _encode_power_only_batch(legacy_pow_ref, bx0_chk, bm0_chk, out_dtype=torch.bfloat16)
+                        wrap_ok = torch.equal(ep0_wrap, ep0_fast) and torch.equal(ep0_wrap, ep0_ref)
+                        if wrap_ok and ep == "continuous_c5_phase":
+                            bx1_chk = np.stack([ex.waveform for ex in ev_m1[:n_chk]], axis=0)
+                            bm1_chk = [ex.metadata for ex in ev_m1[:n_chk]]
+                            ep1_wrap = fe_pow(bx1_chk, bm1_chk, out_dtype=torch.bfloat16)
+                            wrap_ok = torch.equal(ep0_wrap, ep1_wrap)
+                        if wrap_ok and isinstance(fe_pow, Phase2ProtectedRelationalFrontend):
+                            wrap_ok = (fe_pow.relation_calls == 0) and (fe_pow.orth_mix_calls == 0)
+                else:
+                    wrap_ok = False
+                if wrap_ok:
+                    pow_rel_calls = int(fe_pow.relation_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
+                    pow_orth_calls = int(fe_pow.orth_mix_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
+                    cp = cache.ablation_ctrl_cache[("power_only", *ctrl_key)]
+                    pow_bf16 = copy.deepcopy(cp["pow_bf16"])
+                    c5_power_eq_all = cp["c5_power_eq_all"]
+                    pow_cache_hit = True
+                elif isinstance(fe_pow, Phase2ProtectedRelationalFrontend):
+                    fe_pow.reset_call_counters()
 
-            pow_rel_calls = int(fe_pow.relation_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
-            pow_orth_calls = int(fe_pow.orth_mix_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
-
-            c5_power_eq_all = True
-            if ep == "continuous_c5_phase":
-                c5_power_eq_all = all(
-                    torch.equal(ev0_pow_bf16[i], ev1_pow_bf16[i])
-                    and torch.equal(ev_mk0[i], ev_mk1[i])
-                    and torch.equal(ev_c0[i], ev_c1[i])
-                    for i in range(len(ev_suite.pairs))
+            if not pow_cache_hit:
+                tr_pow_fp32 = _encode_phase2_examples_cached(
+                    fe_pow,
+                    tr_exs,
+                    out_dtype=torch.float32,
+                    row_mode="power_only",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(train_split, ep, "tr_exs_pow", len(tr_exs)),
+                    legacy_sha=legacy_sha,
+                )
+                ev0_pow_bf16 = _encode_phase2_examples_cached(
+                    fe_pow,
+                    ev_m0,
+                    out_dtype=torch.bfloat16,
+                    row_mode="power_only",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "ev_m0_pow", len(ev_m0)),
+                    legacy_sha=legacy_sha,
+                )
+                ev1_pow_bf16 = _encode_phase2_examples_cached(
+                    fe_pow,
+                    ev_m1,
+                    out_dtype=torch.bfloat16,
+                    row_mode="power_only",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "ev_m1_pow", len(ev_m1)),
+                    legacy_sha=legacy_sha,
                 )
 
-            pow_calib = compute_train_only_coord_scale(
-                init_sh_probe,
-                tr_pow_fp32,
-                tr_coords,
-                tr_mask,
-                eps=eps,
-                alpha_min=alpha_min,
-                alpha_max=alpha_max,
-                calib_split_id=f"{train_split}_power_only",
-            )
-            tr_pow_dev = tr_pow_fp32 if dev.type == "cpu" else tr_pow_fp32.to(dev)
-            pow_probe, _ = fit_opt_a_probe(
-                endpoint=ep,
-                probe_kind="shallow",
-                train_tokens=tr_pow_dev,
-                train_coords=tr_coords_dev,
-                train_mask=tr_mask_dev,
-                train_examples=tr_exs,
-                d_model=d_model,
-                coord_scale=float(pow_calib["alpha"]),
-                initial_state_dict=shared_sh_sd,
-                device=dev,
-                epochs=epochs,
-                batch_size=batch_size,
-                lr=lr,
-                weight_decay=weight_decay,
-                seed=int(probe_fit_seed),
-                y_all=tr_y_dev,
-            )
-            del tr_pow_dev, tr_pow_fp32
-            pow_bf16 = evaluate_opt_a_probe_on_pairs(
-                endpoint=ep,
-                probe=pow_probe,
-                pairs=ev_suite.pairs,
-                tokens_m0=ev0_pow_bf16,
-                tokens_m1=ev1_pow_bf16,
-                coords_m0=ev_c0_dev,
-                coords_m1=ev_c1_dev,
-                mask_m0=ev_mk0_dev,
-                mask_m1=ev_mk1_dev,
-                collect_ln_diagnostics=False,
-            )
-            del ev0_pow_bf16, ev1_pow_bf16, pow_probe
+                pow_rel_calls = int(fe_pow.relation_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
+                pow_orth_calls = int(fe_pow.orth_mix_calls) if isinstance(fe_pow, Phase2ProtectedRelationalFrontend) else 0
 
-            # 3. metadata_only early-cutoff control
+                c5_power_eq_all = True
+                if ep == "continuous_c5_phase":
+                    c5_power_eq_all = all(
+                        torch.equal(ev0_pow_bf16[i], ev1_pow_bf16[i])
+                        and torch.equal(ev_mk0[i], ev_mk1[i])
+                        and torch.equal(ev_c0[i], ev_c1[i])
+                        for i in range(len(ev_suite.pairs))
+                    )
+
+                pow_calib = compute_train_only_coord_scale(
+                    init_sh_probe,
+                    tr_pow_fp32,
+                    tr_coords,
+                    tr_mask,
+                    eps=eps,
+                    alpha_min=alpha_min,
+                    alpha_max=alpha_max,
+                    calib_split_id=f"{train_split}_power_only",
+                )
+                tr_pow_dev = tr_pow_fp32 if dev.type == "cpu" else tr_pow_fp32.to(dev)
+                pow_probe, _ = fit_fn(
+                    endpoint=ep,
+                    probe_kind="shallow",
+                    train_tokens=tr_pow_dev,
+                    train_coords=tr_coords_dev,
+                    train_mask=tr_mask_dev,
+                    train_examples=tr_exs,
+                    d_model=d_model,
+                    coord_scale=float(pow_calib["alpha"]),
+                    initial_state_dict=shared_sh_sd,
+                    device=dev,
+                    epochs=epochs,
+                    batch_size=batch_size,
+                    lr=lr,
+                    weight_decay=weight_decay,
+                    seed=int(probe_fit_seed),
+                    y_all=tr_y_dev,
+                )
+                del tr_pow_dev, tr_pow_fp32
+                pow_bf16 = evaluate_opt_a_probe_on_pairs(
+                    endpoint=ep,
+                    probe=pow_probe,
+                    pairs=ev_suite.pairs,
+                    tokens_m0=ev0_pow_bf16,
+                    tokens_m1=ev1_pow_bf16,
+                    coords_m0=ev_c0_dev,
+                    coords_m1=ev_c1_dev,
+                    mask_m0=ev_mk0_dev,
+                    mask_m1=ev_mk1_dev,
+                    collect_ln_diagnostics=False,
+                )
+                if cache is not None and pow_mode_ok and pow_rel_calls == 0 and pow_orth_calls == 0:
+                    assert legacy_pow_ref is not None
+                    with torch.inference_mode():
+                        ep0_ref_chk = _encode_power_only_batch(
+                            legacy_pow_ref, bx0_chk, bm0_chk, out_dtype=torch.bfloat16
+                        ).cpu()
+                    pow_write_ok = torch.equal(ev0_pow_bf16[:n_chk].cpu(), ep0_ref_chk) and (
+                        c5_power_eq_all if ep == "continuous_c5_phase" else True
+                    )
+                    if pow_write_ok:
+                        cache.ablation_ctrl_cache[("power_only", *ctrl_key)] = {
+                            "pow_bf16": copy.deepcopy(pow_bf16),
+                            "c5_power_eq_all": c5_power_eq_all,
+                        }
+                del ev0_pow_bf16, ev1_pow_bf16, pow_probe
+
+            # 3. metadata_only early-cutoff control (1-batch wrapper verification + shared cache)
             if isinstance(fe_meta, Phase2ProtectedRelationalFrontend):
                 fe_meta.reset_call_counters()
-            tr_meta_fp32 = _encode_phase2_examples(fe_meta, tr_exs, out_dtype=torch.float32, row_mode="metadata_only", batch_size=batch_size)
-            ev0_meta_bf16 = _encode_phase2_examples(fe_meta, ev_m0, out_dtype=torch.bfloat16, row_mode="metadata_only", batch_size=batch_size)
-            ev1_meta_bf16 = _encode_phase2_examples(fe_meta, ev_m1, out_dtype=torch.bfloat16, row_mode="metadata_only", batch_size=batch_size)
+            fe_meta_leg = _unwrap_legacy_frontend(fe_meta)
+            meta_mode_ok = (
+                getattr(fe_meta, "ablation_mode", None) == "meta_only"
+                and getattr(fe_meta_leg, "ablation_mode", None) == "meta_only"
+            )
+            meta_cache_hit = False
+            if cache is not None and ("meta_only", *ctrl_key) in cache.ablation_ctrl_cache:
+                if meta_mode_ok:
+                    assert legacy_meta_ref is not None
+                    with torch.inference_mode():
+                        em0_wrap = fe_meta(bx0_chk, bm0_chk, out_dtype=torch.bfloat16)
+                        em0_fast = _encode_meta_only_batch(fe_meta_leg, bx0_chk, bm0_chk, out_dtype=torch.bfloat16)
+                        em0_ref = _encode_meta_only_batch(legacy_meta_ref, bx0_chk, bm0_chk, out_dtype=torch.bfloat16)
+                        wrap_ok = torch.equal(em0_wrap, em0_fast) and torch.equal(em0_wrap, em0_ref)
+                        if wrap_ok and ep == "onset_and_offset":
+                            bx1_chk = np.stack([ex.waveform for ex in ev_m1[:n_chk]], axis=0)
+                            bm1_chk = [ex.metadata for ex in ev_m1[:n_chk]]
+                            em1_wrap = fe_meta(bx1_chk, bm1_chk, out_dtype=torch.bfloat16)
+                            wrap_ok = torch.equal(em0_wrap, em1_wrap)
+                        if wrap_ok and isinstance(fe_meta, Phase2ProtectedRelationalFrontend):
+                            wrap_ok = (fe_meta.relation_calls == 0) and (fe_meta.orth_mix_calls == 0)
+                else:
+                    wrap_ok = False
+                if wrap_ok:
+                    meta_rel_calls = int(fe_meta.relation_calls) if isinstance(fe_meta, Phase2ProtectedRelationalFrontend) else 0
+                    meta_orth_calls = int(fe_meta.orth_mix_calls) if isinstance(fe_meta, Phase2ProtectedRelationalFrontend) else 0
+                    cm = cache.ablation_ctrl_cache[("meta_only", *ctrl_key)]
+                    meta_bf16 = copy.deepcopy(cm["meta_bf16"])
+                    timing_meta_eq_all = cm["timing_meta_eq_all"]
+                    meta_cache_hit = True
+                elif isinstance(fe_meta, Phase2ProtectedRelationalFrontend):
+                    fe_meta.reset_call_counters()
 
-            meta_rel_calls = int(fe_meta.relation_calls) if isinstance(fe_meta, Phase2ProtectedRelationalFrontend) else 0
-            meta_orth_calls = int(fe_meta.orth_mix_calls) if isinstance(fe_meta, Phase2ProtectedRelationalFrontend) else 0
-
-            timing_meta_eq_all = True
-            if ep == "onset_and_offset":
-                timing_meta_eq_all = all(
-                    torch.equal(ev0_meta_bf16[i], ev1_meta_bf16[i])
-                    and torch.equal(ev_mk0[i], ev_mk1[i])
-                    and torch.equal(ev_c0[i], ev_c1[i])
-                    for i in range(len(ev_suite.pairs))
+            if not meta_cache_hit:
+                tr_meta_fp32 = _encode_phase2_examples_cached(
+                    fe_meta,
+                    tr_exs,
+                    out_dtype=torch.float32,
+                    row_mode="metadata_only",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(train_split, ep, "tr_exs_meta", len(tr_exs)),
+                    legacy_sha=legacy_sha,
+                )
+                ev0_meta_bf16 = _encode_phase2_examples_cached(
+                    fe_meta,
+                    ev_m0,
+                    out_dtype=torch.bfloat16,
+                    row_mode="metadata_only",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "ev_m0_meta", len(ev_m0)),
+                    legacy_sha=legacy_sha,
+                )
+                ev1_meta_bf16 = _encode_phase2_examples_cached(
+                    fe_meta,
+                    ev_m1,
+                    out_dtype=torch.bfloat16,
+                    row_mode="metadata_only",
+                    batch_size=batch_size,
+                    eval_cache=cache,
+                    suite_role_key=(eval_split, ep, "ev_m1_meta", len(ev_m1)),
+                    legacy_sha=legacy_sha,
                 )
 
-            meta_calib = compute_train_only_coord_scale(
-                init_sh_probe,
-                tr_meta_fp32,
-                tr_coords,
-                tr_mask,
-                eps=eps,
-                alpha_min=alpha_min,
-                alpha_max=alpha_max,
-                calib_split_id=f"{train_split}_meta_only",
-            )
-            tr_meta_dev = tr_meta_fp32 if dev.type == "cpu" else tr_meta_fp32.to(dev)
-            meta_probe, _ = fit_opt_a_probe(
-                endpoint=ep,
-                probe_kind="shallow",
-                train_tokens=tr_meta_dev,
-                train_coords=tr_coords_dev,
-                train_mask=tr_mask_dev,
-                train_examples=tr_exs,
-                d_model=d_model,
-                coord_scale=float(meta_calib["alpha"]),
-                initial_state_dict=shared_sh_sd,
-                device=dev,
-                epochs=epochs,
-                batch_size=batch_size,
-                lr=lr,
-                weight_decay=weight_decay,
-                seed=int(probe_fit_seed),
-                y_all=tr_y_dev,
-            )
-            del tr_meta_dev, tr_meta_fp32
-            meta_bf16 = evaluate_opt_a_probe_on_pairs(
-                endpoint=ep,
-                probe=meta_probe,
-                pairs=ev_suite.pairs,
-                tokens_m0=ev0_meta_bf16,
-                tokens_m1=ev1_meta_bf16,
-                coords_m0=ev_c0_dev,
-                coords_m1=ev_c1_dev,
-                mask_m0=ev_mk0_dev,
-                mask_m1=ev_mk1_dev,
-                collect_ln_diagnostics=False,
-            )
-            del ev0_meta_bf16, ev1_meta_bf16, meta_probe
+                meta_rel_calls = int(fe_meta.relation_calls) if isinstance(fe_meta, Phase2ProtectedRelationalFrontend) else 0
+                meta_orth_calls = int(fe_meta.orth_mix_calls) if isinstance(fe_meta, Phase2ProtectedRelationalFrontend) else 0
+
+                timing_meta_eq_all = True
+                if ep == "onset_and_offset":
+                    timing_meta_eq_all = all(
+                        torch.equal(ev0_meta_bf16[i], ev1_meta_bf16[i])
+                        and torch.equal(ev_mk0[i], ev_mk1[i])
+                        and torch.equal(ev_c0[i], ev_c1[i])
+                        for i in range(len(ev_suite.pairs))
+                    )
+
+                meta_calib = compute_train_only_coord_scale(
+                    init_sh_probe,
+                    tr_meta_fp32,
+                    tr_coords,
+                    tr_mask,
+                    eps=eps,
+                    alpha_min=alpha_min,
+                    alpha_max=alpha_max,
+                    calib_split_id=f"{train_split}_meta_only",
+                )
+                tr_meta_dev = tr_meta_fp32 if dev.type == "cpu" else tr_meta_fp32.to(dev)
+                meta_probe, _ = fit_fn(
+                    endpoint=ep,
+                    probe_kind="shallow",
+                    train_tokens=tr_meta_dev,
+                    train_coords=tr_coords_dev,
+                    train_mask=tr_mask_dev,
+                    train_examples=tr_exs,
+                    d_model=d_model,
+                    coord_scale=float(meta_calib["alpha"]),
+                    initial_state_dict=shared_sh_sd,
+                    device=dev,
+                    epochs=epochs,
+                    batch_size=batch_size,
+                    lr=lr,
+                    weight_decay=weight_decay,
+                    seed=int(probe_fit_seed),
+                    y_all=tr_y_dev,
+                )
+                del tr_meta_dev, tr_meta_fp32
+                meta_bf16 = evaluate_opt_a_probe_on_pairs(
+                    endpoint=ep,
+                    probe=meta_probe,
+                    pairs=ev_suite.pairs,
+                    tokens_m0=ev0_meta_bf16,
+                    tokens_m1=ev1_meta_bf16,
+                    coords_m0=ev_c0_dev,
+                    coords_m1=ev_c1_dev,
+                    mask_m0=ev_mk0_dev,
+                    mask_m1=ev_mk1_dev,
+                    collect_ln_diagnostics=False,
+                )
+                if cache is not None and meta_mode_ok and meta_rel_calls == 0 and meta_orth_calls == 0:
+                    assert legacy_meta_ref is not None
+                    with torch.inference_mode():
+                        em0_ref_chk = _encode_meta_only_batch(
+                            legacy_meta_ref, bx0_chk, bm0_chk, out_dtype=torch.bfloat16
+                        ).cpu()
+                    meta_write_ok = torch.equal(ev0_meta_bf16[:n_chk].cpu(), em0_ref_chk) and (
+                        timing_meta_eq_all if ep == "onset_and_offset" else True
+                    )
+                    if meta_write_ok:
+                        cache.ablation_ctrl_cache[("meta_only", *ctrl_key)] = {
+                            "meta_bf16": copy.deepcopy(meta_bf16),
+                            "timing_meta_eq_all": timing_meta_eq_all,
+                        }
+                del ev0_meta_bf16, ev1_meta_bf16, meta_probe
 
         # 4. Same-rho=0.5 nuisance lanes (constant, random, shuffled_mismatch)
         nuisance_results: dict[str, dict[str, Any]] = {}
         nuisance_outcomes_map: dict[str, list[int]] = {}
         for lane_name, fe_lane in nuisance_frontends.items():
-            tr_n_fp32 = _encode_phase2_examples(fe_lane, tr_exs, out_dtype=torch.float32, row_mode="full", batch_size=batch_size)
-            ev0_n_bf16 = _encode_phase2_examples(fe_lane, ev_m0, out_dtype=torch.bfloat16, row_mode="full", batch_size=batch_size)
-            ev1_n_bf16 = _encode_phase2_examples(fe_lane, ev_m1, out_dtype=torch.bfloat16, row_mode="full", batch_size=batch_size)
+            n_lane_key = (
+                _lane_probe_cache_key(
+                    fe_lane,
+                    legacy_sha=legacy_sha,
+                    orth_u_key=orth_u_key,
+                    rel_enc_sha=rel_enc_sha,
+                    const_buf_sha=const_buf_sha,
+                    train_split=train_split,
+                    eval_split=eval_split,
+                    ep=ep,
+                    n_train_exs=len(tr_exs),
+                    n_eval_m0=len(ev_m0),
+                    probe_fit_seed=int(probe_fit_seed),
+                    epochs=int(epochs),
+                    batch_size=int(batch_size),
+                    lr=float(lr),
+                    weight_decay=float(weight_decay),
+                    alpha_min=float(alpha_min),
+                    alpha_max=float(alpha_max),
+                    eps=float(eps),
+                )
+                if cache is not None
+                else None
+            )
+            if cache is not None and n_lane_key is not None and n_lane_key in cache.lane_probe_cache:
+                cn = cache.lane_probe_cache[n_lane_key]
+                nuisance_results[lane_name] = {
+                    "bf16_acc": float(cn["bf16_acc"]),
+                    "pair_outcomes": list(cn["pair_outcomes"]),
+                    "alpha": float(cn["alpha"]),
+                }
+                nuisance_outcomes_map[lane_name] = list(cn["pair_outcomes"])
+                continue
+
+            tr_n_fp32 = _encode_phase2_examples_cached(
+                fe_lane,
+                tr_exs,
+                out_dtype=torch.float32,
+                row_mode="full",
+                batch_size=batch_size,
+                eval_cache=cache,
+                suite_role_key=(train_split, ep, "tr_exs", len(tr_exs)),
+                legacy_sha=legacy_sha,
+            )
+            ev0_n_bf16 = _encode_phase2_examples_cached(
+                fe_lane,
+                ev_m0,
+                out_dtype=torch.bfloat16,
+                row_mode="full",
+                batch_size=batch_size,
+                eval_cache=cache,
+                suite_role_key=(eval_split, ep, "ev_m0", len(ev_m0)),
+                legacy_sha=legacy_sha,
+            )
+            ev1_n_bf16 = _encode_phase2_examples_cached(
+                fe_lane,
+                ev_m1,
+                out_dtype=torch.bfloat16,
+                row_mode="full",
+                batch_size=batch_size,
+                eval_cache=cache,
+                suite_role_key=(eval_split, ep, "ev_m1", len(ev_m1)),
+                legacy_sha=legacy_sha,
+            )
 
             n_calib = compute_train_only_coord_scale(
                 init_sh_probe,
@@ -2007,7 +3422,7 @@ def evaluate_frontend_legibility(
                 calib_split_id=f"{train_split}_nuisance_{lane_name}",
             )
             tr_n_dev = tr_n_fp32 if dev.type == "cpu" else tr_n_fp32.to(dev)
-            n_probe, _ = fit_opt_a_probe(
+            n_probe, n_tel = fit_fn(
                 endpoint=ep,
                 probe_kind="shallow",
                 train_tokens=tr_n_dev,
@@ -2038,6 +3453,15 @@ def evaluate_frontend_legibility(
                 mask_m1=ev_mk1_dev,
                 collect_ln_diagnostics=False,
             )
+            if cache is not None and n_lane_key is not None:
+                cache.lane_probe_cache[n_lane_key] = {
+                    "alpha": float(n_calib["alpha"]),
+                    "calib": copy.deepcopy(n_calib),
+                    "sh_tel": copy.deepcopy(n_tel),
+                    "sh_probe_sd": {k: v.detach().cpu().clone() for k, v in n_probe.state_dict().items()},
+                    "bf16_acc": float(n_bf16["both_correct_acc"]),
+                    "pair_outcomes": list(n_bf16["pair_outcomes"]),
+                }
             del ev0_n_bf16, ev1_n_bf16, n_probe
             nuisance_results[lane_name] = {
                 "bf16_acc": float(n_bf16["both_correct_acc"]),
@@ -2120,27 +3544,32 @@ def evaluate_frontend_legibility(
     }
 
     if qr_baseline_frontend is not None:
-        qr_leg = evaluate_frontend_legibility(
-            qr_baseline_frontend,
-            train_split=train_split,
-            eval_split=eval_split,
-            num_train_pairs=num_train_pairs,
-            num_eval_pairs=num_eval_pairs,
-            probe_fit_seed=probe_fit_seed,
-            epochs=epochs,
-            batch_size=batch_size,
-            lr=lr,
-            weight_decay=weight_decay,
-            alpha_min=alpha_min,
-            alpha_max=alpha_max,
-            eps=eps,
-            n_boot=n_boot,
-            device=dev,
-            eval_nuisance_lanes=False,
-            eval_ablation_controls=False,
-            qr_baseline_frontend=None,
-            suites_cache=local_suites_cache,
-        )
+        if precomputed_qr_legibility is not None:
+            qr_leg = dict(precomputed_qr_legibility)
+        else:
+            qr_leg = evaluate_frontend_legibility(
+                qr_baseline_frontend,
+                train_split=train_split,
+                eval_split=eval_split,
+                num_train_pairs=num_train_pairs,
+                num_eval_pairs=num_eval_pairs,
+                probe_fit_seed=probe_fit_seed,
+                epochs=epochs,
+                batch_size=batch_size,
+                lr=lr,
+                weight_decay=weight_decay,
+                alpha_min=alpha_min,
+                alpha_max=alpha_max,
+                eps=eps,
+                n_boot=n_boot,
+                device=dev,
+                eval_nuisance_lanes=False,
+                eval_ablation_controls=False,
+                qr_baseline_frontend=None,
+                suites_cache=local_suites_cache,
+                eval_cache=cache,
+                use_eval_cache=use_eval_cache,
+            )
         out["qr_baseline_legibility"] = qr_leg
         for ep_idx, ep in enumerate(PHASE1_ENDPOINTS):
             cand_ep = out["endpoints"][ep]
@@ -2397,6 +3826,9 @@ def evaluate_phase2_single_seed_promotion(
     precomputed_endpoint_outcomes: Mapping[str, Mapping[str, Any]] | None = None,
     precomputed_p0_audit: Mapping[str, Any] | None = None,
     suites_cache: Mapping[tuple[str, str], Phase1EndpointSuite] | None = None,
+    precomputed_qr_legibility: Mapping[str, Any] | None = None,
+    eval_cache: _Phase2EvalCache | None = None,
+    use_eval_cache: bool = True,
 ) -> dict[str, Any]:
     """Execute the locked Section 4.3 single-seed Phase 2 promotion gate."""
     if precomputed_endpoint_outcomes is not None:
@@ -2413,6 +3845,8 @@ def evaluate_phase2_single_seed_promotion(
         qr_baseline_frontend = _unwrap_legacy_frontend(candidate_frontend)
 
     dev = torch.device(device) if device is not None else _frontend_device(candidate_frontend)
+    cache = (eval_cache if eval_cache is not None else _Phase2EvalCache()) if use_eval_cache else None
+
     p0_audit = (
         dict(precomputed_p0_audit)
         if precomputed_p0_audit is not None
@@ -2423,6 +3857,8 @@ def evaluate_phase2_single_seed_promotion(
             num_c5_pairs=int(num_c5_stress_pairs),
             batch_size=min(64, int(batch_size)),
             split_for_controls=eval_split,
+            eval_cache=cache,
+            use_eval_cache=use_eval_cache,
         )
     )
 
@@ -2440,6 +3876,9 @@ def evaluate_phase2_single_seed_promotion(
         device=dev,
         qr_baseline_frontend=qr_baseline_frontend,
         suites_cache=suites_cache,
+        precomputed_qr_legibility=precomputed_qr_legibility,
+        eval_cache=cache,
+        use_eval_cache=use_eval_cache,
     )
 
     gate = evaluate_phase2_promotion_gate(
@@ -2604,12 +4043,307 @@ def _invoke_seed2_verifier(
     return seed2_verifier_fn(arm_name)
 
 
+def _compact_arm_summary_for_report(seed_res: Mapping[str, Any]) -> dict[str, Any]:
+    cleaned = _strip_per_pair_records_from_summary(dict(seed_res))
+    cleaned.pop("qr_baseline_legibility", None)
+    return cleaned
+
+
+def _infer_arm_meta_from_ckpt(
+    arm_name: str,
+    ckpt_meta: Mapping[str, Any] | None,
+    default_enc_mode: str,
+) -> tuple[str, str, str]:
+    if ckpt_meta is not None:
+        scr_meta = ckpt_meta.get("screen_metadata", {})
+        if not isinstance(scr_meta, Mapping):
+            scr_meta = {}
+        enc_mode = str(ckpt_meta.get("encoder_mode", default_enc_mode))
+        if "use_op_losses" in scr_meta:
+            obj_mode = "recon_plus_op" if bool(scr_meta["use_op_losses"]) else "recon_only"
+        elif "objective_mode" in scr_meta:
+            obj_mode = str(scr_meta["objective_mode"])
+        else:
+            obj_mode = _infer_arm_simplicity_meta(arm_name, {})["objective_mode"]
+        if "use_real_rf_mix" in scr_meta:
+            data_reg = "mixed_80_20_real" if bool(scr_meta["use_real_rf_mix"]) else "synth_only"
+        elif "data_regime" in scr_meta:
+            data_reg = str(scr_meta["data_regime"])
+        else:
+            data_reg = _infer_arm_simplicity_meta(arm_name, {})["data_regime"]
+        return enc_mode, obj_mode, data_reg
+    return str(default_enc_mode), "recon_only", "synth_only"
+
+
+def _compute_seed1_selection_chain(
+    ablation_meta: Mapping[str, Mapping[str, Any]],
+    ablation_results: Mapping[str, Mapping[str, Any]],
+    *,
+    blocking_endpoints: Sequence[str],
+    n_boot: int,
+) -> tuple[list[str], str | None, list[str], dict[str, Any], bool]:
+    eligible_arms = [n for n, m in ablation_meta.items() if bool(m.get("single_seed_passed", False))]
+    eligible_sorted = sorted(eligible_arms, key=lambda n: (ablation_meta[n]["complexity_rank"], n))
+    seed1_increment_checks: dict[str, Any] = {}
+    if not eligible_sorted:
+        return eligible_sorted, None, [], seed1_increment_checks, False
+
+    simplest_arm = eligible_sorted[0]
+    seed1_winner = simplest_arm
+    promotion_chain: list[str] = [simplest_arm]
+
+    for cand_arm in eligible_sorted[1:]:
+        if ablation_meta[cand_arm]["complexity_rank"] == ablation_meta[seed1_winner]["complexity_rank"]:
+            continue
+        inc = _check_mechanism_increment(
+            ablation_results[cand_arm],
+            ablation_results[seed1_winner],
+            blocking_endpoints=blocking_endpoints,
+            n_boot=n_boot,
+            seed=PHASE2_BOOTSTRAP_SEED + 600,
+        )
+        key = f"{cand_arm}__vs__{seed1_winner}"
+        seed1_increment_checks[key] = inc
+        if inc["passed"]:
+            seed1_winner = cand_arm
+            promotion_chain.append(cand_arm)
+
+    had_demoted_complex_on_seed1 = (
+        (seed1_winner == simplest_arm)
+        and (len(eligible_sorted) > 1)
+        and any(
+            ablation_meta[a]["complexity_rank"] > ablation_meta[simplest_arm]["complexity_rank"]
+            for a in eligible_sorted
+        )
+    )
+    return eligible_sorted, seed1_winner, promotion_chain, seed1_increment_checks, had_demoted_complex_on_seed1
+
+
+def select_phase2_step_winner_from_report(
+    report_or_path: Mapping[str, Any] | Path | str,
+    *,
+    step: str,
+    win_op_losses: bool | None = None,
+    win_encoder_mode: str | None = None,
+    blocking_endpoints: Sequence[str] = DEFAULT_BLOCKING_ENDPOINTS,
+    n_boot: int = 5000,
+) -> bool | str:
+    """Programmatically select Step 2/3/4 Phase 2 winner from a phase2_eval report JSON.
+
+    Matches ``select_phase2_winner_and_verify_seed2`` simplicity-first & paired LCB90 > 0
+    mechanism-increment rules using ``selected_arm`` / ``seed1_recommended_arm`` / ``arm_results``.
+    """
+    if isinstance(report_or_path, (Path, str)):
+        report: Mapping[str, Any] = json.loads(Path(report_or_path).read_text(encoding="utf-8"))
+    else:
+        report = report_or_path
+
+    if step == "step2":
+        simpler_arm = "global_recon_only"
+        complex_arm = "global_recon_plus_op"
+        simpler_val: bool | str = False
+        complex_val: bool | str = True
+    elif step == "step3":
+        if win_op_losses is None:
+            raise ValueError("win_op_losses is required when step == 'step3'")
+        simpler_arm = "local_only_winning_obj"
+        complex_arm = "global_recon_plus_op" if bool(win_op_losses) else "global_recon_only"
+        simpler_val = "local_only"
+        complex_val = "global_4layer"
+    elif step == "step4":
+        if win_op_losses is None or win_encoder_mode is None:
+            raise ValueError("win_op_losses and win_encoder_mode are required when step == 'step4'")
+        win_global = "global_recon_plus_op" if bool(win_op_losses) else "global_recon_only"
+        simpler_arm = "local_only_winning_obj" if str(win_encoder_mode) == "local_only" else win_global
+        complex_arm = "winning_mixed_80_20_real"
+        simpler_val = False
+        complex_val = True
+    else:
+        raise ValueError(f"step must be in ('step2', 'step3', 'step4'), got {step!r}")
+
+    rec_arm = report.get("selected_arm") or report.get("seed1_recommended_arm")
+    if rec_arm == simpler_arm:
+        return simpler_val
+    if rec_arm == complex_arm:
+        return complex_val
+
+    arm_results = report.get("arm_results", {})
+    if not isinstance(arm_results, Mapping):
+        return simpler_val
+
+    s_res = arm_results.get(simpler_arm)
+    c_res = arm_results.get(complex_arm)
+    if not isinstance(s_res, Mapping) or not isinstance(c_res, Mapping):
+        return simpler_val
+
+    s_passed = bool(s_res.get("single_seed_passed", False))
+    c_passed = bool(c_res.get("single_seed_passed", False))
+    if s_passed and not c_passed:
+        return simpler_val
+    if c_passed and not s_passed:
+        return complex_val
+
+    # Check paired mechanism increment (complex vs simpler) via precomputed check or outcome arrays
+    inc_checks = report.get("seed1_increment_checks", {})
+    inc_key = f"{complex_arm}__vs__{simpler_arm}"
+    inc: Mapping[str, Any] | None = inc_checks.get(inc_key) if isinstance(inc_checks, Mapping) else None
+    if not isinstance(inc, Mapping):
+        try:
+            inc = _check_mechanism_increment(
+                c_res,
+                s_res,
+                blocking_endpoints=blocking_endpoints,
+                n_boot=int(n_boot),
+                seed=PHASE2_BOOTSTRAP_SEED + 610,
+            )
+        except Exception:
+            return simpler_val
+
+    s_ep_pass = sum(
+        1 for ok in (s_res.get("gate", {}) or {}).get("endpoint_pass_map", {}).values() if ok
+    )
+    c_ep_pass = sum(
+        1 for ok in (c_res.get("gate", {}) or {}).get("endpoint_pass_map", {}).values() if ok
+    )
+    if bool(inc.get("passed", False)) and c_ep_pass >= s_ep_pass:
+        return complex_val
+    return simpler_val
+
+
+@torch.no_grad()
+def evaluate_dev_real_rf_transfer(
+    candidate_frontend: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend,
+    qr_baseline_frontend: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend,
+    *,
+    public_cache_dir: Path | str | None = None,
+    allow_remote_fetch: bool = False,
+    batch_size: int = 16,
+) -> dict[str, Any]:
+    """Safely evaluate non-leaking held-out dev real-RF summary stats via CleanRealRFTrainMixer."""
+    from .phase2_ssl_data import (
+        CleanRealRFTrainMixer,
+        _find_local_asset_file,
+        get_clean_phase2_dev_real_rf_asset_ids,
+        get_clean_phase2_train_real_rf_asset_ids,
+    )
+    from .public_datasets import default_external_cache_dir
+
+    cache_p = (
+        Path(public_cache_dir).expanduser()
+        if public_cache_dir is not None and str(public_cache_dir).strip()
+        else (default_external_cache_dir() / "public_datasets")
+    )
+    all_train_ids = get_clean_phase2_train_real_rf_asset_ids()
+    all_dev_ids = get_clean_phase2_dev_real_rf_asset_ids()
+
+    mixer: CleanRealRFTrainMixer | None = None
+    try:
+        cached_train = [aid for aid in all_train_ids if _find_local_asset_file(cache_p, aid) is not None]
+        cached_dev = [aid for aid in all_dev_ids if _find_local_asset_file(cache_p, aid) is not None]
+        if cached_train and cached_dev:
+            mixer = CleanRealRFTrainMixer(
+                train_asset_ids=cached_train,
+                dev_asset_ids=cached_dev,
+                local_real_dir=cache_p,
+                cache_dir=cache_p,
+                max_pages_per_asset=16,
+                allow_remote_fetch=False,
+            )
+    except Exception:
+        mixer = None
+
+    if (mixer is None or not mixer.dev_pages) and allow_remote_fetch:
+        try:
+            train_sub = (
+                [aid for aid in all_train_ids if _find_local_asset_file(cache_p, aid) is not None][:1]
+                or [aid for aid in all_train_ids if aid.startswith("camras_satnogs_")][:1]
+                or list(all_train_ids[:1])
+            )
+            dev_camras = [aid for aid in all_dev_ids if aid.startswith("camras_satnogs_")][:4]
+            dev_cached_cttc = [
+                aid
+                for aid in all_dev_ids
+                if (not aid.startswith("camras_satnogs_")) and _find_local_asset_file(cache_p, aid) is not None
+            ]
+            dev_sub = sorted(set(dev_camras + dev_cached_cttc)) or list(all_dev_ids[:4])
+            mixer = CleanRealRFTrainMixer(
+                train_asset_ids=train_sub,
+                dev_asset_ids=dev_sub,
+                local_real_dir=cache_p,
+                cache_dir=cache_p,
+                max_pages_per_asset=16,
+                allow_remote_fetch=True,
+            )
+        except Exception as exc:
+            return {
+                "enabled": True,
+                "status": f"unavailable:{type(exc).__name__}",
+                "dev_pages_count": 0,
+                "dev_assets_loaded": 0,
+                "summary_var": None,
+                "zero_overlap_passed": None,
+            }
+
+    if mixer is None or not mixer.dev_pages:
+        return {
+            "enabled": True,
+            "status": "no_dev_pages_available",
+            "dev_pages_count": 0,
+            "dev_assets_loaded": 0,
+            "summary_var": None,
+            "zero_overlap_passed": bool(mixer.cross_split_overlap_audit.get("zero_overlap_passed", False))
+            if mixer is not None
+            else None,
+        }
+
+    bsz = max(1, min(int(batch_size), len(mixer.dev_pages)))
+    batch = mixer.get_dev_transfer_batch(batch_size=bsz)
+    candidate_frontend.eval()
+    qr_baseline_frontend.eval()
+    if isinstance(candidate_frontend, Phase2ProtectedRelationalFrontend):
+        tok_bf16, h_sum, _ = candidate_frontend.forward_with_summaries(
+            batch["x_parent"], batch["metadata"], out_dtype=torch.bfloat16
+        )
+    else:
+        tok_bf16 = candidate_frontend(batch["x_parent"], batch["metadata"], out_dtype=torch.bfloat16)
+        h_sum = None
+    qr_tok_bf16 = qr_baseline_frontend(batch["x_parent"], batch["metadata"], out_dtype=torch.bfloat16)
+
+    spec_slice = slice(NUM_RAW_TOKENS, NUM_RAW_TOKENS + NUM_SPEC_TOKENS)
+    spec_var = float(tok_bf16[:, spec_slice, :].float().var(dim=0, unbiased=False).mean().item())
+    delta_vs_qr_spec_l2 = float(
+        (tok_bf16[:, spec_slice, :].float() - qr_tok_bf16[:, spec_slice, :].float()).norm(dim=-1).mean().item()
+    )
+    summary_var = (
+        float(h_sum.float().var(dim=0, unbiased=False).mean().item()) if h_sum is not None else None
+    )
+    return {
+        "enabled": True,
+        "status": "ok",
+        "split": str(batch.get("split", "phase2_ssl_dev")),
+        "dev_pages_count": int(len(mixer.dev_pages)),
+        "dev_assets_loaded": int(mixer.dev_audit.get("num_assets_loaded", 0)),
+        "batch_size": int(bsz),
+        "summary_var": summary_var,
+        "spec_token_var": spec_var,
+        "delta_vs_qr_spec_l2": delta_vs_qr_spec_l2,
+        "bf16_all_finite": bool(torch.isfinite(tok_bf16).all().item()),
+        "zero_overlap_passed": bool(mixer.cross_split_overlap_audit.get("zero_overlap_passed", False)),
+    }
+
+
 def format_phase2_promotion_markdown(report: Mapping[str, Any]) -> str:
     """Format the Phase 2 Promotion & 2nd-Seed Report as clean Markdown."""
     lines = [
         "# Phase 2 Frozen-Token Promotion & 2nd-Seed Verification Report",
         "",
         f"- **Verdict**: `{report['verdict']}`",
+        f"- **Eval Split**: `{report.get('eval_split', 'phase2_promotion')}`",
+        *(
+            [f"- **Primary Arm**: `{report.get('primary_arm')}`"]
+            if report.get("primary_arm") is not None
+            else []
+        ),
         f"- **Selected Arm**: `{report.get('selected_arm')}`",
         f"- **Demoted to Simpler**: `{report.get('demoted_to_simpler', False)}`",
         f"- **External Readers Ship With Candidate**: `{report['external_readers_ship_with_candidate']}`",
@@ -2626,9 +4360,35 @@ def format_phase2_promotion_markdown(report: Mapping[str, Any]) -> str:
             f"`{arm_meta['data_regime']}` | `{arm_meta['single_seed_passed']}` |"
         )
 
+    dev_tr = report.get("dev_real_transfer")
+    if isinstance(dev_tr, Mapping):
+        lines.extend(
+            [
+                "",
+                "## Dev Real-RF Transfer Summary (Non-Leaking)",
+                "",
+                f"- **Status**: `{dev_tr.get('status')}`",
+                f"- **Dev Pages Count**: `{dev_tr.get('dev_pages_count')}` (`assets={dev_tr.get('dev_assets_loaded')}`)",
+                f"- **Summary Var**: `{dev_tr.get('summary_var')}`",
+                f"- **Spec Token Var**: `{dev_tr.get('spec_token_var')}`",
+                f"- **Zero Overlap Passed**: `{dev_tr.get('zero_overlap_passed')}`",
+            ]
+        )
+
     for seed_tag in ("seed1_selected_result", "seed2_selected_result"):
         sr = report.get(seed_tag)
         if not isinstance(sr, Mapping):
+            continue
+        ep_map = sr.get("endpoints", {})
+        if not isinstance(ep_map, Mapping) or not all(ep in ep_map for ep in PHASE1_ENDPOINTS):
+            lines.extend(
+                [
+                    "",
+                    f"## {seed_tag} (`passed={sr.get('single_seed_passed')}`)",
+                    "",
+                    f"- **Note**: `{sr.get('reason', 'No endpoint metrics recorded.')}`",
+                ]
+            )
             continue
         lines.extend(
             [
@@ -2639,7 +4399,6 @@ def format_phase2_promotion_markdown(report: Mapping[str, Any]) -> str:
                 "|---|---|---|---|---|---|---|---|---|---|---|",
             ]
         )
-        ep_map = sr.get("endpoints", {})
         gate_map = sr.get("gate", {}).get("endpoint_pass_map", {})
         for ep in PHASE1_ENDPOINTS:
             em = ep_map[ep]
@@ -2669,14 +4428,18 @@ def select_phase2_winner_and_verify_seed2(
     out_dir: Path | str | None = None,
     repo_root: Path | str | None = None,
     csi_spec: TypedCSIProbeSpec | None = None,
+    report_stem: str = "phase2_promotion_report",
+    eval_split: str = "phase2_promotion",
+    extra_report_fields: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Select simplest eligible Phase 2 encoder/objective and verify on an independent 2nd seed."""
     if not ablation_candidates:
         raise ValueError("ablation_candidates cannot be empty")
+    stem = _validate_report_stem(report_stem)
+    json_name, md_name, pp_name = _report_filenames(stem)
 
     ablation_meta: dict[str, dict[str, Any]] = {}
     ablation_results: dict[str, Mapping[str, Any]] = {}
-    eligible_arms: list[str] = []
 
     for arm_name, entry in ablation_candidates.items():
         res = _unwrap_seed_result(entry)
@@ -2684,18 +4447,25 @@ def select_phase2_winner_and_verify_seed2(
         passed_s1 = bool(res.get("single_seed_passed", False))
         ablation_meta[arm_name] = {**meta, "single_seed_passed": passed_s1}
         ablation_results[arm_name] = res
-        if passed_s1:
-            eligible_arms.append(arm_name)
 
-    eligible_sorted = sorted(eligible_arms, key=lambda n: (ablation_meta[n]["complexity_rank"], n))
+    (
+        eligible_sorted,
+        seed1_winner,
+        promotion_chain,
+        seed1_increment_checks,
+        had_demoted_complex_on_seed1,
+    ) = _compute_seed1_selection_chain(
+        ablation_meta,
+        ablation_results,
+        blocking_endpoints=blocking_endpoints,
+        n_boot=n_boot,
+    )
 
-    seed1_increment_checks: dict[str, Any] = {}
     seed2_results: dict[str, Mapping[str, Any]] = {}
     seed2_increment_checks: dict[str, Any] = {}
 
     verdict = VERDICT_STOP_FAILED
     selected_arm: str | None = None
-    seed1_winner: str | None = None
     demoted_to_simpler = False
     reason = ""
 
@@ -2703,30 +4473,8 @@ def select_phase2_winner_and_verify_seed2(
         verdict = VERDICT_STOP_FAILED
         reason = "No candidate arm passed Seed 1 Section 4.3 P0/P1/QR promotion gates."
     else:
+        assert seed1_winner is not None
         simplest_arm = eligible_sorted[0]
-        seed1_winner = simplest_arm
-        promotion_chain: list[str] = [simplest_arm]
-
-        for cand_arm in eligible_sorted[1:]:
-            if ablation_meta[cand_arm]["complexity_rank"] == ablation_meta[seed1_winner]["complexity_rank"]:
-                continue
-            inc = _check_mechanism_increment(
-                ablation_results[cand_arm],
-                ablation_results[seed1_winner],
-                blocking_endpoints=blocking_endpoints,
-                n_boot=n_boot,
-                seed=PHASE2_BOOTSTRAP_SEED + 600,
-            )
-            key = f"{cand_arm}__vs__{seed1_winner}"
-            seed1_increment_checks[key] = inc
-            if inc["passed"]:
-                seed1_winner = cand_arm
-                promotion_chain.append(cand_arm)
-
-        had_demoted_complex_on_seed1 = (seed1_winner == simplest_arm) and (len(eligible_sorted) > 1) and any(
-            ablation_meta[a]["complexity_rank"] > ablation_meta[simplest_arm]["complexity_rank"]
-            for a in eligible_sorted
-        )
 
         # Verify independent 2nd encoder seed across the promotion chain
         def _get_s2(arm: str) -> tuple[Mapping[str, Any], bool]:
@@ -2775,18 +4523,41 @@ def select_phase2_winner_and_verify_seed2(
 
             if prev_idx is None:
                 selected_arm = cur
+                simpler_arms = promotion_chain[:idx]
+                missing_s2_arms = [
+                    a
+                    for a in simpler_arms
+                    if (
+                        seed2_results.get(a, {}).get("seed2_evaluated") is False
+                        or "no seed-2 checkpoint" in str(seed2_results.get(a, {}).get("reason", "")).lower()
+                        or "not evaluated on seed 2" in str(seed2_results.get(a, {}).get("reason", "")).lower()
+                    )
+                ]
+                failed_s2_arms = [a for a in simpler_arms if a not in missing_s2_arms]
+                if failed_s2_arms and missing_s2_arms:
+                    simpler_status_clause = (
+                        f"simpler chain member(s) {failed_s2_arms} failed Seed 2 and "
+                        f"{missing_s2_arms} lacked a Seed-2 checkpoint / were not evaluated on Seed 2"
+                    )
+                elif missing_s2_arms:
+                    simpler_status_clause = (
+                        f"simpler chain member(s) {missing_s2_arms} lacked a Seed-2 checkpoint / "
+                        f"were not evaluated on Seed 2"
+                    )
+                else:
+                    simpler_status_clause = "simpler chain member(s) failed Seed 2"
                 if cur != seed1_winner:
                     verdict = VERDICT_DEMOTE_TO_SIMPLER_AND_PROMOTE
                     demoted_to_simpler = True
                     reason = (
                         f"{seed1_winner} failed Seed 2; {cur} passed Seed 1 & Seed 2 Section 4.3 gates "
-                        f"while simpler chain members failed Seed 2."
+                        f"while {simpler_status_clause}."
                     )
                 else:
                     verdict = VERDICT_PROMOTE_TO_PHASE3
                     reason = (
                         f"{cur} passed Seed 1 & Seed 2 Section 4.3 gates while "
-                        f"simpler chain member(s) failed Seed 2."
+                        f"{simpler_status_clause}."
                     )
                 break
 
@@ -2839,6 +4610,8 @@ def select_phase2_winner_and_verify_seed2(
     report: dict[str, Any] = {
         "schema": "phase2_promotion_report_v1",
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "eval_split": str(eval_split),
+        "report_stem": stem,
         "verdict": verdict,
         "reason": reason,
         "selected_arm": selected_arm,
@@ -2846,12 +4619,17 @@ def select_phase2_winner_and_verify_seed2(
         "external_readers_ship_with_candidate": False,
         "blocking_endpoints": list(blocking_endpoints),
         "ablation_summary": ablation_meta,
+        "arm_results": {k: _compact_arm_summary_for_report(v) for k, v in ablation_results.items()},
         "seed1_increment_checks": seed1_increment_checks,
         "seed2_increment_checks": seed2_increment_checks,
         "seed1_selected_result": _strip_per_pair_records_from_summary(dict(s1_sel_res)),
         "seed2_selected_result": _strip_per_pair_records_from_summary(dict(s2_sel_res)) if s2_sel_res is not None else None,
         "csi_hook": csi_obj.to_report_dict(),
     }
+    if extra_report_fields:
+        for fk, fv in extra_report_fields.items():
+            if fk not in report:
+                report[fk] = fv
 
     if out_dir is not None:
         rr = Path(repo_root).resolve() if repo_root is not None else Path(__file__).resolve().parents[2]
@@ -2863,20 +4641,21 @@ def select_phase2_winner_and_verify_seed2(
 
         per_pair_payload: dict[str, Any] = {
             "schema": "phase2_per_pair_records_v1",
+            "eval_split": str(eval_split),
             "verdict": verdict,
             "selected_arm": selected_arm,
             "seed1": s1_sel_res.get("per_pair_records", {}),
             "seed2": s2_sel_res.get("per_pair_records", {}) if s2_sel_res is not None else {},
         }
-        pp_path = out_p / "phase2_per_pair_records.json"
+        pp_path = out_p / pp_name
         pp_bytes = _write_compact_per_pair_json(pp_path, per_pair_payload)
         if pp_bytes > MAX_PER_PAIR_JSON_BYTES:
-            raise RuntimeError(f"phase2_per_pair_records.json exceeded {MAX_PER_PAIR_JSON_BYTES} bytes: {pp_bytes}")
-        report["per_pair_records_file"] = "phase2_per_pair_records.json"
+            raise RuntimeError(f"{pp_name} exceeded {MAX_PER_PAIR_JSON_BYTES} bytes: {pp_bytes}")
+        report["per_pair_records_file"] = pp_name
         report["per_pair_records_bytes"] = pp_bytes
 
-        write_phase1_sanitized_json(out_p / "phase2_promotion_report.json", report)
-        (out_p / "phase2_promotion_report.md").write_text(
+        write_phase1_sanitized_json(out_p / json_name, report)
+        (out_p / md_name).write_text(
             _sanitize_text_full(format_phase2_promotion_markdown(report)),
             encoding="utf-8",
         )
@@ -2889,13 +4668,228 @@ def select_phase2_winner_and_verify_seed2(
 # ---------------------------------------------------------------------------
 
 
+def _safe_arm_cache_key(name: str) -> str:
+    return "".join(ch if (ch.isalnum() or ch in ("_", "-", ".")) else "_" for ch in str(name))
+
+
+def _write_compact_arm_cache_json(path: Path, payload: Mapping[str, Any]) -> None:
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    clean_obj = _sanitize_obj(payload)
+    txt = json.dumps(clean_obj, separators=(",", ":"), allow_nan=False)
+    tmp_p = p.with_name(f"{p.name}.tmp")
+    tmp_p.write_text(txt, encoding="utf-8")
+    tmp_p.replace(p)
+
+
+def _invoke_on_arm_complete(cb: Any, info: Mapping[str, Any]) -> None:
+    if not callable(cb):
+        return
+    takes_arg = True
+    try:
+        sig = inspect.signature(cb)
+        params = [
+            p
+            for p in sig.parameters.values()
+            if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+        ]
+        has_varargs = any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in sig.parameters.values())
+        takes_arg = bool(has_varargs or len(params) >= 1)
+    except Exception:
+        takes_arg = True
+    if takes_arg:
+        cb(info)
+    else:
+        cb()
+
+
+def _arm_cache_expected_meta(
+    *,
+    arm_key: str,
+    ckpt_sha256: str,
+    stage14b_sha256: str,
+    eval_split: str,
+    probe_fit_seed: int,
+    probe_train_pairs: int,
+    promo_pairs: int,
+    num_stress_pages: int,
+    num_weak_cases: int,
+    num_c5_stress_pairs: int,
+    n_boot: int,
+    epochs: int,
+    batch_size: int,
+    lr: float,
+    blocking_endpoints: Sequence[str],
+    eval_ablation_controls: bool,
+    eval_nuisance_lanes: bool,
+    eval_dev_real_transfer: bool,
+) -> dict[str, Any]:
+    return {
+        "schema": "phase2_arm_eval_cache_v1",
+        "arm_name": str(arm_key),
+        "ckpt_sha256": str(ckpt_sha256),
+        "stage14b_sha256": str(stage14b_sha256),
+        "eval_split": str(eval_split),
+        "probe_fit_seed": int(probe_fit_seed),
+        "probe_train_pairs": int(probe_train_pairs),
+        "promo_pairs": int(promo_pairs),
+        "num_stress_pages": int(num_stress_pages),
+        "num_weak_cases": int(num_weak_cases),
+        "num_c5_stress_pairs": int(num_c5_stress_pairs),
+        "n_boot": int(n_boot),
+        "epochs": int(epochs),
+        "batch_size": int(batch_size),
+        "lr": float(lr),
+        "blocking_endpoints": [str(x) for x in blocking_endpoints],
+        "eval_ablation_controls": bool(eval_ablation_controls),
+        "eval_nuisance_lanes": bool(eval_nuisance_lanes),
+        "eval_dev_real_transfer": bool(eval_dev_real_transfer),
+    }
+
+
+def _qr_cache_expected_meta(
+    *,
+    stage14b_sha256: str,
+    eval_split: str,
+    probe_fit_seed: int,
+    probe_train_pairs: int,
+    promo_pairs: int,
+    n_boot: int,
+    epochs: int,
+    batch_size: int,
+    lr: float,
+) -> dict[str, Any]:
+    return {
+        "schema": "phase2_qr_baseline_cache_v1",
+        "stage14b_sha256": str(stage14b_sha256),
+        "eval_split": str(eval_split),
+        "probe_fit_seed": int(probe_fit_seed),
+        "probe_train_pairs": int(probe_train_pairs),
+        "promo_pairs": int(promo_pairs),
+        "n_boot": int(n_boot),
+        "epochs": int(epochs),
+        "batch_size": int(batch_size),
+        "lr": float(lr),
+    }
+
+
+def _load_valid_qr_cache(
+    arm_cache_dir: Path,
+    eval_split: str,
+    expected_qr_meta: Mapping[str, Any],
+) -> dict[str, Any] | None:
+    qr_path = arm_cache_dir / f"{eval_split}__qr_baseline_s{int(expected_qr_meta['probe_fit_seed'])}.json"
+    if not qr_path.is_file():
+        return None
+    try:
+        payload = json.loads(qr_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(payload, Mapping):
+        return None
+    if payload.get("meta") != dict(expected_qr_meta):
+        return None
+    qr_leg = payload.get("qr_baseline_legibility")
+    return dict(qr_leg) if isinstance(qr_leg, Mapping) else None
+
+
+def _save_valid_qr_cache(
+    arm_cache_dir: Path,
+    eval_split: str,
+    expected_qr_meta: Mapping[str, Any],
+    qr_leg: Mapping[str, Any],
+) -> None:
+    qr_path = arm_cache_dir / f"{eval_split}__qr_baseline_s{int(expected_qr_meta['probe_fit_seed'])}.json"
+    _write_compact_arm_cache_json(
+        qr_path,
+        {
+            "meta": dict(expected_qr_meta),
+            "qr_baseline_legibility": dict(qr_leg),
+        },
+    )
+
+
+def _load_valid_arm_cache(
+    arm_cache_dir: Path,
+    eval_split: str,
+    arm_key: str,
+    expected_meta: Mapping[str, Any],
+    qr_leg: Mapping[str, Any] | None,
+) -> dict[str, Any] | None:
+    arm_path = arm_cache_dir / f"{eval_split}__arm_{_safe_arm_cache_key(arm_key)}.json"
+    if not arm_path.is_file():
+        return None
+    try:
+        payload = json.loads(arm_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(payload, Mapping):
+        return None
+    if payload.get("meta") != dict(expected_meta):
+        return None
+    res = payload.get("single_seed_result")
+    if not isinstance(res, Mapping):
+        return None
+    res_out = dict(res)
+    if res_out.get("qr_baseline_legibility") is None:
+        if qr_leg is None:
+            return None
+        res_out["qr_baseline_legibility"] = copy.deepcopy(dict(qr_leg))
+    return res_out
+
+
+def _save_arm_cache_entry(
+    arm_cache_dir: Path,
+    eval_split: str,
+    arm_key: str,
+    expected_meta: Mapping[str, Any],
+    s1_res: Mapping[str, Any],
+    *,
+    expected_qr_meta: Mapping[str, Any] | None = None,
+    cb: Any = None,
+) -> None:
+    qr_leg = s1_res.get("qr_baseline_legibility")
+    if isinstance(qr_leg, Mapping) and expected_qr_meta is not None:
+        _save_valid_qr_cache(arm_cache_dir, eval_split, expected_qr_meta, qr_leg)
+    res_compact = dict(s1_res)
+    if expected_qr_meta is not None and isinstance(qr_leg, Mapping):
+        res_compact.pop("qr_baseline_legibility", None)
+    arm_path = arm_cache_dir / f"{eval_split}__arm_{_safe_arm_cache_key(arm_key)}.json"
+    _write_compact_arm_cache_json(
+        arm_path,
+        {
+            "meta": dict(expected_meta),
+            "single_seed_result": res_compact,
+        },
+    )
+    _invoke_on_arm_complete(
+        cb,
+        {
+            "arm_name": str(arm_key),
+            "eval_split": str(eval_split),
+            "cache_path": str(arm_path),
+        },
+    )
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Phase 2 Promotion Evaluator & 2nd-Seed Verification Gate")
     ap.add_argument("--candidate-ckpt", type=str, default="", help="Path to Phase 2 candidate checkpoint (.pt)")
     ap.add_argument("--candidate-seed2-ckpt", type=str, default="", help="Optional 2nd-seed candidate checkpoint (.pt)")
+    ap.add_argument(
+        "--extra-candidate-ckpts",
+        nargs="*",
+        default=[],
+        help="Optional extra Seed-1 checkpoints as arm_name=/path/to/ckpt.pt or /path/to/ckpt.pt",
+    )
     ap.add_argument("--stage14b-ckpt", type=str, default="", help="Path to frozen Stage 14B QR baseline checkpoint (.pt)")
     ap.add_argument("--expected-stage14b-sha256", type=str, default="", help="Optional expected SHA-256 of Stage 14B checkpoint")
     ap.add_argument("--output-dir", "--out-dir", dest="output_dir", type=str, default="research/stage14_open_signal/results_phase2")
+    ap.add_argument("--arm-cache-dir", type=str, default="", help="Optional directory for per-arm incremental eval cache")
+    ap.add_argument("--eval-split", type=str, default="phase2_promotion", choices=list(PHASE2_EVAL_SPLITS))
+    ap.add_argument("--report-stem", type=str, default="", help="Optional output report stem (without .json/.md)")
+    ap.add_argument("--eval-dev-real-transfer", action="store_true", help="Evaluate non-leaking dev real-RF transfer stats")
+    ap.add_argument("--public-cache-dir", type=str, default="", help="Optional cache dir for clean public real-RF assets")
     ap.add_argument("--device", type=str, default="")
     ap.add_argument("--probe-train-pairs", type=int, default=2048)
     ap.add_argument("--promo-pairs", type=int, default=512)
@@ -2915,6 +4909,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--repo-root", type=str, default=str(Path(__file__).resolve().parents[2]))
     ap.add_argument("--dry-run", action="store_true", help="Print execution plan without writing output-dir")
     ap.add_argument("--cpu-smoke", action="store_true", help="Run fast end-to-end synthetic check at D=1024 on CPU")
+    ap.add_argument("--resume", action="store_true", help="Resume from valid per-arm incremental cache entries")
+    ap.add_argument("--no-eval-cache", action="store_true", help="Disable in-memory cross-arm eval cache (reference path)")
     ap.add_argument(
         "--skip-seed2",
         action="store_true",
@@ -2923,7 +4919,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     return ap
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    on_arm_complete: Callable[[Mapping[str, Any]], None] | None = None,
+) -> int:
     ap = build_arg_parser()
     args = ap.parse_args(argv)
 
@@ -2932,13 +4932,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not out_p.is_absolute():
         out_p = rr / out_p
 
+    eval_split = str(args.eval_split)
+    raw_stem = str(args.report_stem).strip()
+    report_stem = _validate_report_stem(raw_stem) if raw_stem else default_report_stem_for_split(eval_split)
+    extra_specs = [_parse_extra_candidate_ckpt_spec(s) for s in (args.extra_candidate_ckpts or [])]
+
     if args.dry_run:
         plan = {
             "schema": "phase2_eval_dry_run_v1",
             "candidate_ckpt_set": bool(str(args.candidate_ckpt).strip()),
             "candidate_seed2_ckpt_set": bool(str(args.candidate_seed2_ckpt).strip()),
+            "extra_candidate_ckpts_count": len(extra_specs),
             "skip_seed2": bool(args.skip_seed2),
+            "resume": bool(args.resume),
+            "use_eval_cache": not bool(args.no_eval_cache),
             "stage14b_ckpt_set": bool(str(args.stage14b_ckpt).strip()),
+            "eval_split": eval_split,
+            "report_stem": report_stem,
+            "eval_dev_real_transfer": bool(args.eval_dev_real_transfer),
+            "public_cache_dir_set": bool(str(args.public_cache_dir).strip()),
             "device": str(args.device).strip() or ("cuda" if torch.cuda.is_available() else "cpu"),
             "probe_train_pairs": int(args.probe_train_pairs),
             "promo_pairs": int(args.promo_pairs),
@@ -2963,6 +4975,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     cand1_str = str(args.candidate_ckpt).strip()
     cand2_str = str(args.candidate_seed2_ckpt).strip()
     skip_seed2 = bool(args.skip_seed2)
+    resume_flag = bool(args.resume)
+    use_eval_cache = not bool(args.no_eval_cache)
+    arm_cb = on_arm_complete if on_arm_complete is not None else globals().get("on_arm_complete")
+
     if cand2_str and not cand1_str:
         raise ValueError("--candidate-seed2-ckpt requires --candidate-ckpt")
     if cand1_str and (not is_smoke) and (not cand2_str) and (not skip_seed2):
@@ -2972,6 +4988,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     if cand2_str and not Path(cand2_str).is_file():
         raise FileNotFoundError(f"Phase 2 seed-2 candidate checkpoint not found: {Path(cand2_str).name}")
+    for _, ex_path in extra_specs:
+        if not Path(ex_path).is_file():
+            raise FileNotFoundError(f"Extra Phase 2 candidate checkpoint not found: {Path(ex_path).name}")
 
     hidden_size = 1024 if (is_smoke and int(args.hidden_size) == 2560 and not cand1_str) else int(args.hidden_size)
     probe_train_pairs = min(int(args.probe_train_pairs), 16) if is_smoke else int(args.probe_train_pairs)
@@ -2984,15 +5003,29 @@ def main(argv: Sequence[str] | None = None) -> int:
     batch_size = min(int(args.batch_size), 32) if is_smoke else int(args.batch_size)
     device = str(args.device).strip() or ("cpu" if is_smoke else ("cuda" if torch.cuda.is_available() else "cpu"))
 
+    raw_cache_dir = str(args.arm_cache_dir).strip()
+    if raw_cache_dir:
+        arm_cache_p = Path(raw_cache_dir)
+        if not arm_cache_p.is_absolute():
+            arm_cache_p = rr / arm_cache_p
+    else:
+        arm_cache_p = out_p / "_tmp_phase2_eval_cache"
+
+    evaluated_ckpt_sha256s: dict[str, str] = {}
+    s14b_str = str(args.stage14b_ckpt).strip()
+    if s14b_str and Path(s14b_str).is_file():
+        evaluated_ckpt_sha256s["__stage14b__"] = _sha256_file(s14b_str)
+
     ckpt_meta: dict[str, Any] | None = None
     if cand1_str:
         cand_fe, qr_fe, ckpt_meta = load_phase2_candidate_checkpoint(
             cand1_str,
-            stage14b_ckpt=(str(args.stage14b_ckpt).strip() or None),
+            stage14b_ckpt=(s14b_str or None),
             expected_stage14b_sha256=(str(args.expected_stage14b_sha256).strip() or None),
             device=device,
         )
-        arm_name = str(ckpt_meta.get("arm_name") or ckpt_meta.get("encoder_mode") or args.encoder_mode)
+        arm_name = str(ckpt_meta.get("arm_name") or ckpt_meta.get("encoder_mode") or Path(cand1_str).stem)
+        evaluated_ckpt_sha256s[arm_name] = _sha256_file(cand1_str)
     else:
         qr_fe = ReversibleIQFrontend(
             hidden_size=hidden_size,
@@ -3022,119 +5055,335 @@ def main(argv: Sequence[str] | None = None) -> int:
             p.requires_grad_(False)
         arm_name = str(args.encoder_mode)
 
-    s1_res = evaluate_phase2_single_seed_promotion(
-        cand_fe,
-        qr_fe,
-        blocking_endpoints=args.blocking_endpoints,
-        train_split="phase2_probe_train",
-        eval_split="phase2_promotion",
-        num_train_pairs=probe_train_pairs,
-        num_promo_pairs=promo_pairs,
-        num_stress_pages=num_stress_pages,
-        num_weak_cases=num_weak_cases,
-        num_c5_stress_pairs=num_c5_stress_pairs,
+    if cand2_str:
+        evaluated_ckpt_sha256s[f"{arm_name}__seed2"] = _sha256_file(cand2_str)
+
+    cand_enc_mode, cand_obj_mode, cand_data_regime = _infer_arm_meta_from_ckpt(
+        arm_name, ckpt_meta, str(args.encoder_mode)
+    )
+
+    loaded_extra: list[tuple[str, Phase2ProtectedRelationalFrontend, ReversibleIQFrontend, dict[str, Any]]] = []
+    seen_arms: set[str] = {arm_name}
+    for explicit_arm, ex_path in extra_specs:
+        ex_fe, ex_qr, ex_meta = load_phase2_candidate_checkpoint(
+            ex_path,
+            stage14b_ckpt=(s14b_str or None),
+            expected_stage14b_sha256=(str(args.expected_stage14b_sha256).strip() or None),
+            device=device,
+        )
+        ex_name = explicit_arm or str(ex_meta.get("arm_name") or Path(ex_path).stem)
+        if ex_name in seen_arms:
+            raise ValueError(f"Duplicate candidate arm name {ex_name!r} in --extra-candidate-ckpts")
+        seen_arms.add(ex_name)
+        evaluated_ckpt_sha256s[ex_name] = _sha256_file(ex_path)
+        loaded_extra.append((ex_name, ex_fe, ex_qr, ex_meta))
+
+    stage14b_sha_for_cache = evaluated_ckpt_sha256s.get("__stage14b__", "") or _module_state_sha256(qr_fe)
+    qr_cache_meta_s1 = _qr_cache_expected_meta(
+        stage14b_sha256=stage14b_sha_for_cache,
+        eval_split=eval_split,
         probe_fit_seed=PHASE2_PROBE_FIT_SEED,
+        probe_train_pairs=probe_train_pairs,
+        promo_pairs=promo_pairs,
+        n_boot=n_boot,
         epochs=epochs,
         batch_size=batch_size,
         lr=float(args.lr),
-        n_boot=n_boot,
-        device=device,
     )
 
-    if ckpt_meta is not None:
-        scr_meta = ckpt_meta.get("screen_metadata", {})
-        if not isinstance(scr_meta, Mapping):
-            scr_meta = {}
-        cand_enc_mode = str(ckpt_meta.get("encoder_mode", args.encoder_mode))
-        if "use_op_losses" in scr_meta:
-            cand_obj_mode = "recon_plus_op" if bool(scr_meta["use_op_losses"]) else "recon_only"
-        elif "objective_mode" in scr_meta:
-            cand_obj_mode = str(scr_meta["objective_mode"])
-        else:
-            cand_obj_mode = _infer_arm_simplicity_meta(arm_name, {})["objective_mode"]
-        if "use_real_rf_mix" in scr_meta:
-            cand_data_regime = "mixed_80_20_real" if bool(scr_meta["use_real_rf_mix"]) else "synth_only"
-        elif "data_regime" in scr_meta:
-            cand_data_regime = str(scr_meta["data_regime"])
-        else:
-            cand_data_regime = _infer_arm_simplicity_meta(arm_name, {})["data_regime"]
+    eval_cache = _Phase2EvalCache() if use_eval_cache else None
+    shared_qr_leg: dict[str, Any] | None = (
+        _load_valid_qr_cache(arm_cache_p, eval_split, qr_cache_meta_s1) if resume_flag else None
+    )
+
+    def _expected_meta_for_arm(
+        this_arm: str,
+        this_fe: Phase2ProtectedRelationalFrontend | ReversibleIQFrontend,
+        this_qr: ReversibleIQFrontend,
+        *,
+        fit_seed: int,
+        ckpt_sha_override: str | None = None,
+    ) -> dict[str, Any]:
+        c_sha = ckpt_sha_override or evaluated_ckpt_sha256s.get(this_arm) or _module_state_sha256(this_fe)
+        s14_sha = evaluated_ckpt_sha256s.get("__stage14b__") or _module_state_sha256(this_qr)
+        return _arm_cache_expected_meta(
+            arm_key=this_arm,
+            ckpt_sha256=c_sha,
+            stage14b_sha256=s14_sha,
+            eval_split=eval_split,
+            probe_fit_seed=fit_seed,
+            probe_train_pairs=probe_train_pairs,
+            promo_pairs=promo_pairs,
+            num_stress_pages=num_stress_pages,
+            num_weak_cases=num_weak_cases,
+            num_c5_stress_pairs=num_c5_stress_pairs,
+            n_boot=n_boot,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=float(args.lr),
+            blocking_endpoints=args.blocking_endpoints,
+            eval_ablation_controls=True,
+            eval_nuisance_lanes=bool(isinstance(this_fe, Phase2ProtectedRelationalFrontend) and float(this_fe.rho) > 0.0),
+            eval_dev_real_transfer=bool(args.eval_dev_real_transfer),
+        )
+
+    prim_cache_meta = _expected_meta_for_arm(arm_name, cand_fe, qr_fe, fit_seed=PHASE2_PROBE_FIT_SEED)
+    s1_res_cached = (
+        _load_valid_arm_cache(arm_cache_p, eval_split, arm_name, prim_cache_meta, shared_qr_leg)
+        if resume_flag
+        else None
+    )
+    extra_cache_metas: dict[str, dict[str, Any]] = {}
+    extra_cached_results: dict[str, dict[str, Any] | None] = {}
+    for ex_name, ex_fe, ex_qr, _ex_meta in loaded_extra:
+        em = _expected_meta_for_arm(ex_name, ex_fe, ex_qr, fit_seed=PHASE2_PROBE_FIT_SEED)
+        extra_cache_metas[ex_name] = em
+        extra_cached_results[ex_name] = (
+            _load_valid_arm_cache(arm_cache_p, eval_split, ex_name, em, shared_qr_leg)
+            if resume_flag
+            else None
+        )
+
+    need_any_s1_eval = (s1_res_cached is None) or any(v is None for v in extra_cached_results.values())
+
+    # Build shared endpoint suites once when evaluating multiple candidates on the same (train_split, eval_split)
+    shared_suites_cache: dict[tuple[str, str], Phase1EndpointSuite] | None = None
+    if loaded_extra and need_any_s1_eval:
+        shared_suites_cache = {}
+        fe_pow_chk = clone_phase2_ablation_modes(cand_fe, device=device)["power_only"]
+        fe_meta_chk = clone_phase2_ablation_modes(cand_fe, device=device)["meta_only"]
+        for sp_name, npairs in (("phase2_probe_train", probe_train_pairs), (eval_split, promo_pairs)):
+            for ep in PHASE1_ENDPOINTS:
+                shared_suites_cache[(sp_name, ep)] = generate_phase2_endpoint_suite(
+                    ep,
+                    split=sp_name,
+                    num_pairs=npairs,
+                    fe_power_check=fe_pow_chk if ep == "continuous_c5_phase" else None,
+                    fe_meta_check=fe_meta_chk if ep == "onset_and_offset" else None,
+                )
+
+    if s1_res_cached is not None:
+        s1_res = s1_res_cached
     else:
-        cand_enc_mode = str(args.encoder_mode)
-        cand_obj_mode = "recon_only"
-        cand_data_regime = "synth_only"
+        s1_res = evaluate_phase2_single_seed_promotion(
+            cand_fe,
+            qr_fe,
+            blocking_endpoints=args.blocking_endpoints,
+            train_split="phase2_probe_train",
+            eval_split=eval_split,
+            num_train_pairs=probe_train_pairs,
+            num_promo_pairs=promo_pairs,
+            num_stress_pages=num_stress_pages,
+            num_weak_cases=num_weak_cases,
+            num_c5_stress_pairs=num_c5_stress_pairs,
+            probe_fit_seed=PHASE2_PROBE_FIT_SEED,
+            epochs=epochs,
+            batch_size=batch_size,
+            lr=float(args.lr),
+            n_boot=n_boot,
+            device=device,
+            suites_cache=shared_suites_cache,
+            precomputed_qr_legibility=shared_qr_leg,
+            eval_cache=eval_cache,
+            use_eval_cache=use_eval_cache,
+        )
+        _save_arm_cache_entry(
+            arm_cache_p,
+            eval_split,
+            arm_name,
+            prim_cache_meta,
+            s1_res,
+            expected_qr_meta=qr_cache_meta_s1,
+            cb=arm_cb,
+        )
+    if shared_qr_leg is None and isinstance(s1_res.get("qr_baseline_legibility"), Mapping):
+        shared_qr_leg = dict(s1_res["qr_baseline_legibility"])
+
+    ablation_candidates: dict[str, dict[str, Any]] = {
+        arm_name: {
+            "encoder_mode": cand_enc_mode,
+            "objective_mode": cand_obj_mode,
+            "data_regime": cand_data_regime,
+            "ckpt_meta": ckpt_meta,
+            "frontend_ref": cand_fe,
+            "qr_ref": qr_fe,
+            "single_seed_result": s1_res,
+        }
+    }
+    for ex_name, ex_fe, ex_qr, ex_meta in loaded_extra:
+        ex_enc_mode, ex_obj_mode, ex_data_regime = _infer_arm_meta_from_ckpt(
+            ex_name, ex_meta, str(args.encoder_mode)
+        )
+        ex_s1_cached = extra_cached_results.get(ex_name)
+        if ex_s1_cached is not None:
+            ex_s1_res = ex_s1_cached
+        else:
+            can_share_qr = (
+                shared_qr_leg is not None
+                and (not cand1_str or ex_qr is qr_fe or bool(str(args.stage14b_ckpt).strip()))
+            )
+            ex_s1_res = evaluate_phase2_single_seed_promotion(
+                ex_fe,
+                ex_qr,
+                blocking_endpoints=args.blocking_endpoints,
+                train_split="phase2_probe_train",
+                eval_split=eval_split,
+                num_train_pairs=probe_train_pairs,
+                num_promo_pairs=promo_pairs,
+                num_stress_pages=num_stress_pages,
+                num_weak_cases=num_weak_cases,
+                num_c5_stress_pairs=num_c5_stress_pairs,
+                probe_fit_seed=PHASE2_PROBE_FIT_SEED,
+                epochs=epochs,
+                batch_size=batch_size,
+                lr=float(args.lr),
+                n_boot=n_boot,
+                device=device,
+                suites_cache=shared_suites_cache,
+                precomputed_qr_legibility=shared_qr_leg if can_share_qr else None,
+                eval_cache=eval_cache,
+                use_eval_cache=use_eval_cache,
+            )
+            _save_arm_cache_entry(
+                arm_cache_p,
+                eval_split,
+                ex_name,
+                extra_cache_metas[ex_name],
+                ex_s1_res,
+                expected_qr_meta=qr_cache_meta_s1 if can_share_qr else None,
+                cb=arm_cb,
+            )
+            if shared_qr_leg is None and isinstance(ex_s1_res.get("qr_baseline_legibility"), Mapping):
+                shared_qr_leg = dict(ex_s1_res["qr_baseline_legibility"])
+        ablation_candidates[ex_name] = {
+            "encoder_mode": ex_enc_mode,
+            "objective_mode": ex_obj_mode,
+            "data_regime": ex_data_regime,
+            "ckpt_meta": ex_meta,
+            "frontend_ref": ex_fe,
+            "qr_ref": ex_qr,
+            "single_seed_result": ex_s1_res,
+        }
+
+    dev_transfer_res: dict[str, Any] | None = None
+    if bool(args.eval_dev_real_transfer):
+        dev_transfer_res = evaluate_dev_real_rf_transfer(
+            cand_fe,
+            qr_fe,
+            public_cache_dir=str(args.public_cache_dir).strip() or None,
+            allow_remote_fetch=(not is_smoke),
+            batch_size=min(16, batch_size),
+        )
 
     if skip_seed2 and not cand2_str:
         csi_obj = TypedCSIProbeSpec()
         out_p.mkdir(parents=True, exist_ok=True)
-        ablation_meta = {
-            arm_name: {
-                **_infer_arm_simplicity_meta(
-                    arm_name,
-                    {
-                        "encoder_mode": cand_enc_mode,
-                        "objective_mode": cand_obj_mode,
-                        "data_regime": cand_data_regime,
-                    },
-                ),
-                "single_seed_passed": bool(s1_res.get("single_seed_passed", False)),
-            }
-        }
+        json_name, md_name, pp_name = _report_filenames(report_stem)
+
+        ablation_meta: dict[str, dict[str, Any]] = {}
+        ablation_results: dict[str, Mapping[str, Any]] = {}
+        for a_name, a_entry in ablation_candidates.items():
+            a_res = _unwrap_seed_result(a_entry)
+            a_meta = _infer_arm_simplicity_meta(a_name, a_entry)
+            ablation_meta[a_name] = {**a_meta, "single_seed_passed": bool(a_res.get("single_seed_passed", False))}
+            ablation_results[a_name] = a_res
+
+        _, seed1_rec_arm, _, seed1_inc_checks, _ = _compute_seed1_selection_chain(
+            ablation_meta,
+            ablation_results,
+            blocking_endpoints=args.blocking_endpoints,
+            n_boot=n_boot,
+        )
+
         raw_report: dict[str, Any] = {
             "schema": "phase2_promotion_report_v1",
             "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "eval_split": eval_split,
+            "report_stem": report_stem,
+            "primary_arm": arm_name,
+            "evaluated_ckpt_sha256s": dict(evaluated_ckpt_sha256s),
             "verdict": VERDICT_SINGLE_SEED_SCREEN_ONLY,
             "reason": "Seed-2 verification skipped via --skip-seed2; non-promotional single-seed screen only.",
             "selected_arm": None,
+            "seed1_recommended_arm": seed1_rec_arm,
             "demoted_to_simpler": False,
             "seed2_skipped": True,
             "external_readers_ship_with_candidate": False,
             "blocking_endpoints": list(args.blocking_endpoints),
             "ablation_summary": ablation_meta,
-            "seed1_increment_checks": {},
+            "arm_results": {k: _compact_arm_summary_for_report(v) for k, v in ablation_results.items()},
+            "seed1_increment_checks": seed1_inc_checks,
             "seed2_increment_checks": {},
             "seed1_selected_result": _strip_per_pair_records_from_summary(dict(s1_res)),
             "seed2_selected_result": None,
             "csi_hook": csi_obj.to_report_dict(),
             "out_dir_rel": repo_rel_posix(out_p, rr),
         }
+        if dev_transfer_res is not None:
+            raw_report["dev_real_transfer"] = dev_transfer_res
+
         per_pair_payload: dict[str, Any] = {
             "schema": "phase2_per_pair_records_v1",
+            "eval_split": eval_split,
             "verdict": VERDICT_SINGLE_SEED_SCREEN_ONLY,
             "selected_arm": None,
             "seed1": s1_res.get("per_pair_records", {}),
             "seed2": {},
         }
-        pp_path = out_p / "phase2_per_pair_records.json"
+        pp_path = out_p / pp_name
         pp_bytes = _write_compact_per_pair_json(pp_path, per_pair_payload)
         if pp_bytes > MAX_PER_PAIR_JSON_BYTES:
-            raise RuntimeError(f"phase2_per_pair_records.json exceeded {MAX_PER_PAIR_JSON_BYTES} bytes: {pp_bytes}")
-        raw_report["per_pair_records_file"] = "phase2_per_pair_records.json"
+            raise RuntimeError(f"{pp_name} exceeded {MAX_PER_PAIR_JSON_BYTES} bytes: {pp_bytes}")
+        raw_report["per_pair_records_file"] = pp_name
         raw_report["per_pair_records_bytes"] = pp_bytes
-        write_phase1_sanitized_json(out_p / "phase2_promotion_report.json", raw_report)
-        (out_p / "phase2_promotion_report.md").write_text(
+        write_phase1_sanitized_json(out_p / json_name, raw_report)
+        (out_p / md_name).write_text(
             _sanitize_text_full(format_phase2_promotion_markdown(raw_report)),
             encoding="utf-8",
         )
         final_report = _sanitize_obj(raw_report)
     else:
 
-        def _seed2_fn(sel_arm: str, _entry: Mapping[str, Any]) -> Mapping[str, Any]:
+        def _seed2_fn(sel_arm: str, entry: Mapping[str, Any]) -> Mapping[str, Any]:
+            s2_ckpt_sha_override: str | None = None
             if cand2_str:
-                cand2_fe, qr2_fe, _ = load_phase2_candidate_checkpoint(
-                    cand2_str,
-                    stage14b_ckpt=(str(args.stage14b_ckpt).strip() or None),
-                    expected_stage14b_sha256=(str(args.expected_stage14b_sha256).strip() or None),
-                    device=device,
-                )
+                if sel_arm == arm_name:
+                    cand2_fe, qr2_fe, _ = load_phase2_candidate_checkpoint(
+                        cand2_str,
+                        stage14b_ckpt=(str(args.stage14b_ckpt).strip() or None),
+                        expected_stage14b_sha256=(str(args.expected_stage14b_sha256).strip() or None),
+                        device=device,
+                    )
+                    s2_ckpt_sha_override = evaluated_ckpt_sha256s.get(f"{arm_name}__seed2")
+                else:
+                    sel_meta = entry.get("ckpt_meta") if isinstance(entry.get("ckpt_meta"), Mapping) else {}
+                    is_zero_train_ctrl = (
+                        float(sel_meta.get("rho", 1.0)) == 0.0
+                        or str(sel_meta.get("lane_mode", "relational")) != "relational"
+                    )
+                    if is_zero_train_ctrl and isinstance(entry.get("frontend_ref"), Phase2ProtectedRelationalFrontend):
+                        cand2_fe = entry["frontend_ref"]
+                        qr2_fe = entry["qr_ref"]
+                        s2_ckpt_sha_override = evaluated_ckpt_sha256s.get(sel_arm)
+                    else:
+                        return {
+                            "schema": "phase2_single_seed_promotion_v1",
+                            "single_seed_passed": False,
+                            "seed2_evaluated": False,
+                            "eval_split": eval_split,
+                            "reason": f"No Seed-2 checkpoint supplied for extra arm {sel_arm!r}",
+                            "endpoints": {},
+                        }
             else:
-                s2_d_rel = int(ckpt_meta["d_rel"]) if ckpt_meta is not None else int(args.d_rel)
-                s2_enc_mode = str(ckpt_meta["encoder_mode"]) if ckpt_meta is not None else str(args.encoder_mode)
-                s2_rho = float(ckpt_meta["rho"]) if ckpt_meta is not None else float(args.rho)
-                s2_orth_mode = str(ckpt_meta["orth_mode"]) if ckpt_meta is not None else str(args.orth_mode)
-                s2_c_complex = int(ckpt_meta.get("c_complex", DEFAULT_C_COMPLEX)) if ckpt_meta is not None else DEFAULT_C_COMPLEX
-                s2_c_real = int(ckpt_meta.get("c_real", DEFAULT_C_REAL)) if ckpt_meta is not None else DEFAULT_C_REAL
-                s2_num_heads = int(ckpt_meta.get("num_heads", DEFAULT_NUM_HEADS)) if ckpt_meta is not None else DEFAULT_NUM_HEADS
-                s2_r_loc = int(ckpt_meta.get("r_loc", DEFAULT_R_LOC)) if ckpt_meta is not None else DEFAULT_R_LOC
+                sel_meta = entry.get("ckpt_meta") if isinstance(entry.get("ckpt_meta"), Mapping) else ckpt_meta
+                s2_d_rel = int(sel_meta["d_rel"]) if sel_meta is not None else int(args.d_rel)
+                s2_enc_mode = str(sel_meta["encoder_mode"]) if sel_meta is not None else str(entry.get("encoder_mode", args.encoder_mode))
+                s2_rho = float(sel_meta["rho"]) if sel_meta is not None else float(args.rho)
+                s2_orth_mode = str(sel_meta["orth_mode"]) if sel_meta is not None else str(args.orth_mode)
+                s2_c_complex = int(sel_meta.get("c_complex", DEFAULT_C_COMPLEX)) if sel_meta is not None else DEFAULT_C_COMPLEX
+                s2_c_real = int(sel_meta.get("c_real", DEFAULT_C_REAL)) if sel_meta is not None else DEFAULT_C_REAL
+                s2_num_heads = int(sel_meta.get("num_heads", DEFAULT_NUM_HEADS)) if sel_meta is not None else DEFAULT_NUM_HEADS
+                s2_r_loc = int(sel_meta.get("r_loc", DEFAULT_R_LOC)) if sel_meta is not None else DEFAULT_R_LOC
                 rel2 = ComplexRelationalEncoder(
                     d_rel=s2_d_rel,
                     c_complex=s2_c_complex,
@@ -3156,12 +5405,38 @@ def main(argv: Sequence[str] | None = None) -> int:
                 for p in cand2_fe.parameters():
                     p.requires_grad_(False)
                 qr2_fe = qr_fe
-            return evaluate_phase2_single_seed_promotion(
+
+            s2_arm_key = f"{sel_arm}__seed2"
+            s2_cache_meta = _expected_meta_for_arm(
+                s2_arm_key,
+                cand2_fe,
+                qr2_fe,
+                fit_seed=PHASE2_PROBE_FIT_SEED_2,
+                ckpt_sha_override=s2_ckpt_sha_override,
+            )
+            qr_cache_meta_s2 = _qr_cache_expected_meta(
+                stage14b_sha256=s2_cache_meta["stage14b_sha256"],
+                eval_split=eval_split,
+                probe_fit_seed=PHASE2_PROBE_FIT_SEED_2,
+                probe_train_pairs=probe_train_pairs,
+                promo_pairs=promo_pairs,
+                n_boot=n_boot,
+                epochs=epochs,
+                batch_size=batch_size,
+                lr=float(args.lr),
+            )
+            if resume_flag:
+                s2_qr_cached = _load_valid_qr_cache(arm_cache_p, eval_split, qr_cache_meta_s2)
+                s2_cached = _load_valid_arm_cache(arm_cache_p, eval_split, s2_arm_key, s2_cache_meta, s2_qr_cached)
+                if s2_cached is not None:
+                    return s2_cached
+
+            s2_res = evaluate_phase2_single_seed_promotion(
                 cand2_fe,
                 qr2_fe,
                 blocking_endpoints=args.blocking_endpoints,
                 train_split="phase2_probe_train",
-                eval_split="phase2_promotion",
+                eval_split=eval_split,
                 num_train_pairs=probe_train_pairs,
                 num_promo_pairs=promo_pairs,
                 num_stress_pages=num_stress_pages,
@@ -3173,27 +5448,42 @@ def main(argv: Sequence[str] | None = None) -> int:
                 lr=float(args.lr),
                 n_boot=n_boot,
                 device=device,
+                suites_cache=shared_suites_cache,
+                eval_cache=eval_cache,
+                use_eval_cache=use_eval_cache,
             )
+            _save_arm_cache_entry(
+                arm_cache_p,
+                eval_split,
+                s2_arm_key,
+                s2_cache_meta,
+                s2_res,
+                expected_qr_meta=qr_cache_meta_s2,
+                cb=arm_cb,
+            )
+            return s2_res
 
+        extra_fields: dict[str, Any] = {
+            "primary_arm": arm_name,
+            "evaluated_ckpt_sha256s": dict(evaluated_ckpt_sha256s),
+        }
+        if dev_transfer_res is not None:
+            extra_fields["dev_real_transfer"] = dev_transfer_res
         final_report = select_phase2_winner_and_verify_seed2(
-            {
-                arm_name: {
-                    "encoder_mode": cand_enc_mode,
-                    "objective_mode": cand_obj_mode,
-                    "data_regime": cand_data_regime,
-                    "single_seed_result": s1_res,
-                }
-            },
+            ablation_candidates,
             _seed2_fn,
             blocking_endpoints=args.blocking_endpoints,
             n_boot=n_boot,
             out_dir=out_p,
             repo_root=rr,
+            report_stem=report_stem,
+            eval_split=eval_split,
+            extra_report_fields=extra_fields,
         )
     wall_s = round(time.perf_counter() - t_start, 3)
     print(
-        f"[PHASE2-EVAL] verdict={final_report['verdict']} selected_arm={final_report['selected_arm']} "
-        f"wall_time_s={wall_s} out_dir={final_report.get('out_dir_rel', '')}",
+        f"[PHASE2-EVAL] split={eval_split} stem={report_stem} verdict={final_report['verdict']} "
+        f"selected_arm={final_report['selected_arm']} wall_time_s={wall_s} out_dir={final_report.get('out_dir_rel', '')}",
         flush=True,
     )
     return 0

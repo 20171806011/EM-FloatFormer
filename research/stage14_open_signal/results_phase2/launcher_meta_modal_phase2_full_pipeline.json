@@ -1,0 +1,79 @@
+{
+  "schema": "phase2_modal_launcher_meta_v1",
+  "sub_action": "full_pipeline",
+  "action_tag": "phase2_full_pipeline",
+  "resume": true,
+  "gpu": "L4",
+  "timeout_s": 6000,
+  "wall_cap_s": 5880.0,
+  "delta_cap_usd": 1.5,
+  "billing_cap_usd": 27.5,
+  "llm_mounted": false,
+  "work_volume": "stage15-open-signal-work",
+  "remote_out_dir": "/vol_work/results_phase2",
+  "remote_ckpt_dir": "/vol_work/checkpoints/phase2_ssl",
+  "compute_delta_usd": 1.42,
+  "delta_within_cap": true,
+  "billing_after_within_cap": true,
+  "started_utc": "2026-12-10T10:21:05.050637+00:00",
+  "finished_utc": "2026-12-10T12:01:40.454674+00:00",
+  "remote_rc": null,
+  "remote_exception": "FunctionTimeoutError(\"Task's current input in-01M9FQH5Q5JYV2D9677ZJYQ5QK:1796898068197-0 hit its timeout of 6000s\")",
+  "budget_halted_resumable": false,
+  "halted_before_stage": null,
+  "completed_stages": [],
+  "skipped_resume_stages": [],
+  "sync_assets_summary": {
+    "total_assets": 35,
+    "uploaded_count": 0,
+    "skipped_count": 35
+  },
+  "resume_upload_summary": {
+    "uploaded_count": 1,
+    "uploaded_rels": [
+      "results_phase2/phase2_sync_assets_report.json"
+    ]
+  },
+  "downloaded_results": [
+    "_ckpt_sync_manifest_phase2.json",
+    "gpu_info_phase2_phase2_full_pipeline.json",
+    "phase2_modal_run_state.json",
+    "phase2_ssl_screen_step1.json",
+    "phase2_ssl_screen_step2.json",
+    "phase2_sync_assets_report.json",
+    "train_summary_global_recon_only_s24101.json",
+    "train_summary_global_recon_plus_op_s24101.json"
+  ],
+  "skipped_files": [],
+  "synced_checkpoints_count": 8,
+  "synced_logs": [
+    "phase2_phase2_full_pipeline.log"
+  ],
+  "container_check": {
+    "lingering_containers": 0,
+    "containers": [],
+    "lingering_apps": 0,
+    "running_apps": [],
+    "clean": true
+  },
+  "billing_before": {
+    "metered_cost_usd": 23.241764,
+    "volumes_cost_usd": 1.301184,
+    "free_storage_usd": -1.301184,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 21.94058,
+    "cap_usd": 27.5,
+    "delta_cap_usd": 1.5,
+    "headroom_usd": 5.55942,
+    "within_cap": true
+  },
+  "billing_after": {
+    "metered_cost_usd": 24.661764,
+    "volumes_cost_usd": 1.301184,
+    "free_storage_usd": -1.301184,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 23.36058
+  },
+  "all_ok": false,
+  "launcher_rc": 1
+}
