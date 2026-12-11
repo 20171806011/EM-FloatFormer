@@ -1,0 +1,11 @@
+{"confirmatory": "NO_GO_FOR_IID_20_QUERY_EXAMPLE_AT_ONE_QUERY_PER_FILE", "day_overlap": false, "documented_days": 2, "either_split_unverified": true, "files": 27, "lineage_overlap": false, "missing": ["held_unseen_receipt", "cutoff_frozen_on_development", "clock_alignment_checked", "prefix_only_calibration", "scorer_fields_sealed", "prefix_and_choice_precommitted"], "pilot": "PENDING_EVIDENCE"}
+test_default_closed (test_intake.Intake.test_default_closed) ... ok
+test_evidence_each_flag_required (test_intake.Intake.test_evidence_each_flag_required) ... ok
+test_lineage_leak (test_intake.Intake.test_lineage_leak) ... ok
+test_metadata (test_intake.Intake.test_metadata) ... ok
+test_same_day_leak (test_intake.Intake.test_same_day_leak) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests
+
+OK
