@@ -1,0 +1,33 @@
+{
+  "train_files": [
+    "d011",
+    "d012"
+  ],
+  "test_files": [
+    "d013",
+    "d014"
+  ],
+  "slope": -0.400438925,
+  "intercept_dB": 13.482009713,
+  "train_C_mean_dB": 9.61266265,
+  "test": {
+    "d013": {
+      "n": 8,
+      "mae_A_fit_dB": 5.551144,
+      "mae_train_mean_dB": 4.714662,
+      "A_fit_better_rows": 4
+    },
+    "d014": {
+      "n": 8,
+      "mae_A_fit_dB": 5.794182,
+      "mae_train_mean_dB": 5.346482,
+      "A_fit_better_rows": 4
+    }
+  },
+  "pooled_test": {
+    "n": 16,
+    "mae_A_fit_dB": 5.672663,
+    "mae_train_mean_dB": 5.030572,
+    "A_fit_better_rows": 8
+  }
+}
