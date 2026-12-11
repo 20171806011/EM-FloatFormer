@@ -1,0 +1,276 @@
+{
+  "grid": [
+    {
+      "T": 2,
+      "epsilon": "1/16",
+      "finite_grid_widths_of_constructed_machines": {
+        "comp": [
+          3,
+          12
+        ],
+        "none": [
+          3,
+          12
+        ],
+        "post": [
+          3,
+          12
+        ],
+        "pre": [
+          3,
+          12
+        ]
+      },
+      "sigma": "1/8",
+      "words": 16
+    },
+    {
+      "T": 5,
+      "epsilon": "1/256",
+      "finite_grid_widths_of_constructed_machines": {
+        "comp": [
+          3,
+          9,
+          27,
+          81,
+          243
+        ],
+        "none": [
+          3,
+          9,
+          27,
+          81,
+          243
+        ],
+        "post": [
+          3,
+          9,
+          27,
+          81,
+          243
+        ],
+        "pre": [
+          3,
+          9,
+          27,
+          81,
+          243
+        ]
+      },
+      "sigma": "1/16",
+      "words": 243
+    },
+    {
+      "T": 6,
+      "epsilon": "1/40",
+      "finite_grid_widths_of_constructed_machines": {
+        "comp": [
+          3,
+          9,
+          27,
+          81,
+          243,
+          717
+        ],
+        "none": [
+          3,
+          9,
+          27,
+          81,
+          243,
+          729
+        ],
+        "post": [
+          3,
+          9,
+          22,
+          66,
+          166,
+          329
+        ],
+        "pre": [
+          3,
+          9,
+          27,
+          81,
+          225,
+          614
+        ]
+      },
+      "sigma": "1/39",
+      "words": 729
+    },
+    {
+      "T": 8,
+      "epsilon": "1/64",
+      "finite_grid_widths_of_constructed_machines": {
+        "comp": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "none": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "post": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "pre": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ]
+      },
+      "sigma": "1/8",
+      "words": 256
+    },
+    {
+      "T": 9,
+      "epsilon": "1/8",
+      "finite_grid_widths_of_constructed_machines": {
+        "comp": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          124,
+          236,
+          434
+        ],
+        "none": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          124,
+          236,
+          434
+        ],
+        "post": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          124,
+          236,
+          414
+        ],
+        "pre": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          124,
+          236,
+          430
+        ]
+      },
+      "sigma": "1/8",
+      "words": 512
+    }
+  ],
+  "phase_example": {
+    "T": 122,
+    "epsilon": "1/30",
+    "exact_T_cap": 45545162,
+    "full_cap": 57229225,
+    "phase_cap": 32774629,
+    "q": 61,
+    "sigma": "1/15",
+    "words": 26
+  },
+  "strict_lifts": 7236,
+  "three_ticks": {
+    "bad_triples": 24,
+    "good_pairs": 28,
+    "public_probes_zero_based": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "public_width": 2,
+    "reachable_by_cut": [
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ],
+    "stationary_three": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "stationary_width": 3,
+    "two_colorings_up_to_complement": 128,
+    "two_state_tables_tested": 16,
+    "valid_colorings": [
+      [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "valid_two_state_tables": 0
+  },
+  "two_frame_cases": 4480
+}
