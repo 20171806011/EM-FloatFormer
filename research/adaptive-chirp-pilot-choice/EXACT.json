@@ -1,0 +1,123 @@
+{
+  "adaptive_leaf_counts_by_label": [
+    8619,
+    8619
+  ],
+  "adaptive_leaf_intersection": 0,
+  "bad_normalized_prefixes_by_last_slot": {
+    "2": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "4": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "common_raw_prefix_count": 2197,
+  "delayed_slot_2_replaced_by": 15,
+  "fixed_four_common_raw_counts_by_omitted_slot": [
+    1014,
+    5408,
+    3211,
+    5408,
+    1014
+  ],
+  "labels": [
+    0,
+    3
+  ],
+  "lexicographically_first_common_raw_by_omitted_slot": [
+    [
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "modulus": 13,
+  "ordered_bad_prefix_at_012": {
+    "3": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      12
+    ]
+  },
+  "ordinary_error": [
+    -1,
+    0,
+    1
+  ],
+  "radius_two_common_raw": [
+    0,
+    11,
+    12,
+    2,
+    11
+  ],
+  "slots": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "straight_decoder_masks": [
+    6151,
+    4103,
+    15,
+    60,
+    504,
+    448,
+    448,
+    3584,
+    3584,
+    7680,
+    7169,
+    7169,
+    6147
+  ],
+  "worlds_per_label": 169
+}
