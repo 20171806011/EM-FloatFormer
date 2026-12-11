@@ -1,0 +1,1302 @@
+{
+  "source_sha256": "cc60416c8c9f69e49783a8c6d669ccbc6bbeacde9644163f0f6b743a48d7d4cf",
+  "archive_file_counts": {
+    "Main Results": 20,
+    "Repeatability Assessment": 101
+  },
+  "systems": {
+    "Broadband Single-Sweep": {
+      "device_ids": {
+        "10dB": "0603",
+        "3dB": "0601",
+        "6dB": "0602",
+        "thru": "0102"
+      },
+      "p1_count": 10,
+      "p2_count": 10,
+      "freq_bins": 871,
+      "native_freq_GHz": [
+        2.5,
+        220.0
+      ],
+      "held_p2_minus_p1": {
+        "signed_level": {
+          "min": -0.0073883,
+          "median": -0.004225486,
+          "max": -0.000298027
+        },
+        "abs_level": {
+          "min": 0.000298027,
+          "median": 0.004225486,
+          "max": 0.0073883
+        },
+        "shape_rms": {
+          "min": 0.004737738,
+          "median": 0.005650853,
+          "max": 0.007476854
+        },
+        "full_rms": {
+          "min": 0.004814867,
+          "median": 0.007059768,
+          "max": 0.010511437
+        },
+        "max_abs": {
+          "min": 0.025800856,
+          "median": 0.03332162,
+          "max": 0.044769027
+        },
+        "minimax_shape": {
+          "min": 0.019487931,
+          "median": 0.024665416,
+          "max": 0.030149262
+        }
+      },
+      "held_p2_rows": [
+        {
+          "reland_id": 1,
+          "signed_level": -0.003645558,
+          "abs_level": 0.003645558,
+          "shape_rms": 0.005317958,
+          "full_rms": 0.00644754,
+          "max_abs": 0.02627564,
+          "minimax_shape": 0.019845577
+        },
+        {
+          "reland_id": 2,
+          "signed_level": -0.0073883,
+          "abs_level": 0.0073883,
+          "shape_rms": 0.007476854,
+          "full_rms": 0.010511437,
+          "max_abs": 0.041548971,
+          "minimax_shape": 0.026775936
+        },
+        {
+          "reland_id": 3,
+          "signed_level": -0.006034487,
+          "abs_level": 0.006034487,
+          "shape_rms": 0.006585278,
+          "full_rms": 0.008932016,
+          "max_abs": 0.044769027,
+          "minimax_shape": 0.030149262
+        },
+        {
+          "reland_id": 4,
+          "signed_level": -0.006097498,
+          "abs_level": 0.006097498,
+          "shape_rms": 0.006366661,
+          "full_rms": 0.008815546,
+          "max_abs": 0.037456937,
+          "minimax_shape": 0.023578588
+        },
+        {
+          "reland_id": 5,
+          "signed_level": -0.004574238,
+          "abs_level": 0.004574238,
+          "shape_rms": 0.00605468,
+          "full_rms": 0.007588334,
+          "max_abs": 0.035957874,
+          "minimax_shape": 0.026539562
+        },
+        {
+          "reland_id": 6,
+          "signed_level": -0.00519588,
+          "abs_level": 0.00519588,
+          "shape_rms": 0.005983748,
+          "full_rms": 0.007924797,
+          "max_abs": 0.036046037,
+          "minimax_shape": 0.027017803
+        },
+        {
+          "reland_id": 7,
+          "signed_level": -0.003876734,
+          "abs_level": 0.003876734,
+          "shape_rms": 0.005256191,
+          "full_rms": 0.006531203,
+          "max_abs": 0.025800856,
+          "minimax_shape": 0.019487931
+        },
+        {
+          "reland_id": 8,
+          "signed_level": -0.00186849,
+          "abs_level": 0.00186849,
+          "shape_rms": 0.00506342,
+          "full_rms": 0.005397173,
+          "max_abs": 0.025822821,
+          "minimax_shape": 0.020969594
+        },
+        {
+          "reland_id": 9,
+          "signed_level": -0.00085836,
+          "abs_level": 0.00085836,
+          "shape_rms": 0.004737738,
+          "full_rms": 0.004814867,
+          "max_abs": 0.030685365,
+          "minimax_shape": 0.023840761
+        },
+        {
+          "reland_id": 10,
+          "signed_level": -0.000298027,
+          "abs_level": 0.000298027,
+          "shape_rms": 0.004888647,
+          "full_rms": 0.004897723,
+          "max_abs": 0.029467728,
+          "minimax_shape": 0.025490071
+        }
+      ],
+      "within_p2_leave_one_out": {
+        "signed_level": {
+          "min": -0.003782825,
+          "median": -0.000268588,
+          "max": 0.004095256
+        },
+        "abs_level": {
+          "min": 0.000118915,
+          "median": 0.002313595,
+          "max": 0.004095256
+        },
+        "shape_rms": {
+          "min": 0.003760482,
+          "median": 0.004347821,
+          "max": 0.005440668
+        },
+        "full_rms": {
+          "min": 0.003762362,
+          "median": 0.004837235,
+          "max": 0.006809699
+        },
+        "max_abs": {
+          "min": 0.021871188,
+          "median": 0.026226749,
+          "max": 0.029400626
+        },
+        "minimax_shape": {
+          "min": 0.019155314,
+          "median": 0.022142616,
+          "max": 0.025550902
+        }
+      },
+      "between_attenuators": {
+        "3-6": {
+          "signed_level": 2.845479204,
+          "abs_level": 2.845479204,
+          "shape_rms": 0.155164889,
+          "full_rms": 2.849706659,
+          "max_abs": 3.001099377,
+          "minimax_shape": 0.284043468
+        },
+        "3-10": {
+          "signed_level": 6.357011109,
+          "abs_level": 6.357011109,
+          "shape_rms": 0.407315451,
+          "full_rms": 6.370046791,
+          "max_abs": 6.723115666,
+          "minimax_shape": 0.702679467
+        },
+        "6-10": {
+          "signed_level": 3.511531905,
+          "abs_level": 3.511531905,
+          "shape_rms": 0.253677165,
+          "full_rms": 3.520682949,
+          "max_abs": 3.746768006,
+          "minimax_shape": 0.440897558
+        }
+      },
+      "held_thru_max_below_comparator_min": {
+        "full_rms": true,
+        "shape_rms": true
+      }
+    },
+    "Coaxial": {
+      "device_ids": {
+        "10dB": "0603",
+        "3dB": "0601",
+        "6dB": "0602",
+        "thru": "0502"
+      },
+      "p1_count": 10,
+      "p2_count": 10,
+      "freq_bins": 191,
+      "native_freq_GHz": [
+        2.5,
+        50.0
+      ],
+      "held_p2_minus_p1": {
+        "signed_level": {
+          "min": -0.008070278,
+          "median": -0.004822412,
+          "max": -0.000401947
+        },
+        "abs_level": {
+          "min": 0.000401947,
+          "median": 0.004822412,
+          "max": 0.008070278
+        },
+        "shape_rms": {
+          "min": 0.000391487,
+          "median": 0.001001009,
+          "max": 0.001284777
+        },
+        "full_rms": {
+          "min": 0.001231612,
+          "median": 0.00494785,
+          "max": 0.008080475
+        },
+        "max_abs": {
+          "min": 0.002379456,
+          "median": 0.006807749,
+          "max": 0.010899925
+        },
+        "minimax_shape": {
+          "min": 0.001224334,
+          "median": 0.002286272,
+          "max": 0.00283729
+        }
+      },
+      "held_p2_rows": [
+        {
+          "reland_id": 1,
+          "signed_level": -0.001124137,
+          "abs_level": 0.001124137,
+          "shape_rms": 0.000688484,
+          "full_rms": 0.001318217,
+          "max_abs": 0.002379456,
+          "minimax_shape": 0.001936196
+        },
+        {
+          "reland_id": 2,
+          "signed_level": -0.003241535,
+          "abs_level": 0.003241535,
+          "shape_rms": 0.000391487,
+          "full_rms": 0.00326509,
+          "max_abs": 0.004265741,
+          "minimax_shape": 0.001224334
+        },
+        {
+          "reland_id": 3,
+          "signed_level": -0.001684545,
+          "abs_level": 0.001684545,
+          "shape_rms": 0.001227672,
+          "full_rms": 0.002084435,
+          "max_abs": 0.00406672,
+          "minimax_shape": 0.002399583
+        },
+        {
+          "reland_id": 4,
+          "signed_level": -0.000401947,
+          "abs_level": 0.000401947,
+          "shape_rms": 0.001164177,
+          "full_rms": 0.001231612,
+          "max_abs": 0.002429281,
+          "minimax_shape": 0.002288047
+        },
+        {
+          "reland_id": 5,
+          "signed_level": -0.004042027,
+          "abs_level": 0.004042027,
+          "shape_rms": 0.001149494,
+          "full_rms": 0.004202299,
+          "max_abs": 0.005711674,
+          "minimax_shape": 0.002351444
+        },
+        {
+          "reland_id": 6,
+          "signed_level": -0.006323129,
+          "abs_level": 0.006323129,
+          "shape_rms": 0.000990354,
+          "full_rms": 0.006400215,
+          "max_abs": 0.007903824,
+          "minimax_shape": 0.002580566
+        },
+        {
+          "reland_id": 7,
+          "signed_level": -0.008070278,
+          "abs_level": 0.008070278,
+          "shape_rms": 0.000405832,
+          "full_rms": 0.008080475,
+          "max_abs": 0.009324562,
+          "minimax_shape": 0.001435737
+        },
+        {
+          "reland_id": 8,
+          "signed_level": -0.006694534,
+          "abs_level": 0.006694534,
+          "shape_rms": 0.000499833,
+          "full_rms": 0.006713168,
+          "max_abs": 0.008247206,
+          "minimax_shape": 0.001239686
+        },
+        {
+          "reland_id": 9,
+          "signed_level": -0.005602797,
+          "abs_level": 0.005602797,
+          "shape_rms": 0.001011665,
+          "full_rms": 0.0056934,
+          "max_abs": 0.008651738,
+          "minimax_shape": 0.002284498
+        },
+        {
+          "reland_id": 10,
+          "signed_level": -0.007408275,
+          "abs_level": 0.007408275,
+          "shape_rms": 0.001284777,
+          "full_rms": 0.007518856,
+          "max_abs": 0.010899925,
+          "minimax_shape": 0.00283729
+        }
+      ],
+      "within_p2_leave_one_out": {
+        "signed_level": {
+          "min": -0.004012175,
+          "median": -0.000403435,
+          "max": 0.004508193
+        },
+        "abs_level": {
+          "min": 0.000463659,
+          "median": 0.002783327,
+          "max": 0.004508193
+        },
+        "shape_rms": {
+          "min": 0.000423568,
+          "median": 0.000902268,
+          "max": 0.001649
+        },
+        "full_rms": {
+          "min": 0.0010876,
+          "median": 0.002928929,
+          "max": 0.004635705
+        },
+        "max_abs": {
+          "min": 0.002355425,
+          "median": 0.004981042,
+          "max": 0.007197286
+        },
+        "minimax_shape": {
+          "min": 0.001474911,
+          "median": 0.002103497,
+          "max": 0.003328448
+        }
+      },
+      "between_attenuators": {
+        "3-6": {
+          "signed_level": 2.938077878,
+          "abs_level": 2.938077878,
+          "shape_rms": 0.006046189,
+          "full_rms": 2.938084099,
+          "max_abs": 2.95514494,
+          "minimax_shape": 0.016063185
+        },
+        "3-10": {
+          "signed_level": 6.635123026,
+          "abs_level": 6.635123026,
+          "shape_rms": 0.010396462,
+          "full_rms": 6.635131171,
+          "max_abs": 6.662710266,
+          "minimax_shape": 0.033067739
+        },
+        "6-10": {
+          "signed_level": 3.697045148,
+          "abs_level": 3.697045148,
+          "shape_rms": 0.008962796,
+          "full_rms": 3.697056012,
+          "max_abs": 3.725366982,
+          "minimax_shape": 0.028293929
+        }
+      },
+      "held_thru_max_below_comparator_min": {
+        "full_rms": true,
+        "shape_rms": true
+      },
+      "broadband_template_matches": {
+        "n_test_bins": 191,
+        "n_exact_grid_points": 191,
+        "rows": {
+          "3": {
+            "full_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.014029491,
+                2.940230404,
+                6.634982344
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.012218178,
+                0.015771938,
+                0.021143411
+              ]
+            }
+          },
+          "6": {
+            "full_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                2.931209389,
+                0.014526377,
+                3.696920949
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.012495791,
+                0.014372285,
+                0.019260212
+              ]
+            }
+          },
+          "10": {
+            "full_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                6.628249036,
+                3.694977473,
+                0.020091462
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.016737949,
+                0.017732253,
+                0.020090705
+              ]
+            }
+          }
+        }
+      }
+    },
+    "W-Band": {
+      "device_ids": {
+        "10dB": "0603",
+        "3dB": "0601",
+        "6dB": "0602",
+        "thru": "0507"
+      },
+      "p1_count": 11,
+      "p2_count": 10,
+      "freq_bins": 141,
+      "native_freq_GHz": [
+        75.0,
+        110.0
+      ],
+      "held_p2_minus_p1": {
+        "signed_level": {
+          "min": -0.020261835,
+          "median": 0.053696729,
+          "max": 0.103095123
+        },
+        "abs_level": {
+          "min": 0.006899911,
+          "median": 0.053696729,
+          "max": 0.103095123
+        },
+        "shape_rms": {
+          "min": 0.003364936,
+          "median": 0.005092789,
+          "max": 0.009647654
+        },
+        "full_rms": {
+          "min": 0.009674379,
+          "median": 0.054294913,
+          "max": 0.103171315
+        },
+        "max_abs": {
+          "min": 0.023389858,
+          "median": 0.067322362,
+          "max": 0.113496325
+        },
+        "minimax_shape": {
+          "min": 0.007850044,
+          "median": 0.012920671,
+          "max": 0.026652479
+        }
+      },
+      "held_p2_rows": [
+        {
+          "reland_id": 1,
+          "signed_level": 0.059905015,
+          "abs_level": 0.059905015,
+          "shape_rms": 0.005211674,
+          "full_rms": 0.060131293,
+          "max_abs": 0.071104842,
+          "minimax_shape": 0.014643378
+        },
+        {
+          "reland_id": 2,
+          "signed_level": 0.013250755,
+          "abs_level": 0.013250755,
+          "shape_rms": 0.003868561,
+          "full_rms": 0.013803923,
+          "max_abs": 0.023389858,
+          "minimax_shape": 0.008913266
+        },
+        {
+          "reland_id": 3,
+          "signed_level": 0.01400432,
+          "abs_level": 0.01400432,
+          "shape_rms": 0.005716262,
+          "full_rms": 0.015126025,
+          "max_abs": 0.023850165,
+          "minimax_shape": 0.01767123
+        },
+        {
+          "reland_id": 4,
+          "signed_level": 0.006899911,
+          "abs_level": 0.006899911,
+          "shape_rms": 0.006781212,
+          "full_rms": 0.009674379,
+          "max_abs": 0.02777096,
+          "minimax_shape": 0.023794855
+        },
+        {
+          "reland_id": 5,
+          "signed_level": -0.020261835,
+          "abs_level": 0.020261835,
+          "shape_rms": 0.004973904,
+          "full_rms": 0.020863405,
+          "max_abs": 0.033286353,
+          "minimax_shape": 0.011197965
+        },
+        {
+          "reland_id": 6,
+          "signed_level": 0.047488443,
+          "abs_level": 0.047488443,
+          "shape_rms": 0.009647654,
+          "full_rms": 0.048458534,
+          "max_abs": 0.063539882,
+          "minimax_shape": 0.026652479
+        },
+        {
+          "reland_id": 7,
+          "signed_level": 0.079126679,
+          "abs_level": 0.079126679,
+          "shape_rms": 0.007487793,
+          "full_rms": 0.079480176,
+          "max_abs": 0.092439603,
+          "minimax_shape": 0.023734601
+        },
+        {
+          "reland_id": 8,
+          "signed_level": 0.103095123,
+          "abs_level": 0.103095123,
+          "shape_rms": 0.003964322,
+          "full_rms": 0.103171315,
+          "max_abs": 0.113496325,
+          "minimax_shape": 0.009433811
+        },
+        {
+          "reland_id": 9,
+          "signed_level": 0.097992554,
+          "abs_level": 0.097992554,
+          "shape_rms": 0.003364936,
+          "full_rms": 0.098050311,
+          "max_abs": 0.107602198,
+          "minimax_shape": 0.008660015
+        },
+        {
+          "reland_id": 10,
+          "signed_level": 0.09698868,
+          "abs_level": 0.09698868,
+          "shape_rms": 0.003400685,
+          "full_rms": 0.09704828,
+          "max_abs": 0.10585406,
+          "minimax_shape": 0.007850044
+        }
+      ],
+      "within_p2_leave_one_out": {
+        "signed_level": {
+          "min": -0.077900888,
+          "median": 0.004275294,
+          "max": 0.059162399
+        },
+        "abs_level": {
+          "min": 0.002622801,
+          "median": 0.044192924,
+          "max": 0.077900888
+        },
+        "shape_rms": {
+          "min": 0.001540822,
+          "median": 0.003474136,
+          "max": 0.007830893
+        },
+        "full_rms": {
+          "min": 0.008258449,
+          "median": 0.044504361,
+          "max": 0.077983621
+        },
+        "max_abs": {
+          "min": 0.019091898,
+          "median": 0.057437604,
+          "max": 0.086173998
+        },
+        "minimax_shape": {
+          "min": 0.00384822,
+          "median": 0.01009511,
+          "max": 0.02190501
+        }
+      },
+      "between_attenuators": {
+        "3-6": {
+          "signed_level": 2.985948071,
+          "abs_level": 2.985948071,
+          "shape_rms": 0.038683618,
+          "full_rms": 2.986198637,
+          "max_abs": 3.076785474,
+          "minimax_shape": 0.078485135
+        },
+        "3-10": {
+          "signed_level": 6.741911004,
+          "abs_level": 6.741911004,
+          "shape_rms": 0.07135053,
+          "full_rms": 6.742288549,
+          "max_abs": 6.880036904,
+          "minimax_shape": 0.120876803
+        },
+        "6-10": {
+          "signed_level": 3.755962933,
+          "abs_level": 3.755962933,
+          "shape_rms": 0.036581046,
+          "full_rms": 3.756141069,
+          "max_abs": 3.824862768,
+          "minimax_shape": 0.077043399
+        }
+      },
+      "held_thru_max_below_comparator_min": {
+        "full_rms": true,
+        "shape_rms": true
+      },
+      "broadband_template_matches": {
+        "n_test_bins": 141,
+        "n_exact_grid_points": 141,
+        "rows": {
+          "3": {
+            "full_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.101180393,
+                2.90517156,
+                6.605515024
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                0.075331925,
+                0.073940457,
+                0.079169636
+              ]
+            }
+          },
+          "6": {
+            "full_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                3.055488581,
+                0.135151332,
+                3.620823601
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                0.110360409,
+                0.10764811,
+                0.111951115
+              ]
+            }
+          },
+          "10": {
+            "full_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                6.810979556,
+                3.840280338,
+                0.198852494
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                0.143967533,
+                0.141283993,
+                0.144252549
+              ]
+            }
+          }
+        }
+      }
+    },
+    "D-Band": {
+      "device_ids": {
+        "10dB": "0603",
+        "3dB": "0601",
+        "6dB": "0602",
+        "thru": "0108"
+      },
+      "p1_count": 10,
+      "p2_count": 10,
+      "freq_bins": 241,
+      "native_freq_GHz": [
+        110.0,
+        170.0
+      ],
+      "held_p2_minus_p1": {
+        "signed_level": {
+          "min": -0.003031027,
+          "median": 0.001434383,
+          "max": 0.003874973
+        },
+        "abs_level": {
+          "min": 0.000234768,
+          "median": 0.002376075,
+          "max": 0.003874973
+        },
+        "shape_rms": {
+          "min": 0.00185295,
+          "median": 0.002625923,
+          "max": 0.003599623
+        },
+        "full_rms": {
+          "min": 0.002171053,
+          "median": 0.003557593,
+          "max": 0.004645857
+        },
+        "max_abs": {
+          "min": 0.005529716,
+          "median": 0.008741081,
+          "max": 0.012172383
+        },
+        "minimax_shape": {
+          "min": 0.005403457,
+          "median": 0.006351307,
+          "max": 0.010154064
+        }
+      },
+      "held_p2_rows": [
+        {
+          "reland_id": 1,
+          "signed_level": 0.000611934,
+          "abs_level": 0.000611934,
+          "shape_rms": 0.002083029,
+          "full_rms": 0.002171053,
+          "max_abs": 0.005529716,
+          "minimax_shape": 0.005403457
+        },
+        {
+          "reland_id": 2,
+          "signed_level": 0.000234768,
+          "abs_level": 0.000234768,
+          "shape_rms": 0.002207873,
+          "full_rms": 0.00222032,
+          "max_abs": 0.007515752,
+          "minimax_shape": 0.006550719
+        },
+        {
+          "reland_id": 3,
+          "signed_level": -0.001441086,
+          "abs_level": 0.001441086,
+          "shape_rms": 0.002884067,
+          "full_rms": 0.003224062,
+          "max_abs": 0.008764536,
+          "minimax_shape": 0.006225662
+        },
+        {
+          "reland_id": 4,
+          "signed_level": -0.000981767,
+          "abs_level": 0.000981767,
+          "shape_rms": 0.00221621,
+          "full_rms": 0.002423933,
+          "max_abs": 0.007879016,
+          "minimax_shape": 0.005573545
+        },
+        {
+          "reland_id": 5,
+          "signed_level": -0.003031027,
+          "abs_level": 0.003031027,
+          "shape_rms": 0.003009042,
+          "full_rms": 0.004271002,
+          "max_abs": 0.011935779,
+          "minimax_shape": 0.008839674
+        },
+        {
+          "reland_id": 6,
+          "signed_level": 0.003538277,
+          "abs_level": 0.003538277,
+          "shape_rms": 0.003010744,
+          "full_rms": 0.004645857,
+          "max_abs": 0.00904998,
+          "minimax_shape": 0.007104186
+        },
+        {
+          "reland_id": 7,
+          "signed_level": 0.003874973,
+          "abs_level": 0.003874973,
+          "shape_rms": 0.00255868,
+          "full_rms": 0.004643518,
+          "max_abs": 0.008802788,
+          "minimax_shape": 0.006121665
+        },
+        {
+          "reland_id": 8,
+          "signed_level": 0.002495318,
+          "abs_level": 0.002495318,
+          "shape_rms": 0.00185295,
+          "full_rms": 0.00310806,
+          "max_abs": 0.008717626,
+          "minimax_shape": 0.006476952
+        },
+        {
+          "reland_id": 9,
+          "signed_level": 0.002256832,
+          "abs_level": 0.002256832,
+          "shape_rms": 0.003599623,
+          "full_rms": 0.004248597,
+          "max_abs": 0.012172383,
+          "minimax_shape": 0.010154064
+        },
+        {
+          "reland_id": 10,
+          "signed_level": 0.002808508,
+          "abs_level": 0.002808508,
+          "shape_rms": 0.002693166,
+          "full_rms": 0.003891125,
+          "max_abs": 0.006923436,
+          "minimax_shape": 0.006174663
+        }
+      ],
+      "within_p2_leave_one_out": {
+        "signed_level": {
+          "min": -0.004519666,
+          "median": 0.0004419,
+          "max": 0.003153667
+        },
+        "abs_level": {
+          "min": 0.000471933,
+          "median": 0.002105708,
+          "max": 0.004519666
+        },
+        "shape_rms": {
+          "min": 0.000716556,
+          "median": 0.001073697,
+          "max": 0.001628922
+        },
+        "full_rms": {
+          "min": 0.001447368,
+          "median": 0.002325526,
+          "max": 0.004644795
+        },
+        "max_abs": {
+          "min": 0.00428152,
+          "median": 0.005658923,
+          "max": 0.008292878
+        },
+        "minimax_shape": {
+          "min": 0.002247869,
+          "median": 0.003243004,
+          "max": 0.005979611
+        }
+      },
+      "between_attenuators": {
+        "3-6": {
+          "signed_level": 2.977660727,
+          "abs_level": 2.977660727,
+          "shape_rms": 0.049618842,
+          "full_rms": 2.978074115,
+          "max_abs": 3.04760069,
+          "minimax_shape": 0.104820992
+        },
+        "3-10": {
+          "signed_level": 6.663900152,
+          "abs_level": 6.663900152,
+          "shape_rms": 0.159075318,
+          "full_rms": 6.665798541,
+          "max_abs": 6.838180973,
+          "minimax_shape": 0.289152422
+        },
+        "6-10": {
+          "signed_level": 3.686239424,
+          "abs_level": 3.686239424,
+          "shape_rms": 0.111567533,
+          "full_rms": 3.687927386,
+          "max_abs": 3.821170713,
+          "minimax_shape": 0.213947237
+        }
+      },
+      "held_thru_max_below_comparator_min": {
+        "full_rms": true,
+        "shape_rms": true
+      },
+      "broadband_template_matches": {
+        "n_test_bins": 241,
+        "n_exact_grid_points": 241,
+        "rows": {
+          "3": {
+            "full_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.171551809,
+                2.703573522,
+                6.227463325
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.028129399,
+                0.089485889,
+                0.206288736
+              ]
+            }
+          },
+          "6": {
+            "full_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                3.147351419,
+                0.281947208,
+                3.250675913
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.053854585,
+                0.059633844,
+                0.166969271
+              ]
+            }
+          },
+          "10": {
+            "full_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                6.834917092,
+                3.962969498,
+                0.449253832
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                0.156285962,
+                0.095941177,
+                0.091416819
+              ]
+            }
+          }
+        }
+      }
+    },
+    "G-Band": {
+      "device_ids": {
+        "10dB": "0603",
+        "3dB": "0601",
+        "6dB": "0602",
+        "thru": "0107"
+      },
+      "p1_count": 10,
+      "p2_count": 10,
+      "freq_bins": 321,
+      "native_freq_GHz": [
+        140.0,
+        220.0
+      ],
+      "held_p2_minus_p1": {
+        "signed_level": {
+          "min": -0.011764715,
+          "median": -0.001449163,
+          "max": 0.008759501
+        },
+        "abs_level": {
+          "min": 0.000769611,
+          "median": 0.002452267,
+          "max": 0.011764715
+        },
+        "shape_rms": {
+          "min": 0.001306123,
+          "median": 0.002182865,
+          "max": 0.004396367
+        },
+        "full_rms": {
+          "min": 0.001911807,
+          "median": 0.003837481,
+          "max": 0.011974885
+        },
+        "max_abs": {
+          "min": 0.008588612,
+          "median": 0.01462941,
+          "max": 0.039627485
+        },
+        "minimax_shape": {
+          "min": 0.007649681,
+          "median": 0.008824304,
+          "max": 0.020046567
+        }
+      },
+      "held_p2_rows": [
+        {
+          "reland_id": 1,
+          "signed_level": -0.00277582,
+          "abs_level": 0.00277582,
+          "shape_rms": 0.002149445,
+          "full_rms": 0.003510739,
+          "max_abs": 0.015159614,
+          "minimax_shape": 0.008412747
+        },
+        {
+          "reland_id": 2,
+          "signed_level": 0.001931446,
+          "abs_level": 0.001931446,
+          "shape_rms": 0.001705647,
+          "full_rms": 0.002576764,
+          "max_abs": 0.014099205,
+          "minimax_shape": 0.010792112
+        },
+        {
+          "reland_id": 3,
+          "signed_level": -0.003354361,
+          "abs_level": 0.003354361,
+          "shape_rms": 0.002467591,
+          "full_rms": 0.004164222,
+          "max_abs": 0.011808059,
+          "minimax_shape": 0.010735132
+        },
+        {
+          "reland_id": 4,
+          "signed_level": 0.001920706,
+          "abs_level": 0.001920706,
+          "shape_rms": 0.004396367,
+          "full_rms": 0.004797619,
+          "max_abs": 0.037361472,
+          "minimax_shape": 0.020046567
+        },
+        {
+          "reland_id": 5,
+          "signed_level": -0.007169762,
+          "abs_level": 0.007169762,
+          "shape_rms": 0.002216285,
+          "full_rms": 0.007504493,
+          "max_abs": 0.015512463,
+          "minimax_shape": 0.009227179
+        },
+        {
+          "reland_id": 6,
+          "signed_level": -0.000769611,
+          "abs_level": 0.000769611,
+          "shape_rms": 0.001750059,
+          "full_rms": 0.001911807,
+          "max_abs": 0.010793525,
+          "minimax_shape": 0.008323594
+        },
+        {
+          "reland_id": 7,
+          "signed_level": -0.002128715,
+          "abs_level": 0.002128715,
+          "shape_rms": 0.001306123,
+          "full_rms": 0.002497476,
+          "max_abs": 0.013137522,
+          "minimax_shape": 0.007649681
+        },
+        {
+          "reland_id": 8,
+          "signed_level": 0.008759501,
+          "abs_level": 0.008759501,
+          "shape_rms": 0.003726822,
+          "full_rms": 0.009519352,
+          "max_abs": 0.039627485,
+          "minimax_shape": 0.017981797
+        },
+        {
+          "reland_id": 9,
+          "signed_level": 0.001955257,
+          "abs_level": 0.001955257,
+          "shape_rms": 0.001578598,
+          "full_rms": 0.002512966,
+          "max_abs": 0.008588612,
+          "minimax_shape": 0.007811444
+        },
+        {
+          "reland_id": 10,
+          "signed_level": -0.011764715,
+          "abs_level": 0.011764715,
+          "shape_rms": 0.002233686,
+          "full_rms": 0.011974885,
+          "max_abs": 0.023895366,
+          "minimax_shape": 0.00842143
+        }
+      ],
+      "within_p2_leave_one_out": {
+        "signed_level": {
+          "min": -0.011583453,
+          "median": -0.000121728,
+          "max": 0.011221232
+        },
+        "abs_level": {
+          "min": 0.000633329,
+          "median": 0.003628537,
+          "max": 0.011583453
+        },
+        "shape_rms": {
+          "min": 0.001043593,
+          "median": 0.002007095,
+          "max": 0.00386584
+        },
+        "full_rms": {
+          "min": 0.001922588,
+          "median": 0.003888305,
+          "max": 0.011780135
+        },
+        "max_abs": {
+          "min": 0.005707241,
+          "median": 0.012868161,
+          "max": 0.034386951
+        },
+        "minimax_shape": {
+          "min": 0.0032947,
+          "median": 0.007312667,
+          "max": 0.016928929
+        }
+      },
+      "between_attenuators": {
+        "3-6": {
+          "signed_level": 2.831327086,
+          "abs_level": 2.831327086,
+          "shape_rms": 0.164491994,
+          "full_rms": 2.836101318,
+          "max_abs": 3.070928713,
+          "minimax_shape": 0.300019252
+        },
+        "3-10": {
+          "signed_level": 6.192286739,
+          "abs_level": 6.192286739,
+          "shape_rms": 0.441023921,
+          "full_rms": 6.207972065,
+          "max_abs": 6.87555571,
+          "minimax_shape": 0.712252708
+        },
+        "6-10": {
+          "signed_level": 3.360959653,
+          "abs_level": 3.360959653,
+          "shape_rms": 0.279978875,
+          "full_rms": 3.372601068,
+          "max_abs": 3.827529384,
+          "minimax_shape": 0.427409401
+        }
+      },
+      "held_thru_max_below_comparator_min": {
+        "full_rms": true,
+        "shape_rms": true
+      },
+      "broadband_template_matches": {
+        "n_test_bins": 321,
+        "n_exact_grid_points": 321,
+        "rows": {
+          "3": {
+            "full_rms": {
+              "labels_at_min": [
+                3
+              ],
+              "distances_in_label_order": [
+                0.222084465,
+                2.612998129,
+                5.83060292
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                0.213769085,
+                0.123403044,
+                0.170459496
+              ]
+            }
+          },
+          "6": {
+            "full_rms": {
+              "labels_at_min": [
+                6
+              ],
+              "distances_in_label_order": [
+                2.915154111,
+                0.339880237,
+                3.000156477
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                0.370381813,
+                0.258010524,
+                0.142221823
+              ]
+            }
+          },
+          "10": {
+            "full_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                6.284758215,
+                3.61901625,
+                0.498136216
+              ]
+            },
+            "shape_rms": {
+              "labels_at_min": [
+                10
+              ],
+              "distances_in_label_order": [
+                0.636057881,
+                0.514870623,
+                0.339875683
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

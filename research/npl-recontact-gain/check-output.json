@@ -1,0 +1,30 @@
+{
+  "verified_summary_statistics": 270,
+  "verified_template_distances": 72,
+  "W_P1_reference_sensitivity": {
+    "full": {
+      "abs_level": 0.05369672906313985,
+      "shape_rms": 0.005092789003852344,
+      "full_rms": 0.05429491305973111
+    },
+    "exclude_unexplained_p1_id_11": {
+      "abs_level": 0.053129619021437535,
+      "shape_rms": 0.00515230764189885,
+      "full_rms": 0.05374332898593477
+    },
+    "omit_any_one_p1": {
+      "abs_level": [
+        0.04315252692130987,
+        0.056242458781080085
+      ],
+      "shape_rms": [
+        0.004425478170179482,
+        0.005454967497094123
+      ],
+      "full_rms": [
+        0.043724094323271255,
+        0.05683805222950567
+      ]
+    }
+  }
+}
