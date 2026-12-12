@@ -1,0 +1,4 @@
+leanchecker Annuli: exit 0
+leanchecker Aperture: exit 0
+leanchecker Ledger: exit 0
+leanchecker Physical: exit 0

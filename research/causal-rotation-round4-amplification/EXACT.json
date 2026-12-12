@@ -1,0 +1,69 @@
+{
+  "annuli": [
+    {
+      "T": 2690,
+      "max_codegree": 0,
+      "ordered_edges": 4,
+      "representatives": 4,
+      "spacers": [
+        0,
+        12
+      ]
+    },
+    {
+      "T": 27686,
+      "max_codegree": 0,
+      "ordered_edges": 10,
+      "representatives": 10,
+      "spacers": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "T": 30376,
+      "max_codegree": 0,
+      "ordered_edges": 10,
+      "representatives": 10,
+      "spacers": [
+        0,
+        2,
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "T": 58062,
+      "max_codegree": 0,
+      "ordered_edges": 14,
+      "representatives": 14,
+      "spacers": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        20,
+        22
+      ]
+    }
+  ],
+  "constant_checks": 6903,
+  "exact_gap": "1/16",
+  "exact_pair_length": 1346,
+  "fan": {
+    "max_collisions_on_a_row": 240,
+    "ordered_checks": 1562200,
+    "small_image_instances": 50
+  },
+  "lattice": {
+    "T": 2690,
+    "max_codegree": 2,
+    "ordered_edges": 1136,
+    "representatives": 169
+  }
+}
