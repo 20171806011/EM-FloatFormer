@@ -1,0 +1,180 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Reference.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.strictly_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.mode_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.same_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.actual_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Mechanism
+Mechanism checked, exit 0
+'Reference.raw_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.raw_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.act_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.cost_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.gap_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Risk
+Risk checked, exit 0
+'Reference.no_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.no_reference_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.bare_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.min_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.abs_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.split_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.one_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.gap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ReferenceGap
+ReferenceGap checked, exit 0
+'Reference.drive_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.unit_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.next_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.both_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.large_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.fine_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dyadic
+Dyadic checked, exit 0
+'Reference.skew_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.advantage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.close_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.reference_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.full_old_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Necessity
+Necessity checked, exit 0
+'Reference.continue_tag' does not depend on any axioms
+'Reference.suffix_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.bucket_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.static_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.trial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.post_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Writer
+Writer checked, exit 0
+'Reference.frac_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.thirds' depends on axioms: [propext]
+'Reference.power_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.realized_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Residues
+Residues checked, exit 0
+'Reference.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.base_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.same_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Packing
+Packing checked, exit 0
+'Reference.line_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.same_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Separation
+Separation checked, exit 0
+'Reference.least_denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.frac_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.sep_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.reduced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.exact_only_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Denominator
+Denominator checked, exit 0
+'Reference.irrational_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.no_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.bad_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.quadratic_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Quadratic
+Quadratic checked, exit 0
+'Reference.change_labels' does not depend on any axioms
+'Reference.one_label' does not depend on any axioms
+'Reference.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.cut_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.refine_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Count
+Count checked, exit 0
+'Reference.enlarge' does not depend on any axioms
+'Reference.cross_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.single_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.section_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.lift_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.section_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.plane_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Arrangement
+Arrangement checked, exit 0
+'Reference.nat_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.growing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.test_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.suffices_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Intercept
+Intercept checked, exit 0
+'Reference.rep_id' depends on axioms: [Classical.choice]
+'Reference.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.current_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.current_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.table_compiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.mark_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.canonical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.works_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Canonical
+Canonical checked, exit 0
+'Reference.coord_denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.exact_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.passive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Exact
+Exact checked, exit 0
+'Reference.audit_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.audit_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.short_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.short_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.grid_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.grid_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ShortCuts
+ShortCuts checked, exit 0
+'Reference.close_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.close_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.close_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.error_now' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.decision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.long_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.error_every_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.approx_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Contraction
+Contraction checked, exit 0
+'Reference.matching_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.choose_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.approx_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.sqrt_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.sqrt_not_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.matching_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Law
+Law checked, exit 0
+'Reference.power_not_three' depends on axioms: [propext, Quot.sound]
+'Reference.no_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.canonical_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reference.optimal_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TieFree
+TieFree checked, exit 0
+replaying Replay
+Replay checked, exit 0
+136 named declarations checked.
