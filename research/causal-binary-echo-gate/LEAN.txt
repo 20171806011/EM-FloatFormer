@@ -1,0 +1,46 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Echo.sgn_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.sgn_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.walsh_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.beam_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.two_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.cluster_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.two_write_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EchoBound
+EchoBound checked, exit 0
+'Echo.mix_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.tape_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.risk_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.parity_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.whole_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EchoTape
+EchoTape checked, exit 0
+'Echo.bayes_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.read_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.cue_policy' does not depend on any axioms
+'Echo.unit_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.part_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.preferred_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.loss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.restart_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.one_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.diagonal_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EchoPhysical
+EchoPhysical checked, exit 0
+'Echo.pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.parity_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.mask_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.mask_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.mask_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.block_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.sharp_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.diagonal_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.off_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo.all_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EchoMask
+EchoMask checked, exit 0
+replaying Replay
+Replay checked, exit 0
