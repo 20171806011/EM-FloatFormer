@@ -1,0 +1,134 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Transcript.split_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.antipode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.balanced_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tree
+Tree checked, exit 0
+'Transcript.mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.mix_mono_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.charge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.var_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.probe_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.probe_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.stop_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.edge_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.stop_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.entropy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Stop
+Stop checked, exit 0
+'Transcript.potential_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.potential_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.shift_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.choose_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.relabel_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.relabel_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.relabel_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.mix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.orient_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Orient
+Orient checked, exit 0
+'Transcript.avg_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.two_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.count_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.low_bias_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.light_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.light_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.clipped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support
+Support checked, exit 0
+'Transcript.small_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.sparse_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.support_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.deficit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.hard_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.hard_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hard
+Hard checked, exit 0
+'Transcript.all_words' depends on axioms: [propext]
+'Transcript.empty_tail' depends on axioms: [propext, Quot.sound]
+'Transcript.tails_decrease' depends on axioms: [propext, Quot.sound]
+'Transcript.bracket' depends on axioms: [propext, Quot.sound]
+'Transcript.imb_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.imb_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.imb_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.layer_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.unit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.padded_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tail
+Tail checked, exit 0
+'Transcript.tail_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.sign_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.tail_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.padding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.padded_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Moment
+Moment checked, exit 0
+'Transcript.hard_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.fair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.hard_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sandwich
+Sandwich checked, exit 0
+'Transcript.log_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.binary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.source_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.info_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.reveal_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.reveal_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.revealed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.shannon_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Entropy
+Entropy checked, exit 0
+'Transcript.parity_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.board_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.terminal_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.board_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.four_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.two_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.boot_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.fixed_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.alt_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.mixed_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.no_tape_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.no_tape_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.one_bit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Parity
+Parity checked, exit 0
+'Transcript.bucket_le' depends on axioms: [propext, Quot.sound]
+'Transcript.frac_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.full_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.full_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.finish_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.split_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.sample_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.sample_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.second_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.gate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.second_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.gate_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sampler
+Sampler checked, exit 0
+'Transcript.roundup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.one_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.feasible_weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.stop_sampler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.expected_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.full_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Budget
+Budget checked, exit 0
+'Transcript.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.plateau_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.plateau_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transcript.plateau_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Plateau
+Plateau checked, exit 0
+replaying Replay
+Replay checked, exit 0
+104 named declarations checked.
