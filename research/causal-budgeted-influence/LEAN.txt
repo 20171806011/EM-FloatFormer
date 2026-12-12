@@ -1,0 +1,244 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Tilt.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.aim_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.avg_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.aim_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.aim_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mass_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.best_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.wait_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.left_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.right_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Event
+Event checked, exit 0
+'Tilt.after_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.after_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pre_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.wait_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.post_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pre_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Mixed
+Mixed checked, exit 0
+'Tilt.after_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.run_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.after_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.see_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mixed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Rules
+Rules checked, exit 0
+'Tilt.post_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.avg_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.tent_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.angle_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.plain_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.plain_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.coordinate_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.coordinate_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.filled_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Flood
+Flood checked, exit 0
+'Tilt.step_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.step_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.step_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hit_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.counts_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.counts_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.extra_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.extra_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Counts
+Counts checked, exit 0
+'Tilt.pad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.pad_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_incr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.upper_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Quorum
+Quorum checked, exit 0
+'Tilt.value_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.lower_from_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.trial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.waiting_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.small_split_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.large_split_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Potential
+Potential checked, exit 0
+'Tilt.bend_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.bend_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.frac_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.mid_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.room_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.curve_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.curve_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.side_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.both_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Parabola
+Parabola checked, exit 0
+'Tilt.waiter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.time_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.charged_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Shift
+Shift checked, exit 0
+'Tilt.time_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.step_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.par_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.finite_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.finite_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.finite_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Finite
+Finite checked, exit 0
+'Tilt.passive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.keep_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.flip_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.full_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Saturation
+Saturation checked, exit 0
+'Tilt.one_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.one_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.first_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.first_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying One
+One checked, exit 0
+'Tilt.tidy_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.free_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.tight_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.no_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sorted_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.free_tidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.deterministic_tidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Rigid
+Rigid checked, exit 0
+'Tilt.first_tidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.tidy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.no_common_optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dichotomy
+Dichotomy checked, exit 0
+'Tilt.ibill_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Integer
+Integer checked, exit 0
+'Tilt.near_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.near_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Neighbor
+Neighbor checked, exit 0
+'Tilt.inverse_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.inverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.bill_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.profile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.ibill_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bridge
+Bridge checked, exit 0
+'Tilt.high_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.high_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.high_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.high_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.high_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.split_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.stable_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Threshold
+Threshold checked, exit 0
+'Tilt.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.transpose_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.stable_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.stable_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.transposed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Transpose
+Transpose checked, exit 0
+'Tilt.density_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.density_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.projected_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cascade_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cascade_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cascade_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cascade_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cascade_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.low_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.wait_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cascade
+Cascade checked, exit 0
+'Tilt.arm_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.expand_sees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sees_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sees_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.sees_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.stage_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.stage_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.stage_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Expand
+Expand checked, exit 0
+'Tilt.size_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.size_cap' depends on axioms: [propext, Quot.sound]
+'Tilt.segment_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.trial_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.full_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.full_identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hard_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hard_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hard_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.hard_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hard
+Hard checked, exit 0
+'Tilt.cap_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.cap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.quorum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.compare_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Quota
+Quota checked, exit 0
+'Tilt.selective_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.operational_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tilt.operational_cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Replay
+Replay checked, exit 0
+194 named declarations checked.
