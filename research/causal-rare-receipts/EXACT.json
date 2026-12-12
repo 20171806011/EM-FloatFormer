@@ -1,0 +1,139 @@
+{
+  "complete": {
+    "examples": [
+      {
+        "diameters": [
+          "0",
+          "1/28",
+          "1/14",
+          "3/28",
+          "1/7",
+          "5/28",
+          "3/14",
+          "1/4"
+        ],
+        "n": 8,
+        "names_at_pair_tolerance": 4,
+        "ratio": "7",
+        "rho": "0"
+      },
+      {
+        "diameters": [
+          "0",
+          "361/10010",
+          "2166/30415",
+          "3249/30800",
+          "1444/10395",
+          "1083/6314",
+          "6498/31955",
+          "361/1540"
+        ],
+        "n": 8,
+        "names_at_pair_tolerance": 4,
+        "ratio": "13/2",
+        "rho": "1/20"
+      },
+      {
+        "diameters": [
+          "0",
+          "32/945",
+          "128/2079",
+          "16/189",
+          "256/2457",
+          "160/1323",
+          "128/945",
+          "4/27"
+        ],
+        "n": 8,
+        "names_at_pair_tolerance": 4,
+        "ratio": "35/8",
+        "rho": "1/3"
+      },
+      {
+        "diameters": [
+          "0",
+          "1/70",
+          "2/91",
+          "3/112",
+          "4/133",
+          "5/154",
+          "6/175",
+          "1/28"
+        ],
+        "n": 8,
+        "names_at_pair_tolerance": 4,
+        "ratio": "5/2",
+        "rho": "3/4"
+      }
+    ],
+    "totals": {
+      "equalizer_cells": 2004,
+      "independent_partition_tests": 252,
+      "models": 28
+    }
+  },
+  "graphs": {
+    "nonregular": {
+      "L": 20,
+      "d": 3,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "excluded_endpoint": "605/8136",
+      "n": 5,
+      "names_at_window": 2,
+      "names_at_zero": 5,
+      "rho": "1/12",
+      "sufficient_lower_endpoint": "3025/153228"
+    },
+    "totals": {
+      "capacity_tests": 175,
+      "cells": 1084,
+      "models": 76,
+      "partition_tests": 228,
+      "regular_equalizers": 801
+    }
+  },
+  "wait_exit": [
+    {
+      "H": 32,
+      "N": 16,
+      "delta": "1/4194304",
+      "millionths_floor_of_scaled_lower_bound": 27343,
+      "old_equal_prior": "1/8"
+    },
+    {
+      "H": 40,
+      "N": 20,
+      "delta": "1/83886080",
+      "millionths_floor_of_scaled_lower_bound": 28124,
+      "old_equal_prior": "1/8"
+    },
+    {
+      "H": 48,
+      "N": 24,
+      "delta": "1/1610612736",
+      "millionths_floor_of_scaled_lower_bound": 28645,
+      "old_equal_prior": "1/8"
+    }
+  ]
+}
