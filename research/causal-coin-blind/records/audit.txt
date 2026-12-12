@@ -1,0 +1,8 @@
+Uniform minimax, forced terminal price, widths and slots agree for every T=0..8.
+Raw reachable-set search agrees through T=8, w=1, layer sizes [1, 1, 1, 1, 1, 1, 1, 1, 1].
+Raw reachable-set search agrees through T=8, w=2, layer sizes [1, 2, 6, 14, 24, 39, 56, 78, 102].
+Raw reachable-set search agrees through T=6, w=3, layer sizes [1, 2, 10, 78, 426, 1780, 5859].
+Raw reachable-set search agrees through T=4, w=4, layer sizes [1, 2, 11, 168, 2370].
+Binary optima and independent word-based risk checks agree.
+Full-tree stopping tests through 13 bits and separate endpoint laws through 101 bits agree.
+Stationarity and last-bit prediction hold on 2047 Markov histories.

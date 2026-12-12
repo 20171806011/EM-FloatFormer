@@ -1,0 +1,571 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinModel.olean CoinModel.lean
+'Needle.heads_le' depends on axioms: [propext, Quot.sound]
+'Needle.heads_append' depends on axioms: [propext]
+'Needle.score_append' depends on axioms: [propext]
+'Needle.score_cons' depends on axioms: [propext, Quot.sound]
+'Needle.score_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.equal_or_apart' depends on axioms: [propext, Quot.sound]
+'Needle.repeated' depends on axioms: [propext]
+'Needle.row_length' depends on axioms: [propext, Quot.sound]
+'Needle.row_score' depends on axioms: [propext]
+'Needle.walk_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.state_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.one_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.same_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.continuation_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.level_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.nodes_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinModel
+replaying CoinModel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinOdds.olean CoinOdds.lean
+'Needle.coin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.iid_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.iid_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.iid_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mix_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.odds_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.odds_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.prior_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.posterior_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.true_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.curve_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.curve_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.curve_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinOdds
+replaying CoinOdds
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinRadius.olean CoinRadius.lean
+'Needle.radius_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.radius_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.radius_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.radius_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.tail_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.anchor_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinRadius
+replaying CoinRadius
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinLower.olean CoinLower.lean
+'Needle.shift_word' depends on axioms: [propext, Quot.sound]
+'Needle.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.separate_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinLower
+replaying CoinLower
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSnapshot.olean CoinSnapshot.lean
+'Needle.pair_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.triple_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.positive_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.instant_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.snapshot_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.static_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinSnapshot
+replaying CoinSnapshot
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinPort.olean CoinPort.lean
+'Needle.display_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.display_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.display_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.clip_block' depends on axioms: [propext, Quot.sound]
+'Needle.clip_continues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.straddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.pull_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.port_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinPort
+replaying CoinPort
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinPack.olean CoinPack.lean
+'Needle.pack_lt' depends on axioms: [propext, Quot.sound]
+'Needle.pack_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.pack_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.pack_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.pass_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.pass_composes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.cut_formula' depends on axioms: [propext, Quot.sound]
+'Needle.peak' depends on axioms: [propext, Quot.sound]
+exit 0
++ leanchecker -v CoinPack
+replaying CoinPack
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinCounter.olean CoinCounter.lean
+'Needle.cell_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.in_range' depends on axioms: [propext, Quot.sound]
+'Needle.cells_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinCounter
+replaying CoinCounter
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinReader.olean CoinReader.lean
+'Needle.report_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.lower_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.cell_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.exact_counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinReader
+replaying CoinReader
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinFrontier.olean CoinFrontier.lean
+'Needle.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.uniform_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stable_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.blind_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.lossless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.no_finite_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinFrontier
+replaying CoinFrontier
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSchedule.olean CoinSchedule.lean
+'Needle.port_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.port_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.port_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.cut_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.schedule_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.exact_peak' depends on axioms: [propext, Quot.sound]
+exit 0
++ leanchecker -v CoinSchedule
+replaying CoinSchedule
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinFinite.olean CoinFinite.lean
+'Needle.compile_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.finite_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinFinite
+replaying CoinFinite
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinAverage.olean CoinAverage.lean
+'Needle.avg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.avg_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinAverage
+replaying CoinAverage
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinBinomial.olean CoinBinomial.lean
+'Needle.mass_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mass_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bias_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinBinomial
+replaying CoinBinomial
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinFrozen.olean CoinFrozen.lean
+'Needle.loss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.endpoint_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.endpoint_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.frozen_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinFrozen
+replaying CoinFrozen
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinCompare.olean CoinCompare.lean
+'Needle.node_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.node_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.node_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.expectation_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.transfer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.transfer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.test_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.gap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.risk_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinCompare
+replaying CoinCompare
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinThree.olean CoinThree.lean
+'Needle.tag_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.lock_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stays_locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.short_freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.short_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mean_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinThree
+replaying CoinThree
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinStop.olean CoinStop.lean
+'Needle.node_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.node_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.premium_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.ceiling_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.extra_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.extra_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.past_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.ceiling_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stop_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.delay_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stop_now' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinStop
+replaying CoinStop
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinBlock.olean CoinBlock.lean
+'Needle.pay_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bill_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bill_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bill_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bill_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.streak_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.streak_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.trial_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinBlock
+replaying CoinBlock
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinGate.olean CoinGate.lean
+'Needle.first_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.next_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.run_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.gate_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.gate_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.gate_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.as_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinGate
+replaying CoinGate
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSide.olean CoinSide.lean
+'Needle.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.side_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.two_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinSide
+replaying CoinSide
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinPremium.olean CoinPremium.lean
+'Needle.stopping_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.one_trial_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.trial_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinPremium
+replaying CoinPremium
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinPairs.olean CoinPairs.lean
+'Needle.buy_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.waiting_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.pass_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinPairs
+replaying CoinPairs
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinCalendar.olean CoinCalendar.lean
+'Needle.duration_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.start_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.time_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stage_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.clock_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.at_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.shared_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.same_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.start_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.early_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinCalendar
+replaying CoinCalendar
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinStart.olean CoinStart.lean
+'Needle.add_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bad_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.good_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinStart
+replaying CoinStart
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinMarkov.olean CoinMarkov.lean
+'Needle.mark_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.chain_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mark_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.chain_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.markov_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.tracker_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.tracker_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.tracker_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.small_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.nonempty_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.chain_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinMarkov
+replaying CoinMarkov
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinThird.olean CoinThird.lean
+'Needle.charge_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.two_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.quartet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.grouped_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.third_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinThird
+replaying CoinThird
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinMean.olean CoinMean.lean
+'Needle.binary_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.one_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mean_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinMean
+replaying CoinMean
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinLearn.olean CoinLearn.lean
+'Needle.after_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stage_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.tail_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.total_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.uniform_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.learner_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.next_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.late_stopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.learns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.stopping_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinLearn
+replaying CoinLearn
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinExcursion.olean CoinExcursion.lean
+'Needle.when_crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.hit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.no_late_excursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinExcursion
+replaying CoinExcursion
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinRank.olean CoinRank.lean
+'Needle.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.conditional_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mixture_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.markov_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.aligned_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinRank
+replaying CoinRank
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinAligned.olean CoinAligned.lean
+'Needle.law_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.empty_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.rank_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.last_constant' does not depend on any axioms
+'Needle.aligned_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinAligned
+replaying CoinAligned
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinInfinite.olean CoinInfinite.lean
+'Needle.odds_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.spaced_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.all_deadlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinInfinite
+replaying CoinInfinite
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinCondition.olean CoinCondition.lean
+'Needle.law_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.law_of_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.law_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.law_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.factor_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.linear_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.test_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinCondition
+replaying CoinCondition
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinRare.olean CoinRare.lean
+'Needle.factor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.posterior_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.conditional_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinRare
+replaying CoinRare
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSmooth.olean CoinSmooth.lean
+'Needle.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.smooth_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.smooth_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinSmooth
+replaying CoinSmooth
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinExchange.olean CoinExchange.lean
+'Needle.heads_row' depends on axioms: [propext]
+'Needle.by_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.collide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bridge_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinExchange
+replaying CoinExchange
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSpread.olean CoinSpread.lean
+'Needle.after_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.crossed_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.crossed_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.switch_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.report_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinSpread
+replaying CoinSpread
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinLate.olean CoinLate.lean
+'Needle.late_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.eventually_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinLate
+replaying CoinLate
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinModulus.olean CoinModulus.lean
+'Needle.disjoint_residues' depends on axioms: [propext, Quot.sound]
+'Needle.far_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.scale_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinModulus
+replaying CoinModulus
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinWindows.olean CoinWindows.lean
+'Needle.exact_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.windows_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinWindows
+replaying CoinWindows
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinResidue.olean CoinResidue.lean
+'Needle.mod_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mod_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mod_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.mod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinResidue
+replaying CoinResidue
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinTerminal.olean CoinTerminal.lean
+'Needle.terminal_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.terminal_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinTerminal
+replaying CoinTerminal
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinOperator.olean CoinOperator.lean
+'Needle.op_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.op_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.op_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.op_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.op_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.op_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.op_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.first_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.further_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.third_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinOperator
+replaying CoinOperator
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinHybrid.olean CoinHybrid.lean
+'Needle.four_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.third_layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.switch_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.reflection_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinHybrid
+replaying CoinHybrid
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinReflectGap.olean CoinReflectGap.lean
+'Needle.reflected_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinReflectGap
+replaying CoinReflectGap
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinResonance.olean CoinResonance.lean
+'Needle.strip_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.period_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.symmetric_mean_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinResonance
+replaying CoinResonance
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSymPrice.olean CoinSymPrice.lean
+'Needle.span_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.span_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.span_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.long_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.symmetric_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinSymPrice
+replaying CoinSymPrice
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinSaturate.olean CoinSaturate.lean
+'Needle.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.saturation_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.saturation_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.symmetric_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.split_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinSaturate
+replaying CoinSaturate
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinAlong.olean CoinAlong.lean
+'Needle.typical_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.typical_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.typical_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.typical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.symmetric_mean_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needle.symmetric_mean_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinAlong
+replaying CoinAlong
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CoinAll.olean CoinAll.lean
+'Needle.blind_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CoinAll
+replaying CoinAll
+exit 0
++ leanchecker --fresh -v CoinAll
+replaying CoinAll with --fresh
+exit 0
+Checked 311 named theorems in 51 modules, including the aggregate.

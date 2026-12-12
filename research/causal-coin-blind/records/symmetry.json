@@ -1,0 +1,220 @@
+{
+  "analytic_upper": {
+    "checked_t": 694,
+    "every_t_36_to_720": true,
+    "max_threshold_loss": "167804765554352685353002693989070107309851095/182687704666362864775460604089535377456991567872",
+    "rows": [
+      {
+        "T": 361,
+        "every_cut_width": 167,
+        "modulo_risk_upper_ppm": 589,
+        "terminal_modulus": 121,
+        "terminal_width": 363,
+        "threshold_risk_upper_ppm": 343
+      },
+      {
+        "T": 399,
+        "every_cut_width": 176,
+        "modulo_risk_upper_ppm": 972,
+        "terminal_modulus": 134,
+        "terminal_width": 402,
+        "threshold_risk_upper_ppm": 638
+      },
+      {
+        "T": 400,
+        "every_cut_width": 179,
+        "modulo_risk_upper_ppm": 552,
+        "terminal_modulus": 134,
+        "terminal_width": 402,
+        "threshold_risk_upper_ppm": 349
+      },
+      {
+        "T": 625,
+        "every_cut_width": 245,
+        "modulo_risk_upper_ppm": 676,
+        "terminal_modulus": 209,
+        "terminal_width": 627,
+        "threshold_risk_upper_ppm": 431
+      },
+      {
+        "T": 1024,
+        "every_cut_width": 359,
+        "modulo_risk_upper_ppm": 685,
+        "terminal_modulus": 342,
+        "terminal_width": 1026,
+        "threshold_risk_upper_ppm": 396
+      },
+      {
+        "T": 1599,
+        "every_cut_width": 516,
+        "modulo_risk_upper_ppm": 973,
+        "terminal_modulus": 320,
+        "terminal_width": 960,
+        "threshold_risk_upper_ppm": 563
+      },
+      {
+        "T": 1600,
+        "every_cut_width": 519,
+        "modulo_risk_upper_ppm": 736,
+        "terminal_modulus": 321,
+        "terminal_width": 963,
+        "threshold_risk_upper_ppm": 413
+      },
+      {
+        "T": 2500,
+        "every_cut_width": 764,
+        "modulo_risk_upper_ppm": 839,
+        "terminal_modulus": 501,
+        "terminal_width": 1503,
+        "threshold_risk_upper_ppm": 459
+      },
+      {
+        "T": 4096,
+        "every_cut_width": 1191,
+        "modulo_risk_upper_ppm": 818,
+        "terminal_modulus": 586,
+        "terminal_width": 1758,
+        "threshold_risk_upper_ppm": 440
+      },
+      {
+        "T": 10000,
+        "every_cut_width": 2739,
+        "modulo_risk_upper_ppm": 871,
+        "terminal_modulus": 910,
+        "terminal_width": 2730,
+        "threshold_risk_upper_ppm": 456
+      }
+    ]
+  },
+  "resonances": [
+    {
+      "collisions": 1,
+      "distinct_times": 1,
+      "largest_report_gap_upper_ppm": 0,
+      "max_t": 4132,
+      "reflected_TV_upper_ppm": 4521,
+      "width": 1
+    },
+    {
+      "collisions": 10,
+      "distinct_times": 2,
+      "largest_report_gap_upper_ppm": 1,
+      "max_t": 4160,
+      "reflected_TV_upper_ppm": 4510,
+      "width": 4
+    },
+    {
+      "collisions": 45,
+      "distinct_times": 6,
+      "largest_report_gap_upper_ppm": 1,
+      "max_t": 4196,
+      "reflected_TV_upper_ppm": 4500,
+      "width": 9
+    },
+    {
+      "collisions": 136,
+      "distinct_times": 6,
+      "largest_report_gap_upper_ppm": 1,
+      "max_t": 4240,
+      "reflected_TV_upper_ppm": 4485,
+      "width": 16
+    }
+  ],
+  "saturation_t0_to_8": [
+    [
+      "0"
+    ],
+    [
+      "1/8",
+      "0"
+    ],
+    [
+      "1/5",
+      "1/10",
+      "0"
+    ],
+    [
+      "13/56",
+      "5/28",
+      "3/56",
+      "0"
+    ],
+    [
+      "10/41",
+      "91/410",
+      "5/41",
+      "9/410",
+      "0"
+    ],
+    [
+      "121/488",
+      "205/854",
+      "91/488",
+      "15/244",
+      "27/3416",
+      "0"
+    ],
+    [
+      "91/365",
+      "7381/29930",
+      "82/365",
+      "91/730",
+      "9/365",
+      "81/29930",
+      "0"
+    ],
+    [
+      "1093/4376",
+      "33215/133468",
+      "7381/30632",
+      "205/1094",
+      "273/4376",
+      "135/15316",
+      "243/266936",
+      "0"
+    ],
+    [
+      "820/3281",
+      "597871/2395130",
+      "33215/134521",
+      "7381/32810",
+      "410/3281",
+      "819/32810",
+      "405/134521",
+      "729/2395130",
+      "0"
+    ]
+  ],
+  "smooth": {
+    "basis_identities": 14760,
+    "four_bits_numerator": [
+      1,
+      12,
+      -27,
+      0,
+      27,
+      -12,
+      -1
+    ]
+  },
+  "square_scale": [
+    {
+      "T": 386,
+      "collisions": 1,
+      "max_report_gap_upper_ppm": 0,
+      "width": 1
+    },
+    {
+      "T": 1544,
+      "collisions": 3,
+      "max_report_gap_upper_ppm": 1,
+      "width": 2
+    },
+    {
+      "T": 3474,
+      "collisions": 6,
+      "max_report_gap_upper_ppm": 1,
+      "width": 3
+    }
+  ]
+}
