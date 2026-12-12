@@ -1,0 +1,64 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+replaying Period
+leanchecker Period exit 0
+replaying Rates
+leanchecker Rates exit 0
+replaying Annuli
+leanchecker Annuli exit 0
+replaying Geometry
+leanchecker Geometry exit 0
+replaying Growth
+leanchecker Growth exit 0
+replaying Network
+leanchecker Network exit 0
+replaying JoinPaths
+leanchecker JoinPaths exit 0
+replaying Closure
+leanchecker Closure exit 0
+replaying Angles
+leanchecker Angles exit 0
+replaying RotatingLower
+leanchecker RotatingLower exit 0
+replaying ClockMass
+leanchecker ClockMass exit 0
+replaying Experiment
+leanchecker Experiment exit 0
+replaying Capacity
+leanchecker Capacity exit 0
+replaying PhysicalLower
+leanchecker PhysicalLower exit 0
+replaying JointStream
+leanchecker JointStream exit 0
+replaying PeriodicRotation
+leanchecker PeriodicRotation exit 0
+replaying Charges
+leanchecker Charges exit 0
+replaying RecordWidths
+leanchecker RecordWidths exit 0
+replaying Certificates
+leanchecker Certificates exit 0
+replaying Signal
+leanchecker Signal exit 0
+replaying Decision
+leanchecker Decision exit 0
+replaying Costs
+leanchecker Costs exit 0
+replaying Two
+leanchecker Two exit 0
+replaying Lag
+leanchecker Lag exit 0
+replaying LagRecords
+leanchecker LagRecords exit 0
+replaying Affine
+leanchecker Affine exit 0
+replaying Five
+leanchecker Five exit 0
+replaying Obstruction
+leanchecker Obstruction exit 0
+replaying Promise
+leanchecker Promise exit 0
+replaying Exhaustive
+leanchecker Exhaustive exit 0
+replaying AllResults
+leanchecker AllResults exit 0
