@@ -1,0 +1,461 @@
+{
+  "repeated_row_image": [
+    0,
+    3,
+    4,
+    7,
+    8,
+    11,
+    12,
+    15
+  ],
+  "scans": [
+    {
+      "ambient": 0,
+      "binary": {
+        "accepted": 1,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "by_active_width": [
+        {
+          "active": 0,
+          "binary": 1,
+          "binary_optimizers": 1,
+          "max_binary": 1,
+          "max_ternary": 1,
+          "ternary": 1,
+          "ternary_optimizers": 1,
+          "vc_binary": {
+            "0": 1
+          },
+          "vc_ternary": {
+            "0": 1
+          }
+        }
+      ],
+      "nonempty_accounted": 1,
+      "ternary": {
+        "accepted": 1,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "views_of_binary_books_including_empty_coordinate_set": 1
+    },
+    {
+      "ambient": 1,
+      "binary": {
+        "accepted": 3,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "by_active_width": [
+        {
+          "active": 0,
+          "binary": 2,
+          "binary_optimizers": 2,
+          "max_binary": 1,
+          "max_ternary": 1,
+          "ternary": 2,
+          "ternary_optimizers": 2,
+          "vc_binary": {
+            "0": 2
+          },
+          "vc_ternary": {
+            "0": 2
+          }
+        },
+        {
+          "active": 1,
+          "binary": 1,
+          "binary_optimizers": 1,
+          "max_binary": 2,
+          "max_ternary": 2,
+          "ternary": 1,
+          "ternary_optimizers": 1,
+          "vc_binary": {
+            "1": 1
+          },
+          "vc_ternary": {
+            "1": 1
+          }
+        }
+      ],
+      "nonempty_accounted": 3,
+      "ternary": {
+        "accepted": 3,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "views_of_binary_books_including_empty_coordinate_set": 6
+    },
+    {
+      "ambient": 2,
+      "binary": {
+        "accepted": 15,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "by_active_width": [
+        {
+          "active": 0,
+          "binary": 4,
+          "binary_optimizers": 4,
+          "max_binary": 1,
+          "max_ternary": 1,
+          "ternary": 4,
+          "ternary_optimizers": 4,
+          "vc_binary": {
+            "0": 4
+          },
+          "vc_ternary": {
+            "0": 4
+          }
+        },
+        {
+          "active": 1,
+          "binary": 4,
+          "binary_optimizers": 4,
+          "max_binary": 2,
+          "max_ternary": 2,
+          "ternary": 4,
+          "ternary_optimizers": 4,
+          "vc_binary": {
+            "1": 4
+          },
+          "vc_ternary": {
+            "1": 4
+          }
+        },
+        {
+          "active": 2,
+          "binary": 7,
+          "binary_optimizers": 1,
+          "max_binary": 4,
+          "max_ternary": 4,
+          "ternary": 7,
+          "ternary_optimizers": 1,
+          "vc_binary": {
+            "1": 6,
+            "2": 1
+          },
+          "vc_ternary": {
+            "1": 6,
+            "2": 1
+          }
+        }
+      ],
+      "nonempty_accounted": 15,
+      "ternary": {
+        "accepted": 15,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "views_of_binary_books_including_empty_coordinate_set": 60
+    },
+    {
+      "ambient": 3,
+      "binary": {
+        "accepted": 255,
+        "disqualified_including_supersets": 0,
+        "first_rejections": 0
+      },
+      "by_active_width": [
+        {
+          "active": 0,
+          "binary": 8,
+          "binary_optimizers": 8,
+          "max_binary": 1,
+          "max_ternary": 1,
+          "ternary": 8,
+          "ternary_optimizers": 8,
+          "vc_binary": {
+            "0": 8
+          },
+          "vc_ternary": {
+            "0": 8
+          }
+        },
+        {
+          "active": 1,
+          "binary": 12,
+          "binary_optimizers": 12,
+          "max_binary": 2,
+          "max_ternary": 2,
+          "ternary": 12,
+          "ternary_optimizers": 12,
+          "vc_binary": {
+            "1": 12
+          },
+          "vc_ternary": {
+            "1": 12
+          }
+        },
+        {
+          "active": 2,
+          "binary": 42,
+          "binary_optimizers": 6,
+          "max_binary": 4,
+          "max_ternary": 4,
+          "ternary": 42,
+          "ternary_optimizers": 6,
+          "vc_binary": {
+            "1": 36,
+            "2": 6
+          },
+          "vc_ternary": {
+            "1": 36,
+            "2": 6
+          }
+        },
+        {
+          "active": 3,
+          "binary": 193,
+          "binary_optimizers": 1,
+          "max_binary": 8,
+          "max_ternary": 4,
+          "ternary": 58,
+          "ternary_optimizers": 30,
+          "vc_binary": {
+            "1": 68,
+            "2": 124,
+            "3": 1
+          },
+          "vc_ternary": {
+            "1": 52,
+            "2": 6
+          }
+        }
+      ],
+      "nonempty_accounted": 255,
+      "ternary": {
+        "accepted": 120,
+        "disqualified_including_supersets": 135,
+        "first_rejections": 65
+      },
+      "views_of_binary_books_including_empty_coordinate_set": 2040
+    },
+    {
+      "ambient": 4,
+      "binary": {
+        "accepted": 2828,
+        "disqualified_including_supersets": 62707,
+        "first_rejections": 4753
+      },
+      "by_active_width": [
+        {
+          "active": 0,
+          "binary": 16,
+          "binary_optimizers": 16,
+          "max_binary": 1,
+          "max_ternary": 1,
+          "ternary": 16,
+          "ternary_optimizers": 16,
+          "vc_binary": {
+            "0": 16
+          },
+          "vc_ternary": {
+            "0": 16
+          }
+        },
+        {
+          "active": 1,
+          "binary": 32,
+          "binary_optimizers": 32,
+          "max_binary": 2,
+          "max_ternary": 2,
+          "ternary": 32,
+          "ternary_optimizers": 32,
+          "vc_binary": {
+            "1": 32
+          },
+          "vc_ternary": {
+            "1": 32
+          }
+        },
+        {
+          "active": 2,
+          "binary": 168,
+          "binary_optimizers": 24,
+          "max_binary": 4,
+          "max_ternary": 4,
+          "ternary": 168,
+          "ternary_optimizers": 24,
+          "vc_binary": {
+            "1": 144,
+            "2": 24
+          },
+          "vc_ternary": {
+            "1": 144,
+            "2": 24
+          }
+        },
+        {
+          "active": 3,
+          "binary": 1544,
+          "binary_optimizers": 8,
+          "max_binary": 8,
+          "max_ternary": 4,
+          "ternary": 464,
+          "ternary_optimizers": 240,
+          "vc_binary": {
+            "1": 544,
+            "2": 992,
+            "3": 8
+          },
+          "vc_ternary": {
+            "1": 416,
+            "2": 48
+          }
+        },
+        {
+          "active": 4,
+          "binary": 1068,
+          "binary_optimizers": 104,
+          "max_binary": 6,
+          "max_ternary": 5,
+          "ternary": 628,
+          "ternary_optimizers": 192,
+          "vc_binary": {
+            "1": 600,
+            "2": 468
+          },
+          "vc_ternary": {
+            "1": 600,
+            "2": 28
+          }
+        }
+      ],
+      "nonempty_accounted": 65535,
+      "orbits": {
+        "group_size": 384,
+        "slab": 96,
+        "slab_two_coordinate_image_size": 3,
+        "three_diagonals": 8,
+        "total": 104
+      },
+      "ternary": {
+        "accepted": 1308,
+        "disqualified_including_supersets": 64227,
+        "first_rejections": 2680
+      },
+      "views_of_binary_books_including_empty_coordinate_set": 45248
+    },
+    {
+      "ambient": 5,
+      "binary": {
+        "accepted": 27848,
+        "disqualified_including_supersets": 4294939447,
+        "first_rejections": 146756
+      },
+      "by_active_width": [
+        {
+          "active": 0,
+          "binary": 32,
+          "binary_optimizers": 32,
+          "max_binary": 1,
+          "max_ternary": 1,
+          "ternary": 32,
+          "ternary_optimizers": 32,
+          "vc_binary": {
+            "0": 32
+          },
+          "vc_ternary": {
+            "0": 32
+          }
+        },
+        {
+          "active": 1,
+          "binary": 80,
+          "binary_optimizers": 80,
+          "max_binary": 2,
+          "max_ternary": 2,
+          "ternary": 80,
+          "ternary_optimizers": 80,
+          "vc_binary": {
+            "1": 80
+          },
+          "vc_ternary": {
+            "1": 80
+          }
+        },
+        {
+          "active": 2,
+          "binary": 560,
+          "binary_optimizers": 80,
+          "max_binary": 4,
+          "max_ternary": 4,
+          "ternary": 560,
+          "ternary_optimizers": 80,
+          "vc_binary": {
+            "1": 480,
+            "2": 80
+          },
+          "vc_ternary": {
+            "1": 480,
+            "2": 80
+          }
+        },
+        {
+          "active": 3,
+          "binary": 7720,
+          "binary_optimizers": 40,
+          "max_binary": 8,
+          "max_ternary": 4,
+          "ternary": 2320,
+          "ternary_optimizers": 1200,
+          "vc_binary": {
+            "1": 2720,
+            "2": 4960,
+            "3": 40
+          },
+          "vc_ternary": {
+            "1": 2080,
+            "2": 240
+          }
+        },
+        {
+          "active": 4,
+          "binary": 10680,
+          "binary_optimizers": 1040,
+          "max_binary": 6,
+          "max_ternary": 5,
+          "ternary": 6280,
+          "ternary_optimizers": 1920,
+          "vc_binary": {
+            "1": 6000,
+            "2": 4680
+          },
+          "vc_ternary": {
+            "1": 6000,
+            "2": 280
+          }
+        },
+        {
+          "active": 5,
+          "binary": 8776,
+          "binary_optimizers": 1920,
+          "max_binary": 6,
+          "max_ternary": 6,
+          "ternary": 8776,
+          "ternary_optimizers": 1920,
+          "vc_binary": {
+            "1": 8656,
+            "2": 120
+          },
+          "vc_ternary": {
+            "1": 8656,
+            "2": 120
+          }
+        }
+      ],
+      "nonempty_accounted": 4294967295,
+      "ternary": {
+        "accepted": 18048,
+        "disqualified_including_supersets": 4294949247,
+        "first_rejections": 92516
+      },
+      "views_of_binary_books_including_empty_coordinate_set": 891136
+    }
+  ]
+}
