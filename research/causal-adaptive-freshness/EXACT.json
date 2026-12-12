@@ -1,0 +1,450 @@
+{
+  "channel": {
+    "advantage_grid": "0,1/16,...,1/2",
+    "report_maps_checked": 144
+  },
+  "paid_controller": {
+    "both_question_branches_counted_with_multiplicity": 779341824,
+    "grid_cells": 58,
+    "joint_precommit_histograms_sha256": "1da412cad8e7becff3b6d9cb3f8610962d9128e221c874d7208bad4443b18410",
+    "literal_selector_scores": 356352,
+    "no_sign_tables_directly_scanned": 601344,
+    "policy_tables_per_first_question_per_cell": 6718464,
+    "samples": [
+      {
+        "cost": "0",
+        "no_sign": "1",
+        "oblivious": "1",
+        "pareto_total_guard": [
+          [
+            "1",
+            "1/2"
+          ]
+        ],
+        "rho": "1/2"
+      },
+      {
+        "cost": "1/8",
+        "no_sign": "7/8",
+        "oblivious": "1",
+        "pareto_total_guard": [
+          [
+            "7/8",
+            "3/8"
+          ]
+        ],
+        "rho": "1/2"
+      },
+      {
+        "cost": "1/4",
+        "no_sign": "3/4",
+        "oblivious": "1",
+        "pareto_total_guard": [
+          [
+            "3/4",
+            "1/4"
+          ]
+        ],
+        "rho": "1/2"
+      },
+      {
+        "cost": "3/8",
+        "no_sign": "5/8",
+        "oblivious": "1",
+        "pareto_total_guard": [
+          [
+            "3/4",
+            "0"
+          ],
+          [
+            "5/8",
+            "1/8"
+          ]
+        ],
+        "rho": "1/2"
+      },
+      {
+        "cost": "1/2",
+        "no_sign": "1/2",
+        "oblivious": "1",
+        "pareto_total_guard": [
+          [
+            "3/4",
+            "0"
+          ]
+        ],
+        "rho": "1/2"
+      }
+    ]
+  },
+  "restricted_access": [
+    {
+      "adaptive_hits": "1",
+      "dp_states": 26,
+      "extractable": true,
+      "frontier_size": 17,
+      "horizon": 2,
+      "rule": 0,
+      "tests": [
+        170,
+        204,
+        240
+      ]
+    },
+    {
+      "adaptive_hits": "3/2",
+      "dp_states": 53,
+      "extractable": true,
+      "frontier_size": 121,
+      "horizon": 3,
+      "rule": 0,
+      "tests": [
+        170,
+        204,
+        240
+      ]
+    },
+    {
+      "adaptive_hits": "1",
+      "dp_states": 19,
+      "extractable": true,
+      "frontier_size": 1,
+      "horizon": 2,
+      "rule": 1,
+      "tests": [
+        170,
+        204,
+        240
+      ]
+    },
+    {
+      "adaptive_hits": "3/2",
+      "dp_states": 27,
+      "extractable": true,
+      "frontier_size": 1,
+      "horizon": 3,
+      "rule": 1,
+      "tests": [
+        170,
+        204,
+        240
+      ]
+    },
+    {
+      "adaptive_hits": "1",
+      "dp_states": 77,
+      "extractable": true,
+      "frontier_size": 17,
+      "horizon": 2,
+      "rule": 2,
+      "tests": [
+        170,
+        204,
+        240
+      ]
+    },
+    {
+      "adaptive_hits": "11/8",
+      "dp_states": 200,
+      "extractable": false,
+      "frontier_size": 861,
+      "horizon": 3,
+      "rule": 2,
+      "tests": [
+        170,
+        204,
+        240
+      ]
+    },
+    {
+      "adaptive_hits": "1",
+      "dp_states": 34,
+      "extractable": true,
+      "frontier_size": 17,
+      "horizon": 2,
+      "rule": 0,
+      "tests": [
+        170,
+        204,
+        240,
+        60
+      ]
+    },
+    {
+      "adaptive_hits": "3/2",
+      "dp_states": 67,
+      "extractable": true,
+      "frontier_size": 121,
+      "horizon": 3,
+      "rule": 0,
+      "tests": [
+        170,
+        204,
+        240,
+        60
+      ]
+    },
+    {
+      "adaptive_hits": "1",
+      "dp_states": 33,
+      "extractable": true,
+      "frontier_size": 1,
+      "horizon": 2,
+      "rule": 1,
+      "tests": [
+        170,
+        204,
+        240,
+        60
+      ]
+    },
+    {
+      "adaptive_hits": "3/2",
+      "dp_states": 62,
+      "extractable": true,
+      "frontier_size": 65,
+      "horizon": 3,
+      "rule": 1,
+      "tests": [
+        170,
+        204,
+        240,
+        60
+      ]
+    },
+    {
+      "adaptive_hits": "1",
+      "dp_states": 114,
+      "extractable": true,
+      "frontier_size": 17,
+      "horizon": 2,
+      "rule": 2,
+      "tests": [
+        170,
+        204,
+        240,
+        60
+      ]
+    },
+    {
+      "adaptive_hits": "3/2",
+      "dp_states": 334,
+      "extractable": true,
+      "frontier_size": 121,
+      "horizon": 3,
+      "rule": 2,
+      "tests": [
+        170,
+        204,
+        240,
+        60
+      ]
+    }
+  ],
+  "weighted_seed": [
+    {
+      "adaptive": "1/2",
+      "adaptive_optimal_tables": 4,
+      "oblivious": "1/2",
+      "precommitted_optimal_tables": 12,
+      "tables_per_first_question": 32,
+      "weights": [
+        1
+      ]
+    },
+    {
+      "adaptive": "3/4",
+      "adaptive_optimal_tables": 48,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 72,
+      "tables_per_first_question": 1024,
+      "weights": [
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "5/6",
+      "adaptive_optimal_tables": 480,
+      "oblivious": "5/6",
+      "precommitted_optimal_tables": 4920,
+      "tables_per_first_question": 32768,
+      "weights": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "1",
+      "adaptive_optimal_tables": 1536,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 29400,
+      "tables_per_first_question": 1048576,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "9/10",
+      "adaptive_optimal_tables": 164160,
+      "oblivious": "9/10",
+      "precommitted_optimal_tables": 2933280,
+      "tables_per_first_question": 33554432,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "11/12",
+      "adaptive_optimal_tables": 3149280,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 17075520,
+      "tables_per_first_question": 1073741824,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "13/14",
+      "adaptive_optimal_tables": 57153600,
+      "oblivious": "13/14",
+      "precommitted_optimal_tables": 2026904880,
+      "tables_per_first_question": 34359738368,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "1",
+      "adaptive_optimal_tables": 117573120,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 11594583000,
+      "tables_per_first_question": 1099511627776,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "adaptive": "1",
+      "adaptive_optimal_tables": 1536,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 135000,
+      "tables_per_first_question": 33554432,
+      "weights": [
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "adaptive": "7/8",
+      "adaptive_optimal_tables": 16,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 1800,
+      "tables_per_first_question": 1048576,
+      "weights": [
+        1,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "adaptive": "9/10",
+      "adaptive_optimal_tables": 76,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 1352,
+      "tables_per_first_question": 1048576,
+      "weights": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "adaptive": "11/12",
+      "adaptive_optimal_tables": 584,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 1352,
+      "tables_per_first_question": 1048576,
+      "weights": [
+        2,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "adaptive": "7/8",
+      "adaptive_optimal_tables": 2592,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 40328,
+      "tables_per_first_question": 33554432,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "adaptive": "7/8",
+      "adaptive_optimal_tables": 1088,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 2312,
+      "tables_per_first_question": 1048576,
+      "weights": [
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "adaptive": "19/20",
+      "adaptive_optimal_tables": 2359296,
+      "oblivious": "1",
+      "precommitted_optimal_tables": 121716096,
+      "tables_per_first_question": 34359738368,
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}
