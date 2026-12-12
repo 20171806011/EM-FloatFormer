@@ -1,0 +1,152 @@
+{
+  "catalog": [
+    {
+      "D_at_test": "10801/14400",
+      "mesh": "1/5",
+      "occupancies": 45,
+      "s": 2
+    },
+    {
+      "D_at_test": "110593/124416",
+      "mesh": "1/12",
+      "occupancies": 451,
+      "s": 3
+    },
+    {
+      "D_at_test": "552961/589824",
+      "mesh": "1/32",
+      "occupancies": 4580,
+      "s": 4
+    }
+  ],
+  "direct": {
+    "clipped_members_cases": 7,
+    "paired_policies": 328,
+    "root_stops": 829,
+    "uniform_policies": 483
+  },
+  "greedy_steps": 51440,
+  "profiles": {
+    "odd_full": 178,
+    "profiles": 2148,
+    "roundings": 6444
+  },
+  "threshold": {
+    "enter": 396,
+    "stop": 72
+  },
+  "uniform": [
+    {
+      "N": 2,
+      "free_D": "3/4",
+      "profiles": 6,
+      "repriced_D": "1729/2304",
+      "s": 2
+    },
+    {
+      "N": 2,
+      "free_D": "1",
+      "profiles": 10,
+      "repriced_D": "10157/10368",
+      "s": 3
+    },
+    {
+      "N": 4,
+      "free_D": "3/4",
+      "profiles": 15,
+      "repriced_D": "6913/9216",
+      "s": 2
+    },
+    {
+      "N": 4,
+      "free_D": "9/10",
+      "profiles": 35,
+      "repriced_D": "18599/20736",
+      "s": 3
+    },
+    {
+      "N": 4,
+      "free_D": "15/16",
+      "profiles": 70,
+      "repriced_D": "8641/9216",
+      "s": 4
+    },
+    {
+      "N": 4,
+      "free_D": "1",
+      "profiles": 126,
+      "repriced_D": "57187/57600",
+      "s": 5
+    },
+    {
+      "N": 6,
+      "free_D": "3/4",
+      "profiles": 28,
+      "repriced_D": "15553/20736",
+      "s": 2
+    },
+    {
+      "N": 6,
+      "free_D": "8/9",
+      "profiles": 84,
+      "repriced_D": "27649/31104",
+      "s": 3
+    },
+    {
+      "N": 6,
+      "free_D": "17/18",
+      "profiles": 210,
+      "repriced_D": "19537/20736",
+      "s": 4
+    },
+    {
+      "N": 6,
+      "free_D": "26/27",
+      "profiles": 462,
+      "repriced_D": "748231/777600",
+      "s": 5
+    },
+    {
+      "N": 6,
+      "free_D": "35/36",
+      "profiles": 924,
+      "repriced_D": "20161/20736",
+      "s": 6
+    },
+    {
+      "N": 8,
+      "free_D": "3/4",
+      "profiles": 45,
+      "repriced_D": "27649/36864",
+      "s": 2
+    },
+    {
+      "N": 8,
+      "free_D": "25/28",
+      "profiles": 165,
+      "repriced_D": "776807/870912",
+      "s": 3
+    },
+    {
+      "N": 8,
+      "free_D": "15/16",
+      "profiles": 495,
+      "repriced_D": "34561/36864",
+      "s": 4
+    },
+    {
+      "N": 8,
+      "free_D": "27/28",
+      "profiles": 1287,
+      "repriced_D": "776719/806400",
+      "s": 5
+    },
+    {
+      "N": 8,
+      "free_D": "39/40",
+      "profiles": 3003,
+      "repriced_D": "3367/3456",
+      "s": 6
+    }
+  ]
+}
