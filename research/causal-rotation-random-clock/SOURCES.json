@@ -1,0 +1,50 @@
+{
+  "repo": "20171806011/EM-FloatFormer",
+  "read": [
+    {
+      "commit": "a0344247eee08634210e6edacb76aae55e3b0156",
+      "path": "research/causal-rotation-round4/README.md",
+      "blob": "df9111452c1c8f47f1f73fc795de8eb7a0e99bdc"
+    },
+    {
+      "commit": "a0344247eee08634210e6edacb76aae55e3b0156",
+      "path": "research/causal-rotation-round4/MODEL.md",
+      "blob": "abaa7b6557f4fd9dfc64d2b65f960de9f4ad9d3e"
+    },
+    {
+      "commit": "f93058929528a759cc1eace70021a02bd40e4f97",
+      "path": "research/causal-rotation-round4-lower/README.md",
+      "blob": "1dec197052485111b8c59f4f4723995fb1b71c01"
+    },
+    {
+      "commit": "a2ce623070ac5b0777268abb78773645774849c9",
+      "path": "research/causal-rotation-round4-upper/README.md",
+      "blob": "dcfc88410a24f98ee702a788e9d3a648a31c66ee"
+    },
+    {
+      "commit": "0b5e17f61d044e33d808f2d617b9f9efe6bf33a0",
+      "path": "research/causal-sufficiency-randomness-cuts/README.md",
+      "blob": "d1609a17ce1b88cc8ca0798a8642fabedda7864d"
+    },
+    {
+      "commit": "b4454ee4197bd8a9852fa47f645abcd750d29d7f",
+      "path": "research/causal-rotation-round3-risk/README.md",
+      "blob": "f5455df210aa7816ad5cc825619e8b793df2f039"
+    },
+    {
+      "commit": "f23bb0b1f672efca787e19121297ede81ddc30a7",
+      "path": "research/causal-active-risk-region/README.md",
+      "blob": "f0cc8e73509b5f3dacf85cc5a07c2632ffe6a44d"
+    },
+    {
+      "commit": "e5ce95b5545830fa8e759c2bc9b921bc1b5bc073",
+      "path": "research/causal-sufficiency-risk-frontier/README.md",
+      "blob": "c68d63cc9f331b6e8ac411a04902bf1e2c0c7cca"
+    },
+    {
+      "commit": "ae22fc578ffdb304a1a82a9a11d1bdc723733786",
+      "path": "research/m8_randomized_audit/README.md",
+      "blob": "a1f91a7111343286cfb7c0f1dbfe609ad29a4a2e"
+    }
+  ]
+}

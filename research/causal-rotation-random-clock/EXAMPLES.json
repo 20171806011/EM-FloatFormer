@@ -1,0 +1,100 @@
+{
+  "complete_distributions": [
+    {
+      "T": 2,
+      "bad_seeds_any_test": 0,
+      "states_by_date": [
+        1,
+        2,
+        2
+      ],
+      "target": [
+        "79/210",
+        "2/35"
+      ],
+      "total_seeds": 16
+    },
+    {
+      "T": 6,
+      "bad_seeds_any_test": 0,
+      "states_by_date": [
+        1,
+        4,
+        9,
+        16,
+        25,
+        25,
+        25
+      ],
+      "target": [
+        "-94627/787500",
+        "6947/65625"
+      ],
+      "total_seeds": 2176782336
+    }
+  ],
+  "exact_surd_floors": 5400,
+  "exposed_seed": {
+    "T": 786,
+    "coin_rows": 786,
+    "eligible_dates": 786,
+    "examples": [
+      {
+        "first_residue": 394,
+        "mode": "up",
+        "signed_error_in_mesh_units": "785"
+      },
+      {
+        "first_residue": 440890,
+        "mode": "down",
+        "signed_error_in_mesh_units": "-785"
+      },
+      {
+        "first_residue": 440890,
+        "mode": "down",
+        "signed_error_in_mesh_units": "-393"
+      },
+      {
+        "first_residue": 441086,
+        "mode": "down",
+        "signed_error_in_mesh_units": "-785/2"
+      },
+      {
+        "first_residue": 394,
+        "mode": "up",
+        "signed_error_in_mesh_units": "1219/3"
+      }
+    ],
+    "failure_for_every_exposed_seed_of_this_machine": true,
+    "min_squared_error_over_eps_squared": "24649/12576",
+    "strict_period": 441282
+  },
+  "fixed_history": {
+    "T": 122,
+    "all_down_error_squared_over_eps_squared": "12321/12200",
+    "bad_ups": [
+      0
+    ],
+    "cutoff": 111,
+    "failure_probability": "(11/122)^122",
+    "strict_period": 27172,
+    "target_1_in_mesh_units": 51,
+    "ups_counts": 123
+  },
+  "minimality": {
+    "first_nonzero_failure_for_this_machine": 122,
+    "first_universally_defeated_exposed_seed_for_this_machine": 786,
+    "nearest_rounding_fraction_bins": 618,
+    "record_horizons_through_786": [
+      2,
+      6,
+      14,
+      20,
+      34,
+      88,
+      122,
+      332,
+      786
+    ]
+  }
+}
