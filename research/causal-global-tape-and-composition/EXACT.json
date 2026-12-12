@@ -1,0 +1,138 @@
+{
+  "examples": [
+    {
+      "L": 306783378,
+      "M": 184698,
+      "N": 1661,
+      "T": 307152784,
+      "W": 2147483648,
+      "bit_checks": [
+        {
+          "d": 1,
+          "det_bits": 32,
+          "iid_bits": 31
+        },
+        {
+          "d": 2,
+          "det_bits": 62,
+          "iid_bits": 62
+        },
+        {
+          "d": 3,
+          "det_bits": 93,
+          "iid_bits": 93
+        },
+        {
+          "d": 8,
+          "det_bits": 248,
+          "iid_bits": 248
+        },
+        {
+          "d": 31,
+          "det_bits": 961,
+          "iid_bits": 961
+        },
+        {
+          "d": 64,
+          "det_bits": 1984,
+          "iid_bits": 1984
+        },
+        {
+          "d": 1000,
+          "det_bits": 31000,
+          "iid_bits": 31000
+        }
+      ],
+      "m": 7,
+      "n": 369399,
+      "pair_deterministic_upper": 4611686014132436993,
+      "pair_exact_iid": 4611686014132420610,
+      "r": 369396,
+      "solo_deterministic_lower": 2147483650,
+      "solo_deterministic_upper": 2147483697
+    },
+    {
+      "L": 153391689,
+      "M": 92349,
+      "N": 1661,
+      "T": 153576397,
+      "W": 1073741825,
+      "bit_checks": [
+        {
+          "d": 1,
+          "det_bits": 31,
+          "iid_bits": 31
+        },
+        {
+          "d": 2,
+          "det_bits": 61,
+          "iid_bits": 61
+        },
+        {
+          "d": 3,
+          "det_bits": 91,
+          "iid_bits": 91
+        },
+        {
+          "d": 8,
+          "det_bits": 241,
+          "iid_bits": 241
+        },
+        {
+          "d": 31,
+          "det_bits": 931,
+          "iid_bits": 931
+        },
+        {
+          "d": 64,
+          "det_bits": 1921,
+          "iid_bits": 1921
+        },
+        {
+          "d": 1000,
+          "det_bits": 30001,
+          "iid_bits": 30001
+        }
+      ],
+      "m": 7,
+      "n": 184701,
+      "pair_deterministic_upper": 1152921504606863360,
+      "pair_exact_iid": 1152921504606846977,
+      "r": 184698,
+      "solo_deterministic_lower": 1073741827,
+      "solo_deterministic_upper": 1073741874
+    }
+  ],
+  "full": {
+    "L": 3,
+    "algorithms_per_pair": 2,
+    "aligned_cut": 10,
+    "boot_width": 65,
+    "broadcast_only": "000000001000",
+    "d": 2,
+    "full_word_tape_pairs": 16777216,
+    "independent_only": "000000001100",
+    "m": 2,
+    "n": 1,
+    "p_one_fifth_broadcast": "134464/390625",
+    "p_one_fifth_independent": "59536/390625",
+    "physical_length": 12,
+    "queue_width": 50,
+    "simultaneous_broadcast": 496,
+    "simultaneous_independent": 784,
+    "tapes": 4096,
+    "words": 4096
+  },
+  "saturated": {
+    "L": 4,
+    "aligned_cut": 82,
+    "boot_width": 97,
+    "d": 2,
+    "m": 2,
+    "n": 3,
+    "physical_length": 18,
+    "queue_width": 82,
+    "words": 262144
+  },
+  "window_intersections": 3072
+}
