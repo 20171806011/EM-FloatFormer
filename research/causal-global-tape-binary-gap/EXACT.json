@@ -1,0 +1,112 @@
+{
+  "compressed": {
+    "L": 11393,
+    "T": 11409,
+    "W": 11395,
+    "color_sha256": "31ff5e07090872b1515efa0543701f44bdd839079e82a8b1c39b6333c4547e0b",
+    "distinct_windows": 11393,
+    "first_nonshortcut_bright": 11394,
+    "floor_success_times_10e12": 990000251772,
+    "n": 15,
+    "p": "1/1719",
+    "suffix_counts": {
+      "13": 11395,
+      "14": 11395,
+      "15": 11395
+    },
+    "window_size": 14
+  },
+  "cut_comparisons": {
+    "balanced_sufficient_last": 319,
+    "limiting_family_first": 760,
+    "ring_minimum_under_three_cuts": 11395
+  },
+  "exhaustive": {
+    "L": 5,
+    "W": 7,
+    "commuting_permutations": 1,
+    "good_tapes": 62,
+    "n": 5,
+    "normalized_table_initial_pairs": 35280,
+    "normalized_triples_ruled_out": 4515840,
+    "residual_counts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      7,
+      7,
+      6,
+      4,
+      2
+    ],
+    "success_at_p_one_fifth": "2151424/9765625",
+    "tapes": 2048,
+    "words": 2048
+  },
+  "marker": [
+    {
+      "L": 24,
+      "T": 50,
+      "W": 26,
+      "color_sha256": "6f794e8bcb3e953d29302cf4e6f157cdaac101fbed294db126e891b7b061c157",
+      "distinct_windows": 24,
+      "first_nonshortcut_bright": 25,
+      "n": 25,
+      "suffix_counts": {
+        "23": 26,
+        "24": 26,
+        "25": 26
+      },
+      "window_size": 17
+    },
+    {
+      "L": 91,
+      "T": 138,
+      "W": 93,
+      "color_sha256": "831d2cc4df5c199604d37cb3941301c2cd10ea8ba11dcc6fa0cd43347beb4fb6",
+      "distinct_windows": 91,
+      "first_nonshortcut_bright": 92,
+      "n": 46,
+      "suffix_counts": {
+        "44": 93,
+        "45": 93,
+        "46": 93
+      },
+      "window_size": 27
+    },
+    {
+      "L": 609,
+      "T": 671,
+      "W": 611,
+      "color_sha256": "99ffa413b51fa9c0c63b2c57d05ae8af215dae8b85368469d80f455326871f5b",
+      "distinct_windows": 609,
+      "first_nonshortcut_bright": 610,
+      "n": 61,
+      "suffix_counts": {
+        "59": 611,
+        "60": 611,
+        "61": 611
+      },
+      "window_size": 59
+    },
+    {
+      "L": 2419,
+      "T": 2541,
+      "W": 2421,
+      "color_sha256": "b53d5a5e41119a556e965bc86ba145f62b75f32f4f3e7f4935c12a9211e8ed00",
+      "distinct_windows": 2419,
+      "first_nonshortcut_bright": 2420,
+      "n": 121,
+      "suffix_counts": {
+        "119": 2421,
+        "120": 2421,
+        "121": 2421
+      },
+      "window_size": 119
+    }
+  ]
+}
