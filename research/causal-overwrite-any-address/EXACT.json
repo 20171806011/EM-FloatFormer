@@ -1,0 +1,269 @@
+{
+  "all_fiber_search": [
+    {
+      "d": 0,
+      "rows": [
+        {
+          "checked_per_width": [
+            1
+          ],
+          "r": 0,
+          "width": 1,
+          "witness": [
+            [
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "rows": [
+        {
+          "checked_per_width": [
+            2,
+            1
+          ],
+          "r": 0,
+          "width": 2,
+          "witness": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "checked_per_width": [
+            3
+          ],
+          "r": 1,
+          "width": 1,
+          "witness": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "rows": [
+        {
+          "checked_per_width": [
+            8,
+            7
+          ],
+          "r": 0,
+          "width": 2,
+          "witness": [
+            [
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "checked_per_width": [
+            13,
+            12
+          ],
+          "r": 1,
+          "width": 2,
+          "witness": [
+            [
+              0
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "checked_per_width": [
+            15
+          ],
+          "r": 2,
+          "width": 1,
+          "witness": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "rows": [
+        {
+          "checked_per_width": [
+            128,
+            8128,
+            341376,
+            4262
+          ],
+          "r": 0,
+          "width": 4,
+          "witness": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              4,
+              6
+            ],
+            [
+              3,
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "checked_per_width": [
+            165,
+            488
+          ],
+          "r": 1,
+          "width": 2,
+          "witness": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ]
+        },
+        {
+          "checked_per_width": [
+            239,
+            709
+          ],
+          "r": 2,
+          "width": 2,
+          "witness": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ]
+        },
+        {
+          "checked_per_width": [
+            255
+          ],
+          "r": 3,
+          "width": 1,
+          "witness": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "constructions": {
+    "all_write_checks": 59384,
+    "query_checks": 4097
+  },
+  "three_labels_d4_r1": [
+    {
+      "partial_covers": 6661,
+      "possible": false,
+      "zero_paths": [
+        1
+      ]
+    },
+    {
+      "partial_covers": 5,
+      "possible": false,
+      "zero_paths": [
+        1,
+        1
+      ]
+    },
+    {
+      "partial_covers": 329,
+      "possible": false,
+      "zero_paths": [
+        1,
+        2
+      ]
+    },
+    {
+      "partial_covers": 1,
+      "possible": false,
+      "zero_paths": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "partial_covers": 1,
+      "possible": false,
+      "zero_paths": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "partial_covers": 1,
+      "possible": false,
+      "zero_paths": [
+        1,
+        2,
+        4
+      ]
+    }
+  ],
+  "two_slot_two_label_maps": {
+    "free": 1024,
+    "free_independent_of_new": 64,
+    "other_only": 16,
+    "target_only": 0
+  }
+}
