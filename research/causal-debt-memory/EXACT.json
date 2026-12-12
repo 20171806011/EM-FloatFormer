@@ -1,0 +1,36 @@
+{
+  "construction": {
+    "branches_including_none": 819562,
+    "cases": 1717,
+    "input_runs": 134443
+  },
+  "physical_grid": {
+    "absorption_cases": 497,
+    "cases": 1821,
+    "discount_cases": 195,
+    "dp_states": 21170,
+    "infeasible": 322,
+    "summed_distinct_groups": 11242
+  },
+  "restricted": {
+    "cases": 4927,
+    "nonempty_families": 119,
+    "pair_sharing_cases": 1130
+  },
+  "scale": {
+    "center_q_cases": 14632,
+    "constructed_large_boards": 53,
+    "hundred_bits": [
+      6,
+      7,
+      8,
+      97
+    ],
+    "hundred_labels": [
+      53,
+      102,
+      150,
+      100891344545564193334812497256
+    ]
+  }
+}
