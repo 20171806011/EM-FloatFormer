@@ -1,0 +1,65 @@
+{
+  "codebooks": [
+    {
+      "chain": 1,
+      "m": 0,
+      "maximum": 1,
+      "tested": 1
+    },
+    {
+      "chain": 3,
+      "m": 1,
+      "maximum": 2,
+      "tested": 3
+    },
+    {
+      "chain": 14,
+      "m": 2,
+      "maximum": 4,
+      "rectangle": 1,
+      "tested": 15
+    },
+    {
+      "chain": 108,
+      "m": 3,
+      "maximum": 4,
+      "neither": 135,
+      "rectangle": 12,
+      "tested": 255
+    },
+    {
+      "chain": 1208,
+      "m": 4,
+      "maximum": 5,
+      "neither": 64227,
+      "rectangle": 100,
+      "tested": 65535
+    }
+  ],
+  "planted": [
+    {
+      "bad_triples": 8,
+      "deadlines": {
+        "6/5/5": 8
+      },
+      "m": 3,
+      "replay_age_checks": 832
+    },
+    {
+      "bad_triples": 160,
+      "deadlines": {
+        "7/6/6": 64,
+        "8/7/7": 96
+      },
+      "m": 4,
+      "replay_age_checks": 41472
+    }
+  ],
+  "two_hint_relation": {
+    "endpoint_advantage": 2240,
+    "one_harm_advantage": 2240,
+    "overlap": 58975,
+    "processes": 65025,
+    "universal_book": 4248
+  }
+}
