@@ -1,0 +1,133 @@
+{
+  "arithmetic": [
+    {
+      "L": 4634487,
+      "M": 3047,
+      "N": 1521,
+      "T": 4640585,
+      "W": 9268976,
+      "deterministic_lower": 9268977,
+      "deterministic_upper": 9268980,
+      "k": 0,
+      "m": 2,
+      "n": 6096
+    },
+    {
+      "L": 16209297,
+      "M": 10657,
+      "N": 1521,
+      "T": 16230621,
+      "W": 113465081,
+      "deterministic_lower": 113465083,
+      "deterministic_upper": 113465130,
+      "k": 1,
+      "m": 7,
+      "n": 21317
+    },
+    {
+      "L": 37043955,
+      "M": 24355,
+      "N": 1521,
+      "T": 37092685,
+      "W": 592703282,
+      "deterministic_lower": 592703285,
+      "deterministic_upper": 592703538,
+      "k": 2,
+      "m": 16,
+      "n": 48714
+    },
+    {
+      "L": 537075747,
+      "M": 353107,
+      "N": 1521,
+      "T": 537782205,
+      "W": 124601573306,
+      "deterministic_lower": 124601573317,
+      "deterministic_upper": 124601627130,
+      "k": 10,
+      "m": 232,
+      "n": 706226
+    },
+    {
+      "L": 46998363087,
+      "M": 30899647,
+      "N": 1521,
+      "T": 47060182785,
+      "W": 954160767392276,
+      "deterministic_lower": 954160767392377,
+      "deterministic_upper": 954161179563480,
+      "k": 100,
+      "m": 20302,
+      "n": 61799396
+    }
+  ],
+  "compact": {
+    "L": 14450,
+    "T": 14476,
+    "W": 101152,
+    "color_sha256_ascii": "2d44c49facf2288b0dbc16baa1ec3743526bc31149bad75b7c2d846fe2df18ff",
+    "deterministic_lower": 101154,
+    "deterministic_upper": 101201,
+    "distinct_windows": 101150,
+    "first_late_bright": 14457,
+    "floor_success_times_10_power_12": 990011555225,
+    "k": 1,
+    "m": 7,
+    "n": 19,
+    "p": "1/2178",
+    "r": 16,
+    "suffix_counts": [
+      4,
+      12,
+      31,
+      56,
+      98,
+      170,
+      305,
+      568,
+      1087,
+      2118,
+      4173,
+      8255,
+      16256,
+      31442,
+      58773,
+      101152,
+      101152,
+      101152,
+      101152
+    ]
+  },
+  "finite": {
+    "orbit_hypotheses": 1240373,
+    "rank_hypotheses": 137927,
+    "unary_maps": 50069
+  },
+  "toy": {
+    "L": 4,
+    "T": 11,
+    "W": 10,
+    "all_word_tape_pairs": 4194304,
+    "cut_widths": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9,
+      10,
+      10,
+      10,
+      8,
+      4,
+      2
+    ],
+    "deterministic_upper_size": 14,
+    "m": 2,
+    "n": 5,
+    "simultaneous_good_tapes": 60,
+    "success_at_p_one_fifth": "377856/1953125",
+    "tapes": 2048,
+    "words": 2048
+  }
+}

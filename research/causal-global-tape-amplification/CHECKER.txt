@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+IID: 18 axiom reports, leanchecker returned 0
+Slack: 9 axiom reports, leanchecker returned 0
+Rigidity: 14 axiom reports, leanchecker returned 0
+Lanes: 13 axiom reports, leanchecker returned 0
+Script: 17 axiom reports, leanchecker returned 0
+Cost: 6 axiom reports, leanchecker returned 0
+Fresh: 13 axiom reports, leanchecker returned 0
+Probability: 4 axiom reports, leanchecker returned 0
+Upper: 6 axiom reports, leanchecker returned 0
+Markers: 11 axiom reports, leanchecker returned 0
+Risk: 5 axiom reports, leanchecker returned 0
+Amplify: 6 axiom reports, leanchecker returned 0
