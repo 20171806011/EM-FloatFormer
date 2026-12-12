@@ -1,0 +1,65 @@
++ lean --version
++ lean -j2 --trust=0 -DwarningAsError=true -o Tree.olean Tree.lean
++ leanchecker -v Tree
++ lean -j2 --trust=0 -DwarningAsError=true -o Stop.olean Stop.lean
++ leanchecker -v Stop
++ lean -j2 --trust=0 -DwarningAsError=true -o Entropy.olean Entropy.lean
++ leanchecker -v Entropy
++ lean -j2 --trust=0 -DwarningAsError=true -o Parity.olean Parity.lean
++ leanchecker -v Parity
++ lean -j2 --trust=0 -DwarningAsError=true -o Split.olean Split.lean
++ leanchecker -v Split
++ lean -j2 --trust=0 -DwarningAsError=true -o Capacity.olean Capacity.lean
++ leanchecker -v Capacity
++ lean -j2 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
++ leanchecker -v Audit
++ lean -j2 --trust=0 -DwarningAsError=true -o Launch.olean Launch.lean
++ leanchecker -v Launch
++ lean -j2 --trust=0 -DwarningAsError=true -o Integer.olean Integer.lean
++ leanchecker -v Integer
++ lean -j2 --trust=0 -DwarningAsError=true -o Neighbor.olean Neighbor.lean
++ leanchecker -v Neighbor
++ lean -j2 --trust=0 -DwarningAsError=true -o Bridge.olean Bridge.lean
++ leanchecker -v Bridge
++ lean -j2 --trust=0 -DwarningAsError=true -o Threshold.olean Threshold.lean
++ leanchecker -v Threshold
++ lean -j2 --trust=0 -DwarningAsError=true -o Transpose.olean Transpose.lean
++ leanchecker -v Transpose
++ lean -j2 --trust=0 -DwarningAsError=true -o Cube.olean Cube.lean
++ leanchecker -v Cube
++ lean -j2 --trust=0 -DwarningAsError=true -o Extremal.olean Extremal.lean
++ leanchecker -v Extremal
++ lean -j2 --trust=0 -DwarningAsError=true -o PrivateLower.olean PrivateLower.lean
++ leanchecker -v PrivateLower
++ lean -j2 --trust=0 -DwarningAsError=true -o Pivot.olean Pivot.lean
++ leanchecker -v Pivot
++ lean -j2 --trust=0 -DwarningAsError=true -o Weld.olean Weld.lean
++ leanchecker -v Weld
++ lean -j2 --trust=0 -DwarningAsError=true -o Realize.olean Realize.lean
++ leanchecker -v Realize
++ lean -j2 --trust=0 -DwarningAsError=true -o Decision.olean Decision.lean
++ leanchecker -v Decision
++ lean -j2 --trust=0 -DwarningAsError=true -o Bootstrap.olean Bootstrap.lean
++ leanchecker -v Bootstrap
++ lean -j2 --trust=0 -DwarningAsError=true -o Layers.olean Layers.lean
++ leanchecker -v Layers
++ lean -j2 --trust=0 -DwarningAsError=true -o Center.olean Center.lean
++ leanchecker -v Center
++ lean -j2 --trust=0 -DwarningAsError=true -o Plain.olean Plain.lean
++ leanchecker -v Plain
++ lean -j2 --trust=0 -DwarningAsError=true -o Offset.olean Offset.lean
++ leanchecker -v Offset
++ lean -j2 --trust=0 -DwarningAsError=true -o Interior.olean Interior.lean
++ leanchecker -v Interior
++ lean -j2 --trust=0 -DwarningAsError=true -o Valley.olean Valley.lean
++ leanchecker -v Valley
++ lean -j2 --trust=0 -DwarningAsError=true -o Gate.olean Gate.lean
++ leanchecker -v Gate
++ lean -j2 --trust=0 -DwarningAsError=true -o Odd.olean Odd.lean
++ leanchecker -v Odd
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+213 named declarations and all module replays passed.
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Fresh recheck of all imports passed, exit 0.
