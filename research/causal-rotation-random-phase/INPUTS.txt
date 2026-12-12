@@ -1,0 +1,10 @@
+Pinned sources read as supplied local snapshots; SHA-256 below covers the consulted files, not an independent remote verification.
+
+20171806011/EM-FloatFormer @ 291275cd0a46083406a007974639ba32011b1bc1
+cadc8e14415d510a2a50030e2a6c1a97977236ba8327cbec1366afe5f02d9314  README.md
+3015ff0deb5dd317a6600c0679f50161674d625deedee9f9390e60f6d046dfbe  AllResults.lean
+85144a6c470a4b42bab15ac860ae67affced7b2027307392ff74a16d3bd4de60  SIGNAL.md
+
+20171806011/EM-FloatFormer @ 7fc10f5ea4d7a7ea255b9e369e71d76363a13de1
+a7cdc3db20184cbf5c6adc88c4ec7f49184b59eba9c59b635cdd6f7cabf3b76e  README.md
+6fd98dd81b0f9d227b488a5c17fb1a28ab4b00936cd871005063c441f34831d9  REVIEW.zh-CN.md
