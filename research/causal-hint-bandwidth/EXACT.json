@@ -1,0 +1,802 @@
+{
+  "all_books": [
+    {
+      "alphabets": [
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [],
+              "level": "terminal"
+            }
+          ],
+          "k": 2,
+          "minimal_bad_size": {},
+          "universal_books": 1
+        },
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [],
+              "level": "terminal"
+            }
+          ],
+          "k": 3,
+          "minimal_bad_size": {},
+          "universal_books": 1
+        }
+      ],
+      "m": 0,
+      "nonempty": 1
+    },
+    {
+      "alphabets": [
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 2,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 2,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 2,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 2,
+          "minimal_bad_size": {},
+          "universal_books": 3
+        },
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 2,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 2,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 2,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 3,
+          "minimal_bad_size": {},
+          "universal_books": 3
+        }
+      ],
+      "m": 1,
+      "nonempty": 3
+    },
+    {
+      "alphabets": [
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 4,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 25,
+                  "labelled_viable_child_tuples_including_empty": 25,
+                  "live_supports": 8,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 4,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 25,
+                  "labelled_viable_child_tuples_including_empty": 25,
+                  "live_supports": 8,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 4,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 25,
+                  "labelled_viable_child_tuples_including_empty": 25,
+                  "live_supports": 8,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 2,
+          "minimal_bad_size": {},
+          "universal_books": 15
+        },
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 4,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 70,
+                  "labelled_viable_child_tuples_including_empty": 125,
+                  "live_supports": 8,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 4,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 70,
+                  "labelled_viable_child_tuples_including_empty": 125,
+                  "live_supports": 8,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 4,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 70,
+                  "labelled_viable_child_tuples_including_empty": 125,
+                  "live_supports": 8,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 3,
+          "minimal_bad_size": {},
+          "universal_books": 15
+        }
+      ],
+      "m": 2,
+      "nonempty": 15
+    },
+    {
+      "alphabets": [
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 8,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 81,
+                  "labelled_viable_child_tuples_including_empty": 81,
+                  "live_supports": 20,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 441,
+                  "labelled_viable_child_tuples_including_empty": 441,
+                  "live_supports": 62,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 8,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 81,
+                  "labelled_viable_child_tuples_including_empty": 81,
+                  "live_supports": 20,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 441,
+                  "labelled_viable_child_tuples_including_empty": 441,
+                  "live_supports": 62,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 8,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 81,
+                  "labelled_viable_child_tuples_including_empty": 81,
+                  "live_supports": 20,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 441,
+                  "labelled_viable_child_tuples_including_empty": 441,
+                  "live_supports": 62,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 2,
+          "minimal_bad_size": {},
+          "universal_books": 255
+        },
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 8,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 270,
+                  "labelled_viable_child_tuples_including_empty": 729,
+                  "live_supports": 20,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 1764,
+                  "labelled_viable_child_tuples_including_empty": 9261,
+                  "live_supports": 62,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 135,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 8,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 270,
+                  "labelled_viable_child_tuples_including_empty": 729,
+                  "live_supports": 20,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 1764,
+                  "labelled_viable_child_tuples_including_empty": 9261,
+                  "live_supports": 78,
+                  "r": 2,
+                  "width_exceeds_remaining": 16
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 135,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 8,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 270,
+                  "labelled_viable_child_tuples_including_empty": 729,
+                  "live_supports": 20,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 1764,
+                  "labelled_viable_child_tuples_including_empty": 9261,
+                  "live_supports": 78,
+                  "r": 2,
+                  "width_exceeds_remaining": 16
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 3,
+          "minimal_bad_size": {
+            "3": 8
+          },
+          "universal_books": 120
+        }
+      ],
+      "m": 3,
+      "nonempty": 255
+    },
+    {
+      "alphabets": [
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 16,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 289,
+                  "labelled_viable_child_tuples_including_empty": 289,
+                  "live_supports": 48,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 2401,
+                  "labelled_viable_child_tuples_including_empty": 2401,
+                  "live_supports": 216,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 47089,
+                  "labelled_viable_child_tuples_including_empty": 47089,
+                  "live_supports": 1760,
+                  "r": 3,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 62707,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 16,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 289,
+                  "labelled_viable_child_tuples_including_empty": 289,
+                  "live_supports": 48,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 2401,
+                  "labelled_viable_child_tuples_including_empty": 2401,
+                  "live_supports": 216,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 47089,
+                  "labelled_viable_child_tuples_including_empty": 47089,
+                  "live_supports": 3328,
+                  "r": 3,
+                  "width_exceeds_remaining": 1568
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 62707,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 16,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 289,
+                  "labelled_viable_child_tuples_including_empty": 289,
+                  "live_supports": 48,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 2401,
+                  "labelled_viable_child_tuples_including_empty": 2401,
+                  "live_supports": 216,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 47089,
+                  "labelled_viable_child_tuples_including_empty": 47089,
+                  "live_supports": 3328,
+                  "r": 3,
+                  "width_exceeds_remaining": 1568
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 2,
+          "minimal_bad_size": {
+            "3": 96,
+            "4": 16
+          },
+          "universal_books": 2828
+        },
+        {
+          "checks": [
+            {
+              "full_books_with_cut": 0,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 16,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 1122,
+                  "labelled_viable_child_tuples_including_empty": 4913,
+                  "live_supports": 48,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 13034,
+                  "labelled_viable_child_tuples_including_empty": 117649,
+                  "live_supports": 216,
+                  "r": 2,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 429226,
+                  "labelled_viable_child_tuples_including_empty": 10218313,
+                  "live_supports": 1760,
+                  "r": 3,
+                  "width_exceeds_remaining": 0
+                }
+              ],
+              "level": "strict"
+            },
+            {
+              "full_books_with_cut": 64227,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 16,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 1122,
+                  "labelled_viable_child_tuples_including_empty": 4913,
+                  "live_supports": 48,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 13034,
+                  "labelled_viable_child_tuples_including_empty": 117649,
+                  "live_supports": 344,
+                  "r": 2,
+                  "width_exceeds_remaining": 128
+                },
+                {
+                  "actual_mask_intersections": 1576650,
+                  "labelled_viable_child_tuples_including_empty": 41063625,
+                  "live_supports": 4224,
+                  "r": 3,
+                  "width_exceeds_remaining": 2464
+                }
+              ],
+              "level": "one"
+            },
+            {
+              "full_books_with_cut": 64227,
+              "layers": [
+                {
+                  "actual_mask_intersections": 0,
+                  "labelled_viable_child_tuples_including_empty": 0,
+                  "live_supports": 16,
+                  "r": 0,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 1122,
+                  "labelled_viable_child_tuples_including_empty": 4913,
+                  "live_supports": 48,
+                  "r": 1,
+                  "width_exceeds_remaining": 0
+                },
+                {
+                  "actual_mask_intersections": 13034,
+                  "labelled_viable_child_tuples_including_empty": 117649,
+                  "live_supports": 344,
+                  "r": 2,
+                  "width_exceeds_remaining": 128
+                },
+                {
+                  "actual_mask_intersections": 1576650,
+                  "labelled_viable_child_tuples_including_empty": 41063625,
+                  "live_supports": 4224,
+                  "r": 3,
+                  "width_exceeds_remaining": 2464
+                }
+              ],
+              "level": "terminal"
+            }
+          ],
+          "k": 3,
+          "minimal_bad_size": {
+            "3": 160
+          },
+          "universal_books": 1308
+        }
+      ],
+      "m": 4,
+      "nonempty": 65535
+    }
+  ],
+  "wires": [
+    {
+      "common_prefix": 7,
+      "complete_words": 8,
+      "group": [
+        1,
+        2,
+        4
+      ],
+      "k": 3,
+      "m": 3,
+      "min_deadlines": {
+        "one": 9,
+        "strict": 10,
+        "terminal": 9
+      },
+      "signals": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "common_prefix": 9,
+      "complete_words": 16,
+      "group": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "k": 2,
+      "m": 4,
+      "min_deadlines": {
+        "one": 12,
+        "strict": 13,
+        "terminal": 12
+      },
+      "signals": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "common_prefix": 9,
+      "complete_words": 16,
+      "group": [
+        3,
+        4,
+        8
+      ],
+      "k": 2,
+      "m": 4,
+      "min_deadlines": {
+        "one": 12,
+        "strict": 13,
+        "terminal": 12
+      },
+      "signals": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}
