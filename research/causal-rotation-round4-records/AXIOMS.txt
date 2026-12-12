@@ -1,0 +1,5 @@
+'RotationRecord.error_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotationRecord.sine_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotationRecord.sine_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotationRecord.strict_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotationRecord.record_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
