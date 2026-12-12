@@ -1,0 +1,86 @@
+{
+  "audit": {
+    "archives": 32,
+    "distinct_forced_reports": 18,
+    "distinguishable_pairs": 496,
+    "post_report_tests": 5760,
+    "pre_report_tests": 1152
+  },
+  "constructions": [
+    {
+      "bits": 6,
+      "flip_counts": {
+        "0": 32,
+        "1": 128
+      },
+      "same_reader_old_addresses": 32,
+      "transitions": 160
+    },
+    {
+      "bits": 5,
+      "flip_counts": {
+        "0": 32,
+        "1": 104,
+        "2": 24
+      },
+      "same_reader_old_addresses": 32,
+      "transitions": 160
+    }
+  ],
+  "domination": {
+    "even_triples_holes": {
+      "3": 160,
+      "5": 240,
+      "6": 160
+    },
+    "maximum_covered": 30,
+    "seven_centers": [
+      0,
+      1,
+      2,
+      15,
+      23,
+      27,
+      28
+    ],
+    "six_sets": 906192
+  },
+  "matching": {
+    "admissible_permutations": 1,
+    "permitted_centers_per_archive": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "smaller": [
+    {
+      "installed_bits": 3,
+      "ordinary_groups": 1,
+      "paths": 8
+    },
+    {
+      "installed_bits": 4,
+      "ordinary_groups": 2,
+      "paths": 24
+    },
+    {
+      "installed_bits": 4,
+      "ordinary_groups": 3,
+      "paths": 64
+    }
+  ]
+}
