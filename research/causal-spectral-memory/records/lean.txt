@@ -1,0 +1,336 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Trace.olean Trace.lean
+'Spectral.advance_nil' does not depend on any axioms
+'Spectral.advance_cons' does not depend on any axioms
+'Spectral.advance_append' depends on axioms: [propext, Quot.sound]
+'Spectral.equal_future' depends on axioms: [propext, Quot.sound]
+'Spectral.of_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.common_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.from_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Trace
+replaying Trace
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Horizon.olean Horizon.lean
+'Spectral.short_to_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tube_to_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tube_now' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tube_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tube_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tube_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.short_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.finite_lookahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.net_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Horizon
+replaying Horizon
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Tail.olean Tail.lean
+'Spectral.accumulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tail_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.tail_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Tail
+replaying Tail
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o LocalGerms.olean LocalGerms.lean
+'Spectral.span_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.finite_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.uniform_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.local_norming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.compact_norming' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v LocalGerms
+replaying LocalGerms
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Window.olean Window.lean
+'Spectral.approx_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.finite_sum_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.observability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.analytic_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Window
+replaying Window
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Signals.olean Signals.lean
+'Spectral.probe_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cos_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cos_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.outer_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.outer_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.resolved_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.cross_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.angular_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Signals
+replaying Signals
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Regret.olean Regret.lean
+'Spectral.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.part_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.positive_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.negative_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.ideal_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.ideal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.no_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Regret
+replaying Regret
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Kernel.olean Kernel.lean
+'Spectral.vector_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.product_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.bias_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.response_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.valid_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.fair_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.scalar_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.weighted_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.physical_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Kernel
+replaying Kernel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Modes.olean Modes.lean
+'Spectral.remove_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.single_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.fixed_direction_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.mixed_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.hidden_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.late_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.early_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.mode_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Modes
+replaying Modes
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o After.olean After.lean
+'Spectral.weighted_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.post_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.same_command' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.post_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.two_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.joint_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v After
+replaying After
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Synthesis.olean Synthesis.lean
+'Spectral.closed_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.advance_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.short_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Synthesis
+replaying Synthesis
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Actuator.olean Actuator.lean
+'Spectral.posterior_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stream_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.same_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.digit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.fold_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.fold_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.separated_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.gain_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.gain_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.gain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.jacobian_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Actuator
+replaying Actuator
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Digits.olean Digits.lean
+'Spectral.assemble_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.peel_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.split_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.split_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.signatures_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Digits
+replaying Digits
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Counters.olean Counters.lean
+'Spectral.floor_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.floor_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.floor_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.many_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Counters
+replaying Counters
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Pulse.olean Pulse.lean
+'Spectral.counts_append' depends on axioms: [propext, Quot.sound]
+'Spectral.pad_exact' depends on axioms: [propext, Quot.sound]
+'Spectral.counts_reach' depends on axioms: [propext, Quot.sound]
+'Spectral.distinguish_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.pulse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Pulse
+replaying Pulse
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Eight.olean Eight.lean
+'Spectral.six_signatures' depends on axioms: [propext]
+'Spectral.six_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.four_objects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.three_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.radius_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.adjacent_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.radius_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.no_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Eight
+replaying Eight
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Sharp.olean Sharp.lean
+'Spectral.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.center_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.zero_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.force_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.four_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.seven_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Sharp
+replaying Sharp
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Tables.olean Tables.lean
+'Spectral.seven_checked' depends on axioms: [propext]
+'Spectral.nine_checked' depends on axioms: [propext]
+'Spectral.invariant_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.invariant_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.interval_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.uniform_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.uniform_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Tables
+replaying Tables
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Clock.olean Clock.lean
+'Spectral.hit_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.staggered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.started_date' depends on axioms: [propext, Quot.sound]
+'Spectral.clock_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.clock_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Clock
+replaying Clock
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Parallel.olean Parallel.lean
+'Spectral.parallel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.simultaneous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Parallel
+replaying Parallel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Mixed.olean Mixed.lean
+'Spectral.age_test_order' depends on axioms: [propext, Quot.sound]
+'Spectral.name_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.product_pulse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Mixed
+replaying Mixed
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Stair.olean Stair.lean
+'Spectral.low_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.low_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stair_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stair_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.zero_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.deadline_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.deadline_order' depends on axioms: [propext, Quot.sound]
+'Spectral.exact_ladder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stairs_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.ladder_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.ladder_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.exact_ladder_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.ladder_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Stair
+replaying Stair
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Sphere.olean Sphere.lean
+'Spectral.stereo_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stereo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stereo_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stereo_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.stereo_feature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.first_pulse_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.first_pulse_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Sphere
+replaying Sphere
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o OneBit.olean OneBit.lean
+'Spectral.length_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.average_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.two_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.pair_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.turn_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.radial_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.plateau_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.run_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.run_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.odd_even_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.run_window_step' depends on axioms: [propext, Quot.sound]
+exit 0
++ leanchecker -v OneBit
+replaying OneBit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Pin.olean Pin.lean
+'Spectral.mean_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.rescaled_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.pinned_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.inward_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.plateau_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.plate_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.plate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.plateau_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Pin
+replaying Pin
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o PlateTable.olean PlateTable.lean
+'Spectral.algebra_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.endpoint_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.interior_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.arc11_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.arc13_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.arc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.index_write' depends on axioms: [propext, Quot.sound]
+'Spectral.arc_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.arc_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.arc_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.all_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spectral.all_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v PlateTable
+replaying PlateTable
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS 26 proof modules, 193 named theorems, full fresh replay
