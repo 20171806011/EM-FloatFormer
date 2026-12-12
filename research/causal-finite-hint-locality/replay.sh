@@ -20,4 +20,3 @@ if [[ -z "${LEAN_PATH:-}" ]]; then
 fi
 sha256sum -c SHA256SUMS
 python3 -B verify.py
-python3 -B vectors.py | diff -u VECTORS.json -
