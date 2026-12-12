@@ -1,0 +1,374 @@
+{
+  "playback": {
+    "paths": 393200,
+    "programs": 352,
+    "samples": [
+      {
+        "batch": false,
+        "env": 2,
+        "k": 0,
+        "lamp": 4,
+        "m": 0
+      },
+      {
+        "batch": true,
+        "env": 2,
+        "k": 0,
+        "lamp": 5,
+        "m": 0
+      },
+      {
+        "batch": false,
+        "env": 3,
+        "k": 0,
+        "lamp": 3,
+        "m": 0
+      },
+      {
+        "batch": true,
+        "env": 3,
+        "k": 0,
+        "lamp": 4,
+        "m": 0
+      },
+      {
+        "batch": false,
+        "env": 2,
+        "k": 0,
+        "lamp": 1,
+        "m": 1
+      },
+      {
+        "batch": true,
+        "env": 2,
+        "k": 0,
+        "lamp": 1,
+        "m": 1
+      },
+      {
+        "batch": false,
+        "env": 3,
+        "k": 0,
+        "lamp": 1,
+        "m": 1
+      },
+      {
+        "batch": true,
+        "env": 3,
+        "k": 0,
+        "lamp": 1,
+        "m": 1
+      },
+      {
+        "batch": false,
+        "env": 2,
+        "k": 0,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": true,
+        "env": 2,
+        "k": 0,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": false,
+        "env": 3,
+        "k": 0,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": true,
+        "env": 3,
+        "k": 0,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": false,
+        "env": 4,
+        "k": 2,
+        "lamp": 6,
+        "m": 0
+      },
+      {
+        "batch": true,
+        "env": 4,
+        "k": 2,
+        "lamp": 7,
+        "m": 0
+      },
+      {
+        "batch": false,
+        "env": 5,
+        "k": 2,
+        "lamp": 5,
+        "m": 0
+      },
+      {
+        "batch": true,
+        "env": 5,
+        "k": 2,
+        "lamp": 6,
+        "m": 0
+      },
+      {
+        "batch": false,
+        "env": 4,
+        "k": 2,
+        "lamp": 2,
+        "m": 1
+      },
+      {
+        "batch": true,
+        "env": 4,
+        "k": 2,
+        "lamp": 2,
+        "m": 1
+      },
+      {
+        "batch": false,
+        "env": 5,
+        "k": 2,
+        "lamp": 2,
+        "m": 1
+      },
+      {
+        "batch": true,
+        "env": 5,
+        "k": 2,
+        "lamp": 2,
+        "m": 1
+      },
+      {
+        "batch": false,
+        "env": 4,
+        "k": 2,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": true,
+        "env": 4,
+        "k": 2,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": false,
+        "env": 5,
+        "k": 2,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": true,
+        "env": 5,
+        "k": 2,
+        "lamp": 0,
+        "m": 2
+      },
+      {
+        "batch": false,
+        "env": 12,
+        "k": 10,
+        "lamp": 14,
+        "m": 0
+      },
+      {
+        "batch": true,
+        "env": 12,
+        "k": 10,
+        "lamp": 15,
+        "m": 0
+      },
+      {
+        "batch": false,
+        "env": 13,
+        "k": 10,
+        "lamp": 13,
+        "m": 0
+      },
+      {
+        "batch": true,
+        "env": 13,
+        "k": 10,
+        "lamp": 14,
+        "m": 0
+      },
+      {
+        "batch": false,
+        "env": 12,
+        "k": 10,
+        "lamp": 10,
+        "m": 1
+      },
+      {
+        "batch": true,
+        "env": 12,
+        "k": 10,
+        "lamp": 10,
+        "m": 1
+      },
+      {
+        "batch": false,
+        "env": 13,
+        "k": 10,
+        "lamp": 10,
+        "m": 1
+      },
+      {
+        "batch": true,
+        "env": 13,
+        "k": 10,
+        "lamp": 10,
+        "m": 1
+      },
+      {
+        "batch": false,
+        "env": 12,
+        "k": 10,
+        "lamp": 8,
+        "m": 2
+      },
+      {
+        "batch": true,
+        "env": 12,
+        "k": 10,
+        "lamp": 8,
+        "m": 2
+      },
+      {
+        "batch": false,
+        "env": 13,
+        "k": 10,
+        "lamp": 8,
+        "m": 2
+      },
+      {
+        "batch": true,
+        "env": 13,
+        "k": 10,
+        "lamp": 8,
+        "m": 2
+      },
+      {
+        "batch": false,
+        "env": 12,
+        "k": 10,
+        "lamp": 0,
+        "m": 10
+      },
+      {
+        "batch": true,
+        "env": 12,
+        "k": 10,
+        "lamp": 0,
+        "m": 10
+      },
+      {
+        "batch": false,
+        "env": 13,
+        "k": 10,
+        "lamp": 0,
+        "m": 10
+      },
+      {
+        "batch": true,
+        "env": 13,
+        "k": 10,
+        "lamp": 0,
+        "m": 10
+      }
+    ]
+  },
+  "search": {
+    "address_groups_per_mode": 65814,
+    "instances": 490,
+    "suffix_tables": [
+      {
+        "assignments": 64,
+        "batch": false,
+        "labels": 1,
+        "nondominated": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "realizable": 64
+      },
+      {
+        "assignments": 64,
+        "batch": true,
+        "labels": 1,
+        "nondominated": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "realizable": 64
+      },
+      {
+        "assignments": 2048,
+        "batch": false,
+        "labels": 2,
+        "nondominated": [
+          [
+            1,
+            1
+          ]
+        ],
+        "realizable": 2048
+      },
+      {
+        "assignments": 2048,
+        "batch": true,
+        "labels": 2,
+        "nondominated": [
+          [
+            1,
+            1
+          ]
+        ],
+        "realizable": 2048
+      },
+      {
+        "assignments": 3840,
+        "batch": false,
+        "labels": 4,
+        "nondominated": [
+          [
+            1,
+            0
+          ]
+        ],
+        "realizable": 3840
+      },
+      {
+        "assignments": 3840,
+        "batch": true,
+        "labels": 4,
+        "nondominated": [
+          [
+            1,
+            0
+          ]
+        ],
+        "realizable": 3840
+      }
+    ]
+  }
+}
