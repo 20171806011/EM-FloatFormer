@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Verifier: 5 axiom reports, leanchecker returned 0
+Overwrite: 12 axiom reports, leanchecker returned 0
+Adaptive: 5 axiom reports, leanchecker returned 0
+ClearPath: 8 axiom reports, leanchecker returned 0
+FreshPrefix: 7 axiom reports, leanchecker returned 0
+Ascending: 6 axiom reports, leanchecker returned 0
+Queries: 10 axiom reports, leanchecker returned 0
+Occupied: 8 axiom reports, leanchecker returned 0
+Blocks: 9 axiom reports, leanchecker returned 0
+Sharp: 8 axiom reports, leanchecker returned 0
+Oscillation: 4 axiom reports, leanchecker returned 0

@@ -1,0 +1,168 @@
+{
+  "alternating": {
+    "states": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "strict_insertions": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "arithmetic_cells": 22100,
+  "block_checks": {
+    "edits": 559128,
+    "multiread_edits": 102688,
+    "stopped_before_cap": 470240,
+    "terminal_tests": 37886
+  },
+  "block_parameter_cells": 330,
+  "exact_no_terminal_two_labels": [
+    {
+      "compulsory_on_clear": false,
+      "d": 0,
+      "minimum_depth": 0,
+      "subproblems": 0
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 0,
+      "minimum_depth": 0,
+      "subproblems": 0
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 1,
+      "minimum_depth": 0,
+      "subproblems": 4
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 1,
+      "minimum_depth": 1,
+      "subproblems": 6
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 2,
+      "minimum_depth": 1,
+      "subproblems": 20
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 2,
+      "minimum_depth": 2,
+      "subproblems": 24
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 3,
+      "minimum_depth": 2,
+      "subproblems": 66
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 3,
+      "minimum_depth": 3,
+      "subproblems": 90
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 4,
+      "minimum_depth": 3,
+      "subproblems": 200
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 4,
+      "minimum_depth": 4,
+      "subproblems": 336
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 5,
+      "minimum_depth": 4,
+      "subproblems": 570
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 5,
+      "minimum_depth": 5,
+      "subproblems": 1230
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 6,
+      "minimum_depth": 5,
+      "subproblems": 1548
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 6,
+      "minimum_depth": 6,
+      "subproblems": 4392
+    },
+    {
+      "compulsory_on_clear": false,
+      "d": 7,
+      "minimum_depth": 6,
+      "subproblems": 4046
+    },
+    {
+      "compulsory_on_clear": true,
+      "d": 7,
+      "minimum_depth": 7,
+      "subproblems": 15330
+    }
+  ],
+  "ordinary_prefix_paths": {
+    "clear_paths": 726,
+    "distinct_external_addresses": 2589,
+    "distinct_raw_addresses": 3286,
+    "reads_with_repeats": 3286,
+    "replay_supports": 9872
+  },
+  "repeated_external_stress": {
+    "clear_paths": 681,
+    "distinct_external_addresses": 2615,
+    "distinct_raw_addresses": 3114,
+    "reads_with_repeats": 4017,
+    "replay_supports": 9115
+  }
+}
