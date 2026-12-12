@@ -1,0 +1,111 @@
+{
+  "actions": {
+    "all_scan_check": 1064,
+    "distinct_matching_problems": 674,
+    "distinct_nonempty_supports": 119,
+    "full_parameters": 17234,
+    "impossible": 7966,
+    "restricted_parameters": 15950,
+    "strict_middle": 26,
+    "zero_signal_check": 4564
+  },
+  "expansion": {
+    "family_splits": 559,
+    "incidence_inequalities": 3704
+  },
+  "large": [
+    9,
+    35,
+    80,
+    120,
+    125,
+    95,
+    55,
+    27,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+  ],
+  "small": [
+    4,
+    6,
+    5
+  ],
+  "wide_banks": {
+    "cases": 256,
+    "samples": [
+      {
+        "bits": 3,
+        "center": 6,
+        "central_binomial": 6,
+        "first": 1,
+        "last": 2,
+        "m": 4,
+        "p": 48,
+        "peak": 6
+      },
+      {
+        "bits": 8,
+        "center": 252,
+        "central_binomial": 252,
+        "first": 1,
+        "last": 2,
+        "m": 10,
+        "p": 300,
+        "peak": 252
+      },
+      {
+        "bits": 18,
+        "center": 184613,
+        "central_binomial": 184756,
+        "first": 1,
+        "last": 2,
+        "m": 20,
+        "p": 1200,
+        "peak": 184613
+      },
+      {
+        "bits": 47,
+        "center": 126394204546510,
+        "central_binomial": 126410606437752,
+        "first": 1,
+        "last": 2,
+        "m": 50,
+        "p": 7500,
+        "peak": 126394204546510
+      },
+      {
+        "bits": 97,
+        "center": 100888026537056982754873497627,
+        "central_binomial": 100891344545564193334812497256,
+        "first": 1,
+        "last": 2,
+        "m": 100,
+        "p": 30000,
+        "peak": 100888026537056982754873497627
+      },
+      {
+        "bits": 252,
+        "center": 5768629635633717516151185558058957349513741100931222289734353279520463457523,
+        "central_binomial": 5768658823449206338089748357862286887740211701975162032608436567264518750790,
+        "first": 1,
+        "last": 2,
+        "m": 256,
+        "p": 196608,
+        "peak": 5768629635633717516151185558058957349513741100931222289734353279520463457523
+      }
+    ]
+  }
+}
