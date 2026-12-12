@@ -1,0 +1,119 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Pace.cost_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.good_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.flat_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.flat_le_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.full_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.flat_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.flatten_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pair_dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pair_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Word
+Word checked, exit 0
+'Pace.word_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.failure_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.static_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.static_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.static_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.adapt_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.adapt_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.adapt_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.avg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.prefix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.peak_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.hard_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.saving_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.saving_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.saving_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.three_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Prefix
+Prefix checked, exit 0
+'Pace.prepend_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.discordant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.bury_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.strict_reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.strict_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Reorder
+Reorder checked, exit 0
+'Pace.miss_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pre_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.f3_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.full_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.adaptive_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.equal_kink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.small_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pre_kink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pre_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pre_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.rational_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Static
+Static checked, exit 0
+'Pace.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.root_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.root_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.center_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.center_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.realizing_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Center
+Center checked, exit 0
+'Pace.ad_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.curvature_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.central_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.ad_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.unique_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tangent
+Tangent checked, exit 0
+'Pace.legal_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.static_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.fixed_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pad_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pad_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Pad
+Pad checked, exit 0
+'Pace.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.pre_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.causal_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.static_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.causal_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.randomized_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.randomized_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.strict_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.noisy_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Frontier
+Frontier checked, exit 0
+'Pace.clock_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.clock_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.unpaid_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.full_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.price_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.fixed_two_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.post_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.long_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.deterministic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.chord_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hold
+Hold checked, exit 0
+'Pace.slope_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.low_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.low_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.low_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LowCap
+LowCap checked, exit 0
+'Pace.two_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_chord_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.two_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.deterministic_at_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.randomization_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Two
+Two checked, exit 0
+replaying Replay
+Replay checked, exit 0
+93 named declarations checked.
