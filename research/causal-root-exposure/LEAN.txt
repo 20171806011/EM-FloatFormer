@@ -1,0 +1,188 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Recovery.picked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.best_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.best_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.best_clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.best_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.clip_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.clip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Peak
+Peak checked, exit 0
+'Recovery.price_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.price_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.below' does not depend on any axioms
+'Recovery.floor_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.strict_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.risk_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.risk_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.prob_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Market
+Market checked, exit 0
+'Recovery.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.opt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.gain_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.amount_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.amount_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.shift_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.costly' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bounds
+Bounds checked, exit 0
+'Recovery.floor_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.optimal_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Policy
+Policy checked, exit 0
+'Recovery.mandated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.common_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.leaf_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.branch_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.whole_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Actions
+Actions checked, exit 0
+'Recovery.isolate_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.isolated_bid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.isolated_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.must_buy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.must_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.local_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Threshold
+Threshold checked, exit 0
+'Recovery.taxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.untaxed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.free_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.cap_tax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.positive_tax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.gate_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Perturb
+Perturb checked, exit 0
+'Recovery.right_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.right_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.alive_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.live_bid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.clip_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Profile
+Profile checked, exit 0
+'Recovery.right_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.right_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.free_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.same_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.same_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Pricing
+Pricing checked, exit 0
+'Recovery.individual_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.sharing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sharing
+Sharing checked, exit 0
+'Recovery.stop_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.shift_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.shift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.seen_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.seen_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.seen_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.weight_known' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.visible_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Clipped
+Clipped checked, exit 0
+'Recovery.edge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.bill_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.seen_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.bill_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.bill_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.bill_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.base_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Purchase
+Purchase checked, exit 0
+'Recovery.actual_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.actual_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.tie_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.purchase_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.exposed_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.cheap_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Selection
+Selection checked, exit 0
+'Recovery.focus_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.focus_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.focused_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.focused_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.focused_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Focus
+Focus checked, exit 0
+'Recovery.winner_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.gap_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.base_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.child_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Descent
+Descent checked, exit 0
+'Recovery.child_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.activate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.move_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.observed_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Transport
+Transport checked, exit 0
+'Recovery.compile_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.compile_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.assemble_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.assemble_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.exact_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Assembly
+Assembly checked, exit 0
+'Recovery.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.economic_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.root_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.independent_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Root
+Root checked, exit 0
+'Recovery.split_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.child_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.branch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.at_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.zero_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Posterior
+Posterior checked, exit 0
+'Recovery.no_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.dormant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.exposed_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.whole_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.inherited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.forecast_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.local_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dormant
+Dormant checked, exit 0
+'Recovery.exposed_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.exposed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.inherited_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.inherited_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Transfer
+Transfer checked, exit 0
+'Recovery.recover_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.fixed_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.fixed_with_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Immutable
+Immutable checked, exit 0
+'Recovery.coherent_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.scaled_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.inherited_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.duty_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Duty
+Duty checked, exit 0
+'Recovery.fixed_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.fixed_root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Duties
+Duties checked, exit 0
+replaying Replay
+Replay checked, exit 0
+136 named declarations checked.

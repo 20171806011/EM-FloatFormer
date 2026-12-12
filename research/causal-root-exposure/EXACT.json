@@ -1,0 +1,280 @@
+{
+  "examples": {
+    "chain_0": {
+      "conflict": {
+        "gap_exact_reports": "15/8",
+        "prices": [
+          "1",
+          "0",
+          "0"
+        ]
+      },
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 15
+    },
+    "chain_1": {
+      "conflict": null,
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 15
+    },
+    "chain_2": {
+      "conflict": null,
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 15
+    },
+    "dormant_fixed": {
+      "conflict": null,
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 2
+    },
+    "exposed_slope": {
+      "conflict": {
+        "gap_exact_reports": "1/8400",
+        "prices": [
+          "0",
+          "0",
+          "1/14"
+        ]
+      },
+      "fixed_bit": false,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": false,
+      "same_root_economics": false,
+      "vertices": 50
+    },
+    "hidden_p_and_U": {
+      "conflict": null,
+      "fixed_bit": false,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": false,
+      "same_root_economics": true,
+      "vertices": 52
+    },
+    "intermediate_0": {
+      "conflict": null,
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 7
+    },
+    "intermediate_1/64": {
+      "conflict": {
+        "gap_exact_reports": "1/2048",
+        "prices": [
+          "0",
+          "1"
+        ]
+      },
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 11
+    },
+    "invisible_terminal_q": {
+      "conflict": null,
+      "fixed_bit": true,
+      "forced_start": true,
+      "root": true,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 3
+    },
+    "partial_1/10": {
+      "conflict": {
+        "gap_exact_reports": "113/3200",
+        "prices": [
+          "0",
+          "1",
+          "0",
+          "0"
+        ]
+      },
+      "fixed_bit": false,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": false,
+      "same_root_economics": false,
+      "vertices": 268
+    },
+    "partial_1/20": {
+      "conflict": null,
+      "fixed_bit": false,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": false,
+      "same_root_economics": true,
+      "vertices": 232
+    },
+    "same_risk_not_enough": {
+      "conflict": "empty",
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 0
+    },
+    "same_zero_shift_not_enough": {
+      "conflict": "empty",
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": false,
+      "same_root_economics": false,
+      "vertices": 0
+    },
+    "terminal_0": {
+      "conflict": {
+        "gap_exact_reports": "1/4",
+        "prices": [
+          "0",
+          "0"
+        ]
+      },
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 7
+    },
+    "triple_0": {
+      "conflict": null,
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 7
+    },
+    "triple_1/64": {
+      "conflict": {
+        "gap_exact_reports": "3/4096",
+        "prices": [
+          "0",
+          "1"
+        ]
+      },
+      "fixed_bit": true,
+      "forced_start": false,
+      "root": false,
+      "same_full_economics": true,
+      "same_root_economics": true,
+      "vertices": 11
+    },
+    "zero_vs_negative": {
+      "conflict": null,
+      "fixed_bit": false,
+      "forced_start": false,
+      "root": true,
+      "same_full_economics": false,
+      "same_root_economics": true,
+      "vertices": 2
+    }
+  },
+  "groups": {
+    "alternatives": {
+      "accepted": 1,
+      "affine_vertices": 500,
+      "cases": 2,
+      "eligible_plans": 8,
+      "fixed": 0,
+      "plan_families": 10,
+      "root_only_gain": 1
+    },
+    "bit_boundary": {
+      "accepted": 1,
+      "affine_vertices": 190,
+      "cases": 18,
+      "eligible_plans": 36,
+      "fixed": 18,
+      "plan_families": 54,
+      "root_only_gain": 1
+    },
+    "chain": {
+      "accepted": 2,
+      "affine_vertices": 45,
+      "cases": 3,
+      "eligible_plans": 9,
+      "fixed": 3,
+      "plan_families": 12,
+      "root_only_gain": 2
+    },
+    "grid_fixed": {
+      "accepted": 15,
+      "affine_vertices": 915,
+      "cases": 105,
+      "eligible_plans": 290,
+      "fixed": 105,
+      "plan_families": 315,
+      "root_only_gain": 5
+    },
+    "grid_graded": {
+      "accepted": 15,
+      "affine_vertices": 44407,
+      "cases": 330,
+      "eligible_plans": 840,
+      "fixed": 9,
+      "plan_families": 1650,
+      "root_only_gain": 15
+    },
+    "moving": {
+      "accepted": 1,
+      "affine_vertices": 102,
+      "cases": 2,
+      "eligible_plans": 7,
+      "fixed": 0,
+      "plan_families": 10,
+      "root_only_gain": 1
+    },
+    "tie": {
+      "accepted": 3,
+      "affine_vertices": 7,
+      "cases": 5,
+      "eligible_plans": 4,
+      "fixed": 4,
+      "plan_families": 8,
+      "root_only_gain": 2
+    },
+    "triple": {
+      "accepted": 7,
+      "affine_vertices": 72,
+      "cases": 8,
+      "eligible_plans": 22,
+      "fixed": 8,
+      "plan_families": 24,
+      "root_only_gain": 1
+    }
+  },
+  "totals": {
+    "accepted": 45,
+    "affine_vertices": 46238,
+    "cases": 473,
+    "eligible_plans": 1216,
+    "fixed": 147,
+    "plan_families": 2083,
+    "root_only_gain": 28
+  }
+}
