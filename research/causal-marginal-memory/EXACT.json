@@ -1,0 +1,206 @@
+{
+  "calendar": [
+    {
+      "checked_arcs": 50864,
+      "dated_names": 12716,
+      "delta": "1/2",
+      "eta": "0",
+      "loss_budget": "1/128",
+      "occupied_by_lane": {
+        "0": 256,
+        "1": 12460
+      },
+      "p": 2,
+      "peak_names": 51,
+      "period": 256
+    },
+    {
+      "checked_arcs": 55984,
+      "dated_names": 13996,
+      "delta": "1/2",
+      "eta": "1/8",
+      "loss_budget": "1/128",
+      "occupied_by_lane": {
+        "0": 256,
+        "1": 6316,
+        "2": 7424
+      },
+      "p": 2,
+      "peak_names": 56,
+      "period": 256
+    },
+    {
+      "checked_arcs": 153904,
+      "dated_names": 38476,
+      "delta": "1/2",
+      "eta": "1/2",
+      "loss_budget": "1/128",
+      "occupied_by_lane": {
+        "0": 256,
+        "1": 1356,
+        "2": 36864
+      },
+      "p": 2,
+      "peak_names": 151,
+      "period": 256
+    },
+    {
+      "checked_arcs": 287736,
+      "dated_names": 71934,
+      "delta": "1/2",
+      "eta": "1",
+      "loss_budget": "1/128",
+      "occupied_by_lane": {
+        "0": 256,
+        "1": 254,
+        "2": 71424
+      },
+      "p": 2,
+      "peak_names": 281,
+      "period": 256
+    },
+    {
+      "checked_arcs": 396064,
+      "dated_names": 99016,
+      "delta": "1/4",
+      "eta": "0",
+      "loss_budget": "1/512",
+      "occupied_by_lane": {
+        "0": 1024,
+        "1": 97992
+      },
+      "p": 2,
+      "peak_names": 99,
+      "period": 1024
+    },
+    {
+      "checked_arcs": 690976,
+      "dated_names": 172744,
+      "delta": "1/4",
+      "eta": "1/8",
+      "loss_budget": "1/512",
+      "occupied_by_lane": {
+        "0": 1024,
+        "1": 25288,
+        "2": 146432
+      },
+      "p": 2,
+      "peak_names": 171,
+      "period": 1024
+    }
+  ],
+  "calendar_arcs": 1635528,
+  "dated_names": 408882,
+  "physical_cases": 867,
+  "stationary": [
+    {
+      "checked_arcs": 1796,
+      "delta": "1/8",
+      "eta": "0",
+      "loss_budget": "1/2048",
+      "names": 449,
+      "p": 2,
+      "reachable": 307
+    },
+    {
+      "checked_arcs": 1796,
+      "delta": "1/8",
+      "eta": "1/7",
+      "loss_budget": "1/2048",
+      "names": 449,
+      "p": 2,
+      "reachable": 430
+    },
+    {
+      "checked_arcs": 1796,
+      "delta": "1/8",
+      "eta": "1",
+      "loss_budget": "1/2048",
+      "names": 449,
+      "p": 2,
+      "reachable": 430
+    },
+    {
+      "checked_arcs": 7684,
+      "delta": "1/16",
+      "eta": "0",
+      "loss_budget": "1/8192",
+      "names": 1921,
+      "p": 2,
+      "reachable": 1109
+    },
+    {
+      "checked_arcs": 7684,
+      "delta": "1/16",
+      "eta": "1/7",
+      "loss_budget": "1/8192",
+      "names": 1921,
+      "p": 2,
+      "reachable": 1856
+    },
+    {
+      "checked_arcs": 7684,
+      "delta": "1/16",
+      "eta": "1",
+      "loss_budget": "1/8192",
+      "names": 1921,
+      "p": 2,
+      "reachable": 1824
+    },
+    {
+      "checked_arcs": 1924,
+      "delta": "1/4",
+      "eta": "0",
+      "loss_budget": "1/512",
+      "names": 481,
+      "p": 3,
+      "reachable": 253
+    },
+    {
+      "checked_arcs": 1924,
+      "delta": "1/4",
+      "eta": "1/7",
+      "loss_budget": "1/512",
+      "names": 481,
+      "p": 3,
+      "reachable": 447
+    },
+    {
+      "checked_arcs": 1924,
+      "delta": "1/4",
+      "eta": "1",
+      "loss_budget": "1/512",
+      "names": 481,
+      "p": 3,
+      "reachable": 409
+    },
+    {
+      "checked_arcs": 43524,
+      "delta": "1/4",
+      "eta": "0",
+      "loss_budget": "1/512",
+      "names": 10881,
+      "p": 5,
+      "reachable": 3504
+    },
+    {
+      "checked_arcs": 43524,
+      "delta": "1/4",
+      "eta": "1/7",
+      "loss_budget": "1/512",
+      "names": 10881,
+      "p": 5,
+      "reachable": 10235
+    },
+    {
+      "checked_arcs": 43524,
+      "delta": "1/4",
+      "eta": "1",
+      "loss_budget": "1/512",
+      "names": 10881,
+      "p": 5,
+      "reachable": 9003
+    }
+  ],
+  "stationary_arcs": 164784
+}
