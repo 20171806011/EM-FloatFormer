@@ -1,0 +1,85 @@
+{
+  "archive_table_pairs": 57696,
+  "arithmetic": {
+    "at_ten_percent_n_lower_upper_bits": [
+      [
+        128,
+        75,
+        106
+      ],
+      [
+        512,
+        278,
+        317
+      ],
+      [
+        2048,
+        1096,
+        1144
+      ],
+      [
+        8192,
+        4358,
+        4413
+      ]
+    ],
+    "incidence_parameters": 320
+  },
+  "codes": {
+    "all_small_words": 710,
+    "large_k_r_n_bits_risk": [
+      [
+        3,
+        25,
+        175,
+        173,
+        "1/100"
+      ],
+      [
+        4,
+        7,
+        105,
+        102,
+        "1/56"
+      ],
+      [
+        5,
+        3,
+        93,
+        89,
+        "1/48"
+      ],
+      [
+        6,
+        2,
+        126,
+        121,
+        "1/64"
+      ],
+      [
+        7,
+        1,
+        127,
+        121,
+        "1/64"
+      ]
+    ],
+    "large_syndromes": 248,
+    "small_word_seed_pairs": 8740
+  },
+  "joint": {
+    "random_slot_triples": 216,
+    "shared_interval_archive_budget_seed_triples": 30720,
+    "three_points_at_two_thirds": 24
+  },
+  "raw": {
+    "archives": 8488,
+    "late_audits": 794656
+  },
+  "two_names_one_sign": {
+    "at_half": 216,
+    "below_half": 0,
+    "ordered_pairs": 46656,
+    "worst_average": "1/3"
+  }
+}

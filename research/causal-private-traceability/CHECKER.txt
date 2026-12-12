@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Sealed: 9 axiom reports, leanchecker returned 0
+Common: 7 axiom reports, leanchecker returned 0
+Projection: 7 axiom reports, leanchecker returned 0
+Risk: 8 axiom reports, leanchecker returned 0
+Boxes: 8 axiom reports, leanchecker returned 0
+Weighted: 5 axiom reports, leanchecker returned 0
+Incidence: 4 axiom reports, leanchecker returned 0
+Syndrome: 11 axiom reports, leanchecker returned 0
+PrivateCode: 8 axiom reports, leanchecker returned 0
+Threshold: 7 axiom reports, leanchecker returned 0
+Example: 3 axiom reports, leanchecker returned 0
+Together: 5 axiom reports, leanchecker returned 0
+SeparatedCoins: 3 axiom reports, leanchecker returned 0
