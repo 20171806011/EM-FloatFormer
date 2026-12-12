@@ -1,0 +1,657 @@
+{
+  "scans": [
+    {
+      "batches": {
+        "2": {
+          "critical_by_size": {},
+          "shallow": {
+            "subsets": 1
+          }
+        }
+      },
+      "full_cube": true,
+      "m": 0,
+      "max_size": 1,
+      "physical_boards": 1,
+      "pool": 1,
+      "tested": 1
+    },
+    {
+      "batches": {
+        "2": {
+          "critical_by_size": {},
+          "shallow": {
+            "subsets": 3
+          }
+        }
+      },
+      "full_cube": true,
+      "m": 1,
+      "max_size": 2,
+      "physical_boards": 4,
+      "pool": 2,
+      "tested": 3
+    },
+    {
+      "batches": {
+        "2": {
+          "critical_by_size": {},
+          "shallow": {
+            "subsets": 15
+          }
+        }
+      },
+      "full_cube": true,
+      "m": 2,
+      "max_size": 4,
+      "physical_boards": 16,
+      "pool": 4,
+      "tested": 15
+    },
+    {
+      "batches": {
+        "2": {
+          "contains_failure": 135,
+          "critical_by_size": {
+            "3": 8
+          },
+          "self_failure": 16,
+          "shallow": {
+            "first_q_3": 135,
+            "subsets": 255
+          }
+        },
+        "3": {
+          "critical_by_size": {},
+          "shallow": {
+            "subsets": 255
+          }
+        }
+      },
+      "full_cube": true,
+      "m": 3,
+      "max_size": 8,
+      "physical_boards": 64,
+      "pool": 8,
+      "tested": 255
+    },
+    {
+      "batches": {
+        "2": {
+          "contains_failure": 61047,
+          "critical_by_size": {
+            "3": 64
+          },
+          "self_failure": 160,
+          "shallow": {
+            "first_q_3": 61047,
+            "subsets": 65535
+          }
+        },
+        "3": {
+          "contains_failure": 62707,
+          "critical_by_size": {
+            "3": 96,
+            "4": 16
+          },
+          "self_failure": 2464,
+          "shallow": {
+            "first_q_3": 62481,
+            "first_q_4": 226,
+            "subsets": 65535
+          }
+        },
+        "4": {
+          "critical_by_size": {},
+          "shallow": {
+            "subsets": 65535
+          }
+        }
+      },
+      "full_cube": true,
+      "m": 4,
+      "max_size": 16,
+      "physical_boards": 256,
+      "pool": 16,
+      "tested": 65535
+    },
+    {
+      "batches": {
+        "2": {
+          "contains_failure": 204376,
+          "critical_by_size": {
+            "3": 1120,
+            "4": 480
+          },
+          "legal_merges_tested": 960,
+          "self_failure": 90336,
+          "shallow": {
+            "first_q_3": 32400,
+            "subsets": 61112
+          }
+        },
+        "3": {
+          "contains_failure": 177552,
+          "critical_by_size": {
+            "3": 960,
+            "4": 160
+          },
+          "self_failure": 19392,
+          "shallow": {
+            "first_q_3": 175440,
+            "first_q_4": 2112,
+            "subsets": 242824
+          }
+        },
+        "4": {
+          "contains_failure": 161736,
+          "critical_by_size": {
+            "3": 800,
+            "4": 800,
+            "5": 32
+          },
+          "self_failure": 89376,
+          "shallow": {
+            "first_q_3": 153544,
+            "first_q_4": 8160,
+            "first_q_5": 32,
+            "subsets": 242824
+          }
+        },
+        "5": {
+          "critical_by_size": {},
+          "shallow": {
+            "subsets": 242824
+          }
+        }
+      },
+      "full_cube": true,
+      "m": 5,
+      "max_size": 5,
+      "physical_boards": 1024,
+      "pool": 32,
+      "tested": 242824
+    }
+  ],
+  "split_examples": [
+    {
+      "active": 5,
+      "all_subsets": {
+        "batches": {
+          "2": {
+            "contains_failure": 1,
+            "critical_by_size": {
+              "4": 1
+            },
+            "legal_merges_tested": 2,
+            "self_failure": 1,
+            "shallow": {
+              "subsets": 14
+            }
+          }
+        },
+        "full_cube": false,
+        "m": 5,
+        "max_size": 4,
+        "physical_boards": 1024,
+        "pool": 4,
+        "tested": 15
+      },
+      "b": 2,
+      "physical_clock": {
+        "alphabet": 3,
+        "full_cube": true,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "protected": 19,
+        "target_count": 32,
+        "terminal": 18,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 16,
+        "words": [
+          17,
+          18,
+          4,
+          8
+        ]
+      },
+      "radius": 3
+    },
+    {
+      "active": 7,
+      "all_subsets": {
+        "batches": {
+          "3": {
+            "contains_failure": 1,
+            "critical_by_size": {
+              "5": 1
+            },
+            "legal_merges_tested": 4,
+            "self_failure": 1,
+            "shallow": {
+              "subsets": 30
+            }
+          }
+        },
+        "full_cube": false,
+        "m": 7,
+        "max_size": 5,
+        "physical_boards": 16384,
+        "pool": 5,
+        "tested": 31
+      },
+      "b": 3,
+      "physical_clock": {
+        "alphabet": 4,
+        "full_cube": false,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "protected": 25,
+        "target_count": 5,
+        "terminal": 24,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 22,
+        "words": [
+          97,
+          98,
+          4,
+          8,
+          16
+        ]
+      },
+      "radius": 4
+    },
+    {
+      "active": 9,
+      "all_subsets": {
+        "batches": {
+          "4": {
+            "contains_failure": 1,
+            "critical_by_size": {
+              "6": 1
+            },
+            "legal_merges_tested": 7,
+            "self_failure": 1,
+            "shallow": {
+              "subsets": 62
+            }
+          }
+        },
+        "full_cube": false,
+        "m": 9,
+        "max_size": 6,
+        "physical_boards": 262144,
+        "pool": 6,
+        "tested": 63
+      },
+      "b": 4,
+      "physical_clock": {
+        "alphabet": 5,
+        "full_cube": false,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "protected": 31,
+        "target_count": 6,
+        "terminal": 30,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 28,
+        "words": [
+          449,
+          450,
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "radius": 5
+    }
+  ],
+  "unit_examples": [
+    {
+      "active": 3,
+      "all_b_letter_assignments_rejected": 8,
+      "b": 2,
+      "physical_clock": {
+        "alphabet": 3,
+        "full_cube": true,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "protected": 12,
+        "target_count": 8,
+        "terminal": 11,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 10,
+        "words": [
+          1,
+          2,
+          4
+        ]
+      },
+      "radius": 2
+    },
+    {
+      "active": 4,
+      "all_b_letter_assignments_rejected": 81,
+      "b": 3,
+      "physical_clock": {
+        "alphabet": 4,
+        "full_cube": true,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "protected": 15,
+        "target_count": 16,
+        "terminal": 14,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 13,
+        "words": [
+          1,
+          2,
+          4,
+          8
+        ]
+      },
+      "radius": 2
+    },
+    {
+      "active": 5,
+      "all_b_letter_assignments_rejected": 1024,
+      "b": 4,
+      "physical_clock": {
+        "alphabet": 5,
+        "full_cube": true,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "protected": 18,
+        "target_count": 32,
+        "terminal": 17,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 16,
+        "words": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ]
+      },
+      "radius": 2
+    },
+    {
+      "active": 6,
+      "all_b_letter_assignments_rejected": 15625,
+      "b": 5,
+      "physical_clock": {
+        "alphabet": 6,
+        "full_cube": true,
+        "labels": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "protected": 21,
+        "target_count": 64,
+        "terminal": 20,
+        "ticks_D_through_D_plus_3": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "ticks_before_labels": 19,
+        "words": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "radius": 2
+    }
+  ]
+}
