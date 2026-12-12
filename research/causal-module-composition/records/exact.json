@@ -1,0 +1,4775 @@
+{
+  "active": [
+    {
+      "informative": false,
+      "late_loss": "1/4",
+      "no_read": "1/2",
+      "possible_controllers": 100,
+      "products_pruning": 13,
+      "products_raw": 50,
+      "stage_loss": "1/2",
+      "width": 1,
+      "witness_command_indices": [
+        [
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "informative": false,
+      "late_loss": "1/4",
+      "no_read": "1/2",
+      "possible_controllers": 40000,
+      "products_pruning": 340,
+      "products_raw": 5380,
+      "stage_loss": "1/2",
+      "width": 2,
+      "witness_command_indices": [
+        [
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "informative": true,
+      "late_loss": "1/4",
+      "no_read": "1/2",
+      "possible_controllers": 100,
+      "products_pruning": 13,
+      "products_raw": 50,
+      "stage_loss": "1/2",
+      "width": 1,
+      "witness_command_indices": [
+        [
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "informative": true,
+      "late_loss": "1/8",
+      "no_read": "1/2",
+      "possible_controllers": 40000,
+      "products_pruning": 340,
+      "products_raw": 5380,
+      "stage_loss": "1/2",
+      "width": 2,
+      "witness_command_indices": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          8,
+          7,
+          4
+        ]
+      ]
+    }
+  ],
+  "binary_lp": {
+    "counts": {
+      "analytic_subset": 248,
+      "bet_tests": 7936,
+      "binary_active_probes": 7152,
+      "binary_sweep_segments": 3170,
+      "both_fail": 450,
+      "fee_tests": 1760,
+      "infeasible": 150,
+      "instances": 992,
+      "lossless": 284,
+      "only_bets": 150,
+      "only_fees": 108,
+      "pass_probes": 284,
+      "pivots": 5803,
+      "positive_tight_bound": 270,
+      "primal_dual": 842
+    },
+    "result_digest": "1a9d247e2e18abd3287243ad6c21e3d552a7ed5a2598016caafae3bb67297275"
+  },
+  "binary_price": {
+    "random": {
+      "digest": "4f3b25d99dd95862805ea1be46026560914d60aae1c2283dce97df0dfc4afac4",
+      "mixed_example": {
+        "F": [
+          [
+            "1/3",
+            "2/3",
+            "0"
+          ],
+          [
+            "0",
+            "5/9",
+            "4/9"
+          ]
+        ],
+        "bills": [
+          [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          ]
+        ],
+        "old": [
+          [
+            [
+              "2/25",
+              "3/25"
+            ],
+            [
+              "8/25",
+              "9/25"
+            ],
+            [
+              "1/25",
+              "2/25"
+            ]
+          ],
+          [
+            [
+              "4/19",
+              "7/38"
+            ],
+            [
+              "5/38",
+              "1/19"
+            ],
+            [
+              "9/38",
+              "7/38"
+            ]
+          ]
+        ],
+        "probe": {
+          "test_count": 49,
+          "value": "110/2617",
+          "witness": {
+            "compressed": [
+              "5091/20936",
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "full": [
+              "4871/20936",
+              [
+                0,
+                1
+              ]
+            ],
+            "hidden": [
+              [
+                0,
+                -1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "second_weight": "1292/2617"
+          }
+        },
+        "sweep": {
+          "bounds": [
+            "14/25",
+            "14/45",
+            "14/45",
+            "110/2617",
+            "22/57"
+          ],
+          "decoder": [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1452/2617",
+              "1165/2617"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "errors": [
+            "2330/7851",
+            "2420/7851"
+          ],
+          "line_count": 8,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "tv": [
+            "110/2617",
+            "110/2617"
+          ],
+          "value": "110/2617"
+        }
+      },
+      "totals": {
+        "games": 128,
+        "mixed_readout": 34,
+        "mixture_witness": 30,
+        "no_service": 23,
+        "positive": 69,
+        "probes": 4433,
+        "segments": 529,
+        "zero": 36
+      }
+    },
+    "skewed": {
+      "F": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ],
+      "bills": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "lp": {
+        "allowed": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "constraints": 11,
+        "decoder": [
+          [
+            "6/7",
+            "1/7"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "dual": [
+          [
+            "7/16",
+            "23/112"
+          ],
+          [
+            "0",
+            "5/7",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "2/7",
+            "0",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "pivots": 10,
+        "tv": [
+          "1/7"
+        ],
+        "value": "1/7",
+        "variables": 9
+      },
+      "old": [
+        [
+          [
+            "3/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "3/8"
+          ]
+        ]
+      ],
+      "probe": {
+        "test_count": 6,
+        "value": "1/7",
+        "witness": {
+          "compressed": [
+            "13/56",
+            [
+              0,
+              1
+            ]
+          ],
+          "full": [
+            "11/56",
+            [
+              0,
+              1
+            ]
+          ],
+          "hidden": [
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "second_weight": "6/7"
+        }
+      },
+      "sweep": {
+        "bounds": [
+          "1/2",
+          "1/4",
+          "1/4",
+          "1/7"
+        ],
+        "decoder": [
+          [
+            "6/7",
+            "1/7"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "errors": [
+          "1/7",
+          "3/7"
+        ],
+        "line_count": 3,
+        "order": [
+          1,
+          0
+        ],
+        "tv": [
+          "1/7"
+        ],
+        "value": "1/7"
+      },
+      "symmetric_risks": [
+        "3/16",
+        "7/32"
+      ]
+    }
+  },
+  "crosscheck": {
+    "geometry": {
+      "distinct_vertex_images": 700,
+      "extra_plateau": "1/12",
+      "infeasible": 15,
+      "models": 160,
+      "positive": 123,
+      "probes": 2307,
+      "zero": 22
+    },
+    "paths": {
+      "frontier_checks": 192,
+      "models": 24,
+      "rules": 2268,
+      "some_invalid": 688
+    }
+  },
+  "hard_gate": {
+    "aligned": {
+      "controllers": 1024,
+      "isolated": [
+        [
+          "0",
+          1
+        ]
+      ],
+      "joint": [
+        [
+          "0",
+          2
+        ],
+        [
+          "1/4",
+          1
+        ]
+      ],
+      "products": 60,
+      "raw": 16
+    },
+    "exhaustive_binary_bill_separations_ordered": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    ],
+    "opposed": {
+      "controllers": 1024,
+      "isolated": [
+        [
+          "0",
+          1
+        ]
+      ],
+      "joint": [
+        [
+          "0",
+          1
+        ]
+      ],
+      "products": 60,
+      "raw": 18
+    }
+  },
+  "late": {
+    "curve": {
+      "eta": "1/8",
+      "gap": "1/4",
+      "profiles": [
+        {
+          "encoder": [
+            [
+              "1/2",
+              "1/2",
+              "0",
+              "0"
+            ],
+            [
+              "1/2",
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "1/2",
+              "0",
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "1/2",
+              "0",
+              "1/2"
+            ],
+            [
+              "0",
+              "0",
+              "1/2",
+              "1/2"
+            ]
+          ],
+          "legal_suffix_rules": 30720,
+          "ordered_tasks": 30,
+          "prices": {
+            "0": 6,
+            "1/4": 24
+          },
+          "q": "1/2",
+          "worst_risk": "3/16"
+        },
+        {
+          "encoder": [
+            [
+              "5/8",
+              "3/8",
+              "0",
+              "0"
+            ],
+            [
+              "5/8",
+              "0",
+              "3/8",
+              "0"
+            ],
+            [
+              "5/8",
+              "0",
+              "0",
+              "3/8"
+            ],
+            [
+              "0",
+              "5/8",
+              "3/8",
+              "0"
+            ],
+            [
+              "0",
+              "5/8",
+              "0",
+              "3/8"
+            ],
+            [
+              "0",
+              "0",
+              "5/8",
+              "3/8"
+            ]
+          ],
+          "legal_suffix_rules": 30720,
+          "ordered_tasks": 30,
+          "prices": {
+            "0": 6,
+            "3/16": 12,
+            "5/16": 12
+          },
+          "q": "5/8",
+          "worst_risk": "13/64"
+        },
+        {
+          "encoder": [
+            [
+              "3/4",
+              "1/4",
+              "0",
+              "0"
+            ],
+            [
+              "3/4",
+              "0",
+              "1/4",
+              "0"
+            ],
+            [
+              "3/4",
+              "0",
+              "0",
+              "1/4"
+            ],
+            [
+              "0",
+              "3/4",
+              "1/4",
+              "0"
+            ],
+            [
+              "0",
+              "3/4",
+              "0",
+              "1/4"
+            ],
+            [
+              "0",
+              "0",
+              "3/4",
+              "1/4"
+            ]
+          ],
+          "legal_suffix_rules": 30720,
+          "ordered_tasks": 30,
+          "prices": {
+            "0": 6,
+            "1/8": 12,
+            "3/8": 12
+          },
+          "q": "3/4",
+          "worst_risk": "7/32"
+        },
+        {
+          "encoder": [
+            [
+              "7/8",
+              "1/8",
+              "0",
+              "0"
+            ],
+            [
+              "7/8",
+              "0",
+              "1/8",
+              "0"
+            ],
+            [
+              "7/8",
+              "0",
+              "0",
+              "1/8"
+            ],
+            [
+              "0",
+              "7/8",
+              "1/8",
+              "0"
+            ],
+            [
+              "0",
+              "7/8",
+              "0",
+              "1/8"
+            ],
+            [
+              "0",
+              "0",
+              "7/8",
+              "1/8"
+            ]
+          ],
+          "legal_suffix_rules": 30720,
+          "ordered_tasks": 30,
+          "prices": {
+            "0": 6,
+            "1/16": 12,
+            "7/16": 12
+          },
+          "q": "7/8",
+          "worst_risk": "15/64"
+        },
+        {
+          "encoder": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          ],
+          "legal_suffix_rules": 61440,
+          "ordered_tasks": 30,
+          "prices": {
+            "0": 22,
+            "1/2": 8
+          },
+          "q": "1",
+          "worst_risk": "1/4"
+        }
+      ]
+    },
+    "entropy_cliques": [
+      {
+        "admitted_recipes": [
+          9,
+          8
+        ],
+        "at_entropy": 2,
+        "below_entropy": 2,
+        "labels": 2,
+        "q": "1/2",
+        "recipes": 9
+      },
+      {
+        "admitted_recipes": [
+          8,
+          6
+        ],
+        "at_entropy": 2,
+        "below_entropy": 2,
+        "labels": 2,
+        "q": "5/8",
+        "recipes": 9
+      },
+      {
+        "admitted_recipes": [
+          6,
+          4
+        ],
+        "at_entropy": 2,
+        "below_entropy": 2,
+        "labels": 2,
+        "q": "3/4",
+        "recipes": 9
+      },
+      {
+        "admitted_recipes": [
+          4,
+          2
+        ],
+        "at_entropy": 2,
+        "below_entropy": 2,
+        "labels": 2,
+        "q": "7/8",
+        "recipes": 9
+      },
+      {
+        "admitted_recipes": [
+          24,
+          21
+        ],
+        "at_entropy": 3,
+        "below_entropy": 3,
+        "labels": 3,
+        "q": "1/2",
+        "recipes": 45
+      },
+      {
+        "admitted_recipes": [
+          21,
+          15
+        ],
+        "at_entropy": 3,
+        "below_entropy": 3,
+        "labels": 3,
+        "q": "5/8",
+        "recipes": 45
+      },
+      {
+        "admitted_recipes": [
+          15,
+          9
+        ],
+        "at_entropy": 3,
+        "below_entropy": 3,
+        "labels": 3,
+        "q": "3/4",
+        "recipes": 45
+      },
+      {
+        "admitted_recipes": [
+          9,
+          3
+        ],
+        "at_entropy": 3,
+        "below_entropy": 3,
+        "labels": 3,
+        "q": "7/8",
+        "recipes": 45
+      },
+      {
+        "admitted_recipes": [
+          46,
+          40
+        ],
+        "at_entropy": 6,
+        "below_entropy": 4,
+        "capacities_by_eighths": [
+          4,
+          4,
+          4,
+          4,
+          6
+        ],
+        "labels": 4,
+        "q": "1/2",
+        "recipes": 165,
+        "six_records_minimum": "1/2"
+      },
+      {
+        "admitted_recipes": [
+          40,
+          28
+        ],
+        "at_entropy": 6,
+        "below_entropy": 4,
+        "capacities_by_eighths": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          6
+        ],
+        "labels": 4,
+        "q": "5/8",
+        "recipes": 165,
+        "six_records_minimum": "5/8"
+      },
+      {
+        "admitted_recipes": [
+          28,
+          16
+        ],
+        "at_entropy": 6,
+        "below_entropy": 4,
+        "capacities_by_eighths": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6
+        ],
+        "labels": 4,
+        "q": "3/4",
+        "recipes": 165,
+        "six_records_minimum": "3/4"
+      },
+      {
+        "admitted_recipes": [
+          16,
+          4
+        ],
+        "at_entropy": 6,
+        "below_entropy": 4,
+        "capacities_by_eighths": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6
+        ],
+        "labels": 4,
+        "q": "7/8",
+        "recipes": 165,
+        "six_records_minimum": "7/8"
+      },
+      {
+        "admitted_recipes": [
+          75,
+          65
+        ],
+        "at_entropy": 10,
+        "below_entropy": 5,
+        "capacities_by_eighths": [
+          5,
+          5,
+          5,
+          5,
+          10
+        ],
+        "labels": 5,
+        "q": "1/2",
+        "recipes": 495,
+        "six_records_minimum": "1/2"
+      },
+      {
+        "admitted_recipes": [
+          65,
+          45
+        ],
+        "at_entropy": 10,
+        "below_entropy": 5,
+        "capacities_by_eighths": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          10
+        ],
+        "labels": 5,
+        "q": "5/8",
+        "recipes": 495,
+        "six_records_minimum": "5/8"
+      },
+      {
+        "admitted_recipes": [
+          45,
+          25
+        ],
+        "at_entropy": 10,
+        "below_entropy": 5,
+        "capacities_by_eighths": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          10
+        ],
+        "labels": 5,
+        "q": "3/4",
+        "recipes": 495,
+        "six_records_minimum": "3/4"
+      },
+      {
+        "admitted_recipes": [
+          25,
+          5
+        ],
+        "at_entropy": 10,
+        "below_entropy": 5,
+        "capacities_by_eighths": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          10
+        ],
+        "labels": 5,
+        "q": "7/8",
+        "recipes": 495,
+        "six_records_minimum": "7/8"
+      },
+      {
+        "admitted_recipes": [
+          111,
+          96
+        ],
+        "at_entropy": 15,
+        "below_entropy": 6,
+        "capacities_by_eighths": [
+          6,
+          6,
+          6,
+          6,
+          15
+        ],
+        "labels": 6,
+        "q": "1/2",
+        "recipes": 1287,
+        "six_records_minimum": "0"
+      },
+      {
+        "admitted_recipes": [
+          96,
+          66
+        ],
+        "at_entropy": 15,
+        "below_entropy": 6,
+        "capacities_by_eighths": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          15
+        ],
+        "labels": 6,
+        "q": "5/8",
+        "recipes": 1287,
+        "six_records_minimum": "0"
+      },
+      {
+        "admitted_recipes": [
+          66,
+          36
+        ],
+        "at_entropy": 15,
+        "below_entropy": 6,
+        "capacities_by_eighths": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          15
+        ],
+        "labels": 6,
+        "q": "3/4",
+        "recipes": 1287,
+        "six_records_minimum": "0"
+      },
+      {
+        "admitted_recipes": [
+          36,
+          6
+        ],
+        "at_entropy": 15,
+        "below_entropy": 6,
+        "capacities_by_eighths": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          15
+        ],
+        "labels": 6,
+        "q": "7/8",
+        "recipes": 1287,
+        "six_records_minimum": "0"
+      }
+    ],
+    "task_graphs": {
+      "5": {
+        "colors": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        "early_width": 2,
+        "late_width": 3,
+        "public_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "6": {
+        "colors": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "early_width": 2,
+        "late_width": 6,
+        "public_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      }
+    },
+    "uniform_packings": {
+      "instances": 124,
+      "last": [
+        [
+          11,
+          3,
+          3,
+          165
+        ],
+        [
+          11,
+          4,
+          1,
+          2
+        ],
+        [
+          11,
+          4,
+          2,
+          6
+        ],
+        [
+          11,
+          4,
+          3,
+          26
+        ],
+        [
+          11,
+          4,
+          4,
+          330
+        ],
+        [
+          11,
+          5,
+          1,
+          2
+        ],
+        [
+          11,
+          5,
+          2,
+          2
+        ],
+        [
+          11,
+          5,
+          3,
+          6
+        ],
+        [
+          11,
+          5,
+          4,
+          34
+        ],
+        [
+          11,
+          5,
+          5,
+          462
+        ]
+      ]
+    }
+  },
+  "nonconvex": {
+    "one_cell": {
+      "midpoint": false,
+      "minimax": "3/4",
+      "pareto": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "15/64",
+          "63/64"
+        ],
+        [
+          "11/32",
+          "31/32"
+        ],
+        [
+          "7/16",
+          "15/16"
+        ],
+        [
+          "17/32",
+          "29/32"
+        ],
+        [
+          "39/64",
+          "55/64"
+        ],
+        [
+          "11/16",
+          "13/16"
+        ],
+        [
+          "3/4",
+          "3/4"
+        ],
+        [
+          "13/16",
+          "11/16"
+        ],
+        [
+          "55/64",
+          "39/64"
+        ],
+        [
+          "29/32",
+          "17/32"
+        ],
+        [
+          "15/16",
+          "7/16"
+        ],
+        [
+          "31/32",
+          "11/32"
+        ],
+        [
+          "63/64",
+          "15/64"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "risk_pairs": 45
+    },
+    "two_cells": {
+      "midpoint": true,
+      "minimax": "1/2",
+      "pareto": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1/8",
+          "7/8"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "3/8",
+          "5/8"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "5/8",
+          "3/8"
+        ],
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "7/8",
+          "1/8"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "risk_pairs": 452
+    }
+  },
+  "permission_graphs": {
+    "feasible": 1153,
+    "graphs": 4096,
+    "verdict_checksum": "cb4b194ae77054bc064987270a6326e876b26a1d2b5a1f7ec6a9721c44b91d8e"
+  },
+  "price_examples": {
+    "crossed_costs": {
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "empty": 0,
+        "value": null
+      },
+      "k": [
+        [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ]
+      ],
+      "lower": null,
+      "scalar_witness": null,
+      "signatures": [
+        0,
+        1
+      ]
+    },
+    "crossed_support": {
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "empty": 0,
+        "value": null
+      },
+      "k": [
+        [
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "lower": null,
+      "scalar_witness": null,
+      "signatures": [
+        0,
+        1
+      ]
+    },
+    "external_correlation": {
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            0,
+            1
+          ]
+        ],
+        "constraints": 10,
+        "decoder": [
+          [
+            "3/4",
+            "1/4"
+          ]
+        ],
+        "dual": [
+          [
+            "1/2"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "pivots": 8,
+        "tv": [
+          "1/4"
+        ],
+        "value": "1/4",
+        "variables": 7
+      },
+      "k": [
+        [
+          [
+            "3/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "3/8"
+          ]
+        ]
+      ],
+      "lower": "1/16",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            0
+          ],
+          "loss": "1/2"
+        },
+        "excess": "1/4",
+        "full": {
+          "actions": [
+            0,
+            1
+          ],
+          "loss": "1/4"
+        },
+        "prior": [
+          "1"
+        ]
+      },
+      "signatures": [
+        0,
+        1
+      ]
+    },
+    "external_independent": {
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            0,
+            1
+          ]
+        ],
+        "constraints": 10,
+        "decoder": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "dual": [
+          [
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "pivots": 7,
+        "tv": [
+          "0"
+        ],
+        "value": "0",
+        "variables": 7
+      },
+      "k": [
+        [
+          [
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4"
+          ]
+        ]
+      ],
+      "lower": "0",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            0
+          ],
+          "loss": "1/2"
+        },
+        "excess": "0",
+        "full": {
+          "actions": [
+            0,
+            0
+          ],
+          "loss": "1/2"
+        },
+        "prior": [
+          "1"
+        ]
+      },
+      "signatures": [
+        0,
+        0
+      ]
+    },
+    "rare_billed": {
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            1
+          ]
+        ],
+        "constraints": 6,
+        "decoder": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "dual": [
+          [
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "pivots": 4,
+        "tv": [
+          "1023/1024"
+        ],
+        "value": "1023/1024",
+        "variables": 4
+      },
+      "k": [
+        [
+          [
+            "1023/1024",
+            "1/1024"
+          ]
+        ]
+      ],
+      "lower": "1023/1024",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "1"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            1
+          ],
+          "loss": "1"
+        },
+        "excess": "1023/1024",
+        "full": {
+          "actions": [
+            0,
+            1
+          ],
+          "loss": "1/1024"
+        },
+        "prior": [
+          "1"
+        ]
+      },
+      "signatures": [
+        0,
+        1
+      ]
+    },
+    "rare_free": {
+      "F": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            0,
+            1
+          ]
+        ],
+        "constraints": 6,
+        "decoder": [
+          [
+            "1023/1024",
+            "1/1024"
+          ]
+        ],
+        "dual": [
+          [
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "pivots": 5,
+        "tv": [
+          "0"
+        ],
+        "value": "0",
+        "variables": 5
+      },
+      "k": [
+        [
+          [
+            "1023/1024",
+            "1/1024"
+          ]
+        ]
+      ],
+      "lower": "0",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            0
+          ],
+          "loss": "0"
+        },
+        "excess": "0",
+        "full": {
+          "actions": [
+            0,
+            0
+          ],
+          "loss": "0"
+        },
+        "prior": [
+          "1"
+        ]
+      },
+      "signatures": [
+        0,
+        0
+      ]
+    },
+    "stochastic_split": {
+      "F": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "2/3",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "constraints": 37,
+        "decoder": [
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/3",
+            "2/3"
+          ]
+        ],
+        "dual": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "pivots": 21,
+        "tv": [
+          "1/7",
+          "1/6"
+        ],
+        "value": "1/6",
+        "variables": 21
+      },
+      "k": [
+        [
+          [
+            "1/21",
+            "2/21",
+            "1/21",
+            "2/21"
+          ],
+          [
+            "2/21",
+            "4/21",
+            "1/7",
+            "2/7"
+          ]
+        ],
+        [
+          [
+            "1/9",
+            "2/9",
+            "1/18",
+            "1/9"
+          ],
+          [
+            "1/18",
+            "1/9",
+            "1/9",
+            "2/9"
+          ]
+        ]
+      ],
+      "lower": "1/9",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            1,
+            1,
+            2
+          ],
+          "loss": "1"
+        },
+        "excess": "1/6",
+        "full": {
+          "actions": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "loss": "5/6"
+        },
+        "prior": [
+          "0",
+          "1"
+        ]
+      },
+      "signatures": [
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    "three_needed": {
+      "F": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "constraints": 37,
+        "decoder": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/3",
+            "2/3"
+          ]
+        ],
+        "dual": [
+          [
+            "1/21",
+            "2/21",
+            "1/7"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "pivots": 21,
+        "tv": [
+          "0",
+          "0"
+        ],
+        "value": "0",
+        "variables": 24
+      },
+      "k": [
+        [
+          [
+            "1/21",
+            "2/21",
+            "1/21",
+            "2/21"
+          ],
+          [
+            "2/21",
+            "4/21",
+            "1/7",
+            "2/7"
+          ]
+        ],
+        [
+          [
+            "1/9",
+            "2/9",
+            "1/18",
+            "1/9"
+          ],
+          [
+            "1/18",
+            "1/9",
+            "1/9",
+            "2/9"
+          ]
+        ]
+      ],
+      "lower": "0",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            0,
+            1,
+            2
+          ],
+          "loss": "5/7"
+        },
+        "excess": "0",
+        "full": {
+          "actions": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "loss": "5/7"
+        },
+        "prior": [
+          "1",
+          "0"
+        ]
+      },
+      "signatures": [
+        0,
+        1,
+        2,
+        2
+      ]
+    },
+    "two_label_prices": {
+      "0000": null,
+      "0001": null,
+      "0010": null,
+      "0011": "1/6",
+      "0100": "1/6",
+      "0101": null,
+      "0110": null,
+      "0111": null,
+      "1000": null,
+      "1001": null,
+      "1010": null,
+      "1011": "1/6",
+      "1100": "1/6",
+      "1101": null,
+      "1110": null,
+      "1111": null
+    },
+    "two_test": {
+      "F": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "c": [
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "certificate": {
+        "allowed": [
+          [
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "constraints": 36,
+        "decoder": [
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1/3",
+            "2/3"
+          ]
+        ],
+        "dual": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "pivots": 20,
+        "tv": [
+          "1/7",
+          "1/6"
+        ],
+        "value": "1/6",
+        "variables": 20
+      },
+      "k": [
+        [
+          [
+            "1/21",
+            "2/21",
+            "1/21",
+            "2/21"
+          ],
+          [
+            "2/21",
+            "4/21",
+            "1/7",
+            "2/7"
+          ]
+        ],
+        [
+          [
+            "1/9",
+            "2/9",
+            "1/18",
+            "1/9"
+          ],
+          [
+            "1/18",
+            "1/9",
+            "1/9",
+            "2/9"
+          ]
+        ]
+      ],
+      "lower": "1/9",
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            1,
+            2
+          ],
+          "loss": "1"
+        },
+        "excess": "1/6",
+        "full": {
+          "actions": [
+            0,
+            1,
+            2,
+            2
+          ],
+          "loss": "5/6"
+        },
+        "prior": [
+          "0",
+          "1"
+        ]
+      },
+      "signatures": [
+        0,
+        1,
+        2,
+        2
+      ]
+    }
+  },
+  "raw_vs_unrolled": {
+    "per_game_checksums": [
+      [
+        234,
+        62,
+        "1adf9c291835fce6b6781c28333109b823ee0ec6859689f70a4f505267b3d78e",
+        "3aa052669fd045f99939fa552d028f6debdfd76578a4ca1f1a297b1821142841"
+      ],
+      [
+        144,
+        72,
+        "7811e03a9f03423ec1fb415e30da53d37a19bb83fd9e2c4dc7936dbf35d021d4",
+        "fcbddb037e3822a7d33291886e51021d0e14f7ddd252dbb6f10ebd5d93feb786"
+      ],
+      [
+        144,
+        28,
+        "116e791c7d17a455d36a6f53c73be5e0516016ced9e50f290292c35dbb527024",
+        "4843507e3f9f04f63f2d18d0ad95aa1a21e86ec9a722c73ebfda09a8710290e3"
+      ],
+      [
+        233,
+        75,
+        "9025c63d462239454e4c8bad62c3fee193bfd374c9df72cd95b2cb12a879269c",
+        "b1f3bae4758fa7a7335a784b6f9eadd7e042374ee944049ad1677365acfd7b9b"
+      ],
+      [
+        138,
+        120,
+        "f54ada7ee41f6ad08316e949562f736062e2b943b5f2d7fb447794f1af3a52a2",
+        "2a6cebe59417cda2c4540e91ecc289acd4648907308bb520c9bb0d756bd7bd3e"
+      ],
+      [
+        120,
+        58,
+        "0371737c552e432e810f4fbc9eaa5fcf39e8a9f9a7e12329f8dc862b1326a5e1",
+        "32169d5dd2c4809aafeb83addb45fb11bc605c7efb58696f66590c70ea6a1e7d"
+      ],
+      [
+        288,
+        84,
+        "2977996e96881f6c30d629282fcb78b275e4f8f140a92f15270bf413a96ccec9",
+        "c61b69f3e518499fd0fbdf44bcf92715937d632524cc66cdc9df93f5500eb964"
+      ],
+      [
+        144,
+        34,
+        "326467a6df2f2a703a313da3e8eafa0791128035445ddb9c1df93943ad1ab0a2",
+        "404bad9794e889d1470f63144117b04dfec4c0d0f969936b3c84c0750a01c21a"
+      ],
+      [
+        132,
+        10,
+        "f817a930f5b32bed0441370c81018db962467954c1cddcf5939bfc872e33ddb0",
+        "cf60cbdbe40588fcd17d1a3239bea99e6d2ab72532ba8b54c19dd58f82018e47"
+      ],
+      [
+        264,
+        68,
+        "155d7ed6b393c2266434fa6bfbac2912424124594a75dc750a68f513ea437673",
+        "9810fd21df7090b028226f71ee8d64c0601ec1537fa725ce6ab7466fd75041fd"
+      ],
+      [
+        123,
+        10,
+        "55dbc6d120459f997b6fd9ee84d46ee73db58598970847b2c91f084885a86c49",
+        "dbe14e5bfdf29626a87ee3b151a283223ea25b0968d88dbd4258391045de10d7"
+      ],
+      [
+        118,
+        108,
+        "3896f18c8dd4c2a00d74db9f7847896167953bbfa718408ed7cbc03e76d60f9f",
+        "dfa9376f981849bd01ce39759ba90f80712b37b6cbd6a5fcc0b8de237ca5c1e6"
+      ],
+      [
+        240,
+        53,
+        "b3fec621be7a8525d454d006f8dd5c85e7cdd48aabce47ca9cfcb379e7fd67ce",
+        "c3a6243e220f4690827541ae0aea77388311e57f2c4615b250e28a4f1b9a28ad"
+      ],
+      [
+        122,
+        40,
+        "bffe85f5fb472dc646eba7a50b99c098a30c22893ee62f68274f0cb30b005c29",
+        "f53fa205bc82e64a10c7849691f28efe88ffbe1de6ff88e337d706578d34511f"
+      ],
+      [
+        116,
+        49,
+        "f98511c1e7871bc7714a1b543368bc459923a4cfdb0984ba69c454cab84273a0",
+        "96df27bca14c09ce5e55be061d9be75c887d49dd4f9642c2788928aa59015156"
+      ],
+      [
+        183,
+        15,
+        "c176ad9dd55284a0ef94e066491f85c5d8191404afde42e09e73279cf51bd8da",
+        "33c5fc896a7dd1247eeec155d8f6448ec7dc97803f685c7cbfb3ffe5cdd1cd14"
+      ],
+      [
+        96,
+        2,
+        "9eabf97fdfaa497b428f6ecd5707662be00fa6f1a7b5ba69c9723cd1b40ccaf0",
+        "f540f6a38f5ec6b596bb084f82d116bf70a981e99fcb63f8aa87908da7fce059"
+      ],
+      [
+        144,
+        48,
+        "3f96cf799641a496a95aad022879a45c92e30dd623ea83314a6d1b657a6299b1",
+        "9529b4d9c5844462f3a31f4bbcb5c71381339fca421bcacf8bdfdf8452f46063"
+      ],
+      [
+        279,
+        223,
+        "deb3eb20d91d6b004171e70bbeb2cd120561efca9591dad6359767b6321d19fa",
+        "06caa7c39509018b41b9d91807d7e867e98eda36f36ead3686118caab4a0afff"
+      ],
+      [
+        116,
+        80,
+        "6a8bf4bb1b36c33d44977a29461de21fddf1f6eb73c8676a217f77719a0e84c6",
+        "559fb24fc994f2c6fc483fe0367d1ba7506611daaa18a2a069176f7cf7cc61ca"
+      ],
+      [
+        144,
+        23,
+        "7d37e699f997c8f9a4809ad5b2c7334c1fa48626e399287a0e110ac93ae56bfb",
+        "9f05a85bdcc1c3251889ad199fecec0cedb34b7e318dcb123569d8d6c0666942"
+      ],
+      [
+        278,
+        202,
+        "28b3a5a4abff038c9b1e9df86f269bfa554b03e1e62acb50dea792bf23768aa3",
+        "517ce7cb0945860cb81db1bd88f087285ebae49300252f7d60d5231d013b6094"
+      ],
+      [
+        117,
+        117,
+        "3b23016e630f8432a3dc3da1aa727123b9935090fbc768c0e122574fffcc176e",
+        "8aecbf17f9a123951d53dcce43bd9b933d89d368dc9d0dda652a403422eca708"
+      ],
+      [
+        132,
+        65,
+        "3cbe2e5db464d615a0d71886e02bd777f15180e795493d9f472fd596fe69df6c",
+        "aae7e969bf0c2750505e94cf30052a3b4cfc3ac2ee0c75bc7cc8b3425afce795"
+      ],
+      [
+        264,
+        44,
+        "461e57291f1cc9177b5cb6c470613eb0c78e3c139f09c09bdfea7467419b6fdd",
+        "99247c9327f8706bf8b110f563f782e0629b5fab1427bbe639db1ee4a98c6ff7"
+      ],
+      [
+        120,
+        32,
+        "13bcadbaadf7a338163bb55d3a177893b3c1bb54a3d7894244210a4476600ae6",
+        "dee5f1690c658915037b289162012f65210e86f17d7d69a75c4879b9628c5182"
+      ],
+      [
+        128,
+        31,
+        "ebd5bb449ace5b78b10a0dab7ae0b34a0e9c55c56dee7b675e6e0807e73fd3e5",
+        "3dac3d5865681c800d10764387264dc85457750b94f36e10ce0d0f0baf2640e6"
+      ],
+      [
+        288,
+        123,
+        "db8a3b048ada2884c59fdd439ec9224f020bca02e883655fe579694a118ce94e",
+        "33ae427dd22496e9c54499240d1bb0138f8fe58acd48ae06eb15a2a15c726005"
+      ],
+      [
+        36,
+        13,
+        "55c24dbdccc428f4a1aa08c7321a23feb915f2cb5e2389cf1b2ffaf385d90f1e",
+        "5d94963633aed89b8b1704f589b675f0b609e968c4d7e1393d0179e7328621a2"
+      ],
+      [
+        128,
+        14,
+        "43339a01a5743235dbcf3a36474e8009d7d1fac1ca47c8b46f7e7fb60341f352",
+        "d487c57280dc2774958071feb9b77bbe45930dfccd6bb96b4a55ebb62273ca58"
+      ],
+      [
+        165,
+        39,
+        "164aba74c4bb239c6a172eeef3edd0c07e5a580cfc7143abd66f8f719da3fe89",
+        "2db391ad88300e838d4c1d5209022ecee5c3fd001e118c58cb6b0cef79050cba"
+      ],
+      [
+        144,
+        18,
+        "ff96018d072706ddfd4a7f62f4218f11f81be60ff6ca0ef23fc6e98f62f24903",
+        "d7a927891d49929aac52872ac46ecfdb2e3d6c1e0c364fb451bb9aebd3d24970"
+      ],
+      [
+        132,
+        8,
+        "ad3f32dc59c2cbd1bdb866ede66d5f612e942ea1a2f4fea244b304bddaa55294",
+        "42b3b511b23b3fa593e61d7d4f30c1f71bd69a2aef8a259939cf093f7e756006"
+      ],
+      [
+        264,
+        12,
+        "78255338bce8414834ac58d6bf66ee6fbd546037b2a58853efd3ff47becedf43",
+        "014146ee52e895092caa3f0c14c3991611e824b4a8fe25675bc0a1700a2ee181"
+      ],
+      [
+        114,
+        101,
+        "734b765e66fc73254549ac0d5f30676729981baa994c69e1e0287a4d5431211c",
+        "39a041ff941ce0963697fc5ee8d265165cf676fc8b924255f5e2ea7341384636"
+      ],
+      [
+        132,
+        72,
+        "93105ad1b3d0060c4b7aa26867c415e6e1cec63f97647ba9b3b4973916e62556",
+        "4d8a48cbeff0bfeadc9423fde60aa7dc36d846785f34a39ecba5738f0f741593"
+      ]
+    ],
+    "totals": {
+      "balanced_products": 7784,
+      "controllers": 6912,
+      "games": 36,
+      "partial": 2418,
+      "products": 7880,
+      "pruned_products": 3919,
+      "raw": 5964,
+      "reduced": 2153,
+      "subsets": 252
+    }
+  },
+  "routing": {
+    "fork": {
+      "all_widths": [
+        [
+          1,
+          null,
+          7,
+          0
+        ],
+        [
+          2,
+          "5/6",
+          21,
+          1
+        ],
+        [
+          3,
+          "1/2",
+          35,
+          5
+        ],
+        [
+          4,
+          "1/6",
+          35,
+          10
+        ],
+        [
+          5,
+          "1/6",
+          21,
+          10
+        ],
+        [
+          6,
+          "1/12",
+          7,
+          5
+        ],
+        [
+          7,
+          0,
+          1,
+          1
+        ]
+      ],
+      "best_deterministic": [
+        "1/4",
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      "cost": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "feasible_partitions": 71,
+      "hand_split": [
+        [
+          "1/2",
+          "0",
+          "1/2",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ],
+      "optimum_four": {
+        "cut": [
+          2,
+          3,
+          5,
+          6
+        ],
+        "decoder": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "3/4",
+            "1/4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "3/4",
+            "1/4",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "delivered": [
+          "0",
+          "1/4",
+          "1/12",
+          "1/6",
+          "1/4",
+          "1/12",
+          "1/6"
+        ],
+        "feasible": 10,
+        "flow": [
+          [
+            "0",
+            "1/12",
+            "0",
+            "0",
+            "0",
+            "1/12",
+            "0"
+          ],
+          [
+            "0",
+            "1/6",
+            "1/12",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/12",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/12",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/12"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/12"
+          ]
+        ],
+        "joins": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "levels": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "loss": "1/6",
+        "neighbors": [
+          3,
+          6
+        ],
+        "schedules": 35,
+        "writer": [
+          [
+            "1/2",
+            "0",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "partitions": 715,
+      "start": [
+        "1/6",
+        "1/4",
+        "1/12",
+        "1/12",
+        "1/4",
+        "1/12",
+        "1/12"
+      ],
+      "upward_tests": 17
+    },
+    "missing_level": {
+      "all_lower_certificates": [
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          null,
+          2
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          null,
+          2
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          null,
+          2
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          null,
+          3
+        ],
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "3/5",
+          [
+            0,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          null,
+          2
+        ],
+        [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          null,
+          2
+        ],
+        [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          null,
+          3
+        ],
+        [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "3/5",
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          null,
+          2
+        ],
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          null,
+          3
+        ],
+        [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "2/5",
+          [
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          null,
+          4
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "3/5",
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "3/5",
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ]
+      ],
+      "bills": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "observed_levels_only": "3/5",
+      "original": [
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5",
+        "1/5"
+      ],
+      "unrestricted": {
+        "cut": [
+          2,
+          3,
+          4
+        ],
+        "decoder": [
+          [
+            "0",
+            "0",
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "delivered": [
+          "0",
+          "0",
+          "1/5",
+          "1/5",
+          "3/5"
+        ],
+        "feasible": 5,
+        "flow": [
+          [
+            "0",
+            "0",
+            "1/5",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1/5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/5"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/5"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1/5"
+          ]
+        ],
+        "joins": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "levels": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "loss": "2/5",
+        "neighbors": [
+          4
+        ],
+        "schedules": 15,
+        "writer": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    "varying": {
+      "digest": "779c65b00ac94e5c85e55a465b8d39825ff98e82b007b128edcf0310536be6da",
+      "infeasible": 16,
+      "instances": 100,
+      "total_schedules": 428,
+      "upward_menus": 400
+    }
+  },
+  "size": {
+    "growth_pair_products": 4272,
+    "growth_profiles": 4096,
+    "growth_steps": 12,
+    "toggle_pair_products": 5295,
+    "toggle_profiles": 97,
+    "toggle_programs": 79228162514264337593543950336,
+    "toggle_steps": 96
+  },
+  "tiers": {
+    "examples": [
+      {
+        "endpoints": [
+          1,
+          3
+        ],
+        "lower_witness": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "result": {
+          "decoder": [
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "deficit": [
+            "0",
+            "1/4",
+            "0",
+            "1/4"
+          ],
+          "delivered": [
+            "0",
+            "1/4",
+            "1/4",
+            "1/2"
+          ],
+          "label_peaks": [
+            1,
+            3
+          ],
+          "price": "1/4"
+        },
+        "starts": [
+          0,
+          2
+        ],
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "width": 2,
+        "writer": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      {
+        "endpoints": [
+          2,
+          5,
+          6
+        ],
+        "lower_witness": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "result": {
+          "decoder": [
+            [
+              "0",
+              "0",
+              "1/3",
+              "1/3",
+              "1/3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "2/3",
+              "1/3"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "deficit": [
+            "0",
+            "1/7",
+            "2/7",
+            "0",
+            "1/7",
+            "2/7",
+            "0"
+          ],
+          "delivered": [
+            "0",
+            "0",
+            "1/7",
+            "1/7",
+            "1/7",
+            "2/7",
+            "2/7"
+          ],
+          "label_peaks": [
+            2,
+            5,
+            6
+          ],
+          "price": "2/7"
+        },
+        "starts": [
+          0,
+          3,
+          6
+        ],
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "width": 3,
+        "writer": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      {
+        "endpoints": [
+          2,
+          3,
+          5
+        ],
+        "lower_witness": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "result": {
+          "decoder": [
+            [
+              "0",
+              "0",
+              "1/3",
+              "2/3",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "3/7",
+              "4/7",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "deficit": [
+            "0",
+            "1/19",
+            "4/19",
+            "0",
+            "0",
+            "4/19"
+          ],
+          "delivered": [
+            "0",
+            "0",
+            "2/19",
+            "7/19",
+            "4/19",
+            "6/19"
+          ],
+          "label_peaks": [
+            2,
+            3,
+            5
+          ],
+          "price": "4/19"
+        },
+        "starts": [
+          0,
+          3,
+          4
+        ],
+        "weights": [
+          1,
+          3,
+          2,
+          7,
+          4,
+          2
+        ],
+        "width": 3,
+        "writer": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    ],
+    "exhaustive": {
+      "checked_writers": 203,
+      "width_certificates": [
+        [
+          [
+            2
+          ],
+          1,
+          "0",
+          [
+            0
+          ],
+          [
+            0
+          ],
+          []
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          1,
+          "2/5",
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          2,
+          "0",
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          []
+        ],
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          1,
+          "3/7",
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            4
+          ],
+          2,
+          "1/7",
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            4,
+            1,
+            5,
+            10
+          ],
+          1,
+          "1/2",
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            4,
+            1,
+            5,
+            10
+          ],
+          2,
+          "1/4",
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          1,
+          "3/4",
+          [
+            0
+          ],
+          [
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          2,
+          "1/4",
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ]
+    },
+    "random": {
+      "cases": 80,
+      "checksum": "9c18977e207eaf0fee7c67da7e7c90f375497ba5aa8361c6af721348cd3a0f3d",
+      "price_queries": 321,
+      "strict_price": 76
+    },
+    "scale": {
+      "certificate_checksum": "c0890822f53298ced147ff401f303763db69c028926aba04ac5abf0318f992a2",
+      "endpoints": [
+        1646,
+        3276,
+        4924,
+        6556,
+        8203,
+        9834,
+        11483,
+        13112,
+        14761,
+        16390,
+        18040,
+        19672,
+        21315,
+        22954,
+        24593,
+        26236,
+        27868,
+        29518,
+        31148,
+        32796,
+        34426,
+        36074,
+        37705,
+        39352,
+        40984,
+        42632,
+        44263,
+        45909,
+        47546,
+        49185,
+        50823,
+        52461,
+        54106,
+        55737,
+        57389,
+        59017,
+        60663,
+        62295,
+        63945,
+        65572,
+        67222,
+        68851,
+        70500,
+        72136,
+        73775,
+        75413,
+        77052,
+        78695,
+        80327,
+        81977,
+        83607,
+        85255,
+        86885,
+        88533,
+        90164,
+        91811,
+        93443,
+        95091,
+        96722,
+        98368,
+        100002
+      ],
+      "error": "198288/12099757",
+      "levels": 100003,
+      "mass": 12099757,
+      "obstruction": [
+        0,
+        1647,
+        3277,
+        4925,
+        6557,
+        8204,
+        9835,
+        11484,
+        13113,
+        14762,
+        16391,
+        18041,
+        19673,
+        21316,
+        22954,
+        24592,
+        26231,
+        27867,
+        29515,
+        31143,
+        32794,
+        34422,
+        36072,
+        37701,
+        39350,
+        40978,
+        42630,
+        44260,
+        45905,
+        47543,
+        49181,
+        50821,
+        52457,
+        54104,
+        55734,
+        57383,
+        59014,
+        60661,
+        62290,
+        63941,
+        65570,
+        67219,
+        68848,
+        70496,
+        72127,
+        73773,
+        75409,
+        77049,
+        78687,
+        80325,
+        81970,
+        83601,
+        85252,
+        86880,
+        88529,
+        90159,
+        91808,
+        93436,
+        95087,
+        96716,
+        98363,
+        100000
+      ],
+      "obstruction_size": 62,
+      "uniform_checks": 1430,
+      "used": 61,
+      "width": 61
+    },
+    "two_starts": {
+      "common": {
+        "allowed": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            3
+          ]
+        ],
+        "constraints": 20,
+        "decoder": [
+          [
+            "0",
+            "10/19",
+            "9/19",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ]
+        ],
+        "dual": [
+          [
+            "7/38",
+            "0"
+          ],
+          [
+            "0",
+            "14/19",
+            "0",
+            "14/19",
+            "0",
+            "0",
+            "5/19",
+            "5/19"
+          ],
+          [
+            "14/19",
+            "0",
+            "14/19",
+            "0",
+            "5/19",
+            "5/19",
+            "0",
+            "0"
+          ],
+          [
+            "14/19",
+            "5/19"
+          ]
+        ],
+        "pivots": 13,
+        "tv": [
+          "63/190",
+          "63/190"
+        ],
+        "value": "63/190",
+        "variables": 13
+      },
+      "costs": [
+        [
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        ]
+      ],
+      "original": [
+        [
+          [
+            "1/5",
+            "1/20",
+            "1/4",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "1/5",
+            "1/2",
+            "1/4",
+            "1/20"
+          ]
+        ]
+      ],
+      "scalar_witness": {
+        "cell_loss": [
+          [
+            [
+              "0",
+              "1",
+              "0",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0",
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "compressed": {
+          "actions": [
+            1,
+            3
+          ],
+          "loss": "31/38"
+        },
+        "excess": "63/190",
+        "full": {
+          "actions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "loss": "46/95"
+        },
+        "prior": [
+          "14/19",
+          "5/19"
+        ]
+      },
+      "separate": [
+        {
+          "decoder": [
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "deficit": [
+            "0",
+            "1/5",
+            "0",
+            "1/4"
+          ],
+          "delivered": [
+            "0",
+            "0",
+            "1/4",
+            "3/4"
+          ],
+          "label_peaks": [
+            1,
+            3
+          ],
+          "price": "1/4"
+        },
+        {
+          "decoder": [
+            [
+              "0",
+              "9/14",
+              "5/14",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          ],
+          "deficit": [
+            "0",
+            "1/5",
+            "0",
+            "1/4"
+          ],
+          "delivered": [
+            "0",
+            "9/20",
+            "1/4",
+            "3/10"
+          ],
+          "label_peaks": [
+            1,
+            3
+          ],
+          "price": "1/4"
+        }
+      ],
+      "writer": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "method": "GitHub connector read-only branch pagination. Rechecked the 19 pinned tips in sources.json. Additional comparisons consulted the README at its commit. Not an atomic snapshot. Candidate names are a filter, not a complete repository audit.",
+  "time_start": "2026-12-12 04:53:28 UTC",
+  "time_end": "2026-12-12 04:53:31 UTC",
+  "count": 581,
+  "unique": 581,
+  "main": "26174d029899674a6e0844bcbc3f8ab0b060073e",
+  "changed_tips": [],
+  "additional": [
+    {
+      "branch": "research/causal-costed-evidence-order",
+      "tip": "e5d6d8a6ad508229652fff37712fa2cccedec0b1",
+      "subject": "Solve the joint value of retained information and private evidence order",
+      "committer_utc": "2026-12-12T03:48:46Z",
+      "file": "research/causal-costed-evidence-order/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/e5d6d8a6ad508229652fff37712fa2cccedec0b1/research/causal-costed-evidence-order/README.md"
+    },
+    {
+      "branch": "research/causal-evidence-clock-energy",
+      "tip": "943d939861575313627f421b95977f3c1257c755",
+      "subject": "Characterize evidence-adaptive clock energy under hard deadlines",
+      "committer_utc": "2026-12-12T04:18:47Z",
+      "file": "research/causal-evidence-clock-energy/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/943d939861575313627f421b95977f3c1257c755/research/causal-evidence-clock-energy/README.md"
+    },
+    {
+      "branch": "research/causal-prospective-lineage",
+      "tip": "4045bd76a3af00517bd55d5086910fbae8e4e1d2",
+      "subject": "Characterize live and aggregate evidence for prospective receipt lineage",
+      "committer_utc": "2026-12-12T03:20:46Z",
+      "file": "research/causal-prospective-lineage/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/4045bd76a3af00517bd55d5086910fbae8e4e1d2/research/causal-prospective-lineage/README.md"
+    },
+    {
+      "branch": "research/causal-sufficiency-innovation-geometry",
+      "tip": "a811ea1de38d2fd17ae35481d21d3d2a16c50ee4",
+      "subject": "Prove scalar online tracking and constrained-write limits",
+      "committer_utc": "2026-12-11T21:58:35Z",
+      "file": "research/causal-sufficiency-innovation-geometry/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/a811ea1de38d2fd17ae35481d21d3d2a16c50ee4/research/causal-sufficiency-innovation-geometry/README.md"
+    },
+    {
+      "branch": "research/causal-weighted-stream",
+      "tip": "bed8f552ebfb10ca8655f390244bd838de5ec3f5",
+      "subject": "Prove geometric width law for causal weighted streams",
+      "committer_utc": "2026-12-11T22:22:50Z",
+      "file": "research/causal-weighted-stream/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/bed8f552ebfb10ca8655f390244bd838de5ec3f5/research/causal-weighted-stream/README.md"
+    },
+    {
+      "branch": "research/dec09-composition-depth",
+      "tip": "156c71281b224f34db5b11f3c042db8587864c13",
+      "subject": "Close the old-memory frontier for a lossless two-operator composition family",
+      "committer_utc": "2026-12-09T04:25:54Z",
+      "file": "research/dec09_composition_depth/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/156c71281b224f34db5b11f3c042db8587864c13/research/dec09_composition_depth/README.md"
+    },
+    {
+      "branch": "research/causal-graded-evidence-clock",
+      "tip": "5b78fb3e37ec5ab71ef520df7840e3e5d57576eb",
+      "subject": "Separate feedback clocks from optimal stopping under graded noisy evidence",
+      "committer_utc": "2026-12-12T04:39:17Z",
+      "file": "research/causal-graded-evidence-clock/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/5b78fb3e37ec5ab71ef520df7840e3e5d57576eb/research/causal-graded-evidence-clock/README.md"
+    },
+    {
+      "branch": "research/causal-spectral-memory",
+      "tip": "6c868d6c4346e3bbe9de6ea2762f91e8d58c1e51",
+      "subject": "Derive a spectral finite-memory law and construct smooth failures of online gluing",
+      "committer_utc": "2026-12-12T04:48:02Z",
+      "file": "research/causal-spectral-memory/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/6c868d6c4346e3bbe9de6ea2762f91e8d58c1e51/research/causal-spectral-memory/README.md"
+    },
+    {
+      "branch": "research/causal-sufficiency-clock-geometry",
+      "tip": "c0c9d23830a58e463d1682c5cd892688d5a44cb1",
+      "subject": "Prove a triple-log correction for late sensor choice in torus geometry",
+      "committer_utc": "2026-12-11T21:41:27Z",
+      "file": "research/causal-sufficiency-clock-geometry/README.md",
+      "link": "https://github.com/20171806011/EM-FloatFormer/blob/c0c9d23830a58e463d1682c5cd892688d5a44cb1/research/causal-sufficiency-clock-geometry/README.md"
+    }
+  ]
+}

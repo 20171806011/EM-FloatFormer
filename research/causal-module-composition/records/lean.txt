@@ -1,0 +1,813 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamKernel.olean SeamKernel.lean
+'Seam.nonneg_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.kernel_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.through_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.mass_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.serial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.peak_via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.peak_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.serial_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.wire_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.after_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.before_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamKernel
+replaying SeamKernel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamBalance.olean SeamBalance.lean
+'Seam.deterministic_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.mix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.channel_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.stationary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.out_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.in_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pairs_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.stationary_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.stationary_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamBalance
+replaying SeamBalance
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamCompression.olean SeamCompression.lean
+'Seam.disintegrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.invariant_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.invariant_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.recovers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.necessary_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.cell_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.backward_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.backward_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.sufficient_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.compression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pure_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.permitted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.separates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.width_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.deterministic_decoder_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.deterministic_decoder_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamCompression
+replaying SeamCompression
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamOrder.olean SeamOrder.lean
+'Seam.refines_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.refines_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.refines_serial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.covers_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.covers_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.splice_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.replaces_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.replaces_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.accepts_own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.replace_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.replace_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamOrder
+replaying SeamOrder
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamContext.olean SeamContext.lean
+'Seam.pass_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.cover_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.mass_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.replace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.ceiling_leaves_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.passes_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.separating_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.test_one_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.contextual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.cut_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamContext
+replaying SeamContext
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamBridge.olean SeamBridge.lean
+'Seam.row_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.row_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.row_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.strict_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.row_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.preserves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.causal_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.causal_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.causal_permissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.causal_deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamBridge
+replaying SeamBridge
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamPath.olean SeamPath.lean
+'Seam.fibre_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.mark_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.expect_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.execute_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.some_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.path_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.summarize_execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamPath
+replaying SeamPath
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamProgram.olean SeamProgram.lean
+'Seam.action_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.step_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.step_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.step_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.step_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.halt_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.head_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.no_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.full_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.cover_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.reduced_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.exact_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.discard_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.discard_adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamProgram
+replaying SeamProgram
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamWitness.olean SeamWitness.lean
+'Seam.single_exit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.front_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.front_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.front_score_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.front_bill_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.back_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.back_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.back_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skip_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.front_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.front_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.joined_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.joined_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.isolated_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.cap_forces_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.coupled_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.same_alone_strict_after_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamWitness
+replaying SeamWitness
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamRandom.olean SeamRandom.lean
+'Seam.toss_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_score_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_bill_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_head_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_tail_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_tail_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_ticket_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_head_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.action_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_tail_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.toss_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.randomized_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.blind_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.carried_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.blind_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.absent_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamRandom
+replaying SeamRandom
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamVariation.olean SeamVariation.lean
+'Seam.variation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.variation_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.variation_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.test_le_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.event_le_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.variation_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.event_serial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.event_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.variation_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.margin_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.margin_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.suffix_noloss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.margin_serial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.margin_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.approx_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.approx_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.under_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.challenge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.margin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamVariation
+replaying SeamVariation
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamPrice.olean SeamPrice.lean
+'Seam.row_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.free_noloss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.can_copy_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.decode_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.redraw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.margin_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.free_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamPrice
+replaying SeamPrice
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamBarrier.olean SeamBarrier.lean
+'Seam.moving_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.increasing_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bill_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.forced_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.contextual_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.rare_charge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.rare_free_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamBarrier
+replaying SeamBarrier
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamRegret.olean SeamRegret.lean
+'Seam.posterior_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.posterior_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.local_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.movement_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.displaced_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.displacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.overlap_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.marks_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.contextual_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamRegret
+replaying SeamRegret
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamLate.olean SeamLate.lean
+'Seam.announce_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.late_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.public_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.public_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.reverse_keeps_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamLate
+replaying SeamLate
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamPair.olean SeamPair.lean
+'Seam.pair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.exposure_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.exposure_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.safeRead_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.point_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.forced_expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_delivery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.exposure_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.safe_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.safe_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.safe_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.safe_cold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.price_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.contextual_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamPair
+replaying SeamPair
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamActive.olean SeamActive.lean
+'Seam.bit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.risk_at_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.plan_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.plan_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.active_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.active_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamActive
+replaying SeamActive
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamRank.olean SeamRank.lean
+'Seam.names_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.names_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.exposure_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.heavy_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.private_markers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.marker_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.top_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.limited_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.support_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.uniform_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.uniform_exposure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.packing_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamRank
+replaying SeamRank
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamShort.olean SeamShort.lean
+'Seam.one_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_count' depends on axioms: [propext, Quot.sound]
+'Seam.two_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamShort
+replaying SeamShort
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamEntropy.olean SeamEntropy.lean
+'Seam.tangent_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.point_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.atom_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.other_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.split_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.split_entropy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.low_entropy_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.entropy_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.entropy_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.entropy_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.biased_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.biased_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.deterministic_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.deterministic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamEntropy
+replaying SeamEntropy
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamPacking.olean SeamPacking.lean
+'Seam.maximal_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.extension_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.extension_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.nearby_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.packing_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.construct_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamPacking
+replaying SeamPacking
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamCapacity.olean SeamCapacity.lean
+'Seam.ordered_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.restrict_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.deterministic_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.below_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.six_by_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamCapacity
+replaying SeamCapacity
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamCurve.olean SeamCurve.lean
+'Seam.binary_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.large_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.unavoidable_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.entropy_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.zero_entropy_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamCurve
+replaying SeamCurve
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamLinear.olean SeamLinear.lean
+'Seam.covered_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.covered_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.grouped_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.delivered_redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.redraw_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.redraw_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fill_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.lp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.contextual_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamLinear
+replaying SeamLinear
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamDual.olean SeamDual.lean
+'Seam.swap_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.delivered_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weak_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.certified_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamDual
+replaying SeamDual
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamInterval.olean SeamInterval.lean
+'Seam.below_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.below_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.below_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.below_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.below_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.corner_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.clip_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.transport_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.transport_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.transport_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.label_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.label_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.image_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.image_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamInterval
+replaying SeamInterval
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamChain.olean SeamChain.lean
+'Seam.max_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.paid_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamChain
+replaying SeamChain
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamWindows.olean SeamWindows.lean
+'Seam.mass_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.below_by_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.hitting_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bounded_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.memory_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamWindows
+replaying SeamWindows
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamGreedy.olean SeamGreedy.lean
+'Seam.greedy_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.obstruction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.reaches_to_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tier_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamGreedy
+replaying SeamGreedy
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamUniform.olean SeamUniform.lean
+'Seam.flat_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.uniform_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.uniform_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flat_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamUniform
+replaying SeamUniform
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamProbe.olean SeamProbe.lean
+'Seam.threshold_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.threshold_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.threshold_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.identity_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.identity_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.identity_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.prices_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.sensor_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamProbe
+replaying SeamProbe
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamShared.olean SeamShared.lean
+'Seam.four_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.four_cases' depends on axioms: [propext, Quot.sound]
+'Seam.two_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.separate_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_redraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shared_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shared_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.prices_incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamShared
+replaying SeamShared
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamTests.olean SeamTests.lean
+'Seam.decision_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.risk_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.local_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.test_from_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pure_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.strict_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.score_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bet_from_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.buy_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.buy_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.buy_from_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.buy_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.testCap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.priced_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.probe_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.finite_test_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bet_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamTests
+replaying SeamTests
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamHall.olean SeamHall.lean
+'Seam.targets_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.targets_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.targets_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.targets_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shortage_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shortage_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shortage_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.debit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.debit_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.reduce_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.route_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.route_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamHall
+replaying SeamHall
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamShortage.olean SeamShortage.lean
+'Seam.drain_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.drain_nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.drained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.some_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.clump_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.shortage_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.direct_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.safe_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.cut_shortage' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamShortage
+replaying SeamShortage
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamMenu.olean SeamMenu.lean
+'Seam.tariff_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.targets_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.menu_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.self_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.self_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.menu_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.menus_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamMenu
+replaying SeamMenu
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamReach.olean SeamReach.lean
+'Seam.next_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flow_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.graph_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.via_from_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.direct_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamReach
+replaying SeamReach
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamFactor.olean SeamFactor.lean
+'Seam.send_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.assigned_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.assigned_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.assigned_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.receive_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.receive_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.emit_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.receive_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.via_implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.old_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.finite_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamFactor
+replaying SeamFactor
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamFork.olean SeamFork.lean
+'Seam.three_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_high' depends on axioms: [propext, Quot.sound]
+'Seam.fork_top' depends on axioms: [propext, Quot.sound]
+'Seam.marker_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.marker_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.high_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.low_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.all_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.forced_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_random_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.side_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.marker_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_deterministic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamFork
+replaying SeamFork
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamSplit.olean SeamSplit.lean
+'Seam.fixed_writer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.split_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fork_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.split_achieves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.split_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.unsplit_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.menu_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamSplit
+replaying SeamSplit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamMinimax.olean SeamMinimax.lean
+'Seam.excess_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.hinge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.quadratic_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.tangent_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.one_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.compact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.selector_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.selector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.selector_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.difference_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.difference_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.minimax_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamMinimax
+replaying SeamMinimax
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamBayes.olean SeamBayes.lean
+'Seam.bid_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.legal_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.service_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bayes_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamBayes
+replaying SeamBayes
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamSelector.olean SeamSelector.lean
+'Seam.weighted_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.least_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pure_bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamSelector
+replaying SeamSelector
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamJump.olean SeamJump.lean
+'Seam.expanded_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.fractional_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.contextual_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamJump
+replaying SeamJump
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamPivot.olean SeamPivot.lean
+'Seam.dot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.dot_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.miss_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.segment_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.step_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.step_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.straddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pivot_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pivot_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.supporting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.radial_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.zero_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.ray_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.ray_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamPivot
+replaying SeamPivot
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamBinary.olean SeamBinary.lean
+'Seam.probZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.probOne_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bit_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bit_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.channel_from_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.dot_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.redraw_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.envelope_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.ramp_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamBinary
+replaying SeamBinary
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamSlopes.olean SeamSlopes.lean
+'Seam.affine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.affine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.affine_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.affine_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.affine_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.odds_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.line_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.lines_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.lines_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.option_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.sweep_option' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.finite_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamSlopes
+replaying SeamSlopes
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamPanel.olean SeamPanel.lean
+'Seam.flag_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flag_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flag_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.panel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flag_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flag_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flag_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.flag_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamPanel
+replaying SeamPanel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamSensors.olean SeamSensors.lean
+'Seam.sensor_follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.sensor_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.full_sensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.panel_follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.panel_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.probe_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.probe_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.probe_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.sensors_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamSensors
+replaying SeamSensors
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamChord.olean SeamChord.lean
+'Seam.flat_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.centered_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.centered_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.zero_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.planar_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.two_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamChord
+replaying SeamChord
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamKnots.olean SeamKnots.lean
+'Seam.chord_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.chord_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.chord_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.bracket_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.knots_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamKnots
+replaying SeamKnots
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamSensorBasis.olean SeamSensorBasis.lean
+'Seam.line_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_integrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.finite_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.binary_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamSensorBasis
+replaying SeamSensorBasis
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamSkew.olean SeamSkew.lean
+'Seam.skew_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skew_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skew_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skew_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.symmetric_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.constant_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.symmetric_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.weighted_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skew_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skew_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seam.skew_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v SeamSkew
+replaying SeamSkew
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeamAll.olean SeamAll.lean
+exit 0
++ leanchecker -v SeamAll
+replaying SeamAll
+exit 0
++ leanchecker --fresh -v SeamAll
+replaying SeamAll with --fresh
+exit 0
+Checked 538 named theorems in 54 modules, including the aggregate.
