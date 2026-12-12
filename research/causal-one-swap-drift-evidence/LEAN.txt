@@ -1,0 +1,38 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Drift.score_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.missing_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.four_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.weighted_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.physical_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FirstRead
+FirstRead checked, exit 0
+'Drift.penalty_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.local_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.common_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.tape_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.clean_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.improvement_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Risk
+Risk checked, exit 0
+'Drift.pair_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.second_fiducial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.missing_pair_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.local_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.pair_bank_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bank
+Bank checked, exit 0
+'Drift.distinct_settings' depends on axioms: [propext]
+'Drift.covers_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.unique_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.incomplete_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.internal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.tape_saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drift.cache_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Memory
+Memory checked, exit 0
+replaying Replay
+Replay checked, exit 0
+26 named declarations checked.
