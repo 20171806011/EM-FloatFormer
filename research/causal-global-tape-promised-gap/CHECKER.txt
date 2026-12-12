@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Promise: 11 axiom reports, leanchecker returned 0
+Construct: 9 axiom reports, leanchecker returned 0
+Risk: 9 axiom reports, leanchecker returned 0
+Clock: 10 axiom reports, leanchecker returned 0
+Sharp: 12 axiom reports, leanchecker returned 0
+Rational: 7 axiom reports, leanchecker returned 0
+Separation: 6 axiom reports, leanchecker returned 0
