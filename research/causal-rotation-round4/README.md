@@ -1,5 +1,7 @@
 # Round 4 — the cost of an autonomous clock in the same noisy rotation
 
+[中文版结论与复现索引](RESULT_ZH.md)
+
 ## Main sequence and status
 
 The model remains the continuous real-input rotation of Round 3 with
@@ -15,16 +17,16 @@ available.
 | Model | Prior proved bounds | This round |
 |---|---|---|
 | Public clock | Θ(T⁴) | Θ(T⁴), unchanged |
-| Autonomous clock | Ω(T⁹ᐟ²) to O(T⁵) | Ω(T⁵/(log T)⁴) to O(T⁵) for arbitrary autonomous controllers |
-| Extra memory bits | ½ log₂T to log₂T, up to additive constants | log₂T − 4 log₂log T − O(1) to log₂T + O(1) |
+| Autonomous clock | Ω(T⁹ᐟ²) to O(T⁵) | Θ(T⁵) for arbitrary deterministic autonomous controllers in the frozen model |
+| Extra memory bits | ½ log₂T to log₂T, up to additive constants | log₂T + O(1) |
 
-The new status applies to all sufficiently large strict record
-denominators, not to a different parameter regime or to an exact
-power law without a slowly varying factor. Tuning a smaller rotation
-period on another subsequence cannot fill the gap. No hardware or
-energy measurements were made.
+The matching order holds uniformly for all sufficiently large strict record denominators. The joint proof shows W_aut > 2⁻⁸²⁰ T⁵, a non-optimized asymptotic constant. No logarithmic slack remains. No hardware or energy measurements were made.
 
-## Proof packages
+## Matching proof and independent packages
+
+- **[B2: date bootstrap](https://github.com/20171806011/EM-FloatFormer/tree/192591b1a5896fb069dfd8263995b546fa48cd86/research/causal-rotation-round4-bootstrap).** A hypothetical width at most 2⁻⁸²⁰T⁵ forces one label to occur at ceil√T distinct dates by 7T/64. Apply the frame bound to each of two equal-length concatenations separately, then transfer both plane sums to one additive-combinatorial estimate on a grid. Seventeen local Lean declarations and exact CPU checks were independently replayed.
+- **[A2: constant-block amplification](https://github.com/20171806011/EM-FloatFormer/tree/9ceef3a47ac7e6b8bf2b4c59f0a77f133d2406e5/research/causal-rotation-round4-amplification).** Once a label has this early multiplicity, thin-annulus incidence forces a many-way fixed-length branch. Varying a shared spacer then shows that one of its lengths retains a multiplicative fraction of combinations. In six rounds it violates the per-label multi-frame cap under W ≤ 2⁻⁸⁷T⁵. The A2 hypothesis and B2 conclusion overlap at width 2⁻⁸²⁰T⁵. Fifteen local declarations, including the contradiction from the explicit finite packet laws, and the seven-declaration C geometry dependency passed independent replay. The bridges to arbitrary real histories remain written.
+- **[Record-gap formal supplement](https://github.com/20171806011/EM-FloatFormer/tree/a1629bad8543d8394e5b279805086f44d5ae937c/research/causal-rotation-round4-records).** Five Lean declarations connect record separation to the strict chord threshold.
 
 - **A. [General lower bound](https://github.com/20171806011/EM-FloatFormer/tree/f93058929528a759cc1eace70021a02bd40e4f97/research/causal-rotation-round4-lower).** A width-starved controller must share labels across many dates. Adjustable-length common paths then prevent cancellations among newly created ambiguities, until a single label exceeds its spatial capacity. Fifteen new local Lean declarations (plus the unchanged 49-declaration dependency) and exact CPU replay were independently checked.
 - **B. [Constructions and an exact subclass separation](https://github.com/20171806011/EM-FloatFormer/tree/a2ce623070ac5b0777268abb78773645774849c9/research/causal-rotation-round4-upper).** A centered rotating hexagonal register gives an achievable no-read cap of (2√3/π³ + o(1))T⁵. Date-additive commutative terminal statistics provably need Θ(T⁵) states on the main record sequence. This is not a lower bound for unrestricted updates. Twelve Lean declarations and exact CPU replay were independently checked.
@@ -79,4 +81,6 @@ scope, reproducibility, independent replay, axioms, and what remains
 written rather than end-to-end Lean. These links are precedents and
 comparisons, not a priority claim.
 
-**Most important unresolved point.** The unrestricted lower and upper bounds agree in their polynomial exponent, not yet up to constants. The geometric classification beyond this rotation also remains open.
+**Most important unresolved point.** The leading constant is not known. The matching order applies to this deterministic, closed-noise two-dimensional rotation model; it is not a theorem for general dynamics, randomized encoders, or arbitrary resource budgets.
+
+**Transfer for fixed planar rotations.** For any fixed irrational θ/π, the adjacent direction determinant is s = |sin θ| > 0. Each pair contains a centered square of side s/(2T) by the inverse row norm bound 1/s, so A's block-mass proof keeps the form c(s)n⁵T. To see this, use the same finite slack argument with its gap threshold a = 32ε/n, but reduce the reference-grid size K = floor(c′(s)n²/(Tε)) by a fixed factor to satisfy Ka ≤ np/2, where p is the new square side. Eventually a ≤ p/2 and K grows uniformly in all blocks used. The frame strips, strict record separation, sumset and annulus steps do not otherwise involve s. Decreasing the hypothesized width constant by a fixed factor restores every required heavy-child mass estimate in B2 and A2. The public lower bound also follows by applying the rescaled mass on a constant-fraction block, then dividing the per-cut refined count by O(σ⁻²) packets per label; both upper constructions retain their orders. Thus the same Θ exponents hold on that angle's own record sequence with angle-dependent constants. A fixed finite period with noncollinear adjacent directions instead needs only a bounded phase field in the rounded-residue construction, and the same public mass lower bound applies without requiring record separation. The finite 1/1 control independently exercises the absence of a clock surcharge there.
