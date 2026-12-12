@@ -1,0 +1,198 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Marginal.unitV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.chord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.chord_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.plan_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.same_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.center_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.single_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Signal
+Signal checked, exit 0
+'Marginal.wait_len' depends on axioms: [propext]
+'Marginal.wait_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.age_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.invert_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.age_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.dense_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.load_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Words
+Words checked, exit 0
+'Marginal.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.reservoir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.per_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.marks_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Marks
+Marks checked, exit 0
+'Marginal.power_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.age_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.common_date' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.same_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Controller
+Controller checked, exit 0
+'Marginal.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.public_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.public_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.base_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Public
+Public checked, exit 0
+'Marginal.quiet_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.quiet_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.sample_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.sample_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.quiet_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.stationary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Stationary
+Stationary checked, exit 0
+'Marginal.scale_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.clock_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.no_clock_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Uniform
+Uniform checked, exit 0
+'Marginal.bias_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.raw_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.public_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.autonomous_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Physical
+Physical checked, exit 0
+'Marginal.neutral_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.neutral_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.reload_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Auto
+Auto checked, exit 0
+'Marginal.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.age_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.interval_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.discard_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.not_too_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.parent_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.budget_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Calendar
+Calendar checked, exit 0
+'Marginal.tick_phase' depends on axioms: [propext]
+'Marginal.lift_label' depends on axioms: [propext]
+'Marginal.lift_stop' depends on axioms: [propext]
+'Marginal.cyclic_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cycle
+Cycle checked, exit 0
+'Marginal.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.phi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.phi_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.phi_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.phi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.phi_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.inv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.inv_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.inv_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.inv_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.phi_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.physical_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Roots
+Roots checked, exit 0
+'Marginal.glide_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.glide_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.glide_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.attenuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.slower_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.glide_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.ladder_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.ladder_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.ladder_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.load_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.load_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Drive
+Drive checked, exit 0
+'Marginal.has_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.has_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.compile_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Compile
+Compile checked, exit 0
+'Marginal.rounded_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.kit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.pos_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.p_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.period_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.period_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.small_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.unit_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.residual_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Gears
+Gears checked, exit 0
+'Marginal.shrink_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.mult_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.coarse_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.alignment_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.cyclic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.tiny_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Alignment
+Alignment checked, exit 0
+'Marginal.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.not_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.rank_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Packing
+Packing checked, exit 0
+'Marginal.rank_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.one_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.bin_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.coordinate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.lane_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.lane_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Index
+Index checked, exit 0
+'Marginal.grid_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.gridpoint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Grid
+Grid checked, exit 0
+'Marginal.count_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.active_of_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.code_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.radial_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.in_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.all_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying State
+State checked, exit 0
+'Marginal.accept_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.lower_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.later_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.no_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.change_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.refresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.start_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Renew
+Renew checked, exit 0
+'Marginal.clock_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.neutral_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.front_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.shift_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.ride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.hold_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.fast_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.center_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.load_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.top_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Ride
+Ride checked, exit 0
+'Marginal.book_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.book_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marginal.cyclic_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Frontier
+Frontier checked, exit 0
+replaying Replay
+Replay checked, exit 0
+148 named declarations checked.
