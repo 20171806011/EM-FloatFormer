@@ -1,0 +1,177 @@
+{
+  "group_comparisons": 10800,
+  "groups": [
+    {
+      "comparisons": 3600,
+      "feasible": 1253,
+      "group": "S4",
+      "indistinguishable_menu_tasks": 128,
+      "infeasible": 2347,
+      "worlds": 24
+    },
+    {
+      "comparisons": 3600,
+      "feasible": 2214,
+      "group": "D4",
+      "indistinguishable_menu_tasks": 72,
+      "infeasible": 1386,
+      "worlds": 8
+    },
+    {
+      "comparisons": 3600,
+      "feasible": 3375,
+      "group": "Klein",
+      "indistinguishable_menu_tasks": 0,
+      "infeasible": 225,
+      "worlds": 4
+    }
+  ],
+  "independent_noise": {
+    "distinct_error_enumerators": 68,
+    "examples": [
+      {
+        "alpha": "2/5",
+        "constructive_miss_upper": "8616436959/25600000000",
+        "epsilon": "1/20",
+        "regime": "deterministic labels",
+        "strict_impossibility_gate": "16983563041/25600000000",
+        "worst_enumerator": [
+          0,
+          5,
+          25,
+          52,
+          69,
+          53,
+          27,
+          8,
+          1
+        ],
+        "worst_payload_risk": "4645907111/25600000000",
+        "worst_wrong_probe": "1445907111/6400000000"
+      },
+      {
+        "alpha": "1/384",
+        "constructive_miss_upper": "154610343193057041731059711/79228162514264337593543950336",
+        "epsilon": "1/4096",
+        "regime": "shared-tape whole bits",
+        "strict_impossibility_gate": "2259244347744893730051796875/633825300114114700748351602688",
+        "worst_enumerator": [
+          0,
+          5,
+          25,
+          52,
+          69,
+          53,
+          27,
+          8,
+          1
+        ],
+        "worst_payload_risk": "9927687026777373079431526401/79228162514264337593543950336",
+        "worst_wrong_probe": "24166712494330880238532609/19807040628566084398385987584"
+      },
+      {
+        "alpha": "1/4608",
+        "constructive_miss_upper": "41536156547426776268887903955320831/340282366920938463463374607431768211456",
+        "epsilon": "1/65536",
+        "regime": "shared-tape labels",
+        "strict_impossibility_gate": "68048166152878207337421143905562578125/304893000761160863263183648258864317464576",
+        "worst_enumerator": [
+          0,
+          5,
+          25,
+          52,
+          69,
+          53,
+          27,
+          8,
+          1
+        ],
+        "worst_payload_risk": "42541786038122185843484174541947371521/340282366920938463463374607431768211456",
+        "worst_wrong_probe": "6490173004877910562348612976345089/85070591730234615865843651857942052864"
+      }
+    ],
+    "flip_strings": 256,
+    "paths": 1146880,
+    "tasks": 35,
+    "words": 128
+  },
+  "literal_trees": {
+    "3": {
+      "adaptive_nonempty_by_size": {
+        "1": 8,
+        "2": 28,
+        "3": 56,
+        "4": 62
+      },
+      "fixed_nonempty_by_size": {
+        "1": 8,
+        "2": 28,
+        "3": 56,
+        "4": 38
+      },
+      "max_with_full_pair": 4,
+      "max_with_parallel_edge_partition": 4,
+      "subsets": 256,
+      "task_count": 1
+    },
+    "4": {
+      "adaptive_nonempty_by_size": {
+        "1": 16,
+        "2": 120,
+        "3": 560,
+        "4": 1644,
+        "5": 192
+      },
+      "fixed_nonempty_by_size": {
+        "1": 16,
+        "2": 120,
+        "3": 560,
+        "4": 972
+      },
+      "max_with_full_pair": 4,
+      "max_with_parallel_edge_partition": 4,
+      "subsets": 65536,
+      "task_count": 4
+    }
+  },
+  "translated_chains": {
+    "3": {
+      "all_centers_for_routes": true,
+      "inputs": 8,
+      "labels": 2,
+      "omitted_frequency": {
+        "1": 4,
+        "3": 4
+      },
+      "triple_routes_checked": 8
+    },
+    "7": {
+      "all_centers_for_routes": true,
+      "inputs": 128,
+      "labels": 16,
+      "omitted_frequency": {
+        "1": 32,
+        "3": 32,
+        "5": 32,
+        "7": 32
+      },
+      "triple_routes_checked": 4480
+    },
+    "15": {
+      "all_centers_for_routes": false,
+      "inputs": 32768,
+      "labels": 2048,
+      "omitted_frequency": {
+        "1": 4096,
+        "3": 4096,
+        "5": 4096,
+        "7": 4096,
+        "9": 4096,
+        "11": 4096,
+        "13": 4096,
+        "15": 4096
+      },
+      "triple_routes_checked": 7280
+    }
+  }
+}
