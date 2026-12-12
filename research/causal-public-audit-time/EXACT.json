@@ -1,0 +1,113 @@
+{
+  "all_regular_matrices": {
+    "count": 21,
+    "matrices": 144548572,
+    "sha256": "ef36f8684cceeed1d6bef46fa48a69b17682b763d78621998735c13c1c7f0799"
+  },
+  "direct_weighted_words": {
+    "T4_K8": [
+      {
+        "mass": "1/10",
+        "signs": "++--"
+      },
+      {
+        "mass": "1/10",
+        "signs": "++-+"
+      },
+      {
+        "mass": "1/10",
+        "signs": "+++-"
+      },
+      {
+        "mass": "1/10",
+        "signs": "++++"
+      },
+      {
+        "mass": "1/10",
+        "signs": "+-+-"
+      },
+      {
+        "mass": "1/10",
+        "signs": "+-++"
+      },
+      {
+        "mass": "1/10",
+        "signs": "+--+"
+      },
+      {
+        "mass": "3/10",
+        "signs": "-+++"
+      }
+    ],
+    "count": 128,
+    "largest_denominator": 104,
+    "sha256": "7908adda89702841ff762550f1ba55500891e93118277a86457fc0ce7f421263",
+    "visits": 26704
+  },
+  "exhaustive_vector_games": {
+    "count": 255,
+    "largest_frontier": 1287,
+    "matches_weighted_optimum": 116,
+    "sha256": "a318879702096b3320cdae65322e6245c28d7f5eca13c097fb38dbfd75233382",
+    "uniform_cases": 26
+  },
+  "history_sensitive": {
+    "count": 100,
+    "sha256": "3b1eb3456618acb70381ff9f0ee39d07e74e6cca110adb37706c1e79058d2c40",
+    "visits": 93134
+  },
+  "integer_grid": {
+    "count": 1332,
+    "matches_continuum": 698,
+    "sha256": "bc7b8f15226489ec56455f2abae2bd08bc220a214f4888530adefd6668e03c4f"
+  },
+  "scalar_table": {
+    "count": 1536,
+    "samples": [
+      {
+        "K": 3,
+        "T": 2,
+        "uniform_lower": "1/12",
+        "weighted_optimum": "1/12"
+      },
+      {
+        "K": 4,
+        "T": 3,
+        "uniform_lower": "1/8",
+        "weighted_optimum": "1/8"
+      },
+      {
+        "K": 8,
+        "T": 4,
+        "uniform_lower": "1/8",
+        "weighted_optimum": "1/10"
+      },
+      {
+        "K": 16,
+        "T": 5,
+        "uniform_lower": "3/32",
+        "weighted_optimum": "1/11"
+      },
+      {
+        "K": 64,
+        "T": 7,
+        "uniform_lower": "5/64",
+        "weighted_optimum": "51/724"
+      },
+      {
+        "K": 128,
+        "T": 8,
+        "uniform_lower": "5/64",
+        "weighted_optimum": "37/576"
+      }
+    ],
+    "sha256": "1109764878fab16341b239dcc5e785661b658660165baadd1aba6346bcf1075d"
+  },
+  "schedules": {
+    "count": 119,
+    "explicit_seed_cases": 70,
+    "explicit_seed_visits": 63464,
+    "sha256": "425644fcae34d315a4dd2313e9dcd3f65fa9c8fa38cf4c460fce2d8ab763905d",
+    "visits": 124768
+  }
+}

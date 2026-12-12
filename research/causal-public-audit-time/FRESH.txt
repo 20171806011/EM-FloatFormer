@@ -1,0 +1,49 @@
++ lean --version
++ lean -j2 --trust=0 -DwarningAsError=true -o Tree.olean Tree.lean
++ leanchecker -v Tree
++ lean -j2 --trust=0 -DwarningAsError=true -o Stop.olean Stop.lean
++ leanchecker -v Stop
++ lean -j2 --trust=0 -DwarningAsError=true -o Entropy.olean Entropy.lean
++ leanchecker -v Entropy
++ lean -j2 --trust=0 -DwarningAsError=true -o Parity.olean Parity.lean
++ leanchecker -v Parity
++ lean -j2 --trust=0 -DwarningAsError=true -o Split.olean Split.lean
++ leanchecker -v Split
++ lean -j2 --trust=0 -DwarningAsError=true -o Capacity.olean Capacity.lean
++ leanchecker -v Capacity
++ lean -j2 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean
++ leanchecker -v Audit
++ lean -j2 --trust=0 -DwarningAsError=true -o Launch.olean Launch.lean
++ leanchecker -v Launch
++ lean -j2 --trust=0 -DwarningAsError=true -o Word.olean Word.lean
++ leanchecker -v Word
++ lean -j2 --trust=0 -DwarningAsError=true -o Compose.olean Compose.lean
++ leanchecker -v Compose
++ lean -j2 --trust=0 -DwarningAsError=true -o Fixed.olean Fixed.lean
++ leanchecker -v Fixed
++ lean -j2 --trust=0 -DwarningAsError=true -o Frontier.olean Frontier.lean
++ leanchecker -v Frontier
++ lean -j2 --trust=0 -DwarningAsError=true -o Uniform.olean Uniform.lean
++ leanchecker -v Uniform
++ lean -j2 --trust=0 -DwarningAsError=true -o Rigidity.olean Rigidity.lean
++ leanchecker -v Rigidity
++ lean -j2 --trust=0 -DwarningAsError=true -o Cells.olean Cells.lean
++ leanchecker -v Cells
++ lean -j2 --trust=0 -DwarningAsError=true -o Opportunity.olean Opportunity.lean
++ leanchecker -v Opportunity
++ lean -j2 --trust=0 -DwarningAsError=true -o Sensitive.olean Sensitive.lean
++ leanchecker -v Sensitive
++ lean -j2 --trust=0 -DwarningAsError=true -o Trade.olean Trade.lean
++ leanchecker -v Trade
++ lean -j2 --trust=0 -DwarningAsError=true -o Rotation.olean Rotation.lean
++ leanchecker -v Rotation
++ lean -j2 --trust=0 -DwarningAsError=true -o Calendar.olean Calendar.lean
++ leanchecker -v Calendar
++ lean -j2 --trust=0 -DwarningAsError=true -o Achieve.olean Achieve.lean
++ leanchecker -v Achieve
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+167 named declarations and all module replays passed.
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Fresh recheck of all imports passed, exit 0.
