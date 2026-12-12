@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+IID: 18 axiom reports, leanchecker returned 0
+ReachRank: 6 axiom reports, leanchecker returned 0
+Machine: 12 axiom reports, leanchecker returned 0
+Geometry: 7 axiom reports, leanchecker returned 0
+Constants: 14 axiom reports, leanchecker returned 0
+Envelope: 10 axiom reports, leanchecker returned 0
+Motion: 4 axiom reports, leanchecker returned 0
+Window: 5 axiom reports, leanchecker returned 0
+Saturated: 9 axiom reports, leanchecker returned 0
+Profile: 4 axiom reports, leanchecker returned 0
