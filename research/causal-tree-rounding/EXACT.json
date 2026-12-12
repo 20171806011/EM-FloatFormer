@@ -1,0 +1,157 @@
+{
+  "families": [
+    {
+      "distinct_prefixes": 146,
+      "k": 1,
+      "physical_end": 12,
+      "prefix_checks": 260,
+      "scale": 60,
+      "scenarios": 20,
+      "soft_end": 11
+    },
+    {
+      "distinct_prefixes": 1711,
+      "k": 2,
+      "physical_end": 23,
+      "prefix_checks": 3552,
+      "scale": 72,
+      "scenarios": 148,
+      "soft_end": 21
+    },
+    {
+      "distinct_prefixes": 18736,
+      "k": 3,
+      "physical_end": 34,
+      "prefix_checks": 41860,
+      "scale": 468,
+      "scenarios": 1196,
+      "soft_end": 31
+    }
+  ],
+  "frontiers": {
+    "deadlines_checked": 1083211,
+    "max_k": 8,
+    "profile_counts": 134028
+  },
+  "oracle": {
+    "centers_at_time_3": [
+      4,
+      4
+    ],
+    "cross_distances": [
+      6
+    ],
+    "deadline_terminal_protected_half": [
+      [
+        10,
+        false,
+        false,
+        false
+      ],
+      [
+        11,
+        false,
+        false,
+        true
+      ],
+      [
+        12,
+        true,
+        true,
+        true
+      ]
+    ],
+    "half_grid": 1953125,
+    "physical_boards": 262144,
+    "rows": 9,
+    "time_nodes_min_local_centers": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        19
+      ],
+      [
+        2,
+        2,
+        36
+      ],
+      [
+        3,
+        2,
+        4
+      ],
+      [
+        4,
+        4,
+        276
+      ],
+      [
+        5,
+        8,
+        356
+      ],
+      [
+        6,
+        12,
+        399
+      ],
+      [
+        7,
+        16,
+        428
+      ],
+      [
+        8,
+        20,
+        453
+      ],
+      [
+        9,
+        20,
+        127
+      ],
+      [
+        10,
+        20,
+        19
+      ],
+      [
+        11,
+        20,
+        1
+      ]
+    ],
+    "worlds": 20
+  },
+  "rounding": {
+    "1/2": {
+      "largest_lag": 11,
+      "largest_tail_flips": 5,
+      "latch_checks": 345,
+      "opposite_jumps": 1908,
+      "paths": 1192,
+      "trees": 18
+    },
+    "8/13": {
+      "largest_lag": 11,
+      "largest_tail_flips": 7,
+      "latch_checks": 345,
+      "opposite_jumps": 1665,
+      "paths": 1192,
+      "trees": 18
+    },
+    "golden": {
+      "largest_lag": 11,
+      "largest_tail_flips": 7,
+      "latch_checks": 345,
+      "opposite_jumps": 1441,
+      "paths": 1192,
+      "trees": 18
+    }
+  }
+}
