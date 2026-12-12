@@ -1,0 +1,911 @@
+{
+  "Rminus": {
+    "public": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 65536,
+          "width": 2
+        },
+        {
+          "passing": 1,
+          "scope": "first fit, omit unused rows",
+          "tested": 781,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "terminal": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    "stationary": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 16,
+          "width": 2
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 729,
+          "width": 3
+        },
+        {
+          "passing": 1452,
+          "scope": "all tables including unused rows",
+          "tested": 65536,
+          "width": 4
+        }
+      ],
+      "witness": {
+        "k": 4,
+        "probes": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            0,
+            2,
+            2,
+            3,
+            1,
+            3
+          ]
+        ],
+        "terminal": [
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          0,
+          2,
+          2,
+          3,
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "Rplus": {
+    "public": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 65536,
+          "width": 2
+        },
+        {
+          "passing": 1,
+          "scope": "first fit, omit unused rows",
+          "tested": 781,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        "terminal": [
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    "stationary": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 16,
+          "width": 2
+        },
+        {
+          "passing": 4,
+          "scope": "all tables including unused rows",
+          "tested": 729,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            0,
+            2,
+            2,
+            0
+          ]
+        ],
+        "terminal": [
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          1,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "negated": {
+    "public": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 65536,
+          "width": 2
+        },
+        {
+          "passing": 1,
+          "scope": "first fit, omit unused rows",
+          "tested": 4293,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "terminal": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ]
+      }
+    },
+    "stationary": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 16,
+          "width": 2
+        },
+        {
+          "passing": 4,
+          "scope": "all tables including unused rows",
+          "tested": 729,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            2,
+            1,
+            0
+          ]
+        ],
+        "terminal": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "negative_certificate": {
+    "faults": [
+      [
+        5,
+        1,
+        13,
+        1
+      ],
+      [
+        15,
+        12,
+        15,
+        3
+      ],
+      [
+        12,
+        8,
+        12,
+        0
+      ],
+      [
+        6,
+        2,
+        14,
+        2
+      ],
+      [
+        14,
+        0,
+        13,
+        0
+      ],
+      [
+        7,
+        4,
+        13,
+        1
+      ],
+      [
+        7,
+        3,
+        3,
+        2
+      ],
+      [
+        6,
+        2,
+        15,
+        2
+      ],
+      [
+        12,
+        7,
+        7,
+        6
+      ],
+      [
+        8,
+        3,
+        3,
+        2
+      ],
+      [
+        8,
+        3,
+        12,
+        1
+      ],
+      [
+        4,
+        0,
+        1,
+        0
+      ],
+      [
+        7,
+        3,
+        15,
+        3
+      ],
+      [
+        11,
+        4,
+        12,
+        1
+      ],
+      [
+        11,
+        4,
+        14,
+        3
+      ],
+      [
+        14,
+        0,
+        7,
+        6
+      ],
+      [
+        15,
+        1,
+        1,
+        0
+      ]
+    ],
+    "first_hit_counts": [
+      469,
+      106,
+      56,
+      26,
+      18,
+      12,
+      10,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "original": {
+    "public": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 65536,
+          "width": 2
+        },
+        {
+          "passing": 1,
+          "scope": "first fit, omit unused rows",
+          "tested": 3564,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ]
+        ],
+        "terminal": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    "stationary": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 16,
+          "width": 2
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 729,
+          "width": 3
+        },
+        {
+          "passing": 510,
+          "scope": "all tables including unused rows",
+          "tested": 65536,
+          "width": 4
+        }
+      ],
+      "witness": {
+        "k": 4,
+        "probes": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            0,
+            1,
+            3,
+            2,
+            2
+          ]
+        ],
+        "terminal": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          3,
+          0,
+          1,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          0
+        ]
+      }
+    }
+  },
+  "prior": {
+    "public": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 320,
+          "scope": "all tables including unused rows",
+          "tested": 4096,
+          "width": 2
+        }
+      ],
+      "witness": {
+        "k": 2,
+        "probes": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "terminal": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "stationary": {
+      "trials": [
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 1,
+          "width": 1
+        },
+        {
+          "passing": 0,
+          "scope": "all tables including unused rows",
+          "tested": 16,
+          "width": 2
+        },
+        {
+          "passing": 88,
+          "scope": "all tables including unused rows",
+          "tested": 729,
+          "width": 3
+        }
+      ],
+      "witness": {
+        "k": 3,
+        "probes": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ]
+        ],
+        "terminal": [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1
+        ]
+      }
+    }
+  }
+}
