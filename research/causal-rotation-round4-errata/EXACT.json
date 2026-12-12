@@ -1,0 +1,104 @@
+{
+  "squared_norm": "16/1560005",
+  "new_post_valid_cells": 76,
+  "public": [
+    {
+      "visited": 1,
+      "passed": 0,
+      "witness": null
+    },
+    {
+      "visited": 4096,
+      "passed": 160,
+      "witness": {
+        "tables": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        "peak": 2,
+        "union": 2
+      }
+    }
+  ],
+  "autonomous": [
+    {
+      "visited": 1,
+      "passed": 0,
+      "witness": null
+    },
+    {
+      "visited": 16,
+      "passed": 0,
+      "witness": null
+    },
+    {
+      "visited": 729,
+      "passed": 64,
+      "witness": {
+        "tables": [
+          [
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ]
+        ],
+        "peak": 3,
+        "union": 3
+      }
+    }
+  ],
+  "no_read_pair": [
+    [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "no_read_autonomous_trie": [
+    7,
+    7
+  ],
+  "periodic_both": 1,
+  "predicted": [
+    2,
+    3,
+    7,
+    7,
+    1,
+    1
+  ],
+  "observed": [
+    2,
+    3,
+    7,
+    7,
+    1,
+    1
+  ]
+}
