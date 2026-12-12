@@ -1,0 +1,97 @@
+{
+  "repo": "SiamiLab/RoboMNIST",
+  "commit": "70f5e6393acf6128a7ceb7afacf4463060626ca3",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11846998/",
+  "paper_doi": "10.1038/s41597-025-04636-2",
+  "dataset_doi": "10.6084/m9.figshare.28179383",
+  "inputs": {
+    "pos": {
+      "path": "examples/data/Rp01_Ac6_Vhigh_Ar1_UNC187_Rxall_pos.json",
+      "bytes": 314034,
+      "git_blob": "40f213e6a46591ab695edc3c2fcaf16e93c5749e",
+      "sha256": "200d9dffa77eb2253718becde7f7e7fd2ee5a99f8bf8f480cb9ca9ba48f77a79"
+    },
+    "csi": {
+      "path": "examples/data/Rp01_Ac6_Vhigh_Ar1_UNC187_Rxall_csi.json",
+      "bytes": 10357957,
+      "git_blob": "169b0bada6a526fd49736d3fffdaa00647af886e",
+      "sha256": "31cd60f146ba452e6d8c5daaf6e8654f069da01fa7403e5d81357087adc540c8"
+    }
+  },
+  "provenance": [
+    "https://github.com/SiamiLab/RoboMNIST/blob/70f5e6393acf6128a7ceb7afacf4463060626ca3/README.md",
+    "https://github.com/SiamiLab/RoboMNIST/blob/70f5e6393acf6128a7ceb7afacf4463060626ca3/monitor/src/pack_wifi/pack_wifi/csi_node.py#L37-L104",
+    "https://github.com/SiamiLab/RoboMNIST/blob/70f5e6393acf6128a7ceb7afacf4463060626ca3/monitor/src/pack_wifi/pack_wifi/heartbeat_node.py#L47-L63",
+    "https://github.com/SiamiLab/RoboMNIST/blob/70f5e6393acf6128a7ceb7afacf4463060626ca3/docs/guide.html"
+  ],
+  "prior_readmes": [
+    {
+      "name": "dec09-q16-dcxx-crossed-split",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/cf6352b20dd85a16937ecffc9d643fd1aba3ea24/research/dec09_q16_dcxx_crossed_split/README.md"
+    },
+    {
+      "name": "dec09-q16-dcxx-held-excerpts",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/29e5e77ce5ff500fe58c42d3c88109d29b798480/research/dec09_q16_dcxx_held_excerpts/README.md"
+    },
+    {
+      "name": "dec10-q16-cf-cube",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/e33e4624b92c21510dd051e07df0d5fce6c5bb49/research/dec10_q16_cf_cube/README.md"
+    },
+    {
+      "name": "dec10-q8-cf-prescore",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/09590e67fae0476d3f1354d01ee69c35ade50397/research/dec10_q8_cf_prescore/README.md"
+    },
+    {
+      "name": "dichasus-adxx-sealed-intake",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/8dc2070fc57163d31876015773260d4e7716763b/research/dichasus-adxx-sealed-intake/README.md"
+    },
+    {
+      "name": "dichasus-adxx-calibration-provenance",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/eee374fc0f82f463b194f2efcf2aed99f447345b/research/dichasus-adxx-calibration-provenance/README.md"
+    },
+    {
+      "name": "dec09-q7-reference-provenance",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/91769b208d3d0fba92f522429f42026084eb221e/research/dec09_q7_reference_provenance/README.md"
+    },
+    {
+      "name": "dec09-m8-staleness-witness",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/249a929fab1d94d383e7375335c57481d22fc294/research/dec09_m8_staleness_witness/README.md"
+    },
+    {
+      "name": "dec09-m8-lifetime-intervention",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/3ef5400b12d721094364edd146a003c9f1619509/research/dec09_m8_lifetime_intervention/README.md"
+    },
+    {
+      "name": "dec09-q15-natural-truth",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/d2f383e40fcc1486d27f2c4b47b3ab95c5413f59/research/dec09_q15_natural_truth/README.md"
+    },
+    {
+      "name": "dec09-q15-clocked-truth-binding",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/3eb3145627550526761a74ff52a2473af4ae64c0/research/dec09_q15_clocked_truth_binding/README.md"
+    },
+    {
+      "name": "dec09-q15-joint-time-join",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/905d23a771b6d140446130706125c920e9baa859/research/dec09_q15_joint_time_join/README.md"
+    },
+    {
+      "name": "dec10-q15-blind-natural-ledger",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/d7aa77cf673f68cf0dc001c0d1948b7ff8f1c396/research/q15_blind_natural_ledger/README.md"
+    },
+    {
+      "name": "dec10-physical-witness-audit",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/c9ddc423f2c23bda3ded6a080fe1a4b15015abbe/research/dec10_physical_witness_audit/README.md"
+    },
+    {
+      "name": "luvira-crop-clock-audit",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/d21d0cff8771d4a34ba6a1aaa2ed1bc68069397f/research/luvira-crop-clock-audit/README.md"
+    },
+    {
+      "name": "dec10-q8-uwb-held-single-read",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/28e0dc0086399d33c29626650ca0b36c581dbdbe/research/q8_uwb_held_single_read/README.md"
+    },
+    {
+      "name": "q8-racks2-receiver-domain",
+      "url": "https://github.com/20171806011/EM-FloatFormer/blob/03ea58bad28b4ec9ebb21bdd0540ca388d4f132c/research/q8_racks2_receiver_domain/README.md"
+    }
+  ]
+}
