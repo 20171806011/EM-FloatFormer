@@ -1,0 +1,12 @@
+Independent sensor, bit, common-decoder and three-name checks passed.
+Independent checks passed. 2526 threshold sets at reported slack, 1026551 ternary pairs (343865 support-preserving, 792 peak).
+Dual check passed. 2040 menu and 4590 price threshold sets. Independent uniform searches (visited, pruned, leaves) [(9, 12, 2), (43, 144, 8), (254, 2353, 33), (1454, 18973, 66)].
+suffix audit: 146 exact probes, 336 width checks, 92154 generated labels, 309 peak nondominated, 17 repeat counts, 4410 budgets, 40950 threshold subsets, large exact widths [37, 200024], 512 twin events
+Independent margins passed: 72 comparisons, 10 LP certificates, 883 uniform cases (20475 sets), 26 general optima (1876 sets, 2819 reported split trials), 10 sharp doubling cases.
+Independent physical audit passed: 2232 finite-menu sets, 2738 two-offer sets, 615 shift widths (38222 sets, 218 small-shift equalities), 7843 joint sets, 13 sharp common widths.
+probes: generic incompatible pairs 70 two-probe edges 4
+probes: real slices 416 candidate evaluations 184512 strict floor losses 75 incompatible pairs 9
+probes: three-rank budgets 38 ties 4 rejections 21 installed positive paths 28
+probes: local reader prices 1/8 rejected by -1/56 5/32 feasible, pure fees for 7 sources
+probes: blind menu 13 source-specific menu 4 perturbation below 10^-100
+probes: two-rank thresholds 56

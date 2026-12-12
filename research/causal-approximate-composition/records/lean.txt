@@ -1,0 +1,2028 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLaw.olean CarryLaw.lean
+'Carry.pp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tv_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tv_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reward_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reward_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reject_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLaw
+replaying CarryLaw
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryOdds.olean CarryOdds.lean
+'Carry.odds_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.odds_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.odds_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.odds_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.knot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.knot_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.knot_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profile_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profile_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.before_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.above_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.chord_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.chord_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profile_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profile_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryOdds
+replaying CarryOdds
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFit.olean CarryFit.lean
+'Carry.below_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.below_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.raise_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.convex_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFit
+replaying CarryFit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRisk.olean CarryRisk.lean
+'Carry.end_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.end_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.step_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shape_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.step_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRisk
+replaying CarryRisk
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPlan.olean CarryPlan.lean
+'Carry.price_roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fork_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.plan_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.terminal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.plan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.identity_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.best_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPlan
+replaying CarryPlan
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryChannel.olean CarryChannel.lean
+'Carry.law_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mix_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.push_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mix_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mix_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.push_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.post_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.post_weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.compile_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryChannel
+replaying CarryChannel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGrid.olean CarryGrid.lean
+'Carry.test_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.val_support_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.positive_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.row_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bucket_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.restore_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mark_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hidden_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.flat_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.true_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.calibrated_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGrid
+replaying CarryGrid
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryService.olean CarryService.lean
+'Carry.fits_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fits_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.identity_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.full_support_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.never_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.through_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.setting_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fixed_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.erased_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.output_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryService
+replaying CarryService
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLedger.olean CarryLedger.lean
+'Carry.some_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reserve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reserve_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.local_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ceiling_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.old_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.protected_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLedger
+replaying CarryLedger
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryInterface.olean CarryInterface.lean
+'Carry.actual_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.operational_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hard_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cap_exact_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.local_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.compile_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.use_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryInterface
+replaying CarryInterface
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySingle.olean CarrySingle.lean
+'Carry.single_expands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_lowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySingle
+replaying CarrySingle
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBoard.olean CarryBoard.lean
+'Carry.even_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.make_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.stretch_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBoard
+replaying CarryBoard
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMachine.olean CarryMachine.lean
+'Carry.copy_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.refill_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.compile_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.compiled_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.forced_pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMachine
+replaying CarryMachine
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMatch.olean CarryMatch.lean
+'Carry.realize_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.machine_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.realized_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.realized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_blind_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.realized_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMatch
+replaying CarryMatch
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRational.olean CarryRational.lean
+'Carry.cells_tiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rational_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRational
+replaying CarryRational
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCover.olean CarryCover.lean
+'Carry.slots_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.keep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.keep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pack_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quotas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCover
+replaying CarryCover
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRound.olean CarryRound.lean
+'Carry.shade_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.preserve_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reduce_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRound
+replaying CarryRound
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCredit.olean CarryCredit.lean
+'Carry.terminal_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.node_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.branch_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.credit_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.credit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.credit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.round_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.round_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.round_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCredit
+replaying CarryCredit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryComplete.olean CarryComplete.lean
+'Carry.power_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.budget_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.stage_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.approach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.physical_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryComplete
+replaying CarryComplete
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCurve.olean CarryCurve.lean
+'Carry.curve_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.curve_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.curve_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.scale_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.curve_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.curve_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mean_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.change_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.change_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.change_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.change_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.paired_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.moment_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCurve
+replaying CarryCurve
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMoment.olean CarryMoment.lean
+'Carry.change_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fit_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fit_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMoment
+replaying CarryMoment
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryThird.olean CarryThird.lean
+'Carry.half_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.short_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weight_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.long_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cap_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.thirds_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryThird
+replaying CarryThird
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCancel.olean CarryCancel.lean
+'Carry.cell_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.excess_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tv_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weight_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weighted_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.zero_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pair_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.min_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCancel
+replaying CarryCancel
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryProduct.olean CarryProduct.lean
+'Carry.cancel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryProduct
+replaying CarryProduct
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGain.olean CarryGain.lean
+'Carry.fixed_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.choose_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.choose_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delta_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gain_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rough_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.adaptive_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_twelfth' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGain
+replaying CarryGain
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySharp.olean CarrySharp.lean
+'Carry.toss_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.toss_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.example_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.example_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.example_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.example_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.peak_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySharp
+replaying CarrySharp
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTickets.olean CarryTickets.lean
+'Carry.tickets_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tickets_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tickets_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ticket_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ticket_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.peak_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTickets
+replaying CarryTickets
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBit.olean CarryBit.lean
+'Carry.read_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bit_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.valid_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.valid_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bit_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bit_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.physical_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.signal_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBit
+replaying CarryBit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCommon.olean CarryCommon.lean
+'Carry.joint_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.desk_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.desk_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fee_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.desk_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fee_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bias_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCommon
+replaying CarryCommon
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryControl.olean CarryControl.lean
+'Carry.installation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hard_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.installed_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.run_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.admitted_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryControl
+replaying CarryControl
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryImplement.olean CarryImplement.lean
+'Carry.hard_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.transfer_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.no_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.worst_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryImplement
+replaying CarryImplement
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryQuota.olean CarryQuota.lean
+'Carry.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.slots_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cover_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryQuota
+replaying CarryQuota
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCDF.olean CarryCDF.lean
+'Carry.low_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.high_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.low_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.high_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.before_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.before_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.telescope_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCDF
+replaying CarryCDF
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFlow.olean CarryFlow.lean
+'Carry.bond_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lump_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bond_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bond_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bond_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.flows_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.uncrossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.joint_quantile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quantile_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFlow
+replaying CarryFlow
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGroup.olean CarryGroup.lean
+'Carry.within_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.within_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.regroup_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.regroup_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGroup
+replaying CarryGroup
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryNames.olean CarryNames.lean
+'Carry.threshold_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.last_sender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.names_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.names_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryNames
+replaying CarryNames
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGreedy.olean CarryGreedy.lean
+'Carry.in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cover_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pack_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGreedy
+replaying CarryGreedy
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFloor.olean CarryFloor.lean
+'Carry.lowest_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.last_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lower_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.upper_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pivot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.supporting_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.prefix_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFloor
+replaying CarryFloor
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTrim.olean CarryTrim.lean
+'Carry.le_topI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cdf_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trim_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trim_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trim_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trim_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTrim
+replaying CarryTrim
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryEconomy.olean CarryEconomy.lean
+'Carry.extra_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.no_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profile_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tv_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryEconomy
+replaying CarryEconomy
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCompare.olean CarryCompare.lean
+'Carry.profile_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.isolate_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.binary_prefix_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.suffix_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCompare
+replaying CarryCompare
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryOrdered.olean CarryOrdered.lean
+'Carry.spend_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.contextual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.works_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ordered_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryOrdered
+replaying CarryOrdered
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRare.olean CarryRare.lean
+'Carry.redraw_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.redraw_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.redraw_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.full_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hidden_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hard_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.chance_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.chance_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rare_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.no_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRare
+replaying CarryRare
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryEnvelope.olean CarryEnvelope.lean
+'Carry.line_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.peak_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.subtract_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.uphill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rising_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.increments_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryEnvelope
+replaying CarryEnvelope
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTests.olean CarryTests.lean
+'Carry.ramp_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ramp_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.clean_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hull_rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hull_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hull_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.diagonal_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.test_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.test_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.extra_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tests_economy' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTests
+replaying CarryTests
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryKeys.olean CarryKeys.lean
+'Carry.key_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryKeys
+replaying CarryKeys
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryDyadic.olean CarryDyadic.lean
+'Carry.run_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.run_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.spike_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.spike_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.spike_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.spike_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.near_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.near_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.left_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.right_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.teeth_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.teeth_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryDyadic
+replaying CarryDyadic
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFixedBox.olean CarryFixedBox.lean
+'Carry.standard_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.standard_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.standard_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.standard_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.floor_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.standard_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fare_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fare_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.uniform_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.uniform_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.live_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.numeric_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFixedBox
+replaying CarryFixedBox
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryScalar.olean CarryScalar.lean
+'Carry.last_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trim_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trim_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.scalar_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.three_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryScalar
+replaying CarryScalar
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySeparate.olean CarrySeparate.lean
+'Carry.profile_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.count_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.memory_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySeparate
+replaying CarrySeparate
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySuffix.olean CarrySuffix.lean
+'Carry.suffix_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profile_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.post_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySuffix
+replaying CarrySuffix
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLower.olean CarryLower.lean
+'Carry.rank_pos' does not depend on any axioms
+'Carry.rank_cap' does not depend on any axioms
+'Carry.pos_rank' depends on axioms: [propext, Quot.sound]
+'Carry.n_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.must_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.four_impossible' depends on axioms: [propext, Quot.sound]
+'Carry.low_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLower
+replaying CarryLower
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryUpper.olean CarryUpper.lean
+'Carry.triple_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.n_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.peak_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.goal_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.goal_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.goal_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.goal_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.any_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.three_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryUpper
+replaying CarryUpper
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFinite.olean CarryFinite.lean
+'Carry.truncate_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.truncate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.truncate_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.truncate_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFinite
+replaying CarryFinite
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryNoDebt.olean CarryNoDebt.lean
+'Carry.funded_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.funded_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryNoDebt
+replaying CarryNoDebt
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBrier.olean CarryBrier.lean
+'Carry.drawAt_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.average_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.experiment_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.experiment_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.brier_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.brier_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.brier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.brier_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.square_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.dispersion_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBrier
+replaying CarryBrier
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCanonical.olean CarryCanonical.lean
+'Carry.observe_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.canonical_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mean_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.deviation_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.square_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.readBack_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.canonical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCanonical
+replaying CarryCanonical
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryInverse.olean CarryInverse.lean
+'Carry.inverse_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reverse_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bayes_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.posterior_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.inverse_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryInverse
+replaying CarryInverse
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryReflect.olean CarryReflect.lean
+'Carry.reflect_twice' depends on axioms: [propext, Quot.sound]
+'Carry.fan_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.assigned_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.off_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.off_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.open_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.neighbor_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.neighbor_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryReflect
+replaying CarryReflect
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCell.olean CarryCell.lean
+'Carry.disintegrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.forward_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.invert_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.flat_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.same_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.source_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.old_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.code_as_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCell
+replaying CarryCell
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryEndpoint.olean CarryEndpoint.lean
+'Carry.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.inside_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.audit_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.audit_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.audit_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rebate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.average_rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryEndpoint
+replaying CarryEndpoint
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryOptimal.olean CarryOptimal.lean
+'Carry.line_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.line_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.code_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.code_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.code_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.line_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sharp_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.exact_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.full_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryOptimal
+replaying CarryOptimal
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryProxy.olean CarryProxy.lean
+'Carry.choose_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ceiling_bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ceiling_reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.proxy_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.proxy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.width_proxy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.kolmogorov' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryProxy
+replaying CarryProxy
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPublic.olean CarryPublic.lean
+'Carry.late_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.stabs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPublic
+replaying CarryPublic
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPanels.olean CarryPanels.lean
+'Carry.pierce_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.separate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.band_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPanels
+replaying CarryPanels
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryHeavy.olean CarryHeavy.lean
+'Carry.make_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.heavy_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.collapse_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryHeavy
+replaying CarryHeavy
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPrescribed.olean CarryPrescribed.lean
+'Carry.prescribed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.prescribed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.prescribed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.local_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delayed_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPrescribed
+replaying CarryPrescribed
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySpike.olean CarrySpike.lean
+'Carry.spiked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.big_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.big_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.unique_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.inverse_replays' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySpike
+replaying CarrySpike
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLevels.olean CarryLevels.lean
+'Carry.early_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLevels
+replaying CarryLevels
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAnnounce.olean CarryAnnounce.lean
+'Carry.last_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hidden_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.visibility_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAnnounce
+replaying CarryAnnounce
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryQuadratic.olean CarryQuadratic.lean
+'Carry.energy_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.move_cdf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.move_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.profitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ratio_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.kink_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryQuadratic
+replaying CarryQuadratic
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLeast.olean CarryLeast.lean
+'Carry.profile_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.minimum_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cap_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.capacity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shared_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.best_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLeast
+replaying CarryLeast
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPath.olean CarryPath.lean
+'Carry.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lower_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.path_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.edge_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weighted_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPath
+replaying CarryPath
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLines.olean CarryLines.lean
+'Carry.two_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.merge_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.line_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.extend_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.plan_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLines
+replaying CarryLines
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCross.olean CarryCross.lean
+'Carry.first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rest_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.atom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.peel_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCross
+replaying CarryCross
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCollapse.olean CarryCollapse.lean
+'Carry.supported_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.atomic_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.plan_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCollapse
+replaying CarryCollapse
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPremium.olean CarryPremium.lean
+'Carry.deficit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.deficit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.deficit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.deficit_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reverse_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.deficit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fee_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sweep_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.row_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.premium_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPremium
+replaying CarryPremium
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRadii.olean CarryRadii.lean
+'Carry.near_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.near_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.near_below_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.near_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.near_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sweep_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sweep_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.premium_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.premium_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.premium_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.zero_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tail_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.premium_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRadii
+replaying CarryRadii
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySwitch.olean CarrySwitch.lean
+'Carry.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.red_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.blue_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.standard_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hinge_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fixed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.before_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pre_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switched_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switched_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switched_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.after_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.color_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.color_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fixed_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySwitch
+replaying CarrySwitch
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryForcing.olean CarryForcing.lean
+'Carry.force_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.force_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.low_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.high_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.forcing_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.forcing_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fill_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gap_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryForcing
+replaying CarryForcing
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAnnouncement.olean CarryAnnouncement.lean
+'Carry.no_switch_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switch_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switch_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.plan_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.plan_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAnnouncement
+replaying CarryAnnouncement
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBands.olean CarryBands.lean
+'Carry.clean_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.met_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.priced_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.priced_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.priced_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBands
+replaying CarryBands
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryWalk.olean CarryWalk.lean
+'Carry.walk_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.walk_mono' depends on axioms: [propext, Quot.sound]
+'Carry.walk_next' depends on axioms: [propext, Quot.sound]
+'Carry.cut_rank' depends on axioms: [propext, Quot.sound]
+'Carry.walk_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryWalk
+replaying CarryWalk
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryCuts.olean CarryCuts.lean
+'Carry.walk_keys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.wait_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.end_ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.wait_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.walk_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryCuts
+replaying CarryCuts
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGrowth.olean CarryGrowth.lean
+'Carry.walk_top' depends on axioms: [propext, Quot.sound]
+'Carry.walk_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.walk_last_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.growth_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.growth_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.growth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGrowth
+replaying CarryGrowth
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRates.olean CarryRates.lean
+'Carry.growth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.growth_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.growth_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRates
+replaying CarryRates
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGap.olean CarryGap.lean
+'Carry.gap_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tv_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGap
+replaying CarryGap
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMerge.olean CarryMerge.lean
+'Carry.top_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.hits_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.merge_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMerge
+replaying CarryMerge
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPrice.olean CarryPrice.lean
+'Carry.radius_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.radius_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.radius_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.radius_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.radius_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPrice
+replaying CarryPrice
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryHeadroom.olean CarryHeadroom.lean
+'Carry.paid_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.paid_cushion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shrink_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.offset_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.offset_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryHeadroom
+replaying CarryHeadroom
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySteps.olean CarrySteps.lean
+'Carry.left_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.right_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.split_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySteps
+replaying CarrySteps
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPace.olean CarryPace.lean
+'Carry.pace_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pace_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPace
+replaying CarryPace
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySplit.olean CarrySplit.lean
+'Carry.split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.split_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySplit
+replaying CarrySplit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryLattice.olean CarryLattice.lean
+'Carry.lattice_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.overrun_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.compare_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryLattice
+replaying CarryLattice
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryShift.olean CarryShift.lean
+'Carry.geometric_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.spend_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pay_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryShift
+replaying CarryShift
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMiddle.olean CarryMiddle.lean
+'Carry.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.span_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.middle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lattice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMiddle
+replaying CarryMiddle
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPrediction.olean CarryPrediction.lean
+'Carry.matching_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weight_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lower_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.schedule_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.upper_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.matching_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPrediction
+replaying CarryPrediction
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryUniform.olean CarryUniform.lean
+'Carry.plan_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.schedule_writer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_plan_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryUniform
+replaying CarryUniform
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryParity.olean CarryParity.lean
+'Carry.add_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fourths_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fourths_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fourths_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fourths_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.to_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryParity
+replaying CarryParity
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRepeat.olean CarryRepeat.lean
+'Carry.even_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.odd_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.odd_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.repeated_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.even_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.free_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.parity_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRepeat
+replaying CarryRepeat
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryStretch.olean CarryStretch.lean
+'Carry.stretch_more' depends on axioms: [propext, Quot.sound]
+'Carry.stretch_base' depends on axioms: [propext, Quot.sound]
+'Carry.stretch_shift' depends on axioms: [propext, Quot.sound]
+'Carry.stretch_first' does not depend on any axioms
+'Carry.fits_more' depends on axioms: [propext, Quot.sound]
+'Carry.fits_extend' depends on axioms: [propext, Quot.sound]
+'Carry.after_first' depends on axioms: [propext, Quot.sound]
+exit 0
++ leanchecker -v CarryStretch
+replaying CarryStretch
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryInteger.olean CarryInteger.lean
+'Carry.up_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.up_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.up_need' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.not_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reaches_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryInteger
+replaying CarryInteger
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryIntegers.olean CarryIntegers.lean
+'Carry.price_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.floor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryIntegers
+replaying CarryIntegers
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryExactCost.olean CarryExactCost.lean
+'Carry.integer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.standard_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.integer_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.integer_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryExactCost
+replaying CarryExactCost
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTangent.olean CarryTangent.lean
+'Carry.stretch_linear' depends on axioms: [propext]
+'Carry.stretch_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reach_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.merge_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sorted_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTangent
+replaying CarryTangent
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryExample.olean CarryExample.lean
+'Carry.fixed_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.switch_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.large_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryExample
+replaying CarryExample
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBalance.olean CarryBalance.lean
+'Carry.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.balance_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fit_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.relax_fit' depends on axioms: [propext, Quot.sound]
+'Carry.left_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.charge_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBalance
+replaying CarryBalance
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySavings.olean CarrySavings.lean
+'Carry.slope_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.integer_concavity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySavings
+replaying CarrySavings
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTwin.olean CarryTwin.lean
+'Carry.twin_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.weighted_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.twin_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.twin_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.twin_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_suffix_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.final_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.unchanged_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.unchanged_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTwin
+replaying CarryTwin
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRoom.olean CarryRoom.lean
+'Carry.finite_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.allowance_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.allowance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sum_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.allowance_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.allowance_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRoom
+replaying CarryRoom
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryProbe.olean CarryProbe.lean
+'Carry.probe_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.probe_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.probe_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryProbe
+replaying CarryProbe
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySlopes.olean CarrySlopes.lean
+'Carry.rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rate_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_binary_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.margin_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.binary_suffix_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySlopes
+replaying CarrySlopes
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAccount.olean CarryAccount.lean
+'Carry.tolerance_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tolerance_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tolerable_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.from_contexts' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAccount
+replaying CarryAccount
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySweep.olean CarrySweep.lean
+'Carry.exact_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.slope_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.axis_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.axis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ordered_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sweep_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySweep
+replaying CarrySweep
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPrices.olean CarryPrices.lean
+'Carry.bounds_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.margin_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPrices
+replaying CarryPrices
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMirror.olean CarryMirror.lean
+'Carry.twice_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.isolated_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.joined_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.binary_joint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.approaches_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMirror
+replaying CarryMirror
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPairCost.olean CarryPairCost.lean
+'Carry.two_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.symmetric_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.symmetric_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPairCost
+replaying CarryPairCost
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySide.olean CarrySide.lean
+'Carry.side_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fixed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.context_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySide
+replaying CarrySide
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryExtra.olean CarryExtra.lean
+'Carry.one_left' depends on axioms: [propext, Quot.sound]
+'Carry.cap_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.allowance_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cap_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryExtra
+replaying CarryExtra
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySurcharge.olean CarrySurcharge.lean
+'Carry.no_surcharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_stretch' depends on axioms: [propext, Quot.sound]
+'Carry.small_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.boundary_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.extra_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySurcharge
+replaying CarrySurcharge
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryDouble.olean CarryDouble.lean
+'Carry.capacity_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cap_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cap_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.double_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.low_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.high_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.short_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lower_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shorten_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.double_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryDouble
+replaying CarryDouble
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGeometric.olean CarryGeometric.lean
+'Carry.dyadic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.prefix_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_need' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGeometric
+replaying CarryGeometric
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTightDouble.olean CarryTightDouble.lean
+'Carry.covered_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.steps_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.steps_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.steps_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.steps_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_half_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.geometric_all_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.double_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.double_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTightDouble
+replaying CarryTightDouble
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryQuiet.olean CarryQuiet.lean
+'Carry.three_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tagged_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quiet_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quiet_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quiet_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quiet_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryQuiet
+replaying CarryQuiet
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryOpen.olean CarryOpen.lean
+'Carry.lone_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lone_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lone_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.positive_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lone_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.margin_unattained' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryOpen
+replaying CarryOpen
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryHidden.olean CarryHidden.lean
+'Carry.atomSize_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.atom_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.receipt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.receipt_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.high_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.small_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.forced_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.equal_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryHidden
+replaying CarryHidden
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryReader.olean CarryReader.lean
+'Carry.hidden_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.joint_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.perMode_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.together_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_transmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reader_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.optimized_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryReader
+replaying CarryReader
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPackets.olean CarryPackets.lean
+'Carry.same_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPackets
+replaying CarryPackets
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySample.olean CarrySample.lean
+'Carry.point_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cross_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.build_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.probe_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySample
+replaying CarrySample
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryVoucher.olean CarryVoucher.lean
+'Carry.atom_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.voucher_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.voucher_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.buy_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pass_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.chosen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.chosen_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.offer_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.buy_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.skip_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.voucher_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryVoucher
+replaying CarryVoucher
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMarket.olean CarryMarket.lean
+'Carry.upper_benefit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.report_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.informed_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.informed_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.skip_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.erased_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ticket_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.market_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMarket
+replaying CarryMarket
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryContact.olean CarryContact.lean
+'Carry.cut_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cut_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cut_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryContact
+replaying CarryContact
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryWinning.olean CarryWinning.lean
+'Carry.mark_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.winning_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.winning_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.winning_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryWinning
+replaying CarryWinning
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryReport.olean CarryReport.lean
+'Carry.report_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.report_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.report_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryReport
+replaying CarryReport
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTrial.olean CarryTrial.lean
+'Carry.report_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_report_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTrial
+replaying CarryTrial
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryScale.olean CarryScale.lean
+'Carry.fixed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.severity_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ticket_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryScale
+replaying CarryScale
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryShop.olean CarryShop.lean
+'Carry.offer_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.high_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.half_baselines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.severity_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.fare_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_offer_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_offer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryShop
+replaying CarryShop
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPerturb.olean CarryPerturb.lean
+'Carry.weighted_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_bills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.shift_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPerturb
+replaying CarryPerturb
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryOmit.olean CarryOmit.lean
+'Carry.omit_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.omit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.missing_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.prior_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.final_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.rem_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.lower_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.omit_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryOmit
+replaying CarryOmit
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryForced.olean CarryForced.lean
+'Carry.must_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.double_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.disjoint_slots' depends on axioms: [propext, Quot.sound]
+'Carry.slot_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.omission_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryForced
+replaying CarryForced
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBreakpoint.olean CarryBreakpoint.lean
+'Carry.same_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.break_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.break_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.break_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.exact_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.exact_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.need_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBreakpoint
+replaying CarryBreakpoint
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryJumps.olean CarryJumps.lean
+'Carry.low_needs_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.priced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.invisible_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryJumps
+replaying CarryJumps
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryReceipts.olean CarryReceipts.lean
+'Carry.exact_half_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.uneven_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.priced_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryReceipts
+replaying CarryReceipts
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryPureOffers.olean CarryPureOffers.lean
+'Carry.downward_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryPureOffers
+replaying CarryPureOffers
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFirstBlock.olean CarryFirstBlock.lean
+'Carry.front_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.front_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.front_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.front_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.split_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.front_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.front_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFirstBlock
+replaying CarryFirstBlock
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBlockSlots.olean CarryBlockSlots.lean
+'Carry.capital_disjoint' depends on axioms: [propext, Quot.sound]
+'Carry.rank_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.capital_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBlockSlots
+replaying CarryBlockSlots
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBlockLower.olean CarryBlockLower.lean
+'Carry.mixed_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.split_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.report_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBlockLower
+replaying CarryBlockLower
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryDelay.olean CarryDelay.lean
+'Carry.delay_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delay_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delay_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delay_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryDelay
+replaying CarryDelay
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryEntire.olean CarryEntire.lean
+'Carry.delay_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delay_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.delay_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.entire_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.deterministic_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryEntire
+replaying CarryEntire
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTwoCounts.olean CarryTwoCounts.lean
+'Carry.last_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.last_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTwoCounts
+replaying CarryTwoCounts
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryInverseCurve.olean CarryInverseCurve.lean
+'Carry.widen_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.width_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.inverse_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pure_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryInverseCurve
+replaying CarryInverseCurve
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryWindowList.olean CarryWindowList.lean
+'Carry.shifted_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.tilt_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.has_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.early_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.late_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.both_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.list_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.list_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryWindowList
+replaying CarryWindowList
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryJointCuts.olean CarryJointCuts.lean
+'Carry.list_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.list_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryJointCuts
+replaying CarryJointCuts
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryJointWidth.olean CarryJointWidth.lean
+'Carry.list_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.joint_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.single_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryJointWidth
+replaying CarryJointWidth
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryRatio.olean CarryRatio.lean
+'Carry.next_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.end_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_count_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.common_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.strict_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryRatio
+replaying CarryRatio
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryQuarter.olean CarryQuarter.lean
+'Carry.last_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.zero_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.quarter_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryQuarter
+replaying CarryQuarter
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySharpList.olean CarrySharpList.lean
+'Carry.quarter_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sharp_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sharp_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sharp_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySharpList
+replaying CarrySharpList
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryReview.olean CarryReview.lean
+'Carry.review_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.review_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.review_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reviewed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reviewed_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reviewed_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reviewed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sharp_reviewed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryReview
+replaying CarryReview
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTiny.olean CarryTiny.lean
+'Carry.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTiny
+replaying CarryTiny
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryUnseen.olean CarryUnseen.lean
+'Carry.trial_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_afford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_cool' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryUnseen
+replaying CarryUnseen
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySourceLower.olean CarrySourceLower.lean
+'Carry.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.width_two_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySourceLower
+replaying CarrySourceLower
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryBlindSpot.olean CarryBlindSpot.lean
+'Carry.single_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cool_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cool_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.cool_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryBlindSpot
+replaying CarryBlindSpot
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMiss.olean CarryMiss.lean
+'Carry.common_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.finite_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.source_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMiss
+replaying CarryMiss
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGapLines.olean CarryGapLines.lean
+'Carry.linear_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGapLines
+replaying CarryGapLines
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryGapBound.olean CarryGapBound.lean
+'Carry.gap_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gap_at_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gap_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gap_at_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gap_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.mirror_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.bounded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.ceiling_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryGapBound
+replaying CarryGapBound
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAtomic.olean CarryAtomic.lean
+'Carry.atom_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.probes_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAtomic
+replaying CarryAtomic
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAtomCost.olean CarryAtomCost.lean
+'Carry.left_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.left_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.middle_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.right_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.right_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.price_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAtomCost
+replaying CarryAtomCost
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAtomLine.olean CarryAtomLine.lean
+'Carry.level_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.three_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.gap_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.null_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sum_diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAtomLine
+replaying CarryAtomLine
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryThreeProbes.olean CarryThreeProbes.lean
+'Carry.no_far_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.one_far_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.atomic_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.atomic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryThreeProbes
+replaying CarryThreeProbes
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryFloorTests.olean CarryFloorTests.lean
+'Carry.finite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.floor_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.from_context' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.losing_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.right_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryFloorTests
+replaying CarryFloorTests
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryResolution.olean CarryResolution.lean
+'Carry.trial_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.third_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.trial_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.width_two_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.sharp_floor_market' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.atom_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryResolution
+replaying CarryResolution
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTwoRanks.olean CarryTwoRanks.lean
+'Carry.point_deficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.probe_pair_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_ranks_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTwoRanks
+replaying CarryTwoRanks
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryTwoAlways.olean CarryTwoAlways.lean
+'Carry.exact_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.all_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_always' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryTwoAlways
+replaying CarryTwoAlways
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryUnionTest.olean CarryUnionTest.lean
+'Carry.union_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.union_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.union_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.union_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryUnionTest
+replaying CarryUnionTest
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryDiagnostics.olean CarryDiagnostics.lean
+'Carry.zero_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.left_diagnosis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.middle_diagnosis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.right_diagnosis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.three_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.must_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.diagnosis_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryDiagnostics
+replaying CarryDiagnostics
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryMinimum.olean CarryMinimum.lean
+'Carry.three_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryMinimum
+replaying CarryMinimum
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarrySpectrum.olean CarrySpectrum.lean
+'Carry.shape_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarrySpectrum
+replaying CarrySpectrum
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryDisjoint.olean CarryDisjoint.lean
+'Carry.combined_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.pair_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryDisjoint
+replaying CarryDisjoint
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAttain.olean CarryAttain.lean
+'Carry.attain_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.reach_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryAttain
+replaying CarryAttain
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryDistances.olean CarryDistances.lean
+'Carry.first_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.other_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryDistances
+replaying CarryDistances
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryNecessary.olean CarryNecessary.lean
+'Carry.necessary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryNecessary
+replaying CarryNecessary
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryEndProbes.olean CarryEndProbes.lean
+'Carry.probe_merger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carry.two_probe_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v CarryEndProbes
+replaying CarryEndProbes
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CarryAll.olean CarryAll.lean
+exit 0
++ leanchecker -v CarryAll
+replaying CarryAll
+exit 0
++ leanchecker --fresh -v CarryAll
+replaying CarryAll with --fresh
+exit 0
+Checked 1108 named theorems in 183 modules, including the aggregate.
