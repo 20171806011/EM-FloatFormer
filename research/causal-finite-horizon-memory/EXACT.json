@@ -1,0 +1,167 @@
+{
+  "all_prefix_tiny": {
+    "actual_words": 1398101,
+    "delta": "3/10",
+    "p": 2,
+    "reduced_words": 88573,
+    "worst": [
+      {
+        "horizon": 0,
+        "minimum_pass": "1",
+        "witness": ""
+      },
+      {
+        "horizon": 1,
+        "minimum_pass": "2/3",
+        "witness": "A"
+      },
+      {
+        "horizon": 2,
+        "minimum_pass": "4/9",
+        "witness": "AA"
+      },
+      {
+        "horizon": 3,
+        "minimum_pass": "4/9",
+        "witness": "AAA"
+      },
+      {
+        "horizon": 4,
+        "minimum_pass": "8/27",
+        "witness": "AABA"
+      },
+      {
+        "horizon": 5,
+        "minimum_pass": "8/27",
+        "witness": "AAABA"
+      },
+      {
+        "horizon": 6,
+        "minimum_pass": "16/81",
+        "witness": "AABABA"
+      },
+      {
+        "horizon": 7,
+        "minimum_pass": "16/81",
+        "witness": "AAABABA"
+      },
+      {
+        "horizon": 8,
+        "minimum_pass": "32/243",
+        "witness": "AABABABA"
+      },
+      {
+        "horizon": 9,
+        "minimum_pass": "32/243",
+        "witness": "AAABABABA"
+      },
+      {
+        "horizon": 10,
+        "minimum_pass": "64/729",
+        "witness": "AABABABABA"
+      }
+    ]
+  },
+  "first_hits": [
+    {
+      "all_mass_in_taboo_return": 1,
+      "kernels": 3,
+      "m": 1,
+      "marked_starts": 3,
+      "renewal_identities": 132,
+      "windows": [
+        {
+          "L": 14,
+          "W": 1,
+          "maximum": "3/32768"
+        },
+        {
+          "L": 25,
+          "W": 2,
+          "maximum": "7/134217728"
+        },
+        {
+          "L": 40,
+          "W": 4,
+          "maximum": "31/17592186044416"
+        }
+      ]
+    },
+    {
+      "all_mass_in_taboo_return": 16,
+      "kernels": 36,
+      "m": 2,
+      "marked_starts": 72,
+      "renewal_identities": 3240,
+      "windows": [
+        {
+          "L": 15,
+          "W": 1,
+          "maximum": "341/16384"
+        },
+        {
+          "L": 26,
+          "W": 2,
+          "maximum": "92413/33554432"
+        },
+        {
+          "L": 41,
+          "W": 4,
+          "maximum": "5602042399/35184372088832"
+        }
+      ]
+    },
+    {
+      "all_mass_in_taboo_return": 459,
+      "kernels": 1000,
+      "m": 3,
+      "marked_starts": 3000,
+      "renewal_identities": 138000,
+      "windows": [
+        {
+          "L": 16,
+          "W": 1,
+          "maximum": "3273/65536"
+        },
+        {
+          "L": 27,
+          "W": 2,
+          "maximum": "240163/8388608"
+        },
+        {
+          "L": 42,
+          "W": 4,
+          "maximum": "110380820173/8796093022208"
+        }
+      ]
+    }
+  ],
+  "geometric_profiles": {
+    "L": 27,
+    "W": 2,
+    "e": "1/2",
+    "paired_time_tests": 48825,
+    "profiles": 105,
+    "rows": 35,
+    "time_tests": 3150
+  },
+  "interior": {
+    "H": 1606938044258990275541962092341162602522202993782792835301376,
+    "N": 95780971304118053647396689196894323976171195136475136,
+    "alpha": "1/1048576",
+    "blocks": 9223372036854775808,
+    "delta": "1/340282366920938463463374607431768211456",
+    "design_tolerance": "1/5444517870735015415413993718908291383296",
+    "deterministic_bits_at_least": 197,
+    "failure_bound": "1700254516102381500004372881778918904797335531772753773744881537838126706596698229332511542813685566560586956800000000000000/4001173455559862465703835227616744818948165016586047561558348664211431145470225580290966749170529012042569533114212384612454737421",
+    "gain": "256",
+    "p": 4,
+    "small_width": 1361129467683753853853498429727072845824,
+    "small_width_pass_below": "1/1000",
+    "small_width_pass_bound": "36374658997997832120002150955381388323866504639875975543193469434654728069176135132539/265585730843471485207676621877003556174623857741140704346141854993321488392069176135132539",
+    "threshold": "1/17592186044416",
+    "width_cap": 202768316250817919571538791029825283857554420103917862912,
+    "writer_bits_at_least": 131,
+    "writer_bits_at_most": 188
+  }
+}
