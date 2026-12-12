@@ -1,0 +1,36 @@
+{
+  "arbitrary_colors": {
+    "configurations": 8064,
+    "distinguishable": 3862,
+    "local_responses": 29664
+  },
+  "packed": {
+    "L": 11393,
+    "T": 11409,
+    "W": 11395,
+    "distinct_windows": 11393,
+    "floor_10_power_12_success": 990000251772,
+    "ink_sha256_ascii": "31ff5e07090872b1515efa0543701f44bdd839079e82a8b1c39b6333c4547e0b",
+    "left": 11394,
+    "n": 15,
+    "p": "1/1719",
+    "response_counts": [
+      2,
+      4,
+      8,
+      16,
+      33,
+      66,
+      131,
+      260,
+      517,
+      1030,
+      2055,
+      4104,
+      7334,
+      11395,
+      11395,
+      11395
+    ]
+  }
+}

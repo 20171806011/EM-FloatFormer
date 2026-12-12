@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+IID: 18 axiom reports, leanchecker returned 0
+Align: 8 axiom reports, leanchecker returned 0
+Cycle: 15 axiom reports, leanchecker returned 0
+Scenery: 11 axiom reports, leanchecker returned 0
+Rigid: 11 axiom reports, leanchecker returned 0
+Fresh: 12 axiom reports, leanchecker returned 0
+Probability: 4 axiom reports, leanchecker returned 0
+Threshold: 6 axiom reports, leanchecker returned 0
+Gap: 7 axiom reports, leanchecker returned 0
+Bound: 8 axiom reports, leanchecker returned 0
+Width: 6 axiom reports, leanchecker returned 0
+ShortData: 3 axiom reports, leanchecker returned 0
+Packed: 6 axiom reports, leanchecker returned 0
+Minimum: 7 axiom reports, leanchecker returned 0
