@@ -1,0 +1,64 @@
+{
+  "closure": {
+    "closure_tests": 384,
+    "legal_updates": 744,
+    "physical_chains": 64,
+    "sizes": {
+      "1": 2,
+      "2": 62
+    }
+  },
+  "final": {
+    "all_five_event_calls": 15552,
+    "triple_layer_pairs": 780
+  },
+  "generic_intervals": [
+    [
+      6,
+      5,
+      8,
+      6,
+      6
+    ],
+    [
+      16,
+      8,
+      10,
+      15,
+      16
+    ],
+    [
+      64,
+      12,
+      14,
+      62,
+      64
+    ],
+    [
+      256,
+      16,
+      18,
+      253,
+      256
+    ]
+  ],
+  "local": {
+    "all_vertex_instruction_costs": 192,
+    "failures_of_this_table": 140,
+    "first": 744,
+    "first_by_kind": {
+      "already_absent": 372,
+      "effective": 372
+    },
+    "start_worlds": 126,
+    "valid_second_histories": 4344
+  },
+  "three": {
+    "chains": 25,
+    "closed_three_covers": 0,
+    "static_three_covers": 14,
+    "transition_tables": 19683,
+    "valid_once": 2,
+    "valid_twice": 0
+  }
+}
