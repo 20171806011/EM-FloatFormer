@@ -1,0 +1,315 @@
+{
+  "blocks": [
+    {
+      "H": 5,
+      "W": 2,
+      "cuts": {
+        "000": [
+          0,
+          2,
+          4
+        ],
+        "001": [
+          0,
+          1,
+          2
+        ],
+        "010": [
+          0,
+          3,
+          4
+        ],
+        "011": [
+          0,
+          2,
+          3
+        ],
+        "100": [
+          1,
+          2,
+          4
+        ],
+        "101": [
+          1,
+          2,
+          3
+        ],
+        "110": [
+          1,
+          3,
+          4
+        ],
+        "111": [
+          0,
+          1,
+          3
+        ]
+      },
+      "full_worlds": 16,
+      "k": 3,
+      "names": 8,
+      "q": 4
+    },
+    {
+      "H": 10,
+      "W": 4,
+      "full_worlds": 128,
+      "k": 6,
+      "names": 64,
+      "q": 8
+    },
+    {
+      "H": 15,
+      "W": 6,
+      "full_worlds": 1024,
+      "k": 9,
+      "names": 512,
+      "q": 12
+    },
+    {
+      "H": 20,
+      "W": 8,
+      "full_worlds": 8192,
+      "k": 12,
+      "names": 4096,
+      "q": 16
+    },
+    {
+      "H": 25,
+      "W": 10,
+      "full_worlds": 65536,
+      "k": 15,
+      "names": 32768,
+      "q": 20
+    }
+  ],
+  "one_short": [
+    {
+      "H": 7,
+      "W": 2,
+      "full_worlds": 32,
+      "k": 4,
+      "names": 16,
+      "q": 5
+    },
+    {
+      "H": 9,
+      "W": 2,
+      "full_worlds": 64,
+      "k": 5,
+      "names": 32,
+      "q": 6
+    },
+    {
+      "H": 11,
+      "W": 2,
+      "full_worlds": 128,
+      "k": 6,
+      "names": 64,
+      "q": 7
+    },
+    {
+      "H": 13,
+      "W": 2,
+      "full_worlds": 256,
+      "k": 7,
+      "names": 128,
+      "q": 8
+    },
+    {
+      "H": 15,
+      "W": 2,
+      "full_worlds": 512,
+      "k": 8,
+      "names": 256,
+      "q": 9
+    },
+    {
+      "H": 17,
+      "W": 2,
+      "full_worlds": 1024,
+      "k": 9,
+      "names": 512,
+      "q": 10
+    },
+    {
+      "H": 19,
+      "W": 2,
+      "full_worlds": 2048,
+      "k": 10,
+      "names": 1024,
+      "q": 11
+    },
+    {
+      "H": 21,
+      "W": 2,
+      "full_worlds": 4096,
+      "k": 11,
+      "names": 2048,
+      "q": 12
+    },
+    {
+      "H": 23,
+      "W": 2,
+      "full_worlds": 8192,
+      "k": 12,
+      "names": 4096,
+      "q": 13
+    },
+    {
+      "H": 25,
+      "W": 2,
+      "full_worlds": 16384,
+      "k": 13,
+      "names": 8192,
+      "q": 14
+    },
+    {
+      "H": 27,
+      "W": 2,
+      "full_worlds": 32768,
+      "k": 14,
+      "names": 16384,
+      "q": 15
+    },
+    {
+      "H": 29,
+      "W": 2,
+      "full_worlds": 65536,
+      "k": 15,
+      "names": 32768,
+      "q": 16
+    }
+  ],
+  "serial": {
+    "H_max": 5,
+    "W_max": 2,
+    "distinct_terminal_families": 251,
+    "family_occurrences": 531,
+    "k3_rows": [
+      {
+        "H": 3,
+        "W": 0,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 3,
+        "W": 1,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 3,
+        "W": 2,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 4,
+        "W": 0,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 4,
+        "W": 1,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 4,
+        "W": 2,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 5,
+        "W": 0,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 5,
+        "W": 1,
+        "adaptive_q": null,
+        "fixed_q": null,
+        "k": 3,
+        "reachable_families": 0
+      },
+      {
+        "H": 5,
+        "W": 2,
+        "adaptive_q": 4,
+        "fixed_q": 4,
+        "k": 3,
+        "reachable_families": 15
+      }
+    ],
+    "k_max": 3,
+    "parameters": 54,
+    "transition_states": 754
+  },
+  "shadow": {
+    "H": 18,
+    "excluded_at_minimum_H_for_k_1_through_100": [
+      [
+        13,
+        18
+      ],
+      [
+        26,
+        35
+      ],
+      [
+        36,
+        48
+      ],
+      [
+        46,
+        61
+      ],
+      [
+        56,
+        74
+      ],
+      [
+        66,
+        87
+      ],
+      [
+        76,
+        100
+      ]
+    ],
+    "first_pairs_tested": 171,
+    "full_layer": 8568,
+    "full_names": 8192,
+    "full_worlds": 16384,
+    "k": 13,
+    "largest_serial_outer_bound": 8008
+  },
+  "slice": {
+    "H_max": 9,
+    "coordinate_subsets": 9217,
+    "distinct_recursive_states": 329200,
+    "full_worlds": 60480,
+    "label_cases": 1320,
+    "packed_names": 30240,
+    "parameters": 440
+  }
+}
