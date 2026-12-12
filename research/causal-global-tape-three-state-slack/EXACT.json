@@ -1,0 +1,41 @@
+{
+  "checker": {
+    "active": 67146,
+    "active_comparisons": 805752,
+    "idle": 20256,
+    "ignored_comparisons": 20256,
+    "mandatory_active_records": 576642,
+    "mandatory_idle_records": 52728,
+    "nonempty_masks": 20256,
+    "sha256": "3c310cb0ad06ec31759fd4de745e535ed6faed76799228bca16c36873a3a3d9f",
+    "split_comparisons": 134292,
+    "tables": 729,
+    "terminal_choices": 4374
+  },
+  "generator": {
+    "active_bands": 60,
+    "active_states": 67146,
+    "idle_states": 20256,
+    "max_active": 360,
+    "max_idle": 65,
+    "modal_tables": 729,
+    "pair_transitions": 12,
+    "sha256": "3c310cb0ad06ec31759fd4de745e535ed6faed76799228bca16c36873a3a3d9f"
+  },
+  "mutation_rejections": [
+    "back",
+    "branch",
+    "finish",
+    "ignoreBit",
+    "terminal"
+  ],
+  "start_example": {
+    "T": 12,
+    "inputs": 4096,
+    "joint_patterns": 4095,
+    "modal_from_1": false,
+    "modal_from_2": true,
+    "success": "527345/531441",
+    "tapes": 4096
+  }
+}
