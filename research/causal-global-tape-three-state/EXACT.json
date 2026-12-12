@@ -1,0 +1,1091 @@
+{
+  "high_laws": {
+    "assembled": 587,
+    "assembled_outside_support": 4,
+    "checks": 6615,
+    "example": {
+      "assembly": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "code": 73,
+      "decoder_singleton": 0,
+      "law": [
+        [
+          0,
+          1,
+          2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          2,
+          1
+        ]
+      ],
+      "t": 3,
+      "weights": [
+        1,
+        1
+      ]
+    },
+    "qualifying": 581
+  },
+  "pair_optima": {
+    "interfaces": 796068,
+    "representatives": [
+      {
+        "code": 6,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 1,
+        "first": [
+          1,
+          2,
+          0,
+          1,
+          2,
+          2
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          1,
+          0,
+          2,
+          2
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 11,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          1,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 28,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 1,
+        "first": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          1
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          0,
+          2,
+          2,
+          1
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 35,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 1,
+        "first": [
+          1,
+          2,
+          0,
+          2,
+          1,
+          1
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          1,
+          2,
+          0,
+          2
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 43,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          1,
+          0,
+          2,
+          1
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 47,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          2,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          1,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 50,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          1,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          1,
+          2,
+          0,
+          2
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 56,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          2,
+          1,
+          0,
+          2,
+          0,
+          0
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          0,
+          2,
+          2,
+          1
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 59,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          2,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          2,
+          0,
+          2,
+          1
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 60,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          1,
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          2
+        ],
+        "second": [
+          0,
+          1,
+          0,
+          2,
+          2,
+          0
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 61,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 2,
+        "first": [
+          1,
+          2,
+          0,
+          1,
+          2,
+          2
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 67,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 2,
+        "first": [
+          2,
+          1,
+          1,
+          0,
+          2,
+          2
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          1,
+          0,
+          2,
+          1
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 76,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 1,
+        "first": [
+          2,
+          1,
+          2,
+          0,
+          1,
+          1
+        ],
+        "invert": true,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          0,
+          1,
+          2,
+          0,
+          2,
+          1
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 90,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "invert": true,
+        "optimum": "1/4",
+        "profile": [
+          2,
+          2
+        ],
+        "second": [
+          0,
+          1,
+          2,
+          2,
+          0,
+          0
+        ],
+        "second_mass": "1/2"
+      },
+      {
+        "code": 96,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "decoder_singleton": 1,
+        "first": [
+          2,
+          1,
+          1,
+          0,
+          2,
+          2
+        ],
+        "invert": false,
+        "optimum": "8/27",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          1,
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "second_mass": "1/3"
+      },
+      {
+        "code": 110,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "decoder_singleton": 1,
+        "first": [
+          1,
+          2,
+          0,
+          1,
+          0,
+          2
+        ],
+        "invert": true,
+        "optimum": "1/2",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          1,
+          2,
+          0,
+          2,
+          0,
+          1
+        ],
+        "second_mass": "1/2"
+      },
+      {
+        "code": 113,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "decoder_singleton": 0,
+        "first": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "invert": false,
+        "optimum": "1/4",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          2,
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "second_mass": "1/2"
+      },
+      {
+        "code": 118,
+        "counts": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "decoder_singleton": 2,
+        "first": [
+          1,
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        "invert": true,
+        "optimum": "1/2",
+        "profile": [
+          2,
+          3
+        ],
+        "second": [
+          1,
+          2,
+          2,
+          0,
+          1,
+          0
+        ],
+        "second_mass": "1/2"
+      }
+    ],
+    "table_pairs": 265356
+  },
+  "shape_witnesses": [
+    {
+      "a": 2,
+      "b": 1,
+      "decoder_singleton": 1,
+      "j": 1,
+      "table": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "decoder_singleton": 2,
+      "j": 1,
+      "table": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "decoder_singleton": 0,
+      "j": 1,
+      "table": [
+        0,
+        1,
+        0,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "decoder_singleton": 1,
+      "j": 1,
+      "table": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "decoder_singleton": 2,
+      "j": 1,
+      "table": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "decoder_singleton": 2,
+      "j": 1,
+      "table": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "decoder_singleton": 2,
+      "j": 2,
+      "table": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "decoder_singleton": 1,
+      "j": 2,
+      "table": [
+        1,
+        1,
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "decoder_singleton": 0,
+      "j": 2,
+      "table": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "decoder_singleton": 0,
+      "j": 2,
+      "table": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "decoder_singleton": 1,
+      "j": 2,
+      "table": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "decoder_singleton": 2,
+      "j": 2,
+      "table": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "a": 4,
+      "b": 1,
+      "decoder_singleton": 2,
+      "j": 3,
+      "table": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "decoder_singleton": 0,
+      "j": 3,
+      "table": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "a": 4,
+      "b": 3,
+      "decoder_singleton": 1,
+      "j": 3,
+      "table": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "decoder_singleton": 1,
+      "j": 3,
+      "table": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "decoder_singleton": 2,
+      "j": 3,
+      "table": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "a": 5,
+      "b": 3,
+      "decoder_singleton": 0,
+      "j": 3,
+      "table": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        1
+      ]
+    }
+  ],
+  "stationary": [
+    {
+      "public_too_wide": 0,
+      "stationary": 4,
+      "t": 1,
+      "unrealizable_with_public_3": 0,
+      "unrealizable_with_public_at_most_2": 0
+    },
+    {
+      "public_too_wide": 0,
+      "stationary": 16,
+      "t": 2,
+      "unrealizable_with_public_3": 0,
+      "unrealizable_with_public_at_most_2": 0
+    },
+    {
+      "public_too_wide": 24,
+      "stationary": 196,
+      "t": 3,
+      "unrealizable_with_public_3": 32,
+      "unrealizable_with_public_at_most_2": 4
+    },
+    {
+      "public_too_wide": 52776,
+      "stationary": 666,
+      "t": 4,
+      "unrealizable_with_public_3": 11832,
+      "unrealizable_with_public_at_most_2": 262
+    },
+    {
+      "stationary": 800,
+      "t": 5
+    },
+    {
+      "stationary": 810,
+      "t": 6
+    },
+    {
+      "stationary": 810,
+      "t": 7
+    },
+    {
+      "stationary": 810,
+      "t": 8
+    },
+    {
+      "stationary": 810,
+      "t": 9
+    }
+  ]
+}
