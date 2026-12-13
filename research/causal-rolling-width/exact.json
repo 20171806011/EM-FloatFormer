@@ -1,0 +1,328 @@
+{
+  "block_counts": [
+    [
+      8,
+      2,
+      1,
+      1
+    ],
+    [
+      8,
+      2,
+      2,
+      64
+    ],
+    [
+      16,
+      3,
+      1,
+      1
+    ],
+    [
+      16,
+      3,
+      2,
+      16
+    ],
+    [
+      32,
+      5,
+      1,
+      1
+    ],
+    [
+      32,
+      5,
+      2,
+      1
+    ]
+  ],
+  "cases": [
+    {
+      "X_lower": 14,
+      "X_upper": 14,
+      "Y": 7,
+      "abstract_bits": 6,
+      "all_reverse_blocks": 14,
+      "d": 8,
+      "first_union": 12,
+      "full_reach": true,
+      "k": 2,
+      "labels": "64",
+      "mass_and_symbol_rows": 4096,
+      "plain_ball": 11,
+      "r": 3,
+      "reach_each": 64
+    },
+    {
+      "X_lower": 30,
+      "X_upper": 30,
+      "Y": 15,
+      "abstract_bits": 8,
+      "all_reverse_blocks": 30,
+      "d": 16,
+      "first_union": 24,
+      "full_reach": true,
+      "k": 2,
+      "labels": "256",
+      "mass_and_symbol_rows": 65536,
+      "plain_ball": 23,
+      "r": 4,
+      "reach_each": 256
+    },
+    {
+      "X_lower": 31,
+      "X_upper": 45,
+      "Y": 15,
+      "abstract_bits": 12,
+      "all_reverse_blocks": 31,
+      "d": 16,
+      "first_union": 31,
+      "full_reach": true,
+      "k": 3,
+      "labels": "4096",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 30,
+      "r": 4,
+      "reach_each": 4096
+    },
+    {
+      "X_lower": 74,
+      "X_upper": 124,
+      "Y": 31,
+      "abstract_bits": 20,
+      "all_reverse_blocks": 73,
+      "d": 32,
+      "first_union": 74,
+      "full_reach": false,
+      "k": 4,
+      "labels": "1048576",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 72,
+      "r": 5,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 86,
+      "X_upper": 155,
+      "Y": 31,
+      "abstract_bits": 25,
+      "all_reverse_blocks": 85,
+      "d": 32,
+      "first_union": 86,
+      "full_reach": false,
+      "k": 5,
+      "labels": "33554432",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 85,
+      "r": 5,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 197,
+      "X_upper": 378,
+      "Y": 63,
+      "abstract_bits": 36,
+      "all_reverse_blocks": 194,
+      "d": 64,
+      "first_union": 197,
+      "full_reach": false,
+      "k": 6,
+      "labels": "68719476736",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 194,
+      "r": 6,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 978,
+      "X_upper": 2040,
+      "Y": 255,
+      "abstract_bits": 64,
+      "all_reverse_blocks": 967,
+      "d": 256,
+      "first_union": 978,
+      "full_reach": false,
+      "k": 8,
+      "labels": "18446744073709551616",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 967,
+      "r": 8,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 3201,
+      "X_upper": 7905,
+      "Y": 255,
+      "abstract_bits": 248,
+      "all_reverse_blocks": 3193,
+      "d": 256,
+      "first_union": 3201,
+      "full_reach": false,
+      "k": 31,
+      "labels": "452312848583266388373324160190187140051835877600158453279131187530910662656",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 3193,
+      "r": 8,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 4683,
+      "X_upper": 10230,
+      "Y": 1023,
+      "abstract_bits": 100,
+      "all_reverse_blocks": 4641,
+      "d": 1024,
+      "first_union": 4683,
+      "full_reach": false,
+      "k": 10,
+      "labels": "1267650600228229401496703205376",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 4641,
+      "r": 10,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 38982,
+      "X_upper": 102300,
+      "Y": 1023,
+      "abstract_bits": 1000,
+      "all_reverse_blocks": 38954,
+      "d": 1024,
+      "first_union": 38982,
+      "full_reach": false,
+      "k": 100,
+      "labels": "10715086071862673209484250490600018105614048117055336074437503883703510511249361224931983788156958581275946729175531468251871452856923140435984577574698574803934567774824230985421074605062371141877954182153046474983581941267398767559165543946077062914571196477686542167660429831652624386837205668069376",
+      "mass_and_symbol_rows": 25,
+      "plain_ball": 38954,
+      "r": 10,
+      "reach_each": 9
+    },
+    {
+      "X_lower": 945285,
+      "X_upper": 2228207,
+      "Y": 131071,
+      "abstract_bits": 289,
+      "all_reverse_blocks": 940716,
+      "d": 131072,
+      "first_union": 945285,
+      "k": 17,
+      "labels": "994646472819573284310764496293641680200912301594695434880927953786318994025066751066112",
+      "plain_ball": 940716,
+      "r": 17
+    }
+  ],
+  "first_union_tests": 8148,
+  "local_k2": [
+    {
+      "d": 8,
+      "endpoints": 64,
+      "full": 14,
+      "two_tick": 12
+    },
+    {
+      "d": 16,
+      "endpoints": 256,
+      "full": 30,
+      "two_tick": 24
+    },
+    {
+      "d": 32,
+      "endpoints": 1024,
+      "full": 62,
+      "two_tick": 48
+    },
+    {
+      "d": 64,
+      "endpoints": 4096,
+      "full": 126,
+      "two_tick": 96
+    },
+    {
+      "d": 128,
+      "endpoints": 16384,
+      "full": 254,
+      "two_tick": 192
+    },
+    {
+      "d": 256,
+      "endpoints": 65536,
+      "full": 510,
+      "two_tick": 384
+    }
+  ],
+  "whole": {
+    "X": {
+      "edges": 262144,
+      "layer_sizes": [
+        1,
+        8,
+        64,
+        232,
+        841,
+        1856,
+        4096,
+        6336,
+        9801,
+        11880,
+        14400,
+        15240,
+        16129,
+        16256,
+        16384
+      ],
+      "max_immediate_returns": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "Y": {
+      "edges": 1024,
+      "layer_sizes": [
+        1,
+        8,
+        29,
+        64,
+        99,
+        120,
+        127,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "max_immediate_returns": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    }
+  }
+}

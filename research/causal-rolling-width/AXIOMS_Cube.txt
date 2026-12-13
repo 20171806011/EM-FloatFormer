@@ -1,0 +1,6 @@
+'Rolling.center' depends on axioms: [propext]
+'Rolling.suffix_flip' depends on axioms: [propext, Quot.sound]
+'Rolling.one_step' depends on axioms: [propext, Quot.sound]
+'Rolling.reached_weight' depends on axioms: [propext, Quot.sound]
+'Rolling.cube_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

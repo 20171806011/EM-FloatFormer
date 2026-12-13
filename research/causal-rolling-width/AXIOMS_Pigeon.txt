@@ -1,0 +1,3 @@
+'Rolling.extend' depends on axioms: [propext, Quot.sound]
+'Rolling.pigeon' depends on axioms: [propext, Quot.sound]
+'Rolling.count' depends on axioms: [propext, Quot.sound]

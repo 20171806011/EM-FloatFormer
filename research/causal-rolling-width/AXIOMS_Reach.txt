@@ -1,0 +1,5 @@
+'Rolling.add_top' depends on axioms: [propext, Quot.sound]
+'Rolling.Y_reachable' depends on axioms: [propext, Quot.sound]
+'Rolling.X_reachable' depends on axioms: [propext, Quot.sound]
+'Rolling.two_times' depends on axioms: [propext, Quot.sound]
+'Rolling.ex_spec' depends on axioms: [Classical.choice]

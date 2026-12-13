@@ -1,0 +1,3 @@
+'Rolling.two_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.family' depends on axioms: [propext, Classical.choice, Quot.sound]
