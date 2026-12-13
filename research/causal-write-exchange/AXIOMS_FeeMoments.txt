@@ -1,0 +1,5 @@
+'Switching.exact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.exp_add' depends on axioms: [propext, Quot.sound]
+'Switching.exp_bound' depends on axioms: [propext, Quot.sound]
+'Switching.exp_mono' depends on axioms: [propext, Quot.sound]
+'Switching.exp_half' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,2 @@
+'Switching.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.full_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

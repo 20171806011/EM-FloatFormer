@@ -1,0 +1,4 @@
+'Switching.branch' depends on axioms: [propext, Quot.sound]
+'Switching.marginal' depends on axioms: [propext, Quot.sound]
+'Switching.prefix_marginal' depends on axioms: [propext, Quot.sound]
+'Switching.mean_bound' depends on axioms: [propext, Quot.sound]

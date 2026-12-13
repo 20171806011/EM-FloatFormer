@@ -1,0 +1,6 @@
+'Switching.init_fresh' does not depend on any axioms
+'Switching.preserved' depends on axioms: [propext, Quot.sound]
+'Switching.at_slot' depends on axioms: [propext, Quot.sound]
+'Switching.advance' depends on axioms: [propext, Quot.sound]
+'Switching.const_dist' depends on axioms: [propext, Quot.sound]
+'Switching.add_slot' depends on axioms: [propext, Quot.sound]

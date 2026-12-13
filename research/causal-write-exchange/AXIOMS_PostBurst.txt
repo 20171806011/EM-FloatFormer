@@ -1,0 +1,6 @@
+'Switching.first_short' depends on axioms: [propext]
+'Switching.first_sufficient' depends on axioms: [propext, Quot.sound]
+'Switching.binary_decode' depends on axioms: [propext, Quot.sound]
+'Switching.good_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.uncut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.zero_cost_point' depends on axioms: [propext, Classical.choice, Quot.sound]

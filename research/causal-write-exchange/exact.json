@@ -1,0 +1,616 @@
+{
+  "adaptive_writer_by_cap": [
+    {
+      "cap": 0,
+      "excess_brier": "34996939/19327352832",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          84934656
+        ]
+      ],
+      "mae": "34996939/1207959552",
+      "mass": 84934656,
+      "max_paid": 0,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "3144103/3145728",
+      "paid_expected": "0",
+      "tag_count": 1
+    },
+    {
+      "cap": 1,
+      "excess_brier": "65123659/43486543872",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          12414918
+        ],
+        [
+          1,
+          72519738
+        ]
+      ],
+      "mae": "65123659/2717908992",
+      "mass": 84934656,
+      "max_paid": 1,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "9382909/9437184",
+      "paid_expected": "12086623/14155776",
+      "tag_count": 13
+    },
+    {
+      "cap": 2,
+      "excess_brier": "50372755/43486543872",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          308772
+        ],
+        [
+          1,
+          12646146
+        ],
+        [
+          2,
+          71979738
+        ]
+      ],
+      "mae": "50372755/2717908992",
+      "mass": 84934656,
+      "max_paid": 2,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "2287471/2359296",
+      "paid_expected": "26100937/14155776",
+      "tag_count": 79
+    },
+    {
+      "cap": 3,
+      "excess_brier": "74402527/86973087744",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          1104870
+        ],
+        [
+          2,
+          19270063
+        ],
+        [
+          3,
+          64515848
+        ]
+      ],
+      "mae": "74402527/5435817984",
+      "mass": 84934656,
+      "max_paid": 3,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "76162789/84934656",
+      "paid_expected": "58298135/21233664",
+      "tag_count": 299
+    },
+    {
+      "cap": 4,
+      "excess_brier": "33130171/57982058496",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          3571721
+        ],
+        [
+          3,
+          24714360
+        ],
+        [
+          4,
+          56160100
+        ]
+      ],
+      "mae": "33130171/3623878656",
+      "mass": 84934656,
+      "max_paid": 4,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "31821125/42467328",
+      "paid_expected": "153185761/42467328",
+      "tag_count": 794
+    },
+    {
+      "cap": 5,
+      "excess_brier": "59460175/173946175488",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          8488649
+        ],
+        [
+          4,
+          29164832
+        ],
+        [
+          5,
+          44695475
+        ]
+      ],
+      "mae": "59460175/10871635968",
+      "mass": 84934656,
+      "max_paid": 5,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "7591805/14155776",
+      "paid_expected": "30853475/7077888",
+      "tag_count": 1586
+    },
+    {
+      "cap": 6,
+      "excess_brier": "61532723/347892350976",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          15157623
+        ],
+        [
+          5,
+          29662088
+        ],
+        [
+          6,
+          31343078
+        ]
+      ],
+      "mae": "61532723/21743271936",
+      "mass": 84934656,
+      "max_paid": 6,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "6636857/21233664",
+      "paid_expected": "420196951/84934656",
+      "tag_count": 2510
+    },
+    {
+      "cap": 7,
+      "excess_brier": "26053805/347892350976",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          12520539
+        ],
+        [
+          5,
+          20229851
+        ],
+        [
+          6,
+          24835682
+        ],
+        [
+          7,
+          18576717
+        ]
+      ],
+      "mae": "26053805/21743271936",
+      "mass": 84934656,
+      "max_paid": 7,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "5990497/42467328",
+      "paid_expected": "453480073/84934656",
+      "tag_count": 3302
+    },
+    {
+      "cap": 8,
+      "excess_brier": "239215/9663676416",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          12520539
+        ],
+        [
+          5,
+          18091420
+        ],
+        [
+          6,
+          20194216
+        ],
+        [
+          7,
+          16557495
+        ],
+        [
+          8,
+          8799119
+        ]
+      ],
+      "mae": "239215/603979776",
+      "mass": 84934656,
+      "max_paid": 8,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "1318043/28311552",
+      "paid_expected": "1090735/196608",
+      "tag_count": 3797
+    },
+    {
+      "cap": 9,
+      "excess_brier": "25497/4294967296",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          12520539
+        ],
+        [
+          5,
+          18091420
+        ],
+        [
+          6,
+          19003402
+        ],
+        [
+          7,
+          14990496
+        ],
+        [
+          8,
+          8425142
+        ],
+        [
+          9,
+          3131790
+        ]
+      ],
+      "mae": "25497/268435456",
+      "mass": 84934656,
+      "max_paid": 9,
+      "meets_excess_brier": false,
+      "meets_mae": false,
+      "overflow": "16349/1572864",
+      "paid_expected": "53141993/9437184",
+      "tag_count": 4017
+    },
+    {
+      "cap": 10,
+      "excess_brier": "235/268435456",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          12520539
+        ],
+        [
+          5,
+          18091420
+        ],
+        [
+          6,
+          19003402
+        ],
+        [
+          7,
+          14566434
+        ],
+        [
+          8,
+          8111348
+        ],
+        [
+          9,
+          3103359
+        ],
+        [
+          10,
+          766287
+        ]
+      ],
+      "mae": "235/16777216",
+      "mass": 84934656,
+      "max_paid": 10,
+      "meets_excess_brier": true,
+      "meets_mae": true,
+      "overflow": "1439/1048576",
+      "paid_expected": "26678119/4718592",
+      "tag_count": 4083
+    },
+    {
+      "cap": 11,
+      "excess_brier": "243/4294967296",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          12520539
+        ],
+        [
+          5,
+          18091420
+        ],
+        [
+          6,
+          19003402
+        ],
+        [
+          7,
+          14566434
+        ],
+        [
+          8,
+          8026865
+        ],
+        [
+          9,
+          3077844
+        ],
+        [
+          10,
+          766287
+        ],
+        [
+          11,
+          109998
+        ]
+      ],
+      "mae": "243/268435456",
+      "mass": 84934656,
+      "max_paid": 11,
+      "meets_excess_brier": true,
+      "meets_mae": true,
+      "overflow": "81/1048576",
+      "paid_expected": "53390069/9437184",
+      "tag_count": 4095
+    },
+    {
+      "cap": 12,
+      "excess_brier": "0",
+      "first_post_arrival_XOR_tests": 32768,
+      "flips_mass": [
+        [
+          0,
+          43875
+        ],
+        [
+          1,
+          444600
+        ],
+        [
+          2,
+          2097225
+        ],
+        [
+          3,
+          6186167
+        ],
+        [
+          4,
+          12520539
+        ],
+        [
+          5,
+          18091420
+        ],
+        [
+          6,
+          19003402
+        ],
+        [
+          7,
+          14566434
+        ],
+        [
+          8,
+          8026865
+        ],
+        [
+          9,
+          3071283
+        ],
+        [
+          10,
+          766287
+        ],
+        [
+          11,
+          109998
+        ],
+        [
+          12,
+          6561
+        ]
+      ],
+      "mae": "0",
+      "mass": 84934656,
+      "max_paid": 12,
+      "meets_excess_brier": true,
+      "meets_mae": true,
+      "overflow": "0",
+      "paid_expected": "417127/73728",
+      "tag_count": 4096
+    }
+  ],
+  "algebra": {
+    "first_in_family_at_or_above_1800": 1804,
+    "pivot_floor_millionths": 979103,
+    "tail_base": "378886225/382205952",
+    "tail_check_1800_scaled_floor_millionths": 992993,
+    "wide_slope_ratio": "19727475229720585048198699951171875/20769187434139310514121985316880384"
+  },
+  "forecast_ticks": 16,
+  "k": 4,
+  "prefix_words": 4096,
+  "row_checks": {
+    "00": {
+      "cost_mass": [
+        13,
+        39,
+        35,
+        9
+      ],
+      "mean_numerator": 136,
+      "mgf_numerator": 58361
+    },
+    "01": {
+      "cost_mass": [
+        15,
+        36,
+        36,
+        9
+      ],
+      "mean_numerator": 135,
+      "mgf_numerator": 58305
+    },
+    "10": {
+      "cost_mass": [
+        15,
+        36,
+        36,
+        9
+      ],
+      "mean_numerator": 135,
+      "mgf_numerator": 58305
+    },
+    "11": {
+      "cost_mass": [
+        15,
+        37,
+        33,
+        11
+      ],
+      "mean_numerator": 136,
+      "mgf_numerator": 58395
+    }
+  },
+  "smallest_tested_cap_meeting_both_for_this_writer_only": 10
+}

@@ -1,0 +1,3 @@
+'Switching.scaled_match' depends on axioms: [propext, Quot.sound]
+'Switching.powered_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.entropy_free' depends on axioms: [propext, Classical.choice, Quot.sound]

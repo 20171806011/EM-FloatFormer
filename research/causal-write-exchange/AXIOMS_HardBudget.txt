@@ -1,0 +1,3 @@
+'Switching.pay_when_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.paid_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.hard_result' depends on axioms: [propext, Classical.choice, Quot.sound]
