@@ -1,0 +1,296 @@
+{
+  "schema": "emff_research_sync_manifest_v1",
+  "branch": "research/stage10-obs-to-operator-v2",
+  "synced_docs_count": 48,
+  "total_synced_bytes": 1149050,
+  "entries": [
+    {
+      "path": "docs/ci_certs/colab_card_scan.json",
+      "bytes": 2566,
+      "sha256": "f37f0280d426080fa0f4efc3676981590a2d32870e82b90a731b6c9fb212878a",
+      "sanitized": false
+    },
+    {
+      "path": "docs/ci_certs/stage12_math/stage12_math_C1.json",
+      "bytes": 6038,
+      "sha256": "4914036e8455fbe01166a562f552f11f9418071c59224faae0e912d65c2a72f6",
+      "sanitized": false
+    },
+    {
+      "path": "docs/ci_certs/stage12_math/stage12_math_C2.json",
+      "bytes": 2560,
+      "sha256": "09f6f0d6f7a86c977e3ab65a9ecd66da220999bf208c437e47131dfcfc752b37",
+      "sanitized": false
+    },
+    {
+      "path": "docs/ci_certs/stage12_math/stage12_math_C3.json",
+      "bytes": 6557,
+      "sha256": "f0785d0f20255113d7545c0dd8dde1135b6baf89611c5d19f58785e9604ac6c6",
+      "sanitized": false
+    },
+    {
+      "path": "docs/ci_certs/stage12_math/stage12_math_C4.json",
+      "bytes": 6197,
+      "sha256": "a9e00aeb3a87f99bdebb21ec7059ed7037dcab6ff4b5907393501602ef91101a",
+      "sanitized": false
+    },
+    {
+      "path": "docs/ci_certs/stage12_math/stage12_math_C5.json",
+      "bytes": 3845,
+      "sha256": "1749a57139d9c25ce1d1afa76ac324db9222a49811394f43c47ea3eed58a31b2",
+      "sanitized": false
+    },
+    {
+      "path": "docs/forensics/v2i/v2i_fast_forensics.json",
+      "bytes": 73778,
+      "sha256": "84574327ce411d024b2f2c9104db93ca13d4ffb7244feec337917ad3937aa01b",
+      "sanitized": false
+    },
+    {
+      "path": "docs/forensics/v2i/v2i_fast_forensics.py",
+      "bytes": 32617,
+      "sha256": "d96917b9689b8461c537eaba72391015e2f9ee62bf006eb1339d07eef13c385e",
+      "sanitized": true
+    },
+    {
+      "path": "docs/forensics/v2i/v2i_saddle_forensics.py",
+      "bytes": 33443,
+      "sha256": "68f30e72ec4e51f18fa51a79a080e9646bb0e9b8cdc7ca921ecf135c6acc02fb",
+      "sanitized": true
+    },
+    {
+      "path": "docs/plans/em_llm_true_experimental_plan.md",
+      "bytes": 16361,
+      "sha256": "d41fa59f50403a36b2bed8abab16d19eabd5106775d676d4abfac2ca6b17e0fe",
+      "sanitized": true
+    },
+    {
+      "path": "docs/plans/stage10_master_plan.md",
+      "bytes": 16264,
+      "sha256": "829b22ba55d92f5f975ef9277c119e8b0c184e8d9dc1e1e6d192c899082739c2",
+      "sanitized": false
+    },
+    {
+      "path": "docs/plans/stage12_master_plan.md",
+      "bytes": 20821,
+      "sha256": "d5f2c4076fdcbacbbc83e405356d414484f2a1b71800dcf8e2f875f590e4ab5d",
+      "sanitized": true
+    },
+    {
+      "path": "docs/plans/stage14_master_plan.md",
+      "bytes": 17058,
+      "sha256": "5985809989bdd2b09d2db1006a8144e661415921762ef5e72143e3b0a99da857",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_c1_reply.md",
+      "bytes": 35494,
+      "sha256": "a4f4b1cdb9a7988a9b6b77880ac2fab3010fde854021252f8bfa9744ced5155e",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_c2_reply.md",
+      "bytes": 32389,
+      "sha256": "22277d319c6c49d6942b36d3262cf45040c9fccb5db90385c72f6084fcd89685",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_c3_reply.md",
+      "bytes": 28429,
+      "sha256": "70db66a2ad8603ea7a8fa7c42fec073c86184ac9f1585a7a4be63381efe0f0e6",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_c4_reply.md",
+      "bytes": 28699,
+      "sha256": "4fbe849a5944dfe87a03e0d1aff956fb172263518219a35a3ee60ce3a5951249",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_c5_reply.md",
+      "bytes": 25080,
+      "sha256": "3a81258219b226bbb59e3e405e1d7fca019b500be4661edde9216712669837b6",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_m3b_freehand_reply.md",
+      "bytes": 28329,
+      "sha256": "d44dd8a4fb9480ca95951cd83527231aafb9408547af71acd7c4b04a5eaad48d",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_stage10_reply.md",
+      "bytes": 24738,
+      "sha256": "a8a00267f0f67eef7f25d61c0200d57e8e383450ee7c12f26e80bedbb23b250c",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_stage11_reply.md",
+      "bytes": 16271,
+      "sha256": "c697ec5a50b3f984e932c32cd16653b5be438197ce7370735a335ccaa5821d28",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_stage12_reply.md",
+      "bytes": 31456,
+      "sha256": "7d9c66fbd6eb503030381d88a6285610ad3dd6d33404dae8d8b7c6e5d90e2163",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_stage14_routes_reply.md",
+      "bytes": 35934,
+      "sha256": "1fe861e1d27edba5ad8e432ebbad2aa60117273bf32f47b1045163cb0c63d0ba",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_stage15_unbounded_reply.md",
+      "bytes": 32649,
+      "sha256": "30e80e2e2b5eb447b1cba105a3f1967986333eee3c44a98632614d84acb2d70f",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/astra_true_plan_reply.md",
+      "bytes": 40394,
+      "sha256": "2b0f5dea13b2ecad2bd7e7c7d90ad88e50cc161fa88b7273dac87938233e171f",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_phase2_forensics_reply.md",
+      "bytes": 3828,
+      "sha256": "7c8914ec115a921fd89a41d1ba8054a8ba0ad2b70b77cee9e559ca883632459e",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_phase2_v2_breakthrough_reply.md",
+      "bytes": 5450,
+      "sha256": "4f22c9b14977e67bdf044b677d95b72d56fcc122d376d3d1725f6c719214f43a",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_phase2_v2a_reply.md",
+      "bytes": 4550,
+      "sha256": "a94a367fcc864cd16fb2ffc7fb1508b4caf9a3ab37dde9c87aa1a0b61e2373b7",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_phase2_v2e_4ep_reply.md",
+      "bytes": 8284,
+      "sha256": "7b6538ee22050c7c21329b423aa2104d42e9e8ffe2d5315ae01882163cbbb807",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_phase2_v2f_v2g_reply.md",
+      "bytes": 7076,
+      "sha256": "51a82012b0ae7f2e2a51032aa87281da96ab47fb261101fe70b559846c9f0f46",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_phase2_v2h_report_reply.md",
+      "bytes": 6256,
+      "sha256": "eccef6f751341060ca855d0d4186b0f0fd3f2d11a2d5dc9c1d7b9b83e11d0089",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/astra_consultations/freehand_v2i_impl_reply.md",
+      "bytes": 33719,
+      "sha256": "db4a14fa5fd087f06d6b4d0516d6fb4064709d36999fa4faf3f8350fbdc70ea5",
+      "sanitized": true
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-A.md",
+      "bytes": 14880,
+      "sha256": "10ba13cd75568e0f6aa7c184a177b73efc7e420c03f55178fcc6ab5917449983",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-B.md",
+      "bytes": 20240,
+      "sha256": "9308e72202acb9c38f9fd95b3dda4617aa29f422484ea174cef1a7694ac23ead",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-C.md",
+      "bytes": 23367,
+      "sha256": "d3e28e3f413bd2c20969b0cf4e88d53fd1355a4f24cdd91d6375e675cc8f5bf9",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-D1.md",
+      "bytes": 31129,
+      "sha256": "8451d4cde4109401079f931d52b944a335698491fe54a60a56a57c602e9062d8",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-D2.md",
+      "bytes": 32115,
+      "sha256": "085b1bde73025164ff7cc80759f84c8ed6e38c4e8b0ea328ce35b97461246e8c",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-E1.md",
+      "bytes": 58907,
+      "sha256": "72ce6b799fa1b2ee212d41bec5ca1b9ef949cb5f23987f08e6b290d92dfdea44",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-E2.md",
+      "bytes": 56727,
+      "sha256": "79e0b3c56e0530850ef7d06106486503fb324f0e3f5ef44785d31ad67402f542",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-F1.md",
+      "bytes": 53136,
+      "sha256": "674cdb420f3b1cc15df38309afaaa1662853ba62176de02609e4e5a068681208",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-G1.md",
+      "bytes": 49416,
+      "sha256": "3f070af761adb019e7f55075ee888a75fee0b26edfbfd99cd39934e80310fa2a",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-G2.md",
+      "bytes": 46649,
+      "sha256": "4d34ed460d6dd42dfcaebd989c7c581f2558c874edeed466c850ae4be01d9e7e",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-H1.md",
+      "bytes": 27788,
+      "sha256": "5936391d86b4e98cb3d561042a0d55834271b2fa34ff505111724908e8ac53a4",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-H2.md",
+      "bytes": 12386,
+      "sha256": "4e3ecb5219c2a190d331b319174fbfc4201d4da7471d346fd8f4a1753867e8ac",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-I1.md",
+      "bytes": 8353,
+      "sha256": "3ae9a4215db7330359b6f940bdce1e7dc0d83fdacfb69e4660d649181ec878f7",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_phase2_v2/V2-I2.md",
+      "bytes": 10685,
+      "sha256": "33957895839483df677e213561f593c959f1367235048773d9c373dc0f3dd290",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_tasks_ab/TaskA.md",
+      "bytes": 16470,
+      "sha256": "27890c0316c0f378a9a564ab8f96047ac123e2a0e5267ced2262b351563da6d5",
+      "sanitized": false
+    },
+    {
+      "path": "docs/reports/dot_tasks_ab/TaskB.md",
+      "bytes": 19672,
+      "sha256": "d8d1462cd8f603c3c20c849ec7064e9cbbecf1b82c901267fd1d2d7a57493606",
+      "sanitized": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "gpu_tier": "T4-HM",
+  "is_t4_fallback": true,
+  "run_tag": "T4_FP16_EXPLORATORY",
+  "dtype": "fp16",
+  "micro_batch_size": 4,
+  "eval_bucket_bs": 8,
+  "gate0_decode_steps": 4,
+  "max_wall_min": 90.0,
+  "out_dir": "research/stage11_pilot/results_t4_fp16_exploratory",
+  "remote_rc": 0,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "A100",
+      "status": "timeout",
+      "elapsed_s": "75.8",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "A100-HM",
+      "status": "timeout",
+      "elapsed_s": "73.1",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "H100",
+      "status": "timeout",
+      "elapsed_s": "72.1",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "G4",
+      "status": "timeout",
+      "elapsed_s": "71.4",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "timeout",
+      "elapsed_s": "70.9",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "T4-HM",
+      "status": "PROVISIONED",
+      "elapsed_s": "41.8"
+    }
+  ],
+  "started_utc": "2026-12-03T19:26:05.882259+00:00",
+  "finished_utc": "2026-12-03T20:00:59.735842+00:00"
+}

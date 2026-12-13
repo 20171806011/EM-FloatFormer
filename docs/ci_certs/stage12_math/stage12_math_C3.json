@@ -1,0 +1,232 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 38,
+      "file": "research/stage12_math/formal/C3_SimplexSaddleSoftmax.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+        "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+        "Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Data/Fin/Basic.lean",
+        "Mathlib/Data/Fin/VecNotation.lean",
+        "Mathlib/Data/Finset/Card.lean",
+        "Mathlib/Data/Fintype/Pi.lean",
+        "Mathlib/Data/Matrix/Mul.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/FinCases.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "f57b9339bcf7bef91c0ac106e510f8938280ef4803ce3b5644f4eb6855f92380",
+      "theorems": {
+        "Stage12Math.C3.affine_energy_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.intertwiner_iff_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.invariant_input_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.linearHead_midpoint_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.lse_convex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.lse_strict_convex_mod_const": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sharedScorer_reindex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sharedScorer_rename": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.smoothCE_min_iff_threshold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.smoothCE_self_min_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxCE_convex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxCE_critical_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxCE_firstOrderGap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxCE_linear_empirical_convex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxCE_partial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxCE_sparse_no_finite_stationary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxJac_binary_counterexample_sqrt2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxJac_frob_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.softmaxJac_vertex_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_flip_argmax_strict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_midpoint_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_nonmax_flip_counterexample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_partial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_spike_eval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_stationary_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_wall_positive_curv_counterexample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqCE_wall_second_deriv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqJac_frob_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqJac_vertex_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqLoss_grad_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqSimplex_fiber_card": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqSimplex_fiber_equiv_signs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqSimplex_mem_simplex": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqSimplex_partial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqSimplex_radial_null": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.sqSimplex_sign_scale_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.uniformKL_logit_grad": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C3.uniformKL_stationary_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 38
+}

@@ -1,0 +1,124 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 17,
+      "file": "research/stage12_math/formal/C5_PhaseBlindCoherentLift.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Analysis/Complex/Norm.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+        "Mathlib/Basic/Complex/Basic.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/LinearAlgebra/Dimension/Finrank.lean",
+        "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/FinCases.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "2d8b47f6b3717f74811262bec1197ea7b551dbb66fb80b7ab8855466f2401ba2",
+      "theorems": {
+        "Stage12Math.C5.all_complex_intensity_eq_iff_globalU1Equiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.coherent_scaling_and_u1_invariance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.crossCoherent_basis_and_simplex_complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.crossWindowGram_eq_iff_mode_products": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.diagGram_eq_iff_coordU1Equiv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.diagGram_phaseRotate_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.edge_graph_identifiability_and_zero_anchor_breakdown": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.entrywise_phase_blind_iff_row_support_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.fixed_dual_simplex_heads_projected_fiber_and_collision": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.fixed_intensity_chart_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.gram_factoring_readout_phase_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.matrixGram_eq_iff_normal_matrix_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.mixed_probe_polarization_recovery": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.self_and_real_probe_conjugation_blind": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.self_and_real_probe_exact_o2_quotient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.star_intensity_and_u3_quotient_recovery": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C5.symQuad_breaks_conjugation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 17
+}

@@ -1,0 +1,256 @@
+{"example_id": "dev_atomic_0000", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0001", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0002", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0003", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0004", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0005", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0006", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0007", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0008", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0009", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0010", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0011", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0012", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0013", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0014", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0015", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0016", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0017", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0018", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0019", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0020", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0021", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0022", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0023", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0024", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0025", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0026", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0027", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0028", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0029", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0030", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0031", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0032", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0033", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0034", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0035", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0036", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0037", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0038", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0039", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0040", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0041", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0042", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0043", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0044", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0045", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0046", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0047", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0048", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0049", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0050", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0051", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0052", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0053", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0054", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0055", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0056", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0057", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0058", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0059", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0060", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0061", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0062", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0063", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0064", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0065", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0066", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0067", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0068", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0069", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0070", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0071", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0072", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0073", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0074", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0075", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0076", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0077", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0078", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0079", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0080", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0081", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0082", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0083", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0084", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0085", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0086", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0087", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0088", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0089", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0090", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0091", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0092", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0093", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0094", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0095", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0096", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0097", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0098", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0099", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0100", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0101", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0102", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0103", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0104", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0105", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0106", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0107", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0108", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0109", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0110", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0111", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0112", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0113", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0114", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0115", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0116", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0117", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0118", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0119", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0120", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0121", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0122", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0123", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0124", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0125", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0126", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0127", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0128", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0129", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0130", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0131", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0132", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0133", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0134", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0135", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0136", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0137", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0138", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0139", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0140", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0141", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0142", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0143", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0144", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0145", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0146", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0147", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0148", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0149", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0150", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0151", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0152", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0153", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0154", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0155", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0156", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0157", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0158", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0159", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0160", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0161", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0162", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0163", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0164", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0165", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0166", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0167", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0168", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0169", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0170", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0171", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0172", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0173", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0174", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0175", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0176", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0177", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0178", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0179", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0180", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0181", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0182", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0183", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0184", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0185", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0186", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0187", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0188", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0189", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0190", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0191", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0192", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0193", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0194", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0195", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0196", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0197", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0198", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0199", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0200", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0201", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0202", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0203", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0204", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0205", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0206", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0207", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0208", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0209", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0210", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0211", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0212", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0213", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0214", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0215", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0216", "primitive": "P3", "raw_output": "S1:OLD ANS:YES", "token_ids": [50, 16, 25, 7615, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0217", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0218", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0219", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0220", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0221", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0222", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0223", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0224", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0225", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0226", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0227", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0228", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0229", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0230", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0231", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0232", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0233", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0234", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0235", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0236", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0237", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0238", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0239", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0240", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0241", "primitive": "P3", "raw_output": "S1:OLD ANS:NO", "token_ids": [50, 16, 25, 7615, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0242", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0243", "primitive": "P2", "raw_output": "S1:A ANS:A", "token_ids": [50, 16, 53779, 2032, 50, 53779, 198]}
+{"example_id": "dev_atomic_0244", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0245", "primitive": "P2", "raw_output": "S1:B ANS:B", "token_ids": [50, 16, 78465, 2032, 50, 78465, 198]}
+{"example_id": "dev_atomic_0246", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0247", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0248", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0249", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0250", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0251", "primitive": "P1", "raw_output": "S1:LO ANS:NO", "token_ids": [50, 16, 25, 1537, 2032, 50, 36217, 198]}
+{"example_id": "dev_atomic_0252", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0253", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0254", "primitive": "P3", "raw_output": "S1:SAFE ANS:YES", "token_ids": [50, 16, 25, 80898, 2032, 50, 18968, 198]}
+{"example_id": "dev_atomic_0255", "primitive": "P1", "raw_output": "S1:HI ANS:YES", "token_ids": [50, 16, 25, 23165, 2032, 50, 18968, 198]}

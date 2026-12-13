@@ -1,0 +1,22 @@
+{
+  "gpu_tier": "A100",
+  "is_t4_fallback": false,
+  "run_tag": "OFFICIAL_BF16",
+  "dtype": "bf16",
+  "micro_batch_size": 16,
+  "eval_bucket_bs": 32,
+  "gate0_decode_steps": 8,
+  "max_wall_min": 75.0,
+  "out_dir": "research/stage11_pilot/results_run1",
+  "remote_rc": 0,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "A100",
+      "status": "PROVISIONED",
+      "elapsed_s": "6.2"
+    }
+  ],
+  "started_utc": "2026-12-03T20:11:06.709422+00:00",
+  "finished_utc": "2026-12-03T20:24:48.739577+00:00"
+}
