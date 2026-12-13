@@ -1,0 +1,9 @@
+'PassiveGrid.extend' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.pigeon' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.last_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.spaced' does not depend on any axioms
+'PassiveGrid.middle_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.middle_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.margin' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.no_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.baseline' depends on axioms: [propext, Quot.sound]

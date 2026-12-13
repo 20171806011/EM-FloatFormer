@@ -1,0 +1,99 @@
+{
+  "chronological_alphabet": "ABLH",
+  "counts": {
+    "free_vs_upper_cell_mismatches": 19168,
+    "histories": 349504
+  },
+  "even_q_with_naive_tie_failure": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64
+  ],
+  "finite_certificates": {
+    "counts": {
+      "candidate_gap_widths": 13893,
+      "child_marks": 7740,
+      "meshes": 243
+    },
+    "example_q_N_k_finite_bound_limit": [
+      [
+        4,
+        4096,
+        1365,
+        "1365/32768",
+        "1/24"
+      ],
+      [
+        6,
+        4096,
+        819,
+        "819/32768",
+        "1/40"
+      ],
+      [
+        8,
+        4096,
+        585,
+        "585/32768",
+        "1/56"
+      ],
+      [
+        64,
+        4096,
+        65,
+        "65/32768",
+        "1/504"
+      ]
+    ]
+  },
+  "max_depth": 6,
+  "q_range": [
+    1,
+    64
+  ],
+  "small_q_control": {
+    "N": 16,
+    "k": 15,
+    "parent_cut_child_cut_midpoint_by_parity": [
+      [
+        6,
+        22,
+        0
+      ],
+      [
+        11,
+        11,
+        1
+      ]
+    ]
+  }
+}
