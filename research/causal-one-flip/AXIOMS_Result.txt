@@ -1,0 +1,6 @@
+'FlipBudget.fanout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.from_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.to_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.abstract_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.result' depends on axioms: [propext, Classical.choice, Quot.sound]

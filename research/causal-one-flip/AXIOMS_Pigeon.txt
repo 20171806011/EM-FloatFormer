@@ -1,0 +1,5 @@
+'FlipBudget.extend' depends on axioms: [propext, Quot.sound]
+'FlipBudget.pigeon' depends on axioms: [propext, Quot.sound]
+'FlipBudget.count' depends on axioms: [propext, Quot.sound]
+'FlipBudget.complete' depends on axioms: [propext, Quot.sound]
+'FlipBudget.no_three' depends on axioms: [propext, Quot.sound]

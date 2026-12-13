@@ -1,0 +1,7 @@
+'FlipBudget.common_at' depends on axioms: [propext, Quot.sound]
+'FlipBudget.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.old_legal' depends on axioms: [propext, Quot.sound]
+'FlipBudget.old_value' depends on axioms: [propext]
+'FlipBudget.new_value' depends on axioms: [propext]
+'FlipBudget.new_ne' depends on axioms: [propext, Quot.sound]
+'FlipBudget.aliases_forced' depends on axioms: [propext, Classical.choice, Quot.sound]

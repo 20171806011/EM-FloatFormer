@@ -1,0 +1,7 @@
+'FlipBudget.low_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.high_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.update_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.banks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.achieve_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.achieve_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.widths' depends on axioms: [propext, Classical.choice, Quot.sound]

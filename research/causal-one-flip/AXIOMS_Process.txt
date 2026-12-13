@@ -1,0 +1,12 @@
+'FlipBudget.xor_closed' depends on axioms: [propext, Quot.sound]
+'FlipBudget.larger' depends on axioms: [propext, Quot.sound]
+'FlipBudget.size_of_power' does not depend on any axioms
+'FlipBudget.dir_zero' does not depend on any axioms
+'FlipBudget.dir_bound' depends on axioms: [propext, Quot.sound]
+'FlipBudget.dir_injective' depends on axioms: [propext, Quot.sound]
+'FlipBudget.select_bound' depends on axioms: [propext, Quot.sound]
+'FlipBudget.x_bound' depends on axioms: [propext, Quot.sound]
+'FlipBudget.y_bound' depends on axioms: [propext, Quot.sound]
+'FlipBudget.uniform_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.normalized' depends on axioms: [propext, Quot.sound]
+'FlipBudget.targets' depends on axioms: [propext]

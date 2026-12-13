@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "X_fanout_and_radius2_only": 8,
+      "X_width": 10,
+      "Y_width": 7,
+      "abstract_bits": 5,
+      "abstract_labels": 32,
+      "all_integer_mass_rows": 1024,
+      "d": 8,
+      "fanout": [
+        4,
+        8
+      ],
+      "t4_alias_lower_states": 96,
+      "t4_selected_states_constructed": 116,
+      "tested_codes": {
+        "X": {
+          "edges": 16384,
+          "no_ops": 3072,
+          "reachable_aliases_per_target": [
+            32,
+            32
+          ],
+          "states_clock_register": 2048,
+          "width": 10
+        },
+        "Y": {
+          "edges": 2048,
+          "no_ops": 384,
+          "reachable_aliases_per_target": [
+            4,
+            4
+          ],
+          "states_clock_register": 256,
+          "width": 7
+        }
+      },
+      "time5_witnesses_each": 32,
+      "two_tick_targets": {
+        "X": 32,
+        "Y": 23
+      }
+    },
+    {
+      "X_fanout_and_radius2_only": 15,
+      "X_width": 18,
+      "Y_width": 15,
+      "abstract_bits": 6,
+      "abstract_labels": 64,
+      "all_integer_mass_rows": 4096,
+      "d": 16,
+      "fanout": [
+        4,
+        16
+      ],
+      "t4_alias_lower_states": 360,
+      "t4_selected_states_constructed": 484,
+      "tested_codes": {},
+      "time5_witnesses_each": 64,
+      "two_tick_targets": {
+        "X": 64,
+        "Y": 55
+      }
+    },
+    {
+      "X_fanout_and_radius2_only": 31,
+      "X_width": 34,
+      "Y_width": 31,
+      "abstract_bits": 7,
+      "abstract_labels": 128,
+      "all_integer_mass_rows": 16384,
+      "d": 32,
+      "fanout": [
+        4,
+        32
+      ],
+      "t4_alias_lower_states": 1396,
+      "t4_selected_states_constructed": 1988,
+      "tested_codes": {},
+      "time5_witnesses_each": 128,
+      "two_tick_targets": {
+        "X": 128,
+        "Y": 119
+      }
+    },
+    {
+      "X_fanout_and_radius2_only": 63,
+      "X_width": 66,
+      "Y_width": 63,
+      "abstract_bits": 8,
+      "abstract_labels": 256,
+      "all_integer_mass_rows": 65536,
+      "d": 64,
+      "fanout": [
+        4,
+        64
+      ],
+      "t4_alias_lower_states": 5520,
+      "t4_selected_states_constructed": 8068,
+      "tested_codes": {},
+      "time5_witnesses_each": 256,
+      "two_tick_targets": {
+        "X": 256,
+        "Y": 247
+      }
+    },
+    {
+      "X_fanout_and_radius2_only": 127,
+      "X_width": 130,
+      "Y_width": 127,
+      "abstract_bits": 9,
+      "abstract_labels": 512,
+      "all_integer_mass_rows": 262144,
+      "d": 128,
+      "fanout": [
+        4,
+        128
+      ],
+      "t4_alias_lower_states": 21960,
+      "t4_selected_states_constructed": 32516,
+      "tested_codes": {},
+      "time5_witnesses_each": 512,
+      "two_tick_targets": {
+        "X": 512,
+        "Y": 503
+      }
+    },
+    {
+      "X_fanout_and_radius2_only": 255,
+      "X_width": 258,
+      "Y_width": 255,
+      "abstract_bits": 10,
+      "abstract_labels": 1024,
+      "all_integer_mass_rows": 1048576,
+      "d": 256,
+      "fanout": [
+        4,
+        256
+      ],
+      "t4_alias_lower_states": 87612,
+      "t4_selected_states_constructed": 130564,
+      "tested_codes": {},
+      "time5_witnesses_each": 1024,
+      "two_tick_targets": {
+        "X": 1024,
+        "Y": 1015
+      }
+    }
+  ],
+  "fork": {
+    "all_rows_at_least_two": 0,
+    "checked_subsets_by_width": {
+      "1": 3,
+      "2": 7,
+      "3": 15,
+      "4": 31,
+      "5": 63,
+      "6": 127,
+      "7": 255,
+      "8": 511,
+      "9": 1023,
+      "10": 330,
+      "11": 495,
+      "12": 715
+    },
+    "marked_max": 7,
+    "patterns": 65536,
+    "valid_patterns": 3645
+  }
+}

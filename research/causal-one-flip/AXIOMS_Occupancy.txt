@@ -1,0 +1,6 @@
+'FlipBudget.rowsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.hit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.rows_intersect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.forced_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.disjoint_slices' depends on axioms: [propext, Quot.sound]
