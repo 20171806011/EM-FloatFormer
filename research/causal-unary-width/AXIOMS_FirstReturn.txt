@@ -1,0 +1,7 @@
+'OrbitU.unary_ok' does not depend on any axioms
+'OrbitU.returnPeriod' depends on axioms: [propext, Quot.sound]
+'OrbitU.trace_agree' does not depend on any axioms
+'OrbitU.path_trace' does not depend on any axioms
+'OrbitU.ord_necessary' depends on axioms: [propext, Quot.sound]
+'OrbitU.necessity_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.physical_trace' does not depend on any axioms

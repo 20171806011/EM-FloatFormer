@@ -1,0 +1,5 @@
+'OrbitU.blink_runs' depends on axioms: [propext, Quot.sound]
+'OrbitU.blink_last' depends on axioms: [propext, Quot.sound]
+'OrbitU.blink_minimal' depends on axioms: [propext, Quot.sound]
+'OrbitU.witnessed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.repeated_output_example' depends on axioms: [propext, Classical.choice, Quot.sound]

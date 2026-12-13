@@ -1,0 +1,10 @@
+'OrbitU.physical_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.ordinary_iff' depends on axioms: [propext, Quot.sound]
+'OrbitU.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.unary_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.bits_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.capacity_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.exact_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.extra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.cost_examples' does not depend on any axioms

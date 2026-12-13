@@ -1,0 +1,6 @@
+'OrbitU.must_move' depends on axioms: [propext, Quot.sound]
+'OrbitU.flips_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.parity_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.any_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.torsion_minimal' depends on axioms: [propext, Quot.sound]
+'OrbitU.physical_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

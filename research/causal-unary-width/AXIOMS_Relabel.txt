@@ -1,0 +1,12 @@
+'OrbitU.sparse_self' does not depend on any axioms
+'OrbitU.sparse_reverse' does not depend on any axioms
+'OrbitU.exchange_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.exchange_takes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.orient_start' depends on axioms: [propext, Quot.sound]
+'OrbitU.orient_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.orient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.orient_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.differing_bit' depends on axioms: [propext, Quot.sound]
+'OrbitU.shift_zero' depends on axioms: [propext, Quot.sound]
+'OrbitU.shift_injective' depends on axioms: [Quot.sound]
+'OrbitU.shift_sparse' does not depend on any axioms
