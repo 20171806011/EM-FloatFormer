@@ -1,0 +1,19 @@
+P fp32 W,C,A,S= 432 13.344511955976486 61.991573721170425 -61.906379133462906
+  pull reversed 0 D 219.11969 member_pass 864
+  clip reversed 0 D -0.70531 member_pass 864
+  reverse reversed 19 D -134.468306 member_pass 944
+P bf16 W,C,A,S= 432 13.346394687891006 61.99816486239433 -61.91325268149376
+  pull reversed 0 D 219.120807 member_pass 864
+  clip reversed 0 D -0.696693 member_pass 864
+  reverse reversed 19 D -134.516083 member_pass 944
+ID fp32 W,C,A,S= 512 10.368542045354843 9.742426306009293 -0.7206573784351349
+ID bf16 W,C,A,S= 512 10.370591044425964 9.73958534002304 -0.7226852178573608
+H fp32 W,C,A,S= 424 10.950851857662201 85.23244619369507 -85.23244619369507
+  pull reversed 0 D 208.568854 member_pass 848
+  clip reversed 0 D -0.926857 member_pass 848
+  reverse reversed 26 D -234.079602 member_pass 936
+H bf16 W,C,A,S= 424 10.949305921792984 85.2350705564022 -85.2350705564022
+  pull reversed 0 D 208.565162 member_pass 848
+  clip reversed 0 D -0.923688 member_pass 848
+  reverse reversed 26 D -234.092513 member_pass 936
+PASS: 18/18 exact W,C,A,S; identical pair masks; same targets; binary32 outputs
