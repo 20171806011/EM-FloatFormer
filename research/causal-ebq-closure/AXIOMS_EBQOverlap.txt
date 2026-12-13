@@ -1,0 +1,5 @@
+'EBQ.saturated_origin' depends on axioms: [propext]
+'EBQ.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.origin_account' depends on axioms: [propext, Quot.sound]
+'EBQ.crosses_attained' depends on axioms: [propext, Quot.sound]
+'EBQ.closure_not_additive' does not depend on any axioms

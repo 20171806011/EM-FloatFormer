@@ -1,0 +1,9 @@
+'EBQ.mark_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.different_mark' depends on axioms: [propext, Quot.sound]
+'EBQ.no_pair_cycle' depends on axioms: [propext, Quot.sound]
+'EBQ.in_line' depends on axioms: [propext]
+'EBQ.necessary_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.disjoint_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.square_overlap' depends on axioms: [propext]
+'EBQ.square_mono' depends on axioms: [propext, Quot.sound]
+'EBQ.two_axis_losses' does not depend on any axioms

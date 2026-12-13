@@ -1,0 +1,7 @@
+'EBQ.omit_pair' does not depend on any axioms
+'EBQ.swap_twice' does not depend on any axioms
+'EBQ.drift_equal' does not depend on any axioms
+'EBQ.peek' does not depend on any axioms
+'EBQ.no_shortcut' depends on axioms: [propext]
+'EBQ.same_column' does not depend on any axioms
+'EBQ.paired_tables' does not depend on any axioms

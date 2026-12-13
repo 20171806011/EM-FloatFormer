@@ -1,0 +1,7 @@
+'EBQ.at_mark' depends on axioms: [propext]
+'EBQ.wrong_implies_mark' depends on axioms: [propext]
+'EBQ.saturated_at' does not depend on any axioms
+'EBQ.marked_fails' depends on axioms: [propext]
+'EBQ.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

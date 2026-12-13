@@ -1,0 +1,5 @@
+'EBQ.flags_length' depends on axioms: [propext]
+'EBQ.activity_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.twist_price' depends on axioms: [propext, Quot.sound]
+'EBQ.allowed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.no_refusal_two' depends on axioms: [propext, Classical.choice, Quot.sound]

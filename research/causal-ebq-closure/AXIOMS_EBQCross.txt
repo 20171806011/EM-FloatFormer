@@ -1,0 +1,8 @@
+'EBQ.marked_pop' depends on axioms: [propext, Quot.sound]
+'EBQ.sole_mark' depends on axioms: [propext, Quot.sound]
+'EBQ.clean_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.incident_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.at_most_three' depends on axioms: [propext, Quot.sound]
+'EBQ.cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.exact_cross_local' depends on axioms: [propext, Quot.sound]
+'EBQ.scalar_funding' depends on axioms: [propext]

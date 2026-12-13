@@ -1,0 +1,3 @@
+'EBQ.saturate_at_cost' depends on axioms: [propext, Quot.sound]
+'EBQ.spend' depends on axioms: [propext, Quot.sound]
+'EBQ.exact_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
