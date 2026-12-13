@@ -1,0 +1,2 @@
+'Window.layout' depends on axioms: [propext, Quot.sound]
+'Window.old_clip' depends on axioms: [propext]

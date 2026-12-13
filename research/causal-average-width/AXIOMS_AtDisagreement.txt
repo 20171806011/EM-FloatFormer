@@ -1,0 +1,5 @@
+'Window.penaltyA_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.positive_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.penaltyB_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.finite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.disagree' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Window.legacy_normalization' depends on axioms: [propext, Quot.sound]
+'Window.count_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.legacy_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.heavy_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

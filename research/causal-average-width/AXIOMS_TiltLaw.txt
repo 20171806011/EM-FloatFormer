@@ -1,0 +1,7 @@
+'Window.units_law' does not depend on any axioms
+'Window.units_bound' depends on axioms: [propext, Quot.sound]
+'Window.sum_span' does not depend on any axioms
+'Window.radix_sum' does not depend on any axioms
+'Window.appended_index' depends on axioms: [propext, Quot.sound]
+'Window.normalization' depends on axioms: [propext, Quot.sound]
+'Window.joint_square' depends on axioms: [propext, Quot.sound]

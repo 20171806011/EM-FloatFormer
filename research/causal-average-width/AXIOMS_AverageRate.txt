@@ -1,0 +1,4 @@
+'Window.price_convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.average_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.both_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

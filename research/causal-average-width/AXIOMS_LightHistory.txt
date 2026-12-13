@@ -1,0 +1,2 @@
+'Window.light_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.one_light' depends on axioms: [propext, Classical.choice, Quot.sound]

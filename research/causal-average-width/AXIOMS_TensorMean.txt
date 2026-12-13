@@ -1,0 +1,6 @@
+'Window.mom_le' depends on axioms: [propext, Quot.sound]
+'Window.mom_add' depends on axioms: [propext, Quot.sound]
+'Window.mom_scale' depends on axioms: [propext, Quot.sound]
+'Window.mom_constant' depends on axioms: [propext, Quot.sound]
+'Window.mom_exp' depends on axioms: [propext, Quot.sound]
+'Window.mom_mean' depends on axioms: [propext, Quot.sound]

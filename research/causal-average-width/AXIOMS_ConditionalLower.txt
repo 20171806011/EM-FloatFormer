@@ -1,0 +1,2 @@
+'Window.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.bit_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

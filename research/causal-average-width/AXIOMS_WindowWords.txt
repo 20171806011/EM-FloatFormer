@@ -1,0 +1,7 @@
+'Window.legal_cat' does not depend on any axioms
+'Window.legal_split' does not depend on any axioms
+'Window.run_sync' depends on axioms: [propext]
+'Window.track_cat' depends on axioms: [propext]
+'Window.translated' depends on axioms: [propext, Quot.sound]
+'Window.fixed_past_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.after_block' depends on axioms: [propext, Quot.sound]

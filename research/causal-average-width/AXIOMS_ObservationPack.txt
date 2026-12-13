@@ -1,0 +1,5 @@
+'Window.pieces' depends on axioms: [propext, Quot.sound]
+'Window.correct_weight' depends on axioms: [propext]
+'Window.cost_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.pack_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.paid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
