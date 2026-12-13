@@ -1,0 +1,8 @@
+'Beacon.label_bound' depends on axioms: [propext, Quot.sound]
+'Beacon.label_at' depends on axioms: [propext, Quot.sound]
+'Beacon.same_label' depends on axioms: [propext, Quot.sound]
+'Beacon.code_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.period_bit' depends on axioms: [propext, Quot.sound]
+'Beacon.discrepancy' depends on axioms: [propext, Quot.sound]
+'Beacon.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]

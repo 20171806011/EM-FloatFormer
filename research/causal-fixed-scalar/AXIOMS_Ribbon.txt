@@ -1,0 +1,12 @@
+'Beacon.turn_bounded' depends on axioms: [propext, Quot.sound]
+'Beacon.turn_at' depends on axioms: [propext, Quot.sound]
+'Beacon.bounded_ext' depends on axioms: [propext, Quot.sound]
+'Beacon.turn_linear' depends on axioms: [propext, Quot.sound]
+'Beacon.turn_zero' depends on axioms: [propext]
+'Beacon.spin_right' does not depend on any axioms
+'Beacon.spin_zero' depends on axioms: [propext]
+'Beacon.spin_bounded' depends on axioms: [propext, Quot.sound]
+'Beacon.spin_linear' depends on axioms: [propext, Quot.sound]
+'Beacon.spin_at' depends on axioms: [propext, Quot.sound]
+'Beacon.spin_full' depends on axioms: [propext, Quot.sound]
+'Beacon.exposed' depends on axioms: [propext, Quot.sound]

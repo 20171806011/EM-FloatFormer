@@ -1,0 +1,6 @@
+'Beacon.tracks' depends on axioms: [propext]
+'Beacon.transport' depends on axioms: [propext]
+'Beacon.to_roll' depends on axioms: [propext, Quot.sound]
+'Beacon.of_roll' depends on axioms: [propext, Quot.sound]
+'Beacon.x_reaches' depends on axioms: [propext, Quot.sound]
+'Beacon.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

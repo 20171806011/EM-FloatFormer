@@ -1,0 +1,7 @@
+'Beacon.orbit_has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.orbit_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.spin_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.y_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.write_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.y_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.y_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

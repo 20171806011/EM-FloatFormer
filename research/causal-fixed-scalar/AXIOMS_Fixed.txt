@@ -1,0 +1,4 @@
+'Beacon.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.abstract_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.physical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.fixed_family' depends on axioms: [propext, Classical.choice, Quot.sound]
