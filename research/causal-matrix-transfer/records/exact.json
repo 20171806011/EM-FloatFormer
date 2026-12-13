@@ -1,0 +1,97 @@
+{
+  "coupled": [
+    {
+      "N": 4,
+      "P": 1,
+      "lower": 4,
+      "upper": 208,
+      "w": "1/2"
+    },
+    {
+      "N": 16,
+      "P": 1,
+      "lower": 16,
+      "upper": 1414,
+      "w": "1/4"
+    },
+    {
+      "N": 64,
+      "P": 1,
+      "lower": 64,
+      "upper": 10478,
+      "w": "1/8"
+    },
+    {
+      "N": 256,
+      "P": 2,
+      "lower": 256,
+      "upper": 83668,
+      "w": "1/16"
+    },
+    {
+      "N": 1024,
+      "P": 3,
+      "lower": 2048,
+      "upper": 656268,
+      "w": "1/32"
+    },
+    {
+      "N": 4096,
+      "P": 6,
+      "lower": 12288,
+      "upper": 5198672,
+      "w": "1/64"
+    },
+    {
+      "N": 6400,
+      "P": 7,
+      "lower": 25600,
+      "upper": 10133676,
+      "w": "1/80"
+    },
+    {
+      "N": 16384,
+      "P": 12,
+      "lower": 98304,
+      "upper": 41589376,
+      "w": "1/128"
+    },
+    {
+      "N": 262144,
+      "P": 45,
+      "lower": 6029312,
+      "upper": 2651831000,
+      "w": "1/512"
+    },
+    {
+      "N": 16777216,
+      "P": 358,
+      "lower": 3003121664,
+      "upper": 1356471958744,
+      "w": "1/4096"
+    }
+  ],
+  "grid": {
+    "compact_continuum_J_lower": 12,
+    "delta": "1/40960000",
+    "eps": "1/4",
+    "grid_C_labels": 1,
+    "grid_J_labels": 12,
+    "history_nodes": 21,
+    "least_pair_gap": "13005/132098",
+    "least_triple_bound": "32768/197222145409",
+    "least_triple_in_delta": "1342177280000/197222145409",
+    "pairs": 147,
+    "question_nodes": 253,
+    "table_sha256": "544381188d46f26dc0a2a2caedb55900f219db37c8abe7e6f8ac7b0de18813df",
+    "triples": 105,
+    "valid_nonempty_grid_cells": 84,
+    "w": "1/80"
+  },
+  "retune": {
+    "boundary": 34,
+    "far": 1904,
+    "near": 561,
+    "taps": 2465
+  }
+}
