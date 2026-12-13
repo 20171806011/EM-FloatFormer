@@ -1,0 +1,6 @@
+'PassiveGrid.Rigidity.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.Rigidity.reverse_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.Rigidity.Chain.bound' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.Rigidity.Chain.gap' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.Rigidity.complete' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.Rigidity.ordered_marks' depends on axioms: [propext, Quot.sound]

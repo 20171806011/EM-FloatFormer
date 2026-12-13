@@ -1,0 +1,145 @@
+{
+  "finite": {
+    "dyadic_examples": [
+      [
+        16,
+        5,
+        {
+          "full_map_checks": 228,
+          "nonmonotone_parents": 18,
+          "nonmonotone_survivors": 18,
+          "parent_labelings": 38,
+          "survivors": 38
+        }
+      ],
+      [
+        32,
+        9,
+        {
+          "full_map_checks": 228,
+          "nonmonotone_parents": 18,
+          "nonmonotone_survivors": 18,
+          "parent_labelings": 38,
+          "survivors": 38
+        }
+      ],
+      [
+        32,
+        10,
+        {
+          "full_map_checks": 10176,
+          "nonmonotone_parents": 1576,
+          "nonmonotone_survivors": 1576,
+          "parent_labelings": 1696,
+          "survivors": 1696
+        }
+      ]
+    ],
+    "normalized_unique_map": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "sharp_finite_control": {
+      "N": 3,
+      "k": 1,
+      "noncanonical_map": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "parents": "0123",
+      "remark": "not a dyadic grid, illustrates why 3k<N cannot be weakened in this finite lemma"
+    },
+    "total": {
+      "boundary_distinct_maps": 6,
+      "eligible_meshes": 35,
+      "empty_by_parent_capacity": 120,
+      "full_map_checks": 62292,
+      "nonmonotone_parents": 9320,
+      "nonmonotone_survivors": 9320,
+      "parent_labelings": 10382,
+      "survivors": 10382
+    }
+  },
+  "frontier": {
+    "examples_probability_e_M_D": [
+      [
+        "1/32",
+        "1/16",
+        "1/16"
+      ],
+      [
+        "1/32",
+        "1/16",
+        "1/16"
+      ],
+      [
+        "1/32",
+        "1/16",
+        "1/16"
+      ],
+      [
+        "7/192",
+        "5/96",
+        "1/16"
+      ],
+      [
+        "7/192",
+        "1/18",
+        "35/576"
+      ],
+      [
+        "7/192",
+        "17/288",
+        "17/288"
+      ],
+      [
+        "95/2304",
+        "49/1152",
+        "1/16"
+      ],
+      [
+        "95/2304",
+        "85/1728",
+        "409/6912"
+      ],
+      [
+        "95/2304",
+        "193/3456",
+        "193/3456"
+      ]
+    ],
+    "points": 264
+  },
+  "two_label_control": {
+    "N": 16,
+    "distinct_midpoint_required": false,
+    "k": 15,
+    "parities_checked": 2
+  },
+  "words": {
+    "early_vs_standard": 1,
+    "histories": 21845,
+    "posterior_counts": [
+      1,
+      4,
+      7,
+      13,
+      25,
+      49,
+      97,
+      193
+    ]
+  }
+}
