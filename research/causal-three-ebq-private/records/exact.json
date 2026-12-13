@@ -1,0 +1,182 @@
+{
+  "construction": {
+    "atoms": 768,
+    "cases": [
+      {
+        "active": [
+          "1/2",
+          "1/2"
+        ],
+        "excess": [
+          "1/8",
+          "-1/16"
+        ],
+        "h": 0,
+        "q": -1
+      },
+      {
+        "active": [
+          "1/2",
+          "1/2"
+        ],
+        "excess": [
+          "1/8",
+          "-1/16"
+        ],
+        "h": 0,
+        "q": 1
+      },
+      {
+        "active": [
+          "1/2",
+          "1/2"
+        ],
+        "excess": [
+          "1/8",
+          "-1/16"
+        ],
+        "h": 1,
+        "q": -1
+      },
+      {
+        "active": [
+          "1/2",
+          "1/2"
+        ],
+        "excess": [
+          "1/8",
+          "-1/16"
+        ],
+        "h": 1,
+        "q": 1
+      },
+      {
+        "active": [
+          "1/2",
+          "1/2"
+        ],
+        "excess": [
+          "1/8",
+          "-1/16"
+        ],
+        "h": 2,
+        "q": -1
+      },
+      {
+        "active": [
+          "1/2",
+          "1/2"
+        ],
+        "excess": [
+          "1/8",
+          "-1/16"
+        ],
+        "h": 2,
+        "q": 1
+      }
+    ]
+  },
+  "dual": {
+    "branches": {
+      "both_pilots_one_slot_for_0": {
+        "mixed_axes": 24,
+        "same_axis": 26,
+        "slot_checks": 20,
+        "vertices": 2
+      },
+      "high": {
+        "mixed_axes": 48,
+        "same_axis": 52,
+        "slot_checks": 40,
+        "vertices": 4
+      },
+      "low": {
+        "mixed_axes": 48,
+        "same_axis": 52,
+        "slot_checks": 40,
+        "vertices": 4
+      },
+      "merge_01": {
+        "mixed_axes": 48,
+        "same_axis": 52,
+        "slot_checks": 40,
+        "vertices": 4
+      },
+      "merge_02": {
+        "mixed_axes": 48,
+        "same_axis": 52,
+        "slot_checks": 40,
+        "vertices": 4
+      }
+    },
+    "low_twice_sum_maxima": {
+      "AA": [
+        "1",
+        "1/2"
+      ],
+      "AB": [
+        "1",
+        "1"
+      ],
+      "AC": [
+        "1",
+        "1"
+      ],
+      "BA": [
+        "1",
+        "1/2"
+      ],
+      "BB": [
+        "3/2",
+        "-1/2"
+      ],
+      "BC": [
+        "3/2",
+        "-1/2"
+      ],
+      "CA": [
+        "1",
+        "1"
+      ],
+      "CB": [
+        "3/2",
+        "0"
+      ],
+      "CC": [
+        "1/2",
+        "1"
+      ],
+      "DD": [
+        "1",
+        "1/2"
+      ],
+      "DE": [
+        "3/2",
+        "0"
+      ],
+      "ED": [
+        "3/2",
+        "-1/2"
+      ],
+      "EE": [
+        "1",
+        "0"
+      ]
+    },
+    "total": {
+      "mixed_axes": 216,
+      "same_axis": 234,
+      "slot_checks": 180,
+      "vertices": 18
+    }
+  },
+  "field": "[a,b] denotes a+b*x, x=(sqrt(5)-1)/2",
+  "public_gap": [
+    "7/144",
+    "-1/16"
+  ],
+  "target": [
+    "1/8",
+    "-1/16"
+  ]
+}
