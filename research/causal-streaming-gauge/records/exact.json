@@ -1,0 +1,170 @@
+{
+  "clocked": [
+    {
+      "L": 2,
+      "W": 7,
+      "bucket_checks": 10,
+      "n": 256,
+      "scalar_mse_grid_ceiling_per_trillion": 2824392324
+    },
+    {
+      "L": 3,
+      "W": 10,
+      "bucket_checks": 15,
+      "n": 1152,
+      "scalar_mse_grid_ceiling_per_trillion": 1607254447
+    },
+    {
+      "L": 4,
+      "W": 13,
+      "bucket_checks": 20,
+      "n": 3072,
+      "scalar_mse_grid_ceiling_per_trillion": 1230886369
+    },
+    {
+      "L": 5,
+      "W": 16,
+      "bucket_checks": 25,
+      "n": 6400,
+      "scalar_mse_grid_ceiling_per_trillion": 901279030
+    }
+  ],
+  "counters": {
+    "cases": [
+      {
+        "L": 16384,
+        "M": 128,
+        "W": 1048576,
+        "allocated": 266304,
+        "block_changes": 13325,
+        "far": 43272,
+        "g": 2,
+        "h": 64,
+        "k": 3,
+        "mode": "U",
+        "n": 4096,
+        "near": 9989,
+        "offset_changes": 27393,
+        "scalar_mse_grid_ceiling_per_trillion": 11250155,
+        "tested_counts": 53261
+      },
+      {
+        "L": 16384,
+        "M": 128,
+        "W": 2097152,
+        "allocated": 524416,
+        "block_changes": 13325,
+        "far": 43272,
+        "g": 1,
+        "h": 128,
+        "k": 3,
+        "mode": "P",
+        "n": 4096,
+        "near": 9989,
+        "offset_changes": 0,
+        "scalar_mse_grid_ceiling_per_trillion": 8605436,
+        "tested_counts": 53261
+      },
+      {
+        "L": 131072,
+        "M": 65536,
+        "W": 22369280,
+        "allocated": 6313205,
+        "block_changes": 0,
+        "far": 116,
+        "g": 3,
+        "h": 21845,
+        "k": 4,
+        "mode": "U",
+        "n": 256,
+        "near": 3225,
+        "offset_changes": 1933,
+        "scalar_mse_grid_ceiling_per_trillion": 1630,
+        "tested_counts": 3341
+      },
+      {
+        "L": 131072,
+        "M": 65536,
+        "W": 67108864,
+        "allocated": 16842752,
+        "block_changes": 0,
+        "far": 116,
+        "g": 1,
+        "h": 65536,
+        "k": 4,
+        "mode": "P",
+        "n": 256,
+        "near": 3225,
+        "offset_changes": 0,
+        "scalar_mse_grid_ceiling_per_trillion": 961,
+        "tested_counts": 3341
+      }
+    ],
+    "packed_example": {
+      "after_s": [
+        [
+          43,
+          512
+        ],
+        [
+          43,
+          512
+        ],
+        [
+          43,
+          512
+        ],
+        [
+          43,
+          512
+        ]
+      ],
+      "n": 262144,
+      "old": [
+        [
+          43,
+          0
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          43,
+          1
+        ]
+      ],
+      "steps": 512
+    }
+  },
+  "shifted": [
+    {
+      "C_lower": 1,
+      "H": 1,
+      "comparisons": 216,
+      "min_overlap_floor_per_million": 380302,
+      "n": 4096,
+      "rho_bound": 1
+    },
+    {
+      "C_lower": 4,
+      "H": 5,
+      "comparisons": 792,
+      "min_overlap_floor_per_million": 379208,
+      "n": 25600,
+      "rho_bound": 32
+    }
+  ],
+  "splice": {
+    "aligned_merges": 79712,
+    "equalities": 387360,
+    "final_symmetric": 12992,
+    "internal_order_sensitive": 9312,
+    "machines": 65536,
+    "periodic_merges": 49408
+  }
+}
