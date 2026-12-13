@@ -1,0 +1,145 @@
+{
+  "scope": "LINUX_ARM05_TIMING_FULL116_DESCRIPTIVE_ONLY",
+  "status": "PARTIAL_FIVE_OF_THIRTY_FIVE",
+  "classification": "DIAGNOSTIC_HISTORY_ONLY",
+  "decision": "NO_GO",
+  "prior_public_revision": "04f702de0e158a229fde76f26126761de5e5353a",
+  "design": {
+    "candidate": "C25 + S_absorb",
+    "endpoint": "onset_and_offset",
+    "view": "full116",
+    "fit_seed": 2245900,
+    "training_instances": 4096,
+    "epochs": 40,
+    "updates_per_epoch": 32,
+    "synthetic_pairs_per_evaluation_slice": 512,
+    "synthetic_instances_per_evaluation_slice": 1024,
+    "member_endpoint_limit_samples_inclusive": 128
+  },
+  "slices": {
+    "P": {
+      "split": "phase2_promotion",
+      "arm05_W": {
+        "fp32": 511,
+        "bf16": 511
+      },
+      "arm05_pair_disagreements_between_precisions": 0,
+      "arm05_pair_pass_by_input_precision": {
+        "both": 511,
+        "fp32_only": 0,
+        "bf16_only": 0,
+        "neither": 1
+      },
+      "arm05_moments_samples": {
+        "fp32": {
+          "mean_abs_center_samples": 23.58947592973709,
+          "mean_abs_halfwidth_samples": 18.060343086719513,
+          "mean_signed_halfwidth_samples": -7.590354025363922
+        },
+        "bf16": {
+          "mean_abs_center_samples": 23.59047242999077,
+          "mean_abs_halfwidth_samples": 18.064963907003403,
+          "mean_signed_halfwidth_samples": -7.6055581867694855
+        }
+      }
+    },
+    "ID": {
+      "split": "in_dist_same_regime",
+      "arm05_W": {
+        "fp32": 512,
+        "bf16": 512
+      },
+      "arm05_pair_disagreements_between_precisions": 0,
+      "arm05_pair_pass_by_input_precision": {
+        "both": 512,
+        "fp32_only": 0,
+        "bf16_only": 0,
+        "neither": 0
+      },
+      "arm05_moments_samples": {
+        "fp32": {
+          "mean_abs_center_samples": 12.748520731925964,
+          "mean_abs_halfwidth_samples": 14.212175607681274,
+          "mean_signed_halfwidth_samples": 11.645193815231323
+        },
+        "bf16": {
+          "mean_abs_center_samples": 12.746230155229568,
+          "mean_abs_halfwidth_samples": 14.211072713136673,
+          "mean_signed_halfwidth_samples": 11.645164579153061
+        }
+      }
+    },
+    "H": {
+      "split": "phase2_heldout_tpl",
+      "arm05_W": {
+        "fp32": 507,
+        "bf16": 507
+      },
+      "arm05_pair_disagreements_between_precisions": 0,
+      "arm05_pair_pass_by_input_precision": {
+        "both": 507,
+        "fp32_only": 0,
+        "bf16_only": 0,
+        "neither": 5
+      },
+      "arm05_moments_samples": {
+        "fp32": {
+          "mean_abs_center_samples": 21.49541798233986,
+          "mean_abs_halfwidth_samples": 42.90081438422203,
+          "mean_signed_halfwidth_samples": -42.55744883418083
+        },
+        "bf16": {
+          "mean_abs_center_samples": 21.494223803281784,
+          "mean_abs_halfwidth_samples": 42.90553590655327,
+          "mean_signed_halfwidth_samples": -42.56252583861351
+        }
+      }
+    }
+  },
+  "H_halfwidth_error_instance_counts": {
+    "fp32": {
+      "negative": 994,
+      "zero": 0,
+      "positive": 30
+    },
+    "bf16": {
+      "negative": 994,
+      "zero": 0,
+      "positive": 30
+    }
+  },
+  "accounting": {
+    "historical_updates_arm05": 1280,
+    "historical_updates_cumulative": 6400,
+    "A4_synthetic_pretrial_updates": 1,
+    "updates_including_pretrial": 6401,
+    "inclusive_limit": 44800,
+    "remaining_updates": 38399,
+    "whole_arms_at_most": 29,
+    "residual_after_whole_arms": 1279
+  },
+  "arm05_resource": {
+    "exit_code": 0,
+    "worker_slots": 1,
+    "wall_s": 253.7225416850124,
+    "cpu_s": 839.9959389999999,
+    "address_space_limit_bytes": 2999984128,
+    "peak_address_space_bytes": 1903329280,
+    "peak_rss_bytes": 1310474240,
+    "gpu_used": false,
+    "CU": 0
+  },
+  "receipt_sha256": {
+    "arm05": "16dbfa6cfe4653fc68cd5f5b6f827f6ec2b9ee6aa73d2b6255bfdfee347090b9",
+    "ordered_list": "fbf13b4eab23e9296b1013332456d1e41d545e72792490a4d38cc3f910bcbd4e"
+  },
+  "B": null,
+  "L": null,
+  "worst_W": null,
+  "matched_Windows_tests": null,
+  "host_gate": null,
+  "selected_arm": null,
+  "independent_parent_confirmation": false,
+  "fresh_accessed": false,
+  "phase3a_admitted": false
+}
