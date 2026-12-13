@@ -1,0 +1,3 @@
+'Pivotal.low_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.high_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.both_grids' depends on axioms: [propext, Classical.choice, Quot.sound]

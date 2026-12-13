@@ -1,0 +1,5 @@
+'Pivotal.site_cap' depends on axioms: [propext]
+'Pivotal.near_cap' depends on axioms: [propext, Quot.sound]
+'Pivotal.layer_count' depends on axioms: [propext, Quot.sound]
+'Pivotal.changes_cap' depends on axioms: [propext, Quot.sound]
+'Pivotal.audit_cap' depends on axioms: [propext, Quot.sound]

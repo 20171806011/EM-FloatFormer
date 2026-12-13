@@ -1,0 +1,10 @@
+'Pivotal.same' depends on axioms: [propext, Quot.sound]
+'Pivotal.mono' depends on axioms: [propext, Quot.sound]
+'Pivotal.constant' depends on axioms: [propext]
+'Pivotal.linear' depends on axioms: [propext]
+'Pivotal.unionSum' depends on axioms: [propext, Quot.sound]
+'Pivotal.exchange' depends on axioms: [propext, Quot.sound]
+'Pivotal.slice' does not depend on any axioms
+'Pivotal.rectangle' depends on axioms: [propext]
+'Pivotal.leading' depends on axioms: [propext, Quot.sound]
+'Pivotal.item' depends on axioms: [propext, Quot.sound]

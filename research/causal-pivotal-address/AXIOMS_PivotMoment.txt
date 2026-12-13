@@ -1,0 +1,5 @@
+'Pivotal.cube_moment' depends on axioms: [propext, Quot.sound]
+'Pivotal.pair_moment' depends on axioms: [propext, Quot.sound]
+'Pivotal.moment_by_row' depends on axioms: [propext, Quot.sound]
+'Pivotal.adaptive_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.q0_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

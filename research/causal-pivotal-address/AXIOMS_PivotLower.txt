@@ -1,0 +1,5 @@
+'Pivotal.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.price_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.pow_lt_pow_inv' does not depend on any axioms
+'Pivotal.low_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.high_bits' depends on axioms: [propext, Classical.choice, Quot.sound]

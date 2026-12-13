@@ -1,0 +1,3 @@
+'Pivotal.audit' depends on axioms: [propext]
+'Pivotal.zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]

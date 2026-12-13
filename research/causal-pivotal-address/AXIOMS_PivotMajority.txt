@@ -1,0 +1,5 @@
+'Pivotal.positive_den' depends on axioms: [propext, Quot.sound]
+'Pivotal.central_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.majority_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

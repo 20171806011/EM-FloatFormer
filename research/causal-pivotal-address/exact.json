@@ -1,0 +1,203 @@
+{
+  "binary_geometry": [
+    {
+      "high_list_size_at_zero": 1,
+      "high_moment_at_zero": 2187,
+      "low_guesses": 128,
+      "low_list_size_histogram": [
+        [
+          0,
+          64
+        ],
+        [
+          1,
+          64
+        ]
+      ],
+      "r": 3,
+      "s": 1
+    },
+    {
+      "high_list_size_at_zero": 16,
+      "high_moment_at_zero": 14348907,
+      "low_guesses": 32768,
+      "low_list_size_histogram": [
+        [
+          0,
+          23552
+        ],
+        [
+          1,
+          9216
+        ]
+      ],
+      "r": 4,
+      "s": 1
+    }
+  ],
+  "local": {
+    "exact_central_checks": 37,
+    "independent_draw_pairs": 64,
+    "proper_score_checks": 68,
+    "single_group_raw_toggles": 28216
+  },
+  "parity": {
+    "combined_hit_lower": "231/128",
+    "fixed_four_row_programs": 256,
+    "fixed_program_vectors": 65536,
+    "tangent_checks": 16641,
+    "three_direction_credit": "7/8"
+  },
+  "scope": "synthetic integer/rational checks, no Monte Carlo or RF",
+  "threshold_instances": [
+    {
+      "all_credit_exact_bits": [
+        91,
+        203
+      ],
+      "arbitrary_bit_intervals": [
+        [
+          81,
+          91
+        ],
+        [
+          183,
+          203
+        ]
+      ],
+      "column_images": 1176,
+      "columns": 56,
+      "high_grid_disagreement": "5/8",
+      "m": 7,
+      "majority_half_length": 493455671296,
+      "mean_grid_optimal_bits": [
+        91,
+        203
+      ],
+      "mean_grid_optimal_q": [
+        3,
+        7
+      ],
+      "pair_translations": 21,
+      "parity_control_grid_optimal_q": [
+        1,
+        1
+      ],
+      "parity_control_witness_bits": 21,
+      "payload_words_per_row": 268435456,
+      "r": 3,
+      "ranks": [
+        3,
+        7
+      ],
+      "raw_archive_bits": 1547478864234016,
+      "raw_selector_groups": 1568,
+      "s": 28
+    },
+    {
+      "all_credit_exact_bits": [
+        255,
+        915
+      ],
+      "arbitrary_bit_intervals": [
+        [
+          237,
+          255
+        ],
+        [
+          818,
+          855
+        ]
+      ],
+      "column_images": 25200,
+      "columns": 240,
+      "high_grid_disagreement": "2805442327876660975/4611686018427387904",
+      "m": 15,
+      "majority_half_length": 191102976000000,
+      "mean_grid_optimal_bits": [
+        255,
+        855
+      ],
+      "mean_grid_optimal_q": [
+        4,
+        14
+      ],
+      "pair_translations": 105,
+      "parity_control_grid_optimal_q": [
+        1,
+        1
+      ],
+      "parity_control_witness_bits": 45,
+      "payload_words_per_row": 1152921504606846976,
+      "r": 4,
+      "ranks": [
+        4,
+        15
+      ],
+      "raw_archive_bits": 22797588277902719040,
+      "raw_selector_groups": 14400,
+      "s": 60
+    },
+    {
+      "all_credit_exact_bits": [
+        651,
+        3875
+      ],
+      "arbitrary_bit_intervals": [
+        [
+          617,
+          651
+        ],
+        [
+          3433,
+          3503
+        ]
+      ],
+      "column_images": 461280,
+      "columns": 992,
+      "high_grid_disagreement": "1584439770975619720501338015854170734595/2637188343637273091841153207596203638784",
+      "m": 31,
+      "majority_half_length": 59559363827728384,
+      "mean_grid_optimal_bits": [
+        651,
+        3503
+      ],
+      "mean_grid_optimal_q": [
+        5,
+        28
+      ],
+      "pair_translations": 465,
+      "parity_control_grid_optimal_q": [
+        1,
+        1
+      ],
+      "parity_control_witness_bits": 93,
+      "payload_words_per_row": 21267647932558653966460912964485513216,
+      "r": 5,
+      "ranks": [
+        5,
+        31
+      ],
+      "raw_archive_bits": 659297085909318287612844753341477150848,
+      "raw_selector_groups": 123008,
+      "s": 124
+    }
+  ],
+  "toy_quotient": {
+    "J": 1,
+    "all_distinct_address_answer_pairs": [
+      32,
+      64
+    ],
+    "majority_sign_payload_records": 262144,
+    "r": 2,
+    "raw_coordinates": 42,
+    "raw_example_valid_indices_zero_based": [
+      12,
+      13,
+      36
+    ],
+    "s": 1,
+    "selector_sign_toggles": 294912
+  }
+}

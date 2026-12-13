@@ -1,0 +1,7 @@
+'Pivotal.writer_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.writer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.writer_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.by_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.grid_price' depends on axioms: [propext]
+'Pivotal.low_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.high_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
