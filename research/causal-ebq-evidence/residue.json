@@ -1,0 +1,41 @@
+{
+  "analytical_output_matched_all_1920": true,
+  "distinct_seal_values": 16,
+  "exact_15_of_15_by_seal_out_of_128": {
+    "analytical": 128,
+    "first": 32,
+    "frozen_lab": 0,
+    "malformed": 0,
+    "marker": 64,
+    "overrefuse": 0,
+    "presence": 0,
+    "residue": 128,
+    "wrong_window": 0
+  },
+  "real_host": null,
+  "residue": {
+    "parents": {
+      "base_every_chart": 16,
+      "base_known_chart": 16,
+      "common_rotation": 16,
+      "conflicts_with_local_answers": 16,
+      "fixed_prompt_sign_cross": 16,
+      "joint": 16,
+      "lab_cancel_diagonal": 16,
+      "matched_distractors": 16,
+      "missing_chart_with_local_answers": 16,
+      "relocation": 16
+    },
+    "rows": {
+      "answerable_sign_correct": 1536,
+      "false_refusal": 0,
+      "malformed": 0,
+      "right_refusal": 384,
+      "right_token_and_window": 1920,
+      "right_token_wrong_window": 0,
+      "right_window": 1920,
+      "unsupported_sign": 0
+    }
+  },
+  "scope": "POST_FREEZE_SAME_SYNTHETIC_PANEL_ONLY"
+}
