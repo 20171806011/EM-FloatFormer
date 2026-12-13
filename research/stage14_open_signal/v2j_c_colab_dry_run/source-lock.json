@@ -1,0 +1,46 @@
+{
+  "scope": "REFERENCE_DIGESTS_ONLY_NO_EXECUTION",
+  "repository": "20171806011/EM-FloatFormer",
+  "prefix": "research/stage14_open_signal/",
+  "sources": [
+    {
+      "directory": "v2j_c_cpu_cache_fork",
+      "commit": "256c70c31c20b4e453e61893a8c18b7523dd00f8",
+      "local_manifest_sha256": "3173e6dc590c1947405065a242ef3752379cfd2307c95bfe88db9ed6c340e5d3",
+      "file_sha256": {
+        "README.md": "63d685b144c1991ac0da2aaf59445caec5305bcea6e3bb39b4d27e65120ad592",
+        "host/README.md": "1677af530042d24cfa7010512a3d030ae00e8a4ab402512adecab17a064815d9",
+        "host/run.py": "81a6948111bc9139508a48f989ff6f8981898655e5c1f70367017f1e812f4bf9",
+        "host/audit.py": "5c4db89182613702b4acd3f824a5033ab96b41edec030328dd0deaafac578a4f",
+        "host/cache_audit.py": "015b0ca91b6c397d538b1bd6cc9678684c1d52eca11e8797c1d1fdb2cfec9943",
+        "host/qwen.lock.json": "4633b6970e981e4a05767ca69fceeb784a907d85e3e75af5cb709a1041bf9945",
+        "host/packet.py": "0c639c2e150bbae8288d0060da2854ce41e7efd2fc8d26c1035e15d232de8b13",
+        "meter/README.md": "38fe4d0eee489296bce282eb3c1ff6905e757059c8599db658a92dc799f9ef55",
+        "challenge/README.md": "9a1bb37022e10fd06765b919249e134f690a2ff8f690b3f12125a4cb5f406e97"
+      }
+    },
+    {
+      "directory": "v2j_c_fork_followup",
+      "commit": "e4704b3db131ddaefd9f2bbcb41db19fb7ee4017",
+      "local_manifest_sha256": "573c387eeb775372c918d181bd53313b51f80e9a3e5106555504f3d9f7da76c3",
+      "file_sha256": {
+        "README.md": "f6013f56bc74ed50a7ecf62f352caab0aea82e54a753cb4b65d9a698de8ada6f",
+        "split/PROTOCOL.md": "ac6c4de872b5518f10f02e9b28a0ba75f864e34f52ef7aee7e216e3473a6afe8",
+        "split/README.md": "356271f36093b29c76ee7f7d724eb6fd890190cd98626ef899c50adbc13776a5"
+      }
+    },
+    {
+      "directory": "v2j_c_cache_evidence",
+      "commit": "a93252a54748c1d72752a8b6f3b5b1e1dacae64b",
+      "local_manifest_sha256": "6c841b8b3448b8a89cca18f29b7724306813b89323a2c33ca9f3576d5cac9ef6",
+      "file_sha256": {
+        "README.md": "865e78df3a04eb9847c288bb0bf86c2540bf240a27ced9ddc210f2ee6b6cb0cb",
+        "layout/README.md": "ea9db4b5e158b73da2810837b83dc3f184f76d11f3c2e2d2f7a245e433d43bac",
+        "layout/strict_schema.py": "83d00ad48326247acbfef6e2f82c4ab2373cd50041b1e634f85c9ea937224cce",
+        "layout/official.config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "layout/observations.json": "b8bb683775298ec784b6f7b1438426fe2a64f1863fab0b08f8ce4933d2c8a2c5",
+        "receipt/README.md": "01eaa5b57f2ff1e8d171388b49d0b2c927ce98fab19995dd19d95527a4713959"
+      }
+    }
+  ]
+}
