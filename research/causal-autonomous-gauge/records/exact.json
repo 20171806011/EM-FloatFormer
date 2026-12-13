@@ -1,0 +1,260 @@
+{
+  "budgets": {
+    "depths": 32,
+    "sample_rows": [
+      {
+        "D": 1,
+        "labels": 3,
+        "pilots": 2147483648,
+        "states": 6141
+      },
+      {
+        "D": 2,
+        "labels": 7,
+        "pilots": 25769803776,
+        "states": 49135
+      },
+      {
+        "D": 3,
+        "labels": 15,
+        "pilots": 161061273600,
+        "states": 264141
+      },
+      {
+        "D": 8,
+        "labels": 511,
+        "pilots": 228758548119552,
+        "states": 354788923
+      },
+      {
+        "D": 16,
+        "labels": 131071,
+        "pilots": 15030676611462594560,
+        "states": 23455442137195
+      },
+      {
+        "D": 32,
+        "labels": 8589934591,
+        "pilots": 64556280567178322605806452736,
+        "states": 100743818248399590158539
+      }
+    ]
+  },
+  "comparators": {
+    "D": 2,
+    "at_threshold": 8,
+    "comparisons": 32,
+    "integer_digits": 16376,
+    "sites": 65504,
+    "table": [
+      {
+        "B": 1024,
+        "counts": [
+          177,
+          1870,
+          0
+        ],
+        "i": 0,
+        "second": 0,
+        "t": 0,
+        "tau": "31/64"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          0,
+          1854,
+          193
+        ],
+        "i": 0,
+        "second": 1,
+        "t": 0,
+        "tau": "33/64"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          414,
+          1633,
+          0
+        ],
+        "i": 1,
+        "second": 0,
+        "t": -1,
+        "tau": "59/128"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          260,
+          1787,
+          0
+        ],
+        "i": 1,
+        "second": 1,
+        "t": -1,
+        "tau": "61/128"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          91,
+          1956,
+          0
+        ],
+        "i": 1,
+        "second": 0,
+        "t": 0,
+        "tau": "63/128"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          0,
+          1953,
+          94
+        ],
+        "i": 1,
+        "second": 1,
+        "t": 0,
+        "tau": "65/128"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          0,
+          1751,
+          296
+        ],
+        "i": 1,
+        "second": 0,
+        "t": 1,
+        "tau": "67/128"
+      },
+      {
+        "B": 1024,
+        "counts": [
+          0,
+          1529,
+          518
+        ],
+        "i": 1,
+        "second": 1,
+        "t": 1,
+        "tau": "69/128"
+      }
+    ]
+  },
+  "forests": {
+    "W": 3,
+    "acyclic": 6561,
+    "bellman_cells": 39366,
+    "coverage_checks": 8748,
+    "finite_peak_checks": 2916,
+    "m": 13,
+    "machines": 729,
+    "mixed_cover_checks": 996,
+    "p": [
+      "7/16",
+      "1/2",
+      "9/16"
+    ],
+    "readouts": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "row_assignments": 19683,
+    "s": [
+      "1/2",
+      "9/10"
+    ]
+  },
+  "smoke": {
+    "D": 3,
+    "L": 15,
+    "W": 465,
+    "runs": [
+      {
+        "closed_floor_ppm": 1243,
+        "m": 31,
+        "mse_floor_ppb": 2765838,
+        "p": "7/16"
+      },
+      {
+        "closed_floor_ppm": 2152,
+        "m": 32,
+        "mse_floor_ppb": 2750391,
+        "p": "7/16"
+      },
+      {
+        "closed_floor_ppm": 999941,
+        "m": 511,
+        "mse_floor_ppb": 1750491,
+        "p": "7/16"
+      },
+      {
+        "closed_floor_ppm": 999944,
+        "m": 512,
+        "mse_floor_ppb": 1750491,
+        "p": "7/16"
+      },
+      {
+        "closed_floor_ppm": 543,
+        "m": 31,
+        "mse_floor_ppb": 465124,
+        "p": "1/2"
+      },
+      {
+        "closed_floor_ppm": 1020,
+        "m": 32,
+        "mse_floor_ppb": 496044,
+        "p": "1/2"
+      },
+      {
+        "closed_floor_ppm": 999919,
+        "m": 511,
+        "mse_floor_ppb": 726271,
+        "p": "1/2"
+      },
+      {
+        "closed_floor_ppm": 999923,
+        "m": 512,
+        "mse_floor_ppb": 726271,
+        "p": "1/2"
+      },
+      {
+        "closed_floor_ppm": 210,
+        "m": 31,
+        "mse_floor_ppb": 4315330,
+        "p": "9/16"
+      },
+      {
+        "closed_floor_ppm": 443,
+        "m": 32,
+        "mse_floor_ppb": 4222170,
+        "p": "9/16"
+      },
+      {
+        "closed_floor_ppm": 999946,
+        "m": 511,
+        "mse_floor_ppb": 3104015,
+        "p": "9/16"
+      },
+      {
+        "closed_floor_ppm": 999949,
+        "m": 512,
+        "mse_floor_ppb": 3104014,
+        "p": "9/16"
+      }
+    ],
+    "scale": 1
+  }
+}
