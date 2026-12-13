@@ -1,0 +1,101 @@
+{
+  "canonical_samples": {
+    "ALH": {
+      "mass": "1/64",
+      "reported_probability_at_baseline": "9/32",
+      "tag": 2,
+      "x": "1/2"
+    },
+    "ALL": {
+      "mass": "1/64",
+      "reported_probability_at_baseline": "5/32",
+      "tag": 0,
+      "x": "0"
+    },
+    "BLH": {
+      "mass": "1/64",
+      "reported_probability_at_baseline": "9/32",
+      "tag": 2,
+      "x": "3/4"
+    },
+    "BLL": {
+      "mass": "1/64",
+      "reported_probability_at_baseline": "5/32",
+      "tag": 0,
+      "x": "1/4"
+    }
+  },
+  "comparison_error_gap": [
+    [
+      "closed_below",
+      "1/32",
+      "1/16"
+    ],
+    [
+      "closed_below",
+      "7/192",
+      "17/288"
+    ],
+    [
+      "closed_below",
+      "127/3072",
+      "257/4608"
+    ],
+    [
+      "open_at",
+      "1/32",
+      "1/16"
+    ],
+    [
+      "open_at",
+      "7/192",
+      "17/288"
+    ],
+    [
+      "open_at",
+      "127/3072",
+      "257/4608"
+    ],
+    [
+      "closed_at",
+      "1/32",
+      "1/8"
+    ],
+    [
+      "closed_at",
+      "7/192",
+      "11/96"
+    ],
+    [
+      "closed_at",
+      "127/3072",
+      "161/1536"
+    ],
+    [
+      "closed_above",
+      "1/32",
+      "1/8"
+    ],
+    [
+      "closed_above",
+      "7/192",
+      "11/96"
+    ],
+    [
+      "closed_above",
+      "127/3072",
+      "161/1536"
+    ]
+  ],
+  "delta_below_and_above_offset": "1/1048576",
+  "distinct_x_label_by_depth": [
+    1,
+    4,
+    8,
+    16,
+    28,
+    52
+  ],
+  "max_depth": 5,
+  "words": 1365
+}
