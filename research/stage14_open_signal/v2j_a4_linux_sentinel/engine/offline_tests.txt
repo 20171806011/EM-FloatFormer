@@ -1,0 +1,15 @@
+test_atomic_no_overwrite (__main__.Tests.test_atomic_no_overwrite) ... ok
+test_budget (__main__.Tests.test_budget) ... ok
+test_collision (__main__.Tests.test_collision) ... ok
+test_guard_and_progress (__main__.Tests.test_guard_and_progress) ... ok
+test_input_rekey (__main__.Tests.test_input_rekey) ... ok
+test_no_mock_admission (__main__.Tests.test_no_mock_admission) ... ok
+test_path_binding (__main__.Tests.test_path_binding) ... ok
+test_pre_guard (__main__.Tests.test_pre_guard) ... ok
+test_snapshot (__main__.Tests.test_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.057s
+
+OK
+{"checked_mutations": 16, "decision": "NO_GO", "historical_fits": 0, "program_sha256": "2a6ce8b59099a361ef79a100f4f4e2c3fc93e1a68ea809aaa95e1227b763e6d2", "receipt_sha256": "fb53228f8808622ed9ce64c77aa4e50b7ee369566fe25ef23feb271734b2d440", "rejected_mutations": 16, "scope": "SYNTHETIC_ONLY", "tensor_imports": 0}

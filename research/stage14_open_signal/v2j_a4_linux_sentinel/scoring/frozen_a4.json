@@ -1,0 +1,197 @@
+{
+  "schema": "v2j_a4_scoring_input_v1",
+  "activation": "NONE_WITHOUT_VALIDATED_A3_AND_EXTERNAL_FIT_REVIEW",
+  "decision": "NO_GO",
+  "classification": "DIAGNOSTIC_HISTORY_ONLY",
+  "selected_arm": null,
+  "phase3a_admitted": false,
+  "gpu_spend_usd": 0,
+  "independent_parent_confirmation": false,
+  "native_fit_order": [
+    "onset_and_offset/full116_qr_plus_v2f_ext_c_g025_s2241900",
+    "onset_and_offset/full116_qr_plus_v2f_ext_c_g025_s2242900",
+    "onset_and_offset/full116_qr_plus_v2f_ext_c_g025_s2243900",
+    "onset_and_offset/full116_qr_plus_v2f_ext_c_g025_s2244900",
+    "onset_and_offset/full116_qr_plus_v2f_ext_c_g025_s2245900",
+    "onset_and_offset/first92_qr_plus_v2f_ext_c_g025_s2241900",
+    "onset_and_offset/first92_qr_plus_v2f_ext_c_g025_s2242900",
+    "onset_and_offset/first92_qr_plus_v2f_ext_c_g025_s2243900",
+    "onset_and_offset/first92_qr_plus_v2f_ext_c_g025_s2244900",
+    "onset_and_offset/first92_qr_plus_v2f_ext_c_g025_s2245900",
+    "onset_and_offset/direct_qr_plus_v2f_ext_c_g025_s2241900",
+    "onset_and_offset/direct_qr_plus_v2f_ext_c_g025_s2242900",
+    "onset_and_offset/direct_qr_plus_v2f_ext_c_g025_s2243900",
+    "onset_and_offset/direct_qr_plus_v2f_ext_c_g025_s2244900",
+    "onset_and_offset/direct_qr_plus_v2f_ext_c_g025_s2245900",
+    "open_signed_frequency/full116_qr_plus_v2f_ext_c_g025_s2241900",
+    "open_signed_frequency/full116_qr_plus_v2f_ext_c_g025_s2242900",
+    "open_signed_frequency/full116_qr_plus_v2f_ext_c_g025_s2243900",
+    "open_signed_frequency/full116_qr_plus_v2f_ext_c_g025_s2244900",
+    "open_signed_frequency/full116_qr_plus_v2f_ext_c_g025_s2245900",
+    "open_signed_frequency/first92_qr_plus_v2f_ext_c_g025_s2241900",
+    "open_signed_frequency/first92_qr_plus_v2f_ext_c_g025_s2242900",
+    "open_signed_frequency/first92_qr_plus_v2f_ext_c_g025_s2243900",
+    "open_signed_frequency/first92_qr_plus_v2f_ext_c_g025_s2244900",
+    "open_signed_frequency/first92_qr_plus_v2f_ext_c_g025_s2245900",
+    "amplitude_ordering/first92_qr_plus_v2f_ext_c_g025_s2241900",
+    "amplitude_ordering/first92_qr_plus_v2f_ext_c_g025_s2242900",
+    "amplitude_ordering/first92_qr_plus_v2f_ext_c_g025_s2243900",
+    "amplitude_ordering/first92_qr_plus_v2f_ext_c_g025_s2244900",
+    "amplitude_ordering/first92_qr_plus_v2f_ext_c_g025_s2245900",
+    "continuous_c5_phase/first92_qr_plus_v2f_ext_c_g025_s2241900",
+    "continuous_c5_phase/first92_qr_plus_v2f_ext_c_g025_s2242900",
+    "continuous_c5_phase/first92_qr_plus_v2f_ext_c_g025_s2243900",
+    "continuous_c5_phase/first92_qr_plus_v2f_ext_c_g025_s2244900",
+    "continuous_c5_phase/first92_qr_plus_v2f_ext_c_g025_s2245900"
+  ],
+  "unavailable_old_slots": [
+    "amplitude_ordering/full116_qr_plus_v2f_ext_c_g025_s2241900",
+    "amplitude_ordering/full116_qr_plus_v2f_ext_c_g025_s2242900",
+    "amplitude_ordering/full116_qr_plus_v2f_ext_c_g025_s2243900",
+    "amplitude_ordering/full116_qr_plus_v2f_ext_c_g025_s2244900",
+    "amplitude_ordering/full116_qr_plus_v2f_ext_c_g025_s2245900",
+    "continuous_c5_phase/full116_qr_plus_v2f_ext_c_g025_s2241900",
+    "continuous_c5_phase/full116_qr_plus_v2f_ext_c_g025_s2242900",
+    "continuous_c5_phase/full116_qr_plus_v2f_ext_c_g025_s2243900",
+    "continuous_c5_phase/full116_qr_plus_v2f_ext_c_g025_s2244900",
+    "continuous_c5_phase/full116_qr_plus_v2f_ext_c_g025_s2245900"
+  ],
+  "updates_if_complete": 44800,
+  "data_seeds": {
+    "phase2_probe_train": 2241000,
+    "phase2_promotion": 2341000,
+    "in_dist_same_regime": 2241500,
+    "phase2_heldout_tpl": 2441000
+  },
+  "fit_seeds": [
+    2241900,
+    2242900,
+    2243900,
+    2244900,
+    2245900
+  ],
+  "axes": {
+    "onset_and_offset/full116/phase2_promotion": "PLAN",
+    "onset_and_offset/first92/phase2_promotion": "PLAN",
+    "onset_and_offset/direct/phase2_promotion": "PLAN",
+    "onset_and_offset/full116/in_dist_same_regime": "PLAN",
+    "onset_and_offset/first92/in_dist_same_regime": "PLAN",
+    "onset_and_offset/direct/in_dist_same_regime": "PLAN",
+    "onset_and_offset/full116/phase2_heldout_tpl": "PLAN",
+    "onset_and_offset/first92/phase2_heldout_tpl": "PLAN",
+    "onset_and_offset/direct/phase2_heldout_tpl": "PLAN",
+    "open_signed_frequency/full116/phase2_promotion": "PLAN",
+    "open_signed_frequency/first92/phase2_promotion": "PLAN",
+    "open_signed_frequency/full116/in_dist_same_regime": "PLAN",
+    "open_signed_frequency/first92/in_dist_same_regime": "PLAN",
+    "amplitude_ordering/full116/phase2_promotion": "NO_NATIVE_FULL116",
+    "amplitude_ordering/first92/phase2_promotion": "PLAN",
+    "amplitude_ordering/full116/phase2_heldout_tpl": "NO_NATIVE_FULL116",
+    "amplitude_ordering/first92/phase2_heldout_tpl": "PLAN",
+    "continuous_c5_phase/full116/phase2_promotion": "NO_NATIVE_FULL116",
+    "continuous_c5_phase/first92/phase2_promotion": "PLAN",
+    "continuous_c5_phase/full116/phase2_heldout_tpl": "NO_NATIVE_FULL116",
+    "continuous_c5_phase/first92/phase2_heldout_tpl": "PLAN"
+  },
+  "compare116minus92": {
+    "onset_and_offset/phase2_promotion": "PAIRED",
+    "onset_and_offset/in_dist_same_regime": "PAIRED",
+    "onset_and_offset/phase2_heldout_tpl": "PAIRED",
+    "open_signed_frequency/phase2_promotion": "PAIRED",
+    "open_signed_frequency/in_dist_same_regime": "PAIRED",
+    "amplitude_ordering/phase2_promotion": "NO_NATIVE_FULL116",
+    "amplitude_ordering/phase2_heldout_tpl": "NO_NATIVE_FULL116",
+    "continuous_c5_phase/phase2_promotion": "NO_NATIVE_FULL116",
+    "continuous_c5_phase/phase2_heldout_tpl": "NO_NATIVE_FULL116"
+  },
+  "source": "1619bded35762e98aa66f8712908e0dc6be211cf",
+  "legacy_stats_sha256": "f0d87a65a3956edc5dc921efade89b90da0e53aab65fb9950bdeb01eb89a5110",
+  "legacy_panel_sha256": "2a10ceae9ff5a48909507ac50617b288486399dbe450d4718c0d51b608500070",
+  "a3_audit_sha256": "2cec453c1f82f958f1a68970ba960fb8127aa99c913e39368d8edd6b76d6dd33",
+  "controller_tree_sha256": "b0afba4556dd010be22f8c8b3a717c8344540cdf7aeb810c5e3230513303272a",
+  "external_count_cutoffs_only": {
+    "onset_and_offset/direct/phase2_promotion/fp32": {
+      "v2e_unified": 400,
+      "v2h_s1": 313
+    },
+    "onset_and_offset/direct/phase2_promotion/bf16": {
+      "v2e_unified": 402,
+      "v2h_s1": 310
+    },
+    "onset_and_offset/direct/in_dist_same_regime/fp32": {
+      "v2e_unified": 502,
+      "v2f_ext_c_g025": 502
+    },
+    "onset_and_offset/direct/in_dist_same_regime/bf16": {
+      "v2e_unified": 502,
+      "v2f_ext_c_g025": 502
+    },
+    "onset_and_offset/direct/phase2_heldout_tpl/fp32": {
+      "v2e_unified": 392,
+      "v2h_s1": 226
+    },
+    "onset_and_offset/direct/phase2_heldout_tpl/bf16": {
+      "v2e_unified": 389,
+      "v2h_s1": 228
+    },
+    "onset_and_offset/full116/phase2_promotion/fp32": {
+      "v2f_ext_c_g025": 465,
+      "v2h_s1": 448
+    },
+    "onset_and_offset/full116/phase2_promotion/bf16": {
+      "v2f_ext_c_g025": 465,
+      "v2h_s1": 448
+    },
+    "onset_and_offset/full116/in_dist_same_regime/fp32": {
+      "v2e_unified": 502,
+      "v2f_ext_c_g025": 502
+    },
+    "onset_and_offset/full116/in_dist_same_regime/bf16": {
+      "v2e_unified": 502,
+      "v2f_ext_c_g025": 502
+    },
+    "onset_and_offset/full116/phase2_heldout_tpl/fp32": {
+      "v2h_s1": 444,
+      "v2e_unified": 439
+    },
+    "onset_and_offset/full116/phase2_heldout_tpl/bf16": {
+      "v2h_s1": 444,
+      "v2e_unified": 439
+    },
+    "open_signed_frequency/full116/phase2_promotion/fp32": {
+      "v2e_unified": 512,
+      "v2f_ext_c_g025": 512
+    },
+    "open_signed_frequency/full116/phase2_promotion/bf16": {
+      "v2e_unified": 512,
+      "v2f_ext_c_g025": 512
+    }
+  },
+  "matched_windows_comparator": null,
+  "frequency_id_external_cutoff": null,
+  "linux_full116_role_comparisons": null,
+  "linux_mixed_rf": null,
+  "historical_decision": {
+    "candidate": "v2i_s3",
+    "failed_cells": [
+      "role/continuous_c5_phase/phase2_promotion",
+      "role/continuous_c5_phase/phase2_heldout_tpl",
+      "timing_frequency/onset_and_offset/direct/phase2_promotion/fp32",
+      "timing_frequency/onset_and_offset/direct/phase2_promotion/bf16",
+      "timing_frequency/onset_and_offset/direct/phase2_heldout_tpl/fp32",
+      "timing_frequency/onset_and_offset/direct/phase2_heldout_tpl/bf16",
+      "timing_frequency/onset_and_offset/full116/phase2_promotion/fp32",
+      "timing_frequency/onset_and_offset/full116/phase2_promotion/bf16",
+      "timing_frequency/onset_and_offset/full116/phase2_heldout_tpl/fp32",
+      "timing_frequency/onset_and_offset/full116/phase2_heldout_tpl/bf16",
+      "mixed_rf/edge/clean/band/R"
+    ],
+    "diagnostic_decision": "NO_GO"
+  },
+  "direct_seed1_auxiliary_logical_targets": {
+    "base": "3715a6deec765e21cb3b5512ce582c72185e3d7fe8841477b33182367adefda1",
+    "F": "3715a6deec765e21cb3b5512ce582c72185e3d7fe8841477b33182367adefda1",
+    "D": "203ffbabfe89d8bca40a2a4df4b550a76e047a6df3290bd16f7f746145af4bcd",
+    "FD": "203ffbabfe89d8bca40a2a4df4b550a76e047a6df3290bd16f7f746145af4bcd"
+  }
+}
