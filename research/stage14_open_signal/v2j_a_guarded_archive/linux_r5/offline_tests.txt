@@ -1,0 +1,37 @@
+test_admission_cli_forbids_permit (__main__.Native.test_admission_cli_forbids_permit) ... ok
+test_admission_dispatch_no_permit_or_fits (__main__.Native.test_admission_dispatch_no_permit_or_fits) ... {"phase": "FROZEN_CHECKPOINT_VALIDATION", "historical_fits": 0}
+ok
+test_admission_no_fit_route (__main__.Native.test_admission_no_fit_route) ... ok
+test_admission_schema_distinct_and_zero_authority (__main__.Native.test_admission_schema_distinct_and_zero_authority) ... ok
+test_both_history_protocols (__main__.Native.test_both_history_protocols) ... ok
+test_environment_mismatch (__main__.Native.test_environment_mismatch) ... ok
+test_expired_deadline_no_go (__main__.Native.test_expired_deadline_no_go) ... ok
+test_four_cores_one_process_not_threads (__main__.Native.test_four_cores_one_process_not_threads) ... ok
+test_history_final_inventory (__main__.Native.test_history_final_inventory) ... ok
+test_native_negative_and_positive_probes (__main__.Native.test_native_negative_and_positive_probes) ... ok
+test_native_smoke_and_resource_integrity (__main__.Native.test_native_smoke_and_resource_integrity) ... ok
+test_no_historical_permit_in_test (__main__.Native.test_no_historical_permit_in_test) ... ok
+test_no_relabeling_as_windows (__main__.Native.test_no_relabeling_as_windows) ... ok
+test_no_stale_audit_sidecar_before_replay (__main__.Native.test_no_stale_audit_sidecar_before_replay) ... ok
+test_outside_git_only (__main__.Native.test_outside_git_only) ... ok
+test_pre_admission_cannot_be_partial (__main__.Native.test_pre_admission_cannot_be_partial) ... ok
+test_process_mutex_singleton (__main__.Native.test_process_mutex_singleton) ... ok
+test_tmp_placeholder_only_if_empty_checked_and_protected (__main__.Native.test_tmp_placeholder_only_if_empty_checked_and_protected) ... ok
+test_untrusted_output_links_fail (__main__.Native.test_untrusted_output_links_fail) ... ok
+test_worker_body_independent_digest (__main__.Native.test_worker_body_independent_digest) ... ok
+test_wrong_filter_or_memory_receipt_fails (__main__.Native.test_wrong_filter_or_memory_receipt_fails) ... ok
+test_wrong_python_flags_or_loader (__main__.Native.test_wrong_python_flags_or_loader) ... ok
+test_wrong_wheel_name_and_hash (__main__.Native.test_wrong_wheel_name_and_hash) ... ok
+test_duplicate_member_same_shape (__main__.Vectors.test_duplicate_member_same_shape) ... ok
+test_fp32_copied_into_bf16 (__main__.Vectors.test_fp32_copied_into_bf16) ... ok
+test_numeric_count_aliases (__main__.Vectors.test_numeric_count_aliases) ... ok
+test_probe_kind (__main__.Vectors.test_probe_kind) ... ok
+test_reader_identity (__main__.Vectors.test_reader_identity) ... ok
+test_seeds_score_swap (__main__.Vectors.test_seeds_score_swap) ... ok
+test_seeds_scores_and_receipts_swap (__main__.Vectors.test_seeds_scores_and_receipts_swap) ... ok
+test_structural_fixture_only (__main__.Vectors.test_structural_fixture_only) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 1.711s
+
+OK

@@ -1,0 +1,64 @@
+{
+  "action": "admit",
+  "address_space_hard_bytes": 2999984128,
+  "address_space_soft_bytes": 2999984128,
+  "backend": "linux_x86_64_rlimit_as",
+  "baseline_head": "1619bded35762e98aa66f8712908e0dc6be211cf",
+  "cause": "not inferred",
+  "checkpoint_hashes_matched": 4,
+  "checkpoint_hashes_total": 4,
+  "classification": "DIAGNOSTIC_HISTORY_ONLY",
+  "decision": "NO_GO",
+  "device": "cpu",
+  "first_mismatch": {
+    "actual": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+    "expected": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+    "field": "U_sha256"
+  },
+  "fit_permit_present": false,
+  "head": "1619bded35762e98aa66f8712908e0dc6be211cf",
+  "historical_fits": 0,
+  "historical_updates": 0,
+  "independent_parent_confirmation": false,
+  "input_fingerprint": "7815a8c6074ce2290b33e7fccb74e64eb1aee065af151f082ead76da535f8a35",
+  "input_tree": {
+    "clean_tracked_tree": true,
+    "head": "1619bded35762e98aa66f8712908e0dc6be211cf",
+    "tree_pins": 46
+  },
+  "not_reached": [
+    "beta_r exact checks",
+    "13-slice regeneration",
+    "116/92 startup parity",
+    "fit",
+    "score"
+  ],
+  "observed_on_failure": {
+    "max_rss_bytes": 564600832,
+    "threads": 7,
+    "vm_hwm_bytes": 564600832,
+    "vm_peak_bytes": 1177915392,
+    "vm_rss_bytes": 546217984,
+    "vm_size_bytes": 1158270976
+  },
+  "orthogonality_gate": "passed before U digest, by recorded failure point and pinned source order",
+  "outcome": "ADMISSION_BLOCKED",
+  "parent_worker_wall_time_s": 15.944002652999188,
+  "phase3a_admitted": false,
+  "private_receipt_sha256": {
+    "failure_audit": "5ad6eda3cffdba8a799ed13b9117f19a8b82a50519c03731bb1f3ea58942570f",
+    "incomplete_worker": "92526a384fa6f81759e108784ecdf3664557eb66e6992186dc96a54bd7b0da2a",
+    "reservation": "89eabcb12d7d8a1525e9ac5e064aad8d06e1e88fd1d0876248cbc72dee440b46"
+  },
+  "protocol_head": "8c9a9fb69bbfb8146989dcad45344232d9b016fd",
+  "run_id": "V2J-1619bded-20261213-linux",
+  "schema": "v2j_linux_r5_negative_summary_v1",
+  "selected_arm": null,
+  "smoke_receipt_sha256": "bd550707c1ddad093b054fad12d701753599f56f6cd450a37fb0ef44d028822f",
+  "threads": 4,
+  "threads_only": true,
+  "torch_version": "2.12.1+cpu",
+  "wait4_peak_rss_bytes": 564600832,
+  "worker_exit_code": 1,
+  "worker_status": "INCOMPLETE"
+}
