@@ -1,0 +1,162 @@
+[
+  {
+    "distinct_groups": 21,
+    "k": 7,
+    "late": 2,
+    "minimum": 5,
+    "q": 0,
+    "r": 2,
+    "s": 4,
+    "states": 1964
+  },
+  {
+    "distinct_groups": 36,
+    "k": 7,
+    "late": 2,
+    "minimum": 7,
+    "q": 1,
+    "r": 2,
+    "s": 4,
+    "states": 433
+  },
+  {
+    "distinct_groups": 56,
+    "k": 7,
+    "late": 2,
+    "minimum": 9,
+    "q": 2,
+    "r": 2,
+    "s": 4,
+    "states": 131
+  },
+  {
+    "distinct_groups": 69,
+    "k": 7,
+    "late": 2,
+    "minimum": 11,
+    "q": 3,
+    "r": 2,
+    "s": 4,
+    "states": 63
+  },
+  {
+    "distinct_groups": 63,
+    "k": 7,
+    "late": 2,
+    "minimum": 15,
+    "q": 4,
+    "r": 2,
+    "s": 4,
+    "states": 42
+  },
+  {
+    "distinct_groups": 45,
+    "k": 7,
+    "late": 2,
+    "minimum": 25,
+    "q": 5,
+    "r": 2,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 2,
+    "minimum": 35,
+    "q": 6,
+    "r": 2,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 2,
+    "minimum": 35,
+    "q": 7,
+    "r": 2,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 0,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 1,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 2,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 3,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 4,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 5,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 6,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  },
+  {
+    "distinct_groups": 35,
+    "k": 7,
+    "late": 4,
+    "minimum": 35,
+    "q": 7,
+    "r": 0,
+    "s": 4,
+    "states": 36
+  }
+]

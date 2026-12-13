@@ -1,0 +1,33 @@
++ lean --version
++ lean -j2 --trust=0 -DwarningAsError=true -o Tree.olean Tree.lean
++ leanchecker -v Tree
++ lean -j2 --trust=0 -DwarningAsError=true -o Stop.olean Stop.lean
++ leanchecker -v Stop
++ lean -j2 --trust=0 -DwarningAsError=true -o Orient.olean Orient.lean
++ leanchecker -v Orient
++ lean -j2 --trust=0 -DwarningAsError=true -o Support.olean Support.lean
++ leanchecker -v Support
++ lean -j2 --trust=0 -DwarningAsError=true -o Hard.olean Hard.lean
++ leanchecker -v Hard
++ lean -j2 --trust=0 -DwarningAsError=true -o Tail.olean Tail.lean
++ leanchecker -v Tail
++ lean -j2 --trust=0 -DwarningAsError=true -o Moment.olean Moment.lean
++ leanchecker -v Moment
++ lean -j2 --trust=0 -DwarningAsError=true -o Sandwich.olean Sandwich.lean
++ leanchecker -v Sandwich
++ lean -j2 --trust=0 -DwarningAsError=true -o Entropy.olean Entropy.lean
++ leanchecker -v Entropy
++ lean -j2 --trust=0 -DwarningAsError=true -o Parity.olean Parity.lean
++ leanchecker -v Parity
++ lean -j2 --trust=0 -DwarningAsError=true -o Sampler.olean Sampler.lean
++ leanchecker -v Sampler
++ lean -j2 --trust=0 -DwarningAsError=true -o Budget.olean Budget.lean
++ leanchecker -v Budget
++ lean -j2 --trust=0 -DwarningAsError=true -o Plateau.olean Plateau.lean
++ leanchecker -v Plateau
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+104 named declarations and all module replays passed.
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Fresh recheck of all imports passed, exit 0.

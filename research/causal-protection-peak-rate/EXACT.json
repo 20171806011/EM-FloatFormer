@@ -1,0 +1,146 @@
+{
+  "deadlines": {
+    "band_certificates": 8785,
+    "binary_samples": [
+      {
+        "T": 256,
+        "band_upper": 29,
+        "exceptional_width": 254,
+        "late_rate": 26,
+        "m": 8,
+        "physical": 29,
+        "soft_lower": 29,
+        "soft_upper": 29
+      },
+      {
+        "T": 264,
+        "band_upper": 30,
+        "exceptional_width": 262,
+        "late_rate": 27,
+        "m": 8,
+        "physical": 30,
+        "soft_lower": 30,
+        "soft_upper": 30
+      },
+      {
+        "T": 512,
+        "band_upper": 51,
+        "exceptional_width": 510,
+        "late_rate": 47,
+        "m": 9,
+        "physical": 51,
+        "soft_lower": 51,
+        "soft_upper": 51
+      },
+      {
+        "T": 2060,
+        "band_upper": 172,
+        "exceptional_width": 2058,
+        "late_rate": 159,
+        "m": 11,
+        "physical": 172,
+        "soft_lower": 172,
+        "soft_upper": 172
+      },
+      {
+        "T": 2500,
+        "band_upper": 209,
+        "exceptional_width": 2496,
+        "late_rate": 193,
+        "m": 11,
+        "physical": 208,
+        "soft_lower": 208,
+        "soft_upper": 208
+      },
+      {
+        "T": 4000,
+        "band_upper": 308,
+        "exceptional_width": 2730,
+        "late_rate": 308,
+        "m": 11,
+        "physical": 308,
+        "soft_lower": 308,
+        "soft_upper": 308
+      },
+      {
+        "T": 8192,
+        "band_upper": 585,
+        "exceptional_width": 8190,
+        "late_rate": 546,
+        "m": 13,
+        "physical": 585,
+        "soft_lower": 585,
+        "soft_upper": 585
+      }
+    ],
+    "cases": 78064,
+    "combined_certificates": 36536,
+    "first_order_q_tests": 275481,
+    "full_suffix_checks": 1458315,
+    "in_back": 5527,
+    "in_front": 1090,
+    "peak_tests": 38402,
+    "second_order_tests": 38402
+  },
+  "five_tick": {
+    "T": 5,
+    "hard": 1,
+    "leaves": 4,
+    "prefixes": 13,
+    "soft": 2
+  },
+  "operational_witnesses": [
+    {
+      "T": 2060,
+      "active": 2058,
+      "leaves": 4096,
+      "nodes": 8190,
+      "pairs": 1,
+      "symbols": 2,
+      "tail": 12
+    },
+    {
+      "T": 2500,
+      "active": 2496,
+      "leaves": 4096,
+      "nodes": 8190,
+      "pairs": 2,
+      "symbols": 2,
+      "tail": 12
+    },
+    {
+      "T": 4000,
+      "active": 2730,
+      "leaves": 4096,
+      "nodes": 8190,
+      "pairs": 6,
+      "symbols": 2,
+      "tail": 12
+    }
+  ],
+  "short_oracles": {
+    "burst_checks": 4,
+    "full_board": 594,
+    "half_grid": 324,
+    "strict_half_gains": [
+      [
+        4,
+        2,
+        2,
+        3
+      ],
+      [
+        4,
+        3,
+        2,
+        3
+      ],
+      [
+        4,
+        4,
+        2,
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib.Combinatorics.Hall.Finite: SHA-256 6d04d6f81cfc4fb1e7c8ecc4889eca396f7b534f90dbc52f6ca6a68c6e7fc341, leanchecker returned 0
+'Finset.all_card_le_biUnion_card_iff_existsInjective'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Base: 2 axiom reports, leanchecker returned 0
+Slots: 2 axiom reports, leanchecker returned 0
+Program: 3 axiom reports, leanchecker returned 0
+Decode: 3 axiom reports, leanchecker returned 0
+Install: 2 axiom reports, leanchecker returned 0
+Threshold: 3 axiom reports, leanchecker returned 0
+Weighted: 3 axiom reports, leanchecker returned 0
+Counts: 7 axiom reports, leanchecker returned 0
+Incidence: 3 axiom reports, leanchecker returned 0
+Expansion: 2 axiom reports, leanchecker returned 0
+PrefixCuts: 5 axiom reports, leanchecker returned 0
+Full: 5 axiom reports, leanchecker returned 0
+Zero: 6 axiom reports, leanchecker returned 0
+All: 6 axiom reports, leanchecker returned 0
+Scan: 5 axiom reports, leanchecker returned 0
+Device: 3 axiom reports, leanchecker returned 0
+Price: 7 axiom reports, leanchecker returned 0
+Fixtures: 8 axiom reports, leanchecker returned 0
+Growth: 6 axiom reports, leanchecker returned 0
+Separation: 6 axiom reports, leanchecker returned 0

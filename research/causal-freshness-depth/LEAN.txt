@@ -1,0 +1,164 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Revision.in_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.layer_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.rank_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.finite_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Layer
+Layer checked, exit 0
+'Revision.pair_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.safe_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.safe_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PairRank
+PairRank checked, exit 0
+'Revision.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.witness_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.mismatch_at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Certificate
+Certificate checked, exit 0
+'Revision.common_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.posterior_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.finite_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.weighted_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Interface
+Interface checked, exit 0
+'Revision.depth_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.depth_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.key_order' depends on axioms: [propext, Quot.sound]
+'Revision.key_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.first_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Schedule
+Schedule checked, exit 0
+'Revision.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.lifted' depends on axioms: [propext, Quot.sound]
+'Revision.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.atom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.common_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.common_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.common_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.mass_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.mass_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.mass_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.moments_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.moments_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.base_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.axis_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.moments_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.moments_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying States
+States checked, exit 0
+'Revision.stage_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.stage_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.stage_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.unasked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.line_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.line_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.line_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.line_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.line_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.physical_belief' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lines
+Lines checked, exit 0
+'Revision.valid_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.valid_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.payload_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.chance_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.chance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.positive_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.actual_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.valid_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Instrument
+Instrument checked, exit 0
+'Revision.off_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.too_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.on_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.valid_evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.no_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Ladder
+Ladder checked, exit 0
+'Revision.route_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sharp
+Sharp checked, exit 0
+'Revision.prior_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.prior_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.prior_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.valid_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.bias_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.multiplier_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.channel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.marginal_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.multiplier_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.channel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.sensor_bayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Receipt
+Receipt checked, exit 0
+'Revision.odds_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.odds_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.key_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.key_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.live_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.passive_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.live_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.passive_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.live_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.passive_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.retain_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.early_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.stale_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.static_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Register
+Register checked, exit 0
+'Revision.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.front_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.back_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.chance_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.represented_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.front_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.back_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.chance_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.represented_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.atom_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.from_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Homogeneous
+Homogeneous checked, exit 0
+'Revision.kernel_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.kernel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.kernel_stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.bayes_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.normalized_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.matrix_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.weight_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.true_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.true_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.true_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Realization
+Realization checked, exit 0
+'Revision.meaningful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.full_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.true_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.visible_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.calibration_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.distinguish_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.copy_cannot_help' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.sharp_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Audit
+Audit checked, exit 0
+replaying Replay
+Replay checked, exit 0
+130 named declarations checked.

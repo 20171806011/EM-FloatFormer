@@ -1,0 +1,78 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Hard.clock_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.can_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.can_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.common_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lab
+Lab checked, exit 0
+'Hard.can_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.can_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.can_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.feedback_le_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.word_le_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.longest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Compiler
+Compiler checked, exit 0
+'Hard.one_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.two_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Minimum
+Minimum checked, exit 0
+'Hard.fit_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.fit_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.next_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.finite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.hinge_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hinge
+Hinge checked, exit 0
+'Hard.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.slope_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.envelope_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Support
+Support checked, exit 0
+'Hard.block_one' does not depend on any axioms
+'Hard.block_two' does not depend on any axioms
+'Hard.block_three' does not depend on any axioms
+replaying Knots
+Knots checked, exit 0
+'Hard.use_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.use_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.short_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.two_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.two_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.two_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.two_weak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.maj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.ss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.after_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Receipts
+Receipts checked, exit 0
+'Hard.strong_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.long_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.mean_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.ll_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.beats_ll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.small_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.low_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.high_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hard.at_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Phase
+Phase checked, exit 0
+'Hard.experiment' depends on axioms: [propext]
+'Hard.root_calculation' depends on axioms: [propext]
+'Hard.energy_floor' depends on axioms: [propext]
+'Hard.budget_interval' depends on axioms: [propext]
+replaying Direct
+Direct checked, exit 0
+replaying Replay
+Replay checked, exit 0
+56 named declarations checked.

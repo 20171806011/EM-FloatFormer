@@ -1,0 +1,435 @@
+{
+  "checks": [
+    {
+      "causal_combinations": 18,
+      "causal_hash": "751a69fc81fcd9d9335f8d664bc98d8db5bf54c5003799079a8a052e8135fec8",
+      "causal_vertices": 1,
+      "compiled_words": 1,
+      "eps": "0",
+      "equal": true,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_hash": "751a69fc81fcd9d9335f8d664bc98d8db5bf54c5003799079a8a052e8135fec8",
+      "pre_vertices": 1,
+      "pre_words": 18,
+      "slots": 1,
+      "states": 54,
+      "ticks": 18
+    },
+    {
+      "causal_combinations": 476,
+      "causal_hash": "f48f4065afebdec9387e2e25deff54bd6d723a7865863cc16799d533bf1650b2",
+      "causal_vertices": 9,
+      "compiled_words": 17,
+      "eps": "0",
+      "equal": true,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_hash": "f48f4065afebdec9387e2e25deff54bd6d723a7865863cc16799d533bf1650b2",
+      "pre_vertices": 9,
+      "pre_words": 153,
+      "slots": 2,
+      "states": 137,
+      "ticks": 18
+    },
+    {
+      "causal_at_cap": "347/30",
+      "causal_combinations": 240,
+      "causal_hash": "c5d7c83b61f906689c6375f4d89ea0bf3d3598126ff34e6e223e4ca8cfa2918f",
+      "causal_vertices": 4,
+      "compiled_words": 28,
+      "eps": "0",
+      "equal": false,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_at_cap": "59/5",
+      "pre_hash": "a46cdf49766e58ee10e9a5250f796310bd98d1d27e96bc2950188fbf46e1df7b",
+      "pre_vertices": 3,
+      "pre_words": 84,
+      "risk_cap": "196/2187",
+      "slots": 3,
+      "states": 106,
+      "ticks": 9
+    },
+    {
+      "causal_at_cap": "404/35",
+      "causal_combinations": 1160,
+      "causal_curve": [
+        [
+          "289/2916",
+          "5371/144"
+        ],
+        [
+          "34/243",
+          "827/30"
+        ],
+        [
+          "128/729",
+          "275/14"
+        ],
+        [
+          "50/243",
+          "11981/728"
+        ],
+        [
+          "25/108",
+          "787/56"
+        ],
+        [
+          "245/972",
+          "5813/462"
+        ],
+        [
+          "196/729",
+          "404/35"
+        ],
+        [
+          "91/324",
+          "13661/1260"
+        ],
+        [
+          "8/27",
+          "10"
+        ]
+      ],
+      "causal_hash": "fff13d57ea1a0df844b56583be15e9a7c195a297f04c81666626ad3be58cf627",
+      "causal_vertices": 9,
+      "compiled_words": 136,
+      "eps": "0",
+      "equal": false,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_at_cap": "59/5",
+      "pre_curve": [
+        [
+          "289/2916",
+          "305/8"
+        ],
+        [
+          "128/729",
+          "142/7"
+        ],
+        [
+          "25/108",
+          "29/2"
+        ],
+        [
+          "196/729",
+          "59/5"
+        ],
+        [
+          "8/27",
+          "10"
+        ]
+      ],
+      "pre_hash": "e527dc37a4913d8899f908765bf714c1e56136252fc0353b0e144a9eecabfa91",
+      "pre_vertices": 5,
+      "pre_words": 816,
+      "risk_cap": "196/2187",
+      "slots": 3,
+      "states": 241,
+      "ticks": 18
+    },
+    {
+      "causal_at_cap": "882409/76608",
+      "causal_combinations": 5066,
+      "causal_hash": "c951114b21e62582ba235b0dc582de3aa686d9e78e6b8af9ca4671033d5d0fdf",
+      "causal_vertices": 17,
+      "compiled_words": 595,
+      "eps": "0",
+      "equal": false,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_at_cap": "59/5",
+      "pre_hash": "db2b1e254d8fbc3c632fbe108e079394f763d54da0909be0eb9ccdaae6b80a7e",
+      "pre_vertices": 9,
+      "pre_words": 7140,
+      "risk_cap": "196/2187",
+      "slots": 3,
+      "states": 511,
+      "ticks": 36
+    },
+    {
+      "causal_at_cap": "1969853/171171",
+      "causal_combinations": 11726,
+      "causal_hash": "fba5b4459dd909bfcf8dcff7c1a0e91e42bbb99b3e204d6450c57430ec62a0b2",
+      "causal_vertices": 25,
+      "compiled_words": 1378,
+      "eps": "0",
+      "equal": false,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_at_cap": "59/5",
+      "pre_hash": "47a1cc5c8597c5aeb23d77c03849aa67f0fad455e08908ccfd4ac2d4452d58a3",
+      "pre_vertices": 13,
+      "pre_words": 24804,
+      "risk_cap": "196/2187",
+      "slots": 3,
+      "states": 781,
+      "ticks": 54
+    },
+    {
+      "causal_combinations": 1574,
+      "causal_hash": "edf5e6380787d6cdd5fdc3d30ad28e822c273ebd3cb27d8b8c13e5aa2116c13a",
+      "causal_vertices": 8,
+      "compiled_words": 455,
+      "eps": "0",
+      "equal": false,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_hash": "53573d2825a1136bff2890470c655709d9663c36d5f713401f3f5f6cb03a1024",
+      "pre_vertices": 3,
+      "pre_words": 1820,
+      "slots": 4,
+      "states": 313,
+      "ticks": 16
+    },
+    {
+      "causal_combinations": 1160,
+      "causal_hash": "83954ffaa7616606fb8bb07ddf92b1d6f7efb06ab2c2b80ea1fdf22cd1d43eb1",
+      "causal_vertices": 15,
+      "compiled_words": 136,
+      "eps": "0",
+      "equal": true,
+      "kernel": "linear",
+      "mode": "peak",
+      "pre_hash": "83954ffaa7616606fb8bb07ddf92b1d6f7efb06ab2c2b80ea1fdf22cd1d43eb1",
+      "pre_vertices": 15,
+      "pre_words": 816,
+      "slots": 3,
+      "states": 241,
+      "ticks": 18
+    },
+    {
+      "causal_combinations": 326,
+      "causal_hash": "b299c873b435403d51e820be966c9f9a4d23bf0ea31ce3c6329f25ed4af69fea",
+      "causal_vertices": 2,
+      "compiled_words": 136,
+      "eps": "0",
+      "equal": true,
+      "kernel": "linear",
+      "mode": "stop-on-hit",
+      "pre_hash": "b299c873b435403d51e820be966c9f9a4d23bf0ea31ce3c6329f25ed4af69fea",
+      "pre_vertices": 2,
+      "pre_words": 816,
+      "slots": 3,
+      "states": 145,
+      "ticks": 18
+    },
+    {
+      "causal_combinations": 1104,
+      "causal_hash": "bbbd417c14131724114d24acb194b22a5f2d5edf430f482f8deac96054175368",
+      "causal_vertices": 1,
+      "compiled_words": 136,
+      "eps": "0",
+      "equal": true,
+      "kernel": "reciprocal",
+      "mode": "mean",
+      "pre_hash": "bbbd417c14131724114d24acb194b22a5f2d5edf430f482f8deac96054175368",
+      "pre_vertices": 1,
+      "pre_words": 816,
+      "slots": 3,
+      "states": 241,
+      "ticks": 18
+    },
+    {
+      "causal_at_cap": "2008435494349/174265419790",
+      "causal_combinations": 1160,
+      "causal_curve": [
+        [
+          "18534783799/182250000000",
+          "5371/144"
+        ],
+        [
+          "2161733623/15187500000",
+          "827/30"
+        ],
+        [
+          "4051851247/22781250000",
+          "275/14"
+        ],
+        [
+          "25261049479/121500000000",
+          "11981/728"
+        ],
+        [
+          "788154239/3375000000",
+          "787/56"
+        ],
+        [
+          "61725951701/243000000000",
+          "5813/462"
+        ],
+        [
+          "197378867353/729000000000",
+          "404/35"
+        ],
+        [
+          "9159650593/32400000000",
+          "13661/1260"
+        ],
+        [
+          "4024007497/13500000000",
+          "10"
+        ]
+      ],
+      "causal_hash": "4867a2ef96cce3b7661bd025acb5da7867ed98764af4c5185e637ab0baa0270c",
+      "causal_vertices": 9,
+      "compiled_words": 0,
+      "eps": "1/1000",
+      "equal": false,
+      "kernel": "linear",
+      "mode": "mean",
+      "pre_at_cap": "586465045721/49782672395",
+      "pre_curve": [
+        [
+          "37073043119/364500000000",
+          "305/8"
+        ],
+        [
+          "64834088479/364500000000",
+          "142/7"
+        ],
+        [
+          "6305509747/27000000000",
+          "29/2"
+        ],
+        [
+          "4934583397/18225000000",
+          "59/5"
+        ],
+        [
+          "4024007497/13500000000",
+          "10"
+        ]
+      ],
+      "pre_hash": "ac9bc982d4055cef3f2ee99c9050cbe83a487b02345282222470e2f1585c4b31",
+      "pre_vertices": 5,
+      "pre_words": 816,
+      "risk_cap": "197599/2187000",
+      "slots": 3,
+      "states": 241,
+      "ticks": 18
+    }
+  ],
+  "continuous": {
+    "actual_expansion": {
+      "failure": "187369086887517238329051466882587700048680456484373871211614067973946214055596163303/696898287454081973172991196020261297061888000000000000000000000000000000000000000000",
+      "leaves": 16,
+      "mean": "5760735819877940421007172891482826234840702402398106829812852665932037/500631141571692514915699821833626365643561573004903916901513866762153",
+      "peak": "5930356542730250637994358039346477345657230470669857757251513866762153/500631141571692514915699821833626365643561573004903916901513866762153",
+      "risk": "187369086887517238329051466882587700048680456484373871211614067973946214055596163303/2090694862362245919518973588060783891185664000000000000000000000000000000000000000000"
+    },
+    "equal_cover": {
+      "deepest": 2,
+      "degree": 5,
+      "interval": [
+        0,
+        1
+      ],
+      "leaves": 3,
+      "split_depths": [
+        1,
+        2,
+        2
+      ]
+    },
+    "free_cover": {
+      "deepest": 22,
+      "degree": 8,
+      "interval": [
+        6,
+        8
+      ],
+      "leaves": 23,
+      "split_depths": [
+        2,
+        4,
+        6,
+        7,
+        10,
+        12,
+        13,
+        16,
+        17,
+        18,
+        21,
+        22,
+        22,
+        20,
+        19,
+        15,
+        14,
+        11,
+        9,
+        8,
+        5,
+        3,
+        1
+      ]
+    },
+    "gap_strict_interval": [
+      "73263346247/250000000000",
+      "2930533849881/10000000000000"
+    ],
+    "noisy_adaptive": {
+      "failure": "196/729",
+      "leaves": 54,
+      "mean": "404/35",
+      "peak": "59/5",
+      "risk": "197599/2187000"
+    },
+    "noisy_gap_lower": "79263/700000",
+    "noisy_static_lower": "1165609/100000",
+    "post_strict_interval": [
+      "115069466150119/10000000000000",
+      "2876736653753/250000000000"
+    ],
+    "pre": "59/5",
+    "price": "11719839786419/200000000000",
+    "rational_clock": [
+      "11987116289551/50000000000000",
+      "24227430390222847972805132704147853/118059162071741130342400000000000000",
+      "65527953585500088601191176292406899/118059162071741130342400000000000000"
+    ],
+    "simple_adaptive": {
+      "failure": "196/729",
+      "leaves": 16,
+      "mean": "404/35",
+      "peak": "59/5",
+      "risk": "196/2187"
+    },
+    "simple_static": {
+      "failure": "196/729",
+      "leaves": 16,
+      "mean": "59/5",
+      "peak": "59/5",
+      "risk": "196/2187"
+    }
+  },
+  "counts": {
+    "causal_combinations": 24010,
+    "compiled_words": 3018,
+    "pre_words": 38099,
+    "states": 3011
+  },
+  "transition": {
+    "negative_slacks": 16,
+    "support_tests": 1330
+  },
+  "two": {
+    "causal_lottery": "743524/99225",
+    "deterministic": "37093/4950",
+    "feedback_triples": 194054,
+    "gap": "97/436590",
+    "miss_cap": "110/441",
+    "on_grid_caps": 42,
+    "ordered_pre": 3486,
+    "post_vertices": 36,
+    "pre": "37093/4950",
+    "pre_vertices": 42,
+    "signed_continuations_before_symmetry": 12152196,
+    "slopes": 35,
+    "ticks": 84
+  }
+}

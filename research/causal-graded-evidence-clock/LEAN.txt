@@ -1,0 +1,82 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Grade.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.decision_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.decision_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.decoder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.decoder_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.value_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.no_read_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Kernel
+Kernel checked, exit 0
+'Grade.row_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.row_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.row_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.pre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.flex_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.pre_first_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.flex_first_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.root_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.lottery_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dual
+Dual checked, exit 0
+'Grade.excess_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.excess_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.branch_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.premium_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.long_fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.clip_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.root_premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.pre_ge_flex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.bayes_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.bsc_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.bsc_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Premium
+Premium checked, exit 0
+'Grade.binary_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_garbling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_confidences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.binary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Binary
+Binary checked, exit 0
+'Grade.graded_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.unit_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.integer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Reports
+Reports checked, exit 0
+'Grade.stop_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.graded_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Graded
+Graded checked, exit 0
+'Grade.expand_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.stop_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.all_cell_checks' depends on axioms: [propext]
+'Grade.cell_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cells
+Cells checked, exit 0
+'Grade.split_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.rent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.packed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.four_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.packed_attain_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grade.packed_attain_flex' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Allocation
+Allocation checked, exit 0
+replaying Replay
+Replay checked, exit 0
+62 named declarations checked.

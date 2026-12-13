@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>What survives a destructive read? Exact memory costs for timed evidence and repair</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root{color-scheme:light;font-family:Georgia,"Noto Serif",serif;color:#172238;background:#f5f7fa}body{max-width:55rem;margin:2.5rem auto;padding:2.4rem 3.2rem;background:white;border:1px solid #dbe2ed;border-radius:10px;line-height:1.6} h1,h2,h3{color:#112745;line-height:1.2} h1{font-size:2rem;letter-spacing:-.02em;margin-bottom:.9rem}h2{border-bottom:1px solid #dbe2ed;padding-bottom:.35rem;margin-top:2.2rem} a{color:#174e99;overflow-wrap:anywhere} code,pre{font-family:ui-monospace,monospace;font-size:.9em}pre{white-space:pre-wrap;background:#f2f5fa;padding:.7rem}table{border-collapse:collapse;margin:1.4rem auto;display:block;overflow-x:auto}th,td{padding:.45rem .7rem;border-bottom:1px solid #dae2ed;text-align:left}blockquote{margin:1rem 0;padding:.1rem .95rem;border-left:3px solid #9aabc7}math[display=block]{overflow-x:auto;padding:.35rem 0}footer{margin-top:2rem;color:#364b68;font-size:.88rem}@media(max-width:680px){body{margin:0;padding:1.2rem}.toc{font-size:.95rem}}@media print{body{border:0;margin:0;padding:0;background:white}h2,h3{break-after:avoid}table,pre,blockquote{break-inside:avoid}h1{margin-top:0}a{color:#172238}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">What survives a destructive read? Exact memory costs
+for timed evidence and repair</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-survives-a-destructive-read-exact-memory-costs-for-timed-evidence-and-repair" id="toc-what-survives-a-destructive-read-exact-memory-costs-for-timed-evidence-and-repair">What
+survives a destructive read? Exact memory costs for timed evidence and
+repair</a>
+<ul>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+<li><a href="#the-same-record-can-serve-three-different-purposes" id="toc-the-same-record-can-serve-three-different-purposes">1. The same
+record can serve three different purposes</a></li>
+<li><a href="#the-inspection-and-repair-contract" id="toc-the-inspection-and-repair-contract">2. The inspection and repair
+contract</a></li>
+<li><a href="#all-matching-obstructions-reduce-to-prefixes" id="toc-all-matching-obstructions-reduce-to-prefixes">3. All matching
+obstructions reduce to prefixes</a></li>
+<li><a href="#how-badly-can-total-volume-misprice-memory" id="toc-how-badly-can-total-volume-misprice-memory">4. How badly can
+total volume misprice memory?</a></li>
+<li><a href="#without-a-rescan-labels-may-describe-a-common-action" id="toc-without-a-rescan-labels-may-describe-a-common-action">5. Without
+a rescan, labels may describe a common action</a></li>
+<li><a href="#what-if-working-memory-survives-until-the-deadline" id="toc-what-if-working-memory-survives-until-the-deadline">6. What if
+working memory survives until the deadline?</a></li>
+<li><a href="#when-the-controller-must-choose-where-to-look" id="toc-when-the-controller-must-choose-where-to-look">7. When the
+controller must choose where to look</a></li>
+<li><a href="#what-must-an-answer-retain-about-its-evidence" id="toc-what-must-an-answer-retain-about-its-evidence">8. What must an
+answer retain about its evidence?</a></li>
+<li><a href="#verification-interpretation-and-limits" id="toc-verification-interpretation-and-limits">9. Verification,
+interpretation and limits</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="what-survives-a-destructive-read-exact-memory-costs-for-timed-evidence-and-repair">What
+survives a destructive read? Exact memory costs for timed evidence and
+repair</h1>
+<p><strong>Research manuscript · 13 December 2026 · Draft for
+review</strong></p>
+<h2 id="abstract">Abstract</h2>
+<p>An inspection can return the correct value of a bit and destroy the
+copy that supplied it. If the inspector must later restore the record,
+how much private memory must survive a forced loss of working state? We
+study a zero-error device with early and late repair quotas, a fixed
+partial rescan and one question revealed only after that rescan. We
+characterize the exact minimum number of persistent labels by matching
+initial records to physically attainable pairs of labels and rescan
+outcomes. For all records of fixed weight, an incidence argument reduces
+every matching obstruction to one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p+1</annotation></semantics></math>
+prefixes, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the number of rescanned positions. For eight ones in 31 positions
+with 22 rescanned, the total number of outcomes gives a lower bound of
+14 labels. The exact minimum is 125. In a family with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+unrescanned positions, the two endpoint tests require at most two labels
+while the optimum is asymptotic to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{m}{\lfloor m/2\rfloor}</annotation></semantics></math>.
+We identify the changes in protocol that turn this matching problem into
+a covering problem or a comparison of restoration calendars. The laws
+price specified access rights, not total storage or energy in a physical
+device.</p>
+<h2 id="the-same-record-can-serve-three-different-purposes">1. The same
+record can serve three different purposes</h2>
+<p>Suppose a controller has inspected a row of indicators. Before it
+loses its working notes it can relight some of them. Which should it
+choose? Relighting an indicator that will never be seen again can
+discharge an obligation to restore the row. Relighting a position that
+will be inspected a second time can carry a message. The second
+inspection destroys that message and creates another bill. A controller
+that counts only the number of relights misses this distinction.</p>
+<p>Consider the following three contracts. Each uses deterministic
+programs and demands exact success on every allowed input. Each charges
+for restoring a previously lit position that a read has
+extinguished.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What the controller can still access</th>
+<th style="text-align: left;">What must the controller preserve?</th>
+<th style="text-align: left;">Structural test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Working notes survive until final
+settlement</td>
+<td style="text-align: left;">A replacement must reproduce successful
+outputs using the available recovery slots</td>
+<td style="text-align: left;">Effective capacity of every suffix</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Notes disappear and no second read is
+available</td>
+<td style="text-align: left;">All possible late answers and the
+remaining repair list</td>
+<td style="text-align: left;">Cover by common repair lists</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Notes disappear, then a prescribed region
+is rescanned</td>
+<td style="text-align: left;">The label together with the new readings
+must specify the whole record, under the questions below</td>
+<td style="text-align: left;">Matching to attainable outcomes</td>
+</tr>
+</tbody>
+</table>
+<p>These are distinct contracts, not three bounds on the same optimum.
+Sections 2–4 prove the matching result first. Sections 5–6 remove the
+rescan or the memory interruption to show precisely which proof steps
+change. Sections 7–8 consider a second task in which the controller
+chooses observations, and distinguish preserving an answer from
+preserving its evidence.</p>
+<p><strong>Relation to earlier mathematics.</strong> The existence
+theorem for a system of distinct representatives is Hall’s [1]. The
+two-position covering calculation is the complement form of Turán’s
+graph bound [2]. In a different storage problem, Rivest and Shamir [3]
+study how to reuse memory under one-way changes of stored bits. Here the
+allowed transitions are determined by the <em>original</em> record,
+inspection is destructive, and the final state must equal that original.
+Our contribution in this setting is the reduction from legal operations
+to the incidence relation and then to explicit prefix inequalities. The
+argument uses elementary normalized counting on Boolean layers. We make
+no priority claim for the underlying matching, covering or counting
+methods.</p>
+<h2 id="the-inspection-and-repair-contract">2. The inspection and repair
+contract</h2>
+<p>A board has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+labelled positions partitioned in advance as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊔</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">P\sqcup N</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>P</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">|P|=p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>n</mi><mo>=</mo><mi>k</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">|N|=n=k-p</annotation></semantics></math>.
+Its initial state is a pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(V,H)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>⊆</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">V\subseteq P</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>⊆</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">H\subseteq N</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">|V|+|H|=s</annotation></semantics></math>.
+Membership means that the position is lit. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+be any nonempty family of such boards. The <strong>full layer</strong>
+contains all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{k}{s}</annotation></semantics></math>
+boards. A read reports the current bit and clears it. A repair relights
+one original lit position that is currently dark. Rewriting a lit
+position and borrowing an initially dark position as scratch space are
+both forbidden.</p>
+<p>The public order of operations is the following.</p>
+<ol type="1">
+<li><strong>Inspect.</strong> Read each position exactly once, first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+in fixed orders, and report each value immediately. No repair may occur
+during this pass. The controller can keep the readings until the next
+step.</li>
+<li><strong>Repair and forget.</strong> With the board now dark, relight
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+positions and select one label
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>M</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">z\in\{1,\ldots,M\}</annotation></semantics></math>.
+Erase all other working state. The external reports, branch choices and
+addresses of prior actions cannot be read back. The physical board
+survives. Neither elapsed time nor write feedback supplies another
+channel.</li>
+<li><strong>Rescan.</strong> Read the prescribed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+positions in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+once each, again destructively and without intervening writes. Call the
+set of positive readings
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+We call
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+the <em>receipt</em>. It records the result of this pass, not the
+original values. The second stage can retain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</li>
+<li><strong>Answer and settle.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≠</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">N\ne\varnothing</annotation></semantics></math>,
+an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">j\in N</annotation></semantics></math>
+is revealed. Report whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">j\in H</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is empty, there is no question. Relight at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+positions and restore the original board exactly. Over both repair
+opportunities the total number of paid relights is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">s+b</annotation></semantics></math>.</li>
+</ol>
+<p>All budgets are nonnegative integers, enforced on each path. One
+controller must handle every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and every legal question; there is no prior distribution. Internal
+computation and program tables are unrestricted within the two stages.
+The private memory price is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mi>M</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil\log_2 M\rceil</annotation></semantics></math>
+fixed-length bits at the interruption. It excludes the persisting board
+and both stages’ temporary workspace. In particular,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M=1</annotation></semantics></math>
+means zero <em>private bits at that cut</em>.</p>
+<p>A simple obstruction already shows why arbitrary binary codewords are
+inappropriate. On a board with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">V=\varnothing</annotation></semantics></math>
+the second reading must be all zero, even if all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+read slots and many repair slots are available.</p>
+<h3 id="which-receipts-can-a-board-produce">2.1. Which receipts can a
+board produce?</h3>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>⊆</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">K\subseteq H</annotation></semantics></math>
+for the early repairs outside the rescan region. Inside it, the early
+repairs must be exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊆</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">T\subseteq V</annotation></semantics></math>.
+After the rescan only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+remains lit. Thus the required late action is uniquely
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>H</mi><mo>\</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(V,H\setminus K).
+</annotation></semantics></math> Its cost is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">s-|K|</annotation></semantics></math>,
+and the total cost is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>s</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>K</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>s</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|K|+|T|+s-|K|=s+|T|.
+</annotation></semantics></math></p>
+<p>Set
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>,</mo><mi>r</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">}</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">when </mtext><mspace width="0.333em"></mspace></mrow><mi>r</mi><mo>≥</mo><mi>u</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+u=(s-\ell)_+,\qquad h=\min\{b,r-u\}\quad\text{when }r\ge u,
+</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mo>+</mo></msub><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a_+=\max(a,0)</annotation></semantics></math>.
+The board is feasible for some receipt if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">r\ge u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">|H|\ge u</annotation></semantics></math>.
+Subject to these tests its exact receipt family is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>T</mi><mo>⊆</mo><mi>V</mi><mo>:</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>h</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal T(x)=\{T\subseteq V:|T|\le h\}.
+</annotation></semantics></math></p>
+<p>Indeed at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+positions in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+must be repaired early because those are the only early repairs that
+survive. This leaves at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">r-u</annotation></semantics></math>
+repairs for sending positive readings, and every such reading costs one
+above the base bill
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+Conversely, choose the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+members of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+in a fixed public order as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.
+Every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+in the displayed family is then affordable, with late cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">s-u</annotation></semantics></math>.
+This choice of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+is a rule known to both stages. It is not a second transmitted
+label.</p>
+<h3 id="why-identification-is-forced">2.2. Why identification is
+forced</h3>
+<p>Suppose two boards produce the same pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(z,T)</annotation></semantics></math>.
+If their hidden parts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+differ, a question at a coordinate of the symmetric difference demands
+opposite answers from the same late state. If their visible parts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>
+differ, restoration on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+requires different late actions because that region has just been
+cleared. For the latter argument choose the same legal question in both
+cases, or the no-question branch when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+is empty. Thus both parts agree.</p>
+<p>Only one question is asked. The deduction uses its quantifier: it can
+be <em>any</em> position in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>,
+chosen after the same early decision. It does not require an actual
+sequence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+questions.</p>
+<p><strong>Theorem 1 (the receipt criterion).</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>⊆</mo><mi>X</mi></mrow><annotation encoding="application/x-tex">Y\subseteq X</annotation></semantics></math>
+put
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒟</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>⋃</mo><mrow><mi>x</mi><mo>∈</mo><mi>Y</mi></mrow></munder><mi>𝒯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal D_h(Y)=\bigcup_{x\in Y}\mathcal T(x).
+</annotation></semantics></math> A controller exists if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">r\ge u</annotation></semantics></math>,
+every board has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">|H|\ge u</annotation></semantics></math>,
+and
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝒟</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">for all </mtext><mspace width="0.333em"></mspace></mrow><mi>Y</mi><mo>⊆</mo><mi>X</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|Y|\le M\,|\mathcal D_h(Y)|\qquad\text{for all }Y\subseteq X. \tag{1}
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> Form a bipartite graph with the boards on the
+left and all pairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>,</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(z,T)</annotation></semantics></math>
+on the right. A board is adjacent to a pair exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>∈</mo><mi>𝒯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T\in\mathcal T(x)</annotation></semantics></math>.
+The ledger in Section 2.1 accounts for every edge. Section 2.2 shows
+that any successful controller selects distinct neighbors for the
+boards. The neighborhood of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+has exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝒟</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">M|\mathcal D_h(Y)|</annotation></semantics></math>
+elements, proving necessity.</p>
+<p>For sufficiency, Hall’s theorem [1] gives an injection assigning each
+board one adjacent pair. The first pass identifies the board from the
+actual reports. The controller uses its assigned label, repairs the
+assigned
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+and the canonical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+from Section 2.1, and discards the reports. The second pass reads
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+The inverse of the assignment, stored in the program table, gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">V,H</annotation></semantics></math>
+and hence the canonical
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.
+The controller answers and repairs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>H</mi><mo>\</mo><mi>K</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(V,H\setminus K)</annotation></semantics></math>.
+Each action is legal by construction. This is an integral assignment,
+not an average over possible controllers.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h2 id="all-matching-obstructions-reduce-to-prefixes">3. All matching
+obstructions reduce to prefixes</h2>
+<p>For the full layer, feasibility of the ledger is equivalent to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>ℓ</mo><mo>≥</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r\ge u,\qquad \ell\ge\min(p,s).
+</annotation></semantics></math> The smallest attainable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>H</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|H|</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s-\min(p,s)</annotation></semantics></math>.
+If either test fails, more labels cannot help.</p>
+<p>Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>a</mi><mi>b</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\binom ab=0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&lt;0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b&gt;a</annotation></semantics></math>.
+Define the prefix demand and the number of potential receipts by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>a</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>s</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W(a)=\sum_{i=0}^a\binom pi\binom n{s-i},
+\qquad
+D(a)=\sum_{t=0}^{\min(a,h)}\binom pt .
+</annotation></semantics></math></p>
+<p><strong>Theorem 2 (full-layer price).</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">0\le s\le k</annotation></semantics></math>,
+subject to the two ledger tests, the exact minimum number of labels is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>M</mi><mo>*</mo></msub><mo>=</mo><munder><mo>max</mo><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mi>p</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\displaystyle M_*=\max_{0\le a\le p}
+\left\lceil\frac{W(a)}{D(a)}\right\rceil.} \tag{2}
+</annotation></semantics></math> The prefix index is the number of
+original lights in the rescanned region. It is not the time of a
+read.</p>
+<p><strong>Proof.</strong> The family with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">|V|\le a</annotation></semantics></math>
+has size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(a)</annotation></semantics></math>
+and can only emit receipts of size at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(a,h)</annotation></semantics></math>.
+This proves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>M</mi><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(a)\le M D(a)</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+It remains to rule out a more restrictive asymmetric family in (1).</p>
+<p>Fix any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+and let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>s</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>Y</mi><mo>:</mo><mo stretchy="true" form="postfix">|</mo></mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">|</mo><mo>=</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+w_i=\binom pi\binom n{s-i},\qquad y_i=|\{x\in Y:|V|=i\}|.
+</annotation></semantics></math> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>t</mi></msub><annotation encoding="application/x-tex">d_t</annotation></semantics></math>
+for the number of distinct
+size-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+receipts in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝒟</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal D_h(Y)</annotation></semantics></math>,
+taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>t</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d_t=0</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">t&gt;h</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\le\min(i,h)</annotation></semantics></math>,
+count pairs of a board in the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>th
+layer of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+and a
+size-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+subset of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>.
+Each board contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>i</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom it</annotation></semantics></math>.
+A fixed receipt is contained in at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>p</mi><mo>−</mo><mi>t</mi></mrow><mrow><mi>i</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>s</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\binom{p-t}{i-t}\binom n{s-i}</annotation></semantics></math>
+such boards. Consequently
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>i</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>d</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>p</mi><mo>−</mo><mi>t</mi></mrow><mrow><mi>i</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mrow><mi>s</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+y_i\binom it\le d_t\binom{p-t}{i-t}\binom n{s-i}.
+</annotation></semantics></math> Using
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>i</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>p</mi><mo>−</mo><mi>t</mi></mrow><mrow><mi>i</mi><mo>−</mo><mi>t</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\binom pi\binom it=\binom pt\binom{p-t}{i-t}</annotation></semantics></math>,
+this gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>:=</mo><mfrac><msub><mi>y</mi><mi>i</mi></msub><msub><mi>w</mi><mi>i</mi></msub></mfrac><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msub><mi>g</mi><mi>t</mi></msub><mo>:=</mo><mfrac><msub><mi>d</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>w</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.278em"></mspace><mi>t</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+f_i:=\frac{y_i}{w_i}\ \le\ g_t:=\frac{d_t}{\binom pt}
+\qquad (w_i&gt;0,\;t\le\min(i,h)). \tag{3}
+</annotation></semantics></math> Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f_i=0</annotation></semantics></math>
+for empty layers. In words, any fraction of a board layer reaches at
+least that fraction of <strong>each</strong> accessible receipt layer.
+The size of the fraction can vary with the layer.</p>
+<p>For a height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v\in[0,1)</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+be the largest index with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>a</mi></msub><mo>&gt;</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">f_a&gt;v</annotation></semantics></math>.
+If none exists, the demand at that height is zero. Otherwise (3) gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>&gt;</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">g_t&gt;v</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\le\min(a,h)</annotation></semantics></math>.
+Hence
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>i</mi><mo>:</mo><msub><mi>f</mi><mi>i</mi></msub><mo>&gt;</mo><mi>v</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo>≤</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>M</mi><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>M</mi><munder><mo>∑</mo><mrow><mi>t</mi><mo>:</mo><msub><mi>g</mi><mi>t</mi></msub><mo>&gt;</mo><mi>v</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{i:f_i&gt;v}w_i
+\le W(a)\le M D(a)
+\le M\sum_{t:g_t&gt;v}\binom pt .
+</annotation></semantics></math> Integrate over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>v</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le v&lt;1</annotation></semantics></math>.
+The finite step functions give
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>f</mi><mi>i</mi></msub><mo>≤</mo><mi>M</mi><munder><mo>∑</mo><mi>t</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>g</mi><mi>t</mi></msub><mo>=</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝒟</mi><mi>h</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|Y|=\sum_i w_i f_i\le M\sum_t\binom pt g_t=M|\mathcal D_h(Y)|.
+</annotation></semantics></math> This is (1) for an arbitrary subfamily.
+Theorem 1 supplies one simultaneous assignment. Since the empty receipt
+is always available, every denominator in (2) is positive.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The height argument uses fractions only to prove inequalities for
+integer counts. A finite sum over the common denominator of the layer
+fractions gives the same proof; the formal development uses integer
+heights. Computing the price requires only cumulative binomial sums,
+even when writing out the controller obtained from the matching would be
+prohibitively expensive.</p>
+<p><strong>Boundaries.</strong> With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=0</annotation></semantics></math>
+the only receipt is empty, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mo>*</mo></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>k</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">M_*=\binom ks</annotation></semantics></math>.
+The same holds at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math>
+because every position can then be queried. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">p=k</annotation></semantics></math>
+there is no late question, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>≥</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">\ell\ge s</annotation></semantics></math>
+is required. In that case all boards lie at visible weight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>,
+and the total count divided by the number of attainable receipts,
+rounded up, is exact. Removing the late question when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">p&lt;k</annotation></semantics></math>
+changes the problem:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+need no longer be identifiable.</p>
+<h2 id="how-badly-can-total-volume-misprice-memory">4. How badly can
+total volume misprice memory?</h2>
+<h3 id="a-six-position-reversal">4.1. A six-position reversal</h3>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">k=6</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b=2</annotation></semantics></math>.
+Compare two repair calendars with the same five available slots:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=(r,\ell)=(3,2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=(1,4)</annotation></semantics></math>.
+On each row of the table the two programs have exactly the same mandated
+reads and possible late questions.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rescan size</th>
+<th style="text-align: right;">Minimum labels under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></th>
+<th style="text-align: right;">Minimum labels under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+<th style="text-align: left;">Success with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">M=6</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+only</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">Infeasible</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+only</td>
+</tr>
+</tbody>
+</table>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math>,
+the prefix demands are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">4,16,20</annotation></semantics></math>.
+The receipt counts are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1,3,4</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,3,3</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+Even under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>,
+five labels supply only 15 slots for the 16 boards with at most one
+visible light. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p=3</annotation></semantics></math>
+there is a board with all lights in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>.
+Its three late repairs exceed the two allowed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+regardless of memory. Under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+the prefix prices are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1,3,5,5</annotation></semantics></math>.</p>
+<p>The reversal concerns an alphabet with six names. An unrestricted
+three-bit register can represent eight names and would remove the first
+row’s separation. Changing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+changes both the rescan and the question set, so the comparison is not
+an assertion that an optional extra read can make a controller
+worse.</p>
+<h3 id="a-bottleneck-hidden-among-nearly-eight-million-boards">4.2. A
+bottleneck hidden among nearly eight million boards</h3>
+<p>Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">k=31</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">s=8</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">p=22</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>ℓ</mo><mo>=</mo><mi>b</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">r=\ell=b=8</annotation></semantics></math>.
+The controller can choose any subset of its originally visible lights as
+the receipt. There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>888</mn><mo>,</mo><mn>725</mn></mrow><annotation encoding="application/x-tex">7{,}888{,}725</annotation></semantics></math>
+boards and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>600</mn><mo>,</mo><mn>370</mn></mrow><annotation encoding="application/x-tex">600{,}370</annotation></semantics></math>
+possible receipts. The global count suggests only 14 labels. The prefix
+calculation shows where those nominal possibilities become
+unavailable.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W(a)</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(a)</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>W</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil W(a)/D(a)\rceil</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">801</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20,205</td>
+<td style="text-align: right;">254</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">214,245</td>
+<td style="text-align: right;">1,794</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>1,135,935</strong></td>
+<td style="text-align: right;"><strong>9,109</strong></td>
+<td style="text-align: right;"><strong>125</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3,347,991</td>
+<td style="text-align: right;">35,443</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6,034,059</td>
+<td style="text-align: right;">110,056</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7,568,955</td>
+<td style="text-align: right;">280,600</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8 through 22</td>
+<td style="text-align: right;">7,888,725</td>
+<td style="text-align: right;">600,370</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+<p>With 124 labels the fourth-weight prefix has a deficit of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>135</mn><mo>,</mo><mn>935</mn><mo>−</mo><mn>124</mn><mo>⋅</mo><mn>9</mn><mo>,</mo><mn>109</mn><mo>=</mo><mn>6</mn><mo>,</mo><mn>419</mn></mrow><annotation encoding="application/x-tex">1{,}135{,}935-124\cdot9{,}109=6{,}419</annotation></semantics></math>
+slots. No rerouting outside the prefix can help because those boards
+cannot produce larger receipts. With 125 labels every cut passes and the
+matching exists. Seven private bits suffice; six do not. The <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/HOLDOUT.json">separate
+reconstruction check</a> assigned and decoded every board at 125 labels,
+and extracted this same deficient family at 124 without using the prefix
+formula as the decision rule.</p>
+<h3 id="an-exponential-separation-from-the-two-endpoint-tests">4.3. An
+exponential separation from the two endpoint tests</h3>
+<p><strong>Theorem 3.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>s</mi><mo>=</mo><mi>r</mi><mo>=</mo><mo>ℓ</mo><mo>=</mo><mi>b</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n=s=r=\ell=b=m</annotation></semantics></math>,
+and take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>3</mn><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p\ge3m^2</annotation></semantics></math>.
+The endpoints
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">a=0,p</annotation></semantics></math>
+of (2) require one and at most two labels respectively. Nevertheless
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>m</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><msub><mi>M</mi><mo>*</mo></msub><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{m}{m+1}\binom{m}{\lfloor m/2\rfloor}
+\ \le\ M_*\ \le\ \binom{m}{\lfloor m/2\rfloor}. \tag{4}
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">h=m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_i=\binom pi\binom mi</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">0\le i\le m</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">i&lt;m</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>p</mi><mo>−</mo><mi>i</mi></mrow><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>≥</mo><mn>2</mn><mi>m</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\binom p{i+1}}{\binom pi}=\frac{p-i}{i+1}\ge2m,
+\qquad
+\binom mi\le m\binom m{i+1}.
+</annotation></semantics></math> Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>≥</mo><mn>2</mn><msub><mi>w</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">w_{i+1}\ge2w_i</annotation></semantics></math>.
+The total demand is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mi>m</mi></msub><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2w_m=2\binom pm</annotation></semantics></math>,
+and the last denominator includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>m</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom pm</annotation></semantics></math>.
+The first prefix has one board and the empty receipt.</p>
+<p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">a=\lfloor m/2\rfloor</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a\ge1</annotation></semantics></math>,
+the earlier terms in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(a)</annotation></semantics></math>
+sum to at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">2\binom p{a-1}\le\binom pa/m</annotation></semantics></math>.
+The same bound on the empty sum holds when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math>.
+Counting just
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>a</mi></msub><annotation encoding="application/x-tex">w_a</annotation></semantics></math>
+in the numerator now gives the lower bound in (4). For the upper bound,
+every term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>
+is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mi>a</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>p</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\binom m a\binom pi</annotation></semantics></math>,
+and there is no demand beyond
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">i=m</annotation></semantics></math>.
+Sum up to each prefix and apply (2).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">m=20</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">p=1{,}200</annotation></semantics></math>,
+the exact peak is 184,613 labels, or 18 bits, while the two endpoint
+bounds are one and two labels. The exponential scale here is in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+the size of the <em>unrescanned</em> region, not the full width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.
+The central layer bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>m</mi><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msup><mn>2</mn><mi>m</mi></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\binom m{\lfloor m/2\rfloor}\ge2^m/(m+1)</annotation></semantics></math>
+already shows the separation without asymptotic estimates.</p>
+<h2 id="without-a-rescan-labels-may-describe-a-common-action">5. Without
+a rescan, labels may describe a common action</h2>
+<p>Why does Theorem 1 require identification whereas an ordinary
+controller may merge histories? To see the difference, keep the forced
+first inspection and the working-memory interruption. Remove the rescan.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+now be any fixed subset of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+positions, not necessarily all of them. The last stage may be asked one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">j\in Q</annotation></semantics></math>
+or no question. It must then restore the board using at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>
+relights without reading any position, including those already repaired.
+The early quota is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+Every successful path costs exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+repairs.</p>
+<p>Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+for an initial board as a subset of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+positions. Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub></mrow><annotation encoding="application/x-tex">d=(s-r)_+</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>R</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>B</mi><mo>∈</mo><mi>X</mi><mo>:</mo><mi>B</mi><mo>∩</mo><mi>Q</mi><mo>=</mo><mi>R</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">Y_R=\{B\in X:B\cap Q=R\}</annotation></semantics></math>.
+Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\tau(Y,d)</annotation></semantics></math>
+to be the least size of a family of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>-sets
+such that every member of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+<strong>contains</strong> at least one of these sets. Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>⌀</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau(\varnothing,d)=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Y</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tau(Y,0)=1</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+is nonempty.</p>
+<p><strong>Theorem 4 (residual repair lists).</strong> Feasibility is
+equivalent to
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>≥</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>≥</mo><munder><mo>∑</mo><mrow><mi>R</mi><mo>⊆</mo><mi>Q</mi></mrow></munder><mi>τ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mi>R</mi></msub><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ell\ge d,\qquad M\ge\sum_{R\subseteq Q}\tau(Y_R,d). \tag{5}
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> A used label determines the answers it would
+give to every possible question, hence a single signature
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>.
+In the no-question branch it also determines a repair list. All boards
+assigned that label must have exactly that list still outstanding: any
+extra relight or omitted debt violates the action rules. Its length is
+at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>,
+so the late quota must be at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>.
+Select a fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>-subset
+of this list. It is contained in every board carrying the label.
+Grouping labels by signature proves the lower bound.</p>
+<p>Conversely, choose a minimum covering family in every nonempty
+signature class. For a board
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+take a member
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>⊆</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">D\subseteq B</annotation></semantics></math>
+of its family’s cover. Relight
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>\</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">B\setminus D</annotation></semantics></math>
+immediately and store the index of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>,</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(R,D)</annotation></semantics></math>.
+The late program answers by membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+and relights
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+These steps cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mi>d</mi><mo>≤</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">s-d\le r</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">d\le\ell</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>In (5) two boards may end the early phase with different physical
+patterns and still share a label. This happens whenever their signatures
+agree and they share a legal remaining list. For example, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math>
+and no questions, any two of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2\},\{1,3\},\{2,3\}</annotation></semantics></math>
+have a common repair. All three do not. The obstruction concerns the
+whole label class, even in this tiny instance.</p>
+<h3 id="the-price-of-a-question-revealed-after-the-interruption">5.1.
+The price of a question revealed after the interruption</h3>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>j</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(v,j,a)</annotation></semantics></math>
+for the preceding covering number on all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>-subsets
+of a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>-element
+set, with value zero for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&gt;</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">j&gt;v</annotation></semantics></math>.
+For the full layer,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>Q</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">q=|Q|</annotation></semantics></math>
+gives
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mo>*</mo></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>q</mi><mi>t</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>q</mi><mo>,</mo><mi>s</mi><mo>−</mo><mi>t</mi><mo>,</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_*=\sum_{t=0}^{\min(q,s)}\binom qt
+\,T(k-q,s-t,(d-t)_+). \tag{6}
+</annotation></semantics></math> Indeed a signature with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+positive answers can contribute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(d,t)</annotation></semantics></math>
+common positions to every repair list. Any list must contain at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><annotation encoding="application/x-tex">(d-t)_+</annotation></semantics></math>
+positions outside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>.
+Removing the signature positions and trimming to that number gives the
+lower bound; adding the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(d,t)</annotation></semantics></math>
+signature positions to every exterior list gives the upper bound.</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">0&lt;s&lt;k</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>≥</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">\ell\ge d</annotation></semantics></math>,
+restoration adds no labels beyond those required for the answers alone
+exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r\ge s</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mi>q</mi><mo>≤</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-q\le r+1</annotation></semantics></math>.
+To check this, set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>k</mi><mo>−</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">v=k-q</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>s</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">j=s-t</annotation></semantics></math>.
+A nonempty signature class needs more than one exterior list precisely
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>j</mi><mo>&lt;</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">r&lt;j&lt;v</annotation></semantics></math>:
+a positive exterior debt is required and no single position lies in all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>-sets.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r&lt;s</annotation></semantics></math>
+such a class exists exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≥</mo><mi>r</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v\ge r+2</annotation></semantics></math>,
+as witnessed by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>v</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">j=\min(s,v-1)</annotation></semantics></math>.</p>
+<p><strong>A 100-position record.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">s=50</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>48</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(r,\ell)=(48,2)</annotation></semantics></math>.
+With no question we must choose pairs so that every 50-set contains a
+pair. Equivalently, the graph of chosen pairs has independence number at
+most 49. The complement bound of Turán [2] says that a minimum is
+achieved by all edges within 49 groups of sizes as equal as possible.
+Two groups have size three and 47 have size two. The exact price is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>3</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>47</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>2</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>53</mn></mrow><annotation encoding="application/x-tex">2\binom32+47\binom22=53</annotation></semantics></math>.</p>
+<p>With two candidate questions, both negative requires 49 labels by the
+same calculation on 98 positions. Exactly one positive gives two
+possible signatures, each requiring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>98</mn><mo>−</mo><mn>49</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">98-49+1=50</annotation></semantics></math>
+singleton choices. Both positive need one label. The total is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>49</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>50</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">49+2\cdot50+1=150</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Early / late quota</th>
+<th style="text-align: right;">Candidate questions</th>
+<th style="text-align: right;">Labels</th>
+<th style="text-align: right;">Private bits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">48 / 2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">48 / 2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">48 / 2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0 / 50</td>
+<td style="text-align: right;">Any</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>100</mn><mn>50</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom{100}{50}</annotation></semantics></math></td>
+<td style="text-align: right;">97</td>
+</tr>
+</tbody>
+</table>
+<p>All four rows read 100 positions and perform 50 repairs. In the final
+row the late list must be the full original record. In the first row the
+controller has already acted on almost everything it saw. This is how
+restoring part of a record can save memory without making the restored
+part readable. Formula (6) leaves higher-order covering numbers as
+genuine combinatorial problems.</p>
+<h2 id="what-if-working-memory-survives-until-the-deadline">6. What if
+working memory survives until the deadline?</h2>
+<p>A different contract allows the controller to retain the working
+record throughout one transaction. In each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+ticks it may read one chosen position or skip, and then repair at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>i</mi></msub><annotation encoding="application/x-tex">c_i</annotation></semantics></math>
+outstanding lights. The total paid cost is capped at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>.
+Repeated inspection is allowed; reading a restored light can create a
+new debt. A single final output and restoration of the initial board are
+required. No intermediate reports are owed. The original board and any
+private entry label are fixed when the transaction begins.</p>
+<p>Define the effective suffix ranks
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">{</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>i</mi></mrow><mi>q</mi></munderover><msub><mi>c</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mo>+</mo><msub><mi>R</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="0.222em"></mspace><mrow><mtext mathvariant="normal">for </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo>&gt;</mo><mi>q</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_i(c)=\min\left\{\sum_{j=i}^{q} c_j,\ 1+R_{i+1}(c)\right\},
+\qquad R_i(c)=0\ \text{for }i&gt;q.
+</annotation></semantics></math> Only one new debt can arise per tick,
+regardless of how many repairs can be made in a batch.</p>
+<p><strong>Theorem 5 (calendar replacement).</strong> A calendar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">c&#39;</annotation></semantics></math>
+can replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+for every successful transaction program if and only if
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="2.0em"></mspace><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_i(c&#39;)\ge R_i(c)\qquad\text{for every }i. \tag{7}
+</annotation></semantics></math> For each original program the
+replacement is chosen before the unknown board is seen. On every board
+where the original program succeeds it produces the same final output,
+restores the board, pays no more, and obtains a subsequence of the
+original position–reading pairs. The installed board encoding and entry
+labels may be kept unchanged. Conversely, violating (7) can destroy
+feasibility even if recoding is allowed.</p>
+<p><strong>Proof.</strong> First note two elementary facts. In any
+successful run, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math>
+be the indicator of a positive read at tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+Every suffix satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mi>i</mi></mrow></msub><msub><mi>b</mi><mi>j</mi></msub><mo>≤</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mi>i</mi></mrow></msub><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\sum_{j\ge i} b_j\le\sum_{j\ge i} c_j</annotation></semantics></math>,
+since those repairs could not have occurred earlier. As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b_i\le1</annotation></semantics></math>,
+backward induction strengthens the bound to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mi>i</mi></mrow></msub><msub><mi>b</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sum_{j\ge i}b_j\le R_i(c)</annotation></semantics></math>.
+Conversely, for a fixed sequence of debt arrivals, servicing as many
+outstanding positions as possible yields the debt counts
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>D</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D_0=0,\qquad D_i=(D_{i-1}+b_i-c_i)_+.
+</annotation></semantics></math> Expanding this recurrence shows that
+the final debt is the maximum of zero and the excess of arrivals over
+repair slots in any suffix. Thus the suffix inequalities suffice to
+settle the actual debts.</p>
+<p>For sufficiency, simulate the old program while tracking two sets:
+the original program’s virtual debts and the replacement’s actual debts.
+A requested position in virtual debt would read dark. If it is in actual
+debt but not in virtual debt, it is an original light that the old
+program would see lit. In these two cases synthesize the old answer
+internally without a physical read. Otherwise the two boards agree at
+that position, so read it. Apply the old repair decisions only to the
+simulation and service actual debts greedily with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mi>′</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c&#39;_i</annotation></semantics></math>.
+These choices depend only on information already available to the
+replacement.</p>
+<p>On an original successful path each actual positive read is an old
+positive read at the same tick. Its suffix counts are therefore bounded
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_i(c)</annotation></semantics></math>,
+hence by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_i(c&#39;)</annotation></semantics></math>
+and the available new slots. Greedy service settles all actual debts.
+The original and replacement both start debt-free, so the number of
+repairs equals the number of positive reads on each path. Actual
+readings form a subsequence and the paid cost cannot rise. If the
+replacement calendar ends first, (7) forces every remaining old read on
+a successful path to be dark. The rest of the simulation can be
+completed internally. If the old program ends first, the replacement
+skips and settles remaining debts.</p>
+<p>For necessity suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_{j+1}(c&#39;)&lt;R_{j+1}(c)</annotation></semantics></math>
+and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>R</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=1+R_{j+1}(c&#39;)</annotation></semantics></math>.
+Use one label,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+lights,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math>
+dark positions and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">w=a</annotation></semantics></math>.
+Distinguish all boards of this weight. Under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+read the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">a+j</annotation></semantics></math>
+positions and infer the final one. The rank at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j+1</annotation></semantics></math>
+is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+and ranks decrease by at most one per tick. Thus there are enough ticks
+and every suffix has enough slots for all its possible positive
+readings. Greedy repair succeeds.</p>
+<p>Under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">c&#39;</annotation></semantics></math>
+answer dark on the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+ticks whenever a position is queried. This is consistent with at least
+one further dark position and all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+lights among the untouched positions. Thereafter let the next
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+distinct previously untouched positions queried be lit. Until all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+have been discovered, at least one light and one dark position remain
+unassigned, so the board cannot be identified. The constructed branch is
+consistent with a fixed initial board, yet success would require at
+least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+positive readings after tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+contradicting the suffix rank. If the calendar ends earlier, the same
+ambiguity already prevents success. Since all possible boards are needed
+to encode that many distinct names with one label, recoding cannot evade
+the argument.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h3 id="why-the-rank-criterion-stops-at-the-interruption">6.1. Why the
+rank criterion stops at the interruption</h3>
+<p>For any common prefix and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ell&gt;0</annotation></semantics></math>,
+the calendar tails
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r,\ell)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>r</mi><mo>+</mo><mo>ℓ</mo><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,r+\ell)</annotation></semantics></math>
+have identical ranks. Their final ranks are one, their penultimate ranks
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mo>ℓ</mo><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(r+\ell,2)</annotation></semantics></math>,
+and their tail sums agree. Backward induction gives equality everywhere.
+Yet Section 5 gave 6 versus 97 private bits for precisely these tails
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">r=48</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\ell=2</annotation></semantics></math>
+and no late question.</p>
+<p>There is no contradiction. The simulator in Theorem 5 has to remember
+both its own outstanding addresses and the debts of the program it
+simulates. Section 5 erases those sets unless their surviving
+information is paid for. It also fixes the scan order and forbids new
+observations after erasure. Rank is complete under the first contract,
+but it does not record the information required at a change of
+stage.</p>
+<h3 id="a-case-where-one-more-read-has-a-precise-exchange-value">6.2. A
+case where one more read has a precise exchange value</h3>
+<p>Store a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-bit
+word with one pair of lights per bit, exactly one lit in each pair. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>m</mi><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1\le m\le k</annotation></semantics></math>
+private bits be available and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n=k-m</annotation></semantics></math>.
+Only terminal repair is permitted. The minimum worst-path number of
+relights is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+reads and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor(n+1)/2\rfloor</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+reads. Fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+reads cannot distinguish all words.</p>
+<p>For the lower bound, one label must distinguish at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>n</mi></msup><annotation encoding="application/x-tex">2^n</annotation></semantics></math>
+words. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+reads every binary transcript is needed, including all ones. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+reads fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor(n+1)/2\rfloor</annotation></semantics></math>
+positive readings would allow strictly fewer than half of all
+transcripts, by pairing each word with its complement and noting the
+missing middle layer. Variable-depth leaf paths can be padded with zeros
+since they are prefix-free. For attainment at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+reads, store
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+raw bits. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+reads, store
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+bits and one bit indicating the less frequent symbol on the remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+positions. Read just that symbol’s side in every remaining pair. The
+physical encoding is unchanged; the private label rule is not. This
+precise exchange applies to that code and deadline, not to an arbitrary
+extra observation.</p>
+<h2 id="when-the-controller-must-choose-where-to-look">7. When the
+controller must choose where to look</h2>
+<p>So far a rescan was prescribed or a controller was allowed to consult
+a stored board until a single deadline. We now separate a read of the
+<em>environment</em> from a read of a <em>record the controller has
+already written</em>. Board readback in this section is
+<strong>nondestructive</strong>. This change permits a direct comparison
+with the cost of one private bit.</p>
+<h3 id="determination-must-precede-deployment">7.1. Determination must
+precede deployment</h3>
+<p>Let each world
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+prescribe a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>-bit
+target. Each row of the output board has a positive and a negative lamp.
+Exactly the lamp corresponding to the target bit must be lit by the
+deadline. Initially both are dark; no incorrect lamp may ever be lit. At
+tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>T</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=0,\ldots,T-1</annotation></semantics></math>
+a controller may choose one binary test from that tick’s menu or skip.
+It observes the result and can then flip at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U(t+1)-U(t)</annotation></semantics></math>
+lamps, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U(0)=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+is nondecreasing. Real tests cost one, including repetitions. For this
+first claim, history within the transaction is free.</p>
+<p>For a set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+of possible worlds let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(S)</annotation></semantics></math>
+count rows whose target is not constant on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.
+Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>⌀</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(t,\varnothing,r)</annotation></semantics></math>
+true. For a nonempty
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>,
+require
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(S)\le U(T)-U(t).
+</annotation></semantics></math> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t=T</annotation></semantics></math>
+this is the only test. At earlier times, also require a legal action
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+with cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">c(a)\le r</annotation></semantics></math>
+such that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>∈</mo><mi>S</mi><mo>:</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mi>r</mi><mo>−</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+F(t+1,\{x\in S:h(t,a,x)=v\},r-c(a))
+</annotation></semantics></math> holds for both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v=0,1</annotation></semantics></math>.
+A skip has zero cost and constant answer zero.</p>
+<p><strong>Proposition 6 (protected installation).</strong> A controller
+with read budget
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+exists if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d\le U(T)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>X</mi><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F(0,X,R)</annotation></semantics></math>
+holds.</p>
+<p><strong>Proof.</strong> At a common history no lamp in a disputed row
+can yet be lit, so every such row requires a future slot. Every realized
+branch obeys the read cap. This proves necessity. For sufficiency follow
+a witnessing test tree and after each response fill as many already
+determined, unwritten rows as possible. Determination is permanent as
+the compatible set shrinks. If some rows remain blank at the end, either
+every slot was used, contradicting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d\le U(T)</annotation></semantics></math>,
+or there was a last tick with unused capacity. At its end every
+remaining row was disputed. The displayed inequality at that cut leaves
+enough later slots, all of which are used. This is again a
+contradiction.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The test tree and its branches must be shared by the controller.
+Choosing the best test separately for each hidden world would not
+establish feasibility. For the corresponding theorem and its finite-menu
+assumptions see <a href="https://github.com/20171806011/EM-FloatFormer/blob/0f96eafe1d3fabec8f52f389c900bd68f0156799/research/causal-active-test-calendar/README.md">the
+active-test calendar</a>.</p>
+<h3 id="exact-price-with-a-finite-register">7.2. Exact price with a
+finite register</h3>
+<p>Let the world be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,b,c)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-bit
+address and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b,c</annotation></semantics></math>
+unrestricted bits. The output has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k+4</annotation></semantics></math>
+rows: the address followed by four rows indexed by bit pairs, all equal
+to one except row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,c)</annotation></semantics></math>.
+There are exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k+4</annotation></semantics></math>
+ticks and one flip per tick. At the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+ticks the corresponding address bit is offered. At tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+the controller can select one address
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+and observe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mspace width="0.167em"></mspace><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>=</mo><mi>i</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">b\,\mathbf 1\{j=i\}</annotation></semantics></math>.
+The next two ticks offer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+globally, in that order. The last tick offers no environmental test.</p>
+<p>Now only the public tick and an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>-bit
+private register are directly available across ticks. Before choosing
+that tick’s environmental test, the controller can probe individual
+lamps of the previous board at unit cost. In sequential mode the next
+lamp can depend on preceding same-tick answers. In batch mode the entire
+list must be fixed from the tick and register. Neither mode charges
+these operations against the write slots. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+cap environmental tests and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+cap board probes, separately on each path.</p>
+<p><strong>Theorem 7 (access price).</strong> Feasibility requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ge k+2</annotation></semantics></math>.
+Under this condition the exact least readback budgets are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>Q</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo>+</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><mo>+</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>m</mi><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>R</mi><mo>=</mo><mi>k</mi><mo>+</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>Q</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>Q</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi></mrow></msub><mo>+</mo><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><mi>m</mi><mo>=</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+Q_{\mathrm{seq}}&amp;=(k-m)_++(2-m)_+
++\mathbf 1\{m=0\}\bigl(1+\mathbf 1\{R=k+2\}\bigr),\\
+Q_{\mathrm{batch}}&amp;=Q_{\mathrm{seq}}+\mathbf 1\{m=0\}.
+\end{aligned} \tag{8}
+</annotation></semantics></math></p>
+<p><strong>Proof.</strong> The deadline forces a new correct lamp at
+every tick. Along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,0,0)</annotation></semantics></math>
+every address bit is needed: flipping an unobserved bit leaves every
+gate answer zero and gives a different target. The last environmental
+bit is also necessary. Unless the controller selects the correct address
+gate, four payloads remain possible after tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+leaving four disputed rows for three writes. The address and gate
+decisions up to this point cannot depend on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b,c</annotation></semantics></math>.
+Thus every address uses all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+address tests and the correct gate, and the global
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is needed as well.</p>
+<p>At the gate the controller must distinguish
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>k</mi></msup><annotation encoding="application/x-tex">2^k</annotation></semantics></math>
+addresses. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>m</mi></msup><annotation encoding="application/x-tex">2^m</annotation></semantics></math>
+register states and at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+binary probes, at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>m</mi><mo>+</mo><mi>a</mi></mrow></msup><annotation encoding="application/x-tex">2^{m+a}</annotation></semantics></math>
+gate choices are distinguishable. Some address therefore costs at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><annotation encoding="application/x-tex">(k-m)_+</annotation></semantics></math>
+probes. Fix that address. Before seeing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+both rows with first index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">1-b</annotation></semantics></math>
+must be written positive: those are the only two payload rows safe to
+fill. The last two writes concern rows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(b,0),(b,1)</annotation></semantics></math>.
+The index and sign of the last write alone determine both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+The same counting argument on these four payloads forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo></msub><annotation encoding="application/x-tex">(2-m)_+</annotation></semantics></math>
+probes for some payload <strong>at the already selected
+address</strong>. These bounds occur along one path.</p>
+<p>When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=0</annotation></semantics></math>,
+the tick observing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+also needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+hence a probe. The preceding tick needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+as well, and at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>k</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">R=k+2</annotation></semantics></math>
+there is no budget for the global
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+Without a register the first decision whether to probe depends on the
+public tick alone, so both extra costs apply on every path for which
+they are required.</p>
+<p>For a batch of two final probes, each coordinate is constant as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+varies for at least one of the two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+groups. Only a lamp in the row group indexed by the actual
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+can carry the last change. If both probes are constant on the same
+group, that group cannot distinguish its two values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+Otherwise the two groups, to distinguish their own values, must occupy a
+whole row and a whole column of the square of two-bit probe answers.
+They intersect. Thus three probes are necessary for the final batch with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=0</annotation></semantics></math>.</p>
+<p>For attainment, write the address as received, keep
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(k,m)</annotation></semantics></math>
+bits and probe the remaining positive lamps at the gate. After acquiring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-b,0)</annotation></semantics></math>
+positive, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1-b,1)</annotation></semantics></math>
+positive on the next tick. Recover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+from the register, the global test when affordable, or the positive lamp
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>.
+At the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+tick write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,c)</annotation></semantics></math>
+negative, retaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+if possible and also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+if there is room. At the final tick write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,1-c)</annotation></semantics></math>
+positive. If needed, probe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>
+positive for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,0)</annotation></semantics></math>
+negative for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+A register-free batch probes both possible negative lamps as well as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>
+positive. This realizes (8).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">k=10</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">R=12</annotation></semantics></math>,
+sequential readback costs 14 probes with no private bits and 10 with
+one. An extra environmental test instead reduces 14 to 13. Once that
+first bit is present the extra test has no value for this objective. The
+first bit helps at multiple decision times; the extra test is available
+at only one.</p>
+<h3 id="which-repetitions-supply-new-protection">7.3. Which repetitions
+supply new protection?</h3>
+<p>A related <a href="https://github.com/20171806011/EM-FloatFormer/blob/13783f5677d473e0e876d936a3e98bfffe7d8a82/research/causal-erasure-calendar/README.md">fixed-fault
+experiment</a> inserts six early gate opportunities after a one-bit
+address. The first two cover address zero, the remaining four address
+one. A fault erases every test bearing the same domain identifier. Take
+the no-fault scenario and each of four single-domain faults as equally
+likely. Compare the domain strings
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mtext mathvariant="normal">and</mtext><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(0,1,2,2,3,3)\quad\text{and}\quad(2,2,0,1,3,3).
+</annotation></semantics></math> The number of erasures is identical
+under each paired fault. Each individual gate also has the same marginal
+readout law. Yet the first device always has a successful gate for the
+true address. In the second, fault 2 erases both early opportunities for
+address zero. Even after all nine tests are purchased, a safe four-row
+commitment may be impossible with three final writes. One extra
+write-only tick removes the obstruction. This comparison gives the
+controller unrestricted history again. It does not claim that (8)
+survives correlated erasures.</p>
+<h2 id="what-must-an-answer-retain-about-its-evidence">8. What must an
+answer retain about its evidence?</h2>
+<p>The previous sections used restoration to force a shared action. A
+similar requirement arises when a later claim must point to a valid
+source. Here no board is repaired. Instead an auditor holds an
+independent sealed copy of an archive.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>00</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>11</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">V_0=\{00,01,10,11\}</annotation></semantics></math>.
+At window
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+the six slots are indexed by the two-element subsets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>0</mn></msub><annotation encoding="application/x-tex">V_0</annotation></semantics></math>.
+A slot contains the common bit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">x_i\in S</annotation></semantics></math>
+and an erasure otherwise, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>∈</mo><msub><mi>V</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x_i\in V_0</annotation></semantics></math>.
+The encoder sees the complete archive and retains a single label. A
+later question reveals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>;
+the required answer is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>⊕</mo><msub><mi>B</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\theta\oplus B_i</annotation></semantics></math>
+with a freely varying fresh bit table
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.
+At most one new observation is allowed: a fresh bit or an archived slot.
+To certify the answer the decoder must also return one slot at window
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+that actually contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>.</p>
+<p><strong>Proposition 8 (a common witness).</strong> Every exact
+decoder must observe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>.
+An answer-sufficient label can be upgraded without changing the encoding
+to return a valid slot if and only if at every window the points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+among histories with that label take at most two distinct values.</p>
+<p><strong>Proof.</strong> Flipping
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>
+changes the answer while leaving all other possible observations
+unchanged. Thus the decoder must spend its only observation on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math>.
+Fix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B_i=0</annotation></semantics></math>.
+The answer gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+and the decoder must choose a common two-element slot for that label and
+window, so every possible
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+lies in that pair. Conversely, extend each set of at most two possible
+points to a pair and return it. The answer rule is unchanged.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>This criterion gives a sharp separation without changing the single
+fresh read. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>m</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=2^m-1</annotation></semantics></math>
+and identify windows with nonempty subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,\ldots,m\}</annotation></semantics></math>.
+Compare unrestricted point tables with tables of the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mo>⨁</mo><mrow><mi>j</mi><mo>∈</mo><mi>i</mi></mrow></msub><msub><mi>z</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>η</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+x_i=\left(\bigoplus_{j\in i} z_j,\ \eta_i\right),
+</annotation></semantics></math> where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+is an arbitrary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>-bit
+string and the second coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mi>i</mi></msub><annotation encoding="application/x-tex">\eta_i</annotation></semantics></math>
+are unrestricted. Exact answering costs one bit in either case.
+Certification costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m+1</annotation></semantics></math>
+bits respectively. For the upper bounds store
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+and the first-coordinate table or its seed. The seed is recoverable from
+singleton windows by checking which first-coordinate pair contains a
+nonerased value. For the lower bounds project onto all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+unrestricted windows or the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+singleton windows. On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+such windows every one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">2\cdot4^a</annotation></semantics></math>
+signed point assignments is attainable; each label covers at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>a</mi></msup><annotation encoding="application/x-tex">2^a</annotation></semantics></math>
+by Proposition 8.</p>
+<p>Under independent uniform choices of the free variables, any two
+different parity coordinates are independent fair bits because their
+nonzero coefficient vectors over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\mathbb F_2</annotation></semantics></math>
+are distinct. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge2</annotation></semantics></math>
+the two archives consequently match on every pair of full window rows
+together with all fresh bits and answers. At 31 windows the exact
+certificate costs are nevertheless 32 and 6 bits. Every pair of
+histories with the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+has a joint witness at each window. Three histories can destroy that
+possibility. The <a href="https://github.com/20171806011/EM-FloatFormer/blob/0c5effd6b618043e8245bc9a2c0d2292e2356c6b/research/causal-traceable-proof-memory/README.md">sealed-archive
+development</a> makes the support and sampling assumptions explicit.</p>
+<h3 id="limits-of-the-deterministic-comparison">8.1. Limits of the
+deterministic comparison</h3>
+<p>Three changes in the question alter what it means for evidence to be
+usable. The following comparisons come from separate models; they are
+not deductions from (2).</p>
+<p><strong>Which claims have to hold together?</strong> A <a href="https://github.com/20171806011/EM-FloatFormer/blob/2b33c0e51429b5ffddf1721de234b37101902e6e/research/causal-private-traceability/README.md">private
+randomized archive</a> with 175 unrestricted windows needs 173 old bits
+for a 99% witness guarantee separately at each window, with answers
+always correct. Requiring one record to pass all windows together with
+probability at least 99% costs 176 installed bits even with a free
+shared seed. In a <a href="https://github.com/20171806011/EM-FloatFormer/blob/506f6d459938a51e873194105b0fde89cc04b432/research/causal-tight-traceability/README.md">seven-window
+decoder</a>, separate code choices conditioned on the fresh table pass a
+75% test, while a single old encoder forced to work before that table is
+known can be held to at most 50% on some question and fresh outcome. An
+analogous distinction appears in <a href="https://github.com/20171806011/EM-FloatFormer/blob/4045bd76a3af00517bd55d5086910fbae8e4e1d2/research/causal-prospective-lineage/README.md">timing
+calibration</a>: equal capture, release and latency marginals can give
+different probabilities that the <em>same</em> receipt is both fresh and
+available on time.</p>
+<p><strong>What counts as useful information?</strong> With worst regret
+over public prices for a single optional read, <a href="https://github.com/20171806011/EM-FloatFormer/blob/d7e9b2fd7b9ec3b8ae7a617d338d44b04df7fc94/research/causal-rare-receipts/README.md">a
+full-support example</a> makes every pair of histories compatible at a
+given tolerance while still requiring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>n</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil n/2\rceil</annotation></semantics></math>
+labels for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+histories. In the <a href="https://github.com/20171806011/EM-FloatFormer/blob/0f874f6a6f80d67bda3b16139e5a3e747b44588f/research/causal-receipt-dimension/README.md">equal-informed-saving
+model</a> with a fair hidden bit, squared forecast loss and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math>
+possible receipt labels, the sharp witness size is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>,
+dropping to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+for exactly identical receipt masses. Under a different loss allowing
+abstention, <a href="https://github.com/20171806011/EM-FloatFormer/blob/e5d6d8a6ad508229652fff37712fa2cccedec0b1/research/causal-costed-evidence-order/README.md">a
+costed evidence example</a> reverses the preferred single sensor when
+one old answer is retained. A <a href="https://github.com/20171806011/EM-FloatFormer/blob/b39d472f057f7bbb8a72460891849c147b26bb90/research/causal-reference-quotient/README.md">two-mechanism
+example</a> instead separates an intervention that no passive record can
+replace below a risk threshold from the memory needed to use that
+intervention online.</p>
+<p><strong>What is priced?</strong> In a <a href="https://github.com/20171806011/EM-FloatFormer/blob/943d939861575313627f421b95977f3c1257c755/research/causal-evidence-clock-energy/README.md">normalized
+clock model</a>, erasure feedback can save mean energy where a pathwise
+cap gives no advantage. In a <a href="https://github.com/20171806011/EM-FloatFormer/blob/5b78fb3e37ec5ab71ef520df7840e3e5d57576eb/research/causal-graded-evidence-clock/README.md">graded
+two-read experiment</a>, fixing the same stopping decisions and an
+expected loss cap of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1111</mn><mi>/</mi><mn>9720</mn></mrow><annotation encoding="application/x-tex">1111/9720</annotation></semantics></math>
+still permits an expected cost change from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>85</mn><mi>/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">85/18</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">40/9</annotation></semantics></math>
+by timing the second read according to the first. Both policies average
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">5/3</annotation></semantics></math>
+reads. A <a href="https://github.com/20171806011/EM-FloatFormer/blob/cc056db1bd140123a3b0864de99083f13fdb1844/research/causal-hard-energy-evidence/README.md">different
+calibration</a> gives a strict pathwise energy separation. These costs
+use a stipulated duration law, not measured joules. Similarly, the <a href="https://github.com/20171806011/EM-FloatFormer/blob/f7308d2f901bcf6957d85a4db38a525ae07f326a/research/causal-physical-margin/README.md">fractional-center
+gap</a> and the <a href="https://github.com/20171806011/EM-FloatFormer/blob/54686208a0ef497dfcc2d2aa735e59fbf3bc6e1e/research/causal-timed-capacity/README.md">placement
+of write capacity</a> address indivisible output changes. A fractional
+center or a count of total slots need not describe any available action
+at the required tick.</p>
+<h2 id="verification-interpretation-and-limits">9. Verification,
+interpretation and limits</h2>
+<p>The main results require a deterministic zero-error program, full
+knowledge of the allowed family, public timing and exactly the stated
+read and write ports. In particular, (2) does not price choosing the
+rescan set from a label, adapting that set to new answers, noisy
+readback, limited table size or bounded within-stage work. The formula
+computes a minimum alphabet size; it does not give a small decoder
+circuit. A mutable external process can also break the identity between
+a late repair and the original bit. No claim about such a process
+follows from the static board.</p>
+<p>The main methodological consequence is specific. Decide first what
+the next stage has to <em>do</em> on a shared observation. If a common
+repair suffices, count covers as in (5). If the required answers and
+repairs jointly force identification, count distinct realizable
+observations as in (1). In the full layer, (2) replaces an exponential
+family of subset tests with one test per possible visible weight. This
+is stronger than counting all observations once, and weaker than a
+general theorem for agents acting in arbitrary worlds.</p>
+<h3 id="formal-proof-ledger">9.1. Formal proof ledger</h3>
+<p>The links below point to fixed revisions of the research records.
+Counts include named lemmas and reused dependencies; they must not be
+summed as new theorems. They describe the recorded Lean runs, not an
+independent formalization of this manuscript. The proofs above restate
+the mathematics; the height integral in Section 3 is presented as an
+integer sum in Lean, and the successful-path argument in Section 6 is
+implemented by induction on programs and a separate full-layer capacity
+theorem.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Claim</th>
+<th style="text-align: left;">Pinned formal entry points</th>
+<th style="text-align: left;">Recorded modules / named statements</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Theorems 1–2</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/Device.lean">Device</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/PrefixCuts.lean">prefix
+equivalence</a>, <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/Price.lean">price</a></td>
+<td style="text-align: left;">20 / 87 for the rescan package</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Theorem 3 and numerical thresholds</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/Separation.lean">Separation</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/Fixtures.lean">Fixtures</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/LEAN.txt">axiom
+output</a>, <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/CHECKER.txt">checker</a></td>
+<td style="text-align: left;">Same package, not additional</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Theorem 4, rank equality and 100-position
+example</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/3430f1be9f0c7c76c39ffdb0551bf5766de53ec0/research/causal-debt-memory/Deploy.lean">Deploy</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/3430f1be9f0c7c76c39ffdb0551bf5766de53ec0/research/causal-debt-memory/Ranks.lean">Ranks</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/3430f1be9f0c7c76c39ffdb0551bf5766de53ec0/research/causal-debt-memory/Hundred.lean">Hundred</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/3430f1be9f0c7c76c39ffdb0551bf5766de53ec0/research/causal-debt-memory/AUDIT.md">audit</a></td>
+<td style="text-align: left;">20 / 95</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Theorem 5 and the paired-light
+example</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/c69ac4bb77931d7298ad5895a49f4acc9c527c7a/research/causal-reset-read/Compiler.lean">Compiler</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/c69ac4bb77931d7298ad5895a49f4acc9c527c7a/research/causal-reset-read/Universal.lean">Universal</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/c69ac4bb77931d7298ad5895a49f4acc9c527c7a/research/causal-reset-read/OneMore.lean">OneMore</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/c69ac4bb77931d7298ad5895a49f4acc9c527c7a/research/causal-reset-read/AUDIT.md">audit</a></td>
+<td style="text-align: left;">20 / 112</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Proposition 6</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/0f96eafe1d3fabec8f52f389c900bd68f0156799/research/causal-active-test-calendar/Bellman.lean">Bellman</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/0f96eafe1d3fabec8f52f389c900bd68f0156799/research/causal-active-test-calendar/AUDIT.md">audit</a></td>
+<td style="text-align: left;">46 / 311, of which 16 / 105
+additional</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Theorem 7</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/abfe6792fd2087609b6355560a9827f9aaf1d155/research/causal-board-readback/Frontier.lean">Frontier</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/abfe6792fd2087609b6355560a9827f9aaf1d155/research/causal-board-readback/AUDIT.md">audit</a></td>
+<td style="text-align: left;">50 / 350, of which 12 / 88 additional</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fixed faults</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/13783f5677d473e0e876d936a3e98bfffe7d8a82/research/causal-erasure-calendar/ErasureLaw.lean">ErasureLaw</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/13783f5677d473e0e876d936a3e98bfffe7d8a82/research/causal-erasure-calendar/AUDIT.md">audit</a></td>
+<td style="text-align: left;">57 / 393, of which 12 / 87 additional</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proposition 8 and the two archives</td>
+<td style="text-align: left;"><a href="https://github.com/20171806011/EM-FloatFormer/blob/0c5effd6b618043e8245bc9a2c0d2292e2356c6b/research/causal-traceable-proof-memory/Common.lean">Common</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/0c5effd6b618043e8245bc9a2c0d2292e2356c6b/research/causal-traceable-proof-memory/Windows.lean">Windows</a>,
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/0c5effd6b618043e8245bc9a2c0d2292e2356c6b/research/causal-traceable-proof-memory/Matched.lean">Matched</a></td>
+<td style="text-align: left;">7 / 49</td>
+</tr>
+</tbody>
+</table>
+<p>The rescan package checks the finite Hall theorem separately against
+a pinned Mathlib source. Its <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/AUDIT.md">audit</a>
+specifies the accepted axiom dependencies, <code>propext</code>,
+<code>Classical.choice</code> and <code>Quot.sound</code> or subsets
+thereof. The <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/EXACT.json">integer
+check</a> covers 17,234 full-layer parameter choices and 15,950
+restricted-family cases. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">m=20</annotation></semantics></math>
+computation and conversions from alphabet size to bits are elementary
+numerical consequences. The archive’s matched-law proof formalizes a
+permutation; the implication for uniform probabilities is a written
+corollary. Section 8.1 reports contextual results with their own linked
+scopes. No Lean verification of a Python interpreter, real hardware or
+this English text is implied.</p>
+<h3 id="reproducing-the-main-calculation">9.2. Reproducing the main
+calculation</h3>
+<p>From a local checkout containing the cited commit, extract the rescan
+directory into an empty working directory. Use the prepared toolchain
+described in the <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/README.md">pinned
+README</a>: Python 3.12, Lean 4.36.0 and Mathlib revision
+<code>fc4f59e577feb1a4956671bc04ac18aaaf8cd842</code>. The toolchain
+root contains <code>lean-4.36.0-linux</code> and <code>mathlib4</code>
+with its prebuilt dependencies.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">rev</span><span class="op">=</span>368e7d201c801156205c29aef1a06a866064ffe6</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">pkg</span><span class="op">=</span>research/causal-partial-rescan</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">work</span><span class="op">=</span><span class="va">$(</span><span class="fu">mktemp</span> <span class="at">-d</span><span class="va">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> archive <span class="st">&quot;</span><span class="va">$rev</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$pkg</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">tar</span> <span class="at">-x</span> <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$work</span><span class="st">&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$work</span><span class="st">/</span><span class="va">$pkg</span><span class="st">&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="va">M2_TOOLS</span><span class="op">=</span>/absolute/toolchain/root <span class="fu">bash</span> replay.sh</span></code></pre></div>
+<p>The replay runs the physical matching and exact arithmetic checks,
+rebuilds the local Lean modules and the indicated finite Hall module,
+runs <code>leanchecker</code>, and compares the recorded outputs. It
+does not rebuild all of Mathlib. For a quick independent evaluation of
+(2) after checking feasibility, the following uses only integer
+arithmetic.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> labels(k, s, p, r, late, extra):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="dv">0</span> <span class="op">&lt;=</span> p <span class="op">&lt;=</span> k <span class="kw">and</span> <span class="dv">0</span> <span class="op">&lt;=</span> s <span class="op">&lt;=</span> k <span class="kw">and</span> <span class="bu">min</span>(r, late, extra) <span class="op">&gt;=</span> <span class="dv">0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> <span class="bu">max</span>(<span class="dv">0</span>, s <span class="op">-</span> late)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> r <span class="op">&lt;</span> u <span class="kw">or</span> late <span class="op">&lt;</span> <span class="bu">min</span>(p, s):</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> <span class="bu">min</span>(extra, r <span class="op">-</span> u)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    demand <span class="op">=</span> receipts <span class="op">=</span> best <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">min</span>(p, s) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        demand <span class="op">+=</span> comb(p, i) <span class="op">*</span> comb(k <span class="op">-</span> p, s <span class="op">-</span> i)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">&lt;=</span> h:</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            receipts <span class="op">+=</span> comb(p, i)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        best <span class="op">=</span> <span class="bu">max</span>(best, (demand <span class="op">+</span> receipts <span class="op">-</span> <span class="dv">1</span>) <span class="op">//</span> receipts)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> labels(<span class="dv">31</span>, <span class="dv">8</span>, <span class="dv">22</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>) <span class="op">==</span> <span class="dv">125</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> labels(<span class="dv">1220</span>, <span class="dv">20</span>, <span class="dv">1200</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>) <span class="op">==</span> <span class="dv">184613</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> [labels(<span class="dv">6</span>, <span class="dv">3</span>, p, r, late, <span class="dv">2</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> p <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">3</span>) <span class="cf">for</span> r, late <span class="kw">in</span> ((<span class="dv">3</span>, <span class="dv">2</span>), (<span class="dv">1</span>, <span class="dv">4</span>))] <span class="op">==</span> [<span class="dv">6</span>, <span class="dv">7</span>, <span class="va">None</span>, <span class="dv">5</span>]</span></code></pre></div>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>P. Hall. <a href="https://doi.org/10.1112/jlms/s1-10.37.26">On
+Representatives of Subsets</a>. <em>Journal of the London Mathematical
+Society</em> s1-10 (1935), 26–30.</li>
+<li>P. Turán. <a href="https://doi.org/10.4064/cm-3-1-19-30">On the
+theory of graphs</a>. <em>Colloquium Mathematicum</em> 3 (1954),
+19–30.</li>
+<li>R. L. Rivest and A. Shamir. <a href="https://people.csail.mit.edu/rivest/pubs/RS82c.pdf">How to Reuse a
+“Write-Once” Memory</a>. <em>Information and Control</em> 55 (1982),
+1–19.</li>
+</ol>
+<p><strong>Primary research records.</strong> The central derivations
+and program evidence are archived separately: <a href="https://github.com/20171806011/EM-FloatFormer/blob/368e7d201c801156205c29aef1a06a866064ffe6/research/causal-partial-rescan/README.md">fixed
+partial rescan</a>, <a href="https://github.com/20171806011/EM-FloatFormer/blob/3430f1be9f0c7c76c39ffdb0551bf5766de53ec0/research/causal-debt-memory/README.md">repair
+obligations after a memory flush</a>, <a href="https://github.com/20171806011/EM-FloatFormer/blob/c69ac4bb77931d7298ad5895a49f4acc9c527c7a/research/causal-reset-read/README.md">destructive-read
+calendars</a>, and <a href="https://github.com/20171806011/EM-FloatFormer/blob/abfe6792fd2087609b6355560a9827f9aaf1d155/research/causal-board-readback/README.md">priced
+board readback</a>. Each link fixes the revision rather than relying on
+the current state of a branch.</p>
+</body>
+</html>

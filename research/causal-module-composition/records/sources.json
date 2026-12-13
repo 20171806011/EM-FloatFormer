@@ -1,0 +1,286 @@
+{
+  "repository": "20171806011/EM-FloatFormer",
+  "queried_utc": "2026-12-12T02:59 to 03:00 UTC",
+  "branches_seen": 568,
+  "distinct_branch_names": 568,
+  "main": "26174d029899674a6e0844bcbc3f8ab0b060073e",
+  "method": "GitHub connector, paginated branch reads and commit-pinned files. Relevance filter by branch names. No atomic repository snapshot, no execution of upstream sources.",
+  "refs": [
+    {
+      "key": "A",
+      "branch": "research/causal-rotation-partial-clock",
+      "tip": "291275cd0a46083406a007974639ba32011b1bc1",
+      "subject": "Prove the memory tradeoff for partial public rotation clocks",
+      "committer_utc": "2026-12-12T01:57:56Z",
+      "files": [
+        {
+          "path": "research/causal-rotation-partial-clock/README.md",
+          "git_blob": "398c39126980f6a20175ce91cfa5777640ab25a6",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/291275cd0a46083406a007974639ba32011b1bc1/research/causal-rotation-partial-clock/README.md"
+        }
+      ]
+    },
+    {
+      "key": "B",
+      "branch": "research/causal-rotation-random-clock",
+      "tip": "7fc10f5ea4d7a7ea255b9e369e71d76363a13de1",
+      "subject": "Analyze pointwise randomization and the cost of a hidden rotation clock",
+      "committer_utc": "2026-12-12T02:02:14Z",
+      "files": [
+        {
+          "path": "research/causal-rotation-random-clock/README.md",
+          "git_blob": "d94652f4e35c2fbd81373346b41ca69618c9d6ce",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/7fc10f5ea4d7a7ea255b9e369e71d76363a13de1/research/causal-rotation-random-clock/README.md"
+        }
+      ]
+    },
+    {
+      "key": "C",
+      "branch": "research/causal-active-evidence-amplification",
+      "tip": "b58ea39b663e0f4e091f55098d44ae30c7ecda95",
+      "subject": "Characterize causal sufficiency under adaptive evidence",
+      "committer_utc": "2026-12-12T01:37:11Z",
+      "files": [
+        {
+          "path": "research/causal-active-evidence-amplification/README.md",
+          "git_blob": "ddceff66e3036e89e9308f32757f64ef2ab8f27a",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/b58ea39b663e0f4e091f55098d44ae30c7ecda95/research/causal-active-evidence-amplification/README.md"
+        },
+        {
+          "path": "research/causal-active-evidence-amplification/MODEL.md",
+          "git_blob": "8e26c144f531930785307e43dc4a0c8c6864ad56",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/b58ea39b663e0f4e091f55098d44ae30c7ecda95/research/causal-active-evidence-amplification/MODEL.md"
+        },
+        {
+          "path": "research/causal-active-evidence-amplification/RESOURCES.md",
+          "git_blob": "8dd01d50232465eee2ab4de214c3f41b6e5c3390",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/b58ea39b663e0f4e091f55098d44ae30c7ecda95/research/causal-active-evidence-amplification/RESOURCES.md"
+        }
+      ]
+    },
+    {
+      "key": "echo",
+      "branch": "research/causal-binary-echo-gate",
+      "tip": "5acbe4d872d136f8fde60bbd1682a63a322c4bbf",
+      "subject": "Separate one-cut, two-cut and streaming memory in an active binary evidence experiment",
+      "committer_utc": "2026-12-12T02:20:40Z",
+      "files": [
+        {
+          "path": "research/causal-binary-echo-gate/README.md",
+          "git_blob": "63376d112480e8c77d865bfc496c3fa494778bf6",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/5acbe4d872d136f8fde60bbd1682a63a322c4bbf/research/causal-binary-echo-gate/README.md"
+        }
+      ]
+    },
+    {
+      "key": "cal",
+      "branch": "research/causal-permutation-calibration-cache",
+      "tip": "d738009bb16d5db5be8aa5deec3f82a5f820f38c",
+      "subject": "Derive the active calibration cache frontier under fixed port permutations",
+      "committer_utc": "2026-12-12T02:40:08Z",
+      "files": [
+        {
+          "path": "research/causal-permutation-calibration-cache/README.md",
+          "git_blob": "d171ea463752d1bcbe344737cda2d0e6a027334a",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/d738009bb16d5db5be8aa5deec3f82a5f820f38c/research/causal-permutation-calibration-cache/README.md"
+        }
+      ]
+    },
+    {
+      "key": "drift",
+      "branch": "research/causal-one-swap-drift-evidence",
+      "tip": "43cacb3f8d1366cc92fc02f1fa4771a6dd907396",
+      "subject": "Solve the two-read evidence frontier after a single unobserved wiring swap",
+      "committer_utc": "2026-12-12T02:56:28Z",
+      "files": [
+        {
+          "path": "research/causal-one-swap-drift-evidence/README.md",
+          "git_blob": "42e9cdf0c370b30a1f59349e9d6d0446c6c1e10b",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/43cacb3f8d1366cc92fc02f1fa4771a6dd907396/research/causal-one-swap-drift-evidence/README.md"
+        }
+      ]
+    },
+    {
+      "key": "tape",
+      "branch": "research/causal-global-random-tape",
+      "tip": "0ebd674ba05a0255d745c8fcb110b187f6672fec",
+      "subject": "Quantify simultaneous success of a common fresh tape and autonomous widths",
+      "committer_utc": "2026-12-12T02:53:02Z",
+      "files": [
+        {
+          "path": "research/causal-global-random-tape/README.md",
+          "git_blob": "408c4561ffd941696b17f38ba1ed0131b3b932c0",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/0ebd674ba05a0255d745c8fcb110b187f6672fec/research/causal-global-random-tape/README.md"
+        }
+      ]
+    },
+    {
+      "key": "covers",
+      "branch": "research/causal-sufficiency-closed-covers",
+      "tip": "5b3a2f70efd0ec3425a611af78c1eaae33b17dca",
+      "subject": "Prove joint causal cover realization and a sharp early-late memory tradeoff",
+      "committer_utc": "2026-12-11T21:41:10Z",
+      "files": [
+        {
+          "path": "research/causal-sufficiency-closed-covers/README.md",
+          "git_blob": "b432f3380aa3d645ecf21b301df441cce991345b",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/5b3a2f70efd0ec3425a611af78c1eaae33b17dca/research/causal-sufficiency-closed-covers/README.md"
+        }
+      ]
+    },
+    {
+      "key": "core",
+      "branch": "research/causal-sufficiency-cover-core",
+      "tip": "113cc57906d64b3a366940d68512d8bff22c8eaf",
+      "subject": "Derive the exact causal memory of finding an informative read in a cover model",
+      "committer_utc": "2026-12-11T21:28:28Z",
+      "files": [
+        {
+          "path": "research/causal-sufficiency-cover-core/README.md",
+          "git_blob": "8b21b4f89f955c3b3b40015dd67184a5e51b4593",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/113cc57906d64b3a366940d68512d8bff22c8eaf/research/causal-sufficiency-cover-core/README.md"
+        }
+      ]
+    },
+    {
+      "key": "risk",
+      "branch": "research/causal-sufficiency-risk-frontier",
+      "tip": "e5ce95b5545830fa8e759c2bc9b921bc1b5bc073",
+      "subject": "Prove finite shared-policy risk frontier and seed bounds",
+      "committer_utc": "2026-12-11T21:55:06Z",
+      "files": [
+        {
+          "path": "research/causal-sufficiency-risk-frontier/README.md",
+          "git_blob": "c68d63cc9f331b6e8ac411a04902bf1e2c0c7cca",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/e5ce95b5545830fa8e759c2bc9b921bc1b5bc073/research/causal-sufficiency-risk-frontier/README.md"
+        }
+      ]
+    },
+    {
+      "key": "act",
+      "branch": "research/causal-active-risk-region",
+      "tip": "f23bb0b1f672efca787e19121297ede81ddc30a7",
+      "subject": "Prove common path risk and charged observation region",
+      "committer_utc": "2026-12-11T22:30:02Z",
+      "files": [
+        {
+          "path": "research/causal-active-risk-region/README.md",
+          "git_blob": "f0cc8e73509b5f3dacf85cc5a07c2632ffe6a44d",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/f23bb0b1f672efca787e19121297ede81ddc30a7/research/causal-active-risk-region/README.md"
+        }
+      ]
+    },
+    {
+      "key": "label",
+      "branch": "research/causal-labelled-lifting",
+      "tip": "57610a26d04eceb02ede23976440285c6e2d71e1",
+      "subject": "Prove labelled online lifting and one-toggle modular loading",
+      "committer_utc": "2026-12-11T22:23:13Z",
+      "files": [
+        {
+          "path": "research/causal-labelled-lifting/README.md",
+          "git_blob": "c9a41888e674adbc037c4ded14b3e3129228ffae",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/57610a26d04eceb02ede23976440285c6e2d71e1/research/causal-labelled-lifting/README.md"
+        }
+      ]
+    },
+    {
+      "key": "uni",
+      "branch": "research/universal-causal-sufficiency",
+      "tip": "1037a579361b7e57f76b57c55f20b9e962b0e7a9",
+      "subject": "Index exact noisy sensor-choice benchmark",
+      "committer_utc": "2026-12-11T22:43:26Z",
+      "files": [
+        {
+          "path": "research/universal-causal-sufficiency/README.md",
+          "git_blob": "131af44cbc72d651138575abe9e383cd96b07f7d",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/1037a579361b7e57f76b57c55f20b9e962b0e7a9/research/universal-causal-sufficiency/README.md"
+        }
+      ]
+    },
+    {
+      "key": "addr",
+      "branch": "research/causal-sufficiency-address-audit",
+      "tip": "aeb99117b5a3ae64fb84aed53f9a7dd5c67da7c1",
+      "subject": "Prove exact causal address-audit deficiency with hard cell transitions",
+      "committer_utc": "2026-12-11T21:41:07Z",
+      "files": [
+        {
+          "path": "research/causal-sufficiency-address-audit/README.md",
+          "git_blob": "a6105b2d3bf3f8c65eaf47214ffa8e82b37f53cf",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/aeb99117b5a3ae64fb84aed53f9a7dd5c67da7c1/research/causal-sufficiency-address-audit/README.md"
+        }
+      ]
+    },
+    {
+      "key": "cut",
+      "branch": "research/causal-sufficiency-randomness-cuts",
+      "tip": "0b5e17f61d044e33d808f2d617b9f9efe6bf33a0",
+      "subject": "Separate private and shared randomness across causal memory cuts",
+      "committer_utc": "2026-12-11T21:52:41Z",
+      "files": [
+        {
+          "path": "research/causal-sufficiency-randomness-cuts/README.md",
+          "git_blob": "d1609a17ce1b88cc8ca0798a8642fabedda7864d",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/0b5e17f61d044e33d808f2d617b9f9efe6bf33a0/research/causal-sufficiency-randomness-cuts/README.md"
+        }
+      ]
+    },
+    {
+      "key": "dyn",
+      "branch": "research/dec09-dynamic-experiment-comparison",
+      "tip": "3063716b535dd851e1918aecc3c710d92f679edb",
+      "subject": "Compare report informativeness under a fixed legal shared writer",
+      "committer_utc": "2026-12-09T05:24:41Z",
+      "files": [
+        {
+          "path": "research/dec09_dynamic_experiment_comparison/README.md",
+          "git_blob": "08942cc4ca3c014283669bbd4462c778a4a9cb2d",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/3063716b535dd851e1918aecc3c710d92f679edb/research/dec09_dynamic_experiment_comparison/README.md"
+        }
+      ]
+    },
+    {
+      "key": "inter",
+      "branch": "research/dec09-task-interaction",
+      "tip": "c82e5d0f775ea7a87f567e790c54b25249c643af",
+      "subject": "Prove exact shared-cache effects of a hidden higher-order interaction",
+      "committer_utc": "2026-12-09T04:55:30Z",
+      "files": [
+        {
+          "path": "research/dec09_task_interaction/README.md",
+          "git_blob": "74508f1f74fd309395dcba08daae6c094b530014",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/c82e5d0f775ea7a87f567e790c54b25249c643af/research/dec09_task_interaction/README.md"
+        }
+      ]
+    },
+    {
+      "key": "port",
+      "branch": "research/causal-sufficiency-two-port-holdout",
+      "tip": "cadfaeb9cce098c2fa2fa46c91c56d2cd5ce4729",
+      "subject": "Verify two-port causal memory holdout and write-neighborhood theorem",
+      "committer_utc": "2026-12-11T22:09:30Z",
+      "files": [
+        {
+          "path": "research/causal-sufficiency-two-port-holdout/README.md",
+          "git_blob": "0da44881c3f8f369b15a651046f749d64ea78e5b",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/cadfaeb9cce098c2fa2fa46c91c56d2cd5ce4729/research/causal-sufficiency-two-port-holdout/README.md"
+        }
+      ]
+    },
+    {
+      "key": "noise",
+      "branch": "research/causal-noisy-sensor-grid",
+      "tip": "405d93bde746048435f830db9c62993ebd68ad82",
+      "subject": "Derive exact memory saving from a label-selected noisy sensor",
+      "committer_utc": "2026-12-11T22:43:16Z",
+      "files": [
+        {
+          "path": "research/causal-noisy-sensor-grid/README.md",
+          "git_blob": "64bbb09bc665bf6ed783455dac15201503b3dc0f",
+          "link": "https://github.com/20171806011/EM-FloatFormer/blob/405d93bde746048435f830db9c62993ebd68ad82/research/causal-noisy-sensor-grid/README.md"
+        }
+      ]
+    }
+  ]
+}

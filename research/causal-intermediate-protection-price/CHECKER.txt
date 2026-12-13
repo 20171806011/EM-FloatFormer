@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Walk: 8 axiom reports, leanchecker returned 0
+Machine: 8 axiom reports, leanchecker returned 0
+Route: 3 axiom reports, leanchecker returned 0
+Groups: 8 axiom reports, leanchecker returned 0
+Lower: 5 axiom reports, leanchecker returned 0
+Price: 9 axiom reports, leanchecker returned 0
+Service: 5 axiom reports, leanchecker returned 0
+Balance: 7 axiom reports, leanchecker returned 0
+Affine: 6 axiom reports, leanchecker returned 0

@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Verifier: 5 axiom reports, leanchecker returned 0
+Overwrite: 12 axiom reports, leanchecker returned 0
+Nested: 10 axiom reports, leanchecker returned 0
+Visible: 2 axiom reports, leanchecker returned 0
+Ambiguity: 8 axiom reports, leanchecker returned 0
+Construct: 10 axiom reports, leanchecker returned 0
+Exact: 7 axiom reports, leanchecker returned 0
+PreRead: 10 axiom reports, leanchecker returned 0
+Pairing: 8 axiom reports, leanchecker returned 0
+TwoNames: 14 axiom reports, leanchecker returned 0
+Triangle: 9 axiom reports, leanchecker returned 0
+Residue: 8 axiom reports, leanchecker returned 0

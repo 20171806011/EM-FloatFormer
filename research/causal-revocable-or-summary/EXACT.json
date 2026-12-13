@@ -1,0 +1,395 @@
+{
+  "direct": [
+    {
+      "d": 2,
+      "exact_min_query_histogram": {
+        "1": 4,
+        "2": 252
+      },
+      "old_visible": false,
+      "tables": 256
+    },
+    {
+      "d": 2,
+      "exact_min_query_histogram": {
+        "1": 65,
+        "2": 65471
+      },
+      "old_visible": true,
+      "tables": 65536
+    },
+    {
+      "d": 3,
+      "exact_min_query_histogram": {
+        "2": 9,
+        "3": 4087
+      },
+      "old_visible": false,
+      "tables": 4096
+    },
+    {
+      "d": 4,
+      "exact_min_query_histogram": {
+        "3": 16,
+        "4": 65520
+      },
+      "old_visible": false,
+      "tables": 65536
+    }
+  ],
+  "install_transition_checks": 59384,
+  "overlap_example": {
+    "0": [
+      0,
+      1,
+      3
+    ],
+    "1": [
+      0,
+      2,
+      3
+    ]
+  },
+  "overlap_search": [
+    {
+      "d": 0,
+      "old_visible": false,
+      "rows": [
+        {
+          "admissible": 1,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 1,
+          "minimum": 1,
+          "r": 0,
+          "witness": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "d": 0,
+      "old_visible": true,
+      "rows": [
+        {
+          "admissible": 1,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 1,
+          "minimum": 1,
+          "r": 0,
+          "witness": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "old_visible": false,
+      "rows": [
+        {
+          "admissible": 2,
+          "dfs_classes_per_width": [
+            2,
+            3
+          ],
+          "live": 2,
+          "minimum": 2,
+          "r": 0,
+          "witness": [
+            1,
+            2
+          ]
+        },
+        {
+          "admissible": 3,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 3,
+          "minimum": 1,
+          "r": 1,
+          "witness": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "old_visible": true,
+      "rows": [
+        {
+          "admissible": 2,
+          "dfs_classes_per_width": [
+            2,
+            3
+          ],
+          "live": 2,
+          "minimum": 2,
+          "r": 0,
+          "witness": [
+            1,
+            2
+          ]
+        },
+        {
+          "admissible": 3,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 3,
+          "minimum": 1,
+          "r": 1,
+          "witness": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "old_visible": false,
+      "rows": [
+        {
+          "admissible": 8,
+          "dfs_classes_per_width": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "live": 4,
+          "minimum": 4,
+          "r": 0,
+          "witness": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "admissible": 13,
+          "dfs_classes_per_width": [
+            7,
+            3
+          ],
+          "live": 13,
+          "minimum": 2,
+          "r": 1,
+          "witness": [
+            11,
+            13
+          ]
+        },
+        {
+          "admissible": 15,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 15,
+          "minimum": 1,
+          "r": 2,
+          "witness": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "old_visible": true,
+      "rows": [
+        {
+          "admissible": 8,
+          "dfs_classes_per_width": [
+            2,
+            4,
+            4
+          ],
+          "live": 5,
+          "minimum": 3,
+          "r": 0,
+          "witness": [
+            1,
+            6,
+            8
+          ]
+        },
+        {
+          "admissible": 13,
+          "dfs_classes_per_width": [
+            7,
+            3
+          ],
+          "live": 13,
+          "minimum": 2,
+          "r": 1,
+          "witness": [
+            11,
+            13
+          ]
+        },
+        {
+          "admissible": 15,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 15,
+          "minimum": 1,
+          "r": 2,
+          "witness": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "old_visible": false,
+      "rows": [
+        {
+          "admissible": 128,
+          "dfs_classes_per_width": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "live": 8,
+          "minimum": 8,
+          "r": 0,
+          "witness": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ]
+        },
+        {
+          "admissible": 165,
+          "dfs_classes_per_width": [
+            27,
+            145,
+            510,
+            116
+          ],
+          "live": 89,
+          "minimum": 4,
+          "r": 1,
+          "witness": [
+            11,
+            13,
+            176,
+            208
+          ]
+        },
+        {
+          "admissible": 239,
+          "dfs_classes_per_width": [
+            113,
+            54
+          ],
+          "live": 239,
+          "minimum": 2,
+          "r": 2,
+          "witness": [
+            175,
+            245
+          ]
+        },
+        {
+          "admissible": 255,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 255,
+          "minimum": 1,
+          "r": 3,
+          "witness": [
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "old_visible": true,
+      "rows": [
+        {
+          "admissible": 128,
+          "dfs_classes_per_width": [
+            2,
+            7,
+            19,
+            5
+          ],
+          "live": 19,
+          "minimum": 4,
+          "r": 0,
+          "witness": [
+            1,
+            22,
+            104,
+            128
+          ]
+        },
+        {
+          "admissible": 165,
+          "dfs_classes_per_width": [
+            33,
+            411,
+            342
+          ],
+          "live": 121,
+          "minimum": 3,
+          "r": 1,
+          "witness": [
+            41,
+            66,
+            148
+          ]
+        },
+        {
+          "admissible": 239,
+          "dfs_classes_per_width": [
+            113,
+            72
+          ],
+          "live": 239,
+          "minimum": 2,
+          "r": 2,
+          "witness": [
+            175,
+            245
+          ]
+        },
+        {
+          "admissible": 255,
+          "dfs_classes_per_width": [
+            2
+          ],
+          "live": 255,
+          "minimum": 1,
+          "r": 3,
+          "witness": [
+            255
+          ]
+        }
+      ]
+    }
+  ]
+}

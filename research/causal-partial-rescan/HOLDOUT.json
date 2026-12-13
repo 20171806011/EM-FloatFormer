@@ -1,0 +1,166 @@
+{
+  "crossing": [
+    {
+      "late": 2,
+      "matched_at_six": 20,
+      "minimum": 6,
+      "p": 2,
+      "r": 3
+    },
+    {
+      "late": 4,
+      "matched_at_six": 18,
+      "minimum": 7,
+      "p": 2,
+      "r": 1
+    },
+    {
+      "late": 2,
+      "matched_at_six": 19,
+      "minimum": null,
+      "p": 3,
+      "r": 3
+    },
+    {
+      "late": 4,
+      "matched_at_six": 20,
+      "minimum": 5,
+      "p": 3,
+      "r": 1
+    }
+  ],
+  "matches": [
+    {
+      "M": 5,
+      "assigned_overflow": 1,
+      "available_slots": 15,
+      "b": 2,
+      "deficient_worlds": 16,
+      "deficit": 1,
+      "feasible": false,
+      "k": 6,
+      "late": 2,
+      "overflow": 2,
+      "p": 2,
+      "r": 3,
+      "s": 3,
+      "shadow_sizes": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "shadow_tapes": 3,
+      "visible_masks": 4,
+      "world_counts": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          12
+        ]
+      ],
+      "worlds": 20
+    },
+    {
+      "M": 6,
+      "assigned_overflow": 0,
+      "b": 2,
+      "feasible": true,
+      "k": 6,
+      "late": 2,
+      "overflow": 0,
+      "p": 2,
+      "questions_including_none": 100,
+      "r": 3,
+      "reconstructed": 20,
+      "s": 3,
+      "visible_masks": 4,
+      "worlds": 20
+    },
+    {
+      "M": 124,
+      "assigned_overflow": 11291,
+      "available_slots": 1129516,
+      "b": 8,
+      "deficient_worlds": 1135935,
+      "deficit": 6419,
+      "feasible": false,
+      "k": 31,
+      "late": 8,
+      "overflow": 17710,
+      "p": 22,
+      "r": 8,
+      "s": 8,
+      "shadow_sizes": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          2,
+          231
+        ],
+        [
+          3,
+          1540
+        ],
+        [
+          4,
+          7315
+        ]
+      ],
+      "shadow_tapes": 9109,
+      "visible_masks": 600370,
+      "world_counts": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          792
+        ],
+        [
+          2,
+          19404
+        ],
+        [
+          3,
+          194040
+        ],
+        [
+          4,
+          921690
+        ]
+      ],
+      "worlds": 7888725
+    },
+    {
+      "M": 125,
+      "assigned_overflow": 8855,
+      "b": 8,
+      "feasible": true,
+      "k": 31,
+      "late": 8,
+      "overflow": 8855,
+      "p": 22,
+      "questions_including_none": 78887250,
+      "r": 8,
+      "reconstructed": 7888725,
+      "s": 8,
+      "visible_masks": 600370,
+      "worlds": 7888725
+    }
+  ]
+}

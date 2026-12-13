@@ -1,0 +1,42 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Arrow.physical_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.certain_pair' does not depend on any axioms
+'Arrow.leaf_capacity' depends on axioms: [propext, Quot.sound]
+'Arrow.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.adaptive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.fixed_latches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.fixed_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.search_correct' depends on axioms: [propext, Quot.sound]
+replaying LiveGate
+LiveGate checked, exit 0
+'Arrow.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.accepted_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.diagonal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.hex_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.hex_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.hex_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.adjacent_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.endpoint_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.only_hex3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.gap3' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TimeSwitch
+TimeSwitch checked, exit 0
+'Arrow.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.dot_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.missing_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.separated_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.aggregate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.scale_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.base_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Moment
+Moment checked, exit 0
+'Arrow.hex_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.lift_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.path_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.path_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.path_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lift
+Lift checked, exit 0
+replaying Replay
+Replay checked, exit 0
+30 named declarations checked.

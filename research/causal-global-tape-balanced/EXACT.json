@@ -1,0 +1,70 @@
+{
+  "larger": [
+    {
+      "alphabet": 3,
+      "fixed_mass": "99/100",
+      "iid_mass": "99/100",
+      "length": 65,
+      "split": 64,
+      "terminal_labels": 65,
+      "width": 65
+    },
+    {
+      "alphabet": 3,
+      "fixed_mass": "99/100",
+      "iid_mass": "99/100",
+      "length": 320,
+      "split": 319,
+      "terminal_labels": 320,
+      "width": 320
+    }
+  ],
+  "ratios": [
+    {
+      "K": 1,
+      "lower_ppm": 979168,
+      "passes": true
+    },
+    {
+      "K": 9,
+      "lower_ppm": 977385,
+      "passes": true
+    },
+    {
+      "K": 64,
+      "lower_ppm": 960027,
+      "passes": true
+    },
+    {
+      "K": 100,
+      "lower_ppm": 941584,
+      "passes": true
+    },
+    {
+      "K": 200,
+      "lower_ppm": 822442,
+      "passes": true
+    },
+    {
+      "K": 319,
+      "lower_ppm": 5513,
+      "passes": true
+    },
+    {
+      "K": 320,
+      "lower_ppm": 0,
+      "passes": false
+    }
+  ],
+  "small": {
+    "high_probability_targets": 813,
+    "laws": 1800,
+    "nontrivial_fixed_mass": 243,
+    "saturated": 246,
+    "tapes": 14880
+  },
+  "survival": {
+    "checks": 4096,
+    "equality": 1
+  }
+}

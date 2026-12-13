@@ -1,0 +1,123 @@
+{
+  "binary_two": {
+    "cone_dual_profiles": 101,
+    "cone_histograms": 5004,
+    "four_leaf_histograms": 11439,
+    "max_rows": 9,
+    "positive_tests": 1320,
+    "rational_dual_profiles": 98,
+    "strict_soft_gains": 32
+  },
+  "one_receipt": {
+    "decisions": 150166,
+    "max_rows": 22,
+    "partitions": 4507,
+    "rich_tests": 9746,
+    "strict_soft_gains": 995
+  },
+  "physical_oracle": {
+    "alphabets": [
+      2,
+      3,
+      4
+    ],
+    "decisions": 57567,
+    "one_symbol_positive_tests": 330,
+    "prefix_p": "0..d+1",
+    "profiles": 13626,
+    "row_depth_max": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "slots": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "two_binary_positive_tests": 316,
+    "yes": 54537
+  },
+  "unit": {
+    "binary_unit_profiles_p_r_width": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        4,
+        3,
+        5
+      ],
+      [
+        8,
+        4,
+        10
+      ],
+      [
+        16,
+        5,
+        19
+      ],
+      [
+        32,
+        6,
+        36
+      ],
+      [
+        64,
+        7,
+        69
+      ],
+      [
+        128,
+        8,
+        134
+      ],
+      [
+        256,
+        9,
+        263
+      ],
+      [
+        512,
+        10,
+        520
+      ],
+      [
+        1024,
+        11,
+        1033
+      ],
+      [
+        2048,
+        12,
+        2058
+      ]
+    ],
+    "trajectories": 4094
+  }
+}

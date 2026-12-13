@@ -1,0 +1,33 @@
++ lean --version
++ lean -j2 --trust=0 -DwarningAsError=true -o Tree.olean Tree.lean
++ leanchecker -v Tree
++ lean -j2 --trust=0 -DwarningAsError=true -o Peel.olean Peel.lean
++ leanchecker -v Peel
++ lean -j2 --trust=0 -DwarningAsError=true -o Cells.olean Cells.lean
++ leanchecker -v Cells
++ lean -j2 --trust=0 -DwarningAsError=true -o Access.olean Access.lean
++ leanchecker -v Access
++ lean -j2 --trust=0 -DwarningAsError=true -o Moves.olean Moves.lean
++ leanchecker -v Moves
++ lean -j2 --trust=0 -DwarningAsError=true -o Channel.olean Channel.lean
++ leanchecker -v Channel
++ lean -j2 --trust=0 -DwarningAsError=true -o Envelope.olean Envelope.lean
++ leanchecker -v Envelope
++ lean -j2 --trust=0 -DwarningAsError=true -o Two.olean Two.lean
++ leanchecker -v Two
++ lean -j2 --trust=0 -DwarningAsError=true -o Adapt.olean Adapt.lean
++ leanchecker -v Adapt
++ lean -j2 --trust=0 -DwarningAsError=true -o Guard.olean Guard.lean
++ leanchecker -v Guard
++ lean -j2 --trust=0 -DwarningAsError=true -o Joint.olean Joint.lean
++ leanchecker -v Joint
++ lean -j2 --trust=0 -DwarningAsError=true -o Committed.olean Committed.lean
++ leanchecker -v Committed
++ lean -j2 --trust=0 -DwarningAsError=true -o NoSign.olean NoSign.lean
++ leanchecker -v NoSign
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+84 named declarations and all module replays passed.
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Fresh recheck of all imports passed, exit 0.

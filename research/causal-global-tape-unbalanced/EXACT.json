@@ -1,0 +1,108 @@
+{
+  "compressed": {
+    "L": 11400,
+    "T": 11415,
+    "W": 11402,
+    "color_sha256": "0dddb3b0f4323300bf908c1f9feb8fdc4d129e19771f329d1d6135f12c8ddb50",
+    "distinct_windows": 11400,
+    "first_nonshortcut_bright": 11400,
+    "floor_success_times_10e12": 990004814726,
+    "n": 15,
+    "p": "1/1719",
+    "suffix_counts": {
+      "13": 11402,
+      "14": 11402,
+      "15": 11402
+    },
+    "window_size": 14
+  },
+  "cut_comparisons": {
+    "balanced_sufficient_last": 319,
+    "limiting_family_first": 760
+  },
+  "exhaustive": {
+    "L": 4,
+    "W": 6,
+    "good_tapes": 14,
+    "n": 5,
+    "normalized_table_initial_pairs": 4320,
+    "normalized_triples_ruled_out": 276480,
+    "residual_counts": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      6,
+      6,
+      5,
+      4,
+      2
+    ],
+    "success_at_p_one_fifth": "62464/390625",
+    "tapes": 512,
+    "words": 19683
+  },
+  "marker": [
+    {
+      "L": 36,
+      "T": 72,
+      "W": 38,
+      "color_sha256": "24ffd9eb3296dec5de10d9d92c089e93b21bbd5b5029e9dff645dfa146b62073",
+      "distinct_windows": 36,
+      "first_nonshortcut_bright": 36,
+      "n": 36,
+      "suffix_counts": {
+        "34": 38,
+        "35": 38,
+        "36": 38
+      },
+      "window_size": 19
+    },
+    {
+      "L": 204,
+      "T": 306,
+      "W": 206,
+      "color_sha256": "80f19187ca105c0a60432254cfbf0e936d39d7b83eb63757ca1f16cd76c953ae",
+      "distinct_windows": 204,
+      "first_nonshortcut_bright": 204,
+      "n": 102,
+      "suffix_counts": {
+        "100": 206,
+        "101": 206,
+        "102": 206
+      },
+      "window_size": 35
+    },
+    {
+      "L": 1800,
+      "T": 1980,
+      "W": 1802,
+      "color_sha256": "11d376600753af3cd1fd35d84f50ac31a368903ba552c8515a0062a136be0cf4",
+      "distinct_windows": 1800,
+      "first_nonshortcut_bright": 1800,
+      "n": 180,
+      "suffix_counts": {
+        "178": 1802,
+        "179": 1802,
+        "180": 1802
+      },
+      "window_size": 91
+    },
+    {
+      "L": 6800,
+      "T": 7140,
+      "W": 6802,
+      "color_sha256": "1665ca1e06f508fdbb2b1f0ca8f0682a4c50960eb7b120cf0b506d861546faba",
+      "distinct_windows": 6800,
+      "first_nonshortcut_bright": 6800,
+      "n": 340,
+      "suffix_counts": {
+        "338": 6802,
+        "339": 6802,
+        "340": 6802
+      },
+      "window_size": 171
+    }
+  ]
+}

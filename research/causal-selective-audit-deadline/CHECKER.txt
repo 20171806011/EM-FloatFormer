@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Record: 3 axiom reports, leanchecker returned 0
+Order: 5 axiom reports, leanchecker returned 0
+Adversary: 5 axiom reports, leanchecker returned 0
+Dispatch: 4 axiom reports, leanchecker returned 0
+Deadline: 5 axiom reports, leanchecker returned 0
+Margins: 6 axiom reports, leanchecker returned 0
+Blowup: 6 axiom reports, leanchecker returned 0
+GraphFacts: 5 axiom reports, leanchecker returned 0
+Widths: 4 axiom reports, leanchecker returned 0
+Mix: 10 axiom reports, leanchecker returned 0
+Evidence: 5 axiom reports, leanchecker returned 0
+Results: 7 axiom reports, leanchecker returned 0

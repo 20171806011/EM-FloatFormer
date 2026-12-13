@@ -1,0 +1,99 @@
+{
+  "binary": [
+    {
+      "depth": 2,
+      "histories": 5,
+      "max_prefix_TV": "1/200",
+      "normalized_D": "47/72",
+      "prefix_nodes": 1,
+      "strict_deletions": 5,
+      "tariff_tests": 20,
+      "threshold_verified": true
+    },
+    {
+      "depth": 3,
+      "histories": 9,
+      "max_prefix_TV": "1/300",
+      "normalized_D": "29/48",
+      "prefix_nodes": 3,
+      "strict_deletions": 9,
+      "tariff_tests": 20,
+      "threshold_verified": true
+    },
+    {
+      "depth": 4,
+      "histories": 17,
+      "max_prefix_TV": "1/400",
+      "normalized_D": "167/288",
+      "prefix_nodes": 7,
+      "strict_deletions": 17,
+      "tariff_tests": 20,
+      "threshold_verified": true
+    },
+    {
+      "depth": 5,
+      "histories": 33,
+      "max_prefix_TV": "1/500",
+      "normalized_D": "109/192",
+      "prefix_nodes": 15,
+      "strict_deletions": 33,
+      "tariff_tests": 20,
+      "threshold_verified": true
+    }
+  ],
+  "dual": [
+    {
+      "action_prices_quarters": [
+        0,
+        1,
+        4
+      ],
+      "n": 2,
+      "priors": 7,
+      "root_quarters": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "schedule_prior_pairs": 183708,
+      "schedules": 26244,
+      "worst_grid_certificate": "3/4"
+    },
+    {
+      "action_prices_quarters": [
+        0,
+        4
+      ],
+      "n": 3,
+      "priors": 28,
+      "root_quarters": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "schedule_prior_pairs": 458752,
+      "schedules": 16384,
+      "worst_grid_certificate": "8/9"
+    }
+  ],
+  "pricing": {
+    "repriced_pairs": 155,
+    "stage_equalizers": 289
+  },
+  "private": {
+    "equalized_members": 1788,
+    "missed_branch_choices": 20868,
+    "subgames": 498
+  },
+  "pure": {
+    "largest_trial_upper": "7/8",
+    "schedules": 393216
+  },
+  "water": {
+    "individual_checks": 270,
+    "lotteries": 45,
+    "slack_entrances": 18
+  }
+}

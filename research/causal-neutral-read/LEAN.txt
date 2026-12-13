@@ -1,0 +1,152 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Gate.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.best_forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.less_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.exists_cheapest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.informative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.fee_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.V_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.W_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.branch_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.informed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.include_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.immediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Market
+Market checked, exit 0
+'Gate.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.W_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.ticket_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.match_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.safe_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.bonus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.informed_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Strategy
+Strategy checked, exit 0
+'Gate.load_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.flat_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.water_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cubic_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.weighted_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Water
+Water checked, exit 0
+'Gate.exposure_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.alloc_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.total_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.share_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.policy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.random_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Allocation
+Allocation checked, exit 0
+'Gate.test_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.test_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.singleton_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.branch_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.plan_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.random_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.mixed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.pure_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Certificate
+Certificate checked, exit 0
+'Gate.expensive_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.split_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.switch_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.high_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.pure_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Deterministic
+Deterministic checked, exit 0
+'Gate.balanced_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.full_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.subgame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.deterministic_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cost_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.all_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Switch
+Switch checked, exit 0
+'Gate.voice_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.arm_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.ordered_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.pair_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.seat_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Seats
+Seats checked, exit 0
+'Gate.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.receipt_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.positive_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.repeat_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Neutral
+Neutral checked, exit 0
+'Gate.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.payable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Dual
+Dual checked, exit 0
+'Gate.atom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.atom_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.atom_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.lucky' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.weighted_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.weight_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.credit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.private_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Atoms
+Atoms checked, exit 0
+'Gate.missed_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.many_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.all_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Obstruction
+Obstruction checked, exit 0
+'Gate.purchase_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.on_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.all_affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Single
+Single checked, exit 0
+'Gate.bypass_saves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.decline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.cover_except' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.baseline_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.some_unprofitable' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bypass
+Bypass checked, exit 0
+'Gate.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.switched_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BreakEven
+BreakEven checked, exit 0
+'Gate.moving_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.flat_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.light_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.add_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.add_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Envelope
+Envelope checked, exit 0
+'Gate.append_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.heavy_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.bin_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.reciprocal_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bins
+Bins checked, exit 0
+'Gate.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.flat_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.moving_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gate.sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tally
+Tally checked, exit 0
+replaying Replay
+Replay checked, exit 0
+112 named declarations checked.

@@ -1,0 +1,76 @@
+{
+  "cube32": [
+    {
+      "b": 2,
+      "complete_noisy_runs": 268,
+      "minimum_pending": 19,
+      "optimal_ticks": 204,
+      "polls": 192,
+      "rank": 64,
+      "suffix_length": 3,
+      "suffixes": 41664,
+      "support_size": 11
+    },
+    {
+      "b": 4,
+      "complete_noisy_runs": 524,
+      "optimal_ticks": 408,
+      "polls": 384,
+      "rank": 128,
+      "support_size": 21
+    },
+    {
+      "b": 8,
+      "complete_noisy_runs": 1036,
+      "optimal_ticks": 816,
+      "polls": 768,
+      "rank": 256,
+      "support_size": 41
+    }
+  ],
+  "legal_vote_words": 682,
+  "margins": {
+    "conditional_lines": 32,
+    "patch_tables": 8,
+    "raw_labels": 32
+  },
+  "minimax": {
+    "cases_by_e": {
+      "0": 327,
+      "1": 327,
+      "2": 36
+    },
+    "game_states": 420705,
+    "nonconstant_order_costs": 555,
+    "permission_comparisons": 166761
+  },
+  "ring32": [
+    {
+      "b": 2,
+      "complete_noisy_runs": 268,
+      "minimum_pending": 11,
+      "optimal_ticks": 202,
+      "polls": 192,
+      "rank": 64,
+      "suffix_length": 1,
+      "suffixes": 64,
+      "support_size": 11
+    },
+    {
+      "b": 4,
+      "complete_noisy_runs": 524,
+      "optimal_ticks": 404,
+      "polls": 384,
+      "rank": 128,
+      "support_size": 21
+    },
+    {
+      "b": 8,
+      "complete_noisy_runs": 1036,
+      "optimal_ticks": 808,
+      "polls": 768,
+      "rank": 256,
+      "support_size": 41
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "exact_family": {
+    "board_tree_games": 705,
+    "boards": 262144,
+    "boost_tick_L0_L1_terminal": [
+      [
+        1,
+        false,
+        false,
+        false
+      ],
+      [
+        2,
+        false,
+        true,
+        true
+      ],
+      [
+        3,
+        false,
+        true,
+        true
+      ],
+      [
+        4,
+        true,
+        true,
+        true
+      ],
+      [
+        5,
+        true,
+        true,
+        true
+      ],
+      [
+        6,
+        true,
+        true,
+        true
+      ],
+      [
+        7,
+        true,
+        true,
+        true
+      ],
+      [
+        8,
+        true,
+        true,
+        true
+      ],
+      [
+        9,
+        true,
+        true,
+        true
+      ],
+      [
+        10,
+        true,
+        true,
+        true
+      ],
+      [
+        11,
+        true,
+        true,
+        true
+      ]
+    ],
+    "deadline": 11,
+    "protected_speculative_infeasible": [
+      108,
+      25,
+      102
+    ],
+    "rows": 9,
+    "schedules": 235,
+    "targets": 20
+  },
+  "orders": {
+    "board_tree_games": 6912,
+    "complete_binary_two_tick_maps": 256,
+    "covered_implications": 33024,
+    "failed_pairs": 398,
+    "failed_suffix_counterexamples": 816,
+    "three_tick_pairs": 729
+  },
+  "rounding": {
+    "1/1": {
+      "max_lag": 17,
+      "max_padding_flips": 17,
+      "paths": 640,
+      "profiles_where_dimension_saves_slots": 16,
+      "sign_changes": 65,
+      "tree_schedule_pairs": 20
+    },
+    "1/2": {
+      "max_lag": 17,
+      "max_padding_flips": 17,
+      "paths": 640,
+      "profiles_where_dimension_saves_slots": 10,
+      "sign_changes": 620,
+      "tree_schedule_pairs": 20
+    },
+    "3/5": {
+      "max_lag": 17,
+      "max_padding_flips": 17,
+      "paths": 640,
+      "profiles_where_dimension_saves_slots": 19,
+      "sign_changes": 530,
+      "tree_schedule_pairs": 20
+    },
+    "8/13": {
+      "max_lag": 17,
+      "max_padding_flips": 17,
+      "paths": 640,
+      "profiles_where_dimension_saves_slots": 16,
+      "sign_changes": 495,
+      "tree_schedule_pairs": 20
+    }
+  },
+  "routes": [
+    {
+      "distinct_prefix_schedule_pairs": 630,
+      "k": 1,
+      "max_wrong": 1,
+      "schedules": 5,
+      "time_world_pairs": 1200,
+      "virtual_steps": 1020,
+      "worlds": 20
+    },
+    {
+      "distinct_prefix_schedule_pairs": 9905,
+      "k": 2,
+      "max_wrong": 2,
+      "schedules": 7,
+      "time_world_pairs": 22792,
+      "virtual_steps": 20572,
+      "worlds": 148
+    },
+    {
+      "distinct_prefix_schedule_pairs": 136332,
+      "k": 3,
+      "max_wrong": 3,
+      "schedules": 9,
+      "time_world_pairs": 344448,
+      "virtual_steps": 319332,
+      "worlds": 1196
+    }
+  ]
+}

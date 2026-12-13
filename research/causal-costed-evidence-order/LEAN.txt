@@ -1,0 +1,91 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Buy.gain_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.gain_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.gain_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.gain_hinges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.knot_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.split_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.hidden_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Atom
+Atom checked, exit 0
+'Buy.ask_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.compact_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.compact_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.glue_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.paid_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Assembly
+Assembly checked, exit 0
+'Buy.agree_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.trial_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.binary_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.overlap_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.forced_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.price_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Gates
+Gates checked, exit 0
+'Buy.tent_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.factor_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.shape_wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.priced_tents' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Shape
+Shape checked, exit 0
+'Buy.cell_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Lottery
+Lottery checked, exit 0
+'Buy.gate_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.example_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.fitA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.fitB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.askA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.askB' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Example
+Example checked, exit 0
+'Buy.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.cap_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.cap_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.cap_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.premium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.dormant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Caps
+Caps checked, exit 0
+'Buy.Three_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.Three_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.sum_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.Rule_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.Rule_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.always_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.firstA_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.firstB_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Policy
+Policy checked, exit 0
+'Buy.max_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.decline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.one_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.one_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.order_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.order_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.order_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.controller_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.solved_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.solved_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.solved_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Saddle
+Saddle checked, exit 0
+'Buy.panel0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.visibleA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.full0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.full_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.solved_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Buy.retain_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Blind
+Blind checked, exit 0
+replaying Replay
+Replay checked, exit 0
+67 named declarations checked.

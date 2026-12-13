@@ -1,0 +1,78 @@
+{
+  "grids": [
+    {
+      "families": 1,
+      "m": 0,
+      "max_words": 1,
+      "peak_vectors": 1
+    },
+    {
+      "families": 3,
+      "m": 1,
+      "max_words": 2,
+      "peak_vectors": 3
+    },
+    {
+      "families": 15,
+      "m": 2,
+      "max_words": 4,
+      "peak_vectors": 9
+    },
+    {
+      "families": 162,
+      "m": 3,
+      "max_words": 4,
+      "peak_vectors": 27
+    },
+    {
+      "families": 2516,
+      "m": 4,
+      "max_words": 4,
+      "peak_vectors": 81
+    }
+  ],
+  "split": [
+    {
+      "b": 2,
+      "m": 5,
+      "peak_vectors": 227,
+      "physical_boards": 1024,
+      "radius": 3,
+      "words": [
+        17,
+        18,
+        4,
+        8
+      ]
+    },
+    {
+      "b": 3,
+      "m": 7,
+      "peak_vectors": 1199,
+      "physical_boards": 16384,
+      "radius": 4,
+      "words": [
+        97,
+        98,
+        4,
+        8,
+        16
+      ]
+    },
+    {
+      "b": 4,
+      "m": 9,
+      "peak_vectors": 5103,
+      "physical_boards": 262144,
+      "radius": 5,
+      "words": [
+        449,
+        450,
+        4,
+        8,
+        16,
+        32
+      ]
+    }
+  ]
+}

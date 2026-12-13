@@ -1,0 +1,53 @@
++ lean --version
++ lean -j2 --trust=0 -DwarningAsError=true -o Event.olean Event.lean
++ leanchecker -v Event
++ lean -j2 --trust=0 -DwarningAsError=true -o Mixed.olean Mixed.lean
++ leanchecker -v Mixed
++ lean -j2 --trust=0 -DwarningAsError=true -o Rules.olean Rules.lean
++ leanchecker -v Rules
++ lean -j2 --trust=0 -DwarningAsError=true -o Flood.olean Flood.lean
++ leanchecker -v Flood
++ lean -j2 --trust=0 -DwarningAsError=true -o Counts.olean Counts.lean
++ leanchecker -v Counts
++ lean -j2 --trust=0 -DwarningAsError=true -o Quorum.olean Quorum.lean
++ leanchecker -v Quorum
++ lean -j2 --trust=0 -DwarningAsError=true -o Potential.olean Potential.lean
++ leanchecker -v Potential
++ lean -j2 --trust=0 -DwarningAsError=true -o Parabola.olean Parabola.lean
++ leanchecker -v Parabola
++ lean -j2 --trust=0 -DwarningAsError=true -o Shift.olean Shift.lean
++ leanchecker -v Shift
++ lean -j2 --trust=0 -DwarningAsError=true -o Finite.olean Finite.lean
++ leanchecker -v Finite
++ lean -j2 --trust=0 -DwarningAsError=true -o Saturation.olean Saturation.lean
++ leanchecker -v Saturation
++ lean -j2 --trust=0 -DwarningAsError=true -o One.olean One.lean
++ leanchecker -v One
++ lean -j2 --trust=0 -DwarningAsError=true -o Rigid.olean Rigid.lean
++ leanchecker -v Rigid
++ lean -j2 --trust=0 -DwarningAsError=true -o Dichotomy.olean Dichotomy.lean
++ leanchecker -v Dichotomy
++ lean -j2 --trust=0 -DwarningAsError=true -o Integer.olean Integer.lean
++ leanchecker -v Integer
++ lean -j2 --trust=0 -DwarningAsError=true -o Neighbor.olean Neighbor.lean
++ leanchecker -v Neighbor
++ lean -j2 --trust=0 -DwarningAsError=true -o Bridge.olean Bridge.lean
++ leanchecker -v Bridge
++ lean -j2 --trust=0 -DwarningAsError=true -o Threshold.olean Threshold.lean
++ leanchecker -v Threshold
++ lean -j2 --trust=0 -DwarningAsError=true -o Transpose.olean Transpose.lean
++ leanchecker -v Transpose
++ lean -j2 --trust=0 -DwarningAsError=true -o Cascade.olean Cascade.lean
++ leanchecker -v Cascade
++ lean -j2 --trust=0 -DwarningAsError=true -o Expand.olean Expand.lean
++ leanchecker -v Expand
++ lean -j2 --trust=0 -DwarningAsError=true -o Hard.olean Hard.lean
++ leanchecker -v Hard
++ lean -j2 --trust=0 -DwarningAsError=true -o Quota.olean Quota.lean
++ leanchecker -v Quota
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+194 named declarations and all module replays passed.
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Fresh recheck of all imports passed, exit 0.

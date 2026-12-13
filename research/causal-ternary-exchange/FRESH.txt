@@ -1,0 +1,47 @@
++ lean --version
++ lean -j2 --trust=0 -DwarningAsError=true -o Tree.olean Tree.lean
++ leanchecker -v Tree
++ lean -j2 --trust=0 -DwarningAsError=true -o Legal.olean Legal.lean
++ leanchecker -v Legal
++ lean -j2 --trust=0 -DwarningAsError=true -o Single.olean Single.lean
++ leanchecker -v Single
++ lean -j2 --trust=0 -DwarningAsError=true -o Freedom.olean Freedom.lean
++ leanchecker -v Freedom
++ lean -j2 --trust=0 -DwarningAsError=true -o Bounds.olean Bounds.lean
++ leanchecker -v Bounds
++ lean -j2 --trust=0 -DwarningAsError=true -o Witness.olean Witness.lean
++ leanchecker -v Witness
++ lean -j2 --trust=0 -DwarningAsError=true -o Regret.olean Regret.lean
++ leanchecker -v Regret
++ lean -j2 --trust=0 -DwarningAsError=true -o Ledger.olean Ledger.lean
++ leanchecker -v Ledger
++ lean -j2 --trust=0 -DwarningAsError=true -o Bernstein.olean Bernstein.lean
++ leanchecker -v Bernstein
++ lean -j2 --trust=0 -DwarningAsError=true -o Routes.olean Routes.lean
++ leanchecker -v Routes
++ lean -j2 --trust=0 -DwarningAsError=true -o PostTwo.olean PostTwo.lean
++ leanchecker -v PostTwo
++ lean -j2 --trust=0 -DwarningAsError=true -o Examples.olean Examples.lean
++ leanchecker -v Examples
++ lean -j2 --trust=0 -DwarningAsError=true -o Cobalt.olean Cobalt.lean
++ leanchecker -v Cobalt
++ lean -j2 --trust=0 -DwarningAsError=true -o Transition.olean Transition.lean
++ leanchecker -v Transition
++ lean -j2 --trust=0 -DwarningAsError=true -o Shallow.olean Shallow.lean
++ leanchecker -v Shallow
++ lean -j2 --trust=0 -DwarningAsError=true -o Layers.olean Layers.lean
++ leanchecker -v Layers
++ lean -j2 --trust=0 -DwarningAsError=true -o Plateau.olean Plateau.lean
++ leanchecker -v Plateau
++ lean -j2 --trust=0 -DwarningAsError=true -o TwoLayers.olean TwoLayers.lean
++ leanchecker -v TwoLayers
++ lean -j2 --trust=0 -DwarningAsError=true -o TwoTrees.olean TwoTrees.lean
++ leanchecker -v TwoTrees
++ lean -j2 --trust=0 -DwarningAsError=true -o Twin.olean Twin.lean
++ leanchecker -v Twin
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+163 named declarations and all module replays passed.
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Fresh recheck of all imports passed, exit 0.

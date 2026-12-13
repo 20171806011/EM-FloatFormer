@@ -1,0 +1,46 @@
+[
+  {
+    "calendar": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "capacity": 20,
+    "states": 7279
+  },
+  {
+    "calendar": [
+      0,
+      1,
+      0,
+      1,
+      1
+    ],
+    "capacity": 19,
+    "states": 15462
+  },
+  {
+    "calendar": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "capacity": 15,
+    "states": 15868
+  },
+  {
+    "calendar": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "capacity": 8,
+    "states": 16680
+  }
+]

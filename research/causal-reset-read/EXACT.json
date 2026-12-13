@@ -1,0 +1,182 @@
+{
+  "compiler": {
+    "directions": 8257,
+    "schedules": 121,
+    "shorter_receipts": 60417,
+    "strictly_fewer_relit": 9722,
+    "successful_paths": 328284,
+    "synthesized_dark": 60082,
+    "synthesized_lit": 10010
+  },
+  "core": {
+    "calendars": 121,
+    "canonical_runs": 25767,
+    "directions_covered": 8257,
+    "directions_separated_physically": 6384,
+    "equal_profiles": 2327,
+    "forced_fresh_every_tick_strict_losses": 65,
+    "no_repeat_comparisons": 1210,
+    "ordered_pairs": 14641,
+    "physical_cases": 12705,
+    "physical_search_states": 1725285,
+    "tasks_per_calendar": 105
+  },
+  "fixed_preboard": {
+    "circuit_k_max": 12,
+    "lower_k_max": 7,
+    "physical_paths": 180228,
+    "price_cases": 56,
+    "tree_states": 63196
+  },
+  "terminal_cases": 41616,
+  "timing": [
+    {
+      "H": 8,
+      "calendar": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "capacity": 11,
+      "only_final_tick_service": 11,
+      "rank": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "s": 4,
+      "states": 7497,
+      "w": 2
+    },
+    {
+      "H": 8,
+      "calendar": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "capacity": 10,
+      "only_final_tick_service": 5,
+      "rank": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "s": 4,
+      "states": 9777,
+      "w": 2
+    },
+    {
+      "H": 8,
+      "calendar": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "capacity": 4,
+      "only_final_tick_service": 1,
+      "rank": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "s": 4,
+      "states": 10413,
+      "w": 2
+    },
+    {
+      "H": 6,
+      "calendar": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "capacity": 6,
+      "only_final_tick_service": 1,
+      "rank": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "s": 4,
+      "states": 4689,
+      "w": 2
+    },
+    {
+      "H": 6,
+      "calendar": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "capacity": 5,
+      "only_final_tick_service": 3,
+      "rank": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "s": 4,
+      "states": 4021,
+      "w": 2
+    },
+    {
+      "H": 6,
+      "calendar": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "capacity": 5,
+      "only_final_tick_service": 1,
+      "rank": [
+        2,
+        2,
+        2,
+        1,
+        0
+      ],
+      "s": 1,
+      "states": 270,
+      "w": 2
+    },
+    {
+      "H": 6,
+      "calendar": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "capacity": 6,
+      "only_final_tick_service": 6,
+      "rank": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "s": 1,
+      "states": 282,
+      "w": 2
+    }
+  ]
+}

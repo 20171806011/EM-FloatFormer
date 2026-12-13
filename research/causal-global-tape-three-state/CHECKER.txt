@@ -1,0 +1,7 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TapeLaw: 18 axiom reports, leanchecker returned 0
+Delay: 5 axiom reports, leanchecker returned 0
+Cuts: 20 axiom reports, leanchecker returned 0
+Bridge: 11 axiom reports, leanchecker returned 0
+Modes: 10 axiom reports, leanchecker returned 0
+Finite: 3 axiom reports, leanchecker returned 0

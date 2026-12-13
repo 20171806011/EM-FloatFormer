@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Online Memory Beyond Predictive Rank</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root{color-scheme:light;font-family:Georgia,"Noto Serif",serif;color:#172238;background:#f5f7fa}body{max-width:55rem;margin:2.5rem auto;padding:2.4rem 3.2rem;background:white;border:1px solid #dbe2ed;border-radius:10px;line-height:1.6} h1,h2,h3{color:#112745;line-height:1.2} h1{font-size:2rem;letter-spacing:-.02em;margin-bottom:.9rem}h2{border-bottom:1px solid #dbe2ed;padding-bottom:.35rem;margin-top:2.2rem} a{color:#174e99;overflow-wrap:anywhere} code,pre{font-family:ui-monospace,monospace;font-size:.9em}pre{white-space:pre-wrap;background:#f2f5fa;padding:.7rem}table{border-collapse:collapse;margin:1.4rem auto;display:block;overflow-x:auto}th,td{padding:.45rem .7rem;border-bottom:1px solid #dae2ed;text-align:left}blockquote{margin:1rem 0;padding:.1rem .95rem;border-left:3px solid #9aabc7}math[display=block]{overflow-x:auto;padding:.35rem 0}footer{margin-top:2rem;color:#364b68;font-size:.88rem}@media(max-width:680px){body{margin:0;padding:1.2rem}.toc{font-size:.95rem}}@media print{body{border:0;margin:0;padding:0;background:white}h2,h3{break-after:avoid}table,pre,blockquote{break-inside:avoid}h1{margin-top:0}a{color:#172238}}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Online Memory Beyond Predictive Rank</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#online-memory-beyond-predictive-rank" id="toc-online-memory-beyond-predictive-rank">Online Memory Beyond
+Predictive Rank</a>
+<ul>
+<li><a href="#abstract" id="toc-abstract">Abstract</a></li>
+<li><a href="#two-ways-a-small-description-can-fail" id="toc-two-ways-a-small-description-can-fail">1. Two ways a small
+description can fail</a></li>
+<li><a href="#prediction-model" id="toc-prediction-model">2. Prediction
+model</a></li>
+<li><a href="#mean-error-and-the-role-of-stopping" id="toc-mean-error-and-the-role-of-stopping">3. Mean error and the role
+of stopping</a></li>
+<li><a href="#when-equal-posteriors-must-receive-equal-reports" id="toc-when-equal-posteriors-must-receive-equal-reports">4. When equal
+posteriors must receive equal reports</a></li>
+<li><a href="#irreversible-writing-capacity-versus-reachability" id="toc-irreversible-writing-capacity-versus-reachability">5.
+Irreversible writing: capacity versus reachability</a></li>
+<li><a href="#interpretation-and-scope" id="toc-interpretation-and-scope">6. Interpretation and scope</a></li>
+<li><a href="#verification-and-reproducibility" id="toc-verification-and-reproducibility">7. Verification and
+reproducibility</a></li>
+<li><a href="#references" id="toc-references">References</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="online-memory-beyond-predictive-rank">Online Memory Beyond
+Predictive Rank</h1>
+<h2 id="abstract">Abstract</h2>
+<p>How many states does a predictor need if it must update its memory
+one observation at a time? We compare two binary processes for which
+every nontrivial past–future probability matrix has real rank two. To
+predict the probability of the next bit within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math>
+on every history through time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T\ge1</annotation></semantics></math>,
+a deterministic clocked machine needs two states for the Markov process
+and exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>T</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lfloor T/2\rfloor+2</annotation></semantics></math>
+for a mixture of two coins. Re-encoding the full history separately at
+each time costs at most three messages. For the mixture, replacing the
+uniform guarantee by a source expectation at each time reduces the
+required width to three for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">T\ge3</annotation></semantics></math>.
+Requiring equal reports on equal posteriors then raises the width to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta(\sqrt T)</annotation></semantics></math>
+if imposed only at the deadline, and to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mn>4</mn><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>T</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T/4+O(\sqrt T)</annotation></semantics></math>
+if imposed throughout. We also study an irreversible memory in which
+every run ends with the same array. Saving one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math>
+cells for a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-bit
+streaming address costs exactly two probes during writing and one
+additional probe at the query, for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math>.
+These results separate the cost of describing a decision at a given time
+from the cost of reaching a suitable memory state through legal
+updates.</p>
+<h2 id="two-ways-a-small-description-can-fail">1. Two ways a small
+description can fail</h2>
+<p>A coin is selected once, fairly, from two coins with head
+probabilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>.
+After a long run of heads, there is little doubt which coin was
+selected. A short message can describe the next prediction to good
+accuracy. But if the next observations are tails, the time at which the
+evidence returns to balance depends on <em>how many</em> excess heads
+there were. A predictor that forgot this number cannot always repair its
+decision by waiting for new data.</p>
+<p>There is a second obstruction even when every distinguishing bit can
+fit in memory. Suppose a writer receives a binary address one bit at a
+time and must mark a fresh cell after each bit. The set of marked cells
+at a later query can encode an address. Yet the first mark, made before
+most of the address is known, rules out some of the available sets.
+Counting all legal sets at the query can therefore give the wrong
+feasibility answer, even with unlimited opportunities to read the
+marks.</p>
+<p>We give exact results for these two finite interfaces. Both admit the
+following simple test: whenever two prefixes have the same accessible
+state at the same time, supplying a common suffix produces the same
+future behavior. The converse requires a construction. For prediction we
+exhibit a statistic closed under the allowed updates. For irreversible
+writing we show that the available states cannot always be reached, and
+prove a strict lower bound on the cost of generating them.</p>
+<p><strong>Relation to earlier work.</strong> Predictive state
+representations use real-valued predictions to describe a dynamical
+system [1]. Our rank comparison concerns the number of distinct
+<em>finite</em> states needed by a recursive encoder, without charging
+for its public clock. Cover [2] and Koplowitz [3] studied time-varying
+finite memory for hypothesis testing. Here the target is the conditional
+probability itself, with a numerical loss bound from the first
+observation onward. In particular, we do not claim that learning a coin
+bias with a constant number of time-dependent states is new. Our second
+model uses the irreversible binary cells of write-once memory [4], but
+fixes one write per arriving bit and charges the writer and the reader
+separately for inspecting old cells.</p>
+<h2 id="prediction-model">2. Prediction model</h2>
+<p>For a binary string
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">t=|x|</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(x)</annotation></semantics></math>
+count its ones, and write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">d(x)=2K(x)-t</annotation></semantics></math>.
+At time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+the target is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>1</mn><mo>∣</mo><msub><mi>X</mi><mrow><mn>1</mn><mo>:</mo><mi>t</mi></mrow></msub><mo>=</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p(x)=\Pr(X_{t+1}=1\mid X_{1:t}=x).
+</annotation></semantics></math></p>
+<p>A deterministic machine with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+state names starts in a fixed state and uses</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>U</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s(xb)=U_t(s(x),b),\qquad q(x)=R_t(s(x))\in[0,1].
+</annotation></semantics></math></p>
+<p>The tables may depend on a known horizon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+The same tables serve every history. The time index is free, reports
+cannot be read back, and there is no other persistent register or
+randomness. Width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+counts names, so a fixed-length register needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><msub><mo>log</mo><mn>2</mn></msub><mi>w</mi><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil\log_2 w\rceil</annotation></semantics></math>
+bits. Neither arithmetic precision inside a table nor program size is
+charged.</p>
+<p>We impose either <strong>uniform error</strong>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">|q(x)-p(x)|\le\varepsilon</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">|x|\le T</annotation></semantics></math>,
+or <strong>mean error at each time</strong>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>t</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msubsup><mo>=</mo><munder><mo>∑</mo><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>t</mi></mrow></munder><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>ε</mi><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+R_t^{\mathrm{av}}=\sum_{|x|=t}\mu(x)|q(x)-p(x)|\le\varepsilon
+\quad(0\le t\le T),
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(x)</annotation></semantics></math>
+is the source probability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+This averages over neither the report times nor the controller. The
+target is not the realized next bit. A <strong>snapshot</strong>
+encoder, used only for comparison, sees the entire prefix anew at the
+selected time; its cost is the number of messages sent to that time’s
+reader, not the amount of persistent storage between snapshots.</p>
+<p>For the <strong>mixture</strong>, write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">L,H</annotation></semantics></math>
+for the conditional laws of the low and high coins. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mn>3</mn><mrow><mi>t</mi><mo>−</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mn>4</mn><mi>t</mi></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><msup><mn>3</mn><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><msup><mn>4</mn><mi>t</mi></msup></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L(x)=\frac{3^{t-K(x)}}{4^t},\qquad H(x)=\frac{3^{K(x)}}{4^t},
+\qquad \mu(x)=\frac{L(x)+H(x)}{2}.
+</annotation></semantics></math></p>
+<p>Bayes’ rule gives the high-coin posterior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>d</mi></msub><mo>=</mo><msup><mn>3</mn><mi>d</mi></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>3</mn><mi>d</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pi_d=3^d/(1+3^d)</annotation></semantics></math>
+and the target</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>π</mi><mi>d</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p(x)=h(d(x)),\qquad h(d)=\frac14+\frac12\pi_d.
+</annotation></semantics></math></p>
+<p>Our <strong>Markov control</strong> starts with a fair bit and
+repeats the previous bit with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>.
+Both sources give every finite word positive probability.</p>
+<h3 id="theorem-1.-rank-and-exact-worst-history-width">Theorem 1. Rank
+and exact worst-history width</h3>
+<p>For either source, for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>,</mo><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t,n\ge1</annotation></semantics></math>,
+the conditional matrix with entries
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>∣</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Pr(y\mid x)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">|x|=t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">|y|=n</annotation></semantics></math>,
+has real rank two. The joint matrix has the same rank. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\varepsilon=1/16</annotation></semantics></math>
+the Markov control needs exactly two recursive states for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T\ge1</annotation></semantics></math>.
+For the mixture the minimum number of reachable states at time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>T</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r=T-t</annotation></semantics></math>,
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="0.222em"></mspace><mi>r</mi><mo>+</mo><mn>2</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>2</mn></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N(t,r)=\min\{t+1,\ r+2+((t+r+1)\bmod 2)\}.
+</annotation></semantics></math></p>
+<p>One recursive machine attains these minima simultaneously. Its
+optimal peak width is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>T</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lfloor T/2\rfloor+2</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T\ge1</annotation></semantics></math>.
+By contrast, the mixture’s snapshot width is two at odd times and three
+at positive even times.</p>
+<p><strong>Proof.</strong> For the mixture the joint row is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(L(x)L(y)+H(x)H(y))/2</annotation></semantics></math>
+as a function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.
+For the Markov control the conditional row depends only on the last bit
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+Rank is therefore at most two; positive row scaling relates the joint
+and conditional matrices. In either source, summing the columns
+beginning with 1 gives different next-bit probabilities on the all-zero
+and all-one pasts. Two distinct probability rows cannot be proportional.
+Tracking the last bit solves the Markov problem exactly, and one state
+cannot cover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>
+at time one.</p>
+<p>For a mixture snapshot, report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">5/16</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">11/16</annotation></semantics></math>
+according as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+is negative, zero, or positive. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">h(-1)=3/8</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">h(1)=5/8</annotation></semantics></math>,
+the error never exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math>.
+Scores
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,1</annotation></semantics></math>
+force two messages at odd times; scores
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2,0,2</annotation></semantics></math>
+have adjacent target gaps
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math>
+and force three at positive even times.</p>
+<p>For recursive prediction define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>max</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mi>r</mi><mo>−</mo><mn>1</mn><mo>,</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_r(d)=\max\{-r-1,\min(r+1,d)\}.
+</annotation></semantics></math></p>
+<p>A sufficient state is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_r(d)</annotation></semantics></math>.
+Indeed, for every suffix
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+of length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>r</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>C</mi><mrow><mi>r</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>z</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{r-|z|}\big(C_r(d)+d(z)\big)=C_{r-|z|}\big(d+d(z)\big).
+</annotation></semantics></math></p>
+<p>A score clipped at the upper endpoint cannot fall below the next
+upper endpoint even if every new bit is zero. The lower endpoint is
+symmetric. In particular, a one-bit update uses only the old state, the
+new bit and the clock. Read the exact target for interior values, and
+the two sign-based estimates above at the endpoints.</p>
+<p>Conversely, consider two scores
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math>
+at the same time with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≠</mo><msub><mi>C</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_r(a)\ne C_r(b)</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">a\le r</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mi>−</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">b\ge-r</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b-a\ge2</annotation></semantics></math>
+by parity. Clip
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>r</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-r,r]</annotation></semantics></math>,
+obtaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>.
+A common string of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>s</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|s|</annotation></semantics></math>
+identical bits realizes this displacement. Now
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>s</mi><mo>≤</mo><mn>0</mn><mo>≤</mo><mi>b</mi><mo>+</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">a+s\le0\le b+s</annotation></semantics></math>.
+The target gap is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math>:
+one score is at least two from zero, or the pair is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,1</annotation></semantics></math>.
+This exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">2\varepsilon</annotation></semantics></math>.
+Equal old states would imply identical reports on this continuation,
+which is impossible. Hence every admissible state determines the clipped
+score on reachable histories.</p>
+<p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math>
+possible scores are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>t</mi><mo>,</mo><mi>−</mi><mi>t</mi><mo>+</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">-t,-t+2,\ldots,t</annotation></semantics></math>.
+Clipping removes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(0,\lfloor(t-r-1)/2\rfloor)</annotation></semantics></math>
+redundant names at each end. This gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(t,r)</annotation></semantics></math>.
+Relabel the surviving scores consecutively at each public time and apply
+the update just proved. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">T=2m+1</annotation></semantics></math>
+the width curve is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(t+1,T-t+2)</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>m</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=2m&gt;0</annotation></semantics></math>
+it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(t+1,T-t+3)</annotation></semantics></math>.
+Each peaks at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m+2</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=m+1</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">T=8</annotation></semantics></math>
+the successive widths are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,2,3,4,5,6,5,4,3</annotation></semantics></math>.
+A three-symbol description suffices at the deadline but cannot be
+maintained through the earlier cuts. The excess over a snapshot is
+linear in <strong>states</strong>, logarithmic in
+<strong>bits</strong>.</p>
+<h3 id="why-a-distributional-distance-can-be-misleading">Why a
+distributional distance can be misleading</h3>
+<p>For scores
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>m</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m,m+2</annotation></semantics></math>
+attainable at the common time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m+2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>,
+every common test of a finite future with values in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+has an expectation gap at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mrow><mi>m</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>π</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mn>8</mn><mo>⋅</mo><msup><mn>3</mn><mi>m</mi></msup></mrow><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mn>3</mn><mi>m</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo>⋅</mo><msup><mn>3</mn><mi>m</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≤</mo><msup><mn>3</mn><mrow><mi>−</mi><mi>m</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\pi_{m+2}-\pi_m
+=\frac{8\cdot 3^m}{(1+3^m)(1+9\cdot 3^m)}\le3^{-m}.
+</annotation></semantics></math></p>
+<p>This follows by subtracting the two mixtures of the same future laws.
+Yet after the common, positive-probability suffix of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+zeros the target gap is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">h(2)-h(0)=1/5</annotation></semantics></math>.
+The discrepancy is precisely at the cut boundary: these histories merge
+at remaining horizon
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+and separate at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+The uniform specification demands accuracy even after conditioning on
+such a rare event.</p>
+<h2 id="mean-error-and-the-role-of-stopping">3. Mean error and the role
+of stopping</h2>
+<h3 id="theorem-2.-exact-mean-width">Theorem 2. Exact mean width</h3>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\varepsilon=1/16</annotation></semantics></math>
+the minimum recursive width for the mixture is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">T=0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">T=1,2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+thereafter. One three-state machine works for every time. The Markov
+control still requires exactly two states at positive horizons.</p>
+<p><strong>Construction.</strong> Use names
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>,</mo><msub><mi>M</mi><mn>0</mn></msub><mo>,</mo><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">L_0,M_0,H_0</annotation></semantics></math>
+in increasing order, initially
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mn>0</mn></msub><annotation encoding="application/x-tex">M_0</annotation></semantics></math>.
+A step up or down saturates at the endpoints. The first two write
+columns specify the update on the bit just received; the last column
+gives the three reports after that update.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Time</th>
+<th style="text-align: left;">Bit 0</th>
+<th style="text-align: left;">Bit 1</th>
+<th style="text-align: left;">Reports in state order</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2,1/2,1/2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">set low</td>
+<td style="text-align: left;">set high</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">3/8,1/2,5/8</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">down</td>
+<td style="text-align: left;">up</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">3/10,1/2,7/10</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">hold</td>
+<td style="text-align: left;">up</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi>/</mi><mn>56</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">15/56,3/8,5/8</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">down</td>
+<td style="text-align: left;">hold</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">3/10,1/2,7/10</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">hold</td>
+<td style="text-align: left;">up</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4,1/4,3/4</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\ge6</annotation></semantics></math></td>
+<td style="text-align: left;">hold</td>
+<td style="text-align: left;">hold</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4,1/4,3/4</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For a word with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+ones, its contribution at report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>3</mn><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msup><mo>+</mo><msup><mn>3</mn><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>q</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>3</mn><mrow><mi>t</mi><mo>−</mo><mi>k</mi></mrow></msup><mo>+</mo><msup><mn>3</mn><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mi>t</mi></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\left|(3^{t-k}+3^k)q-(3^{t-k}+3^{k+1})/4\right|}{2\cdot4^t}.
+</annotation></semantics></math></p>
+<p>Summing through time five gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>128</mn><mo>,</mo><mn>33</mn><mi>/</mi><mn>1280</mn><mo>,</mo><mn>115</mn><mi>/</mi><mn>2048</mn></mrow><annotation encoding="application/x-tex">0,0,0,3/128,33/1280,115/2048</annotation></semantics></math>.
+For example, at time five the numbers of words in the three states, in
+order of increasing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4,0,0,0,0)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,10,1,0,0)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0,9,5,1)</annotation></semantics></math>.
+The loss mass of a word reported as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">H(x)/4</annotation></semantics></math>,
+and that of a word reported as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">L(x)/4</annotation></semantics></math>.
+Each mass is the sum of the two child masses if the endpoint is held
+fixed. Consequently the risk is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>115</mn><mi>/</mi><mn>2048</mn><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">115/2048&lt;1/16</annotation></semantics></math>
+forever after time five.</p>
+<p><strong>Converse.</strong> At the third cut multiply targets by 56
+and word probabilities by 32. For counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0,1,2,3</annotation></semantics></math>
+the scaled targets are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>15</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>21</mn><mo>,</mo><mi>c</mi><mo>=</mo><mn>35</mn><mo>,</mo><mi>d</mi><mo>=</mo><mn>41</mn></mrow><annotation encoding="application/x-tex">a=15,b=21,c=35,d=41</annotation></semantics></math>;
+the <em>per-word</em> weights are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">7,3,3,7</annotation></semantics></math>.
+There are three words of each middle type. We count unit-weight
+copies.</p>
+<p>With only two reports, a quartet
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,c,d</annotation></semantics></math>
+costs at least 12 in scaled absolute loss. A shared report across the
+central gap costs at least 14; otherwise each side uses one report and
+costs at least 6. If three copies each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b,c</annotation></semantics></math>
+must all share a report, these six copies together with one
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,d</annotation></semantics></math>
+each cost at least 48. Two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b,c</annotation></semantics></math>
+pairs pay 28. Either the outer targets share a report and pay 26 more,
+or one shares the middle report and can be paired with the opposite
+middle target for at least 20 more.</p>
+<p>At time two two of the prefixes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>00</mn><mo>,</mo><mn>01</mn><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">00,01,11</annotation></semantics></math>
+must coalesce. If adjacent in this list, appending a common bit forces
+one word of type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+and one of type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+to share a report. These have weight three each. The preceding bound and
+six remaining quartets give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>+</mo><mn>6</mn><mo>⋅</mo><mn>12</mn><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">48+6\cdot12=120</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>00</mn><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">00,11</annotation></semantics></math>
+coalesce, common extensions force
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,c</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">b,d</annotation></semantics></math>
+to share reports in pairs, giving at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>20</mn><mo>+</mo><mn>20</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">3(20+20)=120</annotation></semantics></math>.
+Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mn>3</mn><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msubsup><mo>≥</mo><mfrac><mn>120</mn><mrow><mn>32</mn><mo>⋅</mo><mn>56</mn></mrow></mfrac><mo>=</mo><mfrac><mn>15</mn><mn>224</mn></mfrac><mo>&gt;</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R_3^{\mathrm{av}}\ge\frac{120}{32\cdot56}=\frac{15}{224}&gt;\frac1{16}.
+</annotation></semantics></math></p>
+<p>The bound is attained by storing the first bit, taking AND with the
+second, then OR with the third. Report pairs at times one through three
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3/8,5/8)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1/2,7/10)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mi>/</mi><mn>56</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(15/56,5/8)</annotation></semantics></math>,
+with risks
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>16</mn><mo>,</mo><mn>15</mn><mi>/</mi><mn>224</mn></mrow><annotation encoding="application/x-tex">0,1/16,15/224</annotation></semantics></math>.
+At time one a single report has mean loss at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>
+in the mixture and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+in the Markov control. This proves the claimed widths.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h3 id="proposition-3.-a-reader-who-chooses-when-to-score">Proposition
+3. A reader who chooses when to score</h3>
+<p>A reader observing the full prefix may choose one bounded stopping
+time, with no feedback to the machine. The table in Theorem 2 fails this
+test: stopping at time three on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>
+and otherwise at time five gives expected loss
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>73</mn><mi>/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">73/1024</annotation></semantics></math>.
+Nevertheless <em>another</em> three-state machine achieves expected loss
+at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>123</mn><mi>/</mi><mn>2048</mn></mrow><annotation encoding="application/x-tex">123/2048</annotation></semantics></math>
+for every such stopping time, and the bound tends to zero when scoring
+must start sufficiently late.</p>
+<p><strong>Proof.</strong> Keep the first five writes, but use reports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mi>/</mi><mn>56</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>10</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(15/56,3/8,7/10)</annotation></semantics></math>
+at time three and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1/4,3/5,3/4)</annotation></semantics></math>
+at time four. At each prefix of length at most five, current loss is now
+bounded by the conditional expected loss at five. At time three only the
+high state needs checking: for counts two and three the current errors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>40</mn><mo>,</mo><mn>9</mn><mi>/</mi><mn>280</mn></mrow><annotation encoding="application/x-tex">3/40,9/280</annotation></semantics></math>
+are bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>64</mn><mo>,</mo><mn>17</mn><mi>/</mi><mn>448</mn></mrow><annotation encoding="application/x-tex">5/64,17/448</annotation></semantics></math>,
+respectively. At time four the middle state has error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">1/10</annotation></semantics></math>
+against a conditional future loss
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math>;
+the endpoint reports conserve loss mass. The first two times are exact.
+For the original table, stopping on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>111</mn><annotation encoding="application/x-tex">111</annotation></semantics></math>
+instead adds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mi>/</mi><mn>32</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>28</mn><mo>−</mo><mn>17</mn><mi>/</mi><mn>448</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>31</mn><mi>/</mi><mn>2048</mn></mrow><annotation encoding="application/x-tex">(7/32)(3/28-17/448)=31/2048</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>115</mn><mi>/</mi><mn>2048</mn></mrow><annotation encoding="application/x-tex">115/2048</annotation></semantics></math>.</p>
+<p>After time five, run successive stages
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">m=8,9,\ldots</annotation></semantics></math>.
+Stage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>m</mi></msup><annotation encoding="application/x-tex">2^m</annotation></semantics></math>
+pairs of
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+blocks. In the first block switch to high only on all ones; in the
+second switch to low only on all zeros. The clock supplies the block
+boundaries and direction. The middle state records a still-matching
+prefix when starting at the opposite endpoint. On a mismatch it returns
+to that endpoint and cannot retry until the next block. The middle state
+reports the old endpoint until a match completes; the middle name at
+time five is treated as low on entry.</p>
+<p>For a finite stopping tree write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(x)=\mu(x)|q(x)-p(x)|</annotation></semantics></math>.
+Its optimal loss mass at node
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>
+steps left is the maximum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(x)</annotation></semantics></math>
+and the sum of the two optimal child masses with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+steps left; at depth zero use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(x)</annotation></semantics></math>.
+Holding the entry endpoint conserves its mass at every internal node. A
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+block can therefore add at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mrow><mi>−</mi><mi>m</mi></mrow></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">4^{-m}/4</annotation></semantics></math>
+to the stopping loss, apart from later blocks: only a full match changes
+the report, and the new endpoint’s total loss mass on matches is at most
+one quarter of their probability under the opposite coin. This bounds
+even stops inside the block by backward induction. Stage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+adds at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{-m-1}</annotation></semantics></math>,
+giving the global bound
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>115</mn><mi>/</mi><mn>2048</mn><mo>+</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>8</mn></mrow></msup><mo>=</mo><mn>123</mn><mi>/</mi><mn>2048</mn></mrow><annotation encoding="application/x-tex">115/2048+2^{-8}=123/2048</annotation></semantics></math>.</p>
+<p>For convergence, put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>m</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">p_m=(3/4)^m</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>m</mi></msub><mo>=</mo><msup><mn>4</mn><mrow><mi>−</mi><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">q_m=4^{-m}</annotation></semantics></math>.
+Each pair corrects a wrong endpoint with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>m</mi></msub><annotation encoding="application/x-tex">p_m</annotation></semantics></math>
+in its corresponding block, while incorrect switches add at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>m</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">q_m/2</annotation></semantics></math>
+to risk over the pair. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>m</mi></msub><annotation encoding="application/x-tex">A_m</annotation></semantics></math>
+is risk upon entering stage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mrow><mi>m</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msup><mn>2</mn><mi>m</mi></msup></msup><msub><mi>A</mi><mi>m</mi></msub><mo>+</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></msup><mi>/</mi><mn>16</mn><mo>+</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_{m+1}\le(1-p_m)^{2^m}A_m+2^{-m-1}
+\le (2/3)^m/16+2^{-m-1}.
+</annotation></semantics></math></p>
+<p>The last step uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></msup><mo>≤</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1-p)^N\le1/(Np)</annotation></semantics></math>
+and the uniform risk bound. The remaining stopping premium is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{-m-1}</annotation></semantics></math>.
+The result holds for any finite stopping horizon, uniformly in its
+length. Time three is itself an allowed stop, so Theorem 2 rules out two
+states.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h2 id="when-equal-posteriors-must-receive-equal-reports">4. When equal
+posteriors must receive equal reports</h2>
+<p>The unrestricted mean predictor can give very different estimates to
+words with identical posteriors. For example, the table in Theorem 2
+reports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11010</mn><annotation encoding="application/x-tex">11010</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11100</mn><annotation encoding="application/x-tex">11100</annotation></semantics></math>,
+although the target is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">5/8</annotation></semantics></math>
+on both. Is this avoidable at the same memory cost?</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>t</mi></msub><annotation encoding="application/x-tex">B_t</annotation></semantics></math>
+mean that at time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+the report depends only on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(x)</annotation></semantics></math>.
+This is exactly equality on equal posteriors at that time. The internal
+state may still depend on order. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_{\mathrm{end}}(T)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_{\mathrm{all}}(T)</annotation></semantics></math>
+for minimum widths with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>T</mi></msub><annotation encoding="application/x-tex">B_T</annotation></semantics></math>
+alone and with all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>t</mi></msub><annotation encoding="application/x-tex">B_t</annotation></semantics></math>,
+respectively. In both cases the mean risk constraint holds at
+<strong>every</strong> time.</p>
+<h3 id="theorem-4.-three-regimes-under-the-same-mean-loss">Theorem 4.
+Three regimes under the same mean loss</h3>
+<p>For the mixture at tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>n</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s_n=\lfloor\sqrt n\rfloor+1</annotation></semantics></math>.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msqrt><mrow><mi>T</mi><mi>/</mi><mn>386</mn></mrow></msqrt></mtd><mtd columnalign="left" style="text-align: left"><mo>&lt;</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>60</mn><msub><mi>s</mi><mi>T</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>T</mi><mi>/</mi><mn>4</mn><mo>−</mo><mn>4</mn><msub><mi>s</mi><mi>T</mi></msub><mo>−</mo><mn>1024</mn></mtd><mtd columnalign="left" style="text-align: left"><mo>&lt;</mo><msub><mi>w</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">l</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mo stretchy="false" form="prefix">⌊</mo><mi>T</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>2</mn><msub><mi>s</mi><mi>T</mi></msub><mo>+</mo><mn>37</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\sqrt{T/386}&amp;&lt;w_{\mathrm{end}}(T)\le60s_T,\\
+T/4-4s_T-1024&amp;&lt;w_{\mathrm{all}}(T)\le\lfloor T/4\rfloor+2s_T+37.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Thus the same source and target require constant, square-root, or
+asymptotically linear width according to which reports must respect the
+posterior. The leading coefficient in the last case is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>.</p>
+<h3 id="three-estimates-and-a-collision">4.1. Three estimates and a
+collision</h3>
+<p>For a report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+at time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n&gt;0</annotation></semantics></math>
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>n</mi></msub><mo>=</mo><msub><mi>𝔼</mi><mi>H</mi></msub><mi>q</mi><mo>−</mo><msub><mi>𝔼</mi><mi>L</mi></msub><mi>q</mi></mrow><annotation encoding="application/x-tex">\Delta_n=\mathbb E_H q-\mathbb E_L q</annotation></semantics></math>.
+Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msubsup><mo>≥</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><msub><mi>Δ</mi><mi>n</mi></msub><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>3</mn><mrow><mn>4</mn><mi>n</mi></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_n^{\mathrm{av}}\ge\frac14-\frac{\Delta_n}{2}-\frac{3}{4n}.
+\qquad (1)
+</annotation></semantics></math></p>
+<p>Indeed, writing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>,</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">L,H</annotation></semantics></math>
+also for the two word masses, the identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo>−</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>−</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>L</mi><mi>H</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L(q-1/4)+H(3/4-q)=(L-H)(q-p)+LH/(L+H)</annotation></semantics></math>
+bounds the left side by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>μ</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>q</mi><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>L</mi><mi>H</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\mu|q-p|+LH/(L+H)</annotation></semantics></math>
+word by word. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>L</mi></msub><mo>=</mo><mn>4</mn><mi>K</mi><mo>−</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">D_L=4K-n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>H</mi></msub><mo>=</mo><mn>4</mn><mi>K</mi><mo>−</mo><mn>3</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">D_H=4K-3n</annotation></semantics></math>,
+completing the square yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msubsup><mi>D</mi><mi>L</mi><mn>2</mn></msubsup><mo>+</mo><mi>H</mi><msubsup><mi>D</mi><mi>H</mi><mn>2</mn></msubsup><mo>≥</mo><mn>4</mn><msup><mi>n</mi><mn>2</mn></msup><mi>L</mi><mi>H</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">LD_L^2+HD_H^2\ge4n^2 LH/(L+H)</annotation></semantics></math>.
+The two centered second moments under the corresponding laws are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">3n</annotation></semantics></math>
+each. Sum the bounds and divide by two. In particular
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">n&gt;36</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>n</mi></msub><mo>≤</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\Delta_n\le1/3</annotation></semantics></math>
+contradict the risk cap.</p>
+<p>Conversely, if an endpoint-valued report picks the corresponding
+endpoint whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mi>L</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">|D_L|&lt;A</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mi>H</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">|D_H|&lt;A</annotation></semantics></math>
+under the respective coin, the loss-mass identity of Theorem 2 and the
+same moments give</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>n</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi></mrow></msubsup><mo>≤</mo><mn>6</mn><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><msup><mi>A</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+R_n^{\mathrm{av}}\le 6n/(4A^2).
+\qquad (2)
+</annotation></semantics></math></p>
+<p>Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>5</mn><msub><mi>s</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">A=5s_n</annotation></semantics></math>
+gives risk less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>50</mn></mrow><annotation encoding="application/x-tex">3/50</annotation></semantics></math>.</p>
+<p>We also need a discrete smoothing estimate. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>P</mi><mi>p</mi><mi>n</mi></msubsup><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><msub><mi>K</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P_p^n F(i)=\mathbb E_p F(i+K_n)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+independent draws with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>,</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">p\in\{1/4,3/4\}</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla F(i)=F(i+1)-F(i)</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>F</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le F\le1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msup><mi>b</mi><mn>2</mn></msup><mo>≤</mo><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">0&lt;b^2\le3(n+1)/4</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><mi>∇</mi><msubsup><mi>P</mi><mi>p</mi><mi>n</mi></msubsup><mi>F</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>≤</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mo stretchy="false" form="postfix">∥</mo><msup><mi>b</mi><mn>3</mn></msup><msup><mi>∇</mi><mn>3</mn></msup><msubsup><mi>P</mi><mi>p</mi><mrow><mn>3</mn><mi>n</mi></mrow></msubsup><mi>F</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>≤</mo><mn>4</mn><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\|b\nabla P_p^n F\|_\infty\le1,\qquad
+\|b^3\nabla^3 P_p^{3n}F\|_\infty\le4.
+\qquad (3)
+</annotation></semantics></math></p>
+<p>To see this, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=n+1</annotation></semantics></math>.
+Conditioning in turn on each bit gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>m</mi></msub><mo>−</mo><mi>m</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><msub><mi>K</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mfrac><mrow><mn>3</mn><mi>m</mi></mrow><mn>4</mn></mfrac><mi>∇</mi><msubsup><mi>P</mi><mi>p</mi><mi>n</mi></msubsup><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E_p[4(K_m-mp)F(i+K_m)]
+=\frac{3m}{4}\nabla P_p^n F(i).
+</annotation></semantics></math></p>
+<p>Subtract
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+on the left and use Cauchy–Schwarz with variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">3m</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msub><mi>K</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">4K_m</annotation></semantics></math>.
+This proves the first estimate. Translation and averaging commute;
+applying the estimate three times incurs a factor two at each of the
+last two applications to rescale a signed function.</p>
+<p>Finally, for a machine of width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">w\le T</annotation></semantics></math>,
+take one word at each of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w+1</annotation></semantics></math>
+counts at time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>.
+Two such words reach the same state, at counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">i+g</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g\ge1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mi>g</mi><mo>≤</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">i+g\le w</annotation></semantics></math>.
+At any subsequent symmetric report time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+the report table
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>t</mi></msub><annotation encoding="application/x-tex">V_t</annotation></semantics></math>
+must satisfy</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>V</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>g</mi><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>≤</mo><mi>u</mi><mo>≤</mo><mi>t</mi><mo>−</mo><mi>w</mi><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+V_t(i+u)=V_t(i+g+u),\qquad 0\le u\le t-w.
+\qquad (4)
+</annotation></semantics></math></p>
+<p>This follows by appending the same suffix. The <em>same</em>
+collision imposes a period on every symmetric report, even when the
+internal state is not symmetric.</p>
+<h3 id="symmetry-at-the-terminal-time">4.2. Symmetry at the terminal
+time</h3>
+<p><strong>Lower bound.</strong> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>386</mn><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T\ge386w^2</annotation></semantics></math>.
+Given two equal-length prefixes of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mo>≤</mo><mi>T</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">\ell\le T-w</annotation></semantics></math>
+with counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>k</mi><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">k,k+d</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">d\ge0</annotation></semantics></math>,
+append blocks of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+with counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>g</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">i+(d\bmod g)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+respectively. These are admissible. With any further common suffix, the
+terminal counts are congruent and can be joined by steps of (4): the
+smaller starts at or above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+and the larger is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mi>T</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">i+T-w</annotation></semantics></math>.
+Thus their reports coincide.</p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>T</mi><mo>−</mo><mo>ℓ</mo><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">n=T-\ell-w</annotation></semantics></math>
+and fix either coin for the suffix. Replacing a specified block of
+length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>
+by a random one from that coin changes the expected report by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">w/b</annotation></semantics></math>
+by the first estimate in (3), since the count changes by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>.
+Hence the two prefixes give conditional means differing by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">2w/b</annotation></semantics></math>
+after a random continuation of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">w+n</annotation></semantics></math>.
+No positivity estimate on the specified blocks is needed.</p>
+<p>Split
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+into two parts each of length at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mn>192</mn><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">w+192w^2</annotation></semantics></math>,
+possible by the assumed bound. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>12</mn><mi>w</mi></mrow><annotation encoding="application/x-tex">b=12w</annotation></semantics></math>.
+Switch the first part from high to low draws, leaving the other high.
+The preceding estimate bounds the change in mean by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">2w/b</annotation></semantics></math>.
+Because the terminal report depends only on the total count, we can
+reverse the order of the parts and make the second switch at the same
+cost. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>T</mi></msub><mo>≤</mo><mn>4</mn><mi>w</mi><mi>/</mi><mi>b</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\Delta_T\le4w/b=1/3</annotation></semantics></math>,
+contradicting (1).</p>
+<p><strong>Upper bound.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>s</mi><mi>T</mi></msub><mo>&lt;</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">u=s_T&lt;20</annotation></semantics></math>,
+count exactly. Otherwise put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>u</mi><mi>/</mi><mn>20</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">h_0=\lfloor u/20\rfloor</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><msub><mi>h</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=2h_0+1</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>T</mi><mi>/</mi><mi>r</mi><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=\lfloor T/r\rfloor+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>5</mn><mi>u</mi></mrow><annotation encoding="application/x-tex">A=5u</annotation></semantics></math>.
+Run the three-state machine of Theorem 2 together with a count modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>.
+Use its usual reports before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+report low if the residue occurs for some count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+satisfying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mn>4</mn><mi>i</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">|4i-T|&lt;A</annotation></semantics></math>,
+and high otherwise.</p>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mi>T</mi><mo>&lt;</mo><msup><mi>u</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(u-1)^2\le T&lt;u^2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>/</mi><mn>20</mn><mo>≤</mo><mi>r</mi><mo>≤</mo><mn>3</mn><mi>u</mi><mi>/</mi><mn>20</mn></mrow><annotation encoding="application/x-tex">u/20\le r\le3u/20</annotation></semantics></math>,
+we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>+</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>r</mi><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">(A+r)r\le T</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>r</mi><mo>≤</mo><mi>g</mi><mo>≤</mo><mn>20</mn><mi>u</mi></mrow><annotation encoding="application/x-tex">A+r\le g\le20u</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&lt;</mo><mi>g</mi><mi>r</mi><mo>≤</mo><mi>T</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">T&lt;gr\le T+r</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math>
+lie in the low and high windows respectively, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>−</mo><mi>A</mi><mo>&lt;</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>T</mi><mo>+</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">T-A&lt;2(j-i)&lt;T+A</annotation></semantics></math>.
+But the consecutive even multiples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">(r-1)g,(r+1)g</annotation></semantics></math>
+bracket that open interval. Equal residues would make
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(j-i)</annotation></semantics></math>
+an even multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+impossible. Now (2) applies and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>g</mi><mo>≤</mo><mn>60</mn><msub><mi>s</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">3g\le60s_T</annotation></semantics></math>
+states suffice.</p>
+<h3 id="symmetry-at-every-time">4.3. Symmetry at every time</h3>
+<p><strong>Upper bound.</strong> Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>T</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>2</mn><msub><mi>s</mi><mi>T</mi></msub><mo>+</mo><mn>37</mn></mrow><annotation encoding="application/x-tex">w=\lfloor T/4\rfloor+2s_T+37</annotation></semantics></math>
+and keep
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>t</mi></msub><mo>,</mo><mi>w</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(K_t,w-1)</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">t&lt;36</annotation></semantics></math>
+report exactly. Thereafter report low if four times the stored count is
+less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>5</mn><msub><mi>s</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">t+5s_t</annotation></semantics></math>,
+high otherwise. Saturation cannot change this decision since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>t</mi><mo>+</mo><mn>5</mn><msub><mi>s</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">4(w-1)\ge t+5s_t</annotation></semantics></math>.
+The two windows in (2) are correctly separated because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msub><mi>s</mi><mi>t</mi></msub><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">5s_t\le t</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">t\ge36</annotation></semantics></math>.</p>
+<p><strong>A shifted comparison.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">a\ge1024</annotation></semantics></math>
+and any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>-valued
+function on the nonnegative integers,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><mi>H</mi></msub><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mrow><mn>4</mn><mi>a</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><mi>L</mi></msub><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mrow><mn>4</mn><mi>a</mi></mrow></msub><mo>+</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>4</mn><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+\mathbb E_H F(K_{4a})-\mathbb E_L F(K_{4a}+2a)\le1/4.
+\qquad (5)
+</annotation></semantics></math></p>
+<p>The generating polynomials for four high draws and four low draws
+shifted by two differ, after multiplying by 256, by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>15</mn><mi>z</mi><mo>+</mo><mn>15</mn><msup><mi>z</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(1+3z)^4-z^2(3+z)^4
+=(1-z)^3(1+15z+15z^2+z^3).
+</annotation></semantics></math></p>
+<p>Switch the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+blocks one by one. Among the other blocks at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(a-1)</annotation></semantics></math>
+bits come from a single coin. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>a</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">n=\lfloor a/2\rfloor</annotation></semantics></math>,
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>≤</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3n\le2(a-1)</annotation></semantics></math>
+of those bits to smooth the test; absorb all other independent shifts
+into its average. Interpreting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+as unit translation, (3) bounds each change by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>⋅</mo><mn>4</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>256</mn><msup><mi>b</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>b</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">32\cdot4/(256b^3)=1/(2b^3)</annotation></semantics></math>.
+Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><msqrt><mi>a</mi></msqrt><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">m=\lfloor\sqrt a\rfloor</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>m</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">b=m/2</annotation></semantics></math>.
+This choice satisfies (3) and the sum over the blocks is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>b</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>8</mn><mi>/</mi><mi>m</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">a/(2b^3)\le8/m\le1/4</annotation></semantics></math>.</p>
+<p><strong>Lower bound.</strong> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>≥</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T\ge4(w+D)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>4</mn><msub><mi>s</mi><mi>w</mi></msub><mo>+</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">D=4s_w+1024</annotation></semantics></math>.
+For the collision in (4) choose</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mi>w</mi><mo>+</mo><mi>D</mi></mrow><mi>g</mi></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mn>4</mn><mi>a</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a=g\left\lfloor\frac{w+D}{g}\right\rfloor,\qquad t=4a.
+</annotation></semantics></math></p>
+<p>We have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>+</mo><mi>D</mi><mo>−</mo><mi>g</mi><mo>&lt;</mo><mi>a</mi><mo>≤</mo><mi>w</mi><mo>+</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">w+D-g&lt;a\le w+D</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">a\ge g</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mn>1024</mn></mrow><annotation encoding="application/x-tex">a\ge1024</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>a</mi><mo>≤</mo><msup><mi>D</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">12a\le D^2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">w\le t\le T</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">|k-a|\le D</annotation></semantics></math>,
+one has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">k\ge i</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo>≤</mo><mi>i</mi><mo>+</mo><mi>g</mi><mo>+</mo><mi>t</mi><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">k+2a\le i+g+t-w</annotation></semantics></math>:
+the first follows from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mi>D</mi><mo>&gt;</mo><mi>w</mi><mo>−</mo><mi>g</mi><mo>≥</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">a-D&gt;w-g\ge i</annotation></semantics></math>
+and the second from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mi>w</mi><mo>+</mo><mi>D</mi><mo>−</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">a&gt;w+D-g</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math>
+is a multiple of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+(4) implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>V</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>2</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V_t(k)=V_t(k+2a)</annotation></semantics></math>.
+Extend
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>t</mi></msub><annotation encoding="application/x-tex">V_t</annotation></semantics></math>
+arbitrarily into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+outside the reachable counts for the comparison.</p>
+<p>Under the low coin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mn>4</mn><mi>a</mi></mrow></msub><annotation encoding="application/x-tex">K_{4a}</annotation></semantics></math>
+has mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3a/4</annotation></semantics></math>.
+The expected effect of shifting it by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math>
+on this report is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><msup><mi>D</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">3a/(4D^2)\le1/16</annotation></semantics></math>.
+Combining with (5) gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>t</mi></msub><mo>≤</mo><mn>5</mn><mi>/</mi><mn>16</mn><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\Delta_t\le5/16&lt;1/3</annotation></semantics></math>,
+contradicting (1). Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>&lt;</mo><mn>4</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mn>4</mn><msub><mi>s</mi><mi>w</mi></msub><mo>+</mo><mn>1024</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T&lt;4(w+4s_w+1024)</annotation></semantics></math>,
+which yields the displayed bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">w\le T</annotation></semantics></math>;
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>&gt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">w&gt;T</annotation></semantics></math>
+it is immediate.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The distinction in Theorem 4 concerns what a finite machine can
+implement. The exact posterior remains statistically sufficient for the
+next-bit probability. At fixed width, two different approximations to
+the same posterior can be the price of keeping later updates
+feasible.</p>
+<h2 id="irreversible-writing-capacity-versus-reachability">5.
+Irreversible writing: capacity versus reachability</h2>
+<p>We now replace the unrestricted state update with a specific physical
+rule. The statistical source and the error criterion of Sections 2–4 no
+longer apply. In this model, the prefix that changes future feasibility
+is a set of cells already marked, not a posterior.</p>
+<h3 id="a-query-before-all-writes-are-complete">5.1. A query before all
+writes are complete</h3>
+<p>A world consists of an address
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+in a finite nonempty set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+and a bit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+Every pair must be handled with zero error. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+initially zero cells, exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+are marked before a query and the other
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">H-s</annotation></semantics></math>
+after it. A mark changes a zero to a one permanently. The intermediate
+set is the only visible trace of write order: no record of the sequence
+of writes is available.</p>
+<p>At the query the reader may probe up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
+individual cells nondestructively, then choose at most one environmental
+test. Test
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+returns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">j=x</annotation></semantics></math>,
+and zero otherwise. The reader must immediately report
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+A wrong or omitted test cannot distinguish the two values of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>;
+thus selecting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is necessary and sufficient. Having decoded
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+the reader can reconstruct the deterministic encoder’s intermediate set
+and mark its complement in a single finishing transaction. This assumes
+the plan survives <em>within</em> that transaction. Every world ends at
+the all-ones array.</p>
+<p>In the <strong>batch</strong> model the encoder sees
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+at once and may leave one of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M\ge1</annotation></semantics></math>
+private labels in addition to the marks. In the <strong>serial</strong>
+model
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">X=\{0,1\}^k</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">s=k</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M=1</annotation></semantics></math>.
+Before receiving bit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+the writer may probe the old cells using a decision tree specified by
+the clock. Its leaf gives the two possible cells to mark according to
+the arriving bit. Exactly one fresh mark must be made. All temporary
+information disappears before the next tick. There is no access to old
+outputs, actions, or a remaining-budget counter. The total number of
+writer probes on any execution is bounded by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
+separately from the reader’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>.</p>
+<h3 id="theorem-5.-exact-batch-capacity">Theorem 5. Exact batch
+capacity</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">s\le H</annotation></semantics></math>
+put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n=\min(q,H)</annotation></semantics></math>
+and define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>n</mi><mo>−</mo><mi>H</mi><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munderover><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+V(H,s,q)=\sum_{j=\max(0,n-H+s)}^{\min(n,s)}\binom{n}{j}.
+</annotation></semantics></math></p>
+<p>Batch encoding is feasible exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">s\le H</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|X|\le M V(H,s,q)</annotation></semantics></math>.
+Adaptive probes and a fixed coordinate list give the same optimal
+capacity when the encoder and reader are designed together.</p>
+<p><strong>Proof.</strong> Fix the label. Remove queries of already
+determined cells from each path of the reader’s tree; such a query
+cannot create a distinction. Extend each reached leaf, if necessary, to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+distinct probes along its path by choosing any unprobed coordinates.
+Every address yields a
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+answer string. Equal strings use the same original path and give the
+same decoded address. Every string has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+ones and at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">H-s</annotation></semantics></math>
+zeros, giving the stated upper bound. Conversely, choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+fixed cells. Every counted answer string extends to an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>-set
+by marking enough other cells. Inject the addresses into label–string
+pairs and invert after reading those
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+cells.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>This formula does not replace the reader of an arbitrary existing
+code by a fixed list. Its lower bound chooses the code <em>for</em> the
+list.</p>
+<h3 id="theorem-6.-the-price-of-saving-one-cell">Theorem 6. The price of
+saving one cell</h3>
+<p>For a serial writer with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k&gt;0</annotation></semantics></math>,
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H&lt;2k</annotation></semantics></math>
+feasibility requires</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+W\ge2k-H+1,\qquad q\ge k+1.
+</annotation></semantics></math></p>
+<p>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H=2k-1</annotation></semantics></math>
+feasibility is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">W\ge2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q\ge k+1</annotation></semantics></math>.
+Fixed probe lists at each tick and at the query suffice. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W=0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+the full criterion is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H\ge2k</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">q\ge k</annotation></semantics></math>.</p>
+<p><strong>Reader lower bound.</strong> Every address requires a
+distinct handoff set. Encoding it serially cannot exceed the batch
+capacity. Fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+probes have too few binary answer strings. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">q=k</annotation></semantics></math>,
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H&lt;2k</annotation></semantics></math>
+but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">H\ge k</annotation></semantics></math>,
+the all-zero string cannot occur since fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+cells are unmarked. When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">H&lt;k</annotation></semantics></math>
+there are too few cells to write at all.</p>
+<p><strong>A counting bound on the writer.</strong> A menu is the map
+from the incoming bit to its two candidate marks. On a reachable prefix
+they must be distinct: otherwise two different prefixes would have
+identical boards and could be completed with the same suffix. The same
+argument precludes any such coalescence at a common time.</p>
+<p>Fix some input coordinates to their values on an execution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+leaving the rest free. Call the resulting subcube stable through tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+if all its words use the same menus through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,
+though they need not choose the same marks. In such a subcube, the sets
+of possible marks of different completed ticks are disjoint. Otherwise
+combine the input choices realizing a common mark at two different
+ticks. This is possible in a subcube and would mark a cell twice.</p>
+<p>A probe of a cell on a stable prefix can be made constant by fixing
+at most one old input bit: if the cell can be marked, exactly one
+previous tick can be responsible. Follow the actual branch and continue
+this argument. The cost of stabilizing all menus along an execution is
+thus at most the number of probes on that execution. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>≤</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">f\le W</annotation></semantics></math>
+bits have been fixed, the disjoint possible-mark sets require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mi>f</mi></mrow><annotation encoding="application/x-tex">f+2(k-f)=2k-f</annotation></semantics></math>
+cells. Consequently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>W</mi><mo>≥</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H+W\ge2k</annotation></semantics></math>.
+If equality holds, <em>every</em> fully stable subcube obtained with at
+most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+fixed bits must fix exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
+and its union of possible marks must exhaust all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+cells.</p>
+<p><strong>Why equality fails with a writer probe.</strong> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>+</mo><mi>W</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H+W=2k</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+be the last tick with a nontrivial probe tree. Such a tick has a probe
+at its root on every input, and all subsequent menus are fixed. Choose
+an execution
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+minimizing total probe cost before tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+Stabilize its earlier menus by fixing coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|F|</annotation></semantics></math>
+plus the cost at tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+on <em>any</em> execution is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>,
+by minimality of the prefix cost.</p>
+<p>Continue along
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+through the probes of tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+to a fully stable subcube with fixed coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>⊇</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">G\supseteq F</annotation></semantics></math>.
+Equality forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>G</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>W</mi><mo>&gt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>F</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|G|=W&gt;|F|</annotation></semantics></math>.
+Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>G</mi><mo>\</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">j\in G\setminus F</annotation></semantics></math>;
+it precedes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+since the probes occur before the new bit. Flip only bit
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.
+Before tick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+the boards differ exactly by swapping an old mark
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
+<p>The subcube pinned by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+must use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+somewhere in its union of possible marks. It cannot use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+which is fixed, or at any other earlier tick, by disjointness in the
+larger subcube pinned by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.
+Nor can a later tick offer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>,
+since its menu is fixed and would permit a duplicate on a continuation
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.
+Thus the
+tick-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+menu on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+offers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.</p>
+<p>Now stabilize the branch through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+starting with the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>.
+Its fully stable subcube must pin
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>:
+otherwise it contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+and the common menu at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+would permit rewriting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.
+Interchanging the two branches shows that the menu on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+offers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+Choose the respective incoming bits at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+that add the opposite marks. The two boards now coincide despite
+different prefixes, an impossibility. This proves strictness. If no
+writer tree probes, the empty fixed set already forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H\ge2k</annotation></semantics></math>.</p>
+<p><strong>Constructions.</strong> With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">H\ge2k</annotation></semantics></math>
+assign a disjoint pair to each bit, mark one cell according to that bit,
+and read one cell per pair. To save a cell, first encode three bits in
+five cells numbered
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>.
+The first bit chooses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>;
+the second chooses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.
+Before the third bit, probe
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.
+For a zero mark
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>;
+for a one use the second column below. The handoff sets are written as
+strings of cell indices.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">First two bits</th>
+<th style="text-align: center;">Extra mark on 1</th>
+<th style="text-align: center;">Set on 0</th>
+<th style="text-align: center;">Set on 1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">00</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">024</td>
+<td style="text-align: center;">012</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">01</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">034</td>
+<td style="text-align: center;">023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;">123</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">134</td>
+<td style="text-align: center;">013</td>
+</tr>
+</tbody>
+</table>
+<p>The restrictions of the eight sets to cells
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0,1,2,3</annotation></semantics></math>
+are distinct. Append one pair for each of the remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k-3</annotation></semantics></math>
+bits. This uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math>
+cells, two writer probes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math>
+reader probes. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=1,2</annotation></semantics></math>
+the layer of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-sets
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-1</annotation></semantics></math>
+cells has fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>k</mi></msup><annotation encoding="application/x-tex">2^k</annotation></semantics></math>
+members. The lower bounds and constructions give all the stated
+equivalences.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<h3 id="a-failure-that-no-number-of-probes-can-repair">A failure that no
+number of probes can repair</h3>
+<p>On the first tick only two possible marks can be chosen, no matter
+how many times the empty array is inspected. Every handoff set must
+contain one of them. Hence for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">H\ge2</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>H</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>H</mi><mo>−</mo><mn>2</mn></mrow><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+2^k\le \binom Hk-\binom{H-2}k.
+</annotation></semantics></math></p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>18</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">H=18,k=13</annotation></semantics></math>
+the full layer has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>568</mn></mrow><annotation encoding="application/x-tex">8,568</annotation></semantics></math>
+sets for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>192</mn></mrow><annotation encoding="application/x-tex">8,192</annotation></semantics></math>
+addresses, sufficient in batch with full reading. The serial writer
+loses at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>560</mn><annotation encoding="application/x-tex">560</annotation></semantics></math>
+sets and has at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>,</mo><mn>008</mn></mrow><annotation encoding="application/x-tex">8,008</annotation></semantics></math>.
+Even unrestricted readback cannot supply the future input that was
+unavailable at the first commitment.</p>
+<h2 id="interpretation-and-scope">6. Interpretation and scope</h2>
+<p>The prediction and writing examples obstruct two different shortcuts.
+In the prediction problem, a small family of current reports need not be
+closed under future observations. The clipped score supplies exactly the
+distinctions that future histories can still expose. In the writing
+problem, a large enough family of distinguishable handoff sets need not
+be reachable by a legal sequence of choices. In both cases a
+construction has to specify what the writer can see at each step.</p>
+<p>The numerical results are specific to their interfaces. The predictor
+is deterministic, its clock is public, and the mean criterion uses the
+true source weights. The symmetric reporting conditions are additional
+constraints, not assumptions on all estimators. The board model charges
+only cell probes and marks, assumes zero error, and permits temporary
+computation within a transaction. It gives no general optimal region for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">H&lt;2k-1</annotation></semantics></math>,
+no conversion from probe counts to joules, and no universal resource law
+for arbitrary partially observed systems.</p>
+<h3 id="what-changes-if-time-or-randomness-is-part-of-the-interface">6.1.
+What changes if time or randomness is part of the interface?</h3>
+<p>We quote three comparisons from companion studies. Their proofs use
+different models and are not consequences of Theorem 1. In the first
+experiment [7,8], a scalar starts at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math>.
+The writer sees only the successive input letters, which act by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>a</mi><msup><mi>x</mi><mi>p</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>a</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>+</mo><mi>η</mi><mo stretchy="false" form="postfix">}</mo><mo>;</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mi>p</mi></msup><mi>/</mi><mn>2</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mi>p</mi></mrow></msup><mo>,</mo><mspace width="1.0em"></mspace><mi>i</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_a(x)=x(1+a x^p)^{-1/p},\quad a\in\{1,1+\eta\};
+\qquad B_i(x)=(x^p/2+(1+i)/4)^{1/p},\quad i=0,1.
+</annotation></semantics></math></p>
+<p>Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p\ge2</annotation></semantics></math>
+is an integer,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>η</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le\eta\le1</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\delta&lt;1</annotation></semantics></math>.
+After any finite word the agent chooses a unit direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>,
+observes one sign
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,
+retains one of two names and then learns which of two independent fair
+signs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mn>1</mn></msub><mo>,</mo><msub><mi>Y</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y=(Y_1,Y_2)</annotation></semantics></math>
+to estimate. The query is independent and uniform. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>4</mn><mi>/</mi><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">v=(3/5,4/5)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mn>4</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(x)=(4-x^2,4x)/(4+x^2)</annotation></semantics></math>,
+the observation law is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>=</mo><mi>z</mi><mo>∣</mo><mi>x</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac displaystyle="false"><mi>z</mi><mn>4</mn></mfrac><mo stretchy="false" form="prefix">⟨</mo><mi>u</mi><mo>,</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="false" form="prefix">⟨</mo><mi>v</mi><mo>,</mo><mi>Y</mi><mo stretchy="false" form="postfix">⟩</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Pr(Z=z\mid x,Y,u)=\tfrac12\left(1+\tfrac{z}{4}\langle u,V(x)\rangle\langle v,Y\rangle\right).
+</annotation></semantics></math></p>
+<p>The allowed conditional mean squared loss is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mi>/</mi><mn>32</mn><mo>+</mo><msup><mi>δ</mi><mn>2</mn></msup><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">31/32+\delta^2/32</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mi>/</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">31/32</annotation></semantics></math>
+is the optimum with the full word but the same sensor. One-time
+compression costs order
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>δ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\delta^{-1}</annotation></semantics></math>
+names. A deterministic writer observing time modulo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P\ge1</annotation></semantics></math>
+instead needs</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>P</mi></msub><mo>=</mo><msub><mi>Θ</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>δ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>η</mi><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>δ</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><mo>+</mo><msup><mi>δ</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><mi>/</mi><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+M_P=\Theta_p\left(\delta^{-1}+\eta^{p-1}\delta^{-p}+\delta^{-p}/P\right)
+</annotation></semantics></math></p>
+<p>pre-read names. Only the final term is due to clock wraparound.
+Indeed, each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math>
+increments
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><annotation encoding="application/x-tex">x^{-p}</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>:
+a clock supplies elapsed steps, but not which increments were larger.
+The finite bounds underlying this formula are kernel-checked in [8].</p>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta=0</annotation></semantics></math>
+without a clock, fixed stochastic write matrices with fresh private
+randomness require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Θ</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>δ</mi><mrow><mi>−</mi><mn>2</mn><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta_p(\delta^{-2p/(p+2)})</annotation></semantics></math>
+names when risk averages over writes at each fixed word [9]. Requiring a
+positive probability that a single random tape succeeds at every
+stopping word instead costs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Θ</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>δ</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Theta_p(\delta^{-p})</annotation></semantics></math>.
+An intermediate requirement [10] fixes an input of length at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>≥</mo><msup><mi>δ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">H\ge\delta^{-1}</annotation></semantics></math>
+in advance, then bounds the probability of <em>any</em> violating prefix
+on its realized write path by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\alpha\in(0,1/2]</annotation></semantics></math>,
+uniformly over inputs. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mi>δ</mi><mrow><mi>−</mi><mn>2</mn><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">S=\delta^{-2p/(p+2)}</annotation></semantics></math>
+the resulting order is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Θ</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">{</mo><mi>H</mi><mo>,</mo><mspace width="0.222em"></mspace><msup><mi>δ</mi><mrow><mi>−</mi><mi>p</mi></mrow></msup><mo>,</mo><mspace width="0.222em"></mspace><mi>S</mi><msup><mrow><mo stretchy="true" form="prefix">[</mo><mo>ln</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mi>H</mi><mi>/</mi><mi>S</mi></mrow><mi>α</mi></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Theta_p\left(\min\left\{H,\ \delta^{-p},\
+S\left[\ln\frac{2+H/S}{\alpha}\right]^{p/(p+2)}\right\}\right).
+</annotation></semantics></math></p>
+<p>The scale inequalities in [10] have formal proofs; their asymptotic
+inversion is written. None of these averages is the source average used
+in Theorem 2.</p>
+<p>A different fixed-length binary task [11] draws a fresh whole
+transition table independently at each tick and shares that table across
+all counterfactual inputs. For each integer
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k\ge0</annotation></semantics></math>
+there exists a task and width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+achieving simultaneous success above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99\%</annotation></semantics></math>,
+whereas every exact autonomous deterministic machine needs at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W+k+1</annotation></semantics></math>
+states. The construction itself admits a deterministic solution with
+fewer than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>W</mi></mrow><annotation encoding="application/x-tex">2W</annotation></semantics></math>
+states. Thus its unbounded additive separation concerns <em>names</em>,
+not bits. Fixing a successful sequence of tables gives a clocked
+program, not necessarily one autonomous table.</p>
+<h2 id="verification-and-reproducibility">7. Verification and
+reproducibility</h2>
+<p>The archived formal developments [5,6] contain the following checks.
+Module and declaration counts include auxiliary lemmas and aggregate
+statements. This manuscript restates the mathematics; the prose, the
+external references and the correspondence between the English text and
+the formal statements are not themselves kernel-checked.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Claim</th>
+<th style="text-align: left;">Formal evidence in the pinned
+packages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rank, cuts, peak, snapshot and mean
+widths</td>
+<td style="text-align: left;">[5] <code>blind_result</code> in
+<code>CoinAll</code>; <code>CoinFinite</code>, <code>CoinSchedule</code>
+and <code>CoinThird</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stopping and learning</td>
+<td style="text-align: left;">[5] <code>CoinStart</code>,
+<code>CoinLearn</code>, <code>CoinExcursion</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Posterior symmetry</td>
+<td style="text-align: left;">[5] <code>CoinTerminal</code> and
+<code>CoinAlong</code> give finite inequalities; asymptotic notation
+follows on paper</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Capacity and serial probes</td>
+<td style="text-align: left;">[6] <code>Packing</code>,
+<code>Strict</code>, <code>OneSaved</code> and <code>Shadow</code></td>
+</tr>
+</tbody>
+</table>
+<p>The prediction archive records 51 Lean modules and 311 named
+statements, plus independent exact-arithmetic checks including all 1,024
+three-step two-state write tables. The writing archive records 17 Lean
+modules and 105 named statements. Its CPU audit includes 329,200
+adaptive-reader subproblems and 9,217 fixed probe lists. These finite
+checks supplement the proofs; they are not extrapolations to arbitrary
+horizons.</p>
+<p>Both archives use Lean 4.36.0 and prebuilt mathlib at
+<code>fc4f59e</code>, with trust level zero, warnings treated as errors,
+kernel replay and axiom reports. Each archive has its own manifest and
+must be obtained at its own commit. From the respective source
+directories, with <code>M2_TOOLS</code> set to the toolchain root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prediction: CPU-only check, then full verification</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verify.sh <span class="at">--cpu</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verify.sh</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Write order: CPU-only check, then full verification</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> checks.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> replay.sh</span></code></pre></div>
+<p>Only the verification records in the archived packages are reported
+here. The scripts and the Markdown explanations are not certified by the
+Lean proofs.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>M. L. Littman, R. S. Sutton and S. Singh. <a href="https://papers.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf">Predictive
+Representations of State</a>. <em>Advances in Neural Information
+Processing Systems</em> 14, 2001.</li>
+<li>T. M. Cover. <a href="https://isl.stanford.edu/~cover/papers/paper014.pdf">Hypothesis
+Testing with Finite Statistics</a>. <em>Annals of Mathematical
+Statistics</em> 40(3), 828–835, 1969.</li>
+<li>J. Koplowitz. <a href="https://doi.org/10.1109/TIT.1975.1055332">Necessary and Sufficient
+Memory Size for m-Hypothesis Testing</a>. <em>IEEE Transactions on
+Information Theory</em> 21(1), 44–46, 1975.</li>
+<li>R. L. Rivest and A. Shamir. <a href="https://people.csail.mit.edu/rivest/pubs/RS82c.pdf">How to Reuse a
+“Write-Once” Memory</a>. <em>Information and Control</em> 55, 1–19,
+1982.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/tree/ea2aa3537e4581c8106fed858df63c593bce93ff/research/causal-coin-blind">Hidden-coin
+prediction: models, proofs and replay</a>, commit <code>ea2aa353</code>.
+<a href="https://github.com/20171806011/EM-FloatFormer/blob/ea2aa3537e4581c8106fed858df63c593bce93ff/research/causal-coin-blind/LIMITS.md">Coverage</a>
+and <a href="https://github.com/20171806011/EM-FloatFormer/blob/ea2aa3537e4581c8106fed858df63c593bce93ff/research/causal-coin-blind/CHECKS.md">verification
+records</a>.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/tree/aa6b2eefa77ddbeef46957d425786f3696019e0e/research/causal-write-order">Write
+order as address memory</a>, commit <code>aa6b2eef</code>. <a href="https://github.com/20171806011/EM-FloatFormer/blob/aa6b2eefa77ddbeef46957d425786f3696019e0e/research/causal-write-order/AUDIT.md">Proof
+and audit notes</a>.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/blob/2c85e822d3a56c36265c9af18972fe38d59b597d/research/causal-marginal-memory/README.md">Marginal
+analytic memory</a>, commit <code>2c85e822</code>.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/blob/2d33f285c9cb381783b36f4a3e80346ea1d7d511/research/causal-cyclic-clock-memory/README.md">Cyclic
+clocks and one noisy read</a>, commit <code>2d33f285</code>.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/blob/69cfe568c12b8a07a64a4dfca526207d8a9cb24a/research/causal-private-write-memory/README.md">Private
+random writes</a>, commit <code>69cfe568</code>.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/blob/cd25047569356f589c3396b8eb2c7f2e9d9ff612/research/causal-finite-horizon-memory/README.md">Finite-horizon
+uniform conditional risk</a>, commit <code>cd250475</code>.</li>
+<li>EM-FloatFormer. <a href="https://github.com/20171806011/EM-FloatFormer/blob/cc6c85d05fd7905dd53c1e04f9c40a6a4e92e5c5/research/causal-global-tape-amplification/README.md">Simultaneous
+success with fresh transition tables</a>, commit
+<code>cc6c85d0</code>.</li>
+</ol>
+</body>
+</html>

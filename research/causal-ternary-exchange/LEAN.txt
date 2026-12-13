@@ -1,0 +1,207 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Tri.size_limit' depends on axioms: [propext, Quot.sound]
+'Tri.top_mem' depends on axioms: [propext]
+'Tri.le_top' depends on axioms: [propext]
+'Tri.top_mono' depends on axioms: [propext]
+'Tri.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.total_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.top_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.trial_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.direct_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.pre_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.see_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tree
+Tree checked, exit 0
+'Tri.rule_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.reach_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.rule_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Legal
+Legal checked, exit 0
+'Tri.mix_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.mix_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.seen_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.seen_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.single_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.single_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.first_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.pre_dominates' depends on axioms: [propext]
+'Tri.post_dominates' depends on axioms: [propext, Quot.sound]
+replaying Single
+Single checked, exit 0
+'Tri.trial_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.expected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.direct_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.trial_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.switch_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Freedom
+Freedom checked, exit 0
+'Tri.check_zero' depends on axioms: [propext]
+'Tri.check_one' depends on axioms: [propext]
+'Tri.check_two' depends on axioms: [propext]
+'Tri.layer' depends on axioms: [propext, Quot.sound]
+'Tri.lift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.three_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.root_grid' depends on axioms: [propext]
+'Tri.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bounds
+Bounds checked, exit 0
+'Tri.depth_one' depends on axioms: [propext]
+'Tri.depth_two' depends on axioms: [propext]
+'Tri.cobalt_counts' depends on axioms: [propext]
+'Tri.amber_counts' depends on axioms: [propext]
+'Tri.left_counts' depends on axioms: [propext]
+'Tri.middle_counts' depends on axioms: [propext]
+'Tri.right_counts' depends on axioms: [propext]
+'Tri.single_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.early_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.four_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.four_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Witness
+Witness checked, exit 0
+'Tri.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.regret_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.late_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.dual_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.late_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.mix_late_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.mix_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.early_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.early_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Regret
+Regret checked, exit 0
+'Tri.row_check' depends on axioms: [propext]
+'Tri.root_check' depends on axioms: [propext]
+'Tri.row_audit' depends on axioms: [propext, Quot.sound]
+'Tri.root_audit' depends on axioms: [propext, Quot.sound]
+'Tri.post_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Ledger
+Ledger checked, exit 0
+'Tri.quad_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cubic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.quad_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.route_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.route_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.single_face' depends on axioms: [propext, Quot.sound]
+'Tri.exact_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.child_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bernstein
+Bernstein checked, exit 0
+'Tri.remaining_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.remaining_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.hold_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.aim_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.aim_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.two_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.forced_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Routes
+Routes checked, exit 0
+'Tri.use_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.chosen_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.post_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.main_polys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.phase_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.low_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.high_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PostTwo
+PostTwo checked, exit 0
+'Tri.free_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.eval20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.eval11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.eval02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.face_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.free_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.counts_small' depends on axioms: [propext]
+'Tri.pre_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.post_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Examples
+Examples checked, exit 0
+'Tri.cobalt_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cobalt_pre2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.trial_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.shift_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cobalt_inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cobalt_post2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cobalt_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.amber_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cobalt
+Cobalt checked, exit 0
+'Tri.no_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.shared_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.mixed_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cobalt_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.conflict_at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.three_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.four_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.below_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Transition
+Transition checked, exit 0
+'Tri.shallow_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.shallow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.shared_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.shared_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.first_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Shallow
+Shallow checked, exit 0
+'Tri.third_grid' depends on axioms: [propext]
+'Tri.fourth_grid' depends on axioms: [propext]
+'Tri.layer_three' depends on axioms: [propext, Quot.sound]
+'Tri.layer_four' depends on axioms: [propext, Quot.sound]
+'Tri.cubic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Layers
+Layers checked, exit 0
+'Tri.quart_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.cubic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.route_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.four_full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.pad_mass' depends on axioms: [propext]
+'Tri.pad_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Plateau
+Plateau checked, exit 0
+'Tri.second_grid3' depends on axioms: [propext]
+'Tri.second_grid4' depends on axioms: [propext]
+'Tri.second_three' depends on axioms: [propext, Quot.sound]
+'Tri.second_four' depends on axioms: [propext, Quot.sound]
+'Tri.second_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.pre_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.second_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TwoLayers
+TwoLayers checked, exit 0
+'Tri.second_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.block_counts' depends on axioms: [propext]
+'Tri.block_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.block_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.block_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.left_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.double_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.double_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TwoTrees
+TwoTrees checked, exit 0
+'Tri.twin_counts' depends on axioms: [propext]
+'Tri.other_counts' depends on axioms: [propext]
+'Tri.other_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.twin_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.twins_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.twin_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.double_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.task_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.marginal_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Twin
+Twin checked, exit 0
+'Tri.forecast_F1_F2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.forecast_F3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.forecast_F4_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.marginal_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.forecast_F5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tri.equal_not_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Replay
+Replay checked, exit 0
+163 named declarations checked.

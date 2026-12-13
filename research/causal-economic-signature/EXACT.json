@@ -1,0 +1,232 @@
+{
+  "archives": [
+    {
+      "addresses": 4,
+      "block": 2,
+      "classes": 2,
+      "counts": {
+        "dense": {
+          "dp_states": [
+            7,
+            13
+          ],
+          "histories": 8,
+          "maximal_service_sets": [
+            6,
+            12
+          ],
+          "width": [
+            2,
+            4
+          ]
+        },
+        "sparse": {
+          "dp_states": [
+            7,
+            3
+          ],
+          "histories": 4,
+          "maximal_service_sets": [
+            6,
+            2
+          ],
+          "width": [
+            2,
+            2
+          ]
+        }
+      },
+      "deletion_tests": 5,
+      "witness_subsets": 16
+    },
+    {
+      "addresses": 6,
+      "block": 3,
+      "classes": 2,
+      "counts": {
+        "dense": {
+          "dp_states": [
+            22,
+            43
+          ],
+          "histories": 12,
+          "maximal_service_sets": [
+            20,
+            40
+          ],
+          "width": [
+            2,
+            4
+          ]
+        },
+        "sparse": {
+          "dp_states": [
+            22,
+            3
+          ],
+          "histories": 6,
+          "maximal_service_sets": [
+            20,
+            2
+          ],
+          "width": [
+            2,
+            2
+          ]
+        }
+      },
+      "deletion_tests": 22,
+      "witness_subsets": 64
+    },
+    {
+      "addresses": 6,
+      "block": 2,
+      "classes": 3,
+      "counts": {
+        "dense": {
+          "dp_states": [
+            20,
+            58
+          ],
+          "histories": 18,
+          "maximal_service_sets": [
+            15,
+            45
+          ],
+          "width": [
+            3,
+            9
+          ]
+        },
+        "sparse": {
+          "dp_states": [
+            20,
+            4
+          ],
+          "histories": 6,
+          "maximal_service_sets": [
+            15,
+            3
+          ],
+          "width": [
+            3,
+            3
+          ]
+        }
+      },
+      "deletion_tests": 42,
+      "witness_subsets": 64
+    },
+    {
+      "addresses": 8,
+      "block": 2,
+      "classes": 4,
+      "counts": {
+        "dense": {
+          "dp_states": [
+            54,
+            213
+          ],
+          "histories": 32,
+          "maximal_service_sets": [
+            28,
+            112
+          ],
+          "width": [
+            4,
+            16
+          ]
+        },
+        "sparse": {
+          "dp_states": [
+            54,
+            5
+          ],
+          "histories": 8,
+          "maximal_service_sets": [
+            28,
+            4
+          ],
+          "width": [
+            4,
+            4
+          ]
+        }
+      },
+      "deletion_tests": 219,
+      "witness_subsets": 256
+    }
+  ],
+  "markets": {
+    "child_cap": {
+      "histories": 18,
+      "off_basis_value_checks": 1440,
+      "pairs": 171,
+      "plans_per_history": 19,
+      "profiles": 18,
+      "stop_purchase_ties": 0
+    },
+    "dead_children": {
+      "histories": 18,
+      "off_basis_value_checks": 1440,
+      "pairs": 171,
+      "plans_per_history": 19,
+      "profiles": 1,
+      "stop_purchase_ties": 0
+    },
+    "mixed": {
+      "histories": 18,
+      "off_basis_value_checks": 1440,
+      "pairs": 171,
+      "plans_per_history": 19,
+      "profiles": 9,
+      "stop_purchase_ties": 0
+    },
+    "negative_parent": {
+      "histories": 18,
+      "off_basis_value_checks": 1440,
+      "pairs": 171,
+      "plans_per_history": 19,
+      "profiles": 1,
+      "stop_purchase_ties": 0
+    },
+    "two_live": {
+      "histories": 18,
+      "off_basis_value_checks": 1440,
+      "pairs": 171,
+      "plans_per_history": 19,
+      "profiles": 9,
+      "stop_purchase_ties": 28
+    },
+    "zero_parent": {
+      "histories": 18,
+      "off_basis_value_checks": 1440,
+      "pairs": 171,
+      "plans_per_history": 19,
+      "profiles": 1,
+      "stop_purchase_ties": 414
+    }
+  },
+  "packet": {
+    "fair_pay": [
+      "1/180",
+      "1/180"
+    ],
+    "half_sum_lower": "1/180",
+    "individual_optima": [
+      "1/4",
+      "43/180"
+    ],
+    "mean_Brier_after_packet": "11/60",
+    "parameters": [
+      "-1",
+      "-1/2",
+      "0",
+      "1/2",
+      "1"
+    ],
+    "plans": 513,
+    "pure_regret": "1/90",
+    "two_row_small_checks": 5832
+  }
+}

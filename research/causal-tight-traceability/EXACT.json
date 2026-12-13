@@ -1,0 +1,72 @@
+{
+  "fresh_slices": {
+    "all_effective_slices": 32768,
+    "coordinate_permutations": {
+      "0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "1": [
+        5,
+        1,
+        3,
+        2,
+        4,
+        0
+      ]
+    },
+    "opposite_pair_tests": 896,
+    "raw_address_swaps": 96
+  },
+  "ledgers": [
+    {
+      "available_edges": 0,
+      "covered_worlds": 4,
+      "degree_histogram": {
+        "0": 4
+      },
+      "marginal_constraints": 16,
+      "mixed": false,
+      "n": 1,
+      "r": 1,
+      "raw_audits": 16,
+      "uncovered_worlds": 4
+    },
+    {
+      "available_edges": 24576,
+      "covered_worlds": 2048,
+      "degree_histogram": {
+        "0": 12288,
+        "2": 24576
+      },
+      "marginal_constraints": 98304,
+      "mixed": false,
+      "n": 6,
+      "r": 2,
+      "raw_audits": 466944,
+      "uncovered_worlds": 6144
+    },
+    {
+      "available_edges": 86016,
+      "covered_worlds": 4096,
+      "degree_histogram": {
+        "0": 28672,
+        "1": 172032
+      },
+      "marginal_constraints": 458752,
+      "mixed": true,
+      "n": 7,
+      "r": 1,
+      "raw_audits": 1662976,
+      "uncovered_worlds": 28672
+    }
+  ],
+  "two_window": {
+    "ordered_tables": 1296,
+    "tight_and_works": 36
+  }
+}

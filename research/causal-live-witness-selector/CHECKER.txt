@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Stream: 10 axiom reports, leanchecker returned 0
+Conflict: 3 axiom reports, leanchecker returned 0
+Chains: 6 axiom reports, leanchecker returned 0
+Reserve: 6 axiom reports, leanchecker returned 0
+PairMachine: 5 axiom reports, leanchecker returned 0
+PairUpper: 3 axiom reports, leanchecker returned 0
+FinalCut: 6 axiom reports, leanchecker returned 0
+Gap: 7 axiom reports, leanchecker returned 0
+Tiny: 6 axiom reports, leanchecker returned 0

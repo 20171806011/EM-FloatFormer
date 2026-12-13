@@ -1,0 +1,660 @@
+{
+  "clause_tables": {
+    "empty_clause": 15039,
+    "live_unsatisfiable": 6826,
+    "satisfiable": 47831,
+    "tables": 69696
+  },
+  "constructive": {
+    "by_size": [
+      {
+        "horizon": 9,
+        "k": 2,
+        "worst_reads": {
+          "adaptive": 4,
+          "extra": 4,
+          "fixed": 7,
+          "repair": 4
+        }
+      },
+      {
+        "horizon": 14,
+        "k": 3,
+        "worst_reads": {
+          "adaptive": 5,
+          "extra": 5,
+          "fixed": 12,
+          "repair": 5
+        }
+      },
+      {
+        "horizon": 23,
+        "k": 4,
+        "worst_reads": {
+          "adaptive": 6,
+          "extra": 6,
+          "fixed": 21,
+          "repair": 6
+        }
+      },
+      {
+        "horizon": 40,
+        "k": 5,
+        "worst_reads": {
+          "adaptive": 7,
+          "extra": 7,
+          "fixed": 38,
+          "repair": 7
+        }
+      },
+      {
+        "horizon": 73,
+        "k": 6,
+        "worst_reads": {
+          "adaptive": 8,
+          "extra": 8,
+          "fixed": 71,
+          "repair": 8
+        }
+      },
+      {
+        "horizon": 138,
+        "k": 7,
+        "worst_reads": {
+          "adaptive": 9,
+          "extra": 9,
+          "fixed": 136,
+          "repair": 9
+        }
+      },
+      {
+        "horizon": 267,
+        "k": 8,
+        "worst_reads": {
+          "adaptive": 10,
+          "extra": 10,
+          "fixed": 265,
+          "repair": 10
+        }
+      },
+      {
+        "horizon": 524,
+        "k": 9,
+        "worst_reads": {
+          "adaptive": 11,
+          "extra": 11,
+          "fixed": 522,
+          "repair": 11
+        }
+      }
+    ],
+    "traces": 16320
+  },
+  "examples": [
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        null,
+        null,
+        null
+      ],
+      "case": "absent",
+      "k": 0,
+      "menus": [],
+      "one_extra_write": [
+        2,
+        2,
+        2
+      ],
+      "terminal": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        null,
+        null,
+        null
+      ],
+      "case": "absent",
+      "k": 1,
+      "menus": [],
+      "one_extra_write": [
+        3,
+        3,
+        3
+      ],
+      "terminal": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        null,
+        null,
+        null
+      ],
+      "case": "absent",
+      "k": 2,
+      "menus": [],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        null,
+        null,
+        null
+      ],
+      "case": "absent",
+      "k": 3,
+      "menus": [],
+      "one_extra_write": [
+        5,
+        5,
+        5
+      ],
+      "terminal": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        null,
+        null,
+        null
+      ],
+      "case": "blank1",
+      "k": 2,
+      "menus": [
+        []
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        null,
+        null,
+        null
+      ],
+      "case": "blank2",
+      "k": 2,
+      "menus": [
+        [],
+        []
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "blank3",
+      "k": 2,
+      "menus": [
+        [],
+        [],
+        []
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        4,
+        4,
+        7
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "repeat",
+      "k": 2,
+      "menus": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          1,
+          2,
+          4,
+          8
+        ]
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        4,
+        null,
+        null
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "clash",
+      "k": 2,
+      "menus": [
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [],
+        [],
+        []
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        4,
+        4,
+        7
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "staggered",
+      "k": 2,
+      "menus": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        null,
+        null,
+        null
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "incomplete",
+      "k": 2,
+      "menus": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        4,
+        4,
+        6
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "overlap",
+      "k": 2,
+      "menus": [
+        [
+          9,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          3,
+          12
+        ]
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        4,
+        null,
+        null
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "four clauses, two contradictory units",
+      "k": 2,
+      "menus": [
+        [
+          5,
+          10
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        4,
+        4,
+        5
+      ],
+      "L1": [
+        4,
+        4,
+        4
+      ],
+      "case": "four clauses, compatible",
+      "k": 2,
+      "menus": [
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          0
+        ]
+      ],
+      "one_extra_write": [
+        4,
+        4,
+        4
+      ],
+      "terminal": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "L0": [
+        5,
+        null,
+        null
+      ],
+      "L1": [
+        5,
+        5,
+        5
+      ],
+      "case": "clash",
+      "k": 3,
+      "menus": [
+        [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        [],
+        []
+      ],
+      "one_extra_write": [
+        5,
+        5,
+        5
+      ],
+      "terminal": [
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "L0": [
+        5,
+        5,
+        6
+      ],
+      "L1": [
+        5,
+        5,
+        5
+      ],
+      "case": "two blocks",
+      "k": 3,
+      "menus": [
+        [
+          15
+        ],
+        [],
+        [
+          240
+        ]
+      ],
+      "one_extra_write": [
+        5,
+        5,
+        5
+      ],
+      "terminal": [
+        5,
+        5,
+        5
+      ]
+    }
+  ],
+  "family": {
+    "histogram": {
+      "0:[2, 2, 2]": 70,
+      "0:[3, 3, 3]": 3784,
+      "0:[3, 3, 4]": 396,
+      "0:[3, None, None]": 34,
+      "0:[None, None, None]": 170,
+      "1:[2, 2, 2]": 78,
+      "1:[3, 3, 3]": 4296,
+      "1:[3, 3, 4]": 28,
+      "1:[3, None, None]": 10,
+      "1:[None, None, None]": 42,
+      "4:[2, 2, 2]": 78,
+      "4:[None, None, None]": 7,
+      "5:[3, 3, 3]": 4296,
+      "5:[3, 3, 4]": 28,
+      "5:[3, None, None]": 10,
+      "5:[None, None, None]": 35
+    },
+    "individual_minima": 40086,
+    "instances": 4454,
+    "triples_compared": 13362
+  },
+  "generic": {
+    "boundary_smoke_tests": 3,
+    "comparisons": 117003,
+    "exhaustive_min_read_histogram": {
+      "0": 8768,
+      "1": 48576,
+      "2": 32880,
+      "impossible": 26776
+    }
+  },
+  "impossible": "null",
+  "order": [
+    "adaptive",
+    "installed_plus_skip",
+    "fixed"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "allocation": [
+    {
+      "activations": 4,
+      "fee": "0",
+      "profit": "9/250"
+    },
+    {
+      "activations": 4,
+      "fee": "1/100",
+      "profit": "13/500"
+    },
+    {
+      "activations": 2,
+      "fee": "1/40",
+      "profit": "97/6640"
+    },
+    {
+      "activations": 1,
+      "fee": "1/25",
+      "profit": "49/6350"
+    },
+    {
+      "activations": 1,
+      "fee": "1/17",
+      "profit": "13/4318"
+    },
+    {
+      "activations": 0,
+      "fee": "1/12",
+      "profit": "0"
+    }
+  ],
+  "contrast": [
+    {
+      "activations": 0,
+      "cutoff": "0",
+      "fee": "1/6",
+      "improvement_at_free_keys": "0",
+      "rho": "0"
+    },
+    {
+      "activations": 0,
+      "cutoff": "3/19",
+      "fee": "1/6",
+      "improvement_at_free_keys": "0",
+      "rho": "1/4"
+    },
+    {
+      "activations": 1,
+      "cutoff": "1/5",
+      "fee": "1/6",
+      "improvement_at_free_keys": "1/60",
+      "rho": "1/2"
+    }
+  ],
+  "frontier": {
+    "cutoffs": 240,
+    "exact_activation_values": 1000,
+    "fee_maxima": 1440,
+    "unlabeled_partitions": 137832
+  },
+  "labelled": {
+    "assignments": 810432,
+    "equalized_partitions": 53
+  },
+  "strategies": {
+    "checked": 3168,
+    "many_extra_bypass": 768,
+    "many_extra_paid": 1024,
+    "one_extra_bypass": 384,
+    "one_extra_paid": 288,
+    "root_stop": 704
+  }
+}
