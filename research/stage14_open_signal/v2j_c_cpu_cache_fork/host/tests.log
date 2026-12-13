@@ -1,0 +1,26 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+test_alias_view (__main__.Negative.test_alias_view) ... ok
+test_bad_masks (__main__.Negative.test_bad_masks) ... ok
+test_cursor_rejected (__main__.Negative.test_cursor_rejected) ... ok
+test_cuts_never_enter_physics_or_W (__main__.Negative.test_cuts_never_enter_physics_or_W) ... ok
+test_file_hash_tamper (__main__.Negative.test_file_hash_tamper) ... ok
+test_guards (__main__.Negative.test_guards) ... ok
+test_kv_tamper (__main__.Negative.test_kv_tamper) ... ok
+test_missing_auth (__main__.Negative.test_missing_auth) ... ok
+test_missing_recurrence (__main__.Negative.test_missing_recurrence) ... ok
+test_missing_snapshot (__main__.Negative.test_missing_snapshot) ... ok
+test_mocked_32_layer_topology_and_late_fault (__main__.Negative.test_mocked_32_layer_topology_and_late_fault) ... ok
+test_no_accidental_binding (__main__.Negative.test_no_accidental_binding) ... ok
+test_no_query_features (__main__.Negative.test_no_query_features) ... ok
+test_no_weak_weight_pins (__main__.Negative.test_no_weak_weight_pins) ... ok
+test_nonfinite_state (__main__.Negative.test_nonfinite_state) ... ok
+test_poison_clone (__main__.Negative.test_poison_clone) ... ok
+test_poison_drop_vs_observed_silence (__main__.Negative.test_poison_drop_vs_observed_silence) ... ok
+test_shallow_copy (__main__.Negative.test_shallow_copy) ... ok
+test_state_flag_mismatch (__main__.Negative.test_state_flag_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 7.549s
+
+OK
