@@ -1,0 +1,9 @@
+Serial 1,4,8,16 CPU replay, exit code 1. Exact selected lines; paths and unrelated frames omitted.
+profiles 0 calls 26
+profiles 1 calls 130
+profiles 2 calls 234
+profiles 3 calls 338
+    grad,bwd=measured(lambda:self.backward(p),self.d)
+    grad,bwd=measured(lambda:self.backward(p),self.d)
+    y=self.invoke(self.embeds(prefix,self.q[1]),use_cache=False)[0]
+RuntimeError: [enforce fail at alloc_cpu.cpp:127] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 19056640 bytes. Error code 12 (Cannot allocate memory)
