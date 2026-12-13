@@ -1,0 +1,148 @@
+{
+  "budget": {
+    "modular": 206,
+    "plain_grid": 418,
+    "small_M": 240,
+    "tested": 8640
+  },
+  "finite": {
+    "colorings": 16739,
+    "randomized_terminal_tables": 4500
+  },
+  "geometry": {
+    "adaptive_paths": 2688,
+    "correlation_combinations": 532,
+    "distinct_designs": 16,
+    "opposite_determinant_gap_sq": [
+      0,
+      4
+    ]
+  },
+  "high_pilot": {
+    "full_axes": [
+      {
+        "log2M": 32,
+        "normalized_milli": [
+          5812,
+          22251
+        ],
+        "periods": 52,
+        "pilots": 32768,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 64,
+        "normalized_milli": [
+          9843,
+          19583
+        ],
+        "periods": 110,
+        "pilots": 262144,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 256,
+        "normalized_milli": [
+          13945,
+          17109
+        ],
+        "periods": 468,
+        "pilots": 16777216,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 1024,
+        "normalized_milli": [
+          15359,
+          16336
+        ],
+        "periods": 1913,
+        "pilots": 1073741824,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 4096,
+        "normalized_milli": [
+          15808,
+          16100
+        ],
+        "periods": 7705,
+        "pilots": 68719476736,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 16384,
+        "normalized_milli": [
+          15944,
+          16029
+        ],
+        "periods": 30885,
+        "pilots": 4398046511104,
+        "tightest_lower": "short"
+      }
+    ],
+    "one_axis": [
+      {
+        "log2M": 32,
+        "normalized_milli": [
+          23249,
+          88979
+        ],
+        "periods": 52,
+        "pilots": 32768,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 64,
+        "normalized_milli": [
+          39374,
+          78327
+        ],
+        "periods": 110,
+        "pilots": 262144,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 256,
+        "normalized_milli": [
+          55781,
+          68435
+        ],
+        "periods": 468,
+        "pilots": 16777216,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 1024,
+        "normalized_milli": [
+          61439,
+          65342
+        ],
+        "periods": 1913,
+        "pilots": 1073741824,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 4096,
+        "normalized_milli": [
+          63234,
+          64399
+        ],
+        "periods": 7705,
+        "pilots": 68719476736,
+        "tightest_lower": "short"
+      },
+      {
+        "log2M": 16384,
+        "normalized_milli": [
+          63777,
+          64116
+        ],
+        "periods": 30885,
+        "pilots": 4398046511104,
+        "tightest_lower": "short"
+      }
+    ]
+  },
+  "regression": 1125
+}
