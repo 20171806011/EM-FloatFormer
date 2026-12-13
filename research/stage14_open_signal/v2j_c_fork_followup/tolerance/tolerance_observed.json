@@ -1,0 +1,633 @@
+{
+  "bfs": {
+    "padded_N_m_pairs": 2016,
+    "padded_unordered_pairs_including_m1": 720720,
+    "samples": {
+      "2": {
+        "max": 1,
+        "path": [
+          [
+            [
+              0,
+              1
+            ],
+            "b",
+            [
+              0,
+              2
+            ],
+            2
+          ]
+        ],
+        "shortest_word": "b"
+      },
+      "3": {
+        "max": 3,
+        "path": [
+          [
+            [
+              0,
+              1
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            "b",
+            [
+              0,
+              2
+            ],
+            2
+          ]
+        ],
+        "shortest_word": "aab"
+      },
+      "4": {
+        "max": 6,
+        "path": [
+          [
+            [
+              0,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            "b",
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            "b",
+            [
+              0,
+              2
+            ],
+            2
+          ]
+        ],
+        "shortest_word": "abaaab"
+      },
+      "5": {
+        "max": 10,
+        "path": [
+          [
+            [
+              0,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            "b",
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              3,
+              4
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            "b",
+            [
+              0,
+              2
+            ],
+            2
+          ]
+        ],
+        "shortest_word": "aaaabaaaab"
+      },
+      "6": {
+        "max": 15,
+        "path": [
+          [
+            [
+              0,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              5
+            ],
+            "b",
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              3,
+              5
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              5
+            ],
+            "b",
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              3,
+              4
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              4,
+              5
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              5
+            ],
+            "b",
+            [
+              0,
+              2
+            ],
+            2
+          ]
+        ],
+        "shortest_word": "aabaaaaabaaaaab"
+      },
+      "64": {
+        "max": 2016,
+        "path": [
+          [
+            [
+              0,
+              32
+            ],
+            "a",
+            [
+              1,
+              1
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              63
+            ],
+            "b",
+            [
+              0,
+              2
+            ],
+            2
+          ]
+        ],
+        "shortest_word": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+      }
+    },
+    "unpadded_bfs_distance_sha256": {
+      "2": "7be7ada6cb4aa33d3bf66e380965573d3288219ac1fe9bc1361456872b9ede40",
+      "3": "4a5311f4b413e4e71cd63e07d5cde688623cbdc290df361acc36bb7730ea2a6f",
+      "4": "6fe446fa4c055f36df2ab765c790ee416c62d88b0cfe94f5414f52b2627405b3",
+      "5": "1de0a8451fa1603c159a8e1a41fe5df24df302a580786a1a5b0d039de238b176",
+      "6": "b12b3bc578d32041cc7ce424d3e5cf496c5ad146bd86bc6050a04ae9765c2ab1",
+      "7": "375fb0605e23900ce8a1bad42b3b3245c9b5160af3567045342b5227e445546e",
+      "8": "87fc9395af1778600acc6e3b63448a8de50e4bbff8b779716397031de5b9a445",
+      "9": "30ce01117e2d77845ed9e91a0cd3e3571f1ab0a74071bc507642a335e1d86419",
+      "10": "a123d04d6ba556b47199c9eee90165628b63c7c01da0b5b2d8307ca95e1641e3",
+      "11": "ea47e19e88e9693b5a9d11b733f50cd7c8ba1a1ec3641346b880d8d60405946c",
+      "12": "7b1ac2ef18c3f416957914051db10166e18fecd22cb3b83e1135b18011f3c96f",
+      "13": "424c63617c95a79cb44adc75aaed0cabb420c7442c006d3bfb0060dc98b19acf",
+      "14": "f4d7683509de9d0a35dd941bd76b56e8e90291cef0e13959ea5750086b403aed",
+      "15": "aea95e425e2f1dc5eb6f7c15ad32752141c3f3208aa21ef62db5980e33ae6e7e",
+      "16": "acce3b8b5c5b0d53957c7a4de1bd9be342f08a1f3cb2134b095c47da640715e9",
+      "17": "b71d970e77bf0ea62de8b1a023b5b51890212fde7e918991e4d4beff8796d86d",
+      "18": "9231b11aed7d3f552acee891a76078714f5d885d71ae9889f091c6ad444eda8e",
+      "19": "e32c781b94b9037f4375612aa184695f6e2b4669c15302f9cd9194c9bb922f48",
+      "20": "b87e55771bf741ab9405463bb71248e777cfa56a3ed4157d450445cba0fa1450",
+      "21": "05e841bb8d9fdbc2c205d41ecf9b236cb5840b5aca5a32717b8eb97d9df82349",
+      "22": "ad3501a1202915bc46e51c03c58a23e0b2a3e38d9353ccef4ae25f56ea48a6e1",
+      "23": "be14d155364b8ce78633b92e9a97a2c41eededc00be089b544c60ea04ae61ea1",
+      "24": "107a51ff51dc9d55f9d098f9b6fcf428cf4290ad0a4564a2fa328482fe5bf88d",
+      "25": "f45c45ebd153b5c25fb2e5390b52619d1b81abf0aaf89b70c5fa4fef3c27a28e",
+      "26": "01789668e60196633d30dc86967464facdff0e71693fa51f157f303da9469b82",
+      "27": "e73d6e7337548714d0706ff9a3f4a1d4a055ae00dad73188b7076872915668ea",
+      "28": "c84e988d6245fa2c92283bd1b28ffb4cc667a82540b744f8fabed7d0df88ef7d",
+      "29": "82c2ade4ec805c6dd676a3e38c9e76b9789f6ba463db95807cf59af2b7d5ad0c",
+      "30": "9136d63a3986272d8fdb688e2b866d0e543279e6a5ddd867d49700f16b448f05",
+      "31": "a7b9301a265f1fc9f63858fbc6bbee19cccd2a3ae8d2bcb79fd75e47e7692487",
+      "32": "193942c312377ae7aad759d0208f5a9efa594a2bc8b24a20216dd09d89d0d150",
+      "33": "e9169045ed1b95c0d106728b5dfc56b3fc32080ce0a39efc9f27886c1733cc42",
+      "34": "8f2f225cd3a19c40995ba753718ebde542bf8c3414cd5b83b24b7dfad9218f11",
+      "35": "6d3aabd5c0cb3b4d2f10efbabfb872edb591768b3ac9d26bee3f413ba7506e9c",
+      "36": "4d466672514d70e63be7b85153cd88607c8f04a9468e315c6ec8b0d9a541335e",
+      "37": "d23f1b3ec1ceaa92104e04635e785a9aab5e5d84f7a40e5903c3222f374e4d74",
+      "38": "bfcdd2396578984c27be7cd4f1e6ea5044d78fe0334c59e969ce96e45b70473f",
+      "39": "85c339dbf19163c916f02660d66cf2a08d222b2e344aefbde98d68b7a7f53b31",
+      "40": "eff3206bd84b6f91d095030996296ef9a593e4f1af4e2f2a5d41a05336a94142",
+      "41": "c3259d899876abca46bbcaa803bf8f059a0849fe73f0ba0e7d67ff84fd1a465a",
+      "42": "424ab2799af356665af60030fd52d80e2ce642f3dfeac4c51950d533a6ff60b1",
+      "43": "6c653e8ba4d474c753c21a37605dbafa2ac69ad106f17118a7f689ad8066d762",
+      "44": "8046282d054ca5f521a6384cb1caf11e51e5beab155cca8155214623f2c43573",
+      "45": "8134479e45e77b071a8e361b8dd8274a95b84872880cfd0977aec2e2db8c8eac",
+      "46": "ec29dba72c7e70d9f5b55ef8979cd0dc915e20aa8dbae024a0191ed18f1a8aa0",
+      "47": "339bf5e51df18d2e9f33fca5c644e7614efd62bf9a473f758b7643485faae9af",
+      "48": "cbf8145854887273a755366e24b2fe720d3eb3bea4cd30d38daf0b3e6762bc35",
+      "49": "d93be603c2e6866673b30f578ec496b7afbdb9427839df894e917ce0ed6aa553",
+      "50": "d8ad73dd4562eb73a12035d3855fa02f1c4de0537c9bd04e8f35b7ef884dad1a",
+      "51": "ec0114b1b9956dd160587c6430a0f6a73ae86556889d715be477929bd27cb81f",
+      "52": "1d347311e3d212a93b52cbd91f02c079ab6ae50b55507b925dd08ac1b85f878a",
+      "53": "c94e7da1678a8c0e64b9d11a2e55d7c5ff534e694a173f20db6c2164e2f32ac0",
+      "54": "f7a7b1d708f303d9b1e15270370505392f4ac81eb5ee965a3077f990d5030455",
+      "55": "3cf83e091a9d913e49a8fd73bc1da2376d1de1465e1b9290ef3f3b3b32e7a21d",
+      "56": "1baec3471312e9fcc8a1aa8c69a03be1fb0a71c74a24d1319603b3c4e58eccd0",
+      "57": "f140e6284c9a5b52158634e1d474aa8ef3be5ea578f3f34879ae1234b4c03443",
+      "58": "d40fb4f167a23bed91e6c63da32da1f124b0563f994a12cfbbd63eab2566f272",
+      "59": "f29af0c7cf28e7ce9602a7b81720eb44cf0d9fee5b94a021dca06fa82b259145",
+      "60": "69bfef232c487055a169385511b0cd91890aed62e5ab13137c27a8a26b42b0c0",
+      "61": "de81f834262a208beb767955bd9ed7821b007b7835ce706fe6f0f7ea42b65b04",
+      "62": "bad78239bd343af0a6825eb964a241a759056230cdea03a34b7126f82baeaf4a",
+      "63": "08440e3cc960ff5260a88df2c78b0137655f06761be133adb86fcf0b623f6e25",
+      "64": "a7386b728c1e396898c6304a36fb115e0612d6ecc0d0799f1361fd31790c8cd1"
+    },
+    "unpadded_unordered_pairs": 43680
+  },
+  "longer_history": {
+    "clean_histories_including_empty": 7,
+    "faulty_triples": [
+      "ABA"
+    ]
+  },
+  "prior_sha256": "49cbc79407fda3fcd12ebf291efb50934e3f9d30468f39c6ad2c0a460a623c4e",
+  "retained": {
+    "AB": {
+      "at_handoff": [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "later": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          1
+        ]
+      ],
+      "root": [
+        0,
+        0
+      ]
+    },
+    "BA": {
+      "at_handoff": [
+        [
+          "B",
+          1
+        ],
+        [
+          "A",
+          1
+        ]
+      ],
+      "later": [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          1
+        ]
+      ],
+      "root": [
+        0,
+        0
+      ]
+    }
+  },
+  "scope": "post-hoc supplement; not part of the original matrix",
+  "separate_cycles": {
+    "10x11": 110,
+    "11x12": 132,
+    "12x13": 156,
+    "13x14": 182,
+    "14x15": 210,
+    "15x16": 240,
+    "16x17": 272,
+    "2x3": 6,
+    "3x4": 12,
+    "4x5": 20,
+    "5x6": 30,
+    "6x7": 42,
+    "7x8": 56,
+    "8x9": 72,
+    "9x10": 90
+  }
+}
