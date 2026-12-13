@@ -1,0 +1,43 @@
+test_bad_filter (__main__.Offline.test_bad_filter) ... ok
+test_controller_code_drift (__main__.Offline.test_controller_code_drift) ... ok
+test_edited_worker_without_digest (__main__.Offline.test_edited_worker_without_digest) ... ok
+test_float_zero_exit (__main__.Offline.test_float_zero_exit) ... ok
+test_no_step_or_optimizer_call_in_entry (__main__.Offline.test_no_step_or_optimizer_call_in_entry) ... ok
+test_offline_only (__main__.Offline.test_offline_only) ... ok
+test_only_one_command (__main__.Offline.test_only_one_command) ... ok
+test_oversize_native_limit (__main__.Offline.test_oversize_native_limit) ... ok
+test_pinned_evidence (__main__.Offline.test_pinned_evidence) ... ok
+test_reject_altered_absorbed_bytes (__main__.Offline.test_reject_altered_absorbed_bytes) ... ok
+test_reject_altered_decay (__main__.Offline.test_reject_altered_decay) ... ok
+test_reject_changed_parameters (__main__.Offline.test_reject_changed_parameters) ... ok
+test_reject_changed_precision (__main__.Offline.test_reject_changed_precision) ... ok
+test_reject_different_inputs (__main__.Offline.test_reject_different_inputs) ... ok
+test_reject_extra_groups (__main__.Offline.test_reject_extra_groups) ... ok
+test_reject_fake_92_crop (__main__.Offline.test_reject_fake_92_crop) ... ok
+test_reject_fake_history_pass (__main__.Offline.test_reject_fake_history_pass) ... ok
+test_reject_false_as_zero (__main__.Offline.test_reject_false_as_zero) ... ok
+test_reject_hidden_synthetic_step (__main__.Offline.test_reject_hidden_synthetic_step) ... ok
+test_reject_invalid_comparator (__main__.Offline.test_reject_invalid_comparator) ... ok
+test_reject_leaking_tail (__main__.Offline.test_reject_leaking_tail) ... ok
+test_reject_masked_only (__main__.Offline.test_reject_masked_only) ... ok
+test_reject_missing_negative_cases (__main__.Offline.test_reject_missing_negative_cases) ... ok
+test_reject_native_memory_overrun (__main__.Offline.test_reject_native_memory_overrun) ... ok
+test_reject_nonidentical_repeat (__main__.Offline.test_reject_nonidentical_repeat) ... ok
+test_reject_not_common_coordinate (__main__.Offline.test_reject_not_common_coordinate) ... ok
+test_reject_optimizer_constructed (__main__.Offline.test_reject_optimizer_constructed) ... ok
+test_reject_private_input (__main__.Offline.test_reject_private_input) ... ok
+test_reject_silently_skipped_derivative (__main__.Offline.test_reject_silently_skipped_derivative) ... ok
+test_reject_state_allocated (__main__.Offline.test_reject_state_allocated) ... ok
+test_reject_step (__main__.Offline.test_reject_step) ... ok
+test_reject_wrong_denial_stage (__main__.Offline.test_reject_wrong_denial_stage) ... ok
+test_reject_wrong_split (__main__.Offline.test_reject_wrong_split) ... ok
+test_synthetic_cannot_be_used_as_historical (__main__.Offline.test_synthetic_cannot_be_used_as_historical) ... ok
+test_unauthorized_fit_permit (__main__.Offline.test_unauthorized_fit_permit) ... ok
+test_wall_overrun (__main__.Offline.test_wall_overrun) ... ok
+test_worker_status_incomplete (__main__.Offline.test_worker_status_incomplete) ... ok
+test_wrong_reservation_bytes (__main__.Offline.test_wrong_reservation_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.059s
+
+OK

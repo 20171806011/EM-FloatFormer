@@ -1,0 +1,15 @@
+{
+  "archive_objects_checked": 6,
+  "manifest_source_blob_matches_each_commit": 40,
+  "manifest_source_blob_mismatches": 0,
+  "negative_first_mismatch": {
+    "actual": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+    "expected": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+    "field": "U_sha256"
+  },
+  "negative_summary_sha256": "9056c2df57fa31fcafd9ab837be8ae70b8ba53fcad442eb3292f1ba7c667f6e3",
+  "numerical_pin": "1619bded35762e98aa66f8712908e0dc6be211cf",
+  "numerical_work": false,
+  "public_head": "51d194876ac71d5f1c89833770cd68c8719ac413",
+  "weights_read": 0
+}

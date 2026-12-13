@@ -1,0 +1,23 @@
+{
+  "cause": "UNKNOWN",
+  "constraints_checked": false,
+  "decision": "NO_GO",
+  "first_different_stage_digests": null,
+  "first_observed_byte_group": null,
+  "frozen_linux_sha256": "5afed26f8a544a0b7a6da9cedfb145ba81c6478103f7cb3bfe934832deb90f89",
+  "frozen_manifest_sha256": "4d61988eb1f0f524da7fc8010d85cc81e3c0ba36ca9a3a2e073dc7a31a09f5b4",
+  "historical_mismatch_unchanged": true,
+  "inverse_q_sign_limitation": "NO_JOINT_PER_THREAD_FLOATING_CONTROL_EVIDENCE",
+  "inverse_q_sign_mapping_checked": false,
+  "joint_ieee_no_ftz_daz_attested": false,
+  "new_admission": false,
+  "numerical_correctness_attested": false,
+  "pairwise_stage_evidence": false,
+  "peer_file_sha256": null,
+  "peer_identity_or_guard_attested": false,
+  "prior_linux_U": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+  "prior_windows_U": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+  "r5_outcome": "ADMISSION_BLOCKED",
+  "schema": "v2j_a2_strict_sidecar_v2",
+  "status": "MISSING_SECOND_TRACE"
+}

@@ -1,0 +1,34 @@
+test_bad_hash_consistency (__main__.DigestChecks.test_bad_hash_consistency) ... ok
+test_broken_contiguity (__main__.DigestChecks.test_broken_contiguity) ... ok
+test_cli_no_weights (__main__.DigestChecks.test_cli_no_weights) ... ok
+test_diagonal_sign_vector_not_reconstructed_from_counts (__main__.DigestChecks.test_diagonal_sign_vector_not_reconstructed_from_counts) ... ok
+test_different_effective_input (__main__.DigestChecks.test_different_effective_input) ... ok
+test_discarded_init_not_a_live_input (__main__.DigestChecks.test_discarded_init_not_a_live_input) ... ok
+test_dtype_mismatch (__main__.DigestChecks.test_dtype_mismatch) ... ok
+test_duplicate_and_non_finite (__main__.DigestChecks.test_duplicate_and_non_finite) ... ok
+test_final_only_difference_with_full_records (__main__.DigestChecks.test_final_only_difference_with_full_records) ... ok
+test_layout_not_byte_difference (__main__.DigestChecks.test_layout_not_byte_difference) ... ok
+test_mismatched_checkpoint (__main__.DigestChecks.test_mismatched_checkpoint) ... ok
+test_mismatched_source_pin (__main__.DigestChecks.test_mismatched_source_pin) ... ok
+test_missing_derivation (__main__.DigestChecks.test_missing_derivation) ... ok
+test_missing_input_pin (__main__.DigestChecks.test_missing_input_pin) ... ok
+test_missing_second_record_never_implies_stage_or_cause (__main__.DigestChecks.test_missing_second_record_never_implies_stage_or_cause) ... ok
+test_nonboolean (__main__.DigestChecks.test_nonboolean) ... ok
+test_noncanonical_hex (__main__.DigestChecks.test_noncanonical_hex) ... ok
+test_original_artifacts (__main__.DigestChecks.test_original_artifacts) ... ok
+test_positive_control_self_comparison (__main__.DigestChecks.test_positive_control_self_comparison) ... ok
+test_qr_joint_stage (__main__.DigestChecks.test_qr_joint_stage) ... ok
+test_recoded_selection (__main__.DigestChecks.test_recoded_selection) ... ok
+test_runtime_declarations_are_data_only (__main__.DigestChecks.test_runtime_declarations_are_data_only) ... ok
+test_shape_mismatch (__main__.DigestChecks.test_shape_mismatch) ... ok
+test_sign_counts (__main__.DigestChecks.test_sign_counts) ... ok
+test_stage_log_not_postload (__main__.DigestChecks.test_stage_log_not_postload) ... ok
+test_unbound_legacy_final_only (__main__.DigestChecks.test_unbound_legacy_final_only) ... ok
+test_unknown_field (__main__.DigestChecks.test_unknown_field) ... ok
+test_weights_not_a_safe_sequence (__main__.DigestChecks.test_weights_not_a_safe_sequence) ... ok
+test_wrong_line (__main__.DigestChecks.test_wrong_line) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.123s
+
+OK

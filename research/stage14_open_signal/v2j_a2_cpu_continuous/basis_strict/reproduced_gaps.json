@@ -1,0 +1,33 @@
+{
+  "cause": "UNKNOWN",
+  "decision": "NO_GO",
+  "fixtures": [
+    {
+      "fixture": "changed_zero_count",
+      "legacy_different_stage_digests": [],
+      "legacy_status": "DIGEST_COMPARISON_ONLY",
+      "strict_first_observed_byte_group": null,
+      "strict_rules": [
+        "DIAGONAL_TO_EXACT_ZERO_COUNT"
+      ],
+      "strict_status": "BLOCKED_INCOMPATIBLE_EVIDENCE"
+    },
+    {
+      "fixture": "changed_corrected_digest",
+      "legacy_different_stage_digests": [
+        "Q_corrected"
+      ],
+      "legacy_status": "DIGEST_COMPARISON_ONLY",
+      "strict_first_observed_byte_group": null,
+      "strict_rules": [
+        "Q_AND_SIGN_TO_CORRECTED_Q"
+      ],
+      "strict_status": "BLOCKED_INCOMPATIBLE_EVIDENCE"
+    }
+  ],
+  "frozen_manifest_sha256": "4d61988eb1f0f524da7fc8010d85cc81e3c0ba36ca9a3a2e073dc7a31a09f5b4",
+  "metadata_only": true,
+  "original_release_unchanged": true,
+  "weights_read": 0,
+  "windows_measurements": 0
+}

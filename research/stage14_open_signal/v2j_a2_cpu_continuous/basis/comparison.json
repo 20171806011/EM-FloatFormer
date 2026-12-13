@@ -1,0 +1,18 @@
+{
+  "cause": "UNKNOWN",
+  "decision": "NO_GO",
+  "first_different_stage_digests": null,
+  "first_observed_byte_group": null,
+  "historical_mismatch_unchanged": true,
+  "inferred_magnitudes": null,
+  "left_repeats_r5_U": true,
+  "new_admission": false,
+  "original_negative_bytes_rechecked": true,
+  "pairwise_stage_evidence": false,
+  "prior_linux_U": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+  "prior_windows_U": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+  "r5_outcome": "ADMISSION_BLOCKED",
+  "sealed_linux_sha256": "5afed26f8a544a0b7a6da9cedfb145ba81c6478103f7cb3bfe934832deb90f89",
+  "status": "MISSING_SECOND_TRACE",
+  "supplied_second_record_sha256": null
+}
