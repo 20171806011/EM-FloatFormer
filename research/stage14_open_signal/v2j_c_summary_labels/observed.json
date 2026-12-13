@@ -1,0 +1,485 @@
+{
+  "example": {
+    "all_pairs": {
+      "0:1": {
+        "conflict": false,
+        "largest_gap": "1",
+        "orbit": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "0:2": {
+        "conflict": true,
+        "largest_gap": "2",
+        "orbit": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "1:2": {
+        "conflict": false,
+        "largest_gap": "1",
+        "orbit": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "chi": 2,
+    "min_quotient": 3,
+    "non_quotient": {
+      "centers": [
+        "1/2",
+        "3/2"
+      ],
+      "reachable_state_tag": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "worst_error": "1/2"
+    },
+    "partitions": {
+      "000": {
+        "all_first_intervals_nonempty": false,
+        "color_count": 1,
+        "fixed_transition": true,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "3/2",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 0
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": false,
+        "splits": []
+      },
+      "001": {
+        "all_first_intervals_nonempty": true,
+        "color_count": 2,
+        "fixed_transition": false,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "1/2",
+            "next_labels": [
+              0,
+              1
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "5/2",
+            "lo": "3/2",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 1
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": true,
+        "splits": [
+          [
+            0,
+            0,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "010": {
+        "all_first_intervals_nonempty": false,
+        "color_count": 2,
+        "fixed_transition": true,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "3/2",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "3/2",
+            "lo": "1/2",
+            "next_labels": [
+              1
+            ],
+            "symbol": 0,
+            "tag": 1
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": false,
+        "splits": []
+      },
+      "011": {
+        "all_first_intervals_nonempty": true,
+        "color_count": 2,
+        "fixed_transition": false,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "-1/2",
+            "next_labels": [
+              1
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "3/2",
+            "lo": "3/2",
+            "next_labels": [
+              0,
+              1
+            ],
+            "symbol": 0,
+            "tag": 1
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": true,
+        "splits": [
+          [
+            1,
+            0,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "012": {
+        "all_first_intervals_nonempty": true,
+        "color_count": 3,
+        "fixed_transition": true,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "-1/2",
+            "next_labels": [
+              2
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "3/2",
+            "lo": "1/2",
+            "next_labels": [
+              1
+            ],
+            "symbol": 0,
+            "tag": 1
+          },
+          {
+            "hi": "5/2",
+            "lo": "3/2",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 2
+          }
+        ],
+        "online": true,
+        "proper_full_trace_color": true,
+        "splits": []
+      }
+    },
+    "scale": "1"
+  },
+  "finite_unary_machine_counts": {
+    "1": 3,
+    "2": 36,
+    "3": 729
+  },
+  "prior": "0c732d3ab42c1df058cb60e7c62f12a56e911467d3435a85da951b17a48d3c56",
+  "self_loop": {
+    "agreement_checks": 960,
+    "graphs": 64,
+    "partitions_per_graph": 15
+  },
+  "strict_example": {
+    "all_pairs": {
+      "0:1": {
+        "conflict": false,
+        "largest_gap": "3/4",
+        "orbit": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "0:2": {
+        "conflict": true,
+        "largest_gap": "3/2",
+        "orbit": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "1:2": {
+        "conflict": false,
+        "largest_gap": "3/4",
+        "orbit": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "chi": 2,
+    "min_quotient": 3,
+    "non_quotient": {
+      "centers": [
+        "3/8",
+        "9/8"
+      ],
+      "reachable_state_tag": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "worst_error": "3/8"
+    },
+    "partitions": {
+      "000": {
+        "all_first_intervals_nonempty": false,
+        "color_count": 1,
+        "fixed_transition": true,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "1",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 0
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": false,
+        "splits": []
+      },
+      "001": {
+        "all_first_intervals_nonempty": true,
+        "color_count": 2,
+        "fixed_transition": false,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "1/4",
+            "next_labels": [
+              0,
+              1
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "2",
+            "lo": "1",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 1
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": true,
+        "splits": [
+          [
+            0,
+            0,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "010": {
+        "all_first_intervals_nonempty": false,
+        "color_count": 2,
+        "fixed_transition": true,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "1",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "5/4",
+            "lo": "1/4",
+            "next_labels": [
+              1
+            ],
+            "symbol": 0,
+            "tag": 1
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": false,
+        "splits": []
+      },
+      "011": {
+        "all_first_intervals_nonempty": true,
+        "color_count": 2,
+        "fixed_transition": false,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "-1/2",
+            "next_labels": [
+              1
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "5/4",
+            "lo": "1",
+            "next_labels": [
+              0,
+              1
+            ],
+            "symbol": 0,
+            "tag": 1
+          }
+        ],
+        "online": false,
+        "proper_full_trace_color": true,
+        "splits": [
+          [
+            1,
+            0,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "012": {
+        "all_first_intervals_nonempty": true,
+        "color_count": 3,
+        "fixed_transition": true,
+        "intervals": [
+          {
+            "hi": "1/2",
+            "lo": "-1/2",
+            "next_labels": [
+              2
+            ],
+            "symbol": 0,
+            "tag": 0
+          },
+          {
+            "hi": "5/4",
+            "lo": "1/4",
+            "next_labels": [
+              1
+            ],
+            "symbol": 0,
+            "tag": 1
+          },
+          {
+            "hi": "2",
+            "lo": "1",
+            "next_labels": [
+              0
+            ],
+            "symbol": 0,
+            "tag": 2
+          }
+        ],
+        "online": true,
+        "proper_full_trace_color": true,
+        "splits": []
+      }
+    },
+    "scale": "3/4"
+  }
+}

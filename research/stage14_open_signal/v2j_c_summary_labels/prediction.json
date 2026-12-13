@@ -1,0 +1,35 @@
+{
+  "title": "C quotient-only online summaries, minimal gap prediction; frozen before simulator implementation",
+  "contract": "Every source state is a permitted start. One action alphabet for the minimal example. Constant visible projection. Compare the same input word, scalar output on old state, per-step absolute representative error <=1/2. A quotient has one fixed label per physical state, deterministic transition and no side clock.",
+  "self_loop": "For a finite nonempty simple graph, each edge is one action: its endpoints emit 0 and 2, others 1, and every action is a self loop. A class is feasible iff independent. If no edges add one neutral symbol. Minimum labels equal chromatic number.",
+  "states": [
+    0,
+    1,
+    2
+  ],
+  "alphabet": [
+    "a"
+  ],
+  "next": [
+    2,
+    1,
+    0
+  ],
+  "emissions": [
+    0,
+    1,
+    2
+  ],
+  "prediction": "The only conflict pair is {0,2}, for both first-step and all-word signatures. Adjacent starts stay distance one at every step. Minimum colors=2, fixed-state quotient minimum=3. n<=2 cannot separate. One symbol is minimal.",
+  "expected_partitions": {
+    "000": "fails output constraint",
+    "001": "output feasible but not a congruence (0,1 go to 2,1)",
+    "010": "fails output constraint",
+    "011": "output feasible but not a congruence (1,2 go to 1,0)",
+    "012": "feasible congruence"
+  },
+  "boundary_control": "Replacing emissions by 0,3/4,3/2 at the same radius 1/2 leaves the gap, with no threshold ties for pair distances.",
+  "non_quotient_control": "A two-state emulator alternating emissions 1/2 and 3/2 works if a physical state can have two labels in different histories. This is not a fixed congruence: the middle state would alternate labels.",
+  "limited_check": "Enumerate exactly the 5 unlabeled partitions of the 3 states and all pair orbits; all 3^3*3^3 unary maps and output vectors on {0,1,2}, plus 1/2-state controls. For the graph embedding, all 2^6 simple labeled graphs on four vertices, 15 partitions each; do not extrapolate by enumeration.",
+  "minimality_scope": "State minimality is over arbitrary finite alphabets with all physical states admitted as initial. The unary example does not assert reachability of all states from one fixed initial state."
+}
