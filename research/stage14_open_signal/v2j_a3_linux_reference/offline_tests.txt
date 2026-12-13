@@ -1,0 +1,11 @@
+test_all_fields_classified (__main__.Review.test_all_fields_classified) ... ok
+test_bad_logical_columns (__main__.Review.test_bad_logical_columns) ... ok
+test_expected_synthetic (__main__.Review.test_expected_synthetic) ... ok
+test_no_hidden_data (__main__.Review.test_no_hidden_data) ... ok
+test_plan_bound_and_once_only_in_temp (__main__.Review.test_plan_bound_and_once_only_in_temp) ... ok
+test_refuses_rebound_mutations (__main__.Review.test_refuses_rebound_mutations) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.042s
+
+OK
