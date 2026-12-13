@@ -1,0 +1,6 @@
+'Nine.same_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.less_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.scaled_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.cast_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.span_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.radix_rat' depends on axioms: [propext, Classical.choice, Quot.sound]

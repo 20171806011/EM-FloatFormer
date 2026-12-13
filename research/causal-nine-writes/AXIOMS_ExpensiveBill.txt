@@ -1,0 +1,3 @@
+'Nine.after_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.cost_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

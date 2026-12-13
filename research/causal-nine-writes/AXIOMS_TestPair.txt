@@ -1,0 +1,3 @@
+'Nine.abs_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.sq_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.differing' depends on axioms: [propext, Classical.choice, Quot.sound]

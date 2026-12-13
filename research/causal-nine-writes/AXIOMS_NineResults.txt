@@ -1,0 +1,4 @@
+'Nine.both_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.nine_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.exact_or_both' depends on axioms: [propext, Classical.choice, Quot.sound]

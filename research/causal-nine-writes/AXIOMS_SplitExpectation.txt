@@ -1,0 +1,5 @@
+'Nine.compare_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.match_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.rat_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.empty_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.split_law' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'Nine.rate_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.midpoint_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.diff_sum' depends on axioms: [propext]
+'Nine.invoice_sum' depends on axioms: [propext, Quot.sound]

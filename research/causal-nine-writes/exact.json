@@ -1,0 +1,103 @@
+{
+  "all_paid_words": 4096,
+  "denominator": 84934656,
+  "radius8": {
+    "clip_level": 13068,
+    "clipped_sum": 52911117,
+    "endpoints": 3797,
+    "excess_brier_lower": "13547/8589934592",
+    "mae_lower": "13547/268435456",
+    "min_bridge_mass": 95552,
+    "min_overlap_lower": "551691622787462404911648487/819200000000000000000000000",
+    "omitted": 299,
+    "tail": 3291921,
+    "tail_probability": "40641/1048576"
+  },
+  "radius9": {
+    "endpoints": 4017,
+    "excess_brier": "9709/6442450944",
+    "fibre_size_counts": {
+      "1": 3944,
+      "2": 72,
+      "8": 1
+    },
+    "first_free_letter_checks": 32768,
+    "groups": {
+      "0": {
+        "abs32": 0,
+        "histories": 8,
+        "mass": 280800,
+        "squared1024": 0
+      },
+      "1": {
+        "abs32": 0,
+        "histories": 72,
+        "mass": 2171520,
+        "squared1024": 0
+      },
+      "2": {
+        "abs32": 0,
+        "histories": 288,
+        "mass": 7640256,
+        "squared1024": 0
+      },
+      "3": {
+        "abs32": 0,
+        "histories": 672,
+        "mass": 16097664,
+        "squared1024": 0
+      },
+      "4": {
+        "abs32": 0,
+        "histories": 1008,
+        "mass": 21974976,
+        "squared1024": 0
+      },
+      "5": {
+        "abs32": 0,
+        "histories": 1008,
+        "mass": 19860000,
+        "squared1024": 0
+      },
+      "6": {
+        "abs32": 0,
+        "histories": 672,
+        "mass": 11704704,
+        "squared1024": 0
+      },
+      "7": {
+        "abs32": 903960,
+        "histories": 288,
+        "mass": 4268160,
+        "squared1024": 903960
+      },
+      "8": {
+        "abs32": 866592,
+        "histories": 72,
+        "mass": 866592,
+        "squared1024": 866592
+      },
+      "9": {
+        "abs32": 198288,
+        "histories": 8,
+        "mass": 69984,
+        "squared1024": 326592
+      }
+    },
+    "mae": "9115/201326592",
+    "mean_paid": "13496453/2359296",
+    "paid_mass": {
+      "0": 43875,
+      "1": 389025,
+      "2": 1855230,
+      "3": 5691295,
+      "4": 11958644,
+      "5": 17792318,
+      "6": 19130994,
+      "7": 15323665,
+      "8": 8895337,
+      "9": 3854273
+    }
+  },
+  "scored_ticks": 16
+}

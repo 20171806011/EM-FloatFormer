@@ -1,0 +1,3 @@
+'Nine.clipped' depends on axioms: [propext]
+'Nine.tight_ball' does not depend on any axioms
+'Nine.expensive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Nine.single_bound' depends on axioms: [propext]
+'Nine.square_ceiling' depends on axioms: [propext]
+'Nine.bridge_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

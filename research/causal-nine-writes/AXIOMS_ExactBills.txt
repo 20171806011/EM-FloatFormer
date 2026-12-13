@@ -1,0 +1,4 @@
+'Nine.no_fee' depends on axioms: [propext, Quot.sound]
+'Nine.same_marks' depends on axioms: [propext, Quot.sound]
+'Nine.fixed_sum' depends on axioms: [propext]
+'Nine.true_total' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+'Nine.agree_up_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.one_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.cheap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
