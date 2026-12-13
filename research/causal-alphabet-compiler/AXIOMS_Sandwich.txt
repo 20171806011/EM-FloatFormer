@@ -1,0 +1,7 @@
+'Bridge.mirror_eq' depends on axioms: [propext, Quot.sound]
+'Bridge.forget_writes' depends on axioms: [propext, Quot.sound]
+'Bridge.end_to_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.one_name' depends on axioms: [propext, Classical.choice, Quot.sound]

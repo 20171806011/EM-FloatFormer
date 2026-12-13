@@ -1,0 +1,3 @@
+'Bridge.row_permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.first_block' depends on axioms: [propext, Quot.sound]
+'Bridge.rows_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

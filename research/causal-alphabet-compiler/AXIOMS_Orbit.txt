@@ -1,0 +1,9 @@
+'Bridge.compose' does not depend on any axioms
+'Bridge.spin_mod' depends on axioms: [propext, Quot.sound]
+'Bridge.spin_injective' depends on axioms: [propext, Quot.sound]
+'Bridge.legal_shift' depends on axioms: [propext, Quot.sound]
+'Bridge.shift_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.shift_period' depends on axioms: [propext, Quot.sound]
+'Bridge.shift_linear' depends on axioms: [propext, Quot.sound]
+'Bridge.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.canonical' depends on axioms: [propext, Quot.sound]

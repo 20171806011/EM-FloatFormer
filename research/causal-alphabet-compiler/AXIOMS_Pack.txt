@@ -1,0 +1,6 @@
+'Bridge.one_digit' does not depend on any axioms
+'Bridge.pack_bound' depends on axioms: [propext, Quot.sound]
+'Bridge.pack_at' depends on axioms: [propext, Quot.sound]
+'Bridge.eq_bits' depends on axioms: [propext, Quot.sound]
+'Bridge.pack_recovers' depends on axioms: [propext, Quot.sound]
+'Bridge.inverse' depends on axioms: [propext, Quot.sound]

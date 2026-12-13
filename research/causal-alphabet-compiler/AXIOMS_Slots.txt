@@ -1,0 +1,5 @@
+'Bridge.pair_bound' depends on axioms: [propext, Quot.sound]
+'Bridge.pair_read' depends on axioms: [propext, Quot.sound]
+'Bridge.column_small' depends on axioms: [propext, Quot.sound]
+'Bridge.slot_small' depends on axioms: [propext, Quot.sound]
+'Bridge.put_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

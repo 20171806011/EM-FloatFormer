@@ -1,0 +1,8 @@
+'Bridge.digits_ok' depends on axioms: [propext]
+'Bridge.digits_diff' depends on axioms: [propext, Quot.sound]
+'Bridge.all_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.quiet_after' depends on axioms: [propext, Quot.sound]
+'Bridge.last_read' depends on axioms: [propext, Quot.sound]
+'Bridge.spaced_injection' depends on axioms: [propext, Quot.sound]
+'Bridge.spaced_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
