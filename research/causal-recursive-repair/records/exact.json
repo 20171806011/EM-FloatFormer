@@ -1,0 +1,305 @@
+{
+  "bit": {
+    "branches_checked": 11673,
+    "live_pattern_total": 271,
+    "nonterminal_peak": 47,
+    "phase": [
+      {
+        "first_strict_fan": 1,
+        "first_three_D": [
+          "1/2",
+          "5/8",
+          "21/32",
+          "85/128"
+        ],
+        "first_weak_fan": 1,
+        "rho": "1/2"
+      },
+      {
+        "first_strict_fan": 2,
+        "first_three_D": [
+          "1/2",
+          "2/3",
+          "13/18",
+          "20/27"
+        ],
+        "first_weak_fan": 1,
+        "rho": "2/3"
+      },
+      {
+        "first_strict_fan": 3,
+        "first_three_D": [
+          "1/2",
+          "5/8",
+          "23/32",
+          "197/256"
+        ],
+        "first_weak_fan": 3,
+        "rho": "3/4"
+      },
+      {
+        "first_strict_fan": 16,
+        "first_three_D": [
+          "1/2",
+          "11/20",
+          "119/200",
+          "1271/2000"
+        ],
+        "first_weak_fan": 16,
+        "rho": "9/10"
+      },
+      {
+        "first_strict_fan": 33,
+        "first_three_D": [
+          "1/2",
+          "17/32",
+          "287/512",
+          "4817/8192"
+        ],
+        "first_weak_fan": 33,
+        "rho": "15/16"
+      },
+      {
+        "first_strict_fan": 221,
+        "first_three_D": [
+          "1/2",
+          "65/128",
+          "4223/8192",
+          "274241/524288"
+        ],
+        "first_weak_fan": 221,
+        "rho": "63/64"
+      }
+    ],
+    "schedules": 125,
+    "ternary_pattern_pairs": 182250
+  },
+  "finite": [
+    {
+      "continuous_D": "1/2",
+      "finite_D": "1/3",
+      "receipts": 4,
+      "rho": "0",
+      "total": 4096,
+      "winners": 4
+    },
+    {
+      "continuous_D": "5/8",
+      "finite_D": "1/2",
+      "receipts": 4,
+      "rho": "1/2",
+      "total": 4096,
+      "winners": 4
+    },
+    {
+      "continuous_D": "2/3",
+      "finite_D": "5/9",
+      "receipts": 4,
+      "rho": "2/3",
+      "total": 4096,
+      "winners": 4
+    },
+    {
+      "continuous_D": "3/5",
+      "finite_D": "7/15",
+      "receipts": 4,
+      "rho": "4/5",
+      "total": 4096,
+      "winners": 4
+    },
+    {
+      "continuous_D": "1/2",
+      "finite_D": "1/2",
+      "receipts": 5,
+      "rho": "0",
+      "total": 32768,
+      "winners": 32
+    },
+    {
+      "continuous_D": "5/8",
+      "finite_D": "5/8",
+      "receipts": 5,
+      "rho": "1/2",
+      "total": 32768,
+      "winners": 64
+    },
+    {
+      "continuous_D": "2/3",
+      "finite_D": "2/3",
+      "receipts": 5,
+      "rho": "2/3",
+      "total": 32768,
+      "winners": 32
+    },
+    {
+      "continuous_D": "3/5",
+      "finite_D": "3/5",
+      "receipts": 5,
+      "rho": "4/5",
+      "total": 32768,
+      "winners": 8
+    }
+  ],
+  "physical": {
+    "observed_grid_maxima": [
+      "1/72",
+      "1/108"
+    ],
+    "positive_kernel_entries": 30000,
+    "ticks": 2500
+  },
+  "scales": [
+    {
+      "A_probability_lower": "15/6016",
+      "A_probability_upper": "15/2048",
+      "B_probability_upper": "1/256",
+      "N": 16,
+      "aligned_cap": [
+        64,
+        128
+      ],
+      "at_common_width": 128,
+      "continuous_cap": [
+        64,
+        240
+      ],
+      "global_fail": false,
+      "k": 4,
+      "reset_edges": 2,
+      "reset_pass": 192
+    },
+    {
+      "A_probability_lower": "9/11648",
+      "A_probability_upper": "27/16384",
+      "B_probability_upper": "1/2048",
+      "N": 64,
+      "aligned_cap": [
+        512,
+        1024
+      ],
+      "at_common_width": 1024,
+      "continuous_cap": [
+        1872,
+        3456
+      ],
+      "global_fail": true,
+      "k": 8,
+      "reset_edges": 2,
+      "reset_pass": 1536
+    },
+    {
+      "A_probability_lower": "51/229120",
+      "A_probability_upper": "51/131072",
+      "B_probability_upper": "1/16384",
+      "N": 256,
+      "aligned_cap": [
+        4096,
+        8192
+      ],
+      "at_common_width": 8192,
+      "continuous_cap": [
+        38516,
+        52224
+      ],
+      "global_fail": true,
+      "k": 16,
+      "reset_edges": 4,
+      "reset_pass": 20480
+    },
+    {
+      "A_probability_lower": "11/181760",
+      "A_probability_upper": "99/1048576",
+      "B_probability_upper": "1/131072",
+      "N": 1024,
+      "aligned_cap": [
+        32768,
+        65536
+      ],
+      "at_common_width": 65536,
+      "continuous_cap": [
+        695552,
+        811008
+      ],
+      "global_fail": true,
+      "k": 32,
+      "reset_edges": 5,
+      "reset_pass": 196608
+    },
+    {
+      "A_probability_lower": "195/12307456",
+      "A_probability_upper": "195/8388608",
+      "B_probability_upper": "1/1048576",
+      "N": 4096,
+      "aligned_cap": [
+        262144,
+        524288
+      ],
+      "at_common_width": 524288,
+      "continuous_cap": [
+        11828104,
+        12779520
+      ],
+      "global_fail": true,
+      "k": 64,
+      "reset_edges": 8,
+      "reset_pass": 2359296
+    },
+    {
+      "A_probability_lower": "771/750530560",
+      "A_probability_upper": "771/536870912",
+      "B_probability_upper": "1/67108864",
+      "N": 65536,
+      "aligned_cap": [
+        16777216,
+        33554432
+      ],
+      "at_common_width": 33554432,
+      "continuous_cap": [
+        3171425422,
+        3233808384
+      ],
+      "global_fail": true,
+      "k": 256,
+      "reset_edges": 16,
+      "reset_pass": 285212672
+    },
+    {
+      "A_probability_lower": "3075/47441821696",
+      "A_probability_upper": "3075/34359738368",
+      "B_probability_upper": "1/4294967296",
+      "N": 1048576,
+      "aligned_cap": [
+        1073741824,
+        2147483648
+      ],
+      "at_common_width": 2147483648,
+      "continuous_cap": [
+        821421109392,
+        825439027200
+      ],
+      "global_fail": true,
+      "k": 1024,
+      "reset_edges": 32,
+      "reset_pass": 35433480192
+    }
+  ],
+  "simplex": {
+    "geometric": [
+      {
+        "checks": 57,
+        "d": 2,
+        "visited_lattice_sites": 54
+      },
+      {
+        "checks": 279,
+        "d": 3,
+        "visited_lattice_sites": 250
+      }
+    ],
+    "late_pair_checks": 1764
+  },
+  "strong": {
+    "all_shift_rows": 5625,
+    "schedules": 625
+  }
+}
