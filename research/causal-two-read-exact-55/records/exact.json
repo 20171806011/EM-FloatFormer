@@ -1,0 +1,29 @@
+{
+  "E0": "79164837199872000000000003/2814749767106560000000000000",
+  "E0_minus_floor": "3/2814749767106560000000000000",
+  "cells": {
+    "closed_endpoint_checks": 110,
+    "nonzero_cuts": 54,
+    "reachable_labels": 55,
+    "tight_endpoint_checks": 6,
+    "transitions": 110,
+    "worst_cost": "9/320"
+  },
+  "mesh": {
+    "closest_denominators": [
+      50331648,
+      100663296
+    ],
+    "difference_count": 351,
+    "first_exact_denominator_at_28": 134217729,
+    "largest_radius": "1/262144000000",
+    "overlap_count": 50,
+    "positive_denominators": 679,
+    "ratio": "5825421875/44739243",
+    "shortest_distance": "372827/750599943487488",
+    "sum_count": 378
+  },
+  "t": "1639710608763329740800/2149201593201463960069",
+  "x": "17895697/44739243",
+  "y": "26843546/44739243"
+}
