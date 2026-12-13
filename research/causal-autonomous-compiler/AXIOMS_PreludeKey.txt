@@ -1,0 +1,5 @@
+'Rotor.key_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.virgin_row' depends on axioms: [propext, Quot.sound]
+'Rotor.virgin_origin' depends on axioms: [propext, Quot.sound]
+'Rotor.row_bounded' depends on axioms: [propext, Quot.sound]
+'Rotor.reserved_no_image' depends on axioms: [propext, Quot.sound]

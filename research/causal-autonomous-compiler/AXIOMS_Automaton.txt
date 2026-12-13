@@ -1,0 +1,7 @@
+'Rotor.bounded_path' does not depend on any axioms
+'Rotor.walk_away' depends on axioms: [propext, Quot.sound]
+'Rotor.payload_bound' does not depend on any axioms
+'Rotor.image_pre' depends on axioms: [propext, Quot.sound]
+'Rotor.prelude_snap' depends on axioms: [propext, Quot.sound]
+'Rotor.prelude_data' depends on axioms: [propext, Quot.sound]
+'Rotor.prelude_image' depends on axioms: [propext, Quot.sound]

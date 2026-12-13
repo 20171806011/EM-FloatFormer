@@ -1,0 +1,8 @@
+'Rotor.direct_ok' depends on axioms: [propext, Quot.sound]
+'Rotor.direct_path' depends on axioms: [propext, Quot.sound]
+'Rotor.ordinary_lower' depends on axioms: [propext, Quot.sound]
+'Rotor.autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.trivial_word' depends on axioms: [propext, Classical.choice, Quot.sound]

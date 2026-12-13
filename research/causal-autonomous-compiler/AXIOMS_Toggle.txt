@@ -1,0 +1,8 @@
+'Rotor.wire_bound' depends on axioms: [propext, Quot.sound]
+'Rotor.data_zero' depends on axioms: [propext]
+'Rotor.mark_zero' depends on axioms: [propext]
+'Rotor.column_range' depends on axioms: [propext, Quot.sound]
+'Rotor.data_bound' depends on axioms: [propext, Quot.sound]
+'Rotor.data_here' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.data_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.parity_step' depends on axioms: [propext, Classical.choice, Quot.sound]

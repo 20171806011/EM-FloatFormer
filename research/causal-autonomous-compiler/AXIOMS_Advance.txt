@@ -1,0 +1,4 @@
+'Rotor.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.swap_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.advance' depends on axioms: [propext, Classical.choice, Quot.sound]

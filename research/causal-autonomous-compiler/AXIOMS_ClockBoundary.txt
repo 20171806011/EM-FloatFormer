@@ -1,0 +1,5 @@
+'Rotor.clocked_zero' depends on axioms: [propext]
+'Rotor.empty_reg' depends on axioms: [Quot.sound]
+'Rotor.clockless_positive' depends on axioms: [propext, Quot.sound]
+'Rotor.clockless_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
