@@ -1,0 +1,760 @@
+{
+  "CU_incurred": 0,
+  "actual_query_clock_budgeted_side_input": true,
+  "episodes": [
+    {
+      "actual_prefix_copies_to_readers": 6,
+      "case": "first",
+      "decision_protocol": "six independent stateless children reuse one stored prefix",
+      "independent_raw_resolver": "literal nonzero runs + exact sign correlation",
+      "initial_evidence_window_answer": {
+        "inverted": [
+          6528,
+          6656
+        ],
+        "same": [
+          1408,
+          1536
+        ]
+      },
+      "ordinary_full116_one_page_bytes": 593920,
+      "packets_compared": 1,
+      "phases": {
+        "AB": {
+          "answers": [
+            [
+              1408,
+              1536
+            ],
+            [
+              6528,
+              6656
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 0,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 0,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 90,
+          "raw_answers": [
+            [
+              1408,
+              1536
+            ],
+            [
+              6528,
+              6656
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 0,
+          "request_bytes": 90
+        },
+        "BA": {
+          "answers": [
+            [
+              6528,
+              6656
+            ],
+            [
+              1408,
+              1536
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 0,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 0,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 90,
+          "raw_answers": [
+            [
+              6528,
+              6656
+            ],
+            [
+              1408,
+              1536
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 0,
+          "request_bytes": 90
+        },
+        "clock_baseline": {
+          "answers": [
+            [
+              1049984,
+              1050112
+            ],
+            [
+              1055104,
+              1055232
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 14,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 11,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 86,
+          "raw_answers": [
+            [
+              1049984,
+              1050112
+            ],
+            [
+              1055104,
+              1055232
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 22,
+          "request_bytes": 122
+        },
+        "clock_gauge": {
+          "answers": [
+            [
+              1049984,
+              1050112
+            ],
+            [
+              1055104,
+              1055232
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 14,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 13,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 86,
+          "raw_answers": [
+            [
+              1049984,
+              1050112
+            ],
+            [
+              1055104,
+              1055232
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 26,
+          "request_bytes": 126
+        },
+        "clock_shifted": {
+          "answers": [
+            [
+              1050241,
+              1050369
+            ],
+            [
+              1055361,
+              1055489
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 14,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 11,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 86,
+          "raw_answers": [
+            [
+              1050241,
+              1050369
+            ],
+            [
+              1055361,
+              1055489
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 22,
+          "request_bytes": 122
+        },
+        "initial_without_reference": {
+          "answers": [
+            "same_first",
+            [
+              1408,
+              1536
+            ],
+            [
+              6528,
+              6656
+            ],
+            -2560,
+            2560
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 0,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 0,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 184,
+          "raw_answers": [
+            "same_first",
+            [
+              1408,
+              1536
+            ],
+            [
+              6528,
+              6656
+            ],
+            -2560,
+            2560
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 0,
+          "request_bytes": 184
+        }
+      },
+      "prefix_preserved": true,
+      "public_decoder_source_bytes": 4325,
+      "public_decoder_source_sha256": "fd51c7a7c88ebd32739b0d6d991e95228a2e881308a8bac188262d6a3242e1f5",
+      "question_serialization_in_order": {
+        "AB": [
+          {
+            "ask": "support",
+            "polarity": "same"
+          },
+          {
+            "ask": "support",
+            "polarity": "inverted"
+          }
+        ],
+        "BA": [
+          {
+            "ask": "support",
+            "polarity": "inverted"
+          },
+          {
+            "ask": "support",
+            "polarity": "same"
+          }
+        ],
+        "initial": [
+          {
+            "ask": "order"
+          },
+          {
+            "ask": "support",
+            "polarity": "same"
+          },
+          {
+            "ask": "support",
+            "polarity": "inverted"
+          },
+          {
+            "ask": "relative",
+            "polarity": "same"
+          },
+          {
+            "ask": "relative",
+            "polarity": "inverted"
+          }
+        ]
+      },
+      "references": {
+        "gauge": {
+          "actual_change": [
+            false,
+            false
+          ],
+          "base_reference": [
+            0,
+            1048576
+          ],
+          "change_decision_correct": [
+            true,
+            true
+          ],
+          "evidence_window_preserved": true,
+          "reference": [
+            256,
+            1048832
+          ],
+          "should_change": [
+            false,
+            false
+          ]
+        },
+        "shifted": {
+          "actual_change": [
+            true,
+            true
+          ],
+          "base_reference": [
+            0,
+            1048576
+          ],
+          "change_decision_correct": [
+            true,
+            true
+          ],
+          "evidence_window_preserved": true,
+          "reference": [
+            0,
+            1048833
+          ],
+          "should_change": [
+            true,
+            true
+          ]
+        }
+      },
+      "same_per_question_AB_BA": true,
+      "stored_prefix_sha256": "c2cc374cd8b554b2f7721cb6ec85754384903a2567659acf88d32401ae9bf6e5",
+      "transport_late_request_bytes": 734,
+      "transport_prefix_bytes": 3563520
+    },
+    {
+      "actual_prefix_copies_to_readers": 6,
+      "case": "second",
+      "decision_protocol": "six independent stateless children reuse one stored prefix",
+      "independent_raw_resolver": "literal nonzero runs + exact sign correlation",
+      "initial_evidence_window_answer": {
+        "inverted": [
+          1408,
+          1536
+        ],
+        "same": [
+          6528,
+          6656
+        ]
+      },
+      "ordinary_full116_one_page_bytes": 593920,
+      "packets_compared": 1,
+      "phases": {
+        "AB": {
+          "answers": [
+            [
+              6528,
+              6656
+            ],
+            [
+              1408,
+              1536
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 0,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 0,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 90,
+          "raw_answers": [
+            [
+              6528,
+              6656
+            ],
+            [
+              1408,
+              1536
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 0,
+          "request_bytes": 90
+        },
+        "BA": {
+          "answers": [
+            [
+              1408,
+              1536
+            ],
+            [
+              6528,
+              6656
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 0,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 0,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 90,
+          "raw_answers": [
+            [
+              1408,
+              1536
+            ],
+            [
+              6528,
+              6656
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 0,
+          "request_bytes": 90
+        },
+        "clock_baseline": {
+          "answers": [
+            [
+              1055104,
+              1055232
+            ],
+            [
+              1049984,
+              1050112
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 14,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 11,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 86,
+          "raw_answers": [
+            [
+              1055104,
+              1055232
+            ],
+            [
+              1049984,
+              1050112
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 22,
+          "request_bytes": 122
+        },
+        "clock_gauge": {
+          "answers": [
+            [
+              1055104,
+              1055232
+            ],
+            [
+              1049984,
+              1050112
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 14,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 13,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 86,
+          "raw_answers": [
+            [
+              1055104,
+              1055232
+            ],
+            [
+              1049984,
+              1050112
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 26,
+          "request_bytes": 126
+        },
+        "clock_shifted": {
+          "answers": [
+            [
+              1055361,
+              1055489
+            ],
+            [
+              1050241,
+              1050369
+            ]
+          ],
+          "correct": [
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 14,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 11,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 86,
+          "raw_answers": [
+            [
+              1055361,
+              1055489
+            ],
+            [
+              1050241,
+              1050369
+            ]
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 22,
+          "request_bytes": 122
+        },
+        "initial_without_reference": {
+          "answers": [
+            "inverted_first",
+            [
+              6528,
+              6656
+            ],
+            [
+              1408,
+              1536
+            ],
+            2560,
+            -2560
+          ],
+          "correct": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "extra_common_private_constants_bytes": 0,
+          "fallback": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "fallback_reason": null,
+          "framing_reference_overhead_bytes": 0,
+          "input_scope": "PUBLIC_DECODER_FRESH_PIPE_ONLY",
+          "one_distinct_reference_bytes": 0,
+          "os_new_open_lookup_socket_spawn_denied": true,
+          "questions_without_reference_bytes": 184,
+          "raw_answers": [
+            "inverted_first",
+            [
+              6528,
+              6656
+            ],
+            [
+              1408,
+              1536
+            ],
+            2560,
+            -2560
+          ],
+          "ready_after_bytes": 593920,
+          "reference_value_bytes": 0,
+          "request_bytes": 184
+        }
+      },
+      "prefix_preserved": true,
+      "public_decoder_source_bytes": 4325,
+      "public_decoder_source_sha256": "fd51c7a7c88ebd32739b0d6d991e95228a2e881308a8bac188262d6a3242e1f5",
+      "question_serialization_in_order": {
+        "AB": [
+          {
+            "ask": "support",
+            "polarity": "same"
+          },
+          {
+            "ask": "support",
+            "polarity": "inverted"
+          }
+        ],
+        "BA": [
+          {
+            "ask": "support",
+            "polarity": "inverted"
+          },
+          {
+            "ask": "support",
+            "polarity": "same"
+          }
+        ],
+        "initial": [
+          {
+            "ask": "order"
+          },
+          {
+            "ask": "support",
+            "polarity": "same"
+          },
+          {
+            "ask": "support",
+            "polarity": "inverted"
+          },
+          {
+            "ask": "relative",
+            "polarity": "same"
+          },
+          {
+            "ask": "relative",
+            "polarity": "inverted"
+          }
+        ]
+      },
+      "references": {
+        "gauge": {
+          "actual_change": [
+            false,
+            false
+          ],
+          "base_reference": [
+            0,
+            1048576
+          ],
+          "change_decision_correct": [
+            true,
+            true
+          ],
+          "evidence_window_preserved": true,
+          "reference": [
+            256,
+            1048832
+          ],
+          "should_change": [
+            false,
+            false
+          ]
+        },
+        "shifted": {
+          "actual_change": [
+            true,
+            true
+          ],
+          "base_reference": [
+            0,
+            1048576
+          ],
+          "change_decision_correct": [
+            true,
+            true
+          ],
+          "evidence_window_preserved": true,
+          "reference": [
+            0,
+            1048833
+          ],
+          "should_change": [
+            true,
+            true
+          ]
+        }
+      },
+      "same_per_question_AB_BA": true,
+      "stored_prefix_sha256": "8485358951b83d8eb7a6fe2f83fd36454b204fb9d11b3f6a2311bf8be869a23c",
+      "transport_late_request_bytes": 734,
+      "transport_prefix_bytes": 3563520
+    }
+  ],
+  "full116_bytes_equal": false,
+  "native_or_4b_measurement": false,
+  "observed_full116_exact_loss_witness": false,
+  "raw_decoder_access": false,
+  "raw_resolvable": true,
+  "raw_sha256": [
+    "3b8491ffd3c1363d3b29501ea0be28af76565c7b0cd661529be7c406970a9311",
+    "b7cd97bf3f6981db4c9c62dc194ba2577e90be1105b5cb51098f08b187b33bd1"
+  ],
+  "raw_states_are_scoring_side_only": true,
+  "same_fixed_raw_probe_origin": "synthetic single-page family",
+  "same_power_pointwise_exact_integer": true,
+  "scope": "SHORTEST_SYNTHETIC_TWIN_ONLY",
+  "strict_main_public_readout_all_tested_answers": true
+}
