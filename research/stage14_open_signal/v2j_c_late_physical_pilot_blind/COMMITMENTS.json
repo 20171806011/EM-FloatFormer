@@ -1,0 +1,15 @@
+{
+  "actual_cut_metadata_loss_witness": true,
+  "benchmark_rate_not_generalized": true,
+  "freeze_record_sha256": "78667c00b1a11a473ef40381522535f012bf9cc250fc781f472725da0bae8cf4",
+  "full_packet_loss_witness": false,
+  "independent_swapped_event_pairs": 5,
+  "opaque_submission_record_sha256": "efb87280107f16e42815c9bf07761e025d879970c7b62daece40ecf8ace2f540",
+  "private_input_commit_record_sha256": "5ca7a5d5f43bd7f863f835e216a22dbe8dc62a4e25d8b416d40fef5a895a88a8",
+  "queries_exact_both": 0,
+  "queries_exact_start": 6,
+  "queries_exact_stop": 6,
+  "scope": "SANITIZED_SEALED_OUTPUT_AND_TRUTH_COMMITMENTS_ONLY",
+  "sealed_packet_digest_record_sha256": "84d652cfac212096075ff3de87791c5765245d69a93cd8a59faa6283b8af5200",
+  "summary_stdout_sha256": "f04caf1c0477af77b20be8615a5dace00b424e83d63cabb03554de9d8405be94"
+}
