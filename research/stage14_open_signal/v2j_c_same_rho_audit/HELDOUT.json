@@ -1,0 +1,187 @@
+{
+  "CU": 0,
+  "GPU": false,
+  "declared_pairs": 5,
+  "full_loss_certificate_pairs": 0,
+  "independent_raw_completed": 30,
+  "independent_raw_resolved": 30,
+  "main_full_identical_twins": 0,
+  "matching_across_twin_truth_window_by_order_and_ref": {
+    "new": 30,
+    "old": 0,
+    "total_possible": 30
+  },
+  "new": {
+    "abstentions": 0,
+    "all_three_refs_identical_replies": 0,
+    "anonymous_unordered_page_patterns": [
+      {
+        "counts": {
+          "abs_onset_buckets": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_stop_buckets": [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "answered": 6,
+          "both_exact": 6,
+          "both_within64": 6,
+          "correct_event": 6,
+          "correct_grid": 6
+        },
+        "multiplicity": 10
+      }
+    ],
+    "answers": 60,
+    "both_exact": 60,
+    "both_within_64": 60,
+    "comparison_orders": 20,
+    "correct_event": 60,
+    "correct_gauge_stay": 20,
+    "correct_grid_coverage": 60,
+    "correct_ref_switch": 20,
+    "declared_requests": 60,
+    "endpoint_error_including_wrong_windows": {
+      "onset": {
+        "exact": 60,
+        "max_abs": 0,
+        "mean_abs": 0,
+        "n": 60,
+        "signed_max": 0,
+        "signed_mean": 0,
+        "signed_min": 0
+      },
+      "stop": {
+        "exact": 60,
+        "max_abs": 0,
+        "mean_abs": 0,
+        "n": 60,
+        "signed_max": 0,
+        "signed_mean": 0,
+        "signed_min": 0
+      }
+    },
+    "observed_gauge_stay": 20,
+    "observed_ref_switch": 20,
+    "order_agreement_answered_waves": 10,
+    "order_agreement_waves": 10,
+    "protocol_stops": 0,
+    "raw_unresolved": 0,
+    "wrong_or_ambiguous_event_among_resolved_answers": 0
+  },
+  "old": {
+    "abstentions": 60,
+    "all_three_refs_identical_replies": 20,
+    "anonymous_unordered_page_patterns": [
+      {
+        "counts": {
+          "abs_onset_buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "abs_stop_buckets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "answered": 0,
+          "both_exact": 0,
+          "both_within64": 0,
+          "correct_event": 0,
+          "correct_grid": 0
+        },
+        "multiplicity": 10
+      }
+    ],
+    "answers": 0,
+    "both_exact": 0,
+    "both_within_64": 0,
+    "comparison_orders": 20,
+    "correct_event": 0,
+    "correct_gauge_stay": 0,
+    "correct_grid_coverage": 0,
+    "correct_ref_switch": 0,
+    "declared_requests": 60,
+    "endpoint_error_including_wrong_windows": {
+      "onset": null,
+      "stop": null
+    },
+    "observed_gauge_stay": 0,
+    "observed_ref_switch": 0,
+    "order_agreement_answered_waves": 0,
+    "order_agreement_waves": 10,
+    "protocol_stops": 0,
+    "raw_unresolved": 0,
+    "wrong_or_ambiguous_event_among_resolved_answers": 0
+  },
+  "original_source_encodes": 10,
+  "outside_declared_stimulus_waves": 0,
+  "point_power_mask_metadata_rho1_exact": 5,
+  "raw_dev_holdout_overlap": 0,
+  "raw_gap_min_exact": 0.16640762433360773,
+  "raw_peak_min_exact": 0.9997559193778409,
+  "raw_twin_same_ref_switches": 5,
+  "resources": {
+    "bank_bytes_each": 1310720,
+    "bank_transport_worker_to_custodian_bytes": 39321600,
+    "cached_receipt_occurrences": 10,
+    "cold_banks_rendered": 20,
+    "compiled_bank_rows_per_ref": 256,
+    "compiled_binary_wire_per_query": 1310720,
+    "compiler_physical_ref_wire_bytes": 184560,
+    "compiler_receipt_header_bytes": 4979,
+    "compiler_request_wall_median_ms": 218.153723,
+    "compiler_requests_cpu_ms": 15928.970277,
+    "compiler_total_wall_ms": 26546.303439,
+    "known_completed_new_request_transport_bytes": 78643200,
+    "known_completed_old_request_transport_bytes": 492900,
+    "known_completed_prefix_transfers_bytes": 23756800,
+    "max_banks_cached_each_worker": 10,
+    "max_completed_child_peak_rss_kib": 464660,
+    "no_reread_or_fitting": true,
+    "old_wire_per_request": 8215,
+    "physical_original_bytes_each": 65536,
+    "physical_ref_each": 6152,
+    "prefix_retained_bytes_each": 593920,
+    "process_peak_rss_kib": 85148,
+    "raw_capture_prefix_bytes_passed_to_ref_workers": 0,
+    "raw_projection_forward_pages": 80,
+    "reader_elapsed_median_ms": {
+      "new": 225.6586735,
+      "old": 0.3337545
+    },
+    "ref_worker_processes": 2,
+    "reference_only_calibration_full_pages": 2,
+    "reference_only_calibration_rows": 128,
+    "rendered_rows": 5120,
+    "source_encoder_elapsed_ms": 12701.541426,
+    "successful_isolation_children": {
+      "new": 20,
+      "old": 20
+    },
+    "trusted_run_wall_ms": 59616.363512,
+    "worker_request_occurrences": 30
+  },
+  "scope": "heldout",
+  "seed_commitment": "1c5566719bbfd567803b36ab53f00fc16681bd7bf9a613b77c597b44dc48e402",
+  "stable_bank_cold_pair_checks": 5,
+  "stage_C": "NOT_EVALUATED",
+  "true_power_cut_equal": "NOT_MEASURED"
+}

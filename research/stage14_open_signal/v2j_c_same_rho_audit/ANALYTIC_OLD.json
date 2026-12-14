@@ -1,0 +1,31 @@
+{
+  "all_replies_equal_bytes": true,
+  "archived_decoder_sha256": "6b9b7e4c262aa7b8d5f91e2a4d16df14c29fae256c23ac9ad3056da8b4758252",
+  "complete_raw_truth_measured": false,
+  "equal_runtime_rho_hex": "3ff0000000000000",
+  "exact_inner_and_energies": [
+    [
+      641,
+      641,
+      641
+    ],
+    [
+      2564,
+      2564,
+      2564
+    ],
+    [
+      641,
+      641,
+      641
+    ]
+  ],
+  "full_encoding_loss_certified": false,
+  "gauge_exact": true,
+  "nonproportional_true_physical_vectors": true,
+  "positive_rho": 1,
+  "reference_A_B_point_power_equal": true,
+  "reference_count": 3,
+  "source_fixture": "SYNTHETIC_BF16_ONLY",
+  "two_order_replies": 6
+}
