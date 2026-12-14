@@ -1,0 +1,40 @@
+{
+  "archived_cpu_cast_probe": {
+    "all_match_integer_rne": true,
+    "by_suffix": {
+      "A_log": {
+        "changed": 0,
+        "elements": 768,
+        "max_abs": 0.0,
+        "max_rel_nonzero": 0.0,
+        "tensors_changed": 0
+      },
+      "norm.weight": {
+        "changed": 2791,
+        "elements": 3072,
+        "max_abs": 0.00390625,
+        "max_rel_nonzero": 0.0038910505836575876,
+        "tensors_changed": 24
+      }
+    },
+    "changed_after_roundtrip": 2791,
+    "cpu_torch": "2.14.1+cpu",
+    "elements": 3840,
+    "keys": 48,
+    "source_bytes_sha256": "ad810fc18fadef06969e26552d3d4a1db956e31eaef7b478e4930f1f59fc3a22",
+    "target_map_sha256": "d1216ce03083aa1002ad66636833724a7632fb172a71759163ddcca3bde3ccdb"
+  },
+  "archived_ranges": 35,
+  "archived_shard_bytes": 9319828096,
+  "archived_tensor_hashes": 738,
+  "consumed_4b_host_parameters": 0,
+  "gpu_used": false,
+  "launch": false,
+  "mtp_decision": "CONDITIONAL_EXACT_ONLY",
+  "optimizer_steps": 0,
+  "real_4b_loaded": false,
+  "real_exclusions_applied": false,
+  "recomputed_physical_shards": 0,
+  "stage_C": "NOT_EVALUATED",
+  "status": "RECEIPT_CONSISTENCY_ONLY"
+}

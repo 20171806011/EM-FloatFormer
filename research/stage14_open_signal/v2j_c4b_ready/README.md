@@ -15,6 +15,7 @@ python3.12 -I -B run.py --web
 |对象|证据|不能推出|
 |---|---|---|
 |[E1 模型](e1/README.md)|9 个公开文件 22,988,598 B，738 键，两个官方头部含长度共 90,240 B；24 个线性层各 A_log 和 norm.weight 是 F32，共 3,840 元素，dt_bias 为 BF16。meta 结构有 723 个独立参数张量，输出头确实绑定。|头部不认证载荷，meta 不是实际装载。15 个精确 MTP 排除项仅限非推测普通 forward，且须验证全部原键、整片和实际加载。|
+|[E1 整片流式补证](e1/STREAM.md)|另按顺序哈希 35 段、9,319,828,096 B，两片完整 SHA-256 均匹配。738 个源摘要、723 个预期部署摘要。实际 48 项 F32→BF16 转换均符合独立舍偶；A_log 0/768 改变，norm.weight 2,791/3,072 改变，涉及 24 层。|[E4 复核](e4/STREAM_RECHECK.json)只验证回执一致性及清单，另拒绝 10 个篡改，未再读两片。没有实加载或推理证据，也不能解释分块差异。|
 |[E2 单页隔离](e2/README.md)|四薄层随机 Qwen3.5、形状替身。115 次主前向，35 个针对性故障均被拒，O 同路径一致。换分块后固定 logits 仅 3/6 字节相同，状态 27/48 有差异；严格间隔 6/6。|不是 4B、历史前端或真实信号。顺序相同不够：另跑 D5 手算锚点，13 项中仅 2 项可由换序检出。|
 |[E3 串联](e3/README.md)|E1 合成分片装载后的四薄层 + 已锁公开 C25 草图和**合成** QR/U。1→4→8→16 串行完成，每档主信号仅编码一次，两问换序等 O 精确，固定 whole logits 23/24 同字节、严格间隔 24/24，状态 66/192 有差异。power_only、metadata_only、sham 双生负控及 full 正控通过。各档 W 梯度有限非零，其余冻结，0 次优化。|同分块未见污染不等于跨分块数学等价。与 E2 是不同的输入和模型实例，不能拼接出真实模型结果。|
 |[E4 独立复跑](e4/REPLAY.json)|从新目录运行实际入口，核对 1,532 条串联事件、754 个计时操作和 23 份持久化回执；单页及串联各拒绝 8 种篡改。另见 [失败与复验](e4/REPAIRS.md) 和 [额外 8 个张量与 6 个离线签名测试](e4/EXTRA_TESTS.json)。|只有 CPU 时间，包含守卫开销。无 GPU 峰值、真实计费或签名提供方证据。|
@@ -32,6 +33,7 @@ CPython 3.12.16，使用[父包 CPU 锁](../v2j_c_cpu_cache_fork/host/requiremen
 ```sh
 set -eu
 sha256sum -c SHA256SUMS
+python3.12 -I -B -S e1/stream_4b.py
 python3.12 -I -B -S e4/anchors.py
 python3.12 -I -B -S e4/challenges.py
 python3.12 -I -B -S run.py --self-test
@@ -43,3 +45,5 @@ python3.12 -I -B -S e4/serial.py "$NEW_PAGE"
 ```
 
 [复跑器](e4/replay.py)还可显式附加 `--public "$PUBLIC" --metadata "$HF_METADATA" --torch-metadata "$CUDA_TORCH_METADATA"` 核对已另备的 9 份公开非权重文件、固定 revision 模型元数据和官方 CUDA Torch METADATA。此处的[实测记录](e4/REPLAY.json)包含这三项。缺外部公开物料运行时自动省略对应检查，不能据此认定已测。计时和不同硬件上的低位可能变化。另有 [wheel 离线检查](e4/wheels.py) 可对独立备好的只读 wheelhouse 核全文件摘要和包内活动依赖；未在真实 GPU wheelhouse 上运行。勿公开任何真实运行原始日志、账户或模型数据。
+
+[独立复跑的原始代码版本](https://github.com/20171806011/EM-FloatFormer/commit/cec4f3fb5a42cfeb01f33c46ea1871ff56bdba83)对应 e4/REPLAY.json。后补的 e1/stream_4b.py 是单独的离线复核工具；当前复跑的全包 Python 摘要会包含这个新文件。原记录与准入阈值均保留，未改写。
