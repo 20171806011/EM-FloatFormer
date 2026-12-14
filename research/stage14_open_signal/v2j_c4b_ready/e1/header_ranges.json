@@ -1,0 +1,23 @@
+{
+  "ranges": {
+    "header1.json": {
+      "bytes": 11168,
+      "content_range": "bytes 0-11167/5329398688",
+      "http": 206,
+      "json_sha256": "f46b4aa8c303583fedfb3780fd2a3b981300ee9cad9bc624999bac343e799fd7",
+      "sha256": "fc8cd0862b9e575bfbaa97b5959126776c8faab316adf46ecfb0f3120237fe60",
+      "ssl_verify_result": 0,
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/model.safetensors-00001-of-00002.safetensors"
+    },
+    "header2.json": {
+      "bytes": 79072,
+      "content_range": "bytes 0-79071/3990429408",
+      "http": 206,
+      "json_sha256": "270d6faae3bc0e1642498e5ef12d222429a666c781022fb891302e42361b9d66",
+      "sha256": "118708adf773eb1ffff51165ad1a703058280b08167f4587ebbd735bb315309d",
+      "ssl_verify_result": 0,
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/model.safetensors-00002-of-00002.safetensors"
+    }
+  },
+  "scope": "Only TLS range responses (length prefix plus padded JSON); no tensor payload, not whole-object SHA256"
+}

@@ -1,0 +1,41 @@
+{
+  "N_cross_partition_exact": false,
+  "N_first_free_difference": {
+    "A": null,
+    "B": null
+  },
+  "N_fixed_max_relative_l2": 0.009792786141598427,
+  "N_fixed_no_cache_exact": 3,
+  "N_fixed_state_differences": 27,
+  "N_fixed_state_slots": 48,
+  "N_fixed_whole_exact": 3,
+  "N_fixed_whole_same_argmax": 6,
+  "N_fixed_whole_strict_margin": 6,
+  "N_legacy_screen": true,
+  "boundaries": 405,
+  "bypass_exact": true,
+  "checkpoints": 322,
+  "clones": 22,
+  "exact_O": true,
+  "fault_rejections": 35,
+  "fixed_cursors": [
+    121,
+    122,
+    123,
+    126,
+    127,
+    128
+  ],
+  "fixed_positions": 6,
+  "fixture_evidence_sha256": "5bb45046b3f4fa61b3fafa068af51d51c718b1e19c7e11971e73e1c4a5189707",
+  "host_forwards_excluding_faults": 115,
+  "operations": 161,
+  "parameters": 13597584,
+  "prefill_count": 11,
+  "protected_rechecks": 642,
+  "real_4b_verified": false,
+  "root_logical_bytes": 19456,
+  "stage_C": "NOT_EVALUATED",
+  "status": "CPU_FIXTURE_ONLY",
+  "valid_zero_slots": 116
+}

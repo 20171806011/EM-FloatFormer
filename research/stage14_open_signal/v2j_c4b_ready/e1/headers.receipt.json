@@ -1,0 +1,124 @@
+{
+  "actual_headers_checked": 2,
+  "approved_exclusions": [],
+  "f32_keys": [
+    "model.language_model.layers.0.linear_attn.A_log",
+    "model.language_model.layers.0.linear_attn.norm.weight",
+    "model.language_model.layers.1.linear_attn.A_log",
+    "model.language_model.layers.1.linear_attn.norm.weight",
+    "model.language_model.layers.10.linear_attn.A_log",
+    "model.language_model.layers.10.linear_attn.norm.weight",
+    "model.language_model.layers.12.linear_attn.A_log",
+    "model.language_model.layers.12.linear_attn.norm.weight",
+    "model.language_model.layers.13.linear_attn.A_log",
+    "model.language_model.layers.13.linear_attn.norm.weight",
+    "model.language_model.layers.14.linear_attn.A_log",
+    "model.language_model.layers.14.linear_attn.norm.weight",
+    "model.language_model.layers.16.linear_attn.A_log",
+    "model.language_model.layers.16.linear_attn.norm.weight",
+    "model.language_model.layers.17.linear_attn.A_log",
+    "model.language_model.layers.17.linear_attn.norm.weight",
+    "model.language_model.layers.18.linear_attn.A_log",
+    "model.language_model.layers.18.linear_attn.norm.weight",
+    "model.language_model.layers.2.linear_attn.A_log",
+    "model.language_model.layers.2.linear_attn.norm.weight",
+    "model.language_model.layers.20.linear_attn.A_log",
+    "model.language_model.layers.20.linear_attn.norm.weight",
+    "model.language_model.layers.21.linear_attn.A_log",
+    "model.language_model.layers.21.linear_attn.norm.weight",
+    "model.language_model.layers.22.linear_attn.A_log",
+    "model.language_model.layers.22.linear_attn.norm.weight",
+    "model.language_model.layers.24.linear_attn.A_log",
+    "model.language_model.layers.24.linear_attn.norm.weight",
+    "model.language_model.layers.25.linear_attn.A_log",
+    "model.language_model.layers.25.linear_attn.norm.weight",
+    "model.language_model.layers.26.linear_attn.A_log",
+    "model.language_model.layers.26.linear_attn.norm.weight",
+    "model.language_model.layers.28.linear_attn.A_log",
+    "model.language_model.layers.28.linear_attn.norm.weight",
+    "model.language_model.layers.29.linear_attn.A_log",
+    "model.language_model.layers.29.linear_attn.norm.weight",
+    "model.language_model.layers.30.linear_attn.A_log",
+    "model.language_model.layers.30.linear_attn.norm.weight",
+    "model.language_model.layers.4.linear_attn.A_log",
+    "model.language_model.layers.4.linear_attn.norm.weight",
+    "model.language_model.layers.5.linear_attn.A_log",
+    "model.language_model.layers.5.linear_attn.norm.weight",
+    "model.language_model.layers.6.linear_attn.A_log",
+    "model.language_model.layers.6.linear_attn.norm.weight",
+    "model.language_model.layers.8.linear_attn.A_log",
+    "model.language_model.layers.8.linear_attn.norm.weight",
+    "model.language_model.layers.9.linear_attn.A_log",
+    "model.language_model.layers.9.linear_attn.norm.weight"
+  ],
+  "files_checked": 0,
+  "files_expected": 11,
+  "gpu_used": false,
+  "header_bytes_including_prefixes": 90240,
+  "header_ranges_sha256": "9d30737869eda8480fa2dd6e67bd0b56d61564e214ed82a50dfc16573ffbfe92",
+  "header_summary": {
+    "model.safetensors-00001-of-00002.safetensors": {
+      "dtype_elements": {
+        "BF16": 2664693760
+      },
+      "header_sha256": "f46b4aa8c303583fedfb3780fd2a3b981300ee9cad9bc624999bac343e799fd7",
+      "payload_bytes": 5329387520,
+      "payload_start": 11168
+    },
+    "model.safetensors-00002-of-00002.safetensors": {
+      "dtype_elements": {
+        "BF16": 1995167488,
+        "F32": 3840
+      },
+      "header_sha256": "270d6faae3bc0e1642498e5ef12d222429a666c781022fb891302e42361b9d66",
+      "payload_bytes": 3990350336,
+      "payload_start": 79072
+    }
+  },
+  "launch": false,
+  "lock_sha256": "878db28c8d38b9e2fa1489d408ea3e86ba1f9ed8494e65eb4136958d122041b1",
+  "model": "Qwen/Qwen3.5-4B",
+  "mtp_decision": "CONDITIONAL_EXACT_ONLY",
+  "mtp_dtypes": {
+    "BF16": 15
+  },
+  "observed_keys": 738,
+  "optimizer_steps": 0,
+  "physical_dtype_locations_verified": true,
+  "proposed_exclusions": [
+    "mtp.fc.weight",
+    "mtp.layers.0.input_layernorm.weight",
+    "mtp.layers.0.mlp.down_proj.weight",
+    "mtp.layers.0.mlp.gate_proj.weight",
+    "mtp.layers.0.mlp.up_proj.weight",
+    "mtp.layers.0.post_attention_layernorm.weight",
+    "mtp.layers.0.self_attn.k_norm.weight",
+    "mtp.layers.0.self_attn.k_proj.weight",
+    "mtp.layers.0.self_attn.o_proj.weight",
+    "mtp.layers.0.self_attn.q_norm.weight",
+    "mtp.layers.0.self_attn.q_proj.weight",
+    "mtp.layers.0.self_attn.v_proj.weight",
+    "mtp.norm.weight",
+    "mtp.pre_fc_norm_embedding.weight",
+    "mtp.pre_fc_norm_hidden.weight"
+  ],
+  "raw_key_digest_expected": "ab39b40a3c83c1c80dfd606d7585f35956e036d1994a01460fcb02e58026868b",
+  "real_4b_loaded": false,
+  "real_exclusions_applied": false,
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "shard_bytes_expected": [
+    5329398688,
+    3990429408
+  ],
+  "source_dtype_elements_expected": {
+    "BF16": 4659861248,
+    "F32": 3840
+  },
+  "stage_C": "NOT_EVALUATED",
+  "status": "OFFICIAL_RANGES_ONLY",
+  "tied": {
+    "lm_head.weight": "model.language_model.embed_tokens.weight"
+  },
+  "verified_host_parameters": 0,
+  "verified_whole_shards": 0
+}

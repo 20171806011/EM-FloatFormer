@@ -1,0 +1,31 @@
+{
+  "CU_incurred_by_entry": 0,
+  "account_checked": false,
+  "final_invoice": null,
+  "live_active_sessions": null,
+  "live_balance": null,
+  "live_cap_micro_cu": null,
+  "live_rate": null,
+  "missing": [
+    "reviewed independent provider & supervisor roots and fresh authenticated transport",
+    "pre-allocation exclusive order ledger, zero inventory, carry-in and balance",
+    "first-debit-to-final conservative tariff, invoice granularity and fees",
+    "allocation-bound immutable stop-billing deadline, even on disconnect or failed release",
+    "actual 11-file raw load, verified exact MTP exclusion, sealed wheel/driver/kernel evidence",
+    "approved co-located original C25 and G2 identity, parity and freeze",
+    "post-allocation release, zero and final invoice protocol (not attempted)"
+  ],
+  "native_bf16": null,
+  "order": "v2j-c4b-ready",
+  "phase3a": false,
+  "real_4b_verified": false,
+  "regression_only": {
+    "ceiling_micro_cu": 15000000,
+    "reserve_micro_cu": 1000000
+  },
+  "runtime_requested": false,
+  "schema": "emff-e3-admission/v1",
+  "stage_C": "NOT_EVALUATED",
+  "status": "NO_LAUNCH",
+  "suggested_micro_cu": 15000000
+}

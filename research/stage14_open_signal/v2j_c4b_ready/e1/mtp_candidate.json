@@ -1,0 +1,34 @@
+{
+  "authority": "Project owner delegated the MTP exclusion decision for this fixed non-MTP smoke only.",
+  "decision": "Exclude exactly the 15 listed BF16 tensors only after the full fixed snapshot, headers, and non-speculative runtime contract pass. No prefix exemption.",
+  "index_sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+  "model": "Qwen/Qwen3.5-4B",
+  "proposed_exclusions": [
+    "mtp.fc.weight",
+    "mtp.layers.0.input_layernorm.weight",
+    "mtp.layers.0.mlp.down_proj.weight",
+    "mtp.layers.0.mlp.gate_proj.weight",
+    "mtp.layers.0.mlp.up_proj.weight",
+    "mtp.layers.0.post_attention_layernorm.weight",
+    "mtp.layers.0.self_attn.k_norm.weight",
+    "mtp.layers.0.self_attn.k_proj.weight",
+    "mtp.layers.0.self_attn.o_proj.weight",
+    "mtp.layers.0.self_attn.q_norm.weight",
+    "mtp.layers.0.self_attn.q_proj.weight",
+    "mtp.layers.0.self_attn.v_proj.weight",
+    "mtp.norm.weight",
+    "mtp.pre_fc_norm_embedding.weight",
+    "mtp.pre_fc_norm_hidden.weight"
+  ],
+  "proposed_key_digest": "fa921b4ef5962df86c078b5d60ae862c58afddb819fe919876350a2297a47ef0",
+  "reason": "Not represented in the pinned conditional-generation runtime; loader ignore patterns are not authorization.",
+  "requirements": [
+    "Qwen/Qwen3.5-4B at the exact revision and pinned 11-file snapshot SHA256 set",
+    "All 738 raw names, ownership, tensor shapes, per-key dtypes and complete byte intervals match",
+    "Pinned Qwen3_5ForConditionalGeneration ordinary forward only; no MTP, assistant, or speculative decoding",
+    "Pre-filter unexpected set exactly the 15 entries; no other differences except a resolved tied lm_head.weight",
+    "723 independent parameters all frozen BF16 and byte-identical to source after the specified cast"
+  ],
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "status": "CONDITIONAL_EXACT_ONLY"
+}
