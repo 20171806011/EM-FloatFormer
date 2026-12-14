@@ -1,0 +1,227 @@
+{
+  "coarse": [
+    {
+      "extra": "3601637/976191488",
+      "g": 2,
+      "m": 3,
+      "multi_active": "184621/7626496",
+      "peak_states_at_most": 4096,
+      "q": 32,
+      "risk": "5211467/30505984",
+      "union_bound": "27/961"
+    },
+    {
+      "extra": "28939423/1952382976",
+      "g": 5,
+      "m": 3,
+      "multi_active": "41941669/488095744",
+      "peak_states_at_most": 343,
+      "q": 32,
+      "risk": "355270037/1952382976",
+      "union_bound": "108/961"
+    },
+    {
+      "extra": "346433027/196644962304",
+      "g": 3,
+      "m": 3,
+      "multi_active": "45296875/4096770048",
+      "peak_states_at_most": 10648,
+      "q": 64,
+      "risk": "8286086969/49161240576",
+      "union_bound": "16/1323"
+    },
+    {
+      "extra": "67534879519/6525699489792",
+      "g": 7,
+      "m": 4,
+      "multi_active": "5244740369/67976036352",
+      "peak_states_at_most": 10000,
+      "q": 64,
+      "risk": "55276094245/407856218112",
+      "union_bound": "128/1323"
+    }
+  ],
+  "fair": [
+    {
+      "first_axis_mix": "62969/202500",
+      "full_three_bit_risk": "513/3968",
+      "grouped_worlds": 128,
+      "m": 3,
+      "observable_cases": 80,
+      "per_coordinate_risk": [
+        "5477/32768",
+        "5477/32768",
+        "5477/32768"
+      ],
+      "q": 32,
+      "raw_worlds": 976191488
+    },
+    {
+      "first_axis_mix": "1191577/3694084",
+      "full_three_bit_risk": "683/5376",
+      "grouped_worlds": 128,
+      "m": 3,
+      "observable_cases": 80,
+      "per_coordinate_risk": [
+        "131167/786432",
+        "131167/786432",
+        "131167/786432"
+      ],
+      "q": 64,
+      "raw_worlds": 65548320768
+    },
+    {
+      "first_axis_mix": "344128089/1040578564",
+      "full_three_bit_risk": "10923/87040",
+      "grouped_worlds": 128,
+      "m": 3,
+      "observable_cases": 80,
+      "per_coordinate_risk": [
+        "8388991/50331648",
+        "8388991/50331648",
+        "8388991/50331648"
+      ],
+      "q": 256,
+      "raw_worlds": 278189309952000
+    },
+    {
+      "first_axis_mix": "67411/300000",
+      "full_three_bit_risk": null,
+      "grouped_worlds": 512,
+      "m": 4,
+      "observable_cases": 320,
+      "per_coordinate_risk": [
+        "263617/2097152",
+        "263617/2097152",
+        "263617/2097152",
+        "263617/2097152"
+      ],
+      "q": 32,
+      "raw_worlds": 968381956096
+    },
+    {
+      "first_axis_mix": "1660021849/8875036810",
+      "full_three_bit_risk": null,
+      "grouped_worlds": 2048,
+      "m": 5,
+      "observable_cases": 1280,
+      "per_coordinate_risk": [
+        "134535327/1342177280",
+        "134535327/1342177280",
+        "134535327/1342177280",
+        "134535327/1342177280",
+        "134535327/1342177280"
+      ],
+      "q": 64,
+      "raw_worlds": 1065620623885074432
+    },
+    {
+      "first_axis_mix": "67415809735/440201825776",
+      "full_three_bit_risk": null,
+      "grouped_worlds": 8192,
+      "m": 6,
+      "observable_cases": 5120,
+      "per_coordinate_risk": [
+        "4310055745/51539607552",
+        "4310055745/51539607552",
+        "4310055745/51539607552",
+        "4310055745/51539607552",
+        "4310055745/51539607552",
+        "4310055745/51539607552"
+      ],
+      "q": 64,
+      "raw_worlds": 4296582355504620109824
+    }
+  ],
+  "four_or_fewer_labels_q32": [
+    {
+      "min_mean": "1/2",
+      "optimal_tables": 8,
+      "second": null,
+      "size": 1,
+      "tables": 8
+    },
+    {
+      "min_mean": "65/256",
+      "optimal_tables": 4,
+      "second": "683/2048",
+      "size": 2,
+      "tables": 28
+    },
+    {
+      "min_mean": "867/4096",
+      "optimal_tables": 24,
+      "second": "1025/4096",
+      "size": 3,
+      "tables": 56
+    },
+    {
+      "min_mean": "5477/32768",
+      "optimal_tables": 2,
+      "second": "347/2048",
+      "size": 4,
+      "tables": 70
+    }
+  ],
+  "further_integer_checks": 508,
+  "half_cubes": [
+    {
+      "edge_directions": {
+        "0": 2,
+        "1": 6,
+        "2": 30,
+        "3": 32
+      },
+      "m": 3,
+      "total": 70
+    },
+    {
+      "edge_directions": {
+        "0": 2,
+        "1": 8,
+        "2": 60,
+        "3": 872,
+        "4": 11928
+      },
+      "m": 4,
+      "total": 12870
+    }
+  ],
+  "merge_audit": {
+    "individual_bounds": 344736,
+    "interior": 64,
+    "pair_book_tests": 141120,
+    "q": 6,
+    "threshold_tuples": 125
+  },
+  "unbalanced": [
+    {
+      "first_axis_mix": "0",
+      "full_three_bit_risk": "513/3968",
+      "grouped_worlds": 128,
+      "m": 3,
+      "observable_cases": 80,
+      "per_coordinate_risk": [
+        "43849/1015808",
+        "58189/253952",
+        "58189/253952"
+      ],
+      "q": 32,
+      "raw_worlds": 976191488
+    },
+    {
+      "first_axis_mix": "1",
+      "full_three_bit_risk": "513/3968",
+      "grouped_worlds": 128,
+      "m": 3,
+      "observable_cases": 80,
+      "per_coordinate_risk": [
+        "14479/32768",
+        "61/2048",
+        "61/2048"
+      ],
+      "q": 32,
+      "raw_worlds": 976191488
+    }
+  ]
+}

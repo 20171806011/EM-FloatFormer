@@ -1,0 +1,208 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Walsh 14 04d082d0d20919bc1b9c9e48eb02c4c564fd0ddfde33078805ecf596a20ec955
+lean -j2 --trust=0 -DwarningAsError=true -o Walsh.olean Walsh.lean exit 0
+Chain 13 68c6307ed60ea4ef3d377a6c0883addd718e93f1330de06525f6c65c0a6b655e
+lean -j2 --trust=0 -DwarningAsError=true -o Chain.olean Chain.lean exit 0
+Mass 15 d63ad92a268f791bec4758532b6bc6ae0c73d27b5b586a070d75a17cfcdf0be2
+lean -j2 --trust=0 -DwarningAsError=true -o Mass.olean Mass.lean exit 0
+Pin 19 0acced2118c95b35ecb5e2cc5c728c117bf98969a4b1982e76263958b97c9cd9
+lean -j2 --trust=0 -DwarningAsError=true -o Pin.olean Pin.lean exit 0
+Fifo 15 c41c2cafcb53a8a42c30d189505d23b1df363f6005c8b941103ca3c97854e965
+lean -j2 --trust=0 -DwarningAsError=true -o Fifo.olean Fifo.lean exit 0
+Spectrum 21 b65d106e5838b3bfd3f4fb1c7b0ed9f4e0a231c92c5e0ded9732b8f2a988440a
+lean -j2 --trust=0 -DwarningAsError=true -o Spectrum.olean Spectrum.lean exit 0
+Tail 15 6e8c0a3fb8380840f458c196b7a68c9a302a7cbce7c99c4f01cb6d9449b1bc19
+lean -j2 --trust=0 -DwarningAsError=true -o Tail.olean Tail.lean exit 0
+Mixed 13 6e7e7cac76d68813348ee3a2f389fce0d7627b8c594fbca1b5a4b7e7d7163bdf
+lean -j2 --trust=0 -DwarningAsError=true -o Mixed.olean Mixed.lean exit 0
+Order 15 3ee643add5291f650d52ed1041024a56fef3d80096143ad6844dadd29446f99f
+lean -j2 --trust=0 -DwarningAsError=true -o Order.olean Order.lean exit 0
+Noise 17 5e90062226edb10e6ee8399c43e7478a5b958c10c49b6bad7be99655696416aa
+lean -j2 --trust=0 -DwarningAsError=true -o Noise.olean Noise.lean exit 0
+Peak 2 a1250e2141b09bde7ddb8a46fdff339c0ba4fc65a8403db3e3f0d64f8f0e7ae3
+lean -j2 --trust=0 -DwarningAsError=true -o Peak.olean Peak.lean exit 0
+Crossing 5 272fef1503ce894817802a31a94b16c77471647877a456649e098aadf043e5fa
+lean -j2 --trust=0 -DwarningAsError=true -o Crossing.olean Crossing.lean exit 0
+164 named theorems
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'LateMask.sign_cases' depends on axioms: [propext, Quot.sound]
+'LateMask.wal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.E_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.wal_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.test_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.test_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.unique_map' depends on axioms: [propext, Quot.sound]
+'LateMask.words_nodup' depends on axioms: [propext, Quot.sound]
+'LateMask.words_all' depends on axioms: [propext, Quot.sound]
+'LateMask.total_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.count_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.good_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.step_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.step_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.value_bump' depends on axioms: [propext, Quot.sound]
+'LateMask.totNat_append' depends on axioms: [propext]
+'LateMask.totNat_map' depends on axioms: [propext]
+'LateMask.shell_total' depends on axioms: [propext, Quot.sound]
+'LateMask.totNat_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.sel_card' depends on axioms: [propext]
+'LateMask.sel_dual' depends on axioms: [propext, Quot.sound]
+'LateMask.den_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.selected_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.source_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.normal64' does not depend on any axioms
+'LateMask.normal63' does not depend on any axioms
+'LateMask.cap40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.pin_count' depends on axioms: [propext, Quot.sound]
+'LateMask.pin_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.bits_length' depends on axioms: [propext]
+'LateMask.bits_inj' depends on axioms: [propext]
+'LateMask.slot_mem' depends on axioms: [propext]
+'LateMask.slot_step' depends on axioms: [propext, Quot.sound]
+'LateMask.slot_final' depends on axioms: [propext, Quot.sound]
+'LateMask.load_step' depends on axioms: [propext, Quot.sound]
+'LateMask.load_done' depends on axioms: [propext, Quot.sound]
+'LateMask.local_cc' does not depend on any axioms
+'LateMask.sweep_ok' depends on axioms: [propext]
+'LateMask.pin_true' depends on axioms: [propext, Quot.sound]
+'LateMask.pin_dump' depends on axioms: [propext, Quot.sound]
+'LateMask.anchor_flip' does not depend on any axioms
+'LateMask.pin_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.pin_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.bits3_lt' does not depend on any axioms
+'LateMask.bits3_inj' depends on axioms: [propext]
+'LateMask.index_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.wire_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.pin30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.weave_length' depends on axioms: [propext, Quot.sound]
+'LateMask.left_length' depends on axioms: [propext, Quot.sound]
+'LateMask.right_length' depends on axioms: [propext, Quot.sound]
+'LateMask.span_length' depends on axioms: [propext, Quot.sound]
+'LateMask.scan_cat' depends on axioms: [propext, Quot.sound]
+'LateMask.compile_len' depends on axioms: [propext]
+'LateMask.compile_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.tape_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.arithmetic512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.fifo40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.clean_noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.noise_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.pin_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.fifo_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.totals_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.total_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.remove_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.coef_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.coef_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.parseval_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.joint_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.sq_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.joint_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.marked_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.cast_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.joint_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.corr_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.mass_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.full_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.future_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.unsquared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.marked_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.repeated_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.totNat_plus' depends on axioms: [propext, Quot.sound]
+'LateMask.totNat_mul' depends on axioms: [propext]
+'LateMask.totNat_const' depends on axioms: [propext]
+'LateMask.totNat_mono' depends on axioms: [propext]
+'LateMask.totNat_swap' depends on axioms: [propext, Quot.sound]
+'LateMask.column_price' depends on axioms: [propext, Quot.sound]
+'LateMask.hot_price' depends on axioms: [propext, Quot.sound]
+'LateMask.hot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.carry_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.cheap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.pow_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.pow_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.rotate_lt' depends on axioms: [propext, Quot.sound]
+'LateMask.rotate_inj' depends on axioms: [propext, Quot.sound]
+'LateMask.rotate_onto' depends on axioms: [propext, Quot.sound]
+'LateMask.release_legal' depends on axioms: [propext, Quot.sound]
+'LateMask.live_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.selected_full' depends on axioms: [propext, Quot.sound]
+'LateMask.selected_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.sign_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.atom_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.tag_wal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.sign_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.residual_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.two_closed' does not depend on any axioms
+'LateMask.words_length' depends on axioms: [propext]
+'LateMask.exact_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.flip_back' depends on axioms: [propext]
+'LateMask.noise_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.atom_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.wal_noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.gain_wal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.conditional_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.expected_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.scale_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.linear_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.scale_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.anchor_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.ordinary_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.numeric_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.ones_le' depends on axioms: [propext, Quot.sound]
+'LateMask.bern_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.source_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.peak_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.weight_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.cell_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.crossing_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.stopping_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateMask.stopping_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Walsh exit 0
+leanchecker -v Chain exit 0
+leanchecker -v Mass exit 0
+leanchecker -v Pin exit 0
+leanchecker -v Fifo exit 0
+leanchecker -v Spectrum exit 0
+leanchecker -v Tail exit 0
+leanchecker -v Mixed exit 0
+leanchecker -v Order exit 0
+leanchecker -v Noise exit 0
+leanchecker -v Peak exit 0
+leanchecker -v Crossing exit 0
+leanchecker --fresh -v Crossing exit 0
+PASS

@@ -1,0 +1,92 @@
+{
+  "exhaustive": {
+    "answers": 493408,
+    "cases": 196,
+    "overflow_records": 68634,
+    "records": 123352,
+    "words_checked": 5119
+  },
+  "long_traces": [
+    {
+      "a": 0,
+      "answers": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "forced_overflow": false,
+      "state_alphabet": 898894054310117,
+      "ticks_before_query": 131073
+    },
+    {
+      "a": 0,
+      "answers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_overflow": true,
+      "state_alphabet": 898894054310117,
+      "ticks_before_query": 131073
+    },
+    {
+      "a": 32,
+      "answers": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "forced_overflow": false,
+      "state_alphabet": 39230432824629,
+      "ticks_before_query": 131073
+    },
+    {
+      "a": 32,
+      "answers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_overflow": true,
+      "state_alphabet": 39230432824629,
+      "ticks_before_query": 131073
+    },
+    {
+      "a": 63,
+      "answers": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "forced_overflow": false,
+      "state_alphabet": 604894089,
+      "ticks_before_query": 131073
+    },
+    {
+      "a": 63,
+      "answers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "forced_overflow": true,
+      "state_alphabet": 604894089,
+      "ticks_before_query": 131073
+    }
+  ],
+  "noisy": {
+    "latent_signed_summands": 37440,
+    "signed_joint_masses": 1360
+  },
+  "profiles": {
+    "calendars": 165,
+    "exact_eligible_peaks": 84,
+    "raw_profile_cuts": 2310
+  }
+}
