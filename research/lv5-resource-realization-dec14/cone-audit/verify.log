@@ -1,0 +1,27 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Audit 16 05e8e899a641a7edf1b4c3482c2d6710c45fd90f7f97609bc5dd54a0d48940ae
+lean -j2 --trust=0 -DwarningAsError=true -o Audit.olean Audit.lean exit 0
+16 named theorems
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'ConeAudit.pos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.pos_eq' depends on axioms: [propext, Quot.sound]
+'ConeAudit.pos_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.positive_part_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.approach_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.heavy_mean_tail_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.clip_nonloss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.clipped_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.tot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.tot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.tot_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.deficit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.uniform_to_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.fresh_seed_visibility_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConeAudit.posterior_book_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Audit exit 0
+leanchecker --fresh -v Audit exit 0
+PASS

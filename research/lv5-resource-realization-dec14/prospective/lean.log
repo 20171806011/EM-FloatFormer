@@ -1,0 +1,160 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Cube.lean e19ff997d57410de7738203870f190ef6dc1efdc81b2c7439e0f44d6eae93176
+lean -j2 --trust=0 -DwarningAsError=true -o Cube.olean Cube.lean exit 0
+Loss.lean 3eac26b094c94d5c957552c167ba551182dcfb8f31fa3001794d8cd0a85eeb3f
+lean -j2 --trust=0 -DwarningAsError=true -o Loss.olean Loss.lean exit 0
+Access.lean 9d36b577394d35c2954c9e57028f04acee5a62a1580270e4d5dc418e9a53b853
+lean -j2 --trust=0 -DwarningAsError=true -o Access.olean Access.lean exit 0
+Policy.lean 296ae81add3106491373ff257af50baf9aee67206a0da991fde2c21ae0a0f273
+lean -j2 --trust=0 -DwarningAsError=true -o Policy.olean Policy.lean exit 0
+Global.lean 657ede6844b50e97fa71ca1a44df8e7b2570fcc0d6f8fc5c77dd98026b73b67c
+lean -j2 --trust=0 -DwarningAsError=true -o Global.olean Global.lean exit 0
+Pairing.lean c9337da30d44d88c8a088d31ad2c7cf1563931bab42e841d1bf31fdc94746de9
+lean -j2 --trust=0 -DwarningAsError=true -o Pairing.olean Pairing.lean exit 0
+Gate.lean 1b069d8511854eb18a7b74027d00101c0e561bd0c1a18ebfafe4f5252df39a6d
+lean -j2 --trust=0 -DwarningAsError=true -o Gate.olean Gate.lean exit 0
+Transition.lean 3e7102795e3c01057dfcfb7c48b4a582e96a0b8f62ace82da454efff4d41d5cb
+lean -j2 --trust=0 -DwarningAsError=true -o Transition.olean Transition.lean exit 0
+Theorem count 125
+lean -j2 --trust=0 -DwarningAsError=true Check.lean exit 0
+'Cut.plus' depends on axioms: [propext, Quot.sound]
+'Cut.scale' depends on axioms: [propext]
+'Cut.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.mono' depends on axioms: [propext]
+'Cut.congrT' depends on axioms: [propext]
+'Cut.app' depends on axioms: [propext]
+'Cut.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.reflD' depends on axioms: [propext]
+'Cut.symD' depends on axioms: [propext]
+'Cut.zeroD' depends on axioms: [propext]
+'Cut.parityD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.symE' depends on axioms: [propext]
+'Cut.coverTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.commonTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.swapEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.edgeQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sumSquare' depends on axioms: [propext, Quot.sound]
+'Cut.coDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.upperE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.edgeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.swapDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sameBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oppositeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.wholeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.twoLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsScaleR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sqNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.scalarVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.vectorVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.cellLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.causalFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.exactThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.properScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.blindGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.blindEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oneRebuild' does not depend on any axioms
+'Cut.oneGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.liftCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.liftSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.viewWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.viewInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.actualLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.noDuplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.widthOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rowLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.directConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.parityCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.gridMem' depends on axioms: [propext, Quot.sound]
+'Cut.gridN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.gridDistinct' depends on axioms: [propext, Quot.sound]
+'Cut.tapesN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.tapesDistinct' depends on axioms: [propext, Quot.sound]
+'Cut.tapesMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.worldN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.worldWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.keyN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.keyDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.validKey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.inBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.binDistinct' depends on axioms: [propext, Quot.sound]
+'Cut.rsAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rsFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.binSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.exactCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.groupedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.transcriptBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.policyFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.anyDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oldFits' depends on axioms: [propext, Quot.sound]
+'Cut.tableLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.storedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.witnessLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.grayWidth' depends on axioms: [propext, Quot.sound]
+'Cut.grayInv' depends on axioms: [propext]
+'Cut.grayGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.globalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Oracle.distinct' depends on axioms: [propext, Quot.sound]
+'Cut.Oracle.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Oracle.binSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Oracle.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Oracle.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.Oracle.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oracleFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.allOracles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oracleOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.ordinaryLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.twoShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.oneStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.shellBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.initialCount' depends on axioms: [propext, Quot.sound]
+'Cut.oppositePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.packedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.equalTemplates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.transferOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.transferVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.transferFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.lockRejectsTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.parityCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.noiseEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.falseGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.missedGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.halfResidualCounterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.thirdLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.middleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.middleOracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.interfaceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Cube exit 0
+leanchecker -v Loss exit 0
+leanchecker -v Access exit 0
+leanchecker -v Policy exit 0
+leanchecker -v Global exit 0
+leanchecker -v Pairing exit 0
+leanchecker -v Gate exit 0
+leanchecker -v Transition exit 0
+Merged.lean 58e4160fcd6981c6ea81a4c34e4158f0c653eb3472a4078b160e23b04bbc2d2a
+lean -j2 --trust=0 -DwarningAsError=true -o Merged.olean Merged.lean exit 0
+leanchecker -v Merged exit 0
+leanchecker --fresh -v Merged exit 0
+PASS

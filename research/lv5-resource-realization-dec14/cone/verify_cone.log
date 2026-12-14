@@ -1,0 +1,31 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Tangent a6d3bea8d9825ae35486089a439858f5c451f2a01487d1f2222df975c67f9c57
+lean -j1 --trust=0 -DwarningAsError=true -o Tangent.olean Tangent.lean exit 0
+leanchecker -v Tangent exit 0
+named theorems 20
+lean -j1 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Cone.crossing_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.perfect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.flag_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.flag_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.flag_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.avg_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.misS_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.misQ_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.crossing_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.separation_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.strict_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker --fresh -v Tangent exit 0
+PASS
