@@ -1,0 +1,19 @@
+adaptive capacities q=0..11 [1, 1, 1, 2, 2, 4, 7, 12, 22, 40, 76, 142]
+q=6,n=8: volume=56/64; ordered=FAIL; unrestricted code distance 3
+raw-mask oracle comparisons {'compressed_states': 1760, 'offset_subsets': 28688}
+cyclic oracle {'partitions': 5295, 'single_modes': 960, 'mode_pairs': 92064, 'uniform_code_checks': 5744}
+autonomous: q -> (max_states, tests_4tag, wins_4tag, first4, first8, low_state_shapes) {3: (7, 6462, 7, 7, 5, 10), 5: (8, 28822, 0, None, 5, 10)}
+end-to-end controllers {'nodes_including_empty': 1482620, 'nonempty_terminal': 554652, 'decoder_calls': 39894}
+q W N static_tags static_bits working_with_2bits working_with_3bits
+3 7 14 4 2 3 3
+4 7 14 4 2 3 3
+5 15 30 4 2 4 3
+6 27 54 4 2 5 3
+7 47 94 4 2 6 3
+8 87 174 4 2 7 3
+9 159 318 4 2 8 3
+10 303 606 4 2 9 3
+11 567 1134 4 2 10 3
+two-bit regimes: checked (w,q) 276 extra-read nonempty leaves 101606
+two-bit fixed w,q0 -> optimal work for q0..q0+3 [(7, 3, [3, 3, 3, 3]), (15, 5, [4, 2, 2, 2]), (27, 6, [5, 2, 2, 2]), (47, 7, [6, 2, 2, 2]), (87, 8, [7, 2, 2, 2])]
+PASS
