@@ -1,0 +1,59 @@
+{
+  "cpu_host_executed": false,
+  "full_model_keys": 738,
+  "gpu_launched": false,
+  "head_tie_was_not_tested_by_this_entry": true,
+  "layers_by_source_bytes": [
+    {
+      "keys": 11,
+      "layer_count": 8,
+      "source_payload_bytes": 214969344
+    },
+    {
+      "keys": 14,
+      "layer_count": 24,
+      "source_payload_bytes": 225848000
+    }
+  ],
+  "ordinary_embedding": {
+    "dtype": "BF16",
+    "parameter": "model.language_model.embed_tokens.weight",
+    "shape": [
+      248320,
+      2560
+    ],
+    "source_payload_bytes": 1271398400
+  },
+  "original_header_sha256": {
+    "header1.json": "f46b4aa8c303583fedfb3780fd2a3b981300ee9cad9bc624999bac343e799fd7",
+    "header2.json": "270d6faae3bc0e1642498e5ef12d222429a666c781022fb891302e42361b9d66"
+  },
+  "runtime_parameters_loaded": 0,
+  "scope": "ORIGINAL_HEADERS_ONLY_NO_PAYLOAD_READ",
+  "segments": {
+    "MTP": {
+      "BF16": 15,
+      "BF16_payload_before_framework_overheads": 241199104,
+      "F32": 0,
+      "keys": 15,
+      "source_payload_bytes": 241199104
+    },
+    "text": {
+      "BF16": 378,
+      "BF16_payload_before_framework_overheads": 8411502592,
+      "F32": 48,
+      "keys": 426,
+      "source_payload_bytes": 8411510272
+    },
+    "vision": {
+      "BF16": 297,
+      "BF16_payload_before_framework_overheads": 667028480,
+      "F32": 0,
+      "keys": 297,
+      "source_payload_bytes": 667028480
+    }
+  },
+  "source_payload_read": 0,
+  "stage_C": "NOT_EVALUATED",
+  "text_layer_count_unexecuted": 32
+}

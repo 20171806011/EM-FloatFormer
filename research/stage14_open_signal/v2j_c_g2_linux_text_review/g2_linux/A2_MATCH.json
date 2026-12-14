@@ -1,0 +1,17 @@
+{
+  "a2_sha256": "5afed26f8a544a0b7a6da9cedfb145ba81c6478103f7cb3bfe934832deb90f89",
+  "a2_source_commit": "36f4b5a93e40e9df96e95db9e083abde9941d343",
+  "a2_source_file": "research/stage14_open_signal/v2j_a2_cpu_continuous/basis/trace_linux.json",
+  "current_torch": "2.14.1+cpu",
+  "matching_per_mode": {
+    "full": 9,
+    "metadata_only": 9,
+    "power_only": 9
+  },
+  "prior_torch": "2.12.1+cpu",
+  "production_binding": false,
+  "source_qr_and_projection_stages": 9,
+  "stage_C": "NOT_EVALUATED",
+  "status": "SCOPED_LINUX_DIAGNOSTIC_TRACE_MATCH",
+  "windows_stage_comparison": false
+}

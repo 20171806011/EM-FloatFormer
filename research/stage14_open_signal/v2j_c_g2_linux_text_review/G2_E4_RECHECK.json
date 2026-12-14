@@ -1,0 +1,77 @@
+{
+  "cu": 0,
+  "frozen_original_asset_count": 2,
+  "gpu": false,
+  "historical_U_sha256": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+  "historical_equivalence": false,
+  "historical_guard_rejections_after": 3,
+  "historical_guard_rejections_before": 3,
+  "linux_U_sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+  "modes": 3,
+  "negative_cases": [
+    "old_Windows_U_before_full",
+    "old_Windows_U_before_power_only",
+    "old_Windows_U_before_metadata_only",
+    "Linux_rejects_historical_digest",
+    "non_CPU_target",
+    "outer_alias_wrong",
+    "inner_alias_exposed",
+    "aliased_original_objects",
+    "bad_u",
+    "bad_inner_mode",
+    "bad_source_frozen_bit",
+    "bad_w_bytes",
+    "bound_W_drift",
+    "nonfinite_acquired",
+    "old_Windows_U_after_full",
+    "old_Windows_U_after_power_only",
+    "old_Windows_U_after_metadata_only"
+  ],
+  "observed_W_in_parity": {
+    "bound_full": 4,
+    "cuts": 0,
+    "original_full": 4
+  },
+  "pages": [
+    {
+      "analytical_w_l2": 2298.6604794967,
+      "finite_nonzero_w_elements": 17920,
+      "pages": 1,
+      "parity_modes": 3,
+      "same_mode_controls": true,
+      "slots": 116
+    },
+    {
+      "analytical_w_l2": 9194.6419179868,
+      "finite_nonzero_w_elements": 17920,
+      "pages": 4,
+      "parity_modes": 3,
+      "same_mode_controls": true,
+      "slots": 464
+    },
+    {
+      "analytical_w_l2": 18389.2838359736,
+      "finite_nonzero_w_elements": 17920,
+      "pages": 8,
+      "parity_modes": 3,
+      "same_mode_controls": true,
+      "slots": 928
+    },
+    {
+      "analytical_w_l2": 36778.5676719472,
+      "finite_nonzero_w_elements": 17920,
+      "pages": 16,
+      "parity_modes": 3,
+      "same_mode_controls": true,
+      "slots": 1856
+    }
+  ],
+  "paired_original_vs_bound_count": 12,
+  "production_binding_pass": false,
+  "projection_trace_reproducible_modes": 3,
+  "raw_receipt_sha256": "ce8dfbcce63b41372e9f26d97f87804df9e34656d8fa85725e050359e1eb6de7",
+  "real_4b_loaded": false,
+  "scope": "AUTHENTIC_LOCAL_G2_LINUX_CPU_DIAGNOSTIC",
+  "stage_C": "NOT_EVALUATED",
+  "unused_host_fixture_report": false
+}
