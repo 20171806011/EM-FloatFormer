@@ -1,0 +1,9 @@
+{
+  "claim_authenticated_by_this_script": false,
+  "measured_claim": "STOPPED",
+  "ordinary_4B_loaded": false,
+  "receipt_sha256": "98e7a9436e0ebfcbf146495574f8d9ffd174e85211344bea234280ce76370e05",
+  "stage_C": "NOT_EVALUATED",
+  "status": "AUDITED_RECORDED_STRUCTURE_ONLY",
+  "validated_units": []
+}

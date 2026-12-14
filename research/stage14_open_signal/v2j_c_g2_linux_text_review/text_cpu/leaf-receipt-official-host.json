@@ -1,0 +1,178 @@
+{
+  "actual_config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "actual_vocab_projection": false,
+  "completed_real_decoder_layers": 0,
+  "completed_real_tensors": 3,
+  "cpu_peak_rss_bytes": 385458176,
+  "device": "cpu",
+  "exact_4b_text_forward": false,
+  "loaded_723": false,
+  "network": [
+    {
+      "attempts": 2,
+      "body_verified_to_transport": true,
+      "curl_exit": 0,
+      "elapsed": 38.23930099500285,
+      "end": 3161,
+      "expected_bytes": 3161,
+      "file": "config.json",
+      "http": 200,
+      "received_bytes": 3431,
+      "start": 0
+    },
+    {
+      "attempts": 2,
+      "body_verified_to_transport": true,
+      "curl_exit": 0,
+      "elapsed": 23.56028153799707,
+      "end": 165088,
+      "expected_bytes": 65536,
+      "file": "model.safetensors-00002-of-00002.safetensors",
+      "http": 206,
+      "received_bytes": 66718,
+      "start": 99552
+    },
+    {
+      "attempts": 2,
+      "body_verified_to_transport": true,
+      "curl_exit": 0,
+      "elapsed": 28.298559789007413,
+      "end": 492832,
+      "expected_bytes": 163840,
+      "file": "model.safetensors-00002-of-00002.safetensors",
+      "http": 206,
+      "received_bytes": 165016,
+      "start": 328992
+    },
+    {
+      "attempts": 2,
+      "body_verified_to_transport": true,
+      "curl_exit": 0,
+      "elapsed": 28.49241102700762,
+      "end": 2503035744,
+      "expected_bytes": 5242880,
+      "file": "model.safetensors-00002-of-00002.safetensors",
+      "http": 206,
+      "received_bytes": 5244058,
+      "start": 2497792864
+    }
+  ],
+  "observations": [
+    {
+      "deployed_sha256": "f8e622f2787b8bb6fabf020039d14608cef3b98eb7aa7ceec782ccaac71f4242",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "finite": true,
+      "input": "6054b760cb124fdb14212f2905251e9f007a8a1e6099af9d29ad2d3a14b86dbc",
+      "kernel": "pinned_transformers.causal_conv1d_fn",
+      "key": "model.language_model.layers.0.linear_attn.conv1d.weight",
+      "offsets": [
+        99552,
+        165088
+      ],
+      "output": "6305e2da5e1c0f69d7293c8834cb05fa2739fcc1d9ab671c6c5f1a258b66cb35",
+      "raw_bytes": 65536,
+      "shape_in": [
+        1,
+        8192,
+        5
+      ],
+      "shape_out": [
+        1,
+        8192,
+        5
+      ],
+      "source_file": "model.safetensors-00002-of-00002.safetensors",
+      "source_sha256": "f8e622f2787b8bb6fabf020039d14608cef3b98eb7aa7ceec782ccaac71f4242",
+      "text_operator_only": true,
+      "weight_shape": [
+        8192,
+        1,
+        4
+      ]
+    },
+    {
+      "deployed_sha256": "c886de583bf6553a8d814801687cd753e6ee6440b1f2788ddb75149104183834",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "finite": true,
+      "input": "5c62bf486df33c20b3c225ecd6411e581a64a29ce8e6606e976488b287dc8673",
+      "kernel": "pinned_Qwen_leaf.torch.nn.Linear",
+      "key": "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+      "offsets": [
+        328992,
+        492832
+      ],
+      "output": "70a2e12c42aa656ba7af9d2f245001569e610879dae9a8aac4442ad92bbccf0d",
+      "raw_bytes": 163840,
+      "shape_in": [
+        1,
+        4,
+        2560
+      ],
+      "shape_out": [
+        1,
+        4,
+        32
+      ],
+      "source_file": "model.safetensors-00002-of-00002.safetensors",
+      "source_sha256": "c886de583bf6553a8d814801687cd753e6ee6440b1f2788ddb75149104183834",
+      "text_operator_only": true,
+      "weight_shape": [
+        32,
+        2560
+      ]
+    },
+    {
+      "deployed_sha256": "3fedff8a1eac07fe4e017967be6d4455eadc97cb09319c2a05ade52204b3ac70",
+      "device": "cpu",
+      "dtype": "bfloat16",
+      "finite": true,
+      "input": "5c62bf486df33c20b3c225ecd6411e581a64a29ce8e6606e976488b287dc8673",
+      "kernel": "pinned_Qwen_leaf.torch.nn.Linear",
+      "key": "model.language_model.layers.3.self_attn.k_proj.weight",
+      "offsets": [
+        2497792864,
+        2503035744
+      ],
+      "output": "71a85d197c2841c5e42fb52cf3514f0982d96a9a004b0e8d2a0dd6a030d46b77",
+      "raw_bytes": 5242880,
+      "shape_in": [
+        1,
+        4,
+        2560
+      ],
+      "shape_out": [
+        1,
+        4,
+        1024
+      ],
+      "source_file": "model.safetensors-00002-of-00002.safetensors",
+      "source_sha256": "3fedff8a1eac07fe4e017967be6d4455eadc97cb09319c2a05ade52204b3ac70",
+      "text_operator_only": true,
+      "weight_shape": [
+        1024,
+        2560
+      ]
+    }
+  ],
+  "payload_limit": 5475417,
+  "payload_reserved": 5475417,
+  "real_mtp_weights": 0,
+  "real_vision_weights": 0,
+  "received_with_redirect_bodies": 5479223,
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "software": {
+    "transformers_py_sha256": "49bd692e1af4fe3c8e8824b6561ffa37c222d7bf31973e7a9cc4307b9980442b",
+    "versions": {
+      "numpy": "2.3.5",
+      "safetensors": "0.8.0",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.0"
+    }
+  },
+  "source": "official_sha_verified_only",
+  "stage_C": "NOT_EVALUATED",
+  "status": "REAL_OFFICIAL_TENSORS_LEAF_OPERATORS_ONLY",
+  "training_steps": 0
+}

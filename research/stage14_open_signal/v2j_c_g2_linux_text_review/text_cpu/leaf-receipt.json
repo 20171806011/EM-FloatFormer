@@ -1,0 +1,45 @@
+{
+  "actual_vocab_projection": false,
+  "completed_real_decoder_layers": 0,
+  "completed_real_tensors": 0,
+  "cpu_peak_rss_bytes": 348565504,
+  "device": "cpu",
+  "exact_4b_text_forward": false,
+  "first_unfinished": "official_config",
+  "loaded_723": false,
+  "network": [
+    {
+      "attempts": 1,
+      "body_verified_to_transport": false,
+      "curl_exit": 0,
+      "elapsed": 16.03038537899556,
+      "end": 3161,
+      "expected_bytes": 3161,
+      "file": "config.json",
+      "http": 307,
+      "received_bytes": 270,
+      "start": 0
+    }
+  ],
+  "observations": [],
+  "payload_limit": 5475417,
+  "payload_reserved": 3161,
+  "real_mtp_weights": 0,
+  "real_vision_weights": 0,
+  "reason": "redirect outside pinned public source",
+  "received_with_redirect_bodies": 270,
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "software": {
+    "transformers_py_sha256": "49bd692e1af4fe3c8e8824b6561ffa37c222d7bf31973e7a9cc4307b9980442b",
+    "versions": {
+      "numpy": "2.3.5",
+      "safetensors": "0.8.0",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.0"
+    }
+  },
+  "source": "official_sha_verified_only",
+  "stage_C": "NOT_EVALUATED",
+  "status": "STOPPED",
+  "training_steps": 0
+}
