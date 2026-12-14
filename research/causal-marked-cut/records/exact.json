@@ -1,0 +1,64 @@
+{
+  "law": {
+    "actions_F_distinct": 18,
+    "actions_G": 22,
+    "checked_atoms": 7392,
+    "equal_observation_laws": true,
+    "posterior_mass_histogram_per_56": {
+      "1": 168,
+      "2": 7140,
+      "4": 84
+    },
+    "uniform_prior": "1/28"
+  },
+  "lower": {
+    "best_coverage": 11,
+    "codebooks_with_every_topic": 144,
+    "covered_entries_on_surviving_layouts": {
+      "3": 144,
+      "5": 2448,
+      "6": 8352,
+      "7": 7920,
+      "8": 10368,
+      "9": 5184,
+      "10": 2160,
+      "11": 288
+    },
+    "minimum_missed_entries": 1,
+    "relaxed_old_maps": 256,
+    "terminal_codebooks": 614656
+  },
+  "partial": {
+    "action_tuples": 234256,
+    "old_row_gains_per_168": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "partial_tuples": 234232,
+    "posterior_recoding_checks": 40320,
+    "replacement_templates": 66,
+    "special_bijections": 24
+  },
+  "square": {
+    "directed_edges": 12,
+    "passing_relations": 45729,
+    "permutations": 24,
+    "relation_matrices": 65536
+  },
+  "upper": {
+    "physical_deletion_constructions": 288,
+    "public_worst_gap": "1/1008",
+    "pure_worst_gap": "1/84",
+    "sensor_to_slot_permutations": 24,
+    "uniform_gap": "1/1008",
+    "uniform_optimum_F": "937/1008",
+    "uniform_optimum_G": "13/14"
+  }
+}
