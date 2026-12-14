@@ -1,0 +1,47 @@
+{
+  "weighted_tree_dp": 1400,
+  "scc_bfs": 583,
+  "reports": {
+    "erasure_cases": 160,
+    "strict_bsc_label_cases": 30
+  },
+  "same_degrees": [
+    {
+      "degree_sequence": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      "cuts": 4,
+      "peak": 2,
+      "certified_success_4_reads_8_labels": "8/81",
+      "soft_bsc_two_reads": "9/64"
+    },
+    {
+      "degree_sequence": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3
+      ],
+      "cuts": 3,
+      "peak": 2,
+      "certified_success_4_reads_8_labels": "16/27",
+      "soft_bsc_two_reads": "9/32"
+    }
+  ],
+  "positive_bayes": {
+    "joint_endpoint_vectors": 2,
+    "supports": 16,
+    "intermediate_checks": 512,
+    "report_probability": "1/22",
+    "kappa": "1/16"
+  }
+}

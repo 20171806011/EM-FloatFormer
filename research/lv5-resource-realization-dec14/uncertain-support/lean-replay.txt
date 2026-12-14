@@ -1,0 +1,72 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Phases.lean e0c0ba9255df76d57a06e5569375dd44ebdbfed452228f4583bb99101a68ab6d
+lean -j2 --trust=0 -DwarningAsError=true -o Phases.olean Phases.lean exit 0
+Cards.lean 5a834c580684bdc09cee4ff45aabb532a6216f356ffec1f9af63d57db9024ee5
+lean -j2 --trust=0 -DwarningAsError=true -o Cards.olean Cards.lean exit 0
+Chance.lean 7183cd3bd6d0589e70f91564dbc4436bcc333e835b176a47e7ad70f60afb32a0
+lean -j2 --trust=0 -DwarningAsError=true -o Chance.olean Chance.lean exit 0
+Guard.lean 19198f4e70d536dc3af28cfd32e4d3118990ed5bcd5ac4cb54bfdd93fd12c73e
+lean -j2 --trust=0 -DwarningAsError=true -o Guard.olean Guard.lean exit 0
+Labels.lean 9d9da89baefd8bf528cdd766cf0076f092ac523f37659daed50a54e8699a4d96
+lean -j2 --trust=0 -DwarningAsError=true -o Labels.olean Labels.lean exit 0
+Plausible.lean 7483fb1a0db57ff37ec5c4d50079cd67fb32c4c279ae54ee1825e87dec9cd8fa
+lean -j2 --trust=0 -DwarningAsError=true -o Plausible.olean Plausible.lean exit 0
+named declarations 43
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'RobustRevision.first_spec' depends on axioms: [propext, Quot.sound]
+'RobustRevision.exists_first' depends on axioms: [propext, Quot.sound]
+'RobustRevision.precedes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.walk_order' depends on axioms: [propext, Quot.sound]
+'RobustRevision.same_component' depends on axioms: [propext, Quot.sound]
+'RobustRevision.first_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.batch_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.monotone_emit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.emit_once' depends on axioms: [propext, Quot.sound]
+'RobustRevision.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.count_or_le' depends on axioms: [propext, Quot.sound]
+'RobustRevision.count_any_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.label_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.words_size' depends on axioms: [propext, Quot.sound]
+'RobustRevision.label_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.score_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.score_width_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.score_budget_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.width_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.budget_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.best_read_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.bin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.scaled_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.pair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.pair_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.paired_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.paired_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.endpoint_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.low_high_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.positive_order_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.normalized_noisy_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.scalar_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.width_step_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.budget_step_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.tight_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.tight_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.memory_required' depends on axioms: [propext, Quot.sound]
+'RobustRevision.support_never_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.positive_posterior_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustRevision.ambiguity_forces_same' depends on axioms: [propext, Quot.sound]
+'RobustRevision.along_ambiguous' depends on axioms: [propext, Quot.sound]
+leanchecker -v Phases exit 0
+leanchecker -v Cards exit 0
+leanchecker -v Chance exit 0
+leanchecker -v Guard exit 0
+leanchecker -v Labels exit 0
+leanchecker -v Plausible exit 0
+Combined.lean 3a1134fb143ec232a8b4628662c5843e117f0a96a419526a760db26f895604aa
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS
