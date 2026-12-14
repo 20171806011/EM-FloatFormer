@@ -1,0 +1,57 @@
+{
+  "fibres": [
+    [
+      "generic",
+      512,
+      448
+    ],
+    [
+      "inside",
+      64,
+      32
+    ],
+    [
+      "inside",
+      512,
+      32
+    ]
+  ],
+  "price": {
+    "available_rounding": "3/224",
+    "mandatory_raw_count": 524288,
+    "strict_zero_slack": "1/28",
+    "terminal_cap": 134217728
+  },
+  "probes": {
+    "counterfactual_posteriors": 32768,
+    "decoded_row_tests": 4096
+  },
+  "witness": {
+    "action_collision": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "all_other_anchors": 63488,
+    "conservative_name_caps": [
+      18874368,
+      37748736,
+      8388608
+    ],
+    "legal_buy_anchors": 2048,
+    "prefix_updates": 32766,
+    "skip_same_opposite_unanimous_times56": [
+      35,
+      35,
+      21,
+      41
+    ]
+  }
+}
