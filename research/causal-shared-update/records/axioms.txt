@@ -1,0 +1,55 @@
+'Shared.fits_self' does not depend on any axioms
+'Shared.writer_iff' depends on axioms: [Classical.choice]
+'Shared.fits_trans' does not depend on any axioms
+'Shared.transfer' does not depend on any axioms
+'Shared.contexts' does not depend on any axioms
+'Shared.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.cone' does not depend on any axioms
+'Shared.canonical' depends on axioms: [propext, Quot.sound]
+'Shared.local_witness' depends on axioms: [Classical.choice]
+'Shared.replace_one' depends on axioms: [Classical.choice]
+'Shared.compose' depends on axioms: [Classical.choice]
+'Shared.row_prune' depends on axioms: [Classical.choice]
+'Shared.keep_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.expected_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.count_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.both_no_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.cancel' does not depend on any axioms
+'Shared.positive' does not depend on any axioms
+'Shared.truth_tables' does not depend on any axioms
+'Shared.strict_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.oriented_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.prices' does not depend on any axioms
+'Shared.keep_positive' does not depend on any axioms
+'Shared.cold_no_benefit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.pilot_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.mask_pair' depends on axioms: [propext]
+'Shared.mask_injective' depends on axioms: [propext]
+'Shared.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.cold_fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.proper_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.wrong_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.minimum_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.force_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.force_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.sharp_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.point_cost' does not depend on any axioms
+'Shared.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.loss_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.global_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.skipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.interpolation' depends on axioms: [propext, Quot.sound]
+'Shared.omission' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,681 @@
+{
+  "arity": {
+    "examples": [
+      {
+        "A": {
+          "before_last_pruning": 3,
+          "first_subsets": 3,
+          "raw_codes": 6,
+          "retained": 3,
+          "second_banks": 1,
+          "second_rows": 2
+        },
+        "B": {
+          "before_last_pruning": 3,
+          "first_subsets": 3,
+          "raw_codes": 6,
+          "retained": 2,
+          "second_banks": 3,
+          "second_rows": 3
+        },
+        "L": 2,
+        "dual_B": 70,
+        "extra": {
+          "before_last_pruning": 1,
+          "first_subsets": 1,
+          "raw_codes": 6,
+          "retained": 1,
+          "second_banks": 1,
+          "second_rows": 3
+        },
+        "k_tests": [
+          [
+            1,
+            3,
+            3,
+            true
+          ],
+          [
+            2,
+            3,
+            2,
+            false
+          ]
+        ],
+        "masks": [
+          2,
+          1
+        ],
+        "mean_A": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ],
+          "mu": "0",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ]
+        },
+        "mean_B": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ]
+          ],
+          "mu": "1/2",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ]
+          ]
+        },
+        "n": 2
+      },
+      {
+        "A": {
+          "before_last_pruning": 56,
+          "first_subsets": 99,
+          "raw_codes": 18,
+          "retained": 29,
+          "second_banks": 20,
+          "second_rows": 6
+        },
+        "B": {
+          "before_last_pruning": 91,
+          "first_subsets": 137,
+          "raw_codes": 18,
+          "retained": 25,
+          "second_banks": 56,
+          "second_rows": 8
+        },
+        "L": 4,
+        "dual_B": 4,
+        "extra": {
+          "before_last_pruning": 101,
+          "first_subsets": 178,
+          "raw_codes": 18,
+          "retained": 32,
+          "second_banks": 70,
+          "second_rows": 8
+        },
+        "k_tests": [
+          [
+            1,
+            7,
+            7,
+            true
+          ],
+          [
+            2,
+            21,
+            21,
+            true
+          ],
+          [
+            3,
+            29,
+            25,
+            false
+          ]
+        ],
+        "masks": [
+          3,
+          5,
+          6
+        ],
+        "mean_A": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/12",
+              "9/32"
+            ],
+            [
+              "1/6",
+              "1/4"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ],
+          "mu": "0",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ]
+        },
+        "mean_B": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/12",
+              "9/32"
+            ],
+            [
+              "1/6",
+              "1/4"
+            ]
+          ],
+          "mu": "1/2",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/6",
+              "1/4"
+            ]
+          ]
+        },
+        "n": 3
+      },
+      {
+        "A": {
+          "before_last_pruning": 352,
+          "first_subsets": 796,
+          "raw_codes": 18,
+          "retained": 118,
+          "second_banks": 70,
+          "second_rows": 8
+        },
+        "B": {
+          "before_last_pruning": 642,
+          "first_subsets": 1395,
+          "raw_codes": 18,
+          "retained": 103,
+          "second_banks": 210,
+          "second_rows": 10
+        },
+        "L": 4,
+        "dual_B": null,
+        "extra": {
+          "before_last_pruning": 523,
+          "first_subsets": 1532,
+          "raw_codes": 18,
+          "retained": 118,
+          "second_banks": 252,
+          "second_rows": 10
+        },
+        "k_tests": [
+          [
+            1,
+            9,
+            9,
+            true
+          ],
+          [
+            2,
+            36,
+            36,
+            true
+          ],
+          [
+            3,
+            84,
+            84,
+            true
+          ],
+          [
+            4,
+            118,
+            103,
+            false
+          ]
+        ],
+        "masks": [
+          3,
+          5,
+          6,
+          9
+        ],
+        "mean_A": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/16",
+              "37/128"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ],
+            [
+              "3/16",
+              "31/128"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ],
+          "mu": "0",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ]
+        },
+        "mean_B": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/16",
+              "37/128"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ],
+            [
+              "3/16",
+              "31/128"
+            ]
+          ],
+          "mu": "1/2",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "3/16",
+              "31/128"
+            ]
+          ]
+        },
+        "n": 4
+      },
+      {
+        "A": {
+          "before_last_pruning": 18,
+          "first_subsets": 18,
+          "raw_codes": 66,
+          "retained": 9,
+          "second_banks": 6,
+          "second_rows": 4
+        },
+        "B": {
+          "before_last_pruning": 36,
+          "first_subsets": 62,
+          "raw_codes": 66,
+          "retained": 10,
+          "second_banks": 36,
+          "second_rows": 9
+        },
+        "L": 6,
+        "dual_B": null,
+        "extra": {
+          "before_last_pruning": 88,
+          "first_subsets": 174,
+          "raw_codes": 66,
+          "retained": 23,
+          "second_banks": 84,
+          "second_rows": 9
+        },
+        "k_tests": [
+          [
+            1,
+            7,
+            7,
+            true
+          ],
+          [
+            2,
+            9,
+            10,
+            false
+          ]
+        ],
+        "masks": [
+          7,
+          11
+        ],
+        "mean_A": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ],
+          "mu": "0",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ]
+        },
+        "mean_B": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ],
+            [
+              "1/4",
+              "1/4"
+            ]
+          ],
+          "mu": "1/3",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/8",
+              "17/64"
+            ],
+            [
+              "1/4",
+              "1/4"
+            ]
+          ]
+        },
+        "n": 2
+      },
+      {
+        "A": {
+          "before_last_pruning": 280,
+          "first_subsets": 665,
+          "raw_codes": 66,
+          "retained": 81,
+          "second_banks": 84,
+          "second_rows": 9
+        },
+        "B": {
+          "before_last_pruning": 636,
+          "first_subsets": 1938,
+          "raw_codes": 66,
+          "retained": 77,
+          "second_banks": 455,
+          "second_rows": 15
+        },
+        "L": 6,
+        "dual_B": null,
+        "extra": {
+          "before_last_pruning": 1501,
+          "first_subsets": 7289,
+          "raw_codes": 66,
+          "retained": 177,
+          "second_banks": 1365,
+          "second_rows": 15
+        },
+        "k_tests": [
+          [
+            1,
+            10,
+            10,
+            true
+          ],
+          [
+            2,
+            45,
+            45,
+            true
+          ],
+          [
+            3,
+            81,
+            77,
+            false
+          ]
+        ],
+        "masks": [
+          7,
+          11,
+          13
+        ],
+        "mean_A": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/12",
+              "9/32"
+            ],
+            [
+              "1/6",
+              "1/4"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ],
+          "mu": "0",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/4",
+              "7/32"
+            ]
+          ]
+        },
+        "mean_B": {
+          "hard": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/12",
+              "9/32"
+            ],
+            [
+              "1/6",
+              "1/4"
+            ],
+            [
+              "1/4",
+              "23/96"
+            ]
+          ],
+          "mu": "1/3",
+          "public": [
+            [
+              "0",
+              "5/16"
+            ],
+            [
+              "1/6",
+              "1/4"
+            ],
+            [
+              "1/4",
+              "23/96"
+            ]
+          ]
+        },
+        "n": 3
+      }
+    ],
+    "linear_masks_up_to": 64,
+    "paired_masks_up_to": 64,
+    "single_law_pairs": 2304
+  },
+  "binary": {
+    "experiments": {
+      "A": {
+        "at_quarter": [
+          "13/32",
+          "13/32"
+        ],
+        "deterministic": [
+          [
+            "0",
+            "1/2"
+          ],
+          [
+            "1/8",
+            "29/64"
+          ],
+          [
+            "1/4",
+            "13/32"
+          ],
+          [
+            "1",
+            "5/16"
+          ]
+        ],
+        "dp": {
+          "before_last_pruning": 7,
+          "first_subsets": 7,
+          "raw_codes": 6,
+          "retained": 4,
+          "second_banks": 3,
+          "second_rows": 3
+        },
+        "dual_tallies": 70,
+        "points": 33,
+        "public": [
+          [
+            "0",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "13/32"
+          ],
+          [
+            "1",
+            "5/16"
+          ]
+        ],
+        "raw_machines": 36864
+      },
+      "B": {
+        "at_quarter": [
+          "29/64",
+          "97/224"
+        ],
+        "deterministic": [
+          [
+            "0",
+            "1/2"
+          ],
+          [
+            "1/8",
+            "29/64"
+          ],
+          [
+            "1/2",
+            "13/32"
+          ],
+          [
+            "1",
+            "5/16"
+          ]
+        ],
+        "dp": {
+          "before_last_pruning": 7,
+          "first_subsets": 7,
+          "raw_codes": 6,
+          "retained": 5,
+          "second_banks": 3,
+          "second_rows": 3
+        },
+        "dual_tallies": 70,
+        "points": 31,
+        "public": [
+          [
+            "0",
+            "1/2"
+          ],
+          [
+            "1/8",
+            "29/64"
+          ],
+          [
+            "1",
+            "5/16"
+          ]
+        ],
+        "raw_machines": 36864
+      }
+    },
+    "restored": {
+      "before_last_pruning": 10,
+      "first_subsets": 10,
+      "raw_codes": 6,
+      "retained": 10,
+      "second_banks": 1,
+      "second_rows": 3
+    },
+    "single_law_pairs": 2304
+  }
+}
