@@ -1,0 +1,143 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Operational.lean 351a7c00d113f7087c65375ff9d7746452d32860179291da2f5121f8529d0a04 23
+lean -j2 --trust=0 -DwarningAsError=true -o Operational.olean Operational.lean exit 0
+Budget.lean 562817dd7f1b6d13d6624d1c72c3a2685563f0582ebb3e5591186e65820cdc47 11
+lean -j2 --trust=0 -DwarningAsError=true -o Budget.olean Budget.lean exit 0
+Memory.lean 599d3a401b3438c0624d39bd40be3d3939ac55f6d0f33f68de5ef66967041a5e 7
+lean -j2 --trust=0 -DwarningAsError=true -o Memory.olean Memory.lean exit 0
+Regret.lean f256575ef234396a462e38c29e925b0925106a4808eaecafd0b9aa72a3b54380 7
+lean -j2 --trust=0 -DwarningAsError=true -o Regret.olean Regret.lean exit 0
+SignedCube.lean 6e953bcaa5e25f01711dc0e08ddf90b9808627f7f3584725a744d5778a3391c8 14
+lean -j2 --trust=0 -DwarningAsError=true -o SignedCube.olean SignedCube.lean exit 0
+Witness.lean ad926b3004ffadfd956ab8da181cf7931cb0039859bfe767ae03038d5c163082 17
+lean -j2 --trust=0 -DwarningAsError=true -o Witness.olean Witness.lean exit 0
+Interval.lean 6b930b247728d537b30631093fda1e5acad07d2b77525fefceb36d651d47be80 17
+lean -j2 --trust=0 -DwarningAsError=true -o Interval.olean Interval.lean exit 0
+Smooth.lean 185de32ad9b1d2cd4978e102cc159e4ce7294f84b30e39bb0ec93dc4d9c845af 8
+lean -j2 --trust=0 -DwarningAsError=true -o Smooth.olean Smooth.lean exit 0
+named theorems 104
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'RobustSwitch.clean_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.box_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.box_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.box_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.box_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.box_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.orient_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.blind_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.vis_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.branch_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.blind_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.vis_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.project_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.project_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.project_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.askD_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.askR_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.implement_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.implement_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.implement_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.flow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.same_contrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rule_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rule_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rule_adv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.duty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.clip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.pilot_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.drive_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.drive_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.reallocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.common_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.exact_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.idle_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.idle_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.keeps_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.realize_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.exact_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.least_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.full_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.mono_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.mono_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.known_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.robust_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.regret_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.sharp_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.twice_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.twice_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.twice_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.collapse_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.collapse_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.cube_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.pole_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.pole_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.val_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.orb_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.orb_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.full_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.full_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.contrasts_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.reset_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.reset_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.contrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.sticky_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.reset_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.reset_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.same_H_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.stronger_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.examples_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.quarter_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.aligned_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.aligned_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.together_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.apart_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.paired_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.two_duties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.switch_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.path_member' depends on axioms: [propext, Quot.sound]
+'RobustSwitch.path_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.falling_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.falling_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.up_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.falling_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.budget_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.falling_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.names_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.sharp_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.curve_kkt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.value_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.nonneg_pilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_all_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.rising_all_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustSwitch.endpoints_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Operational exit 0
+leanchecker -v Budget exit 0
+leanchecker -v Memory exit 0
+leanchecker -v Regret exit 0
+leanchecker -v SignedCube exit 0
+leanchecker -v Witness exit 0
+leanchecker -v Interval exit 0
+leanchecker -v Smooth exit 0
+leanchecker --fresh -v Operational exit 0
+leanchecker --fresh -v Budget exit 0
+leanchecker --fresh -v Memory exit 0
+leanchecker --fresh -v Regret exit 0
+leanchecker --fresh -v SignedCube exit 0
+leanchecker --fresh -v Witness exit 0
+leanchecker --fresh -v Interval exit 0
+leanchecker --fresh -v Smooth exit 0
+PASS
