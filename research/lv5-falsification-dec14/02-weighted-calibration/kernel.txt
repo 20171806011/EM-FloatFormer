@@ -1,0 +1,45 @@
+sha256 lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+sha256 leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+sha256 Calibration.lean 7ad470738c1e9d32d9b869da4c8a97beeef6924c3a31f07387eb19403fab8b42
+named_theorems 34
+$ lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lean -j2 --trust=0 -DwarningAsError=true -o Calibration.olean Calibration.lean exit 0
+$ lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Cal.xor_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.first_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.second_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.first_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.second_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.third_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.dyn_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.stat_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.u_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.sharp_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.sharp_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.sharp_dyn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.clean_stat' depends on axioms: [propext]
+'Cal.sign_majorant' depends on axioms: [propext, Quot.sound]
+'Cal.matched_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.sharp_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.bias_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.clean_dyn' depends on axioms: [propext]
+'Cal.static_u_only_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.cdf_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.mass_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.cdf_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.sum_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.valid_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.move_pair' depends on axioms: [propext]
+'Tail.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.equal_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.cdf_mono_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.reduce_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.worst_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker -v Calibration exit 0
+$ leanchecker --fresh -v Calibration exit 0
+PASS: source compiled at trust=0, axioms, normal and fresh module replay
