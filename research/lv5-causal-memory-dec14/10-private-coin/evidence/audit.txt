@@ -1,0 +1,3 @@
+V table checks 2560 missing-command tests 360 opposite-sign pairs 1280
+common and periodic suffix amplitude checks 13824
+fixed periodic first-mismatch experiment: machine/width pairs 1296

@@ -1,0 +1,18 @@
+coset distances [(0, 1), (1, 14), (2, 91), (3, 364), (4, 511), (5, 42), (6, 1)]
+column errors / 1024 = [254, 254, 252, 252, 254, 252, 254, 254, 252, 254, 254, 254, 254, 254]
+little-endian uint16 leaders SHA256 = 740337bd3790302416fae78b8ed184f20b277cd284e213ffd6512f9642475e25
+all 16777216 word/seed pairs verified; worst probability 127/512; threshold n>=89
+register n=89 charged_bits=56 updates=729088 max_errors=254/1024
+register n=112 charged_bits=60 updates=917504 max_errors=254/1024
+register n=137 charged_bits=68 updates=1122304 max_errors=254/1024
+9-bit majority: 512*256*9 checks; all 93/256; K=4 e=9/2048 n>=22
+K=3 at least 193 bits, K=4 at most 133 bits for n=1000, e=9/2048
+V(1000,251) = 1079450450061012725724102124653722245851680043240436330301480737455576985961283699134878417893319217630672842658971438476098575924627498276347023634912614790691639476948743738360202389264205384384149072214015161652660854437812215256876180251232
+n=89  d<1/4: at least 20 bits (a=23), explicit at most 56;  d<3/8: at least 6 bits (a=35)
+n=112  d<1/4: at least 24 bits (a=29), explicit at most 60;  d<3/8: at least 7 bits (a=44)
+n=137  d<1/4: at least 29 bits (a=35), explicit at most 68;  d<3/8: at least 8 bits (a=53)
+n=256  d<1/4: at least 52 bits (a=65), explicit at most 104;  d<3/8: at least 14 bits (a=98)
+n=512  d<1/4: at least 101 bits (a=129), explicit at most 176;  d<3/8: at least 26 bits (a=194)
+n=1000  d<1/4: at least 193 bits (a=251), explicit at most 316;  d<3/8: at least 49 bits (a=377)
+n=1024  d<1/4: at least 198 bits (a=257), explicit at most 324;  d<3/8: at least 50 bits (a=386)
+K=3, e=9/2048: same explicit code passes from n=266; smaller n not inferred

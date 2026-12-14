@@ -1,0 +1,4 @@
+DP vs unrestricted exhaustive rows: 2710 ordered families; 127131 tables; 7478 separate normalization checks.
+Six contexts: Pareto (old,intermediate route 0,route 1) = [(3, 3, 3), (4, 3, 2)] lower-endpoint choice = (5, 3, 3)
+Two strict noisy reads: 1024 exact conditional report cells; 7 terminal names first attained at boundary 3/64 (ample old/action tags).
+Continuous bands: 660 rational checks; product: 64 independent Pareto sums, 10512 compiled label/late-evidence transitions.

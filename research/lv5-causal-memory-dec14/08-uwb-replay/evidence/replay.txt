@@ -1,0 +1,5 @@
+Official archive retrospective paired replay; no new measurements, model training or neural inference.
+WITNESS robust: False
+A1 {'matched': '266.361834', 'crossed': '279.347367', 'gap': '12.985532', 'min_gap': '9.069734', 'matched_analog': '266.357988', 'crossed_analog': '279.340768', 'analog_gap': '12.982781', 'matched_old_only': '885.373119', 'matched_correction_only': '1000.000000'} 16 14 [6650, 6624]
+A5 {'matched': '508.908275', 'crossed': '617.693576', 'gap': '108.785301', 'min_gap': '81.329282', 'matched_analog': '508.911721', 'crossed_analog': '617.690098', 'analog_gap': '108.778377', 'matched_old_only': '983.081308', 'matched_correction_only': '999.743924'} 16 12 [6343, 6274]
+report_sha256 581e4fbc2513470ede169880ac616b17ac395b29e8dd847c5ac9e4c7bbeffc2a

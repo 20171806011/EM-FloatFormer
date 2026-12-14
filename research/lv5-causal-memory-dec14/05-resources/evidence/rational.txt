@@ -1,0 +1,14 @@
+K4: 256 presets incl. zero; MAP minimum average parity error 36473/1048576 (>1/64);
+    1-preset minimum duplicate mass 1/8; 3024/6561 two-preset menus remove it.
+    1024 positive trajectories; adaptive B=0 worst 255/32768; preset B=1 worst 1/256.
+    Exact optimum old bits at tolerance 1/64: adaptive 0 vs preset 1.
+Reference: paired XOR p=63/2048, unpaired p=1/2, all single readings fair.
+    Four cells, four pairs: word-error witness 2066812993791/17592186044416 (<1/8), old bits 0 vs 4.
+Correlated cut audit: 512 path identities; 120 threshold checks over 32 layouts.
+    2^U by noise index: 108/29,6/25,8/87,2/25,4/87,4/25,4/29,14/25
+BSC k=   8: guaranteed savable bits    2; converse at most    5.
+BSC k=  32: guaranteed savable bits   14; converse at most   17.
+BSC k= 128: guaranteed savable bits   62; converse at most   65.
+BSC k= 512: guaranteed savable bits  260; converse at most  263.
+BSC k=2048: guaranteed savable bits 1062; converse at most 1065.
+n=1024, k=2048: dense existence B=0; adaptive single-coordinate B>=18.

@@ -1,0 +1,21 @@
+{
+  "cycles": 6912,
+  "forecast_cells": 27648,
+  "marginal_mismatch": 0,
+  "prereg_sha256": "6da0d8701f5cb64f35282138d03bc1810949a42a2025a361e309ce2d6534781c",
+  "query_answers_sha256": "c91494595f49d8e6075411c97e07d33e0017dc05bf14c830a263f218d2273056",
+  "query_order_mismatch": 0,
+  "reverse_order_mismatch": 0,
+  "same_suffix_byte_checks": 13824,
+  "sealed_forecast_sha256": "7a763503c5bd74622b60990dbf340017f951c4ab2a831b19f4aba8d67d869f6b",
+  "sealed_old_sha256": "50a88de92e382be624091f7529088968826abe76480ca41cf919e6bf654b7ccb",
+  "selection_manifest_sha256": "39f2b12d10c22a3b3ec1e4b6cabaa0fdbe157520c29917c313e811dba3953fb1",
+  "shuffled_wire_sha256": "1b2436abf4b19440a8855157d0e02ecda10dc147aad8e625d51297157a508823",
+  "source_archive_sha256": "95dc02e6075eecc766be78fa9af63158b81f6072cbdc007d23127848dc8d84b6",
+  "source_sha256": {
+    "reader.py": "73ff13ef2f03f2c450b651c839fa33b3f95d3a029500245a6bb350b1212ff4cd",
+    "run.py": "fae78ee66a4c63e238cac51fcd53fa36dad04e68d492858c0d1f36d6464ed1b7",
+    "score.py": "fb6d9ebacda6296cdade0dd5e9f93e110dcdce2aab0137a8949578b50d84b690"
+  },
+  "study": "UWB-CROSS-64"
+}

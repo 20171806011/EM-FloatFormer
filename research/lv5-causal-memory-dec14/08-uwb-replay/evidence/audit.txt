@@ -1,0 +1,3 @@
+A1 PASS: gap/minimum mm sums 89756 62690 over 6912 paired trials; 18/18 sessions; both questions; analog arithmetic; checksum.
+A5 PASS: gap/minimum mm sums 751924 562148 over 6912 paired trials; 18/18 sessions; both questions; analog arithmetic; checksum.
+PASS: alternate parser, selection, rotation, discrete sensitivity mesh and scoring.

@@ -1,0 +1,6 @@
+Exclusive mode reversal: all 100 lag profiles (a=1..100) match (1,a) for mean resolution and (2a,a) for pathwise.
+Burst n=5, D=4, selector bits=1, peak total names incl. cue=28, best fixed=32, checked edges=146.
+Burst n=12, D=9, selector bits=2, peak total names incl. cue=460, best fixed=1024, checked edges=4334.
+Burst n=16, D=9, selector bits=2, peak total names incl. cue=460, best fixed=1024, checked edges=5902.
+Burst n=23, D=16, selector bits=3, peak total names incl. cue=29716, best fixed=131072, checked edges=565554.
+PASS. Full reachable scheduler-state enumeration, independent raw pending-word/counter sidecar, no observation or action log in the transition.

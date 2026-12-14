@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'UwbCross.independentContributions' depends on axioms: [propext, Quot.sound]
+'UwbCross.twoSidedSignal' depends on axioms: [propext, Quot.sound]
+'UwbCross.swapSign' depends on axioms: [propext, Quot.sound]
+'UwbCross.squaredGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UwbCross.affineSegment' depends on axioms: [propext, Quot.sound]
+'UwbCross.farTruth' depends on axioms: [propext, Quot.sound]
+'UwbCross.clippedTruthMatters' does not depend on any axioms
+replaying Calibration
+replaying Calibration with --fresh
+PASS: Calibration.lean, 7 arithmetic statements including controls.

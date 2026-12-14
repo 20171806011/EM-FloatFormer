@@ -1,0 +1,112 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Late.lean bf3642c7fc99c21a9ba8062dbbc89e9c46b5c86d67374884beb177ca0ba68972
++ lean -j2 --trust=0 -DwarningAsError=true -o Late.olean Late.lean
+
+exit 0
++ leanchecker -v Late
+replaying Late
+exit 0
+sha256 Converse.lean f6cf4b9bb41caa14f590da5d72ec5766cb511163f1fd570c02485aef0ab5f607
++ lean -j2 --trust=0 -DwarningAsError=true -o Converse.olean Converse.lean
+
+exit 0
++ leanchecker -v Converse
+replaying Converse
+exit 0
+sha256 Cut.lean 33ccae4005c901a5d1d27b4bcd888bb94ed7f876a750748a886680c18cdfc0c7
++ lean -j2 --trust=0 -DwarningAsError=true -o Cut.olean Cut.lean
+
+exit 0
++ leanchecker -v Cut
+replaying Cut
+exit 0
+sha256 Packing.lean b49eb8b2c22195714597d1d5a9141aa98831e998fabeff9ba5a76d47146ac7d7
++ lean -j2 --trust=0 -DwarningAsError=true -o Packing.olean Packing.lean
+
+exit 0
++ leanchecker -v Packing
+replaying Packing
+exit 0
+sha256 Syndrome.lean 7d127bcb9b8004550f9e0d14f4da949e3a771699b0ee9c68fa26d281d9e3f00c
++ lean -j2 --trust=0 -DwarningAsError=true -o Syndrome.olean Syndrome.lean
+
+exit 0
++ leanchecker -v Syndrome
+replaying Syndrome
+exit 0
+sha256 Menu.lean 02403c020875d2b23fe018b043f6e822122c82009f6ddcba9c23cb843259665a
++ lean -j2 --trust=0 -DwarningAsError=true -o Menu.olean Menu.lean
+
+exit 0
++ leanchecker -v Menu
+replaying Menu
+exit 0
+sha256 Locality.lean 0c131847aea9b3be4de17ef0380e8e6e0e33dbdae8c79627f0fe674efeace340
++ lean -j2 --trust=0 -DwarningAsError=true -o Locality.olean Locality.lean
+
+exit 0
++ leanchecker -v Locality
+replaying Locality
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'LateEvidence.positive_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.expand_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.corr_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.receipt_as_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.mass_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.profile_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.profile_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.bias_as_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.waterfill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.adaptive_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.shell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.envelope_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.low_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.cut_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.joint_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.alias_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.threshold_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.cut_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.weighted_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.joint_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.packet_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.null_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.ratio_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.remove_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.syndrome_confidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.one_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.projection_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.product_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.side_pilot_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.independent_rescan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.four_bit_pilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.palette_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.sharp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.pair_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.palette_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.duplicate_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.duplicate_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.pilot_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotPalette.min_one' does not depend on any axioms
+'PilotPalette.one_attained' depends on axioms: [propext]
+'PilotPalette.two_schedules' depends on axioms: [propext, Quot.sound]
+'PilotPalette.single_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.toggle_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.spatial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.likelihood_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.row_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateEvidence.multiplier_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 7 proof modules; 51 named theorems; 18 successful commands; Classical.choice, Quot.sound, propext.

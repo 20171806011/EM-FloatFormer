@@ -1,0 +1,1 @@
+AssertionError: ('STRICT_V1_FIRST_STOP', 'S01', 6, '-5E-9')

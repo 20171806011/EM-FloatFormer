@@ -1,0 +1,127 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Coupled.lean 9fb194c374b13db03c5770fdac55f278a9f852902096c0c37f2d3604428ee168
++ lean -j2 --trust=0 -DwarningAsError=true -o Coupled.olean Coupled.lean
+
+exit 0
++ leanchecker -v Coupled
+replaying Coupled
+exit 0
+sha256 Frontier.lean 7eca076a59b3544e84fe0dff32b75edb3b981ad49d197fc3e6775ed591fa6eb4
++ lean -j2 --trust=0 -DwarningAsError=true -o Frontier.olean Frontier.lean
+
+exit 0
++ leanchecker -v Frontier
+replaying Frontier
+exit 0
+sha256 Trace.lean e5353fee37ce1feecabcf404ad25b42144b21c781199d0f1331dd594cce59274
++ lean -j2 --trust=0 -DwarningAsError=true -o Trace.olean Trace.lean
+
+exit 0
++ leanchecker -v Trace
+replaying Trace
+exit 0
+sha256 Rings.lean 30a916c29db28a6c90e56fb295fe6e4a4ff8838bde8b23517015731a3a281397
++ lean -j2 --trust=0 -DwarningAsError=true -o Rings.olean Rings.lean
+
+exit 0
++ leanchecker -v Rings
+replaying Rings
+exit 0
+sha256 Marginal.lean 6354387ff4bd7a47193a5f26aa278cd5712551fd4d7ed3dfeef20b2abe4b5677
++ lean -j2 --trust=0 -DwarningAsError=true -o Marginal.olean Marginal.lean
+
+exit 0
++ leanchecker -v Marginal
+replaying Marginal
+exit 0
+sha256 Margin.lean f5ba33108401e83413a81f4a3efd21b80821632147a78a045b85137040eb42a1
++ lean -j2 --trust=0 -DwarningAsError=true -o Margin.olean Margin.lean
+
+exit 0
++ leanchecker -v Margin
+replaying Margin
+exit 0
+sha256 Age.lean 03fc0f1ab07cfc306470d3a63b584913bbc29949f8f58ca618e533d3145674ad
++ lean -j2 --trust=0 -DwarningAsError=true -o Age.olean Age.lean
+
+exit 0
++ leanchecker -v Age
+replaying Age
+exit 0
+sha256 Geometry.lean 52370791b903ba383391dc8348a39a59606f66a6fb24da654742db129fa76d78
++ lean -j2 --trust=0 -DwarningAsError=true -o Geometry.olean Geometry.lean
+
+exit 0
++ leanchecker -v Geometry
+replaying Geometry
+exit 0
+sha256 Budget.lean e7d0e59ca70c6fc68de5a59b3289d28f62d4b27d9220fb2f5843745f92a2ead0
++ lean -j2 --trust=0 -DwarningAsError=true -o Budget.olean Budget.lean
+
+exit 0
++ leanchecker -v Budget
+replaying Budget
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'Margin.run_append' depends on axioms: [propext]
+'Margin.contract_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.same_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.short_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.suffix_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.suffix_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.quantum_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.stable_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.closed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.strict_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.promise_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.numeric_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.dial_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.sign_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.spectra_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.lag_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.now_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Age.nonempty_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.radius_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.spacing_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.spacing_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.series_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.series_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.scaled_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.shifted_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.shifted_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.fixed_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.address_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.strong_binary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Geometry.three_cost_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.beta_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.right_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.wrong_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.fee_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.misses_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.branch_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.route_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.cost_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.mode_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.three_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.forced_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.work_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Margin.Budget.wrong_work_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 4 new proof modules (+5 locked dependencies); 52 new named theorems; 22 successful commands; Classical.choice, Quot.sound, propext.

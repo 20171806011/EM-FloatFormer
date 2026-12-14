@@ -1,0 +1,10 @@
+rings 2 histories 31 multisets 5 distinct_pairs_split 6 reference/current_names 4 2
+rings 3 histories 127 multisets 7 distinct_pairs_split 28 reference/current_names 8 2
+rings 4 histories 511 multisets 9 distinct_pairs_split 120 reference/current_names 16 2
+rings 5 histories 2047 multisets 11 distinct_pairs_split 496 reference/current_names 32 2
+rings 6 histories 8191 multisets 13 distinct_pairs_split 2016 reference/current_names 64 2
+rings 7 histories 32767 multisets 15 distinct_pairs_split 8128 reference/current_names 128 2
+totals 43674 10794
+reflection writer [(2, 2), (1, 3), (1, 3), (0, 3)] witnesses ['3/16', '5/16', '7/16', '11/16'] minimum_split_margin 1/160 exact m=4 K=4 L=4 when e< 3/40960
+reflection endpoints 9 all obtained by seed or loop length <= 4
+PASS: exact finite physical checks only

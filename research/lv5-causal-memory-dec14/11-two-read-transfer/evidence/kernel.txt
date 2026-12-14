@@ -1,0 +1,208 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Coupled.lean 9fb194c374b13db03c5770fdac55f278a9f852902096c0c37f2d3604428ee168
++ lean -j2 --trust=0 -DwarningAsError=true -o Coupled.olean Coupled.lean
+
+exit 0
++ leanchecker -v Coupled
+replaying Coupled
+exit 0
+sha256 Frontier.lean 7eca076a59b3544e84fe0dff32b75edb3b981ad49d197fc3e6775ed591fa6eb4
++ lean -j2 --trust=0 -DwarningAsError=true -o Frontier.olean Frontier.lean
+
+exit 0
++ leanchecker -v Frontier
+replaying Frontier
+exit 0
+sha256 Chain.lean 3a60082599c70b0351728f8435b092e3a811e6fa28c366f9058461285be82968
++ lean -j2 --trust=0 -DwarningAsError=true -o Chain.olean Chain.lean
+
+exit 0
++ leanchecker -v Chain
+replaying Chain
+exit 0
+sha256 Rays.lean 1ddeb4f279808388b587274fd8e7e4454e46fb0826d6f5ab1e9db9c85b5fefe7
++ lean -j2 --trust=0 -DwarningAsError=true -o Rays.olean Rays.lean
+
+exit 0
++ leanchecker -v Rays
+replaying Rays
+exit 0
+sha256 Dictionary.lean 353a6769597212c1156f799181afb668c0716e107cf3220bdf92003e6efc651f
++ lean -j2 --trust=0 -DwarningAsError=true -o Dictionary.olean Dictionary.lean
+
+exit 0
++ leanchecker -v Dictionary
+replaying Dictionary
+exit 0
+sha256 Templates.lean 2f8abf356c68181d419f8478df8b584c885d24a2664e5684cfafa40001c7edf6
++ lean -j2 --trust=0 -DwarningAsError=true -o Templates.olean Templates.lean
+
+exit 0
++ leanchecker -v Templates
+replaying Templates
+exit 0
+sha256 Approx.lean fd36baa702a319b4b2d9cb8121b95df5dfa85a950b7c9e47b0bae5ab62dfb2a3
++ lean -j2 --trust=0 -DwarningAsError=true -o Approx.olean Approx.lean
+
+exit 0
++ leanchecker -v Approx
+replaying Approx
+exit 0
+sha256 Signal.lean 13f5b3fa342d6c89f71dbb80bd20ef8d4d1f316999602268f7be2cfe1132d7cf
++ lean -j2 --trust=0 -DwarningAsError=true -o Signal.olean Signal.lean
+
+exit 0
++ leanchecker -v Signal
+replaying Signal
+exit 0
+sha256 Trace.lean e5353fee37ce1feecabcf404ad25b42144b21c781199d0f1331dd594cce59274
++ lean -j2 --trust=0 -DwarningAsError=true -o Trace.olean Trace.lean
+
+exit 0
++ leanchecker -v Trace
+replaying Trace
+exit 0
+sha256 Rings.lean 30a916c29db28a6c90e56fb295fe6e4a4ff8838bde8b23517015731a3a281397
++ lean -j2 --trust=0 -DwarningAsError=true -o Rings.olean Rings.lean
+
+exit 0
++ leanchecker -v Rings
+replaying Rings
+exit 0
+sha256 Marginal.lean 6354387ff4bd7a47193a5f26aa278cd5712551fd4d7ed3dfeef20b2abe4b5677
++ lean -j2 --trust=0 -DwarningAsError=true -o Marginal.olean Marginal.lean
+
+exit 0
++ leanchecker -v Marginal
+replaying Marginal
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'Twin.kernel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.receipt_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.atom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.atom_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.best_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.branch_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cell_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.oracle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.split_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.complete_correct' does not depend on any axioms
+'Twin.optimum_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.feedback_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Dial.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.machine_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.reset_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.must_have_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.must_have_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.need_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.fits_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.exact_run' does not depend on any axioms
+'Twin.kit_rows' depends on axioms: [Quot.sound]
+'Twin.kit_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.kit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.kit_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.valid_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.law_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.move_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.move_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.orbit_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.step_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.run_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.move_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.step_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.move_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.ordinary' does not depend on any axioms
+'Twin.Chain.signal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.hard_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.old_bit_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.known_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.discount_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ladder.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ladder.disjoint_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ladder.finite_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.ray_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Chain.short_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.nonexp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.word_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.loop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.dict_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.trace_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Shrink.dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.top_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.le_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.source_nonempty' does not depend on any axioms
+'Twin.Pull.contribution_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.top_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.top_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Pull.finite_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Frame.radiusEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Frame.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Frame.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Frame.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Frame.compile_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Signal.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Signal.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Signal.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Signal.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Signal.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.run_same' does not depend on any axioms
+'Twin.Trace.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.libraries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.exact_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.combine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.pulse_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.reg_mark' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.one_mark' depends on axioms: [propext]
+'Twin.Ring.word_length' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.word_mark' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.at_edge' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.first_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.lag_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.now_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.total_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.drop_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.drop_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.same_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 11 proof modules; 119 named theorems; 26 successful commands; Classical.choice, Quot.sound, propext.

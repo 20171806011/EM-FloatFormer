@@ -1,0 +1,545 @@
+{
+  "archive_verified_members": 42,
+  "commitment_sha256": "ebecccdc15abd837cc2334ab01ca7e9c8c72745d23f611ff8fc3a0b4cffc989d",
+  "component_audit": {
+    "decomposition_gt_1nm": 66581,
+    "different_rounded_total_mm": 1
+  },
+  "diagnostic_only": "FIXED_FIELDS_AFTER_STRICT_CHECK_STOP",
+  "max_decimal_residuals_m": {
+    "base_ticks": "0.0000052564107264",
+    "delay_ppm": "0.0000038260377125590136236345",
+    "per_field_rounded_sum_against_estimate": "0.000998582",
+    "signed_error": "7.8E-15",
+    "sum": "0.00000445",
+    "survey_xyz": "1.72882680267993210899466721944243708255966919E-15",
+    "within_link_survey_spread": "0"
+  },
+  "outcome": {
+    "A1": {
+      "cost_sums_mm": {
+        "analog_gap": "44868489599/500000",
+        "crossed": "1930849",
+        "crossed_analog": "30168802957/15625",
+        "gap": "89756",
+        "matched": "1841093",
+        "matched_analog": "36821328201/20000",
+        "matched_correction_only": "6912000",
+        "matched_old_only": "6119699",
+        "min_gap": "62690"
+      },
+      "far_truth_contrast": 0,
+      "max_estimate_rounding_mm": "198727/200000",
+      "means_mm": {
+        "analog_gap": "12.982781",
+        "crossed": "279.347367",
+        "crossed_analog": "279.340768",
+        "gap": "12.985532",
+        "matched": "266.361834",
+        "matched_analog": "266.357988",
+        "matched_correction_only": "1000.000000",
+        "matched_old_only": "885.373119",
+        "min_gap": "9.069734"
+      },
+      "near_correct": [
+        6650,
+        6624
+      ],
+      "no_calibration_contrast": 0,
+      "no_old_contrast": 0,
+      "observations_per_arm": 6912,
+      "ordered_pair_counts": {
+        "equal_later": 7,
+        "equal_old_selected": 43,
+        "strict_pair_loss": 105,
+        "strict_pair_win": 615,
+        "tie": 2736
+      },
+      "positive_sessions": 16,
+      "robust_positive_sessions": 14,
+      "robust_witness": false,
+      "session_rows_id_n_gap_minGap_sums_mm": [
+        [
+          "S01",
+          384,
+          872,
+          262
+        ],
+        [
+          "S02",
+          384,
+          -60,
+          -60
+        ],
+        [
+          "S03",
+          384,
+          18,
+          0
+        ],
+        [
+          "S04",
+          384,
+          29642,
+          25376
+        ],
+        [
+          "S05",
+          384,
+          4952,
+          2792
+        ],
+        [
+          "S06",
+          384,
+          3734,
+          2048
+        ],
+        [
+          "S07",
+          384,
+          6660,
+          4480
+        ],
+        [
+          "S08",
+          384,
+          6516,
+          4944
+        ],
+        [
+          "S09",
+          384,
+          14210,
+          8770
+        ],
+        [
+          "S10",
+          384,
+          1772,
+          876
+        ],
+        [
+          "S11",
+          384,
+          1428,
+          1060
+        ],
+        [
+          "S12",
+          384,
+          0,
+          -46
+        ],
+        [
+          "S13",
+          384,
+          406,
+          286
+        ],
+        [
+          "S14",
+          384,
+          12460,
+          6912
+        ],
+        [
+          "S15",
+          384,
+          132,
+          110
+        ],
+        [
+          "S16",
+          384,
+          2772,
+          2160
+        ],
+        [
+          "S17",
+          384,
+          4136,
+          2720
+        ],
+        [
+          "S18",
+          384,
+          106,
+          0
+        ]
+      ],
+      "squared_gap_sum_mm2": 80504840,
+      "witness": true
+    },
+    "A5": {
+      "cost_sums_mm": {
+        "analog_gap": "751876139241/1000000",
+        "crossed": "4269498",
+        "crossed_analog": "4269473957907/1000000",
+        "gap": "751924",
+        "matched": "3517574",
+        "matched_analog": "1758798909333/500000",
+        "matched_correction_only": "6910230",
+        "matched_old_only": "6795058",
+        "min_gap": "562148"
+      },
+      "far_truth_contrast": 0,
+      "max_estimate_rounding_mm": "49197/50000",
+      "means_mm": {
+        "analog_gap": "108.778377",
+        "crossed": "617.693576",
+        "crossed_analog": "617.690098",
+        "gap": "108.785301",
+        "matched": "508.908275",
+        "matched_analog": "508.911721",
+        "matched_correction_only": "999.743924",
+        "matched_old_only": "983.081308",
+        "min_gap": "81.329282"
+      },
+      "near_correct": [
+        6343,
+        6274
+      ],
+      "no_calibration_contrast": 0,
+      "no_old_contrast": 0,
+      "observations_per_arm": 6912,
+      "ordered_pair_counts": {
+        "equal_later": 1,
+        "equal_old_selected": 7,
+        "strict_pair_loss": 973,
+        "strict_pair_win": 1576,
+        "tie": 907
+      },
+      "positive_sessions": 16,
+      "robust_positive_sessions": 12,
+      "robust_witness": true,
+      "session_rows_id_n_gap_minGap_sums_mm": [
+        [
+          "S01",
+          384,
+          98746,
+          77994
+        ],
+        [
+          "S02",
+          384,
+          -264,
+          -551
+        ],
+        [
+          "S03",
+          384,
+          47,
+          -387
+        ],
+        [
+          "S04",
+          384,
+          29367,
+          17972
+        ],
+        [
+          "S05",
+          384,
+          74617,
+          56784
+        ],
+        [
+          "S06",
+          384,
+          29847,
+          18640
+        ],
+        [
+          "S07",
+          384,
+          263,
+          -16784
+        ],
+        [
+          "S08",
+          384,
+          106890,
+          83601
+        ],
+        [
+          "S09",
+          384,
+          173730,
+          157474
+        ],
+        [
+          "S10",
+          384,
+          68089,
+          47089
+        ],
+        [
+          "S11",
+          384,
+          897,
+          -955
+        ],
+        [
+          "S12",
+          384,
+          540,
+          347
+        ],
+        [
+          "S13",
+          384,
+          42976,
+          33307
+        ],
+        [
+          "S14",
+          384,
+          79517,
+          69015
+        ],
+        [
+          "S15",
+          384,
+          103,
+          -523
+        ],
+        [
+          "S16",
+          384,
+          13527,
+          7995
+        ],
+        [
+          "S17",
+          384,
+          33417,
+          12084
+        ],
+        [
+          "S18",
+          384,
+          -385,
+          -954
+        ]
+      ],
+      "squared_gap_sum_mm2": 3483217102,
+      "witness": true
+    },
+    "primary": "WITNESS",
+    "robust": false
+  },
+  "selection": {
+    "max_complete": 666,
+    "min_complete": 202,
+    "recordings": [
+      [
+        "S01",
+        "20261015T165423Z_T1-P03_T2-P01_T3-P02_LOS_775148f1",
+        "PASS_WITH_WARNINGS",
+        "imu_gap_T3|source_hash_scope",
+        [
+          656,
+          663,
+          662
+        ]
+      ],
+      [
+        "S02",
+        "20261015T171430Z_T1-P05_T2-P04_T3-P06_LOS_43d83b54",
+        "PASS_WITH_WARNINGS",
+        "source_hash_scope",
+        [
+          658,
+          662,
+          658
+        ]
+      ],
+      [
+        "S03",
+        "20261015T172506Z_T1-P07_T2-P08_T3-P09_LOS_5fe2ec0d",
+        "PASS_WITH_WARNINGS",
+        "range_plausibility_T2_A5|range_plausibility_T3_A5|source_hash_scope|table.ranges.negative_range.estimatedRange",
+        [
+          650,
+          656,
+          659
+        ]
+      ],
+      [
+        "S04",
+        "20261016T130004Z_T1-P10_T2-P12_T3-P11_LOS_9b6b147c",
+        "PASS_WITH_WARNINGS",
+        "link_reception_T1_A5|source_hash_scope|table.ranges.missing_value.pollRXPW|table.ranges.missing_value.respRXPW|table.ranges.range_unavailable.estimatedRange",
+        [
+          202,
+          655,
+          658
+        ]
+      ],
+      [
+        "S05",
+        "20261016T132441Z_T1-P14_T2-P15_T3-P13_MIXED_89a9affa",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|source_hash_scope|table.ranges.missing_value.pollRXPW",
+        [
+          654,
+          646,
+          646
+        ]
+      ],
+      [
+        "S06",
+        "20261016T165611Z_T1-P18_T2-P17_T3-P16_LOS_585a75db",
+        "PASS_WITH_WARNINGS",
+        "source_hash_scope|table.ranges.missing_value.pollRXPW",
+        [
+          638,
+          666,
+          661
+        ]
+      ],
+      [
+        "S07",
+        "20261019T133114Z_T1-P19_T2-P20_T3-P21_MIXED_d7ff73db",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|source_hash_scope",
+        [
+          654,
+          663,
+          651
+        ]
+      ],
+      [
+        "S08",
+        "20261019T140439Z_T1-P23_T2-P24_T3-P22_MIXED_c9e1806d",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|source_hash_scope",
+        [
+          658,
+          659,
+          658
+        ]
+      ],
+      [
+        "S09",
+        "20261019T150743Z_T1-P27_T2-P25_T3-P26_MIXED_4f4e023b",
+        "PASS_WITH_WARNINGS",
+        "cycle_sequence_gaps_T2|cycle_transport_order|imu_gap_T2|nlos_obstruction_notes|source_hash_scope",
+        [
+          640,
+          656,
+          661
+        ]
+      ],
+      [
+        "S10",
+        "20261019T163311Z_T1-P28_T2-P30_T3-P29_MIXED_06ea6f17",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|range_plausibility_T2_A5|source_hash_scope|table.ranges.negative_range.estimatedRange",
+        [
+          658,
+          650,
+          655
+        ]
+      ],
+      [
+        "S11",
+        "20261020T134713Z_T1-P32_T2-P33_T3-P31_MIXED_2b207838",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|source_hash_scope|table.ranges.missing_value.pollRXPW|table.ranges.missing_value.respRXPW|table.ranges.range_unavailable.estimatedRange",
+        [
+          656,
+          630,
+          591
+        ]
+      ],
+      [
+        "S12",
+        "20261020T140230Z_T1-P35_T2-P36_T3-P34_LOS_6d2898e5",
+        "PASS_WITH_WARNINGS",
+        "range_plausibility_T2_A5|source_hash_scope|table.ranges.missing_value.pollRXPW|table.ranges.negative_range.estimatedRange",
+        [
+          663,
+          641,
+          650
+        ]
+      ],
+      [
+        "S13",
+        "20261020T143656Z_T1-P39_T2-P38_T3-P37_MIXED_dc7fde87",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|range_plausibility_T3_A5|source_hash_scope|table.ranges.missing_value.respRXPW|table.ranges.negative_range.estimatedRange|table.ranges.range_unavailable.estimatedRange",
+        [
+          654,
+          664,
+          635
+        ]
+      ],
+      [
+        "S14",
+        "20261020T152752Z_T1-P42_T2-P41_T3-P40_MIXED_b1a729a3",
+        "PASS_WITH_WARNINGS",
+        "link_reception_T1_A1|link_reception_T1_A2|link_reception_T1_A3|link_reception_T1_A4|link_reception_T1_A5|nlos_obstruction_notes|source_hash_scope",
+        [
+          322,
+          666,
+          655
+        ]
+      ],
+      [
+        "S15",
+        "20261104T173210Z_T1-P45_T2-P44_T3-P43_MIXED_9ff08d3c",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|source_hash_scope",
+        [
+          654,
+          663,
+          633
+        ]
+      ],
+      [
+        "S16",
+        "20261104T175645Z_T1-P47_T2-P46_T3-P48_MIXED_d5f757ec",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|range_plausibility_T2_A5|source_hash_scope|table.ranges.missing_value.pollRXPW|table.ranges.negative_range.estimatedRange",
+        [
+          657,
+          650,
+          661
+        ]
+      ],
+      [
+        "S17",
+        "20261105T140622Z_T1-P49_T2-P51_T3-P50_MIXED_d6a4ac44",
+        "PASS_WITH_WARNINGS",
+        "imu_gap_T2|nlos_obstruction_notes|source_hash_scope",
+        [
+          570,
+          547,
+          656
+        ]
+      ],
+      [
+        "S18",
+        "20261105T144521Z_T1-P52_T2-P53_T3-P54_MIXED_751c42db",
+        "PASS_WITH_WARNINGS",
+        "nlos_obstruction_notes|range_plausibility_T2_A5|source_hash_scope|table.ranges.negative_range.estimatedRange",
+        [
+          659,
+          662,
+          568
+        ]
+      ]
+    ],
+    "selection_manifest_sha256": "39f2b12d10c22a3b3ec1e4b6cabaa0fdbe157520c29917c313e811dba3953fb1"
+  },
+  "source": "DOI:10.5281/zenodo.24408981",
+  "static_ledger": {
+    "available": 175019,
+    "cycles": 35994,
+    "responses": 175023,
+    "unavailable": 4
+  },
+  "study": "UWB-CROSS-64"
+}

@@ -1,0 +1,63 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Order.lean 54c760aa54ed3fa22330f49a7bc5164be0592ae36b5e21c1691956d976f967bf
++ lean -j2 --trust=0 -DwarningAsError=true -o Order.olean Order.lean
+
+exit 0
++ leanchecker -v Order
+replaying Order
+exit 0
+sha256 Costs.lean 3047dbc471b2c3874edc91b5532fa66cd4d881d8498259ca91c7756fb2abb2f2
++ lean -j2 --trust=0 -DwarningAsError=true -o Costs.olean Costs.lean
+
+exit 0
++ leanchecker -v Costs
+replaying Costs
+exit 0
+sha256 Metrics.lean d68e154a4664748e9a7051acd40b0750ed48126270dc6d0e44e572b1ac2d71db
++ lean -j2 --trust=0 -DwarningAsError=true -o Metrics.olean Metrics.lean
+
+exit 0
++ leanchecker -v Metrics
+replaying Metrics
+exit 0
+sha256 Repeated.lean c5d60036afaa322e04a88cd21d94cedb656fb7f605af4a2dfc61dbe82fb98a43
++ lean -j2 --trust=0 -DwarningAsError=true -o Repeated.olean Repeated.lean
+
+exit 0
++ leanchecker -v Repeated
+replaying Repeated
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'OrderedModes.between_valid' depends on axioms: [propext]
+'OrderedModes.contiguous_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedModes.prefix_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedModes.solo_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.cell_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.reference_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.wrong_route_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.wrong_route_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.wrong_mode_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.wrong_mode_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.late_must_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeCosts.pareto_lower' does not depend on any axioms
+'ModeCosts.use_three' does not depend on any axioms
+'ModeCosts.use_five' does not depend on any axioms
+'ModeCosts.lower_endpoint_uses_five' does not depend on any axioms
+'ModeCosts.literal_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeMetrics.runs_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeMetrics.distance_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModeMetrics.finite_margin_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedModes.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedModes.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedModes.exact_portfolio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedModes.mixed_allocation_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 4 proof modules; 23 named theorems; 12 successful commands; Classical.choice, Quot.sound, propext.
