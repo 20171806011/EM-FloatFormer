@@ -1,0 +1,10 @@
+# Where a resource bound depends on joint access geometry
+
+Four independent developments complement the [realization index](README.md) and the [other extensions](EXTENSIONS.md). All examples are theoretical or exact synthetic checks. The field procedure is a proposed test, not an execution.
+
+- [Endogenous access calendar](endogenous/README.md): the same old label must enable a policy to reach a latent sector or preserve its payload on failure. Exact coverage and conditional allocation laws are derived for explicit independent mode/payload and all-or-nothing access assumptions. In the ordered threshold variant, adaptive and static sensing cover different numbers of sectors. Proper marginal action laws alone can hide the difference.
+- [Correlated old sources](correlated/README.md): an ordered innovation spectrum supplies the exact finite budget/error relation under laminar lawful-read supports and a robust all-context requirement, including nonabelian coset and graphic examples. Equality of every subset's atom-mass histogram still need not preserve the labels needed for nonlaminar access: compatibilities retain the identities of outputs.
+- [Selective readout](role/README.md): in a noisy quadratic calibration family, shared reads before a late role question are controlled by a common linearization subspace. Two interfering roles give a concrete joint-success resource threshold with matching attainable control. This is an abstract result about linear-bit probes, not evidence about any language-model interface.
+- [Joint prospective readout](prospective-joint/README.md): a single-letter posterior and joint compatibility criterion for the specified late scalar tasks. A shared-frame test distinguishes models with matching standalone scores; its guarantee depends on the locked template and independent units.
+
+These cases do not replace probability laws with an entropy vector, or independent resource schedules with a per-cut score. Each file states the assumptions that make a *single* common controller possible. The accompanying Lean files check the indicated finite spine, not every written probabilistic, asymptotic or application step.

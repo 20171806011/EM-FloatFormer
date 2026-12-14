@@ -1,0 +1,235 @@
+{
+  "adaptive_DP": [
+    {
+      "achieved": [
+        "0",
+        "1"
+      ],
+      "n": 1,
+      "states": 4
+    },
+    {
+      "achieved": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "n": 3,
+      "states": 59
+    },
+    {
+      "achieved": [
+        "0",
+        "1/4",
+        "1/2",
+        "1"
+      ],
+      "n": 5,
+      "states": 2670
+    }
+  ],
+  "graph_identity": [
+    {
+      "d": 1,
+      "graphs": 1,
+      "spaces": 2
+    },
+    {
+      "d": 2,
+      "graphs": 2,
+      "spaces": 5
+    },
+    {
+      "d": 3,
+      "graphs": 8,
+      "spaces": 16
+    },
+    {
+      "d": 4,
+      "graphs": 64,
+      "spaces": 67
+    },
+    {
+      "d": 5,
+      "graphs": 1024,
+      "spaces": 374
+    }
+  ],
+  "joint": [
+    {
+      "best_joint_below_exact": "5/8",
+      "d": 3,
+      "exact_depth_checker_states": 1413,
+      "m": 2,
+      "max_common_isotropic": 2,
+      "name": "path3",
+      "shared_nonadaptive": 5,
+      "shared_prequery_adaptive": 3,
+      "tested_compiler_inputs": 32,
+      "tested_spaces": 16
+    },
+    {
+      "best_joint_below_exact": "3/4",
+      "d": 4,
+      "exact_depth_checker_states": 17619,
+      "m": 2,
+      "max_common_isotropic": 2,
+      "name": "matching4",
+      "shared_nonadaptive": 6,
+      "shared_prequery_adaptive": 4,
+      "tested_compiler_inputs": 64,
+      "tested_spaces": 67
+    },
+    {
+      "best_joint_below_exact": "3/4",
+      "d": 3,
+      "exact_depth_checker_states": 23673,
+      "m": 3,
+      "max_common_isotropic": 1,
+      "name": "triangle3",
+      "shared_nonadaptive": 6,
+      "shared_prequery_adaptive": 5,
+      "tested_compiler_inputs": 64,
+      "tested_spaces": 16
+    },
+    {
+      "best_joint_below_exact": "3/4",
+      "d": 3,
+      "exact_depth_checker_states": 1044,
+      "m": 2,
+      "max_common_isotropic": 2,
+      "name": "common_radical_affine_lift",
+      "shared_nonadaptive": 4,
+      "shared_prequery_adaptive": 3,
+      "tested_compiler_inputs": 32,
+      "tested_spaces": 16
+    },
+    {
+      "best_joint_below_exact": null,
+      "d": 6,
+      "exact_depth_checker_states": null,
+      "m": 5,
+      "max_common_isotropic": 3,
+      "name": "path6",
+      "shared_nonadaptive": 11,
+      "shared_prequery_adaptive": 8,
+      "tested_compiler_inputs": 2048,
+      "tested_spaces": 2825
+    },
+    {
+      "best_joint_below_exact": null,
+      "d": 6,
+      "exact_depth_checker_states": null,
+      "m": 5,
+      "max_common_isotropic": 5,
+      "name": "star6",
+      "shared_nonadaptive": 11,
+      "shared_prequery_adaptive": 6,
+      "tested_compiler_inputs": 2048,
+      "tested_spaces": 2825
+    }
+  ],
+  "robust_gap": {
+    "min_deficient_clean_gap": "1/4",
+    "n": 4,
+    "noisy_gap": "3/16",
+    "noisy_role_floor": "1/8"
+  },
+  "scalar": [
+    {
+      "adaptive_corr": [
+        "0",
+        "1"
+      ],
+      "codim": 1,
+      "explicit_controller_vectors": 8,
+      "half_rank": 0,
+      "name": "full support",
+      "nonadaptive_corr": [
+        "0",
+        "1"
+      ],
+      "subspaces": 2
+    },
+    {
+      "adaptive_corr": [
+        "0",
+        "1/2",
+        "1",
+        "1"
+      ],
+      "codim": 3,
+      "explicit_controller_vectors": 64,
+      "half_rank": 1,
+      "name": "full support",
+      "nonadaptive_corr": [
+        "0",
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "subspaces": 16
+    },
+    {
+      "adaptive_corr": [
+        "0",
+        "1/4",
+        "1/2",
+        "1",
+        "1",
+        "1"
+      ],
+      "codim": 5,
+      "explicit_controller_vectors": 384,
+      "half_rank": 2,
+      "name": "full support",
+      "nonadaptive_corr": [
+        "0",
+        "1/4",
+        "1/4",
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "subspaces": 374
+    },
+    {
+      "adaptive_corr": [
+        "0",
+        "1/8",
+        "1/4",
+        "1/2",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "codim": 7,
+      "explicit_controller_vectors": 2048,
+      "half_rank": 3,
+      "name": "full support",
+      "nonadaptive_corr": [
+        "0",
+        "1/8",
+        "1/8",
+        "1/4",
+        "1/4",
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      "subspaces": 29212
+    }
+  ],
+  "sharp_shared_gap": {
+    "exact_q": 4,
+    "m": 2,
+    "noisy_joint": "77/128",
+    "noisy_risk": "7/32",
+    "randomized_clean_excess": [
+      "1/8",
+      "1/8"
+    ],
+    "tested_q": 3
+  }
+}

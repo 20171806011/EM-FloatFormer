@@ -1,0 +1,84 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Portfolio b616aba2da4a725efbbdfbcb7fef8a4328352b51e8a9ea94c010b3b34a8df593
+lean -j1 --trust=0 -DwarningAsError=true -o Portfolio.olean Portfolio.lean exit 0
+leanchecker -v Portfolio exit 0
+Spectrum e4ee5e979cc9314763dafb1d2b284a5787baf17cb17c0261c7bc5782576d8710
+lean -j1 --trust=0 -DwarningAsError=true -o Spectrum.olean Spectrum.lean exit 0
+leanchecker -v Spectrum exit 0
+Regular e76b629ce7fff42a1cd46c0299e291d2b258319918cfa664651464f2ff3e1272
+lean -j1 --trust=0 -DwarningAsError=true -o Regular.olean Regular.lean exit 0
+leanchecker -v Regular exit 0
+Padded 65b541fc2c63e76a32bfbbee25ba64f27fb2711a3ec7e9d477d64134de887a87
+lean -j1 --trust=0 -DwarningAsError=true -o Padded.olean Padded.lean exit 0
+leanchecker -v Padded exit 0
+Flag d179ca4598efe5d138de85e7202727ec51e386ebc97964ca290c05d1a8e99cfe
+lean -j1 --trust=0 -DwarningAsError=true -o Flag.olean Flag.lean exit 0
+leanchecker -v Flag exit 0
+named theorems 58
+lean -j1 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Correlated.conflicts_self' does not depend on any axioms
+'Correlated.conflicts_symm' does not depend on any axioms
+'Correlated.good_coloring' does not depend on any axioms
+'Correlated.coloring_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.portfolio_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.trim_bound' does not depend on any axioms
+'Correlated.prefix_preserves' does not depend on any axioms
+'Correlated.prefix_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.Spectrum.pref_zero' depends on axioms: [propext]
+'Correlated.Spectrum.pref_nil' depends on axioms: [propext]
+'Correlated.Spectrum.pref_cons' depends on axioms: [propext]
+'Correlated.Spectrum.pref_monotone' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.pref_head_step' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.pref_overlay' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.overlay_cap' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.overlay_descending' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.merge_cap' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.merge_descending' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.merge_upper' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.merge_witness' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.join_allocation' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.shape_descending' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.upper' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.attain_max' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.fixed_budget_iff' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.tails_domination' depends on axioms: [propext, Quot.sound]
+'Correlated.Spectrum.nested_cost' depends on axioms: [propext, Quot.sound]
+'Correlated.Regular.overlay_copies' depends on axioms: [propext]
+'Correlated.Regular.merge_copies' depends on axioms: [propext, Quot.sound]
+'Correlated.Regular.times_observe' depends on axioms: [propext, Quot.sound]
+'Correlated.Regular.times_answer' depends on axioms: [propext, Quot.sound]
+'Correlated.Regular.regular_shape' depends on axioms: [propext, Quot.sound]
+'Correlated.Regular.prefix_copies' depends on axioms: [propext, Quot.sound]
+'Correlated.Regular.regular_budget' depends on axioms: [propext, Quot.sound]
+'Correlated.same_cell' depends on axioms: [propext]
+'Correlated.different_marks' depends on axioms: [propext]
+'Correlated.observational_conflict' depends on axioms: [propext]
+'Correlated.lifted_paint' depends on axioms: [propext]
+'Correlated.fixed_tape_paint' depends on axioms: [propext]
+'Correlated.exact_labels_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.two_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.paired_read_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.retape_preserves_target' depends on axioms: [propext]
+'Correlated.retape_involutive' depends on axioms: [propext, Quot.sound]
+'Correlated.retape_preserves_read' depends on axioms: [propext]
+'Correlated.signature_fixed_vertex' depends on axioms: [propext]
+'Correlated.signature_two_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.signature_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.all_targets' depends on axioms: [propext]
+'Correlated.retape_lone_read_signature' depends on axioms: [propext]
+'Correlated.Flag.graph_mono' does not depend on any axioms
+'Correlated.Flag.recover_path' depends on axioms: [propext]
+'Correlated.Flag.cut_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.Flag.recovered_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.Flag.known_plus' depends on axioms: [propext, Quot.sound]
+'Correlated.Flag.store_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Correlated.Flag.reader_mono' depends on axioms: [propext]
+'Correlated.Flag.compile_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined b59c98c73495ffa9b2a7bbf207a02bb7e6b8e5ac29fc1b10b02c0bad73d36019
+lean -j1 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS
