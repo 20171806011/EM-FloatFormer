@@ -1,0 +1,92 @@
+{
+  "binary": {
+    "arrays_F": 1670,
+    "arrays_G": 1490,
+    "distinct_rows": 88,
+    "each_machines": 331776,
+    "hard_det": "1/64",
+    "points": [
+      {
+        "delta": "0",
+        "errors": [
+          "1/80",
+          "1/80",
+          "1/80"
+        ]
+      },
+      {
+        "delta": "1/80",
+        "errors": [
+          "3/256",
+          "3/256",
+          "3/256"
+        ]
+      },
+      {
+        "delta": "1/40",
+        "errors": [
+          "7/640",
+          "7/640",
+          "3/256"
+        ]
+      },
+      {
+        "delta": "1/10",
+        "errors": [
+          "1/160",
+          "3/320",
+          "3/256"
+        ]
+      },
+      {
+        "delta": "1/5",
+        "errors": [
+          "0",
+          "7/960",
+          "3/256"
+        ]
+      },
+      {
+        "delta": "11/20",
+        "errors": [
+          "0",
+          "0",
+          "3/256"
+        ]
+      },
+      {
+        "delta": "1",
+        "errors": [
+          "0",
+          "0",
+          "3/256"
+        ]
+      },
+      {
+        "delta": "2",
+        "errors": [
+          "0",
+          "0",
+          "3/256"
+        ]
+      }
+    ],
+    "worlds": 32
+  },
+  "construction": {
+    "designs": 518,
+    "omitted_cases": 29236,
+    "pairs": 60,
+    "rare_branch_designs": 72
+  },
+  "moments": 9062,
+  "swap": {
+    "equal_each_mean": "22/64",
+    "equal_each_risk": "18/64",
+    "equal_untyped_trajectory_atoms": 42,
+    "first_cap_exceed": [
+      "0",
+      "1/8"
+    ]
+  }
+}
