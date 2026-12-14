@@ -1,0 +1,32 @@
+{
+  "actual_4b_loaded": false,
+  "actual_GPU_work": false,
+  "CU_incurred": 0,
+  "accounting_control_verified": false,
+  "G2": {
+    "authentic_cpu_diagnostics": true,
+    "checkpoint_sha256_matches": 2,
+    "composition_bitwise_comparisons": 12,
+    "historical_projection_pass": false,
+    "independent_cold_exit": 78,
+    "independent_cold_observe_exact_sha256": "88669b155d8ab13b55b8ce9b6d4ba0aa7b4a9e670bb9a711325865db5d323b5e",
+    "new_process_strict_exit": 78,
+    "pinned_source_files": 40,
+    "positive_production_binding_tested": false
+  },
+  "host": {
+    "same_machine_full_snapshot_supplied": false,
+    "staging_memory_at_required_floor": false,
+    "historical_whole_shard_ledger_count": 2,
+    "full_model_load_attempted": false
+  },
+  "offline_guards": {
+    "legacy_command_and_direct_rejections_checked": 11,
+    "legacy_mock_topologies_checked": 12,
+    "legacy_candidate_card_scope_rejections": 2,
+    "new_signed_local_test_groups_passed": 10,
+    "new_unbound_web_exit": 78
+  },
+  "stage_A": "NOT_EVALUATED",
+  "status": "BLOCKED_NO_LAUNCH"
+}

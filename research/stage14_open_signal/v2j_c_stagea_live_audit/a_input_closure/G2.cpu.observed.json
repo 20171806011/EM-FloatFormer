@@ -1,0 +1,195 @@
+{
+  "checkpoint_files": 2,
+  "checkpoint_sha256_verified": true,
+  "diagnostics": {
+    "bypass": {
+      "absent_and_dark_no_encoding": true,
+      "valid_zero_preserved": true
+    },
+    "kind": "LOCAL_ORIGINAL_G2_COMPOSITION_ONLY",
+    "pages": [
+      {
+        "control_pairs": {
+          "full": "DIFFERENT",
+          "metadata_only": "SAME",
+          "power_only": "SAME"
+        },
+        "decomposed_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "direct_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "pages": 1,
+        "same_process_bytes": {
+          "full": true,
+          "metadata_only": true,
+          "power_only": true
+        },
+        "slots": 116
+      },
+      {
+        "control_pairs": {
+          "full": "DIFFERENT",
+          "metadata_only": "SAME",
+          "power_only": "SAME"
+        },
+        "decomposed_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "direct_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "pages": 4,
+        "same_process_bytes": {
+          "full": true,
+          "metadata_only": true,
+          "power_only": true
+        },
+        "slots": 464
+      },
+      {
+        "control_pairs": {
+          "full": "DIFFERENT",
+          "metadata_only": "SAME",
+          "power_only": "SAME"
+        },
+        "decomposed_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "direct_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "pages": 8,
+        "same_process_bytes": {
+          "full": true,
+          "metadata_only": true,
+          "power_only": true
+        },
+        "slots": 928
+      },
+      {
+        "control_pairs": {
+          "full": "DIFFERENT",
+          "metadata_only": "SAME",
+          "power_only": "SAME"
+        },
+        "decomposed_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "direct_calls": {
+          "full": 1,
+          "metadata_only": 0,
+          "power_only": 0
+        },
+        "pages": 16,
+        "same_process_bytes": {
+          "full": true,
+          "metadata_only": true,
+          "power_only": true
+        },
+        "slots": 1856
+      }
+    ],
+    "production_binding_used": false,
+    "totals": {
+      "full": 17,
+      "metadata_only": 0,
+      "power_only": 0
+    }
+  },
+  "expected_gate_unchanged": true,
+  "frontend_modes": {
+    "full": {
+      "W_bytes_preserved": true,
+      "beta_r_exact": true,
+      "expected_U_sha256": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+      "historical_U_exact": false,
+      "no_device_change_on_cpu": true,
+      "observed_U_sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+      "old_exact_mode_match": true,
+      "original_binding_rejected": "projection identity",
+      "original_inner_mode": "full",
+      "original_outer_mode": "full",
+      "original_parameter_digest_match": true,
+      "orthogonality": 6.526153129016166e-07,
+      "orthogonality_less_than_1e_4": true,
+      "proposed_mode_check": true,
+      "proposed_projection_rejected": "historical U digest mismatch",
+      "published_linux_U_exact": true,
+      "wrong_inner_modes_rejected": 1,
+      "wrong_requested_modes_rejected": 4
+    },
+    "metadata_only": {
+      "W_bytes_preserved": true,
+      "beta_r_exact": true,
+      "expected_U_sha256": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+      "historical_U_exact": false,
+      "no_device_change_on_cpu": true,
+      "observed_U_sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+      "old_exact_mode_match": false,
+      "original_binding_rejected": "projection identity",
+      "original_inner_mode": "meta_only",
+      "original_outer_mode": "metadata_only",
+      "original_parameter_digest_match": true,
+      "orthogonality": 6.526153129016166e-07,
+      "orthogonality_less_than_1e_4": true,
+      "proposed_mode_check": true,
+      "proposed_projection_rejected": "historical U digest mismatch",
+      "published_linux_U_exact": true,
+      "wrong_inner_modes_rejected": 1,
+      "wrong_requested_modes_rejected": 4
+    },
+    "power_only": {
+      "W_bytes_preserved": true,
+      "beta_r_exact": true,
+      "expected_U_sha256": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+      "historical_U_exact": false,
+      "no_device_change_on_cpu": true,
+      "observed_U_sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+      "old_exact_mode_match": true,
+      "original_binding_rejected": "projection identity",
+      "original_inner_mode": "power_only",
+      "original_outer_mode": "power_only",
+      "original_parameter_digest_match": true,
+      "orthogonality": 6.526153129016166e-07,
+      "orthogonality_less_than_1e_4": true,
+      "proposed_mode_check": true,
+      "proposed_projection_rejected": "historical U digest mismatch",
+      "published_linux_U_exact": true,
+      "wrong_inner_modes_rejected": 1,
+      "wrong_requested_modes_rejected": 4
+    }
+  },
+  "gpu_used": false,
+  "memory_bound_bytes": 2999984128,
+  "native_host_memory_minimum_bytes": 17179869184,
+  "native_run": false,
+  "optimizer_steps": 0,
+  "parent_ref": "a2b8275261bcd1a21ff82aaa61138845f6618e8a",
+  "pinned_source_files": 40,
+  "pinned_stage14_files": 38,
+  "pinned_stagea_files": 52,
+  "private_tensor_exports": 0,
+  "proposed_binding_constructor_rejection": "historical U digest mismatch",
+  "real_4b_loaded": false,
+  "stage_C": "NOT_EVALUATED",
+  "stagea_manifest_sha256": "a733130203db21178842ac0b27c4f95652f7401bc841c0c54b7ebaa3491e7d33",
+  "status": "BLOCKED_NO_LAUNCH",
+  "torch_version": "2.14.1+cpu",
+  "verified_native_same_process_binding": false
+}

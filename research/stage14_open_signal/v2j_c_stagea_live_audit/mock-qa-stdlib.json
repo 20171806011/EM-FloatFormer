@@ -1,0 +1,114 @@
+{
+  "accounting_verified": false,
+  "actual_4b_loaded": false,
+  "actual_gpu": false,
+  "control_flow": {
+    "bad_first_page": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "INCOMPLETE_STOP"
+    },
+    "bad_kernel": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "INCOMPLETE_STOP"
+    },
+    "budget_second_page": {
+      "actual_stage_pass": false,
+      "exit": 0,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "ENGINEERING_OBSERVATIONS_ONLY"
+    },
+    "close_incomplete": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "OBSERVED_NOT_SETTLED"
+    },
+    "close_wrong_ledger": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "OBSERVED_NOT_SETTLED"
+    },
+    "during_first_page": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "INCOMPLETE_STOP"
+    },
+    "live_identity_mismatch": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [],
+      "status": "INCOMPLETE_STOP"
+    },
+    "live_missing": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [],
+      "status": "INCOMPLETE_STOP"
+    },
+    "no_execution_receipt": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "INCOMPLETE_STOP"
+    },
+    "one_page_all_mock_evidence": {
+      "actual_stage_pass": false,
+      "exit": 0,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [
+        1
+      ],
+      "status": "ENGINEERING_OBSERVATIONS_ONLY"
+    },
+    "opening_failure": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": false,
+      "mock_pages_entered": [],
+      "status": "INCOMPLETE_STOP"
+    },
+    "unstarted_interrupted": {
+      "actual_stage_pass": false,
+      "exit": 1,
+      "mock_cleanup_called": true,
+      "mock_pages_entered": [],
+      "status": "INCOMPLETE_STOP"
+    }
+  },
+  "policy": {
+    "H100_A100_old_scope_rejections": 2,
+    "widened_test_envelope_is_not_order_approval": true
+  },
+  "scope": "LOCAL_SIMULATION_AND_PINNED_SOURCE_ONLY",
+  "stage_A": "NOT_EVALUATED",
+  "unbound_or_invalid_entry_cases": 11
+}
