@@ -1,0 +1,23 @@
+16 fixed profiles x 2 orders, exact support and immediate-link planes OK
+J = 0.0078329732834870 nats; allowed deficit = 0.0007800000000000
+fixed rational tilt (display truncated): 0.0007783889321916
+fully balanced lower: 0.0007812500000000 B lower: 0.0009155273437500
+128 binary truth profiles: (late, early, disjoint early pairs A) = [3072, 4096, 9216]
+27 cube grid triples x 16 profile rows (matched, unmatched) = [108, 324]
+fixed menu: *:[0,1/2); 0:[0,1/2)+[401/480,1); 1:[161/480,1); 00:[0,961/1440); 01:[41/480,1/2)+[281/480,401/480); 10:[0,107/480); 11:[41/480,161/480)+[281/480,1)
+seven actual state probabilities: ['321/2560', '321/2560', '319/2560', '321/2560', '321/2560', '319/2560', '319/1280']
+fourth read: 14 states, 7/7 balanced; swapped merger median 1/2 -> 7369/10080 reply 1037/1740 excess at least 0.0022957001317049
+preset Gray control: two windows maximum; 8 equiprobable paths both orders
+tilt ('1/4', '1/4', '3/10') A pair 0.2492167052348186 both prefix 0.4984334104696372 optimum 0.0007783888987428 nats (gap < 2^-180 on rational replay)
+tilt ('1/4', '3/10', '1/4') B pair 0.2478027383473184 both prefix 0.4995181086743698 optimum 0.0009633185109571 nats (gap < 2^-180 on rational replay)
+tilt ('1/4', '1/4', '251/1000') A pair 0.2499996671101258 both prefix 0.4999993342202516 optimum 0.0000003328889876 nats (gap < 2^-180 on rational replay)
+tilt ('1/4', '251/1000', '1/4') B pair 0.2499990026613427 both prefix 0.4999997783704971 optimum 0.0000004432589074 nats (gap < 2^-180 on rational replay)
+shared latent 1 -> 7 -> 49, 56 atoms; delta 2^-68, theta 1/20830108987727367766152237973241856
+optimum nats times 2^136 = 0.7780490274 ; replay total gap < 2^-180
+unrecalibrated narrow A endpoints 0.0007633330147692 0.0007795947278521
+unknown [1/4,3/10] A balanced design s=27833/100000, worst endpoints 0.0017932220393481 0.0017970591284960
+B lower: chord at 7/25 + tilted plane 0.0018617476573059 ; Gray at 11/40 0.0015986188056797 0.0015394892289998
+minimax A bracket scaled 1e10 (floor,ceil) 17948635 17948637
+minimax B bracket scaled 1e10 (floor,ceil) 18694305 18694307
+minimax 8 bracket scaled 1e10 (floor,ceil) 15691934 15691939
+PASS: exact rational path algebra and outward log/exp enclosures; no hardware.

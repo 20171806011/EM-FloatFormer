@@ -1,0 +1,27 @@
+source SHA-256 7adce636e7f8d4b24f5936f078b3680d8d476634e5d740dbc4420d7c52396f64
+audited SHA-256 e8fa8598f5e361bae75c2cee1bf119030228bf359a981d2d176073ff30817edf
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Voltage.olean Voltage.lean
+'Voltage.score_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.wrong_truth' does not depend on any axioms
+'Voltage.nominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.g_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.command_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.outer_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.inner_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.weighted_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.dither_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.dither_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.shared_first_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.branch_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Voltage.branch_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Voltage
+replaying Voltage
+exit 0
++ leanchecker --fresh -v Voltage
+replaying Voltage with --fresh
+exit 0
+PASS: 13 theorems; Classical.choice, Quot.sound, propext
