@@ -1,0 +1,115 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Repair.lean 1c7ef2653decafa1f1a03ededde08d9b0f73a1caab0edca73492d3825884aac9
+lean -j2 --trust=0 -DwarningAsError=true -o Repair.olean Repair.lean exit 0
+Geometric.lean 0321e4f0113390a92289cbe1497e0f309d36ba494bf9969a738f8e216956bf2e
+lean -j2 --trust=0 -DwarningAsError=true -o Geometric.olean Geometric.lean exit 0
+Inventory.lean e46e6b5821b671f34fd450acceb892ae06c5277f3b92ccbedef8b69ecaaad4af
+lean -j2 --trust=0 -DwarningAsError=true -o Inventory.olean Inventory.lean exit 0
+Net.lean 454be302ebe3ebddc61411a9c292a3b2f319558dafca07ffb22c390102f5b1ab
+lean -j2 --trust=0 -DwarningAsError=true -o Net.olean Net.lean exit 0
+Route.lean 8e192d6545a4b9ab6d5b5ac8763e994b35dda7160d8c57711db957f7e5eaf56c
+lean -j2 --trust=0 -DwarningAsError=true -o Route.olean Route.lean exit 0
+Hoffman.lean 703cf7ce75ce7cbb509c0d9d0b9f8aba34a06e9d7d1115f01657fa4d4b4f6279
+lean -j2 --trust=0 -DwarningAsError=true -o Hoffman.olean Hoffman.lean exit 0
+Layers.lean 1b38391d1ef14dadb6edac41dec3800f16e30f6937688dbb0521422254f60f46
+lean -j2 --trust=0 -DwarningAsError=true -o Layers.olean Layers.lean exit 0
+Calendar.lean b2b65e89f56adf6eed5af2d18ff6b8fbdbb51bde50bc42d9d4cfe5b8946f1a4b
+lean -j2 --trust=0 -DwarningAsError=true -o Calendar.olean Calendar.lean exit 0
+Synthesis.lean 7b4878aed7e6227fdffc212329d2e366ed90b7a2f51cb6972eda2908ed865e41
+lean -j2 --trust=0 -DwarningAsError=true -o Synthesis.olean Synthesis.lean exit 0
+named declarations 77
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Interface.total_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.total_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.total_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.weighted_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.restrict' does not depend on any axioms
+'Interface.kraft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.prod_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.prod_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.sum_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.prod_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.amgm_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.information_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.reserve_here' depends on axioms: [propext, Quot.sound]
+'Interface.reserve_later' depends on axioms: [propext, Quot.sound]
+'Interface.reserve_witness' depends on axioms: [propext, Quot.sound]
+'Interface.reserve_all' depends on axioms: [propext, Quot.sound]
+'Interface.reserve_least' depends on axioms: [propext, Quot.sound]
+'Interface.sum_mono' depends on axioms: [propext, Quot.sound]
+'Interface.common_inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.necessary_cuts' depends on axioms: [propext, Quot.sound]
+'Interface.sharp_cut_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.tally_cons' depends on axioms: [propext]
+'Interface.tally_eq' depends on axioms: [propext, Quot.sound]
+'Interface.tally_zero' depends on axioms: [propext, Quot.sound]
+'Interface.tally_add' depends on axioms: [propext, Quot.sound]
+'Interface.tally_sub' depends on axioms: [propext, Quot.sound]
+'Interface.tally_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.tally_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.tally_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.tally_swap' depends on axioms: [propext, Quot.sound]
+'Interface.point_mass' depends on axioms: [propext, Quot.sound]
+'Interface.balance_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.all_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.net_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.net_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.path_longer' does not depend on any axioms
+'Interface.self_path' does not depend on any axioms
+'Interface.extend' does not depend on any axioms
+'Interface.path_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.burden_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.small_burden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.positive_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.blocked_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.integer_circulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.scaled_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.hoffman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.strip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.integral_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.next_prev' does not depend on any axioms
+'Interface.into_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.out_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.into_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.out_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.mark_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.gate_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.pool_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.gate_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.pool_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.tally_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.loadNew_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.lift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.lift_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.constantLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.holds_zero' depends on axioms: [propext, Quot.sound]
+'Interface.anchor' depends on axioms: [propext, Quot.sound]
+'Interface.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interface.update_exists' depends on axioms: [propext, Quot.sound]
+'Interface.bsc_separation' does not depend on any axioms
+leanchecker -v Repair exit 0
+leanchecker -v Geometric exit 0
+leanchecker -v Inventory exit 0
+leanchecker -v Net exit 0
+leanchecker -v Route exit 0
+leanchecker -v Hoffman exit 0
+leanchecker -v Layers exit 0
+leanchecker -v Calendar exit 0
+leanchecker -v Synthesis exit 0
+Combined.lean d49a9708b965658f1f597fb33d721648b34c3e4eaf14c00d70b9177e3bae95e9
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

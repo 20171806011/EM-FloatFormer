@@ -1,0 +1,62 @@
+{
+  "compiler": {
+    "cuts": 13008,
+    "exact_traces": 67732,
+    "graph_affine_instances": 2198,
+    "width_classes": {
+      "in_between": 1666,
+      "power_r": 6306,
+      "power_r_plus_1": 5036
+    }
+  },
+  "grids": [
+    {
+      "balanced_cuts": 6,
+      "min_cut_rank": 1,
+      "min_edge_crossings": 2,
+      "row_major_max_rank": 2,
+      "side": 2
+    },
+    {
+      "balanced_cuts": 126,
+      "min_cut_rank": 3,
+      "min_edge_crossings": 4,
+      "row_major_max_rank": 3,
+      "side": 3
+    },
+    {
+      "balanced_cuts": 12870,
+      "min_cut_rank": 4,
+      "min_edge_crossings": 4,
+      "row_major_max_rank": 4,
+      "side": 4
+    }
+  ],
+  "in_place": {
+    "matrices": 531,
+    "vectors": 4165
+  },
+  "signed_bound": {
+    "max_certified_corr": {
+      "1": "1",
+      "2": "5/8",
+      "3": "13/32"
+    },
+    "one_bit_one_transfer_encoders": 276
+  },
+  "split_scan_exact_traces": 36408,
+  "width_one": {
+    "min_n2": "1/8",
+    "reachable_n2": 21216,
+    "recursive_risks": [
+      "0",
+      "1/8",
+      "1/4",
+      "11/32",
+      "13/32",
+      "57/128",
+      "15/32",
+      "247/512"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Residual.lean 1fa98f2aeefd99a875a1f10b14bb0ed9073ebfdbd063e0d4ae72c6ba66e0c7b3
+lean -j2 --trust=0 -DwarningAsError=true -o Residual.olean Residual.lean exit 0
+OneBit.lean 95dfee1b2882aef8006cfdfe42dc29f3d241ce434f93866f43876cc3937f0890
+lean -j2 --trust=0 -DwarningAsError=true -o OneBit.olean OneBit.lean exit 0
+Walsh.lean 76d08aa8598910e386bf6c6f833cc9bcecc8658a70200e7c2f6621a1a8e1bdcb
+lean -j2 --trust=0 -DwarningAsError=true -o Walsh.olean Walsh.lean exit 0
+Tape.lean bb3d971ac04f7f60bcc3b09ef096d61ffa2cfe607ab3b8ca87417fe55bfade4d
+lean -j2 --trust=0 -DwarningAsError=true -o Tape.olean Tape.lean exit 0
+named theorems 43
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Transition.xor_add' does not depend on any axioms
+'Transition.xor_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.xorAll_map' does not depend on any axioms
+'Transition.xorAll_append' depends on axioms: [propext]
+'Transition.xorAll_false' depends on axioms: [propext]
+'Transition.xorAll_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.eval_zero' depends on axioms: [propext, Quot.sound]
+'Transition.eval_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.row_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.state_requires_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.carry' does not depend on any axioms
+'Transition.carry_unique' does not depend on any axioms
+'Transition.dot_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.dot_swap' depends on axioms: [propext]
+'Transition.chunks_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.xor_assoc4' does not depend on any axioms
+'Transition.no_reset' does not depend on any axioms
+'Transition.stable_tail' depends on axioms: [propext]
+'Transition.state_break' depends on axioms: [propext]
+'Transition.run_join' depends on axioms: [propext, Quot.sound]
+'Transition.affine_slice_or_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.quartet' depends on axioms: [propext, Quot.sound]
+'Transition.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.matching2_essential' depends on axioms: [propext, Quot.sound]
+'Transition.matching2_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.sign_xor' does not depend on any axioms
+'Transition.sumWord_add' depends on axioms: [propext, Quot.sound]
+'Transition.sumWord_mul' depends on axioms: [propext]
+'Transition.sumWord_neg' depends on axioms: [propext, Quot.sound]
+'Transition.sumWord_sub' depends on axioms: [propext, Quot.sound]
+'Transition.walsh_zero' depends on axioms: [propext, Quot.sound]
+'Transition.walsh_one' depends on axioms: [propext, Quot.sound]
+'Transition.pair_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.cauchy_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.wordList_sum' depends on axioms: [propext]
+'Transition.wordList_length' depends on axioms: [propext, Quot.sound]
+'Transition.wordCauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.l2_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transition.trace_rectangle' depends on axioms: [propext]
+'Transition.local_output' depends on axioms: [propext]
+'Transition.odd_transfers' depends on axioms: [propext, Quot.sound]
+'Transition.increase_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Residual exit 0
+leanchecker -v OneBit exit 0
+leanchecker -v Walsh exit 0
+leanchecker -v Tape exit 0
+Combined.lean 20bc83fa29f385190ca71cfc85059980b40278b6ec708ebd01136d6ec110fef4
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

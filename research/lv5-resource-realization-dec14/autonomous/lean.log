@@ -1,0 +1,99 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compact 8 e2d3170633e9687b4d872d38d12b9af5dc9cb48e013d4db6a14daa6a27479315
+lean -j2 --trust=0 -DwarningAsError=true -o Compact.olean Compact.lean exit 0
+Energy 42 d0dc1d428dad06bd22362a78bd2feea53b399ae7282e009465073038c177c362
+lean -j2 --trust=0 -DwarningAsError=true -o Energy.olean Energy.lean exit 0
+Shift 10 aff725c8775e838685887f5be222e56421b1952742a92e75179d54b1b8028651
+lean -j2 --trust=0 -DwarningAsError=true -o Shift.olean Shift.lean exit 0
+Phase 8 463cae79dae3c23f42fbaa0dd99b508727f1e6cc3c8f2e01b782f038dfb82c3d
+lean -j2 --trust=0 -DwarningAsError=true -o Phase.olean Phase.lean exit 0
+Stop 8 b1cc54d6b4176987850d3f54d0c563a58d0981d10527e9598081aa973fcadd89
+lean -j2 --trust=0 -DwarningAsError=true -o Stop.olean Stop.lean exit 0
+76 named theorems
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'AutonomousHorizon.finite_exclusion' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.finite_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.finite_failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.closed_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.through_desc' does not depend on any axioms
+'AutonomousHorizon.through_all' does not depend on any axioms
+'AutonomousHorizon.anytime_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.clear_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.sign_cases' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.wal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.E_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.unique_map' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.words_nodup' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.words_all' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.total_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.totals_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.sq_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.coef_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.coef_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.parseval_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.origin_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.coef_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.word_count' depends on axioms: [propext]
+'AutonomousHorizon.not_point_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.frequencies_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.spectral_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.sum_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.mass_sq_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.confidence_sq_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.energy_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.decoder_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.total_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.sum_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.grid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.more_than_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.risk_implies_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.blend_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.all_blends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.retention_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.gf8_cycle' depends on axioms: [propext]
+'AutonomousHorizon.gf8_rows' depends on axioms: [propext]
+'AutonomousHorizon.gf8_freqs' depends on axioms: [propext]
+'AutonomousHorizon.fin_inj_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.gf8_exact_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.reach_cat' does not depend on any axioms
+'AutonomousHorizon.reach_nonempty' does not depend on any axioms
+'AutonomousHorizon.phase_signature' does not depend on any axioms
+'AutonomousHorizon.phase10_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.tick_phase' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.tick_loop' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.phase10_achieves' depends on axioms: [propext, Quot.sound]
+'AutonomousHorizon.pulse_single_horizon' does not depend on any axioms
+'AutonomousHorizon.firstHigh_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.deterministic_125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.adaptive16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.histProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.Bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.renewed_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.strictly_positive_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousHorizon.wide_prefix_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Compact exit 0
+leanchecker -v Energy exit 0
+leanchecker -v Shift exit 0
+leanchecker -v Phase exit 0
+leanchecker -v Stop exit 0
+leanchecker --fresh -v Stop exit 0
+PASS

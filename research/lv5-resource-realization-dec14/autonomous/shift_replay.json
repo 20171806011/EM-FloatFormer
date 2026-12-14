@@ -1,0 +1,184 @@
+{
+  "exact_uniform_cycle": [
+    {
+      "announced_bits": 1,
+      "d": 2,
+      "dual_cycle": 3,
+      "labels_construction": 4,
+      "labels_floor": 3,
+      "mod": "0x7",
+      "surprise_stop_bits": 2,
+      "uniform_bits": 2
+    },
+    {
+      "announced_bits": 1,
+      "d": 3,
+      "dual_cycle": 7,
+      "labels_construction": 8,
+      "labels_floor": 5,
+      "mod": "0xb",
+      "surprise_stop_bits": 3,
+      "uniform_bits": 3
+    },
+    {
+      "announced_bits": 1,
+      "d": 4,
+      "dual_cycle": 15,
+      "labels_construction": 16,
+      "labels_floor": 9,
+      "mod": "0x13",
+      "surprise_stop_bits": 4,
+      "uniform_bits": 4
+    },
+    {
+      "announced_bits": 1,
+      "d": 5,
+      "dual_cycle": 31,
+      "labels_construction": 32,
+      "labels_floor": 17,
+      "mod": "0x25",
+      "surprise_stop_bits": 5,
+      "uniform_bits": 5
+    },
+    {
+      "announced_bits": 1,
+      "d": 6,
+      "dual_cycle": 63,
+      "labels_construction": 64,
+      "labels_floor": 34,
+      "mod": "0x43",
+      "surprise_stop_bits": 6,
+      "uniform_bits": 6
+    },
+    {
+      "announced_bits": 1,
+      "d": 7,
+      "dual_cycle": 127,
+      "labels_construction": 128,
+      "labels_floor": 66,
+      "mod": "0x83",
+      "surprise_stop_bits": 7,
+      "uniform_bits": 7
+    },
+    {
+      "announced_bits": 1,
+      "d": 8,
+      "dual_cycle": 255,
+      "labels_construction": 256,
+      "labels_floor": 132,
+      "mod": "0x11d",
+      "surprise_stop_bits": 8,
+      "uniform_bits": 8
+    },
+    {
+      "announced_bits": 1,
+      "d": 9,
+      "dual_cycle": 511,
+      "labels_construction": 512,
+      "labels_floor": 262,
+      "mod": "0x211",
+      "surprise_stop_bits": 9,
+      "uniform_bits": 9
+    },
+    {
+      "announced_bits": 1,
+      "d": 10,
+      "dual_cycle": 1023,
+      "labels_construction": 1024,
+      "labels_floor": 523,
+      "mod": "0x409",
+      "surprise_stop_bits": 10,
+      "uniform_bits": 10
+    },
+    {
+      "announced_bits": 1,
+      "d": 11,
+      "dual_cycle": 2047,
+      "labels_construction": 2048,
+      "labels_floor": 1046,
+      "mod": "0x805",
+      "surprise_stop_bits": 11,
+      "uniform_bits": 11
+    },
+    {
+      "announced_bits": 1,
+      "d": 12,
+      "dual_cycle": 4095,
+      "labels_construction": 4096,
+      "labels_floor": 2091,
+      "mod": "0x1053",
+      "surprise_stop_bits": 12,
+      "uniform_bits": 12
+    }
+  ],
+  "finite_law": {
+    "2": {
+      "conditional_oracle_checks": 12,
+      "one_controller_state_checks": 12,
+      "posterior_cells": 48
+    },
+    "3": {
+      "conditional_oracle_checks": 56,
+      "one_controller_state_checks": 56,
+      "posterior_cells": 448
+    },
+    "4": {
+      "conditional_oracle_checks": 240,
+      "one_controller_state_checks": 240,
+      "posterior_cells": 3840
+    }
+  },
+  "old_contamination": "1/8",
+  "relaxed_d3": [
+    {
+      "best_relaxed_avg_gain": "0",
+      "best_relaxed_noisy_stop_error": "1/2",
+      "labels": 1,
+      "partitions": 1
+    },
+    {
+      "best_relaxed_avg_gain": "9/28",
+      "best_relaxed_noisy_stop_error": "1602518430143/4398046511104",
+      "labels": 2,
+      "partitions": 127
+    },
+    {
+      "best_relaxed_avg_gain": "3/7",
+      "best_relaxed_noisy_stop_error": "1401678639551/4398046511104",
+      "labels": 3,
+      "partitions": 966
+    },
+    {
+      "best_relaxed_avg_gain": "4/7",
+      "best_relaxed_noisy_stop_error": "571726279103/2199023255552",
+      "labels": 4,
+      "partitions": 1701
+    },
+    {
+      "best_relaxed_avg_gain": "9/14",
+      "best_relaxed_noisy_stop_error": "505129251263/2199023255552",
+      "labels": 5,
+      "partitions": 1050
+    },
+    {
+      "best_relaxed_avg_gain": "11/14",
+      "best_relaxed_noisy_stop_error": "753106163005/4398046511104",
+      "labels": 6,
+      "partitions": 266
+    },
+    {
+      "best_relaxed_avg_gain": "6/7",
+      "best_relaxed_noisy_stop_error": "619912107325/4398046511104",
+      "labels": 7,
+      "partitions": 28
+    },
+    {
+      "best_relaxed_avg_gain": "1",
+      "best_relaxed_noisy_stop_error": "90689941951/1099511627776",
+      "labels": 8,
+      "partitions": 1
+    }
+  ],
+  "relaxed_d3_partition_count": 4140,
+  "target": "3/16"
+}

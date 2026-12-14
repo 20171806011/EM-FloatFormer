@@ -1,0 +1,159 @@
+{
+  "flow": {
+    "grid": {
+      "feasible": 1132,
+      "violated": 4052
+    },
+    "deleted_single_test": 7,
+    "full_cut": [
+      105,
+      98
+    ],
+    "sample_seed_plans": [
+      [
+        [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [],
+          [
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      ]
+    ]
+  },
+  "adaptive": {
+    "controllers": 36864,
+    "deadlines_per_controller": 27,
+    "tight": 888,
+    "zero_lower_bound": 1416
+  },
+  "log_loss": {
+    "source_words": 32768,
+    "codewords": 2048,
+    "cell_size": 16,
+    "posterior_crossover": "9/32",
+    "positive_integer_slack_sha256": "8ca3e66c93f1149131be2b6bb7a1218959f54f71b4fd4de0b905c01d267e6dde"
+  },
+  "wrong_symbol": {
+    "q_values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "denominator": "3q",
+    "strict_sorted": 3515
+  },
+  "branch": {
+    "optimal_zero_error_first_labels": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+}
