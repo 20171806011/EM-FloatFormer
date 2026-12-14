@@ -1,0 +1,59 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+Handoff.lean 44758f626a2fba610065a1d738e0e0ad557736af4f60954591b45359c70084bc
+Named theorems 48
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j2 --trust=0 -DwarningAsError=true -o Handoff.olean Handoff.lean exit 0
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Handoff.dropSlot_injective' depends on axioms: [propext, Quot.sound]
+'Handoff.inj_bound' depends on axioms: [propext, Quot.sound]
+'Handoff.pack_injective' depends on axioms: [propext, Quot.sound]
+'Handoff.rank_inverse' depends on axioms: [propext, Quot.sound]
+'Handoff.splitRank_injective' depends on axioms: [propext, Quot.sound]
+'Handoff.fits_iff' depends on axioms: [propext, Quot.sound]
+'Handoff.ceil_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.ceil_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.ceil_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.ceil_one' depends on axioms: [propext]
+'Handoff.load_le_iff' depends on axioms: [propext, Quot.sound]
+'Handoff.layer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rank_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.mass_scaled' depends on axioms: [propext, Quot.sound]
+'Handoff.load_scaled' depends on axioms: [propext, Quot.sound]
+'Handoff.layer_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.fewer_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rank_path_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.within_mono' depends on axioms: [propext, Quot.sound]
+'Handoff.greedy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.least_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.reserve_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.greedy_exists_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.prefix_bound_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.prefix_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.greedy_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.zero_cost' depends on axioms: [propext]
+'Handoff.paid_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.cold_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.cold_add' does not depend on any axioms
+'Handoff.peak_le_iff' depends on axioms: [propext, Quot.sound]
+'Handoff.peak_bound' depends on axioms: [propext, Quot.sound]
+'Handoff.peak_mass' depends on axioms: [propext, Quot.sound]
+'Handoff.cold_peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.envelope_submul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.cold_lower_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.envelope_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.envelope_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.block_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.block_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rf_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rf_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rf_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rf_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rf_one_disposal_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handoff.rf_exact_divisor' depends on axioms: [propext]
+'Handoff.rf_run_bound' depends on axioms: [propext, Quot.sound]
+leanchecker -v Handoff exit 0
+leanchecker --fresh -v Handoff exit 0
+PASS

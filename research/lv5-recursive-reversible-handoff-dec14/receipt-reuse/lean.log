@@ -1,0 +1,115 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exchange.lean ae8ca65151ad8a18416d2c6da5741d53a24371d9bb361aee8e78a39c926075c9
+lean -j2 --trust=0 -DwarningAsError=true -o Exchange.olean Exchange.lean exit 0
+Ladder.lean e789c4939c510c3270232d7a6aaa6fd1edb431fa6e0abf0b85e6aa7a03a76622
+lean -j2 --trust=0 -DwarningAsError=true -o Ladder.olean Ladder.lean exit 0
+Burst.lean 0152396a55a18e5c9eb78a5322794557cc304463dc5d6ae7f9702ae7f7e1941b
+lean -j2 --trust=0 -DwarningAsError=true -o Burst.olean Burst.lean exit 0
+Cycle.lean b1b55891f941618527c6c2ca382c5ec8dbdb801b9db04718d318c61faf2e76be
+lean -j2 --trust=0 -DwarningAsError=true -o Cycle.olean Cycle.lean exit 0
+Hidden.lean 4240dc239a953ebce92597a98c425529259cb40f571cb65ba47985b93fd55970
+lean -j2 --trust=0 -DwarningAsError=true -o Hidden.olean Hidden.lean exit 0
+named theorems 88
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Receipt.cons_inj' depends on axioms: [propext, Quot.sound]
+'Receipt.map_inj_list' depends on axioms: [propext, Quot.sound]
+'Receipt.words_distinct' depends on axioms: [propext, Quot.sound]
+'Receipt.words_complete' depends on axioms: [propext, Quot.sound]
+'Receipt.words_size' depends on axioms: [propext]
+'Receipt.pairs_size' depends on axioms: [propext]
+'Receipt.pairs_mem' depends on axioms: [propext, Quot.sound]
+'Receipt.inject_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.inject_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.bounded_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.alpha_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.one_bit_collapse' depends on axioms: [propext]
+'Receipt.rep_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.rep_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.rep_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.pack_exact' depends on axioms: [Quot.sound]
+'Receipt.compress_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.tight_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.outer_of_can' depends on axioms: [propext]
+'Receipt.outer_readable' does not depend on any axioms
+'Receipt.outer_trunc' does not depend on any axioms
+'Receipt.live_max' does not depend on any axioms
+'Receipt.swap_seed' depends on axioms: [propext]
+'Receipt.live_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.count_split' depends on axioms: [propext, Quot.sound]
+'Receipt.other_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.mask_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.mask_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.mask_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.live_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.from_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.tight_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.spare_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.one_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.max_pair' depends on axioms: [propext, Quot.sound]
+'Receipt.max_exists' depends on axioms: [propext]
+'Receipt.ladd_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.ladd_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.ladder_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.three_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.trim_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.ladder_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.ladder_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.ladder_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.flip_weight' depends on axioms: [propext, Quot.sound]
+'Receipt.double_flip' depends on axioms: [propext, Quot.sound]
+'Receipt.word_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.err_inj' depends on axioms: [propext, Quot.sound]
+'Receipt.legal_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.sphere_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.select_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.noise_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.last_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.channel_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.vote_correct' depends on axioms: [propext, Quot.sound]
+'Receipt.repeat_sound' depends on axioms: [propext, Quot.sound]
+'Receipt.readable_last' depends on axioms: [propext, Quot.sound]
+'Receipt.materialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.channel_achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.shielded_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.fit_ok' does not depend on any axioms
+'Receipt.around_map' does not depend on any axioms
+'Receipt.need_pair' depends on axioms: [propext, Quot.sound]
+'Receipt.pairs_all' depends on axioms: [propext, Quot.sound]
+'Receipt.one_lower' depends on axioms: [propext, Quot.sound]
+'Receipt.reserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.need_triplet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.stable_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.last_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.one_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.one_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.steady_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.self_move' depends on axioms: [propext, Quot.sound]
+'Receipt.stable_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.two_start_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.two_next_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.via_gate' depends on axioms: [propext, Quot.sound]
+'Receipt.two_gates' depends on axioms: [propext, Quot.sound]
+'Receipt.two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.cycle_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.no_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.mixed_readable' depends on axioms: [Classical.choice]
+'Receipt.shared_labels_identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.needs_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Exchange exit 0
+leanchecker -v Ladder exit 0
+leanchecker -v Burst exit 0
+leanchecker -v Cycle exit 0
+leanchecker -v Hidden exit 0
+leanchecker --fresh -v Exchange exit 0
+leanchecker --fresh -v Ladder exit 0
+leanchecker --fresh -v Burst exit 0
+leanchecker --fresh -v Cycle exit 0
+leanchecker --fresh -v Hidden exit 0
+PASS
