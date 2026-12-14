@@ -1,0 +1,15 @@
+Exact forward law | all 15 label partitions | K=1,2,3,4 | risk, not success.
+t= 0 N1=REPLAY=DONOR=ZERO: 25/64 11/64 127/1024 39/512
+     FRESH: 151/512 39/512 39/512 39/512 fixed, all modes: 25/64 11/64 11/64 11/64
+t= 1 N1=REPLAY=DONOR=ZERO: 25/64 11/64 557/4096 205/2048
+     FRESH: 151/512 39/512 39/512 39/512 fixed, all modes: 25/64 11/64 11/64 11/64
+t= 2 N1=REPLAY=DONOR=ZERO: 25/64 11/64 2375/16384 967/8192
+     FRESH: 151/512 39/512 39/512 39/512 fixed, all modes: 25/64 11/64 11/64 11/64
+t= 3 N1=REPLAY=DONOR=ZERO: 25/64 11/64 9941/65536 4309/32768
+     FRESH: 151/512 39/512 39/512 39/512 fixed, all modes: 25/64 11/64 11/64 11/64
+t= 6 N1=REPLAY=DONOR=ZERO: 25/64 11/64 685175/4194304 324727/2097152
+     FRESH: 151/512 39/512 39/512 39/512 fixed, all modes: 25/64 11/64 11/64 11/64
+t=20 N1=REPLAY=DONOR=ZERO: 25/64 11/64 193343194052927/1125899906842624 96586170808639/562949953421312
+     FRESH: 151/512 39/512 39/512 39/512 fixed, all modes: 25/64 11/64 11/64 11/64
+PASS | 18708 partition/action cases (mode/age counted), 120 attaining cells.
+Rational forward enumeration; arbitrary terminal decisions relaxed, explicit four-state attainment.

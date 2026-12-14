@@ -1,0 +1,10 @@
+Post-lock supplement | exact symmetric/asymmetric/heterogeneous channel checks
+blank b0 0 delta 21/32 neutral/+/− experiment indices 0 0 0 q=1/32 risks 295/1024 4883/32768 4659/32768 4435/32768
+weak b0 1/4 delta 13/32 neutral/+/− experiment indices 0 0 0 q=1/32 risks 963/4096 4883/32768 4659/32768 4435/32768
+good b0 7/8 delta 0 neutral/+/− experiment indices 0 0 0 q=1/32 risks 841/8192 729/8192 729/8192 729/8192
+asym b0 3/4 delta 9/256 neutral/+/− experiment indices 0 0 0 q=1/32 risks 529/4096 473/4096 58591/524288 28319/262144
+directional b0 3/4 delta 21/128 neutral/+/− experiment indices 0 1 0 q=1/32 risks 529/4096 12371/131072 11475/131072 10579/131072
+triple b0 5/8 delta 29/512 neutral/+/− experiment indices 0 0 0 q=1/32 risks 1275/8192 1163/8192 142571/1048576 68139/524288
+heterogeneous b0 3/4 delta 21/128 neutral/+/− experiment indices 1 2 1 q=1/32 risks 529/4096 12371/131072 11475/131072 10579/131072
+PASS | panels/rho/query priors: 140 K-cells: 560 local mask/experiment/action tables: 3000 nonzero query cases preferring H: 21
+Rational arithmetic only. No physical or policy fitting.

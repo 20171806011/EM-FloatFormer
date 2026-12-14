@@ -1,0 +1,22 @@
+Independent latent-table DP: exact Fractions, all four late queries averaged
+r=1 leaves=100, fixed-action normalizations=9, denominator=131072
+mean=-1 histories/budgets=165 gains[0..2]=0,4325/262144,2325/131072 all-pilots/no-sign@k=r=4325/262144 gap=0
+mean=-3/4 histories/budgets=165 gains[0..2]=0,62453/4194304,33573/2097152 all-pilots/no-sign@k=r=62453/4194304 gap=0
+mean=-1/2 histories/budgets=165 gains[0..2]=0,14013/1048576,7533/524288 all-pilots/no-sign@k=r=14013/1048576 gap=0
+mean=-1/4 histories/budgets=165 gains[0..2]=0,49997/4194304,26877/2097152 all-pilots/no-sign@k=r=49997/4194304 gap=0
+mean=0 histories/budgets=165 gains[0..2]=0,173/16384,93/8192 all-pilots/no-sign@k=r=173/16384 gap=0
+mean=1/4 histories/budgets=165 gains[0..2]=0,49997/4194304,26877/2097152 all-pilots/no-sign@k=r=49997/4194304 gap=0
+mean=1/2 histories/budgets=165 gains[0..2]=0,14013/1048576,7533/524288 all-pilots/no-sign@k=r=14013/1048576 gap=0
+mean=3/4 histories/budgets=165 gains[0..2]=0,62453/4194304,33573/2097152 all-pilots/no-sign@k=r=62453/4194304 gap=0
+mean=1 histories/budgets=165 gains[0..2]=0,4325/262144,2325/131072 all-pilots/no-sign@k=r=4325/262144 gap=0
+r=2 leaves=10000, fixed-action normalizations=81, denominator=33554432
+mean=-1 histories/budgets=20987 gains[0..4]=0,4325/1048576,885725/134217728,496925/67108864,517725/67108864 all-pilots/no-sign@k=r=773725/134217728 gap=875/1048576
+mean=-3/4 histories/budgets=20987 gains[0..4]=0,62453/16777216,12789869/2147483648,7175597/1073741824,7475949/1073741824 all-pilots/no-sign@k=r=11172589/2147483648 gap=12635/16777216
+mean=-1/2 histories/budgets=20987 gains[0..4]=0,14013/4194304,2869749/536870912,1610037/268435456,1677429/268435456 all-pilots/no-sign@k=r=2506869/536870912 gap=2835/4194304
+mean=-1/4 histories/budgets=20987 gains[0..4]=0,49997/16777216,10238981/2147483648,5744453/1073741824,5984901/1073741824 all-pilots/no-sign@k=r=8944261/2147483648 gap=10115/16777216
+mean=0 histories/budgets=20987 gains[0..4]=0,173/65536,35429/8388608,19877/4194304,20709/4194304 all-pilots/no-sign@k=r=30949/8388608 gap=35/65536
+mean=1/4 histories/budgets=20987 gains[0..4]=0,49997/16777216,10238981/2147483648,5744453/1073741824,5984901/1073741824 all-pilots/no-sign@k=r=8944261/2147483648 gap=10115/16777216
+mean=1/2 histories/budgets=20987 gains[0..4]=0,14013/4194304,2869749/536870912,1610037/268435456,1677429/268435456 all-pilots/no-sign@k=r=2506869/536870912 gap=2835/4194304
+mean=3/4 histories/budgets=20987 gains[0..4]=0,62453/16777216,12789869/2147483648,7175597/1073741824,7475949/1073741824 all-pilots/no-sign@k=r=11172589/2147483648 gap=12635/16777216
+mean=1 histories/budgets=20987 gains[0..4]=0,4325/1048576,885725/134217728,496925/67108864,517725/67108864 all-pilots/no-sign@k=r=773725/134217728 gap=875/1048576
+PASS exact full-history causal optimal gains: 72

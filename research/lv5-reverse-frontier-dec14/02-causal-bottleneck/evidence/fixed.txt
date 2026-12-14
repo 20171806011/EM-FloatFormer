@@ -1,0 +1,9 @@
+r=1 full latent target/slot mixtures: 30 observed paths; fairness, predictable coefficients, no-key bound, cyclic reacquisition verified
+r=2 full latent target/slot mixtures: 300 observed paths; fairness, predictable coefficients, no-key bound, cyclic reacquisition verified
+r=3 full latent target/slot mixtures: 3000 observed paths; fairness, predictable coefficients, no-key bound, cyclic reacquisition verified
+r=2 unrestricted one-bit sign maps=16 best squared posterior=1/2, entropy bound passed
+r=3 unrestricted one-bit sign maps=256 best squared posterior=1/3, entropy bound passed
+target loss 7/8, h=3/4, M=2, k=r: rate in [7945171305/10000000000,7945171306/10000000000) bits/pair
+one old label gain ceiling 1681/16384 two old labels full rate gain 585/4096
+All 528 cyclic schedules (averaged over starts) r<=32: per-index miss < 1/r
+PASS fixed-scale diagnostics

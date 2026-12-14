@@ -1,0 +1,2 @@
+# Preserve the exact line endings covered by the release manifest.
+* -text !eol
