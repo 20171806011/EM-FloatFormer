@@ -1,0 +1,53 @@
+{
+  "accounting_verified": false,
+  "actual_GPU_work": false,
+  "b_cpu_stdout_sha256": "060c26e5b90ffd2b432c253bb5ccd97204afd602721788b3177164a73c150a6d",
+  "independent_code_sha256": "2c1953bff6e620ab5623f510c47b4321ef7160b9ac661ba36dc27b2f2ecf5f5d",
+  "private_G2_replayed_by_this_entry": false,
+  "real_4b_loaded": false,
+  "stage_A": "NOT_EVALUATED",
+  "status": "PUBLIC_CPU_REPLAY_ONLY",
+  "steps": [
+    {
+      "exit": 78,
+      "name": "unbound"
+    },
+    {
+      "exact_fixture_receipt": true,
+      "exit": 0,
+      "name": "baseline-mocks"
+    },
+    {
+      "exit": 0,
+      "name": "coordinator-local-signatures",
+      "tests": 10
+    },
+    {
+      "exit": 0,
+      "name": "A-mode",
+      "tests": 2
+    },
+    {
+      "exact_fixture_receipt": true,
+      "exit": 0,
+      "name": "B-static-ledger"
+    },
+    {
+      "exact_fixture_receipt": true,
+      "exit": 0,
+      "name": "B-oracle-structural"
+    },
+    {
+      "exact_fixture_receipt": true,
+      "exit": 0,
+      "name": "B-capture-cpu"
+    },
+    {
+      "exit": 0,
+      "name": "C-contract-and-CPU-doubles",
+      "tests": 15
+    }
+  ],
+  "unchanged_baseline_files": 52,
+  "verified_follow_on_files": 41
+}

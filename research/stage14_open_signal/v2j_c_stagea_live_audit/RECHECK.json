@@ -1,8 +1,5 @@
 {
-  "actual_4b_loaded": false,
-  "actual_GPU_work": false,
   "CU_incurred": 0,
-  "accounting_control_verified": false,
   "G2": {
     "authentic_cpu_diagnostics": true,
     "checkpoint_sha256_matches": 2,
@@ -14,18 +11,34 @@
     "pinned_source_files": 40,
     "positive_production_binding_tested": false
   },
+  "accounting_control_verified": false,
+  "actual_4b_loaded": false,
+  "actual_GPU_work": false,
   "host": {
-    "same_machine_full_snapshot_supplied": false,
-    "staging_memory_at_required_floor": false,
+    "full_model_load_attempted": false,
     "historical_whole_shard_ledger_count": 2,
-    "full_model_load_attempted": false
+    "same_machine_full_snapshot_supplied": false,
+    "staging_memory_at_required_floor": false
   },
   "offline_guards": {
+    "legacy_candidate_card_scope_rejections": 2,
     "legacy_command_and_direct_rejections_checked": 11,
     "legacy_mock_topologies_checked": 12,
-    "legacy_candidate_card_scope_rejections": 2,
     "new_signed_local_test_groups_passed": 10,
     "new_unbound_web_exit": 78
+  },
+  "public_additional_CPU_contracts": {
+    "B_actual_native_parameters_consumed": 0,
+    "B_fixture_boundary_observations": 417,
+    "B_fixture_checkpoints": 354,
+    "B_fixture_operations": 177,
+    "B_fixture_protected_rechecks": 642,
+    "B_native_expected_ledger_sha256": "b1e7032024af25f0f353c6fca7fae378ff36994472b3432f6b7a3e3f9f994b54",
+    "B_tested_fixture_rejections": 37,
+    "B_tested_structural_rejections": 49,
+    "C_cpu_unit_checks": 15,
+    "C_independent_replay_damage_or_legacy_refusals": 7,
+    "C_native_positive_journal_tested": false
   },
   "stage_A": "NOT_EVALUATED",
   "status": "BLOCKED_NO_LAUNCH"
