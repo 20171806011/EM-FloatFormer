@@ -1,0 +1,21 @@
+all-box exact counts and extrema: 21232
+graph B=1 R=14: 105 runs, 5460 pairs; conflicting pairs by q: [0, 5460]
+graph B=2 R=14: 406 runs, 82215 pairs; conflicting pairs by q: [14, 3346, 82215]
+graph B=3 R=14: 903 runs, 407253 pairs; conflicting pairs by q: [56, 6537, 24769, 407253]
+graph B=4 R=15: 1830 runs, 1673535 pairs; conflicting pairs by q: [150, 12479, 45458, 106650, 1673535]
+graph B=5 R=14: 2485 runs, 3086370 pairs; conflicting pairs by q: [280, 16303, 57235, 130640, 244726, 3086370]
+q, labels, ceil(log2 labels), state headroom after transient allowance:
+0 128 7 0
+1 8255 14 7991
+2 16572 15 16053
+9 76527 17 54367
+15 130335 17 529
+64 653312 20 394811
+127 1544447 21 551937
+128 33558528 26 33550336
+least middle-regime transient slack and q: (529, 15)
+example (0, 1) (127, 128) row counts [1, 0] [1, 0]
+example (1, 129) (2, 129) row counts [127, 1] [126, 1]
+example (127, 129) (128, 130) row counts [1, 1] [0, 2]
+128x64 endpoint and streaming checks: 1677 ; all 129 q values
+PASS
