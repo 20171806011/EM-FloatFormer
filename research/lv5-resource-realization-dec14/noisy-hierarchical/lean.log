@@ -1,0 +1,63 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Palette edfc2dbbc08754fcc5d716cc02bd5b670ab50b755c3d153457821a716adb467b
+lean -j1 --trust=0 -DwarningAsError=true -o Palette.olean Palette.lean exit 0
+leanchecker -v Palette exit 0
+Rows 17e3d2ee0a03b4ddc348b1fe2954501fa5c4f491e546473921c94df3a9fc6776
+lean -j1 --trust=0 -DwarningAsError=true -o Rows.olean Rows.lean exit 0
+leanchecker -v Rows exit 0
+Overlay 04e9c6188c413ffea7e25dd2b8ce85899c8f003ef46fcbe84ba736555e912986
+lean -j1 --trust=0 -DwarningAsError=true -o Overlay.olean Overlay.lean exit 0
+leanchecker -v Overlay exit 0
+Cross 0cf4411b2e52f6e64c9f900914c6392839f95bf6ceecf64a8fb7bab0d3bd7a8a
+lean -j1 --trust=0 -DwarningAsError=true -o Cross.olean Cross.lean exit 0
+leanchecker -v Cross exit 0
+named theorems 40
+lean -j1 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Noisy.in_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.in_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.count_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.map_injective_nodup' depends on axioms: [propext, Quot.sound]
+'Noisy.mod_offset_injective' depends on axioms: [propext, Quot.sound]
+'Noisy.cyclic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.peak_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.peak_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.tally_length' depends on axioms: [propext, Quot.sound]
+'Noisy.tally_literal' depends on axioms: [propext, Quot.sound]
+'Noisy.map_sum_add' depends on axioms: [propext, Quot.sound]
+'Noisy.sum_swap' depends on axioms: [propext, Quot.sound]
+'Noisy.layer_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.upper_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.cyclic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.affine_logconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.logconcave_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.fall_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.fall_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.fall_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.strict_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.logconcave_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.segment_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.segment_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.contiguous_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.scaled_logconcave_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.Overlay.swap_involutive' depends on axioms: [propext, Quot.sound]
+'Noisy.Overlay.swap_injective' depends on axioms: [propext, Quot.sound]
+'Noisy.Overlay.swap_bound' does not depend on any axioms
+'Noisy.Overlay.palette_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.Overlay.anchored_subchild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.Cross.standalone_bound' does not depend on any axioms
+'Noisy.Cross.standalone_common' does not depend on any axioms
+'Noisy.Cross.crossed_average_upper' does not depend on any axioms
+'Noisy.Cross.crossed_average_witness' does not depend on any axioms
+'Noisy.Cross.crossed_deterministic_worst' does not depend on any axioms
+'Noisy.Cross.crossed_worst_witness' does not depend on any axioms
+'Noisy.Cross.crossed_balanced_lottery' does not depend on any axioms
+'Noisy.Cross.paired_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noisy.Cross.paired_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined 8d8c6e05017ab53f9caa079260c07619e3627faa7aab3daa446c7cddb459c134
+lean -j1 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

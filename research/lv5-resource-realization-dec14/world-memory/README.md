@@ -1,0 +1,12 @@
+# Identifying the world's memory before choosing the readout
+
+A scoped LV5 result: a fresh-noise and a hidden phase-memory law can be exactly indistinguishable to **every** adaptive experiment below a paid-probe threshold. One finite controller attains both the probe bound and the autonomous state bound for an explicit late task. The line contains no project data or real measurement.
+
+* **Structural witness:** controlled finite-state observation laws differ iff their law contrast does not annihilate the reachable word-column space. Tick and paid-probe filtrations give finite test depths; free waits are included by invariant closure. This is not a guarantee of high statistical power near the first witness or a way to infer unobservable latent mechanics.
+* **Sharp noisy example:** hidden random-phase parity blocks of size \(L\) match fresh noise below \(L\) calibration reads, despite all sensors being strictly noisy and all policies allowed to schedule adaptively. At \(L\), the best total-variation advantage is \(\eta(1-2p_*)^L/(2L)\). One late task read uses the inferred polarity. Exact equal-prior optimality needs \(L+1\) total probes and \(2L+1\) autonomous labels at that probe budget. If the permitted number of calibration probes is smaller than \(L\), optimal task error is \(1/2\).
+* **Boundary:** no uniform finite witness over unbounded unknown dependence lengths; finite expected budget still cannot give any uniform advantage. For known \(L\), a reusable single controller can scan offsets and amplify without resets, but no global optimality is claimed above the first horizon.
+* **Observation vs implementation:** even with a finite witness, the pressure is not just storage of posterior scores. A phase/receipt parity and a paid-depth index must coexist when no outside clock or output cable carries either. The lower bound includes arbitrary randomized adaptive scheduling and update rules with a finite-state support.
+
+See [PROOF.md](PROOF.md) for model and assumptions, written steps and proof boundaries; [CHECKS.md](CHECKS.md) for actual validation. No claims of novelty or physical validation.
+
+Replay: `python3 -B world_memory.py | cmp world_replay.json -` executes exact integer/rational CPU checks. On Linux x86_64 with the pinned Lean 4.36.0 binaries first in `PATH`, `python3 -B verify.py` runs clean `--trust=0` rebuild, named statement axiom audit, independent ordinary and recursive `--fresh` check. `sha256sum -c SHA256SUMS` verifies the frozen release. Neither replay needs network, special libraries, or workspace data.

@@ -1,0 +1,73 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Footprint.lean f954f5efe05bcc2641a59d7ae4343fc3a001c6ec8a0124b8800d6a527aa593ef
+lean -j2 --trust=0 -DwarningAsError=true -o Footprint.olean Footprint.lean exit 0
+Stair.lean 13c33dc1c9b96ed4dd016235803753fe4c948425921d7fe2d9ee69ac289ef53b
+lean -j2 --trust=0 -DwarningAsError=true -o Stair.olean Stair.lean exit 0
+Evidence.lean e752aba1cd962e8194016718d8c761d1723d11e89311d743b6e851c49e564cf5
+lean -j2 --trust=0 -DwarningAsError=true -o Evidence.olean Evidence.lean exit 0
+Throttle.lean 4fce1586a006f1e85c540f3e605c43692b5d2373a01bbe62c29aaed193238e91
+lean -j2 --trust=0 -DwarningAsError=true -o Throttle.olean Throttle.lean exit 0
+Contrast.lean 43433598010b1f0dd2ae6c19081739b98dd81950f6dfed97f8c84dcb94290af4
+lean -j2 --trust=0 -DwarningAsError=true -o Contrast.olean Contrast.lean exit 0
+named declarations 47
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Revision.fan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.first_footprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.patch_lock' depends on axioms: [propext, Quot.sound]
+'Revision.patch_out' depends on axioms: [propext]
+'Revision.patch_in' depends on axioms: [propext]
+'Revision.patch_protected' depends on axioms: [propext]
+'Revision.deploy_key' depends on axioms: [propext]
+'Revision.deploy_route' depends on axioms: [propext, Quot.sound]
+'Revision.exact_batches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.dot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.direction_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.move_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.segment_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.stair_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.adds_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.loop_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.dot_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.dot_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.moment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.normalizer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.key_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.key_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.inverse_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.forecast_pins_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.displayed_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.twoReport_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.twoReport_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.positiveRate' depends on axioms: [propext, Quot.sound]
+'Revision.tier_zero' depends on axioms: [propext, Quot.sound]
+'Revision.tier_succ' depends on axioms: [propext, Quot.sound]
+'Revision.tier_late' depends on axioms: [propext, Quot.sound]
+'Revision.deadline_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.rate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.count_frontier' depends on axioms: [propext, Quot.sound]
+'Revision.pivot_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.clipped_increment' depends on axioms: [propext, Quot.sound]
+'Revision.exact_shared_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.sign_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.repeated_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.lift_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Revision.separation_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Footprint exit 0
+leanchecker -v Stair exit 0
+leanchecker -v Evidence exit 0
+leanchecker -v Throttle exit 0
+leanchecker -v Contrast exit 0
+Combined.lean ddc02558b662c6461e40d1b753a712d618c66b36c745c4d1627800fb18ecc759
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

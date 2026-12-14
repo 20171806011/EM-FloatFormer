@@ -1,0 +1,48 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Potential.lean 215b257c16524248e02a2ea84a13dfb404433f4e14f66f6d085ec4aeb741bf47
+lean -j2 --trust=0 -DwarningAsError=true -o Potential.olean Potential.lean exit 0
+Chain.lean bd0d3cbab1fd0976e447df4f7bcb43f14b38b73d9baa5acc8578118dc4e05b03
+lean -j2 --trust=0 -DwarningAsError=true -o Chain.olean Chain.lean exit 0
+Matched.lean 66cd3857e48486b5adef2a6e7a84285e1bc5803912f1c6a8e14016f40aed41ca
+lean -j2 --trust=0 -DwarningAsError=true -o Matched.olean Matched.lean exit 0
+named theorems 28
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Ordinal.fold_le_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.fold_le_member' depends on axioms: [propext]
+'Ordinal.fold_lower' depends on axioms: [propext]
+'Ordinal.fold_witness' depends on axioms: [propext, Quot.sound]
+'Ordinal.bound_pairwise' depends on axioms: [propext, Quot.sound]
+'Ordinal.extremal_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.center_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.walk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.cycle_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.next_anchor' depends on axioms: [propext, Quot.sound]
+'Ordinal.chain_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.direct_gap' depends on axioms: [propext, Quot.sound]
+'Ordinal.far_gap' depends on axioms: [propext, Quot.sound]
+'Ordinal.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.same_polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.brier_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.variance_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.certificate' depends on axioms: [propext, Quot.sound]
+'Ordinal.prospective_reject' depends on axioms: [propext, Quot.sound]
+'Ordinal.fixed_marginal' does not depend on any axioms
+'Ordinal.same_decisions' does not depend on any axioms
+'Ordinal.regime_loss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.regime_loss_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.regime_loss_attained' does not depend on any axioms
+'Ordinal.all_cost_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.finite_cost_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ordinal.same_weighted_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Potential exit 0
+leanchecker -v Chain exit 0
+leanchecker -v Matched exit 0
+Combined.lean fabed210113f5d40c1fd80060ec1d4b371188b61bf9198aa7bfd9bb1b70fe4c5
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

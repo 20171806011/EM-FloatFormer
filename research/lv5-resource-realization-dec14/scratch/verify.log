@@ -1,0 +1,52 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Branch 5 9fe36168def0382e9dc55cf809b3e26d0f4def418b5acbd12e06f22305f32843
+lean -j2 --trust=0 -DwarningAsError=true -o Branch.olean Branch.lean exit 0
+Cut 9 b0e064def23b8972fb7cfe030e71dda73d9f79eac5efdfd62f9df811114256c1
+lean -j2 --trust=0 -DwarningAsError=true -o Cut.olean Cut.lean exit 0
+WordBudget 10 444c04ccfbff8221022bcf1c99106c877fab04e0bf513fd21bd14a783ab96ed5
+lean -j2 --trust=0 -DwarningAsError=true -o WordBudget.olean WordBudget.lean exit 0
+PacketGraph 8 164bf31d93708150719cec4e9747b2e069b8168139d4983ac9d1cad8eb10dbc7
+lean -j2 --trust=0 -DwarningAsError=true -o PacketGraph.olean PacketGraph.lean exit 0
+32 named theorems
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'ScratchComposition.sum_mono' depends on axioms: [propext]
+'ScratchComposition.constant_sum' depends on axioms: [propext]
+'ScratchComposition.hard_budget' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.simultaneous_caps' depends on axioms: [propext]
+'ScratchComposition.simultaneous_root_count' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.unique_map' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.fin_inj_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.masked_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.read_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.bits2_complete' does not depend on any axioms
+'ScratchComposition.paired_burst_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.paired_burst_realizes' does not depend on any axioms
+'ScratchComposition.masked_single' does not depend on any axioms
+'ScratchComposition.echoed_plan_is_second_scratch' does not depend on any axioms
+'ScratchComposition.to_word_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.pow_inj_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.scratch_factor' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.peak_product' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.hard_observation_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.global_scratch_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.exact_round_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.place_control' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.integer_allocation' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.choose_reads' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.conflicting_pads' does not depend on any axioms
+'ScratchComposition.two_balanced_fibres' does not depend on any axioms
+'ScratchComposition.complement_balanced' does not depend on any axioms
+'ScratchComposition.obstruct_three' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.full_pad_clique' depends on axioms: [propext, Quot.sound]
+'ScratchComposition.four_pad_words_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScratchComposition.four_pads_suffice' depends on axioms: [propext]
+'ScratchComposition.linear_cache_three_reads' depends on axioms: [propext, Quot.sound]
+leanchecker -v Branch exit 0
+leanchecker -v Cut exit 0
+leanchecker -v WordBudget exit 0
+leanchecker -v PacketGraph exit 0
+leanchecker --fresh -v PacketGraph exit 0
+PASS

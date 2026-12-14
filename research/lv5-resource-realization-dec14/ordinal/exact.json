@@ -1,0 +1,188 @@
+{
+  "cap": {
+    "checks": 7776,
+    "feasible": 2962
+  },
+  "intervals": {
+    "bounded_integer_feasibility_checks": 279936,
+    "feasible": 76720,
+    "graph_cases": 1296,
+    "negative_cycle_graphs": 620
+  },
+  "observational_equivalence": [
+    {
+      "avg_brier_excess": "0",
+      "minimax_calibration_error": "0",
+      "mode": 0,
+      "output_disagreement_either_environment": 0,
+      "posterior_env0": [
+        "3/4",
+        "3/4"
+      ],
+      "posterior_env1": [
+        "3/4",
+        "3/4"
+      ]
+    },
+    {
+      "avg_brier_excess": "9/512",
+      "minimax_calibration_error": "3/16",
+      "mode": 1,
+      "output_disagreement_either_environment": 0,
+      "posterior_env0": [
+        "15/16",
+        "9/16"
+      ],
+      "posterior_env1": [
+        "3/4",
+        "3/4"
+      ]
+    }
+  ],
+  "path_tests": {
+    "identical_decision_truth_path": true,
+    "identical_raw_cache_path_law": true
+  },
+  "words": [
+    {
+      "frontier": [
+        {
+          "equivalence_tolerance": "0",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/12",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/8",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/4",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/2",
+          "minimax_probability_error": "1/8"
+        }
+      ],
+      "largest_raw_inversion": "1/4",
+      "levels_per_polarity": 2,
+      "mean_brier_exact_invariance": "1/64",
+      "worst_brier_exact_invariance": "1/64"
+    },
+    {
+      "frontier": [
+        {
+          "equivalence_tolerance": "0",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/24",
+          "minimax_probability_error": "5/48"
+        },
+        {
+          "equivalence_tolerance": "1/16",
+          "minimax_probability_error": "3/32"
+        },
+        {
+          "equivalence_tolerance": "1/8",
+          "minimax_probability_error": "1/16"
+        },
+        {
+          "equivalence_tolerance": "1/4",
+          "minimax_probability_error": "1/16"
+        }
+      ],
+      "largest_raw_inversion": "1/8",
+      "levels_per_polarity": 3,
+      "mean_brier_exact_invariance": "1/96",
+      "worst_brier_exact_invariance": "1/64"
+    },
+    {
+      "frontier": [
+        {
+          "equivalence_tolerance": "0",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/84",
+          "minimax_probability_error": "5/56"
+        },
+        {
+          "equivalence_tolerance": "1/56",
+          "minimax_probability_error": "1/14"
+        },
+        {
+          "equivalence_tolerance": "1/28",
+          "minimax_probability_error": "1/56"
+        },
+        {
+          "equivalence_tolerance": "1/14",
+          "minimax_probability_error": "1/56"
+        }
+      ],
+      "largest_raw_inversion": "1/28",
+      "levels_per_polarity": 8,
+      "mean_brier_exact_invariance": "3/448",
+      "worst_brier_exact_invariance": "1/64"
+    },
+    {
+      "frontier": [
+        {
+          "equivalence_tolerance": "0",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/372",
+          "minimax_probability_error": "21/248"
+        },
+        {
+          "equivalence_tolerance": "1/248",
+          "minimax_probability_error": "2/31"
+        },
+        {
+          "equivalence_tolerance": "1/124",
+          "minimax_probability_error": "1/248"
+        },
+        {
+          "equivalence_tolerance": "1/62",
+          "minimax_probability_error": "1/248"
+        }
+      ],
+      "largest_raw_inversion": "1/124",
+      "levels_per_polarity": 32,
+      "mean_brier_exact_invariance": "11/1984",
+      "worst_brier_exact_invariance": "1/64"
+    },
+    {
+      "frontier": [
+        {
+          "equivalence_tolerance": "0",
+          "minimax_probability_error": "1/8"
+        },
+        {
+          "equivalence_tolerance": "1/1200",
+          "minimax_probability_error": "67/800"
+        },
+        {
+          "equivalence_tolerance": "1/800",
+          "minimax_probability_error": "101/1600"
+        },
+        {
+          "equivalence_tolerance": "1/400",
+          "minimax_probability_error": "1/800"
+        },
+        {
+          "equivalence_tolerance": "1/200",
+          "minimax_probability_error": "1/800"
+        }
+      ],
+      "largest_raw_inversion": "1/400",
+      "levels_per_polarity": 101,
+      "mean_brier_exact_invariance": "17/3200",
+      "worst_brier_exact_invariance": "1/64"
+    }
+  ]
+}

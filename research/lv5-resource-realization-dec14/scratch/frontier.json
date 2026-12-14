@@ -1,0 +1,94 @@
+{
+  "cache_geometry": {
+    "affine_metadata_times_payload_labels": 40,
+    "affine_noninitial_states_observed": 22,
+    "affine_stream_cases": 256,
+    "fibres": [
+      {
+        "cache": "affine",
+        "feasible_plans": [
+          [
+            3,
+            8,
+            7
+          ],
+          [
+            4,
+            8,
+            15
+          ]
+        ],
+        "fiber": 0
+      },
+      {
+        "cache": "affine",
+        "feasible_plans": [
+          [
+            3,
+            8,
+            7
+          ],
+          [
+            4,
+            8,
+            15
+          ]
+        ],
+        "fiber": 1
+      },
+      {
+        "cache": "nonlinear",
+        "feasible_plans": [
+          [
+            4,
+            16,
+            15
+          ]
+        ],
+        "fiber": 0
+      },
+      {
+        "cache": "nonlinear",
+        "feasible_plans": [
+          [
+            4,
+            16,
+            15
+          ]
+        ],
+        "fiber": 1
+      }
+    ],
+    "plan_trace_bypass_only_outside_model_queries": 32
+  },
+  "matching": {
+    "fused_pooling_with_delayed_query": {
+      "exact_cases": 32,
+      "joint_observation": "one of two cells",
+      "separate_deadline_cache": 2,
+      "shared_deadline_cache": 1
+    },
+    "fused_scratch_barrier": {
+      "cache_packets": 2,
+      "cap_reads": 4,
+      "scratch_packets": 2
+    },
+    "fused_slot_collision": {
+      "cache_packets": 2,
+      "cap_reads": 4,
+      "scratch_packets": 4
+    },
+    "graphs": 682,
+    "hall_cut_checks": 5036,
+    "independent_sequential": {
+      "cache_packets": 0,
+      "cap_reads": 4,
+      "scratch_packets": 2
+    }
+  },
+  "tree_audit": {
+    "adaptive_branch_trees": 304,
+    "node_checks": 3538,
+    "trees_with_varying_leaf_costs": 42
+  }
+}
