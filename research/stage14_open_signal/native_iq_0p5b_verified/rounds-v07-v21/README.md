@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–34
+# Native I/Q evidence selection — rounds 7–35
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -32,6 +32,7 @@ This index archives the completed synthetic CPU development rounds following the
 | 32 | Six previously studied synthetic groups: frozen relation plus moment calibrator rejected 24/24 absent references and preserved matched chronology, vs 23/24 rejection for the peak comparator. 576 graph query permutations and eight zero-reference writes verified; no host or new I/Q. | [V32](emf-native-iq-v32.zip) |
 | 33 | Real returned intervals fixed two centroid misses, but crossing identical donor references across six known synthetic mothers yielded 4/240 false admissions for moments and 7/240 for peak. Joint gate did not pass. | [V33](emf-native-iq-v33.zip) |
 | 34 | A development-locked cosine witness on existing 116×32 storage downgraded four crossed false admissions: 239/240 rejects, one abstention, zero admissions; retained true location/order unchanged. Limited to previously studied periodic synthetic signals. | [V34](emf-native-iq-v34.zip) |
+| 35 | New paired synthetic periodic control passed; clean aperiodic true rows remained locatable but the presence readout rejected all, and independent noise put all negatives above the frozen cosine threshold. No host. | [V35](emf-native-iq-v35.zip) |
 
 ## Reproduce the evidence
 
