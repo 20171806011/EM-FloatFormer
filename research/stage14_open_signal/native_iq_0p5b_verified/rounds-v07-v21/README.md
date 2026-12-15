@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–32
+# Native I/Q evidence selection — rounds 7–33
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -30,6 +30,7 @@ This index archives the completed synthetic CPU development rounds following the
 | 30 | Frozen Qwen terminal-state ridge on held-out symbols: 32/64, matching recency; 0/8 families entirely correct. Does not rule out other decoders. Implicit-text and I/Q gates stayed closed. | [V30](emf-native-iq-v30.zip) |
 | 31 | Local directed relation on previously seen synthetic signals: chronology 8/8 when matched, but false ordinals on 4/24 absent-reference cases. Joint gate closed; no host or conditional reuse test. | [V31](emf-native-iq-v31.zip) |
 | 32 | Six previously studied synthetic groups: frozen relation plus moment calibrator rejected 24/24 absent references and preserved matched chronology, vs 23/24 rejection for the peak comparator. 576 graph query permutations and eight zero-reference writes verified; no host or new I/Q. | [V32](emf-native-iq-v32.zip) |
+| 33 | Real returned intervals fixed two centroid misses, but crossing identical donor references across six known synthetic mothers yielded 4/240 false admissions for moments and 7/240 for peak. Joint gate did not pass. | [V33](emf-native-iq-v33.zip) |
 
 ## Reproduce the evidence
 

@@ -272,5 +272,16 @@
     "excluded": [
       "private row-reader checkpoints, raw waveforms, host inputs and caches not distributed"
     ]
+  },
+  {
+    "tag": "v33",
+    "file": "emf-native-iq-v33.zip",
+    "bytes": 1716116,
+    "sha256": "ee3038eb64b96e944b9080b9ca35e524b4214dc3013c1ee436e03bf7248048c2",
+    "files": 92,
+    "public_redactions": [],
+    "excluded": [
+      "raw waveforms, reference bytes, learned private checkpoints and caches not distributed"
+    ]
   }
 ]
