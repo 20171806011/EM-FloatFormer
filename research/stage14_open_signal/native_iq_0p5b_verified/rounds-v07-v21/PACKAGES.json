@@ -327,5 +327,16 @@
     "excluded": [
       "private inputs, arrays, learned checkpoints and caches not distributed"
     ]
+  },
+  {
+    "tag": "v37",
+    "file": "emf-native-iq-v37.zip",
+    "bytes": 1625447,
+    "sha256": "4db1f9a1e5e1c90d3e05b597381ad573110a149c56a94bf40de20ead221b43c7",
+    "files": 211,
+    "public_redactions": [],
+    "excluded": [
+      "private upstream checkpoints, adapter weights, raw I/Q, reference keys, activations and caches are not distributed"
+    ]
   }
 ]
