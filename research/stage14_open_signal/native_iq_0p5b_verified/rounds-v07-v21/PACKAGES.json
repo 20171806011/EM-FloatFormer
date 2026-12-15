@@ -221,5 +221,14 @@
     "files": 92,
     "public_redactions": [],
     "excluded": []
+  },
+  {
+    "tag": "v28",
+    "file": "emf-native-iq-v28.zip",
+    "bytes": 492688,
+    "sha256": "d039d23896b47dcaf23b26162c6a5ed1e6bcff022ea49e6189a99bff453ef4f8",
+    "files": 97,
+    "public_redactions": [],
+    "excluded": []
   }
 ]

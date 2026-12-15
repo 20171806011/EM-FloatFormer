@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–27
+# Native I/Q evidence selection — rounds 7–28
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -25,6 +25,7 @@ This index archives the completed synthetic CPU development rounds following the
 | 25 | Designed readback from actual FP32 writer values recovered evidence with worst vector error 3.94e−8. Learned rejection real 8/8, quadrature 6/8 (required 7/8); no Qwen. | [V25](emf-native-iq-v25.zip) |
 | 26 | Blind no-reference rank-64 readout passes both phases before and after a real 8-group Qwen fit; the prior learned readout also passes this cohort. Native 0/8, forced 4/8, A/B 0/4; evidence ablation changes margins but not choices. | [V26](emf-native-iq-v26.zip) |
 | 27 | Same-content first-64-row reversal shifts native logits but forced choices stay first; offline relative position 8/8. Exact-question text control also fails (native 0/4, forced 2/4). No training. | [V27](emf-native-iq-v27.zip) |
+| 28 | Two of four bare first-sentence continuations contain correct explicit answers; original first-token result is unchanged. Fixed stem and explicit role labels both yield 2/4 per family and zero correct pairs. Text gate closed; no I/Q. | [V28](emf-native-iq-v28.zip) |
 
 ## Reproduce the evidence
 
