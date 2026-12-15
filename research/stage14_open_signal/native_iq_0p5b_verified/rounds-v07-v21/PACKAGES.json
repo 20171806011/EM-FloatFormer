@@ -250,5 +250,16 @@
     "excluded": [
       "private ridge arrays and hidden states not distributed"
     ]
+  },
+  {
+    "tag": "v31",
+    "file": "emf-native-iq-v31.zip",
+    "bytes": 294027,
+    "sha256": "5156c1dc77be297536461d79b35d9ade1042ed5bcb40b8195abda1e88f1189ed",
+    "files": 91,
+    "public_redactions": [],
+    "excluded": [
+      "private row-reader checkpoints, raw waveforms, host inputs and caches not distributed"
+    ]
   }
 ]

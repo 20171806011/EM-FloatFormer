@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–30
+# Native I/Q evidence selection — rounds 7–31
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -28,6 +28,7 @@ This index archives the completed synthetic CPU development rounds following the
 | 28 | Two of four bare first-sentence continuations contain correct explicit answers; original first-token result is unchanged. Fixed stem and explicit role labels both yield 2/4 per family and zero correct pairs. Text gate closed; no I/Q. | [V28](emf-native-iq-v28.zip) |
 | 29 | Pure-text factorial: role choice native and forced 8/16, correct reference pairs 0/8. Reversing mention order reversed the signed reference effect in three of four layouts. Reverse role-to-symbol lookup native 0/16 and two-candidate 14/16. Neither normalization passed; no I/Q. | [V29](emf-native-iq-v29.zip) |
 | 30 | Frozen Qwen terminal-state ridge on held-out symbols: 32/64, matching recency; 0/8 families entirely correct. Does not rule out other decoders. Implicit-text and I/Q gates stayed closed. | [V30](emf-native-iq-v30.zip) |
+| 31 | Local directed relation on previously seen synthetic signals: chronology 8/8 when matched, but false ordinals on 4/24 absent-reference cases. Joint gate closed; no host or conditional reuse test. | [V31](emf-native-iq-v31.zip) |
 
 ## Reproduce the evidence
 
