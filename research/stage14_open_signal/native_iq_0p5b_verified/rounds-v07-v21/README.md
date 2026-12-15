@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–22
+# Native I/Q evidence selection — rounds 7–23
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -20,6 +20,7 @@ This index archives the completed synthetic CPU development rounds following the
 | 20 | 128 local updates. Unseen localization 8/16, reference switch 0/8, reject 0/8. Qwen not loaded. | [V20](emf-native-iq-v20.zip) |
 | 21 | Complete reference library: dedicated offline position readout reached 16/16 in each phase. Learned reference switching and rejection stayed at 0/8 per phase. Qwen not loaded. | [V21](emf-native-iq-v21.zip) |
 | 22 | Real-key alignment 80/80 per phase; true key never outscored null, but the summed 512-key probability still misfired on absent inputs (rejection 0/8 per phase). 128 local updates; no Qwen loaded. | [V22](emf-native-iq-v22.zip) |
+| 23 | Both phases clear local binding (16/16 and both paired tests 8/8 per phase). After 8 real Qwen joint-fit groups, heldout native and forced 4/8, A/B 0/4; rejection degrades to 6/8 per phase. | [V23](emf-native-iq-v23.zip) |
 
 ## Reproduce the evidence
 
