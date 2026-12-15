@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–25
+# Native I/Q evidence selection — rounds 7–26
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -23,6 +23,7 @@ This index archives the completed synthetic CPU development rounds following the
 | 23 | Both phases clear local binding (16/16 and both paired tests 8/8 per phase). After 8 real Qwen joint-fit groups, heldout native and forced 4/8, A/B 0/4; rejection degrades to 6/8 per phase. | [V23](emf-native-iq-v23.zip) |
 | 24 | Frozen upstream maintains both phase gates. Writer readout retains present localization and paired swaps, but absent rejection drops to 1/8 per phase; all 14 false positives are partial event edges. No Qwen loaded. | [V24](emf-native-iq-v24.zip) |
 | 25 | Designed readback from actual FP32 writer values recovered evidence with worst vector error 3.94e−8. Learned rejection real 8/8, quadrature 6/8 (required 7/8); no Qwen. | [V25](emf-native-iq-v25.zip) |
+| 26 | Blind no-reference rank-64 readout passes both phases before and after a real 8-group Qwen fit; the prior learned readout also passes this cohort. Native 0/8, forced 4/8, A/B 0/4; evidence ablation changes margins but not choices. | [V26](emf-native-iq-v26.zip) |
 
 ## Reproduce the evidence
 
