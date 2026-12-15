@@ -239,5 +239,16 @@
     "files": 58,
     "public_redactions": [],
     "excluded": []
+  },
+  {
+    "tag": "v30",
+    "file": "emf-native-iq-v30.zip",
+    "bytes": 129741,
+    "sha256": "166ce2b5c4cb26ba9fdac50f7842732fb1b543d81075c2c6f2261e98c05ed77d",
+    "files": 131,
+    "public_redactions": [],
+    "excluded": [
+      "private ridge arrays and hidden states not distributed"
+    ]
   }
 ]

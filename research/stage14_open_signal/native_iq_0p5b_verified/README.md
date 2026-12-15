@@ -1,6 +1,6 @@
 # Native I/Q readout in a frozen 0.5B host: verified synthetic development results
 
-[Download the round 7–29 results, process records and replay packages](rounds-v07-v21/README.md).
+[Download the round 7–30 results, process records and replay packages](rounds-v07-v21/README.md).
 
 These are completed CPU development experiments, not field measurements, blind validation, a 4B result, or a stage promotion. The host is frozen Qwen2.5-0.5B Base with a projection from synthetic I/Q to soft embeddings. Signals are encoded before either question. Except where noted, the late questions independently read the same full parent cache; neither question is externally routed to a slot or given the other answer.
 
