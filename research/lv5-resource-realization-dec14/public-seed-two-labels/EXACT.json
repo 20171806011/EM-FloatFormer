@@ -1,0 +1,83 @@
+{
+  "7/320_is_below_optimum": true,
+  "analytic_D_over_L_interval": [
+    "0.0437501787565406880",
+    "0.0437501787565406881"
+  ],
+  "analytic_H_over_L_interval": [
+    "0.0218750893782703440",
+    "0.0218750893782703441"
+  ],
+  "asymmetric_two_policy_H_D": [
+    "499/20000",
+    "499/10000"
+  ],
+  "finite_primal_dual_certificates": [
+    {
+      "H_over_L_interval": [
+        "0.021847242199367",
+        "0.021936782757990"
+      ],
+      "dual_thresholds": 4,
+      "primal_policies": 11
+    },
+    {
+      "H_over_L_interval": [
+        "0.021868112964899",
+        "0.021890843482117"
+      ],
+      "dual_thresholds": 8,
+      "primal_policies": 19
+    },
+    {
+      "H_over_L_interval": [
+        "0.021873344355656",
+        "0.021879071093148"
+      ],
+      "dual_thresholds": 16,
+      "primal_policies": 35
+    },
+    {
+      "H_over_L_interval": [
+        "0.021874313736893",
+        "0.021876865556030"
+      ],
+      "dual_thresholds": 24,
+      "primal_policies": 51
+    },
+    {
+      "H_over_L_interval": [
+        "0.021874653065073",
+        "0.021876090327782"
+      ],
+      "dual_thresholds": 32,
+      "primal_policies": 67
+    },
+    {
+      "H_over_L_interval": [
+        "0.021874895456556",
+        "0.021875535070891"
+      ],
+      "dual_thresholds": 48,
+      "primal_policies": 99
+    },
+    {
+      "H_over_L_interval": [
+        "0.021874980296373",
+        "0.021875340313614"
+      ],
+      "dual_thresholds": 64,
+      "primal_policies": 131
+    }
+  ],
+  "fixed_cut_H_D": [
+    "1/32",
+    "1/16"
+  ],
+  "method": "rational arithmetic only",
+  "status": "PASS",
+  "symmetric_two_policy_H_D": [
+    "1/40",
+    "1/20"
+  ]
+}
