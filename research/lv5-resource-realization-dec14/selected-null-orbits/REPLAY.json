@@ -1,0 +1,13 @@
+{
+  "Z3_original_only": {
+    "accept_high": "2/3",
+    "accept_low": "0",
+    "conditional_inflation_vs_nominal": "4/3",
+    "unselected": "1/3"
+  },
+  "exact_partial_eligibility_tests": 19068,
+  "exact_tie_rank_checks": 217257,
+  "group_tuple_bijection": "Z3, 1 to 4 copies",
+  "scope": "finite counting/symbolic only; not an empirical RF or cross-mother validation",
+  "uniformly_labeled_orbit_checks": 73
+}
