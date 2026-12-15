@@ -1,0 +1,11 @@
+--- a/gpu_train42.py
++++ b/gpu_train42.py
+@@ -264,7 +264,7 @@
+         rows=verify_train_table(dataset.prepare_train(manifest,tok),manifest)
+         emit('train_roles_frozen',dict(train_descriptor_sha=digest_rows(rows),roots_iq=IQ_TOTAL,roots_text=TEXT_TOTAL))
+         builder=lambda r,a,b,c:dataset.build_train_row(r,a,b,tok,c)
+-        cursor=((r['root_sha'],lambda a,b,c,r=r:builder(r,a,b,c)) for r in rows[:G.ACCUM])
++        cursor=((r['root_sha'],lambda a,b,r=r:builder(r,a,b,t)) for r in rows[:G.ACCUM])
+         pre0=time.monotonic()
+         opt,receipt=G.preflight_once(t,ticket,host,conn,cursor,emit)
+         elapsed=time.monotonic()-pre0

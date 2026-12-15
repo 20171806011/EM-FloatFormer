@@ -1,0 +1,59 @@
+{
+  "10bit": {
+    "cap": 432,
+    "h432_rational_lower_decimal": 0.0001256892098992951,
+    "joint_contradiction_decimal": 0.010401588149199129,
+    "local_masks": 34,
+    "number_tight": 2,
+    "spectral_residual_min_exact": 0,
+    "star_size_histogram": {
+      "0": 1,
+      "1": 9,
+      "2": 18,
+      "3": 6
+    },
+    "tight_example_n0_n1_n2": [
+      48,
+      97,
+      47
+    ],
+    "weighted_conflict_exact": "23561787739/640000"
+  },
+  "7bit": {
+    "C0": "-656455107038552245558638619/21107036160000000000000",
+    "Cs": "193098677926179439301/5836800000000000",
+    "Cv": "35858641150054004893/40857600000000000",
+    "D_alpha_lower": 1650.8948685541714,
+    "D_alpha_lower_exact": "1833973562470070629349201/1110896640000000000000",
+    "alpha_lower": 0.010003968323117675,
+    "eta": "1490",
+    "gaussian_c0_rational_lower_decimal": 0.0022399072613751,
+    "own_constant_polynomial_psd": true,
+    "own_residual_exact": "-470056959023/21280000000",
+    "scope": "Alternative independent proof; not the Codex original -16/1656.06 certificate.",
+    "tangent_r": "199/200",
+    "tight_n0_n1_n2": [
+      51,
+      0,
+      141
+    ],
+    "young_coefficient": "28310"
+  },
+  "K_min_exact": 0,
+  "counterexamples": {
+    "BSC_scope": "Alternative omission witness, not a replay of the Codex original test/parameters.",
+    "common_noise_union_bound_upper": 0.0031587436551804024,
+    "fixed_branch_union_bound_upper": 0.0016718541004199382,
+    "independent_BSC_example": {
+      "bad_omitted_bound": 0.0388697417955,
+      "bad_omitted_bound_exact": "77739483591/2000000000000",
+      "c": "3/200",
+      "exact_L": "970299/25000000",
+      "restored_bound": 0.0361697417955,
+      "restored_bound_exact": "72339483591/2000000000000",
+      "t": "1/2"
+    },
+    "signature_count": 576
+  },
+  "spectral_parameter_pairs": 18721
+}

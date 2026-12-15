@@ -1,0 +1,133 @@
+{
+  "cells": {
+    "after/clock10/burst8": {
+      "admit": 13,
+      "correct": 39,
+      "n": 52,
+      "valid": 52
+    },
+    "after/clock10/edit2": {
+      "admit": 22,
+      "correct": 30,
+      "n": 52,
+      "valid": 52
+    },
+    "after/clock10/edit5": {
+      "admit": 4,
+      "correct": 48,
+      "n": 52,
+      "valid": 52
+    },
+    "after/clock10/iid": {
+      "admit": 0,
+      "correct": 52,
+      "n": 52,
+      "valid": 52
+    },
+    "after/clock10/true": {
+      "admit": 4,
+      "correct": 4,
+      "n": 52,
+      "valid": 52
+    },
+    "after/flat20/burst8": {
+      "admit": 16,
+      "correct": 48,
+      "n": 64,
+      "valid": 64
+    },
+    "after/flat20/edit2": {
+      "admit": 8,
+      "correct": 56,
+      "n": 64,
+      "valid": 64
+    },
+    "after/flat20/edit5": {
+      "admit": 22,
+      "correct": 42,
+      "n": 64,
+      "valid": 64
+    },
+    "after/flat20/iid": {
+      "admit": 0,
+      "correct": 64,
+      "n": 64,
+      "valid": 64
+    },
+    "after/flat20/true": {
+      "admit": 8,
+      "correct": 6,
+      "n": 64,
+      "valid": 64
+    },
+    "before/clock10/burst8": {
+      "admit": 0,
+      "correct": 0,
+      "n": 52,
+      "valid": 0
+    },
+    "before/clock10/edit2": {
+      "admit": 0,
+      "correct": 0,
+      "n": 52,
+      "valid": 0
+    },
+    "before/clock10/edit5": {
+      "admit": 0,
+      "correct": 0,
+      "n": 52,
+      "valid": 0
+    },
+    "before/clock10/iid": {
+      "admit": 0,
+      "correct": 0,
+      "n": 52,
+      "valid": 0
+    },
+    "before/clock10/true": {
+      "admit": 0,
+      "correct": 0,
+      "n": 52,
+      "valid": 0
+    },
+    "before/flat20/burst8": {
+      "admit": 0,
+      "correct": 0,
+      "n": 64,
+      "valid": 0
+    },
+    "before/flat20/edit2": {
+      "admit": 0,
+      "correct": 0,
+      "n": 64,
+      "valid": 0
+    },
+    "before/flat20/edit5": {
+      "admit": 0,
+      "correct": 0,
+      "n": 64,
+      "valid": 0
+    },
+    "before/flat20/iid": {
+      "admit": 0,
+      "correct": 0,
+      "n": 64,
+      "valid": 0
+    },
+    "before/flat20/true": {
+      "admit": 0,
+      "correct": 0,
+      "n": 64,
+      "valid": 0
+    }
+  },
+  "independent_mothers": 8,
+  "logical_queries": 290,
+  "meaning": "same inverse-decodable single-active subset, native replies only from frozen tapes; two stems are paired, not independent",
+  "physical_layouts": 29,
+  "seal_hashes": {
+    "after.jsonl": "ad69b1945f876083370e08a4e03ddf0a36d6140f53f42fa81a2914b9ec439481",
+    "before.jsonl": "f36995513d1d0a449d680044983a6907bf4c866f1d55b0081f5a1365c9c29ed7",
+    "intake.jsonl": "8c0e1779489d09e25040d72f5d0eb1abe10b88875d4ea8b3e584cc80f76cf931"
+  }
+}

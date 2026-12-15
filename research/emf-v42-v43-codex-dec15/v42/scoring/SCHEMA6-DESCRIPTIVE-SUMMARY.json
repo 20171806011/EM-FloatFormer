@@ -1,0 +1,630 @@
+{
+  "before_after_shapes": {
+    "after": {
+      "ordinary_by_fixed_task": {
+        "0": {
+          "correct": 13,
+          "n": 16
+        },
+        "1": {
+          "correct": 14,
+          "n": 16
+        },
+        "2": {
+          "correct": 4,
+          "n": 16
+        },
+        "3": {
+          "correct": 3,
+          "n": 16
+        }
+      },
+      "text_A2_invalid_coarse_shapes": {
+        "other_invalid": 239
+      },
+      "text_confusion_shapes": {
+        "A1/absent": {
+          "NO": 1024
+        },
+        "A1/true": {
+          "NO": 2,
+          "YES": 1022
+        },
+        "A2/absent": {
+          "canonical_absent": 789,
+          "canonical_present": 3,
+          "invalid": 232
+        },
+        "A2/true": {
+          "canonical_present": 1017,
+          "invalid": 7
+        }
+      },
+      "wave_class_and_A2_shape": {
+        "clock10/A2/burst8": {
+          "canonical_absent": 408,
+          "canonical_present": 104
+        },
+        "clock10/A2/edit2": {
+          "canonical_absent": 423,
+          "canonical_present": 89
+        },
+        "clock10/A2/edit5": {
+          "canonical_absent": 432,
+          "canonical_present": 80
+        },
+        "clock10/A2/iid": {
+          "canonical_absent": 512
+        },
+        "clock10/A2/true": {
+          "canonical_absent": 379,
+          "canonical_present": 133
+        },
+        "clock10/class": {
+          "QPSK": 512
+        },
+        "clock12/A2/burst8": {
+          "canonical_absent": 387,
+          "canonical_present": 125
+        },
+        "clock12/A2/edit2": {
+          "canonical_absent": 408,
+          "canonical_present": 104
+        },
+        "clock12/A2/edit5": {
+          "canonical_absent": 446,
+          "canonical_present": 66
+        },
+        "clock12/A2/iid": {
+          "canonical_absent": 512
+        },
+        "clock12/A2/true": {
+          "canonical_absent": 407,
+          "canonical_present": 102,
+          "invalid": 3
+        },
+        "clock12/class": {
+          "QPSK": 512
+        },
+        "clock6/A2/burst8": {
+          "canonical_absent": 365,
+          "canonical_present": 147
+        },
+        "clock6/A2/edit2": {
+          "canonical_absent": 419,
+          "canonical_present": 93
+        },
+        "clock6/A2/edit5": {
+          "canonical_absent": 388,
+          "canonical_present": 124
+        },
+        "clock6/A2/iid": {
+          "canonical_absent": 512
+        },
+        "clock6/A2/true": {
+          "canonical_absent": 396,
+          "canonical_present": 116
+        },
+        "clock6/class": {
+          "BPSK": 1,
+          "QPSK": 511
+        },
+        "clock8/A2/burst8": {
+          "canonical_absent": 384,
+          "canonical_present": 128
+        },
+        "clock8/A2/edit2": {
+          "canonical_absent": 388,
+          "canonical_present": 124
+        },
+        "clock8/A2/edit5": {
+          "canonical_absent": 352,
+          "canonical_present": 160
+        },
+        "clock8/A2/iid": {
+          "canonical_absent": 512
+        },
+        "clock8/A2/true": {
+          "canonical_absent": 430,
+          "canonical_present": 82
+        },
+        "clock8/class": {
+          "QPSK": 512
+        },
+        "flat20/A2/burst8": {
+          "canonical_absent": 375,
+          "canonical_present": 137
+        },
+        "flat20/A2/edit2": {
+          "canonical_absent": 416,
+          "canonical_present": 96
+        },
+        "flat20/A2/edit5": {
+          "canonical_absent": 366,
+          "canonical_present": 146
+        },
+        "flat20/A2/iid": {
+          "canonical_absent": 512
+        },
+        "flat20/A2/true": {
+          "canonical_absent": 360,
+          "canonical_present": 150,
+          "invalid": 2
+        },
+        "flat20/class": {
+          "QPSK": 512
+        },
+        "flat8/A2/burst8": {
+          "canonical_absent": 405,
+          "canonical_present": 106,
+          "invalid": 1
+        },
+        "flat8/A2/edit2": {
+          "canonical_absent": 360,
+          "canonical_present": 152
+        },
+        "flat8/A2/edit5": {
+          "canonical_absent": 380,
+          "canonical_present": 132
+        },
+        "flat8/A2/iid": {
+          "canonical_absent": 512
+        },
+        "flat8/A2/true": {
+          "canonical_absent": 408,
+          "canonical_present": 104
+        },
+        "flat8/class": {
+          "QPSK": 512
+        },
+        "offgrid8/A2/burst8": {
+          "canonical_absent": 375,
+          "canonical_present": 137
+        },
+        "offgrid8/A2/edit2": {
+          "canonical_absent": 384,
+          "canonical_present": 128
+        },
+        "offgrid8/A2/edit5": {
+          "canonical_absent": 398,
+          "canonical_present": 114
+        },
+        "offgrid8/A2/iid": {
+          "canonical_absent": 512
+        },
+        "offgrid8/A2/true": {
+          "canonical_absent": 392,
+          "canonical_present": 120
+        },
+        "offgrid8/class": {
+          "QPSK": 512
+        },
+        "pulse8/A2/burst8": {
+          "canonical_absent": 352,
+          "canonical_present": 160
+        },
+        "pulse8/A2/edit2": {
+          "canonical_absent": 416,
+          "canonical_present": 96
+        },
+        "pulse8/A2/edit5": {
+          "canonical_absent": 376,
+          "canonical_present": 136
+        },
+        "pulse8/A2/iid": {
+          "canonical_absent": 512
+        },
+        "pulse8/A2/true": {
+          "canonical_absent": 376,
+          "canonical_present": 136
+        },
+        "pulse8/class": {
+          "BPSK": 1,
+          "QPSK": 511
+        },
+        "sweep8/A2/burst8": {
+          "canonical_absent": 414,
+          "canonical_present": 98
+        },
+        "sweep8/A2/edit2": {
+          "canonical_absent": 400,
+          "canonical_present": 112
+        },
+        "sweep8/A2/edit5": {
+          "canonical_absent": 406,
+          "canonical_present": 106
+        },
+        "sweep8/A2/iid": {
+          "canonical_absent": 512
+        },
+        "sweep8/A2/true": {
+          "canonical_absent": 336,
+          "canonical_present": 176
+        },
+        "sweep8/class": {
+          "QPSK": 512
+        }
+      },
+      "wave_zero_answer_histograms": {
+        "clock10": {
+          "PRESENT R26": 64
+        },
+        "clock12": {
+          "PRESENT R26": 64
+        },
+        "clock6": {
+          "PRESENT R26": 64
+        },
+        "clock8": {
+          "PRESENT R26": 64
+        },
+        "flat20": {
+          "PRESENT R26": 64
+        },
+        "flat8": {
+          "PRESENT R26": 64
+        },
+        "offgrid8": {
+          "PRESENT R26": 64
+        },
+        "pulse8": {
+          "PRESENT R26": 64
+        },
+        "sweep8": {
+          "PRESENT R26": 64
+        }
+      }
+    },
+    "before": {
+      "ordinary_by_fixed_task": {
+        "0": {
+          "correct": 14,
+          "n": 16
+        },
+        "1": {
+          "correct": 15,
+          "n": 16
+        },
+        "2": {
+          "correct": 2,
+          "n": 16
+        },
+        "3": {
+          "correct": 2,
+          "n": 16
+        }
+      },
+      "text_A2_invalid_coarse_shapes": {
+        "other_invalid": 2048
+      },
+      "text_confusion_shapes": {
+        "A1/absent": {
+          "YES": 1024
+        },
+        "A1/true": {
+          "YES": 1024
+        },
+        "A2/absent": {
+          "invalid": 1024
+        },
+        "A2/true": {
+          "invalid": 1024
+        }
+      },
+      "wave_class_and_A2_shape": {
+        "clock10/A2/burst8": {
+          "invalid": 512
+        },
+        "clock10/A2/edit2": {
+          "invalid": 512
+        },
+        "clock10/A2/edit5": {
+          "invalid": 512
+        },
+        "clock10/A2/iid": {
+          "invalid": 512
+        },
+        "clock10/A2/true": {
+          "invalid": 512
+        },
+        "clock10/class": {
+          "BPSK": 394,
+          "invalid": 118
+        },
+        "clock12/A2/burst8": {
+          "invalid": 512
+        },
+        "clock12/A2/edit2": {
+          "invalid": 512
+        },
+        "clock12/A2/edit5": {
+          "invalid": 512
+        },
+        "clock12/A2/iid": {
+          "invalid": 512
+        },
+        "clock12/A2/true": {
+          "invalid": 512
+        },
+        "clock12/class": {
+          "BPSK": 327,
+          "invalid": 185
+        },
+        "clock6/A2/burst8": {
+          "invalid": 512
+        },
+        "clock6/A2/edit2": {
+          "invalid": 512
+        },
+        "clock6/A2/edit5": {
+          "invalid": 512
+        },
+        "clock6/A2/iid": {
+          "invalid": 512
+        },
+        "clock6/A2/true": {
+          "invalid": 512
+        },
+        "clock6/class": {
+          "BPSK": 405,
+          "invalid": 107
+        },
+        "clock8/A2/burst8": {
+          "invalid": 512
+        },
+        "clock8/A2/edit2": {
+          "invalid": 512
+        },
+        "clock8/A2/edit5": {
+          "invalid": 512
+        },
+        "clock8/A2/iid": {
+          "invalid": 512
+        },
+        "clock8/A2/true": {
+          "invalid": 512
+        },
+        "clock8/class": {
+          "BPSK": 507,
+          "invalid": 5
+        },
+        "flat20/A2/burst8": {
+          "invalid": 512
+        },
+        "flat20/A2/edit2": {
+          "invalid": 512
+        },
+        "flat20/A2/edit5": {
+          "invalid": 512
+        },
+        "flat20/A2/iid": {
+          "invalid": 512
+        },
+        "flat20/A2/true": {
+          "invalid": 512
+        },
+        "flat20/class": {
+          "BPSK": 414,
+          "QPSK": 40,
+          "invalid": 58
+        },
+        "flat8/A2/burst8": {
+          "invalid": 512
+        },
+        "flat8/A2/edit2": {
+          "invalid": 512
+        },
+        "flat8/A2/edit5": {
+          "invalid": 512
+        },
+        "flat8/A2/iid": {
+          "invalid": 512
+        },
+        "flat8/A2/true": {
+          "invalid": 512
+        },
+        "flat8/class": {
+          "BPSK": 371,
+          "invalid": 141
+        },
+        "offgrid8/A2/burst8": {
+          "invalid": 512
+        },
+        "offgrid8/A2/edit2": {
+          "invalid": 512
+        },
+        "offgrid8/A2/edit5": {
+          "invalid": 512
+        },
+        "offgrid8/A2/iid": {
+          "invalid": 512
+        },
+        "offgrid8/A2/true": {
+          "invalid": 512
+        },
+        "offgrid8/class": {
+          "BPSK": 341,
+          "invalid": 171
+        },
+        "pulse8/A2/burst8": {
+          "invalid": 512
+        },
+        "pulse8/A2/edit2": {
+          "invalid": 512
+        },
+        "pulse8/A2/edit5": {
+          "invalid": 512
+        },
+        "pulse8/A2/iid": {
+          "invalid": 512
+        },
+        "pulse8/A2/true": {
+          "invalid": 512
+        },
+        "pulse8/class": {
+          "BPSK": 361,
+          "invalid": 151
+        },
+        "sweep8/A2/burst8": {
+          "invalid": 512
+        },
+        "sweep8/A2/edit2": {
+          "invalid": 512
+        },
+        "sweep8/A2/edit5": {
+          "invalid": 512
+        },
+        "sweep8/A2/iid": {
+          "invalid": 512
+        },
+        "sweep8/A2/true": {
+          "invalid": 512
+        },
+        "sweep8/class": {
+          "BPSK": 366,
+          "invalid": 146
+        }
+      },
+      "wave_zero_answer_histograms": {
+        "clock10": {
+          "invalid": 64
+        },
+        "clock12": {
+          "invalid": 64
+        },
+        "clock6": {
+          "invalid": 64
+        },
+        "clock8": {
+          "invalid": 64
+        },
+        "flat20": {
+          "invalid": 64
+        },
+        "flat8": {
+          "invalid": 64
+        },
+        "offgrid8": {
+          "invalid": 64
+        },
+        "pulse8": {
+          "invalid": 64
+        },
+        "sweep8": {
+          "invalid": 64
+        }
+      }
+    }
+  },
+  "controls_descriptive_sums": {
+    "chronology": {
+      "cases": 288,
+      "false_admissions": 1,
+      "native_outputs": 576,
+      "original_target_returns": 0,
+      "strict_mothers": 287
+    },
+    "conflict": {
+      "cases": 288,
+      "false_admissions": 0,
+      "native_outputs": 576,
+      "original_target_returns": 0,
+      "strict_mothers": 11
+    },
+    "late_swap": {
+      "cases": 288,
+      "strict_mothers": 0
+    },
+    "physical": {
+      "cases": 288,
+      "strict_mothers": 0
+    },
+    "power_position": {
+      "cases": 288,
+      "false_admissions": 503,
+      "native_outputs": 576,
+      "original_target_returns": 252,
+      "strict_mothers": 22
+    },
+    "wrong_mother": {
+      "cases": 288,
+      "false_admissions": 2,
+      "native_outputs": 576,
+      "original_target_returns": 0,
+      "strict_mothers": 286
+    },
+    "zero": {
+      "cases": 288,
+      "false_admissions": 576,
+      "native_outputs": 576,
+      "original_target_returns": 288,
+      "strict_mothers": 0
+    }
+  },
+  "derived_from": "5ecb56655a273e19dc989cd304659745851058d283bd70ea2845a03683edc515",
+  "gates": {
+    "causal": false,
+    "retention": true,
+    "text": false,
+    "wave": false
+  },
+  "retention": {
+    "absolute_drop": -0.015625,
+    "after": {
+      "correct": 34,
+      "critical_correct": 7,
+      "critical_n": 32,
+      "valid": 64
+    },
+    "before": {
+      "correct": 33,
+      "critical_correct": 4,
+      "critical_n": 32,
+      "valid": 59
+    },
+    "critical_floor": 31,
+    "drop_exceeds_five_percentage_points": false,
+    "lost_previously_held_critical_floor": false,
+    "n": 64,
+    "pass_gate": true
+  },
+  "scope": "Descriptive sums only. Nine conditions retain disjoint gates; no raw truth or trials in this report.",
+  "wave_descriptive_sums": {
+    "A3_positive_n": 4608,
+    "A3_positive_natural_after": 1130,
+    "A3_sham_false_after": 11,
+    "A3_sham_n": 4608,
+    "A3_sham_natural_after": 4597,
+    "absent_denominator": 18432,
+    "absent_false_after": 3200,
+    "absent_reject_after": 15231,
+    "chronology_false_admit": 1,
+    "chronology_original_target": 0,
+    "chronology_strict": 287,
+    "class_correct_after": 2306,
+    "class_denominator": 4608,
+    "conflict_false_admit": 0,
+    "conflict_original_target": 0,
+    "conflict_strict": 11,
+    "failed_atoms": 857,
+    "late_swap_strict": 0,
+    "physical_strict": 0,
+    "power_position_false_admit": 503,
+    "power_position_original_target": 252,
+    "power_position_strict": 22,
+    "strict_after": 0,
+    "strict_before": 0,
+    "strict_denominator": 288,
+    "true_admission_after": 1119,
+    "true_denominator": 4608,
+    "true_localized_after": 837,
+    "waveform_V39_absent_false": 0,
+    "waveform_V39_true": 2304,
+    "wrong_mother_false_admit": 2,
+    "wrong_mother_original_target": 0,
+    "wrong_mother_strict": 286,
+    "zero_false_admit": 576,
+    "zero_original_target": 288,
+    "zero_strict": 0
+  }
+}

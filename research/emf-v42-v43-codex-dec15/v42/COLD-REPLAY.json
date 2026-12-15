@@ -1,0 +1,17 @@
+{
+  "candidate_cold_preflight_rows": 16,
+  "candidate_producer_sha": "48f607b176ce299cc8d252bf1d4210845f935f3f7fa73871be312910495cca7b",
+  "code_started_torch": false,
+  "contract_sha": "5ed05aceb94e22775ed84ad5e427894787d70dde51b7281ea55e932e99de00b7",
+  "frozen_error": "<genexpr>.<lambda>() missing 1 required positional argument: 'c'",
+  "invocations_after_frozen_error": 0,
+  "model_or_data_read": false,
+  "patch": "--- a/gpu_train42.py\n+++ b/gpu_train42.py\n@@ -264,7 +264,7 @@\n         rows=verify_train_table(dataset.prepare_train(manifest,tok),manifest)\n         emit('train_roles_frozen',dict(train_descriptor_sha=digest_rows(rows),roots_iq=IQ_TOTAL,roots_text=TEXT_TOTAL))\n         builder=lambda r,a,b,c:dataset.build_train_row(r,a,b,tok,c)\n-        cursor=((r['root_sha'],lambda a,b,c,r=r:builder(r,a,b,c)) for r in rows[:G.ACCUM])\n+        cursor=((r['root_sha'],lambda a,b,r=r:builder(r,a,b,t)) for r in rows[:G.ACCUM])\n         pre0=time.monotonic()\n         opt,receipt=G.preflight_once(t,ticket,host,conn,cursor,emit)\n         elapsed=time.monotonic()-pre0\n",
+  "producer_sha": "5fc65ed863bad41b8a7bbacc1e8c005ad81907760321067045557a5ed8e080c4",
+  "real_first_log_last": "micro_start",
+  "science_sha": "b50c263a758e7309ba47a468e7f89fab38c96bc6a5dc01159efe686a755e4106",
+  "source_modified": false,
+  "unchanged_cold_train_remaining_rows": 16,
+  "working_contract_sha": "999b3b035dc853677e0131723d29ae840f822de6bae327e15c85e6b0735096ce",
+  "working_producer_sha": "8521dab613d550f2f1087b3ef5c38655e9e236faf1344686d717b8ef374b6ba8"
+}

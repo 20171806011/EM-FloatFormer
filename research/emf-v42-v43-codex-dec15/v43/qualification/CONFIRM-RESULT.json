@@ -1,0 +1,287 @@
+{
+  "complete_roots": 96,
+  "confirm_lock": "183a09dbb1e46ab7874668aed37f771a2fc8521be54fcf941900b72b4ff5a7f1",
+  "coverage": "4d0cd00da2304bf7adec71c8b7b566524a478d7d945b2297d80e306afc647376",
+  "direct_new_roots": 4,
+  "enrolled": [
+    {
+      "calibrated_raw_both_slots": true,
+      "competing_period_mass": [
+        [
+          [
+            4,
+            0.8722174765716334
+          ],
+          [
+            6,
+            0.12778252284154595
+          ],
+          [
+            8,
+            5.868206488990598e-10
+          ]
+        ]
+      ],
+      "direct_confirmed": false,
+      "enrolled_slots": [
+        0
+      ],
+      "ordinal": 31,
+      "sigma": 0.25
+    },
+    {
+      "calibrated_raw_both_slots": true,
+      "competing_period_mass": [
+        [
+          [
+            8,
+            0.8851470643594562
+          ],
+          [
+            12,
+            0.11485293564054384
+          ]
+        ]
+      ],
+      "direct_confirmed": true,
+      "enrolled_slots": [
+        1
+      ],
+      "ordinal": 1,
+      "sigma": 0.45
+    },
+    {
+      "calibrated_raw_both_slots": true,
+      "competing_period_mass": [
+        [
+          [
+            8,
+            0.8461150193061364
+          ],
+          [
+            12,
+            0.1538849806938635
+          ]
+        ]
+      ],
+      "direct_confirmed": true,
+      "enrolled_slots": [
+        0
+      ],
+      "ordinal": 6,
+      "sigma": 0.45
+    },
+    {
+      "calibrated_raw_both_slots": true,
+      "competing_period_mass": [
+        [
+          [
+            12,
+            0.603419325917302
+          ],
+          [
+            8,
+            0.3965806740826981
+          ]
+        ]
+      ],
+      "direct_confirmed": true,
+      "enrolled_slots": [
+        1
+      ],
+      "ordinal": 15,
+      "sigma": 0.45
+    },
+    {
+      "calibrated_raw_both_slots": true,
+      "competing_period_mass": [
+        [
+          [
+            12,
+            0.6147418353172458
+          ],
+          [
+            8,
+            0.38525816468275415
+          ]
+        ]
+      ],
+      "direct_confirmed": true,
+      "enrolled_slots": [
+        1
+      ],
+      "ordinal": 31,
+      "sigma": 0.45
+    }
+  ],
+  "groups": {
+    "25": {
+      "all_new_roots": 32,
+      "calibrated_raw_both_slots_entire_root": 32,
+      "direct_confirmed_new_roots": 0,
+      "enrolled_raw_not_both_root": 0,
+      "enrolled_raw_readable_both_root": 1,
+      "enrolled_roots": 1,
+      "enrolled_slots": 1,
+      "other_competing_periods_raw_both_slots": 1,
+      "other_competing_periods_slots": 1,
+      "same_period_false_ambiguity_roots": 0
+    },
+    "35": {
+      "all_new_roots": 32,
+      "calibrated_raw_both_slots_entire_root": 32,
+      "same_period_false_ambiguity_roots": 0
+    },
+    "45": {
+      "all_new_roots": 32,
+      "calibrated_raw_both_slots_entire_root": 32,
+      "direct_8_12_raw_both_slots": 4,
+      "direct_8_12_slots": 4,
+      "direct_confirmed_new_roots": 4,
+      "enrolled_raw_not_both_root": 0,
+      "enrolled_raw_readable_both_root": 4,
+      "enrolled_roots": 4,
+      "enrolled_slots": 4,
+      "same_period_false_ambiguity_roots": 0
+    }
+  },
+  "limitations": [
+    "calibrated raw test knows configured axes/clock and phase, blind location/payload otherwise",
+    "one independent mother per root, paired references/clock slots are not additional mothers",
+    "qualifying rates apply only to exact tuned exploratory recipe on new seeds",
+    "does not reuse or modify V39/V42 baseline or prove native-host results"
+  ],
+  "locked_base_result": "c567b6893ebb77f41fe359776feaeeb5fd10e03a634ff624a6a59981018ec54c",
+  "scope": "fixed recipe independent seed verification; no retuning or model",
+  "success_any_direct": true,
+  "tables": {
+    "25/other_competing_periods/raw_both_readable/HARD_MAP/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 1
+    },
+    "25/other_competing_periods/raw_both_readable/HARD_MAP/true": {
+      "abstain": 0,
+      "admit": 1,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 0
+    },
+    "25/other_competing_periods/raw_both_readable/RAW_MATCHED/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 1
+    },
+    "25/other_competing_periods/raw_both_readable/RAW_MATCHED/true": {
+      "abstain": 0,
+      "admit": 1,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 0
+    },
+    "25/other_competing_periods/raw_both_readable/RAW_NUISANCE_CALIBRATED/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 1
+    },
+    "25/other_competing_periods/raw_both_readable/RAW_NUISANCE_CALIBRATED/true": {
+      "abstain": 0,
+      "admit": 1,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 0
+    },
+    "25/other_competing_periods/raw_both_readable/R_CLOCKMIX/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 1
+    },
+    "25/other_competing_periods/raw_both_readable/R_CLOCKMIX/true": {
+      "abstain": 0,
+      "admit": 1,
+      "correct": 1,
+      "false": 0,
+      "n": 1,
+      "reject": 0
+    },
+    "45/direct_8_12/raw_both_readable/HARD_MAP/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 4
+    },
+    "45/direct_8_12/raw_both_readable/HARD_MAP/true": {
+      "abstain": 0,
+      "admit": 3,
+      "correct": 3,
+      "false": 0,
+      "n": 4,
+      "reject": 1
+    },
+    "45/direct_8_12/raw_both_readable/RAW_MATCHED/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 4
+    },
+    "45/direct_8_12/raw_both_readable/RAW_MATCHED/true": {
+      "abstain": 0,
+      "admit": 4,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 0
+    },
+    "45/direct_8_12/raw_both_readable/RAW_NUISANCE_CALIBRATED/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 4
+    },
+    "45/direct_8_12/raw_both_readable/RAW_NUISANCE_CALIBRATED/true": {
+      "abstain": 0,
+      "admit": 4,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 0
+    },
+    "45/direct_8_12/raw_both_readable/R_CLOCKMIX/near_negative": {
+      "abstain": 0,
+      "admit": 0,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 4
+    },
+    "45/direct_8_12/raw_both_readable/R_CLOCKMIX/true": {
+      "abstain": 0,
+      "admit": 4,
+      "correct": 4,
+      "false": 0,
+      "n": 4,
+      "reject": 0
+    }
+  }
+}

@@ -1,0 +1,1782 @@
+{
+  "namespaces": [
+    "V43-COGRID-ADMISSION-EXACT-FIRST-20261215"
+  ],
+  "rows": [
+    {
+      "case": "paired_0",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.2148511043888e-15,
+            "best_mod_quarter_radius": 2.220446049250313e-16,
+            "independent_symbols": 64,
+            "log_evidence": 280035.2047971611,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982987,
+            "independent_symbols": 128,
+            "log_evidence": 270815.7186093833,
+            "log_posterior": -9219.486187777831,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.2148511043888e-15,
+            "best_mod_quarter_radius": 2.220446049250313e-16,
+            "independent_symbols": 96,
+            "log_evidence": 279990.8433776054,
+            "log_posterior": -44.36141955573112,
+            "posterior": 5.4210108629988e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.2148511043888e-15,
+            "best_mod_quarter_radius": 2.220446049250313e-16,
+            "independent_symbols": 32,
+            "log_evidence": 280079.566216717,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982987,
+            "independent_symbols": 32,
+            "log_evidence": 270948.8028680507,
+            "log_posterior": -9131.456495846855,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.2148511043888e-15,
+            "best_mod_quarter_radius": 2.220446049250313e-16,
+            "independent_symbols": 32,
+            "log_evidence": 280079.566216717,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.0,
+        "true_slope_index": 18
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.36141955573112,
+      "observation_digest": "da823cc5f224186e37f77979d8060af0a40b06959b15d6d22c35d9b5521ddec2",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_1",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.021405182655144e-14,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 64,
+            "log_evidence": 280034.8556461184,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 128,
+            "log_evidence": 270814.2767094676,
+            "log_posterior": -9220.578936650825,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.021405182655144e-14,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 96,
+            "log_evidence": 279990.4942265625,
+            "log_posterior": -44.36141955590574,
+            "posterior": 5.421010862052166e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.021405182655144e-14,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 32,
+            "log_evidence": 280079.2170656742,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 32,
+            "log_evidence": 270947.3609681351,
+            "log_posterior": -9132.549244719616,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.021405182655144e-14,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 32,
+            "log_evidence": 280079.2170656742,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.0,
+        "true_slope_index": 19
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.36141955590574,
+      "observation_digest": "f32c61af957570f1acc6d3ba82d15c0adc79d4d11ec219da61466045956cf0d2",
+      "passed": true,
+      "perturbed_magnitude_max": 1.1102230246251565e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_2",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.325873406851315e-15,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 64,
+            "log_evidence": 280035.50582497165,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982993,
+            "independent_symbols": 128,
+            "log_evidence": 270814.4831944037,
+            "log_posterior": -9221.022630567953,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.325873406851315e-15,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 96,
+            "log_evidence": 279991.14440541575,
+            "log_posterior": -44.36141955590574,
+            "posterior": 5.421010862052166e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.325873406851315e-15,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 32,
+            "log_evidence": 280079.86724452744,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982993,
+            "independent_symbols": 32,
+            "log_evidence": 270947.5674530712,
+            "log_posterior": -9132.992938636802,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.325873406851315e-15,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 32,
+            "log_evidence": 280079.86724452744,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.0,
+        "true_slope_index": 21
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.36141955590574,
+      "observation_digest": "724a39a607ecb76e2200371fb2b5bd0112dec5aaad8ebb6b108d0ab1bd7a9fed",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_3",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04221714698492485,
+            "best_mod_quarter_radius": 0.04221714698492107,
+            "independent_symbols": 64,
+            "log_evidence": 279989.1372026564,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5573634760664248,
+            "best_mod_quarter_radius": 0.5573634760664248,
+            "independent_symbols": 128,
+            "log_evidence": 270802.35081066634,
+            "log_posterior": -9186.786391990085,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04221714698492485,
+            "best_mod_quarter_radius": 0.04221714698492107,
+            "independent_symbols": 96,
+            "log_evidence": 279944.7757831006,
+            "log_posterior": -44.36141955584753,
+            "posterior": 5.4210108623677106e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04221714698492485,
+            "best_mod_quarter_radius": 0.04221714698492107,
+            "independent_symbols": 32,
+            "log_evidence": 280033.49862221227,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5573634760664248,
+            "best_mod_quarter_radius": 0.5573634760664248,
+            "independent_symbols": 32,
+            "log_evidence": 270935.43506933376,
+            "log_posterior": -9098.75670005905,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04221714698492485,
+            "best_mod_quarter_radius": 0.04221714698492107,
+            "independent_symbols": 32,
+            "log_evidence": 280033.49862221227,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.043274177960416334,
+        "true_slope_index": 17
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.36141955584753,
+      "observation_digest": "026217fe0e27463f7bfc12b6a919ba6076d96f18e275b21ae0bf6385cf199dc5",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_4",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.0393499983692045,
+            "best_mod_quarter_radius": 0.0393499983692045,
+            "independent_symbols": 64,
+            "log_evidence": 279996.92076473427,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5614455932279703,
+            "best_mod_quarter_radius": 0.5605138860812853,
+            "independent_symbols": 128,
+            "log_evidence": 270801.3796378485,
+            "log_posterior": -9195.541126885742,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.0393499983692045,
+            "best_mod_quarter_radius": 0.0393499983692045,
+            "independent_symbols": 96,
+            "log_evidence": 279952.5593451784,
+            "log_posterior": -44.36141955584753,
+            "posterior": 5.4210108623677106e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.0393499983692045,
+            "best_mod_quarter_radius": 0.0393499983692045,
+            "independent_symbols": 32,
+            "log_evidence": 280041.28218429006,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5614455932279703,
+            "best_mod_quarter_radius": 0.5605138860812853,
+            "independent_symbols": 32,
+            "log_evidence": 270934.46389651607,
+            "log_posterior": -9107.511434954533,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.0393499983692045,
+            "best_mod_quarter_radius": 0.0393499983692045,
+            "independent_symbols": 32,
+            "log_evidence": 280041.28218429006,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.04075536340362721,
+        "true_slope_index": 13
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.36141955584753,
+      "observation_digest": "932f6f58168f1a9fb9a8c9710e7d091ac06c53d0e09f7b1f7b263eebdeb13cee",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_5",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04462671331918888,
+            "best_mod_quarter_radius": 0.044626713319187994,
+            "independent_symbols": 64,
+            "log_evidence": 279989.77859438,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5622092245853507,
+            "independent_symbols": 128,
+            "log_evidence": 270764.67283316975,
+            "log_posterior": -9225.10576121026,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04462671331918888,
+            "best_mod_quarter_radius": 0.044626713319187994,
+            "independent_symbols": 96,
+            "log_evidence": 279945.4171748242,
+            "log_posterior": -44.361419555789325,
+            "posterior": 5.421010862683256e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04462671331918888,
+            "best_mod_quarter_radius": 0.044626713319187994,
+            "independent_symbols": 32,
+            "log_evidence": 280034.14001393586,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5622092245853507,
+            "independent_symbols": 32,
+            "log_evidence": 270897.7570918373,
+            "log_posterior": -9137.076069279108,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04462671331918888,
+            "best_mod_quarter_radius": 0.044626713319187994,
+            "independent_symbols": 32,
+            "log_evidence": 280034.14001393586,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.04475054012959471,
+        "true_slope_index": 4
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.361419555789325,
+      "observation_digest": "ff5db7a3faf1e88e63c8d2e934d8847c25aa617bfa7962b18949b0093c142b59",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_6",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03839079196811079,
+            "best_mod_quarter_radius": 0.03839079196810802,
+            "independent_symbols": 64,
+            "log_evidence": 279995.4909259292,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.558541381090168,
+            "best_mod_quarter_radius": 0.558541381090168,
+            "independent_symbols": 128,
+            "log_evidence": 270800.4050185053,
+            "log_posterior": -9195.085907423927,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03839079196811079,
+            "best_mod_quarter_radius": 0.03839079196810802,
+            "independent_symbols": 96,
+            "log_evidence": 279951.12950637337,
+            "log_posterior": -44.36141955584753,
+            "posterior": 5.4210108623677106e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03839079196811079,
+            "best_mod_quarter_radius": 0.03839079196810802,
+            "independent_symbols": 32,
+            "log_evidence": 280039.85234548507,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.558541381090168,
+            "best_mod_quarter_radius": 0.558541381090168,
+            "independent_symbols": 32,
+            "log_evidence": 270933.4892771728,
+            "log_posterior": -9107.056215492834,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03839079196811079,
+            "best_mod_quarter_radius": 0.03839079196810802,
+            "independent_symbols": 32,
+            "log_evidence": 280039.85234548507,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.038410477549283104,
+        "true_slope_index": 2
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.36141955584753,
+      "observation_digest": "433e6818ca2880a7c7fb4e25c4c51a622859f54712a66dcde05baf0515a44d6c",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "paired_7",
+      "clock": "8=12",
+      "decision": "EQUAL_8_12_EXCLUDES_6",
+      "expected": "EQUAL_8_12_EXCLUDES_6",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04132248118351389,
+            "best_mod_quarter_radius": 0.04132248118350934,
+            "independent_symbols": 64,
+            "log_evidence": 279992.20837427006,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5605338149552633,
+            "independent_symbols": 128,
+            "log_evidence": 270768.0251201622,
+            "log_posterior": -9224.183254107891,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04132248118351389,
+            "best_mod_quarter_radius": 0.04132248118350934,
+            "independent_symbols": 96,
+            "log_evidence": 279947.8469547143,
+            "log_posterior": -44.361419555789325,
+            "posterior": 5.421010862683256e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04132248118351389,
+            "best_mod_quarter_radius": 0.04132248118350934,
+            "independent_symbols": 32,
+            "log_evidence": 280036.5697938259,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5605338149552633,
+            "independent_symbols": 32,
+            "log_evidence": 270901.10937882966,
+            "log_posterior": -9136.153562176798,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04132248118351389,
+            "best_mod_quarter_radius": 0.04132248118350934,
+            "independent_symbols": 32,
+            "log_evidence": 280036.5697938259,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "clock8_clock12_wave_digest_equal": true,
+        "modulation_bound": 0.04229691718701741,
+        "true_slope_index": 12
+      },
+      "iid_adequate": [
+        8,
+        12
+      ],
+      "iid_gap_12_minus_8": 44.361419555789325,
+      "observation_digest": "ebc757d3051bdbb671124efc0672ca477aa442464e12b127fcb074b7f138216c",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        8,
+        12
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "p6_0",
+      "clock": 6,
+      "decision": "P6_SUPPORTED",
+      "expected": "P6_SUPPORTED",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5235987755983016,
+            "best_mod_quarter_radius": 0.523598775598299,
+            "independent_symbols": 64,
+            "log_evidence": 270904.35437634465,
+            "log_posterior": -9041.345562399307,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.325873406851315e-15,
+            "best_mod_quarter_radius": 4.440892098500626e-16,
+            "independent_symbols": 128,
+            "log_evidence": 279945.69993874396,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5235987755983016,
+            "best_mod_quarter_radius": 0.523598775598299,
+            "independent_symbols": 96,
+            "log_evidence": 270859.9929567889,
+            "log_posterior": -9085.706981955038,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5235987755983016,
+            "best_mod_quarter_radius": 0.523598775598299,
+            "independent_symbols": 32,
+            "log_evidence": 270948.7157959005,
+            "log_posterior": -9130.068401510885,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 9.325873406851315e-15,
+            "best_mod_quarter_radius": 4.440892098500626e-16,
+            "independent_symbols": 32,
+            "log_evidence": 280078.7841974114,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5235987755983016,
+            "best_mod_quarter_radius": 0.523598775598299,
+            "independent_symbols": 32,
+            "log_evidence": 270948.7157959005,
+            "log_posterior": -9130.068401510885,
+            "posterior": 0.0
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.0,
+        "true_slope_index": 18
+      },
+      "iid_adequate": [
+        6
+      ],
+      "iid_gap_12_minus_8": 44.36141955573112,
+      "observation_digest": "6397385921f582cce86199bfd145d18ed937b34216727cd4dde2d8cb824be3d3",
+      "passed": true,
+      "perturbed_magnitude_max": 1.1102230246251565e-16,
+      "shared_adequate": [
+        6
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "p6_1",
+      "clock": 6,
+      "decision": "P6_SUPPORTED",
+      "expected": "P6_SUPPORTED",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982985,
+            "independent_symbols": 64,
+            "log_evidence": 270903.72017702216,
+            "log_posterior": -9041.659813678707,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.27675647831893e-14,
+            "best_mod_quarter_radius": 3.774758283725532e-15,
+            "independent_symbols": 128,
+            "log_evidence": 279945.37999070087,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982985,
+            "independent_symbols": 96,
+            "log_evidence": 270859.35875746637,
+            "log_posterior": -9086.021233234496,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982985,
+            "independent_symbols": 32,
+            "log_evidence": 270948.08159657795,
+            "log_posterior": -9130.38265279046,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.27675647831893e-14,
+            "best_mod_quarter_radius": 3.774758283725532e-15,
+            "independent_symbols": 32,
+            "log_evidence": 280078.4642493684,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982985,
+            "independent_symbols": 32,
+            "log_evidence": 270948.08159657795,
+            "log_posterior": -9130.38265279046,
+            "posterior": 0.0
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.0,
+        "true_slope_index": 16
+      },
+      "iid_adequate": [
+        6
+      ],
+      "iid_gap_12_minus_8": 44.361419555789325,
+      "observation_digest": "dd04ba3e0a9d329f85fb6bcabdac6f6d110503457accc1ebdb1abbb6ce46f8e2",
+      "passed": true,
+      "perturbed_magnitude_max": 1.1102230246251565e-16,
+      "shared_adequate": [
+        6
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "p6_2",
+      "clock": 6,
+      "decision": "P6_SUPPORTED",
+      "expected": "P6_SUPPORTED",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5573649443483588,
+            "best_mod_quarter_radius": 0.5573649443483434,
+            "independent_symbols": 64,
+            "log_evidence": 270888.03094788006,
+            "log_posterior": -9019.081213000754,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03673566743530465,
+            "best_mod_quarter_radius": 0.03673566743530032,
+            "independent_symbols": 128,
+            "log_evidence": 279907.1121608808,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5573649443483588,
+            "best_mod_quarter_radius": 0.5573649443483434,
+            "independent_symbols": 96,
+            "log_evidence": 270843.6695283242,
+            "log_posterior": -9063.442632556602,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5573649443483588,
+            "best_mod_quarter_radius": 0.5573649443483434,
+            "independent_symbols": 32,
+            "log_evidence": 270932.3923674359,
+            "log_posterior": -9107.804052112391,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03673566743530465,
+            "best_mod_quarter_radius": 0.03673566743530032,
+            "independent_symbols": 32,
+            "log_evidence": 280040.1964195483,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5573649443483588,
+            "best_mod_quarter_radius": 0.5573649443483434,
+            "independent_symbols": 32,
+            "log_evidence": 270932.3923674359,
+            "log_posterior": -9107.804052112391,
+            "posterior": 0.0
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.0368752604268923,
+        "true_slope_index": 16
+      },
+      "iid_adequate": [
+        6
+      ],
+      "iid_gap_12_minus_8": 44.36141955584753,
+      "observation_digest": "80ef894d854d0bd94706860aff4d5ac18fb169445037e1c8de125bdb80f86cfb",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        6
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "p6_3",
+      "clock": 6,
+      "decision": "P6_SUPPORTED",
+      "expected": "P6_SUPPORTED",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5576573580570863,
+            "independent_symbols": 64,
+            "log_evidence": 270840.68013618747,
+            "log_posterior": -9065.304493510805,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.036752107008576784,
+            "best_mod_quarter_radius": 0.03675210700857212,
+            "independent_symbols": 128,
+            "log_evidence": 279905.9846296983,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5576573580570863,
+            "independent_symbols": 96,
+            "log_evidence": 270796.3187166316,
+            "log_posterior": -9109.665913066652,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5576573580570863,
+            "independent_symbols": 32,
+            "log_evidence": 270885.0415557433,
+            "log_posterior": -9154.027332622441,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.036752107008576784,
+            "best_mod_quarter_radius": 0.03675210700857212,
+            "independent_symbols": 32,
+            "log_evidence": 280039.06888836576,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5576573580570863,
+            "independent_symbols": 32,
+            "log_evidence": 270885.0415557433,
+            "log_posterior": -9154.027332622441,
+            "posterior": 0.0
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.03710800685804239,
+        "true_slope_index": 19
+      },
+      "iid_adequate": [
+        6
+      ],
+      "iid_gap_12_minus_8": 44.36141955584753,
+      "observation_digest": "f47f2a24328038b48e08dacb9c0cfdcaac3e8997b1e749a6f3ec51d0cb36f1e6",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [
+        6
+      ],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "noncommon_6_0",
+      "clock": 6,
+      "decision": "NOT_COMMON",
+      "expected": "NOT_COMMON",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 64,
+            "log_evidence": 268958.77307747817,
+            "log_posterior": -10986.587423094665,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 4.9960036108132044e-15,
+            "best_mod_quarter_radius": 1.9984014443252818e-15,
+            "independent_symbols": 128,
+            "log_evidence": 279945.36050057283,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 96,
+            "log_evidence": 270325.46058744384,
+            "log_posterior": -9619.89991312899,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 32,
+            "log_evidence": 268865.7088524704,
+            "log_posterior": -9032.979814981169,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 1.9984014443252818e-15,
+            "independent_symbols": 32,
+            "log_evidence": 277898.68866745156,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 32,
+            "log_evidence": 268865.7088524704,
+            "log_posterior": -9032.979814981169,
+            "posterior": 0.0
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.0,
+        "true_slope_index": 7
+      },
+      "iid_adequate": [
+        6
+      ],
+      "iid_gap_12_minus_8": -1366.6875099656754,
+      "observation_digest": "2a30f560df191cd7f405978544cba5ee5522679de4efeb9da4deebe4f139de50",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "noncommon_6_1",
+      "clock": 6,
+      "decision": "NOT_COMMON",
+      "expected": "NOT_COMMON",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.557268307263662,
+            "independent_symbols": 64,
+            "log_evidence": 268712.6835284425,
+            "log_posterior": -11195.578573826118,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.038955179192219025,
+            "best_mod_quarter_radius": 0.03895517919221836,
+            "independent_symbols": 128,
+            "log_evidence": 279908.26210226864,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.557268307263662,
+            "independent_symbols": 96,
+            "log_evidence": 268668.3221088867,
+            "log_posterior": -11239.939993381908,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.557268307263662,
+            "independent_symbols": 32,
+            "log_evidence": 268757.04494799837,
+            "log_posterior": -9058.01364324824,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.03895517919221836,
+            "independent_symbols": 32,
+            "log_evidence": 277815.0585912466,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.557268307263662,
+            "independent_symbols": 32,
+            "log_evidence": 268757.04494799837,
+            "log_posterior": -9058.01364324824,
+            "posterior": 0.0
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.03958456434447574,
+        "true_slope_index": 16
+      },
+      "iid_adequate": [
+        6
+      ],
+      "iid_gap_12_minus_8": 44.361419555789325,
+      "observation_digest": "4a5f7b6966ce21c24f6636750b5a9056c3a1cdba681c5b69d5daa02ef9eccdc0",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "noncommon_8_0",
+      "clock": 8,
+      "decision": "NOT_COMMON",
+      "expected": "NOT_COMMON",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 2.220446049250313e-15,
+            "independent_symbols": 64,
+            "log_evidence": 278580.23962546536,
+            "log_posterior": -1409.401167813805,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982996,
+            "independent_symbols": 128,
+            "log_evidence": 270280.7971675043,
+            "log_posterior": -9708.84362577484,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 6.328271240363392e-15,
+            "best_mod_quarter_radius": 2.220446049250313e-15,
+            "independent_symbols": 96,
+            "log_evidence": 279989.64079327916,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 2.220446049250313e-15,
+            "independent_symbols": 32,
+            "log_evidence": 277176.8669161767,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982996,
+            "independent_symbols": 32,
+            "log_evidence": 268147.6786222087,
+            "log_posterior": -9029.881441148522,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 2.220446049250313e-15,
+            "independent_symbols": 32,
+            "log_evidence": 277176.8669161767,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.0,
+        "true_slope_index": 8
+      },
+      "iid_adequate": [
+        8
+      ],
+      "iid_gap_12_minus_8": -1409.401167813805,
+      "observation_digest": "e8baf92e154f8b64e881d801099c66bd3d5c48cd6190db65a6ea8d3d2a42616c",
+      "passed": true,
+      "perturbed_magnitude_max": 1.1102230246251565e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "noncommon_8_1",
+      "clock": 8,
+      "decision": "NOT_COMMON",
+      "expected": "NOT_COMMON",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.04405531148381914,
+            "independent_symbols": 64,
+            "log_evidence": 277165.31429407425,
+            "log_posterior": -2779.986351589323,
+            "posterior": 0.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5594550381466141,
+            "independent_symbols": 128,
+            "log_evidence": 269211.68927892804,
+            "log_posterior": -10733.611366735538,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.04405531148382047,
+            "best_mod_quarter_radius": 0.04405531148381914,
+            "independent_symbols": 96,
+            "log_evidence": 279945.3006456636,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.04405531148381914,
+            "independent_symbols": 32,
+            "log_evidence": 277209.6757136301,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5594550381466141,
+            "independent_symbols": 32,
+            "log_evidence": 268055.0124710437,
+            "log_posterior": -9155.356389766966,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.04405531148381914,
+            "independent_symbols": 32,
+            "log_evidence": 277209.6757136301,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.044169164379427625,
+        "true_slope_index": 6
+      },
+      "iid_adequate": [
+        8
+      ],
+      "iid_gap_12_minus_8": -2779.986351589323,
+      "observation_digest": "bc401913a049d560b7a2d03c5a59aec94a6f2382421c7d5eb5a3c87750d3da4f",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "noncommon_12_0",
+      "clock": 12,
+      "decision": "NOT_COMMON",
+      "expected": "NOT_COMMON",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 1.0436096431476471e-14,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 64,
+            "log_evidence": 280034.70157210145,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982999,
+            "independent_symbols": 128,
+            "log_evidence": 270815.7082408758,
+            "log_posterior": -9218.993331225647,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 96,
+            "log_evidence": 278536.41627481196,
+            "log_posterior": -1498.2852972894907,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 32,
+            "log_evidence": 275737.47249627503,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982999,
+            "independent_symbols": 32,
+            "log_evidence": 266748.66013046587,
+            "log_posterior": -8989.505512989708,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 1.7763568394002505e-15,
+            "independent_symbols": 32,
+            "log_evidence": 275737.47249627503,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.0,
+        "true_slope_index": 19
+      },
+      "iid_adequate": [
+        12
+      ],
+      "iid_gap_12_minus_8": 1498.2852972894907,
+      "observation_digest": "98b76ae8a66a4d550fec9a2deae8035c7033f42d899dded69333464d34e49305",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "noncommon_12_1",
+      "clock": 12,
+      "decision": "NOT_COMMON",
+      "expected": "NOT_COMMON",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": true,
+            "adequate_slope_count": 1,
+            "best_group_compatible_radius": 0.03729096672080978,
+            "best_mod_quarter_radius": 0.03729096672080978,
+            "independent_symbols": 64,
+            "log_evidence": 279992.87900144747,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.5568451869764908,
+            "best_mod_quarter_radius": 0.5563615627603156,
+            "independent_symbols": 128,
+            "log_evidence": 270754.5664318737,
+            "log_posterior": -9238.312569573754,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.03729096672080978,
+            "independent_symbols": 96,
+            "log_evidence": 278491.7013732182,
+            "log_posterior": -1501.1776282292558,
+            "posterior": 0.0
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.03729096672080978,
+            "independent_symbols": 32,
+            "log_evidence": 275677.94525694125,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5563615627603156,
+            "independent_symbols": 32,
+            "log_evidence": 266669.78051817266,
+            "log_posterior": -9008.857885949139,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.03729096672080978,
+            "independent_symbols": 32,
+            "log_evidence": 275677.94525694125,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.037689827957660876,
+        "true_slope_index": 16
+      },
+      "iid_adequate": [
+        12
+      ],
+      "iid_gap_12_minus_8": 1501.1776282292558,
+      "observation_digest": "8d0be83266d5c90b8de961e72377f89c0ed603ea6f42c73b8482308cdbd18167",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "outside_0",
+      "clock": 8,
+      "decision": "UNRESOLVED",
+      "expected": "UNRESOLVED",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.20500000000000196,
+            "best_mod_quarter_radius": 0.2050000000000014,
+            "independent_symbols": 64,
+            "log_evidence": 280005.4531952782,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755983,
+            "independent_symbols": 128,
+            "log_evidence": 270778.5913148249,
+            "log_posterior": -9226.861880453303,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.20500000000000196,
+            "best_mod_quarter_radius": 0.2050000000000014,
+            "independent_symbols": 96,
+            "log_evidence": 279961.09177572245,
+            "log_posterior": -44.36141955573112,
+            "posterior": 5.4210108629988e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.20500000000000196,
+            "best_mod_quarter_radius": 0.2050000000000014,
+            "independent_symbols": 32,
+            "log_evidence": 280049.8146148341,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755983,
+            "independent_symbols": 32,
+            "log_evidence": 270911.6755734923,
+            "log_posterior": -9138.832188522327,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.20500000000000196,
+            "best_mod_quarter_radius": 0.2050000000000014,
+            "independent_symbols": 32,
+            "log_evidence": 280049.8146148341,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.41,
+        "true_slope_index": 7
+      },
+      "iid_adequate": [],
+      "iid_gap_12_minus_8": 44.36141955573112,
+      "observation_digest": "af8eaaa95a1f5a431ba4329a78a826d6dc5a316b4a1fecd97b0858ff484f19c4",
+      "passed": true,
+      "perturbed_magnitude_max": 2.220446049250313e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    },
+    {
+      "case": "outside_1",
+      "clock": 8,
+      "decision": "UNRESOLVED",
+      "expected": "UNRESOLVED",
+      "fits": {
+        "iid": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.4900000000000001,
+            "best_mod_quarter_radius": 0.49000000000000005,
+            "independent_symbols": 64,
+            "log_evidence": 279948.202800847,
+            "log_posterior": 0.0,
+            "posterior": 1.0
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 128,
+            "log_evidence": 270725.59190128604,
+            "log_posterior": -9222.610899560968,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.4900000000000001,
+            "best_mod_quarter_radius": 0.49000000000000005,
+            "independent_symbols": 96,
+            "log_evidence": 279903.84138129116,
+            "log_posterior": -44.36141955584753,
+            "posterior": 5.4210108623677106e-20
+          }
+        },
+        "shared": {
+          "12": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.4900000000000001,
+            "best_mod_quarter_radius": 0.49000000000000005,
+            "independent_symbols": 32,
+            "log_evidence": 279992.56422040286,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          },
+          "6": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": null,
+            "best_mod_quarter_radius": 0.5235987755982998,
+            "independent_symbols": 32,
+            "log_evidence": 270858.6761599535,
+            "log_posterior": -9134.581207629875,
+            "posterior": 0.0
+          },
+          "8": {
+            "adequate": false,
+            "adequate_slope_count": 0,
+            "best_group_compatible_radius": 0.4900000000000001,
+            "best_mod_quarter_radius": 0.49000000000000005,
+            "independent_symbols": 32,
+            "log_evidence": 279992.56422040286,
+            "log_posterior": -0.6931471805437468,
+            "posterior": 0.5000000000080993
+          }
+        }
+      },
+      "fixture_style": {
+        "modulation_bound": 0.55,
+        "true_slope_index": 13
+      },
+      "iid_adequate": [],
+      "iid_gap_12_minus_8": 44.36141955584753,
+      "observation_digest": "b62c283979bf47ed556b33e4a04db42315daeb41c901bcbbada2b5b479d160b8",
+      "passed": true,
+      "perturbed_magnitude_max": 1.1102230246251565e-16,
+      "shared_adequate": [],
+      "shared_gap_8_minus_12": 0.0
+    }
+  ],
+  "summary": {
+    "analytic_awgn_only": [
+      {
+        "delta_over_sigma": 0.0,
+        "expected_map_bound": 0.5,
+        "tv_bound": 0.0
+      },
+      {
+        "delta_over_sigma": 0.25,
+        "expected_map_bound": 0.5883883476483185,
+        "tv_bound": 0.17677669529663687
+      },
+      {
+        "delta_over_sigma": 1.0,
+        "expected_map_bound": 0.8535533905932737,
+        "tv_bound": 0.7071067811865475
+      }
+    ],
+    "exact_paired_main_reconstructions": 8,
+    "iid_expected_clean_gap_32_ln4": 44.3614195558365,
+    "iid_measured_paired_12_minus_8_range": [
+      44.36141955573112,
+      44.36141955590574
+    ],
+    "n_records": 20,
+    "named_failures": [],
+    "noncommon_has_exact_iid_clock": 6,
+    "p6_shared_adequacy_hits": 4,
+    "p6_shared_likelihood_finite_all": true,
+    "shared_max_paired_8_12_abs_gap": 0.0
+  }
+}

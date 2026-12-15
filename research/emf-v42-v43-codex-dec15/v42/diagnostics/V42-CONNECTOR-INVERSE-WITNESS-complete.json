@@ -1,0 +1,314 @@
+{
+  "cells": {
+    "FP32/clock10/burst8": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "FP32/clock10/edit2": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "FP32/clock10/edit5": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "FP32/clock10/iid": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "FP32/clock10/true": {
+      "abstain": 0,
+      "admit": 26,
+      "n": 26,
+      "reject": 0,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "FP32/flat20/burst8": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "FP32/flat20/edit2": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "FP32/flat20/edit5": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "FP32/flat20/iid": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "FP32/flat20/true": {
+      "abstain": 0,
+      "admit": 32,
+      "n": 32,
+      "reject": 0,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "direct_BF16_rounding/clock10/burst8": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "direct_BF16_rounding/clock10/edit2": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "direct_BF16_rounding/clock10/edit5": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "direct_BF16_rounding/clock10/iid": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 26,
+      "reject": 26,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "direct_BF16_rounding/clock10/true": {
+      "abstain": 0,
+      "admit": 26,
+      "n": 26,
+      "reject": 0,
+      "right": 26,
+      "two_slots_compatible": 26
+    },
+    "direct_BF16_rounding/flat20/burst8": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "direct_BF16_rounding/flat20/edit2": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "direct_BF16_rounding/flat20/edit5": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "direct_BF16_rounding/flat20/iid": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 32,
+      "reject": 32,
+      "right": 32,
+      "two_slots_compatible": 32
+    },
+    "direct_BF16_rounding/flat20/true": {
+      "abstain": 0,
+      "admit": 32,
+      "n": 32,
+      "reject": 0,
+      "right": 32,
+      "two_slots_compatible": 32
+    }
+  },
+  "checked": {
+    "FP32/layouts_scored": 29,
+    "FP32/reference_inverted": 320,
+    "FP32/same_layout_true_edit2_pair": 58,
+    "FP32/same_layout_true_edit2_pair_right": 58,
+    "direct_BF16_rounding/layouts_scored": 29,
+    "direct_BF16_rounding/reference_inverted": 320,
+    "direct_BF16_rounding/same_layout_true_edit2_pair": 58,
+    "direct_BF16_rounding/same_layout_true_edit2_pair_right": 58,
+    "main_layouts_both_single_active": 29,
+    "main_layouts_not_single_active": 115,
+    "main_layouts_total": 144,
+    "reference_captures_not_single_active": 40,
+    "reference_captures_single_active": 320,
+    "reference_captures_total": 360
+  },
+  "limitations": [
+    "single-active eligibility is verified on the private preprojection bank; no claim host knows this subset",
+    "pseudoinverse is analytic and never fit on outcome; original V39 thresholds reused",
+    "projection reconstructed without original values, with binary validity-mask rounded at fixed half",
+    "multi-hypothesis mixtures, actual CUDA artifacts and Qwen state remain unmeasured"
+  ],
+  "modes": "CPU FP32 connector and direct BF16 rounding of CPU output, not CUDA actor tape",
+  "receipts": {
+    "connector_sha": "4f5dce11b2ac59c48d417836a8dffeee58a7882c0327664566e5b1863c29127b",
+    "feature_bank_sha": "a381da09d91a8cd334f3973ec2be2c3e2270244862270843194c96b7dbacfaa2"
+  },
+  "reconstruction_max_coordinate_error": {
+    "FP32/main": {
+      "maximum": 2.384185791015625e-07,
+      "median": 1.4156103134155273e-07,
+      "minimum": 5.960464477539063e-08,
+      "n": 29,
+      "p25": 6.739944780065343e-08,
+      "p75": 1.7881393432617188e-07
+    },
+    "FP32/ref": {
+      "maximum": 2.384185791015625e-07,
+      "median": 1.1920928955078125e-07,
+      "minimum": 5.960464477539063e-08,
+      "n": 320,
+      "p25": 1.1920928955078125e-07,
+      "p75": 1.364387571811676e-07
+    },
+    "direct_BF16_rounding/main": {
+      "maximum": 0.002123594284057617,
+      "median": 0.001563727855682373,
+      "minimum": 0.0007961615920066833,
+      "n": 29,
+      "p25": 0.0009562969207763672,
+      "p75": 0.0017101527191698551
+    },
+    "direct_BF16_rounding/ref": {
+      "maximum": 0.002046048641204834,
+      "median": 0.0013236403465270996,
+      "minimum": 0.0007479668129235506,
+      "n": 320,
+      "p25": 0.0011180564761161804,
+      "p75": 0.0014892183244228363
+    }
+  },
+  "roots_used": {
+    "FP32/clock10": 4,
+    "FP32/flat20": 4,
+    "direct_BF16_rounding/clock10": 4,
+    "direct_BF16_rounding/flat20": 4
+  },
+  "scope": "near-lossless analytic inverse test for the externally verified exact single-active posterior=1 slice only",
+  "totals": {
+    "FP32/burst8": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "FP32/edit2": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "FP32/edit5": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "FP32/iid": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "FP32/true": {
+      "abstain": 0,
+      "admit": 58,
+      "n": 58,
+      "reject": 0,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "direct_BF16_rounding/burst8": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "direct_BF16_rounding/edit2": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "direct_BF16_rounding/edit5": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "direct_BF16_rounding/iid": {
+      "abstain": 0,
+      "admit": 0,
+      "n": 58,
+      "reject": 58,
+      "right": 58,
+      "two_slots_compatible": 58
+    },
+    "direct_BF16_rounding/true": {
+      "abstain": 0,
+      "admit": 58,
+      "n": 58,
+      "reject": 0,
+      "right": 58,
+      "two_slots_compatible": 58
+    }
+  }
+}

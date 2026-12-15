@@ -1,0 +1,10 @@
+condition	strict_before	strict_after	strict_denominator	class_correct_after	class_denominator	true_admission_after	true_localized_after	true_denominator	absent_reject_after	absent_false_after	absent_denominator	A3_positive_natural_after	A3_sham_natural_after	A3_positive_n	A3_sham_n	A3_sham_false_after	waveform_V39_true	waveform_V39_absent_false	failed_atoms	late_swap_strict	late_swap_false_admit	late_swap_original_target	physical_strict	physical_false_admit	physical_original_target	zero_strict	zero_false_admit	zero_original_target	wrong_mother_strict	wrong_mother_false_admit	wrong_mother_original_target	chronology_strict	chronology_false_admit	chronology_original_target	power_position_strict	power_position_false_admit	power_position_original_target	conflict_strict	conflict_false_admit	conflict_original_target
+flat20	0	0	32	256	512	150	113	512	1669	379	2048	98	512	512	512	0	256	0	96	0			0			0	64	32	32	0	0	32	0	0	0	64	32	2	0	0
+flat8	0	0	32	256	512	104	78	512	1657	390	2048	86	509	512	512	3	256	0	96	0			0			0	64	32	32	0	0	32	0	0	8	44	21	2	0	0
+clock8	0	0	32	256	512	82	60	512	1636	412	2048	136	511	512	512	1	256	0	96	0			0			0	64	32	30	2	0	32	0	0	0	64	32	0	0	0
+clock12	0	0	32	256	512	102	76	512	1753	295	2048	149	512	512	512	0	256	0	91	0			0			0	64	32	32	0	0	32	0	0	0	64	32	2	0	0
+clock6	0	0	32	257	512	116	86	512	1684	364	2048	112	505	512	512	7	256	0	97	0			0			0	64	32	32	0	0	31	1	0	0	64	32	0	0	0
+clock10	0	0	32	256	512	133	100	512	1775	273	2048	133	512	512	512	0	256	0	93	0			0			0	64	32	32	0	0	32	0	0	0	64	32	2	0	0
+offgrid8	0	0	32	256	512	120	90	512	1669	379	2048	144	512	512	512	0	256	0	96	0			0			0	64	32	32	0	0	32	0	0	5	46	25	1	0	0
+sweep8	0	0	32	256	512	176	132	512	1732	316	2048	136	512	512	512	0	256	0	96	0			0			0	64	32	32	0	0	32	0	0	4	47	22	1	0	0
+pulse8	0	0	32	257	512	136	102	512	1656	392	2048	136	512	512	512	0	256	0	96	0			0			0	64	32	32	0	0	32	0	0	5	46	24	1	0	0

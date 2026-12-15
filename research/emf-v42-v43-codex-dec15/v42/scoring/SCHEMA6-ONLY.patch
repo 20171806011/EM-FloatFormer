@@ -1,0 +1,11 @@
+--- audit42_gpu.py (frozen)
++++ audit42_gpu.schema6-only.py (compatibility)
+@@ -270,7 +270,7 @@
+     g=r['events']; foils=r['foils']; orders=r['mention_orders']
+     require(len(g)==len(foils)==2 and len(orders)==4,'wrong two-event/two-foil text roster')
+     cs=[x['code'] for x in g+foils]
+-    require(len(set(cs))==4 and all(type(c) is str and re.fullmatch(r'[A-Z](?: [A-Z]){7}',c) for c in cs),
++    require(len(set(cs))==4 and all(type(c) is str and re.fullmatch(r'[A-Z](?: [A-Z]){5}',c) for c in cs),
+             'invalid high-entropy text code roster')
+     for j in range(2):
+         x=cs[j].split();y=cs[j+2].split()
