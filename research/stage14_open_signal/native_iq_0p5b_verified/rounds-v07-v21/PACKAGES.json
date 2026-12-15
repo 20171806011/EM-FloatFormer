@@ -283,5 +283,16 @@
     "excluded": [
       "raw waveforms, reference bytes, learned private checkpoints and caches not distributed"
     ]
+  },
+  {
+    "tag": "v34",
+    "file": "emf-native-iq-v34.zip",
+    "bytes": 3768972,
+    "sha256": "13c17425976266c7a2fcd3e1158e733f7d1015199a6ff854beaddb0874bffb23",
+    "files": 142,
+    "public_redactions": [],
+    "excluded": [
+      "raw waveforms, reference keys, private basis and learned checkpoints or caches not distributed"
+    ]
   }
 ]
