@@ -305,5 +305,27 @@
     "excluded": [
       "raw waveforms, reference keys, hidden arrays, weights and caches not distributed"
     ]
+  },
+  {
+    "tag": "v36a",
+    "file": "emf-native-iq-v36a.zip",
+    "bytes": 3027361,
+    "sha256": "bfb65157d162e8f747a335a76365d427447fa5979c8d1bfe7957bd229e303a93",
+    "files": 184,
+    "public_redactions": [],
+    "excluded": [
+      "private inputs, arrays, learned checkpoints and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v36b",
+    "file": "emf-native-iq-v36b.zip",
+    "bytes": 6059709,
+    "sha256": "5da6018676d5e691e8e108b1531a0710138936e8e69b4fabdceecaeeb158c6ec",
+    "files": 83,
+    "public_redactions": [],
+    "excluded": [
+      "private inputs, arrays, learned checkpoints and caches not distributed"
+    ]
   }
 ]

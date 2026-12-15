@@ -1,4 +1,4 @@
-# Native I/Q evidence selection — rounds 7–35
+# Native I/Q evidence selection — rounds 7–36
 
 This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
 
@@ -33,6 +33,8 @@ This index archives the completed synthetic CPU development rounds following the
 | 33 | Real returned intervals fixed two centroid misses, but crossing identical donor references across six known synthetic mothers yielded 4/240 false admissions for moments and 7/240 for peak. Joint gate did not pass. | [V33](emf-native-iq-v33.zip) |
 | 34 | A development-locked cosine witness on existing 116×32 storage downgraded four crossed false admissions: 239/240 rejects, one abstention, zero admissions; retained true location/order unchanged. Limited to previously studied periodic synthetic signals. | [V34](emf-native-iq-v34.zip) |
 | 35 | New paired synthetic periodic control passed; clean aperiodic true rows remained locatable but the presence readout rejected all, and independent noise put all negatives above the frozen cosine threshold. No host. | [V35](emf-native-iq-v35.zip) |
+| 36 A | Frozen Qwen text: a preselected head addresses the correct name on all 64 held cells; masking usually reduces directional margins but changes no answer and strict causal families are 0/8. | [V36 A](emf-native-iq-v36a.zip) |
+| 36 B | In the existing clean aperiodic synthetic condition, clamping only the raw clipping feature lowers graph localization from 72/72 to 5/72 and raises the cosine-null scale. Mask ranks not run. | [V36 B](emf-native-iq-v36b.zip) |
 
 ## Reproduce the evidence
 
