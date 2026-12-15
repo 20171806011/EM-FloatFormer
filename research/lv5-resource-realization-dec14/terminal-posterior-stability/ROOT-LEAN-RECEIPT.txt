@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MeterStability.bounds' does not depend on any axioms
+'MeterStability.squareNonneg' depends on axioms: [propext, Quot.sound]
+'MeterStability.ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.atomBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.squareIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.closedEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.oscillationBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.lossBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.foldedExcursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.twoLeg' depends on axioms: [propext, Quot.sound]
+'MeterStability.lineDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterStability.endpointFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Stability
+replaying Stability with --fresh
+PASS: integer scan and exact CPU replay
