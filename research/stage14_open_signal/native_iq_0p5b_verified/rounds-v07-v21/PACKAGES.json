@@ -185,5 +185,14 @@
     "files": 129,
     "public_redactions": [],
     "excluded": []
+  },
+  {
+    "tag": "v24",
+    "file": "emf-native-iq-v24.zip",
+    "bytes": 595553,
+    "sha256": "375d0d796ea4a20ee235f7e0e3f5b4ecc868602a109414a0e1b5112db66bd401",
+    "files": 83,
+    "public_redactions": [],
+    "excluded": []
   }
 ]
