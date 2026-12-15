@@ -1,0 +1,28 @@
+# Native I/Q evidence selection — rounds 7–21
+
+This index archives the completed synthetic CPU development rounds following the [rounds 1–6 summary](../README.md). The results, protocols, source, per-example records and reproducibility instructions are in the round ZIPs. Two superseded/interrupted branches are retained explicitly as process evidence, not experiments that completed. No new experiments were run to prepare this release. These are not real RF recordings, 4B tests or stage-promotion results.
+
+| Round | Result and boundary | Package |
+|---|---|---|
+| 7 | Naming and formatting did not solve binding: all four intended answers correct on 0/48 opposed records in both arms and wording families. | [V07](emf-native-iq-v07.zip) |
+| 8 | Literal-text carrier control: native canonical 6/8 without, 7/8 with the fixed diagnostic postfix; intended answers all correct on 0/2 opposed records. | [V08](emf-native-iq-v08.zip) |
+| 9 | Matched translation: original anchor 96/96, left/middle/right 35/36/27 out of 96; only 6/96 correct under all three layouts. No alignment follow-up. | [V09](emf-native-iq-v09.zip) |
+| 10 | Public RAW64 proxy only, not true G2: external arithmetic 12/12, native host 0/12; forced choice 6/12. | [V10](emf-native-iq-v10.zip) |
+| 11 | Original input weights located; incomplete historical source/runtime identity. No G2 or host run. | [V11](emf-native-iq-v11.zip) |
+| 12 | Genuine G2 constructor ran. First observed identity divergence was QR Q/R; historical gate rejected. No host run. | [V12](emf-native-iq-v12.zip) |
+| 13 | Newly named functional G2 baseline: separate arithmetic 12/12; native host 0/12, forced choice 6/12. | [V13](emf-native-iq-v13.zip) |
+| 14 | Original unexecuted protocol retained separately. Joint link plus native final norm: eight updates; native 0→4/8, forced 4/8, both evidence-switch pairs 0/4. | [Training](emf-native-iq-v14-train.zip) · [Protocol only](emf-native-iq-v14-v0-not-run.zip) |
+| 15 | Initial interruption saved four groups and no holdout. Authorized cold repeat completed eight groups: original 0→4/8, forced 4/8 throughout, both switch pairs 0/4. | [Completed run](emf-native-iq-v15-complete.zip) · [Interrupted run](emf-native-iq-v15-interrupted.zip) |
+| 16 | Learned late cross-position link: native 0→2/8, forced 4/8; external raw and compressed readouts both localized 8/8. | [V16](emf-native-iq-v16.zip) |
+| 17 | Zero-fit: external reader localized 8/8 using actual pre-question layer-0 cache values; native evidence choice still failed. Ordered-write prototype checked offline only. | [V17](emf-native-iq-v17.zip) |
+| 18 | Pre-fit stop: centered output variation ≈1.6e−6 below 1e−5. No host forward or holdout score. | [V18](emf-native-iq-v18.zip) |
+| 19 | Q/K normalization restored pre-fit variation; eight updates completed. Native training 0/32 and holdout 0/8; forced holdout 4/8 and both switch pairs 0/4. | [V19](emf-native-iq-v19.zip) |
+| 20 | 128 local updates. Unseen localization 8/16, reference switch 0/8, reject 0/8. Qwen not loaded. | [V20](emf-native-iq-v20.zip) |
+| 21 | Complete reference library: dedicated offline position readout reached 16/16 in each phase. Learned reference switching and rejection stayed at 0/8 per phase. Qwen not loaded. | [V21](emf-native-iq-v21.zip) |
+
+## Reproduce the evidence
+
+1. Download and unzip the package for the round. Review its REPORT, DESIGN, COMMANDS and recorded stop/result receipts. Follow the package's offline readback commands from its extraction directory. Offline replay recomputes metrics from archived rows; it is not a model rerun.
+2. To rerun CPU inference or training, use the frozen protocol, source versions, dependency notes and original commands. Several rounds require separately authorized G2 or connector checkpoints; where unavailable, only the archived score replay and public-source checks are portable. Legacy module paths may need to be mapped to your local environment. An interrupted or never-executed condition must not be scored as zero.
+3. This public repository does not include private model weights, trained parameter arrays, optimizer state, recordings, or live caches. V7/V8 also omit the optional frozen diagnostic postfix tensor and replace private task IDs; refer to their PUBLIC_EXPORT_NOTES and use PUBLIC_SHA256SUMS for the exported files, not their original intake locks. Other round ZIPs are exact copies of reviewed evidence packages and contain no exported parameter arrays. The original private bundles remain retained separately.
+4. See [PACKAGES.json](PACKAGES.json) for the public file list, sizes and checksums. Treat paired synthetic cases from one mother as dependent, and read all ratios at their reported denominators.
