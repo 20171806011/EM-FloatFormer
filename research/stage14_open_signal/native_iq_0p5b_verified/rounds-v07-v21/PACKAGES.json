@@ -167,5 +167,14 @@
     "files": 78,
     "public_redactions": [],
     "excluded": []
+  },
+  {
+    "tag": "v22",
+    "file": "emf-native-iq-v22.zip",
+    "bytes": 595984,
+    "sha256": "7129dd5065901fcbfe849d49bb433b5c2d55f69998646a62ad54c97e73e03cde",
+    "files": 84,
+    "public_redactions": [],
+    "excluded": []
   }
 ]
