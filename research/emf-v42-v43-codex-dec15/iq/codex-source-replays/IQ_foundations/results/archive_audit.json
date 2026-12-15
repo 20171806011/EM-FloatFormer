@@ -1,0 +1,1752 @@
+{
+  "V17": {
+    "branches": 8,
+    "external_exact": {
+      "input": 8,
+      "parent_V": 8,
+      "prequestion_V": 8,
+      "stored": 8,
+      "written": 8
+    },
+    "known_mothers": 2,
+    "outcomes": {
+      "AB_both": 0,
+      "forced": 4,
+      "native": 2
+    }
+  },
+  "V20": {
+    "layouts": 8,
+    "mothers": 4,
+    "outcomes": {
+      "AB_both": 0,
+      "absent_rejected": 0,
+      "matched": 8,
+      "same_ABC_peak": 8,
+      "same_AB_peak": 8
+    },
+    "status": "AUX_NO_GO_HOST_NOT_LOADED"
+  },
+  "V38_base": {
+    "by_cell": {
+      "clock12": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 256,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 148,
+          "strict": 11,
+          "true_hits": 344
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 148,
+          "strict": 37,
+          "true_hits": 344
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "clock8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 344,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 136,
+          "strict": 16,
+          "true_hits": 348
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 136,
+          "strict": 36,
+          "true_hits": 348
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "flat0": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 485,
+          "false_admissions": 16,
+          "mothers": 64,
+          "mothers_with_false": 4,
+          "rejected_absent": 1960,
+          "rejected_true": 12,
+          "strict": 23,
+          "true_hits": 404
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 294,
+          "false_admissions": 16,
+          "mothers": 64,
+          "mothers_with_false": 4,
+          "rejected_absent": 1960,
+          "rejected_true": 12,
+          "strict": 11,
+          "true_hits": 404
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 452,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        }
+      },
+      "flat20": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "flat8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "offgrid8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "pulse8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "sweep8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      }
+    }
+  },
+  "V38_repair": {
+    "by_cell": {
+      "clock12": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 256,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 184,
+          "strict": 8,
+          "true_hits": 292
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 184,
+          "strict": 28,
+          "true_hits": 292
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 184,
+          "strict": 28,
+          "true_hits": 304
+        }
+      },
+      "clock8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 395,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 124,
+          "strict": 29,
+          "true_hits": 356
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 124,
+          "strict": 37,
+          "true_hits": 356
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 124,
+          "strict": 37,
+          "true_hits": 348
+        }
+      },
+      "flat0": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 491,
+          "false_admissions": 20,
+          "mothers": 64,
+          "mothers_with_false": 5,
+          "rejected_absent": 1960,
+          "rejected_true": 4,
+          "strict": 26,
+          "true_hits": 424
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 304,
+          "false_admissions": 20,
+          "mothers": 64,
+          "mothers_with_false": 5,
+          "rejected_absent": 1960,
+          "rejected_true": 4,
+          "strict": 12,
+          "true_hits": 424
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 477,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 304,
+          "false_admissions": 20,
+          "mothers": 64,
+          "mothers_with_false": 5,
+          "rejected_absent": 1956,
+          "rejected_true": 0,
+          "strict": 12,
+          "true_hits": 428
+        }
+      },
+      "flat20": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "flat8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "offgrid8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "pulse8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "sweep8": {
+        "B_ORIG": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "C_L12": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "RAW": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_PHASE": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      }
+    }
+  },
+  "V39_host": {
+    "by_task": {
+      "absent": {
+        "hit": 1,
+        "n": 288
+      },
+      "class": {
+        "hit": 0,
+        "n": 288
+      },
+      "region": {
+        "hit": 0,
+        "n": 288
+      },
+      "revision": {
+        "hit": 0,
+        "n": 144
+      },
+      "true_other_wording": {
+        "hit": 0,
+        "n": 144
+      },
+      "true_primary": {
+        "hit": 1,
+        "n": 576
+      }
+    },
+    "counts": {
+      "correct": 2,
+      "false_admissions": 4,
+      "invalid": 1702,
+      "n": 1728,
+      "space": 685,
+      "strict": 0
+    },
+    "exploratory_token_changes": {
+      "paired_rows_per_contrast": 144,
+      "positive_reference_changed_token": 59,
+      "true_vs_foil_changed_token_wording0": 72,
+      "true_vs_foil_changed_token_wording1": 35
+    },
+    "roots": 72
+  },
+  "V39_rep": {
+    "by_cell": {
+      "clock10": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 444,
+          "strict": 2,
+          "true_hits": 56
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "clock12": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 509,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 112,
+          "strict": 38,
+          "true_hits": 380
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "clock6": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 376,
+          "strict": 1,
+          "true_hits": 80
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "clock8": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 148,
+          "strict": 33,
+          "true_hits": 332
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "flat0": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 304,
+          "false_admissions": 12,
+          "mothers": 64,
+          "mothers_with_false": 3,
+          "rejected_absent": 1952,
+          "rejected_true": 12,
+          "strict": 7,
+          "true_hits": 416
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 260,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 260,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 260,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 260,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 512,
+          "strict": 0,
+          "true_hits": 0
+        }
+      },
+      "flat20": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "flat8": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "offgrid8": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "pulse8": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      },
+      "sweep8": {
+        "B38": {
+          "bytes": 9472,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "HARD_MAP": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "ORACLE_CLOCK_DIAG": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "RAW_MATCHED": {
+          "bytes": 65536,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        },
+        "R_CLOCKMIX": {
+          "bytes": 14024,
+          "class_hits": 512,
+          "false_admissions": 0,
+          "mothers": 64,
+          "mothers_with_false": 0,
+          "rejected_absent": 2048,
+          "rejected_true": 0,
+          "strict": 64,
+          "true_hits": 512
+        }
+      }
+    },
+    "flat0_exploratory": {
+      "B38": {
+        "burst8": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 512
+        },
+        "distinct_foil_mothers_at_or_above_max_true": 0,
+        "edit2": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 508
+        },
+        "edit5": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 512
+        },
+        "iid": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 512
+        },
+        "max_foil_score_mother_layout_reference": [
+          2.5674063215492424,
+          54,
+          3,
+          4
+        ],
+        "max_true_score_mother_layout_reference": [
+          3.5439834647654607,
+          49,
+          3,
+          1
+        ],
+        "neg_with_numeric_score": 2048,
+        "true_above_all_foils": 92,
+        "true_with_numeric_score": 512
+      },
+      "HARD_MAP": {
+        "burst8": {
+          "comparisons": 508,
+          "ties": 0,
+          "true_higher": 281
+        },
+        "distinct_foil_mothers_at_or_above_max_true": 2,
+        "edit2": {
+          "comparisons": 508,
+          "ties": 0,
+          "true_higher": 240
+        },
+        "edit5": {
+          "comparisons": 508,
+          "ties": 0,
+          "true_higher": 220
+        },
+        "iid": {
+          "comparisons": 508,
+          "ties": 0,
+          "true_higher": 238
+        },
+        "max_foil_score_mother_layout_reference": [
+          -9.69899933111222,
+          34,
+          1,
+          4
+        ],
+        "max_true_score_mother_layout_reference": [
+          -235.19369924584623,
+          58,
+          1,
+          1
+        ],
+        "neg_with_numeric_score": 2048,
+        "true_above_all_foils": 0,
+        "true_with_numeric_score": 508
+      },
+      "ORACLE_CLOCK_DIAG": {
+        "burst8": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 288
+        },
+        "distinct_foil_mothers_at_or_above_max_true": 8,
+        "edit2": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 257
+        },
+        "edit5": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 238
+        },
+        "iid": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 246
+        },
+        "max_foil_score_mother_layout_reference": [
+          -14.34019386892308,
+          34,
+          1,
+          4
+        ],
+        "max_true_score_mother_layout_reference": [
+          -274.9009864749629,
+          48,
+          2,
+          0
+        ],
+        "neg_with_numeric_score": 2048,
+        "true_above_all_foils": 0,
+        "true_with_numeric_score": 512
+      },
+      "RAW_MATCHED": {
+        "burst8": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 268
+        },
+        "distinct_foil_mothers_at_or_above_max_true": 4,
+        "edit2": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 236
+        },
+        "edit5": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 233
+        },
+        "iid": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 231
+        },
+        "max_foil_score_mother_layout_reference": [
+          -9.698999737338227,
+          34,
+          1,
+          4
+        ],
+        "max_true_score_mother_layout_reference": [
+          -223.62768203030078,
+          48,
+          2,
+          0
+        ],
+        "neg_with_numeric_score": 2048,
+        "true_above_all_foils": 0,
+        "true_with_numeric_score": 512
+      },
+      "R_CLOCKMIX": {
+        "burst8": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 268
+        },
+        "distinct_foil_mothers_at_or_above_max_true": 4,
+        "edit2": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 236
+        },
+        "edit5": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 233
+        },
+        "iid": {
+          "comparisons": 512,
+          "ties": 0,
+          "true_higher": 231
+        },
+        "max_foil_score_mother_layout_reference": [
+          -9.69899933111222,
+          34,
+          1,
+          4
+        ],
+        "max_true_score_mother_layout_reference": [
+          -223.62767992178414,
+          48,
+          2,
+          0
+        ],
+        "neg_with_numeric_score": 2048,
+        "true_above_all_foils": 0,
+        "true_with_numeric_score": 512
+      }
+    },
+    "paired_difference": {
+      "clock10": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "clock12": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "clock6": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "clock8": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "flat0": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "flat20": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "flat8": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "offgrid8": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "pulse8": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      },
+      "sweep8": {
+        "HARD_MAP_class_or_interval_diff": 0,
+        "HARD_MAP_decision_or_interval_diff": 0,
+        "RAW_MATCHED_class_or_interval_diff": 0,
+        "RAW_MATCHED_decision_or_interval_diff": 0
+      }
+    }
+  },
+  "V40": {
+    "counts": {
+      "class0": 454,
+      "class1": 512,
+      "false_admissions": 512,
+      "false_listed": 507,
+      "native": 4096,
+      "region0": 512,
+      "region1": 512,
+      "revision_endpoint": 497,
+      "revision_joint": 0,
+      "true_hits": 1024
+    },
+    "roots": 64
+  },
+  "V41": {
+    "a-dev": {
+      "A2_exploratory": {
+        "wording0_foil_firstYES": 42,
+        "wording0_true_firstYES": 41,
+        "wording1_foil_firstYES": 64,
+        "wording1_true_firstYES": 64
+      },
+      "counts": {
+        "A1_valid": 256,
+        "A2_invalid": 256,
+        "A3_eligible": 0,
+        "A3_endpoint": 128,
+        "A3_joint": 0,
+        "false_yes": 128,
+        "native": 640,
+        "true_yes": 128
+      },
+      "mutation_position_1based_exploratory": {
+        "1": {
+          "foil": 19,
+          "paired_rows": 24,
+          "true": 13
+        },
+        "2": {
+          "foil": 8,
+          "paired_rows": 12,
+          "true": 9
+        },
+        "3": {
+          "foil": 6,
+          "paired_rows": 8,
+          "true": 6
+        },
+        "4": {
+          "foil": 5,
+          "paired_rows": 8,
+          "true": 5
+        },
+        "5": {
+          "foil": 4,
+          "paired_rows": 8,
+          "true": 7
+        },
+        "6": {
+          "foil": 0,
+          "paired_rows": 4,
+          "true": 1
+        }
+      },
+      "root_delta_sign_wording0": {
+        "negative": 2,
+        "positive": 3,
+        "tied": 3
+      },
+      "roots": 8
+    },
+    "a-repair-dev": {
+      "A2_exploratory": {
+        "wording0_foil_firstYES": 13,
+        "wording0_true_firstYES": 24,
+        "wording1_foil_firstYES": 63,
+        "wording1_true_firstYES": 61
+      },
+      "counts": {
+        "A1_valid": 256,
+        "A2_invalid": 256,
+        "A3_eligible": 0,
+        "A3_endpoint": 128,
+        "A3_joint": 0,
+        "false_yes": 128,
+        "native": 640,
+        "true_yes": 128
+      },
+      "mutation_position_1based_exploratory": {
+        "1": {
+          "foil": 4,
+          "paired_rows": 8,
+          "true": 7
+        },
+        "2": {
+          "foil": 5,
+          "paired_rows": 16,
+          "true": 6
+        },
+        "3": {
+          "foil": 0,
+          "paired_rows": 8,
+          "true": 0
+        },
+        "4": {
+          "foil": 0,
+          "paired_rows": 8,
+          "true": 0
+        },
+        "5": {
+          "foil": 4,
+          "paired_rows": 16,
+          "true": 8
+        },
+        "6": {
+          "foil": 0,
+          "paired_rows": 8,
+          "true": 3
+        }
+      },
+      "root_delta_sign_wording0": {
+        "positive": 3,
+        "tied": 5
+      },
+      "roots": 8
+    },
+    "a-run": {
+      "A2_exploratory": {
+        "wording0_foil_firstYES": 158,
+        "wording0_true_firstYES": 246,
+        "wording1_foil_firstYES": 512,
+        "wording1_true_firstYES": 512
+      },
+      "counts": {
+        "A1_valid": 2048,
+        "A2_invalid": 2048,
+        "A3_eligible": 0,
+        "A3_endpoint": 1024,
+        "A3_joint": 0,
+        "false_yes": 1024,
+        "native": 5120,
+        "true_yes": 1024
+      },
+      "mutation_position_1based_exploratory": {
+        "1": {
+          "foil": 33,
+          "paired_rows": 80,
+          "true": 24
+        },
+        "2": {
+          "foil": 16,
+          "paired_rows": 72,
+          "true": 24
+        },
+        "3": {
+          "foil": 41,
+          "paired_rows": 100,
+          "true": 57
+        },
+        "4": {
+          "foil": 30,
+          "paired_rows": 92,
+          "true": 52
+        },
+        "5": {
+          "foil": 20,
+          "paired_rows": 104,
+          "true": 47
+        },
+        "6": {
+          "foil": 18,
+          "paired_rows": 64,
+          "true": 42
+        }
+      },
+      "root_delta_sign_wording0": {
+        "negative": 5,
+        "positive": 39,
+        "tied": 20
+      },
+      "roots": 64
+    }
+  },
+  "input_sha256": {
+    "v17": "a944830dedc2acd838fb02159b631474949f31a2c59394abcf8a43fd91921824",
+    "v20": "8184d9084fd015a722748ab6e194420e22bb932db8a5bb7a6e7da787e8d25922",
+    "v38b": "81b8bde2ff2af4c72cf096c5cda38b0caf8cfbdeacd1006d82976522b6aa31e7",
+    "v38r": "5d11684e06b47e491994ddf7c3f63803658dffa6dc02a6e48a4f245edadfd448",
+    "v39h": "2f86a69aef806b7adf3b1c330abe3f64c3dcba80a54a60b9a21150b78589bae3",
+    "v39r": "3f4b490fde6f72469bcdccf94679962bafd11ed1dd4bf5f66aace6767ef6d229",
+    "v40": "2d0ff37f51924d1a09052510b7432302e8877e3c2294ea98cd2febb5ab17ddfa",
+    "v41": "a9f5e11dcc451dbc157537f8e01849856779e9d917f10249e9bc953679abdeea"
+  },
+  "ref": "00c7d0cefd079d0273605ebf3b72db4c67e6a3d8"
+}

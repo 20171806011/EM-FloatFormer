@@ -1,0 +1,63 @@
+{
+  "BF16_storage_caveat": "BF16 rounded values simulated in float32 arrays, byte figure is for a packed representation only",
+  "active_candidate_cap": 2,
+  "excluded_from_packed_length": "working arrays, decoder, parameters and control flow",
+  "expected_rejections": [
+    "rank",
+    "width",
+    "weights",
+    "saturation"
+  ],
+  "fixture": {
+    "cpu_f32": {
+      "mixed": {
+        "exact_complete_pair_collision": false,
+        "paired_correct": false,
+        "query_zero": [
+          false,
+          false
+        ],
+        "reconstructed_candidates_within_half_unit": 1
+      },
+      "separate": {
+        "exact_complete_pair_collision": false,
+        "paired_correct": true,
+        "query_zero": [
+          true,
+          false
+        ],
+        "reconstructed_candidates_within_half_unit": 4
+      },
+      "singleton_controls_per_arm": 4
+    },
+    "cpu_f32_then_bf16": {
+      "mixed": {
+        "exact_complete_pair_collision": true,
+        "paired_correct": false,
+        "query_zero": [
+          false,
+          false
+        ],
+        "reconstructed_candidates_within_half_unit": 1
+      },
+      "separate": {
+        "exact_complete_pair_collision": false,
+        "paired_correct": true,
+        "query_zero": [
+          true,
+          false
+        ],
+        "reconstructed_candidates_within_half_unit": 4
+      },
+      "singleton_controls_per_arm": 4
+    }
+  },
+  "input_dimension": 83,
+  "metadata": "two additional float32 weights per observation, zero marks absence, charged in both arms",
+  "output_dimension": 896,
+  "route_bytes_with_metadata": {
+    "cpu_f32": 3592,
+    "cpu_f32_then_bf16": 1800
+  },
+  "scope": "invented diagonal repeated-row CPU fixture only, not V43 or a host run"
+}

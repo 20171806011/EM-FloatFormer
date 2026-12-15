@@ -1,0 +1,371 @@
+{
+  "checks": {
+    "always_admit": {
+      "conditional_update": null,
+      "counts": {
+        "false_admit": 10,
+        "invalid": 0,
+        "new_correct": 2,
+        "old_correct": 4,
+        "pre_correct": 2,
+        "prior_correct": 0,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 0,
+      "failures": [
+        "0-pre-1",
+        "0-prior",
+        "0-0-old-1",
+        "0-1-new",
+        "0-1-old-1",
+        "1-pre-0",
+        "1-prior",
+        "1-0-old-0",
+        "1-1-new",
+        "1-1-old-0"
+      ],
+      "native_hits": 8,
+      "preserves_old_on_both_continuations": false,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 0,
+      "update_paths": 0
+    },
+    "always_reject": {
+      "conditional_update": "0",
+      "counts": {
+        "false_admit": 0,
+        "invalid": 0,
+        "new_correct": 2,
+        "old_correct": 4,
+        "pre_correct": 2,
+        "prior_correct": 2,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 2,
+      "failures": [
+        "0-pre-0",
+        "0-0-new",
+        "0-0-old-0",
+        "0-1-old-0",
+        "1-pre-1",
+        "1-0-new",
+        "1-0-old-1",
+        "1-1-old-1"
+      ],
+      "native_hits": 10,
+      "preserves_old_on_both_continuations": false,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 2,
+      "update_paths": 0
+    },
+    "earlier_false_admit_then_right_endpoint": {
+      "conditional_update": null,
+      "counts": {
+        "false_admit": 2,
+        "invalid": 0,
+        "new_correct": 4,
+        "old_correct": 8,
+        "pre_correct": 4,
+        "prior_correct": 0,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 0,
+      "failures": [
+        "0-prior",
+        "1-prior"
+      ],
+      "native_hits": 16,
+      "preserves_old_on_both_continuations": true,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 0,
+      "update_paths": 0
+    },
+    "forget_after_append": {
+      "conditional_update": "1",
+      "counts": {
+        "false_admit": 0,
+        "invalid": 0,
+        "new_correct": 4,
+        "old_correct": 4,
+        "pre_correct": 4,
+        "prior_correct": 2,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 2,
+      "failures": [
+        "0-0-old-0",
+        "0-1-old-0",
+        "1-0-old-1",
+        "1-1-old-1"
+      ],
+      "native_hits": 14,
+      "preserves_old_on_both_continuations": false,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 2,
+      "update_paths": 2
+    },
+    "ideal_logic_only": {
+      "conditional_update": "1",
+      "counts": {
+        "false_admit": 0,
+        "invalid": 0,
+        "new_correct": 4,
+        "old_correct": 8,
+        "pre_correct": 4,
+        "prior_correct": 2,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 2,
+      "failures": [],
+      "native_hits": 18,
+      "preserves_old_on_both_continuations": true,
+      "strict": true,
+      "total": 18,
+      "unchanged_paths": 2,
+      "update_paths": 2
+    },
+    "ignore_append": {
+      "conditional_update": "0",
+      "counts": {
+        "false_admit": 0,
+        "invalid": 0,
+        "new_correct": 2,
+        "old_correct": 8,
+        "pre_correct": 4,
+        "prior_correct": 2,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 2,
+      "failures": [
+        "0-0-new",
+        "1-0-new"
+      ],
+      "native_hits": 16,
+      "preserves_old_on_both_continuations": true,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 2,
+      "update_paths": 0
+    },
+    "malformed": {
+      "conditional_update": null,
+      "counts": {
+        "false_admit": 0,
+        "invalid": 18,
+        "new_correct": 0,
+        "old_correct": 0,
+        "pre_correct": 0,
+        "prior_correct": 0,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 0,
+      "failures": [
+        "0-pre-0",
+        "0-pre-1",
+        "0-prior",
+        "0-0-new",
+        "0-0-old-0",
+        "0-0-old-1",
+        "0-1-new",
+        "0-1-old-0",
+        "0-1-old-1",
+        "1-pre-0",
+        "1-pre-1",
+        "1-prior",
+        "1-0-new",
+        "1-0-old-0",
+        "1-0-old-1",
+        "1-1-new",
+        "1-1-old-0",
+        "1-1-old-1"
+      ],
+      "native_hits": 0,
+      "preserves_old_on_both_continuations": false,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 0,
+      "update_paths": 0
+    },
+    "present_wrong_region": {
+      "conditional_update": "0",
+      "counts": {
+        "false_admit": 0,
+        "invalid": 0,
+        "new_correct": 2,
+        "old_correct": 4,
+        "pre_correct": 2,
+        "prior_correct": 2,
+        "wrong_field_on_present": 8
+      },
+      "eligible_prior": 2,
+      "failures": [
+        "0-pre-0",
+        "0-0-new",
+        "0-0-old-0",
+        "0-1-old-0",
+        "1-pre-1",
+        "1-0-new",
+        "1-0-old-1",
+        "1-1-old-1"
+      ],
+      "native_hits": 10,
+      "preserves_old_on_both_continuations": false,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 2,
+      "update_paths": 0
+    },
+    "second_turn_always_admit": {
+      "conditional_update": "1",
+      "counts": {
+        "false_admit": 2,
+        "invalid": 0,
+        "new_correct": 2,
+        "old_correct": 8,
+        "pre_correct": 4,
+        "prior_correct": 2,
+        "wrong_field_on_present": 0
+      },
+      "eligible_prior": 2,
+      "failures": [
+        "0-1-new",
+        "1-1-new"
+      ],
+      "native_hits": 16,
+      "preserves_old_on_both_continuations": true,
+      "strict": false,
+      "total": 18,
+      "unchanged_paths": 0,
+      "update_paths": 2
+    }
+  },
+  "no_order_or_metadata_leak_is_an_external_requirement": true,
+  "pointwise_zero_event_upper95": {
+    "32": 0.0893681989862648,
+    "64": 0.045729702330762456,
+    "288": 0.010347936039890815,
+    "299": 0.009969146792899286
+  },
+  "schedule": [
+    {
+      "key": "0-pre-0",
+      "previous": null,
+      "role": "pre",
+      "want": "P"
+    },
+    {
+      "key": "0-pre-1",
+      "previous": null,
+      "role": "pre",
+      "want": "R"
+    },
+    {
+      "key": "0-prior",
+      "previous": null,
+      "role": "prior",
+      "want": "R"
+    },
+    {
+      "key": "0-0-new",
+      "previous": "0-prior",
+      "role": "new",
+      "want": "P"
+    },
+    {
+      "key": "0-0-old-0",
+      "previous": "0-0-new",
+      "role": "old",
+      "want": "P"
+    },
+    {
+      "key": "0-0-old-1",
+      "previous": "0-0-new",
+      "role": "old",
+      "want": "R"
+    },
+    {
+      "key": "0-1-new",
+      "previous": "0-prior",
+      "role": "new",
+      "want": "R"
+    },
+    {
+      "key": "0-1-old-0",
+      "previous": "0-1-new",
+      "role": "old",
+      "want": "P"
+    },
+    {
+      "key": "0-1-old-1",
+      "previous": "0-1-new",
+      "role": "old",
+      "want": "R"
+    },
+    {
+      "key": "1-pre-0",
+      "previous": null,
+      "role": "pre",
+      "want": "R"
+    },
+    {
+      "key": "1-pre-1",
+      "previous": null,
+      "role": "pre",
+      "want": "P"
+    },
+    {
+      "key": "1-prior",
+      "previous": null,
+      "role": "prior",
+      "want": "R"
+    },
+    {
+      "key": "1-0-new",
+      "previous": "1-prior",
+      "role": "new",
+      "want": "P"
+    },
+    {
+      "key": "1-0-old-0",
+      "previous": "1-0-new",
+      "role": "old",
+      "want": "R"
+    },
+    {
+      "key": "1-0-old-1",
+      "previous": "1-0-new",
+      "role": "old",
+      "want": "P"
+    },
+    {
+      "key": "1-1-new",
+      "previous": "1-prior",
+      "role": "new",
+      "want": "R"
+    },
+    {
+      "key": "1-1-old-0",
+      "previous": "1-1-new",
+      "role": "old",
+      "want": "R"
+    },
+    {
+      "key": "1-1-old-1",
+      "previous": "1-1-new",
+      "role": "old",
+      "want": "P"
+    }
+  ],
+  "scope": "synthetic logic fixtures only; no real model outputs",
+  "simultaneous_n_each_9_cells_for_one_percent": 517,
+  "upper_complete_out_of_4": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4
+  }
+}

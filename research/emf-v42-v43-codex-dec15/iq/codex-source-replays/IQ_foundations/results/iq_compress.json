@@ -1,0 +1,111 @@
+{
+  "certificates": [
+    {
+      "R": 5,
+      "all_pair_counts_confirmed_by_second_transform": true,
+      "difference_with_direct_edit": 4047,
+      "edit_counts_at_single_symbol_signatures": {
+        "7": 576
+      },
+      "labels_required_at_99_percent": 2761,
+      "nonsingleton_H_lower": "0.0163767733",
+      "nonsingleton_failure_lower": "0.0158573876",
+      "one_bit_saving_failure_lower": "0.0115113640",
+      "original_bits": 12,
+      "other_differences": 48,
+      "other_histogram": {
+        "40,40": 12,
+        "40,60": 36
+      },
+      "other_statistic": "minimum,maximum over 576 single-symbol signatures",
+      "rank": 12,
+      "singleton_H_lower": "0.0072695176",
+      "singleton_failure_lower": "0.0071653404",
+      "total_nonzero_differences": 4095
+    },
+    {
+      "R": 4,
+      "all_pair_counts_confirmed_by_second_transform": true,
+      "difference_with_direct_edit": 14664,
+      "edit_counts_at_single_symbol_signatures": {
+        "0": 576
+      },
+      "labels_required_at_99_percent": 10895,
+      "nonsingleton_H_lower": "0.0317427176",
+      "nonsingleton_failure_lower": "0.0298478160",
+      "one_bit_saving_failure_lower": "0.0149239080",
+      "original_bits": 14,
+      "other_differences": 1719,
+      "other_histogram": {
+        "336,336": 144,
+        "372,312": 576,
+        "382,380": 576,
+        "384,192": 3,
+        "384,336": 180,
+        "384,372": 192,
+        "384,384": 48
+      },
+      "other_statistic": "count>=1, count>=3 after worst bit choice",
+      "rank": 14,
+      "singleton_H_lower": "0.0000000000",
+      "singleton_failure_lower": "0.0000000000",
+      "total_nonzero_differences": 16383
+    }
+  ],
+  "independent_toy": {
+    "achieving_labels": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "best_deterministic_failure": "33594661/100000000",
+    "encoders": 65536,
+    "lower": "9/86",
+    "response_tables_per_group": 256,
+    "scope": "three bits, independent BSC(1/10), every weight-2 edit; bound includes randomization, exhaustive example only deterministic"
+  },
+  "overlaps": {
+    "1": {
+      "Q_arguments": [
+        "4",
+        "4"
+      ],
+      "R": 4,
+      "floor_millionths": 63,
+      "lower": "0.0000633424"
+    },
+    "3": {
+      "Q_arguments": [
+        "387/100",
+        "207/50"
+      ],
+      "R": 4,
+      "floor_millionths": 105,
+      "lower": "0.0001065135"
+    },
+    "7": {
+      "Q_arguments": [
+        "213/50",
+        "47/10"
+      ],
+      "R": 5,
+      "floor_millionths": 19,
+      "lower": "0.0000193269"
+    },
+    "40": {
+      "Q_arguments": [
+        "407/100",
+        "489/100"
+      ],
+      "R": 5,
+      "floor_millionths": 43,
+      "lower": "0.0000436737"
+    }
+  },
+  "scope": "Given 14-bit or 12-bit syndrome only, arbitrary subsequent randomized compression and same readout on independent forks, ideal QPSK"
+}

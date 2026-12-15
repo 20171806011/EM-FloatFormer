@@ -1,0 +1,3 @@
+PASS full word unions, both balls and all distances for 80 refined blocks.
+Constructed coordinate bijections 304531 of 304531 eligible pivot pairs. Collision repairs 11579425
+Covers pairwise radius-two agreement only.

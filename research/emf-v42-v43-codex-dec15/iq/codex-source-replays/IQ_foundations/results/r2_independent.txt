@@ -1,0 +1,6 @@
+scope=CPU synthetic sufficient statistics, no action on archived models
+seed=0xf10e42a99a1db000
+mothers=131072
+old_label_nonzero=21
+miss=1143
+false_accept=1052

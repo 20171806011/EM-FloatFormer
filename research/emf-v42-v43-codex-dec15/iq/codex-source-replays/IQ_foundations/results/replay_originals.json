@@ -1,0 +1,56 @@
+{
+  "historical": {
+    "different_detail_and_aggregate_bytes": true,
+    "test_audit40.py": "exit 0",
+    "test_audit41.py": "exit 0",
+    "test_audit41_semantic.py": "exit 0",
+    "v38_audit": "c379b233cf96d8a1b327ec06b5f1ae1defd6e250cc016d4817d71f71b9c71eeb",
+    "v38_repair_audit": "4db763f72c84c7741dd3092038de8438169ef2a00c70512f93a78ef66e6e1227",
+    "v39_audit": "39e81fab69c4569c60dacea3fd9c20fdb732439e1224b5405295a902cb6e9518",
+    "v39_host_detail": "88d951c6e635d2f1bab7ecf98871c3aafae2ea4295e3849db15ddf725a963649",
+    "v39_host_summary": "a1eb92dffc5c15679fdd07c36d30142726c88773a14fe533a5e80dd69528aef5",
+    "v39_paired": "db175b3f40fff0667cf7af5a1870e58cc48cf0587aa40c4fcac22ef14314220c",
+    "v40": {
+      "mothers": 64,
+      "native": 4096,
+      "status": "NO_GO",
+      "strict": 0
+    },
+    "v41": {
+      "false_admissions": 1024,
+      "mothers": 64,
+      "native": 5120,
+      "stage": "repair_blind",
+      "status": "NO_GO",
+      "strict": 0
+    },
+    "verified_members": {
+      "v38-base": 49,
+      "v38-repair": 29,
+      "v39-execution": 49,
+      "v39-host": 35,
+      "v40-execution": 52,
+      "v41-execution": 85
+    }
+  },
+  "theory": {
+    "RANGE4": "PASS: protocol digests, forward controller grid, reverse polynomials, controls, Lean witnesses",
+    "byte_equal": {
+      "01 audit": "4056ee096002f438f6fb9340561ab5036f9655a5fb83307dd86392d428459dfe",
+      "02 audit": "07ba5a5bdfbc8afb1c759aa479569f6159e57f4ff5acbd1816772e8cd132b28d",
+      "02 capsule": "241bd6c55713142e6c9f5e8e7cafbc84b5f73750589d34f83cd5fa76b67cf292",
+      "02 rateaudit": "7311af5a58bfa44e6fb3afe956f374cad2016035ab5402ef07ab72731b80a6d0",
+      "02 rawaudit": "d1e7be46848e018b48b1a00b11b6991277fe115bc0a187cad3a772fde83f3605",
+      "03 evidence/controls.txt": "f30e2e1298da0ecebac3a00c64b5972f847b89287245d8b0f7caaf9bf12ea60c",
+      "03 evidence/grid.json": "3f3d9a8a55393d6c043ebba442647301dea10efed8a17779853538e751df40d8",
+      "03 evidence/reverse.json": "b48ec771c362c7caa5f94e90dd8767e897ca2b193ea1455e5442b92ae972992f",
+      "03 src/Witness.lean": "4f819368f5f19e619b91446ef73df4f33059cab0d4580fa1cfe08e20659cb35b",
+      "04 dryrun": "aed8d1a122256891268c34862cf77dd115a84651bc988c000a474a02623f973e",
+      "04 ideal_power": "343099ae551299b1afbdacc5cbb74202170a300a4ed872db79f7d40837326f24",
+      "04 menu_check": "fb18dc50a2c8f09ce83fde1147c13ed70b53066881646920fa7d5ece140d4ca5",
+      "04 oracle": "fed3c6f37870008d479ec357a0b77b12e1ce920aca34d4250aa5af6ff2393c89"
+    },
+    "files_verified": 102,
+    "reference": "83e20cbf7efd1f1ae64e90532674d671cd24decc"
+  }
+}

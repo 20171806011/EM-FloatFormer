@@ -1,0 +1,1126 @@
+[
+  {
+    "mode": "free",
+    "paths": 32768,
+    "weighted_mass": 524288,
+    "phase1_error": "9/64",
+    "phase2_error": "173/1024",
+    "mean_error": "317/2048",
+    "sum_errors": "317/1024",
+    "mean_reads_by_round": [
+      "7/8",
+      "3/4"
+    ],
+    "next_zero_given_state": [
+      "61/64",
+      "11/64",
+      "3/64",
+      "53/64",
+      "3/64",
+      "53/64",
+      "61/64",
+      "11/64"
+    ],
+    "final_rules_address_is_bitmask": [
+      {
+        "g": 0,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      }
+    ]
+  },
+  {
+    "mode": "skip",
+    "paths": 32768,
+    "weighted_mass": 524288,
+    "phase1_error": "9/64",
+    "phase2_error": "91/512",
+    "mean_error": "163/1024",
+    "sum_errors": "163/512",
+    "mean_reads_by_round": [
+      "3/4",
+      "3/4"
+    ],
+    "next_zero_given_state": [
+      "31/32",
+      "9/32",
+      "1/32",
+      "23/32",
+      "1/32",
+      "23/32",
+      "31/32",
+      "9/32"
+    ],
+    "final_rules_address_is_bitmask": [
+      {
+        "g": 0,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      }
+    ]
+  },
+  {
+    "mode": "equal_free",
+    "paths": 32768,
+    "weighted_mass": 524288,
+    "phase1_error": "9/64",
+    "phase2_error": "173/1024",
+    "mean_error": "317/2048",
+    "sum_errors": "317/1024",
+    "mean_reads_by_round": [
+      "1",
+      "1"
+    ],
+    "next_zero_given_state": [
+      "61/64",
+      "11/64",
+      "3/64",
+      "53/64",
+      "3/64",
+      "53/64",
+      "61/64",
+      "11/64"
+    ],
+    "final_rules_address_is_bitmask": [
+      {
+        "g": 0,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      }
+    ]
+  },
+  {
+    "mode": "equal",
+    "paths": 32768,
+    "weighted_mass": 524288,
+    "phase1_error": "9/64",
+    "phase2_error": "91/512",
+    "mean_error": "163/1024",
+    "sum_errors": "163/512",
+    "mean_reads_by_round": [
+      "1",
+      "1"
+    ],
+    "next_zero_given_state": [
+      "31/32",
+      "9/32",
+      "1/32",
+      "23/32",
+      "1/32",
+      "23/32",
+      "31/32",
+      "9/32"
+    ],
+    "final_rules_address_is_bitmask": [
+      {
+        "g": 0,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 0,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 6,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 0,
+        "m": 1,
+        "q": 7,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 0,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 0,
+        "addr": 0,
+        "parity_if_zero": 0,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 1,
+        "addr": 1,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 2,
+        "addr": 2,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 3,
+        "addr": 4,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 4,
+        "addr": 4,
+        "parity_if_zero": 0,
+        "parity_if_one": 1
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 5,
+        "addr": 2,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 6,
+        "addr": 0,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      },
+      {
+        "g": 1,
+        "m": 1,
+        "q": 7,
+        "addr": 1,
+        "parity_if_zero": 1,
+        "parity_if_one": 0
+      }
+    ]
+  }
+]

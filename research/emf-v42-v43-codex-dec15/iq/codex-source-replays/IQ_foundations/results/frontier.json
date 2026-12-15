@@ -1,0 +1,947 @@
+{
+  "controller": {
+    "cells": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3,
+        4,
+        7
+      ]
+    ],
+    "entry_encoding": "bits 0-1 address (0 skip, 1..3 probe), bit 2 xor phase",
+    "error": "9/64",
+    "expected_reads": "3/8",
+    "fixed_width_bits": 2,
+    "histogram": {
+      "(0, False)": 1088,
+      "(0, True)": 192,
+      "(1, False)": 112,
+      "(1, True)": 16,
+      "(2, False)": 224,
+      "(2, True)": 32,
+      "(3, False)": 336,
+      "(3, True)": 48
+    },
+    "initial_labels": [
+      0,
+      1,
+      2,
+      2,
+      2,
+      1,
+      0,
+      2
+    ],
+    "live_labels": 3,
+    "static_data_bits": 88,
+    "table": [
+      [
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        4,
+        3,
+        7,
+        3,
+        7
+      ],
+      [
+        0,
+        1,
+        4,
+        0,
+        3,
+        0,
+        4,
+        4
+      ]
+    ],
+    "weighted_errors": 288,
+    "weighted_mass": 2048,
+    "weighted_reads": 768
+  },
+  "erased_gaps": {
+    "2": {
+      "base": "9/64",
+      "certificate": [
+        [
+          105,
+          150
+        ],
+        [
+          105,
+          150
+        ],
+        [
+          60,
+          195
+        ]
+      ],
+      "excess_per_pair": "3/256",
+      "pairs_visited": 32,
+      "partitions_pruned": 126
+    },
+    "3": {
+      "base": "13/128",
+      "certificate": [
+        [
+          65,
+          130,
+          60
+        ],
+        [
+          60,
+          65,
+          130
+        ],
+        [
+          40,
+          65,
+          150
+        ]
+      ],
+      "excess_per_pair": "1/512",
+      "pairs_visited": 8748,
+      "partitions_pruned": 1082
+    }
+  },
+  "min_labels": {
+    "13/128": {
+      "any_T_ge_2": [
+        6,
+        4,
+        3,
+        3
+      ],
+      "one_round": [
+        6,
+        3,
+        3,
+        3
+      ]
+    },
+    "9/64": {
+      "any_T_ge_2": [
+        6,
+        3,
+        2,
+        2
+      ],
+      "one_round": [
+        6,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "model": "binary 3D, iid I/shear, uniform q in 0..7, BSC 1/8, no repeats per round",
+  "partitions_per_size": {
+    "1": 1,
+    "2": 127,
+    "3": 966,
+    "4": 1701,
+    "5": 1050,
+    "6": 266,
+    "7": 28,
+    "8": 1
+  },
+  "price_one_quarter_M3": {
+    "1": {
+      "expected_reads": "1/8",
+      "invariant": [
+        1,
+        54,
+        200
+      ],
+      "invariant_reads": "1/8",
+      "invariant_risk": "13/64",
+      "minimizers": 392,
+      "risk": "13/64",
+      "value": "15/64",
+      "witness": [
+        1,
+        30,
+        224
+      ]
+    },
+    "2": {
+      "expected_reads": "1/8",
+      "invariant": [
+        1,
+        54,
+        200
+      ],
+      "invariant_reads": "1/8",
+      "invariant_risk": "13/64",
+      "minimizers": 392,
+      "risk": "13/64",
+      "value": "15/64",
+      "witness": [
+        1,
+        30,
+        224
+      ]
+    },
+    "3": {
+      "expected_reads": "1/8",
+      "invariant": [
+        1,
+        54,
+        200
+      ],
+      "invariant_reads": "1/8",
+      "invariant_risk": "13/64",
+      "minimizers": 392,
+      "risk": "13/64",
+      "value": "15/64",
+      "witness": [
+        1,
+        30,
+        224
+      ]
+    }
+  },
+  "table": {
+    "0": {
+      "1": {
+        "expected_reads": "0",
+        "invariant": [
+          255
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "7/16",
+        "minimizers": 1,
+        "risk": "7/16",
+        "value": "7/16",
+        "witness": [
+          255
+        ]
+      },
+      "2": {
+        "expected_reads": "0",
+        "invariant": [
+          21,
+          234
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "19/64",
+        "minimizers": 56,
+        "risk": "19/64",
+        "value": "19/64",
+        "witness": [
+          7,
+          248
+        ]
+      },
+      "3": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          38,
+          216
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "1/4",
+        "minimizers": 504,
+        "risk": "1/4",
+        "value": "1/4",
+        "witness": [
+          1,
+          22,
+          232
+        ]
+      },
+      "4": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          38,
+          152,
+          64
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "3/16",
+        "minimizers": 280,
+        "risk": "3/16",
+        "value": "3/16",
+        "witness": [
+          1,
+          2,
+          28,
+          224
+        ]
+      },
+      "5": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          216,
+          32
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "5/32",
+        "minimizers": 616,
+        "risk": "5/32",
+        "value": "5/32",
+        "witness": [
+          1,
+          2,
+          4,
+          24,
+          224
+        ]
+      },
+      "6": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          152,
+          32,
+          64
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "3/32",
+        "minimizers": 56,
+        "risk": "3/32",
+        "value": "3/32",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          224
+        ]
+      },
+      "7": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          80,
+          32,
+          128
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "1/16",
+        "minimizers": 28,
+        "risk": "1/16",
+        "value": "1/16",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          192
+        ]
+      },
+      "8": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "0",
+        "minimizers": 1,
+        "risk": "0",
+        "value": "0",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ]
+      }
+    },
+    "1": {
+      "1": {
+        "expected_reads": "3/8",
+        "invariant": [
+          255
+        ],
+        "invariant_reads": "3/8",
+        "invariant_risk": "19/64",
+        "minimizers": 1,
+        "risk": "19/64",
+        "value": "19/64",
+        "witness": [
+          255
+        ]
+      },
+      "2": {
+        "expected_reads": "5/8",
+        "invariant": [
+          99,
+          156
+        ],
+        "invariant_reads": "1/2",
+        "invariant_risk": "23/128",
+        "minimizers": 2,
+        "risk": "9/64",
+        "value": "9/64",
+        "witness": [
+          105,
+          150
+        ]
+      },
+      "3": {
+        "expected_reads": "9/16",
+        "invariant": [
+          65,
+          34,
+          156
+        ],
+        "invariant_reads": "1/2",
+        "invariant_risk": "31/256",
+        "minimizers": 12,
+        "risk": "13/128",
+        "value": "13/128",
+        "witness": [
+          3,
+          60,
+          192
+        ]
+      },
+      "4": {
+        "expected_reads": "1/2",
+        "invariant": [
+          5,
+          10,
+          80,
+          160
+        ],
+        "invariant_reads": "1/2",
+        "invariant_risk": "1/16",
+        "minimizers": 105,
+        "risk": "1/16",
+        "value": "1/16",
+        "witness": [
+          3,
+          12,
+          48,
+          192
+        ]
+      },
+      "5": {
+        "expected_reads": "3/8",
+        "invariant": [
+          1,
+          10,
+          4,
+          80,
+          160
+        ],
+        "invariant_reads": "3/8",
+        "invariant_risk": "3/64",
+        "minimizers": 420,
+        "risk": "3/64",
+        "value": "3/64",
+        "witness": [
+          1,
+          2,
+          12,
+          48,
+          192
+        ]
+      },
+      "6": {
+        "expected_reads": "1/4",
+        "invariant": [
+          1,
+          2,
+          4,
+          136,
+          80,
+          32
+        ],
+        "invariant_reads": "1/4",
+        "invariant_risk": "1/32",
+        "minimizers": 210,
+        "risk": "1/32",
+        "value": "1/32",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          48,
+          192
+        ]
+      },
+      "7": {
+        "expected_reads": "1/8",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          80,
+          32,
+          128
+        ],
+        "invariant_reads": "1/8",
+        "invariant_risk": "1/64",
+        "minimizers": 28,
+        "risk": "1/64",
+        "value": "1/64",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          192
+        ]
+      },
+      "8": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "0",
+        "minimizers": 1,
+        "risk": "0",
+        "value": "0",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ]
+      }
+    },
+    "2": {
+      "1": {
+        "expected_reads": "9/8",
+        "invariant": [
+          255
+        ],
+        "invariant_reads": "9/8",
+        "invariant_risk": "49/256",
+        "minimizers": 1,
+        "risk": "49/256",
+        "value": "49/256",
+        "witness": [
+          255
+        ]
+      },
+      "2": {
+        "expected_reads": "7/8",
+        "invariant": [
+          99,
+          156
+        ],
+        "invariant_reads": "157/128",
+        "invariant_risk": "57/512",
+        "minimizers": 2,
+        "risk": "27/256",
+        "value": "27/256",
+        "witness": [
+          105,
+          150
+        ]
+      },
+      "3": {
+        "expected_reads": "59/64",
+        "invariant": [
+          5,
+          98,
+          152
+        ],
+        "invariant_reads": "121/128",
+        "invariant_risk": "85/1024",
+        "minimizers": 72,
+        "risk": "85/1024",
+        "value": "85/1024",
+        "witness": [
+          3,
+          148,
+          104
+        ]
+      },
+      "4": {
+        "expected_reads": "1/2",
+        "invariant": [
+          5,
+          10,
+          80,
+          160
+        ],
+        "invariant_reads": "1/2",
+        "invariant_risk": "1/16",
+        "minimizers": 105,
+        "risk": "1/16",
+        "value": "1/16",
+        "witness": [
+          3,
+          12,
+          48,
+          192
+        ]
+      },
+      "5": {
+        "expected_reads": "3/8",
+        "invariant": [
+          1,
+          10,
+          4,
+          80,
+          160
+        ],
+        "invariant_reads": "3/8",
+        "invariant_risk": "3/64",
+        "minimizers": 420,
+        "risk": "3/64",
+        "value": "3/64",
+        "witness": [
+          1,
+          2,
+          12,
+          48,
+          192
+        ]
+      },
+      "6": {
+        "expected_reads": "1/4",
+        "invariant": [
+          1,
+          2,
+          4,
+          136,
+          80,
+          32
+        ],
+        "invariant_reads": "1/4",
+        "invariant_risk": "1/32",
+        "minimizers": 210,
+        "risk": "1/32",
+        "value": "1/32",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          48,
+          192
+        ]
+      },
+      "7": {
+        "expected_reads": "1/8",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          80,
+          32,
+          128
+        ],
+        "invariant_reads": "1/8",
+        "invariant_risk": "1/64",
+        "minimizers": 28,
+        "risk": "1/64",
+        "value": "1/64",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          192
+        ]
+      },
+      "8": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "0",
+        "minimizers": 1,
+        "risk": "0",
+        "value": "0",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ]
+      }
+    },
+    "3": {
+      "1": {
+        "expected_reads": "3/2",
+        "invariant": [
+          255
+        ],
+        "invariant_reads": "3/2",
+        "invariant_risk": "169/1024",
+        "minimizers": 1,
+        "risk": "169/1024",
+        "value": "169/1024",
+        "witness": [
+          255
+        ]
+      },
+      "2": {
+        "expected_reads": "7/8",
+        "invariant": [
+          99,
+          156
+        ],
+        "invariant_reads": "681/512",
+        "invariant_risk": "897/8192",
+        "minimizers": 2,
+        "risk": "27/256",
+        "value": "27/256",
+        "witness": [
+          105,
+          150
+        ]
+      },
+      "3": {
+        "expected_reads": "215/256",
+        "invariant": [
+          5,
+          98,
+          152
+        ],
+        "invariant_reads": "523/512",
+        "invariant_risk": "319/4096",
+        "minimizers": 4,
+        "risk": "151/2048",
+        "value": "151/2048",
+        "witness": [
+          9,
+          150,
+          96
+        ]
+      },
+      "4": {
+        "expected_reads": "103/128",
+        "invariant": [
+          1,
+          38,
+          152,
+          64
+        ],
+        "invariant_reads": "459/512",
+        "invariant_risk": "255/4096",
+        "minimizers": 4,
+        "risk": "43/1024",
+        "value": "43/1024",
+        "witness": [
+          9,
+          6,
+          144,
+          96
+        ]
+      },
+      "5": {
+        "expected_reads": "309/512",
+        "invariant": [
+          1,
+          2,
+          68,
+          152,
+          32
+        ],
+        "invariant_reads": "587/1024",
+        "invariant_risk": "383/8192",
+        "minimizers": 16,
+        "risk": "129/4096",
+        "value": "129/4096",
+        "witness": [
+          1,
+          6,
+          8,
+          144,
+          96
+        ]
+      },
+      "6": {
+        "expected_reads": "103/256",
+        "invariant": [
+          1,
+          2,
+          4,
+          152,
+          32,
+          64
+        ],
+        "invariant_reads": "459/1024",
+        "invariant_risk": "255/8192",
+        "minimizers": 20,
+        "risk": "43/2048",
+        "value": "43/2048",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          144,
+          96
+        ]
+      },
+      "7": {
+        "expected_reads": "103/512",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          80,
+          32,
+          128
+        ],
+        "invariant_reads": "1/8",
+        "invariant_risk": "1/64",
+        "minimizers": 8,
+        "risk": "43/4096",
+        "value": "43/4096",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          96,
+          128
+        ]
+      },
+      "8": {
+        "expected_reads": "0",
+        "invariant": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "invariant_reads": "0",
+        "invariant_risk": "0",
+        "minimizers": 1,
+        "risk": "0",
+        "value": "0",
+        "witness": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ]
+      }
+    }
+  },
+  "timing": {
+    "probe_then_q_G_delayed": {
+      "1": "25/64",
+      "2": "29/128",
+      "3": "37/256",
+      "4": "1/16",
+      "5": "3/64",
+      "6": "1/32",
+      "7": "1/64",
+      "8": "0"
+    },
+    "probe_then_q_G_preannounced": {
+      "1": "25/64",
+      "2": "29/128",
+      "3": "37/256",
+      "4": "1/16",
+      "5": "3/64",
+      "6": "1/32",
+      "7": "1/64",
+      "8": "0"
+    },
+    "q_then_probe_G_delayed": {
+      "1": "19/64",
+      "2": "9/64",
+      "3": "13/128",
+      "4": "1/16",
+      "5": "3/64",
+      "6": "1/32",
+      "7": "1/64",
+      "8": "0"
+    },
+    "q_then_probe_G_preannounced": {
+      "1": "19/64",
+      "2": "3/32",
+      "3": "5/64",
+      "4": "1/16",
+      "5": "3/64",
+      "6": "1/32",
+      "7": "1/64",
+      "8": "0"
+    }
+  }
+}

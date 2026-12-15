@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "eight_R3_edit2_accept": 0,
+    "eight_R3_edit2_reject": 128,
+    "eight_R3_true_accept": 128,
+    "eight_R3_true_reject": 0,
+    "full_R2_edit2_accept": 0,
+    "full_R2_edit2_reject": 128,
+    "full_R2_true_accept": 128,
+    "full_R2_true_reject": 0,
+    "full_R4_edit2_accept": 0,
+    "full_R4_edit2_reject": 128,
+    "full_R4_true_accept": 128,
+    "full_R4_true_reject": 0,
+    "seven_R4_edit2_accept": 1,
+    "seven_R4_edit2_reject": 127,
+    "seven_R4_true_accept": 128,
+    "seven_R4_true_reject": 0,
+    "ten_R6_edit2_accept": 0,
+    "ten_R6_edit2_reject": 128,
+    "ten_R6_true_accept": 128,
+    "ten_R6_true_reject": 0
+  },
+  "clean_7bit_alias_two_bit_positions": [
+    0,
+    254
+  ],
+  "exhaustive_list_cases": 9600,
+  "failures": [
+    {
+      "arm": "seven_R4",
+      "edits": [
+        [
+          127,
+          3,
+          2
+        ],
+        [
+          172,
+          0,
+          3
+        ]
+      ],
+      "old_7": 121,
+      "ref_7": 121,
+      "root": 47,
+      "target": "edit2",
+      "uncertain": []
+    }
+  ],
+  "glrt_exhaustive_cases": 8,
+  "raw_complex_per_capture": 768,
+  "roots": 128,
+  "scope": "synthetic code regression only; 128 independent words, one true and one random edit per word. NOT the simultaneous family, a calibrated risk, real hardware, or a language model.",
+  "seed": 20261215
+}

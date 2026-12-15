@@ -1,0 +1,132 @@
+{
+  "direct_at_p_one_eighth": {
+    "early": {
+      "first": "0",
+      "last": "1/32",
+      "mass": "1",
+      "mean": "5/288",
+      "reads": "1/3",
+      "second": "1/48",
+      "total": "5/96"
+    },
+    "late": {
+      "first": "0",
+      "last": "1/32",
+      "mass": "1",
+      "mean": "1/96",
+      "reads": "1/4",
+      "second": "0",
+      "total": "1/32"
+    },
+    "no_read": {
+      "first": "0",
+      "last": "1/12",
+      "mass": "1",
+      "mean": "1/36",
+      "reads": "0",
+      "second": "0",
+      "total": "1/12"
+    },
+    "target": {
+      "first": "0",
+      "last": "3/64",
+      "mass": "1",
+      "mean": "1/64",
+      "reads": "7/40",
+      "second": "0",
+      "total": "3/64"
+    }
+  },
+  "polynomial_certificates": [
+    {
+      "coefficients_sha256": "c4695e1e2981e04ec300da31515be6aaf416d1251fe0c4ee996f1664cedc9d5a",
+      "distinct_polynomials": 227,
+      "early": true,
+      "endpoints": 908,
+      "envelope_in_units_36": [
+        [
+          "0",
+          "1/5",
+          "15",
+          "0"
+        ],
+        [
+          "1/5",
+          "1/2",
+          "0",
+          "3"
+        ]
+      ],
+      "first_channels": 485,
+      "lambda_rule": "0",
+      "late": false,
+      "vertices": 0
+    },
+    {
+      "coefficients_sha256": "7a37d8f11f1e73ac350f19c9fcd72c6cd6bd25894e8ace6bd16d1fa23a8d94ef",
+      "distinct_polynomials": 105,
+      "early": false,
+      "endpoints": 420,
+      "envelope_in_units_36": [
+        [
+          "0",
+          "1/3",
+          "9",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/2",
+          "0",
+          "3"
+        ]
+      ],
+      "first_channels": 19,
+      "lambda_rule": "0",
+      "late": true,
+      "vertices": 0
+    },
+    {
+      "coefficients_sha256": "372bda46939eca4344b420e869c9f640ec8bf7ec8dcd8a6eb4675be56ba1418e",
+      "distinct_polynomials": 1499,
+      "early": true,
+      "endpoints": 5996,
+      "envelope_in_units_36": [
+        [
+          "0",
+          "1/3",
+          "9",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/2",
+          "0",
+          "3"
+        ]
+      ],
+      "first_channels": 485,
+      "lambda_rule": "0",
+      "late": true,
+      "vertices": 62
+    },
+    {
+      "coefficients_sha256": "44a37bc562e4fd6e88490e14e604f41f5f3c8b6e4178aa367cdc17efb15da9db",
+      "distinct_polynomials": 5628,
+      "early": true,
+      "endpoints": 11256,
+      "envelope_in_units_36": [
+        [
+          "0",
+          "1/3",
+          "0",
+          "3"
+        ]
+      ],
+      "first_channels": 485,
+      "lambda_rule": "1/3-p",
+      "late": true,
+      "vertices": 23
+    }
+  ]
+}

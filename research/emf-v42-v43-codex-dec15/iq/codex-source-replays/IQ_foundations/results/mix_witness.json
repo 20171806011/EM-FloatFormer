@@ -1,0 +1,251 @@
+{
+  "controlled_budget": {
+    "achieving_actions": [
+      "small",
+      "small",
+      "large",
+      "large"
+    ],
+    "cost_information_actions": [
+      [
+        "small",
+        2,
+        3
+      ],
+      [
+        "large",
+        5,
+        9
+      ],
+      [
+        "recompute_only",
+        1,
+        0
+      ]
+    ],
+    "exhaustive_budgets": 16,
+    "first_budget_for_1pct": 14,
+    "information": [
+      0,
+      0,
+      3,
+      3,
+      6,
+      9,
+      9,
+      12,
+      12,
+      15,
+      18,
+      18,
+      21,
+      21,
+      24,
+      27,
+      27
+    ]
+  },
+  "counterexample": {
+    "fixed_D2_target_for_1pct": [
+      "3317481633291085724903231929034723246360469170455905243361/153249554086588885835834702715030918361873912218360217600",
+      "5183565052017321445161299889152753562170502825285200676201/239452428260295134118491722992235809940427987841187840000"
+    ],
+    "late_reference_0_distances_to_two_mixed_outputs": [
+      "988773369882671412/40104908305898905950625",
+      "65077314055602750184990054028443259816657/2639763733875386354204556921357230998982440000"
+    ],
+    "mixed": {
+      "real": {
+        "arithmetic_means": [
+          [
+            "3731/55480",
+            "16038659/231016120"
+          ],
+          [
+            "25879061/384822050",
+            "463465142411141/6675635024241800"
+          ]
+        ],
+        "optimal_worst_case_reads_at_noise_sd_0p0025_and_error_0p01": 3150034613,
+        "squared_distance": "3781844305882297479885426499343787349823400233/88050057982063078351254571816221382561414680953085097960000"
+      },
+      "round_real_to_BF16": {
+        "arithmetic_means": [
+          [
+            "69/1024",
+            "71/1024"
+          ],
+          [
+            "69/1024",
+            "71/1024"
+          ]
+        ],
+        "optimal_worst_case_reads_at_noise_sd_0p0025_and_error_0p01": "infinite",
+        "squared_distance": "0"
+      },
+      "round_real_to_FP32": {
+        "arithmetic_means": [
+          [
+            "4513035/67108864",
+            "4659139/67108864"
+          ],
+          [
+            "9026065/134217728",
+            "4659125/67108864"
+          ]
+        ],
+        "optimal_worst_case_reads_at_noise_sd_0p0025_and_error_0p01": 3012732478,
+        "squared_distance": "809/18014398509481984"
+      }
+    },
+    "ordered_candidates": [
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "separate": {
+      "real": {
+        "arithmetic_means": [
+          [
+            "13/200",
+            "81897647/1155080600"
+          ],
+          [
+            "621647/8949350",
+            "18863/277400"
+          ]
+        ],
+        "optimal_worst_case_reads_at_noise_sd_0p0025_and_error_0p01": 5,
+        "squared_distance": "2330598670946308644183858045529/82228142436081964528166177401960000"
+      },
+      "round_real_to_BF16": {
+        "arithmetic_means": [
+          [
+            "133/2048",
+            "145/2048"
+          ],
+          [
+            "71/1024",
+            "139/2048"
+          ]
+        ],
+        "optimal_worst_case_reads_at_noise_sd_0p0025_and_error_0p01": 5,
+        "squared_distance": "117/4194304"
+      },
+      "round_real_to_FP32": {
+        "arithmetic_means": [
+          [
+            "1090519/16777216",
+            "297385/4194304"
+          ],
+          [
+            "9323141/134217728",
+            "9126709/134217728"
+          ]
+        ],
+        "optimal_worst_case_reads_at_noise_sd_0p0025_and_error_0p01": 5,
+        "squared_distance": "255292276721/9007199254740992"
+      }
+    },
+    "weights": [
+      "1/4",
+      "3/4"
+    ]
+  },
+  "finite_differences": [
+    {
+      "K": 1,
+      "difference_bound_prefactor": "13/50",
+      "exact_sample_gap": "13/8600",
+      "first_moment_difference": "-1",
+      "noisy_read_exponent": 2,
+      "order": 1,
+      "tanh_derivative_at_zero": 1
+    },
+    {
+      "K": 2,
+      "difference_bound_prefactor": "13/25",
+      "exact_sample_gap": "76427/2134992733400",
+      "first_moment_difference": "-3/2",
+      "noisy_read_exponent": 6,
+      "order": 3,
+      "tanh_derivative_at_zero": -2
+    },
+    {
+      "K": 3,
+      "difference_bound_prefactor": "104/25",
+      "exact_sample_gap": "408981161335687187/9192979404407881208663960600",
+      "first_moment_difference": "-15/2",
+      "noisy_read_exponent": 10,
+      "order": 5,
+      "tanh_derivative_at_zero": 16
+    },
+    {
+      "K": 4,
+      "difference_bound_prefactor": "1768/25",
+      "exact_sample_gap": "48645530877678986034796655786423618533/687494179497135294889446435962069291554062322669400",
+      "first_moment_difference": "-315/4",
+      "noisy_read_exponent": 14,
+      "order": 7,
+      "tanh_derivative_at_zero": -272
+    },
+    {
+      "K": 5,
+      "difference_bound_prefactor": "51584/25",
+      "exact_sample_gap": "79226128614245289528686161555206753162762549689763508363141717667/894139248320586975038486128881964927798790572156878712846710427023670751815976600",
+      "first_moment_difference": "-2835/2",
+      "noisy_read_exponent": 18,
+      "order": 9,
+      "tanh_derivative_at_zero": 7936
+    },
+    {
+      "K": 6,
+      "difference_bound_prefactor": "2299648/25",
+      "exact_sample_gap": "518555258302144000148887261070565154425338050208655211805205133994634139289240044800134197641136213/20249524646250173987331345959004896811771939115702038102996222595729810534827702608277174876534755885784870589201021400",
+      "first_moment_difference": "-155925/4",
+      "noisy_read_exponent": 22,
+      "order": 11,
+      "tanh_derivative_at_zero": -353792
+    }
+  ],
+  "rational_activation_inverse": {
+    "anchor_tie_collision": [
+      [
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          1,
+          -1
+        ]
+      ]
+    ],
+    "atoms_at_most": 2,
+    "different_BF16_outputs": 285,
+    "dimensions": 2,
+    "exact_inversions": 285,
+    "features": 6,
+    "no_BF16_inverse_claim": true
+  },
+  "scope": "independent synthetic math only"
+}

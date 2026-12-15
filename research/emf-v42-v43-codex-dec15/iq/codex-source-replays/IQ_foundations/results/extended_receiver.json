@@ -1,0 +1,72 @@
+{
+  "comparison_accepts": 171,
+  "counts": {
+    "b12_R5_edit2_reject": 128,
+    "b12_R5_present_accept": 128,
+    "b14_R4_edit2_reject": 128,
+    "b14_R4_present_accept": 128,
+    "b16_R2_edit2_accept": 4,
+    "b16_R2_edit2_reject": 124,
+    "b16_R2_present_accept": 128
+  },
+  "exhaustive_candidate_comparisons": 504,
+  "failures": [
+    {
+      "R": 2,
+      "accepted": true,
+      "bits": 16,
+      "cost_of_matching_flips_1e6": 1686788,
+      "hard_candidate": 1141,
+      "matching_flips": [
+        239,
+        197
+      ],
+      "mother": 25,
+      "old_label": 60783,
+      "present": false
+    },
+    {
+      "R": 2,
+      "accepted": true,
+      "bits": 16,
+      "cost_of_matching_flips_1e6": 1598915,
+      "hard_candidate": 13744,
+      "matching_flips": [
+        211,
+        72,
+        103
+      ],
+      "mother": 53,
+      "old_label": 2297,
+      "present": false
+    },
+    {
+      "R": 2,
+      "accepted": true,
+      "bits": 16,
+      "cost_of_matching_flips_1e6": 872969,
+      "hard_candidate": 13645,
+      "matching_flips": [
+        291
+      ],
+      "mother": 75,
+      "old_label": 52526,
+      "present": false
+    },
+    {
+      "R": 2,
+      "accepted": true,
+      "bits": 16,
+      "cost_of_matching_flips_1e6": 709495,
+      "hard_candidate": 20936,
+      "matching_flips": [
+        26
+      ],
+      "mother": 78,
+      "old_label": 43259,
+      "present": false
+    }
+  ],
+  "independent_16bit_list_searches": 256,
+  "scope": "CPU binary64 smoke test only, 128 synthetic old words and ONE true plus ONE edit each"
+}

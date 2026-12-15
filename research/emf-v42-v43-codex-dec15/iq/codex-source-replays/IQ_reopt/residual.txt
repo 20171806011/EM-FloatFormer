@@ -1,0 +1,4 @@
+Original chain: T*/384 < 5; 384 h(5) < 0.00768.
+All 27 three-symbol change patterns yield the X contribution.
+Added necessary row is violated by 314334320084897766647853/42480226607680459267
+Same dual, conditional lower bound for actual min-distance-3 sets: 574867725174814348265517/339236204544162215648

@@ -1,0 +1,131 @@
+{
+  "joint": {
+    "caveat": "This last bound is conditional on the success assumption, not an unconditional risk estimate.",
+    "certified_conditional_lower_nano": 10401588,
+    "constant_minus_min": 85893356,
+    "contradiction_if_success_ge_99": "weighted failure would strictly exceed 0.0103",
+    "eigenvalue_pairs": 18721,
+    "incidence_lower": {
+      "exact": "23561787739/640000",
+      "lower_decimal": "36815.293342187"
+    },
+    "max_distance2_independent_neighbors": 432,
+    "min_locations": [
+      [
+        144,
+        191
+      ]
+    ],
+    "nonconstant_min": -21548,
+    "overlap_lower": {
+      "exact": "12568920989929511888606407173597/100000000000000000000000000000000000",
+      "lower_decimal": "0.000125689"
+    },
+    "valid_local_incidence_masks": 34
+  },
+  "marginal_trade": {
+    "R2_memory_lower_labels": {
+      "exact": "22730974/151425",
+      "lower_decimal": "150.113746078"
+    },
+    "R3_eight_bit_code": {
+      "collision_count": 387,
+      "edits": 165024,
+      "max_multiplicity": 652,
+      "old_bits": 8,
+      "signatures_by_frequency": {
+        "2": 189,
+        "3": 66
+      },
+      "static_column_bits": 3072
+    },
+    "R3_eight_bit_upper_FA": {
+      "exact": "1805213668679567334761504848912811693/214875000000000000000000000000000000000",
+      "lower_decimal": "0.008401227"
+    },
+    "R3_eight_bit_upper_miss": {
+      "exact": "33109259004807179915525335289889/3906250000000000000000000000000000",
+      "lower_decimal": "0.008475970"
+    },
+    "R4_seven_bit_upper_FA": {
+      "exact": "1079809586719002826849478328128948413/161156250000000000000000000000000000000",
+      "lower_decimal": "0.006700389"
+    },
+    "R4_seven_bit_upper_miss": {
+      "exact": "10387446678197905120323197113917/1953125000000000000000000000000000",
+      "lower_decimal": "0.005318372"
+    },
+    "extra_list_upper": "2817013/100000000",
+    "extra_list_upper_R3": "144167253/100000000",
+    "layer_norm_squared_lower": "39601/22500",
+    "posterior_l2_upper": "49/100"
+  },
+  "memory": {
+    "R5_simple_union_upper_too_loose": {
+      "exact": "398558022522038996255834568746913/7812500000000000000000000000000000",
+      "lower_decimal": "0.051015426"
+    },
+    "marginal_R5_upper_FA": {
+      "exact": "320748342721182148169853943301652317/40289062500000000000000000000000000000",
+      "lower_decimal": "0.007961176"
+    },
+    "marginal_R5_upper_miss": {
+      "exact": "13245479245914707808775245937881/7812500000000000000000000000000000",
+      "lower_decimal": "0.001695421"
+    },
+    "marginal_code": {
+      "collision_count": 1034,
+      "edits": 165024,
+      "max_multiplicity": 1298,
+      "old_bits": 7,
+      "signatures_by_frequency": {
+        "4": 59,
+        "5": 68
+      },
+      "static_column_bits": 2688
+    },
+    "marginal_lower_labels": "133947/1600",
+    "simultaneous_R6_upper_failure": {
+      "exact": "24476429078728552847164140910569/3906250000000000000000000000000000",
+      "lower_decimal": "0.006265965"
+    },
+    "simultaneous_code": {
+      "collision_count": 0,
+      "edits": 165024,
+      "max_multiplicity": 288,
+      "old_bits": 10,
+      "signatures_by_frequency": {
+        "1": 576
+      },
+      "static_column_bits": 3840
+    },
+    "simultaneous_lower_labels": "28413/50",
+    "spectral_min": -288
+  },
+  "reference": {
+    "marginal_R1_miss_lower_at_FA1": "0.251026936953646480532754662708639060",
+    "marginal_R2_upper_FA": {
+      "exact": "320163520145271433049810413340507/50000000000000000000000000000000000",
+      "lower_decimal": "0.006403270"
+    },
+    "marginal_R2_upper_miss": {
+      "exact": "5198966614843669527529339932831/1562500000000000000000000000000000",
+      "lower_decimal": "0.003327338"
+    },
+    "old_label_bits_for_upper": 384,
+    "simultaneous_R3_max_test_event_lower": {
+      "exact": "20529950761281547757705574353536573/1000000000000000000000000000000000000",
+      "lower_decimal": "0.020529950"
+    },
+    "simultaneous_R3_success_upper": {
+      "exact": "1000000000000000000000000000000000000/1020529950761281547757705574353536573",
+      "lower_decimal": "0.979883049"
+    },
+    "simultaneous_R4_upper_failure": {
+      "exact": "60043977364990237511318565967179/15625000000000000000000000000000000",
+      "lower_decimal": "0.003842814"
+    },
+    "used_bins": 62666
+  },
+  "scope": "192-symbol ideal QPSK population, 0 dB, six independent old captures"
+}

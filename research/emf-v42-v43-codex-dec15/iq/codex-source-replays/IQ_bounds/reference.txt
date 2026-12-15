@@ -1,0 +1,20 @@
+D and (F0,Fmax) for b=7,10: 165024 (1034, 1298) (0, 288)
+Q(4.89) upper in 1e-15 units: 504179889
+Q(4.2) upper in 1e-15 units: 13345749017
+Q(4) upper in 1e-15 units: 31671241834
+Q(3.8) upper in 1e-15 units: 72348043926
+Q(4.39) upper in 1e-15 units: 5667533042
+Q(5.39) upper in 1e-15 units: 35228842
+old upper in 1e-12 units: 193605078
+7-extra upper in 1e-12 units: 28170124338
+7-miss upper in 1e-12 units: 5318372700
+7-FA upper in 1e-12 units: 6700389092
+10-true-given-old-correct upper in 1e-12 units: 2176332689
+10-all-negative-given-old-correct upper in 1e-12 units: 3896028095
+10-miss upper in 1e-12 units: 2369937766
+10-any-FA upper in 1e-12 units: 4089633172
+10-family upper in 1e-12 units: 6265965860
+min spectral value: -288 at w = 144
+random, M >= 133947/1600 and M=64 forces FA >= 832029/61120000 if miss <=1%
+family, M >= 28413/50 and M=512 forces success <= 256/287
+PASS: fixed old width minima are 7 and 10 bits under the two contracts.

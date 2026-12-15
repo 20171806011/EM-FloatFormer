@@ -1,0 +1,207 @@
+{
+  "conflicting_deterministic_chain": "INCONSISTENT_CHAIN",
+  "fixture": {
+    "chain_conflicts": [],
+    "details": [
+      {
+        "adapter": "COLLISION",
+        "adapter_different_fields": [],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "COLLISION",
+        "host_different_fields": [],
+        "pair": [
+          "x",
+          "y"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "COLLISION",
+        "host_different_fields": [],
+        "pair": [
+          "x",
+          "z"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "mask",
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "DIFFERENT",
+        "host_different_fields": [
+          "mask"
+        ],
+        "pair": [
+          "x",
+          "m"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "DIFFERENT",
+        "host_different_fields": [
+          "positions"
+        ],
+        "pair": [
+          "x",
+          "p"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "DIFFERENT",
+        "host_different_fields": [
+          "prior_fork"
+        ],
+        "pair": [
+          "x",
+          "f"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "MISSING",
+        "host_different_fields": [],
+        "pair": [
+          "x",
+          "a"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "DIFFERENT",
+        "host_different_fields": [
+          "query_embedding"
+        ],
+        "pair": [
+          "x",
+          "u"
+        ],
+        "root": "root1",
+        "same_native": true
+      },
+      {
+        "adapter": "DIFFERENT",
+        "adapter_different_fields": [
+          "reference12"
+        ],
+        "both_correct": false,
+        "condition": "TINY_FIXTURE",
+        "host": "DIFFERENT",
+        "host_different_fields": [
+          "other_visible"
+        ],
+        "pair": [
+          "x",
+          "j"
+        ],
+        "root": "root1",
+        "same_native": true
+      }
+    ],
+    "eligible_pairs": 8,
+    "eligible_roots": 1,
+    "excluded": {
+      "different_root_history_or_controls": 1,
+      "legal_output_sets_overlap": 1,
+      "v39_not_both_correct": 1
+    },
+    "interpretation": "Bounds are conditional on complete, verified visibility and common continuation laws. Inequality of bytes never certifies sufficiency.",
+    "mode": "deterministic",
+    "status": "DIAGNOSTIC_ONLY",
+    "summaries": {
+      "adapter": {
+        "eligible_rows_with_cut": 9,
+        "groups_with_incompatible_requirements": [
+          {
+            "minimum_expected_wrong": 1,
+            "rows": [
+              "x",
+              "y"
+            ]
+          }
+        ],
+        "minimum_expected_wrong_on_unique_rows": 1,
+        "pair_status": {
+          "COLLISION": 1,
+          "DIFFERENT": 7
+        },
+        "rate_lower_on_all_eligible_rows": "1/9",
+        "roots_with_a_conflict_group": 1
+      },
+      "host": {
+        "eligible_rows_with_cut": 8,
+        "groups_with_incompatible_requirements": [
+          {
+            "minimum_expected_wrong": 1,
+            "rows": [
+              "x",
+              "y",
+              "z"
+            ]
+          }
+        ],
+        "minimum_expected_wrong_on_unique_rows": 1,
+        "pair_status": {
+          "COLLISION": 2,
+          "DIFFERENT": 5,
+          "MISSING": 1
+        },
+        "rate_lower_on_all_eligible_rows": "1/9",
+        "roots_with_a_conflict_group": 1
+      }
+    },
+    "unique_eligible_rows": 9
+  },
+  "randomized_mode": "DIAGNOSTIC_ONLY",
+  "rejected_inputs": [
+    "incomplete_channel_list",
+    "malformed_hex",
+    "missing_attestation",
+    "duplicate_pair",
+    "duplicate_row"
+  ],
+  "scope": "invented byte fixtures only, not an audit of V42"
+}

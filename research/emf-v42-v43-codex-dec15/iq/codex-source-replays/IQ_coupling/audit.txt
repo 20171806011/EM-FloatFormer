@@ -1,0 +1,9 @@
+D D PASS exact marginals, directed mass 393216 all nine products
+D PASS 18721 shells, 7 contacts and 6 disjoint counts, total T 3846.4303188673357
+DB B PASS exact marginals, directed mass 786432 all nine products
+DB D PASS exact marginals, directed mass 393216 all nine products
+DB PASS 18721 shells, 7 contacts and 6 disjoint counts, total T 3889.1255597656655
+L L PASS exact marginals, directed mass 393216 all nine products
+L PASS 18721 shells, 7 contacts and 6 disjoint counts, total T 3863.5511688454517
+old PASS 18721 shells, 7 contacts and 6 disjoint counts, total T 3891.9787878705247
+PASS independent derivative recurrence and literal local words.

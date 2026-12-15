@@ -1,0 +1,4 @@
+n=6 true set 64 centers 4096 types 18 A30,A21,A12,A03 [5, 3, 3, 1]
+D directed count 24576 all nine products / m [[370, 327, 57], [327, 314, 87], [57, 87, 42]]
+B directed count 49152 all nine products / m [[708, 622, 150], [622, 666, 188], [150, 188, 42]]
+PASS actual small set and full coordinate lines

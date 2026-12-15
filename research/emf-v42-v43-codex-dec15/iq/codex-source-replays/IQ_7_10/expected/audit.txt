@@ -1,0 +1,11 @@
+overlap lower bounds, units 1e-12: 2228428057 125689209
+Walsh pairs: 18721 7-bit minimum (value,w,j): -55581112326042823/3500000000000000 142 142
+10-bit nonconstant minimum (value,w,j): -21548 144 191
+C0, Cs, Cv: -126109124878336322319/4000000000000000 104745396590077/3125000000 85636111290471/6250000000
+7 bits, miss<=1%: D*FA >= 6624241680609252081/4000000000000000 > 41256/25
+FA lower bound, exact and floor in units 1e-12: 736026853401028009/73344000000000000000 10035270143
+source correction, valid <= actual < invalid: 37820128203/1000000000000 970299/25000000 40956448203/1000000000000
+valid incidence patterns: 34 weighted incidence >= 23561787739/640000
+10 bits, IF joint success>=99%, weighted loss lower bound in units 1e-12: 10401588149
+scope guard: R5 individual errors < 0.0018, shared-noise family error < 0.0034
+PASS both arithmetic certificates. No distribution-free or model claim.

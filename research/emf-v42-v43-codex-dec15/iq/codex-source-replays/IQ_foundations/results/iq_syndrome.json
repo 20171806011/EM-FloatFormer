@@ -1,0 +1,64 @@
+{
+  "marginal": {
+    "FA_upper": "0.0091568267",
+    "R": 2,
+    "column_u16le_digest": "dd6471c60e93d5f7186d218e47b37f848d80c0570e45fe3ea9724d90705363b0",
+    "first_contributions_FA_upper": [
+      "0.0000300523",
+      "0.0005387849",
+      "0.0025318354",
+      "0.0023893797",
+      "0.0018736316",
+      "0.0010134466"
+    ],
+    "first_offset_counts": [
+      5,
+      909,
+      260757,
+      23629980,
+      2246079321,
+      170681737007
+    ],
+    "miss_upper": "0.0097027248",
+    "old_bits": 16,
+    "static_column_bits": 6144,
+    "tail_after_40_upper": "0.0000000001",
+    "weights_digest": "5825fd68732d7c1be653082c47aa24a1f992e1fa890185dc4aa961ee0891c03f"
+  },
+  "scope": "same QPSK population; six old captures; fixed explicit binary columns; no fitting",
+  "simultaneous": [
+    {
+      "R": 5,
+      "column_u16le_digest": "b9037ecc0f6d931bef32f7f3d700f62a9b49af5d545967296d5bdc5f15f909dc",
+      "failure_upper": "0.0079773938",
+      "first_offset_counts": [
+        0,
+        2688,
+        4028928,
+        317121408,
+        40408415232,
+        2420188027008
+      ],
+      "old_bits": 12,
+      "static_column_bits": 4608,
+      "weights_digest": "0fb255956b65bc54e70688573e8b64ed041858c796d3cd0fd9916917475bab7b"
+    },
+    {
+      "R": 4,
+      "column_u16le_digest": "6a9bacb8ca745a31c90397a9d33f9fe6b400b15dac98b37825d9e3ba6825ff8d",
+      "failure_upper": "0.0053393350",
+      "first_offset_counts": [
+        0,
+        0,
+        1286976,
+        75236352,
+        10359474048,
+        602293797888
+      ],
+      "k_ge_3_upper": "0.0003563884",
+      "old_bits": 14,
+      "static_column_bits": 5376,
+      "weights_digest": "ae5f6044dbe90fa40416183013536993cde7605006da11a03d19e13d4064c603"
+    }
+  ]
+}

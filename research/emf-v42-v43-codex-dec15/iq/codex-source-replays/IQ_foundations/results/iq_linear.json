@@ -1,0 +1,14 @@
+{
+  "D": 165024,
+  "K": 60000,
+  "does_not_cover_nonlinear_old_encoder": true,
+  "integer_relaxation_cases": 51228,
+  "lower_D_times_FA_plus_K_times_miss": "4525579627/2000000",
+  "lower_FA_if_miss_le_one_percent": "3325579627/330048000000",
+  "lowest_relaxed_b_c": [
+    43,
+    1712
+  ],
+  "maximum_if_both_meet_one_percent": "56256/25",
+  "scope": "R3, 7 bits, binary affine old encoder and mixtures, every measurable reference test"
+}

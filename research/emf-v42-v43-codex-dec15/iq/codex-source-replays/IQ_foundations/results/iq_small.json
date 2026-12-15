@@ -1,0 +1,24 @@
+{
+  "all_checks": "pass",
+  "decoder": "Bayes minimum of 9*FA + 5*miss, deterministic accept in ties",
+  "encoders": 65536,
+  "first_masks": [
+    255,
+    65280,
+    255
+  ],
+  "lowest_integer_slack": [
+    0,
+    0
+  ],
+  "minimum_weighted_loss": "77/25",
+  "omitted_source_overlap_failure": {
+    "actual_L": "970299/25000000",
+    "corrected_lower": "37820128203/1000000000000",
+    "invalid_lower": "40956448203/1000000000000",
+    "labels": 16
+  },
+  "optimal_encoders": 8,
+  "possible_deterministic_tests_per_encoder": 4294967296,
+  "scope": "toy BSC(1/100), two four-level symbols, 16 clean words, 2 old labels"
+}
