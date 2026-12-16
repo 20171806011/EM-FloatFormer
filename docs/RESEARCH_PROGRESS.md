@@ -1,8 +1,8 @@
 # EM-FloatFormer 研究进展
 
-更新于 2026 年 12 月 16 日（分支 `research/stage10-obs-to-operator-v2`，最新审计基线提交 `f28fdab1`；并汇总全仓库 2026-12-13 至 2026-12-16 四大主线远端分支进展）。
+更新于 2026 年 12 月 16 日（分支 `research/stage10-obs-to-operator-v2`，Stage 16 三轨协同已完成真实 A100/L4 BF16 实测与四进程 LV5 基准闭环；并汇总全仓库 2026-12-13 至 2026-12-16 五大主线进展）。
 
-**当前处于多线并行诊断与理论收口节点**：Stage 14 `V2-J`（`Qwen3.5-4B` / `116-token` 线）在零 GPU 条件下推进至 `f28fdab1` 与 `ec138e98`（仍维持 `DIAGNOSTIC_HISTORY_ONLY` · `NO_GO` · `selected_arm: null` · `phase3a_admitted: false`，未启封 `phase2_fresh1` / `phase2_fresh2`）；Native I/Q × `Qwen2.5-0.5B` 晚参考绑定线已完成 `V37 → V50` 全链路诊断与归档；LV5 因果记忆理论线已合入 5 篇论文并由作者于 2026-12-16 完成 Zenodo 预印本发布。
+**当前处于 Stage 16 三轨实测收口与架构转向决策节点**：Stage 14 `V2-J`（`Qwen3.5-4B` / `116-token` 线）在零 GPU 条件下推进至 `f28fdab1` 与 `ec138e98`（维持 `DIAGNOSTIC_HISTORY_ONLY` · `NO_GO`）；Native I/Q × `Qwen2.5-0.5B` 晚参考绑定线已完成 `V37 → V50` 归档；LV5 因果记忆理论线 5 篇论文已由作者完成 Zenodo 预印本发布；**Stage 16 三轨协同（Track 1 冻结三列 A100 BF16 + Track 2 Stage 3B 严格 `raw-only` 残差桥接 L4 BF16 + Track 3 LV5 四进程 OS 隔离基准 `N=4,000`/工况）已全部完成并给出清晰阴性/阳性边界裁决**（详见下文第 5 节）。
 
 - **总计划与路线图**：[六阶段长期计划](LONG_TERM_RESEARCH_PLAN.md) · [多模态宿主接入计划](MULTIMODAL_INTEGRATION_PLAN.md) · [vNext 真正实验总计划](plans/em_llm_true_experimental_plan.md) · [报告与取证总索引](reports/INDEX.md) · [同步清单](SYNC_MANIFEST.json)
 
@@ -61,6 +61,18 @@
   - **第 2 项 · 同输入 8 dB 软符号 4 比较器对照**：[results/same_input_8db_comparison.json](../research/stage15_track_ca/results/same_input_8db_comparison.json)（32 独立 Edit-2 根 × 同批 SHA-256 锁定软符号）—— `8 dB` 采样信噪比 `sps=4`（等效 `14.02 dB` 符号信噪比，无论增益匹配或 `0.13 vs 0.21` 归一化）下，非贝叶斯 **Hard-Hamming (`32/32`, AUROC `1.0`)** 与 **Top-2 稀疏均方差 (AUROC `1.0`, 零重叠)** 与相干 C4 似然同为满分，`mean_mse` 跌至 `10–13/32` 仅因 `2/192` 全局平均稀释，因此**不能说 `sps=4` 下只有贝叶斯接收机能解**；仅当降至真 `8 dB` 符号信噪比（`sps=1`，4 倍符号噪声方差）时，相干 C4 软似然才以 **AUROC `0.9891`**（95% 召回拒假 `95.3%`）显著拉开 Top-2 稀疏均方差（`0.8751`）、全局均方差（`0.7230`）与硬判决汉明（`0.7080`）。
   - **第 3 项 · LV5 严格位封存 `2-bit` / `2-bit+1` / `3-bit` 与旧录音重放对照**：[results/lv5_sealed_bench.json](../research/stage15_track_ca/results/lv5_sealed_bench.json)（12,000 次/工况，先 SHA-256 封存硬比特再开第二采，原软样本 MRC 明确隔离标注为非严格 2 位外置档案参考，9/9 检验通过）—— `p_old = 0.10` 下，`q = 0.02` 时严格 `2b+1` 新采 **`J = 0.7983`** 反超严格 `3b` 旧存（`0.7288`）与 `2b R=0`（`0.3991`），同坐标纯硬比特重放 vs 新采 `0.9003 -> 0.9793`；`q = 0.10` 时 `2b+1` (`0.7285`) 紧贴精确值 `729/1000` 并超 `2b R=0` (`0.4043`) `+0.3242`；`q = 0.25` 时 `3b` (`0.7347`) 胜过噪声迟读 `2b+1` (`0.6005`)；阈后 `q = 0.495 > 89/180` 复现边际最优 `J = 0.0` vs 联合最优 `J = 0.4123`；共模干扰 `ρ = 0.95` 证实偷读旧录音（`0.7993`）与真正独立重发（`0.7549`）在统计上可区分。
   - **Track C 基础套件 & 缩小的 Track A 基线**：[results/track_c_summary.json](../research/stage15_track_ca/results/track_c_summary.json)（Exam 2 已同步升级为逐比特精确正交置换 `np.array_equal`）与 [results/track_a_summary.json](../research/stage15_track_ca/results/track_a_summary.json)（四臂校准、192-symbol 上游审计、`BLOCKED_NO_PRIVATE_CHECKPOINT` 护栏与 5 项 autograd/代数反例）。
+
+### 5. Stage 16 三轨协同真实 BF16 GPU 实测与四进程 LV5 闭环（2026-12-16，总耗 `21.15 CU`）
+
+完整实现与验证包归档于 [`research/stage16_three_tracks/`](../research/stage16_three_tracks/README.md)（共完成 `54/54` Stage 16 单元/契约测试 + `18/18` Stage 15 测试 + `13/13` CI 测试，零卫生违规）：
+
+- **Track 1 · 冻结三列宿主 A100-SXM4-40GB BF16 对照（`A=0.5B`, `B=3B`, `C=Qwen3.5-4B`）**：[track1_3col_bf16.json](../research/stage16_three_tracks/results/colab_bf16/track1_3col_bf16.json) · [gpu_env.json](../research/stage16_three_tracks/results/colab_bf16/gpu_env.json)（新盲测 `n=32` 独立根 `SEED=1663000`，全三列 `weights_byte_unchanged=true`、`0` thinking 泄漏、`raw/proj` 解析逆 `32/32`、`power_only` `64/64` 逐字节一致）：
+  - **文本与数值门禁彻底被规模化打通**：`Gate 0b` 数值 `Im` 与 `Gate 0d_numeric` 从 `0.5B` 的 `0/32` 跃升至 `3B`（`32/32`，delta `+38.8/+39.2`）与 `Qwen3.5-4B`（`32/32`，delta `+5.50/+6.43`，全门准入 `text_and_interface_admitted = true`）；
+  - **未对齐连续 I/Q 零样本读出全零**：即便相位差分直达末层（`L23 = 10.82`, `L35 = 4.21`, `L31 = 11.57`，`power_only` 严格 `0.0`），三列零样本主臂均 **`0/32`**（独立 2-shot ICL 亦为 `0/32, 0/32, 2/32` 且 forced `0/32`，`beta_sensitivity` 亦全 `0/32`），联合统计裁决 **`TEXT_OR_DIAGNOSTIC_CONTRAST_ONLY`**（Holm McNemar `p = 1.0`）。
+- **Track 2 · Stage 3B 严格 `raw-only` 68-token 前端 + 冻结宿主 `307D` Rank-32 残差桥接（L4 BF16，三列完整实测）**：[gpu_env_track2.json](../research/stage16_three_tracks/results/colab_bf16/gpu_env_track2.json) · [Col A (`0.5B`)](../research/stage16_three_tracks/results/colab_bf16/track2_stage3b_colA_bf16.json) · [Col B (`3B`)](../research/stage16_three_tracks/results/colab_bf16/track2_stage3b_colB_bf16.json) · [Col C (`Qwen3.5-4B`)](../research/stage16_three_tracks/results/colab_bf16/track2_stage3b_colC_bf16.json)（先期法医审校及时拦截 `_build_batch_inputs` `no_grad()` 视图断链与 `canon_zero_f32` 零点导数截断两处 Bug 并加入 fail-closed 梯度/位移硬断言后于 `890df64c` 重跑；`384×2` 配对双生训练 `4` 轮 = `768` 步，全部 `768/768` 步非零梯度、`param_delta = 2.19–3.22`、`weights_byte_unchanged = true`、纯文本零退化旁路 `max_abs_diff = 0.0`、`isolated_nonlocal_oracle = 64/64 (100%)`、`power_only = 0/64 (64/64` 逐字节一致`)`）：
+  - 三列冻结宿主上，有验证梯度的 `19,648` 参数严格逐词元桥接仅将 `calib_loss` 压至二元随机熵底线 `ln 2 ≈ 0.693`（`0.5B`: `0.795 → 0.716`；`3B`: `3.180 → 0.819`；`Qwen3.5-4B`: `0.724 → 0.699`），**固定间距诊断全为 `0/16`（`64–66/128`）、盲测全为 `0/64`（`318–322/640 = 49.7%–50.3%`，`FAIL`）、真实相位翻转率仅 `1.17%–4.69%`，与无数据依赖的 `StaticSoftTokens307`（`2,456` 参数，全 `0/64`）无法区分**。
+  - **关键阴性收口结论**：冻结文本大模型的注意力/GatedDeltaNet 层缺乏跨突发反对称复内积电路，仅靠逐词元线性输入桥接无法在 `0.5B / 3B / Qwen3.5-4B` 上唤醒原生相位比较；按总门禁停止在冻结宿主逐词元路线下向 Exam 1 码字/混合 RF 扩张，后续架构应明确转向 **(a) 放开跨词元注意力/DeltaNet LoRA 微调**（保留 `power_only` 与因果置换硬门）或 **(b) 上游显式跨突发物理相干算子 + `3B/4B` 推理宿主**。
+- **Track 3 · LV5 四进程 OS 隔离基准（`N = 4,000`/工况）**：[track3_lv5_isolated_bench.json](../research/stage16_three_tracks/results/track3_lv5_isolated_bench.json)（`all_track3_gates_passed = true`、`is_hardware_rf = false`、Pluto/USRP 驱动探针诚实回报 `NO_HARDWARE_SDR_ATTACHED`）—— 6/6 故障注入 fail-closed 全过；`p_old = 0.10` 下 `q = 0.02` 时 `2b+1` (`0.8030`) 显著胜 `3b` (`0.7370`, `p_holm = 7.29e-45`)，`q = 0.10` 时双单侧 TOST 等效成立（`0.73325 vs 0.73525`, `max_p = 0.00141 < 0.05`），`q = 0.25` 时 `3b` (`0.72125`) 显著胜 `2b+1` (`0.5995`, `p_holm = 2.53e-57`)，软档案 MRC 严格隔离，已就绪待真实有线 SDR 硬件接入。
 
 ---
 
