@@ -53,10 +53,6 @@ def strict_json(text):
     return json.loads(text, object_pairs_hook=keys, parse_constant=bad)
 
 
-def rows(path):
-    return [strict_json(x) for x in Path(path).read_text(encoding="utf-8").splitlines()]
-
-
 def exact_fields(r, names):
     return type(r) is dict and set(r) == set(names)
 
@@ -219,12 +215,12 @@ def admit(receipt):
     return {"status":"ATTESTATIONS_PRESENT_UNVERIFIED", "do_not_auto_run":True}
 
 
-def receipt_matches(path, digest):
+def receipt_matches(path, digest, kind):
     require(type(digest) is str and SHA.fullmatch(digest) is not None,
-            "use custodian's SHA256 of closed prediction bytes")
+            "use custodian's SHA256 for " + kind)
     data = Path(path).read_bytes()
     require(hashlib.sha256(data).hexdigest() == digest,
-            "prediction tape differs from closed receipt")
+            "bytes differ from custodian receipt for " + kind)
     return [strict_json(row) for row in data.decode("utf-8").splitlines()]
 
 
@@ -319,6 +315,7 @@ def main():
     s.add_argument("truth_jsonl")
     s.add_argument("predictions_jsonl")
     s.add_argument("--closed-prediction-sha256", required=True)
+    s.add_argument("--prelocked-truth-sha256", required=True)
     args = parser.parse_args()
     if args.verb == "self-test":
         unittest.main(argv=[sys.argv[0]], verbosity=2)
@@ -331,8 +328,11 @@ def main():
         elif args.verb == "admit":
             result = admit(strict_json(Path(args.receipt).read_text(encoding="utf-8")))
         else:
-            preds = receipt_matches(args.predictions_jsonl, args.closed_prediction_sha256)
-            result = score(rows(args.truth_jsonl), preds)
+            preds = receipt_matches(args.predictions_jsonl, args.closed_prediction_sha256,
+                                    "closed predictions")
+            truth = receipt_matches(args.truth_jsonl, args.prelocked_truth_sha256,
+                                    "prelocked truth/roster")
+            result = score(truth, preds)
         print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     except (ValueError,OSError,TypeError) as exc:
         print(json.dumps({"status":"BLOCKED","reason":str(exc)}))
