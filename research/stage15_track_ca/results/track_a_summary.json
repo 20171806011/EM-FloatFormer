@@ -1,0 +1,1114 @@
+{
+  "engineered_4arm_calibration": {
+    "calibration_assertions_passed": true,
+    "scenarios": {
+      "blocks_only": {
+        "A_raw": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.332895894372367,
+            2.663530072207022
+          ],
+          "nearest_foil_peak_range": [
+            3.9929432166342,
+            4.01739188011512
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "B_gain": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.3331194987334587,
+            2.6649598277486013
+          ],
+          "nearest_foil_peak_range": [
+            3.9936109305412995,
+            4.020031359167616
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "C_gain_blocks": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.16583203880805922,
+            0.16765104652767218
+          ],
+          "nearest_foil_peak_range": [
+            1.9948689992304742,
+            2.015659995713862
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        },
+        "D_gain_blocks_phase": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.15839391048452087,
+            0.16013417535832275
+          ],
+          "nearest_foil_peak_range": [
+            1.8143369548084458,
+            1.835865323073755
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        }
+      },
+      "clean": {
+        "A_raw": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.16580335291266826,
+            0.1675553392829896
+          ],
+          "nearest_foil_peak_range": [
+            1.9932849412479894,
+            2.015573792353113
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        },
+        "B_gain": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.16583203880805922,
+            0.16765104652767218
+          ],
+          "nearest_foil_peak_range": [
+            1.9948689992304742,
+            2.015659995713862
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        },
+        "C_gain_blocks": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.16583203880805922,
+            0.16765104652767218
+          ],
+          "nearest_foil_peak_range": [
+            1.9948689992304742,
+            2.015659995713862
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        },
+        "D_gain_blocks_phase": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.15839391048452087,
+            0.16013417535832275
+          ],
+          "nearest_foil_peak_range": [
+            1.8143369548084458,
+            1.835865323073755
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        }
+      },
+      "gain_only": {
+        "A_raw": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.38033787575636,
+            1.6011999450053072
+          ],
+          "nearest_foil_peak_range": [
+            3.742485202173526,
+            6.381896516505719
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "B_gain": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.16583203880805922,
+            0.16765104652767218
+          ],
+          "nearest_foil_peak_range": [
+            1.9948689992304736,
+            2.015659995713861
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        },
+        "C_gain_blocks": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.16583203880805922,
+            0.16765104652767218
+          ],
+          "nearest_foil_peak_range": [
+            1.9948689992304736,
+            2.015659995713861
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        },
+        "D_gain_blocks_phase": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.1583939104845209,
+            0.16013417535832272
+          ],
+          "nearest_foil_peak_range": [
+            1.8143369548084458,
+            1.835865323073755
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        }
+      },
+      "joint": {
+        "A_raw": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            2.895328004327521,
+            4.623242802866582
+          ],
+          "nearest_foil_peak_range": [
+            3.7857422294178145,
+            6.384634106027814
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "B_gain": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.3350401722513991,
+            2.167175810695408
+          ],
+          "nearest_foil_peak_range": [
+            2.0160410815146266,
+            4.0221591485214185
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "C_gain_blocks": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.8317479813636506,
+            2.168077822486245
+          ],
+          "nearest_foil_peak_range": [
+            2.0102972317488503,
+            4.021116326549306
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "D_gain_blocks_phase": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.1583939104845209,
+            0.16013417535832272
+          ],
+          "nearest_foil_peak_range": [
+            1.8143369548084458,
+            1.835865323073755
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        }
+      },
+      "joint_weak_edits": {
+        "A_raw": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            2.6876034602582,
+            4.194703660482024
+          ],
+          "nearest_foil_peak_range": [
+            3.7857422294178145,
+            6.375199600034073
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "B_gain": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.342498636663259,
+            2.057970860942211
+          ],
+          "nearest_foil_peak_range": [
+            2.1743842513691956,
+            4.346874571377852
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "C_gain_blocks": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.9797549254837545,
+            2.019563156264607
+          ],
+          "nearest_foil_peak_range": [
+            2.172998560445978,
+            2.1756642421692862
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "D_gain_blocks_phase": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 0,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.018085258371321508,
+            0.018698420912415314
+          ],
+          "nearest_foil_peak_range": [
+            0.21712993009319922,
+            0.22473292973535341
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        }
+      },
+      "phase_only": {
+        "A_raw": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.8309788113254741,
+            2.1682684176598612
+          ],
+          "nearest_foil_peak_range": [
+            2.0091735627879266,
+            4.021467780312065
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "B_gain": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.8317479813636506,
+            2.168077822486245
+          ],
+          "nearest_foil_peak_range": [
+            2.0102972317488503,
+            4.021116326549304
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "C_gain_blocks": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 0,
+            "P_n": 24,
+            "Q_correct": 0,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            1.8317479813636506,
+            2.168077822486245
+          ],
+          "nearest_foil_peak_range": [
+            2.0102972317488503,
+            4.021116326549304
+          ],
+          "root_n": 4,
+          "strict_core": 0
+        },
+        "D_gain_blocks_phase": {
+          "counts": {
+            "IID_correct": 24,
+            "IID_n": 24,
+            "P_correct": 24,
+            "P_n": 24,
+            "Q_correct": 24,
+            "Q_n": 24,
+            "near_correct": 24,
+            "near_n": 24
+          },
+          "nearest_foil_mean_range": [
+            0.15839391048452087,
+            0.16013417535832275
+          ],
+          "nearest_foil_peak_range": [
+            1.8143369548084458,
+            1.835865323073755
+          ],
+          "root_n": 4,
+          "strict_core": 4
+        }
+      }
+    },
+    "scope": "synthetic_calibration_stdlib_sanity"
+  },
+  "frozen_private_checkpoint_adapter": {
+    "gpu_cu_spent": 0.0,
+    "new_training_steps": 0,
+    "reason": "No authorized private V49/V50 frozen checkpoint and paired panel supplied; cold weights are never substituted.",
+    "status": "BLOCKED_NO_PRIVATE_CHECKPOINT"
+  },
+  "gpu_cu_spent": 0.0,
+  "grad_and_algebra_checks": {
+    "V49_jacobian": {
+      "alpha_0p13_quadratic_logit_scaling_err": 3.637978807091713e-10,
+      "masked_bias_grad_exact_zero": null,
+      "max_gradient_residual": 1.4901161193847656e-08,
+      "parameter_count": 59569,
+      "variant": "V49_unmasked"
+    },
+    "V50_jacobian": {
+      "alpha_0p13_quadratic_logit_scaling_err": 3.637978807091713e-10,
+      "masked_bias_grad_exact_zero": true,
+      "max_gradient_residual": 1.4901161193847656e-08,
+      "parameter_count": 59569,
+      "variant": "V50_masked"
+    },
+    "algebraic_obstructions": {
+      "aperiodic_autocorrelation_collision": {
+        "c4_orbit_min_hamming_dist": 2,
+        "max_abs_autocorr_diff": 0.0
+      },
+      "global_vs_per_block_c4": {
+        "a_phase_idx": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "b_phase_idx": [
+          0,
+          1,
+          3,
+          0
+        ],
+        "global_c4_min_edit": 2,
+        "per_block_min_edit_sum": 0,
+        "two_block_scalar_folding_xor_infeasible": true
+      },
+      "tanh_projection_algebra": {
+        "naive_plane_rotation_commutator": 0.018506720662117004,
+        "single_active_left_inverse_max_err": 1.9337924234141823e-08,
+        "symmetric_mixture_zero_collision_exact": true
+      }
+    },
+    "balanced_loss_origin": {
+      "balanced_ray_L_c_c_0": [
+        {
+          "c": -0.001,
+          "ce_deriv": -0.00022235512733459473,
+          "half_hinge_deriv": -0.5,
+          "total_deriv": -0.500222384929657
+        },
+        {
+          "c": 0.0,
+          "ce_deriv": -4.470348358154297e-08,
+          "half_hinge_deriv": 0.0,
+          "total_deriv": 0.0
+        },
+        {
+          "c": 0.001,
+          "ce_deriv": 0.000222131609916687,
+          "half_hinge_deriv": 0.5,
+          "total_deriv": 0.5002221465110779
+        }
+      ],
+      "origin_c0_is_1d_minimum": true
+    }
+  },
+  "host_3stage_archived_v41_v48_audit": {
+    "consolidated_verdict": "Across V41\u2013V48, grammar/format (V48 12/12 legal) and table lookup (V47 8/8 forced full address) are NOT the sole blocker: the 345-step 0.5B checkpoint exhibits substantive dual-slot binding and near-foil verification collapse (even on clean symbols P=6/6, Q=0/6 and text strict groups 6/64).",
+    "rounds": {
+      "V41_frozen_0p5b_text_only": {
+        "diagnosis": "Frozen Qwen2.5-0.5B base fails even 6-letter text Edit-1 rejection (always YES) and tuple grammar.",
+        "stage1_presence": {
+          "absent_YES_false_admit": [
+            1024,
+            1024
+          ],
+          "strict_roots": [
+            0,
+            64
+          ],
+          "true_YES": [
+            1024,
+            1024
+          ]
+        },
+        "stage3_address": {
+          "A2_valid_tuples": [
+            0,
+            2048
+          ]
+        }
+      },
+      "V42_ft345_0p5b_text_vs_iq": {
+        "diagnosis": "Even text strict groups reached only 6/64 after 345 steps; I/Q path collapsed to PRESENT R26 default on zeroed inputs.",
+        "iq_path": {
+          "strict_groups_9cond": [
+            0,
+            32
+          ],
+          "true_loc": [
+            837,
+            4608
+          ],
+          "zeroed_input_present_R26": [
+            576,
+            576
+          ]
+        },
+        "text_control": {
+          "A1_cell": [
+            2046,
+            2048
+          ],
+          "A1_strict_groups": [
+            6,
+            64
+          ],
+          "A2_cell": [
+            1806,
+            2048
+          ],
+          "A2_malformed": 239
+        }
+      },
+      "V45_ft345_0p5b_translated_panel": {
+        "diagnosis": "Information preserved at connector boundary; host emits coarse order labels (R26=early / R41=late) instead of physical coordinates.",
+        "external_fp32_witness": {
+          "exact_13bin_shift": [
+            576,
+            576
+          ],
+          "overall": [
+            1836,
+            1836
+          ],
+          "strict_roots": [
+            18,
+            18
+          ]
+        },
+        "host_after_345": {
+          "A1_strict_tetrads": [
+            12,
+            432
+          ],
+          "A2_true_physical_loc": [
+            24,
+            864
+          ],
+          "paired_translation": [
+            0,
+            576
+          ],
+          "strict_roots": [
+            0,
+            18
+          ]
+        }
+      },
+      "V46_ft345_0p5b_distance_and_table": {
+        "diagnosis": "Moving H 88 tokens nearer does not improve binding; explicit table lifts forced-slot nonempty address from 0/12 to 6/12.",
+        "distance_intervention_far_near_clear": {
+          "denominator": 18,
+          "root1": [
+            6,
+            6,
+            6
+          ],
+          "root2": [
+            6,
+            6,
+            6
+          ]
+        },
+        "forced_slot_address": {
+          "nonempty_without_vs_with": [
+            0,
+            6
+          ],
+          "with_two_candidate_table": [
+            12,
+            18
+          ],
+          "without_table": [
+            6,
+            18
+          ]
+        }
+      },
+      "V47_ft345_0p5b_clean_symbol_and_dual_table": {
+        "blind_iq_both_formats": {
+          "full_legal": [
+            0,
+            6
+          ],
+          "posthoc_binary_yes_no": [
+            2,
+            6
+          ],
+          "short_legal": [
+            0,
+            6
+          ]
+        },
+        "diagnosis": "Clean-symbol oracle hits exact single-slot ceiling (Q=0/6), proving binding failure is NOT solely continuous-waveform loss; forced full-address reading works (8/8).",
+        "forced_slot_orthogonal_tables": {
+          "full_address": [
+            8,
+            8
+          ],
+          "short_code_legal": [
+            0,
+            8
+          ]
+        },
+        "privileged_clean_symbols_root1": {
+          "ABSENT": [
+            6,
+            6
+          ],
+          "P": [
+            6,
+            6
+          ],
+          "Q": [
+            0,
+            6
+          ],
+          "total": [
+            12,
+            18
+          ]
+        }
+      },
+      "V48_ft345_0p5b_single_slot_binary_yes_no": {
+        "diagnosis": "Decoupling into simple single-slot YES/NO yields 100% legal grammar (12/12) but total constant-NO collapse -> confirms substantive binding failure, not output syntax.",
+        "stage1_presence": {
+          "absent_pairs": [
+            2,
+            2
+          ],
+          "legal": [
+            12,
+            12
+          ],
+          "positive_slot_hits": [
+            0,
+            4
+          ],
+          "raw_NO": [
+            12,
+            12
+          ],
+          "true_ref_swaps": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    "scope": "retrospective_public_aggregates_only_no_private_weights",
+    "source_commits": {
+      "V41": "00c7d0ce",
+      "V42_V43": "3f92f6c5",
+      "V44_V48": "81475836"
+    }
+  },
+  "new_training_steps": 0,
+  "suite": "stage15_track_a_reduced_zero_training_diagnostics",
+  "upstream_192sym_4arm_diagnostic": {
+    "by_snr": {
+      "snr_20db": {
+        "arms": {
+          "A_raw": {
+            "iid_foil_rejected_at_tau_iid": [
+              0,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 0.05539209467229258,
+            "mean_mse_pos_max_vs_near_min": [
+              0.06371523989759284,
+              0.05585857622969679
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              48,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              0,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              47,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              0.13504367103917336,
+              0.1235921624089811
+            ],
+            "strict_core_roots": [
+              0,
+              8
+            ]
+          },
+          "B_gain": {
+            "iid_foil_rejected_at_tau_iid": [
+              48,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 1.7929204814265767,
+            "mean_mse_pos_max_vs_near_min": [
+              2.104434501881792,
+              1.8197157814440132
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              48,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              0,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              46,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              4.6900014868058335,
+              4.271388812785304
+            ],
+            "strict_core_roots": [
+              0,
+              8
+            ]
+          },
+          "C_gain_blocks": {
+            "iid_foil_rejected_at_tau_iid": [
+              48,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 1.8311362416842265,
+            "mean_mse_pos_max_vs_near_min": [
+              3.9762329592741037,
+              1.9661766468887159
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              48,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              0,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              41,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              4.665033461484624,
+              2.2648248892193568
+            ],
+            "strict_core_roots": [
+              0,
+              8
+            ]
+          },
+          "D_gain_blocks_phase": {
+            "iid_foil_rejected_at_tau_iid": [
+              48,
+              48
+            ],
+            "mean_mse_common_separable": true,
+            "mean_mse_iid_min": 1.7009208650480747,
+            "mean_mse_pos_max_vs_near_min": [
+              0.0055330307029188034,
+              0.023423346573232872
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              48,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              96,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              96,
+              96
+            ],
+            "readonly_top2_common_separable": true,
+            "readonly_top2_pos_max_vs_near_min": [
+              0.04182997816532152,
+              1.769269079444936
+            ],
+            "strict_core_roots": [
+              8,
+              8
+            ]
+          }
+        },
+        "expected_same_mean_mse": 0.004987531172069826,
+        "preregistered_tau_mean_edit2": 0.015387531172069827,
+        "preregistered_tau_mean_iid": 0.5,
+        "roots": 8,
+        "snr_db": 20.0
+      },
+      "snr_8db": {
+        "arms": {
+          "A_raw": {
+            "iid_foil_rejected_at_tau_iid": [
+              0,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 0.059369229007467085,
+            "mean_mse_pos_max_vs_near_min": [
+              0.0668849143268919,
+              0.057896227223003666
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              0,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              47,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              47,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              0.19849630258944223,
+              0.14486865544529617
+            ],
+            "strict_core_roots": [
+              0,
+              8
+            ]
+          },
+          "B_gain": {
+            "iid_foil_rejected_at_tau_iid": [
+              48,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 1.881806598124984,
+            "mean_mse_pos_max_vs_near_min": [
+              2.1248341350076982,
+              1.8525041059073424
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              48,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              0,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              49,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              6.496365433415497,
+              4.696233664716928
+            ],
+            "strict_core_roots": [
+              0,
+              8
+            ]
+          },
+          "C_gain_blocks": {
+            "iid_foil_rejected_at_tau_iid": [
+              48,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 1.7751371062748713,
+            "mean_mse_pos_max_vs_near_min": [
+              2.0863836375058287,
+              1.907599282661214
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              48,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              0,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              49,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              4.628987607325536,
+              3.239115630105909
+            ],
+            "strict_core_roots": [
+              0,
+              8
+            ]
+          },
+          "D_gain_blocks_phase": {
+            "iid_foil_rejected_at_tau_iid": [
+              48,
+              48
+            ],
+            "mean_mse_common_separable": false,
+            "mean_mse_iid_min": 1.762522875199618,
+            "mean_mse_pos_max_vs_near_min": [
+              0.08911058676206189,
+              0.08355391481600877
+            ],
+            "near_foil_rejected_at_tau_edit2": [
+              44,
+              48
+            ],
+            "positive_accepted_at_tau_edit2": [
+              94,
+              96
+            ],
+            "positive_slot_rank_correct": [
+              95,
+              96
+            ],
+            "readonly_top2_common_separable": false,
+            "readonly_top2_pos_max_vs_near_min": [
+              1.5486255602578418,
+              1.0255428562905298
+            ],
+            "strict_core_roots": [
+              3,
+              8
+            ]
+          }
+        },
+        "expected_same_mean_mse": 0.07622446858891713,
+        "preregistered_tau_mean_edit2": 0.08662446858891712,
+        "preregistered_tau_mean_iid": 0.5,
+        "roots": 8,
+        "snr_db": 8.0
+      }
+    },
+    "note": "Operates on explicit 12x16 complex baseband blocks (upstream of 0.13*tanh 83->896 projection) to isolate gain, block alignment, global C4 phase, and mean-vs-sparse Edit-2 dilution.",
+    "scope": "upstream_soft_192sym_assisted_diagnostic_zero_training"
+  },
+  "zero_gpu_zero_training": true
+}

@@ -53,9 +53,12 @@
 - **Zenodo 预印本暂存与发布**：[`origin/publication/zenodo-reversible-clock-20261214`](https://github.com/20171806011/EM-FloatFormer/tree/ccd53774)（`ccd53774`）暂存 [`papers/reversible-clock/retention-recomputation.pdf`](https://github.com/20171806011/EM-FloatFormer/blob/ccd53774/papers/reversible-clock/retention-recomputation.pdf)；作者已于 **2026-12-16** 完成 Zenodo 预印本发布。
 - **后续理论分支群**：`2026-12-14` 至 `2026-12-15` 新增 **22** 条 `origin/research/lv5-*-dec14/dec15` 理论分支（18 条 `dec14` + 4 条 `dec15`，详见 [报告与取证总索引](reports/INDEX.md)）。
 
-### 4. 当前在研动作
+### 4. Stage 15 Track C + 缩小的 A 落地与联席复盘收官（2026-12-16，零 GPU / 零新训）
 
-- 已同步向云端 Dot2API（Astra 6.3 `persistent` 模式）派发 **V42–V50 `Qwen2.5-0.5B` 晚参考绑定失败根因联席深度尸检**，聚焦冻结投影可逆性与端到端宿主/小比较器表征—优化鸿沟的机理拆解。
+- **云端 Dot2API × 5 位 GPT-6.3 Astra `persistent` 联席复盘**：已于新分支 [`research/dec16-dot-v42-v50-0p5b-postmortem`](https://github.com/20171806011/EM-FloatFormer/tree/research/dec16-dot-v42-v50-0p5b-postmortem/research/dec16-dot-v42-v50-0p5b-postmortem)（`8ddcbbf5`）完成对 V42–V50 的第一性原理尸检，裁决现有实现 `NO_GO`（但不支持“0.5B 普遍不可能”），推荐**先落地 C（双试卷分级 + LV5 桥）+ 缩小的 A（零新增训练同输入诊断）**。
+- **本地完整落地 [`research/stage15_track_ca/`](../research/stage15_track_ca/README.md)**（`0 CU`、零新训、零私有权重替代）：
+  - **Track C（双试卷强制隔离 + LV5 受控射频桥）**：[results/track_c_summary.json](../research/stage15_track_ca/results/track_c_summary.json) — Exam 1 码字压力测试独立 C4 见证 `18/18` 根（`324/324` 核心、`108/108` Edit-2 拒假、`36/36` 精确 `+13` 格平移、`min |log BF| = 19.47`）；Exam 2 物理感知与反事实参考 `24/24` 根（含 `24/24` C5 相干翻转与精确纯功率碰撞及 `3/3` 不可辨识诚实拒答）；LV5 桥精确复核 `6/6` 有理数锚点（`q* = 89/180`）并在 12,000 次受控 BPSK 射频仿真上验证独立重发 vs 回放陷阱、跨载波共模干扰破坏 i.i.d. 与阈后 `J = 0` 断裂。
+  - **缩小的 Track A（零训练四臂 + 宿主三段解耦 + 梯度/代数反例）**：[results/track_a_summary.json](../research/stage15_track_ca/results/track_a_summary.json) — 复现 4 臂校准隔离并在 192-symbol（12×16 QPSK）上游软特征上实证 **`20 dB` 下 D 臂达 `8/8` 严过（A/B/C 均 `0/8`），而 `8 dB` 下 D 臂虽恢复 `95/96` 槽排序与 `48/48` IID 拒假但 Edit-2 严格根骤降至 `3/8`**（直击 8 dB Edit-2 需要离散星座精确似然比的物理边界）；内置冻结私有检查点只读适配器（无授权私有文件时严守 `BLOCKED_NO_PRIVATE_CHECKPOINT`）、宿主三段解耦分类器及 5 项 autograd/代数反例验证（`max_grad_res = 1.49e-8`）。
 
 ---
 

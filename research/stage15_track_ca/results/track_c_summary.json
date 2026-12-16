@@ -1,0 +1,258 @@
+{
+  "cross_exam_substitution_prohibited": true,
+  "pooled_score_prohibited": true,
+  "segregated_tracks": [
+    "exam1_codeword_stress",
+    "exam2_physical_inference",
+    "lv5_rf_budget_bridge"
+  ],
+  "suite": "stage15_track_c_dual_exam_and_lv5_bridge",
+  "verdicts": {
+    "exam1_codeword_stress": {
+      "budget": {
+        "fresh_acquisitions": 1,
+        "gpu_cu_spent": 0.0,
+        "host_family": "external_c4_likelihood_witness_only",
+        "late_query_bytes": 6144,
+        "new_training_steps": 0,
+        "retained_state_bytes": 65536
+      },
+      "caveats": [
+        "Exam 1 is a coherent codeword identity / Edit-2 stress test, NOT the sole definition of RF understanding.",
+        "Witness pass proves physical identifiability at the raw baseband boundary; learned_host_evaluated=False (strict_pass_roots=0).",
+        "Synthetic AWGN baseband simulation; no measured field RF reliability claim."
+      ],
+      "exam": "exam1_codeword_stress",
+      "independent_roots": 18,
+      "metrics": {
+        "learned_host_evaluated": false,
+        "per_condition": {
+          "clock10_sps10": {
+            "iid_n": 18,
+            "iid_rejected": 18,
+            "near_n": 18,
+            "near_rejected": 18,
+            "roots": 3,
+            "witness_strict": 3
+          },
+          "clock12_sps12": {
+            "iid_n": 18,
+            "iid_rejected": 18,
+            "near_n": 18,
+            "near_rejected": 18,
+            "roots": 3,
+            "witness_strict": 3
+          },
+          "clock6_sps6": {
+            "iid_n": 18,
+            "iid_rejected": 18,
+            "near_n": 18,
+            "near_rejected": 18,
+            "roots": 3,
+            "witness_strict": 3
+          },
+          "clock8_sps8": {
+            "iid_n": 18,
+            "iid_rejected": 18,
+            "near_n": 18,
+            "near_rejected": 18,
+            "roots": 3,
+            "witness_strict": 3
+          },
+          "flat20_sps4": {
+            "iid_n": 18,
+            "iid_rejected": 18,
+            "near_n": 18,
+            "near_rejected": 18,
+            "roots": 3,
+            "witness_strict": 3
+          },
+          "flat8_sps4": {
+            "iid_n": 18,
+            "iid_rejected": 18,
+            "near_n": 18,
+            "near_rejected": 18,
+            "roots": 3,
+            "witness_strict": 3
+          }
+        },
+        "witness_counts": {
+          "P_correct": 108,
+          "P_n": 108,
+          "Q_correct": 108,
+          "Q_n": 108,
+          "core_correct": 324,
+          "core_queries": 324,
+          "iid_foil_n": 108,
+          "iid_foil_rejected": 108,
+          "near_foil_n": 108,
+          "near_foil_rejected": 108,
+          "swap_pairs_both_correct": 108,
+          "swap_pairs_n": 108,
+          "translation_exact_13bin_correct": 36,
+          "translation_pairs_n": 36
+        },
+        "witness_min_abs_log_bf": 19.46912096273246
+      },
+      "scope": "controlled_baseband_sim",
+      "strict_pass_roots": 0,
+      "witness_pass_roots": 18
+    },
+    "exam2_physical_inference": {
+      "budget": {
+        "fresh_acquisitions": 0,
+        "gpu_cu_spent": 0.0,
+        "host_family": "analytical_physical_reference_only",
+        "late_query_bytes": 0,
+        "new_training_steps": 0,
+        "retained_state_bytes": 65536
+      },
+      "caveats": [
+        "Exam 2 measures continuous physical estimation, counterfactual equivariance, and honest abstention.",
+        "Passing Exam 2 does NOT imply passing Exam 1 Edit-2 codeword rejection.",
+        "Synthetic AWGN simulation; real public RF captures (CTTC/CAMRAS/LoRadar) are a separate downstream gate."
+      ],
+      "exam": "exam2_physical_inference",
+      "independent_roots": 24,
+      "metrics": {
+        "amplitude_counterfactual_ok": [
+          24,
+          24
+        ],
+        "amplitude_max_abs_err_db": 0.5038886371433984,
+        "c5_coherent_phase_flip_ok": [
+          24,
+          24
+        ],
+        "c5_power_only_exact_collisions": [
+          24,
+          24
+        ],
+        "delay_max_abs_err_samples": 0,
+        "delay_shift_ok": [
+          24,
+          24
+        ],
+        "identifiability_abstain_oracle": [
+          3,
+          3
+        ],
+        "identifiability_solvable_oracle": [
+          4,
+          4
+        ],
+        "learned_host_evaluated": false,
+        "signed_cfo_flip_ok": [
+          24,
+          24
+        ],
+        "signed_cfo_max_abs_err_cyc": 0.0004320026545102801,
+        "snr_db": 15.0
+      },
+      "scope": "controlled_baseband_sim",
+      "strict_pass_roots": 0,
+      "witness_pass_roots": 24
+    },
+    "lv5_rf_budget_bridge": {
+      "budget": {
+        "fresh_acquisitions": 1,
+        "gpu_cu_spent": 0.0,
+        "host_family": "lv5_exact_controller_on_bpsk_sim",
+        "late_query_bytes": 1,
+        "new_training_steps": 0,
+        "retained_state_bytes": 1
+      },
+      "caveats": [
+        "Exact rational anchor table matches LV5 noisy-late-read certificate with zero float tolerance.",
+        "Demonstrates both genuine fresh-TX diversity vs replay trap (temporal_corr=0 vs 1) and i.i.d. violation under cross-carrier common-mode interference (0.95).",
+        "Simulated baseband BPSK; NOT a hardware SDR joule or field-RF reliability measurement."
+      ],
+      "exam": "lv5_rf_budget_bridge",
+      "independent_roots": 6,
+      "metrics": {
+        "bridge_checks_passed": true,
+        "controlled_bpsk_bench": {
+          "r0_no_reread_B2": {
+            "J_emp": 0.4098333333333333,
+            "M_emp": 0.6675,
+            "coord_a_acc": 0.9048333333333334,
+            "n_trials": 12000
+          },
+          "r1_cross_carrier_common_mode_0p95_q0p1": {
+            "J_emp": 0.75525,
+            "M_emp": 0.854875,
+            "coord_a_acc": 0.904,
+            "n_trials": 12000
+          },
+          "r1_independent_fresh_tx_q0p1": {
+            "J_emp": 0.7260833333333333,
+            "M_emp": 0.8532291666666667,
+            "coord_a_acc": 0.8980833333333333,
+            "n_trials": 12000
+          },
+          "r1_post_cutoff_q0p495_joint_opt": {
+            "J_emp": 0.41083333333333333,
+            "M_emp": 0.6780625,
+            "coord_a_acc": 0.901,
+            "n_trials": 12000
+          },
+          "r1_post_cutoff_q0p495_marginal_opt": {
+            "J_emp": 0.0,
+            "M_emp": 0.6776458333333333,
+            "coord_a_acc": 0.9015833333333333,
+            "n_trials": 12000
+          },
+          "same_coord_a_mrc_independent_fresh_tx": {
+            "J_emp": 0.7784166666666666,
+            "M_emp": 0.8841458333333333,
+            "coord_a_acc": 0.9629166666666666,
+            "n_trials": 12000
+          },
+          "same_coord_a_mrc_literal_replay_trap": {
+            "J_emp": 0.7244166666666667,
+            "M_emp": 0.8521875,
+            "coord_a_acc": 0.8966666666666666,
+            "n_trials": 12000
+          }
+        },
+        "exact_rational_anchors": {
+          "0": {
+            "J_M": "81/100",
+            "J_star": "81/100",
+            "M_star": "361/400"
+          },
+          "1/10": {
+            "J_M": "729/1000",
+            "J_star": "729/1000",
+            "M_star": "171/200"
+          },
+          "1/2": {
+            "J_M": "0",
+            "J_star": "81/200",
+            "M_star": "271/400"
+          },
+          "2/5": {
+            "J_M": "243/500",
+            "J_star": "243/500",
+            "M_star": "18/25"
+          },
+          "89/180": {
+            "J_M": "819/2000",
+            "J_star": "819/2000",
+            "M_star": "271/400"
+          },
+          "99/200": {
+            "J_M": "0",
+            "J_star": "8181/20000",
+            "M_star": "271/400"
+          }
+        },
+        "q_star_exact": "89/180"
+      },
+      "scope": "controlled_baseband_sim",
+      "strict_pass_roots": 6,
+      "witness_pass_roots": 6
+    }
+  },
+  "zero_gpu_zero_training": true
+}
