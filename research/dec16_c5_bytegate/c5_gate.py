@@ -76,6 +76,8 @@ def pack_iq(values):
 
 def unpack_iq(raw):
     require(0 < len(raw) <= MAX_IQ_BYTES and len(raw) % 8 == 0, "bad IQ32 length")
+    require(not any(x == 0x80000000 for (x,) in struct.iter_unpack("<I", raw)),
+            "noncanonical negative zero in delivered IQ")
     vals = list(struct.iter_unpack("<ff", raw))
     require(all(math.isfinite(a) and math.isfinite(b) for a, b in vals), "nonfinite IQ")
     return vals
@@ -260,6 +262,8 @@ class Checks(unittest.TestCase):
         self.assertEqual(pack_iq([(-0.0,0.0)]),b"\x00"*8)
         with self.assertRaises(Blocked):
             p32(b"\x00"*7)
+        with self.assertRaises(Blocked):
+            p32(struct.pack("<ff", -0.0, 0.0))
         with self.assertRaises(Blocked):
             p32(struct.pack("<ff", float("nan"), 1))
         with self.assertRaises(Blocked):
