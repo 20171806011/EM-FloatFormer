@@ -1,0 +1,65 @@
+{
+  "blind": {
+    "permutation": {},
+    "raw_support": {
+      "full": {
+        "NO": 2,
+        "YES": 4
+      },
+      "short": {
+        "NO": 2,
+        "YES": 4
+      }
+    },
+    "scores": {
+      "full": {
+        "absent_correct": 0,
+        "absent_n": 2,
+        "invalid": 6,
+        "n": 6
+      },
+      "short": {
+        "absent_correct": 0,
+        "absent_n": 2,
+        "invalid": 6,
+        "n": 6
+      }
+    }
+  },
+  "forced": {
+    "permutation": {
+      "full": {
+        "code_flip_answer_changed": 0,
+        "code_flip_valid_pairs": 4,
+        "slot_flip_answer_changed": 4,
+        "slot_flip_valid_pairs": 4
+      },
+      "short": {
+        "code_flip_answer_changed": 0,
+        "code_flip_valid_pairs": 0,
+        "slot_flip_answer_changed": 0,
+        "slot_flip_valid_pairs": 0
+      }
+    },
+    "raw_support": {
+      "full": {
+        "R14": 4,
+        "R40": 4
+      },
+      "short": {
+        "R14": 4,
+        "R40": 4
+      }
+    },
+    "scores": {
+      "full": {
+        "correct": 8,
+        "n": 8
+      },
+      "short": {
+        "invalid": 8,
+        "n": 8
+      }
+    }
+  }
+}

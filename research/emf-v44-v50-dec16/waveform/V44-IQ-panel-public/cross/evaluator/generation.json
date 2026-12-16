@@ -1,0 +1,8 @@
+{
+  "design": "matched counterfactual; no redraws",
+  "independent_mothers": 72,
+  "n": 2304,
+  "np": "2.3.5",
+  "reused_exact_raw_pairs": 576,
+  "union_raw_pairs": 2592
+}

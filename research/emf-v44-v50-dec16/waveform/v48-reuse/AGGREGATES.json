@@ -1,0 +1,27 @@
+{
+  "conditional_address_performed": false,
+  "counts": {
+    "absent_cells": 4,
+    "absent_cells_correct": 4,
+    "absent_double_no": 2,
+    "correct": 8,
+    "legal": 12,
+    "pairs_both_correct": 2,
+    "positive_cells": 8,
+    "positive_cells_correct": 4,
+    "raw_NO": 12,
+    "true_refs_both_layouts_correct": 0
+  },
+  "paired_patterns": {
+    "ABSENT": {
+      "NO/NO": 2
+    },
+    "P": {
+      "NO/NO": 2
+    },
+    "Q": {
+      "NO/NO": 2
+    }
+  },
+  "scope": "one reused synthetic root, frozen host and dual slot inquiries; not a field-RF or population result"
+}

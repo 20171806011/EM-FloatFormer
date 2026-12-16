@@ -1,0 +1,4 @@
+EMF/V44/counterfactual/v1
+Separate diagnostic. Same original 72 roots, no new salts for physical generation.
+Each A and B slot takes independently original or two-edit variant; same physical nuisance per identity, identical observed background and main noise before quantization; two physical positions swapped. Four independent late captures fixed across all eight scenes. Each late capture should elicit 2 earlier + 2 later + 4 rejection responses.
+Each of 2304 branches receives one main and one query only. Includes 576 core branches: no pooled denominators. No new threshold, no admission after selection. Fully coupled 32-way failure counts by mother. Independent layout-conditioned wrong mother matched to cell and k. 

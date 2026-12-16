@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "edit2": 864,
+    "iid": 108,
+    "true": 864
+  },
+  "eligible_collision_domains": {
+    "V44": {
+      "codes": 432,
+      "ref": 432,
+      "root": 72,
+      "wave": 576
+    },
+    "additional_legacy_sources": {}
+  },
+  "history_limit": "no per-capture V42 legacy collision claim unless ledger restored",
+  "independent_roots": 18,
+  "k_counts": {
+    "0/0": 5,
+    "0/1": 4,
+    "1/0": 4,
+    "1/1": 5
+  },
+  "mod": "One fixed continuous absolute-time noise per root, originals/edit synthesized with same channel, no retries",
+  "n": 1836,
+  "namespace": "EMF/V45/margin-translation/20261216/v1",
+  "numpy": "2.3.5",
+  "support": {
+    "between_336_local_windows": 224,
+    "exact_overlaps": [
+      6528,
+      4864
+    ],
+    "inter_packet_gap": 896,
+    "min_outside_window_margin": 1088,
+    "regional_margin_336_per_side": 752
+  }
+}

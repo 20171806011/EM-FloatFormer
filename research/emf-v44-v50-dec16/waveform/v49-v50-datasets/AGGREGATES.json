@@ -1,0 +1,39 @@
+{
+  "V49": {
+    "dev_independent_mothers": 18,
+    "dev_questions": 324,
+    "train_independent_mothers": 288,
+    "train_mothers_with_feature_slot_cross_effect": 19,
+    "train_questions": 5184,
+    "true_holdout_generated": 0
+  },
+  "V50": {
+    "dev_independent_mothers": 18,
+    "dev_old_dataset_overlap": {
+      "code": 0,
+      "ref": 0,
+      "root": 0,
+      "wave": 0
+    },
+    "dev_questions": 324,
+    "measured_min_pre_reference_coordinate_separation_samples": [
+      2607.0,
+      2608.0
+    ],
+    "train_mothers_reused": 288,
+    "train_new_mothers": 0,
+    "true_holdout_generated": 0
+  },
+  "conditions": {
+    "clock10": 32,
+    "clock12": 32,
+    "clock6": 32,
+    "clock8": 32,
+    "flat20": 32,
+    "flat8": 32,
+    "offgrid8": 32,
+    "pulse8": 32,
+    "sweep8": 32
+  },
+  "scope": "Dataset generation, label separation, novelty and observed chronology only; no trained weights, prediction tapes or fitted model scores."
+}

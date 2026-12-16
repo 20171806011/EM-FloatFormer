@@ -1,0 +1,117 @@
+{
+  "actual_pre_input_ceilings": [
+    [
+      6,
+      6,
+      12,
+      12
+    ],
+    [
+      6,
+      6,
+      12,
+      12
+    ]
+  ],
+  "address_single_move_exact": 4,
+  "witnesses": {
+    "compact": {
+      "address_layouts_correct": 6,
+      "content": {
+        "ABSENT_correct": 12,
+        "ABSENT_n": 12,
+        "P_correct": 12,
+        "P_n": 12,
+        "Q_correct": 12,
+        "Q_n": 12,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      },
+      "noise_main": {
+        "ABSENT_correct": 36,
+        "ABSENT_n": 36,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      },
+      "wrong_mother": {
+        "ABSENT_correct": 36,
+        "ABSENT_n": 36,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      }
+    },
+    "post_projection": {
+      "address_layouts_correct": 6,
+      "content": {
+        "ABSENT_correct": 12,
+        "ABSENT_n": 12,
+        "P_correct": 12,
+        "P_n": 12,
+        "Q_correct": 12,
+        "Q_n": 12,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      }
+    },
+    "pre": {
+      "address_layouts_correct": 6,
+      "content": {
+        "ABSENT_correct": 12,
+        "ABSENT_n": 12,
+        "P_correct": 12,
+        "P_n": 12,
+        "Q_correct": 12,
+        "Q_n": 12,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      },
+      "noise_main": {
+        "ABSENT_correct": 36,
+        "ABSENT_n": 36,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      },
+      "wrong_mother": {
+        "ABSENT_correct": 36,
+        "ABSENT_n": 36,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      }
+    },
+    "raw": {
+      "address_layouts_correct": 6,
+      "content": {
+        "ABSENT_correct": 12,
+        "ABSENT_n": 12,
+        "P_correct": 12,
+        "P_n": 12,
+        "Q_correct": 12,
+        "Q_n": 12,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      },
+      "noise_main": {
+        "ABSENT_correct": 36,
+        "ABSENT_n": 36,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      },
+      "wrong_mother": {
+        "ABSENT_correct": 36,
+        "ABSENT_n": 36,
+        "correct": 36,
+        "invalid": 0,
+        "rows": 36
+      }
+    }
+  }
+}

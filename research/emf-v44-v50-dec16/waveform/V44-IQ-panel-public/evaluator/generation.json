@@ -1,0 +1,34 @@
+{
+  "historical_check": "verified",
+  "historical_uniques": {
+    "codes": 53390,
+    "ref": 46260,
+    "wave": 17712
+  },
+  "legacy": {
+    "held": {
+      "codes": 3456,
+      "ref": 4032,
+      "wave": 1152
+    },
+    "legacy": {
+      "codes": 8120,
+      "ref": 0,
+      "wave": 0
+    },
+    "train": {
+      "codes": 41814,
+      "ref": 42228,
+      "wave": 16560
+    }
+  },
+  "main_packets": 144,
+  "n": 864,
+  "new_uniques": {
+    "codes": 432,
+    "ref": 432,
+    "wave": 144
+  },
+  "np": "2.3.5",
+  "sampling": "no retries; V39 mothers with fresh salt, randomized complete packet relocation"
+}

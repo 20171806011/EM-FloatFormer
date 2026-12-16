@@ -1,0 +1,89 @@
+{
+  "C_groups": 6,
+  "C_multiplicity": 6,
+  "actual_calls": 78,
+  "exact_H_R_pairs": 36,
+  "expanded": 108,
+  "gate": {
+    "authorize_precommitted_closed_loop": false,
+    "clean": true,
+    "clock": false,
+    "far": false,
+    "far_low": true,
+    "near": false,
+    "paired_near_rescue": false,
+    "text": 5
+  },
+  "per_root": [
+    {
+      "C": {
+        "ABSENT_correct": 6,
+        "ABSENT_n": 6,
+        "P_correct": 0,
+        "P_n": 6,
+        "Q_correct": 0,
+        "Q_n": 6,
+        "correct": 6,
+        "invalid": 0,
+        "n": 18
+      },
+      "F": {
+        "ABSENT_correct": 2,
+        "ABSENT_n": 6,
+        "P_correct": 4,
+        "P_n": 6,
+        "Q_correct": 0,
+        "Q_n": 6,
+        "correct": 6,
+        "invalid": 0,
+        "n": 18
+      },
+      "N": {
+        "ABSENT_correct": 2,
+        "ABSENT_n": 6,
+        "P_correct": 4,
+        "P_n": 6,
+        "Q_correct": 0,
+        "Q_n": 6,
+        "correct": 6,
+        "invalid": 0,
+        "n": 18
+      }
+    },
+    {
+      "C": {
+        "ABSENT_correct": 6,
+        "ABSENT_n": 6,
+        "P_correct": 0,
+        "P_n": 6,
+        "Q_correct": 0,
+        "Q_n": 6,
+        "correct": 6,
+        "invalid": 0,
+        "n": 18
+      },
+      "F": {
+        "ABSENT_correct": 6,
+        "ABSENT_n": 6,
+        "P_correct": 0,
+        "P_n": 6,
+        "Q_correct": 0,
+        "Q_n": 6,
+        "correct": 6,
+        "invalid": 0,
+        "n": 18
+      },
+      "N": {
+        "ABSENT_correct": 2,
+        "ABSENT_n": 6,
+        "P_correct": 4,
+        "P_n": 6,
+        "Q_correct": 0,
+        "Q_n": 6,
+        "correct": 6,
+        "invalid": 0,
+        "n": 18
+      }
+    }
+  ]
+}

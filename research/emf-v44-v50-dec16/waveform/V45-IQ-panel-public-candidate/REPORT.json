@@ -1,0 +1,536 @@
+{
+  "FP32_mixing_weights": {
+    "main_w": {
+      "exact_single_nonzero": 816,
+      "min_max_posterior": 0.999491274356842,
+      "n": 3672
+    },
+    "ref_w": {
+      "exact_single_nonzero": 1632,
+      "min_max_posterior": 1.0,
+      "n": 1836
+    }
+  },
+  "compact": {
+    "by_condition": {
+      "clock10": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock12": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock6": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "flat20": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "flat8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "offgrid8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "pulse8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "sweep8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      }
+    },
+    "by_family": {
+      "edit2": {
+        "correct_A1": 864,
+        "correct_A2": 864,
+        "correct_center": 0,
+        "false_admit": 0,
+        "n": 864,
+        "no_compatible_clock": 0,
+        "true": 0,
+        "unresolved": 0
+      },
+      "iid": {
+        "correct_A1": 108,
+        "correct_A2": 108,
+        "correct_center": 0,
+        "false_admit": 0,
+        "n": 108,
+        "no_compatible_clock": 0,
+        "true": 0,
+        "unresolved": 0
+      },
+      "true": {
+        "correct_A1": 864,
+        "correct_A2": 864,
+        "correct_center": 864,
+        "false_admit": 0,
+        "n": 864,
+        "no_compatible_clock": 0,
+        "true": 864,
+        "unresolved": 0
+      }
+    },
+    "min_log_threshold_slack": {
+      "edit2": 38.46042817194629,
+      "iid": 6243.905120578182,
+      "true": 11.24653507275073
+    },
+    "physical_translation": {
+      "adjacent_correct": 576,
+      "adjacent_n": 576,
+      "extreme_correct": 288,
+      "extreme_n": 288,
+      "triple_correct": 288,
+      "triples": 288
+    },
+    "strict_A1_A2_roots": [
+      18,
+      18
+    ],
+    "total": {
+      "correct_A1": 1836,
+      "correct_A2": 1836,
+      "correct_center": 864,
+      "false_admit": 0,
+      "n": 1836,
+      "no_compatible_clock": 0,
+      "true": 864,
+      "unresolved": 0
+    }
+  },
+  "generation": {
+    "counts": {
+      "edit2": 864,
+      "iid": 108,
+      "true": 864
+    },
+    "eligible_collision_domains": {
+      "V44": {
+        "codes": 432,
+        "ref": 432,
+        "root": 72,
+        "wave": 576
+      },
+      "additional_legacy_sources": {}
+    },
+    "history_limit": "no per-capture V42 legacy collision claim unless ledger restored",
+    "independent_roots": 18,
+    "k_counts": {
+      "0/0": 5,
+      "0/1": 4,
+      "1/0": 4,
+      "1/1": 5
+    },
+    "mod": "One fixed continuous absolute-time noise per root, originals/edit synthesized with same channel, no retries",
+    "n": 1836,
+    "namespace": "EMF/V45/margin-translation/20261216/v1",
+    "numpy": "2.3.5",
+    "support": {
+      "between_336_local_windows": 224,
+      "exact_overlaps": [
+        6528,
+        4864
+      ],
+      "inter_packet_gap": 896,
+      "min_outside_window_margin": 1088,
+      "regional_margin_336_per_side": 752
+    }
+  },
+  "pre": {
+    "by_condition": {
+      "clock10": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock12": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock6": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "flat20": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "flat8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "offgrid8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "pulse8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "sweep8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      }
+    },
+    "by_family": {
+      "edit2": {
+        "correct_A1": 864,
+        "correct_A2": 864,
+        "correct_center": 0,
+        "false_admit": 0,
+        "n": 864,
+        "no_compatible_clock": 0,
+        "true": 0,
+        "unresolved": 0
+      },
+      "iid": {
+        "correct_A1": 108,
+        "correct_A2": 108,
+        "correct_center": 0,
+        "false_admit": 0,
+        "n": 108,
+        "no_compatible_clock": 0,
+        "true": 0,
+        "unresolved": 0
+      },
+      "true": {
+        "correct_A1": 864,
+        "correct_A2": 864,
+        "correct_center": 864,
+        "false_admit": 0,
+        "n": 864,
+        "no_compatible_clock": 0,
+        "true": 864,
+        "unresolved": 0
+      }
+    },
+    "min_log_threshold_slack": {
+      "edit2": 38.46042541664471,
+      "iid": 6243.905152698646,
+      "true": 11.246536104728902
+    },
+    "physical_translation": {
+      "adjacent_correct": 576,
+      "adjacent_n": 576,
+      "extreme_correct": 288,
+      "extreme_n": 288,
+      "triple_correct": 288,
+      "triples": 288
+    },
+    "strict_A1_A2_roots": [
+      18,
+      18
+    ],
+    "total": {
+      "correct_A1": 1836,
+      "correct_A2": 1836,
+      "correct_center": 864,
+      "false_admit": 0,
+      "n": 1836,
+      "no_compatible_clock": 0,
+      "true": 864,
+      "unresolved": 0
+    }
+  },
+  "raw": {
+    "by_condition": {
+      "clock10": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock12": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock6": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "clock8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "flat20": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "flat8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "offgrid8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "pulse8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      },
+      "sweep8": {
+        "correct_A1": 204,
+        "correct_A2": 204,
+        "correct_center": 96,
+        "false_admit": 0,
+        "n": 204,
+        "no_compatible_clock": 0,
+        "true": 96,
+        "unresolved": 0
+      }
+    },
+    "by_family": {
+      "edit2": {
+        "correct_A1": 864,
+        "correct_A2": 864,
+        "correct_center": 0,
+        "false_admit": 0,
+        "n": 864,
+        "no_compatible_clock": 0,
+        "true": 0,
+        "unresolved": 0
+      },
+      "iid": {
+        "correct_A1": 108,
+        "correct_A2": 108,
+        "correct_center": 0,
+        "false_admit": 0,
+        "n": 108,
+        "no_compatible_clock": 0,
+        "true": 0,
+        "unresolved": 0
+      },
+      "true": {
+        "correct_A1": 864,
+        "correct_A2": 864,
+        "correct_center": 864,
+        "false_admit": 0,
+        "n": 864,
+        "no_compatible_clock": 0,
+        "true": 864,
+        "unresolved": 0
+      }
+    },
+    "min_log_threshold_slack": {
+      "edit2": 38.46042569582494,
+      "iid": 6243.905076256409,
+      "true": 11.24653507275073
+    },
+    "physical_translation": {
+      "adjacent_correct": 576,
+      "adjacent_n": 576,
+      "extreme_correct": 288,
+      "extreme_n": 288,
+      "triple_correct": 288,
+      "triples": 288
+    },
+    "strict_A1_A2_roots": [
+      18,
+      18
+    ],
+    "total": {
+      "correct_A1": 1836,
+      "correct_A2": 1836,
+      "correct_center": 864,
+      "false_admit": 0,
+      "n": 1836,
+      "no_compatible_clock": 0,
+      "true": 864,
+      "unresolved": 0
+    }
+  },
+  "scope": "Three frozen non-host V39-derived readers, not separate physical trials or algorithms. Only 18 independent roots.",
+  "validation": {
+    "conditions": {
+      "clock10": 2,
+      "clock12": 2,
+      "clock6": 2,
+      "clock8": 2,
+      "flat20": 2,
+      "flat8": 2,
+      "offgrid8": 2,
+      "pulse8": 2,
+      "sweep8": 2
+    },
+    "feature_pairs": 1836,
+    "independent_roots": 18,
+    "n": 1836,
+    "non_top_dominant_main_rows": 0,
+    "overlap_checks": {
+      "4864": 144,
+      "6528": 288
+    },
+    "raw_pairs": 1836,
+    "sample_unit": "one root; all counterfactuals paired",
+    "source": "independent post-construction verification before scoring"
+  }
+}

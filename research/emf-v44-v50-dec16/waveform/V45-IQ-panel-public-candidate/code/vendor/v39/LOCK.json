@@ -1,0 +1,44 @@
+{
+  "accepted_parent": "e01727a00068938deb2e124c9284df69b7c03e6f",
+  "arms": [
+    "B38",
+    "R_CLOCKMIX",
+    "HARD_MAP",
+    "RAW_MATCHED",
+    "ORACLE_CLOCK_DIAG"
+  ],
+  "cap_wall": 1290,
+  "files": {
+    "HOST-PREFLIGHT.md": "82ab43b8fab52f5056be023081c8464858cb102fa2334d5c5ce245cc378c6dad",
+    "ROOT-GATES.md": "b5704154d74a4ce3829eed1f02722e86059a8da8e3d1d0101856eb3fcd2d78fe",
+    "SEED-COMMITMENTS.json": "52fd298cfea01171d2300047bdb5f4d3c8acceccf6e72ffea454ac52b377ee2d",
+    "anchor38/class_l12.py": "ad919842fb328db3f4ab137a542ff0f769e999fd027aefab54691b0d1b6c42a3",
+    "anchor38/frozen_p2.py": "0f74bee654b132c846f9ab19c477f8069902bb4a28e7e06c36aa3107e8cc4451",
+    "anchor38/l12_class.py": "508e7f721241714a9463f4905e7929b3309b843f5b16ea99d48562567471aa1a",
+    "anchor38/repair.py": "0a93fa21c46977acd57e8ebba37ccdf8f26fb4ffa178d14728130d4a7bd3c8ab",
+    "anchor38/representation.py": "313fc276fcf422eefa7836d416255ecbbbac34ae2fe078a3037b9b8793f6f9c6",
+    "audit/README.md": "86c884d85a7adfecf045c0a662aeb76c135db7f498113cfe188119aae2e98429",
+    "audit/test_v39_audit.py": "a51ad46ad92e59f6ba2a45277ad260eef1cc07ad9494e1f31261d18f6bb8c7b8",
+    "audit/v39_audit.py": "547b4c35b5ce3fdc19602488589408a9f57fb1d7d6a5fbe2c7f7a213837f0e04",
+    "clock/CLOCK-DESIGN.md": "95bfaec6aae35e4aae348aae441b09951bb9248a5e0b7593546fbe6c30234a46",
+    "clock/clock39.py": "11774e1b7cb4ac74daa0cca9495d627317fb1c52be56558b150ae6205e2678d7",
+    "clock/test_clock_toy.py": "565fdd4ae9f55e9388c4f14bd203efc8328c9fb0705a226179d633ed31d2dadc",
+    "impl/REPRESENTATION39.md": "4bb7ac89328f228871f0e7350d1e90cfe7d80f5877fda586c3b0c5fb74a2e26c",
+    "impl/codec39.py": "4f9c22543927e94563c497404e794dbe3c426e7da7d42587f9717d4c3b43d190",
+    "impl/representation39.py": "f604032cc2f00d7999edbe6cd9f41e87d1b079f56a63cc2dcbbfaa9a27a7c888",
+    "impl/soft39.py": "83630612c9cd7e3ab7c19159831d46008457a8332ca7b997dbd37267d1b19af3",
+    "impl/test_toy39.py": "38dc77bd012b469a6d48d878c1afc79933fcbb6386fb4644e7a13112d123ff26",
+    "make_lock39.py": "ee51e1234404d63ade40888beeaff0efb109fef6cffbe64197b01e350fb47db4",
+    "run39.py": "02b58e08a022cafb535cd528d29110823abbc485d7e160c53c04ecda73b5ec01",
+    "world/METHODS.md": "0484b92726bdcbcc29832900a1baaae8c72d67fcc3a08e07b7aab0d4cb73ba0e",
+    "world/test_toy_world.py": "908f283820c52811b6da9e5665bffd41013a507b8487aac51c2010d5716d6ab1",
+    "world/world39.py": "3cf2530e0f08582e600c83df2130b9febe80296989ba4e585df7bb3628dd48fa"
+  },
+  "limit": {
+    "dev": 150,
+    "held": 680,
+    "host": 420
+  },
+  "primary": "R_CLOCKMIX",
+  "version": "V39-pre-data-v1"
+}

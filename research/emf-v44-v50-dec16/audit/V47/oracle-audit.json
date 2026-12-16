@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "ABSENT_correct": 6,
+    "ABSENT_n": 6,
+    "P_correct": 6,
+    "P_n": 6,
+    "Q_correct": 0,
+    "Q_n": 6,
+    "correct": 12,
+    "invalid": 0,
+    "n": 18
+  },
+  "inference": "not_above_single_slot",
+  "second_root_trigger": false
+}
