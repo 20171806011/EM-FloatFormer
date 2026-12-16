@@ -174,6 +174,15 @@ def score(truth, predictions, fixture=False):
         totals[arm].update({"legal": int(legal), "correct": int(correct), "answers":1})
         cells[key] = (blob, correct, raw)
     require(len(roots) == n, "wrong independent-root roster")
+    # Audit exact deterministic repeats as one global domain, not per arm/root.
+    # The complete *actual* model envelope must include runtime context,
+    # observable cache/state and prompt. Truth and opaque UID are not input.
+    observed = {}
+    for r in truth.values():
+        envelope, raw = bytes.fromhex(r["visible_hex"]), preds[r["uid"]]["raw"]
+        require(envelope not in observed or observed[envelope] == raw,
+                "GLOBAL_REPLAY_CONFLICT: same visible bytes, different raw replies")
+        observed[envelope] = raw
     outcomes = Counter()
     for cells in roots.values():
         require(set(cells) == {(arm,w,y) for arm in ARMS for w in WORDS for y in SIGNS},
@@ -190,13 +199,10 @@ def score(truth, predictions, fixture=False):
             root_ok[arm] = good_pairs == 2
             totals[arm].update({"correct_pairs":good_pairs, "correct_roots":int(root_ok[arm])})
         outcomes["IQ%d_POWER%d" % (root_ok["iq"], root_ok["power"])] += 1
-    k = totals["iq"]["correct_roots"]
-    return {"status":"FIXTURE_ONLY" if fixture else "SCORED_CONDITIONAL_ON_EXTERNAL_ADMISSION",
+    return {"status":"FIXTURE_ONLY" if fixture else "DESCRIPTIVE_ONLY_NO_INDEPENDENCE_REVIEW",
             "n_roots":n, "pairs_per_arm":n*2, "by_arm":{k:dict(v) for k,v in totals.items()},
             "paired_root_counts":dict(outcomes),
-            "iq_one_sided_95_if_iid_each":None if fixture else bounds(k,n),
-            "engineering_band":None if fixture else ("above" if k>=30 else
-                                                      "below" if k<=21 else "unresolved"),
+            "iq_one_sided_95_if_iid_each":None, "engineering_band":None,
             "cannot_certify":"custody, serializer completeness, hardware or model capability"}
 
 
