@@ -78,7 +78,7 @@ cloud execution is requested.
    commitment to scoring only; do not disclose the roster or any truth to the
    producer. The CLI binds both receipts to content, but their chronological
    order and independence require external custody.
-6. Use `python c5_gate.py score truth.jsonl predictions.jsonl --prelocked-truth-sha256 <pre-inference-receipt> --closed-prediction-sha256 <closed-tape-receipt>`
+6. For descriptive scoring only, use `python c5_gate.py score truth.jsonl predictions.jsonl --prelocked-truth-sha256 <pre-inference-receipt> --closed-prediction-sha256 <closed-tape-receipt>`
    on the same closed tape. Reject missing, extra, duplicate IDs/cells or
    opposite-layout power envelopes; a different raw deterministic reply across
    identical power inputs is a hard technical stop. Bad grammar is counted as
@@ -97,3 +97,80 @@ unchanged-parent KV receipt from the public developer fixture, without
 opening 32 roots. If the adapter cannot be demonstrated, retain
 BLOCKED_INTERFACE instead of fitting, switching checkpoints, replacing
 observations with text or claiming bad 0.5B capacity.
+
+## Replay and independent-root guard (supersedes statistical output of bare scoring)
+
+Bare `c5_gate.py score` reports descriptive counts only. Globally, exact complete
+visible bytes imply the exact same unedited output under the declared deterministic
+runtime. This applies across different UIDs, roots, arms and wordings. A mismatch
+is a technical stop, including a raw whitespace difference. Identical observation
+with opposite truth is legal: preserve both rows, do not force the truths to
+agree or credit both. A downstream quantizer may map distinct source roots to
+the same observation; that is not reused source material. Missing a real cache,
+position, parser or runtime-state field invalidates the complete-envelope
+attestation; matching outputs do not prove deterministic replay.
+
+Before any scoring, the independent custodian must freeze three separate items:
+truth/UID/complete-visible roster, original source lineage, and independent
+review of scope, timing, and runtime. Keep them all private in the real run.
+The commands accept SHA256 of exact already frozen bytes, not an unauthenticated
+assertion that hashes prove independence. Both truth and predictions are read
+from the very bytes whose receipt is checked.
+
+Lineage JSON: `{"schema":"c5-lineage-v1","roots":[...]}`. Each root has:
+- `root`: exact private ID from the truth roster. Eight rows per root are allowed
+  to reuse this parent. All eight UIDs map to the SHA256 of each frozen complete
+  visible byte string in `inputs`. UID is a custody ID, not model input.
+- `kind`: `generator` or `capture`; `origin`: `{"namespace":"stable-source-domain","event":"original-event-or-stream","start":null,"end":null}`.
+  For a generator, event is the actual independent pre-branch generator event,
+  not a new exported runner job ID. For capture use original sample coordinates
+  `start,end` (half-open), stable acquisition stream/clock namespace and original
+  stream/event identity; expected sample extent agrees with the native IQ record.
+  Any shared event conservatively suppresses IID, even when its intervals do not
+  overlap. In particular a new UUID, bin, file name, reordering, transform or
+  rerender is not provenance for a new observation.
+- `old_f32le_hex`: actual pre-fork canonical sample sequence (interleaved LE
+  f32 I/Q), **not** the quantized/power model envelope. Preserve order, channels,
+  precision and samples. For other input containers, adapt only if conversion to
+  this canonical format is lossless; otherwise this implementation is not an
+  admission tool for that input. Signed zeros alone normalize. An exact equal
+  canonical parent across two roots suppresses IID. It is not a verdict about
+  why they collided. Raw pre-fork, generator-event, and dependency equality are
+  checked separately, not by a composite/digest that aliases on new metadata.
+- `dependency_ids`: namespaced identifiers for actual stochastic dependencies or
+  shared parent acquisitions/ancestors, not the common protocol/software/calibration
+  constants. Include stable identifiers for seed stream instances, latent/pilot/
+  noise realizations or exact old source ancestry that can connect any roots.
+  Membership shared across roots conservatively suppresses IID for the whole
+  roster. We do not infer IID from different strings. Canonical-byte collision
+  is checked directly. Original parent and derivation-to-row claims must be
+  independently checked against actual acquisition records outside this tool.
+
+Review JSON: `schema=c5-review-v1`; exact `truth_sha256` and `lineage_sha256` of
+the precommits; `custodian` and a distinct `reviewer`; nonempty
+`runtime_receipt`, `design_evidence`, `pre_inference_receipt`; boolean
+`complete_visible_capture_attested` and `iid_basis_accepted` from the reviewer.
+Verify authenticity, chronology, actual runner/KV and independence evidence
+outside this CLI. Its structural receipt is not a signature verifier, cannot
+authenticate identity or prove IID and is not permission to launch. Reports
+without acceptable provenance retain all rows, whole-root and pair counts,
+but have null IID confidence boundaries and null engineering band. No reweight,
+replacement, dedup-selection or cluster hypothesis test. Actual replay conflict
+blocks scoring, distinct from descriptive-only non-IID. Review may lawfully
+document independent upstream IQs that collide only at later quantization.
+
+Run locally:
+```sh
+python c5_gate.py self-test
+python replay_guard.py self-test
+python replay_guard.py preflight truth.jsonl --prelocked-truth-sha256 TRUTH --lineage-json lineage.json --lineage-sha256 LINEAGE --review-json review.json --review-sha256 REVIEW
+python replay_guard.py score truth.jsonl predictions.jsonl --prelocked-truth-sha256 TRUTH --lineage-json lineage.json --lineage-sha256 LINEAGE --review-json review.json --review-sha256 REVIEW --closed-prediction-sha256 PRED
+```
+
+The new self-test has three cases with only public invented records (including
+32 repeated mock roots). It checks inter-arm/wording/root repeat inconsistency,
+valid power collisions, fake independence, disjoint observation from source
+identity, source overlap/shared dependency, map mismatch, missing review,
+and 21/22/29/30 thresholds. Both suites are supplied; the new Python version
+was not executed during this handoff. No model, real confirmation roots,
+physical acquisition or adoption of an automatic 4B promotion was attempted.
