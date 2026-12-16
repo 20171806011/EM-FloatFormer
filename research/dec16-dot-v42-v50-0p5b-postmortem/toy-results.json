@@ -1,0 +1,542 @@
+{
+  "blocks_only": {
+    "gain": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.3331194987334583,
+        2.664959827748601
+      ],
+      "nearest_foil_peak_range": [
+        3.9936109305412986,
+        4.020031359167616
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.16583203880805922,
+        0.16765104652767218
+      ],
+      "nearest_foil_peak_range": [
+        1.9948689992304742,
+        2.015659995713862
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "gain_blocks_phase": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.15839391048452087,
+        0.16013417535832275
+      ],
+      "nearest_foil_peak_range": [
+        1.8143369548084458,
+        1.835865323073755
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "raw": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.332895894372367,
+        2.663530072207022
+      ],
+      "nearest_foil_peak_range": [
+        3.9929432166342,
+        4.01739188011512
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    }
+  },
+  "clean": {
+    "gain": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.16583203880805922,
+        0.16765104652767218
+      ],
+      "nearest_foil_peak_range": [
+        1.9948689992304742,
+        2.015659995713862
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "gain_blocks": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.16583203880805922,
+        0.16765104652767218
+      ],
+      "nearest_foil_peak_range": [
+        1.9948689992304742,
+        2.015659995713862
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "gain_blocks_phase": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.15839391048452087,
+        0.16013417535832275
+      ],
+      "nearest_foil_peak_range": [
+        1.8143369548084458,
+        1.835865323073755
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "raw": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.16580335291266826,
+        0.1675553392829896
+      ],
+      "nearest_foil_peak_range": [
+        1.9932849412479894,
+        2.015573792353113
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    }
+  },
+  "gain_only": {
+    "gain": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.16583203880805916,
+        0.16765104652767218
+      ],
+      "nearest_foil_peak_range": [
+        1.9948689992304736,
+        2.015659995713861
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "gain_blocks": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.16583203880805916,
+        0.16765104652767218
+      ],
+      "nearest_foil_peak_range": [
+        1.9948689992304736,
+        2.015659995713861
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "gain_blocks_phase": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.1583939104845209,
+        0.16013417535832272
+      ],
+      "nearest_foil_peak_range": [
+        1.8143369548084458,
+        1.835865323073755
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "raw": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.38033787575636,
+        1.6011999450053072
+      ],
+      "nearest_foil_peak_range": [
+        3.742485202173526,
+        6.381896516505719
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    }
+  },
+  "joint": {
+    "gain": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.3350401722513991,
+        2.167175810695408
+      ],
+      "nearest_foil_peak_range": [
+        2.0160410815146266,
+        4.0221591485214185
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.8317479813636506,
+        2.168077822486245
+      ],
+      "nearest_foil_peak_range": [
+        2.0102972317488494,
+        4.021116326549306
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks_phase": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.1583939104845209,
+        0.16013417535832272
+      ],
+      "nearest_foil_peak_range": [
+        1.8143369548084458,
+        1.835865323073755
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "raw": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        2.895328004327521,
+        4.623242802866582
+      ],
+      "nearest_foil_peak_range": [
+        3.7857422294178145,
+        6.384634106027814
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    }
+  },
+  "joint_weak_edits": {
+    "gain": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.342498636663259,
+        2.057970860942211
+      ],
+      "nearest_foil_peak_range": [
+        2.1743842513691956,
+        4.346874571377852
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.9797549254837543,
+        2.0195631562646073
+      ],
+      "nearest_foil_peak_range": [
+        2.172998560445977,
+        2.1756642421692862
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks_phase": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 0,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.018085258371321508,
+        0.018698420912415314
+      ],
+      "nearest_foil_peak_range": [
+        0.21712993009319922,
+        0.22473292973535341
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "raw": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        2.6876034602582,
+        4.194703660482024
+      ],
+      "nearest_foil_peak_range": [
+        3.7857422294178145,
+        6.375199600034073
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    }
+  },
+  "phase_only": {
+    "gain": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.8317479813636508,
+        2.168077822486245
+      ],
+      "nearest_foil_peak_range": [
+        2.0102972317488494,
+        4.021116326549304
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.8317479813636508,
+        2.168077822486245
+      ],
+      "nearest_foil_peak_range": [
+        2.0102972317488494,
+        4.021116326549304
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    },
+    "gain_blocks_phase": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 24,
+        "P_n": 24,
+        "Q_correct": 24,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        0.15839391048452087,
+        0.16013417535832275
+      ],
+      "nearest_foil_peak_range": [
+        1.8143369548084458,
+        1.835865323073755
+      ],
+      "root_n": 4,
+      "strict_core": 4
+    },
+    "raw": {
+      "counts": {
+        "IID_correct": 24,
+        "IID_n": 24,
+        "P_correct": 0,
+        "P_n": 24,
+        "Q_correct": 0,
+        "Q_n": 24,
+        "near_correct": 24,
+        "near_n": 24
+      },
+      "nearest_foil_mean_range": [
+        1.8309788113254741,
+        2.1682684176598617
+      ],
+      "nearest_foil_peak_range": [
+        2.0091735627879266,
+        4.021467780312067
+      ],
+      "root_n": 4,
+      "strict_core": 0
+    }
+  }
+}
