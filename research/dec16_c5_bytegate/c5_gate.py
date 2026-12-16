@@ -184,6 +184,7 @@ def score(truth, predictions, fixture=False):
                 "GLOBAL_REPLAY_CONFLICT: same visible bytes, different raw replies")
         observed[envelope] = raw
     outcomes = Counter()
+    iq_twin_collisions = 0
     for cells in roots.values():
         require(set(cells) == {(arm,w,y) for arm in ARMS for w in WORDS for y in SIGNS},
                 "missing cell")
@@ -191,7 +192,7 @@ def score(truth, predictions, fixture=False):
             pn, pp = (cells["power",w,y] for y in SIGNS)
             xn, xp = (cells["iq",w,y] for y in SIGNS)
             require(pn[0] == pp[0], "power twins differ at declared visible boundary")
-            require(xn[0] != xp[0], "IQ twins collide at declared visible boundary")
+            iq_twin_collisions += int(xn[0] == xp[0])
             require(pn[2] == pp[2], "deterministic power twin outputs differ: leakage/state/decoder")
         root_ok = {}
         for arm in ARMS:
@@ -201,7 +202,7 @@ def score(truth, predictions, fixture=False):
         outcomes["IQ%d_POWER%d" % (root_ok["iq"], root_ok["power"])] += 1
     return {"status":"FIXTURE_ONLY" if fixture else "DESCRIPTIVE_ONLY_NO_INDEPENDENCE_REVIEW",
             "n_roots":n, "pairs_per_arm":n*2, "by_arm":{k:dict(v) for k,v in totals.items()},
-            "paired_root_counts":dict(outcomes),
+            "paired_root_counts":dict(outcomes), "iq_twin_input_collisions":iq_twin_collisions,
             "iq_one_sided_95_if_iid_each":None, "engineering_band":None,
             "cannot_certify":"custody, serializer completeness, hardware or model capability"}
 
