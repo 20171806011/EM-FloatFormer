@@ -298,6 +298,29 @@ class Fictional(unittest.TestCase):
             check_ab([],None)
         self.assertFalse(archive_report({"gate0":{}})["can_emit_individual_host_scores"])
 
+    def test_ab_adapter_original_bytes_precede_mapping(self):
+        # Stub only tests wrapper / A-B plumbing, not the production guard.
+        class Plumbing:
+            def score(self,t,p):
+                return [x["raw"] for x in p]
+        def example(mode,uid,answer,vis):
+            return dict(mode=mode,uid=uid,root="invented",arm="power",wording=0,truth="POS",
+                        ab_to_sign={"A":"POS","B":"NEG"},visible_hex=vis,capture_group="toy",
+                        parent_in="a"*64,parent_out="a"*64,parent_live="a"*64,prefill_count=1,
+                        parent_sealed_seq=1,question_open_seq=2,branch_prefill_receipt="toy prefill",
+                        full_prefix_raw_hex=answer.hex(),full_prefix_receipt="toy replay",
+                        fork_id=uid,parent_kv_len=10,before_suffix_kv_len=10,token_ids=[7],
+                        stop="toy",raw_hex=answer.hex(),known_terminator_hex="",declared_engine="toy")
+        a=example("zs","z",b"A","00")
+        b=example("icl","i",b" A","00")
+        with self.assertRaisesRegex(Blocked,"GLOBAL_REPLAY_CONFLICT"):
+            check_ab([a,b],Plumbing())
+        b["visible_hex"]="01"
+        self.assertEqual(check_ab([a,b],Plumbing())["scores"],{"zs":["POS"],"icl":["POS"]})
+        b["parent_out"]="b"*64
+        with self.assertRaisesRegex(Blocked,"parent"):
+            check_ab([a,b],Plumbing())
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
