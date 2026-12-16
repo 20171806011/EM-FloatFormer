@@ -62,8 +62,7 @@ def index_truth(truth, n):
         for w in g.WORDS:
             g.require(cells["power",w,"NEG"][1]==cells["power",w,"POS"][1],
                       "preflight: pure-power twins differ in actual envelope")
-            g.require(cells["iq",w,"NEG"][1]!=cells["iq",w,"POS"][1],
-                      "preflight: IQ twins collide")
+
     return by_root
 
 
@@ -141,9 +140,11 @@ def attach_decision(result, reasons, fixture=False):
     result["independence_findings"]=sorted(set(reasons))
     result["iq_one_sided_95_if_iid_each"]=None
     result["engineering_band"]=None
+    if result.get("iq_twin_input_collisions",0):
+        result["independence_findings"] += ["iq_twin_input_collision_not_source_duplication"]
     if fixture:
         result["status"]="FIXTURE_ONLY_NO_INFERENCE"
-    elif reasons:
+    elif result["independence_findings"]:
         result["status"]="DESCRIPTIVE_ONLY_NO_IID_GATE"
     else:
         g.require(result["n_roots"]==32,"unexpected decision denominator")
@@ -205,9 +206,13 @@ def main():
         return
     try:
         truth=decode_list(pick_bytes(a.truth_jsonl,a.prelocked_truth_sha256,"prelocked truth"))
-        index_truth(truth,32)
+        roster=index_truth(truth,32)
         reasons=custody(a,truth)
         if a.cmd=="preflight":
+            for cells in roster.values():
+                if any(cells["iq",w,"NEG"][1]==cells["iq",w,"POS"][1] for w in g.WORDS):
+                    reasons.append("iq_twin_input_collision_not_source_duplication")
+                    break
             result={"status":"DESCRIPTIVE_ONLY_NO_IID_GATE" if reasons else
                     "CONDITIONAL_ON_EXTERNAL_IID_REVIEW",
                     "n_roots":32,"roster_rows":256,"independence_findings":reasons,
@@ -262,6 +267,11 @@ class Tests(unittest.TestCase):
             g.score(t,p)
         p[2]["raw"]="POS"
         self.assertEqual(g.score(t,p)["by_arm"]["iq"]["correct_roots"],31)
+        t[3]["visible_hex"]="00"
+        out=attach_decision(g.score(t,p),[])
+        self.assertEqual(out["iq_twin_input_collisions"],1)
+        self.assertEqual(out["by_arm"]["iq"]["answers"],128)
+        self.assertIsNone(out["engineering_band"])
 
     def test_fake_root_renaming_and_valid_observation_collisions(self):
         t,p,d=fictitious_panel(32)
