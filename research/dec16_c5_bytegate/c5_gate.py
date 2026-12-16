@@ -282,7 +282,18 @@ class Checks(unittest.TestCase):
         self.assertEqual(a["by_arm"]["iq"]["correct_roots"],1)
         self.assertEqual(a["by_arm"]["power"]["correct_roots"],0)
         pr[0]["raw"] = "POS NEG"
+        # Reproduce the old fixture error: wording 0 and wording 1's
+        # NEG branch still contain identical full visible bytes.
+        self.assertEqual(tr[0]["visible_hex"],tr[2]["visible_hex"])
+        self.assertNotEqual(pr[0]["raw"],pr[2]["raw"])
+        with self.assertRaisesRegex(Blocked,"GLOBAL_REPLAY_CONFLICT"):
+            score(tr,pr,fixture=True)
+        # Distinct fictional wording envelopes now isolate free-answer grammar.
+        tr[0]["visible_hex"],tr[1]["visible_hex"] = "ba","bb"
         a = score(tr,pr,fixture=True)
+        self.assertEqual(a["by_arm"]["iq"]["answers"],4)
+        self.assertEqual(a["by_arm"]["iq"]["correct"],3)
+        self.assertEqual(a["by_arm"]["power"]["correct"],2)
         self.assertEqual(a["by_arm"]["iq"]["correct_pairs"],1)
         self.assertEqual(a["by_arm"]["iq"]["correct_roots"],0)
         self.assertEqual(a["by_arm"]["iq"]["legal"],3)
