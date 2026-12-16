@@ -105,7 +105,10 @@ visible bytes imply the exact same unedited output under the declared determinis
 runtime. This applies across different UIDs, roots, arms and wordings. A mismatch
 is a technical stop, including a raw whitespace difference. Identical observation
 with opposite truth is legal: preserve both rows, do not force the truths to
-agree or credit both. A downstream quantizer may map distinct source roots to
+agree or credit both. IQ twins that become indistinguishable at the actual
+model boundary are likewise retained and explicitly counted; they block a host
+advancement band, without being called duplicate source material. A downstream
+quantizer may map distinct source roots to
 the same observation; that is not reused source material. Missing a real cache,
 position, parser or runtime-state field invalidates the complete-envelope
 attestation; matching outputs do not prove deterministic replay.
