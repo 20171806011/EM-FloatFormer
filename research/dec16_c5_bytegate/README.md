@@ -72,8 +72,13 @@ cloud execution is requested.
    schema other than cell_visible; their completeness must be independently
    admitted. Do not transfer this file to the producer or publish it. A
    production version can store blobs separately with identical custody if too
-   large; do not quietly drop visible fields to fit the scaffold.
-6. Use `python c5_gate.py score truth.jsonl predictions.jsonl --closed-prediction-sha256 <custodian-receipt>`
+   large; do not quietly drop visible fields to fit the scaffold. Before any
+   predictions, the independent custodian commits the exact private truth/UID/
+   envelope-roster bytes plus a dated protocol/runner record. Give the truth
+   commitment to scoring only; do not disclose the roster or any truth to the
+   producer. The CLI binds both receipts to content, but their chronological
+   order and independence require external custody.
+6. Use `python c5_gate.py score truth.jsonl predictions.jsonl --prelocked-truth-sha256 <pre-inference-receipt> --closed-prediction-sha256 <closed-tape-receipt>`
    on the same closed tape. Reject missing, extra, duplicate IDs/cells or
    opposite-layout power envelopes; a different raw deterministic reply across
    identical power inputs is a hard technical stop. Bad grammar is counted as
