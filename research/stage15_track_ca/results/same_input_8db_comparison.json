@@ -1,0 +1,387 @@
+{
+  "gpu_cu_spent": 0.0,
+  "new_training_steps": 0,
+  "panels": {
+    "panel_A_sample8db_sps4_matched_gain": {
+      "apply_rmsnorm": false,
+      "comparators": {
+        "coherent_c4_likelihood": {
+          "exact_auroc_pos_vs_edit2_near": 1.0,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 1.0,
+          "near_reject_at_99pct_pos_recall": 1.0,
+          "positive_accepted_at_prereg_tau": [
+            384,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            32,
+            32
+          ],
+          "threshold_free_zero_overlap": true
+        },
+        "hard_hamming_c4": {
+          "exact_auroc_pos_vs_edit2_near": 1.0,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 1.0,
+          "near_reject_at_99pct_pos_recall": 1.0,
+          "positive_accepted_at_prereg_tau": [
+            384,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            32,
+            32
+          ],
+          "threshold_free_zero_overlap": true
+        },
+        "mean_mse_c4": {
+          "exact_auroc_pos_vs_edit2_near": 0.985582,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            177,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 0.9375,
+          "near_reject_at_99pct_pos_recall": 0.8125,
+          "positive_accepted_at_prereg_tau": [
+            373,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            382,
+            384
+          ],
+          "strict_core_roots": [
+            13,
+            32
+          ],
+          "threshold_free_zero_overlap": false
+        },
+        "top2_sparse_mse_c4": {
+          "exact_auroc_pos_vs_edit2_near": 1.0,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            186,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 1.0,
+          "near_reject_at_99pct_pos_recall": 1.0,
+          "positive_accepted_at_prereg_tau": [
+            384,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            28,
+            32
+          ],
+          "threshold_free_zero_overlap": true
+        }
+      },
+      "effective_symbol_snr_db": 14.021,
+      "gain_h_vs_r": [
+        1.0,
+        1.0
+      ],
+      "n_independent_roots": 32,
+      "n_sym": 192,
+      "panel": "panel_A_sample8db_sps4_matched_gain",
+      "sample_snr_db": 8.0,
+      "shared_input_batch_sha256": "c0095acd05eb9596005db1890c3cbc16d7d317f0b29a62e778ebb4583d25306b",
+      "sps": 4
+    },
+    "panel_B_sample8db_sps4_gain_0p13_0p21_rmsnorm": {
+      "apply_rmsnorm": true,
+      "comparators": {
+        "coherent_c4_likelihood": {
+          "exact_auroc_pos_vs_edit2_near": 1.0,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 1.0,
+          "near_reject_at_99pct_pos_recall": 1.0,
+          "positive_accepted_at_prereg_tau": [
+            384,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            32,
+            32
+          ],
+          "threshold_free_zero_overlap": true
+        },
+        "hard_hamming_c4": {
+          "exact_auroc_pos_vs_edit2_near": 1.0,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 1.0,
+          "near_reject_at_99pct_pos_recall": 1.0,
+          "positive_accepted_at_prereg_tau": [
+            384,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            32,
+            32
+          ],
+          "threshold_free_zero_overlap": true
+        },
+        "mean_mse_c4": {
+          "exact_auroc_pos_vs_edit2_near": 0.9898,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            173,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 0.953125,
+          "near_reject_at_99pct_pos_recall": 0.755208,
+          "positive_accepted_at_prereg_tau": [
+            373,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            10,
+            32
+          ],
+          "threshold_free_zero_overlap": false
+        },
+        "top2_sparse_mse_c4": {
+          "exact_auroc_pos_vs_edit2_near": 1.0,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            188,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 1.0,
+          "near_reject_at_99pct_pos_recall": 1.0,
+          "positive_accepted_at_prereg_tau": [
+            384,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            384,
+            384
+          ],
+          "strict_core_roots": [
+            28,
+            32
+          ],
+          "threshold_free_zero_overlap": true
+        }
+      },
+      "effective_symbol_snr_db": 14.021,
+      "gain_h_vs_r": [
+        0.13,
+        0.21
+      ],
+      "n_independent_roots": 32,
+      "n_sym": 192,
+      "panel": "panel_B_sample8db_sps4_gain_0p13_0p21_rmsnorm",
+      "sample_snr_db": 8.0,
+      "shared_input_batch_sha256": "377458081c918438c0f25d517bca72bf847a05c7049fc986ab9c9fb6897794c4",
+      "sps": 4
+    },
+    "panel_C_symbol8db_sps1_hard_noise": {
+      "apply_rmsnorm": false,
+      "comparators": {
+        "coherent_c4_likelihood": {
+          "exact_auroc_pos_vs_edit2_near": 0.989054,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            46,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 0.953125,
+          "near_reject_at_99pct_pos_recall": 0.84375,
+          "positive_accepted_at_prereg_tau": [
+            382,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            382,
+            384
+          ],
+          "strict_core_roots": [
+            0,
+            32
+          ],
+          "threshold_free_zero_overlap": false
+        },
+        "hard_hamming_c4": {
+          "exact_auroc_pos_vs_edit2_near": 0.708001,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 0.177083,
+          "near_reject_at_99pct_pos_recall": 0.005208,
+          "positive_accepted_at_prereg_tau": [
+            21,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            326,
+            384
+          ],
+          "strict_core_roots": [
+            0,
+            32
+          ],
+          "threshold_free_zero_overlap": false
+        },
+        "mean_mse_c4": {
+          "exact_auroc_pos_vs_edit2_near": 0.723009,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            115,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 0.270833,
+          "near_reject_at_99pct_pos_recall": 0.145833,
+          "positive_accepted_at_prereg_tau": [
+            217,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            308,
+            384
+          ],
+          "strict_core_roots": [
+            0,
+            32
+          ],
+          "threshold_free_zero_overlap": false
+        },
+        "top2_sparse_mse_c4": {
+          "exact_auroc_pos_vs_edit2_near": 0.875081,
+          "exact_auroc_pos_vs_iid": 1.0,
+          "iid_foil_rejected_at_prereg_tau": [
+            192,
+            192
+          ],
+          "near_foil_rejected_at_prereg_tau": [
+            126,
+            192
+          ],
+          "near_reject_at_95pct_pos_recall": 0.65625,
+          "near_reject_at_99pct_pos_recall": 0.520833,
+          "positive_accepted_at_prereg_tau": [
+            333,
+            384
+          ],
+          "positive_slot_rank_correct": [
+            353,
+            384
+          ],
+          "strict_core_roots": [
+            0,
+            32
+          ],
+          "threshold_free_zero_overlap": false
+        }
+      },
+      "effective_symbol_snr_db": 8.0,
+      "gain_h_vs_r": [
+        1.0,
+        1.0
+      ],
+      "n_independent_roots": 32,
+      "n_sym": 192,
+      "panel": "panel_C_symbol8db_sps1_hard_noise",
+      "sample_snr_db": 8.0,
+      "shared_input_batch_sha256": "62c79e53de169e7bda06da1d39313e46895b564e7aaa416278e103b1f808a88d",
+      "sps": 1
+    }
+  },
+  "scientific_takeaways": [
+    "All 4 comparators consume the exact byte-identical soft-symbol batch per panel (verified by shared SHA-256 digest).",
+    "Global mean MSE degrades on Edit-2 near-foils because 2 edited symbols are diluted by 190 noise terms (2/192 averaging dilution).",
+    "Non-Bayesian sparse/local comparators (Top-2 Sparse MSE and Hard QPSK Hamming) are evaluated alongside Coherent C4 Likelihood on identical inputs to test whether only a Bayesian receiver can reject Edit-2 near-foils.",
+    "Codeword identity remains segregated from Exam 2 physical waveform inference (C5)."
+  ],
+  "scope": "controlled_baseband_soft_symbol_comparison",
+  "suite": "stage15_item2_same_input_8db_mse_vs_coherent_comparison",
+  "zero_gpu_zero_training": true
+}

@@ -272,6 +272,7 @@ def run_lv5_rf_bridge(n_trials: int = 8000, base_seed: int = 15301) -> ExamVerdi
         caveats=(
             "Exact rational anchor table matches LV5 noisy-late-read certificate with zero float tolerance.",
             "Demonstrates both genuine fresh-TX diversity vs replay trap (temporal_corr=0 vs 1) and i.i.d. violation under cross-carrier common-mode interference (0.95).",
+            "same_coord_a_mrc_* arms combine continuous Capture-1 float sample y_rf[i, 0] with Capture 2 as an external soft-archive diversity reference ONLY; they are NOT strict 2-bit no-archive hardware arms (see lv5_sealed_bench.py for strict bit-sealed 2b vs 2b+1 vs 3b).",
             "Simulated baseband BPSK; NOT a hardware SDR joule or field-RF reliability measurement.",
         ),
     )

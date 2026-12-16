@@ -52,11 +52,15 @@ def make_c5_power_collision_pair(
     flips sign cleanly.
     """
     angles = rng.uniform(-math.pi, math.pi, size=burst_len)
-    base_pilot = np.exp(1j * angles)
     global_ph = float(rng.uniform(-math.pi, math.pi))
-    a = base_pilot * np.exp(1j * global_ph)
-    b_pos = base_pilot * np.exp(1j * (global_ph + phase_mag_rad))
-    b_neg = base_pilot * np.exp(1j * (global_ph - phase_mag_rad))
+    a = np.exp(1j * (angles + global_ph)).astype(np.complex128)
+    # Exact algebraic +-pi/2 quadrature via real/imag swap + sign flip (zero trig roundoff)
+    if abs(phase_mag_rad - math.pi / 2.0) < 1e-12:
+        b_pos = (-a.imag) + 1j * a.real
+        b_neg = a.imag + 1j * (-a.real)
+    else:
+        b_pos = a * np.exp(1j * phase_mag_rad)
+        b_neg = a * np.exp(-1j * phase_mag_rad)
 
     p_pos = np.zeros(PAGE_SAMPLES, dtype=np.complex128)
     p_neg = np.zeros(PAGE_SAMPLES, dtype=np.complex128)
@@ -65,9 +69,13 @@ def make_c5_power_collision_pair(
     p_neg[start_a : start_a + burst_len] = a
     p_neg[start_b : start_b + burst_len] = b_neg
 
-    # Exact pointwise power collision check
-    if not np.allclose(np.abs(p_pos) ** 2, np.abs(p_neg) ** 2, atol=1e-12, rtol=0.0):
-        raise AssertionError("C5 power collision invariant failed")
+    # Canonicalize -0.0 -> +0.0 and enforce exact float64 bitwise squared-power equality
+    p_pos = np.where(p_pos.real == 0.0, 0.0, p_pos.real) + 1j * np.where(p_pos.imag == 0.0, 0.0, p_pos.imag)
+    p_neg = np.where(p_neg.real == 0.0, 0.0, p_neg.real) + 1j * np.where(p_neg.imag == 0.0, 0.0, p_neg.imag)
+    pw_pos = p_pos.real**2 + p_pos.imag**2
+    pw_neg = p_neg.real**2 + p_neg.imag**2
+    if not np.array_equal(pw_pos, pw_neg):
+        raise AssertionError("C5 exact bitwise power collision invariant failed")
     return C5CollisionPair(
         page_pos=p_pos,
         page_neg=p_neg,
