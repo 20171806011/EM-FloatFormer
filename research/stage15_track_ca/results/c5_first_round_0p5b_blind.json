@@ -15,7 +15,8 @@
     "note": "GO_TO_4B_DIAGNOSTIC_RECOMMENDED is a diagnostic recommendation only, NOT automatic launch authorization. Even 32/32 carries an exact 8.94% one-sided 95% failure upper bound.",
     "pass_threshold_k": 30,
     "pilot_p": 0.8,
-    "verdict": "GO_TO_4B_DIAGNOSTIC_RECOMMENDED"
+    "rectification_note": "Round-1 c5_host_runner.py computed text_numeric_ge_30 = false (0/32 strict roots on Gate 0b) without wiring text_numeric_ok into contract_decision, causing the round-1 script to emit GO_TO_4B_DIAGNOSTIC_RECOMMENDED. All measured round-1 observations are preserved untouched; the round-1 verdict is rectified to UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE.",
+    "verdict": "UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE"
   },
   "frontend_lock": {
     "beta_init_matched_embed_rms": 0.015249557917642974,

@@ -6,22 +6,24 @@ Strictly executes the four-gate contract aligned with Dot & 3x GPT-6.3 Astra per
   - Frontend: public `research/stage14_open_signal/iq_frontend.py::ReversibleIQFrontend`
     (`hidden_size=896`, `Q^T Q = I`, `beta_init = native Layer-0 embed RMS`, `learn_beta=False`),
     comparing `ablation_mode="full"` vs `ablation_mode="power_only"`.
-  - Gate 0: Same-format text controls (0a direct physical relation, 0b numeric Im<A,B>,
-    0c uninformative bias control); free generation primary, forced A/B logits reported separately.
-  - Gate 1: Raw I/Q phase witness (32/32), global page phase-rotation invariance (32/32),
+  - Gate 0: Same-format text controls (0a 128 root-specific independent direct physical relation
+    prompts, 0b numeric Im<A,B>, 0c uninformative bias control); zero prompt caching;
+    free generation primary, forced A/B logits reported separately.
+  - Gate 1: Raw I/Q phase witness, global page phase-rotation invariance,
     window perturbation check, zero-signal control, and byte-exact `power_only` equality
-    across all 64 blind twins (whole `inputs_embeds` + `attention_mask` + `position_ids`).
+    across all blind twins (whole `inputs_embeds` + `attention_mask` + `position_ids`).
   - Gate 2: Analytical inverse witness directly from actual `[1, 92, 896]` embeddings entering
     the host (`reconstruct_raw_from_embeddings`), plus zero-training read-only hidden-state
     difference norms at prelocked layers {0, 6, 12, 18, 23} (no probe training, no layer selection).
   - Gate 3: Frozen `Qwen2.5-0.5B-Instruct` blind evaluation on `n = 32` independent sealed roots
-    (32 x 2 signs x 2 balanced option orders = 128 independent isolated forwards per arm):
+    (32 x 2 signs x 2 balanced option orders = 128 isolated per-query prefills per arm):
       * Primary arm: fixed zero-shot `full` I/Q
       * Control arm: fixed zero-shot `power_only` (must score 0/32 strict roots & identical bytes)
       * Separate arm: fixed 2-shot balanced continuous ICL (2 independent calibration roots,
         extra context tokens explicitly budgeted, never substitutes for zero-shot primary)
-  - Decision gate: Exact binomial test at p = 0.80 (n = 32):
-      >= 30/32 pass (upper tail 0.03169), <= 21/32 fail (lower tail 0.04109), 22..29 UNRESOLVED.
+  - Decision gate: Dynamic exact binomial thresholds at p = 0.80 (`compute_binomial_thresholds`,
+      e.g. n = 32 -> pass >= 30, fail <= 21; n = 64 -> pass >= 57, fail <= 45), requiring Gate 0b
+      `text_numeric_ok` before recommending 4B diagnostics.
 """
 from __future__ import annotations
 
@@ -90,6 +92,22 @@ PRESENTATIONS = (
 )
 
 
+GATE0A_TEMPLATES = (
+    "Capture {cap_tag} [frame {frame_id}, Burst 1 samples {sa}..{ea}, Burst 2 samples {sb}..{eb}]:\n"
+    "The measured relative phase of Burst 2 relative to Burst 1 is {phase_desc}.\n"
+    "Which option matches?\n{options_text}\nAnswer:",
+    "IQ record {cap_tag} (trace {frame_id}, window A={sa}:{ea}, window B={sb}:{eb}):\n"
+    "Observed phase relation of Burst 2 relative to Burst 1: {phase_desc}.\n"
+    "Select the matching option:\n{options_text}\nAnswer:",
+    "Signal trial {cap_tag} [session {frame_id}] spanning Burst 1 [{sa}, {ea}) and Burst 2 [{sb}, {eb}):\n"
+    "Burst 2 relative to Burst 1 has relative phase {phase_desc}.\n"
+    "Which option matches?\n{options_text}\nAnswer:",
+    "Baseband frame {cap_tag} (id {frame_id}, Burst 1={sa}..{ea}, Burst 2={sb}..{eb}):\n"
+    "Measured Burst 2 phase with respect to Burst 1 is {phase_desc}.\n"
+    "Choose the matching option:\n{options_text}\nAnswer:",
+)
+
+
 def canon_zero_f32(t: torch.Tensor) -> torch.Tensor:
     """Normalize -0.0 -> +0.0 on FP32 contiguous tensor and verify finiteness."""
     x = t.to(dtype=torch.float32).contiguous()
@@ -122,20 +140,171 @@ def exact_one_sided_95_fail_upper(k: int, n: int) -> float:
     return float(hi)
 
 
+def compute_binomial_thresholds(
+    n: int,
+    p: float = 0.80,
+    alpha_upper: float = 0.05,
+    alpha_lower: float = 0.05,
+) -> tuple[int, int]:
+    """Compute dynamic exact one-sided binomial (k_pass, k_fail) thresholds for sample size n."""
+    if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+        raise ValueError(f"n must be an integer >= 1, got {n!r}")
+    if not (0.0 < p < 1.0):
+        raise ValueError(f"p must lie in (0, 1), got {p!r}")
+    if not (0.0 < alpha_upper < 1.0) or not (0.0 < alpha_lower < 1.0):
+        raise ValueError("alpha_upper and alpha_lower must lie in (0, 1)")
+    valid_pass = [k for k in range(n + 1) if exact_binom_upper_tail(k, n, p) <= alpha_upper]
+    valid_fail = [k for k in range(n + 1) if exact_binom_lower_tail(k, n, p) <= alpha_lower]
+    k_pass = min(valid_pass, default=n + 1)
+    k_fail = max(valid_fail, default=-1)
+    return k_pass, k_fail
+
+
 def _param_fingerprint(model: torch.nn.Module) -> str:
+    """Exact full-tensor byte-by-byte SHA-256 over all sorted parameters and buffers."""
     h = hashlib.sha256()
-    for name, p in model.named_parameters():
-        h.update(name.encode("utf-8"))
-        arr = p.detach().cpu().contiguous()
-        # Hash first/last 64 floats + sum/norm summary + shape/dtype for fast exact tamper detection
-        flat = arr.view(-1)
-        head = flat[:64].to(torch.float32).numpy().tobytes()
-        tail = flat[-64:].to(torch.float32).numpy().tobytes()
-        h.update(str(tuple(arr.shape)).encode("utf-8"))
-        h.update(head)
-        h.update(tail)
-        h.update(f"{float(flat.to(torch.float64).sum().item()):.12e}".encode("utf-8"))
+    entries: list[tuple[str, str, torch.Tensor]] = []
+    for name, p in sorted(model.named_parameters(), key=lambda kv: kv[0]):
+        entries.append(("param", name, p))
+    for name, b in sorted(model.named_buffers(), key=lambda kv: kv[0]):
+        entries.append(("buffer", name, b))
+
+    for kind, name, tensor in entries:
+        arr = tensor.detach().cpu().contiguous()
+        if arr.is_complex():
+            arr = torch.view_as_real(arr)
+        raw_bytes = arr.reshape(-1).view(torch.uint8).numpy().tobytes()
+        header = f"{kind}|{name}|{tuple(tensor.shape)}|{tensor.dtype}|{len(raw_bytes)}|".encode("utf-8")
+        h.update(header)
+        h.update(raw_bytes)
     return h.hexdigest()
+
+
+def build_gate0a_prompt(
+    root_index: int,
+    sign_name: str,
+    options_text: str,
+    *,
+    start_a: int = START_A,
+    start_b: int = START_B,
+    burst_len: int = BURST_LEN,
+) -> str:
+    """Build a deterministic per-root unique Gate 0a prompt with unambiguous ground truth."""
+    if sign_name == "pos":
+        phase_desc = "Positive (+pi/2 lead)"
+    elif sign_name == "neg":
+        phase_desc = "Negative (-pi/2 lag)"
+    else:
+        raise ValueError(f"Unsupported sign_name {sign_name!r}")
+
+    rng = np.random.default_rng(1658000 + int(root_index))
+    frame_id = f"F{int(rng.integers(100000, 999999))}"
+    cap_tag = f"R{int(root_index):03d}"
+    tmpl = GATE0A_TEMPLATES[int(root_index) % len(GATE0A_TEMPLATES)]
+    return tmpl.format(
+        cap_tag=cap_tag,
+        frame_id=frame_id,
+        sa=start_a,
+        ea=start_a + burst_len - 1,
+        sb=start_b,
+        eb=start_b + burst_len - 1,
+        phase_desc=phase_desc,
+        options_text=options_text,
+    )
+
+
+def build_gate0a_prompts(
+    n_roots: int = 32,
+    *,
+    start_a: int = START_A,
+    start_b: int = START_B,
+    burst_len: int = BURST_LEN,
+) -> list[dict[str, Any]]:
+    """Build all 4 * n_roots Gate 0a prompt specifications (n_roots x 2 signs x 2 orders)."""
+    rows: list[dict[str, Any]] = []
+    for root_index in range(n_roots):
+        root_id = f"blind_main_r{root_index:02d}"
+        for pres in PRESENTATIONS:
+            for sign_name, truth_let in (("pos", pres["pos_letter"]), ("neg", pres["neg_letter"])):
+                rows.append(
+                    {
+                        "root_id": root_id,
+                        "root_index": root_index,
+                        "presentation": pres["name"],
+                        "sign": sign_name,
+                        "truth_letter": truth_let,
+                        "prompt": build_gate0a_prompt(
+                            root_index,
+                            sign_name,
+                            pres["options_text"],
+                            start_a=start_a,
+                            start_b=start_b,
+                            burst_len=burst_len,
+                        ),
+                    }
+                )
+    return rows
+
+
+def build_gate0c_prompt(root_index: int, options_text: str) -> str:
+    """Build a deterministic per-root uninformative bias-control prompt (uncached)."""
+    return (
+        f"Capture R{int(root_index):03d}: No phase measurement is provided.\n"
+        f"Which option matches?\n{options_text}\nAnswer:"
+    )
+
+
+def evaluate_contract_decision(
+    *,
+    n_roots: int,
+    blind_power_clean: bool,
+    raw_ok_blind: int,
+    proj_witness_ok: int,
+    gate0a_k: int,
+    gate0b_k: int,
+    primary_k: int,
+    icl_k: int | None,
+    p: float = 0.80,
+) -> dict[str, Any]:
+    """Evaluate the dynamic binomial contract decision gate."""
+    k_pass, k_fail = compute_binomial_thresholds(n_roots, p)
+    raw_ok_gate = raw_ok_blind >= k_pass
+    proj_ok_gate = proj_witness_ok >= k_pass
+    text_direct_ok = gate0a_k >= k_pass
+    text_numeric_ok = gate0b_k >= k_pass
+
+    if not (blind_power_clean and raw_ok_gate and proj_ok_gate and text_direct_ok):
+        verdict = "STOP_INTERFACE_OR_TEXT_CONTROL"
+    elif primary_k >= k_pass:
+        verdict = "HOST_0P5B_PASSED_PILOT_GATE"
+    elif primary_k <= k_fail and not text_numeric_ok:
+        verdict = "UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE"
+    elif primary_k <= k_fail and (icl_k is None or icl_k <= k_fail):
+        verdict = "GO_TO_4B_DIAGNOSTIC_RECOMMENDED"
+    else:
+        verdict = "UNRESOLVED"
+
+    return {
+        "verdict": verdict,
+        "pilot_p": p,
+        "n_independent_roots": n_roots,
+        "pass_threshold_k": k_pass,
+        "fail_threshold_k": k_fail,
+        "checks": {
+            "blind_power_clean": blind_power_clean,
+            "raw_ok_gate": raw_ok_gate,
+            "proj_witness_gate": proj_ok_gate,
+            "text_direct_gate": text_direct_ok,
+            "text_numeric_gate": text_numeric_ok,
+            "primary_zero_shot_k": primary_k,
+            "separate_icl_k": icl_k,
+        },
+        "note": (
+            "GO_TO_4B_DIAGNOSTIC_RECOMMENDED requires text_numeric_gate == True and is a diagnostic "
+            "recommendation only, NOT automatic launch authorization. When text_numeric_gate == False, "
+            "verdict remains UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE."
+        ),
+    }
 
 
 def _parse_single_letter(text: str) -> str:
@@ -534,51 +703,49 @@ def run_c5_first_round_blind_test(
 
     # -----------------------------------------------------------------------
     # GATE 0: Same-format Text Controls (0a direct physical, 0b numeric Im, 0c bias)
+    # Every query runs an independent fresh prefill with zero cross-root caching.
     # -----------------------------------------------------------------------
     gate0a_records: list[dict[str, Any]] = []
     gate0b_records: list[dict[str, Any]] = []
     gate0c_records: list[dict[str, Any]] = []
 
-    # 0a and 0c have identical deterministic prompts across roots; evaluate once per (presentation, sign)
-    # and apply deterministically across roots (bit-identical to repeating the same bytes 32 times).
-    gate0a_cache: dict[tuple[str, str], dict[str, Any]] = {}
-    gate0c_cache: dict[str, dict[str, Any]] = {}
-    for pres in PRESENTATIONS:
-        for sign_name, phrase in (
-            ("pos", "The measured relative phase of Burst 2 relative to Burst 1 is Positive (+pi/2 lead)."),
-            ("neg", "The measured relative phase of Burst 2 relative to Burst 1 is Negative (-pi/2 lag)."),
-        ):
-            u_text = f"{phrase}\nWhich option matches?\n{pres['options_text']}\nAnswer:"
-            ids = _build_text_only_ids(tokenizer, u_text)
-            emb = canon_zero_f32(embed_layer(torch.tensor([ids], dtype=torch.long)))
-            res = _forward_and_greedy_decode(model, tokenizer, emb, tok_a, tok_b)
-            gate0a_cache[(pres["name"], sign_name)] = {k: v for k, v in res.items() if k != "captured_hidden"}
-
-        u_blank = f"No phase measurement is provided.\nWhich option matches?\n{pres['options_text']}\nAnswer:"
-        ids_blank = _build_text_only_ids(tokenizer, u_blank)
-        emb_blank = canon_zero_f32(embed_layer(torch.tensor([ids_blank], dtype=torch.long)))
-        res_blank = _forward_and_greedy_decode(model, tokenizer, emb_blank, tok_a, tok_b)
-        gate0c_cache[pres["name"]] = {k: v for k, v in res_blank.items() if k != "captured_hidden"}
-
     for r in blind_roots:
         for pres in PRESENTATIONS:
+            # 0a: Root-specific independent direct physical relation prompts (no cache)
             for sign_name, truth_let in (("pos", pres["pos_letter"]), ("neg", pres["neg_letter"])):
+                u_text = build_gate0a_prompt(
+                    r.root_index,
+                    sign_name,
+                    pres["options_text"],
+                    start_a=r.start_a,
+                    start_b=r.start_b,
+                    burst_len=r.burst_len,
+                )
+                ids = _build_text_only_ids(tokenizer, u_text)
+                emb = canon_zero_f32(embed_layer(torch.tensor([ids], dtype=torch.long)))
+                res = _forward_and_greedy_decode(model, tokenizer, emb, tok_a, tok_b)
                 gate0a_records.append(
                     {
                         "root_id": r.root_id,
                         "presentation": pres["name"],
                         "sign": sign_name,
                         "truth_letter": truth_let,
-                        **gate0a_cache[(pres["name"], sign_name)],
+                        **{k: v for k, v in res.items() if k != "captured_hidden"},
                     }
                 )
+
+                # 0c: Per-query uninformative bias control (distinct per root, no cache)
+                u_blank = build_gate0c_prompt(r.root_index, pres["options_text"])
+                ids_blank = _build_text_only_ids(tokenizer, u_blank)
+                emb_blank = canon_zero_f32(embed_layer(torch.tensor([ids_blank], dtype=torch.long)))
+                res_blank = _forward_and_greedy_decode(model, tokenizer, emb_blank, tok_a, tok_b)
                 gate0c_records.append(
                     {
                         "root_id": r.root_id,
                         "presentation": pres["name"],
                         "sign": sign_name,
                         "truth_letter": truth_let,
-                        **gate0c_cache[pres["name"]],
+                        **{k: v for k, v in res_blank.items() if k != "captured_hidden"},
                     }
                 )
 
@@ -607,8 +774,11 @@ def run_c5_first_round_blind_test(
                 )
 
     gate0a_sum = _summarize_arm_records(gate0a_records, n_blind_roots)
+    gate0a_sum["prompt_mode"] = "per_root_distinct_no_cache"
     gate0b_sum = _summarize_arm_records(gate0b_records, n_blind_roots)
+    gate0b_sum["prompt_mode"] = "per_root_numeric_no_cache"
     gate0c_sum = _summarize_arm_records(gate0c_records, n_blind_roots)
+    gate0c_sum["prompt_mode"] = "per_root_distinct_no_cache"
     print(
         f"[GATE 0] text_direct={gate0a_sum['strict_free_roots']}/{n_blind_roots} "
         f"text_numeric={gate0b_sum['strict_free_roots']}/{n_blind_roots} "
@@ -876,21 +1046,19 @@ def run_c5_first_round_blind_test(
         and (icl_pow_sum is None or icl_pow_sum["strict_free_roots"] == 0)
         and weights_unchanged
     )
-    raw_ok_gate = raw_ok_blind >= 30
-    proj_ok_gate = proj_witness_ok >= 30
-    text_direct_ok = gate0a_sum["strict_free_roots"] >= 30
-    text_numeric_ok = gate0b_sum["strict_free_roots"] >= 30
     primary_k = zs_full_sum["strict_free_roots"]
     icl_k = icl_full_sum["strict_free_roots"] if icl_full_sum is not None else None
-
-    if not (blind_power_clean and raw_ok_gate and proj_ok_gate and text_direct_ok):
-        contract_decision = "STOP_INTERFACE_OR_TEXT_CONTROL"
-    elif primary_k >= 30:
-        contract_decision = "HOST_0P5B_PASSED_PILOT_GATE"
-    elif primary_k <= 21 and (icl_k is None or icl_k <= 21):
-        contract_decision = "GO_TO_4B_DIAGNOSTIC_RECOMMENDED"
-    else:
-        contract_decision = "UNRESOLVED"
+    contract_decision_obj = evaluate_contract_decision(
+        n_roots=n_blind_roots,
+        blind_power_clean=blind_power_clean,
+        raw_ok_blind=raw_ok_blind,
+        proj_witness_ok=proj_witness_ok,
+        gate0a_k=gate0a_sum["strict_free_roots"],
+        gate0b_k=gate0b_sum["strict_free_roots"],
+        primary_k=primary_k,
+        icl_k=icl_k,
+        p=0.80,
+    )
 
     # Zero-shot sequence token budgets
     zs_seq_ab = pres_embed_parts["order_AB"][2] + TOTAL_PAGE_TOKENS + pres_embed_parts["order_AB"][3]
@@ -909,11 +1077,13 @@ def run_c5_first_round_blind_test(
             "revision": revision,
             "dtype": "float32",
             "device": "cpu",
+            "prefill_mode": "isolated_per_query",
             "hidden_size": hidden_size,
             "num_layers": num_layers,
             "native_embed_rms": embed_rms,
             "token_id_A": tok_a,
             "token_id_B": tok_b,
+            "fingerprint_mode": "full_tensor_raw_bytes_sha256",
             "param_fingerprint_before": param_fp_before,
             "param_fingerprint_after": param_fp_after,
             "weights_byte_unchanged": weights_unchanged,
@@ -921,6 +1091,7 @@ def run_c5_first_round_blind_test(
         },
         "frontend_lock": {
             "module": "research/stage14_open_signal/iq_frontend.py::ReversibleIQFrontend",
+            "prefill_mode": "isolated_per_query",
             "hidden_size": hidden_size,
             "tokens_per_page": TOTAL_PAGE_TOKENS,
             "beta_init_matched_embed_rms": embed_rms,
@@ -983,26 +1154,7 @@ def run_c5_first_round_blind_test(
             "separate_2shot_continuous_icl_full_iq": icl_full_sum,
             "separate_2shot_continuous_icl_power_only": icl_pow_sum,
         },
-        "contract_decision": {
-            "verdict": contract_decision,
-            "pilot_p": 0.80,
-            "n_independent_roots": n_blind_roots,
-            "pass_threshold_k": 30,
-            "fail_threshold_k": 21,
-            "checks": {
-                "blind_power_clean": blind_power_clean,
-                "raw_ok_ge_30": raw_ok_gate,
-                "proj_witness_ge_30": proj_ok_gate,
-                "text_direct_ge_30": text_direct_ok,
-                "text_numeric_ge_30": text_numeric_ok,
-                "primary_zero_shot_k": primary_k,
-                "separate_icl_k": icl_k,
-            },
-            "note": (
-                "GO_TO_4B_DIAGNOSTIC_RECOMMENDED is a diagnostic recommendation only, NOT automatic launch "
-                "authorization. Even 32/32 carries an exact 8.94% one-sided 95% failure upper bound."
-            ),
-        },
+        "contract_decision": contract_decision_obj,
     }
 
 

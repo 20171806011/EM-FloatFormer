@@ -8,7 +8,7 @@ This package operationalizes the joint **Antigravity × GPT-6.3 Astra `persisten
 
 Executes all four contract gates on **32 independent pre-sealed blind mother roots** (`32 × 2 signs × 2 balanced option orders = 128` isolated deterministic CPU FP32 forwards per arm; `SNR = 10 dB`; Burst 1 `[1024, 1536)`, Burst 2 `[5120, 5632)`, `3,584`-sample zero guard `>> 1,024` max Hann STFT window; exact quadrature twin `B_+ = +iU`, `B_- = -B_+` with `+0.0` canonicalization).
 
-- **Host lock**: public `Qwen/Qwen2.5-0.5B-Instruct`, pinned revision `7ae557604adf67be50417f59c2c2f167def9a775`, `model.safetensors` SHA-256 `fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe` (`988,097,824 B`), CPU FP32, `weights_byte_unchanged = true` (`param_fingerprint` identical before & after).
+- **Host lock**: public `Qwen/Qwen2.5-0.5B-Instruct`, pinned revision `7ae557604adf67be50417f59c2c2f167def9a775`, `model.safetensors` SHA-256 `fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe` (`988,097,824 B`), CPU FP32, `weights_byte_unchanged = true` (`param_fingerprint` identical before & after; runner upgraded to full-tensor byte-by-byte SHA-256 `full_tensor_raw_bytes_sha256` across all sorted parameters and buffers, with `prefill_mode = "isolated_per_query"`).
 - **Frontend lock**: public `research/stage14_open_signal/iq_frontend.py::ReversibleIQFrontend(hidden_size=896, beta_init=0.015250, learn_beta=False, seed=14001)`, `92` signal tokens/page, `max_isometry_error = 1.37e-6`.
 - **Full receipt**: [`results/c5_first_round_0p5b_blind.json`](results/c5_first_round_0p5b_blind.json) (`wall_seconds = 1589.08`, `0 CU`, `0` training steps).
 
@@ -24,8 +24,13 @@ Executes all four contract gates on **32 independent pre-sealed blind mother roo
 | **Gate 3 · Separate 2-Shot Continuous ICL `full` I/Q** (`582` tokens) | Strict free roots (forced diag) / legal / paired twin disagreements / directional logit delta | **`0/32`** (`0/32` forced), `128/128` legal (`pred_A=64, pred_B=64` echoing last demo label), `0/64` disagreements, logit delta mean `-0.00521` (`28/64` positive) |
 | **Gate 3 · Separate 2-Shot Continuous ICL `power_only`** (`582` tokens) | Strict free roots / host input bytes exact / outputs identical | **`0/32`** (`64/64` exact bytes, `64/64` identical outputs, delta `0.0`) |
 
-- **Locked Binomial Contract Verdict (`p = 0.80, n = 32`, pass `≥ 30`, fail `≤ 21`)**: **`GO_TO_4B_DIAGNOSTIC_RECOMMENDED`** *(diagnostic recommendation only, NOT automatic launch authorization)*.
+- **Locked Binomial Contract Verdict (`p = 0.80, n = 32`, pass `≥ 30`, fail `≤ 21`)**: **`UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE`** *(rectified from round-1 `761f2c2e`'s `GO_TO_4B_DIAGNOSTIC_RECOMMENDED`, which omitted `text_numeric_ok` gating even though Gate 0b scored `0/32`; all measured round-1 observations are preserved untouched in `results/c5_first_round_0p5b_blind.json`)*.
 - **Diagnostic Diagnosis**: The public `ReversibleIQFrontend` is exonerated (`32/32` analytical inverse directly on host-entering embeddings, `layer_23` non-collision L2 diff `1.554` vs `0.0` on `power_only`). Meanwhile, frozen unaligned `Qwen2.5-0.5B-Instruct` passes the direct text control (`32/32`) yet exhibits zero directional phase readout on continuous embeddings (both zero-shot `33/64` and 2-shot ICL `28/64`) and also fails plain-text numeric `Im > 0` sign mapping (`0/32` strict roots despite `55/64` positive logit nudge).
+- **Runner Hardening (`c5_blind/c5_host_runner.py`, 4 Fixes)**:
+  1. **Gate 0a/0c Prompt Independence**: Removed `gate0a_cache` and `gate0c_cache`; Gate 0a builds `128` root-specific independent prompts (`32` roots × `2` signs × `2` option orders) via deterministic per-root phrasing/metadata seeded by `root_index`, and Gate 0c evaluates every query independently without cross-root caching.
+  2. **Full-Tensor Byte-by-Byte Weight-Freeze Proof**: Upgraded `_param_fingerprint(model)` to SHA-256 over all sorted `named_parameters()` and `named_buffers()` using raw CPU contiguous `uint8` bytes (`reshape(-1).view(torch.uint8)`), tagged `fingerprint_mode = "full_tensor_raw_bytes_sha256"`.
+  3. **Dynamic Binomial Thresholds & `text_numeric_ok` Gating**: Added `compute_binomial_thresholds(n, p=0.80)` (`n=32 -> (30, 21)`, `n=64 -> (57, 45)`, safe `n+1 / -1` fallback for small `n`) and wired `text_numeric_ok` (`gate0b >= k_pass`) into `evaluate_contract_decision`, emitting `UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE` when `not text_numeric_ok` and `primary_k <= k_fail`.
+  4. **Accurate Prefill Accounting**: Explicitly records `prefill_mode = "isolated_per_query"` in both `host_lock` and `frontend_lock` (each query performs an independent fresh prefill + greedy decode).
 
 ---
 
@@ -84,4 +89,4 @@ python -B scripts/ci/verify_manifests_and_hygiene.py
 ## 6. Strict Scope Boundaries
 
 - Zero new model training, zero GPU usage (`0 CU`), zero opening of sealed holdout splits, and zero modifications to immutable historical directories (`research/stage8_*`–`research/stage14_open_signal`, `.github/workflows`).
-- Controlled baseband simulations and calibration fixtures are **not** measured field RF reliability, hardware SDR joule measurements, or replays of unretained private V42–V50 weight snapshots. `GO_TO_4B_DIAGNOSTIC_RECOMMENDED` is a diagnostic recommendation only, not automatic launch authorization.
+- Controlled baseband simulations and calibration fixtures are **not** measured field RF reliability, hardware SDR joule measurements, or replays of unretained private V42–V50 weight snapshots. The rectified round-1 verdict is `UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE`; `GO_TO_4B_DIAGNOSTIC_RECOMMENDED` (when `text_numeric_ok` passes) is a diagnostic recommendation only, not automatic launch authorization.

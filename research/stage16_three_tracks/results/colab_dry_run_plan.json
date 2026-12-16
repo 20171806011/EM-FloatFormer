@@ -1,0 +1,51 @@
+{
+  "schema": "stage16_colab_dry_run_v1",
+  "mode": "all",
+  "columns": [
+    "A",
+    "B",
+    "C"
+  ],
+  "use_drive_cache": true,
+  "bf16_pools": [
+    "A100",
+    "L4",
+    "A100-HM",
+    "H100",
+    "G4"
+  ],
+  "exit_bf16_unavailable": 75,
+  "t4_fp16_forbidden": true,
+  "prep_script_compiled": true,
+  "exec_script_compiled": true,
+  "bundle": {
+    "member_count": 24,
+    "members": [
+      "research/__init__.py",
+      "research/stage14_open_signal/__init__.py",
+      "research/stage14_open_signal/gated_lora.py",
+      "research/stage14_open_signal/iq_frontend.py",
+      "research/stage15_track_ca/__init__.py",
+      "research/stage15_track_ca/c5_blind/__init__.py",
+      "research/stage15_track_ca/c5_blind/c5_panel.py",
+      "research/stage16_three_tracks/__init__.py",
+      "research/stage16_three_tracks/ops_models/__init__.py",
+      "research/stage16_three_tracks/ops_models/colab_three_tracks_launcher.py",
+      "research/stage16_three_tracks/ops_models/feasibility_plan.py",
+      "research/stage16_three_tracks/ops_models/model_manifest.py",
+      "research/stage16_three_tracks/ops_models/verified_fetcher.py",
+      "research/stage16_three_tracks/track1_frozen_hosts/__init__.py",
+      "research/stage16_three_tracks/track1_frozen_hosts/host_adapter.py",
+      "research/stage16_three_tracks/track1_frozen_hosts/nested_lift.py",
+      "research/stage16_three_tracks/track1_frozen_hosts/paired_stats.py",
+      "research/stage16_three_tracks/track1_frozen_hosts/text_gates.py",
+      "research/stage16_three_tracks/track1_frozen_hosts/track1_runner.py",
+      "research/stage16_three_tracks/track2_stage3b_bridge/__init__.py",
+      "research/stage16_three_tracks/track2_stage3b_bridge/phase_ring_panel.py",
+      "research/stage16_three_tracks/track2_stage3b_bridge/raw_only_frontend.py",
+      "research/stage16_three_tracks/track2_stage3b_bridge/residual_bridge_307.py",
+      "research/stage16_three_tracks/track2_stage3b_bridge/stage3b_trainer_eval.py"
+    ]
+  },
+  "out_dir_rel": "research/stage16_three_tracks/results"
+}
