@@ -23,9 +23,9 @@
 
 | 操作 | 文件 |
 |---|---|
-| 修改 | [CPU 取证实现](research/stage14_open_signal/phase2_cpu_forensics.py) |
-| 修改 | [原测试及新增数值一致性测试](research/stage14_open_signal/tests/test_phase2_cpu_forensics.py) |
-| 新建 | [完整、已清洗的取证 JSON](research/stage14_open_signal/results_phase2/phase2_step12_cpu_forensics.json) |
-| 新建 | [定量判决报告与下一阶段实验方案](research/stage14_open_signal/results_phase2/astra_phase2_cpu_forensics_verdict.md) |
+| 修改 | [CPU 取证实现](../../../research/stage14_open_signal/phase2_cpu_forensics.py) |
+| 修改 | [原测试及新增数值一致性测试](../../../research/stage14_open_signal/tests/test_phase2_cpu_forensics.py) |
+| 新建 | [完整、已清洗的取证 JSON](../../../research/stage14_open_signal/results_phase2/phase2_step12_cpu_forensics.json) |
+| 新建 | [定量判决报告与下一阶段实验方案](../../../research/stage14_open_signal/results_phase2/astra_phase2_cpu_forensics_verdict.md) |
 
 下一步应先用等预算对照拆开 **QR 衰减、正交注入、读出路径** 三个因素，再检验时间定位和长程复数关系能否进入共享表示。保持 EBQ 问题盲、零任务专用头、封存切分和 `clean-text bypass = 0.0`。在原 P0/P1 门槛及独立种子确认通过之前，维持 **`selected_arm = null`**。

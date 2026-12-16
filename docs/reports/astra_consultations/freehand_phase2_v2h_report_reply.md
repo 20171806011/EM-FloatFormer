@@ -106,6 +106,6 @@
 gpt-6.3-astra · max · context 233.2K/272.0K (86%) · session in 7.8M (95% cached) out 59.2K · replied · session <USER_HOME>\.freehand\sessions\20261212-085529-16d605
 已完成报告，回读并核对了两份最终 JSON、历史基线及所提供的执行回执。本轮仅新增指定文件，未重跑实验，未访问 Fresh 数据。
 
-- **文件**：[astra_v2h_zero_gpu_audit.md](research/stage14_open_signal/results_phase2_v2/astra_v2h_zero_gpu_audit.md)
+- **文件**：[astra_v2h_zero_gpu_audit.md](../../../research/stage14_open_signal/results_phase2_v2/astra_v2h_zero_gpu_audit.md)
 - **大小**：26,936 字节
 - **SHA-256**：`00418e2240a6d665ea9fe2b4c427d58a8c60ffa368a1b913e5448ca878e51730`

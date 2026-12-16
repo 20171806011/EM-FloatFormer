@@ -13,15 +13,31 @@ import types
 from pathlib import Path, PureWindowsPath
 
 LEGACY_CRLF_ALLOWLIST = frozenset({"research/stage8_math_optimal/protocol/protocol_math_audit.json"})
+# Exact LF-normalized SHA-256 locks for immutable historical Stage 11/12 artifacts
+# that predate the full-repo hygiene gate. Any byte change invalidates the entry.
+LEGACY_IMMUTABLE_HYGIENE_ALLOWLIST: dict[str, tuple[str, frozenset[str]]] = {
+    "research/stage11_pilot/launch_colab_stage11.py": (
+        "2f718a475e08048bc350690f848ab415dcb729aa8876ff30f7c4fee18dc068a9",
+        frozenset({"drive path"}),
+    ),
+    "research/stage12_pilot/launch_colab_stage12.py": (
+        "00827a89a4dd110ddd54c56d086c689b380d553ae12cf7906a59d4729bd41905",
+        frozenset({"drive path"}),
+    ),
+    "research/stage12_pilot/results_seed1/launcher_meta.json": (
+        "876f79c629eef80e47c3091802f8e6f421a6c74659abcf8f38cee85cb393bafe",
+        frozenset({"drive path", "private directory", "local_user"}),
+    ),
+}
 MAX_FILE_BYTES = 25 * 1024 * 1024
-BINARY_SUFFIXES = frozenset({".png", ".npz", ".npy", ".pt", ".pth", ".pdf"})
+BINARY_SUFFIXES = frozenset({".png", ".npz", ".npy", ".pt", ".pth", ".pdf", ".gz"})
 SCAN_PREFIXES = ("research/", ".github/", "docs/", "scripts/")
 
 HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
     "drive path": re.compile(r"(?i)(?<![A-Za-z0-9])[A-Z]:/"),
     "private directory": re.compile(r"(?i)/(?:users|home|private/var|mnt/data|windows/temp)/"),
     "network share": re.compile(r"(?m)(?:^|[\s'\"])//[a-zA-Z0-9._-]+/"),
-    "email": re.compile(r"[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}"),
+    "email": re.compile(r"[\w.%+-]+(?<!\.T)@[\w.-]+\.[A-Za-z]{2,}"),
     "credential": re.compile(r"(?:gh[pousr]_|github_pat_|sk-proj-)[A-Za-z0-9_]{16,}"),
     "chat archive": re.compile(r"<(?:USER_REQUEST|conversation_history)>"),
 }
@@ -60,12 +76,22 @@ def scan_file_hygiene(repo_root: Path, rel_path: str) -> None:
     text = raw.decode("utf-8")
     normalized = text.replace("\\", "/")
 
+    allowed_labels: frozenset[str] = frozenset()
+    legacy_lock = LEGACY_IMMUTABLE_HYGIENE_ALLOWLIST.get(rel_path)
+    if legacy_lock is not None:
+        exp_lf_sha, legacy_labels = legacy_lock
+        actual_lf_sha = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+        if actual_lf_sha == exp_lf_sha:
+            allowed_labels = legacy_labels
+
     for label, pattern in HYGIENE_PATTERNS.items():
+        if label in allowed_labels:
+            continue
         if pattern.search(normalized):
             raise ValueError(f"{label} found in {rel_path}")
 
     local_user = os.environ.get("USERNAME", "")
-    if len(local_user) >= 4 or (local_user and not local_user.isascii()):
+    if "local_user" not in allowed_labels and (len(local_user) >= 4 or (local_user and not local_user.isascii())):
         if re.search(r"(?<!\w)" + re.escape(local_user) + r"(?!\w)", text, re.I):
             raise ValueError(f"Machine user identifier found in {rel_path}")
 

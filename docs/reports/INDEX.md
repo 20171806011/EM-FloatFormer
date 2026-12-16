@@ -65,7 +65,47 @@
 
 ---
 
-## 5. 明确保留在本地、禁止同步至公开仓库的文件类别
+## 5. 2026-12-13 → 2026-12-16 全仓库远端分支研究地图
+
+以下进展均来自对应 GitHub 远端分支的已审计提交（均使用完整 GitHub URL，避免相对链接断链）：
+
+### 5.1 Stage 14 `V2-J`（`Qwen3.5-4B` / `116-token` 线）
+
+| 分支 / 锚点 | 最新提交 | 核心内容 |
+| :--- | :--- | :--- |
+| `research/stage10-obs-to-operator-v2` | [`f28fdab1`](https://github.com/20171806011/EM-FloatFormer/commit/f28fdab1) | Linux `C25 + S_absorb` TIMING/full116 五臂归档（`arm01..05`；Arm05 H 切片 `507/512`，半宽均值误差 `-42.557` / `-42.563` samples；Linux vs Windows 基底 `U` 不兼容维持 `NO_GO`） |
+| `research/v2j-e5-timing-trace-f28fdab1` | [`2c8f7872`](https://github.com/20171806011/EM-FloatFormer/tree/2c8f7872) | 五臂公开 timing 轨迹联合审计与 Z/R/Y 合并测试 |
+| `research/v2j-c4b-ready-f28fdab1-e4` | [`a2b82752`](https://github.com/20171806011/EM-FloatFormer/tree/a2b82752) | `Qwen3.5-4B` 官方分片流摘要与限定 CPU 转换取证（无宿主宣称） |
+| `research/v2j-c-stagea-live-audit-a2b82752` | [`969b7fff`](https://github.com/20171806011/EM-FloatFormer/tree/969b7fff) | 独立 B/缓存与 C/控制 CPU 复现（真实 Stage A 保持关闭） |
+| `research/v2j-c-g2-linux-text-review-969b7fff` | [`46d21a26`](https://github.com/20171806011/EM-FloatFormer/tree/46d21a26) | 4B 官方固定权重 3 个独立 CPU BF16 算子叶子（`5,472,256 B` ≈ `5.47 MB`；完整解码层 `0`、端到端文本 `0`、`0 CU`） |
+| `research/v2j-c-sealed-iq-late-queries-46d21a26` | [`65e88c86`](https://github.com/20171806011/EM-FloatFormer/tree/65e88c86) | 密封 Linux G2 IQ 读出与两个诊断切面的精确碰撞记录 |
+| `research/v2j-c-late-physical-pilot-blind-65e88c86` | [`e3061538`](https://github.com/20171806011/EM-FloatFormer/tree/e3061538) | 公开晚参考精确解码器与合成 ABI 复现 |
+| `research/v2j-c-same-rho-audit-e3061538` | [`ec138e98`](https://github.com/20171806011/EM-FloatFormer/tree/ec138e98) | 证伪旧 `lag-128` 单标量等 `rho` 碰撞（`0/60`）；`256×2560` BF16 晚参考库 5 对孪生盲测 `60/60` 精确起止、`30/30` 孪生区分 |
+
+### 5.2 Native I/Q × `Qwen2.5-0.5B` 晚参考绑定诊断线（`V37 → V50`）
+
+| 分支 / 锚点 | 最新提交 | 核心内容 |
+| :--- | :--- | :--- |
+| `research/emf-v37-signal-rebuild-dec15` | [`13c721c7`](https://github.com/20171806011/EM-FloatFormer/tree/13c721c7) | V37 独立 PSK 对照与联合重构 |
+| `research/emf-native-iq-verified-dec14` | [`00c7d0ce`](https://github.com/20171806011/EM-FloatFormer/tree/00c7d0ce) | V37–V39 `R_CLOCKMIX` 640 独立母根 9 主条件 100% 严格通过（冻结宿主 `0/72`）；V40–V41 冻结 0.5B Base 纯文本 6 字母 Edit-1 开放集门禁亦 `0/64` |
+| `research/emf-v42-v43-codex-dec15` | [`3f92f6c5`](https://github.com/20171806011/EM-FloatFormer/tree/3f92f6c5) | V42 L4 Native BF16 345 步全参微调（纯文本 A1 `2,046/2,048`、I/Q `0/32` 根、576 全零输入全答 `PRESENT R26`）；V43 单激活子集解析逆算子 `58/58` 满分；9 组共 188 个原始 Codex I/Q 证明与源码 |
+| `research/emf-v44-v50-dec16` | [`81475836`](https://github.com/20171806011/EM-FloatFormer/tree/81475836) | V44–V45 投影后解析逆算子 100% 满分（`864/864`, `2,304/2,304`, `1,836/1,836`, `576/576`）而宿主 `0/72` 与 `0/18`；V46–V48 排除距离/查表/联合格式瓶颈；V49–V50 59,569 参数独立比较器 288 步 CPU 拟合双双 `0/18`（V49 `104/324` 零拒假，V50 硬掩码全判 `ABSENT`、`true_margin` 停留在 `±5e-4`） |
+
+### 5.3 LV5 因果记忆理论线与 Zenodo 预印本发布线
+
+- **主干合入**：[`origin/main`](https://github.com/20171806011/EM-FloatFormer/commit/a603b948)（`a603b948`）合入 67 个 LV5 快照并落盘 5 篇论文草案（[`papers/lv5-dec13/`](https://github.com/20171806011/EM-FloatFormer/tree/a603b948/papers/lv5-dec13)：`01-online-memory` 至 `05-safe-revision`）。
+- **Zenodo 预印本**：[`origin/publication/zenodo-reversible-clock-20261214`](https://github.com/20171806011/EM-FloatFormer/tree/ccd53774)（`ccd53774`）暂存 [`papers/reversible-clock/retention-recomputation.pdf`](https://github.com/20171806011/EM-FloatFormer/blob/ccd53774/papers/reversible-clock/retention-recomputation.pdf)；作者已于 **2026-12-16** 完成 Zenodo 预印本发布。
+- **2026-12-14 ~ 12-15 新增 22 条 `lv5-*-dec14/dec15` 理论分支**：
+  - `dec14`（18 条）：[`lv5-causal-memory-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/de921085) · [`lv5-reverse-frontier-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/83e20cbf) · [`lv5-calibration-robustness-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/6ba57aef) · [`lv5-falsification-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/68f8f363) · [`lv5-iq-edge-certificates-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/0f23573f) · [`lv5-memory-measurement-exchange-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/0a4c7cef) · [`lv5-shared-noise-audit-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/d00a2cba) · [`lv5-pair-reset-robust-switch-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/9c4a810d) · [`lv5-recursive-reversible-handoff-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/4c2d3e7a) · [`lv5-online-workspace-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/8d885976) · [`lv5-resource-realization-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/0e8ada64) · [`lv5-resource-extensions-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/6d44858b) · [`lv5-access-topology-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/f1ade387) · [`lv5-observation-and-revision-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/56be52e7) · [`lv5-uncertain-support-revision-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/c344d8d2) · [`lv5-positive-realization-calibration-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/2d6c6560) · [`lv5-serial-pulse-transport-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/eb308b05) · [`lv5-mode-conditioned-budget-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/8edf5ead)
+  - `dec15`（4 条）：[`lv5-adaptive-observers-selected-nulls-dec15`](https://github.com/20171806011/EM-FloatFormer/tree/8f84d138) · [`lv5-terminal-posterior-stability-dec15`](https://github.com/20171806011/EM-FloatFormer/tree/d83708a2) · [`lv5-late-loss-retained-labels-dec15`](https://github.com/20171806011/EM-FloatFormer/tree/329c7ed6) · [`lv5-public-seed-two-labels-dec15`](https://github.com/20171806011/EM-FloatFormer/tree/6620cb4e)
+
+### 5.4 当前在研动作
+
+- 已同步向云端 Dot2API（Astra 6.3 `persistent` 模式）派发 V42–V50 `Qwen2.5-0.5B` 根因联席深度尸检。
+
+---
+
+## 6. 明确保留在本地、禁止同步至公开仓库的文件类别
 
 - 密封私有盲测真值与私有种子（如 `stage10_private_truth/`、`SEEDS_PRIVATE.json`、`phase2_fresh*`）
 - 私有代理派发脚本、会话原始日志、编译错误转储与临时克隆目录（`dispatch_dot_*.py`、`*_events.jsonl`、`*_stderr.log`、`dot_push_work/`）

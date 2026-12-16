@@ -2,7 +2,7 @@
   "schema": "emff_research_sync_manifest_v1",
   "branch": "research/stage10-obs-to-operator-v2",
   "synced_docs_count": 48,
-  "total_synced_bytes": 1149050,
+  "total_synced_bytes": 1149900,
   "entries": [
     {
       "path": "docs/ci_certs/colab_card_scan.json",
@@ -84,32 +84,32 @@
     },
     {
       "path": "docs/reports/astra_consultations/astra_c1_reply.md",
-      "bytes": 35494,
-      "sha256": "a4f4b1cdb9a7988a9b6b77880ac2fab3010fde854021252f8bfa9744ced5155e",
+      "bytes": 35582,
+      "sha256": "ee9395a86c4eb6e999063d3a9e479e95e5319d4798e6837b295681aec8d4d831",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_c2_reply.md",
-      "bytes": 32389,
-      "sha256": "22277d319c6c49d6942b36d3262cf45040c9fccb5db90385c72f6084fcd89685",
+      "bytes": 32469,
+      "sha256": "7756f65ad344ccbf77611e3674ef2aee824bf1d8dee88134c87b338b41cddee1",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_c3_reply.md",
-      "bytes": 28429,
-      "sha256": "70db66a2ad8603ea7a8fa7c42fec073c86184ac9f1585a7a4be63381efe0f0e6",
+      "bytes": 28537,
+      "sha256": "8af19812d82dd470c40812b099d9eb9abe86598e479384eefd34fd1eaf6908bd",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_c4_reply.md",
-      "bytes": 28699,
-      "sha256": "4fbe849a5944dfe87a03e0d1aff956fb172263518219a35a3ee60ce3a5951249",
+      "bytes": 28852,
+      "sha256": "ed1d37fc31ecfde633986a2e3dff75c0b76458c5e0f7c167cf98a67b32eb0689",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_c5_reply.md",
-      "bytes": 25080,
-      "sha256": "3a81258219b226bbb59e3e405e1d7fca019b500be4661edde9216712669837b6",
+      "bytes": 25192,
+      "sha256": "b4a50df98c1fb069961c90453c46f629bcdbbdeafd82a61e4a5aba7ad9c1ff5d",
       "sanitized": true
     },
     {
@@ -126,26 +126,26 @@
     },
     {
       "path": "docs/reports/astra_consultations/astra_stage11_reply.md",
-      "bytes": 16271,
-      "sha256": "c697ec5a50b3f984e932c32cd16653b5be438197ce7370735a335ccaa5821d28",
+      "bytes": 16285,
+      "sha256": "179a1b225b2d4e6b0c56d13081d67fcd62a8eb9c6e0b6ad3612f4f39d532019c",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_stage12_reply.md",
-      "bytes": 31456,
-      "sha256": "7d9c66fbd6eb503030381d88a6285610ad3dd6d33404dae8d8b7c6e5d90e2163",
+      "bytes": 31427,
+      "sha256": "f805245a26e49e96ef1a088313f1194f33570c07cf36351c0882a7fcbd7f1c1a",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_stage14_routes_reply.md",
-      "bytes": 35934,
-      "sha256": "1fe861e1d27edba5ad8e432ebbad2aa60117273bf32f47b1045163cb0c63d0ba",
+      "bytes": 35982,
+      "sha256": "a9252a2750974e99548122366eda80fae279ed8da325619264fa486301052597",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/astra_stage15_unbounded_reply.md",
-      "bytes": 32649,
-      "sha256": "30e80e2e2b5eb447b1cba105a3f1967986333eee3c44a98632614d84acb2d70f",
+      "bytes": 32665,
+      "sha256": "dc50c41a0805a2731831c2dd5dcce29b20fb1ce772c64a17c227ce94f39b15c4",
       "sanitized": true
     },
     {
@@ -156,44 +156,44 @@
     },
     {
       "path": "docs/reports/astra_consultations/freehand_phase2_forensics_reply.md",
-      "bytes": 3828,
-      "sha256": "7c8914ec115a921fd89a41d1ba8054a8ba0ad2b70b77cee9e559ca883632459e",
-      "sanitized": false
+      "bytes": 3864,
+      "sha256": "45dc60886458dd0705282b84b4402ccc605187aeb50b4d906b126a4c98a413be",
+      "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/freehand_phase2_v2_breakthrough_reply.md",
-      "bytes": 5450,
-      "sha256": "4f22c9b14977e67bdf044b677d95b72d56fcc122d376d3d1725f6c719214f43a",
-      "sanitized": false
+      "bytes": 5540,
+      "sha256": "987ff10adb1e7fc752ca96da3439e9f294ee31f6facfa08b481b7c4ce947d602",
+      "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/freehand_phase2_v2a_reply.md",
-      "bytes": 4550,
-      "sha256": "a94a367fcc864cd16fb2ffc7fb1508b4caf9a3ab37dde9c87aa1a0b61e2373b7",
-      "sanitized": false
+      "bytes": 4595,
+      "sha256": "453c5cc375eba66b9e953aae1225e0c3d3c900414d6706c04491fcb5c8d3012e",
+      "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/freehand_phase2_v2e_4ep_reply.md",
-      "bytes": 8284,
-      "sha256": "7b6538ee22050c7c21329b423aa2104d42e9e8ffe2d5315ae01882163cbbb807",
-      "sanitized": false
+      "bytes": 8383,
+      "sha256": "b960826ed034b76dfd2a99f958febf69d2788fc06072c346c8da819a38cdf4d5",
+      "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/freehand_phase2_v2f_v2g_reply.md",
-      "bytes": 7076,
-      "sha256": "51a82012b0ae7f2e2a51032aa87281da96ab47fb261101fe70b559846c9f0f46",
-      "sanitized": false
+      "bytes": 7112,
+      "sha256": "b43550b09f79a5cd4c5d0ca41636a2b7fa31086e66f1ab9e8330bad4d3e83289",
+      "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/freehand_phase2_v2h_report_reply.md",
-      "bytes": 6256,
-      "sha256": "eccef6f751341060ca855d0d4186b0f0fd3f2d11a2d5dc9c1d7b9b83e11d0089",
+      "bytes": 6265,
+      "sha256": "a3c69a2e840b194e32210775e11d4ae6c2a6e20ed5980f5a1b18a24a073f1073",
       "sanitized": true
     },
     {
       "path": "docs/reports/astra_consultations/freehand_v2i_impl_reply.md",
-      "bytes": 33719,
-      "sha256": "db4a14fa5fd087f06d6b4d0516d6fb4064709d36999fa4faf3f8350fbdc70ea5",
+      "bytes": 33653,
+      "sha256": "8694517332fb1baaf9db1ed2cf868a7c4edeaa4f1baec7c250396b2a61f932a6",
       "sanitized": true
     },
     {
@@ -240,9 +240,9 @@
     },
     {
       "path": "docs/reports/dot_phase2_v2/V2-F1.md",
-      "bytes": 53136,
-      "sha256": "674cdb420f3b1cc15df38309afaaa1662853ba62176de02609e4e5a068681208",
-      "sanitized": false
+      "bytes": 53138,
+      "sha256": "0ae1396d895a77f0eef06591bd513f81fc7ee9968da39eb7d6be203395f140f0",
+      "sanitized": true
     },
     {
       "path": "docs/reports/dot_phase2_v2/V2-G1.md",
@@ -252,15 +252,15 @@
     },
     {
       "path": "docs/reports/dot_phase2_v2/V2-G2.md",
-      "bytes": 46649,
-      "sha256": "4d34ed460d6dd42dfcaebd989c7c581f2558c874edeed466c850ae4be01d9e7e",
-      "sanitized": false
+      "bytes": 46656,
+      "sha256": "90d0ff0e52b0fdf41454e3d3378f429c2307f5c73d07ce3477d60a3f8aa1a1b7",
+      "sanitized": true
     },
     {
       "path": "docs/reports/dot_phase2_v2/V2-H1.md",
-      "bytes": 27788,
-      "sha256": "5936391d86b4e98cb3d561042a0d55834271b2fa34ff505111724908e8ac53a4",
-      "sanitized": false
+      "bytes": 27790,
+      "sha256": "74da604e92701b2aae72e6c62b6cf0c4241dd1b18548457c39748e3c6976e9e7",
+      "sanitized": true
     },
     {
       "path": "docs/reports/dot_phase2_v2/V2-H2.md",

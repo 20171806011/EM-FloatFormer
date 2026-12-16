@@ -3,11 +3,11 @@
  │  查和两份测试，不启动 screen 或 confirm5。
 
  ├─ $ pwd; uname -s; git rev-parse HEAD; git branch --show-curr… · timeout 20s
- │    /c/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer
+ │    <REPO_ROOT>
  │    MINGW64_NT-10.0-26300
  │    752cc0fb4d07cda18037d384f1cf9a86aa44be0e
  │    … +3 lines
- │    /c/Users/李则徐/.gemini
+ │    <USER_HOME>/.gemini
  │    <USER_HOME>
 
  ├─ $ D='<LOCAL_BRAIN>/ · timeout 20s
@@ -39,8 +39,8 @@
  │    from __future__ import annotations
  │    
  │    … +372 lines
- │    -rw-r--r-- 1 李则徐 197121  12M 12月 12 17:50 results_phase2_v2/phase2_…
- │    -rw-r--r-- 1 李则徐 197121 242K 12月 12 09:14 results_phase2_v2/phase2_…
+ │    -rw-r--r-- 1 <USER> 197121  12M 12月 12 17:50 results_phase2_v2/phase2_…
+ │    -rw-r--r-- 1 <USER> 197121 242K 12月 12 09:14 results_phase2_v2/phase2_…
 
  ├─ $ cd research/stage14_open_signal; cat phase2_v2h_full116_c… · timeout 15s
  │    """Frozen H1 diagnostics. Exactly 2 direct and 14 ambient fits on histo…
@@ -112,7 +112,7 @@
  │    100644 d448b95b937de818806adb4a9af0f49508718068 0 results_phase2_v2/phas…
  │    … +32 lines
  │    ls: cannot access 'tests/__init__.py': No such file or directory
- │    -rw-r--r-- 1 李则徐 197121 354 12月  6 04:33 __init__.py
+ │    -rw-r--r-- 1 <USER> 197121 354 12月  6 04:33 __init__.py
 
  ├─ $ cd research/stage14_open_signal; cat __init__.py; head -6… · timeout 20s
  │    """Stage 14 Open-Signal Understanding: Reversible C1+C5 Complex I/Q Fro…

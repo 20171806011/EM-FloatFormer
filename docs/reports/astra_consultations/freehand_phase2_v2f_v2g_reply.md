@@ -118,10 +118,10 @@ Track 2             = REAL_NOT_ADMITTED
 
 ## 六、交付文件
 
-- **[完整中文科研审计报告](research/stage14_open_signal/results_phase2_v2/astra_v2f_v2g_zero_gpu_audit.md)** — 317 行，含完整实验表、路径归因、负结果及预注册裁决。
-- [混合 RF、SSL、宿主及功效审计 JSON](research/stage14_open_signal/results_phase2_v2/phase2_v2f_mixed_rf_and_contracts_audit.json) — 2,131,815 字节。
-- [四端点原始预测、角色评估及归因 JSON](research/stage14_open_signal/results_phase2_v2/phase2_v2f_4ep_role_cpu_audit.json) — 18,703,354 字节。
-- [独立只读核验器](research/stage14_open_signal/phase2_v2f_verify.py)
+- **[完整中文科研审计报告](../../../research/stage14_open_signal/results_phase2_v2/astra_v2f_v2g_zero_gpu_audit.md)** — 317 行，含完整实验表、路径归因、负结果及预注册裁决。
+- [混合 RF、SSL、宿主及功效审计 JSON](../../../research/stage14_open_signal/results_phase2_v2/phase2_v2f_mixed_rf_and_contracts_audit.json) — 2,131,815 字节。
+- [四端点原始预测、角色评估及归因 JSON](../../../research/stage14_open_signal/results_phase2_v2/phase2_v2f_4ep_role_cpu_audit.json) — 18,703,354 字节。
+- [独立只读核验器](../../../research/stage14_open_signal/phase2_v2f_verify.py)
 
 最后一次实际核验输出：
 

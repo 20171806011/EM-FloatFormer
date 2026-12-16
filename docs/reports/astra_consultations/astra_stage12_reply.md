@@ -1,6 +1,6 @@
 **Stage 11 打通了一个能控制冻结模型输出的物理侧接口。已经验证通过这个接口的是 SAFE/OLD 状态标志。对随问题变化的电磁算子内容，正式结果仍然是阴性。**
 
-A100 上最有判别力的数字是 **0/90**。在 90 条保持接收方问题、换入 donor 包后正确答案必须改变的 P1/P2 题上，Tier 2 一次也没有改变答案。事实上，全部 171 条 P1/P2 在真实包、固定查询和交换包三个条件下，逐行生成的 token 完全相同。`donor_acc = 46/90` 来自 donor 标签的构成。它没有记录到一次成功的反事实跟随。[A100 正式报告](<research/stage11_pilot/results_run1/stage11_pilot_report.json:2283>) · [正式逐行预测](<research/stage11_pilot/results_run1/predictions>)
+A100 上最有判别力的数字是 **0/90**。在 90 条保持接收方问题、换入 donor 包后正确答案必须改变的 P1/P2 题上，Tier 2 一次也没有改变答案。事实上，全部 171 条 P1/P2 在真实包、固定查询和交换包三个条件下，逐行生成的 token 完全相同。`donor_acc = 46/90` 来自 donor 标签的构成。它没有记录到一次成功的反事实跟随。[A100 正式报告](../../../research/stage11_pilot/results_run1/stage11_pilot_report.json#L2283) · [正式逐行预测](../../../research/stage11_pilot/results_run1/predictions)
 
 还有一个直接改变 Stage 12 设计的发现。**把题目里的所有阈值替换成常数 1.23，精确物理执行器在公开训练集和开发集的每一道 P1/P3 上仍然答对。** 因此，即使下一版把原题做到 100%，也无法凭该结果声称模型学会了 `amp >= 题面阈值`。
 
@@ -18,15 +18,15 @@ A100 上最有判别力的数字是 **0/90**。在 90 条保持接收方问题�
 | P1 / P2 全字段正确 | 46/86 · 46/85 | 47/86 · 48/85 | **44/86 · 43/85** |
 | P3 第一步 / 全字段正确 | 43/85 · 17/85 | 49/85 · 21/85 | **85/85 · 42/85** |
 
-Tier 1→2 的总分净增 13 题，其中 P3 增 21 题，P1/P2 合计少对 8 题。Tier 2 的固定查询同样拿到 P3 第一步 **85/85**，终答 **43/85**，比动态查询还多对一题。真实包换成保留 flags 的擦除包后，Tier 2 的 P1/P2 合计反而高 2.92 个百分点。真实包与固定查询的 P1/P2 正确率差为零，逐行输出也相同。[A100 报告](<research/stage11_pilot/results_run1/stage11_pilot_report.json:2481>)
+Tier 1→2 的总分净增 13 题，其中 P3 增 21 题，P1/P2 合计少对 8 题。Tier 2 的固定查询同样拿到 P3 第一步 **85/85**，终答 **43/85**，比动态查询还多对一题。真实包换成保留 flags 的擦除包后，Tier 2 的 P1/P2 合计反而高 2.92 个百分点。真实包与固定查询的 P1/P2 正确率差为零，逐行输出也相同。[A100 报告](../../../research/stage11_pilot/results_run1/stage11_pilot_report.json#L2481)
 
-**两张卡复现了裁决和主要失效模式，精确到小数点后两位的说法需要撤回。** T4→A100 的 Tier 2 ISO \(L\) 为 7.812→7.837，JOINT \(L\) 为 6.691→6.748，JOINT 的 OLD recall 为 16.7%→21.4%，S3 为 130/256→129/256。两卡 Tier 2 的 S3 有 15 行生成结果不同，保留 flags 的擦除臂有 72 行不同。两次用同一模型修订、同一种子和同一批记录，微批大小、评测批大小和 Gate 0 解码长度也同时改变。两份报告内部的 `total_wall_s` 分别为 1589.01 秒和 753.70 秒，即 26.48 和 12.56 分钟。正式 A100 Gate 0 确实覆盖 3,568 个 prefill 位置和 896 个后续 decode 位置，T4 的后者为 384。[T4 报告](<research/stage11_pilot/results_t4_fp16_exploratory/stage11_pilot_report.json>) · [A100 运行配置](<research/stage11_pilot/results_run1/launcher_meta.json>)
+**两张卡复现了裁决和主要失效模式，精确到小数点后两位的说法需要撤回。** T4→A100 的 Tier 2 ISO \(L\) 为 7.812→7.837，JOINT \(L\) 为 6.691→6.748，JOINT 的 OLD recall 为 16.7%→21.4%，S3 为 130/256→129/256。两卡 Tier 2 的 S3 有 15 行生成结果不同，保留 flags 的擦除臂有 72 行不同。两次用同一模型修订、同一种子和同一批记录，微批大小、评测批大小和 Gate 0 解码长度也同时改变。两份报告内部的 `total_wall_s` 分别为 1589.01 秒和 753.70 秒，即 26.48 和 12.56 分钟。正式 A100 Gate 0 确实覆盖 3,568 个 prefill 位置和 896 个后续 decode 位置，T4 的后者为 384。[T4 报告](../../../research/stage11_pilot/results_t4_fp16_exploratory/stage11_pilot_report.json) · [A100 运行配置](../../../research/stage11_pilot/results_run1/launcher_meta.json)
 
 ### 2. 对现有机制解释的裁决
 
 **① “高杠杆写回”成立的范围是合法状态标志。“无损物理写回”和“门控存在普适天花板”均超出证据。**
 
-ISO 冻结 \(P\)，遮蔽两列能量，只训练 flags 相关列。干预还会同时改动相互关联的合法状态位和 mode/alpha 字节。7.837 nat 证明这组元数据能强烈控制 `SAFE` 对 `OLD` 的条件对数赔率。Tier 0/1 的小杠杆限定于这套层位、初始化、优化器和步数。512 个 FP64 核审计点验证了受测位置的数值计算。Gate 0 则验证了退出物理会话后走原生文本路径的逐位相等。这三项测量回答不同问题。[ISO 训练](<research/stage11_pilot/run_stage11_pilot.py:1169>) · [合法 flags 干预](<research/stage11_pilot/run_stage11_pilot.py:539>) · [Gate 0 实现](<research/stage11_pilot/bridge_v11.py:1269>)
+ISO 冻结 \(P\)，遮蔽两列能量，只训练 flags 相关列。干预还会同时改动相互关联的合法状态位和 mode/alpha 字节。7.837 nat 证明这组元数据能强烈控制 `SAFE` 对 `OLD` 的条件对数赔率。Tier 0/1 的小杠杆限定于这套层位、初始化、优化器和步数。512 个 FP64 核审计点验证了受测位置的数值计算。Gate 0 则验证了退出物理会话后走原生文本路径的逐位相等。这三项测量回答不同问题。[ISO 训练](../../../research/stage11_pilot/run_stage11_pilot.py#L1169) · [合法 flags 干预](../../../research/stage11_pilot/run_stage11_pilot.py#L539) · [Gate 0 实现](../../../research/stage11_pilot/bridge_v11.py#L1269)
 
 代码算出了复向量 \(W_bq_t\)，实际写回的只有
 
@@ -35,19 +35,19 @@ ISO 冻结 \(P\)，遮蔽两列能量，只训练 flags 相关列。干预还会
               \log(1+\textstyle\sum_j |w_{\rm safe,j}|^2|q_{t,j}|^2),f_0,f_1\bigr).
 \]
 
-每个有效 post-carrier token、每个活动层都可能产生不同查询，因此系统有多次读取机会。与此同时，对任意逐模态信道相位旋转 \(w_{b,j}\mapsto e^{i\theta_{b,j}}w_{b,j}\)，这些读数严格不变。下游残差矩阵再强，也不能恢复已经消去的相位。这是“无损”判断的直接反例。[算子及写回实现](<research/stage11_pilot/bridge_v11.py:218>)
+每个有效 post-carrier token、每个活动层都可能产生不同查询，因此系统有多次读取机会。与此同时，对任意逐模态信道相位旋转 \(w_{b,j}\mapsto e^{i\theta_{b,j}}w_{b,j}\)，这些读数严格不变。下游残差矩阵再强，也不能恢复已经消去的相位。这是“无损”判断的直接反例。[算子及写回实现](../../../research/stage11_pilot/bridge_v11.py#L218)
 
-**② 机制 A 中，尺度错配有代码证据，能量直流串扰尚未定位。** ISO 与 JOINT **分别从同一种子重新初始化**。对全部 85 个配对问题，ISO→JOINT 的 SAFE 分数为 \(3.915\to7.257\)，OLD 为 \(-3.922\to0.509\)。OLD 上移 **4.431 nat**，两分数的中点上移 **3.887 nat**，分离度下降 **1.089 nat**。只看真实 OLD 子群，则是 \(-4.431\to0.226\)。其中没有一个同口径的数是“OLD 上移 3.5”。JOINT 的 OLD recall 为 9/42，足以触发止损。[ISO 端点](<research/stage11_pilot/results_run1/stage11_pilot_report.json:2501>) · [JOINT 端点](<research/stage11_pilot/results_run1/stage11_pilot_report.json:2576>) · [重新初始化](<research/stage11_pilot/run_stage11_pilot.py:1228>)
+**② 机制 A 中，尺度错配有代码证据，能量直流串扰尚未定位。** ISO 与 JOINT **分别从同一种子重新初始化**。对全部 85 个配对问题，ISO→JOINT 的 SAFE 分数为 \(3.915\to7.257\)，OLD 为 \(-3.922\to0.509\)。OLD 上移 **4.431 nat**，两分数的中点上移 **3.887 nat**，分离度下降 **1.089 nat**。只看真实 OLD 子群，则是 \(-4.431\to0.226\)。其中没有一个同口径的数是“OLD 上移 3.5”。JOINT 的 OLD recall 为 9/42，足以触发止损。[ISO 端点](../../../research/stage11_pilot/results_run1/stage11_pilot_report.json#L2501) · [JOINT 端点](../../../research/stage11_pilot/results_run1/stage11_pilot_report.json#L2576) · [重新初始化](../../../research/stage11_pilot/run_stage11_pilot.py#L1228)
 
-在这项 \(W=0\) 评分中，Stage 11 的两列能量严格为零，\(R_{\ell,E}\) 当场贡献也是零。联合训练期间依赖能量均值、flags 与能量共适应、任务比例改变了语言先验，这些解释都符合现象。若要追溯原因，需要同一权重下交叉操作真实／零 \(W\)、SAFE／OLD flags、能量列打开／遮蔽，保存逐行赔率。原 runner 没有导出三个桥的最终权重，现有 JSON 无法补做权重消融。可以直接确认的尺度问题是，旧特征随 \(\|q_t\|\) 改变，而目标对探针的非零整体缩放不变。[查询与掩码](<research/stage11_pilot/bridge_v11.py:418>)
+在这项 \(W=0\) 评分中，Stage 11 的两列能量严格为零，\(R_{\ell,E}\) 当场贡献也是零。联合训练期间依赖能量均值、flags 与能量共适应、任务比例改变了语言先验，这些解释都符合现象。若要追溯原因，需要同一权重下交叉操作真实／零 \(W\)、SAFE／OLD flags、能量列打开／遮蔽，保存逐行赔率。原 runner 没有导出三个桥的最终权重，现有 JSON 无法补做权重消融。可以直接确认的尺度问题是，旧特征随 \(\|q_t\|\) 改变，而目标对探针的非零整体缩放不变。[查询与掩码](../../../research/stage11_pilot/bridge_v11.py#L418)
 
-**③ 机制 B 中，“监督弱、目标不对齐”可信，“信息论不可能”和“零初始化死锁”都没有成立。** \(R=0\) 只使经残差写回的初始 \(P\) 梯度为零。随机非零的 \(M_\alpha,M_\beta\) 仍提供梯度路径。48 步确实只用了 768 个联合训练样本，但已冻结的 4B 表示带有先验，参数个数与标签数之比不能推出这项函数学习不可能。`train_qt_rms` 又是最后八步跨层、跨 token 的范数汇总，完全可能出现“小范数、对方向”和“大范数、错方向”。[初始化与投影](<research/stage11_pilot/bridge_v11.py:349>) · [训练与 RMS 汇总](<research/stage11_pilot/run_stage11_pilot.py:1248>)
+**③ 机制 B 中，“监督弱、目标不对齐”可信，“信息论不可能”和“零初始化死锁”都没有成立。** \(R=0\) 只使经残差写回的初始 \(P\) 梯度为零。随机非零的 \(M_\alpha,M_\beta\) 仍提供梯度路径。48 步确实只用了 768 个联合训练样本，但已冻结的 4B 表示带有先验，参数个数与标签数之比不能推出这项函数学习不可能。`train_qt_rms` 又是最后八步跨层、跨 token 的范数汇总，完全可能出现“小范数、对方向”和“大范数、错方向”。[初始化与投影](../../../research/stage11_pilot/bridge_v11.py#L349) · [训练与 RMS 汇总](../../../research/stage11_pilot/run_stage11_pilot.py#L1248)
 
-旧训练还对整条目标字符串做 teacher-forced CE。格式 token 很容易学，P1/P2 的 `ANS` 又可从已给出的正确 `S1` 推出。不同小批上的首末 loss 从 0.1970 到 0.0954，不能折算为物理决策误差下降。**今天无法给“48 步”“十进制解析”“冻结模型比较能力”各分配一个可信百分比。** 实验没有独立替换这三个环节。把它们剥离的办法见下文的四格对照。[实际监督位置](<research/stage11_pilot/run_stage11_pilot.py:486>)
+旧训练还对整条目标字符串做 teacher-forced CE。格式 token 很容易学，P1/P2 的 `ANS` 又可从已给出的正确 `S1` 推出。不同小批上的首末 loss 从 0.1970 到 0.0954，不能折算为物理决策误差下降。**今天无法给“48 步”“十进制解析”“冻结模型比较能力”各分配一个可信百分比。** 实验没有独立替换这三个环节。把它们剥离的办法见下文的四格对照。[实际监督位置](../../../research/stage11_pilot/run_stage11_pilot.py#L486)
 
-**④ 91 对近功率样本不能证明不可辨识。** 匹配量是 old/safe 两个**全模态总功率的对数**，条件为同题型、同 flags、相反答案和距离 **\(\le0.08\)**。代码没有要求同一问题、同一探针或同一阈值，记录可以重复参与配对。取最近 24 对去重后才得到报告的 40 行，动态／固定都对 17/40。这个切片可以挑战均匀固定探针。要证实某接口存在不可辨识性，需要构造冻结问题后该接口的**全部可见量相同**而答案相反的对。[切片构造](<research/stage11_pilot/run_stage11_pilot.py:347>)
+**④ 91 对近功率样本不能证明不可辨识。** 匹配量是 old/safe 两个**全模态总功率的对数**，条件为同题型、同 flags、相反答案和距离 **\(\le0.08\)**。代码没有要求同一问题、同一探针或同一阈值，记录可以重复参与配对。取最近 24 对去重后才得到报告的 40 行，动态／固定都对 17/40。这个切片可以挑战均匀固定探针。要证实某接口存在不可辨识性，需要构造冻结问题后该接口的**全部可见量相同**而答案相反的对。[切片构造](../../../research/stage11_pilot/run_stage11_pilot.py#L347)
 
-**⑤ 擦除审计有一处实现上的硬伤。** 256 个反义对的 `pair_outputs_bit_eq` 初始化为 `True`，随后从未更新。实现检查两侧物理包擦除后相同，然后拿同一份生成输出对两个相反标签各打一次分。所得 50% 是有价值的计分恒等式，不能算两次独立执行的逐位复现。真正独立比过的是 `S3_no_dynamic_read` 和 `A5_erased_keep_flags` 的首步 logits 与全部生成 token。Stage 12 应分别执行反义对两侧，包括会话退出与 cache reset，再比较输出。[擦除对计分](<research/stage11_pilot/run_stage11_pilot.py:1455>) · [独立双臂比较](<research/stage11_pilot/run_stage11_pilot.py:1396>)
+**⑤ 擦除审计有一处实现上的硬伤。** 256 个反义对的 `pair_outputs_bit_eq` 初始化为 `True`，随后从未更新。实现检查两侧物理包擦除后相同，然后拿同一份生成输出对两个相反标签各打一次分。所得 50% 是有价值的计分恒等式，不能算两次独立执行的逐位复现。真正独立比过的是 `S3_no_dynamic_read` 和 `A5_erased_keep_flags` 的首步 logits 与全部生成 token。Stage 12 应分别执行反义对两侧，包括会话退出与 cache reset，再比较输出。[擦除对计分](../../../research/stage11_pilot/run_stage11_pilot.py#L1455) · [独立双臂比较](../../../research/stage11_pilot/run_stage11_pilot.py#L1396)
 
 ### 3. 更致命的缺口在题库的可辨别性
 
@@ -59,7 +59,7 @@ p_j(v)=\frac{|v_j|^2}{\sum_i|v_i|^2},\qquad
 E_b(v)=m_b^\top p(v).
 \]
 
-P1/P3 比较 \(E_b(v)\ge\tau^2\)，P2 在指定窗口比较 \(E_b(A),E_b(B)\)，还须按题意选择较强或较弱者。**当前题目所需的是模态选择、非负加权、窗口选择和比较。它没有要求冻结模型完成一般复数相干求和。** 探针各坐标的相位同样不影响 atomic 答案。[公开物理执行器](<research/stage10/qwen/baselines.py:116>)
+P1/P3 比较 \(E_b(v)\ge\tau^2\)，P2 在指定窗口比较 \(E_b(A),E_b(B)\)，还须按题意选择较强或较弱者。**当前题目所需的是模态选择、非负加权、窗口选择和比较。它没有要求冻结模型完成一般复数相干求和。** 探针各坐标的相位同样不影响 atomic 答案。[公开物理执行器](../../../research/stage10/qwen/baselines.py#L116)
 
 我按这个公式对公开量化包做了两项删减复算。表内是开发集 `ANS` 正确数，窗口和 P3 的 flags 选择均按规则执行。
 
@@ -69,9 +69,9 @@ P1/P3 比较 \(E_b(v)\ge\tau^2\)，P2 在指定窗口比较 \(E_b(A),E_b(B)\)，
 | 全部阈值固定为 1.23 | **86** | 不涉及阈值 | **85** |
 | 知道探针用了哪些模态，所有非零模态一律等权 | **78** | **72** | **73** |
 
-1.23 是公开训练阈值范围 \([1.10,1.36]\) 的中点。固定阈值在训练 P1/P3 上也达到 **1365/1365**。开发 P1 尤其极端，所有 NO 的真实幅值最高 **1.0671**，所有 YES 最低 **1.4239**。在整个题面阈值范围内任取常数，这 86 题的正确标签都不变。等权近似则表明，即使读不出精确小数，仅识别模态支撑也足以越过常见的 70% 正确率门槛。这是题库允许的捷径；现有证据没有显示 Tier 2 已经利用了它。[公开训练数据](<research/stage10/qwen/blind_inputs/train_atomic.jsonl>) · [公开开发数据](<research/stage10/qwen/blind_inputs/dev_atomic.jsonl>)
+1.23 是公开训练阈值范围 \([1.10,1.36]\) 的中点。固定阈值在训练 P1/P3 上也达到 **1365/1365**。开发 P1 尤其极端，所有 NO 的真实幅值最高 **1.0671**，所有 YES 最低 **1.4239**。在整个题面阈值范围内任取常数，这 86 题的正确标签都不变。等权近似则表明，即使读不出精确小数，仅识别模态支撑也足以越过常见的 70% 正确率门槛。这是题库允许的捷径；现有证据没有显示 Tier 2 已经利用了它。[公开训练数据](../../../research/stage10/qwen/blind_inputs/train_atomic.jsonl) · [公开开发数据](../../../research/stage10/qwen/blind_inputs/dev_atomic.jsonl)
 
-七支 12 月 3 日闭环在这里最适合作为实验约束。M2/M3 说明读取预算与查询族必须写明。M5 要求同一后续观测能分离折叠后的候选态，M6 给出限定读出／转换器容量下的边界。M7 要求主动选择与预选使用相同观测预算，其实录例子对少量整记录交换敏感。M8 要求按采集谱系核算误差与记忆寿命，M9 要求对目标设备和目标统计量校准反馈。这些定理没有给 `40,960` 参数的 Qwen 查询头判死刑。Stage 10 裁决中另列的七条 Lean 定理属于另一套形式化。[M2](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c2-m2/research/m2_dec02/README.md>) · [M3](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c3-m3/research/dec02_m3_math/README.md>) · [M5](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c5-m5/research/m5_fold_memory/README.md>) · [M6](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c6-m6/research/dec02_m6_math/REPORT.md>) · [M7](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c7-m7/research/dec02_m7_math/README.md>) · [M8](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c8-m8/research/m8_lineage_lifetime/README.md>) · [M9](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-c9-m9/research/m9_target_calibration/README.md>)
+七支 12 月 3 日闭环在这里最适合作为实验约束。M2/M3 说明读取预算与查询族必须写明。M5 要求同一后续观测能分离折叠后的候选态，M6 给出限定读出／转换器容量下的边界。M7 要求主动选择与预选使用相同观测预算，其实录例子对少量整记录交换敏感。M8 要求按采集谱系核算误差与记忆寿命，M9 要求对目标设备和目标统计量校准反馈。这些定理没有给 `40,960` 参数的 Qwen 查询头判死刑。Stage 10 裁决中另列的七条 Lean 定理属于另一套形式化。M2 (`EM-FloatFormer-c2-m2/research/m2_dec02/README.md`) · M3 (`EM-FloatFormer-c3-m3/research/dec02_m3_math/README.md`) · M5 (`EM-FloatFormer-c5-m5/research/m5_fold_memory/README.md`) · M6 (`EM-FloatFormer-c6-m6/research/dec02_m6_math/REPORT.md`) · M7 (`EM-FloatFormer-c7-m7/research/dec02_m7_math/README.md`) · M8 (`EM-FloatFormer-c8-m8/research/m8_lineage_lifetime/README.md`) · M9 (`EM-FloatFormer-c9-m9/research/m9_target_calibration/README.md`)
 
 ### 4. 五级成熟度与外部坐标
 
@@ -140,7 +140,7 @@ P1/P3 比较 \(E_b(v)\ge\tau^2\)，P2 在指定窗口比较 \(E_b(A),E_b(B)\)，
 
 ### 7. 防作弊、真正能翻转的题，以及停止条件
 
-Stage 12 仅挂载公开 `train_atomic.jsonl`、`dev_atomic.jsonl`、`gate0_pure_text_128.jsonl` 和所需代码。按解析后的绝对路径与摘要校验，替换 Stage 11 仅查 basename 的 loader。训练、开发的派生样本跟随原始 `record_id` 分组；原 dev 已被反复查看，定位为历史回归集。新挑战集在运行前锁定生成器、种子、题面族、检查点、阈值和评分代码。新题的 margin 在解码后的量化包上核定，单独标记其来源。[原 loader](<research/stage11_pilot/bridge_v11.py:106>)
+Stage 12 仅挂载公开 `train_atomic.jsonl`、`dev_atomic.jsonl`、`gate0_pure_text_128.jsonl` 和所需代码。按解析后的绝对路径与摘要校验，替换 Stage 11 仅查 basename 的 loader。训练、开发的派生样本跟随原始 `record_id` 分组；原 dev 已被反复查看，定位为历史回归集。新挑战集在运行前锁定生成器、种子、题面族、检查点、阈值和评分代码。新题的 margin 在解码后的量化包上核定，单独标记其来源。[原 loader](../../../research/stage11_pilot/bridge_v11.py#L106)
 
 挑战集每题型至少 **32 个互不重叠的源记录组**。每组固定生成八个条件，包含原题、仅换 \(W\) 且真值翻转、仅换 \(W\) 且真值保持、同支撑仅换系数使答案翻转、仅换阈值使答案翻转或 P2 强弱反转、等义改写、同时置换模态与探针的保真变换、未见模板。W 交换保持接收方原始 flags，donor 真值一律在**接收方问题**上重算。P3 另外按 SAFE/OLD 平衡，并覆盖两窗口会给出相反终答的记录。生成时交叉平衡同一阈值文字在不同 \(W\) 下的真假；预先确认忽略阈值和只认支撑两种规则在各自针对性翻转对上失败。所有生成筛选须在看模型输出前结束。组数不足就报告检验力不足。
 
@@ -156,24 +156,24 @@ OOD 至少锁定三种变化：训练未出现的措辞族、同物理含义的�
 | B 的动态增益 | P1/P2 对保留 flags 的擦除提高 ≥15 pp，对等模均匀固定查询提高 ≥10 pp，两项配对 LCB 均 \(>0\)；针对性系数、阈值和 OOD 措辞分层均公布 | 真查询修复而预测查询的精确比较器失败，主攻查询头。预测查询在精确比较器上通过而模型失败，主攻数值读出。两边都失败，保留双重故障 |
 | 晋级 | O 与预登记主臂 B+ 全部门径通过，独立种子重复通过。A 的成败另行界定全基底读取能力；只有 B0 也通过才声明终答监督足够 | 继续保留 atomic 结论和失败行。Stage 13 盲测不启动 |
 
-**时间预算按一个种子、一次 A100 pilot 计算。** 沿用缓存冻结 0–13 层、批量候选评分和长度分桶。A100 报告的保守基准为 0.4402 秒/训练步、23.07 秒/256 行生成臂、约 71.5 秒/完整 Gate 0。以 512 个主训练步、4 次完整 Gate 0、最多 30 个等效 256 行评测批、230 秒加载／原生参考／共同训练等开销，再加 20% 余量，约 **28.7 分钟**。这是设计预算，Stage 12 尚无实测。正式启动前以训练行对新槽布局和批量 scorer 计时；预测超预算或 30 分钟未完成就记 `INCOMPLETE_BUDGET`，不缩短 Gate 0 或删掉失败对照。第二种子确认另用一次预算。[A100 吞吐记录](<research/stage11_pilot/results_run1/throughput_budget.json>)
+**时间预算按一个种子、一次 A100 pilot 计算。** 沿用缓存冻结 0–13 层、批量候选评分和长度分桶。A100 报告的保守基准为 0.4402 秒/训练步、23.07 秒/256 行生成臂、约 71.5 秒/完整 Gate 0。以 512 个主训练步、4 次完整 Gate 0、最多 30 个等效 256 行评测批、230 秒加载／原生参考／共同训练等开销，再加 20% 余量，约 **28.7 分钟**。这是设计预算，Stage 12 尚无实测。正式启动前以训练行对新槽布局和批量 scorer 计时；预测超预算或 30 分钟未完成就记 `INCOMPLETE_BUDGET`，不缩短 Gate 0 或删掉失败对照。第二种子确认另用一次预算。[A100 吞吐记录](../../../research/stage11_pilot/results_run1/throughput_budget.json)
 
 ### 8. Stage 13 与 Stage 14 的晋级路线
 
 **Stage 13 先做两件事：证明多步状态确实传递，再证明自然语言概念确实指向可区分的物理变化。**
 
-1. Stage 12 确认通过后，先用公开 composite train/dev 和公开 causal multi-query dev。冻结 2/3/4 步完整轨迹、逐步正确率、首次错误位置及分支干预。对 `MIX/DIFF/QMIX` 用支撑重叠的探针，使相对探针相位可改变结果。针对同一包只改前一步选择，要求后续步骤和终答按规则改变。即使这些题全对，\(\sum_j |w_j|^2|a_j\pm b_j|^2\) 仍消去了**信道**相位。要声称理解信道相位，加入有参考的复输出，或相干投影 \(|u^HWv|^2\)，并明确剩余规范自由度。[公开 composite 定义](<research/stage10/qwen/blind_inputs/PROTOCOL_SPEC.md:60>)
-2. 自然语言任务改为“哪个频段出现凹陷”“哪些证据支持相干漂移”“应沿用旧估计、接受新估计，还是需要再观察”。每个概念至少配置一个相似外观、不同成因的反例。U3 的 \(h_j/h_{\rm anchor}\) 提供相对形状，同时消去共模复增益；弱锚须显式失效。U5 是相对 fallback 的条件更新规则，安全性依赖终点和前提。用 M5 构造观测歧义，用 M6 测真实读出容量，用 M7 比较同预算下预选与“看过第一窗再选第二窗”。模型要给诊断、证据窗和可检验后果，遇到观测等价的原因允许弃判。[U3 实现](<research/stage10/common/contracts.py:229>) · [U5 与终点分歧](<research/stage10/verdict/STAGE10_VERDICT.json:609>)
-3. **Stage 12 的 PASS 不会自动解封 Stage 10。** 原 Gate 1 已公布 S3 **24/256**、swapped **25/256**、A3 **256/256**；Gate 2、final recheck、causal holdout、私有 GRAY 均有原裁决状态。新架构须先取得独立、预登记的 atomic 资格。只有原锁规和保管方允许复用时，才冻结检查点和预测 manifest，交由独立裁决者一次评分。若原锁规没有新模型入口，就使用新建同构留出集。原 Stage 10 阴性结果永久保留。[原门槛与裁决](<research/stage10/verdict/README.md:28>) · [封存状态](<research/stage10/verdict/STAGE10_VERDICT.json:60>)
+1. Stage 12 确认通过后，先用公开 composite train/dev 和公开 causal multi-query dev。冻结 2/3/4 步完整轨迹、逐步正确率、首次错误位置及分支干预。对 `MIX/DIFF/QMIX` 用支撑重叠的探针，使相对探针相位可改变结果。针对同一包只改前一步选择，要求后续步骤和终答按规则改变。即使这些题全对，\(\sum_j |w_j|^2|a_j\pm b_j|^2\) 仍消去了**信道**相位。要声称理解信道相位，加入有参考的复输出，或相干投影 \(|u^HWv|^2\)，并明确剩余规范自由度。[公开 composite 定义](../../../research/stage10/qwen/blind_inputs/PROTOCOL_SPEC.md#L60)
+2. 自然语言任务改为“哪个频段出现凹陷”“哪些证据支持相干漂移”“应沿用旧估计、接受新估计，还是需要再观察”。每个概念至少配置一个相似外观、不同成因的反例。U3 的 \(h_j/h_{\rm anchor}\) 提供相对形状，同时消去共模复增益；弱锚须显式失效。U5 是相对 fallback 的条件更新规则，安全性依赖终点和前提。用 M5 构造观测歧义，用 M6 测真实读出容量，用 M7 比较同预算下预选与“看过第一窗再选第二窗”。模型要给诊断、证据窗和可检验后果，遇到观测等价的原因允许弃判。[U3 实现](../../../research/stage10/common/contracts.py#L229) · [U5 与终点分歧](../../../research/stage10/verdict/STAGE10_VERDICT.json#L609)
+3. **Stage 12 的 PASS 不会自动解封 Stage 10。** 原 Gate 1 已公布 S3 **24/256**、swapped **25/256**、A3 **256/256**；Gate 2、final recheck、causal holdout、私有 GRAY 均有原裁决状态。新架构须先取得独立、预登记的 atomic 资格。只有原锁规和保管方允许复用时，才冻结检查点和预测 manifest，交由独立裁决者一次评分。若原锁规没有新模型入口，就使用新建同构留出集。原 Stage 10 阴性结果永久保留。[原门槛与裁决](../../../research/stage10/verdict/README.md#L28) · [封存状态](../../../research/stage10/verdict/STAGE10_VERDICT.json#L60)
 
 **Stage 14 的验证单位应当是独立采集会话。** 按设备、日期、地点、采集谱系分离训练与测试。模型及经典接收机对照获得相同的过去样本、导频、重读次数和截止时刻。分别报告自然事件、实录回放上的数字干预和受控重新采集；三者提供的因果证据强度不同。
 
 | 实录流 | 必测问题与对照 |
 |---|---|
-| **Intel 5300 CSI** | 比较频选形状、共模增益、弱锚和多锚更新。分别计复数 L2、幅值排序、弃判覆盖。既有 U5 在部分设置有 0/26 复数 L2 负迁移，K=4 的排序完整面板却为 28/676，对旧幅值基线为 168/676。模型必须按任务终点选择更新。[已发表仓库裁决](<research/stage10/verdict/STAGE10_VERDICT.json:609>) |
-| **435 MHz OFDM** | 分开计突发前、失锁、重锁后和整流 NLL。与同预算新导频接收机比较，另测错误历史和乱序历史。既有整流收益与重锁后的劣势可以同时成立。[435 MHz 裁决](<research/stage10/verdict/STAGE10_VERDICT.json:681>) |
-| **Pluto** | 自然平稳流已有 560/560 天花板。新增可重复的相位跳变、频偏和保真 sham，独立记录真实干预时刻；要求模型定位变化、预测恢复，稳定段另计误报。[Pluto 裁决](<research/stage10/verdict/STAGE10_VERDICT.json:691>) |
-| **CTTC** | 把自然变化与受控 CFO ramp 分表。跨会话匹配 SNR 与导频预算，区分频偏、时变多径和未能辨识的混合原因。自然会话证据不足时保留未决；数字 ramp 的收益不能替代自然事件验证。[CTTC 裁决](<research/stage10/verdict/STAGE10_VERDICT.json:618>) |
+| **Intel 5300 CSI** | 比较频选形状、共模增益、弱锚和多锚更新。分别计复数 L2、幅值排序、弃判覆盖。既有 U5 在部分设置有 0/26 复数 L2 负迁移，K=4 的排序完整面板却为 28/676，对旧幅值基线为 168/676。模型必须按任务终点选择更新。[已发表仓库裁决](../../../research/stage10/verdict/STAGE10_VERDICT.json#L609) |
+| **435 MHz OFDM** | 分开计突发前、失锁、重锁后和整流 NLL。与同预算新导频接收机比较，另测错误历史和乱序历史。既有整流收益与重锁后的劣势可以同时成立。[435 MHz 裁决](../../../research/stage10/verdict/STAGE10_VERDICT.json#L681) |
+| **Pluto** | 自然平稳流已有 560/560 天花板。新增可重复的相位跳变、频偏和保真 sham，独立记录真实干预时刻；要求模型定位变化、预测恢复，稳定段另计误报。[Pluto 裁决](../../../research/stage10/verdict/STAGE10_VERDICT.json#L691) |
+| **CTTC** | 把自然变化与受控 CFO ramp 分表。跨会话匹配 SNR 与导频预算，区分频偏、时变多径和未能辨识的混合原因。自然会话证据不足时保留未决；数字 ramp 的收益不能替代自然事件验证。[CTTC 裁决](../../../research/stage10/verdict/STAGE10_VERDICT.json#L618) |
 
 Stage 14 的主终点应同时包括**错误率与覆盖率、证据定位、干预后的正确翻转、保真干预稳定性、跨会话置信区间、纯文本逐位一致**。给定同一问题，只换实录中的物理原因，模型应能指出证据并改变预测；给定同一实录，只把问题从“幅值排序”换成“复数预测”，模型应能选择适合该终点的证据；观测本身不足时，应能以预登记的风险水平弃判。
 

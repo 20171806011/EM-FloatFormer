@@ -1,4 +1,4 @@
-**116-token 独立关系槽在两个指定端点上同时奏效；Dot V2-B 尚未解决推广集上的相位和时序定位。** 两项全量 CPU 实验均已完成，GPU 花费 **$0.00**，两次进程的私有内存峰值都低于 3 GB。[统一审计报告](research/stage14_open_signal/results_phase2_v2/astra_v2_breakthrough_audit.md)
+**116-token 独立关系槽在两个指定端点上同时奏效；Dot V2-B 尚未解决推广集上的相位和时序定位。** 两项全量 CPU 实验均已完成，GPU 花费 **$0.00**，两次进程的私有内存峰值都低于 3 GB。[统一审计报告](../../../research/stage14_open_signal/results_phase2_v2/astra_v2_breakthrough_audit.md)
 
 以下均为 **BF16 导出后，512 对双胞胎中两名成员都答对的对数**，不是单样本准确率。两项实验分别完成 18 和 24 次固定读出拟合，每次 2,048 对训练样本、40 轮、1,280 步；编码器更新次数为零。结果仅属 `DIAGNOSTIC_HISTORY_ONLY`。
 
@@ -46,6 +46,6 @@
 
 | 新增文件组 | 文件 |
 |---|---|
-| 116-token | [模块](research/stage14_open_signal/phase2_v2_116tok.py) · [测试](research/stage14_open_signal/tests/test_phase2_v2_116tok.py) · [CPU 实验驱动](research/stage14_open_signal/phase2_v2_116tok_cpu_ablation.py) · [完整 JSON](research/stage14_open_signal/results_phase2_v2/phase2_v2_116tok_cpu_ablation.json) |
-| V2-B | [编码器](research/stage14_open_signal/phase2_v2b_encoder.py) · [测试](research/stage14_open_signal/tests/test_phase2_v2b_encoder.py) · [CPU 审计驱动](research/stage14_open_signal/phase2_v2b_baseline_cpu_audit.py) · [完整 JSON](research/stage14_open_signal/results_phase2_v2/phase2_v2b_baseline_cpu_audit.json) |
-| 汇总 | [统一报告，含 FP32/BF16 对照、误差及复现说明](research/stage14_open_signal/results_phase2_v2/astra_v2_breakthrough_audit.md) |
+| 116-token | [模块](../../../research/stage14_open_signal/phase2_v2_116tok.py) · [测试](../../../research/stage14_open_signal/tests/test_phase2_v2_116tok.py) · [CPU 实验驱动](../../../research/stage14_open_signal/phase2_v2_116tok_cpu_ablation.py) · [完整 JSON](../../../research/stage14_open_signal/results_phase2_v2/phase2_v2_116tok_cpu_ablation.json) |
+| V2-B | [编码器](../../../research/stage14_open_signal/phase2_v2b_encoder.py) · [测试](../../../research/stage14_open_signal/tests/test_phase2_v2b_encoder.py) · [CPU 审计驱动](../../../research/stage14_open_signal/phase2_v2b_baseline_cpu_audit.py) · [完整 JSON](../../../research/stage14_open_signal/results_phase2_v2/phase2_v2b_baseline_cpu_audit.json) |
+| 汇总 | [统一报告，含 FP32/BF16 对照、误差及复现说明](../../../research/stage14_open_signal/results_phase2_v2/astra_v2_breakthrough_audit.md) |

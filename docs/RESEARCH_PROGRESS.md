@@ -1,8 +1,8 @@
 # EM-FloatFormer 研究进展
 
-更新于 2026 年 12 月 13 日（分支 `research/stage10-obs-to-operator-v2`，最新审计基线提交 `1619bded`）。
+更新于 2026 年 12 月 16 日（分支 `research/stage10-obs-to-operator-v2`，最新审计基线提交 `f28fdab1`；并汇总全仓库 2026-12-13 至 2026-12-16 四大主线远端分支进展）。
 
-**当前处于 [vNext 总实验蓝图](plans/em_llm_true_experimental_plan.md) 的 Phase 2（关系前端与可读性表征诊断）`V2-I` 收官与下一阶段拍板节点。** 当前所有 Phase 2 V2-A 至 V2-I 均在本地零 GPU 条件下完成（`$0.00` 额外 GPU 支出，未启封 `phase2_fresh1` / `phase2_fresh2`）；顶层状态为 **`DIAGNOSTIC_HISTORY_ONLY` · `NO_GO` · `selected_arm: null` · `phase3a_admitted: false`**。
+**当前处于多线并行诊断与理论收口节点**：Stage 14 `V2-J`（`Qwen3.5-4B` / `116-token` 线）在零 GPU 条件下推进至 `f28fdab1` 与 `ec138e98`（仍维持 `DIAGNOSTIC_HISTORY_ONLY` · `NO_GO` · `selected_arm: null` · `phase3a_admitted: false`，未启封 `phase2_fresh1` / `phase2_fresh2`）；Native I/Q × `Qwen2.5-0.5B` 晚参考绑定线已完成 `V37 → V50` 全链路诊断与归档；LV5 因果记忆理论线已合入 5 篇论文并由作者于 2026-12-16 完成 Zenodo 预印本发布。
 
 - **总计划与路线图**：[六阶段长期计划](LONG_TERM_RESEARCH_PLAN.md) · [多模态宿主接入计划](MULTIMODAL_INTEGRATION_PLAN.md) · [vNext 真正实验总计划](plans/em_llm_true_experimental_plan.md) · [报告与取证总索引](reports/INDEX.md) · [同步清单](SYNC_MANIFEST.json)
 
@@ -24,9 +24,44 @@
 
 ---
 
-## 二、当前未决的下一阶段决策边界（等待拍板）
+## 二、2026-12-13 → 2026-12-16 全仓库四大主线进展地图
 
-截至 `1619bded`：GPU 支出仍为 `$0.00`，`phase2_fresh1` / `phase2_fresh2` 未启用，[V2-I 终审报告 Part 4](../research/stage14_open_signal/results_phase2_v2/astra_v2i_zero_gpu_audit.md#options) 列出三条候选路线：
+### 1. Stage 14 `V2-J`（`Qwen3.5-4B` / `116-token` 线）
+
+- **主分支 `research/stage10-obs-to-operator-v2`（推进至 [`f28fdab1`](https://github.com/20171806011/EM-FloatFormer/commit/f28fdab1)）**：
+  - 归档 Linux `C25 + S_absorb` `TIMING/full116` 五个单臂拟合（`arm01..arm05`，零 GPU / `0 CU`）。以第 5 臂 [v2j_a4_linux_arm05/README.md](../research/stage14_open_signal/v2j_a4_linux_arm05/README.md) 为例：P 切片 `511/512`（FP32/BF16）、ID 切片 `512/512`、H 切片 `507/512`，H 切片有符号半宽均值误差仍负偏 **`-42.557` / `-42.563` samples**（`994/1,024` 低于目标、`30/1,024` 高于目标）；Linux 基底与 Windows 历史基底 `U` 不兼容问题未解除，维持 `DIAGNOSTIC_HISTORY_ONLY` / `NO_GO`。
+  - 同期五臂联合审计归档于 [`origin/research/v2j-e5-timing-trace-f28fdab1`](https://github.com/20171806011/EM-FloatFormer/tree/2c8f7872)（`2c8f7872`）。
+- **独立诊断分支链（`v2j-c4b-ready` → `v2j-c-stagea-live-audit` → `v2j-c-g2-linux-text-review` → `v2j-c-same-rho-audit`）**：
+  - [`v2j-c4b-ready-f28fdab1-e4`](https://github.com/20171806011/EM-FloatFormer/tree/a2b82752)（`a2b82752`）→ [`v2j-c-stagea-live-audit-a2b82752`](https://github.com/20171806011/EM-FloatFormer/tree/969b7fff)（`969b7fff`）→ [`v2j-c-g2-linux-text-review-969b7fff`](https://github.com/20171806011/EM-FloatFormer/tree/46d21a26)（`46d21a26`）：在 `Qwen3.5-4B` 官方固定 revision 权重上完成 3 个独立 CPU BF16 算子叶子（第 0 层卷积、门投影与第 3 层 K 投影，合计 **`5,472,256 B` ≈ `5.47 MB`**）；完整真实解码层仍为 `0`、端到端文本为 `0`、GPU 消耗 `0 CU`。
+  - 经 [`v2j-c-sealed-iq-late-queries-46d21a26`](https://github.com/20171806011/EM-FloatFormer/tree/65e88c86)（`65e88c86`）与 [`v2j-c-late-physical-pilot-blind-65e88c86`](https://github.com/20171806011/EM-FloatFormer/tree/e3061538)（`e3061538`）推进至 [`v2j-c-same-rho-audit-e3061538`](https://github.com/20171806011/EM-FloatFormer/tree/ec138e98)（`ec138e98`）：证伪旧 `lag-128` 单标量投影在等 `rho = +1` 物理导频下的碰撞退化（**`0/60`** 回答、60/60 弃权）；新建有界 `256×2560` BF16 晚参考库在 5 对独立盲测孪生（10 条波形、同一字面 `593,920 B` full116 前缀）上实现 **`60/60` 精确起止**、`20/20` `A→A′` 保持、`20/20` `A→B` 切换及 **`30/30` 孪生区分**。
+
+### 2. Native I/Q × `Qwen2.5-0.5B` 晚参考绑定诊断线（`V37 → V50`）
+
+- **V37–V41 表征过关与冻结 0.5B 纯文本门禁归档**：
+  - [`origin/research/emf-v37-signal-rebuild-dec15`](https://github.com/20171806011/EM-FloatFormer/tree/13c721c7)（`13c721c7`）与 [`origin/research/emf-native-iq-verified-dec14`](https://github.com/20171806011/EM-FloatFormer/tree/00c7d0ce)（`00c7d0ce`，含 V38 [`e01727a0`](https://github.com/20171806011/EM-FloatFormer/commit/e01727a0) / V39 [`06be6178`](https://github.com/20171806011/EM-FloatFormer/commit/06be6178) / V40 [`8b04483c`](https://github.com/20171806011/EM-FloatFormer/commit/8b04483c) / V41 [`00c7d0ce`](https://github.com/20171806011/EM-FloatFormer/commit/00c7d0ce)）：V37–V39 `R_CLOCKMIX`（14,024 B）在 9 个主条件 × 64 独立母根（共 640 独立 held 母根）上 **100% 严格通过**（每主条件 `64/64`、真区 `512/512`、缺席全拒 `512/512`），但条件冻结 0.5B 宿主 `0/72` 严格通过；V40–V41 证实冻结 `Qwen2.5-0.5B` Base 在纯文本 6 字母 Edit-1 开放集门禁同样为 **`0/64`**（A1 全部 2,048 次查询均答 `YES`、1,024 次近邻误放行，A2 `0/2,048` 合法结构元组）。
+- **V42–V43 全参微调、解析逆算子与 Codex I/Q 源码归档**：
+  - [`origin/research/emf-v42-v43-codex-dec15`](https://github.com/20171806011/EM-FloatFormer/tree/3f92f6c5)（`3f92f6c5`）：V42 完成 L4 Native BF16 345 步全参微调（全部 27 个参数块更新；兼容性重评下纯文本 A1 拉至 **`2,046/2,048`**、严格 A1 `6/64`、A2 `1,806/2,048`，但合成 I/Q 仍 **`0/32`** 严格母根，且 **576 个全零输入查询全部输出 `PRESENT R26`**）；V43 证实单激活子集（29/144 布局）解析逆算子在 FP32 与直接 BF16 舍入下均达 **`58/58`** 正例满分与 `232/232` 负例全拒（原生宿主仅 `10/116`）；同分支完整归档 **9 组共 188 个**原始 Codex I/Q 证明与复现源码（含独立验证的 `(7,4)` 与 `(10,6)` 词典序边界，一般 `(11,5)` 保持开放）。
+- **V44–V50 晚参考绑定分层诊断与小比较器负结果**：
+  - [`origin/research/emf-v44-v50-dec16`](https://github.com/20171806011/EM-FloatFormer/tree/81475836)（`81475836`）：
+    - **V44–V45（投影信息保真确认）**：冻结投影后外部解析逆算子均 100% 满分（V44 主面板 `864/864`、交叉面板 `2,304/2,304`；V45 译移面板 `1,836/1,836` 与精确 13 格平移 `576/576`），而宿主分别仅 **`0/72`** 与 **`0/18`** 严格母根；
+    - **V46–V48（排除距离、查表与联合格式瓶颈）**：V46 将证据搬近 88 token 仍为 `6/18`，强制槽 + 完整候选时钟表升至 `12/18`；V47 特权干净符号首根 `12/18` 卡单槽上限（P `6/6`、Q `0/6`、拒绝 `6/6`），强制全址双正交表 `8/8`，短码 `0/8`；V48 单槽独立 YES/NO `12/12` 全答 `NO`（真例双布局配对 `0/4`）；
+    - **V49–V50（独立比较器双零收口）**：脱离宿主权重、独立拟合 59,569 参数比较器（288 训练母根 × 288 步 CPU 拟合）双双 **`0/18`** 严格母根——V49 开发集 `104/324` 且 **`0/108`** 拒假，V50 物理槽硬掩码全判 `ABSENT`（`108/108` 拒假、`0/216` 正例检出，`true_margin` 停留在 `[-5.67e-4, +5.51e-4]` 量级）。
+
+### 3. LV5 因果记忆理论线与 Zenodo 预印本发布线
+
+- **主干合入与 5 篇论文落盘**：[`origin/main`](https://github.com/20171806011/EM-FloatFormer/commit/a603b948)（`a603b948`）合入 67 个 commit-pinned LV5 研究快照，并在 [`papers/lv5-dec13/`](https://github.com/20171806011/EM-FloatFormer/tree/a603b948/papers/lv5-dec13) 落盘 `01-online-memory` 至 `05-safe-revision` 五篇论文草案及独立 HTML/SHA256SUMS。
+- **Zenodo 预印本暂存与发布**：[`origin/publication/zenodo-reversible-clock-20261214`](https://github.com/20171806011/EM-FloatFormer/tree/ccd53774)（`ccd53774`）暂存 [`papers/reversible-clock/retention-recomputation.pdf`](https://github.com/20171806011/EM-FloatFormer/blob/ccd53774/papers/reversible-clock/retention-recomputation.pdf)；作者已于 **2026-12-16** 完成 Zenodo 预印本发布。
+- **后续理论分支群**：`2026-12-14` 至 `2026-12-15` 新增 **22** 条 `origin/research/lv5-*-dec14/dec15` 理论分支（18 条 `dec14` + 4 条 `dec15`，详见 [报告与取证总索引](reports/INDEX.md)）。
+
+### 4. 当前在研动作
+
+- 已同步向云端 Dot2API（Astra 6.3 `persistent` 模式）派发 **V42–V50 `Qwen2.5-0.5B` 晚参考绑定失败根因联席深度尸检**，聚焦冻结投影可逆性与端到端宿主/小比较器表征—优化鸿沟的机理拆解。
+
+---
+
+## 三、历史未决决策边界（V2-I 节点参考）
+
+截至 `1619bded`（V2-I 收官节点）：GPU 支出仍为 `$0.00`，`phase2_fresh1` / `phase2_fresh2` 未启用，[V2-I 终审报告 Part 4](../research/stage14_open_signal/results_phase2_v2/astra_v2i_zero_gpu_audit.md#options) 列出三条候选路线（后续已在 `V2-J` 零 GPU 线与 `V37–V50` 诊断线分别推进）：
 
 1. **选项 A（继续零 GPU，补齐 `C25 + S_absorb` 同协议证据）**：在固定容差与协议下补跑 `C25` 的 `TIMING`/`FREQ`，确认四端点达标后再决定是否封存唯一候选并启封 `phase2_fresh1`/`phase2_fresh2` 独立母组确证。
 2. **选项 B（继续零 GPU，编码器机理诊断）**：针对 `v2i_s3` 全包定时半宽负偏（`H` 平均 `-78.5` 样点）、`C5 s2243900` 跌至 `320` 与 `edge/clean/band/R` 第 `35` 页弱峰丢失做因果排查。
@@ -34,6 +69,6 @@
 
 ---
 
-## 三、定期同步机制
+## 四、定期同步机制
 
 所有本地研究总计划、云端 Dot 理论推导报告、Astra 联席咨询记录、取证 JSON 及 CI 证书通过 [scripts/sync_research_to_github.py](../scripts/sync_research_to_github.py) 执行卫生与密钥门禁检查后定期同步至 `docs/`，同步文件及 SHA-256 记录于 [docs/SYNC_MANIFEST.json](SYNC_MANIFEST.json)。密封私有盲测真值、私有代理脚本及大于 25 MB 的临时权重/日志均由硬规则自动排除。

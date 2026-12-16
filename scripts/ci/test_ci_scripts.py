@@ -216,6 +216,32 @@ class TestHygiene(unittest.TestCase):
             png.write_bytes(b"\x89PNG\r\n\x1a\n\xff\xfe\xfd")
             hygiene.scan_file_hygiene(root, "plot.png")
 
+            gz = root / "data.json.gz"
+            gz.write_bytes(b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff")
+            hygiene.scan_file_hygiene(root, "data.json.gz")
+
+    def test_hygiene_email_excludes_matrix_transpose_matmul_and_rejects_real_email(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            py_ok = root / "ok.py"
+            py_ok.write_text("err = u.T@u-torch.eye(192)\n", encoding="utf-8")
+            hygiene.scan_file_hygiene(root, "ok.py")
+
+            py_bad = root / "bad.py"
+            py_bad.write_text("contact = 'alice" + "@" + "example.com'\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                hygiene.scan_file_hygiene(root, "bad.py")
+
+    def test_hygiene_legacy_allowlist_rejects_tampered_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rel = "research/stage11_pilot/launch_colab_stage11.py"
+            target = root / rel
+            target.parent.mkdir(parents=True)
+            target.write_text("x = '" + "C" + ":/tampered/path'\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                hygiene.scan_file_hygiene(root, rel)
+
 
 if __name__ == "__main__":
     unittest.main()

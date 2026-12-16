@@ -156,22 +156,22 @@ partial and temporary results: 0
 
 **核心报告及全量原始数据：**
 
-- [统一实证报告 astra_v2e_4ep_audit.md](research/stage14_open_signal/results_phase2_v2/astra_v2e_4ep_audit.md)
-- [联合干扰完整 JSON](research/stage14_open_signal/results_phase2_v2/phase2_v2e_interference_cpu_audit.json) — 4,791,560 bytes
-- [116-token 四端点完整 JSON](research/stage14_open_signal/results_phase2_v2/phase2_v2e_116tok_4ep_cpu_audit.json) — 2,652,328 bytes
+- [统一实证报告 astra_v2e_4ep_audit.md](../../../research/stage14_open_signal/results_phase2_v2/astra_v2e_4ep_audit.md)
+- [联合干扰完整 JSON](../../../research/stage14_open_signal/results_phase2_v2/phase2_v2e_interference_cpu_audit.json) — 4,791,560 bytes
+- [116-token 四端点完整 JSON](../../../research/stage14_open_signal/results_phase2_v2/phase2_v2e_116tok_4ep_cpu_audit.json) — 2,652,328 bytes
 
 两份 JSON 均保存逐成员原始预测、测试真值、逐对通过位、训练统计、输入摘要、种子和内存审计。
 
 **新增源码与测试：**
 
-- [phase2_v2e_encoder.py](research/stage14_open_signal/phase2_v2e_encoder.py)
-- [phase2_v2e_116tok.py](research/stage14_open_signal/phase2_v2e_116tok.py)
-- [phase2_v2e_interference_cpu_audit.py](research/stage14_open_signal/phase2_v2e_interference_cpu_audit.py)
-- [phase2_v2e_116tok_cpu_audit.py](research/stage14_open_signal/phase2_v2e_116tok_cpu_audit.py)
-- [phase2_v2e_runtime.py](research/stage14_open_signal/phase2_v2e_runtime.py)
-- [phase2_v2e_verify.py](research/stage14_open_signal/phase2_v2e_verify.py)
-- [test_phase2_v2e_encoder.py](research/stage14_open_signal/tests/test_phase2_v2e_encoder.py)
-- [test_phase2_v2e_116tok.py](research/stage14_open_signal/tests/test_phase2_v2e_116tok.py)
+- [phase2_v2e_encoder.py](../../../research/stage14_open_signal/phase2_v2e_encoder.py)
+- [phase2_v2e_116tok.py](../../../research/stage14_open_signal/phase2_v2e_116tok.py)
+- [phase2_v2e_interference_cpu_audit.py](../../../research/stage14_open_signal/phase2_v2e_interference_cpu_audit.py)
+- [phase2_v2e_116tok_cpu_audit.py](../../../research/stage14_open_signal/phase2_v2e_116tok_cpu_audit.py)
+- [phase2_v2e_runtime.py](../../../research/stage14_open_signal/phase2_v2e_runtime.py)
+- [phase2_v2e_verify.py](../../../research/stage14_open_signal/phase2_v2e_verify.py)
+- [test_phase2_v2e_encoder.py](../../../research/stage14_open_signal/tests/test_phase2_v2e_encoder.py)
+- [test_phase2_v2e_116tok.py](../../../research/stage14_open_signal/tests/test_phase2_v2e_116tok.py)
 
 ## 六、架构裁决
 

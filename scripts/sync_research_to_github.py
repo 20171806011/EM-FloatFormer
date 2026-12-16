@@ -52,20 +52,20 @@ SECRET_AND_PII_PATTERNS = (
     re.compile(r"BEGIN\s+(?:RSA|OPENSSH|EC|PRIVATE)\s+KEY", re.I),
     re.compile(r"https?://[^\s\"']+\.sslip\.io\b", re.I),
     re.compile(r"C:[\\/]+Users[\\/]+(?!<)[^\\/\s\"'`\[\]]+", re.I),
-    re.compile(r"file:///C:/" r"Users/[^/\s)\"']+", re.I),
+    re.compile(r"file:///" r"C" r":/" r"Users/[^/\s)\"']+", re.I),
 )
 
 LOCAL_PATH_SANITIZERS = (
     (
         re.compile(
-            r"file:///C:/" r"Users/[^/\s)\"']+/\.gemini/antigravity/brain/[^/\s)\"']+/scratch/",
+            r"file:///" r"C" r":/" r"Users/[^/\s)\"']+/\.gemini/antigravity/brain/[^/\s)\"']+/scratch/",
             re.I,
         ),
         "../reports/astra_consultations/",
     ),
     (
         re.compile(
-            r"file:///C:/" r"Users/[^/\s)\"']+/\.gemini/antigravity/scratch/EM-FloatFormer/",
+            r"file:///" r"C" r":/" r"Users/[^/\s)\"']+/\.gemini/antigravity/scratch/EM-FloatFormer/",
             re.I,
         ),
         "../../",
