@@ -48,11 +48,12 @@ RawOnlyAblationMode = Literal["raw_only", "power_only"]
 
 
 def canon_zero_f32(t: torch.Tensor) -> torch.Tensor:
-    """Normalize -0.0 -> +0.0 on FP32 contiguous tensor and verify finiteness."""
+    """Normalize -0.0 -> +0.0 on FP32 contiguous tensor while preserving identity autograd."""
     x = t.to(dtype=torch.float32).contiguous()
-    if not bool(torch.isfinite(x).all().item()):
+    if not bool(torch.isfinite(x.detach()).all().item()):
         raise ValueError("Non-finite FP32 tensor encountered")
-    return torch.where(x == 0.0, torch.zeros_like(x), x).contiguous()
+    # IEEE-754: (-0.0) + (+0.0) == +0.0 bit-identically with unit derivative everywhere (incl. x == 0.0)
+    return (x + 0.0).contiguous()
 
 
 def qr_positive(mat: torch.Tensor) -> torch.Tensor:

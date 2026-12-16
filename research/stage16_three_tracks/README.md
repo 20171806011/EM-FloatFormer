@@ -39,6 +39,7 @@ Stage 16 implements the joint three-track research and engineering program follo
   - [`ops_models/verified_fetcher.py`](ops_models/verified_fetcher.py) — HF primary + ModelScope mirror verified fetcher (zero symlinks)
   - [`ops_models/feasibility_plan.py`](ops_models/feasibility_plan.py) — CPU vs. Colab BF16 GPU hardware feasibility report
   - [`ops_models/colab_three_tracks_launcher.py`](ops_models/colab_three_tracks_launcher.py) — Colab BF16 GPU launcher (`--dry-run`, `--stage-bundle-only`, `--mode track1|track2|all`)
+  - [`ops_models/stage16_three_tracks_colab.ipynb`](ops_models/stage16_three_tracks_colab.ipynb) — self-contained Colab BF16 GPU execution notebook (`A100/L4/H100/G4`, zero T4 FP16 fallback)
 - **Tests (`tests/`)**:
   - [`tests/test_track1_frozen_hosts.py`](tests/test_track1_frozen_hosts.py)
   - [`tests/test_track2_stage3b.py`](tests/test_track2_stage3b.py)
@@ -59,7 +60,19 @@ Recorded in [`results/track1_colA_0p5b_cpu.json`](results/track1_colA_0p5b_cpu.j
 - **Gate 1 / Gate 2 Signal & Analytical Witnesses**: `raw_witness_ok = 32/32`, `proj_witness_ok = 32/32`, `power_clean = True`.
 - **Gate 3 Frozen Blind (`full` I/Q vs `power_only`)**: `primary_strict = 0/32` (`64/128` queries, constant `pred_B = 128`) and `power_only = 0/32` (`64/128` queries, `pred_B = 128`); `paired_verdict.verdict = "FROZEN_ZERO_SHOT_NO_PHASE_READOUT"`.
 
-### 2. Track 3 LV5 4-Process Isolated Bench (`N = 4,000` per Regime)
+### 2. Track 1 Live Three-Column BF16 GPU Results (`NVIDIA A100-SXM4-40GB`, `A=0.5B`, `B=3B`, `C=Qwen3.5-4B`)
+Recorded in [`results/colab_bf16/track1_3col_bf16.json`](results/colab_bf16/track1_3col_bf16.json) and [`results/colab_bf16/gpu_env.json`](results/colab_bf16/gpu_env.json) (`NVIDIA A100-SXM4-40GB`, `39.49 GB` VRAM, `torch 2.14.1+cu130`, CUDA `13.0`, TF32 disabled, `n = 32` new blind roots `SEED_TRACK1_BLIND_MAIN = 1663000`, `723.67s` total wall time, all three hosts `weights_byte_unchanged = True`, `0` `<think>` token leaks):
+
+| Column | Host (`H`, `L`) | Gate 0a (Text Direct) | Gate 0b (Text Numeric `Im`) | Gate 0d Numeric (`is_native=False`) | Raw / Proj Witness & `power_only` Exact Bytes | Last-Layer L2 Diff (`full` vs `power_only`) | Admitted (`0a&0b&I/F`) | Zero-Shot Blind `full` (`power_only`) | Separate 2-Shot ICL `full` (`power_only`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A** | `Qwen2.5-0.5B-Instruct` (`896`, `24`) | `32/32` (`+6.57`) | `0/32` (`94/128`) | `0/32` (`95/128`) | `32/32` / `32/32` / `64/64` | `L23 = 10.82` (`0.0`) | `False` (`0b` fail) | `0/32` (`0/32`) | `0/32` (`0/32`) |
+| **B** | `Qwen2.5-3B-Instruct` (`2048`, `36`) | `27/32` (forced `32/32`, `5` invalid) | **`32/32`** (`+38.81`) | **`32/32`** (`+39.22`) | `32/32` / `32/32` / `64/64` | `L35 = 4.21` (`0.0`) | `False` (`0a < 30`) | `0/32` (`0/32`) | `0/32` (`0/32`) |
+| **C** | `Qwen3.5-4B` (`2560`, `32`, `enable_thinking=False`) | **`32/32`** (`+7.93`) | **`32/32`** (`+5.50`) | **`32/32`** (`+6.43`) | `32/32` / `32/32` / `64/64` | `L31 = 11.57` (`0.0`) | **`True`** | `0/32` (`0/32`) | `2/32` (forced `0/32`, `65/128`; `power_only 0/32`) |
+
+- **Beta-Sensitivity Diagnostic (`native_embed_mean_l2_norm`)**: All three columns remain `0/32` (`full` and `power_only`) while retaining `32/32` analytical inverse witnesses (`beta_H = 0.453 / 1.089 / 0.656`).
+- **Paired Statistical Verdict**: `paired_verdict.verdict = "TEXT_OR_DIAGNOSTIC_CONTRAST_ONLY"` (`net_win = 0` across `A vs B`, `A vs C`, `B vs C`; Holm-adjusted McNemar `p = 1.0`). Scaling `0.5B -> 3B / Qwen3.5-4B` cleanly solves the text-numeric `Im` bottleneck (`0/32 -> 32/32`) and achieves full text/interface admission on `Qwen3.5-4B`, while confirming that unaligned frozen hosts still cannot read out relative I/Q phase zero-shot (`0/32`) despite phase information surviving to the final layer (`L23/L35/L31` L2 diffs `4.21–11.57`).
+
+### 3. Track 3 LV5 4-Process Isolated Bench (`N = 4,000` per Regime)
 Recorded in [`results/track3_lv5_isolated_bench.json`](results/track3_lv5_isolated_bench.json) (`scope = "controlled_baseband_sim_4proc_os_isolated"`, `is_hardware_rf = False`, `PlutoSDRDriver` & `USRPSDRDriver` = `NO_HARDWARE_SDR_ATTACHED`):
 - **6-Mode Fault-Injection Audit**: `all_6_fault_modes_passed = True` (`missing_or_late_seal_ack`, `bit_budget_overrun`, `frame_crc_or_drop`, `duplicate_root_retrigger`, `old_tape_smuggle`, `unauthorized_path_access`).
 - **Stage 1 Calibration Pilot (`n_calib = 400`, `p_old = 0.10`)**: `max_design_effect = 1.0`, locked `N = 4,000` effective independent mother roots per regime.
@@ -69,11 +82,10 @@ Recorded in [`results/track3_lv5_isolated_bench.json`](results/track3_lv5_isolat
   - `q = 0.25`: `J(2b+1 fresh) = 0.5995` vs. `J(3b/R0) = 0.72125`, `delta = -0.12175 +/- 0.0147` (`p_holm = 2.53e-57`, `3b > 2b+1` significant); `J(2b/R0) = 0.4050`.
   - `r0_2b_respects_0p50_ceiling_all = True` and `soft_archive_mrc_quarantined = True`.
 
-### 3. Colab BF16 GPU Availability Status (`2026-12-16`)
-Recorded dry-run manifest: [`results/colab_dry_run_plan.json`](results/colab_dry_run_plan.json).
-- During live provisioning probes on `2026-12-16`, all five qualifying BF16 pools (`A100`, `L4`, `A100-HM`, `H100`, `G4`) returned HTTP 503 `Service Unavailable`.
-- Per the zero-downgrade contract (`EXIT_BF16_UNAVAILABLE = 75`, zero T4 FP16 fallback), [`ops_models/colab_three_tracks_launcher.py`](ops_models/colab_three_tracks_launcher.py) exited cleanly with code `75`, preserving `2,506.73 CU` and `Active assignments: 0` (`0.00/hr`).
-- Track 1 Columns `B` (`Qwen/Qwen2.5-3B-Instruct`) and `C` (`Qwen/Qwen3.5-4B`) and Track 2 Stage 3B real-host BF16 GPU training/confirmation (`384/128/64`) remain ready to execute via [`ops_models/colab_three_tracks_launcher.py`](ops_models/colab_three_tracks_launcher.py) once Colab BF16 capacity recovers; no synthetic or substituted GPU results are recorded.
+### 4. Track 2 Stage 3B Status (`2026-12-16` Autograd Forensics & Re-Run Gate)
+- Pre-ingestion forensic audit of the first A100 Track 2 run caught two silent autograd disconnects (`iq_embs[b_idx]` sliced inside `with torch.no_grad():` in `stage3b_trainer_eval.py::_build_batch_inputs`, and `torch.where(x == 0.0, ...)` zeroing gradients on zero-initialized `StaticSoftTokens307` in `raw_only_frontend.py::canon_zero_f32`), which caused zero parameter updates during that run. Those un-updated Track 2 JSONs were rejected and NOT ingested.
+- Both bugs are fixed with fail-closed step-1 gradient and post-training L2 parameter-delta assertions, IEEE-754 unit-derivative `canon_zero_f32` (`x + 0.0`), and twin-paired `paired_twin` training/calibration (`384 x 2 = 768` fit queries, `4` epochs = `768` optimizer steps, `128 x 2` paired calibration queries). Live gradient flow (`grad1 = 2.024` for `bridge`, `0.255` for `soft_tokens`) was verified on local `Qwen2.5-0.5B-Instruct` prior to launching the clean A100 BF16 Track 2 re-run.
+- Historical offline dry-run plan remains archived in [`results/colab_dry_run_plan.json`](results/colab_dry_run_plan.json).
 
 ---
 

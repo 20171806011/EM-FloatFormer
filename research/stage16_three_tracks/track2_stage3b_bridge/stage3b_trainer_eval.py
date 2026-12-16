@@ -690,11 +690,14 @@ def _build_batch_inputs(
         with torch.no_grad():
             p_emb = embed_layer(p_t)[0].to(dtype=bundle.dtype)
             s_emb = embed_layer(s_t)[0].to(dtype=bundle.dtype)
-            parts = [p_emb, iq_embs[b_idx], s_emb]
+            t_emb: torch.Tensor | None = None
             if include_target:
                 t_t = torch.tensor([[item.target_id]], dtype=torch.long, device=bundle.device)
                 t_emb = embed_layer(t_t)[0].to(dtype=bundle.dtype)
-                parts.append(t_emb)
+        # CRITICAL: slice iq_embs[b_idx] OUTSIDE torch.no_grad() so PyTorch attaches SelectBackward!
+        parts = [p_emb, iq_embs[b_idx], s_emb]
+        if t_emb is not None:
+            parts.append(t_emb)
         seq = torch.cat(parts, dim=0)
         seqs.append(seq)
         target_positions.append(seq.shape[0] - 1)
@@ -702,19 +705,24 @@ def _build_batch_inputs(
 
     max_len = max(s.shape[0] for s in seqs)
     bsz = len(batch)
-    inputs_embeds = torch.zeros((bsz, max_len, bundle.hidden_size), dtype=bundle.dtype, device=bundle.device)
+    padded_seqs: list[torch.Tensor] = []
     attn_mask = torch.zeros((bsz, max_len), dtype=torch.long, device=bundle.device)
     pos_ids = torch.zeros((bsz, max_len), dtype=torch.long, device=bundle.device)
     labels = torch.full((bsz, max_len), -100, dtype=torch.long, device=bundle.device)
 
     for b_idx, seq in enumerate(seqs):
         cur_len = seq.shape[0]
-        inputs_embeds[b_idx, :cur_len, :] = seq
+        if cur_len < max_len:
+            pad = torch.zeros((max_len - cur_len, bundle.hidden_size), dtype=bundle.dtype, device=bundle.device)
+            padded_seqs.append(torch.cat([seq, pad], dim=0))
+        else:
+            padded_seqs.append(seq)
         attn_mask[b_idx, :cur_len] = 1
         pos_ids[b_idx, :cur_len] = torch.arange(cur_len, dtype=torch.long, device=bundle.device)
         if include_target:
             labels[b_idx, cur_len - 1] = target_ids[b_idx]
 
+    inputs_embeds = torch.stack(padded_seqs, dim=0)
     return inputs_embeds, attn_mask, pos_ids, labels, target_positions
 
 
@@ -969,10 +977,15 @@ def train_stage3b_arm(
     optimizer = torch.optim.AdamW(trainable.parameters(), lr=float(lr), weight_decay=0.0)
     rng = np.random.default_rng(int(seed))
 
+    init_state = _clone_state_dict_cpu(trainable)
     best_state = _clone_state_dict_cpu(trainable)
     best_calib_loss = float("inf")
     best_calib_roots = -1
     optimizer_steps = 0
+    nonzero_grad_steps = 0
+    first_step_grad_norm: float | None = None
+    max_grad_norm = 0.0
+    expect_nonzero_grad = not (frontend.ablation_mode == "power_only" and arm == "bridge")
     history: list[dict[str, Any]] = []
 
     for epoch in range(int(epochs)):
@@ -990,8 +1003,36 @@ def train_stage3b_arm(
                 bridge=bridge_arg,
                 soft_tokens=soft_arg,
             )
-            if loss.requires_grad:
+            if not loss.requires_grad:
+                if expect_nonzero_grad:
+                    raise RuntimeError(
+                        f"Stage 3B autograd disconnect detected on arm={arm!r}, step={optimizer_steps + 1}: "
+                        "loss.requires_grad is False."
+                    )
+            else:
                 loss.backward()
+                grad_sq = 0.0
+                has_any_grad = False
+                for p in trainable.parameters():
+                    if p.grad is not None:
+                        has_any_grad = True
+                        if not bool(torch.isfinite(p.grad).all().item()):
+                            raise RuntimeError(
+                                f"Non-finite gradient detected on arm={arm!r}, step={optimizer_steps + 1}"
+                            )
+                        grad_sq += float(p.grad.detach().float().pow(2).sum().item())
+                grad_norm = math.sqrt(grad_sq)
+                if first_step_grad_norm is None:
+                    first_step_grad_norm = grad_norm
+                if grad_norm > max_grad_norm:
+                    max_grad_norm = grad_norm
+                if grad_norm > 0.0:
+                    nonzero_grad_steps += 1
+                elif expect_nonzero_grad and optimizer_steps == 0:
+                    raise RuntimeError(
+                        f"Stage 3B zero/missing gradient on step 1 for arm={arm!r} "
+                        f"(has_any_grad={has_any_grad}, grad_norm={grad_norm})."
+                    )
                 torch.nn.utils.clip_grad_norm_(trainable.parameters(), max_norm=1.0)
                 optimizer.step()
             optimizer_steps += 1
@@ -1041,11 +1082,30 @@ def train_stage3b_arm(
     for p in trainable.parameters():
         p.requires_grad_(False)
 
+    final_state = _clone_state_dict_cpu(trainable)
+    param_l2_deltas: dict[str, float] = {}
+    total_delta_sq = 0.0
+    for k, init_t in init_state.items():
+        diff_sq = float((final_state[k].float() - init_t.float()).pow(2).sum().item())
+        param_l2_deltas[k] = math.sqrt(diff_sq)
+        total_delta_sq += diff_sq
+    param_l2_delta_total = math.sqrt(total_delta_sq)
+    if expect_nonzero_grad and optimizer_steps > 0 and param_l2_delta_total <= 0.0:
+        raise RuntimeError(
+            f"Stage 3B parameter freeze detected on arm={arm!r}: total L2 parameter delta is 0.0 after "
+            f"{optimizer_steps} optimizer steps."
+        )
+
     summary = {
         "arm": arm,
         "param_count": sum(int(p.numel()) for p in trainable.parameters()),
         "param_dtype": "float32",
         "optimizer_steps": optimizer_steps,
+        "nonzero_grad_steps": nonzero_grad_steps,
+        "first_step_grad_norm": float(first_step_grad_norm or 0.0),
+        "max_grad_norm": float(max_grad_norm),
+        "param_l2_delta_total": float(param_l2_delta_total),
+        "param_l2_deltas": param_l2_deltas,
         "epochs": int(epochs),
         "batch_size": int(batch_size),
         "best_calib_loss": best_calib_loss,
@@ -1251,11 +1311,11 @@ def run_stage3b_for_column(
     blind_roots_n: int = 64,
     diag_fixed_n: int = 16,
     abstain_n: int = 16,
-    epochs: int = 2,
+    epochs: int = 4,
     batch_size: int = 4,
     lr: float = 1e-3,
     snr_db: float = DEFAULT_SNR_DB,
-    queries_per_fit_root: int = 1,
+    queries_per_fit_root: int = 2,
     arm: Literal["bridge", "soft_tokens", "both"] = "both",
     device: str = "cpu",
     dtype_str: str = "float32",
@@ -1289,8 +1349,11 @@ def run_stage3b_for_column(
         n_diag_fixed=diag_fixed_n,
         snr_db=snr_db,
     )
-    fit_queries = build_root_queries(panels["fit"], mode="balanced_single", queries_per_root=queries_per_fit_root)
-    calib_queries = build_root_queries(panels["calib"], mode="balanced_single", queries_per_root=1)
+    if queries_per_fit_root == 2:
+        fit_queries = build_root_queries(panels["fit"], mode="paired_twin")
+    else:
+        fit_queries = build_root_queries(panels["fit"], mode="balanced_single", queries_per_root=queries_per_fit_root)
+    calib_queries = build_root_queries(panels["calib"], mode="paired_twin")
     blind_queries = build_root_queries(panels["blind"], mode="strict_10")
 
     fit_prep = _prepare_queries(bundle, fe_raw, fit_queries)
@@ -1499,9 +1562,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--blind-roots", type=int, default=64)
     parser.add_argument("--diag-fixed-roots", type=int, default=16)
     parser.add_argument("--abstain-roots", type=int, default=16)
-    parser.add_argument("--epochs", type=int, default=2)
+    parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--queries-per-fit-root", type=int, default=1)
+    parser.add_argument("--queries-per-fit-root", type=int, default=2)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--snr-db", type=float, default=DEFAULT_SNR_DB)
     parser.add_argument("--arm", choices=["bridge", "soft_tokens", "both"], default="both")

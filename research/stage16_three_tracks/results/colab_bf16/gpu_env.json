@@ -1,0 +1,11 @@
+{
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "vram_gb": 39.49,
+  "bf16_supported": true,
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "python_version": "3.13.18",
+  "repo_branch": "research/stage10-obs-to-operator-v2",
+  "repo_head_sha": "89cbe92e6f1922ef670762d2ee834ec1426982c0",
+  "started_utc": "2026-12-16T14:33:15Z"
+}

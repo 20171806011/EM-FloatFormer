@@ -31,6 +31,7 @@ from research.stage16_three_tracks.track2_stage3b_bridge.raw_only_frontend impor
     RAW_ONLY_TOTAL_TOKENS,
     StrictRawOnlyFrontend,
     audit_non_support_invariance,
+    canon_zero_f32,
     stft_support_union_report,
 )
 from research.stage16_three_tracks.track2_stage3b_bridge.residual_bridge_307 import (  # noqa: E402
@@ -281,13 +282,31 @@ class TestStage3BTrainerAndControls(unittest.TestCase):
 
         for arm_name in ("bridge", "soft_tokens"):
             arm_data = res["arms"][arm_name]
-            self.assertGreater(arm_data["training"]["optimizer_steps"], 0)
+            tr = arm_data["training"]
+            self.assertGreater(tr["optimizer_steps"], 0)
+            self.assertEqual(tr["nonzero_grad_steps"], tr["optimizer_steps"])
+            self.assertGreater(tr["first_step_grad_norm"], 0.0)
+            self.assertGreater(tr["param_l2_delta_total"], 0.0)
+            for pname, delta in tr["param_l2_deltas"].items():
+                self.assertGreater(delta, 0.0, f"Parameter {pname} did not move during training")
             self.assertIn("true_causal_swaps", arm_data)
             swaps = arm_data["true_causal_swaps"]
             self.assertIn("unqueried_invariance_rate", swaps["unqueried_3rd_burst_invariance"])
             self.assertIn("dummy_masked_strict_roots", swaps["length_matched_dummy_masking"])
             self.assertIn("source_swap_flip_rate", swaps["source_state_swap"])
             self.assertEqual(swaps["length_matched_dummy_masking"]["dummy_masked_strict_roots"], 0)
+
+    def test_canon_zero_preserves_unit_autograd_at_zero(self) -> None:
+        z = torch.tensor([-0.0, 0.0, 1.5, -2.5], dtype=torch.float32, requires_grad=True)
+        y = canon_zero_f32(z)
+        # -0.0 must canonicalize to +0.0
+        self.assertFalse(bool(torch.signbit(y.detach()[0]).item()))
+        self.assertFalse(bool(torch.signbit(y.detach()[1]).item()))
+        self.assertTrue(bool(torch.signbit(y.detach()[3]).item()))
+        # Gradient must be strictly 1.0 everywhere, including exact 0.0 (critical for zero-init soft tokens)
+        y.sum().backward()
+        assert z.grad is not None
+        self.assertEqual(z.grad.tolist(), [1.0, 1.0, 1.0, 1.0])
 
         with tempfile.TemporaryDirectory() as tmpdir:
             out_json = Path(tmpdir) / "smoke_out.json"

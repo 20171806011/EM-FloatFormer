@@ -554,7 +554,7 @@ def _make_query(
 def build_root_queries(
     roots: Sequence[PhaseRingRoot],
     *,
-    mode: Literal["balanced_single", "all_8", "strict_10"] = "strict_10",
+    mode: Literal["balanced_single", "paired_twin", "all_8", "strict_10"] = "strict_10",
     queries_per_root: int = 1,
 ) -> list[PhaseRingQuery]:
     """Expand PhaseRingRoots into binary +/-pi/2 PhaseRingQuery records."""
@@ -562,6 +562,11 @@ def build_root_queries(
     cells = [
         (sign, direction, pres_idx)
         for sign in ("pos", "neg")
+        for direction in ("u_to_v", "v_to_u")
+        for pres_idx in (0, 1)
+    ]
+    dir_pres_cells = [
+        (direction, pres_idx)
         for direction in ("u_to_v", "v_to_u")
         for pres_idx in (0, 1)
     ]
@@ -580,6 +585,20 @@ def build_root_queries(
                         direction=direction,
                         pres=PRESENTATIONS[pres_idx],
                         template_idx=r.root_index + offset,
+                    )
+                )
+        elif mode == "paired_twin":
+            # Both equal-power opposite-phase twins (pos, neg) on the exact same (direction, presentation, phrasing)
+            direction, pres_idx = dir_pres_cells[r.root_index % 4]
+            for sign in ("pos", "neg"):
+                queries.append(
+                    _make_query(
+                        r,
+                        query_kind="base",
+                        sign=sign,
+                        direction=direction,
+                        pres=PRESENTATIONS[pres_idx],
+                        template_idx=r.root_index,
                     )
                 )
         elif mode == "all_8":
