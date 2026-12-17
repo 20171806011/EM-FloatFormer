@@ -1,0 +1,37 @@
+R=0 no reads: 1/2
+R=1 full-history open-loop 5/16 active 5/16
+  pass excess<=1/64: fixed:2, fixed:3, fixed:4, active:2, active:3, active:4
+R=2 full-history open-loop 7/32 active 19/128
+  pass excess<=1/64: active:24
+R=3 full-history open-loop 19/128 active 131/1024
+  pass excess<=1/64: active:234, active:244
+Forward literal prefix table counts (four L share these tables):
+  fixed () 1
+  active () 1
+  fixed (1,) 3
+  fixed (2,) 12
+  active (1,) 3
+  active (2,) 12
+  fixed (1, 1) 9
+  fixed (1, 2) 36
+  fixed (1, 3) 81
+  fixed (1, 4) 144
+  fixed (2, 1) 36
+  fixed (2, 2) 576
+  fixed (2, 3) 2916
+  fixed (2, 4) 9216
+  active (1, 1) 9
+  active (1, 2) 36
+  active (1, 3) 81
+  active (1, 4) 144
+  active (2, 1) 108
+  active (2, 2) 1728
+  active (2, 3) 8748
+  active (2, 4) 27648
+No-signal p=1/2 fixture 88/88 cells exactly 1/2.
+Illicit prior action retained, active 214: legal 5/16 cheat 19/128
+Illicit query before terminal write, active 22: legal 5/16 cheat 19/128
+Rejected four corruptions: undersized memory, action leak, changed loss and invalid cut.
+Timing extension, p=1/8, M1=2,L=4, M2=2/3/4
+  only second adaptive: 19/128,283/2048,131/1024
+  only third adaptive: 19/128,131/1024,131/1024

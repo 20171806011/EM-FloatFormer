@@ -1,0 +1,89 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Frontier.lean 3301e161b7368c962253ac3f5a254b0c0f6b1447d5bdb8d6dc090cca9f4cd75c
+sha256 Likelihood.lean 91e518b87291c922579faaaf06259842734668ea8e1bedfa5c65245f6bd19930
+sha256 Geometry.lean ba44422c22434fbfd227f84e55919f8c6e76c9ba5e1866af4f11becee958f599
+sha256 Entropy.lean 3fecb4133964f001fa1fcd7490727b4e56c70d6b8e514650fee87095e269b264
+sha256 Hellinger.lean 47531ffc647cbb1b71333c0329a164eb8fe047bda7dd67fdb7cb183eaa2d9caf
+sha256 Causal.lean a0eda27eb47c33026d4117234310f90c20014c920f03bdc20f249e402cc9bd19
+sha256 Window.lean efcaa2f71a01cba5c85f72cec67cfe50082118a3559635aa306b5d68802da525
+sha256 Resonance.lean 5d01efd3236380eba3f6ac5ba6a3b08f969a9425a390b8299fed003518764cbc
+sha256 Blocks.lean c9063dd501f8693ab32969884c9caffd2b52386355ec42eba542398bec1d7331
+sha256 Robust.lean 4c5666665c44632b0bb6c31e90cf40f3dfb3ac88ede2466b534d7679c09cd5b2
+sha256 Tree.lean c181d9baefea017ef0178b21a8c05941c64f72443a827780e760f68d9ea6df33
+sha256 generated Replay.lean 275bb55a10c18e7434ddde2df6c20289985d692a26b968c8e723b9981379130e
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'QueryFrontier.min_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.overflow_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.gain_polytope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.gains_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.prime_in_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.code_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.code_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.uniform_ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.update_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.supports_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.product_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.posterior_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.miss_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.complement_ne_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.quotient_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.collide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.factor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.normalize_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.mass_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.gain_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.kl_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.kl_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.kl_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.proper_log_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.score_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.bin_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.bin_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.reply_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.probe_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.mass_hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.weak_pinsker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.laplace_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.causal_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.belief_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.exact_causal_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.prefix_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.rank_same_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.rank_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.rank_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.signature_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.shared_menu_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.countTwo_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.twoMass_gt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.twoMass_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.old_cancel' depends on axioms: [propext]
+'QueryFrontier.no_double_pair_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.half_sets_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.same_two_window_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.fixture_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.block_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.block_count_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.pointwise_no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.distinct_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.safe_cancel_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.near_two_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.uniform_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.undo_flip' depends on axioms: [propext]
+'QueryFrontier.undo_reply' depends on axioms: [propext]
+'QueryFrontier.flip_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.noisy_path_occupancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 11 source modules replayed in one isolated module; 65 named theorems; 4 successful commands; Classical.choice, Quot.sound, propext.

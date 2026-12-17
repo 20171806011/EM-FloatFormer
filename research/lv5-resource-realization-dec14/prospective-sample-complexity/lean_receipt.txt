@@ -1,0 +1,52 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Prospective 8 f52feb5759ec84964909a8bd5e463d3dd0915a7b6fd62cd530fafe5bc3551469
+lean -j2 --trust=0 -DwarningAsError=true -o Prospective.olean Prospective.lean exit 0
+Views 9 1737c0c135b6e98a101cef08c36d715396b3a72ba217512fb84b500b1c21c99c
+lean -j2 --trust=0 -DwarningAsError=true -o Views.olean Views.lean exit 0
+Sensing 7 011673ae2bfa3330dc2c2d5673373a82fcbdf42081beebcf2fd9f9eb64d2dd44
+lean -j2 --trust=0 -DwarningAsError=true -o Sensing.olean Sensing.lean exit 0
+Mixture 8 cd875290719e7e14281e050b528bea04e64a9c8f27dc031719e2800a6c8dc0af
+lean -j2 --trust=0 -DwarningAsError=true -o Mixture.olean Mixture.lean exit 0
+32 named theorems
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'ProspectiveGap.declared_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProspectiveGap.fixed_risk_fails' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.cheap_risk_fails_lower_bound' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.signed_cap' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.simultaneous_sound' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.simultaneous_complete' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.promise_bad_top_rejected' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.promise_bad_shortcut_rejected' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.sum_zero' depends on axioms: [propext]
+'ProspectiveGap.affine_push' depends on axioms: [propext]
+'ProspectiveGap.erased_view_independent' depends on axioms: [propext]
+'ProspectiveGap.view_erases_shortcut' depends on axioms: [propext]
+'ProspectiveGap.view_erases_parity' depends on axioms: [propext]
+'ProspectiveGap.nonempty_walsh_zero' depends on axioms: [propext]
+'ProspectiveGap.empty_walsh' depends on axioms: [propext]
+'ProspectiveGap.multiply_two_polarities' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.sum_two_polarities' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.polarity_min' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.shortcut_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProspectiveGap.shortcut_exact' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.terminal_cheap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProspectiveGap.terminal_cheap_attains' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.indicator_mass_sums' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.signed_class_error' does not depend on any axioms
+'ProspectiveGap.countAt_absent' depends on axioms: [propext]
+'ProspectiveGap.countAt_present' depends on axioms: [propext]
+'ProspectiveGap.const_natSum' depends on axioms: [propext]
+'ProspectiveGap.same_natSum' depends on axioms: [propext]
+'ProspectiveGap.row_diag' depends on axioms: [propext]
+'ProspectiveGap.mixture_gram' depends on axioms: [propext]
+'ProspectiveGap.diag_product' depends on axioms: [propext, Quot.sound]
+'ProspectiveGap.power_mask_mixture' depends on axioms: [propext, Quot.sound]
+leanchecker -v Prospective exit 0
+leanchecker -v Views exit 0
+leanchecker -v Sensing exit 0
+leanchecker -v Mixture exit 0
+leanchecker --fresh -v Mixture exit 0
+PASS

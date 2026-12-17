@@ -1,0 +1,5 @@
+'Switching.decode_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.exact_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.calibration_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.unequal_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.width_trade' depends on axioms: [propext, Classical.choice, Quot.sound]

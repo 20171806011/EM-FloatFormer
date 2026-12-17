@@ -1,0 +1,3 @@
+'Switching.slot_recall' depends on axioms: [propext, Quot.sound]
+'Switching.replay_agrees' depends on axioms: [propext, Quot.sound]
+'Switching.honest_state' depends on axioms: [propext, Quot.sound]

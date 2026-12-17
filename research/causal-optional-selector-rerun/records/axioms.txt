@@ -1,0 +1,18 @@
+'Rerun.same_contract' does not depend on any axioms
+'Rerun.reweight' does not depend on any axioms
+'Rerun.opposite' does not depend on any axioms
+'Rerun.skipped_ambiguity' does not depend on any axioms
+'Rerun.stable_from_post' does not depend on any axioms
+'Rerun.moved_from_post' does not depend on any axioms
+'Rerun.recover_stable' does not depend on any axioms
+'Rerun.recover_moved' does not depend on any axioms
+'Rerun.stable_fibre' does not depend on any axioms
+'Rerun.moved_fibre' does not depend on any axioms
+'Rerun.hidden_action' depends on axioms: [propext]
+'Rerun.witness_cap' depends on axioms: [propext]
+'Rerun.two_columns' depends on axioms: [propext]
+'Rerun.generic_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rerun.shifted_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rerun.plane_protection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rerun.class_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rerun.exclude_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

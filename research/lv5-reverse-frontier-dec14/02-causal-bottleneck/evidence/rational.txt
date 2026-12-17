@@ -1,0 +1,32 @@
+prior_n=8 M=1 all_maps=1 best=1/4 ordered_equal=yes
+prior_n=8 M=2 all_maps=256 best=81/256 ordered_equal=yes
+prior_n=8 M=3 all_maps=6561 best=649/2048 ordered_equal=yes
+prior_n=8 M=4 all_maps=65536 best=325/1024 ordered_equal=yes
+prior_n=7 M=1 all_maps=1 best=281961/1048576 ordered_equal=yes
+prior_n=7 M=2 all_maps=128 best=773275/2555904 ordered_equal=yes
+prior_n=7 M=3 all_maps=2187 best=656507/2162688 ordered_equal=yes
+prior_n=7 M=4 all_maps=16384 best=199103/655360 ordered_equal=yes
+r=1 k=0 gain_coefficient=0 gap_to_full_at_same_k[M=1,2,4]=0,0,0
+r=1 k=1 gain_coefficient=173/4096 gap_to_full_at_same_k[M=1,2,4]=2249/786432,173/3145728,173/12582912
+r=1 k=2 gain_coefficient=93/2048 gap_to_full_at_same_k[M=1,2,4]=403/131072,31/524288,31/2097152
+r=2 k=0 gain_coefficient=0 gap_to_full_at_same_k[M=1,2,4]=0,0,0
+r=2 k=1 gain_coefficient=173/16384 gap_to_full_at_same_k[M=1,2,4]=2249/3145728,173/12582912,173/50331648
+r=2 k=2 gain_coefficient=35429/2097152 gap_to_full_at_same_k[M=1,2,4]=460577/402653184,35429/1610612736,35429/6442450944
+r=2 k=3 gain_coefficient=19877/1048576 gap_to_full_at_same_k[M=1,2,4]=258401/201326592,19877/805306368,19877/3221225472
+r=2 k=4 gain_coefficient=20709/1048576 gap_to_full_at_same_k[M=1,2,4]=89739/67108864,6903/268435456,6903/1073741824
+r=3 k=0 gain_coefficient=0 gap_to_full_at_same_k[M=1,2,4]=0,0,0
+r=3 k=1 gain_coefficient=173/36864 gap_to_full_at_same_k[M=1,2,4]=2249/7077888,173/28311552,173/113246208
+r=3 k=2 gain_coefficient=35429/4718592 gap_to_full_at_same_k[M=1,2,4]=460577/905969664,35429/3623878656,35429/14495514624
+r=3 k=3 gain_coefficient=343389/33554432 gap_to_full_at_same_k[M=1,2,4]=1488019/2147483648,114463/8589934592,114463/34359738368
+r=3 k=4 gain_coefficient=1691557/150994944 gap_to_full_at_same_k[M=1,2,4]=21990241/28991029248,1691557/115964116992,1691557/463856467968
+r=3 k=5 gain_coefficient=1829957/150994944 gap_to_full_at_same_k[M=1,2,4]=23789441/28991029248,1829957/115964116992,1829957/463856467968
+r=3 k=6 gain_coefficient=209245/16777216 gap_to_full_at_same_k[M=1,2,4]=2720185/3221225472,209245/12884901888,209245/51539607552
+online r=1 M=2 histories=16 labels=[2, 4, 8] gain/q=14013/1048576 denominator=1024
+online r=1 M=4 histories=32 labels=[4, 8, 16] gain/q=56225/4194304 denominator=2048
+online r=2 M=2 histories=128 labels=[2, 6, 16, 32, 64] gain/q=2869749/536870912 denominator=16384
+online r=2 M=4 histories=256 labels=[4, 12, 32, 64, 128] gain/q=11514425/2147483648 denominator=32768
+online r=3 M=2 histories=1024 labels=[2, 6, 16, 48, 128, 256, 512] gain/q=27814509/8589934592 denominator=196608
+online r=3 M=4 histories=2048 labels=[4, 12, 32, 96, 256, 512, 1024] gain/q=111601425/34359738368 denominator=393216
+online r=4 M=2 histories=8192 labels=[2, 6, 16, 48, 128, 384, 1024, 2048, 4096] gain/q=20270378709/8796093022208 denominator=2097152
+online r=4 M=4 histories=16384 labels=[4, 12, 32, 96, 256, 768, 2048, 4096, 8192] gain/q=81331766425/35184372088832 denominator=4194304
+PASS all-map quantization, slot order, posterior widths and truncation

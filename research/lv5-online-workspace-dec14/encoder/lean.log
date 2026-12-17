@@ -1,0 +1,109 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+CoreCube.lean 91223ab61d571db97a2bf93fb20e99a312d472e11675f0ddef590fe76c9eb652
+lean -j2 --trust=0 -DwarningAsError=true -o CoreCube.olean CoreCube.lean exit 0
+Witness.lean 9b2ccbc2ac5d6cdece154cd72a4ca7834ddcd483ff117da2a67d0cf53f03c5ef
+lean -j2 --trust=0 -DwarningAsError=true -o Witness.olean Witness.lean exit 0
+Width.lean 1861e663a9aca989c8af1d6bad5ee7a2f530cdc0a25dcbed65b8b6ad47713f74
+lean -j2 --trust=0 -DwarningAsError=true -o Width.olean Width.lean exit 0
+Packing.lean 826b12efc12064a6380d3d0e08105efc9a74a854da0e421187985073d326a1a6
+lean -j2 --trust=0 -DwarningAsError=true -o Packing.olean Packing.lean exit 0
+Policy.lean 84666e0bf3fccafa3859e5930a2630ec65d17bf9277d358aa6d5011baf69aee7
+lean -j2 --trust=0 -DwarningAsError=true -o Policy.olean Policy.lean exit 0
+Spectrum.lean 63f18f3948bd09e96fd28b1faf0adbe758244a6f87e811266ae942f9c3914b06
+lean -j2 --trust=0 -DwarningAsError=true -o Spectrum.olean Spectrum.lean exit 0
+Sections.lean eb45d322fc2f120a204bb91ef9a9911a94e5a03493aeb81c87eb4282a71ad6a2
+lean -j2 --trust=0 -DwarningAsError=true -o Sections.olean Sections.lean exit 0
+named theorems 77
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Late.each_toll' does not depend on any axioms
+'Late.mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.optimal_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.split_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.omitted_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.represented_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.retained_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.hard_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.table_rep' depends on axioms: [Quot.sound]
+'Late.cube_cases' depends on axioms: [Quot.sound]
+'Late.alt_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.diag_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.edge_form' depends on axioms: [propext]
+'Late.side_inj' depends on axioms: [propext, Quot.sound]
+'Late.side_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.near_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.mid_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.mid_inj' depends on axioms: [propext, Quot.sound]
+'Late.parity_fix' does not depend on any axioms
+'Late.parity_lose' does not depend on any axioms
+'Late.gap_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.box_inj' depends on axioms: [propext]
+'Late.pair_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.edge_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.diag_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.rolled' depends on axioms: [propext, Quot.sound]
+'Late.in_cycle' does not depend on any axioms
+'Late.unroll' depends on axioms: [propext, Quot.sound]
+'Late.many_flip' does not depend on any axioms
+'Late.first_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.same_salt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.map_distinct' depends on axioms: [propext, Quot.sound]
+'Late.charge_count' depends on axioms: [propext, Quot.sound]
+'Late.witness_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.threshold_count' depends on axioms: [propext, Quot.sound]
+'Late.parity_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.triangle' depends on axioms: [propext, Quot.sound]
+'Late.far_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.diameter_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.parity_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.rigid_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.two_edges_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.diag_bin_jump' depends on axioms: [propext, Quot.sound]
+'Late.diag_bin_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.diag_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.scaled_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.force_even' does not depend on any axioms
+'Late.force_cost' depends on axioms: [propext, Quot.sound]
+'Late.light_cost' depends on axioms: [propext, Quot.sound]
+'Late.steer_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.pair_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.pair_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.interval_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.coarse_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.eta_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.equal_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.eta_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.status_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.coarse_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.two_status_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.omitted_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.triple_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.gap_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.exact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.exact_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.capacity' depends on axioms: [propext, Quot.sound]
+'Late.flip_half' depends on axioms: [Quot.sound]
+'Late.half_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.missing_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.same_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.bernoulli_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.box_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.share_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.share_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Late.residual_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v CoreCube exit 0
+leanchecker -v Witness exit 0
+leanchecker -v Width exit 0
+leanchecker -v Packing exit 0
+leanchecker -v Policy exit 0
+leanchecker -v Spectrum exit 0
+leanchecker -v Sections exit 0
+Combined.lean 38d210f0ad7ab522c70c2ddcd47b97d3bb29d5f28aaeee03926c0f3e58768c7f
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

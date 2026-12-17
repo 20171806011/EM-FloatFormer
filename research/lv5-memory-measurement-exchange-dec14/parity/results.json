@@ -1,0 +1,326 @@
+{
+  "catalog": {
+    "1": {
+      "lin": 16
+    },
+    "2": {
+      "lin": 112
+    },
+    "3": {
+      "lin": 448
+    },
+    "4": {
+      "4": 112,
+      "lin": 1008
+    },
+    "5": {
+      "4": 896,
+      "lin": 896
+    },
+    "6": {
+      "4": 1008,
+      "6": 336,
+      "lin": 448
+    },
+    "7": {
+      "4": 448,
+      "7": 448,
+      "lin": 128
+    },
+    "8": {
+      "4": 56,
+      "8": 56,
+      "lin": 16
+    }
+  },
+  "certificates": {
+    "4_adaptive": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 6,
+      "identically_tight_trees": 240,
+      "orbits": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_lower_tests": 8192
+    },
+    "4_one": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 6,
+      "identically_tight_trees": 14,
+      "orbits": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_lower_tests": 32
+    },
+    "4_parallel": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 6,
+      "identically_tight_trees": 36,
+      "orbits": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "polynomial_lower_tests": 1024
+    },
+    "6_adaptive": {
+      "equalizing_orbit_mixture": false,
+      "group_order": 8,
+      "identically_tight_trees": 24,
+      "orbits": [
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "polynomial_lower_tests": 8192
+    },
+    "6_one": {
+      "equalizing_orbit_mixture": false,
+      "group_order": 8,
+      "identically_tight_trees": 6,
+      "orbits": [
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "polynomial_lower_tests": 32
+    },
+    "6_parallel": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 8,
+      "identically_tight_trees": 56,
+      "orbits": [
+        [
+          0,
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "polynomial_lower_tests": 1024
+    },
+    "7_parallel": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 6,
+      "identically_tight_trees": 13,
+      "orbits": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          3,
+          5,
+          6
+        ]
+      ],
+      "polynomial_lower_tests": 1024
+    },
+    "8_adaptive": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 48,
+      "identically_tight_trees": 12,
+      "orbits": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "polynomial_lower_tests": 8192
+    },
+    "8_one": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 48,
+      "identically_tight_trees": 4,
+      "orbits": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "polynomial_lower_tests": 32
+    },
+    "8_parallel": {
+      "equalizing_orbit_mixture": true,
+      "group_order": 48,
+      "identically_tight_trees": 96,
+      "orbits": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "polynomial_lower_tests": 1024
+    }
+  },
+  "circuit_lemma_spot_checks": 246,
+  "geometry": {
+    "all_cliques_by_size": {
+      "1": 64,
+      "2": 896,
+      "3": 3584,
+      "4": 5376,
+      "5": 3584,
+      "6": 1792,
+      "7": 512,
+      "8": 64
+    },
+    "different_good_mode_sets": 64,
+    "linear_matrices": 512,
+    "origin_permutations_checked": 5040,
+    "partitions_by_max_size": {
+      "4": 16,
+      "5": 13,
+      "6": 11,
+      "7": 10,
+      "8": 8
+    },
+    "safe_origin_permutations": 8
+  },
+  "history_mode_query_kind_partition_rate_checks": 1290240,
+  "noisy_affine_transport_checks": 1720320,
+  "per_partition_kind_rate_denominator": 28672,
+  "pointwise_worst_by_rate_and_label_count": {
+    "0": {
+      "8": {
+        "adaptive": "0",
+        "one": "1/4",
+        "parallel": "1/4"
+      },
+      "10": {
+        "adaptive": "0",
+        "one": "1/4",
+        "parallel": "2/11"
+      },
+      "11": {
+        "adaptive": "0",
+        "one": "1/4",
+        "parallel": "1/6"
+      },
+      "13": {
+        "adaptive": "0",
+        "one": "1/4",
+        "parallel": "0"
+      },
+      "16": {
+        "adaptive": "0",
+        "one": "0",
+        "parallel": "0"
+      }
+    },
+    "1/2": {
+      "8": {
+        "adaptive": "1/2",
+        "one": "1/2",
+        "parallel": "1/2"
+      },
+      "10": {
+        "adaptive": "1/2",
+        "one": "1/2",
+        "parallel": "1/2"
+      },
+      "11": {
+        "adaptive": "1/2",
+        "one": "1/2",
+        "parallel": "1/2"
+      },
+      "13": {
+        "adaptive": "1/2",
+        "one": "1/2",
+        "parallel": "1/2"
+      },
+      "16": {
+        "adaptive": "1/2",
+        "one": "1/2",
+        "parallel": "1/2"
+      }
+    },
+    "1/8": {
+      "8": {
+        "adaptive": "11/64",
+        "one": "5/16",
+        "parallel": "5/16"
+      },
+      "10": {
+        "adaptive": "11/64",
+        "one": "5/16",
+        "parallel": "1115/4096"
+      },
+      "11": {
+        "adaptive": "11/64",
+        "one": "5/16",
+        "parallel": "23/88"
+      },
+      "13": {
+        "adaptive": "5/32",
+        "one": "3/10",
+        "parallel": "23/128"
+      },
+      "16": {
+        "adaptive": "1/8",
+        "one": "1/8",
+        "parallel": "1/8"
+      }
+    }
+  },
+  "risk_order": "PASS"
+}

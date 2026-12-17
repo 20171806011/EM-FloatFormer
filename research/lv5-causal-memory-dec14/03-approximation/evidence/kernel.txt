@@ -1,0 +1,133 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Operational.lean a2a1d33a0e74e2b5a526fa9ef2d8acca5309c2544b237a544c300fc0047c5096
++ lean -j2 --trust=0 -DwarningAsError=true -o Operational.olean Operational.lean
+
+exit 0
++ leanchecker -v Operational
+replaying Operational
+exit 0
+sha256 Lattice.lean b85875def5ecae0ad2d0068ac9256e34555fb7ab2ca4c437b10f45d0fca176a2
++ lean -j2 --trust=0 -DwarningAsError=true -o Lattice.olean Lattice.lean
+
+exit 0
++ leanchecker -v Lattice
+replaying Lattice
+exit 0
+sha256 Packing.lean 29911d3a37cf2cbd73733fc06d647acae54cdfc8ceac605c02b71186bee946f2
++ lean -j2 --trust=0 -DwarningAsError=true -o Packing.olean Packing.lean
+
+exit 0
++ leanchecker -v Packing
+replaying Packing
+exit 0
+sha256 Spread.lean aef1ebb8224e8f8908462ab3096dd12efa10bccb93ca3ccb0e848f32b936b2c3
++ lean -j2 --trust=0 -DwarningAsError=true -o Spread.olean Spread.lean
+
+exit 0
++ leanchecker -v Spread
+replaying Spread
+exit 0
+sha256 Schedule.lean 1ac94420641ee658eaf21e546d7dca6baea015c1b10291d0f074fe384a2edeaf
++ lean -j2 --trust=0 -DwarningAsError=true -o Schedule.olean Schedule.lean
+
+exit 0
++ leanchecker -v Schedule
+replaying Schedule
+exit 0
+sha256 Profile.lean 3ea075184b9ee8af241b5acb265d457062d711ace992111f01034ae27c6ddf39
++ lean -j2 --trust=0 -DwarningAsError=true -o Profile.olean Profile.lean
+
+exit 0
++ leanchecker -v Profile
+replaying Profile
+exit 0
+sha256 Search.lean 6025bb3c3147ba5b94377df40ffb6685a3ecf82be6f150d00d9c9178c6158e44
++ lean -j2 --trust=0 -DwarningAsError=true -o Search.olean Search.lean
+
+exit 0
++ leanchecker -v Search
+replaying Search
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'JointTest.score_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.score_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.row_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.weighted_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.self_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTest.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.gap_swap' depends on axioms: [propext, Quot.sound]
+'ThresholdGrid.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.cumulative_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.cumulative_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.cumulative_mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.row_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.range_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.row_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.row_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.inc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.inc_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.inc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.quadratic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.closed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.truncated_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.truncated_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.truncated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.covered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.all_decoders_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.cell_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.cell_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.range_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.balanced_labels' depends on axioms: [propext]
+'ThresholdGrid.balanced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.balanced_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.gap_triangle' depends on axioms: [propext, Quot.sound]
+'ThresholdGrid.grid_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.few_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.separated_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.separated_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.wide_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThresholdGrid.width_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLag.tag_bound' depends on axioms: [propext, Quot.sound]
+'DigitLag.tag_sound' depends on axioms: [propext, Quot.sound]
+'DigitLag.tag_active' depends on axioms: [propext, Quot.sound]
+'DigitLag.high_step' depends on axioms: [propext, Quot.sound]
+'DigitLag.low_step' depends on axioms: [propext, Quot.sound]
+'DigitLag.reorient' depends on axioms: [propext, Quot.sound]
+'DigitLag.suffix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLag.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLag.cap_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLag.cap_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLag.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DigitLag.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginCut.grid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginCut.cut_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginCut.cut_logistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginCut.beacon_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginCut.error_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarginCut.error_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayPath.midpoint_odd' depends on axioms: [propext, Quot.sound]
+'ReplayPath.multiple_spacing' depends on axioms: [propext, Quot.sound]
+'ReplayPath.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayPath.level_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayPath.good_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayPath.averaged_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 7 proof modules; 72 named theorems; 18 successful commands; Classical.choice, Quot.sound, propext.

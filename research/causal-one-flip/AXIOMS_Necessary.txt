@@ -1,0 +1,8 @@
+'FlipBudget.relax' depends on axioms: [propext, Quot.sound]
+'FlipBudget.reduce_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.valid_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.x_small' depends on axioms: [propext]
+'FlipBudget.x_pair' depends on axioms: [propext]
+'FlipBudget.y_one' depends on axioms: [propext, Quot.sound]
+'FlipBudget.necessary_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlipBudget.necessary_Y' depends on axioms: [propext, Classical.choice, Quot.sound]

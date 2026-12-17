@@ -1,0 +1,58 @@
+{
+  "dictionaries": [
+    {
+      "addresses": 3,
+      "d": "1/2",
+      "t": 2
+    },
+    {
+      "addresses": 10,
+      "d": "1/3",
+      "t": 3
+    },
+    {
+      "addresses": 35,
+      "d": "1/4",
+      "t": 4
+    },
+    {
+      "addresses": 126,
+      "d": "1/5",
+      "t": 5
+    }
+  ],
+  "frontier": {
+    "protected_order": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "rows": 64,
+    "tv": [
+      "17/160",
+      "9/160",
+      "1/40",
+      "0"
+    ]
+  },
+  "latent": {
+    "two_address_tv": [
+      "0",
+      "1/2",
+      "3/4",
+      "7/8",
+      "15/16"
+    ]
+  },
+  "missing_interface": {
+    "independent": "1/2",
+    "matched_but_leaked": "1/2",
+    "private_matched": "0"
+  },
+  "rigidity": {
+    "grid": 1296,
+    "grid_in_local_range": 4,
+    "sharp_nonzero_mixtures": 3
+  }
+}

@@ -1,0 +1,4 @@
+'Window.legacy_row' does not depend on any axioms
+'Window.minorized' depends on axioms: [propext]
+'Window.exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.legacy_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

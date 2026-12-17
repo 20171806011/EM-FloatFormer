@@ -1,0 +1,137 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Average.lean fbc1d8bc152cb6f9d4f2321d9f05ff9ff361d04910433a8183b32e18e9d30e6f
++ lean -j2 --trust=0 -DwarningAsError=true -o Average.olean Average.lean
+
+exit 0
++ leanchecker -v Average
+replaying Average
+exit 0
+sha256 Scores.lean 89a6aad2f4d8c9350a9b768d8fb61aa3f874b441faaa639af127f860039dd081
++ lean -j2 --trust=0 -DwarningAsError=true -o Scores.olean Scores.lean
+
+exit 0
++ leanchecker -v Scores
+replaying Scores
+exit 0
+sha256 Physical.lean 546a82d7ed244d2bdfe503d0cd620eaae5edfae3861534588f7d10f23acca6a4
++ lean -j2 --trust=0 -DwarningAsError=true -o Physical.olean Physical.lean
+
+exit 0
++ leanchecker -v Physical
+replaying Physical
+exit 0
+sha256 Corollary.lean cd5c38ca7055bcbe9235636e7ebdcc8d10c12d5c806e1ba83f716ec3ef2e1651
++ lean -j2 --trust=0 -DwarningAsError=true -o Corollary.olean Corollary.lean
+
+exit 0
++ leanchecker -v Corollary
+replaying Corollary
+exit 0
+sha256 Rounded.lean c2f3dcc67deab106e2c45dafa337c584ed098b5bb36b2e77f3d187d68966eef0
++ lean -j2 --trust=0 -DwarningAsError=true -o Rounded.olean Rounded.lean
+
+exit 0
++ leanchecker -v Rounded
+replaying Rounded
+exit 0
+sha256 Feedback.lean c26a2f39091f66e746ce22e357292f89d89ff3cdf884a0cb860fe94dc65b425c
++ lean -j2 --trust=0 -DwarningAsError=true -o Feedback.olean Feedback.lean
+
+exit 0
++ leanchecker -v Feedback
+replaying Feedback
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'ChoiceBarrier.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.one_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.fair_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.complemented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.bsc_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.best_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.best_cell_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.bias_from_noisy_beacon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exposure_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exposure_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exposure_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exposure_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exposure_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.repaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.side_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.route_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.repair_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.repair_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.edge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.edge_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.fallback_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.truthful_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.truthful_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.proper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.proper_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.reduce_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.reduce_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.winU_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.winV_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.winU_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.winV_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.post_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.post_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.post_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.post_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.post_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.v_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.u_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.rate_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.winU_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.scoreU_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.scoreU_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.scoreU_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.route_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.scoreV_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.scoreV_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.physical_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.physical_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.cut_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mix_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mix_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mix_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.exact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.margin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.yes_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.no_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.full_support_categorical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.triangle_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.hinge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.hinge_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.parity_gadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.compete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.repaired_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.truth_rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.every_policy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.sharp_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.pure_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.robust_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.robust_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.mean_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.paired_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.paired_coin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiceBarrier.fresh_edge_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 6 proof modules; 83 named theorems; 16 successful commands; Classical.choice, Quot.sound, propext.

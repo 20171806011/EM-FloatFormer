@@ -1,0 +1,216 @@
+{
+  "cell_commands": {
+    "2": 8,
+    "4": 64,
+    "8": 2048
+  },
+  "closed_graphs": [
+    {
+      "D": 3,
+      "L": 0,
+      "edges": 3,
+      "no_pre": false,
+      "nodes": 1,
+      "peak_old_transition_calls": 0,
+      "swaps": 0,
+      "width": 0,
+      "zero_column_toggles": 0
+    },
+    {
+      "D": 2,
+      "L": 2,
+      "edges": 2174,
+      "no_pre": false,
+      "nodes": 1087,
+      "peak_old_transition_calls": 5,
+      "swaps": 1108,
+      "width": 16,
+      "zero_column_toggles": 1048
+    },
+    {
+      "D": 1,
+      "L": 2,
+      "edges": 14,
+      "no_pre": true,
+      "nodes": 14,
+      "peak_old_transition_calls": 5,
+      "swaps": 7,
+      "width": 8,
+      "zero_column_toggles": 10
+    },
+    {
+      "D": 2,
+      "L": 2,
+      "edges": 16384,
+      "no_pre": false,
+      "nodes": 8192,
+      "peak_old_transition_calls": 5,
+      "swaps": 8192,
+      "width": 16,
+      "zero_column_toggles": 4096
+    },
+    {
+      "D": 2,
+      "L": 2,
+      "edges": 15360,
+      "no_pre": false,
+      "nodes": 7680,
+      "peak_old_transition_calls": 5,
+      "swaps": 7168,
+      "width": 16,
+      "zero_column_toggles": 4352
+    },
+    {
+      "D": 2,
+      "L": 2,
+      "edges": 20482,
+      "no_pre": false,
+      "nodes": 10241,
+      "peak_old_transition_calls": 5,
+      "swaps": 12288,
+      "width": 16,
+      "zero_column_toggles": 5632
+    },
+    {
+      "D": 3,
+      "L": 1,
+      "edges": 55299,
+      "no_pre": false,
+      "nodes": 18433,
+      "peak_old_transition_calls": 2,
+      "swaps": 55299,
+      "width": 16,
+      "zero_column_toggles": 10240
+    }
+  ],
+  "controls": {
+    "always_restart_0011": {
+      "expected": 2,
+      "wrong": 0
+    },
+    "incoming_edge_without_L_predecessor": {
+      "L": 2,
+      "seed": 1
+    },
+    "literal_zero_block": {
+      "expected": 1,
+      "wrong": 2
+    },
+    "skip_zero_wire_101": {
+      "expected": 1,
+      "wrong": 0
+    },
+    "unreachable_predecessor": {
+      "predecessor": 1,
+      "seed": 2
+    }
+  },
+  "four_state_unary": {
+    "edges": 13522,
+    "machines": 1024,
+    "maximum_peak": 5,
+    "no_pre": 432,
+    "nodes": 13522,
+    "swaps": 6642,
+    "zero_column_toggles": 9782
+  },
+  "sampled_streams": [
+    {
+      "D": 3,
+      "L": 3,
+      "edges": 2048,
+      "no_pre": true,
+      "nodes": null,
+      "peak_old_transition_calls": 8,
+      "swaps": 682,
+      "width": 48,
+      "zero_column_toggles": 665
+    },
+    {
+      "D": 3,
+      "L": 3,
+      "edges": 2048,
+      "no_pre": false,
+      "nodes": null,
+      "peak_old_transition_calls": 8,
+      "swaps": 682,
+      "width": 48,
+      "zero_column_toggles": 320
+    },
+    {
+      "D": 5,
+      "L": 5,
+      "edges": 2048,
+      "no_pre": true,
+      "nodes": null,
+      "peak_old_transition_calls": 14,
+      "swaps": 409,
+      "width": 160,
+      "zero_column_toggles": 227
+    },
+    {
+      "D": 5,
+      "L": 5,
+      "edges": 2048,
+      "no_pre": false,
+      "nodes": null,
+      "peak_old_transition_calls": 14,
+      "swaps": 409,
+      "width": 160,
+      "zero_column_toggles": 210
+    },
+    {
+      "D": 8,
+      "L": 6,
+      "edges": 2048,
+      "no_pre": true,
+      "nodes": null,
+      "peak_old_transition_calls": 17,
+      "swaps": 341,
+      "width": 192,
+      "zero_column_toggles": 132
+    },
+    {
+      "D": 8,
+      "L": 6,
+      "edges": 2048,
+      "no_pre": false,
+      "nodes": null,
+      "peak_old_transition_calls": 17,
+      "swaps": 341,
+      "width": 192,
+      "zero_column_toggles": 97
+    },
+    {
+      "D": 2,
+      "L": 9,
+      "edges": 2048,
+      "no_pre": true,
+      "nodes": null,
+      "peak_old_transition_calls": 26,
+      "swaps": 227,
+      "width": 72,
+      "zero_column_toggles": 518
+    },
+    {
+      "D": 2,
+      "L": 9,
+      "edges": 2048,
+      "no_pre": false,
+      "nodes": null,
+      "peak_old_transition_calls": 26,
+      "swaps": 227,
+      "width": 72,
+      "zero_column_toggles": 535
+    }
+  ],
+  "two_state_binary": {
+    "edges": 5734,
+    "machines": 32,
+    "maximum_peak": 2,
+    "no_pre": 2,
+    "nodes": 2867,
+    "swaps": 5734,
+    "zero_column_toggles": 1890
+  }
+}

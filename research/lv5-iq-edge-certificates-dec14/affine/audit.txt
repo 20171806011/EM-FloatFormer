@@ -1,0 +1,8 @@
+models x starts 434 including noninteger starts 196
+pair comparisons against 3-variable elimination 38374 overlapping 10300
+diameters and price 434 broad 31 truncated row strictly larger 3
+vertex-vs-strip inversions 1198 endpoint tests 15406
+64 x 128: at epsilon=1/512, same data feasible ends ((127, 127), (129, 129))
+asymmetric example: spans for start 0, 32, 63+1/2: 172 191 172
+64 x 128: attaining pairs including 128 start phases and three fractional starts 1834
+PASS

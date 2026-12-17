@@ -1,0 +1,74 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Coverage.lean 5d39dbf78d1272d2dd51f892c3e69fbf0f3121bf00995703e03803a245af3d7d
+lean -j2 --trust=0 -DwarningAsError=true -o Coverage.olean Coverage.lean exit 0
+Convex.lean 32f9b410d0c7aa09756e9437e294c571c4c9cc2873fe3301a90f78af3e64bd38
+lean -j2 --trust=0 -DwarningAsError=true -o Convex.olean Convex.lean exit 0
+Cyclic.lean 563c54d0c2ea943e540d2016eb5bf0adaefec1568f1c47608949f2b9bfbbda5e
+lean -j2 --trust=0 -DwarningAsError=true -o Cyclic.olean Cyclic.lean exit 0
+Parity.lean f5241a6f390279ed6c1cd6b9911fda4f048f43740823559930cd5c74884d49e0
+lean -j2 --trust=0 -DwarningAsError=true -o Parity.olean Parity.lean exit 0
+Threshold.lean 90faf1b4f1c31d4bc5b513f140ba46e53dabc9c0ea82ba0e4fdc0066835229b8
+lean -j2 --trust=0 -DwarningAsError=true -o Threshold.olean Threshold.lean exit 0
+named declarations 48
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Steering.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.weight_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.weight_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.weight_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.weight_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.weight_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.weight_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.route_cap' depends on axioms: [propext, Quot.sound]
+'Steering.average_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.average_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.shared_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.totalI_cons' depends on axioms: [propext]
+'Steering.totalI_add' depends on axioms: [propext, Quot.sound]
+'Steering.totalI_sub' depends on axioms: [propext, Quot.sound]
+'Steering.totalI_scale' depends on axioms: [propext]
+'Steering.totalI_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.totalI_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.sub_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.above_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.allocation_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.second_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.slope_mono' depends on axioms: [propext, Quot.sound]
+'Steering.support_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.support_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.adjacent_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.balanced_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.sector_no_repeat' depends on axioms: [propext, Quot.sound]
+'Steering.visits_iff' depends on axioms: [propext, Quot.sound]
+'Steering.cyclic_inverse' depends on axioms: [propext, Quot.sound]
+'Steering.cyclic_forward' depends on axioms: [propext, Quot.sound]
+'Steering.cyclic_unique' depends on axioms: [propext, Quot.sound]
+'Steering.flip_len' depends on axioms: [propext]
+'Steering.flip_twice' depends on axioms: [propext]
+'Steering.flip_parity' depends on axioms: [propext]
+'Steering.flip_other' depends on axioms: [propext, Quot.sound]
+'Steering.parity_fibers' depends on axioms: [propext, Quot.sound]
+'Steering.all_closed_even' depends on axioms: [propext]
+'Steering.threeSectorStrict' does not depend on any axioms
+'Steering.sweep_out' depends on axioms: [propext]
+'Steering.adaptive_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.adaptive_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steering.order_cap' depends on axioms: [propext, Quot.sound]
+'Steering.order_mono' depends on axioms: [propext, Quot.sound]
+'Steering.order_is_trace' depends on axioms: [propext, Quot.sound]
+'Steering.order_key' depends on axioms: [propext, Quot.sound]
+'Steering.map_distinct' depends on axioms: [propext, Quot.sound]
+'Steering.static_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Coverage exit 0
+leanchecker -v Convex exit 0
+leanchecker -v Cyclic exit 0
+leanchecker -v Parity exit 0
+leanchecker -v Threshold exit 0
+Combined.lean c9345dc6616fbcfecd3292f1495d59772f27e9ab4045ac660c3e17871abc069d
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

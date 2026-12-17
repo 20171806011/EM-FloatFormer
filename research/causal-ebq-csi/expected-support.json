@@ -1,0 +1,49 @@
+{
+  "file_prefix_count": 37,
+  "fresh_budget_cm": {
+    "0": {
+      "max_compatible": 3,
+      "minimum_not_compatible": 34
+    },
+    "10": {
+      "max_compatible": 4,
+      "minimum_not_compatible": 33
+    },
+    "100": {
+      "max_compatible": 9,
+      "minimum_not_compatible": 28
+    },
+    "25": {
+      "max_compatible": 4,
+      "minimum_not_compatible": 33
+    },
+    "35": {
+      "max_compatible": 5,
+      "minimum_not_compatible": 32
+    },
+    "50": {
+      "max_compatible": 5,
+      "minimum_not_compatible": 32
+    }
+  },
+  "initial_both_same_xyz_and_xy_count": 3,
+  "lidar_position_error_cm": {
+    "0": {
+      "path_at_least_micrometers": 49027401,
+      "peak_speed_at_least_micrometers_per_second": 246369
+    },
+    "10": {
+      "path_at_least_micrometers": 42366893,
+      "peak_speed_at_least_micrometers_per_second": 212216
+    },
+    "25": {
+      "path_at_least_micrometers": 34188201,
+      "peak_speed_at_least_micrometers_per_second": 160986
+    },
+    "5": {
+      "path_at_least_micrometers": 45635342,
+      "peak_speed_at_least_micrometers_per_second": 229293
+    }
+  },
+  "status": "POST_STOP_CONDITIONAL_SUPPORT_ONLY"
+}

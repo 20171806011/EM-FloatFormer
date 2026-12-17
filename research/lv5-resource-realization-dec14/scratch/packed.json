@@ -1,0 +1,28 @@
+{
+  "any_tuple_simultaneously_worst": false,
+  "array_runs": 192,
+  "bursts": 576,
+  "counted_metadata_bits": 6,
+  "field": {
+    "degree": 128,
+    "low_poly_hex": "0x87",
+    "rabin_checked": true,
+    "recompute_squarings": 128
+  },
+  "late_answers_checked": 1728,
+  "metadata_states": 44,
+  "mode_state_storage_bits": 268,
+  "nominal_transition_ticks": 4608,
+  "observations_count": 768,
+  "per_batch_Hall": [
+    1,
+    2,
+    1
+  ],
+  "persistent_words": 5,
+  "physical_scenarios": 3,
+  "scratch_words": 2,
+  "square_vandermonde_basis_checks": 20,
+  "total_reads": 4,
+  "word_bits": 134
+}

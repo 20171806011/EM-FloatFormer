@@ -1,0 +1,21 @@
+Supplementary ideal iid power bound in units 10^-15, outward rounded.
+1 FULL lower miss 1 upper miss 21306140113
+1 CUT lower miss 1 upper miss 2
+1 FIX lower miss 1 upper miss 2
+1 DROP lower miss 16 upper miss 58
+1 FRESH lower miss 1 upper miss 1
+1 PLAY lower miss 1 upper miss 2
+1 SWAP lower miss 1 upper miss 2
+1 ZERO lower miss 1 upper miss 2
+1 PLAY-FRESH miss 1
+6 FULL lower miss 1796832 upper miss 1
+6 CUT lower miss 1 upper miss 2
+6 FIX lower miss 1 upper miss 2
+6 DROP lower miss 286 upper miss 718
+6 FRESH lower miss 1 upper miss 1
+6 PLAY lower miss 1 upper miss 2
+6 SWAP lower miss 1 upper miss 2
+6 ZERO lower miss 1 upper miss 2
+6 PLAY-FRESH miss 1
+Union miss <= 21307938061 / 1000000000000000
+No hardware, invalid-trial or source drift probability is included.

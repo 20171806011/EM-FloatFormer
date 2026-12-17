@@ -1,0 +1,6 @@
+'Pivotal.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.exact_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.low_separated' depends on axioms: [propext, Quot.sound]
+'Pivotal.digits_inj' depends on axioms: [propext, Quot.sound]
+'Pivotal.high_separated' depends on axioms: [propext, Quot.sound]

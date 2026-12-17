@@ -1,0 +1,55 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Trace.lean d8bf39899f536983b8222e3788f60547e079225b9dad74eec1435388f85954e2
++ lean -j2 --trust=0 -DwarningAsError=true -o Trace.olean Trace.lean
+
+exit 0
++ leanchecker -v Trace
+replaying Trace
+exit 0
+sha256 Join.lean a5f08c35120ae0523179c189912e88b1e70a3a157f38c895fb79c898ad209487
++ lean -j2 --trust=0 -DwarningAsError=true -o Join.olean Join.lean
+
+exit 0
++ leanchecker -v Join
+replaying Join
+exit 0
+sha256 Bounds.lean c9c893a5d0b41d92975f3cfef091e5f1e43710e7228a832e77003f3d6e1ebb92
++ lean -j2 --trust=0 -DwarningAsError=true -o Bounds.olean Bounds.lean
+
+exit 0
++ leanchecker -v Bounds
+replaying Bounds
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'FactorPolicy.actual_and_only' depends on axioms: [Quot.sound]
+'FactorPolicy.route_guards' depends on axioms: [propext, Quot.sound]
+'FactorPolicy.edge_guards' depends on axioms: [propext, Quot.sound]
+'FactorPolicy.same_tag_no_extra_history' does not depend on any axioms
+'FactorPolicy.cost_uses_actual_only' depends on axioms: [Quot.sound]
+'ValuedFrontier.agree_of_inclusion' does not depend on any axioms
+'ValuedFrontier.agree_compose' does not depend on any axioms
+'ValuedFrontier.blend_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedFrontier.blend_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedFrontier.blend_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedFrontier.join_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedFrontier.forget_exact' does not depend on any axioms
+'ValuedFrontier.add_local' depends on axioms: [propext, Quot.sound]
+'ValuedFrontier.dominated_prefix' does not depend on any axioms
+'ValuedBounds.rounding_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedBounds.perfect_report_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedBounds.loads_total' depends on axioms: [propext, Quot.sound]
+'ValuedBounds.balanced_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedBounds.binary_range' depends on axioms: [propext, Quot.sound]
+'ValuedBounds.binary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValuedBounds.no_dominance' depends on axioms: [propext, Quot.sound]
+'ValuedBounds.binary_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 3 proof modules; 22 named theorems; 10 successful commands; Classical.choice, Quot.sound, propext.

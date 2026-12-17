@@ -1,0 +1,5 @@
+'Window.strict_rate' does not depend on any axioms
+'Window.relax_base' depends on axioms: [propext]
+'Window.rate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.use_cauchy' depends on axioms: [propext, Quot.sound]
+'Window.finite_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

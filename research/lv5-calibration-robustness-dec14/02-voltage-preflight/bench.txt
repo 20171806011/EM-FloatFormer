@@ -1,0 +1,74 @@
+DESIGN ONLY. Branch order: F+, F-, W+, W-. Labels + and - indicate previous reply.
+F - threshold 1/2 nominal P(+) 1/2
+F 0 threshold 19/28 nominal P(+) 1/2
+F 1 threshold 9/28 nominal P(+) 1/2
+F 00 threshold 1385/1736 nominal P(+) 1/2
+F 01 threshold 971/1736 nominal P(+) 1/2
+F 10 threshold 765/1736 nominal P(+) 1/2
+F 11 threshold 351/1736 nominal P(+) 1/2
+W - threshold 1/2 nominal P(+) 1/2
+W 0 threshold 9/28 nominal P(+) 79/273
+W 1 threshold 19/28 nominal P(+) 194/273
+W 00 threshold 2165/3038 nominal P(+) 1/2
+W 01 threshold 857/1568 nominal P(+) 1/2
+W 10 threshold 711/1568 nominal P(+) 1/2
+W 11 threshold 873/3038 nominal P(+) 1/2
+S - threshold 1/2 nominal P(+) 1/2
+S 0 threshold 1/2 nominal P(+) 118/351
+S 1 threshold 1/2 nominal P(+) 233/351
+S 00 threshold 1/2 nominal P(+) 514/1631
+S 01 threshold 1/2 nominal P(+) 211/413
+S 10 threshold 1/2 nominal P(+) 202/413
+S 11 threshold 1/2 nominal P(+) 1117/1631
+density-ratio identity: exact checks 768 ratios 48 extrema 12416/296205 15035/312
+common full-model range in bits [11.463090748673,11.463090748674]
+B [-0.788976392743,-0.788976392742]
+C [1.296132094010,1.296132094011]
+L [1.807354922057,1.807354922058]
+M [1.954196310386,1.954196310387]
+N [1.321928094887,1.321928094888]
+pointwise worst outer (1, -1, 1) [0.029366275191,0.029366275192]
+pointwise worst inner (-1, -1, 1) [0.199808878728,0.199808878729]
+pointwise sharp weighted floor [0.090238633597,0.090238633598]
+mass critical for 0.08 0.70292800 0.70292801
+nominal gap [0.132084509227,0.132084509228] dither-only broad lower [0.081249715954,0.081249715955] same-first lower [0.091679409235,0.091679409236]
+uniform-prior derivative per unit outer mass [-0.169863465312,-0.169863465311]
+nominal shared_uniform 96 atoms
+  max branch crossover drift 0 P(+) 1/2 1/2 194/273 79/273
+  actual score expectation [0.132084509227,0.132084509228] variance 0.345463410
+  deterministic fixture: CP inside windows 4096/8192 [0.484436,0.515564]; 4096/8192 [0.484436,0.515564]; 5820/8192 [0.696181,0.724429]; 2372/8192 [0.275571,0.303819]
+  score [0.131859640843,0.131859640844] one-sided EB numerical lower (rounded down) 0.11336201
+nominal independent 768 atoms
+  max branch crossover drift 0 P(+) 1/2 1/2 194/273 79/273
+  actual score expectation [0.132084509227,0.132084509228] variance 2.536250495
+  deterministic fixture: CP inside windows 4094/8192 [0.484192,0.515320]; 4101/8192 [0.485046,0.516174]; 5828/8192 [0.697171,0.725391]; 2367/8192 [0.274970,0.303200]
+  score [0.132888065966,0.132888065967] one-sided EB numerical lower (rounded down) 0.09309357
+defect shared_uniform 216 atoms
+  max branch crossover drift 169/17640 P(+) 116029/229320 113291/229320 164329/229320 64991/229320
+  actual score expectation [0.077198255653,0.077198255654] variance 0.452856924
+  deterministic fixture: CP inside windows 4146/8192 [0.490537,0.521662]; 4046/8192 [0.478338,0.509463]; 5872/8192 [0.702617,0.730679]; 2320/8192 [0.269321,0.297383]
+  score [0.077538538984,0.077538538985] one-sided EB numerical lower (rounded down) 0.05721553
+corner shared_uniform 216 atoms
+  max branch crossover drift 1/100 P(+) 805627/1638000 832373/1638000 1171687/1638000 466313/1638000
+  actual score expectation [0.090238633597,0.090238633598] variance 0.428733884
+  deterministic fixture: CP inside windows 4028/8192 [0.476143,0.507266]; 4164/8192 [0.492734,0.523857]; 5860/8192 [0.701132,0.729237]; 2332/8192 [0.270763,0.298868]
+  score [0.090731686849,0.090731686850] one-sided EB numerical lower (rounded down) 0.07081261
+joint interval stress nominal reach 0 population lower-field mean [0.132084509227,0.132084509228]
+joint interval stress nominal reach 1/2000 population lower-field mean [0.126567495887,0.126567495888]
+joint interval stress nominal reach 1/1000 population lower-field mean [0.121050482548,0.121050482549]
+joint interval stress nominal reach 1/500 population lower-field mean [0.110016455868,0.110016455869]
+joint interval stress nominal reach 1/200 population lower-field mean [0.076914375829,0.076914375830]
+joint interval stress nominal reach 1/100 population lower-field mean [0.021744242431,0.021744242432]
+joint interval stress corner reach 0 population lower-field mean [0.090238633597,0.090238633598]
+joint interval stress corner reach 1/2000 population lower-field mean [0.084829996924,0.084829996925]
+joint interval stress corner reach 1/1000 population lower-field mean [0.079421360251,0.079421360252]
+joint interval stress corner reach 1/500 population lower-field mean [0.068604086904,0.068604086905]
+joint interval stress corner reach 1/200 population lower-field mean [0.036152266864,0.036152266865]
+joint interval stress corner reach 1/100 population lower-field mean [-0.017934099869,-0.017934099868]
+static repeated half, fresh nominal bits over prior bin [0.494580909761,0.494580909762]
+rectangular-XOR, paired p 1/4 gap [0.811278124459,0.811278124460]
+  4096-row balanced paired fixture EB lower 0.77215273
+rectangular-XOR, paired p 0 gap [0.000000000000,0.000000000000]
+calibration CP95 within nominal +/- 0.01: impossible at n=1024 for each p
+CP threshold arithmetic cross-check: 84 integer tail comparisons
+PASS: deterministic stress checks only; no measurements or acceptance verdict.

@@ -1,0 +1,303 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Coupled.lean 9fb194c374b13db03c5770fdac55f278a9f852902096c0c37f2d3604428ee168
++ lean -j2 --trust=0 -DwarningAsError=true -o Coupled.olean Coupled.lean
+
+exit 0
++ leanchecker -v Coupled
+replaying Coupled
+exit 0
+sha256 Frontier.lean 7eca076a59b3544e84fe0dff32b75edb3b981ad49d197fc3e6775ed591fa6eb4
++ lean -j2 --trust=0 -DwarningAsError=true -o Frontier.olean Frontier.lean
+
+exit 0
++ leanchecker -v Frontier
+replaying Frontier
+exit 0
+sha256 Trace.lean e5353fee37ce1feecabcf404ad25b42144b21c781199d0f1331dd594cce59274
++ lean -j2 --trust=0 -DwarningAsError=true -o Trace.olean Trace.lean
+
+exit 0
++ leanchecker -v Trace
+replaying Trace
+exit 0
+sha256 Rings.lean 30a916c29db28a6c90e56fb295fe6e4a4ff8838bde8b23517015731a3a281397
++ lean -j2 --trust=0 -DwarningAsError=true -o Rings.olean Rings.lean
+
+exit 0
++ leanchecker -v Rings
+replaying Rings
+exit 0
+sha256 Marginal.lean 6354387ff4bd7a47193a5f26aa278cd5712551fd4d7ed3dfeef20b2abe4b5677
++ lean -j2 --trust=0 -DwarningAsError=true -o Marginal.olean Marginal.lean
+
+exit 0
++ leanchecker -v Marginal
+replaying Marginal
+exit 0
+sha256 Probe.lean a58b031e2d33ab6b8c3f73538f0f887f51df92de85b05b22b2fa941a2698fe46
++ lean -j2 --trust=0 -DwarningAsError=true -o Probe.olean Probe.lean
+
+exit 0
++ leanchecker -v Probe
+replaying Probe
+exit 0
+sha256 Count.lean 9022d5aadc663e3ba36e762a220b23474317226135e0619e4db7346debdcdcac
++ lean -j2 --trust=0 -DwarningAsError=true -o Count.olean Count.lean
+
+exit 0
++ leanchecker -v Count
+replaying Count
+exit 0
+sha256 Buffer.lean 2aeb4ed0fa11203762b3b4b840ab294c336cf154387b8fa7d3f78d9fbf103dd0
++ lean -j2 --trust=0 -DwarningAsError=true -o Buffer.olean Buffer.lean
+
+exit 0
++ leanchecker -v Buffer
+replaying Buffer
+exit 0
+sha256 Leak.lean 30252d90839cd8d13d64014b51fe5ce0c4b3860a79f11a0d82f3485191199af9
++ lean -j2 --trust=0 -DwarningAsError=true -o Leak.olean Leak.lean
+
+exit 0
++ leanchecker -v Leak
+replaying Leak
+exit 0
+sha256 Trio.lean 85f56ae2d94a47ea6319e10cc186297d5ac933bc96dc5ff73a1f5186df33f13f
++ lean -j2 --trust=0 -DwarningAsError=true -o Trio.olean Trio.lean
+
+exit 0
++ leanchecker -v Trio
+replaying Trio
+exit 0
+sha256 Ports.lean 13016921d937b05c64b9892a6eefbf1efc84b1010193013b35204fc3c8b4be61
++ lean -j2 --trust=0 -DwarningAsError=true -o Ports.olean Ports.lean
+
+exit 0
++ leanchecker -v Ports
+replaying Ports
+exit 0
+sha256 Balancing.lean 46047a8b062f8954b35dbae27261949150ff10c6622cdf91d66cd4380488b5a7
++ lean -j2 --trust=0 -DwarningAsError=true -o Balancing.olean Balancing.lean
+
+exit 0
++ leanchecker -v Balancing
+replaying Balancing
+exit 0
+sha256 Cover.lean f065d17d764c1171602e99abdf7b9a235b1293fd31e862124f52ee8c0aff6004
++ lean -j2 --trust=0 -DwarningAsError=true -o Cover.olean Cover.lean
+
+exit 0
++ leanchecker -v Cover
+replaying Cover
+exit 0
+sha256 Bridge.lean 015671958b47345926550759d365bc3f2fc6a63cf2e04c3b818c03c6db02daf0
++ lean -j2 --trust=0 -DwarningAsError=true -o Bridge.olean Bridge.lean
+
+exit 0
++ leanchecker -v Bridge
+replaying Bridge
+exit 0
+sha256 Nine.lean d45d66b85caf01665fd85cf91302b415b6de634b0001da5a6beddf7b192ae56e
++ lean -j2 --trust=0 -DwarningAsError=true -o Nine.olean Nine.lean
+
+exit 0
++ leanchecker -v Nine
+replaying Nine
+exit 0
+sha256 ExactVolume.lean 180b470dd53678fa4faa60c03c6fe63cc84ef8f5ed8d1f4708a853e0276fa684
++ lean -j2 --trust=0 -DwarningAsError=true -o ExactVolume.olean ExactVolume.lean
+
+exit 0
++ leanchecker -v ExactVolume
+replaying ExactVolume
+exit 0
+sha256 Majority.lean 5d528f20813c36ea348356db6565b8c95317a49e754567261418bf4990deea33
++ lean -j2 --trust=0 -DwarningAsError=true -o Majority.olean Majority.lean
+
+exit 0
++ leanchecker -v Majority
+replaying Majority
+exit 0
+sha256 Public.lean 4ce3a91439cb5d2410fbbdd4f9cdd94379ab028b99d61fbdaa18a5aed29e853e
++ lean -j2 --trust=0 -DwarningAsError=true -o Public.olean Public.lean
+
+exit 0
++ leanchecker -v Public
+replaying Public
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'Twin.kernel_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.receipt_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.atom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.atom_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gain_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.best_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.branch_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cell_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cell_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.cell_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.oracle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.split_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.complete_correct' does not depend on any axioms
+'Twin.optimum_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.feedback_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Dial.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.machine_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.reset_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.must_have_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.must_have_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.need_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.fits_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.exact_run' does not depend on any axioms
+'Twin.kit_rows' depends on axioms: [Quot.sound]
+'Twin.kit_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.kit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.kit_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.run_same' does not depend on any axioms
+'Twin.Trace.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.libraries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Trace.exact_resources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.combine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.pulse_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.reg_mark' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.one_mark' depends on axioms: [propext]
+'Twin.Ring.word_length' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.word_mark' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.at_edge' depends on axioms: [propext, Quot.sound]
+'Twin.Ring.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.first_lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.lag_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.now_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.total_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.drop_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.drop_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Ring.same_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.sign_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.signed_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.fee_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.gap_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.mode_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.fade_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.fade_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.lap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.edge_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.edge_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.vol_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.book_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.fixed_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.mix_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.lap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.distortion_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.raw_next' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.slice_cons' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.snap_next' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.compiled' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.row_compiled' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.addressed' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.signed_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.edge_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.frac_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.leak_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.match_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.average_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.two_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.mode_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.trio_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.dist_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.dist_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.trio_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.trio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.dist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.vol_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.vol_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.trio_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.trio_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.compiled3' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.row3' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.fair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.online3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.same_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.no_gain_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.late_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.uniform_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.sym_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.sym_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.syndrome_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.explicit_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.vol_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.far_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.dist_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.causal' depends on axioms: [propext]
+'Twin.Coins.length_laps' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.same_residual' depends on axioms: [propext, Quot.sound]
+'Twin.Coins.residual_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.residual_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.two_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.two_devices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.predicts_unique' depends on axioms: [propext]
+'Twin.Coins.majority_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.majority_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.short_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.majority_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.lower_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.prefix_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.prefix_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.count_check' depends on axioms: [propext]
+'Twin.Coins.thousand_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.thousand_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.pivot' depends on axioms: [propext]
+'Twin.Coins.rel_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.rel_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.packet_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.bad_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.nine_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.exact_majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.private_133' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.menu_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.menu_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.select_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twin.Coins.public_attack' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 18 proof modules; 165 named theorems; 40 successful commands; Classical.choice, Quot.sound, propext.

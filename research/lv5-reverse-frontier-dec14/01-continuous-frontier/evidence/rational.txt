@@ -1,0 +1,19 @@
+online d=1 b=1 T=10 terminal=2048 grid_denominator_bits=395 {'branches': 4092, 'middle': 680, 'probe_nodes': 2046, 'strict_at_depth': 4092}
+online d=2 b=2 T=7 terminal=512 grid_denominator_bits=195 {'branches': 1016, 'middle': 171, 'probe_nodes': 508, 'strict_at_depth': 1016}
+online d=3 b=1 T=8 terminal=512 grid_denominator_bits=256 {'branches': 1020, 'middle': 168, 'probe_nodes': 510, 'strict_at_depth': 1020}
+online d=4 b=0 T=9 terminal=512 grid_denominator_bits=306 {'branches': 1022, 'middle': 168, 'probe_nodes': 511, 'strict_at_depth': 1022}
+seedless coordinate tables=128 and exact stage-count vectors=30; cumulatives {'branches': 8942, 'middle': 1571, 'probe_nodes': 4471, 'strict_at_depth': 8942}
+prime-path T=1, distinct=2, exact ratio separation=5/7
+prime-path T=3, distinct=8, exact ratio separation=3/31
+prime-path T=6, distinct=64, exact ratio separation=1/156
+prime-path T=9, distinct=512, exact ratio separation=1/715
+prime-path T=12, distinct=4096, exact ratio separation=1/1011840
+resonant 3-read two-window model: 8 equiprobable paths, 7 distinct posterior labels, match= ((Fraction(0, 1), Fraction(5, 12), Fraction(9, 8)), (Fraction(5, 12), Fraction(7, 12), Fraction(3, 8)), (Fraction(7, 12), Fraction(1, 1), Fraction(9, 8)))
+rational resonance phase candidates {'above_threshold': 2, 'seven': 27}
+live merged posterior composition d=1 triplets=4: [2, 14, 98, 686, 4802]; cross-parent collisions=0
+live merged posterior composition d=2 triplets=3: [2, 14, 98, 686]; cross-parent collisions=0
+frozen prospective forecast: honest Y2=1/2, wrong=194/273 or 79/273; feedback-minus-wrong bit bracket ('264169/2000000', '13208451/100000000') rectangular-minus-XOR bracket ('20281953/25000000', '81127813/100000000')
+old 2x2 cache tables=16 {'XOR': 2, 'rectangular': 4, 'unbalanced': 10}
+static three intervals on eight atom centers {1: 1, 2: 329, 3: 7686, 4: 26250, 5: 11214, 6: 1176}
+scan checks {'exact_tails': 110, 'prefix_scan': 11264, 'true_cells': 11}
+PASS exact probabilities, exact log brackets and finite arithmetic; no real data.

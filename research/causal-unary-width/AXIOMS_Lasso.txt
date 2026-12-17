@@ -1,0 +1,5 @@
+'OrbitU.turn_lt' depends on axioms: [propext, Quot.sound]
+'OrbitU.index_lt' depends on axioms: [propext, Quot.sound]
+'OrbitU.future_at' depends on axioms: [propext, Quot.sound]
+'OrbitU.attach_tail' depends on axioms: [propext, Quot.sound]
+'OrbitU.place' depends on axioms: [propext, Classical.choice, Quot.sound]

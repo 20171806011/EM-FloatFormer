@@ -1,0 +1,15 @@
+'Rolling.big' does not depend on any axioms
+'Rolling.pos' depends on axioms: [propext, Quot.sound]
+'Rolling.enough' does not depend on any axioms
+'Rolling.radix_exp' depends on axioms: [propext]
+'Rolling.exp_pred' depends on axioms: [propext, Quot.sound]
+'Rolling.dir_zero' depends on axioms: [propext]
+'Rolling.dir_basis' depends on axioms: [propext, Quot.sound]
+'Rolling.dir_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.dir_not_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.dir_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.X_change' depends on axioms: [propext, Quot.sound]
+'Rolling.X_bound' depends on axioms: [propext, Quot.sound]
+'Rolling.Y_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rolling.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]

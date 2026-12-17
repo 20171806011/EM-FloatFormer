@@ -1,0 +1,145 @@
+{
+  "fermat_shape_modular": [
+    5,
+    17,
+    257,
+    65537
+  ],
+  "model": "fixed singleton probability, deterministic online",
+  "rows": [
+    {
+      "L": 15,
+      "X_combined_lower": 62,
+      "X_first_branch": 61,
+      "X_upper": 93,
+      "X_weight_t1024": 36,
+      "Y_exact": 31,
+      "all_columns": 32,
+      "d": 32,
+      "k": 3,
+      "r": 5,
+      "sampled_moves": 49,
+      "strict_ratio_gt": 1
+    },
+    {
+      "L": 63,
+      "X_combined_lower": 540,
+      "X_first_branch": 540,
+      "X_upper": 1143,
+      "X_weight_t1024": 424,
+      "Y_exact": 127,
+      "all_columns": 128,
+      "d": 128,
+      "k": 9,
+      "r": 7,
+      "sampled_moves": 49,
+      "strict_ratio_gt": 4
+    },
+    {
+      "L": 1023,
+      "X_combined_lower": 72612,
+      "X_first_branch": 72612,
+      "X_upper": 190371,
+      "X_weight_t1024": 70034,
+      "Y_exact": 2047,
+      "all_columns": 2048,
+      "d": 2048,
+      "k": 93,
+      "r": 11,
+      "sampled_moves": 49,
+      "strict_ratio_gt": 35
+    },
+    {
+      "L": 4095,
+      "X_combined_lower": 961183,
+      "X_first_branch": 961183,
+      "X_upper": 2580165,
+      "X_weight_t1024": 948842,
+      "Y_exact": 8191,
+      "d": 8192,
+      "k": 315,
+      "r": 13,
+      "sampled_moves": 49,
+      "strict_ratio_gt": 117
+    },
+    {
+      "L": 65535,
+      "X_combined_lower": 186131842,
+      "X_first_branch": 186131842,
+      "X_upper": 505278705,
+      "X_weight_t1024": 185792266,
+      "Y_exact": 131071,
+      "d": 131072,
+      "k": 3855,
+      "r": 17,
+      "sampled_moves": 49,
+      "strict_ratio_gt": 1420
+    }
+  ],
+  "small": {
+    "L": 15,
+    "Y_phase_letter_moves": 480,
+    "additional_writes_per_task": 3840,
+    "d": 32,
+    "dense_path_final_states": [
+      20575,
+      9927
+    ],
+    "gap_in_quarters_for_raw_00_10": [
+      0,
+      1
+    ],
+    "integer_weights_by_two_bits": [
+      [
+        30,
+        30,
+        6
+      ],
+      [
+        30,
+        90,
+        4
+      ],
+      [
+        90,
+        30,
+        4
+      ],
+      [
+        90,
+        90,
+        2
+      ]
+    ],
+    "k": 3,
+    "late_index_query": false,
+    "late_pair_X_Y": [
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        16384
+      ]
+    ],
+    "logical_state_letter_edges": 2097152,
+    "reachable_after_h_each": [
+      [
+        32,
+        1024,
+        32768
+      ],
+      [
+        32,
+        242,
+        1152
+      ]
+    ],
+    "target_indices_each_at_common_length": 32768,
+    "weight_den": 240,
+    "writer_edges_on_reach_witnesses": 983040,
+    "zero_and_pattern_tapes_each": 65536
+  },
+  "threshold": "1/8"
+}

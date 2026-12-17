@@ -1,0 +1,8 @@
+'PassiveGrid.mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.radius_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.mesh_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.offline_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.tie_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.before_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.even_lb' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,68 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 RouteMenu.lean 75b4b38984813ee0b191542d8a3a071ad7a8dc96ffb3f26a69e01f88f6faf336
++ lean -j2 --trust=0 -DwarningAsError=true -o RouteMenu.olean RouteMenu.lean
+
+exit 0
++ leanchecker -v RouteMenu
+replaying RouteMenu
+exit 0
+sha256 RouteCliff.lean 8a4599d5de706a73a55d73c231e29ae1b9d2e8303f5aa6e92344f2c0f00f83c0
++ lean -j2 --trust=0 -DwarningAsError=true -o RouteCliff.olean RouteCliff.lean
+
+exit 0
++ leanchecker -v RouteCliff
+replaying RouteCliff
+exit 0
+sha256 RouteTransfer.lean b188a65b5099a1b5c657af0e76cf31207eef1fbaaee9f2636b9ce734514a42b6
++ lean -j2 --trust=0 -DwarningAsError=true -o RouteTransfer.olean RouteTransfer.lean
+
+exit 0
++ leanchecker -v RouteTransfer
+replaying RouteTransfer
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'Route.delta_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.genie_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.genie_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.skew_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.support_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.one_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.one_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.two_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.two_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.three_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.three_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.four_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.bsc_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.bsc_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.use_pilot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.keep_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.bsc_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.age_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.age_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.full_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.three_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.fresh_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.prices_determine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.directed_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.directed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.directed_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.directed_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route.transfer_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 3 proof modules; 35 named theorems; 10 successful commands; Classical.choice, Quot.sound, propext.

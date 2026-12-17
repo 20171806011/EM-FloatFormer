@@ -1,0 +1,6 @@
+joint closed-interval checks 832
+shared-first threshold check: first cancels; other changes at most log2(31/8)
+nominal zero-radius EB 0.11336201 wide fixture score envelope 0.115400087 0.141703100
+corner zero-radius EB 0.07081261 wide fixture score envelope 0.074594869 0.100897882
+defect zero-radius EB 0.05721553 wide fixture score envelope 0.062692667 0.086736525
+PASS synthetic interval primitives only; no ingested evidence.

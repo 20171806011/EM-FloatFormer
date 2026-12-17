@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "conditional_tail": 54432,
+    "controllers": 234,
+    "direct_path_comparisons": 72,
+    "exact_positive_controls": 18,
+    "joint_parseval": 4782,
+    "nontrivial_mixed_gates": 2352,
+    "projection_commutes": 18144,
+    "support_budget": 2106
+  },
+  "negative": {
+    "actual_middle_labels": 128,
+    "claimed_middle_labels": 2,
+    "hidden_bits": 6,
+    "illegal_actual_gain": "1",
+    "legal_upper_if_claim_true": "3799/4374"
+  }
+}

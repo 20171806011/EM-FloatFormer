@@ -1,0 +1,13 @@
+Synthetic planning assurance ONLY: nominal iid paired episodes and exact truth.
+Conditional branch sizes checked 7808 through 8576
+out-of-band split risk <= 1868028 / 1000000000000000
+one tail: 47/100 truth 1/2 failure <= 6607588064395 / 1000000000000000 at n 7812 first accepted 3797
+one tail: 67/100 truth 194/273 failure <= 366337683 / 1000000000000000 at n 7808 first accepted 5349
+one tail: 1/4 truth 79/273 failure <= 286219352 / 1000000000000000 at n 7814 first accepted 2063
+at least 11305 W agreements sufficient; EB lower >= 0.08557961 failure of sufficient event <= 3503460 / 1000000000000000
+joint CP and primary EB ideal pass probability >= 973568337256862 / 1000000000000000
+nominal iid + arbitrary covering truth interval within reach 3/10000
+at least 11450 agreements and at most 130 edge rows give robust EB lower >= 0.08074618
+insufficient agreement risk <= 451677307266 / 1000000000000000 excess edge risk <= 914426078690 / 1000000000000000
+joint CP and robust EB pass probability >= 972202237374366 / 1000000000000000
+Excludes calibration, XOR and hardware; not a real confidence statement.

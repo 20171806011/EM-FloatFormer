@@ -1,0 +1,4 @@
+'Bridge.floor_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.checkpoint' does not depend on any axioms
+'Bridge.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.extra' depends on axioms: [propext, Classical.choice, Quot.sound]

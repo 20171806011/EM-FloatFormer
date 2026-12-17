@@ -1,0 +1,8 @@
+'EBQ.rot_wrong' does not depend on any axioms
+'EBQ.whole_is_visible' does not depend on any axioms
+'EBQ.full_gain_hit' depends on axioms: [propext]
+'EBQ.full_gain_all' depends on axioms: [propext, Quot.sound]
+'EBQ.odd_projection' depends on axioms: [propext]
+'EBQ.singles' depends on axioms: [propext]
+'EBQ.pairs' depends on axioms: [propext]
+'EBQ.sharp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PublicSeedTwoLabels.squareNonneg' depends on axioms: [propext, Quot.sound]
+'PublicSeedTwoLabels.hingeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.plateauCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.lastTailSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.chordIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.finiteSeedChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.symmetricPairRiskSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.symmetricPairRiskLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.symmetricSlopeBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicSeedTwoLabels.cubicTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PublicSeed
+replaying PublicSeed with --fresh
+PASS: public-seed finite algebra and exact CPU certificates

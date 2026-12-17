@@ -1,0 +1,3 @@
+'Bridge.boot' depends on axioms: [propext]
+'Bridge.new_prefix' depends on axioms: [propext, Quot.sound]
+'Bridge.good_step' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+{
+  "odd_part_gt_one": {
+    "capacities": 26,
+    "dyadic_edges": 72,
+    "endpoint_suffixes": 26572,
+    "frontier_points": 156,
+    "tied_pairs": 498
+  },
+  "power_two": {
+    "capacities": 5,
+    "dyadic_edges": 119,
+    "endpoint_suffixes": 5110,
+    "frontier_points": 90,
+    "tied_pairs": 550
+  }
+}

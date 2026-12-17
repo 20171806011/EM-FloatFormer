@@ -1,0 +1,53 @@
+{
+  "accepting_equal_rebind_with_replaced_trust_reference": true,
+  "accepting_replacement_attester_with_own_anchor": true,
+  "blocked": {
+    "different_attester": "UNREGISTERED_ATTESTER",
+    "donor_intersects_dev": "CROSS_SPLIT",
+    "dropped_gain_parent": "MISSING_ANCESTRY",
+    "early_query": "EARLY_QUESTION",
+    "equal_other_root": "NOT_THIS_ROOT",
+    "impostor": "UNISSUED_BRANCH",
+    "input_swap": "HEADER",
+    "last_return_dropped": "EDITED_TAPE",
+    "observed_equal_value": "POST_HOC_ASSIGNMENT",
+    "observed_opposite_value": "POST_HOC_ASSIGNMENT",
+    "original_external_equal_value": "UNBOUND_FILE",
+    "original_external_opposite_value": "UNBOUND_FILE",
+    "reissued_equal_rebind": "UNREGISTERED_ATTESTER",
+    "relabel_as_measured": "HEADER",
+    "resume_equal_other_root": "ABORTED",
+    "resume_impostor": "ABORTED",
+    "resume_spent": "ABORTED",
+    "spent": "REUSED_BRANCH",
+    "stale_reply_same_payload": "WRONG_CALL",
+    "supply_as_measured": "SIM_ONLY",
+    "trace_rebind": "EDITED_TAPE"
+  },
+  "hypothetical_groups": {
+    "components": 2,
+    "distinct": 3,
+    "nominal": 4
+  },
+  "real_acquisitions": 0,
+  "rejection_count": 21,
+  "scope": "SIMULATION_ONLY",
+  "self_supplied_replacements_base_triples": {
+    "equal_value": 2,
+    "opposite_value": 0
+  },
+  "successful_run": {
+    "contents": 5,
+    "controls": {
+      "donor_flips": 6,
+      "false_rejections": 0,
+      "nuisance_stable": 6,
+      "true_rejections": 6,
+      "unsupported_claims": 0
+    },
+    "fresh_branch_processes": 24,
+    "sealed_roots": 8,
+    "whole_panels": 2,
+    "worker_calls": 32
+  }
+}

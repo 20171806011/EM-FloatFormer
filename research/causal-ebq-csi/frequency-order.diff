@@ -1,0 +1,11 @@
+--- run.py
++++ run.py (post-stop ingress convention only)
+@@ -39,7 +39,7 @@
+     # Only strip CSI from test frames for numerical processing. Auxiliary data
+     # are fixed metadata. No index, timestamps, raw examples or paths are sent.
+     panel=np.asarray([extract(base,TEST_ROWS[i],'csi') for i in roster],dtype='<c16')
+-    wire=json.dumps([spec,offset]).encode()+b'\n'+panel.tobytes()
++    wire=json.dumps([spec,offset]).encode()+b'\n'+np.fft.fftshift(panel,axes=-1).tobytes()
+     with TemporaryDirectory() as wd:
+         env={k:'1' for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')}
+         p=subprocess.run([sys.executable,'-I','-B',str(HERE/'estimate.py')],

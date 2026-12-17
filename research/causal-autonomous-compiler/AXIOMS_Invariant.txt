@@ -1,0 +1,5 @@
+'Rotor.ready_init' depends on axioms: [propext, Quot.sound]
+'Rotor.extend_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.extend_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.row_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.swap_origin' depends on axioms: [propext, Classical.choice, Quot.sound]

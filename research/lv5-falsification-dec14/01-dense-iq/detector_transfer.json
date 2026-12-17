@@ -1,0 +1,11 @@
+{
+  "no_absence_or_measured_stop_claim": true,
+  "no_real_G2_claim": true,
+  "positives": 18,
+  "reported_best_upper": "2406997263409/179263409000000",
+  "reported_event_gap_lower": "27087806406135335717/31394221554761000000",
+  "reported_shift_gap_lower": "215435138422954005681/2060632348664773000000",
+  "single_rounding_bound": "342354822485625/21341824394593703",
+  "status": "CONDITIONAL_DEV_ARITHMETIC_ONLY",
+  "two_rounding_bound": "684709644971250/21341824394593703"
+}

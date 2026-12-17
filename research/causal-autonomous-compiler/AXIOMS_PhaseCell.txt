@@ -1,0 +1,5 @@
+'Rotor.cell_floor' depends on axioms: [propext, Quot.sound]
+'Rotor.first_wire' depends on axioms: [propext]
+'Rotor.cell_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.never_stay' depends on axioms: [propext, Quot.sound]
+'Rotor.flips_one' depends on axioms: [propext, Classical.choice, Quot.sound]

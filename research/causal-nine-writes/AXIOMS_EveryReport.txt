@@ -1,0 +1,3 @@
+'Nine.front_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.tick_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.rendered' depends on axioms: [propext, Classical.choice, Quot.sound]

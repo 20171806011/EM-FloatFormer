@@ -1,0 +1,167 @@
+{
+  "full_cubes": [
+    {
+      "T": 2,
+      "autonomous_functions": 14,
+      "distinct_truth_tables": 16,
+      "largest_nonstationary": "1/4",
+      "laws": 920,
+      "tapes": 256,
+      "words": 4
+    },
+    {
+      "T": 3,
+      "autonomous_functions": 18,
+      "distinct_truth_tables": 88,
+      "largest_nonstationary": "1/4",
+      "laws": 920,
+      "tapes": 4096,
+      "words": 8
+    },
+    {
+      "T": 4,
+      "autonomous_functions": 18,
+      "distinct_truth_tables": 520,
+      "largest_nonstationary": "1/4",
+      "laws": 920,
+      "tapes": 65536,
+      "words": 16
+    },
+    {
+      "T": 5,
+      "autonomous_functions": 18,
+      "distinct_truth_tables": 3112,
+      "largest_nonstationary": "1/4",
+      "laws": 920,
+      "tapes": 1048576,
+      "words": 32
+    },
+    {
+      "T": 6,
+      "autonomous_functions": 18,
+      "distinct_truth_tables": 18664,
+      "largest_nonstationary": "1/4",
+      "laws": 920,
+      "tapes": 16777216,
+      "words": 64
+    }
+  ],
+  "lower": [
+    {
+      "T": 2,
+      "m": 2,
+      "passed": 0,
+      "patterns": 2,
+      "rejected_width": 2
+    },
+    {
+      "T": 3,
+      "m": 2,
+      "passed": 0,
+      "patterns": 60,
+      "rejected_width": 4
+    },
+    {
+      "T": 4,
+      "m": 2,
+      "passed": 0,
+      "patterns": 1848,
+      "rejected_width": 6
+    },
+    {
+      "T": 5,
+      "m": 2,
+      "passed": 0,
+      "patterns": 1279080,
+      "rejected_width": 8
+    },
+    {
+      "T": 3,
+      "m": 3,
+      "passed": 0,
+      "patterns": 21,
+      "rejected_width": 6
+    },
+    {
+      "T": 4,
+      "m": 3,
+      "passed": 0,
+      "patterns": 12012,
+      "rejected_width": 9
+    },
+    {
+      "T": 3,
+      "m": 4,
+      "passed": 0,
+      "patterns": 36,
+      "rejected_width": 8
+    }
+  ],
+  "price_checks": 2250,
+  "upper": [
+    {
+      "T": 2,
+      "accepted_width": 3,
+      "good": 1,
+      "m": 2,
+      "projection_tapes": 4,
+      "words": 16
+    },
+    {
+      "T": 3,
+      "accepted_width": 5,
+      "good": 1,
+      "m": 2,
+      "projection_tapes": 27,
+      "words": 512
+    },
+    {
+      "T": 4,
+      "accepted_width": 7,
+      "good": 1,
+      "m": 2,
+      "projection_tapes": 256,
+      "words": 65536
+    },
+    {
+      "T": 5,
+      "accepted_width": 9,
+      "good": 1,
+      "m": 2,
+      "projection_tapes": 3125,
+      "words": 33554432
+    },
+    {
+      "T": 6,
+      "accepted_width": 11,
+      "good": 1,
+      "m": 2,
+      "projection_tapes": 46656,
+      "words": 68719476736
+    },
+    {
+      "T": 3,
+      "accepted_width": 7,
+      "good": 1,
+      "m": 3,
+      "projection_tapes": 27,
+      "words": 19683
+    },
+    {
+      "T": 4,
+      "accepted_width": 10,
+      "good": 1,
+      "m": 3,
+      "projection_tapes": 256,
+      "words": 43046721
+    },
+    {
+      "T": 3,
+      "accepted_width": 9,
+      "good": 1,
+      "m": 4,
+      "projection_tapes": 27,
+      "words": 262144
+    }
+  ]
+}

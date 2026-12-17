@@ -1,0 +1,11 @@
+{
+  "attaining_word": "A",
+  "letters": 21844,
+  "model": "P4+",
+  "positive_min": "1/96",
+  "posterior_conjugacies": 21845,
+  "pure_start_likelihood_bound": 5,
+  "pure_updates": 43688,
+  "stationary_word_mass_matches": 21845,
+  "words": 21845
+}

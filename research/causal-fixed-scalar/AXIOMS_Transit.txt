@@ -1,0 +1,11 @@
+'Beacon.zeros_right' does not depend on any axioms
+'Beacon.add_zeros' does not depend on any axioms
+'Beacon.x_rotate' depends on axioms: [propext, Quot.sound]
+'Beacon.x_cycle' depends on axioms: [propext, Quot.sound]
+'Beacon.x_full' depends on axioms: [propext, Quot.sound]
+'Beacon.x_period' depends on axioms: [propext, Quot.sound]
+'Beacon.y_period' depends on axioms: [propext, Quot.sound]
+'Beacon.x_linear' depends on axioms: [propext, Quot.sound]
+'Beacon.y_linear' depends on axioms: [propext, Quot.sound]
+'Beacon.common_word' depends on axioms: [propext]
+'Beacon.common_zeros' depends on axioms: [propext]

@@ -1,0 +1,9 @@
+'Pivotal.dot_zero' depends on axioms: [propext, Quot.sound]
+'Pivotal.bool_swap' does not depend on any axioms
+'Pivotal.dot_add' depends on axioms: [propext, Quot.sound]
+'Pivotal.dot_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.bit_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.dot_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.dot_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.dot_select' depends on axioms: [propext, Quot.sound]
+'Pivotal.select_lt' does not depend on any axioms

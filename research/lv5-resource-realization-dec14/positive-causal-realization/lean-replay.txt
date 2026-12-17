@@ -1,0 +1,57 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Atlas.lean dafa6bdfd1250750fa727711a1d623fd0f2e82a14e902f662c02ec52915dd246
+lean -j2 --trust=0 -DwarningAsError=true -o Atlas.olean Atlas.lean exit 0
+Cut.lean 7e34399e02f6363ab33d7deb26154768615c0b83cf8c84979d0019bc8446b2a3
+lean -j2 --trust=0 -DwarningAsError=true -o Cut.olean Cut.lean exit 0
+Filter.lean be829cde5454bb7acdeae392be85b5559d87a06bf0ccc7ba41f3fc8fc6d355b8
+lean -j2 --trust=0 -DwarningAsError=true -o Filter.olean Filter.lean exit 0
+Positive.lean 3b2c57fc821b1600159b0a438639a009cd444be56abc133a44fb1cf10038df06
+lean -j2 --trust=0 -DwarningAsError=true -o Positive.olean Positive.lean exit 0
+named declarations 34
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'CausalAtlas.weighted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.normalized_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.normalized_weight_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.projective_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.zero_ray_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.lift_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.normalization_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.mean_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.realization' does not depend on any axioms
+'CausalAtlas.complement_edges' does not depend on any axioms
+'CausalAtlas.visible_count' depends on axioms: [propext, Quot.sound]
+'CausalAtlas.normalize_out' depends on axioms: [propext]
+'CausalAtlas.rep_image' depends on axioms: [propext]
+'CausalAtlas.all_reps' depends on axioms: [propext]
+'CausalAtlas.reps_count' depends on axioms: [propext, Quot.sound]
+'CausalAtlas.reps_injective' depends on axioms: [propext, Quot.sound]
+'CausalAtlas.old_label_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.pulse_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.pulse_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.pulse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.history_trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.same_length_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.suffix_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.no_shared_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.paired_walk' does not depend on any axioms
+'CausalAtlas.paid_separation' does not depend on any axioms
+'CausalAtlas.tally_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.tally_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.tally_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.nonnegative_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.zero_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.exposed_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalAtlas.phase_walk' depends on axioms: [propext, Quot.sound]
+'CausalAtlas.loop_multiple' depends on axioms: [propext, Quot.sound]
+leanchecker -v Atlas exit 0
+leanchecker -v Cut exit 0
+leanchecker -v Filter exit 0
+leanchecker -v Positive exit 0
+Combined.lean 873550f27790c5d824136c3bafc10a58cd3a0f6e5fb44a938b3adf49a430ac25
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

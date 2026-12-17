@@ -1,0 +1,123 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Entropy.lean 3fecb4133964f001fa1fcd7490727b4e56c70d6b8e514650fee87095e269b264
+sha256 Hellinger.lean 47531ffc647cbb1b71333c0329a164eb8fe047bda7dd67fdb7cb183eaa2d9caf
+sha256 Binary.lean 9877233dfc3f636736e10fcddc0e2a8352a10c88feb010dab35ba05bb948d5a0
+sha256 Fiber.lean 6e55d4517d5bb84af121659815e419d357a1344d3310888e4546401fee69a8ba
+sha256 Curvature.lean 2e0ba93fd69ac206fe0ab26fce610fc4e2a210d573669ba676207453a709f12c
+sha256 Contrast.lean e28b92952bc248ccdf4c3d1c66098b89256aa200561d1b8c4a119c31b72fcfd8
+sha256 Profiles.lean ba6126061212b6adc58defcbe7bf372184e559fac781aadbbc85555f51fe4e02
+sha256 Gibbs.lean d5ca1b46a494e6f56f2e10807d7e6a8e35b0804f956102a49866c47f59221099
+sha256 Geometry.lean 87f7c39dd20d3b260e0c50b707828b8285cde8154402b0991279a34dc387186b
+sha256 Attain.lean 08939b14116d0bb4a71946b1ae7e8fa5f0f6f319b8662a96b8e571a86e3e6a40
+sha256 Gluing.lean 76dc1eca79c7293d56364b66caf257400ba02ce62e04c986d2bdeb85d332fc99
+sha256 Minimax.lean a22b0e90602340d0f8cc224b352edd10ff0964dc1167f8e24a2710f5991c728e
+sha256 generated Replay.lean b45adf01c8feebc29fb94cf062bbccc6120e3d196760ea31f0b08f21f98befb5
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'QueryFrontier.mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.mass_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.gain_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.kl_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.kl_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.kl_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.proper_log_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.score_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.bin_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.bin_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.reply_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.probe_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.mass_hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.weak_pinsker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueryFrontier.laplace_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.fair_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.lo_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.hi_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.pair_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.pair_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.J_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.J_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.far_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.pair_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.pair_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.one_label_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.one_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.one_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.discard_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.coarsening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.hidden_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cmp0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.d0_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.d1_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.curve_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.curve_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.curve_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.J_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.tilted_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.dual_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_blind_first_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_blind_first_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.cut_blind_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.linkage_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.special_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.numeric_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.all_rows_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.all_rows_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.last_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.two_nonoverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.witness_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.norm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.opt_ABC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.tilt_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.gibbs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.gibbs_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.gibbs_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.exp_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.opt_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.loss_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.tilt_not_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.supportA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.supportB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.gain_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.coefficientsA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.coefficientsB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.face_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.face_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.from_masses_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.from_masses_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.signature_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.good_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.one_good_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.leaves_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.two_answer_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.two_answer_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.more_than_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.disjoint_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.no_shared_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.all_cuts_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.aff_single_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.minimax_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.minimax_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.unknown_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.uniform_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.stronger_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.broad_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.broad_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.broad_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Near.broad_unknown_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 12 source modules replayed in one isolated module; 98 named theorems; 4 successful commands; Classical.choice, Quot.sound, propext.

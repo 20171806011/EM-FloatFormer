@@ -1,0 +1,19 @@
+Weighted common-action Bellman example: adaptive 3/5, either fixed 11/20, both fixed 1/2.
+Same ordered row TVs 1/32: product tests rare=0.637579999735, diffuse=0.139269379151.
+Independent logistic bit expansion: all target/word atoms, n=1..4; positive, normalized, Bayes sign correct.
+Hidden-beacon joint integration for n=1; correct, last-wrong, adaptive x/observed-y routes: (H,V) = (496/2197,1/4), (4/13,5/16), (631/2197,5/16).
+Independent residual tables and clipped streaming: 98 schedules n=1..4, 452 schedule/precision pairs.
+Free suffix decoder n=1: all 2 partitions and every m=1..2; both exact optima match.
+Free suffix decoder n=2: all 15 partitions and every m=1..4; both exact optima match.
+Free suffix decoder n=3: all 4140 partitions and every m=1..8; both exact optima match.
+Blocked n=3 m=4 per command; H average excess=0.005521282181; deterministic max posterior excess=0.117241379310; V excess=0.
+Blocked n=4 m=4 per command; H average excess=0.004202528964; deterministic max posterior excess=0.179894700656; V excess=0.
+Blocked n=4 m=8 per command; H average excess=0.001397414804; deterministic max posterior excess=0.060550458716; V excess=0.
+Blocked n=4 m=16 per command; H average excess=0.000000000000; deterministic max posterior excess=0.000000000000; V excess=0.
+Blocked n=8 m=4 per command; H average excess=0.003781985173; deterministic max posterior excess=0.240791676243; V excess=0.
+Blocked n=8 m=8 per command; H average excess=0.000944672783; deterministic max posterior excess=0.120272829134; V excess=0.
+Blocked n=8 m=16 per command; H average excess=0.000237410686; deterministic max posterior excess=0.058413033195; V excess=0.
+Blocked n=8 m=64 per command; H average excess=0.000016560508; deterministic max posterior excess=0.011695387963; V excess=0.
+Blocked n=8 m=256 per command; H average excess=0.000000000000; deterministic max posterior excess=0.000000000000; V excess=0.
+Hypothetical label replay n=1..12: 90114 splits, six spacings; at most two per dyadic margin annulus.
+PASS. All equalities and inequalities checked on exact integers/Fractions; decimals for display only.

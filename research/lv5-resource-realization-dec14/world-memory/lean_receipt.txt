@@ -1,0 +1,52 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+WordCertificate 6 071a365ddbc50629443fb10f004e51bb7ae9abfe490c899d0f64878f32176277
+lean -j2 --trust=0 -DwarningAsError=true -o WordCertificate.olean WordCertificate.lean exit 0
+ParityMarginal 7 bd31f74b84bdfc8b6111e2fdea6a893dc3121ceed6b04b7fa21d3fa7a58319b4
+lean -j2 --trust=0 -DwarningAsError=true -o ParityMarginal.olean ParityMarginal.lean exit 0
+Controller 12 8c1199b3a1eb9e63307eb6c9f303fb4b44924fce327261fd613e599c014432d6
+lean -j2 --trust=0 -DwarningAsError=true -o Controller.olean Controller.lean exit 0
+Risk 7 4b6a12b5509b8320d664cf368b13a84eb2e8feb068ba28cbc76856e42d19f2b6
+lean -j2 --trust=0 -DwarningAsError=true -o Risk.olean Risk.lean exit 0
+32 named theorems
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'WorldMemory.word_invariant' does not depend on any axioms
+'WorldMemory.annihilating_certificate' does not depend on any axioms
+'WorldMemory.strict_growth' depends on axioms: [propext, Quot.sound]
+'WorldMemory.rank_stabilizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorldMemory.equal_fixed_words_equal_adaptive' depends on axioms: [propext]
+'WorldMemory.equal_bounded_words_equal_adaptive' depends on axioms: [propext, Quot.sound]
+'WorldMemory.parity_factor' depends on axioms: [propext]
+'WorldMemory.missed_coordinate_zero' depends on axioms: [propext, Quot.sound]
+'WorldMemory.proper_subset_no_tilt' depends on axioms: [propext, Quot.sound]
+'WorldMemory.noisy_base' depends on axioms: [propext]
+'WorldMemory.noisy_parity' depends on axioms: [propext, Quot.sound]
+'WorldMemory.noisy_block_likelihood' depends on axioms: [propext, Quot.sound]
+'WorldMemory.productSign_append' depends on axioms: [propext]
+'WorldMemory.count_append' depends on axioms: [propext]
+'WorldMemory.phase_append' depends on axioms: [propext]
+'WorldMemory.walk_append' does not depend on any axioms
+'WorldMemory.splice_signatures' depends on axioms: [propext, Quot.sound]
+'WorldMemory.code_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorldMemory.code_covers' depends on axioms: [propext, Quot.sound]
+'WorldMemory.code_admissible' depends on axioms: [propext, Quot.sound]
+'WorldMemory.unique_list_image' depends on axioms: [propext, Quot.sound]
+'WorldMemory.finite_label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorldMemory.exact_autonomous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WorldMemory.code_step' depends on axioms: [propext, Quot.sound]
+'WorldMemory.code_value_cap' depends on axioms: [propext, Quot.sound]
+'WorldMemory.contrast_cap' depends on axioms: [propext, Quot.sound]
+'WorldMemory.saturating_cap_forces_all' depends on axioms: [propext, Quot.sound]
+'WorldMemory.threshold_cost' depends on axioms: [propext, Quot.sound]
+'WorldMemory.absent_tail_cannot_separate' depends on axioms: [propext, Quot.sound]
+'WorldMemory.noisy_transfer_count' depends on axioms: [propext, Quot.sound]
+'WorldMemory.noisy_transfer_orders' depends on axioms: [propext, Quot.sound]
+'WorldMemory.necktie_bound' depends on axioms: [propext, Quot.sound]
+leanchecker -v WordCertificate exit 0
+leanchecker -v ParityMarginal exit 0
+leanchecker -v Controller exit 0
+leanchecker -v Risk exit 0
+leanchecker --fresh -v Risk exit 0
+PASS

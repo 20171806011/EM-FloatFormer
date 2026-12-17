@@ -1,0 +1,5 @@
+'Switching.value_of_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.low_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.expected_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.one_per_tick_in_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.minimum_width_burst' depends on axioms: [propext, Classical.choice, Quot.sound]

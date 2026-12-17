@@ -1,0 +1,72 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Gluing.lean d98169fb8238c8d55a5c6cada9c1dac25f077b8b5b8d5a34a0a955f1cf56a8b1
++ lean -j2 --trust=0 -DwarningAsError=true -o Gluing.olean Gluing.lean
+
+exit 0
++ leanchecker -v Gluing
+replaying Gluing
+exit 0
+sha256 Orbit.lean 0ec8b82db250ba68c30ed98f3fcfc384591079513ae8d97e3e96bbc030dc81dc
++ lean -j2 --trust=0 -DwarningAsError=true -o Orbit.olean Orbit.lean
+
+exit 0
++ leanchecker -v Orbit
+replaying Orbit
+exit 0
+sha256 Noise.lean 3f113904f2234093d8c177d8f6c69c2c2a20062b750913a8f7b2e02fd9860610
++ lean -j2 --trust=0 -DwarningAsError=true -o Noise.olean Noise.lean
+
+exit 0
++ leanchecker -v Noise
+replaying Noise
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'CausalGluing.desc_trans' does not depend on any axioms
+'CausalGluing.kid_desc' depends on axioms: [propext]
+'CausalGluing.eval_kind' does not depend on any axioms
+'CausalGluing.eval_kid' depends on axioms: [propext]
+'CausalGluing.compile_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGluing.compile_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGluing.desc_reachable' depends on axioms: [propext]
+'CausalGluing.exact_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGluing.fiber_embedding' depends on axioms: [Quot.sound]
+'CausalGluing.exact_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAddress.identity_rotation' depends on axioms: [propext, Quot.sound]
+'OrderedAddress.address_kind' does not depend on any axioms
+'OrderedAddress.address_child' depends on axioms: [propext, Quot.sound]
+'OrderedAddress.readout' depends on axioms: [propext]
+'OrderedAddress.address_eq_vector' depends on axioms: [propext, Quot.sound]
+'OrderedAddress.address_injective' depends on axioms: [propext, Quot.sound]
+'OrderedAddress.hard_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAddress.easy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAddress.final_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAddress.final_all_vectors' depends on axioms: [propext]
+'OrderedAddress.distortion_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedAddress.orbit_composition' depends on axioms: [propext, Quot.sound]
+'SequentialNoise.match_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.positive_quality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.quality_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.match_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.match_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.bad_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.match_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.beacon_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.observedV_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.missed_beacon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.pad_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.discarded_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.U_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.lateV_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.wrong_V_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.no_loss_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequentialNoise.entire_law_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 3 proof modules; 39 named theorems; 10 successful commands; Classical.choice, Quot.sound, propext.

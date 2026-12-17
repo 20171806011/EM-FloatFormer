@@ -1,0 +1,1 @@
+{"expected_by_stage":{"C":2048,"H":16384,"N":4096,"X":2048,"Y":4096},"expected_each_stream":28672,"first_error":"EXTERNAL_SEAL","location":"files","observed":{"plan":28672,"read":28672,"vault":28672},"scope":"SYNTHETIC_ONLY_NOT_A_PHYSICAL_ACCEPTANCE","structural":"REJECT","validated":{"C":0,"H":0,"N":0,"X":0,"Y":0}}

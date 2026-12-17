@@ -1,0 +1,3 @@
+'Window.weighted_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.fibre_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.one_weights' depends on axioms: [propext]

@@ -1,0 +1,17 @@
+{
+  "distinct_upper_triangle_pairs": 153,
+  "duplicate_hard_tasks_old_bits": 1,
+  "example_errors": [
+    "9/50",
+    "47/256",
+    "143/800",
+    "355/1952"
+  ],
+  "example_old_bits": 2,
+  "finite_lp_cases": 160,
+  "invalid_inputs_rejected": 6,
+  "max_finite_pivots": 25,
+  "path_lp_cases": 42,
+  "raw_trees": 11666,
+  "status": "PASS"
+}

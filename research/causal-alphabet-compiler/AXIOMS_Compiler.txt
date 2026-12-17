@@ -1,0 +1,5 @@
+'Bridge.emit_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.constant' depends on axioms: [propext, Quot.sound]
+'Bridge.compiler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.replay_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

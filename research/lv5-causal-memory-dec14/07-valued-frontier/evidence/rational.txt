@@ -1,0 +1,4 @@
+Ordered-band path: width 1 with 17 boundary assignments; optimal profiles [(3, 3, 3), (4, 3, 2)]
+Finite-prior constrained cut: 30 exact graph optima; 18 original-kernel integrations, width at most 2 and 780 evaluated bag assignments
+Two noisy reads, two late queries: width 11 evaluated 295834 bag tuples; all 4096 true finite controllers agree; raw losses /128 [(32, 64), (48, 44), (64, 24)]
+Width-zero arithmetic frontier: 512 nondominated pairs; 45 exact rounded lifetime budgets.

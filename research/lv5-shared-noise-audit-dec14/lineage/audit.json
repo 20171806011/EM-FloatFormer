@@ -1,0 +1,365 @@
+{
+  "assay": {
+    "T40_marginal": "1/40",
+    "T40_parity_span": [
+      "0",
+      "1/20"
+    ],
+    "even_affine": 64,
+    "matched_examples": 1020
+  },
+  "constructions": [
+    {
+      "addresses": 64,
+      "basis_checks": 64,
+      "decision_no": 42,
+      "decision_yes": 56,
+      "exact_min_dist": 3,
+      "exhaustive_leader_pairs": 2016,
+      "exhaustive_leaders": 64,
+      "false_accepts_if_no_marker_check": 28,
+      "lineage_calls": 84,
+      "linear_or_early_reads": 123,
+      "message_bits": 118,
+      "n": 124,
+      "payload": 6,
+      "q": 1,
+      "r": 6,
+      "t": 1,
+      "volume": 125,
+      "without_candidate": 14
+    },
+    {
+      "addresses": 112,
+      "basis_checks": 48,
+      "decision_no": 42,
+      "decision_yes": 56,
+      "exact_min_dist": 3,
+      "exhaustive_leader_pairs": 8386560,
+      "exhaustive_leaders": 4096,
+      "false_accepts_if_no_marker_check": 28,
+      "lineage_calls": 168,
+      "linear_or_early_reads": 122,
+      "message_bits": 112,
+      "n": 124,
+      "payload": 12,
+      "q": 2,
+      "r": 12,
+      "t": 1,
+      "volume": 7751,
+      "without_candidate": 14
+    },
+    {
+      "addresses": 512,
+      "basis_checks": 512,
+      "decision_no": 42,
+      "decision_yes": 56,
+      "exact_min_dist": null,
+      "exhaustive_leader_pairs": 0,
+      "exhaustive_leaders": 0,
+      "false_accepts_if_no_marker_check": 28,
+      "lineage_calls": 84,
+      "linear_or_early_reads": 921,
+      "message_bits": 913,
+      "n": 922,
+      "payload": 9,
+      "q": 1,
+      "r": 9,
+      "t": 1,
+      "volume": 923,
+      "without_candidate": 14
+    },
+    {
+      "addresses": 896,
+      "basis_checks": 48,
+      "decision_no": 42,
+      "decision_yes": 56,
+      "exact_min_dist": null,
+      "exhaustive_leader_pairs": 0,
+      "exhaustive_leaders": 0,
+      "false_accepts_if_no_marker_check": 28,
+      "lineage_calls": 168,
+      "linear_or_early_reads": 920,
+      "message_bits": 904,
+      "n": 922,
+      "payload": 18,
+      "q": 2,
+      "r": 18,
+      "t": 1,
+      "volume": 425504,
+      "without_candidate": 14
+    },
+    {
+      "addresses": 832,
+      "basis_checks": 8192,
+      "decision_no": 42,
+      "decision_yes": 56,
+      "exact_min_dist": null,
+      "exhaustive_leader_pairs": 0,
+      "exhaustive_leaders": 0,
+      "false_accepts_if_no_marker_check": 28,
+      "lineage_calls": 252,
+      "linear_or_early_reads": 919,
+      "message_bits": 896,
+      "n": 922,
+      "payload": 26,
+      "q": 3,
+      "r": 26,
+      "t": 1,
+      "volume": 130630344,
+      "without_candidate": 14
+    },
+    {
+      "addresses": 16384,
+      "basis_checks": 16384,
+      "decision_no": 12,
+      "decision_yes": 40,
+      "exact_min_dist": null,
+      "exhaustive_leader_pairs": 0,
+      "exhaustive_leaders": 0,
+      "false_accepts_if_no_marker_check": 8,
+      "lineage_calls": 48,
+      "linear_or_early_reads": 29695,
+      "message_bits": 29682,
+      "n": 29696,
+      "payload": 1024,
+      "q": 1,
+      "r": 14,
+      "t": 128,
+      "volume": 29697,
+      "without_candidate": 4
+    },
+    {
+      "addresses": 28672,
+      "basis_checks": 48,
+      "decision_no": 12,
+      "decision_yes": 40,
+      "exact_min_dist": null,
+      "exhaustive_leader_pairs": 0,
+      "exhaustive_leaders": 0,
+      "false_accepts_if_no_marker_check": 8,
+      "lineage_calls": 96,
+      "linear_or_early_reads": 29694,
+      "message_bits": 29668,
+      "n": 29696,
+      "payload": 1024,
+      "q": 2,
+      "r": 28,
+      "t": 128,
+      "volume": 440941057,
+      "without_candidate": 4
+    },
+    {
+      "addresses": 26624,
+      "basis_checks": 8192,
+      "decision_no": 12,
+      "decision_yes": 40,
+      "exact_min_dist": null,
+      "exhaustive_leader_pairs": 0,
+      "exhaustive_leaders": 0,
+      "false_accepts_if_no_marker_check": 8,
+      "lineage_calls": 144,
+      "linear_or_early_reads": 29693,
+      "message_bits": 29655,
+      "n": 29696,
+      "payload": 1024,
+      "q": 3,
+      "r": 41,
+      "t": 128,
+      "volume": 4364581582337,
+      "without_candidate": 4
+    }
+  ],
+  "corruption": {
+    "calls": 5,
+    "difference_and_corruption_checks": 7936,
+    "erasures": 1,
+    "lies": 1
+  },
+  "field_inverse_tests": {
+    "10": 1023,
+    "12": 4095,
+    "4": 15,
+    "5": 31,
+    "7": 127
+  },
+  "rank": {
+    "direct_delta": 2970,
+    "direct_walsh": 3586,
+    "full_real_rank": 475,
+    "odd_volume": 261,
+    "thresholds": 666
+  },
+  "result": "PASS",
+  "scope": "finite binary calibration; no hardware or training",
+  "tiny": [
+    {
+      "classes": 2,
+      "feasible_nonempty": 74,
+      "max_cell": 4,
+      "n": 3,
+      "q": 1,
+      "t": 1,
+      "volume": 4,
+      "winner_bits": 1,
+      "witness": [
+        [
+          0,
+          3,
+          4,
+          7
+        ],
+        [
+          1,
+          2,
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "classes": 4,
+      "feasible_nonempty": 312,
+      "max_cell": 4,
+      "n": 4,
+      "q": 1,
+      "t": 0,
+      "volume": 5,
+      "winner_bits": 2,
+      "witness": [
+        [
+          0,
+          3,
+          5,
+          9
+        ],
+        [
+          1,
+          2,
+          4,
+          8
+        ],
+        [
+          6,
+          10,
+          12,
+          15
+        ],
+        [
+          7,
+          11,
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "classes": 6,
+      "feasible_nonempty": 296,
+      "max_cell": 3,
+      "n": 4,
+      "q": 1,
+      "t": 1,
+      "volume": 5,
+      "winner_bits": 3,
+      "witness": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          6,
+          8,
+          11
+        ],
+        [
+          7,
+          9,
+          10
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          15
+        ]
+      ]
+    },
+    {
+      "classes": 3,
+      "feasible_nonempty": 6924,
+      "max_cell": 6,
+      "n": 4,
+      "q": 2,
+      "t": 1,
+      "volume": 11,
+      "winner_bits": 2,
+      "witness": [
+        [
+          0,
+          1,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ]
+    },
+    {
+      "classes": 3,
+      "feasible_nonempty": 6924,
+      "max_cell": 6,
+      "n": 4,
+      "q": 2,
+      "t": 2,
+      "volume": 11,
+      "winner_bits": 2,
+      "witness": [
+        [
+          0,
+          1,
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        [
+          12,
+          13,
+          14,
+          15
+        ]
+      ]
+    }
+  ]
+}

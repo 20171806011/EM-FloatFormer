@@ -1,0 +1,180 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+Upstream Mathlib.Analysis.Real.Pi.Bounds as CstPi SHA-256 c16fe22d8fdcd9a3690dffa055ad10548cf0360e0a72f762ef67a8d04091cbe5
++ lean -j2 --trust=0 -DwarningAsError=true -o CstPi.olean CstPi.lean
+
+exit 0
++ leanchecker -v CstPi
+replaying CstPi
+exit 0
+sha256 Transfer.lean d6a5d4e8ae5ead71799fb2797d509862367c163934b8c67b4accc23683dcef2b
++ lean -j2 --trust=0 -DwarningAsError=true -o Transfer.olean Transfer.lean
+
+exit 0
++ leanchecker -v Transfer
+replaying Transfer
+exit 0
+sha256 Gates.lean 15464bc9aa5a08e006813f911aaca73d23260a11e7b1d9ebed59cb452b03306d
++ lean -j2 --trust=0 -DwarningAsError=true -o Gates.olean Gates.lean
+
+exit 0
++ leanchecker -v Gates
+replaying Gates
+exit 0
+sha256 Construct.lean fafa0b8361fe3724b26866290d3c225fcb358f4d469d041531743f3a58db484f
++ lean -j2 --trust=0 -DwarningAsError=true -o Construct.olean Construct.lean
+
+exit 0
++ leanchecker -v Construct
+replaying Construct
+exit 0
+sha256 Price.lean c2de50040f0eb15dd1aa3b908d3b60bfe14bfef688ede186e2831b0fb8ad8123
++ lean -j2 --trust=0 -DwarningAsError=true -o Price.olean Price.lean
+
+exit 0
++ leanchecker -v Price
+replaying Price
+exit 0
+sha256 Channel.lean 09d6b019dcb054f6025560d1b0e2097a1012680a7a1b899f7c0172ae269abc4b
++ lean -j2 --trust=0 -DwarningAsError=true -o Channel.olean Channel.lean
+
+exit 0
++ leanchecker -v Channel
+replaying Channel
+exit 0
+sha256 Diagonal.lean e6d6642ceced1e13589576f915d3a4fd63a2456360103f662c567a70fc3c061e
++ lean -j2 --trust=0 -DwarningAsError=true -o Diagonal.olean Diagonal.lean
+
+exit 0
++ leanchecker -v Diagonal
+replaying Diagonal
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'Cst.mu_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mu_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mu_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mu_cmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mu_mulc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mu_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.no_cos_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.no_sin_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mu_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.shift_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.clip_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.clip_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.clip_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.cap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.abs_cos_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.pr_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.pr_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.soft_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.pr_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.eOne_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.easy_decision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.hard_decision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.shared_decision_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sum_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.easy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.hard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.universal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.no_finite_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.ez_mixed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_three_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_four_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mixed_seven_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.mixed_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sector_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_quadratic_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.ez_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.easy_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.no_sign_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sign_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sign_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.all_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.ez_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.ez_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.stair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.stair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.stair_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.stair_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.cut_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.cut_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sectors_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.cut_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sector_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.turn_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.turn_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.pr_negate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.folded_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sharp_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.marked_easy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.marked_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.marked_optimal_given_exact_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.shared_exact_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.polarity_is_blind_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sharp_248' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.positive_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.price_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.shared_too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.delay_doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sin_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.defect_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.defect_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.noise_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.period_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.first_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.four_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.normalize_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.noise_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.noise_imag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.phase_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.phase_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.terminal_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.upper_lower_sensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.E_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.H_post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.action_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.oracle_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.crossed_optics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.optical_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.pilot_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.cos_t4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sin_t5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.cos_t2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.small_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.penalty_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.diagonal_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.three_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.diagonal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.diagonal_at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.both_projections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.easy_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.h_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.heavy_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.upper_polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.upper_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.sec_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.abs_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.three_sum_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.three_max_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.impossible_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.diagonal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cst.delayed_equal_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 6 proof modules; 119 named theorems; 18 successful commands; Classical.choice, Quot.sound, propext.

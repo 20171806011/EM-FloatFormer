@@ -1,0 +1,4 @@
+'Window.below_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.positive_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.scale11' depends on axioms: [propext, Quot.sound]
+'Window.heavy_pay' depends on axioms: [propext, Classical.choice, Quot.sound]

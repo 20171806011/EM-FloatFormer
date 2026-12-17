@@ -1,0 +1,45 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Cal.trace_length' does not depend on any axioms
+'Cal.same_path' does not depend on any axioms
+'Cal.relative_iff' depends on axioms: [propext, Quot.sound]
+'Cal.freeze_paths' depends on axioms: [propext, Quot.sound]
+'Cal.reuse_transcripts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.task_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OrbitCut
+OrbitCut checked, exit 0
+'Cal.both_of_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.arm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.full_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.all_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.two_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.vc_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.adaptive_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.fixed_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CellBound
+CellBound checked, exit 0
+'Cal.cancel' depends on axioms: [propext, Quot.sound]
+'Cal.median_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.syn_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.syn_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.pos_syn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.pos_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.norm_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.tile_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.skip_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.high_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.Labels.choose_skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ChainTile
+ChainTile checked, exit 0
+'Cal.packet_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.clean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.common_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.calibrated_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cal.positive_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NoisyCache
+NoisyCache checked, exit 0
+replaying Replay
+Replay checked, exit 0
+33 named declarations checked.

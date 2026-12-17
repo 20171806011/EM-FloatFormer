@@ -1,0 +1,26 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Burst.lean f306ab335f1df50ac118ebde5463cc2dfabb153aeec1d9d185b2584a8470ea5a
++ lean -j2 --trust=0 -DwarningAsError=true -o Burst.olean Burst.lean
+
+exit 0
++ leanchecker -v Burst
+replaying Burst
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'BurstBudget.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurstBudget.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurstBudget.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurstBudget.clocks' depends on axioms: [propext, Quot.sound]
+'BurstBudget.infer_trigger' depends on axioms: [propext, Quot.sound]
+'BurstBudget.sum_expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurstBudget.burst_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 1 proof modules; 7 named theorems; 6 successful commands; Classical.choice, Quot.sound, propext.

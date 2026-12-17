@@ -1,0 +1,3 @@
+'Switching.expected_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.equal_expected_budget' depends on axioms: [propext, Quot.sound]

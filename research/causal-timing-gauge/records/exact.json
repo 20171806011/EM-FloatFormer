@@ -1,0 +1,85 @@
+{
+  "calendar": [
+    {
+      "R": 1,
+      "adaptive": {
+        "classes_tested": 512,
+        "max_cover": 4,
+        "min_cover": 2
+      },
+      "fixed": {
+        "classes_tested": 512,
+        "max_cover": 4,
+        "min_cover": 2
+      },
+      "schedules": 14
+    },
+    {
+      "R": 2,
+      "adaptive": {
+        "classes_tested": 512,
+        "max_cover": 9,
+        "min_cover": 8
+      },
+      "fixed": {
+        "classes_tested": 512,
+        "max_cover": 8,
+        "min_cover": 4
+      },
+      "schedules": 91
+    },
+    {
+      "R": 3,
+      "adaptive": {
+        "classes_tested": 512,
+        "max_cover": 9,
+        "min_cover": 9
+      },
+      "fixed": {
+        "classes_tested": 512,
+        "max_cover": 9,
+        "min_cover": 6
+      },
+      "schedules": 364
+    }
+  ],
+  "ledgers": {
+    "depths": [
+      65536,
+      65538,
+      66048,
+      131072
+    ],
+    "instances": 180
+  },
+  "reduced": {
+    "absolute_deadline": 1343,
+    "reads": 2,
+    "rows": [
+      {
+        "edges": 2400,
+        "min_retained_ppm": 948042,
+        "offsets": 192,
+        "p": "7/16",
+        "splice_cells": 25632,
+        "worst_mse_ppb": 1826913
+      },
+      {
+        "edges": 2400,
+        "min_retained_ppm": 940202,
+        "offsets": 192,
+        "p": "9/16",
+        "splice_cells": 25632,
+        "worst_mse_ppb": 3078249
+      }
+    ],
+    "states": 3025
+  },
+  "segmented": {
+    "masks": 512,
+    "tv_first": "1/1024",
+    "tv_joint": "1/16",
+    "tv_second": "1/8192",
+    "words_per_mask": 4096
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "lean": {
+    "binary_sha256": {
+      "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798"
+    },
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "version_output": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+  },
+  "mathlib": {
+    "built_packages_in_search_order": [
+      "LeanSearchClient",
+      "Qq",
+      "aesop",
+      "batteries",
+      "importGraph",
+      "plausible",
+      "proofwidgets"
+    ],
+    "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "metadata_sha256": {
+      "lake-manifest.json": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5",
+      "lakefile.lean": "222c2981acc174ebead9bb83ce4b4dcb5f1f7089e4e67d2837c7266ff364ecd0",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "repository": "https://github.com/leanprover-community/mathlib4",
+    "source_archive_sha256": "0fe05bcc667f0b0dbcd7e7e10f4614a474eb6715bac250182d0281bb7c9c876f"
+  }
+}

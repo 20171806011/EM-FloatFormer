@@ -1,0 +1,7 @@
+'Switching.dist_next' does not depend on any axioms
+'Switching.dist_bound' depends on axioms: [propext, Quot.sound]
+'Switching.dist_zero' depends on axioms: [propext, Quot.sound]
+'Switching.triangle' depends on axioms: [propext, Quot.sound]
+'Switching.dist_bad' depends on axioms: [propext, Quot.sound]
+'Switching.weighted_dist' depends on axioms: [propext, Quot.sound]
+'Switching.square_decay' depends on axioms: [propext, Quot.sound]

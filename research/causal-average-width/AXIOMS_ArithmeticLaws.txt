@@ -1,0 +1,4 @@
+'Window.pair_sq' depends on axioms: [propext, Quot.sound]
+'Window.cauchy' depends on axioms: [propext, Quot.sound]
+'Window.convex_base' depends on axioms: [propext, Quot.sound]
+'Window.tangent' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,24 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Joint.lean d6ba4be6d01779e82621a9ae62210fb882d02a6e4829239726a5cd1886bd61ea
+lean -j2 --trust=0 -DwarningAsError=true -o Joint.olean Joint.lean exit 0
+Theorem count 13
+lean -j2 --trust=0 -DwarningAsError=true Check.lean exit 0
+'Joint.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.oneBlind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.jointGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.posteriorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.commonSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.meanShrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Joint exit 0
+leanchecker --fresh -v Joint exit 0
+PASS

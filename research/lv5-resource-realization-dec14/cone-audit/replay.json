@@ -1,0 +1,41 @@
+{
+  "approachability": {
+    "exact_inequalities": 254,
+    "largest_prefix": 7,
+    "per_path_direction_cap": "1024/3761",
+    "static_scaling_fails": true,
+    "target_cost": "512/2225"
+  },
+  "compression": {
+    "accepted_addresses": 32,
+    "max_accepted_over_each_forced_tape": 1,
+    "normalized_layers": 64,
+    "post_report_conditioning_wrong_total": "2"
+  },
+  "fresh_codebook": {
+    "adaptive_tests": 8,
+    "all_words_expected_full_ratio_1": true,
+    "all_words_expected_truncated_exact": true,
+    "books_where_adaptivity_strictly_helps": 0,
+    "codebooks": 1024,
+    "conditional_parent_bound_checks": 57344,
+    "dropped_prefix_later_below_threshold": 12288,
+    "forced_strings": 16,
+    "globally_selected_book": {
+      "largest_untruncated_deficit": "6/11",
+      "pointwise_cover_slack": "6/55",
+      "worst_adapted_fresh_crossing": "21/32",
+      "worst_adapted_tv": "27/128",
+      "worst_fixed_input_tv": "27/128"
+    }
+  },
+  "invalid_conditions": {
+    "conditioned_centers_covariance": "-1/64",
+    "conditioned_centers_marginal": "5/8",
+    "visible_center_test_adaptive_tv_gap": "1/4"
+  },
+  "strict_adaptivity": {
+    "adaptive_tv": "3/16",
+    "fixed_tv": "1/8"
+  }
+}

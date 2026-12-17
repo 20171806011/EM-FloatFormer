@@ -1,0 +1,226 @@
+{
+  "case": {
+    "2": {
+      "adaptivity_dp": [
+        [
+          0,
+          "1/2",
+          1
+        ],
+        [
+          1,
+          "17/40",
+          5
+        ]
+      ],
+      "binary_chi_square": "4/399",
+      "gram_entries_verified": 4,
+      "l2_lr_diagonal_excess": "9/391",
+      "latent_path_masses_compared": 32,
+      "mixture_replay": [
+        3,
+        "4223529/119552942",
+        512
+      ],
+      "view_equalities": 15
+    },
+    "3": {
+      "adaptivity_dp": [
+        [
+          0,
+          "1/2",
+          1
+        ],
+        [
+          1,
+          "17/40",
+          7
+        ],
+        [
+          2,
+          "17/40",
+          19
+        ]
+      ],
+      "binary_chi_square": "4/399",
+      "gram_entries_verified": 9,
+      "l2_lr_diagonal_excess": "9/391",
+      "latent_path_masses_compared": 64,
+      "mixture_replay": [
+        3,
+        "1407843/59776471",
+        4096
+      ],
+      "view_equalities": 23
+    },
+    "4": {
+      "adaptivity_dp": [
+        [
+          0,
+          "1/2",
+          1
+        ],
+        [
+          1,
+          "17/40",
+          9
+        ],
+        [
+          2,
+          "17/40",
+          33
+        ],
+        [
+          3,
+          "17/40",
+          65
+        ]
+      ],
+      "binary_chi_square": "4/399",
+      "gram_entries_verified": 16,
+      "l2_lr_diagonal_excess": "9/391",
+      "latent_path_masses_compared": 128,
+      "mixture_replay": [
+        2,
+        "7119/611524",
+        1024
+      ],
+      "view_equalities": 35
+    },
+    "5": {
+      "adaptivity_dp": [
+        [
+          0,
+          "1/2",
+          1
+        ],
+        [
+          1,
+          "17/40",
+          11
+        ],
+        [
+          2,
+          "17/40",
+          51
+        ],
+        [
+          3,
+          "17/40",
+          131
+        ],
+        [
+          4,
+          "17/40",
+          211
+        ]
+      ],
+      "binary_chi_square": "4/399",
+      "gram_entries_verified": 25,
+      "l2_lr_diagonal_excess": "9/391",
+      "latent_path_masses_compared": 256,
+      "mixture_replay": [
+        2,
+        "7119/764405",
+        4096
+      ],
+      "view_equalities": 55
+    },
+    "6": {
+      "adaptivity_dp": [
+        [
+          0,
+          "1/2",
+          1
+        ],
+        [
+          1,
+          "17/40",
+          13
+        ],
+        [
+          2,
+          "17/40",
+          73
+        ],
+        [
+          3,
+          "17/40",
+          233
+        ],
+        [
+          4,
+          "17/40",
+          473
+        ],
+        [
+          5,
+          "17/40",
+          665
+        ]
+      ],
+      "binary_chi_square": "4/399",
+      "gram_entries_verified": 36,
+      "l2_lr_diagonal_excess": "9/391",
+      "latent_path_masses_compared": 512,
+      "mixture_replay": null,
+      "view_equalities": 91
+    }
+  },
+  "exact_arithmetic": true,
+  "full_dictionary": {
+    "3": {
+      "gram_entries": 36,
+      "supports": 6,
+      "two_slot_escape": [
+        "1/2",
+        "17/40",
+        26
+      ],
+      "upper_and_all_singletons_marginals_match": true
+    },
+    "4": {
+      "gram_entries": 196,
+      "supports": 14,
+      "two_slot_escape": [
+        "1/2",
+        "17/40",
+        42
+      ],
+      "upper_and_all_singletons_marginals_match": true
+    },
+    "5": {
+      "gram_entries": 900,
+      "supports": 30,
+      "two_slot_escape": [
+        "1/2",
+        "17/40",
+        62
+      ],
+      "upper_and_all_singletons_marginals_match": true
+    }
+  },
+  "prospective": {
+    "L": 4,
+    "all_low_positive_counts_between_inclusive": [
+      23438,
+      26562
+    ],
+    "alpha": "1/20",
+    "cheap_risk_lower_when_certified": "37/80",
+    "high_positive_count_at_least": 28438,
+    "high_risk_upper_when_certified": "7/16",
+    "incompleteness_union_interval": [
+      2285652,
+      2285653,
+      100000000
+    ],
+    "independent_groups": 50000,
+    "share_one_group_denominator": true,
+    "soundness_union_interval": [
+      253742,
+      253743,
+      100000000
+    ]
+  }
+}

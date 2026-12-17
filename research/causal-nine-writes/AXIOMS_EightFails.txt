@@ -1,0 +1,4 @@
+'Nine.scale_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.lower_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.need_nine' depends on axioms: [propext, Classical.choice, Quot.sound]

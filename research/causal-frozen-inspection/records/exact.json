@@ -1,0 +1,113 @@
+{
+  "grids": [
+    {
+      "K": 2,
+      "N": 16,
+      "delta_infty": "1/512",
+      "examples": [
+        {
+          "d": 2,
+          "fraction": "4875/16384"
+        },
+        {
+          "d": 3,
+          "fraction": "4121/8192"
+        },
+        {
+          "d": 5,
+          "fraction": "107/128"
+        }
+      ],
+      "names": 256,
+      "physical_prior": [
+        "3/16",
+        "3/16",
+        "12629/65536",
+        "11947/65536",
+        "1/4"
+      ],
+      "posterior_vectors": 512,
+      "required_full": 65,
+      "tested_action_cells": 49152
+    },
+    {
+      "K": 3,
+      "N": 81,
+      "delta_infty": "1/1152",
+      "examples": [
+        {
+          "d": 2,
+          "fraction": "631189/4782969"
+        },
+        {
+          "d": 3,
+          "fraction": "129383/531441"
+        },
+        {
+          "d": 4,
+          "fraction": "533258/1594323"
+        },
+        {
+          "d": 10,
+          "fraction": "1823/2187"
+        }
+      ],
+      "names": 6561,
+      "physical_prior": [
+        "3/16",
+        "3/16",
+        "971027/5038848",
+        "918541/5038848",
+        "1/4"
+      ],
+      "posterior_vectors": 13122,
+      "required_full": 1682,
+      "tested_action_cells": 59049
+    }
+  ],
+  "irregular": {
+    "actual_fraction": "8387449/8388608",
+    "bad_plus_neighbors": 60,
+    "cells": 65536,
+    "defective": 36,
+    "groups": 16320,
+    "high_curvature": 508,
+    "normalized_e": "1/65536",
+    "regular": 63948,
+    "stride": 1,
+    "width": 32642
+  },
+  "lens": [
+    {
+      "directions": 4,
+      "edges": 6,
+      "event_best": "31/299",
+      "max_TV": "11/30",
+      "mean_TV": "2099/8970",
+      "mean_TV2": "333181/5597280",
+      "rank": 2,
+      "upper": "124/299"
+    },
+    {
+      "directions": 3,
+      "edges": 3,
+      "event_best": "1/3808",
+      "max_TV": "1/4",
+      "mean_TV": "1/1904",
+      "mean_TV2": "1/7616",
+      "rank": 1,
+      "upper": "1/1904"
+    },
+    {
+      "directions": 1,
+      "edges": 2,
+      "event_best": "0",
+      "max_TV": "0",
+      "mean_TV": "0",
+      "mean_TV2": "0",
+      "rank": 0,
+      "upper": "0"
+    }
+  ],
+  "physical": 918
+}

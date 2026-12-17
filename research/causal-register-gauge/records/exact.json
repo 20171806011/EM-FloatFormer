@@ -1,0 +1,71 @@
+{
+  "ledgers": {
+    "integer": [
+      {
+        "D": 65536,
+        "bits": 65501,
+        "q": 16
+      },
+      {
+        "D": 131072,
+        "bits": 131035,
+        "q": 17
+      }
+    ],
+    "levels": [
+      65536,
+      65538,
+      66048,
+      131072
+    ],
+    "rows": 288
+  },
+  "names": {
+    "leaf_checks": 754
+  },
+  "support": {
+    "contexts": 3296,
+    "one_time": 3,
+    "sealed_plus_late_support": 5,
+    "two_bit_support": 4,
+    "two_times": 4,
+    "word_paths": 210944
+  },
+  "tables": {
+    "appointments": 9762,
+    "kinds": {
+      "compare": 7371,
+      "held": 155105,
+      "idle": 23009,
+      "timer": 1042260
+    },
+    "max_used": {
+      "128_1_early": 1,
+      "128_1_strict": 1,
+      "128_2_early": 2,
+      "128_2_strict": 2,
+      "128_3_early": 3,
+      "128_3_strict": 3,
+      "128_4_early": 4,
+      "128_4_strict": 4,
+      "128_5_early": 4,
+      "128_5_strict": 5,
+      "128_6_early": 4,
+      "128_6_strict": 5,
+      "165_1_early": 1,
+      "165_1_strict": 1,
+      "165_2_early": 2,
+      "165_2_strict": 2,
+      "165_3_early": 3,
+      "165_3_strict": 3,
+      "165_4_early": 4,
+      "165_4_strict": 4,
+      "165_5_early": 4,
+      "165_5_strict": 5,
+      "165_6_early": 4,
+      "165_6_strict": 5
+    },
+    "plans": 4703,
+    "statuses": 1227745
+  }
+}

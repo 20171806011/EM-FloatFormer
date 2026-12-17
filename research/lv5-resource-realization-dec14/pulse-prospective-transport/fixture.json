@@ -1,0 +1,49 @@
+{
+  "end_to_end_paths_each": 104,
+  "eps": "1/8192",
+  "examples_only": {
+    "hard_pair_required_resets_strictly_above": 201326592,
+    "safe_hoeffding_resets_per_arm": 211106232532992
+  },
+  "gamma": "1/65536",
+  "interval_acceptance_fixture_not_actual_measurement": {
+    "lower_sep": "378258923273735954900873510670910881913199/1150733221717105970537365348262411468800000000",
+    "lower_slack": "97318195315458130062649548692783081913199/1150733221717105970537365348262411468800000000",
+    "moment_radius": "1/2097152",
+    "pass": true,
+    "upper_slack": "835719326232152188997153937985134665621672482157/13065269078004435304805955390246700000000000000000000",
+    "upper_tube": "759162153016436105046541788363339455472077517843/13065269078004435304805955390246700000000000000000000"
+  },
+  "labels": {
+    "cut": [
+      11,
+      11
+    ],
+    "fixed_alternatives": 16,
+    "optional_reset": [
+      1,
+      2
+    ]
+  },
+  "nominal_m4_cut_crossings": 5,
+  "nominal_max_error": "511/16777216",
+  "nominal_moment_vector": [
+    "1/2",
+    "1/2",
+    "7/64",
+    "7/512",
+    "25/64",
+    "39/64",
+    "7/512",
+    "7/512"
+  ],
+  "outcomes": {
+    "bad_one_word_error": "37/262144",
+    "erased_history_view_match": true,
+    "rare_one_word_chi_square": "121/33049120766",
+    "suffix_event_probability": "1/32"
+  },
+  "paired_reset_and_swap_view_matches": 6,
+  "translation_bad_max_error": "2559/16777216",
+  "translation_good_max_error": "1791/16777216"
+}

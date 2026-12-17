@@ -1,0 +1,214 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 Oracle.lean 94c34766e02f3033076ca461f2a7dc1273262829b439444d59b358d31dc397ce
++ lean -j2 --trust=0 -DwarningAsError=true -o Oracle.olean Oracle.lean
+
+exit 0
++ leanchecker -v Oracle
+replaying Oracle
+exit 0
+sha256 Cert.lean 07a45ac05eaa4966be2a09f3ae0c214f0639c214e78f000028d6c1d4a6aaeec6
++ lean -j2 --trust=0 -DwarningAsError=true -o Cert.olean Cert.lean
+
+exit 0
++ leanchecker -v Cert
+replaying Cert
+exit 0
+sha256 Order.lean eaf3d070f1bb4e7c8c1943211e0e4f9029c9f587c8329dcdc8a9b968f51d0d43
++ lean -j2 --trust=0 -DwarningAsError=true -o Order.olean Order.lean
+
+exit 0
++ leanchecker -v Order
+replaying Order
+exit 0
+sha256 Lower.lean 6fd985fcd109b8253defb7d285d3459d62d226a28a223064a6b73e310e28b434
++ lean -j2 --trust=0 -DwarningAsError=true -o Lower.olean Lower.lean
+
+exit 0
++ leanchecker -v Lower
+replaying Lower
+exit 0
+sha256 Envelope.lean 5b3d18b9d099a7924708a2a3a57ea3dc2194098d482fcc3056a902cf6ce5df10
++ lean -j2 --trust=0 -DwarningAsError=true -o Envelope.olean Envelope.lean
+
+exit 0
++ leanchecker -v Envelope
+replaying Envelope
+exit 0
+sha256 Witness.lean 4f819368f5f19e619b91446ef73df4f33059cab0d4580fa1cfe08e20659cb35b
++ lean -j2 --trust=0 -DwarningAsError=true -o Witness.olean Witness.lean
+
+exit 0
++ leanchecker -v Witness
+replaying Witness
+exit 0
+sha256 Risk.lean 6f7b893213a9bebb8f29e7aa0e04e4581c6341fcca55ea2d72aa8a6896611770
++ lean -j2 --trust=0 -DwarningAsError=true -o Risk.olean Risk.lean
+
+exit 0
++ leanchecker -v Risk
+replaying Risk
+exit 0
+sha256 Timing.lean f6e53d3b469a24f555f37060c813bc0483d8efbd459a35d090acd139fbeaad3f
++ lean -j2 --trust=0 -DwarningAsError=true -o Timing.olean Timing.lean
+
+exit 0
++ leanchecker -v Timing
+replaying Timing
+exit 0
+sha256 Gaps.lean 609532e47ad7bb955724f046c4b81955459e8687bc4389de567d60f96180045f
++ lean -j2 --trust=0 -DwarningAsError=true -o Gaps.olean Gaps.lean
+
+exit 0
++ leanchecker -v Gaps
+replaying Gaps
+exit 0
+sha256 Labels.lean 3036b1c1d968c6529086a25decc7948ea93273f5942d112deff2d3f24fc0b5e7
++ lean -j2 --trust=0 -DwarningAsError=true -o Labels.olean Labels.lean
+
+exit 0
++ leanchecker -v Labels
+replaying Labels
+exit 0
+sha256 Machine.lean 70e6fa0445b3ff844602bbb48137e825b656e6c501713350594a7b6a0473d565
++ lean -j2 --trust=0 -DwarningAsError=true -o Machine.olean Machine.lean
+
+exit 0
++ leanchecker -v Machine
+replaying Machine
+exit 0
+sha256 Joint.lean 2161a7d341222205ae50a92b61bfde7ab718ce4eb58de14c8a74077fce5234ce
++ lean -j2 --trust=0 -DwarningAsError=true -o Joint.olean Joint.lean
+
+exit 0
++ leanchecker -v Joint
+replaying Joint
+exit 0
+sha256 Consequences.lean e9924542fc701f9192836bd2c17af90253212fcd587616376ab9bf83e68039a0
++ lean -j2 --trust=0 -DwarningAsError=true -o Consequences.olean Consequences.lean
+
+exit 0
++ leanchecker -v Consequences
+replaying Consequences
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'RF4.checkBook0' depends on axioms: [propext]
+'RF4.checkBook1' depends on axioms: [propext]
+'RF4.checkBook2' depends on axioms: [propext]
+'RF4.checkBook3' depends on axioms: [propext]
+'RF4.checkBook4' depends on axioms: [propext]
+'RF4.checkBook5' depends on axioms: [propext]
+'RF4.checkBook6' depends on axioms: [propext]
+'RF4.checkBook7' depends on axioms: [propext]
+'RF4.checkBook8' depends on axioms: [propext]
+'RF4.checkBook9' depends on axioms: [propext]
+'RF4.checkBook10' depends on axioms: [propext]
+'RF4.checkBook11' depends on axioms: [propext]
+'RF4.checkBook12' depends on axioms: [propext]
+'RF4.checkBook13' depends on axioms: [propext]
+'RF4.checkBook14' depends on axioms: [propext]
+'RF4.checkSpecial' depends on axioms: [propext]
+'RF4.checkBooks' depends on axioms: [propext]
+'RF4.ofTest' depends on axioms: [propext]
+'RF4.reflV' depends on axioms: [propext, Quot.sound]
+'RF4.chain' depends on axioms: [propext, Quot.sound]
+'RF4.lePlus' depends on axioms: [propext, Quot.sound]
+'RF4.leLeft' depends on axioms: [propext]
+'RF4.leRight' depends on axioms: [propext]
+'RF4.plusAssoc' depends on axioms: [propext]
+'RF4.plusComm' depends on axioms: [propext]
+'RF4.plusLeftComm' depends on axioms: [propext]
+'RF4.quadReadMerge' does not depend on any axioms
+'RF4.singleMerge' depends on axioms: [propext]
+'RF4.bookBest' depends on axioms: [propext, Quot.sound]
+'RF4.localLower' depends on axioms: [propext, Quot.sound]
+'RF4.freeLower' depends on axioms: [propext, Quot.sound]
+'RF4.binaryLower' depends on axioms: [propext, Quot.sound]
+'RF4.cutsTrue' depends on axioms: [propext]
+'RF4.mergedOneLower' depends on axioms: [propext, Quot.sound]
+'RF4.mergedTwoLower' depends on axioms: [propext, Quot.sound]
+'RF4.fromEval' depends on axioms: [propext, Quot.sound]
+'RF4.regularLower' depends on axioms: [propext, Quot.sound]
+'RF4.specialLower' depends on axioms: [propext, Quot.sound]
+'RF4.lowerVector' depends on axioms: [propext, Quot.sound]
+'RF4.linkedPlus' depends on axioms: [propext, Quot.sound]
+'RF4.linkedCharge' does not depend on any axioms
+'RF4.linkedPred' depends on axioms: [propext, Quot.sound]
+'RF4.linkedSingle' depends on axioms: [propext, Quot.sound]
+'RF4.linkedScore' depends on axioms: [propext, Quot.sound]
+'RF4.narrowEither' depends on axioms: [propext, Quot.sound]
+'RF4.wideEither' depends on axioms: [propext, Quot.sound]
+'RF4.envelopeLower' depends on axioms: [propext, Quot.sound]
+'RF4.realize' depends on axioms: [propext]
+'RF4.evPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.evMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.evPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.evRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.evSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.evScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.channelTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.dropReceipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.discardFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.discardFirstTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.allPolicies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.attaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.exactResource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.mirrorPlus' depends on axioms: [propext, Quot.sound]
+'RF4.mirrorValue' depends on axioms: [propext, Quot.sound]
+'RF4.mirrorScore' depends on axioms: [propext, Quot.sound]
+'RF4.ternaryLower' depends on axioms: [propext, Quot.sound]
+'RF4.checkTiming' depends on axioms: [propext]
+'RF4.earlyBound' depends on axioms: [propext, Quot.sound]
+'RF4.earlyEither' depends on axioms: [propext, Quot.sound]
+'RF4.earlyWitnesses' depends on axioms: [propext]
+'RF4.lateWitnesses' depends on axioms: [propext]
+'RF4.subMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.noFeedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.twoGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.narrowGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.wideGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.activeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.gainPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.firstOnlyMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.firstOnlyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.timingSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.timingEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.nominalTiming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.bookRoundtrip' does not depend on any axioms
+'RF4.coverOne' depends on axioms: [propext]
+'RF4.coverTwo' depends on axioms: [propext]
+'RF4.coverThree' depends on axioms: [propext]
+'RF4.anyDecoder' depends on axioms: [propext]
+'RF4.anyLabels' depends on axioms: [propext]
+'RF4.packLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.toTree' depends on axioms: [propext]
+'RF4.programLast' depends on axioms: [propext]
+'RF4.programLegal' depends on axioms: [propext, Quot.sound]
+'RF4.fromTreeStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.fromTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.machineIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.machineResource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.finiteRandomization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.transferFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.transferLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.timingWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.instantMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.lossCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.terminalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.evNominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.optNominal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.nominalExactGrid' depends on axioms: [propext]
+'RF4.nominalPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.uniformTolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.earlySameMachine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RF4.noiseBlindPass' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 13 proof modules; 111 named theorems; 30 successful commands; Classical.choice, Quot.sound, propext.

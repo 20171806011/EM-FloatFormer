@@ -1,0 +1,16 @@
+{
+  "exact_arithmetic": "fractions.Fraction (decimal-free)",
+  "seed": 1261215,
+  "status": "PASS",
+  "suite_counts": {
+    "arbitrary_grid_stochastic": 144,
+    "continuous_equal": 36,
+    "continuous_stochastic": 124,
+    "density_rational": 24,
+    "divisible_grid": 81,
+    "greedy_caps": 288,
+    "quantile_dominance": 144,
+    "ternary_deterministic": 32,
+    "ternary_stochastic": 292
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "equal_inventory": {
+    "clique_good_counts": [
+      2,
+      4,
+      6
+    ],
+    "clique_labels": 3,
+    "crown_good_counts": [
+      3,
+      6,
+      6
+    ],
+    "crown_labels": 2,
+    "edges": 6,
+    "same_inventory_uses_r": "all integers r>=3 (written proof)",
+    "subset_atom_histograms": 4096,
+    "vertices": 6
+  },
+  "finite_group": {
+    "D8_flags": 48,
+    "S3_capacity_hist": {
+      "1": 115,
+      "2": 209,
+      "3": 147,
+      "6": 69
+    },
+    "exhaustive_S3_flags": 540,
+    "nonnormal_pair": [
+      6,
+      3
+    ]
+  },
+  "graphic": {
+    "cases": 220,
+    "decodings": 11550
+  },
+  "laminar": {
+    "cap_comparisons": 420,
+    "support_families": 84
+  }
+}

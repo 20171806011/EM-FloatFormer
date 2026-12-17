@@ -1,0 +1,40 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+Tail.lean 4080e33190a5da9572f696bf584bb91c0a0e08edff2fcedcde3e4c03de9a5c24
+theorems 29
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j2 --trust=0 -DwarningAsError=true -o Tail.olean Tail.lean exit 0
+lean -j2 --trust=0 -DwarningAsError=true Check.lean exit 0
+'Tail.cap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.anchor_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.witness_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.interpolation_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.witness_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.confuse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.div_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.suffix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.cap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.prefix_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.row_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.narrow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.cap_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.broad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.left_row' depends on axioms: [propext, Quot.sound]
+'Tail.cap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.span_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.boundary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.span_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.broad_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.initial_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tail.hole_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Tail exit 0
+leanchecker --fresh -v Tail exit 0
+PASS

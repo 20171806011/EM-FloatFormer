@@ -1,0 +1,23 @@
+'Selector.same_inventory' depends on axioms: [propext, Quot.sound]
+'Selector.pivotPerm' does not depend on any axioms
+'Selector.paired_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.single_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.strict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.bit_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.latch_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.pack_inj' depends on axioms: [propext, Quot.sound]
+'Selector.pack_select' depends on axioms: [propext, Quot.sound]
+'Selector.fullTag_inj' depends on axioms: [Quot.sound]
+'Selector.fullTag_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.anchor_exact' depends on axioms: [propext, Quot.sound]
+'Selector.pair_exact' does not depend on any axioms
+'Selector.shown_twice' depends on axioms: [propext, Quot.sound]
+'Selector.anchor_closed' depends on axioms: [propext, Quot.sound]
+'Selector.pair_closed' does not depend on any axioms
+'Selector.live_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.fixed_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.profiles' depends on axioms: [propext]
+'Selector.raw_receipt' depends on axioms: [propext]
+'Selector.two_routes' depends on axioms: [propext, Classical.choice, Quot.sound]

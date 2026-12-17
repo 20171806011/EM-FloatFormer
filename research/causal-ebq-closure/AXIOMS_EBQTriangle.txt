@@ -1,0 +1,8 @@
+'EBQ.different_rules' depends on axioms: [propext]
+'EBQ.loop_actions' depends on axioms: [propext]
+'EBQ.honest_at' does not depend on any axioms
+'EBQ.wrong_at' does not depend on any axioms
+'EBQ.refuse_at' does not depend on any axioms
+'EBQ.must_pay' depends on axioms: [propext]
+'EBQ.one_twisted' depends on axioms: [propext]
+'EBQ.ordinary_one' depends on axioms: [propext]

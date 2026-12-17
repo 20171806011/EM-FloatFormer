@@ -1,0 +1,4 @@
+'PanelResidue.peakOnly' depends on axioms: [propext]
+'PanelResidue.allMultiples' depends on axioms: [propext]
+'PanelResidue.alphabetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PanelResidue.commonGainTwo' depends on axioms: [propext, Quot.sound]

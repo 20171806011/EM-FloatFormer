@@ -1,0 +1,129 @@
+{
+  "actual_rows": 3172,
+  "budgets": [
+    {
+      "N": 360,
+      "center": "247/250",
+      "margin_gt": "3/5000",
+      "n": 2
+    },
+    {
+      "N": 458,
+      "center": "99/100",
+      "margin_gt": "27/10000000",
+      "n": 6
+    }
+  ],
+  "cutoff": {
+    "BMS_real_constant_lt": 20000000000,
+    "candidates": 996,
+    "cutoff_open_interval": [
+      "458.2105765533889",
+      "458.2105765533890"
+    ],
+    "determinant_range": [
+      "1001",
+      "10^30"
+    ],
+    "log_enclosure_width_lt": "1e-118",
+    "min_n": 225,
+    "rational_denominator": "9649710549736570668819065709045155",
+    "rational_numerator": "4421599434568113481409519338781161558",
+    "small_denominators": 1000,
+    "smallest_gap_witness": "8706/19"
+  },
+  "noise_grids": 405,
+  "physical": {
+    "fixtures": [
+      {
+        "T": 460,
+        "a": 458,
+        "d": 458,
+        "k": 1,
+        "p": 1,
+        "record": false,
+        "separated": true,
+        "widths_seed_fresh": [
+          3,
+          2
+        ]
+      },
+      {
+        "T": 786,
+        "a": 782,
+        "d": 782,
+        "k": 3,
+        "p": 1,
+        "record": true,
+        "separated": true,
+        "widths_seed_fresh": [
+          3,
+          3
+        ]
+      },
+      {
+        "T": 786,
+        "a": 784,
+        "d": 784,
+        "k": 1,
+        "p": 1,
+        "record": true,
+        "separated": true,
+        "widths_seed_fresh": [
+          3,
+          2
+        ]
+      },
+      {
+        "T": 786,
+        "a": 392,
+        "d": 784,
+        "k": 0,
+        "p": 2,
+        "record": true,
+        "separated": true,
+        "widths_seed_fresh": [
+          2,
+          2
+        ]
+      },
+      {
+        "T": 2292,
+        "a": 2286,
+        "d": 2286,
+        "k": 5,
+        "p": 1,
+        "record": false,
+        "separated": true,
+        "widths_seed_fresh": [
+          3,
+          3
+        ]
+      },
+      {
+        "T": 2294,
+        "a": 2288,
+        "d": 2288,
+        "k": 5,
+        "p": 1,
+        "record": false,
+        "separated": true,
+        "widths_seed_fresh": [
+          3,
+          2
+        ]
+      }
+    ],
+    "records": [
+      2,
+      6,
+      14,
+      20,
+      34,
+      88,
+      122,
+      332,
+      786
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+'Switching.cost_dominates' depends on axioms: [propext, Quot.sound]
+'Switching.sync' depends on axioms: [propext]
+'Switching.match_bits' depends on axioms: [propext]
+'Switching.burst_triple' depends on axioms: [propext, Classical.choice, Quot.sound]

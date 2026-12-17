@@ -1,0 +1,3 @@
+'PassiveGrid.Rigidity.next_marks' depends on axioms: [propext, Quot.sound]
+'PassiveGrid.Rigidity.pair_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassiveGrid.Rigidity.pair_H' depends on axioms: [propext, Classical.choice, Quot.sound]

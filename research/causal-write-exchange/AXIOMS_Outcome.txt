@@ -1,0 +1,7 @@
+'Switching.ae_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.se_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.fee_drop' depends on axioms: [propext]
+'Switching.fault_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.cap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.old_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.future_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

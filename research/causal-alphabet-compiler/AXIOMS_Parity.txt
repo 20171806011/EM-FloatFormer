@@ -1,0 +1,7 @@
+'Bridge.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.pent_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.offset_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.seven_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.low_three' depends on axioms: [propext, Quot.sound]
+'Bridge.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

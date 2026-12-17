@@ -1,0 +1,4 @@
+'Nine.snapshot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.cut_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.after_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.after_offer' depends on axioms: [propext, Classical.choice, Quot.sound]

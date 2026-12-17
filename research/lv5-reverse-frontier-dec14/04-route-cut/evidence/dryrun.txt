@@ -1,0 +1,47 @@
+Scripted synthetic validation only | two questions per episode | Hoeffding union 0.00246832
+Synthetic tone fixture: 64 phase/interference cases + exact zero tie; no RF measurement.
+fault caught: missing_arm
+fault caught: binding
+fault caught: old_width_or_content
+fault caught: side_channel
+fault caught: latency
+fault caught: pilot_origin
+fault caught: port_or_register
+fault caught: query_contamination
+fault caught: wrong_tx_port
+fault caught: seal
+fault caught: duplicate_case
+fault caught: missing_case
+fault observed: one residual event retained, exact equivalence refuted: (1, 0, 'FULL.data')
+age=1, n=16384, mean risk and error counts | first and second block risk
+ FULL   3310/32768: 0.1010132 nominal=0.1000977 X= 1018 Z= 2292; blocks 0.101196/0.100830; slot range 0.096861..0.105467
+ CUT    5665/32768: 0.1728821 nominal=0.1718750 X= 1018 Z= 4647; blocks 0.175171/0.170593; slot range 0.165522..0.183874
+ FIX    5665/32768: 0.1728821 nominal=0.1718750 X= 1018 Z= 4647; blocks 0.175171/0.170593; slot range 0.164781..0.176753
+ DROP  10441/32768: 0.3186340 nominal=0.3188477 X= 8149 Z= 2292; blocks 0.316650/0.320618; slot range 0.309328..0.325254
+ FRESH  2503/32768: 0.0763855 nominal=0.0761719 X= 1018 Z= 1485; blocks 0.074890/0.077881; slot range 0.069928..0.078657
+ PLAY   5604/32768: 0.1710205 nominal=0.1718750 X= 1018 Z= 4586; blocks 0.171143/0.170898; slot range 0.165187..0.177209
+ SWAP   5596/32768: 0.1707764 nominal=0.1718750 X= 1018 Z= 4578; blocks 0.171814/0.169739; slot range 0.160228..0.177221
+ ZERO   5665/32768: 0.1728821 nominal=0.1718750 X= 1018 Z= 4647; blocks 0.175171/0.170593; slot range 0.168142..0.180105
+  PLAY-FRESH 0.0946350 interval [0.0606350, 0.1286350]
+  logic duplicate ideal data: 5604/32768 (not a physical read)
+  route changed=0: Z errors FRESH=1313 vs illicit stale H=1295, n=14365
+  route changed=1: Z errors FRESH=172 vs illicit stale H=997, n=2019
+age=6, n=16384, mean risk and error counts | first and second block risk
+ FULL   5074/32768: 0.1548462 nominal=0.1548419 X= 1021 Z= 4053; blocks 0.153076/0.156616; slot range 0.149533..0.167598
+ CUT    5604/32768: 0.1710205 nominal=0.1718750 X= 1021 Z= 4583; blocks 0.169556/0.172485; slot range 0.165928..0.177372
+ FIX    5604/32768: 0.1710205 nominal=0.1718750 X= 1021 Z= 4583; blocks 0.169556/0.172485; slot range 0.161406..0.175220
+ DROP  12241/32768: 0.3735657 nominal=0.3735919 X= 8188 Z= 4053; blocks 0.374146/0.372986; slot range 0.361111..0.384402
+ FRESH  2452/32768: 0.0748291 nominal=0.0761719 X= 1021 Z= 1431; blocks 0.074463/0.075195; slot range 0.067294..0.079800
+ PLAY   5605/32768: 0.1710510 nominal=0.1718750 X= 1021 Z= 4584; blocks 0.168335/0.173767; slot range 0.161410..0.181751
+ SWAP   5638/32768: 0.1720581 nominal=0.1718750 X= 1021 Z= 4617; blocks 0.169617/0.174500; slot range 0.165269..0.177725
+ ZERO   5604/32768: 0.1710205 nominal=0.1718750 X= 1021 Z= 4583; blocks 0.169556/0.172485; slot range 0.168596..0.180039
+  PLAY-FRESH 0.0962219 interval [0.0622219, 0.1302219]
+  logic duplicate ideal data: 5605/32768 (not a physical read)
+  route changed=0: Z errors FRESH=880 vs illicit stale H=931, n=9760
+  route changed=1: Z errors FRESH=551 vs illicit stale H=3122, n=6624
+transcript sha256 e1e27fcdad81d70cea68c9237ff595dcfce79b87027c989a3b3a1f4c3928c3f0
+emission mismatches 0 first None
+joint script: PASS []
+fault caught: rf_gate
+fault caught: point and cliff gates at an injected 1/8 mean (separate aggregate test).
+No physical reads, no hardware, no external services.

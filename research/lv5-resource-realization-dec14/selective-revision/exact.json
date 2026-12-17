@@ -1,0 +1,143 @@
+{
+  "footprints": {
+    "hypergraphs": 37,
+    "independent_graph_checks": 234
+  },
+  "sources": [
+    {
+      "r": 2,
+      "model": "diagonal",
+      "world_report_pairs": 8,
+      "exact_peak": 2
+    },
+    {
+      "r": 2,
+      "model": "full_support",
+      "world_report_pairs": 16,
+      "exact_peak": 1
+    },
+    {
+      "r": 3,
+      "model": "diagonal",
+      "world_report_pairs": 8,
+      "exact_peak": 3
+    },
+    {
+      "r": 3,
+      "model": "full_support",
+      "world_report_pairs": 32,
+      "exact_peak": 1
+    },
+    {
+      "r": 4,
+      "model": "diagonal",
+      "world_report_pairs": 8,
+      "exact_peak": 4
+    },
+    {
+      "r": 4,
+      "model": "full_support",
+      "world_report_pairs": 64,
+      "exact_peak": 1
+    },
+    {
+      "r": 5,
+      "model": "diagonal",
+      "world_report_pairs": 8,
+      "exact_peak": 5
+    },
+    {
+      "r": 5,
+      "model": "full_support",
+      "world_report_pairs": 128,
+      "exact_peak": 1
+    },
+    {
+      "r": 6,
+      "model": "diagonal",
+      "world_report_pairs": 8,
+      "exact_peak": 6
+    },
+    {
+      "r": 6,
+      "model": "full_support",
+      "world_report_pairs": 256,
+      "exact_peak": 1
+    }
+  ],
+  "memory": [
+    {
+      "h": 1,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "old_visible": 3,
+      "required": 6,
+      "auxiliary": 3,
+      "explicit_keys": 64,
+      "directly_compared_transitions": 168
+    },
+    {
+      "h": 2,
+      "views": [
+        1,
+        2,
+        4
+      ],
+      "old_visible": 3,
+      "required": 7,
+      "auxiliary": 4,
+      "explicit_keys": 128,
+      "directly_compared_transitions": 1032
+    },
+    {
+      "h": 1,
+      "views": [
+        3,
+        6,
+        12
+      ],
+      "old_visible": 7,
+      "required": 14,
+      "auxiliary": 7,
+      "explicit_keys": 15,
+      "directly_compared_transitions": 576
+    }
+  ],
+  "protected": {
+    "guarded_mismatch": "3/20",
+    "minimum_peak": 1,
+    "exact_steps": 5,
+    "staircase_eighths": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  "slack": {
+    "exact_bfs_cases": 210
+  }
+}

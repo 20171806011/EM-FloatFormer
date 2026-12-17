@@ -1,0 +1,7 @@
+graph 2 edges 2 first tables 256 cut 1 fixed V=0 excess 0 unrestricted min U 0
+graph 3 edges 6 first tables 4096 cut 2/3 fixed V=0 excess 21/2048 unrestricted min U 21/2048
+graph 4 edges 8 first tables 65536 cut 1 fixed V=0 excess 0 unrestricted min U 0
+graph 4 edges 12 first tables 65536 cut 2/3 fixed V=0 excess 21/2048 unrestricted min U 21/2048
+independent atom paths: optimal-policy comparisons 106 arbitrary decoder probes 25
+SAT gadget truth tables and 8 graph lifts; fixed common gate 7623/2097152 margin 189/1048576
+bounded-width path DP exact attainable triple count 1031

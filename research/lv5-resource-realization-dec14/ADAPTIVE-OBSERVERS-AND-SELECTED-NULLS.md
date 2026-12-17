@@ -1,0 +1,15 @@
+# Two finite tests for reliable adaptive evidence
+
+These are scoped follow-ups, not a universal LV5 result or a measurement. No signal, model, or field data was analyzed in either study.
+
+- [Adaptive budget observers](adaptive-budget-observers/PROOF.md): safety of a restricted menu of complete adaptive trees is a list of box-membership tests. A per-path distinction can be invisible to all feasible experiments because some replies cannot be stopped before their cost is charged. The reverse implication holds under the stated reply-independent and stop-off-word closure. Common safe menus and equal starting posterior preserve ordinary Bayes risk under the same reply kernel; revealing the final spend changes which information is available and separates exact risks of 1/4 vs. 1/3.
+- [Selected nulls](selected-null-orbits/PROOF.md): counterexample and sharp finite partial-eligibility bound on a conservative selected rank. With one possible upper-tail assignment, a 5% bound requires 19 independently certifiable distinct eligible lower-score assignments in this count interface. This diagnoses why an original-only gate cannot simply be ignored; it does not provide a calibrated test for new waveforms.
+
+Python exact interpreter checks were repeated from detached inputs. Lean 4.36.0 trust-zero compilation and ordinary/fresh kernel replays cover six arithmetic statements for adaptive budgets and 13 finite algebra/count examples for selected nulls. They do not formalize the written stochastic experiment, selection law, physical data assumptions, or full controller equivalence. For adaptive budgets see [exact script](adaptive-budget-observers/exact.py) and [Lean receipt](adaptive-budget-observers/LEAN-RECEIPT.txt); use the three recorded compiler/checker commands in the package with the current directory on LEAN_PATH. The selected null directory has independent replay commands in its README.
+
+## Two exact follow-ups
+
+- [Terminal settlement](terminal-settlement/PROOF.md): a named tree's all-loss decision quotient is its distribution of posterior probability vectors (up to transcript recoding). A bounded 1-bit meter sees only a finite band of earlier charge. A marked noisy sibling can leave 0–1 loss at 1/3 in both worlds while an asymmetric loss separates 23/48 from 1/2. The same decision experiment can also arise from differently labeled full settlement values.
+- [Paid eligibility query depth](rank-query-depth/PROOF.md): worst-case zero-error depth on unrestricted eligibility bits is exactly the number of relevant bits, with no adaptive gain; a certified order relation between two bits yields exact depth 2 versus every fixed schedule's 3. Run `python3 -B replay.py | cmp - EXACT.json` in its directory. Replay includes 2,940 full-cube thresholds. No claim about expected cost or availability of such a promise in data.
+
+Fresh Lean 4.36.0 trust-zero validation covers eight and five arithmetic statements respectively. The general posterior and adversary theorems are written proofs; no extra observation or model test was performed.

@@ -1,0 +1,5 @@
+'Nine.marked_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.integrated_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.exact_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.reduce_amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.exact_rates' depends on axioms: [propext, Classical.choice, Quot.sound]

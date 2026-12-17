@@ -1,0 +1,1 @@
+SYNTHETIC ONLY: positive and reversed provenance, no-old, no-late, common-suffix, question-order, shared-offset kink and far-truth controls PASS

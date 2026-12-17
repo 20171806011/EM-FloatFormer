@@ -1,0 +1,4 @@
+'Switching.guarded' depends on axioms: [propext, Quot.sound]
+'Switching.always_limited' depends on axioms: [propext, Quot.sound]
+'Switching.no_abort' depends on axioms: [propext, Quot.sound]
+'Switching.paid_exactly' depends on axioms: [propext, Quot.sound]

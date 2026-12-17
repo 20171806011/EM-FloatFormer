@@ -1,0 +1,6 @@
+'Bridge.tick_split' depends on axioms: [propext, Quot.sound]
+'Bridge.aligned' depends on axioms: [propext, Quot.sound]
+'Bridge.advances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.replay_same' depends on axioms: [propext, Quot.sound]
+'Bridge.snap_same' depends on axioms: [propext, Quot.sound]
+'Bridge.origin_same' depends on axioms: [propext, Quot.sound]

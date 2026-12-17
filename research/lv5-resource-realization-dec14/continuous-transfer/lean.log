@@ -1,0 +1,111 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Cut.lean f276468ff55ac2771328ff0215aa090e6484243a7c2ae07fa4ed008dfb3ec657
+lean --trust=0 -j2 -DwarningAsError=true -o Cut.olean Cut.lean exit 0
+Gate.lean c6ebdaf9501d00a85d91043ed481cadfc1402eefa1117557db95a39966f35dfa
+lean --trust=0 -j2 -DwarningAsError=true -o Gate.olean Gate.lean exit 0
+Frontier.lean 257228a95d89950feb6c1a22a03e4903b4aa561715cff25f0f3ba6c47e665670
+lean --trust=0 -j2 -DwarningAsError=true -o Frontier.olean Frontier.lean exit 0
+Sorted.lean fb792202abb0051b1eb236a548a8952c729a9cfbe0b0d4f3c147cb8fc717bdd9
+lean --trust=0 -j2 -DwarningAsError=true -o Sorted.olean Sorted.lean exit 0
+Margins.lean 5f1522c9cc1e6da121408d93d5ccbceacc07d983ffe2c0ea1041f031b094094e
+lean --trust=0 -j2 -DwarningAsError=true -o Margins.olean Margins.lean exit 0
+Witness.lean cdf54b7ac4cf93b30c3b7baad4673bc2d4cf63a0b823f2d9f2dd2f9c965f5cec
+lean --trust=0 -j2 -DwarningAsError=true -o Witness.olean Witness.lean exit 0
+named theorems 85
+lean --trust=0 -j2 -DwarningAsError=true Audit.lean exit 0
+'CausalGate.tot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tot_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tot_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tot_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.sq_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.test_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.test_achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.best_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.grouped_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.lost_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.lift_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.contract_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.avg_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.avg_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.avg_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.moment_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.port_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.rollout_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.causal_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.grid_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.compiled_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.one_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.disjoint_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.pieces_minimum' depends on axioms: [propext, Quot.sound]
+'CausalGate.annulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.symmetric_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.terminal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.posterior_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.centered_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tail_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.cubic_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.cell_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.use_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.slope_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.slope_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.mix_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.cap_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.zero_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.margin_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.equal_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.risk_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.next_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.sorted_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.second_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.terminal_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.terminal_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.stop_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.stop_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.packet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.masses_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.packet_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.middle_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.constructed_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.bounded_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.weak_forces_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.overlap_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.pooled_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.affine_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.shift_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.shift_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.shift_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.shift_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tilt_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tilt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tilt_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tilt_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.tilt_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalGate.mass_sum' does not depend on any axioms
+'CausalGate.allocate' depends on axioms: [propext]
+'CausalGate.predicted' depends on axioms: [propext]
+'CausalGate.mispredicted' depends on axioms: [propext]
+'CausalGate.encoder_norm' depends on axioms: [propext]
+'CausalGate.cue_margin' depends on axioms: [propext]
+'CausalGate.end_to_end' depends on axioms: [propext]
+'CausalGate.gap_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Cut exit 0
+leanchecker -v Gate exit 0
+leanchecker -v Frontier exit 0
+leanchecker -v Sorted exit 0
+leanchecker -v Margins exit 0
+leanchecker -v Witness exit 0
+leanchecker --fresh -v Witness exit 0
+PASS

@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'LateLossMemory.posNonneg' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.posSubadd' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.gapNonneg' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.gapSuperadd' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.gapInclusion' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.balanceHalf' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.squareNonneg' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.cubeWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateLossMemory.cubeBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateLossMemory.shellSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateLossMemory.shellDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateLossMemory.integerPeakEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateLossMemory.integerPeakOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateLossMemory.prefixSwap' depends on axioms: [propext, Quot.sound]
+'LateLossMemory.greedyMonotone' does not depend on any axioms
+'LateLossMemory.advanceMonotone' does not depend on any axioms
+'LateLossMemory.greedyDominates' does not depend on any axioms
+'LateLossMemory.greedyAchieves' does not depend on any axioms
+replaying LateLossMemory
+replaying LateLossMemory with --fresh
+PASS: finite greedy/capacity spine and exact CPU replay

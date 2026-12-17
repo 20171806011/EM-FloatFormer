@@ -1,0 +1,20 @@
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j1 --trust=0 -DwarningAsError=true -o SelectedNull.olean SelectedNull.lean exit 0
+lean -j1 --trust=0 -DwarningAsError=true Axioms.lean exit 0
+'SelectedNull.filter_length_mono' depends on axioms: [propext, Quot.sound]
+'SelectedNull.tiesConservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedNull.selectedTiesConservative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectedNull.selectiveCanImproveResolution' does not depend on any axioms
+'SelectedNull.tiedLargestCostsMultiplicity' does not depend on any axioms
+'SelectedNull.ternaryNoSelection' does not depend on any axioms
+'SelectedNull.ternaryHighAcceptanceInflates' does not depend on any axioms
+'SelectedNull.ternaryLowAcceptanceSuppresses' does not depend on any axioms
+'SelectedNull.acceptanceMassCorrection' does not depend on any axioms
+'SelectedNull.partialEligibilityEnvelope' depends on axioms: [propext]
+'SelectedNull.swappedBitGroupCannotInflateStrictFirst' does not depend on any axioms
+'SelectedNull.acceptedTailCanSaturate' does not depend on any axioms
+'SelectedNull.selectiveOrbitMassEquality' does not depend on any axioms
+leanchecker -v SelectedNull exit 0
+leanchecker --fresh -v SelectedNull exit 0
+PASS

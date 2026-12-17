@@ -1,0 +1,73 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Affine f18764d675fed6a22f7f3686327836a88e399f394eac08e1b9b797eabdf8263b
+lean -j1 --trust=0 -DwarningAsError=true -o Affine.olean Affine.lean exit 0
+leanchecker -v Affine exit 0
+Channel 5c3401e08320fcd6b37b37edcdad5e9920295a1d2ebeabd7407a8182beb658b1
+lean -j1 --trust=0 -DwarningAsError=true -o Channel.olean Channel.lean exit 0
+leanchecker -v Channel exit 0
+Achieve d53b0386871e5e9be84097660a46b184a9216b8293d0b5bec92ac28bbd07594b
+lean -j1 --trust=0 -DwarningAsError=true -o Achieve.olean Achieve.lean exit 0
+leanchecker -v Achieve exit 0
+Rigidity 67a926fb28a5ed8cd482876dd51f7cff551b3b97451c88e202fb81011f6f7261
+lean -j1 --trust=0 -DwarningAsError=true -o Rigidity.olean Rigidity.lean exit 0
+leanchecker -v Rigidity exit 0
+named theorems 50
+lean -j1 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Reset.dot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.dot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.kernel_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.inner_iff' depends on axioms: [propext, Quot.sound]
+'Reset.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.bias_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.row_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.dot_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.scalar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.l1_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.potential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.universal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.marginal_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.piece_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.piece_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.owner_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.mass_sim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.residual_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.one_bit_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.ind_bounds' depends on axioms: [propext, Quot.sound]
+'Reset.diff_bounds' depends on axioms: [propext, Quot.sound]
+'Reset.E_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.E_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.E_le_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.rate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.mismatch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.pair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.left_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.right_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.actual_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.least_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.off_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.decoder_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.off_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.triple_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.triple_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.utility_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.universal_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reset.dictionary_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Combined 11ef0de35ee9127d26fa5fe897f8d5941054261a9c66436ad81cc4185f253fb6
+lean -j1 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

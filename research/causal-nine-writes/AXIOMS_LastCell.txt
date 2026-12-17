@@ -1,0 +1,2 @@
+'Nine.last_table' depends on axioms: [propext]
+'Nine.last_facts' depends on axioms: [propext, Quot.sound]

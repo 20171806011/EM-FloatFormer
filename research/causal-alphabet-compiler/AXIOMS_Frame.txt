@@ -1,0 +1,4 @@
+'Bridge.undo' depends on axioms: [propext, Quot.sound]
+'Bridge.addr_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.cover_pad' does not depend on any axioms

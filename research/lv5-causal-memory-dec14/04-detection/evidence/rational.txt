@@ -1,0 +1,20 @@
+d=1: 8 distinct laws; 24 exact one-read deletions agree; 512 U-side atoms/law; all canonical pairs differ on 1/2.
+d=2: 32 distinct laws; 128 exact one-read deletions agree; 4096 U-side atoms/law; all canonical pairs differ on 1/2.
+V beacon kernel: explicit sums for 2..6 routes; unique cue-following optimum 3/4.
+n=2: old and every preterminal layer; easy=4 hard=8 labels.
+n=3: old and every preterminal layer; easy=4 hard=16 labels.
+n=5: old and every preterminal layer; easy=4 hard=64 labels.
+All 256 one-bit channels at d=1: best minimum directional energy 1/4; 8 optimizers.
+d=1, N=4: b=1..3, every mask at 2^(b-1)/N; every affine partition and classifier spike verified.
+d=2, N=16: b=1..5, every mask at 2^(b-1)/N; every affine partition and classifier spike verified.
+d=3, N=64: b=1..7, every mask at 2^(b-1)/N; every affine partition and classifier spike verified.
+d=4, N=256: b=1..9, every mask at 2^(b-1)/N; exact Walsh replay.
+d=5, N=1024: b=1..11, every mask at 2^(b-1)/N; exact Walsh replay.
+world=0, 16 light masks: chi-squared = 49/8192.
+world=0, 8 light masks: chi-squared = 163/8192.
+world=0, 3 light masks: chi-squared = 35/576.
+world=1, 16 light masks: chi-squared = 49/8192.
+world=1, 8 light masks: chi-squared = 163/8192.
+world=1, 3 light masks: chi-squared = 35/576.
+An asymmetric 5-message channel has negative Gram cross terms, as allowed.
+PASS: exact integer and rational finite audits only; no empirical or asymptotic inference.

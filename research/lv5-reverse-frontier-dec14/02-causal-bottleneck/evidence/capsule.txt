@@ -1,0 +1,19 @@
+three x=-1/2: root=skip paths=[(0, -1, -1), (0, -1, 1), (0, 1, -1), (0, 1, 1)] labels=[1, 1, 2, 4] gain=1/288
+three x=0: root=probe paths=[(-1, 0, -1), (-1, 0, 1), (1, -1, 0), (1, 1, 0)] labels=[1, 2, 3, 4] gain=17/4608
+three x=1/2: root=probe paths=[(-1, 0, -1), (-1, 0, 1), (1, -1, 0), (1, 1, 0)] labels=[1, 2, 3, 4] gain=41/9216
+one old bit gap: 5/18432 all eight full-history terminal forecasts distinct
+r=1: additional probes to match exact-X with r, M=1,2,4,8,16,32: none,1,1,1,1,1
+r=2: additional probes to match exact-X with r, M=1,2,4,8,16,32: none,1,1,1,1,1
+r=3: additional probes to match exact-X with r, M=1,2,4,8,16,32: none,1,1,1,1,1
+r=4: additional probes to match exact-X with r, M=1,2,4,8,16,32: none,1,1,1,1,1
+r=5: additional probes to match exact-X with r, M=1,2,4,8,16,32: none,1,1,1,1,1
+r=6: additional probes to match exact-X with r, M=1,2,4,8,16,32: 6,1,1,1,1,1
+r=7: additional probes to match exact-X with r, M=1,2,4,8,16,32: 6,1,1,1,1,1
+r=10: additional probes to match exact-X with r, M=1,2,4,8,16,32: 9,1,1,1,1,1
+r=100: additional probes to match exact-X with r, M=1,2,4,8,16,32: 76,2,1,1,1,1
+r=1000: additional probes to match exact-X with r, M=1,2,4,8,16,32: 753,12,3,1,1,1
+r=4096: additional probes to match exact-X with r, M=1,2,4,8,16,32: 3083,47,12,3,1,1
+odd M=3: smaller-side cells=1, crossover bracket=[4541779/402653184, 12111411/1073741824]
+odd M=5: smaller-side cells=2, crossover bracket=[1440111/671088640, 11520889/5368709120]
+odd M=15: smaller-side cells=7, crossover bracket=[18787/251658240, 1202369/16106127360]
+PASS old-dependent timing, exchange, odd-count brackets

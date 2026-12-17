@@ -1,0 +1,6 @@
+'Switching.tables' depends on axioms: [propext]
+'Switching.three_in' depends on axioms: [propext]
+'Switching.distinct3' depends on axioms: [propext]
+'Switching.tariff_cap' depends on axioms: [propext]
+'Switching.fee_cap' depends on axioms: [propext, Quot.sound]
+'Switching.moments' depends on axioms: [propext]

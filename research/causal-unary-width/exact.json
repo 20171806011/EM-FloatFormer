@@ -1,0 +1,216 @@
+{
+  "all_tables": [
+    {
+      "b": 0,
+      "binary_label_assignments": 2,
+      "distinct_output_words": 2,
+      "orbit_shapes": 1,
+      "output_enters_earlier": 0,
+      "output_enters_later": 0,
+      "output_period_strictly_shorter": 0,
+      "tables": 1,
+      "tables_by_shape": {
+        "0,1": 1
+      }
+    },
+    {
+      "b": 1,
+      "binary_label_assignments": 10,
+      "distinct_output_words": 6,
+      "orbit_shapes": 3,
+      "output_enters_earlier": 2,
+      "output_enters_later": 0,
+      "output_period_strictly_shorter": 2,
+      "tables": 4,
+      "tables_by_shape": {
+        "0,1": 2,
+        "0,2": 1,
+        "1,1": 1
+      }
+    },
+    {
+      "b": 2,
+      "binary_label_assignments": 74,
+      "distinct_output_words": 36,
+      "orbit_shapes": 8,
+      "output_enters_earlier": 26,
+      "output_enters_later": 0,
+      "output_period_strictly_shorter": 18,
+      "tables": 81,
+      "tables_by_shape": {
+        "0,1": 27,
+        "0,2": 18,
+        "0,4": 2,
+        "1,1": 18,
+        "1,2": 6,
+        "2,1": 6,
+        "2,2": 2,
+        "3,1": 2
+      }
+    },
+    {
+      "b": 3,
+      "binary_label_assignments": 2218,
+      "distinct_output_words": 1056,
+      "orbit_shapes": 24,
+      "output_enters_earlier": 938,
+      "output_enters_later": 0,
+      "output_period_strictly_shorter": 464,
+      "tables": 65536,
+      "tables_by_shape": {
+        "0,1": 16384,
+        "0,2": 12288,
+        "0,4": 1536,
+        "0,6": 384,
+        "0,8": 12,
+        "1,1": 12288,
+        "1,2": 6144,
+        "1,4": 384,
+        "1,6": 72,
+        "2,1": 6144,
+        "2,2": 3072,
+        "2,4": 192,
+        "2,6": 12,
+        "3,1": 3072,
+        "3,2": 1152,
+        "3,4": 48,
+        "4,1": 1152,
+        "4,2": 480,
+        "4,4": 12,
+        "5,1": 480,
+        "5,2": 96,
+        "6,1": 96,
+        "6,2": 18,
+        "7,1": 18
+      }
+    }
+  ],
+  "constructed": [
+    {
+      "attachments": 1,
+      "b": 0,
+      "orders": 1,
+      "visited_vertices": 1
+    },
+    {
+      "attachments": 3,
+      "b": 1,
+      "orders": 2,
+      "visited_vertices": 5
+    },
+    {
+      "attachments": 8,
+      "b": 2,
+      "orders": 3,
+      "visited_vertices": 23
+    },
+    {
+      "attachments": 24,
+      "b": 3,
+      "orders": 5,
+      "visited_vertices": 130
+    },
+    {
+      "attachments": 80,
+      "b": 4,
+      "orders": 9,
+      "visited_vertices": 852
+    },
+    {
+      "attachments": 288,
+      "b": 5,
+      "orders": 17,
+      "visited_vertices": 6120
+    },
+    {
+      "attachments": 1088,
+      "b": 6,
+      "orders": 33,
+      "visited_vertices": 46288
+    },
+    {
+      "attachments": 4224,
+      "b": 7,
+      "orders": 65,
+      "visited_vertices": 359840
+    },
+    {
+      "attachments": 16640,
+      "b": 8,
+      "orders": 129,
+      "visited_vertices": 2837312
+    },
+    {
+      "attachments": 66048,
+      "b": 9,
+      "orders": 257,
+      "visited_vertices": 22533760
+    }
+  ],
+  "negative_controls": {
+    "charges": [
+      {
+        "ordinary": 0,
+        "p": 1,
+        "t": 0,
+        "writable": 0
+      },
+      {
+        "ordinary": 1,
+        "p": 2,
+        "t": 0,
+        "writable": 1
+      },
+      {
+        "ordinary": 2,
+        "p": 3,
+        "t": 0,
+        "writable": 3
+      },
+      {
+        "ordinary": 3,
+        "p": 3,
+        "t": 2,
+        "writable": 3
+      },
+      {
+        "ordinary": 3,
+        "p": 1,
+        "t": 4,
+        "writable": 3
+      },
+      {
+        "ordinary": 4,
+        "p": 5,
+        "t": 5,
+        "writable": 4
+      },
+      {
+        "ordinary": 4,
+        "p": 6,
+        "t": 6,
+        "writable": 4
+      }
+    ],
+    "fitting_six_cycle": "001001",
+    "mu2_period2_labels": "0101",
+    "mu2_period2_reduced": [
+      0,
+      2
+    ],
+    "repeating_labels": "001",
+    "wrongful_freeze_at_0_first_error": 2
+  },
+  "totals": {
+    "attachments": 88404,
+    "binary_label_assignments": 2304,
+    "distinct_output_words": 1100,
+    "orbit_shapes": 36,
+    "orders": 521,
+    "output_enters_earlier": 966,
+    "output_enters_later": 0,
+    "output_period_strictly_shorter": 484,
+    "tables": 65622,
+    "visited_vertices": 25784331
+  }
+}

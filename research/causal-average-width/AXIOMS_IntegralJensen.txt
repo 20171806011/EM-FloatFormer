@@ -1,0 +1,3 @@
+'Window.integral_jensen' depends on axioms: [propext, Quot.sound]
+'Window.correct_mean' depends on axioms: [propext, Quot.sound]
+'Window.high_mean' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+'Window.old_floor' depends on axioms: [propext, Quot.sound]
+'Window.old_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.old_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.original_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

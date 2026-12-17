@@ -1,0 +1,7 @@
+fixed-gain designs 388 subsets 186236 feasible 14902
+pairwise feasible but no common observation 1094
+designs where diameter+1 overstates minimax bits 78
+separate broad-regime chain checks 40028 feasible 25756 failed 14272
+R=128 attained cardinalities, adaptive comparison trees 2048
+127/128/129: all three pairs feasible, triple infeasible
+PASS

@@ -1,0 +1,5 @@
+'Window.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.ae_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.se_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.brier_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.forecast_channels' depends on axioms: [propext, Classical.choice, Quot.sound]

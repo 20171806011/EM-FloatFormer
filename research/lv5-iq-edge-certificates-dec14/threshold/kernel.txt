@@ -1,0 +1,20 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+Count.lean 71a4a62245237395a401b5dfa99c58a73df1d6b530dff92aea8b490c3335fc6c
+theorems 9
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j2 --trust=0 -DwarningAsError=true -o Count.olean Count.lean exit 0
+lean -j2 --trust=0 -DwarningAsError=true Check.lean exit 0
+'Count.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.compress_order' depends on axioms: [propext, Quot.sound]
+'Count.compress_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.level_nonneg' depends on axioms: [propext, Quot.sound]
+'Count.balanced_spread' depends on axioms: [propext, Quot.sound]
+'Count.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.balanced_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Count exit 0
+leanchecker --fresh -v Count exit 0
+PASS

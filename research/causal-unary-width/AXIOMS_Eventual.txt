@@ -1,0 +1,8 @@
+'OrbitU.minimal_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.canonical_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.repeat_many' depends on axioms: [propext, Quot.sound]
+'OrbitU.retro' depends on axioms: [propext, Quot.sound]
+'OrbitU.period_divides' depends on axioms: [propext, Quot.sound]
+'OrbitU.raw_span' depends on axioms: [propext, Quot.sound]
+'OrbitU.adjusted' depends on axioms: [propext, Quot.sound]
+'OrbitU.adjusted_len' depends on axioms: [propext, Classical.choice, Quot.sound]

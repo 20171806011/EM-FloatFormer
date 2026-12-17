@@ -1,0 +1,60 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Geometry.lean fe2283bafbfe43d17034c4348760bb599e83f8a66e179573e1819cffbde20624
+lean -j2 --trust=0 -DwarningAsError=true -o Geometry.olean Geometry.lean exit 0
+Parity.lean 00b861399f8ef8650d1ba0d633a4e95567959d4efe86fdb589a1ba6f71695a1d
+lean -j2 --trust=0 -DwarningAsError=true -o Parity.olean Parity.lean exit 0
+GraphRole.lean 0b220f0bbfc462b05960dcbad49595546a82883fb529e37c8d7e1c95786bb2a6
+lean -j2 --trust=0 -DwarningAsError=true -o GraphRole.olean GraphRole.lean exit 0
+Bias.lean fb27adfe16c63e3b8581a34e1b59e82451edcba6f277fa5207784d90001c10c3
+lean -j2 --trust=0 -DwarningAsError=true -o Bias.olean Bias.lean exit 0
+named theorems 37
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Roles.zero_join' depends on axioms: [propext, Quot.sound]
+'Roles.join_zero' depends on axioms: [propext, Quot.sound]
+'Roles.join_assoc' depends on axioms: [Quot.sound]
+'Roles.xor_true_ne' does not depend on any axioms
+'Roles.xor_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.pol_zero' depends on axioms: [propext, Quot.sound]
+'Roles.translation' does not depend on any axioms
+'Roles.stable_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.purity_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.polar_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.coset_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.spectator' depends on axioms: [propext]
+'Roles.target_flips' depends on axioms: [propext]
+'Roles.noise_charge' depends on axioms: [propext, Quot.sound]
+'Roles.at_least_one_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.exact_cell' depends on axioms: [propext, Quot.sound]
+'Roles.cell_output' depends on axioms: [propext]
+'Roles.path_linear' depends on axioms: [propext, Quot.sound]
+'Roles.cell_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.translate_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.closed_directions' does not depend on any axioms
+'Roles.path_length' depends on axioms: [propext, Quot.sound]
+'Roles.mask_linear' does not depend on any axioms
+'Roles.polar_edge' does not depend on any axioms
+'Roles.distinct_nonzero_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.independent_reps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.independent_axes_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.choose_endpoint' does not depend on any axioms
+'Roles.endpoint_probe' depends on axioms: [propext]
+'Roles.edge_orthogonality_nontrivial' depends on axioms: [propext]
+'Roles.sum_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.sum_neg' depends on axioms: [propext, Quot.sound]
+'Roles.sign_toggle' does not depend on any axioms
+'Roles.tail_bias' depends on axioms: [propext, Quot.sound]
+'Roles.noisy_risk_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roles.multiplicative_pair_bound' depends on axioms: [propext, Quot.sound]
+'Roles.single_pair_errors' does not depend on any axioms
+leanchecker -v Geometry exit 0
+leanchecker -v Parity exit 0
+leanchecker -v GraphRole exit 0
+leanchecker -v Bias exit 0
+Combined.lean de28e797e82a5f2652124613f3f15ced772dfee1ccfffc874736f299efddc46c
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

@@ -1,0 +1,62 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Transfer.lean 2bbf84f30d473dbc9babe17f807670078a8a169977757cb0e466175c125b15e6
+lean --trust=0 -j2 -DwarningAsError=true -o Transfer.olean Transfer.lean exit 0
+Price.lean 0d9b5a695690d6118397ce68087f6787badcc14fca0fd919b4451334cc275ae1
+lean --trust=0 -j2 -DwarningAsError=true -o Price.olean Price.lean exit 0
+Witness.lean 98b417ceb6d549746d71a221a4092142d6a84c4e35147bde6b865b490a4117e6
+lean --trust=0 -j2 -DwarningAsError=true -o Witness.olean Witness.lean exit 0
+named theorems 45
+lean --trust=0 -j2 -DwarningAsError=true Audit.lean exit 0
+'Calibration.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.total_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.total_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.total_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.sum_zero_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.full_support_no_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.overlap_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.overlap_cer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.parity_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.parity_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.budget_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.budget_per_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.unit_moment_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.symmetrization_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.cubic_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.square_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.price_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.price_gap_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.interior_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.zero_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.global_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.expected_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.posterior_weighted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.ternary_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.alias_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.rotated_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.weight_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.weight_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.weight_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.weight_merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.charged_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.coarsened_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.rate_hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.rate_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.price_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.price_high_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.price_adjacent_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.full_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.amplitude_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calibration.exact_bin_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Transfer exit 0
+leanchecker -v Price exit 0
+leanchecker -v Witness exit 0
+leanchecker --fresh -v Witness exit 0
+PASS

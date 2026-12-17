@@ -1,0 +1,132 @@
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0
+sha256 NullTree.lean 11c1af789247f0b1f7f97ddc37555f8a499dc42e91ca87e01ed635b216a12910
++ lean -j2 --trust=0 -DwarningAsError=true -o NullTree.olean NullTree.lean
+
+exit 0
++ leanchecker -v NullTree
+replaying NullTree
+exit 0
+sha256 PilotPlanning.lean e5cbd03dd0991b333ea72b7d8d83c07990603b8680bd92af92ecaf5cdff94dd6
++ lean -j2 --trust=0 -DwarningAsError=true -o PilotPlanning.olean PilotPlanning.lean
+
+exit 0
++ leanchecker -v PilotPlanning
+replaying PilotPlanning
+exit 0
+sha256 Envelope.lean 4f8ba13107a39c6659be1100fcb52ffeae3815ecfdba8941ffb8ac6348b6c457
++ lean -j2 --trust=0 -DwarningAsError=true -o Envelope.olean Envelope.lean
+
+exit 0
++ leanchecker -v Envelope
+replaying Envelope
+exit 0
+sha256 Ordered.lean ba66beaaee132950c088243b03d9f68bfcbcae1cd1c47a061e673fd1f405def1
++ lean -j2 --trust=0 -DwarningAsError=true -o Ordered.olean Ordered.lean
+
+exit 0
++ leanchecker -v Ordered
+replaying Ordered
+exit 0
+sha256 Sharp.lean 8fd4ea5fab95bbe07c7ee6a6eeb9856c4461a488e2eaa58a8f283306d837585a
++ lean -j2 --trust=0 -DwarningAsError=true -o Sharp.olean Sharp.lean
+
+exit 0
++ leanchecker -v Sharp
+replaying Sharp
+exit 0
+sha256 Hidden.lean 46c04a14da1c999aba9355286d075f25bff39b5b1ee38c9ce20058d3fb1be229
++ lean -j2 --trust=0 -DwarningAsError=true -o Hidden.olean Hidden.lean
+
+exit 0
++ leanchecker -v Hidden
+replaying Hidden
+exit 0
+sha256 ExchangeLaw.lean 864ce4f6007a7b61156af70fd6fb5557e98868d995ea18feed5def128128f9dd
++ lean -j2 --trust=0 -DwarningAsError=true -o ExchangeLaw.olean ExchangeLaw.lean
+
+exit 0
++ leanchecker -v ExchangeLaw
+replaying ExchangeLaw
+exit 0
+sha256 Handoff.lean 90d7e1fe0d3c720faddc2393057c1f06eda6e2229b683a4e1563057777171e7b
++ lean -j2 --trust=0 -DwarningAsError=true -o Handoff.olean Handoff.lean
+
+exit 0
++ leanchecker -v Handoff
+replaying Handoff
+exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
+'Packet.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.risk_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.completion_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.decoder_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.split_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.top_menu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.whole_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.slot_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Tape.oracle_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.gain_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.gain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.centered_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.density_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.soft_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.memory_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.perspective_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.perspective_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.perspective_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.encoding_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.envelope_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.ordered_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.maximizing_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.radix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.digit_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.forecast_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.projected_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.recovery_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.h1_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.tag_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.signs_are_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.one_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.remove_hidden_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.centering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Program.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Program.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Program.witness_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Program.witness_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.score_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.tag_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.step_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.monotone_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.no_old_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.old_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.Exchange.extra_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.supporting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.strict_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.budget_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.arbitrary_reencoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.allocation_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.handoff_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
++ leanchecker -v Replay
+replaying Replay
+exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+exit 0
+PASS: 8 proof modules; 64 named theorems; 20 successful commands; Classical.choice, Quot.sound, propext.

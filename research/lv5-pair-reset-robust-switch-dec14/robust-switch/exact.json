@@ -1,0 +1,1709 @@
+{
+  "budget_cases": {
+    "apart": [
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "999/5984",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "7/32",
+          "7/32"
+        ],
+        "cap": "1",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "999/5984",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "u": "0"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "9/64",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "103/512",
+            "197/1024"
+          ],
+          "paid": "9/8",
+          "worst_error": "103/512",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "103/512",
+          "197/1024"
+        ],
+        "cap": "9/8",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "999/5984",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "103/512",
+            "197/1024"
+          ],
+          "paid": "9/8",
+          "worst_error": "103/512",
+          "worst_regret": "0"
+        },
+        "u": "1/2"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "47/256",
+            "85/512"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "47/256",
+          "85/512"
+        ],
+        "cap": "5/4",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "0",
+          "errors": [
+            "47/256",
+            "85/512"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "0"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/12",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "47/256",
+            "85/512"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "117/32768"
+        },
+        "aware_errors": [
+          "47/256",
+          "5323/32768"
+        ],
+        "cap": "21/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "39/748",
+          "errors": [
+            "566591/3063808",
+            "1003591/6127616"
+          ],
+          "paid": "3857/2992",
+          "worst_error": "566591/3063808",
+          "worst_regret": "4095/3063808"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/3",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "47/256",
+            "85/512"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "117/8192"
+        },
+        "aware_errors": [
+          "47/256",
+          "1243/8192"
+        ],
+        "cap": "3/2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "39/187",
+          "errors": [
+            "144719/765952",
+            "240631/1531904"
+          ],
+          "paid": "263/187",
+          "worst_error": "144719/765952",
+          "worst_regret": "4095/765952"
+        },
+        "u": "1"
+      },
+      {
+        "T": "3/4",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "47/256",
+            "85/512"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "1053/32768"
+        },
+        "aware_errors": [
+          "47/256",
+          "4387/32768"
+        ],
+        "cap": "29/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "351/748",
+          "errors": [
+            "599351/3063808",
+            "894079/6127616"
+          ],
+          "paid": "4793/2992",
+          "worst_error": "599351/3063808",
+          "worst_regret": "36855/3063808"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "47/256",
+            "85/512"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "351/8192"
+        },
+        "aware_errors": [
+          "47/256",
+          "1009/8192"
+        ],
+        "cap": "2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "117/187",
+              "70/187"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "117/187",
+          "errors": [
+            "152909/765952",
+            "213253/1531904"
+          ],
+          "paid": "643/374",
+          "worst_error": "152909/765952",
+          "worst_regret": "12285/765952"
+        },
+        "u": "1"
+      }
+    ],
+    "paired": [
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "1143/6112",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "7/32",
+          "7/32"
+        ],
+        "cap": "1",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "1143/6112",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "u": "0"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "0",
+              "1"
+            ],
+            "price": "9/64",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "197/1024",
+            "103/512"
+          ],
+          "paid": "9/8",
+          "worst_error": "103/512",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "197/1024",
+          "103/512"
+        ],
+        "cap": "9/8",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "1143/6112",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "197/1024",
+            "103/512"
+          ],
+          "paid": "9/8",
+          "worst_error": "103/512",
+          "worst_regret": "0"
+        },
+        "u": "1/2"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "0",
+              "1"
+            ],
+            "price": "63/1024",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "85/512",
+            "47/256"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "85/512",
+          "47/256"
+        ],
+        "cap": "5/4",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "0",
+          "errors": [
+            "85/512",
+            "47/256"
+          ],
+          "paid": "5/4",
+          "worst_error": "47/256",
+          "worst_regret": "0"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/12",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "0",
+              "1"
+            ],
+            "price": "63/1024",
+            "tight_rows": 3
+          },
+          "duty": "1/12",
+          "errors": [
+            "5505/32768",
+            "2945/16384"
+          ],
+          "paid": "21/16",
+          "worst_error": "2945/16384",
+          "worst_regret": "65/32768"
+        },
+        "aware_errors": [
+          "85/512",
+          "2945/16384"
+        ],
+        "cap": "21/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "21/382",
+          "errors": [
+            "523615/3129344",
+            "283295/1564672"
+          ],
+          "paid": "1973/1528",
+          "worst_error": "283295/1564672",
+          "worst_regret": "4095/3129344"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/3",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "48/191",
+          "errors": [
+            "4205/24448",
+            "4205/24448"
+          ],
+          "paid": "1099/764",
+          "worst_error": "4205/24448",
+          "worst_regret": "585/97792"
+        },
+        "aware_errors": [
+          "85/512",
+          "689/4096"
+        ],
+        "cap": "3/2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "42/191",
+          "errors": [
+            "133975/782336",
+            "67847/391168"
+          ],
+          "paid": "1081/764",
+          "worst_error": "67847/391168",
+          "worst_regret": "4095/782336"
+        },
+        "u": "1"
+      },
+      {
+        "T": "3/4",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "48/191",
+          "errors": [
+            "4205/24448",
+            "4205/24448"
+          ],
+          "paid": "1099/764",
+          "worst_error": "4205/24448",
+          "worst_regret": "72009/3129344"
+        },
+        "aware_errors": [
+          "85/512",
+          "2441/16384"
+        ],
+        "cap": "29/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "189/382",
+          "errors": [
+            "556375/3129344",
+            "251543/1564672"
+          ],
+          "paid": "2477/1528",
+          "worst_error": "556375/3129344",
+          "worst_regret": "36855/3129344"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "48/191",
+          "errors": [
+            "4205/24448",
+            "4205/24448"
+          ],
+          "paid": "1099/764",
+          "worst_error": "4205/24448",
+          "worst_regret": "27027/782336"
+        },
+        "aware_errors": [
+          "85/512",
+          "563/4096"
+        ],
+        "cap": "2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "126/191",
+              "65/191"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "126/191",
+          "errors": [
+            "142165/782336",
+            "59909/391168"
+          ],
+          "paid": "1333/764",
+          "worst_error": "142165/782336",
+          "worst_regret": "12285/782336"
+        },
+        "u": "1"
+      }
+    ],
+    "sameH": [
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "9/50",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "7/32",
+          "7/32"
+        ],
+        "cap": "1",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "9/50",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "u": "0"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "33/200",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "317/1600",
+            "311/1600"
+          ],
+          "paid": "9/8",
+          "worst_error": "317/1600",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "317/1600",
+          "311/1600"
+        ],
+        "cap": "9/8",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "9/50",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "317/1600",
+            "311/1600"
+          ],
+          "paid": "9/8",
+          "worst_error": "317/1600",
+          "worst_regret": "0"
+        },
+        "u": "1/2"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "71/400",
+            "17/100"
+          ],
+          "paid": "5/4",
+          "worst_error": "71/400",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "71/400",
+          "17/100"
+        ],
+        "cap": "5/4",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "0",
+          "errors": [
+            "71/400",
+            "17/100"
+          ],
+          "paid": "5/4",
+          "worst_error": "71/400",
+          "worst_regret": "0"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/12",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "71/400",
+            "17/100"
+          ],
+          "paid": "5/4",
+          "worst_error": "71/400",
+          "worst_regret": "1/640"
+        },
+        "aware_errors": [
+          "71/400",
+          "539/3200"
+        ],
+        "cap": "21/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "1/24",
+          "errors": [
+            "1141/6400",
+            "1083/6400"
+          ],
+          "paid": "41/32",
+          "worst_error": "1141/6400",
+          "worst_regret": "1/1280"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/3",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "71/400",
+            "17/100"
+          ],
+          "paid": "5/4",
+          "worst_error": "71/400",
+          "worst_regret": "1/160"
+        },
+        "aware_errors": [
+          "71/400",
+          "131/800"
+        ],
+        "cap": "3/2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "1/6",
+          "errors": [
+            "289/1600",
+            "267/1600"
+          ],
+          "paid": "11/8",
+          "worst_error": "289/1600",
+          "worst_regret": "1/320"
+        },
+        "u": "1"
+      },
+      {
+        "T": "3/4",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "71/400",
+            "17/100"
+          ],
+          "paid": "5/4",
+          "worst_error": "71/400",
+          "worst_regret": "9/640"
+        },
+        "aware_errors": [
+          "71/400",
+          "499/3200"
+        ],
+        "cap": "29/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "3/8",
+          "errors": [
+            "1181/6400",
+            "1043/6400"
+          ],
+          "paid": "49/32",
+          "worst_error": "1181/6400",
+          "worst_regret": "9/1280"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "71/400",
+            "17/100"
+          ],
+          "paid": "5/4",
+          "worst_error": "71/400",
+          "worst_regret": "3/160"
+        },
+        "aware_errors": [
+          "71/400",
+          "121/800"
+        ],
+        "cap": "2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "1/2",
+          "errors": [
+            "299/1600",
+            "257/1600"
+          ],
+          "paid": "13/8",
+          "worst_error": "299/1600",
+          "worst_regret": "3/320"
+        },
+        "u": "1"
+      }
+    ],
+    "sameHE": [
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "9/50",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "7/32",
+          "7/32"
+        ],
+        "cap": "1",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "9/50",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "7/32",
+            "7/32"
+          ],
+          "paid": "1",
+          "worst_error": "7/32",
+          "worst_regret": "0"
+        },
+        "u": "0"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "4/25",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "159/800",
+            "31/160"
+          ],
+          "paid": "9/8",
+          "worst_error": "159/800",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "159/800",
+          "31/160"
+        ],
+        "cap": "9/8",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "9/50",
+            "tight_rows": 2
+          },
+          "duty": "0",
+          "errors": [
+            "159/800",
+            "31/160"
+          ],
+          "paid": "9/8",
+          "worst_error": "159/800",
+          "worst_regret": "0"
+        },
+        "u": "1/2"
+      },
+      {
+        "T": "0",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "143/800",
+            "27/160"
+          ],
+          "paid": "5/4",
+          "worst_error": "143/800",
+          "worst_regret": "0"
+        },
+        "aware_errors": [
+          "143/800",
+          "27/160"
+        ],
+        "cap": "5/4",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "0",
+          "errors": [
+            "143/800",
+            "27/160"
+          ],
+          "paid": "5/4",
+          "worst_error": "143/800",
+          "worst_regret": "0"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/12",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "143/800",
+            "27/160"
+          ],
+          "paid": "5/4",
+          "worst_error": "143/800",
+          "worst_regret": "1/2400"
+        },
+        "aware_errors": [
+          "143/800",
+          "101/600"
+        ],
+        "cap": "21/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "1/24",
+          "errors": [
+            "859/4800",
+            "809/4800"
+          ],
+          "paid": "41/32",
+          "worst_error": "859/4800",
+          "worst_regret": "1/4800"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1/3",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "143/800",
+            "27/160"
+          ],
+          "paid": "5/4",
+          "worst_error": "143/800",
+          "worst_regret": "1/600"
+        },
+        "aware_errors": [
+          "143/800",
+          "401/2400"
+        ],
+        "cap": "3/2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "1/6",
+          "errors": [
+            "431/2400",
+            "403/2400"
+          ],
+          "paid": "11/8",
+          "worst_error": "431/2400",
+          "worst_regret": "1/1200"
+        },
+        "u": "1"
+      },
+      {
+        "T": "3/4",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "143/800",
+            "27/160"
+          ],
+          "paid": "5/4",
+          "worst_error": "143/800",
+          "worst_regret": "3/800"
+        },
+        "aware_errors": [
+          "143/800",
+          "33/200"
+        ],
+        "cap": "29/16",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "3/8",
+          "errors": [
+            "289/1600",
+            "267/1600"
+          ],
+          "paid": "49/32",
+          "worst_error": "289/1600",
+          "worst_regret": "3/1600"
+        },
+        "u": "1"
+      },
+      {
+        "T": "1",
+        "absolute": {
+          "dual": {
+            "mixture": [
+              "1",
+              "0"
+            ],
+            "price": "0",
+            "tight_rows": 3
+          },
+          "duty": "0",
+          "errors": [
+            "143/800",
+            "27/160"
+          ],
+          "paid": "5/4",
+          "worst_error": "143/800",
+          "worst_regret": "1/200"
+        },
+        "aware_errors": [
+          "143/800",
+          "131/800"
+        ],
+        "cap": "2",
+        "regret": {
+          "dual": {
+            "mixture": [
+              "1/2",
+              "1/2"
+            ],
+            "price": "0",
+            "tight_rows": 6
+          },
+          "duty": "1/2",
+          "errors": [
+            "29/160",
+            "133/800"
+          ],
+          "paid": "13/8",
+          "worst_error": "29/160",
+          "worst_regret": "1/400"
+        },
+        "u": "1"
+      }
+    ]
+  },
+  "census": {
+    "common_cell_denominator": 22937600,
+    "couplings": 15,
+    "distinct_joint_scores_including_cost": 153,
+    "law_tree_pairs": 174990,
+    "trees": 11666
+  },
+  "continuous_pairing": {
+    "cases": [
+      {
+        "absolute_duty": "0",
+        "allowance": "5/4",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "63/1024",
+          "tight_rows": 3
+        },
+        "error": "47/256",
+        "expected_paid": "5/4",
+        "pilot_limit": "0",
+        "regret": "0",
+        "regret_duty": "0",
+        "worst_t": "1"
+      },
+      {
+        "absolute_duty": "14719811/189000000",
+        "allowance": "329719811/252000000",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "63/1024",
+          "tight_rows": 3
+        },
+        "error": "737280189/4096000000",
+        "expected_paid": "329719811/252000000",
+        "pilot_limit": "14719811/189000000",
+        "regret": "191357543/156467200000",
+        "regret_duty": "14719811/286500000",
+        "worst_t": "1"
+      },
+      {
+        "absolute_duty": "368/4725",
+        "allowance": "8243/6300",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "63/1024",
+          "tight_rows": 3
+        },
+        "error": "9/50",
+        "expected_paid": "8243/6300",
+        "pilot_limit": "368/4725",
+        "regret": "299/244480",
+        "regret_duty": "736/14325",
+        "worst_t": "1"
+      },
+      {
+        "absolute_duty": "48/205",
+        "allowance": "1169/820",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "63/1024",
+          "tight_rows": 3
+        },
+        "error": "2267/13120",
+        "expected_paid": "1169/820",
+        "pilot_limit": "48/205",
+        "regret": "7371/2004736",
+        "regret_duty": "6048/39155",
+        "worst_t": "1"
+      },
+      {
+        "absolute_duty": "1/4",
+        "allowance": "23/16",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "1895/114688",
+          "tight_rows": 3
+        },
+        "error": "316235/1835008",
+        "expected_paid": "23/16",
+        "pilot_limit": "1/4",
+        "regret": "12285/3129344",
+        "regret_duty": "63/382",
+        "worst_t": "15/28"
+      },
+      {
+        "absolute_duty": "48/191",
+        "allowance": "1099/764",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "27/2048",
+          "tight_rows": 3
+        },
+        "error": "33703/195584",
+        "expected_paid": "1099/764",
+        "pilot_limit": "48/191",
+        "regret": "36855/9339136",
+        "regret_duty": "6048/36481",
+        "worst_t": "1/2"
+      },
+      {
+        "absolute_duty": "48/187",
+        "allowance": "1079/748",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "0",
+          "tight_rows": 6
+        },
+        "error": "1235/7168",
+        "expected_paid": "1079/748",
+        "pilot_limit": "48/187",
+        "regret": "36855/9143552",
+        "regret_duty": "6048/35717",
+        "worst_t": "5/14"
+      },
+      {
+        "absolute_duty": "48/187",
+        "allowance": "29/16",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "0",
+          "tight_rows": 6
+        },
+        "error": "1235/7168",
+        "expected_paid": "1079/748",
+        "pilot_limit": "3/4",
+        "regret": "36855/3129344",
+        "regret_duty": "189/382",
+        "worst_t": "5/14"
+      },
+      {
+        "absolute_duty": "48/187",
+        "allowance": "2",
+        "dual": {
+          "mixture": [
+            "1"
+          ],
+          "price": "0",
+          "tight_rows": 6
+        },
+        "error": "1235/7168",
+        "expected_paid": "1079/748",
+        "pilot_limit": "1",
+        "regret": "12285/782336",
+        "regret_duty": "126/191",
+        "worst_t": "5/14"
+      }
+    ],
+    "endpoint_policy_error_at_half": "33703/195584",
+    "falling_error": "47/256",
+    "gap_if_only_endpoints": "405/1369088",
+    "grid_count": 67,
+    "rising_min_cap_9_over_50": "8243/6300",
+    "rising_saturation": "1079/748"
+  },
+  "epsilon": "9/50",
+  "laws": {
+    "apart_minus": {
+      "A": "9/256",
+      "B": "-105/4096",
+      "G": "1911/8192",
+      "H": "2887/4096",
+      "ee_ec_ef_cc_cf_ff": [
+        "5/32",
+        "21/256",
+        "3/256",
+        "4263/8192",
+        "441/8192",
+        "231/8192"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "47/256"
+    },
+    "apart_plus": {
+      "A": "27/512",
+      "B": "351/8192",
+      "G": "4095/16384",
+      "H": "5615/8192",
+      "ee_ec_ef_cc_cf_ff": [
+        "7/64",
+        "63/512",
+        "9/512",
+        "8463/16384",
+        "273/16384",
+        "975/16384"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "1009/8192"
+    },
+    "interior_half": {
+      "A": "45/1024",
+      "B": "81/8192",
+      "G": "3969/16384",
+      "H": "5705/8192",
+      "ee_ec_ef_cc_cf_ff": [
+        "17/128",
+        "105/1024",
+        "15/1024",
+        "8505/16384",
+        "567/16384",
+        "729/16384"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "1351/8192"
+    },
+    "interior_plateau": {
+      "A": "333/7168",
+      "B": "0",
+      "G": "1683/7168",
+      "H": "4831/7168",
+      "ee_ec_ef_cc_cf_ff": [
+        "113/896",
+        "111/1024",
+        "111/7168",
+        "7293/14336",
+        "561/14336",
+        "561/14336"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "1235/7168"
+    },
+    "interior_transition": {
+      "A": "621/14336",
+      "B": "5685/458752",
+      "G": "223989/917504",
+      "H": "322069/458752",
+      "ee_ec_ef_cc_cf_ff": [
+        "241/1792",
+        "207/2048",
+        "207/14336",
+        "478677/917504",
+        "30699/917504",
+        "42069/917504"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "10685/65536"
+    },
+    "largeA": {
+      "A": "3/32",
+      "B": "-1/32",
+      "G": "11/64",
+      "H": "1/2",
+      "ee_ec_ef_cc_cf_ff": [
+        "1/16",
+        "3/16",
+        "0",
+        "13/32",
+        "1/16",
+        "1/32"
+      ],
+      "in_cone": false,
+      "two_call_known_error": "1/8"
+    },
+    "negativeA": {
+      "A": "-1/32",
+      "B": "1/32",
+      "G": "21/64",
+      "H": "7/8",
+      "ee_ec_ef_cc_cf_ff": [
+        "3/16",
+        "0",
+        "1/16",
+        "21/32",
+        "0",
+        "1/32"
+      ],
+      "in_cone": false,
+      "two_call_known_error": "3/32"
+    },
+    "paired_minus": {
+      "A": "27/512",
+      "B": "-195/8192",
+      "G": "3549/16384",
+      "H": "5069/8192",
+      "ee_ec_ef_cc_cf_ff": [
+        "7/64",
+        "63/512",
+        "9/512",
+        "7917/16384",
+        "819/16384",
+        "429/16384"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "85/512"
+    },
+    "paired_plus": {
+      "A": "9/256",
+      "B": "189/4096",
+      "G": "2205/8192",
+      "H": "3181/4096",
+      "ee_ec_ef_cc_cf_ff": [
+        "5/32",
+        "21/256",
+        "3/256",
+        "4557/8192",
+        "147/8192",
+        "525/8192"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "563/4096"
+    },
+    "sameHE_minus": {
+      "A": "1/25",
+      "B": "-1/200",
+      "G": "191/800",
+      "H": "109/160",
+      "ee_ec_ef_cc_cf_ff": [
+        "13/100",
+        "1/10",
+        "1/50",
+        "827/1600",
+        "63/1600",
+        "11/320"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "143/800"
+    },
+    "sameHE_plus": {
+      "A": "1/20",
+      "B": "1/200",
+      "G": "187/800",
+      "H": "109/160",
+      "ee_ec_ef_cc_cf_ff": [
+        "13/100",
+        "11/100",
+        "1/100",
+        "811/1600",
+        "63/1600",
+        "71/1600"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "131/800"
+    },
+    "sameH_minus": {
+      "A": "33/800",
+      "B": "-3/160",
+      "G": "369/1600",
+      "H": "109/160",
+      "ee_ec_ef_cc_cf_ff": [
+        "7/50",
+        "77/800",
+        "11/800",
+        "817/1600",
+        "79/1600",
+        "49/1600"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "71/400"
+    },
+    "sameH_plus": {
+      "A": "39/800",
+      "B": "3/160",
+      "G": "387/1600",
+      "H": "109/160",
+      "ee_ec_ef_cc_cf_ff": [
+        "3/25",
+        "91/800",
+        "13/800",
+        "821/1600",
+        "47/1600",
+        "77/1600"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "121/800"
+    },
+    "wholeFresh": {
+      "A": "9/128",
+      "B": "-27/512",
+      "G": "189/1024",
+      "H": "257/512",
+      "ee_ec_ef_cc_cf_ff": [
+        "1/16",
+        "21/128",
+        "3/128",
+        "441/1024",
+        "63/1024",
+        "9/1024"
+      ],
+      "in_cone": true,
+      "two_call_known_error": "19/128"
+    },
+    "wholeShared": {
+      "A": "0",
+      "B": "3/32",
+      "G": "21/64",
+      "H": "1",
+      "ee_ec_ef_cc_cf_ff": [
+        "1/4",
+        "0",
+        "0",
+        "21/32",
+        "0",
+        "3/32"
+      ],
+      "in_cone": false,
+      "two_call_known_error": "1/8"
+    }
+  },
+  "matched_regret_and_absolute_cases": 28,
+  "old_profiles_at_8_bits": {
+    "apart": 256,
+    "paired": 1
+  },
+  "outside_cube": {
+    "dual": {
+      "mixture": [
+        "3/4",
+        "1/4"
+      ],
+      "price": "0",
+      "tight_rows": 8
+    },
+    "error": "13/64",
+    "sigma": [
+      "3/4",
+      "1",
+      "-1"
+    ]
+  },
+  "raw_duals": 122,
+  "reset_grid": 289,
+  "status": "PASS"
+}

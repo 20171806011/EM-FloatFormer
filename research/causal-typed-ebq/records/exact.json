@@ -1,0 +1,264 @@
+{
+  "overlap": [
+    [
+      "1/4",
+      "3/4"
+    ],
+    [
+      "3/4",
+      "5/4"
+    ]
+  ],
+  "rows": [
+    {
+      "concentrated": {
+        "arms": 216,
+        "common_cut": {
+          "L": 4,
+          "M": 36,
+          "lower_risk": "1/576",
+          "uniform_hit": "7/9"
+        },
+        "dual_rows": 864,
+        "envelopes": 215,
+        "exact_M_by_P": [
+          48,
+          45,
+          42,
+          39,
+          36
+        ],
+        "explicitly_expanded": true,
+        "full_replays": [
+          {
+            "L": 4,
+            "M": 48,
+            "forced_reference_clean_histories": 54,
+            "forced_reference_wrong_letters": 864,
+            "jointly_correct_histories": 108,
+            "letters": 3456,
+            "required_abstentions": 864,
+            "required_flips": 2592
+          },
+          {
+            "L": 6,
+            "M": 45,
+            "forced_reference_clean_histories": 54,
+            "forced_reference_wrong_letters": 864,
+            "jointly_correct_histories": 108,
+            "letters": 3456,
+            "required_abstentions": 864,
+            "required_flips": 2592
+          },
+          {
+            "L": 8,
+            "M": 42,
+            "forced_reference_clean_histories": 54,
+            "forced_reference_wrong_letters": 864,
+            "jointly_correct_histories": 108,
+            "letters": 3456,
+            "required_abstentions": 864,
+            "required_flips": 2592
+          },
+          {
+            "L": 10,
+            "M": 39,
+            "forced_reference_clean_histories": 54,
+            "forced_reference_wrong_letters": 864,
+            "jointly_correct_histories": 108,
+            "letters": 3456,
+            "required_abstentions": 864,
+            "required_flips": 2592
+          },
+          {
+            "L": 12,
+            "M": 36,
+            "forced_reference_clean_histories": 54,
+            "forced_reference_wrong_letters": 864,
+            "jointly_correct_histories": 108,
+            "letters": 3456,
+            "required_abstentions": 864,
+            "required_flips": 2592
+          }
+        ],
+        "palette_pairs": 49,
+        "represented_tables": 103698,
+        "supports": 216
+      },
+      "g": 3,
+      "physical": {
+        "closest_fraction": "1/4",
+        "distinct_words": 12,
+        "latent_paths": 3072,
+        "max_single_question_alphabet": 3,
+        "posterior_rows": 256
+      },
+      "spread": {
+        "arms": 216,
+        "common_cut": {
+          "L": 4,
+          "M": 36,
+          "lower_risk": "0",
+          "uniform_hit": "1"
+        },
+        "dual_rows": 864,
+        "envelopes": 37,
+        "exact_M_by_P": [
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "explicitly_expanded": true,
+        "full_replays": [
+          {
+            "L": 4,
+            "M": 36,
+            "forced_reference_clean_histories": 54,
+            "forced_reference_wrong_letters": 864,
+            "jointly_correct_histories": 108,
+            "letters": 3456,
+            "required_abstentions": 864,
+            "required_flips": 2592
+          }
+        ],
+        "palette_pairs": 49,
+        "represented_tables": 1297,
+        "supports": 216
+      }
+    },
+    {
+      "concentrated": {
+        "arms": 2750,
+        "common_cut": {
+          "L": 4,
+          "M": 100,
+          "lower_risk": "3/800",
+          "uniform_hit": "13/25"
+        },
+        "dual_rows": 44000,
+        "envelopes": 93,
+        "exact_M_by_P": [
+          220,
+          205,
+          190,
+          175,
+          160,
+          145,
+          130,
+          115,
+          100
+        ],
+        "explicitly_expanded": false,
+        "palette_pairs": 961,
+        "represented_tables": 423050,
+        "supports": 2750
+      },
+      "g": 5,
+      "physical": {
+        "closest_fraction": "1/4",
+        "distinct_words": 20,
+        "latent_paths": 73728,
+        "max_single_question_alphabet": 3,
+        "posterior_rows": 1536
+      },
+      "spread": {
+        "arms": 2750,
+        "common_cut": {
+          "L": 4,
+          "M": 100,
+          "lower_risk": "0",
+          "uniform_hit": "1"
+        },
+        "dual_rows": 44000,
+        "envelopes": 8,
+        "exact_M_by_P": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "explicitly_expanded": false,
+        "palette_pairs": 961,
+        "represented_tables": 701,
+        "supports": 2750
+      }
+    },
+    {
+      "concentrated": {
+        "arms": 15092,
+        "common_cut": {
+          "L": 4,
+          "M": 196,
+          "lower_risk": "15/3136",
+          "uniform_hit": "19/49"
+        },
+        "dual_rows": 965888,
+        "envelopes": 137,
+        "exact_M_by_P": [
+          616,
+          581,
+          546,
+          511,
+          476,
+          441,
+          406,
+          371,
+          336,
+          301,
+          266,
+          231,
+          196
+        ],
+        "explicitly_expanded": false,
+        "palette_pairs": 16129,
+        "represented_tables": 3192742,
+        "supports": 15092
+      },
+      "g": 7,
+      "physical": {
+        "closest_fraction": "1/4",
+        "distinct_words": 28,
+        "latent_paths": 1572864,
+        "max_single_question_alphabet": 3,
+        "posterior_rows": 8192
+      },
+      "spread": {
+        "arms": 15092,
+        "common_cut": {
+          "L": 4,
+          "M": 196,
+          "lower_risk": "0",
+          "uniform_hit": "1"
+        },
+        "dual_rows": 965888,
+        "envelopes": 8,
+        "exact_M_by_P": [
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196,
+          196
+        ],
+        "explicitly_expanded": false,
+        "palette_pairs": 16129,
+        "represented_tables": 1373,
+        "supports": 15092
+      }
+    }
+  ]
+}

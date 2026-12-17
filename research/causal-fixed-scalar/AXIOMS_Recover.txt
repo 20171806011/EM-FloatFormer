@@ -1,0 +1,8 @@
+'Beacon.synchronized' does not depend on any axioms
+'Beacon.present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.matching_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.untag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.logical_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beacon.below_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'EBQ.necessary_store' depends on axioms: [Quot.sound]
+'EBQ.injection' does not depend on any axioms
+'EBQ.one_seal' does not depend on any axioms
+'EBQ.audit_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EBQ.exact_two_bit_word' depends on axioms: [Quot.sound]
+'EBQ.bits_exhaust' does not depend on any axioms

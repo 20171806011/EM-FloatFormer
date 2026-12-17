@@ -1,0 +1,89 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+Plane.lean f654deea9da1e987309bde71824ceaf39489a972ac615209563741fd6f729879
+named theorems 78
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j2 --trust=0 -DwarningAsError=true -o Plane.olean Plane.lean exit 0
+lean -j2 --trust=0 -DwarningAsError=true Report.lean exit 0
+'Plane.addO' does not depend on any axioms
+'Plane.addcancel' does not depend on any axioms
+'Plane.addcomm' does not depend on any axioms
+'Plane.addassoc' does not depend on any axioms
+'Plane.addzero' does not depend on any axioms
+'Plane.dotadd' does not depend on any axioms
+'Plane.dotcomm' does not depend on any axioms
+'Plane.dotO' does not depend on any axioms
+'Plane.dotK' does not depend on any axioms
+'Plane.dotinj' depends on axioms: [propext]
+'Plane.dotleft' does not depend on any axioms
+'Plane.view_add' depends on axioms: [propext]
+'Plane.view_ker' does not depend on any axioms
+'Plane.same_view' depends on axioms: [propext]
+'Plane.orth_ok' does not depend on any axioms
+'Plane.safety_iff' depends on axioms: [propext]
+'Plane.quad_sep' does not depend on any axioms
+'Plane.cache_safe' depends on axioms: [propext]
+'Plane.points_all' depends on axioms: [propext]
+'Plane.points_unique' does not depend on any axioms
+'Plane.fixed_inj' depends on axioms: [propext]
+'Plane.memory_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.full_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.full_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.twist_isotropic' does not depend on any axioms
+'Plane.twist_alt' does not depend on any axioms
+'Plane.twist_sym' does not depend on any axioms
+'Plane.twist_linear' depends on axioms: [propext]
+'Plane.no_linear_packet' depends on axioms: [propext]
+'Plane.no_linear_cache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.warp_linear' does not depend on any axioms
+'Plane.hard_view' does not depend on any axioms
+'Plane.hard_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.lift_ok' does not depend on any axioms
+'Plane.lifted_ok' does not depend on any axioms
+'Plane.pair_change' does not depend on any axioms
+'Plane.lifted_even' does not depend on any axioms
+'Plane.interpolation' does not depend on any axioms
+'Plane.plan_correct' does not depend on any axioms
+'Plane.two_adaptive' does not depend on any axioms
+'Plane.lin_add' does not depend on any axioms
+'Plane.mode_span' depends on axioms: [propext, Quot.sound]
+'Plane.agrees_basis' depends on axioms: [propext]
+'Plane.linear_one' depends on axioms: [propext, Quot.sound]
+'Plane.sum8_add' depends on axioms: [propext, Quot.sound]
+'Plane.sum8_ext' depends on axioms: [Quot.sound]
+'Plane.local_total' depends on axioms: [propext, Quot.sound]
+'Plane.total_errs' depends on axioms: [propext, Quot.sound]
+'Plane.shadow_bound' depends on axioms: [Quot.sound]
+'Plane.shadow_err' depends on axioms: [propext, Quot.sound]
+'Plane.diagonal' depends on axioms: [propext, Quot.sound]
+'Plane.parallel_bound' depends on axioms: [Quot.sound]
+'Plane.lower_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.adaptive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.parallel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.warp_act' depends on axioms: [propext]
+'Plane.sum8_mul' depends on axioms: [propext]
+'Plane.sum_cost' depends on axioms: [propext, Quot.sound]
+'Plane.all_safe_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.guess_ignores_first' does not depend on any axioms
+'Plane.coin_identity' depends on axioms: [propext]
+'Plane.noisy_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.guess_identity' depends on axioms: [propext, Quot.sound]
+'Plane.guess_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.both_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.flat_total' depends on axioms: [propext, Quot.sound]
+'Plane.miss_opp' does not depend on any axioms
+'Plane.flat_opp' depends on axioms: [propext, Quot.sound]
+'Plane.pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.alias_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.unsafe_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plane.punctured_add' does not depend on any axioms
+'Plane.adj_correct' does not depend on any axioms
+'Plane.omitted_only' does not depend on any axioms
+'Plane.stencil_valid' depends on axioms: [propext]
+'Plane.puncture_solve' depends on axioms: [propext]
+'Plane.common_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Plane exit 0
+leanchecker --fresh -v Plane exit 0
+PASS

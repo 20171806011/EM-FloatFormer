@@ -1,0 +1,36 @@
+CST-90: exact symbolic and rational/interval CPU evidence; no real signals
+K Fourier coeffs 0..3: 1 2/3 4/15 2/45
+Pair correlations polarity 9/16, phase 4/9, product 1/4; signed terminal half laws PASS
+pi [3.141592653589,3.141592653590]
+H optimum M=1 [-0.000000000001,0.000000000001]
+H optimum M=2 [0.636619772367,0.636619772368]
+H optimum M=3 [0.826993343132,0.826993343133]
+H optimum M=4 [0.900316316157,0.900316316158]
+H optimum M=5 [0.935489283788,0.935489283789]
+H optimum M=7 [0.966766385308,0.966766385309]
+H optimum M=8 [0.974495358404,0.974495358405]
+H optimum M=16 [0.993586851144,0.993586851145]
+H optimum M=32 [0.998394393035,0.998394393036]
+H optimum M=1024 [0.999998431269,0.999998431270]
+Shared M<=7 ceiling tangent t/pi [0.285714285714,0.285714285715] upper expression [0.895230642720,0.895230642721]
+Shared M<=7 ceiling tangent t/pi [0.249999999999,0.250000000001] upper expression [0.894993974066,0.894993974067]
+U baseline 5/8 oracle improvement [0.014920775914,0.014920775915] oracle U,V [0.639920775914,0.639920775915]
+U 90% gate [0.638428698323,0.638428698324] H four-sector lower margin over gate [0.000004719682,0.000004719683]
+Mirrored centre disagreement E=0 H=2/3
+Both I windows: min contrast E >= [0.023210095867,0.023210095868] H+ >= [0.045277773107,0.045277773108] H- <= [-0.012132142740,-0.012132142739]
+Acceptance decisions E=2 H=4 delayed E/H=8 (lower and witness)
+Raw bridge recodings: 128 (RF+optical), both amplitudes, global Jones sign PASS
+Joint paired action interventions: 2048 conditional tables, 16 positive and 16 mirrored pairs, both modes PASS
+Grid-only ratio over grid oracle (not the continuous score):
+E constant=0 polarity=1 phase_only=0 matched=1 swapped=1 oracle=1
+H constant=0 polarity=0 phase_only=0 matched=1 swapped=-1 oracle=1
+H polarity-only first-cell gain is zero for EACH grid suffix, regardless of remapping PASS
+Mirror mutation loses coherent gain and preserves E PASS
+Terminal readouts: 32 query-order tests with no action or label input PASS
+Intentional early-mode control: four names suffice if mode leaks; not a valid delayed code
+Equal target all n>=4: cap(t)/2 lower coefficient [0.048807515881,0.048807515882] penalty upper coefficient 3/70
+Equal target n=3: H upper at m<=5 [0.826815424458,0.826815424459]
+Equal target n=2 at three names: H upper heavy [0.635012631889,0.635012631890] pair 63253/100000
+Equal target n>=2: delayed mode needs 2n vs. n. Numbers check bound arithmetic, not all policies.
+Post-freeze stress only: 1792 misrouted H pairs of 14400 on 60 additional rational rays; not a prior or a fitted score
+PASS

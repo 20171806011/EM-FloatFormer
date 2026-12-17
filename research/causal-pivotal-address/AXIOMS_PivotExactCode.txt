@@ -1,0 +1,5 @@
+'Pivotal.inj_size' depends on axioms: [propext, Quot.sound]
+'Pivotal.implied_address' depends on axioms: [propext]
+'Pivotal.distinct_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.word_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pivotal.factored_size' depends on axioms: [propext, Quot.sound]

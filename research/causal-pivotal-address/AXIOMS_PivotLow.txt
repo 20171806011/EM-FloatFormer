@@ -1,0 +1,5 @@
+'Pivotal.xcancel' depends on axioms: [propext, Quot.sound]
+'Pivotal.xcLeft' depends on axioms: [propext, Quot.sound]
+'Pivotal.pair_sum' depends on axioms: [propext, Quot.sound]
+'Pivotal.two_rows' depends on axioms: [propext, Quot.sound]
+'Pivotal.low_sparse' depends on axioms: [propext, Quot.sound]

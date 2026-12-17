@@ -1,0 +1,4 @@
+'Nine.early' depends on axioms: [propext, Quot.sound]
+'Nine.prefix_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.last_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nine.legal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

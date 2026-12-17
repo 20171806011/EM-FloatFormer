@@ -1,0 +1,4185 @@
+{
+  "grid": [
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "3/16",
+      "loss": "1/2",
+      "numerator": 32,
+      "pass": false,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "0",
+      "loss": "5/16",
+      "numerator": 20,
+      "pass": true,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "0",
+      "loss": "5/16",
+      "numerator": 20,
+      "pass": true,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "0",
+      "loss": "5/16",
+      "numerator": 20,
+      "pass": true,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "3/16",
+      "loss": "1/2",
+      "numerator": 32,
+      "pass": false,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "0",
+      "loss": "5/16",
+      "numerator": 20,
+      "pass": true,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "0",
+      "loss": "5/16",
+      "numerator": 20,
+      "pass": true,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "0",
+      "loss": "5/16",
+      "numerator": 20,
+      "pass": true,
+      "prefix_tables": 1,
+      "tables": [
+        [
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "45/128",
+      "loss": "1/2",
+      "numerator": 256,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "45/128",
+      "loss": "1/2",
+      "numerator": 256,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "21/256",
+      "loss": "59/256",
+      "numerator": 118,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "9/128",
+      "loss": "7/32",
+      "numerator": 112,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "45/128",
+      "loss": "1/2",
+      "numerator": 256,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 3,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "45/128",
+      "loss": "1/2",
+      "numerator": 256,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "5/16",
+      "numerator": 160,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "21/256",
+      "loss": "59/256",
+      "numerator": 118,
+      "pass": false,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "0",
+      "loss": "19/128",
+      "numerator": 76,
+      "pass": true,
+      "prefix_tables": 12,
+      "tables": [
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "105/1024",
+      "loss": "59/256",
+      "numerator": 944,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "93/1024",
+      "loss": "7/32",
+      "numerator": 896,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "105/1024",
+      "loss": "59/256",
+      "numerator": 944,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "93/1024",
+      "loss": "7/32",
+      "numerator": 896,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "105/1024",
+      "loss": "59/256",
+      "numerator": 944,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "93/1024",
+      "loss": "7/32",
+      "numerator": 896,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 576,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "299/1024",
+      "numerator": 1196,
+      "pass": false,
+      "prefix_tables": 576,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "21/256",
+      "loss": "215/1024",
+      "numerator": 860,
+      "pass": false,
+      "prefix_tables": 576,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "63/1024",
+      "loss": "97/512",
+      "numerator": 776,
+      "pass": false,
+      "prefix_tables": 576,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 2916,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "147/1024",
+      "loss": "139/512",
+      "numerator": 1112,
+      "pass": false,
+      "prefix_tables": 2916,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "147/2048",
+      "loss": "409/2048",
+      "numerator": 818,
+      "pass": false,
+      "prefix_tables": 2916,
+      "tables": [
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/1024",
+      "loss": "19/128",
+      "numerator": 608,
+      "pass": false,
+      "prefix_tables": 2916,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 9216,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "147/1024",
+      "loss": "139/512",
+      "numerator": 1112,
+      "pass": false,
+      "prefix_tables": 9216,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "147/2048",
+      "loss": "409/2048",
+      "numerator": 818,
+      "pass": false,
+      "prefix_tables": 9216,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            1,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "active": false,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/1024",
+      "loss": "19/128",
+      "numerator": 608,
+      "pass": false,
+      "prefix_tables": 9216,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            2,
+            3,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 9,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        1,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "105/1024",
+      "loss": "59/256",
+      "numerator": 944,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/1024",
+      "loss": "19/128",
+      "numerator": 608,
+      "pass": false,
+      "prefix_tables": 36,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "105/1024",
+      "loss": "59/256",
+      "numerator": 944,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/1024",
+      "loss": "19/128",
+      "numerator": 608,
+      "pass": false,
+      "prefix_tables": 81,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "105/1024",
+      "loss": "59/256",
+      "numerator": 944,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/1024",
+      "loss": "19/128",
+      "numerator": 608,
+      "pass": false,
+      "prefix_tables": 144,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            3,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        1,
+        4,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 108,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 108,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 108,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "189/1024",
+      "loss": "5/16",
+      "numerator": 1280,
+      "pass": false,
+      "prefix_tables": 108,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 1728,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "21/128",
+      "loss": "299/1024",
+      "numerator": 1196,
+      "pass": false,
+      "prefix_tables": 1728,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "21/256",
+      "loss": "215/1024",
+      "numerator": 860,
+      "pass": false,
+      "prefix_tables": 1728,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "21/1024",
+      "loss": "19/128",
+      "numerator": 608,
+      "pass": false,
+      "prefix_tables": 1728,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 8748,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "147/1024",
+      "loss": "139/512",
+      "numerator": 1112,
+      "pass": false,
+      "prefix_tables": 8748,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "147/2048",
+      "loss": "409/2048",
+      "numerator": 818,
+      "pass": false,
+      "prefix_tables": 8748,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "0",
+      "loss": "131/1024",
+      "numerator": 524,
+      "pass": true,
+      "prefix_tables": 8748,
+      "tables": [
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            2,
+            3
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0
+      ],
+      "excess": "381/1024",
+      "loss": "1/2",
+      "numerator": 2048,
+      "pass": false,
+      "prefix_tables": 27648,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        3
+      ],
+      "excess": "147/1024",
+      "loss": "139/512",
+      "numerator": 1112,
+      "pass": false,
+      "prefix_tables": 27648,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        3
+      ],
+      "excess": "147/2048",
+      "loss": "409/2048",
+      "numerator": 818,
+      "pass": false,
+      "prefix_tables": 27648,
+      "tables": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "active": true,
+      "decode": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "excess": "0",
+      "loss": "131/1024",
+      "numerator": 524,
+      "pass": true,
+      "prefix_tables": 27648,
+      "tables": [
+        [
+          [
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            2,
+            3,
+            0,
+            0
+          ]
+        ]
+      ],
+      "widths": [
+        2,
+        4,
+        4
+      ]
+    }
+  ],
+  "risk_zero_reads": "1/2"
+}

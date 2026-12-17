@@ -1,0 +1,7 @@
+'Rotor.change_bound' depends on axioms: [propext, Quot.sound]
+'Rotor.act_bound' depends on axioms: [propext, Quot.sound]
+'Rotor.cancel_code' depends on axioms: [propext, Quot.sound]
+'Rotor.pushed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.pushed_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.pushed_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.fixed_origin' depends on axioms: [propext, Classical.choice, Quot.sound]

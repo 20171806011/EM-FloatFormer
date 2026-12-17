@@ -1,0 +1,486 @@
+{
+  "additional_mode_region_policy_checks": 514,
+  "arithmetic": "exact integers and fractions; no floats",
+  "audit": [
+    {
+      "e": "1/20",
+      "p": "1/9",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/20",
+      "p": "1/8",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/20",
+      "p": "1/6",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/20",
+      "p": "7/16",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 9
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 7
+        }
+      }
+    },
+    {
+      "e": "1/4",
+      "p": "1/9",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/4",
+      "p": "1/8",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/4",
+      "p": "1/6",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 143,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 123,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/4",
+      "p": "7/16",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 8
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 6
+        }
+      }
+    },
+    {
+      "e": "1/2",
+      "p": "1/9",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 146,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 126,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/2",
+      "p": "1/8",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 146,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 126,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/2",
+      "p": "1/6",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 146,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 126,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "1/2",
+      "p": "7/16",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 146,
+          "tree_count": 11666,
+          "undominated": 8
+        },
+        "reserve": {
+          "distinct": 126,
+          "tree_count": 3986,
+          "undominated": 6
+        }
+      }
+    },
+    {
+      "e": "9/10",
+      "p": "1/9",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "9/10",
+      "p": "1/8",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "9/10",
+      "p": "1/6",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 7
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 5
+        }
+      }
+    },
+    {
+      "e": "9/10",
+      "p": "7/16",
+      "timings": {
+        "batch": {
+          "distinct": 37,
+          "tree_count": 2066,
+          "undominated": 5
+        },
+        "feedback": {
+          "distinct": 153,
+          "tree_count": 11666,
+          "undominated": 8
+        },
+        "reserve": {
+          "distinct": 133,
+          "tree_count": 3986,
+          "undominated": 6
+        }
+      }
+    }
+  ],
+  "illustration": {
+    "A": "7/32",
+    "U": "9/200",
+    "law": [
+      "1/4",
+      "1/8"
+    ],
+    "slope": "9/122",
+    "switch": [
+      "9/25",
+      "21/37",
+      "21/37"
+    ],
+    "theta": "9/296",
+    "witnesses": {
+      "batch,rho=1,lambda=1/2": {
+        "dual_alpha": "1/2",
+        "dual_beta": "0",
+        "gain_F": "9/128",
+        "gain_S": "0",
+        "paid_reads_each_history": "2",
+        "reference_probability": "0",
+        "retry_probability": "1",
+        "risk": "47/256"
+      },
+      "batch,rho=1/2,lambda=1": {
+        "dual_alpha": "21/37",
+        "dual_beta": "9/296",
+        "gain_F": "9/592",
+        "gain_S": "9/592",
+        "paid_reads_each_history": "3/2",
+        "reference_probability": "6/37",
+        "retry_probability": "25/74",
+        "risk": "241/1184"
+      },
+      "feedback,rho=1,lambda=1/2": {
+        "dual_alpha": "9/25",
+        "dual_beta": "0",
+        "gain_F": "9/200",
+        "gain_S": "9/200",
+        "paid_reads_each_history": "161/100",
+        "reference_probability": "12/25",
+        "retry_probability": "1",
+        "risk": "139/800"
+      },
+      "feedback,rho=1/2,lambda=1": {
+        "dual_alpha": "45/61",
+        "dual_beta": "9/122",
+        "gain_F": "9/244",
+        "gain_S": "9/244",
+        "paid_reads_each_history": "3/2",
+        "reference_probability": "24/61",
+        "retry_probability": "50/61",
+        "risk": "355/1952"
+      },
+      "reserve,rho=1,lambda=1/2": {
+        "dual_alpha": "1/2",
+        "dual_beta": "0",
+        "gain_F": "9/128",
+        "gain_S": "0",
+        "paid_reads_each_history": "5/4",
+        "reference_probability": "0",
+        "retry_probability": "1",
+        "risk": "47/256"
+      },
+      "reserve,rho=1/2,lambda=1": {
+        "dual_alpha": "21/37",
+        "dual_beta": "0",
+        "gain_F": "9/296",
+        "gain_S": "9/296",
+        "paid_reads_each_history": "209/148",
+        "reference_probability": "12/37",
+        "retry_probability": "25/37",
+        "risk": "223/1184"
+      }
+    }
+  },
+  "law_count": 16,
+  "memory_triple": {
+    "batch": {
+      "errors": [
+        "137/708",
+        "241/1184",
+        "15/64"
+      ],
+      "hard_zero_based": [
+        0,
+        1,
+        2
+      ],
+      "minimizers_up_to_naming": 1,
+      "minimum_old_names": 8,
+      "partitions_checked": 4140
+    },
+    "feedback": {
+      "errors": [
+        "421/2424",
+        "355/1952",
+        "5/24"
+      ],
+      "hard_zero_based": [
+        2
+      ],
+      "minimizers_up_to_naming": 1,
+      "minimum_old_names": 2,
+      "partitions_checked": 4140
+    },
+    "reserve": {
+      "errors": [
+        "253/1416",
+        "223/1184",
+        "7/32"
+      ],
+      "hard_zero_based": [
+        1,
+        2
+      ],
+      "minimizers_up_to_naming": 1,
+      "minimum_old_names": 4,
+      "partitions_checked": 4140
+    }
+  },
+  "mode": "synthetic analytical model; no measurements",
+  "pointwise_primal_and_pair_dual_checks": 1890,
+  "status": "PASS",
+  "test_mode_checks": 48,
+  "test_mode_examples": {
+    "1": {
+      "dual_weight_on_F": "32/53",
+      "equal_prior_error": "257/1024",
+      "minimax_error": "257/848"
+    },
+    "1/2": {
+      "dual_weight_on_F": "53/95",
+      "equal_prior_error": "769/2048",
+      "minimax_error": "593/1520"
+    }
+  },
+  "tree_count_per_law": {
+    "batch": 2066,
+    "feedback": 11666,
+    "reserve": 3986
+  },
+  "unique_feedback_tree_instances": 186656
+}

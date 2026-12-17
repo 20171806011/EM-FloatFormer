@@ -1,0 +1,51 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Suffix.lean 97ca2360501c2dbb41008060e80f23ecf816978c0a499d3c27f3747496ea2bec
+lean -j1 --trust=0 -DwarningAsError=true -o Suffix.olean Suffix.lean exit 0
+Ports.lean 5deb27b59f47f22e9726e04301206c5f32d8393f29311fd517627122571f22ef
+lean -j1 --trust=0 -DwarningAsError=true -o Ports.olean Ports.lean exit 0
+Witness.lean 22f23b60c9cbe84c39888e13c07c5ef2bc63e5e85e6c124837dadde103f4714c
+lean -j1 --trust=0 -DwarningAsError=true -o Witness.olean Witness.lean exit 0
+named declarations 31
+lean -j1 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'SerialPulse.pulse_prefix' depends on axioms: [propext]
+'SerialPulse.image_agrees_succ' depends on axioms: [propext]
+'SerialPulse.level_zero' does not depend on any axioms
+'SerialPulse.union_agrees' does not depend on any axioms
+'SerialPulse.full_agreement_singleton' depends on axioms: [propext]
+'SerialPulse.union_spent' does not depend on any axioms
+'SerialPulse.plus_exact' depends on axioms: [propext, Quot.sound]
+'SerialPulse.attained_max_merges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialPulse.one_receipt_cannot_restore_two_old_bits' depends on axioms: [propext]
+'SerialPulse.bounded_prefix' depends on axioms: [propext, Quot.sound]
+'SerialPulse.route_sound' depends on axioms: [propext]
+'SerialPulse.pulse_sound' depends on axioms: [propext, Quot.sound]
+'SerialPulse.charged_route' depends on axioms: [propext, Quot.sound]
+'SerialPulse.terminal_known' depends on axioms: [propext, Quot.sound]
+'SerialPulse.path_sound' depends on axioms: [propext, Quot.sound]
+'SerialPulse.terminal_path_sound' depends on axioms: [propext, Quot.sound]
+'SerialPulse.one_credit_cut_lower' depends on axioms: [propext, Quot.sound]
+'SerialPulse.share_requires_worst_credit' depends on axioms: [propext, Quot.sound]
+'SerialPulse.avoid_two_fails' depends on axioms: [propext]
+'SerialPulse.loop_requires_target' depends on axioms: [propext]
+'SerialPulse.two_cycle_hit' depends on axioms: [propext]
+'SerialPulse.one_of_two_charged' depends on axioms: [propext, Quot.sound]
+'SerialPulse.four_cycle_two_hits' depends on axioms: [propext, Quot.sound]
+'SerialPulse.three_path_hit' depends on axioms: [propext]
+'SerialPulse.three_bit_terminal_lower' depends on axioms: [propext, Quot.sound]
+'SerialPulse.three_bit_one_credit_ge_six' depends on axioms: [propext, Quot.sound]
+'SerialPulse.three_bit_width_table' does not depend on any axioms
+'SerialPulse.three_bit_no_branch_channel' does not depend on any axioms
+'SerialPulse.three_bit_spend_reset_falsifies' does not depend on any axioms
+'SerialPulse.mixed_spent_at_one_label' depends on axioms: [propext]
+'SerialPulse.two_bit_asymmetric_shared_budget' does not depend on any axioms
+leanchecker -v Suffix exit 0
+leanchecker -v Ports exit 0
+leanchecker -v Witness exit 0
+Combined.lean 9f77300a364cb4d82e24036b42bac87261ed234ae51b935879e832d8e95e34ca
+lean -j1 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

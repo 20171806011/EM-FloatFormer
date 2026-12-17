@@ -1,0 +1,55 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Sharp.lean 307ef8c7ea55ebe9c662a191271086719ce3cdfb2886065b22e90c3d2f4a2fe7
+lean -j2 --trust=0 -DwarningAsError=true -o Sharp.olean Sharp.lean exit 0
+Marked.lean bd04e38a7069c665b2e65652cdb64b5cd5f58f719b35b19b2f7e659b84b3acef
+lean -j2 --trust=0 -DwarningAsError=true -o Marked.olean Marked.lean exit 0
+named theorems 40
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'PairReset.square_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.mix_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.mix_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.variance_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.imbalance_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.visible_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.visible_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.product_sensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.avg_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.avg_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.avg_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.nominal_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.sharp_construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.sharp_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.endpoint_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.ambiguous_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.strong_apparent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.radial_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.residual_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.group_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.positive_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.sign_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.matched_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.fair_at_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.above_false_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.below_false_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.at_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.at_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.cap_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.cap_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.imperfect_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.bin_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.bin_rising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.capped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.bin_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairReset.gate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Sharp exit 0
+leanchecker -v Marked exit 0
+leanchecker --fresh -v Sharp exit 0
+leanchecker --fresh -v Marked exit 0
+PASS

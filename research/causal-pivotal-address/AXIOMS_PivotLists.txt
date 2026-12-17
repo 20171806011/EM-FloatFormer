@@ -1,0 +1,5 @@
+'Pivotal.atMostOne' depends on axioms: [propext, Quot.sound]
+'Pivotal.hit_cap' depends on axioms: [propext, Quot.sound]
+'Pivotal.hit_witness' depends on axioms: [propext, Quot.sound]
+'Pivotal.triangle_hits' depends on axioms: [propext, Quot.sound]
+'Pivotal.one_list' depends on axioms: [propext, Quot.sound]

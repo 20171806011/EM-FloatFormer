@@ -1,0 +1,5 @@
+'OrbitU.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.first_half' depends on axioms: [propext, Quot.sound]
+'OrbitU.second_half' depends on axioms: [propext, Quot.sound]
+'OrbitU.pow_shape' depends on axioms: [propext, Quot.sound]
+'OrbitU.closing_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]

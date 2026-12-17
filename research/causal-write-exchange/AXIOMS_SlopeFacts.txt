@@ -1,0 +1,6 @@
+'Switching.pivot' does not depend on any axioms
+'Switching.compensated' does not depend on any axioms
+'Switching.room_le' does not depend on any axioms
+'Switching.pivot_power' depends on axioms: [propext, Quot.sound]
+'Switching.narrow_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.ratio_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]

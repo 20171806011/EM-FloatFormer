@@ -1,0 +1,3 @@
+physical: 97155 rational pairs, 390 matched stopping histograms, 24003 same-extension witnesses; 10000 address codes
+verification horizons: 378968 binary finite-controller replay obligations, 25 sharp first-breach cases
+strictly noisy probe: 20480 complete rows; 4 shared libraries; fixed target 3/1024, good/bad 189/65536/195/65536

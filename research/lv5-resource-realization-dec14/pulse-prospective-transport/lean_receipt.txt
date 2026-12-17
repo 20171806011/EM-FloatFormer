@@ -1,0 +1,39 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PulseMoments 7 b445b329cd9d57356085e69910edc64e920c2effa7bde4f8cfd8930580d75fbd
+lean -j1 --trust=0 -DwarningAsError=true -o PulseMoments.olean PulseMoments.lean exit 0
+Tube 9 fb0114805696c44ee3aa84a1fc97c90baa9d1a562f39c83c90681adecc8657da
+lean -j1 --trust=0 -DwarningAsError=true -o Tube.olean Tube.lean exit 0
+Exposure 6 bc3a3e32fe35b966a8a6d6edc283bbea56ee260dfa46dfca19fc41b6a8e46b15
+lean -j1 --trust=0 -DwarningAsError=true -o Exposure.olean Exposure.lean exit 0
+22 named theorems
+lean -j1 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'PulseTransport.anchors_sum' depends on axioms: [propext, Quot.sound]
+'PulseTransport.anchors_difference' depends on axioms: [propext, Quot.sound]
+'PulseTransport.two_old_flag_contrast' depends on axioms: [propext, Quot.sound]
+'PulseTransport.two_anchors_identify' depends on axioms: [propext, Quot.sound]
+'PulseTransport.erased_old_anchor' depends on axioms: [propext, Quot.sound]
+'PulseTransport.old_link_falsifies_reset' depends on axioms: [propext, Quot.sound]
+'PulseTransport.optional_flag_erasure' depends on axioms: [propext]
+'PulseTransport.within_symm' does not depend on any axioms
+'PulseTransport.within_add' depends on axioms: [propext, Quot.sound]
+'PulseTransport.tube_suffices' depends on axioms: [propext, Quot.sound]
+'PulseTransport.gap_impossible' depends on axioms: [propext, Quot.sound]
+'PulseTransport.translate_good' depends on axioms: [propext, Quot.sound]
+'PulseTransport.translate_bad_endpoint' depends on axioms: [propext, Quot.sound]
+'PulseTransport.cut_common' depends on axioms: [propext, Quot.sound]
+'PulseTransport.numeric_nominal_gaps' does not depend on any axioms
+'PulseTransport.rough_contraction' depends on axioms: [propext, Quot.sound]
+'PulseTransport.completion_nonzero' depends on axioms: [propext]
+'PulseTransport.fixed_word_one' depends on axioms: [propext]
+'PulseTransport.count_mask_power' depends on axioms: [propext]
+'PulseTransport.missing_sign_cancel' depends on axioms: [propext, Quot.sound]
+'PulseTransport.missed_shift_same_view' depends on axioms: [propext, Quot.sound]
+'PulseTransport.rare_with_one_optional_flag' depends on axioms: [propext]
+leanchecker -v PulseMoments exit 0
+leanchecker -v Tube exit 0
+leanchecker -v Exposure exit 0
+leanchecker --fresh -v Exposure exit 0
+PASS

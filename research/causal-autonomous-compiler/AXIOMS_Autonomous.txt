@@ -1,0 +1,5 @@
+'Rotor.writer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.reader_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rotor.compile_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]

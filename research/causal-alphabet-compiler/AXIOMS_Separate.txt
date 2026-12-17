@@ -1,0 +1,6 @@
+'Bridge.pent_spin' depends on axioms: [propext, Quot.sound]
+'Bridge.spin_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.orbit_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.seven_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.seven_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridge.three_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

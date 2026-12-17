@@ -1,0 +1,4 @@
+Controlled proper projections, including both targets and all hidden beacons: 50 exact equality checks; 4049920 integer path contributions.
+Noisy beacon posterior: all 54 explicit route budgets, R=2..10.
+Canonical residual cards: 1260 per-route fiber checks; depth up to 9
+Orbit-closed deterministic covers: 24 tables, 32196 exact transitions preserve distortion.

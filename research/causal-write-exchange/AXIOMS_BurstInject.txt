@@ -1,0 +1,5 @@
+'Switching.separate_burst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.exact_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Switching.ball_size' depends on axioms: [propext, Quot.sound]
+'Switching.ball_misses' depends on axioms: [propext, Quot.sound]
+'Switching.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

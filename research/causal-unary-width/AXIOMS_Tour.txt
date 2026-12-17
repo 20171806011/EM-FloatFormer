@@ -1,0 +1,7 @@
+'OrbitU.adjacent_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitU.reverse_route' depends on axioms: [propext, Quot.sound]
+'OrbitU.face_ne' depends on axioms: [propext]
+'OrbitU.face_inv' depends on axioms: [propext, Quot.sound]
+'OrbitU.face_sparse' depends on axioms: [propext]
+'OrbitU.across' depends on axioms: [propext]
+'OrbitU.splice_route' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,96 @@
+{
+  "adaptive_moment_rollout": {
+    "gates": 6,
+    "matched_conditional_paths": 324,
+    "ports": 3,
+    "stages": 3
+  },
+  "cut_condition": {
+    "balanced": "1/3",
+    "bessel_checks": 108,
+    "fair": "1/2",
+    "joint_gaps": [
+      [
+        2,
+        1,
+        "3/16"
+      ],
+      [
+        2,
+        2,
+        "0"
+      ],
+      [
+        4,
+        1,
+        "9/32"
+      ],
+      [
+        4,
+        2,
+        "3/16"
+      ],
+      [
+        4,
+        4,
+        "0"
+      ],
+      [
+        8,
+        1,
+        "21/64"
+      ],
+      [
+        8,
+        2,
+        "9/32"
+      ],
+      [
+        8,
+        4,
+        "3/16"
+      ],
+      [
+        8,
+        8,
+        "0"
+      ]
+    ]
+  },
+  "digital_witness": {
+    "adc_bins": 8,
+    "gain": "151/16384",
+    "immutable_old_labels": 4,
+    "private_encoder_bits": 4,
+    "read_probability": "1/2",
+    "records_queries": 24,
+    "risk": "4105/16384",
+    "second_stage_labels": 2,
+    "sensor_only": "133/512"
+  },
+  "frontier_checks": [
+    {
+      "dual_equalities": 1,
+      "dual_slope": "0",
+      "first_gates": 6561,
+      "optimum": "17/64",
+      "r": 1
+    },
+    {
+      "dual_equalities": 2,
+      "dual_slope": "9/256",
+      "first_gates": 65536,
+      "optimum": "133/512",
+      "r": 2
+    }
+  ],
+  "stratified_rounding": {
+    "max_prefix_discrepancy": "201962113/201967480",
+    "roundings": 455,
+    "variation_tests": 2639
+  },
+  "weak_cue_sweep": {
+    "exact_player_checks": 3456,
+    "min_tested_gain_over_margin_squared": "81892373/878906250"
+  }
+}

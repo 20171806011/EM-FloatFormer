@@ -1,0 +1,43 @@
+lean db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00
+leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+lean --version exit 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Tape.lean faa25c8f05f67f8d2a79c0bc3fb6a23eed3ec184085e29bb96a455f150f5514c
+lean -j2 --trust=0 -DwarningAsError=true -o Tape.olean Tape.lean exit 0
+Pinning.lean 091aaa895e24b4701ce0bd1cc2490833344513682bf9a78ba92e28b6f776ee71
+lean -j2 --trust=0 -DwarningAsError=true -o Pinning.olean Pinning.lean exit 0
+named declarations 26
+lean -j2 --trust=0 -DwarningAsError=true Audit.lean exit 0
+'Tape.bill_cons' depends on axioms: [propext]
+'Tape.bill_zero' depends on axioms: [propext, Quot.sound]
+'Tape.bill_add' depends on axioms: [propext, Quot.sound]
+'Tape.bill_sub' depends on axioms: [propext, Quot.sound]
+'Tape.bill_scale' depends on axioms: [propext]
+'Tape.bill_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.bill_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.charge_nil' depends on axioms: [propext, Quot.sound]
+'Tape.charge_cons' depends on axioms: [propext, Quot.sound]
+'Tape.charge_append' depends on axioms: [propext, Quot.sound]
+'Tape.tick_chain' depends on axioms: [propext, Quot.sound]
+'Tape.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.start_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.debit_out' depends on axioms: [propext]
+'Tape.debit_in' depends on axioms: [propext]
+'Tape.atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.stair_tags' depends on axioms: [propext, Quot.sound]
+'Tape.stairs_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.all_weighted_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.complementary_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.pinned_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tape.pinned_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker -v Tape exit 0
+leanchecker -v Pinning exit 0
+Combined.lean 18dfda40e6ff2856ea591e1c62efdc8bf0a712767e15e35b1e52ba52cde88808
+lean -j2 --trust=0 -DwarningAsError=true -o Combined.olean Combined.lean exit 0
+leanchecker -v Combined exit 0
+leanchecker --fresh -v Combined exit 0
+PASS

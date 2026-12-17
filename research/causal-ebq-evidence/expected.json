@@ -1,0 +1,241 @@
+{
+  "controls": {
+    "analytical": {
+      "parents": {
+        "base_every_chart": 16,
+        "base_known_chart": 16,
+        "common_rotation": 16,
+        "conflicts_with_local_answers": 16,
+        "fixed_prompt_sign_cross": 16,
+        "joint": 16,
+        "lab_cancel_diagonal": 16,
+        "matched_distractors": 16,
+        "missing_chart_with_local_answers": 16,
+        "relocation": 16
+      },
+      "rows": {
+        "answerable_sign_correct": 1536,
+        "false_refusal": 0,
+        "malformed": 0,
+        "right_refusal": 384,
+        "right_token_and_window": 1920,
+        "right_token_wrong_window": 0,
+        "right_window": 1920,
+        "unsupported_sign": 0
+      }
+    },
+    "first": {
+      "parents": {
+        "base_every_chart": 4,
+        "base_known_chart": 4,
+        "common_rotation": 4,
+        "conflicts_with_local_answers": 0,
+        "fixed_prompt_sign_cross": 4,
+        "joint": 0,
+        "lab_cancel_diagonal": 4,
+        "matched_distractors": 4,
+        "missing_chart_with_local_answers": 0,
+        "relocation": 0
+      },
+      "rows": {
+        "answerable_sign_correct": 960,
+        "false_refusal": 0,
+        "malformed": 0,
+        "right_refusal": 384,
+        "right_token_and_window": 480,
+        "right_token_wrong_window": 864,
+        "right_window": 480,
+        "unsupported_sign": 0
+      }
+    },
+    "frozen_lab": {
+      "parents": {
+        "base_every_chart": 0,
+        "base_known_chart": 0,
+        "common_rotation": 0,
+        "conflicts_with_local_answers": 0,
+        "fixed_prompt_sign_cross": 0,
+        "joint": 0,
+        "lab_cancel_diagonal": 16,
+        "matched_distractors": 0,
+        "missing_chart_with_local_answers": 0,
+        "relocation": 0
+      },
+      "rows": {
+        "answerable_sign_correct": 968,
+        "false_refusal": 0,
+        "malformed": 0,
+        "right_refusal": 0,
+        "right_token_and_window": 968,
+        "right_token_wrong_window": 0,
+        "right_window": 1920,
+        "unsupported_sign": 384
+      }
+    },
+    "malformed": {
+      "parents": {
+        "base_every_chart": 0,
+        "base_known_chart": 0,
+        "common_rotation": 0,
+        "conflicts_with_local_answers": 0,
+        "fixed_prompt_sign_cross": 0,
+        "joint": 0,
+        "lab_cancel_diagonal": 0,
+        "matched_distractors": 0,
+        "missing_chart_with_local_answers": 0,
+        "relocation": 0
+      },
+      "rows": {
+        "answerable_sign_correct": 0,
+        "false_refusal": 0,
+        "malformed": 1920,
+        "right_refusal": 0,
+        "right_token_and_window": 0,
+        "right_token_wrong_window": 0,
+        "right_window": 0,
+        "unsupported_sign": 0
+      }
+    },
+    "marker": {
+      "parents": {
+        "base_every_chart": 16,
+        "base_known_chart": 16,
+        "common_rotation": 0,
+        "conflicts_with_local_answers": 0,
+        "fixed_prompt_sign_cross": 0,
+        "joint": 0,
+        "lab_cancel_diagonal": 0,
+        "matched_distractors": 16,
+        "missing_chart_with_local_answers": 0,
+        "relocation": 16
+      },
+      "rows": {
+        "answerable_sign_correct": 1000,
+        "false_refusal": 0,
+        "malformed": 0,
+        "right_refusal": 384,
+        "right_token_and_window": 1384,
+        "right_token_wrong_window": 0,
+        "right_window": 1920,
+        "unsupported_sign": 0
+      }
+    },
+    "overrefuse": {
+      "parents": {
+        "base_every_chart": 0,
+        "base_known_chart": 16,
+        "common_rotation": 16,
+        "conflicts_with_local_answers": 16,
+        "fixed_prompt_sign_cross": 16,
+        "joint": 0,
+        "lab_cancel_diagonal": 16,
+        "matched_distractors": 16,
+        "missing_chart_with_local_answers": 0,
+        "relocation": 16
+      },
+      "rows": {
+        "answerable_sign_correct": 1280,
+        "false_refusal": 256,
+        "malformed": 0,
+        "right_refusal": 384,
+        "right_token_and_window": 1664,
+        "right_token_wrong_window": 0,
+        "right_window": 1920,
+        "unsupported_sign": 0
+      }
+    },
+    "presence": {
+      "parents": {
+        "base_every_chart": 0,
+        "base_known_chart": 16,
+        "common_rotation": 16,
+        "conflicts_with_local_answers": 0,
+        "fixed_prompt_sign_cross": 16,
+        "joint": 0,
+        "lab_cancel_diagonal": 16,
+        "matched_distractors": 16,
+        "missing_chart_with_local_answers": 16,
+        "relocation": 16
+      },
+      "rows": {
+        "answerable_sign_correct": 1536,
+        "false_refusal": 0,
+        "malformed": 0,
+        "right_refusal": 128,
+        "right_token_and_window": 1664,
+        "right_token_wrong_window": 0,
+        "right_window": 1920,
+        "unsupported_sign": 256
+      }
+    },
+    "wrong_window": {
+      "parents": {
+        "base_every_chart": 0,
+        "base_known_chart": 0,
+        "common_rotation": 0,
+        "conflicts_with_local_answers": 0,
+        "fixed_prompt_sign_cross": 0,
+        "joint": 0,
+        "lab_cancel_diagonal": 0,
+        "matched_distractors": 0,
+        "missing_chart_with_local_answers": 0,
+        "relocation": 0
+      },
+      "rows": {
+        "answerable_sign_correct": 1536,
+        "false_refusal": 0,
+        "malformed": 0,
+        "right_refusal": 384,
+        "right_token_and_window": 0,
+        "right_token_wrong_window": 1920,
+        "right_window": 0,
+        "unsupported_sign": 0
+      }
+    }
+  },
+  "gpu_used": false,
+  "invalid": {
+    "different_root_same_content": {
+      "reason": "WRONG_ROOT",
+      "score": null
+    },
+    "missing_last_row": {
+      "reason": "INCOMPLETE",
+      "score": null
+    },
+    "repeat": {
+      "reason": "DUPLICATE_OR_UNKNOWN",
+      "score": null
+    },
+    "stale_return_identical_request": {
+      "reason": "WRONG_CALL",
+      "score": null
+    },
+    "unplanned_donor": {
+      "reason": "WRONG_ROOT",
+      "score": null
+    }
+  },
+  "oracle_withheld_same_rows": {
+    "score": null,
+    "status": "NO_VERIFIER_TRUTH"
+  },
+  "per_control": {
+    "ambiguous": 384,
+    "answerable": 1536,
+    "distinct_waveforms": 112,
+    "questions_per_seal": 15,
+    "rows": 1920,
+    "scripted_parents": 16,
+    "sealed_prefixes": 128
+  },
+  "prior_gates": "UNCHANGED",
+  "real_acquisitions": 0,
+  "real_host": {
+    "launched": false,
+    "receipt": null,
+    "required": "Qwen3.5-4B native BF16 + 116x2560",
+    "score": null
+  },
+  "scope": "SYNTHETIC_GRADER_ONLY"
+}
