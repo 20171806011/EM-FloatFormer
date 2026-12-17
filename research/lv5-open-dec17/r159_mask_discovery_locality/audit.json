@@ -1,0 +1,222 @@
+{
+  "fixtures": [
+    {
+      "d": 1,
+      "paid_prefix": 0,
+      "queries": 8,
+      "one_read_exact": 2,
+      "two_read_lower": 1,
+      "two_read_constructed": 3
+    },
+    {
+      "d": 1,
+      "paid_prefix": 1,
+      "queries": 8,
+      "one_read_exact": 1,
+      "two_read_lower": 1,
+      "two_read_constructed": 1
+    },
+    {
+      "d": 2,
+      "paid_prefix": 0,
+      "queries": 32,
+      "one_read_exact": 4,
+      "two_read_lower": 2,
+      "two_read_constructed": 4
+    },
+    {
+      "d": 2,
+      "paid_prefix": 1,
+      "queries": 32,
+      "one_read_exact": 2,
+      "two_read_lower": 1,
+      "two_read_constructed": 3
+    },
+    {
+      "d": 2,
+      "paid_prefix": 2,
+      "queries": 32,
+      "one_read_exact": 1,
+      "two_read_lower": 1,
+      "two_read_constructed": 1
+    },
+    {
+      "d": 3,
+      "paid_prefix": 0,
+      "queries": 128,
+      "one_read_exact": 8,
+      "two_read_lower": 4,
+      "two_read_constructed": 6
+    },
+    {
+      "d": 3,
+      "paid_prefix": 1,
+      "queries": 128,
+      "one_read_exact": 4,
+      "two_read_lower": 2,
+      "two_read_constructed": 4
+    },
+    {
+      "d": 3,
+      "paid_prefix": 2,
+      "queries": 128,
+      "one_read_exact": 2,
+      "two_read_lower": 1,
+      "two_read_constructed": 3
+    },
+    {
+      "d": 3,
+      "paid_prefix": 3,
+      "queries": 128,
+      "one_read_exact": 1,
+      "two_read_lower": 1,
+      "two_read_constructed": 1
+    },
+    {
+      "d": 4,
+      "paid_prefix": 0,
+      "queries": 512,
+      "one_read_exact": 16,
+      "two_read_lower": 5,
+      "two_read_constructed": 8
+    },
+    {
+      "d": 4,
+      "paid_prefix": 1,
+      "queries": 512,
+      "one_read_exact": 8,
+      "two_read_lower": 4,
+      "two_read_constructed": 6
+    },
+    {
+      "d": 4,
+      "paid_prefix": 2,
+      "queries": 512,
+      "one_read_exact": 4,
+      "two_read_lower": 2,
+      "two_read_constructed": 4
+    },
+    {
+      "d": 4,
+      "paid_prefix": 3,
+      "queries": 512,
+      "one_read_exact": 2,
+      "two_read_lower": 1,
+      "two_read_constructed": 3
+    },
+    {
+      "d": 4,
+      "paid_prefix": 4,
+      "queries": 512,
+      "one_read_exact": 1,
+      "two_read_lower": 1,
+      "two_read_constructed": 1
+    },
+    {
+      "d": 5,
+      "paid_prefix": 0,
+      "queries": 2048,
+      "one_read_exact": 32,
+      "two_read_lower": 8,
+      "two_read_constructed": 12
+    },
+    {
+      "d": 5,
+      "paid_prefix": 1,
+      "queries": 2048,
+      "one_read_exact": 16,
+      "two_read_lower": 5,
+      "two_read_constructed": 8
+    },
+    {
+      "d": 5,
+      "paid_prefix": 2,
+      "queries": 2048,
+      "one_read_exact": 8,
+      "two_read_lower": 4,
+      "two_read_constructed": 6
+    },
+    {
+      "d": 5,
+      "paid_prefix": 3,
+      "queries": 2048,
+      "one_read_exact": 4,
+      "two_read_lower": 2,
+      "two_read_constructed": 4
+    },
+    {
+      "d": 5,
+      "paid_prefix": 4,
+      "queries": 2048,
+      "one_read_exact": 2,
+      "two_read_lower": 1,
+      "two_read_constructed": 3
+    },
+    {
+      "d": 5,
+      "paid_prefix": 5,
+      "queries": 2048,
+      "one_read_exact": 1,
+      "two_read_lower": 1,
+      "two_read_constructed": 1
+    },
+    {
+      "d": 6,
+      "paid_prefix": 0,
+      "queries": 8192,
+      "one_read_exact": 64,
+      "two_read_lower": 11,
+      "two_read_constructed": 16
+    },
+    {
+      "d": 6,
+      "paid_prefix": 1,
+      "queries": 8192,
+      "one_read_exact": 32,
+      "two_read_lower": 8,
+      "two_read_constructed": 12
+    },
+    {
+      "d": 6,
+      "paid_prefix": 2,
+      "queries": 8192,
+      "one_read_exact": 16,
+      "two_read_lower": 5,
+      "two_read_constructed": 8
+    },
+    {
+      "d": 6,
+      "paid_prefix": 3,
+      "queries": 8192,
+      "one_read_exact": 8,
+      "two_read_lower": 4,
+      "two_read_constructed": 6
+    },
+    {
+      "d": 6,
+      "paid_prefix": 4,
+      "queries": 8192,
+      "one_read_exact": 4,
+      "two_read_lower": 2,
+      "two_read_constructed": 4
+    },
+    {
+      "d": 6,
+      "paid_prefix": 5,
+      "queries": 8192,
+      "one_read_exact": 2,
+      "two_read_lower": 1,
+      "two_read_constructed": 3
+    },
+    {
+      "d": 6,
+      "paid_prefix": 6,
+      "queries": 8192,
+      "one_read_exact": 1,
+      "two_read_lower": 1,
+      "two_read_constructed": 1
+    }
+  ],
+  "queries": 72816,
+  "depth_two_trees": 192
+}
