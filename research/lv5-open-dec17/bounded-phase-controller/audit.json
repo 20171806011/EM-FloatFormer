@@ -1,0 +1,163 @@
+{
+  "arbitrary_cell_tests": [
+    {
+      "A": 1,
+      "W": 2,
+      "Q": 2,
+      "cells": 2,
+      "max_states": 2,
+      "cuts": 1,
+      "cut_ceiling": 1,
+      "kind": "scan"
+    },
+    {
+      "A": 7,
+      "W": 2,
+      "Q": 2,
+      "cells": 8,
+      "max_states": 2,
+      "cuts": 7,
+      "cut_ceiling": 13,
+      "kind": "scan"
+    },
+    {
+      "A": 8,
+      "W": 5,
+      "Q": 2,
+      "cells": 9,
+      "max_states": 2,
+      "cuts": 8,
+      "cut_ceiling": 32,
+      "kind": "scan"
+    },
+    {
+      "A": 8,
+      "W": 8,
+      "Q": 2,
+      "cells": 24,
+      "max_states": 6,
+      "cuts": 24,
+      "cut_ceiling": 47,
+      "kind": "pipe"
+    },
+    {
+      "A": 9,
+      "W": 17,
+      "Q": 3,
+      "cells": 48,
+      "max_states": 11,
+      "cuts": 48,
+      "cut_ceiling": 99,
+      "kind": "pipe"
+    },
+    {
+      "A": 8,
+      "W": 64,
+      "Q": 2,
+      "cells": 96,
+      "max_states": 28,
+      "cuts": 96,
+      "cut_ceiling": 191,
+      "kind": "pipe"
+    },
+    {
+      "A": 8,
+      "W": 256,
+      "Q": 2,
+      "cells": 128,
+      "max_states": 64,
+      "cuts": 128,
+      "cut_ceiling": 255,
+      "kind": "pipe"
+    }
+  ],
+  "harmonic_coarse_intervals": [
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    },
+    {
+      "A": 10,
+      "W": 8,
+      "Q": 2,
+      "cells": 19,
+      "max_states": 6,
+      "cuts": 19,
+      "cut_ceiling": 63,
+      "kind": "pipe"
+    }
+  ],
+  "capacity_constant_checks": 3002,
+  "startup_example": {
+    "A": 10,
+    "W": 1024,
+    "rough_cut_bound": 10240,
+    "actual_cut_ceiling": 1023
+  }
+}
