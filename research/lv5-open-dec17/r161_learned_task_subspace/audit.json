@@ -1,0 +1,11 @@
+{
+  "posterior_profiles": 160,
+  "qualification_histories": 5456,
+  "full_at_5": "3255/4096",
+  "first_at_95_percent": 8,
+  "unresolved_lower": 11,
+  "rank3_upper": 6,
+  "reset_member": "38/255",
+  "reset_error": "217/510",
+  "two_reset_pass": "1444/65025"
+}
