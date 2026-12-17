@@ -1,0 +1,15 @@
+{
+  "fixture_silent_counts_early_wait": {
+    "A": [
+      2,
+      4
+    ],
+    "B": [
+      4,
+      2
+    ]
+  },
+  "gap_simulation_cases": 18660,
+  "horizon": 12,
+  "randomized_minimax_excess": "1"
+}
