@@ -1,0 +1,270 @@
+{
+  "fixed_5s_after_first_stored_start": {
+    "crossing_common_mA": "3.3361535146085909523397629962805985641380503416661",
+    "hypothetical_completions_not_measurements": [
+      {
+        "A_mJ": "47.645431047158536",
+        "B_mJ": "50.10458885583778",
+        "common_mA": "0.5"
+      },
+      {
+        "A_mJ": "58.792633047158536",
+        "B_mJ": "58.65056585583778",
+        "common_mA": "3.5"
+      }
+    ]
+  },
+  "observations": {
+    "00000": {
+      "all_index_steps_ticks": 10,
+      "board": "nrf5340dk_2",
+      "dt_first_stored_s": "2.70187",
+      "duration_alignment": {
+        "first_meter_to_first_uart_minimum_ms": "2.87",
+        "minimum_tolerance_ms": "0.67",
+        "n_joins_at_2ms": 11,
+        "possible_first_uart_indices_at_2ms": [
+          1,
+          2
+        ]
+      },
+      "every_segment_starts_at_0": true,
+      "first_stored_energy_uJ": "30613.686338691605",
+      "mean_later_stored_energy_uJ": "30610.272569031479111111111111111111111111111111111",
+      "meter_segments": 10,
+      "n_uart_success": 12,
+      "rect_hold_relative_error_percent_range": [
+        -0.229463,
+        0.250983
+      ],
+      "request_id": 521,
+      "saved_columns": [
+        "segment_id",
+        "sample_index",
+        "time_ms",
+        "current_uA"
+      ],
+      "saved_samples": 270100,
+      "source_100k_ticks": 2700956,
+      "source_member_sha256": {
+        "meta.json": "d29251d1d089d3c479acab9d3dacda936078c27a2796a71b5740eb5578d5d4e2",
+        "ppk2_samples.parquet": "40097809cdf932ea36d2f71b0a5bfd5abc12d21a4b209328aa28f536df7ffa8d",
+        "ppk2_summary.csv": "18f48db6b0ddb13b37e03cf346e433ddea5f2926e5f5d79f1d840dee88966832",
+        "results.json": "c00614c41843aa70abfb83cbb26b29d9cceb5ca1d0d130110299be952b1e90d1",
+        "uart.log": "a2f4c5968dde00c4905d8e67baa2d5412504367cbcd470d6c0179acd700dc699"
+      },
+      "uart_ms": [
+        2699,
+        2701,
+        2702,
+        2701,
+        2701,
+        2700,
+        2700,
+        2700,
+        2701,
+        2701,
+        2702,
+        2702
+      ]
+    },
+    "00002": {
+      "all_index_steps_ticks": 10,
+      "board": "nrf5340dk_3",
+      "dt_first_stored_s": "6.40846",
+      "duration_alignment": {
+        "first_meter_to_first_uart_minimum_ms": "5.46",
+        "minimum_tolerance_ms": "0.82",
+        "n_joins_at_2ms": 7,
+        "possible_first_uart_indices_at_2ms": [
+          1,
+          2
+        ]
+      },
+      "every_segment_starts_at_0": true,
+      "first_stored_energy_uJ": "75972.22294283411",
+      "mean_later_stored_energy_uJ": "76000.111944598796666666666666666666666666666666667",
+      "meter_segments": 10,
+      "n_uart_success": 12,
+      "rect_hold_relative_error_percent_range": [
+        -0.303862,
+        0.331173
+      ],
+      "request_id": 523,
+      "saved_columns": [
+        "segment_id",
+        "sample_index",
+        "time_ms",
+        "current_uA"
+      ],
+      "saved_samples": 640976,
+      "source_100k_ticks": 6409713,
+      "source_member_sha256": {
+        "meta.json": "6c8ece55392f589af071c2e1b3f50320d862b1b1739264e33e489b2b7ca0be5b",
+        "ppk2_samples.parquet": "f0c65a0675afc94c752a75c0cf71276f78105592b21405b93d8020eb0104013d",
+        "ppk2_summary.csv": "17326d8f85e8b40af113fb4232133efb27a89a19a66edf01a8dd46823c10dfdf",
+        "results.json": "fb849fe14d4c27637c0af67f364d44f7903398f76983f7775d712f743b5c7dc5",
+        "uart.log": "9907938c71790e90febc621148613b7af0f2e5a4517987d35f4ed14028e90401"
+      },
+      "uart_ms": [
+        6403,
+        6408,
+        6408,
+        6409,
+        6407,
+        6409,
+        6410,
+        6411,
+        6413,
+        6411,
+        6412,
+        6409
+      ]
+    },
+    "00003": {
+      "all_index_steps_ticks": 10,
+      "board": "nrf5340dk_1",
+      "dt_first_stored_s": "0.54583",
+      "duration_alignment": {
+        "first_meter_to_first_uart_minimum_ms": "4.83",
+        "minimum_tolerance_ms": "0.96",
+        "n_joins_at_2ms": 11,
+        "possible_first_uart_indices_at_2ms": [
+          1,
+          2
+        ]
+      },
+      "every_segment_starts_at_0": true,
+      "first_stored_energy_uJ": "6367.697769259734",
+      "mean_later_stored_energy_uJ": "6373.2531680947390555555555555555555555555555555556",
+      "meter_segments": 10,
+      "n_uart_success": 12,
+      "rect_hold_relative_error_percent_range": [
+        -0.207617,
+        0.279844
+      ],
+      "request_id": 524,
+      "saved_columns": [
+        "segment_id",
+        "sample_index",
+        "time_ms",
+        "current_uA"
+      ],
+      "saved_samples": 54596,
+      "source_100k_ticks": 545912,
+      "source_member_sha256": {
+        "meta.json": "a7cd6d201522794bd78ee862cfb9116475fea33afbb7ab9b7a88649219617916",
+        "ppk2_samples.parquet": "9a7e3ac220b67d16e81b3726214a8fa3b0dc86710c6c579e4d26645dd4dd7aee",
+        "ppk2_summary.csv": "561ab248b0c0f9b1d7a0e5db5fc1a89150e75bf80d2379966e8aab0961798771",
+        "results.json": "ee649960b4044032caeae2fb87cc44cfb4c86a69733efa554c8ef2a43a953b62",
+        "uart.log": "42892a6b9ba24bc3e57f44c945cd04392f33a670ef3d7c385621261ba8c4019b"
+      },
+      "uart_ms": [
+        541,
+        544,
+        546,
+        546,
+        546,
+        546,
+        546,
+        546,
+        545,
+        546,
+        546,
+        546
+      ]
+    },
+    "07650": {
+      "board": "nrf5340dk_1",
+      "dt_first_stored_s": "3.87402",
+      "duration_alignment": {
+        "first_meter_to_first_uart_minimum_ms": "2.02",
+        "minimum_tolerance_ms": "0.81",
+        "n_joins_at_2ms": 16,
+        "possible_first_uart_indices_at_2ms": [
+          1,
+          2
+        ]
+      },
+      "first_stored_energy_uJ": "45787.564047158536",
+      "mean_later_stored_energy_uJ": "45782.1259865895662",
+      "meter_segments": 6,
+      "n_uart_success": 9,
+      "note": "Authoritative correction overlay has summaries and receipts but no samples parquet for this record.",
+      "request_id": 8173,
+      "saved_samples": null,
+      "source_100k_ticks": 2324431,
+      "source_member_sha256": {
+        "meta.json": "91e1bf3a6fe93cb63a3202aa8450fcb3c77499a76a6075e17b186d4c9909730b",
+        "ppk2_summary.csv": "d247f46ef60f47dfb48365f8f910aafdcb2d7f6ab6ac80fd8c22e83c584fe0ad",
+        "results.json": "2215284b6a3a0319b203c064e8990a257dedcfb029da4358edc21997e1a2492d",
+        "uart.log": "96da3d97d45d66db1eb24d4a0d8f618f6aa1a86058b79d6b053f294b5d6d4458"
+      },
+      "uart_ms": [
+        3872,
+        3874,
+        3874,
+        3873,
+        3873,
+        3876,
+        3874,
+        3873,
+        3873
+      ]
+    },
+    "07651": {
+      "board": "nrf5340dk_1",
+      "dt_first_stored_s": "4.13677",
+      "duration_alignment": {
+        "first_meter_to_first_uart_minimum_ms": "1.77",
+        "minimum_tolerance_ms": "0.36",
+        "n_joins_at_2ms": 56,
+        "possible_first_uart_indices_at_2ms": [
+          0,
+          1,
+          2
+        ]
+      },
+      "first_stored_energy_uJ": "48680.25935583778",
+      "mean_later_stored_energy_uJ": "48671.709023004488888888888888888888888888888888889",
+      "meter_segments": 10,
+      "n_uart_success": 12,
+      "note": "Authoritative correction overlay has summaries and receipts but no samples parquet for this record.",
+      "request_id": 16402,
+      "saved_samples": null,
+      "source_100k_ticks": 4137149,
+      "source_member_sha256": {
+        "meta.json": "06f73d2dab7c6b616de9155f017a4846b0cd091289cf39029a50508af74248cf",
+        "ppk2_summary.csv": "f97dd2704d404caea73a170f14dd459f4a00a8a070cdb68e94ff0b4d16638900",
+        "results.json": "930cec9b6f0f90236578209997f2e7be5e6d5f98583a002aaa6efd80af811d9a",
+        "uart.log": "c26952fd941222caa313e9dbd8bf18a1d5dbdf46f27d58706004b5d8ba1ba959"
+      },
+      "uart_ms": [
+        4135,
+        4137,
+        4137,
+        4137,
+        4137,
+        4138,
+        4139,
+        4137,
+        4137,
+        4137,
+        4137,
+        4136
+      ]
+    }
+  },
+  "sources": {
+    "corrections.tar.gz": [
+      "corrections.tar.gz",
+      2040590,
+      "0278a99c0bcbe54bfe3dbb358c183e51230303aeadeea8d7aabf16093c829a7f"
+    ],
+    "nats-range.bin": [
+      "artifacts_00000-00999.tar.gz",
+      8388608,
+      "4640332d88a058c06b7e433b701f2ae2775e476cfe118000b708fcfb95940d93"
+    ]
+  }
+}

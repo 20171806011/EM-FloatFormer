@@ -1,0 +1,49 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o Receipt.olean Receipt.lean
+'Receipt.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.gaps_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.radius_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.small_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.large_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.post' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Receipt
+Receipt: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o Load.olean Load.lean
+'Joint.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Load
+Load: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o Compact.olean Compact.lean
+'FiniteTests.one_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTests.feasible_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTests.infimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteTests.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Compact
+Compact: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o Bridge.olean Bridge.lean
+'Transfer.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.read_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.answer_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.error_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.all_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Bridge
+Bridge: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o UniformRisk.olean UniformRisk.lean
+'UniformRisk.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.square_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.weighted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.pair_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.bayes_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.minimax_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.minimax_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRisk.rms_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker UniformRisk
+UniformRisk: checked

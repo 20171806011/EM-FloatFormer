@@ -1,0 +1,171 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o PrefixCapacity.olean PrefixCapacity.lean
+'Active.coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.has_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.peak_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.feedback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.adaptive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.selected_words' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v PrefixCapacity
+replaying PrefixCapacity
+PrefixCapacity checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o DecisionDual.olean DecisionDual.lean
+'Active.simple_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.simple_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.single_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.mix_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.separator_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.mixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.lowest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.value_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.thresholds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.shared_exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v DecisionDual
+replaying DecisionDual
+DecisionDual checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o CellLottery.olean CellLottery.lean
+'Active.fill_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.fill_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.sum_square_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.cell_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.adaptive_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v CellLottery
+replaying CellLottery
+CellLottery checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o ShiftPlant.olean ShiftPlant.lean
+'Active.channel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.reading_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.truth_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.channel_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.law_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.law_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.hit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.decoder_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.hit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.shift_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.nonempty_word' does not depend on any axioms
+'Active.build_plant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.fixed_test_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.routed_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.sharp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v ShiftPlant
+replaying ShiftPlant
+ShiftPlant checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o KernelBridge.olean KernelBridge.lean
+'Active.risk_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.mass_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.traces_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.transfer_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v KernelBridge
+replaying KernelBridge
+KernelBridge checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeedBudget.olean SeedBudget.lean
+'Active.inc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.cross_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.grid_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.rounded_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.fractional_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.row_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.cost_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.normalize_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.seed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.blind_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.worst_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.load_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.balanced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.repeated_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SeedBudget
+replaying SeedBudget
+SeedBudget checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o SeedSynthesis.olean SeedSynthesis.lean
+'Active.collect_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.bill_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.reassign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.implement_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.select_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.consistent_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.price_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.seed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v SeedSynthesis
+replaying SeedSynthesis
+SeedSynthesis checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o LossMoments.olean LossMoments.lean
+'Active.neutral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.isolate_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.isolate_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.all_adaptive_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.jordan_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.zero_defect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.alloc_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.phi_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.alloc_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.alloc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.two_specialists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.midpoint_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v LossMoments
+replaying LossMoments
+LossMoments checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o FixedScore.olean FixedScore.lean
+'Active.gated_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.anchored_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.anchored_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.default_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.symmetric_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.fixed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.square_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v FixedScore
+replaying FixedScore
+FixedScore checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Geometry.olean Geometry.lean
+'Active.potential_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.toward_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.toward_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.spread_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.field_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.spread_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.geometric_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.spread_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.spread_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.one_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.noise_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.noise_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.noise_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.noise_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.noise_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.noise_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.minimax_noise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.geometric_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.open_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Geometry
+replaying Geometry
+Geometry checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Sharing.olean Sharing.lean
+'Active.scored_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.scored_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.controlled_default' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.fixed_feedback_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.immutable_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.bellman_common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.equal_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.joint_shared_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Active.immutable_shared_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker -v Sharing
+replaying Sharing
+Sharing checked, exit 0
++ lean -j2 --trust=0 -DwarningAsError=true -o Replay.olean Replay.lean
++ leanchecker -v Replay
+replaying Replay
+Replay checked, exit 0
++ leanchecker --fresh -v Replay
+replaying Replay with --fresh
+Replay including imports checked from a fresh kernel environment, exit 0
+Audited 118 theorem declarations.

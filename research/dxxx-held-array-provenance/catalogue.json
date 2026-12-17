@@ -1,0 +1,87 @@
+{
+  "upstream_commit": "b7f53fd3d66a7b3a102b7c3dc6c89ca15c9c6a29",
+  "metadata_sha256": {
+    "complete": "2ecd4b34ba89da325df4919167678d4eb02962e3f172e573f52ccf0b43fa2f92",
+    "reduced": "0c374aa74b4cf431702d74e1074806e7c407dedc181d55780d019acc7464d097"
+  },
+  "complete_total": 72709,
+  "reduced_total": 113709,
+  "shared_id_counts_complete_reduced": {
+    "dichasus-d002": [
+      9163,
+      9373
+    ],
+    "dichasus-d004": [
+      14272,
+      14330
+    ],
+    "dichasus-d005": [
+      9537,
+      9658
+    ],
+    "dichasus-d006": [
+      8929,
+      8902
+    ],
+    "dichasus-d007": [
+      6707,
+      6748
+    ],
+    "dichasus-d008": [
+      3568,
+      3593
+    ],
+    "dichasus-d009": [
+      7163,
+      7297
+    ],
+    "dichasus-d00a": [
+      6450,
+      8888
+    ],
+    "dichasus-d00b": [
+      3360,
+      7624
+    ],
+    "dichasus-d010": [
+      537,
+      855
+    ],
+    "dichasus-d011": [
+      683,
+      1174
+    ],
+    "dichasus-d012": [
+      780,
+      1157
+    ],
+    "dichasus-d013": [
+      983,
+      1272
+    ],
+    "dichasus-d014": [
+      577,
+      988
+    ]
+  },
+  "reduced_only_trajectories": [
+    "dichasus-d020",
+    "dichasus-d030",
+    "dichasus-d031",
+    "dichasus-d032",
+    "dichasus-d033",
+    "dichasus-d034",
+    "dichasus-d035",
+    "dichasus-d036",
+    "dichasus-d037",
+    "dichasus-d038",
+    "dichasus-d041",
+    "dichasus-d042"
+  ],
+  "complete_only_rows_lower_bound": 27,
+  "removed_complete_channel": 45,
+  "two_reindexed_retained_channels": {
+    "46": 45,
+    "47": 46
+  }
+}

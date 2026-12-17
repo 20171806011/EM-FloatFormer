@@ -1,0 +1,40 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o SuffixFrontier.olean SuffixFrontier.lean
+'SharedSuffix.mean_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.mean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.step_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.exact_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.risk_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.zero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.zero_viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.zero_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.aggregate_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.aggregate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker SuffixFrontier
+SuffixFrontier: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o SeedFrontier.olean SeedFrontier.lean
+'SharedSuffix.mean_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.mean_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.mean_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.law_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.pair_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.seed_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.seed_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.seed_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.seed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.noisy_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.hub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.noisy_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker SeedFrontier
+SeedFrontier: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o Probe.olean Probe.lean
+'SharedSuffix.assay_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.assay_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.assay_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedSuffix.assay_half' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Probe
+Probe: checked

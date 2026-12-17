@@ -1,0 +1,17 @@
+{
+  "file": "d006",
+  "rows_each": 8,
+  "prefix_sha256": {
+    "complete": "690d6dfeb54cea8724731ea94b5ea92eef271493bd4d069f032da51ad8b8569b",
+    "reduced": "4d20ee2e3fa3b0b7d8f2e62349a660bab6f95f4da848bbe94bd832f9d563c3e3"
+  },
+  "complete_time_range_s": [
+    10993.416015625,
+    11000.2802734375
+  ],
+  "reduced_time_range_s": [
+    10601.2080078125,
+    10604.759765625
+  ],
+  "matches_by_exact_time": []
+}

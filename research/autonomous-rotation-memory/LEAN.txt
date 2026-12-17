@@ -1,0 +1,6 @@
+'AutonomousRotation.laterSame' depends on axioms: [propext]
+'AutonomousRotation.cycleMultiples' depends on axioms: [propext]
+'AutonomousRotation.outsideArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousRotation.dangerousMultiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousRotation.quadraticGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousRotation.horizonFromCycle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,80 @@
+{
+  "cyclic_conflict_graphs": 177,
+  "cyclic_safe_blocks_checked": 11904,
+  "five_bin_horizon_oracle": [
+    {
+      "width": 2,
+      "viable_cover_counts_zero_then_each_horizon": [
+        0
+      ],
+      "first_impossible_horizon": 0
+    },
+    {
+      "width": 3,
+      "viable_cover_counts_zero_then_each_horizon": [
+        10,
+        5,
+        0
+      ],
+      "first_impossible_horizon": 2
+    },
+    {
+      "width": 4,
+      "viable_cover_counts_zero_then_each_horizon": [
+        75,
+        65,
+        30,
+        5,
+        0
+      ],
+      "first_impossible_horizon": 4
+    },
+    {
+      "width": 5,
+      "viable_cover_counts_zero_then_each_horizon": [
+        227
+      ],
+      "first_impossible_horizon": null
+    }
+  ],
+  "two_registers": {
+    "two_5_bin_replay_symbols": 8,
+    "two_5_bin_stream_symbols": 25,
+    "checked_safe_blocks": 250,
+    "terminal_replay_tests": 2500,
+    "box_starts": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+'Retention.xor_square' does not depend on any axioms
+'Retention.same_iff_component' does not depend on any axioms
+'Retention.const_edge_mask' does not depend on any axioms
+'Retention.changed_named' does not depend on any axioms
+'Retention.retain_joint' does not depend on any axioms
+'Retention.known_flip_reverse' does not depend on any axioms
+'Retention.known_flip_injective' depends on axioms: [Quot.sound]
+'Retention.opposite_named' does not depend on any axioms
+'Retention.masks_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.projected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.receipt_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.pair_superadd' depends on axioms: [propext]
+'Retention.partition_bound' depends on axioms: [propext, Quot.sound]
+'Retention.concentrated' depends on axioms: [propext]
+'Retention.clique_diff' depends on axioms: [propext, Quot.sound]
+'Retention.incremental' depends on axioms: [propext, Quot.sound]
+'Retention.bridge_switch' depends on axioms: [propext, Quot.sound]
+'Retention.bridge_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.preserve_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.sixTerminal' depends on axioms: [propext]

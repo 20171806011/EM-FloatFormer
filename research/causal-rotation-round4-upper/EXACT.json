@@ -1,0 +1,103 @@
+{
+  "binary_orbit_pairs_exhausted": 54921,
+  "charged_phase_endpoint_answers": 60,
+  "exact_minimum_support_examples": [
+    {
+      "T": 88,
+      "amplitude_denominator": 1,
+      "common_receipts": [
+        "2241146066218990482881128849/500222085975110530853271484375000",
+        "14105859665259514240774193529/62527760746888816356658935546875"
+      ],
+      "min_hamming": 2,
+      "nonzero_dates_1based": [
+        [
+          88
+        ],
+        [
+          44
+        ]
+      ],
+      "period": 1
+    },
+    {
+      "T": 122,
+      "amplitude_denominator": 1,
+      "common_receipts": [
+        "-112666048602503381888369474521180873981934172961261628178782892115478445011591353128/45891299456102104311099474413156471262040703336382296839701666613109409809112548828125",
+        "-1841187216060529843134510968838667799293917037640201011622424134922181565279140704/45891299456102104311099474413156471262040703336382296839701666613109409809112548828125"
+      ],
+      "min_hamming": 24,
+      "nonzero_dates_1based": [
+        [
+          2,
+          15,
+          22,
+          29,
+          49,
+          56,
+          66,
+          73,
+          93,
+          100,
+          107,
+          120
+        ],
+        [
+          5,
+          12,
+          32,
+          39,
+          46,
+          59,
+          63,
+          76,
+          83,
+          90,
+          110,
+          117
+        ]
+      ],
+      "period": 61
+    }
+  ],
+  "hexagon_single_writes": 1344,
+  "period_checks": [
+    {
+      "T": 88,
+      "first_admissible_multiset_period": 88,
+      "near_periods_below_T": [],
+      "reject_below_q": 43
+    },
+    {
+      "T": 122,
+      "first_admissible_multiset_period": 122,
+      "near_periods_below_T": [],
+      "reject_below_q": 60
+    },
+    {
+      "T": 332,
+      "first_admissible_multiset_period": 332,
+      "near_periods_below_T": [],
+      "reject_below_q": 165
+    },
+    {
+      "T": 786,
+      "first_admissible_multiset_period": 786,
+      "near_periods_below_T": [],
+      "reject_below_q": 392
+    }
+  ],
+  "prior_T122_eps_one_thirtieth_period61_passes": true,
+  "strict_records_through_400": [
+    1,
+    3,
+    7,
+    10,
+    17,
+    44,
+    61,
+    166,
+    393
+  ]
+}

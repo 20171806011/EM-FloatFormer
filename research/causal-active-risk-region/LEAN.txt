@@ -1,0 +1,50 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -j2 --trust=0 -DwarningAsError=true -o RowDual.olean RowDual.lean
+'SoftAudit.positive_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.mixed_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.convex_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.prop_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.cross_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.row_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.dual_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.dual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.policy_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker RowDual
+RowDual: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o SoftPaths.olean SoftPaths.lean
+'SoftAudit.visits_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.path_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.coord_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.active_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.log_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.score_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.posterior_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.hit_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SoftAudit.soft_region' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker SoftPaths
+SoftPaths: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o Cuts.olean Cuts.lean
+'DelayedCover.both_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.column_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.row_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.exact_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.miss_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DelayedCover.mean_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker Cuts
+Cuts: checked
++ lean -j2 --trust=0 -DwarningAsError=true -o ChargedRead.olean ChargedRead.lean
+'ChargedRead.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.faces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.region_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.sublaw_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.region_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.faces_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.faces_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChargedRead.read_region' depends on axioms: [propext, Classical.choice, Quot.sound]
++ leanchecker ChargedRead
+ChargedRead: checked

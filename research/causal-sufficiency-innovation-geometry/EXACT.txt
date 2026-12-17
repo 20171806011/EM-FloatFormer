@@ -1,0 +1,8 @@
+one-step finite optima, raw initial encoders, noninterval encoders: (81, 2430, 1188)
+integrator 3 stages (reachable pairs, diameter in eighths): [(4, 4), (1749, 6), (517, 7)]
+report placements, including saturation: (8320, 2420)
+clipped enclosure and common successor checks: 42624
+two-coordinate threshold, drift checks: 177/79 2979
+admissible four-word endpoint inventories, stable: (626, 42)
+full 1-flip colorings B=1,2,3; individual syndrome writes: ([2, 0, 24], 525348)
+diameter-slack identities: 720

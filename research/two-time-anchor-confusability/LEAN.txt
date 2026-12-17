@@ -1,0 +1,10 @@
+'TwoAnchors.full_ticks_clique' depends on axioms: [propext]
+'TwoAnchors.boundary_class_iff_conflict' depends on axioms: [propext]
+'TwoAnchors.representatives_count' does not depend on any axioms
+'TwoAnchors.representative_list' does not depend on any axioms
+'TwoAnchors.feasible_target_one' depends on axioms: [propext]
+'TwoAnchors.feasibility_not_an_answer' depends on axioms: [propext]
+'TwoAnchors.neutral_left' depends on axioms: [propext, Quot.sound]
+'TwoAnchors.neutral_right' depends on axioms: [propext, Quot.sound]
+'TwoAnchors.midpoint_replace' depends on axioms: [propext, Quot.sound]
+'TwoAnchors.neutral_posterior' depends on axioms: [propext, Quot.sound]

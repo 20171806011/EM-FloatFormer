@@ -1,0 +1,17 @@
+'LateReadHoldout.loading' depends on axioms: [propext]
+'LateReadHoldout.allowed' depends on axioms: [propext]
+'LateReadHoldout.valid_rows' depends on axioms: [propext]
+'LateReadHoldout.valid_cols' depends on axioms: [propext]
+'LateReadHoldout.no_spare_terminal' depends on axioms: [propext, Quot.sound]
+'LateReadHoldout.cross_conflict' does not depend on any axioms
+'LateReadHoldout.row_inj' does not depend on any axioms
+'LateReadHoldout.opp_inj' depends on axioms: [propext, Quot.sound]
+'LateReadHoldout.legal_iff_not_opp' depends on axioms: [propext, Quot.sound]
+'LateReadHoldout.exhaust_neighborhood' depends on axioms: [propext]
+'LateReadHoldout.every_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateReadHoldout.band_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateReadHoldout.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateReadHoldout.two_stage_saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateReadHoldout.additive_rows' does not depend on any axioms
+'LateReadHoldout.additive_cols' does not depend on any axioms
+'LateReadHoldout.additive_reach' depends on axioms: [propext]

@@ -1,0 +1,154 @@
+{
+  "mixed": {
+    "cells": [
+      [
+        [
+          60,
+          80
+        ],
+        [
+          85,
+          80
+        ],
+        [
+          -21,
+          72
+        ],
+        [
+          4,
+          72
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          39,
+          152
+        ],
+        [
+          64,
+          152
+        ]
+      ]
+    ],
+    "legal_axes": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ]
+  },
+  "pair_words": 8100,
+  "peak_tests": 729,
+  "threshold": "closed 2*sigma adjacency fails transitivity at epsilon/sigma=3/4",
+  "traces": {
+    "1": {
+      "child_images": 14336,
+      "comp": 336,
+      "mixed_only": 0,
+      "nontrivial_clusters": 0,
+      "post": 1024,
+      "pre": 1024,
+      "total": 1024
+    },
+    "10": {
+      "child_images": 112,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 8,
+      "post": 8,
+      "pre": 8,
+      "total": 1024
+    },
+    "12": {
+      "child_images": 112,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 8,
+      "post": 8,
+      "pre": 8,
+      "total": 1024
+    },
+    "15": {
+      "child_images": 1120,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 40,
+      "post": 80,
+      "pre": 0,
+      "total": 1024
+    },
+    "18": {
+      "child_images": 560,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 40,
+      "post": 40,
+      "pre": 0,
+      "total": 1024
+    },
+    "2": {
+      "child_images": 14336,
+      "comp": 336,
+      "mixed_only": 0,
+      "nontrivial_clusters": 0,
+      "post": 1024,
+      "pre": 1024,
+      "total": 1024
+    },
+    "4": {
+      "child_images": 7168,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 0,
+      "post": 512,
+      "pre": 512,
+      "total": 1024
+    },
+    "5": {
+      "child_images": 7168,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 0,
+      "post": 512,
+      "pre": 512,
+      "total": 1024
+    },
+    "6": {
+      "child_images": 7168,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 0,
+      "post": 512,
+      "pre": 512,
+      "total": 1024
+    },
+    "7": {
+      "child_images": 224,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 0,
+      "post": 16,
+      "pre": 16,
+      "total": 1024
+    },
+    "8": {
+      "child_images": 224,
+      "comp": 0,
+      "mixed_only": 0,
+      "nontrivial_clusters": 8,
+      "post": 16,
+      "pre": 16,
+      "total": 1024
+    }
+  }
+}

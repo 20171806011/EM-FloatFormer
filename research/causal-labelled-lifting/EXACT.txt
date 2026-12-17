@@ -1,0 +1,12 @@
+direct vs cuts vs compiled floors, short monotone models: 13824
+constant caps 1,2,3: (n,a,exact terminal diameters) [(1, 1, (1, 0, 0)), (2, 1, (2, 1, 0)), (2, 2, (2, 1, 0)), (3, 1, (3, 2, 1)), (3, 3, (3, 1, 1)), (4, 1, (4, 3, 1)), (4, 2, (4, 2, 1)), (4, 4, (4, 2, 1)), (5, 1, (5, 4, 2)), (5, 5, (5, 2, 1)), (6, 1, (6, 5, 3)), (6, 2, (6, 4, 2)), (6, 3, (6, 3, 2)), (6, 6, (6, 3, 2))]
+additional variable-cap family checks: 318
+count vs last reset first discrepancy (n,D): (3, 1)
+ordered-pair suffix checks, integer update rows: 412733 318977
+1024 endpoint reset rows: 524800
+1024: (D,required,width58,width59,min allowed by bound) 682 117306 115478 117410 59
+1024: fractional feasible peak (minima included) 1707/683
+uniform fractional shortest-path certificates: 59
+Gray old/new tick pairs; largest unmasked toggles: 393220 2
+complete tagged streams; physical ticks: 3840 19200
+static two-bit injective embeddings of triangle: 0

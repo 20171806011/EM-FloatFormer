@@ -1,0 +1,43 @@
+{
+  "cell_floor_test": {
+    "grid_sums": 16,
+    "true_pairs": 219961
+  },
+  "drop_angular_gap_collision": true,
+  "growth_stages_checked": 201,
+  "mixed_growth": {
+    "comparisons": 2446,
+    "tight": 36
+  },
+  "record_patch_tests": [
+    {
+      "T": 88,
+      "closest_nonzero_return_below_q": 27,
+      "image": 16,
+      "mixed_sumset": 289,
+      "patch": 1
+    },
+    {
+      "T": 122,
+      "closest_nonzero_return_below_q": 27,
+      "image": 16,
+      "mixed_sumset": 289,
+      "patch": 1
+    },
+    {
+      "T": 332,
+      "closest_nonzero_return_below_q": 61,
+      "image": 256,
+      "mixed_sumset": 289,
+      "patch": 16
+    },
+    {
+      "T": 786,
+      "closest_nonzero_return_below_q": 332,
+      "image": 256,
+      "mixed_sumset": 289,
+      "patch": 16
+    }
+  ],
+  "word_decompositions": 972
+}

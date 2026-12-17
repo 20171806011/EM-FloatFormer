@@ -1,0 +1,114 @@
+{
+  "clocks": [
+    {
+      "D": [
+        4,
+        4
+      ],
+      "F": 5,
+      "T": 6,
+      "larger_axis": "y",
+      "ones": 1
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 12,
+      "T": 14,
+      "larger_axis": "x",
+      "ones": 2
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 17,
+      "T": 20,
+      "larger_axis": "x",
+      "ones": 3
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 28,
+      "T": 34,
+      "larger_axis": "x",
+      "ones": 6
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 73,
+      "T": 88,
+      "larger_axis": "x",
+      "ones": 15
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 102,
+      "T": 122,
+      "larger_axis": "x",
+      "ones": 20
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 277,
+      "T": 332,
+      "larger_axis": "x",
+      "ones": 55
+    },
+    {
+      "D": [
+        6,
+        6
+      ],
+      "F": 655,
+      "T": 786,
+      "larger_axis": "x",
+      "ones": 131
+    }
+  ],
+  "compilers": {
+    "models": [
+      "seed",
+      "fresh",
+      "combined"
+    ],
+    "paths": 22200,
+    "writes": 548340
+  },
+  "separating_tables_out_of_256": {
+    "000100": 0,
+    "001000": 64
+  },
+  "six_scaled_targets": [
+    [
+      -1185,
+      -15580,
+      93750
+    ],
+    [
+      -14625,
+      5500,
+      93750
+    ]
+  ],
+  "stochastic": {
+    "grid": 4,
+    "max_TV": "63/256",
+    "paths": 78125
+  }
+}
