@@ -1,0 +1,8 @@
+{
+  "exact_layouts": 560,
+  "balanced_halves": 70,
+  "fixed_worst": "1/8",
+  "two_layout_worst": "3/32",
+  "reactive_worst": "1/8",
+  "uniform_permutation": "5/112"
+}
