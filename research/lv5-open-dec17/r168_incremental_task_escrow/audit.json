@@ -1,0 +1,54 @@
+{
+  "small_fiber_exhaustions": [
+    [
+      1,
+      "outside",
+      2
+    ],
+    [
+      1,
+      "drift",
+      2
+    ],
+    [
+      2,
+      "outside",
+      2
+    ],
+    [
+      2,
+      "drift",
+      2
+    ],
+    [
+      3,
+      "outside",
+      4
+    ],
+    [
+      3,
+      "drift",
+      4
+    ]
+  ],
+  "charged_fixtures": [
+    {
+      "n": 7,
+      "mode": "outside",
+      "escrow": 4,
+      "temporary_cases": 8192,
+      "temporary_raw_calls": 7168,
+      "permanent_raw_calls": 3,
+      "stale_pooled_error": "7/16"
+    },
+    {
+      "n": 6,
+      "mode": "drift",
+      "escrow": 4,
+      "temporary_cases": 4096,
+      "temporary_raw_calls": 3072,
+      "permanent_raw_calls": 2,
+      "stale_pooled_error": "3/8"
+    }
+  ]
+}
