@@ -1,0 +1,81 @@
+{
+  "protocols": {
+    "append_cap": {
+      "all_cut_payload_average_bits": "4",
+      "all_cut_payload_peak_bits": 4,
+      "average_dot_checks": "4",
+      "average_scheduled_payload_write_bits": "4",
+      "calibrated": "2/3",
+      "final_bits": 4,
+      "installed_point_table_bits": 6,
+      "max_dot_checks": 6,
+      "peak_persistent_bits": 4,
+      "provisional_cut_bits": 4,
+      "raw_bits_per_run": 8,
+      "scratch_logical_upper_bits": 12,
+      "shuffled": "2/3"
+    },
+    "append_large": {
+      "all_cut_payload_average_bits": "4",
+      "all_cut_payload_peak_bits": 4,
+      "average_dot_checks": "5",
+      "average_scheduled_payload_write_bits": "8",
+      "calibrated": "11/12",
+      "final_bits": 8,
+      "installed_point_table_bits": 6,
+      "max_dot_checks": 9,
+      "peak_persistent_bits": 8,
+      "provisional_cut_bits": 4,
+      "raw_bits_per_run": 8,
+      "scratch_logical_upper_bits": 12,
+      "shuffled": "3/4"
+    },
+    "early": {
+      "all_cut_payload_average_bits": "2",
+      "all_cut_payload_peak_bits": 4,
+      "average_dot_checks": "2",
+      "average_scheduled_payload_write_bits": "4",
+      "calibrated": "5/6",
+      "final_bits": 4,
+      "installed_point_table_bits": 6,
+      "max_dot_checks": 3,
+      "peak_persistent_bits": 4,
+      "provisional_cut_bits": 0,
+      "raw_bits_per_run": 8,
+      "scratch_logical_upper_bits": 12,
+      "shuffled": "1/2"
+    },
+    "late_no_escrow": {
+      "all_cut_payload_average_bits": "0",
+      "all_cut_payload_peak_bits": 0,
+      "average_dot_checks": "1",
+      "average_scheduled_payload_write_bits": "4",
+      "calibrated": "7/12",
+      "final_bits": 4,
+      "installed_point_table_bits": 6,
+      "max_dot_checks": 3,
+      "peak_persistent_bits": 4,
+      "provisional_cut_bits": 0,
+      "raw_bits_per_run": 8,
+      "scratch_logical_upper_bits": 12,
+      "shuffled": "5/12"
+    },
+    "late_rewrite": {
+      "all_cut_payload_average_bits": "4",
+      "all_cut_payload_peak_bits": 4,
+      "average_dot_checks": "5",
+      "average_scheduled_payload_write_bits": "8",
+      "calibrated": "5/6",
+      "final_bits": 4,
+      "installed_point_table_bits": 6,
+      "max_dot_checks": 9,
+      "peak_persistent_bits": 4,
+      "provisional_cut_bits": 4,
+      "raw_bits_per_run": 8,
+      "scratch_logical_upper_bits": 12,
+      "shuffled": "1/2"
+    }
+  },
+  "raw_roots": 81,
+  "root_hint_task_crosses": 1296
+}
