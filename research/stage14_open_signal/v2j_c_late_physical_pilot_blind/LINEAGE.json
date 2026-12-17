@@ -1,0 +1,17 @@
+{
+  "CU_incurred": 0,
+  "all_reference_commits_precede_each_answer": true,
+  "blind_raw_records": 10,
+  "dev_raw_records": 6,
+  "full_reference_wire_bytes_all_isolated_children": 492900,
+  "minimum_exact_normalized_squared_score_display": 0.9995348584910384,
+  "minimum_exact_runner_gap_display": 0.16635069192951613,
+  "overlap_blind_with_dev_raw": 0,
+  "overlap_with_prior_aligned_pilot": 0,
+  "prior_aligned_pilot_raw_records": 14,
+  "raw_files_opened_by_public_decoder": 0,
+  "raw_truth_queries_without_order_duplication": 30,
+  "scope": "AUDIT_OF_PRECOMMITTED_SYNTHETIC_ONLY",
+  "training_steps": 0,
+  "unique_pair_namespace_hmac": true
+}

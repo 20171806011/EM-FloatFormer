@@ -1,0 +1,764 @@
+{
+  "action": "trace",
+  "bound_runtime_sha256": {
+    "linux_distribution.py": "e1e8230e15ce5e3e9cd678d3ce0fd011d64c20475f68db087373e1cbede079b7",
+    "linux_guard.py": "78139503a87e6cbb70aba701b3507dee2195b07151db6019632a4012aab03bad",
+    "linux_smoke.py": "4e8c3b04685143547f7a856f82184aa23ab4936b942bf1652cd23b0576429e15",
+    "source_sha256.json": "6b0fd9fbd9c9f811da12504a7cf83099583cad7f4462a54918adcbb8afb689fc",
+    "v2j_contract.py": "40c19b890da5186f8061a0866d76219052f8d3a9825eb010eaf15b4f744d0a86"
+  },
+  "environment": {
+    "dependencies_sha256": "3dbc5ce8164efd7912875db92e9ea6c2976c1a5546d691d8edbdde15fd6d8ddc",
+    "installed_files": 17833,
+    "python": "3.12.16",
+    "python_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "torch": "2.12.1+cpu",
+    "torch_record_sha256": "6a6a7d6ca1066fb3a3408ceeabc7f3600e2a1a14269a364ab5f68043f3aea99c",
+    "torch_wheel_records": 12064,
+    "torch_wheel_sha256": "ae4bb28409f5370852bd71af221066236c38d647f780d9b0a7240c330a9c12df"
+  },
+  "exit_code": 0,
+  "guard": {
+    "clone3_errno": 38,
+    "clone_flags_exact": 4001536,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "4",
+      "OMP_NUM_THREADS": "4",
+      "OMP_STACKSIZE": "1M",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TORCH_FORCE_WEIGHTS_ONLY_LOAD": "1"
+    },
+    "fork_exec_errno": 1,
+    "kill_on_parent_exit": true,
+    "native_peak": {
+      "max_rss_bytes": 518459392,
+      "threads": 7,
+      "vm_hwm_bytes": 518459392,
+      "vm_peak_bytes": 1135837184,
+      "vm_rss_bytes": 500531200,
+      "vm_size_bytes": 1116192768
+    },
+    "no_child_checks": 8,
+    "parent_verified": true,
+    "preimport_guard": true,
+    "rlimit_as_hard_bytes": 2999984128,
+    "rlimit_as_soft_bytes": 2999984128,
+    "seccomp_api": 7,
+    "seccomp_bpf_sha256": "4b7fdc5847b2e9dee5237ab3a400d48468fae8f1512e9aca394007cc27e5a090",
+    "seccomp_filter": true,
+    "threads_only": true,
+    "tsync": true
+  },
+  "parent_children_max_rss_bytes": 518459392,
+  "policy": {
+    "admission_rerun": false,
+    "cause": "UNKNOWN",
+    "classification": "DIAGNOSTIC_HISTORY_ONLY",
+    "decision": "NO_GO",
+    "fresh_accessed": false,
+    "gpu_spend_usd": 0,
+    "historical_fits": 0,
+    "historical_updates": 0,
+    "independent_parent_confirmation": false,
+    "phase3a_admitted": false,
+    "selected_arm": null,
+    "windows_intermediates_supplied": false
+  },
+  "prior_r5": {
+    "actual": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+    "expected": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+    "outcome": "ADMISSION_BLOCKED",
+    "summary_sha256": "9056c2df57fa31fcafd9ab837be8ae70b8ba53fcad442eb3292f1ba7c667f6e3",
+    "unchanged": true
+  },
+  "result": {
+    "arm": "global_recon_only",
+    "bitwise_equal_uninstrumented": true,
+    "byte_format": "SHA256(detach.contiguous.numpy raw bytes; little-endian FP32; no header)",
+    "checkpoint_sha256": {
+      "const_nuisance": "5f4c6558df101abbd1655a557eeb49fd1439ebbc8f077840f377e8f48041431d",
+      "global_recon_only": "a203f56aa7b822976cc71f3b0c6013399ee47479cb7c03e71d6ec4f9a098053e",
+      "qr_rho0": "a0b99e4efb9d831dc952c093763d6490266a0e638c4962883e9a7ff9fc394c38",
+      "stage14b": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698"
+    },
+    "cpu_capability": "AVX512",
+    "hash_agreement_all_stages": true,
+    "interop_threads": 1,
+    "numerical_pin": "1619bded35762e98aa66f8712908e0dc6be211cf",
+    "original_au_bases_sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+    "platform": "linux",
+    "provenance": {
+      "arms": {
+        "const_nuisance": {
+          "branch": "orth_proj_state_dict",
+          "checkpoint": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "effective": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "initial": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "f69e323c0473babf4172ae54a4373dea0cedca6c07a0ade651ca958eccaa5965",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "74e4acf33153078835e80b9230c7d12f060272096631e3dc8714752e68ff6792",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "strict_load_line": 1171
+        },
+        "global_recon_only": {
+          "branch": "orth_proj_state_dict",
+          "checkpoint": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "effective": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "initial": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "f69e323c0473babf4172ae54a4373dea0cedca6c07a0ade651ca958eccaa5965",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "74e4acf33153078835e80b9230c7d12f060272096631e3dc8714752e68ff6792",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "strict_load_line": 1171
+        },
+        "qr_rho0": {
+          "branch": "orth_proj_state_dict",
+          "checkpoint": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "effective": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "initial": {
+            "q_perp": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": true,
+              "nbytes": 19640320,
+              "sha256": "f69e323c0473babf4172ae54a4373dea0cedca6c07a0ade651ca958eccaa5965",
+              "shape": [
+                2560,
+                1918
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1918,
+                1
+              ]
+            },
+            "raw_u_weight": {
+              "device": "cpu",
+              "dtype": "float32-le",
+              "is_contiguous": false,
+              "nbytes": 1473024,
+              "sha256": "74e4acf33153078835e80b9230c7d12f060272096631e3dc8714752e68ff6792",
+              "shape": [
+                1918,
+                192
+              ],
+              "storage_offset": 0,
+              "stride": [
+                1,
+                1918
+              ]
+            }
+          },
+          "strict_load_line": 1171
+        }
+      },
+      "init_recon": {
+        "Q_init": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 1473024,
+          "sha256": "30e96e974bef14a52f0c113c000e820f97bf135a326f0d6e751634dfe5cb4921",
+          "shape": [
+            1918,
+            192
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            1918
+          ]
+        },
+        "R_init": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 147456,
+          "sha256": "f39354af1311ea83c86f933c016589f7d588b9afd1a6aef3d30c8efc546e9ea3",
+          "shape": [
+            192,
+            192
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            192
+          ]
+        },
+        "init_diag_sign": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": true,
+          "nbytes": 768,
+          "sha256": "e7e0d60a81fa591def1c5f5118741c6e6f3d8f1dae8e47fb340638e6ee81663c",
+          "shape": [
+            192
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1
+          ]
+        },
+        "q_block": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": true,
+          "nbytes": 6574080,
+          "sha256": "403334a49f349edd311e45fad84df9172cb100eefc8889d963ac46bde6e82ffe",
+          "shape": [
+            2560,
+            642
+          ],
+          "storage_offset": 0,
+          "stride": [
+            642,
+            1
+          ]
+        },
+        "q_full": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 26214400,
+          "sha256": "4c5855bfe8d743e4f50d5e657339b8638c2421e864cf393cd787c059a52c8c04",
+          "shape": [
+            2560,
+            2560
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            2560
+          ]
+        },
+        "q_m": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 655360,
+          "sha256": "a7a7b57d3ffb23df0e381c5401ae7b6f8d4b89f98ca6817b7b1d3502a7c7773d",
+          "shape": [
+            2560,
+            64
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            2560
+          ]
+        },
+        "q_perp": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": true,
+          "nbytes": 19640320,
+          "sha256": "f69e323c0473babf4172ae54a4373dea0cedca6c07a0ade651ca958eccaa5965",
+          "shape": [
+            2560,
+            1918
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1918,
+            1
+          ]
+        },
+        "q_r": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 3143680,
+          "sha256": "6fc86b7a6558a1ae0e5d9f5f1fed9128dede5a73adecbd516c7e8700f221719e",
+          "shape": [
+            2560,
+            307
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            2560
+          ]
+        },
+        "q_s": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 2775040,
+          "sha256": "3d8e5b2b1e5aecae2f45cfe2ff6d49288a5a3b934a7718fabdf95f1577b86b43",
+          "shape": [
+            2560,
+            271
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            2560
+          ]
+        },
+        "raw_u_weight": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": false,
+          "nbytes": 1473024,
+          "sha256": "74e4acf33153078835e80b9230c7d12f060272096631e3dc8714752e68ff6792",
+          "shape": [
+            1918,
+            192
+          ],
+          "storage_offset": 0,
+          "stride": [
+            1,
+            1918
+          ]
+        },
+        "seed_mat": {
+          "device": "cpu",
+          "dtype": "float32-le",
+          "is_contiguous": true,
+          "nbytes": 1473024,
+          "sha256": "aede8e73c8dc439ba2eb990dd32c747fc0f88be842d934f63e1dda37a7a0e02d",
+          "shape": [
+            1918,
+            192
+          ],
+          "storage_offset": 0,
+          "stride": [
+            192,
+            1
+          ]
+        }
+      },
+      "original_orthogonality_passed": true,
+      "safe_load_sequence": [
+        "qr_rho0",
+        "stage14b",
+        "global_recon_only",
+        "stage14b",
+        "const_nuisance",
+        "stage14b"
+      ]
+    },
+    "public_head": "51d194876ac71d5f1c89833770cd68c8719ac413",
+    "schema": "v2j_a2_basis_trace_v1",
+    "signs": {
+      "exact_zero_on_diagonal": 0,
+      "negative": 96,
+      "positive": 96
+    },
+    "source_manifest_sha256": "6b0fd9fbd9c9f811da12504a7cf83099583cad7f4462a54918adcbb8afb689fc",
+    "stages": {
+      "Q": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": false,
+        "nbytes": 1473024,
+        "sha256": "3073e447215d81def90e37fdb6b343fd7f46370e8672994717fc62fadea45266",
+        "shape": [
+          1918,
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          1,
+          1918
+        ]
+      },
+      "Q_corrected": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": false,
+        "nbytes": 1473024,
+        "sha256": "4b48ae67f4147e5d5ec7a3a5b4b6eca3566ccf200c2676e98ec9d2065cb1e92e",
+        "shape": [
+          1918,
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          1,
+          1918
+        ]
+      },
+      "R": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": false,
+        "nbytes": 147456,
+        "sha256": "0212e0fbb954673951435accfb88c80c445e9da3dde02125a089663581c839b0",
+        "shape": [
+          192,
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          1,
+          192
+        ]
+      },
+      "U_contiguous": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": true,
+        "nbytes": 1966080,
+        "sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+        "shape": [
+          2560,
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          192,
+          1
+        ]
+      },
+      "U_matmul": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": true,
+        "nbytes": 1966080,
+        "sha256": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+        "shape": [
+          2560,
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          192,
+          1
+        ]
+      },
+      "diag_R": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": false,
+        "nbytes": 768,
+        "sha256": "90756bc5f1726d52bb9265aaaeaab0468b13f97f0ed97207b16db1f05a8526b1",
+        "shape": [
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          193
+        ]
+      },
+      "diag_sign": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": true,
+        "nbytes": 768,
+        "sha256": "e7e0d60a81fa591def1c5f5118741c6e6f3d8f1dae8e47fb340638e6ee81663c",
+        "shape": [
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          1
+        ]
+      },
+      "q_perp": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": true,
+        "nbytes": 19640320,
+        "sha256": "8eb9eebbc752b7801e72e7abbd01de1b8e3688a4e3425cc1c4afbd1c2b4a4651",
+        "shape": [
+          2560,
+          1918
+        ],
+        "storage_offset": 0,
+        "stride": [
+          1918,
+          1
+        ]
+      },
+      "raw_u_weight": {
+        "device": "cpu",
+        "dtype": "float32-le",
+        "is_contiguous": false,
+        "nbytes": 1473024,
+        "sha256": "9c81950f13fca9d543a864bd4e8509011a49d330a3941fc396202a10a9af1f67",
+        "shape": [
+          1918,
+          192
+        ],
+        "storage_offset": 0,
+        "stride": [
+          1,
+          1918
+        ]
+      }
+    },
+    "threads": 4,
+    "torch_config_sha256": "5239fe18b4e934bad6e4f53adbd61df0269380cd0d4a9bc694de7714feceb306",
+    "torch_git": "7269437d655783a26cba32aa88195b741ff496aa",
+    "torch_version": "2.12.1+cpu"
+  },
+  "schema": "v2j_a2_linux_diagnostic_v1",
+  "synthetic_proof_sha256": "1cbd6a89c2e0151a7af2a0529c38819ccdd78b44d6abf7e04562e1a09beb2777",
+  "tool_sha256": {
+    "basis.py": "209ac7b33100786378e50a44243e43724be63b031a70a900dc08ae70f5d44974",
+    "linux_trace.py": "68ca05bc3ea74af19b9176364c579edd9c48e272a8a63330cd9a5d412da520e2"
+  },
+  "wall_cap_s": 150,
+  "worker_wall_s": 14.071025
+}

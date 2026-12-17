@@ -1,0 +1,46 @@
+{
+  "cu_accounting": {
+    "active_assignments_after_stop": 0,
+    "balance_after_cu": 2470.14,
+    "balance_before_cu": 2475.14,
+    "net_stage18_spend_cu": 5.0,
+    "usage_rate_after_stop": "0.00/hr"
+  },
+  "exploratory_breakthrough_for_stage19": {
+    "exploratory_posthoc_non_confirmatory": true,
+    "test_X_bstruct_8L_3p15M": {
+      "dev16_q": 96,
+      "dev16_strict": 16,
+      "fit16_q": 96,
+      "fit16_strict": 16,
+      "last_loss": 0.0001,
+      "pow16_strict": 0
+    },
+    "test_Y_bcont_32L_30p47M_norm10p5x": {
+      "dev16_q": 41,
+      "dev16_strict": 0,
+      "fit16_q": 59,
+      "fit16_strict": 3,
+      "last_loss": 0.338,
+      "pow16_strict": 0
+    }
+  },
+  "host": {
+    "dtype": "bfloat16",
+    "gpu": "NVIDIA L4 22.03 GB",
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "preregistered_outcomes": {
+    "bf16_smoke": "PASS (PyTorch ref all_passed=true; Triton FLA 0.6.1 struct fork parity 0.0 / 0.0625, deceptive bypass 0.0)",
+    "cpu_precheck": "PASS",
+    "route_a_full_30slot": "NOT_RUN_THINK_TRUNCATION_STOP (136/136 smoke queries truncated at 128 tokens; 512/1536 traces confirmed 938-1536+ natural think length; projected full run 8.5h/23.1 CU for 100% truncation)",
+    "route_a_smoke_nothink": "0/8 B1 (24/48), 0/8 B_ABST (10/32), 0/8 B2 (12/56); 136/136 legal; micro SINGLE_ROW=4/4, MOD4=0/4",
+    "route_a_smoke_think_128": "0/8 B1, 0/8 B_ABST, 0/8 B2; 0/136 legal (136/136 = 100.0% MISSING_THINK_CLOSE_OR_EXCEEDED_128, mean_think=129.0); micro SINGLE_ROW=0/4, MOD4=0/4",
+    "route_b_early_b_diag1": "FAIL_EARLY_GATE (3/16 strict < 15/16, q=63/96, loss=0.3375 vs 0.5*ln2=0.3466; deceptive bypass=0.0)",
+    "route_b_early_b_diag2": "SKIPPED_AFTER_DIAG1_FAIL",
+    "route_b_production_30slot": "NOT_RUN_EARLY_GATE (p=1.0)",
+    "route_c_bstruct_lora": "NOT_RUN_PREREGISTERED_STAGE18 (p=1.0); promoted to Stage 19 primary candidate by exploratory Test X (fit 16/16, unseen dev 16/16 [96/96], POWER_68 0/16, loss=0.0001 at 3.15M params, 0.15s/query)"
+  },
+  "suite": "stage18_operator_host_closure_summary_v1"
+}

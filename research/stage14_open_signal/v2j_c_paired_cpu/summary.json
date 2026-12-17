@@ -1,0 +1,247 @@
+{
+  "GPU": false,
+  "RLIMIT_AS": [
+    2999984128,
+    2999984128
+  ],
+  "faults": [
+    "hidden-field",
+    "foreign-cross-layer-view",
+    "shared-state-map",
+    "late-key-truncation",
+    "bad-rec-dtype",
+    "NaN",
+    "set-restore-root",
+    "set-restore-not-yet-started",
+    "set-restore-already-finished"
+  ],
+  "isolated": {
+    "profiles": [
+      {
+        "boundaries": 368,
+        "certified": 6,
+        "exact": 4,
+        "free": {
+          "1": {
+            "first_argmax_difference": null,
+            "joint": [
+              22,
+              83,
+              42
+            ],
+            "no_cache": [
+              22,
+              83,
+              42
+            ],
+            "split": [
+              22,
+              83,
+              42
+            ]
+          },
+          "2": {
+            "first_argmax_difference": null,
+            "joint": [
+              28,
+              12,
+              0
+            ],
+            "no_cache": [
+              28,
+              12,
+              0
+            ],
+            "split": [
+              28,
+              12,
+              0
+            ]
+          }
+        },
+        "free_divergences": 0,
+        "grad_norm": 120.27079010009766,
+        "logit_alarms": 0,
+        "max_rel": 0.016009151572180236,
+        "page": 16,
+        "rechecks": 710,
+        "same_argmax": 6,
+        "scope": "ISOLATED",
+        "slot_differences": 143,
+        "state_alarms": 0
+      }
+    ],
+    "recorded_forwards": 104
+  },
+  "isolated_maxrss_KiB": 1955560,
+  "isolated_status": "ISOLATED_W_ONLY",
+  "model_parameters": 10204976,
+  "scope": "CPU_SYNTHETIC_ONLY",
+  "serial": {
+    "profiles": [
+      {
+        "boundaries": 368,
+        "certified": 4,
+        "exact": 2,
+        "free": {
+          "1": {
+            "first_argmax_difference": null,
+            "joint": [
+              2,
+              86,
+              32
+            ],
+            "no_cache": [
+              2,
+              86,
+              32
+            ],
+            "split": [
+              2,
+              86,
+              32
+            ]
+          },
+          "2": {
+            "first_argmax_difference": null,
+            "joint": [
+              16,
+              31,
+              29
+            ],
+            "no_cache": [
+              16,
+              31,
+              29
+            ],
+            "split": [
+              16,
+              31,
+              29
+            ]
+          }
+        },
+        "free_divergences": 0,
+        "grad_norm": 398.9394836425781,
+        "logit_alarms": 0,
+        "max_rel": 0.03000862355042036,
+        "page": 1,
+        "rechecks": 710,
+        "same_argmax": 6,
+        "scope": "BEFORE_SERIAL_STOP",
+        "slot_differences": 178,
+        "state_alarms": 0
+      },
+      {
+        "boundaries": 368,
+        "certified": 5,
+        "exact": 1,
+        "free": {
+          "1": {
+            "first_argmax_difference": null,
+            "joint": [
+              2,
+              86,
+              17
+            ],
+            "no_cache": [
+              2,
+              86,
+              17
+            ],
+            "split": [
+              2,
+              86,
+              17
+            ]
+          },
+          "2": {
+            "first_argmax_difference": null,
+            "joint": [
+              45,
+              72,
+              88
+            ],
+            "no_cache": [
+              45,
+              72,
+              88
+            ],
+            "split": [
+              45,
+              72,
+              88
+            ]
+          }
+        },
+        "free_divergences": 0,
+        "grad_norm": 169.0948028564453,
+        "logit_alarms": 0,
+        "max_rel": 0.021129786967276548,
+        "page": 4,
+        "rechecks": 710,
+        "same_argmax": 6,
+        "scope": "BEFORE_SERIAL_STOP",
+        "slot_differences": 219,
+        "state_alarms": 0
+      },
+      {
+        "boundaries": 368,
+        "certified": 6,
+        "exact": 0,
+        "free": {
+          "1": {
+            "first_argmax_difference": 2,
+            "joint": [
+              49,
+              77,
+              22
+            ],
+            "no_cache": [
+              49,
+              77,
+              22
+            ],
+            "split": [
+              49,
+              77,
+              18
+            ]
+          },
+          "2": {
+            "first_argmax_difference": null,
+            "joint": [
+              45,
+              72,
+              7
+            ],
+            "no_cache": [
+              45,
+              72,
+              7
+            ],
+            "split": [
+              45,
+              72,
+              7
+            ]
+          }
+        },
+        "free_divergences": 1,
+        "grad_norm": 314.08001708984375,
+        "logit_alarms": 0,
+        "max_rel": 0.01910778496337799,
+        "page": 8,
+        "rechecks": 710,
+        "same_argmax": 6,
+        "scope": "BEFORE_SERIAL_STOP",
+        "slot_differences": 292,
+        "state_alarms": 0
+      }
+    ],
+    "recorded_forwards": 338
+  },
+  "serial_final_freeze": null,
+  "serial_status": "STOPPED_16_W_FORWARD_ENOMEM",
+  "stage_C": "NOT_EVALUATED"
+}

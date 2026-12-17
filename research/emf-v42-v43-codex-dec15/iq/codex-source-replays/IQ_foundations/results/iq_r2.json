@@ -1,0 +1,21 @@
+{
+  "fixed_bit_lower": 9,
+  "label_necessary_bound": {
+    "exact": "1371388781875/5325607828",
+    "lower_decimal": "257.508405832"
+  },
+  "minimum_integer_label_lower": 258,
+  "one_minus_nu_lower": {
+    "exact": "5056044739168635451586615813578055848247492924835943079839889602615555984726642201110547394051/707250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "lower_decimal": "0.007148879"
+  },
+  "posterior_second_moment_upper": "1978309/6250000",
+  "scope": "R2, uniform edit, both error probabilities at most 1%, arbitrary measurable encoders and decoders",
+  "smallest_margin_trillionths_and_location_w_j": [
+    420362404,
+    130,
+    161
+  ],
+  "spectral_pairs": 18721,
+  "upper_nu": "0.9929"
+}

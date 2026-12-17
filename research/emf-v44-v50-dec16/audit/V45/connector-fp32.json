@@ -1,0 +1,122 @@
+{
+  "by_condition": {
+    "clock10": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "clock12": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "clock6": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "clock8": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "flat20": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "flat8": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "offgrid8": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "pulse8": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    },
+    "sweep8": {
+      "correct": 204,
+      "edit2_correct": 96,
+      "edit2_n": 96,
+      "iid_correct": 12,
+      "iid_n": 12,
+      "invalid": 0,
+      "rows": 204,
+      "true_correct": 96,
+      "true_n": 96
+    }
+  },
+  "overall": {
+    "correct": 1836,
+    "edit2_correct": 864,
+    "edit2_n": 864,
+    "exact_13_pairs": 576,
+    "iid_correct": 108,
+    "iid_n": 108,
+    "invalid": 0,
+    "rows": 1836,
+    "shift_pairs": 576,
+    "shift_pairs_pass": 576,
+    "swaps": 432,
+    "swaps_pass": 432,
+    "trajectories": 288,
+    "trajectories_pass": 288,
+    "true_correct": 864,
+    "true_n": 864
+  },
+  "strict": 18
+}

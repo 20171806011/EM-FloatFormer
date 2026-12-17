@@ -1,0 +1,187 @@
+{
+  "absorptions": [
+    {
+      "absorb_coord_max_abs": 5.587935447692871e-09,
+      "absorb_logits_max_abs": 6.854534149169922e-07,
+      "length": 116
+    },
+    {
+      "absorb_coord_max_abs": 5.587935447692871e-09,
+      "absorb_logits_max_abs": 5.364418029785156e-07,
+      "length": 92
+    }
+  ],
+  "audit": "private_sidecars_checked",
+  "checkpoint_matches": 4,
+  "guard": {
+    "cpu_time_s": 2154.391703,
+    "exit_code": 0,
+    "kill_on_parent_exit": true,
+    "max_rss_bytes": 1452167168,
+    "preimport_guard": true,
+    "rlimit_as_hard_bytes": 2999984128,
+    "rlimit_as_soft_bytes": 2999984128,
+    "threads_only": true,
+    "wall_limit_s": 2400,
+    "wall_time_s": 670.0098258109938
+  },
+  "members": 25600,
+  "policy": {
+    "classification": "DIAGNOSTIC_HISTORY_ONLY",
+    "decision": "NO_GO",
+    "fresh_accessed": false,
+    "gpu_spend_usd": 0.0,
+    "historical_admission": false,
+    "historical_scores_reused": 0,
+    "independent_parent_confirmation": false,
+    "new_fits": 0,
+    "optimizer_updates": 0,
+    "phase3a_admitted": false,
+    "r5_changed": false,
+    "selected_arm": null
+  },
+  "reference": {
+    "beta": 0.6570129990577698,
+    "linux_U": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+    "provenance_sha256": "f91b5fd195078d8b6fa38619f1fb2542e1b2b178ff5be456d0bc599f360ee294",
+    "signs": {
+      "exact_zero_on_diagonal": 0,
+      "negative": 96,
+      "positive": 96
+    },
+    "trace_sha256": "d71af4170a5074b1dc8be3a8bba45c2037d6aca30a21cdf7a01a1a29e9cd5c5f"
+  },
+  "scope": "INPUT_REFERENCE_ONLY",
+  "slices": [
+    {
+      "bf16_Ut_inverse": null,
+      "logical_columns": 7,
+      "logical_fingerprint": "24df4a2d138d2d8498da76d34739c3be273e0702ad0a34ec72a239d88379649e",
+      "members": 4096,
+      "name": "onset_and_offset/phase2_probe_train"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.000763481599278748,
+        "max_relative_row_l2": 0.0005514693330042064,
+        "relative_frobenius": 0.00045729000703431666
+      },
+      "logical_columns": 10,
+      "logical_fingerprint": "e9283f761072da8c702f9465e8d5a8465d76c458495ab907918f8828fa22e9e1",
+      "members": 1024,
+      "name": "onset_and_offset/phase2_promotion"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0008031566976569593,
+        "max_relative_row_l2": 0.000555147766135633,
+        "relative_frobenius": 0.0004578532825689763
+      },
+      "logical_columns": 10,
+      "logical_fingerprint": "43c1e3aa35b3b46770ea21c23aa0303da54ee5fcb5618af72727aac7b4c0fe10",
+      "members": 1024,
+      "name": "onset_and_offset/in_dist_same_regime"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0007248235633596778,
+        "max_relative_row_l2": 0.0005539438570849597,
+        "relative_frobenius": 0.0004573077894747257
+      },
+      "logical_columns": 10,
+      "logical_fingerprint": "53a0ecdde49dbd87bce794e6560fd8adac65ce23a81e32e0e1416c2df5f5769e",
+      "members": 1024,
+      "name": "onset_and_offset/phase2_heldout_tpl"
+    },
+    {
+      "bf16_Ut_inverse": null,
+      "logical_columns": 7,
+      "logical_fingerprint": "0f2a597ab7d0837b28c3f049b5cbc9b237d2a6d3bbf9ec6a832d7e0aced5d01d",
+      "members": 4096,
+      "name": "open_signed_frequency/phase2_probe_train"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0007800115854479373,
+        "max_relative_row_l2": 0.0005539435660466552,
+        "relative_frobenius": 0.0004584417911246419
+      },
+      "logical_columns": 10,
+      "logical_fingerprint": "a9ed34558d58edc9e5b9d6229e2d8a4392d64cfdfb3ed1a4e4e6a88a64d731d0",
+      "members": 1024,
+      "name": "open_signed_frequency/phase2_promotion"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0007823447813279927,
+        "max_relative_row_l2": 0.0005574694368988276,
+        "relative_frobenius": 0.0004585178103297949
+      },
+      "logical_columns": 10,
+      "logical_fingerprint": "98d963801908839a46e652e0ad36ce2c67ba0df81fb4533a83bab70ec4beeede",
+      "members": 1024,
+      "name": "open_signed_frequency/in_dist_same_regime"
+    },
+    {
+      "bf16_Ut_inverse": null,
+      "logical_columns": 8,
+      "logical_fingerprint": "07651e61ae74ba69e97f88464e74f40679f47d0581960c70b786328c2fb85380",
+      "members": 4096,
+      "name": "amplitude_ordering/phase2_probe_train"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0009188177064061165,
+        "max_relative_row_l2": 0.000551028351765126,
+        "relative_frobenius": 0.0004571027238853276
+      },
+      "logical_columns": 11,
+      "logical_fingerprint": "4a7625aa118e357391e7b484753a38c4436fc8148c08e2fdbcb0afdc1ea0d235",
+      "members": 1024,
+      "name": "amplitude_ordering/phase2_promotion"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0009291514288634062,
+        "max_relative_row_l2": 0.0005564732709899545,
+        "relative_frobenius": 0.00045721905189566314
+      },
+      "logical_columns": 11,
+      "logical_fingerprint": "89dcce74d843e49b06efb8f5468c33ccf28fe03de2ee87bc4cc3ada051aaf1a5",
+      "members": 1024,
+      "name": "amplitude_ordering/phase2_heldout_tpl"
+    },
+    {
+      "bf16_Ut_inverse": null,
+      "logical_columns": 8,
+      "logical_fingerprint": "e8bd3ee21b14672ccf3696782e36d4abd8d13f9b6f2585599668e1f423a80122",
+      "members": 4096,
+      "name": "continuous_c5_phase/phase2_probe_train"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0009021505829878151,
+        "max_relative_row_l2": 0.0005734645528718829,
+        "relative_frobenius": 0.00045747123658657074
+      },
+      "logical_columns": 11,
+      "logical_fingerprint": "59852a70f0adf455b6b769e84207cc904a9b3f886f0a59c76a644a622d128a04",
+      "members": 1024,
+      "name": "continuous_c5_phase/phase2_promotion"
+    },
+    {
+      "bf16_Ut_inverse": {
+        "max_absolute_row_l2": 0.0008464270504191518,
+        "max_relative_row_l2": 0.0005675040883943439,
+        "relative_frobenius": 0.00045842721010558307
+      },
+      "logical_columns": 11,
+      "logical_fingerprint": "19273e1b988d681fc0c37aea957c40f48be8da52e390343368aa36d63e6ec2c8",
+      "members": 1024,
+      "name": "continuous_c5_phase/phase2_heldout_tpl"
+    }
+  ],
+  "source_receipt_sha256": "d73b97f64192652d04730636e25378b875beaff91f45628914ea14bb80b141ac",
+  "threads": 7,
+  "vm_peak_bytes": 2032357376
+}

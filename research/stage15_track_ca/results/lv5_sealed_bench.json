@@ -1,0 +1,476 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "corr095_old_tape_smuggle_diverges_from_fresh_tx": true,
+    "q002_2bit_plus_1_beats_strict_3bit": true,
+    "q002_same_coord_fresh_beats_old_replay_strict_2bit": true,
+    "q010_2bit_R0_respects_0p50_ceiling": true,
+    "q010_2bit_plus_1_beats_2bit_R0_by_0p25": true,
+    "q010_2bit_plus_1_matches_theory_0p729": true,
+    "q025_strict_3bit_beats_noisy_2bit_plus_1": true,
+    "q495_post_cutoff_marginal_zero_vs_joint_positive": true,
+    "soft_archive_mrc_explicitly_quarantined": true
+  },
+  "exact_rational_theory": {
+    "q=1/10 (0.10)": {
+      "J_M": "729/1000",
+      "J_star": "729/1000",
+      "M_star": "171/200",
+      "R0_joint_ceiling": "1/2",
+      "q": "1/10",
+      "q_star": "89/180"
+    },
+    "q=1/4 (0.25)": {
+      "J_M": "243/400",
+      "J_star": "243/400",
+      "M_star": "63/80",
+      "R0_joint_ceiling": "1/2",
+      "q": "1/4",
+      "q_star": "89/180"
+    },
+    "q=1/50 (0.02)": {
+      "J_M": "3969/5000",
+      "J_star": "3969/5000",
+      "M_star": "893/1000",
+      "R0_joint_ceiling": "1/2",
+      "q": "1/50",
+      "q_star": "89/180"
+    },
+    "q=99/200 (0.495)": {
+      "J_M": "0",
+      "J_star": "8181/20000",
+      "M_star": "271/400",
+      "R0_joint_ceiling": "1/2",
+      "q": "99/200",
+      "q_star": "89/180"
+    },
+    "strict_2bit_R0_exact_J_store_as": "81/200",
+    "strict_3bit_R0_exact_J": "729/1000"
+  },
+  "gpu_cu_spent": 0.0,
+  "new_training_steps": 0,
+  "regimes": {
+    "q0p02_fresh_cleaner_than_old": {
+      "arms": {
+        "external_soft_archive_mrc_fresh_NOT_strict_2bit": {
+          "J_emp": 0.797083,
+          "M_emp": 0.895021,
+          "coord_a_acc": 0.984,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": false
+        },
+        "external_soft_archive_mrc_replay_NOT_strict_2bit": {
+          "J_emp": 0.72875,
+          "M_emp": 0.855208,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        },
+        "strict_2bit_R0_store_as": {
+          "J_emp": 0.399083,
+          "M_emp": 0.662062,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_plus_1_fresh_read_s": {
+          "J_emp": 0.79825,
+          "M_emp": 0.893375,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_post_cutoff_marginal_only": {
+          "J_emp": 0.0,
+          "M_emp": 0.676667,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_fresh_replace": {
+          "J_emp": 0.435083,
+          "M_emp": 0.699896,
+          "coord_a_acc": 0.97925,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_old_replay": {
+          "J_emp": 0.399083,
+          "M_emp": 0.662062,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_3bit_R0_store_abs": {
+          "J_emp": 0.72875,
+          "M_emp": 0.855208,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "unsealed_old_tape_replay_read_s_AUDIT_VIOLATION": {
+          "J_emp": 0.72875,
+          "M_emp": 0.855208,
+          "coord_a_acc": 0.90025,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        }
+      },
+      "cross_carrier_corr": 0.0,
+      "n_trials": 12000,
+      "p_old": 0.1,
+      "phase1_seal_commit_sha256": "dce637720f763496fca5598d991376ac9bb2ddf134fee85633f6f6c11deeae8e",
+      "q_late": 0.02
+    },
+    "q0p10_cross_carrier_corr_0p95_audit": {
+      "arms": {
+        "external_soft_archive_mrc_fresh_NOT_strict_2bit": {
+          "J_emp": 0.818417,
+          "M_emp": 0.894104,
+          "coord_a_acc": 0.962583,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": false
+        },
+        "external_soft_archive_mrc_replay_NOT_strict_2bit": {
+          "J_emp": 0.79925,
+          "M_emp": 0.869458,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        },
+        "strict_2bit_R0_store_as": {
+          "J_emp": 0.412667,
+          "M_emp": 0.667917,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_plus_1_fresh_read_s": {
+          "J_emp": 0.754917,
+          "M_emp": 0.855917,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_post_cutoff_marginal_only": {
+          "J_emp": 0.0,
+          "M_emp": 0.683396,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_fresh_replace": {
+          "J_emp": 0.398083,
+          "M_emp": 0.659583,
+          "coord_a_acc": 0.896667,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_old_replay": {
+          "J_emp": 0.412667,
+          "M_emp": 0.667917,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_3bit_R0_store_abs": {
+          "J_emp": 0.79925,
+          "M_emp": 0.869458,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "unsealed_old_tape_replay_read_s_AUDIT_VIOLATION": {
+          "J_emp": 0.79925,
+          "M_emp": 0.869458,
+          "coord_a_acc": 0.89775,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        }
+      },
+      "cross_carrier_corr": 0.95,
+      "n_trials": 12000,
+      "p_old": 0.1,
+      "phase1_seal_commit_sha256": "6fe03ca6d3a42fa70823eb8af7ed43c3340dbe8e30ce33360f548c0c0cc5079d",
+      "q_late": 0.1
+    },
+    "q0p10_equal_snr_canonical": {
+      "arms": {
+        "external_soft_archive_mrc_fresh_NOT_strict_2bit": {
+          "J_emp": 0.781167,
+          "M_emp": 0.886062,
+          "coord_a_acc": 0.9655,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": false
+        },
+        "external_soft_archive_mrc_replay_NOT_strict_2bit": {
+          "J_emp": 0.728167,
+          "M_emp": 0.855229,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        },
+        "strict_2bit_R0_store_as": {
+          "J_emp": 0.404333,
+          "M_emp": 0.663479,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_plus_1_fresh_read_s": {
+          "J_emp": 0.7285,
+          "M_emp": 0.854625,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_post_cutoff_marginal_only": {
+          "J_emp": 0.0,
+          "M_emp": 0.678021,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_fresh_replace": {
+          "J_emp": 0.403833,
+          "M_emp": 0.663292,
+          "coord_a_acc": 0.90075,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_old_replay": {
+          "J_emp": 0.404333,
+          "M_emp": 0.663479,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_3bit_R0_store_abs": {
+          "J_emp": 0.728167,
+          "M_emp": 0.855229,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "unsealed_old_tape_replay_read_s_AUDIT_VIOLATION": {
+          "J_emp": 0.728167,
+          "M_emp": 0.855229,
+          "coord_a_acc": 0.900417,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        }
+      },
+      "cross_carrier_corr": 0.0,
+      "n_trials": 12000,
+      "p_old": 0.1,
+      "phase1_seal_commit_sha256": "ba4d61baeef1d859fc0ec79eb93a99570fabfac454ef134f670affc0df869848",
+      "q_late": 0.1
+    },
+    "q0p25_fresh_noisier_than_old": {
+      "arms": {
+        "external_soft_archive_mrc_fresh_NOT_strict_2bit": {
+          "J_emp": 0.720583,
+          "M_emp": 0.850042,
+          "coord_a_acc": 0.88325,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": false
+        },
+        "external_soft_archive_mrc_replay_NOT_strict_2bit": {
+          "J_emp": 0.734667,
+          "M_emp": 0.858604,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        },
+        "strict_2bit_R0_store_as": {
+          "J_emp": 0.402167,
+          "M_emp": 0.664604,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_plus_1_fresh_read_s": {
+          "J_emp": 0.6005,
+          "M_emp": 0.784417,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_post_cutoff_marginal_only": {
+          "J_emp": 0.0,
+          "M_emp": 0.6785,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_fresh_replace": {
+          "J_emp": 0.336167,
+          "M_emp": 0.592208,
+          "coord_a_acc": 0.749,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_old_replay": {
+          "J_emp": 0.402167,
+          "M_emp": 0.664604,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_3bit_R0_store_abs": {
+          "J_emp": 0.734667,
+          "M_emp": 0.858604,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "unsealed_old_tape_replay_read_s_AUDIT_VIOLATION": {
+          "J_emp": 0.734667,
+          "M_emp": 0.858604,
+          "coord_a_acc": 0.901333,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        }
+      },
+      "cross_carrier_corr": 0.0,
+      "n_trials": 12000,
+      "p_old": 0.1,
+      "phase1_seal_commit_sha256": "deecfb9948e7def3f268162f11c88f10ed8b621c978146b0cf2dd275dd4185ac",
+      "q_late": 0.25
+    },
+    "q0p495_post_cutoff_sharp_transition": {
+      "arms": {
+        "external_soft_archive_mrc_fresh_NOT_strict_2bit": {
+          "J_emp": 0.412083,
+          "M_emp": 0.66775,
+          "coord_a_acc": 0.506417,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": false
+        },
+        "external_soft_archive_mrc_replay_NOT_strict_2bit": {
+          "J_emp": 0.72725,
+          "M_emp": 0.854625,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": "unquantized_float_soft_archive",
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        },
+        "strict_2bit_R0_store_as": {
+          "J_emp": 0.404083,
+          "M_emp": 0.664188,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_plus_1_fresh_read_s": {
+          "J_emp": 0.41225,
+          "M_emp": 0.678271,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_post_cutoff_marginal_only": {
+          "J_emp": 0.0,
+          "M_emp": 0.677687,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_fresh_replace": {
+          "J_emp": 0.222917,
+          "M_emp": 0.475083,
+          "coord_a_acc": 0.50175,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 1,
+          "strict_bit_compliant": true
+        },
+        "strict_2bit_same_coord_a_old_replay": {
+          "J_emp": 0.404083,
+          "M_emp": 0.664188,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": 2,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "strict_3bit_R0_store_abs": {
+          "J_emp": 0.72725,
+          "M_emp": 0.854625,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": true
+        },
+        "unsealed_old_tape_replay_read_s_AUDIT_VIOLATION": {
+          "J_emp": 0.72725,
+          "M_emp": 0.854625,
+          "coord_a_acc": 0.9015,
+          "effective_retained_bits": 3,
+          "fresh_acquisitions": 0,
+          "strict_bit_compliant": false
+        }
+      },
+      "cross_carrier_corr": 0.0,
+      "n_trials": 12000,
+      "p_old": 0.1,
+      "phase1_seal_commit_sha256": "6c5ae3029ebd9d84a9fe6438120ae1d78a5dda29eb4b35bc8dc5a3f3421789e4",
+      "q_late": 0.495
+    }
+  },
+  "scope": "controlled_baseband_sim_with_strict_bit_sealing_protocol",
+  "suite": "stage15_item3_lv5_strict_2bit_vs_2bit1_vs_3bit_sealed_bench",
+  "wired_rf_bench_hardware_protocol": {
+    "enforced_invariants": [
+      "Phase-1 2-bit/3-bit integer code [0..3] or [0..7] MUST be SHA-256 committed to append-only log BEFORE Phase-2 TX/RX trigger fires.",
+      "No floating-point soft LLR or raw I/Q buffer from Capture 1 may be read by strict 2-bit arms after sealing.",
+      "External soft-archive MRC combining is quarantined as a non-2-bit reference bound only."
+    ],
+    "required_arms": [
+      "Arm 1: strict_2bit_R0 (retain 2 hard bits, seal SHA-256, no second capture)",
+      "Arm 2: strict_2bit_plus_1_fresh (retain 2 hard bits, seal SHA-256 BEFORE triggering Capture 2 coax TX)",
+      "Arm 3: strict_3bit_R0 (retain 3 hard bits from Capture 1, seal SHA-256, no second capture)",
+      "Arm 4: sealed_old_recording_replay_control (re-feed archived Capture 1 IQ after sealing 2-bit state)"
+    ],
+    "status": "SIMULATION_SEAL_VERIFIED_READY_FOR_COAX_BENCH"
+  },
+  "zero_gpu_zero_training": true
+}

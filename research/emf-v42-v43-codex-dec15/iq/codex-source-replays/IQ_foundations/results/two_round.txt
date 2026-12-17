@@ -1,0 +1,44 @@
+R1 x 1024 = 144 : 2 partitions
+R1 x 1024 = 168 : 16 partitions
+R1 x 1024 = 184 : 8 partitions
+R1 x 1024 = 186 : 8 partitions
+R1 x 1024 = 188 : 20 partitions
+R1 x 1024 = 190 : 8 partitions
+R1 x 1024 = 191 : 16 partitions
+R1 x 1024 = 192 : 17 partitions
+R1 x 1024 = 194 : 16 partitions
+R1 x 1024 = 196 : 8 partitions
+R1 x 1024 = 234 : 8 partitions
+R1 x 1024 = 304 : 1 partitions
+candidate counts 143 143 28 28
+exact p=105 leaves=16032016 ties=4 R2 x 131072=22144 weights 6 106 122 22 122 22 6 106
+candidate counts 143 143 49 49
+skip blind: 23296/131072, 49098049 combos
+candidate counts 143 143 29 29
+other address: 23296/131072, 17197609 combos
+candidate counts 28 28 143 143
+exact p=195 leaves=16032016 ties=4 R2 x 131072=22144 weights 6 106 122 22 122 22 6 106
+candidate counts 49 49 143 143
+skip blind: 23296/131072, 49098049 combos
+candidate counts 29 29 143 143
+other address: 23296/131072, 17197609 combos
+relax p=41 R2_lower x 16384=2960
+relax p=61 R2_lower x 16384=2960
+relax p=67 R2_lower x 16384=2988
+relax p=73 R2_lower x 16384=2988
+relax p=97 R2_lower x 16384=2988
+relax p=107 R2_lower x 16384=2988
+relax p=109 R2_lower x 16384=2960
+relax p=121 R2_lower x 16384=2960
+relax p=131 R2_lower x 16384=2960
+relax p=151 R2_lower x 16384=2960
+relax p=193 R2_lower x 16384=2988
+relax p=199 R2_lower x 16384=2960
+relax p=203 R2_lower x 16384=2988
+relax p=211 R2_lower x 16384=2960
+relax p=227 R2_lower x 16384=2988
+relax p=233 R2_lower x 16384=2988
+pruned=110 relaxed=16 affine=2 exact_combinations=32064032
+PASS if an unbiased, uninformative row must skip: sum 326/1024, mean 326/2048; combinations=98196098
+PASS if a fair uninformative row must use a different address: sum 326/1024, mean 326/2048; combinations=34395218
+PASS minimum sum 317/1024, mean 317/2048. See witness.py for a direct path replay.

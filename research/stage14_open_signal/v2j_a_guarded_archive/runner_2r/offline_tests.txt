@@ -1,0 +1,37 @@
+test_first92_refuses_omitted_blocks (__main__.Guards.test_first92_refuses_omitted_blocks) ... ok
+test_launch_without_permit_blocks (__main__.Guards.test_launch_without_permit_blocks) ... ok
+test_nonfinite_duplicates_and_unsafe_worker (__main__.Guards.test_nonfinite_duplicates_and_unsafe_worker) ... ok
+test_resource_fields_not_rss (__main__.Guards.test_resource_fields_not_rss) ... ok
+test_source_inventory_integrity (__main__.Guards.test_source_inventory_integrity) ... ok
+test_unsealed_is_never_admissible (__main__.Guards.test_unsealed_is_never_admissible) ... ok
+test_unsupported_seed (__main__.Guards.test_unsupported_seed) ... ok
+test_actual_provenance_rejects_bad_fresh_parity (__main__.Historical.test_actual_provenance_rejects_bad_fresh_parity) ... ok
+test_all_thirteen_slice_pins (__main__.Historical.test_all_thirteen_slice_pins) ... ok
+test_exact_replay_and_ten_c25 (__main__.Historical.test_exact_replay_and_ten_c25) ... ok
+test_original_factorial_fixture (__main__.Historical.test_original_factorial_fixture) ... ok
+test_roles_are_not_scalar_bits (__main__.Historical.test_roles_are_not_scalar_bits) ... ok
+test_validator_exact_role_vectors (__main__.Historical.test_validator_exact_role_vectors) ... ok
+test_crop_drops_tail_in_all_inputs (__main__.Math.test_crop_drops_tail_in_all_inputs) ... ok
+test_direct_both_seeds_and_no_retry (__main__.Math.test_direct_both_seeds_and_no_retry) ... ok
+test_matrix_no_extra_seeds (__main__.Math.test_matrix_no_extra_seeds) ... ok
+test_projection_restores_even_on_exception (__main__.Math.test_projection_restores_even_on_exception) ... ok
+test_reassociation_forward_backward_and_calibration (__main__.Math.test_reassociation_forward_backward_and_calibration) ... ok
+test_scale_bounds (__main__.Math.test_scale_bounds) ... ok
+test_final_deadline_no_resume_even_after_reservation (__main__.RuntimeReview.test_final_deadline_no_resume_even_after_reservation) ... ok
+test_image_check_deadline_no_resume_and_cleanup (__main__.RuntimeReview.test_image_check_deadline_no_resume_and_cleanup) ... ok
+test_only_six_history_names_and_no_old_or_new_partials (__main__.RuntimeReview.test_only_six_history_names_and_no_old_or_new_partials) ... ok
+test_process_image_uses_suspended_handle_and_fails_closed (__main__.RuntimeReview.test_process_image_uses_suspended_handle_and_fails_closed) ... ok
+test_receipt_binds_fingerprint_audit_and_reservation (__main__.RuntimeReview.test_receipt_binds_fingerprint_audit_and_reservation) ... ok
+test_receipt_reject_bool_float_and_nonfinite_aliases (__main__.RuntimeReview.test_receipt_reject_bool_float_and_nonfinite_aliases) ... ok
+test_standalone_requires_matching_actual_image (__main__.RuntimeReview.test_standalone_requires_matching_actual_image) ... ok
+test_suspended_startup_deadline_no_resume_and_cleanup (__main__.RuntimeReview.test_suspended_startup_deadline_no_resume_and_cleanup) ... ok
+test_venv_redirector_and_pyvenv_cfg_rejected (__main__.RuntimeReview.test_venv_redirector_and_pyvenv_cfg_rejected) ... ok
+test_compare_bytes_even_if_cached_stat_looks_clean (__main__.ScratchGit.test_compare_bytes_even_if_cached_stat_looks_clean) ... ok
+test_hidden_index_assume_unchanged_fails (__main__.ScratchGit.test_hidden_index_assume_unchanged_fails) ... ok
+test_sparse_skip_allowed_only_for_unneeded_files (__main__.ScratchGit.test_sparse_skip_allowed_only_for_unneeded_files) ... ok
+test_staged_change_cannot_cancel_worktree_change (__main__.ScratchGit.test_staged_change_cannot_cancel_worktree_change) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 6.298s
+
+OK

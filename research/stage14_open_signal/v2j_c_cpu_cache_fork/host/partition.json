@@ -1,0 +1,4699 @@
+{
+  "real_4b": false,
+  "synthetic_ABI": true,
+  "post_hoc": true,
+  "stage_C": "NOT_EVALUATED",
+  "setup": "Same already-rounded weights/prefix upcast for FP32; no new training or checkpoint.",
+  "prefix_sha256": "056009201a517d9b8facc08b486a44bfd6a4d845bb29b4fced9dbc9d77fe6334",
+  "bf16": {
+    "dtype": "torch.bfloat16",
+    "trials": {
+      "prefix_segment_full_vs_prefix_only": {
+        "first_unequal": "0.kernel_in_g",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 7.3760239366913385e-09,
+            "max_abs": 1.9073486328125e-06
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 8.894914292761579e-11,
+            "max_abs": 2.9802322387695312e-08
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 4.595614106729151e-09,
+            "max_abs": 9.5367431640625e-07
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "suffix_full_vs_split": {
+        "first_unequal": "0.kernel_in_g",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 1.0769766937935557e-08,
+            "max_abs": 9.5367431640625e-07
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 1.73831394683231e-05,
+            "max_abs": 4.76837158203125e-07
+          },
+          "0.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 2.1442129527345954e-05,
+            "max_abs": 0.0001220703125
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.00014327296357863594,
+            "max_abs": 0.0078125
+          },
+          "0.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.0011837838512684187,
+            "max_abs": 0.0009765625
+          },
+          "0.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.00099322648043262,
+            "max_abs": 0.0009765625
+          },
+          "1.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.0019148605889331837,
+            "max_abs": 0.03125
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.0022173598394689695,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.002283590853075869,
+            "max_abs": 0.01171875
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.004579500750918308,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.003631438523848322,
+            "max_abs": 0.0078125
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.001970312771627477,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.002566379172317793,
+            "max_abs": 0.000152587890625
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.002494187395780025,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.001834793167867787,
+            "max_abs": 0.09312057495117188
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.0017291856460319392,
+            "max_abs": 0.00390625
+          },
+          "1.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.004391252102500437,
+            "max_abs": 4.9591064453125e-05
+          },
+          "1.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.010085546460693078,
+            "max_abs": 0.003173828125
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.006799819671997923,
+            "max_abs": 0.0625
+          },
+          "1.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.007343617682313686,
+            "max_abs": 0.0048828125
+          },
+          "1.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.005741002806496076,
+            "max_abs": 0.005859375
+          },
+          "2.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.009498190700257501,
+            "max_abs": 0.09375
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.010758417597939347,
+            "max_abs": 0.0546875
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.009156203615497835,
+            "max_abs": 0.04168701171875
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.012051469541257326,
+            "max_abs": 0.0390625
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.007862216363896175,
+            "max_abs": 0.01953125
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.012616451417210031,
+            "max_abs": 0.001190185546875
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.014254781603290807,
+            "max_abs": 0.00128173828125
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.0076772250164498885,
+            "max_abs": 0.0009765625
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.0026989629576755782,
+            "max_abs": 0.08744239807128906
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.003367360721693802,
+            "max_abs": 0.0078125
+          },
+          "2.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.01818222862010666,
+            "max_abs": 0.000244140625
+          },
+          "2.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.02504605998776142,
+            "max_abs": 0.00732421875
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.014720807151655017,
+            "max_abs": 0.1123046875
+          },
+          "2.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.01969320464324217,
+            "max_abs": 0.009765625
+          },
+          "2.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.013175700445182872,
+            "max_abs": 0.013671875
+          },
+          "3.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.01576843947241899,
+            "max_abs": 0.10546875
+          },
+          "3.self_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.014571481616816808,
+            "max_abs": 0.004638671875
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.016364333577436045,
+            "max_abs": 0.13671875
+          },
+          "3.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.032508577199836144,
+            "max_abs": 0.01123046875
+          },
+          "3.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.015604275333414365,
+            "max_abs": 0.01953125
+          },
+          "logits": {
+            "equal_bytes": false,
+            "rel_l2": 0.029917706767267863,
+            "max_abs": 0.078125
+          }
+        }
+      },
+      "same_split_clone_vs_fresh_unshared": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "same_split_ids_vs_embeds": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "same_split_two_clones": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "same_full_repeat": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "full_allocated_vs_cacheless": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    },
+    "first_layer_counterfactuals": {
+      "0.g": {
+        "first_unequal": "0.kernel_out",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 1.73831394683231e-05,
+            "max_abs": 4.76837158203125e-07
+          },
+          "0.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 2.1442129527345954e-05,
+            "max_abs": 0.0001220703125
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.00014327296357863594,
+            "max_abs": 0.0078125
+          },
+          "0.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.0011837838512684187,
+            "max_abs": 0.0009765625
+          },
+          "0.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.00099322648043262,
+            "max_abs": 0.0009765625
+          },
+          "1.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.0019148605889331837,
+            "max_abs": 0.03125
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.0022173598394689695,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.002283590853075869,
+            "max_abs": 0.01171875
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.004579500750918308,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.003631438523848322,
+            "max_abs": 0.0078125
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.001970312771627477,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.002566379172317793,
+            "max_abs": 0.000152587890625
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.002494187395780025,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.001834793167867787,
+            "max_abs": 0.09312057495117188
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.0017291856460319392,
+            "max_abs": 0.00390625
+          },
+          "1.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.004391252102500437,
+            "max_abs": 4.9591064453125e-05
+          },
+          "1.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.010085546460693078,
+            "max_abs": 0.003173828125
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.006799819671997923,
+            "max_abs": 0.0625
+          },
+          "1.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.007343617682313686,
+            "max_abs": 0.0048828125
+          },
+          "1.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.005741002806496076,
+            "max_abs": 0.005859375
+          },
+          "2.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.009498190700257501,
+            "max_abs": 0.09375
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.010758417597939347,
+            "max_abs": 0.0546875
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.009156203615497835,
+            "max_abs": 0.04168701171875
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.012051469541257326,
+            "max_abs": 0.0390625
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.007862216363896175,
+            "max_abs": 0.01953125
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.012616451417210031,
+            "max_abs": 0.001190185546875
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.014254781603290807,
+            "max_abs": 0.00128173828125
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.0076772250164498885,
+            "max_abs": 0.0009765625
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.0026989629576755782,
+            "max_abs": 0.08744239807128906
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.003367360721693802,
+            "max_abs": 0.0078125
+          },
+          "2.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.01818222862010666,
+            "max_abs": 0.000244140625
+          },
+          "2.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.02504605998776142,
+            "max_abs": 0.00732421875
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.014720807151655017,
+            "max_abs": 0.1123046875
+          },
+          "2.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.01969320464324217,
+            "max_abs": 0.009765625
+          },
+          "2.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.013175700445182872,
+            "max_abs": 0.013671875
+          },
+          "3.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.01576843947241899,
+            "max_abs": 0.10546875
+          },
+          "3.self_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.014571481616816808,
+            "max_abs": 0.004638671875
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.016364333577436045,
+            "max_abs": 0.13671875
+          },
+          "3.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.032508577199836144,
+            "max_abs": 0.01123046875
+          },
+          "3.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.015604275333414365,
+            "max_abs": 0.01953125
+          },
+          "logits": {
+            "equal_bytes": false,
+            "rel_l2": 0.029917706767267863,
+            "max_abs": 0.078125
+          }
+        }
+      },
+      "0.g.prefix": {
+        "first_unequal": "0.kernel_in_g",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 1.0769766937935557e-08,
+            "max_abs": 9.5367431640625e-07
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 1.73831394683231e-05,
+            "max_abs": 4.76837158203125e-07
+          },
+          "0.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 2.1442129527345954e-05,
+            "max_abs": 0.0001220703125
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.00014327296357863594,
+            "max_abs": 0.0078125
+          },
+          "0.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.0011837838512684187,
+            "max_abs": 0.0009765625
+          },
+          "0.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.00099322648043262,
+            "max_abs": 0.0009765625
+          },
+          "1.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.0019148605889331837,
+            "max_abs": 0.03125
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.0022173598394689695,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.002283590853075869,
+            "max_abs": 0.01171875
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.004579500750918308,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.003631438523848322,
+            "max_abs": 0.0078125
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.001970312771627477,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.002566379172317793,
+            "max_abs": 0.000152587890625
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.002494187395780025,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.001834793167867787,
+            "max_abs": 0.09312057495117188
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.0017291856460319392,
+            "max_abs": 0.00390625
+          },
+          "1.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.004391252102500437,
+            "max_abs": 4.9591064453125e-05
+          },
+          "1.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.010085546460693078,
+            "max_abs": 0.003173828125
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.006799819671997923,
+            "max_abs": 0.0625
+          },
+          "1.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.007343617682313686,
+            "max_abs": 0.0048828125
+          },
+          "1.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.005741002806496076,
+            "max_abs": 0.005859375
+          },
+          "2.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.009498190700257501,
+            "max_abs": 0.09375
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.010758417597939347,
+            "max_abs": 0.0546875
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.009156203615497835,
+            "max_abs": 0.04168701171875
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.012051469541257326,
+            "max_abs": 0.0390625
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.007862216363896175,
+            "max_abs": 0.01953125
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.012616451417210031,
+            "max_abs": 0.001190185546875
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.014254781603290807,
+            "max_abs": 0.00128173828125
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.0076772250164498885,
+            "max_abs": 0.0009765625
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.0026989629576755782,
+            "max_abs": 0.08744239807128906
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.003367360721693802,
+            "max_abs": 0.0078125
+          },
+          "2.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.01818222862010666,
+            "max_abs": 0.000244140625
+          },
+          "2.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.02504605998776142,
+            "max_abs": 0.00732421875
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.014720807151655017,
+            "max_abs": 0.1123046875
+          },
+          "2.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.01969320464324217,
+            "max_abs": 0.009765625
+          },
+          "2.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.013175700445182872,
+            "max_abs": 0.013671875
+          },
+          "3.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.01576843947241899,
+            "max_abs": 0.10546875
+          },
+          "3.self_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.014571481616816808,
+            "max_abs": 0.004638671875
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.016364333577436045,
+            "max_abs": 0.13671875
+          },
+          "3.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.032508577199836144,
+            "max_abs": 0.01123046875
+          },
+          "3.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.015604275333414365,
+            "max_abs": 0.01953125
+          },
+          "logits": {
+            "equal_bytes": false,
+            "rel_l2": 0.029917706767267863,
+            "max_abs": 0.078125
+          }
+        }
+      },
+      "0.g.suffix": {
+        "first_unequal": "0.kernel_out",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 1.73831394683231e-05,
+            "max_abs": 4.76837158203125e-07
+          },
+          "0.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 2.1442129527345954e-05,
+            "max_abs": 0.0001220703125
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.00014327296357863594,
+            "max_abs": 0.0078125
+          },
+          "0.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.0011837838512684187,
+            "max_abs": 0.0009765625
+          },
+          "0.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.00099322648043262,
+            "max_abs": 0.0009765625
+          },
+          "1.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.0019148605889331837,
+            "max_abs": 0.03125
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.0022173598394689695,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.002283590853075869,
+            "max_abs": 0.01171875
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.004579500750918308,
+            "max_abs": 0.015625
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.003631438523848322,
+            "max_abs": 0.0078125
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.001970312771627477,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.002566379172317793,
+            "max_abs": 0.000152587890625
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.002494187395780025,
+            "max_abs": 0.000244140625
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.001834793167867787,
+            "max_abs": 0.09312057495117188
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.0017291856460319392,
+            "max_abs": 0.00390625
+          },
+          "1.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.004391252102500437,
+            "max_abs": 4.9591064453125e-05
+          },
+          "1.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.010085546460693078,
+            "max_abs": 0.003173828125
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.006799819671997923,
+            "max_abs": 0.0625
+          },
+          "1.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.007343617682313686,
+            "max_abs": 0.0048828125
+          },
+          "1.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.005741002806496076,
+            "max_abs": 0.005859375
+          },
+          "2.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.009498190700257501,
+            "max_abs": 0.09375
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 0.010758417597939347,
+            "max_abs": 0.0546875
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 0.009156203615497835,
+            "max_abs": 0.04168701171875
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 0.012051469541257326,
+            "max_abs": 0.0390625
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 0.007862216363896175,
+            "max_abs": 0.01953125
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 0.012616451417210031,
+            "max_abs": 0.001190185546875
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 0.014254781603290807,
+            "max_abs": 0.00128173828125
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 0.0076772250164498885,
+            "max_abs": 0.0009765625
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 0.0026989629576755782,
+            "max_abs": 0.08744239807128906
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 0.003367360721693802,
+            "max_abs": 0.0078125
+          },
+          "2.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.01818222862010666,
+            "max_abs": 0.000244140625
+          },
+          "2.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.02504605998776142,
+            "max_abs": 0.00732421875
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.014720807151655017,
+            "max_abs": 0.1123046875
+          },
+          "2.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.01969320464324217,
+            "max_abs": 0.009765625
+          },
+          "2.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.013175700445182872,
+            "max_abs": 0.013671875
+          },
+          "3.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.01576843947241899,
+            "max_abs": 0.10546875
+          },
+          "3.self_attn": {
+            "equal_bytes": false,
+            "rel_l2": 0.014571481616816808,
+            "max_abs": 0.004638671875
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 0.016364333577436045,
+            "max_abs": 0.13671875
+          },
+          "3.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 0.032508577199836144,
+            "max_abs": 0.01123046875
+          },
+          "3.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 0.015604275333414365,
+            "max_abs": 0.01953125
+          },
+          "logits": {
+            "equal_bytes": false,
+            "rel_l2": 0.029917706767267863,
+            "max_abs": 0.078125
+          }
+        }
+      },
+      "0.output": {
+        "first_unequal": "0.kernel_in_g",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 1.0769766937935557e-08,
+            "max_abs": 9.5367431640625e-07
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 1.9232652386886702e-08,
+            "max_abs": 9.5367431640625e-07
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 1.8685783967672098e-08,
+            "max_abs": 9.5367431640625e-07
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    },
+    "ref_argmax": 90,
+    "split_argmax": 90,
+    "ref_logits_sha256": "8ceb5e680d451f5ba868e5b7a578ba5c25fb3ac3281e61e8ea579a543877a695",
+    "split_logits_sha256": "e670051a1da2b0f312fb4fc267b43a1079ee7195fc25204efbde4a0b60857237"
+  },
+  "fp32_upcast": {
+    "dtype": "torch.float32",
+    "trials": {
+      "prefix_segment_full_vs_prefix_only": {
+        "first_unequal": "0.kernel_in_g",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 2.5682526496559856e-09,
+            "max_abs": 9.5367431640625e-07
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "suffix_full_vs_split": {
+        "first_unequal": "0.linear_attn.in_proj_qkv",
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 4.0589130498118037e-07,
+            "max_abs": 1.3113021850585938e-06
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 4.0540661743589537e-07,
+            "max_abs": 1.3709068298339844e-06
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 3.8280563476809235e-07,
+            "max_abs": 9.5367431640625e-07
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 2.982863546464394e-07,
+            "max_abs": 8.344650268554688e-07
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 3.4525404269907593e-07,
+            "max_abs": 2.7939677238464355e-08
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 3.267530829667729e-07,
+            "max_abs": 1.862645149230957e-08
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 3.328673419738024e-07,
+            "max_abs": 4.470348358154297e-08
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 2.1124697758173133e-07,
+            "max_abs": 1.1444091796875e-05
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 1.5477722861838913e-07,
+            "max_abs": 2.086162567138672e-07
+          },
+          "0.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 3.1348655840802135e-06,
+            "max_abs": 7.776543498039246e-08
+          },
+          "0.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 1.7165255084689725e-06,
+            "max_abs": 9.611248970031738e-07
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 3.807366235944632e-06,
+            "max_abs": 3.528594970703125e-05
+          },
+          "0.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 3.691121682620434e-06,
+            "max_abs": 2.5350600481033325e-06
+          },
+          "0.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 3.0261304691649012e-06,
+            "max_abs": 2.592802047729492e-06
+          },
+          "1.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 5.122938100009296e-06,
+            "max_abs": 4.6312808990478516e-05
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 5.216732091005398e-06,
+            "max_abs": 3.1113624572753906e-05
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 4.737467504446553e-06,
+            "max_abs": 3.5762786865234375e-05
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 6.269462788516082e-06,
+            "max_abs": 2.4557113647460938e-05
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 3.0426147035494406e-06,
+            "max_abs": 5.9604644775390625e-06
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 6.011671978356961e-06,
+            "max_abs": 6.817281246185303e-07
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 4.301575797510737e-06,
+            "max_abs": 3.002351149916649e-07
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 4.7039105225405136e-06,
+            "max_abs": 3.762543201446533e-07
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 1.7243816488855699e-06,
+            "max_abs": 7.2479248046875e-05
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 2.312602921571364e-06,
+            "max_abs": 5.602836608886719e-06
+          },
+          "1.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 6.750858186729447e-06,
+            "max_abs": 6.903428584337234e-08
+          },
+          "1.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 1.7172091057669367e-05,
+            "max_abs": 5.46872615814209e-06
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 1.2063649410240638e-05,
+            "max_abs": 0.0001156926155090332
+          },
+          "1.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 9.899791671140903e-06,
+            "max_abs": 7.53253698348999e-06
+          },
+          "1.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 8.27027984000444e-06,
+            "max_abs": 9.015202522277832e-06
+          },
+          "2.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 1.4152106559637542e-05,
+            "max_abs": 0.0001170039176940918
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": false,
+            "rel_l2": 1.4682167388321522e-05,
+            "max_abs": 8.124113082885742e-05
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": false,
+            "rel_l2": 1.6123617138622e-05,
+            "max_abs": 9.40561294555664e-05
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": false,
+            "rel_l2": 7.22565289115034e-06,
+            "max_abs": 2.6106834411621094e-05
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": false,
+            "rel_l2": 1.725468960206537e-05,
+            "max_abs": 6.371736526489258e-05
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": false,
+            "rel_l2": 1.776722914789824e-05,
+            "max_abs": 1.4137476682662964e-06
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": false,
+            "rel_l2": 1.4808670586972656e-05,
+            "max_abs": 9.462237358093262e-07
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": false,
+            "rel_l2": 9.887954432901433e-06,
+            "max_abs": 9.872019290924072e-07
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": false,
+            "rel_l2": 4.280420267901194e-06,
+            "max_abs": 0.000164031982421875
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": false,
+            "rel_l2": 2.425055756018693e-06,
+            "max_abs": 5.781650543212891e-06
+          },
+          "2.kernel_out": {
+            "equal_bytes": false,
+            "rel_l2": 2.193403277048894e-05,
+            "max_abs": 3.110617399215698e-07
+          },
+          "2.linear_attn": {
+            "equal_bytes": false,
+            "rel_l2": 3.463252643247041e-05,
+            "max_abs": 1.1846423149108887e-05
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 2.1636149866779283e-05,
+            "max_abs": 0.0001647472381591797
+          },
+          "2.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 2.3334777093784632e-05,
+            "max_abs": 1.5243887901306152e-05
+          },
+          "2.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 1.6658510861734218e-05,
+            "max_abs": 1.9472092390060425e-05
+          },
+          "3.input_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 2.2261623582742943e-05,
+            "max_abs": 0.00019860267639160156
+          },
+          "3.self_attn": {
+            "equal_bytes": false,
+            "rel_l2": 1.3030754157562407e-05,
+            "max_abs": 4.302710294723511e-06
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": false,
+            "rel_l2": 2.201163444665862e-05,
+            "max_abs": 0.0001914501190185547
+          },
+          "3.mlp": {
+            "equal_bytes": false,
+            "rel_l2": 4.863785211506748e-05,
+            "max_abs": 2.3774802684783936e-05
+          },
+          "3.residual_out": {
+            "equal_bytes": false,
+            "rel_l2": 2.0363148543051884e-05,
+            "max_abs": 3.2201409339904785e-05
+          },
+          "logits": {
+            "equal_bytes": false,
+            "rel_l2": 2.1085188839081588e-05,
+            "max_abs": 5.048513412475586e-05
+          }
+        }
+      },
+      "same_split_clone_vs_fresh_unshared": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "same_split_ids_vs_embeds": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "same_split_two_clones": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "same_full_repeat": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      },
+      "full_allocated_vs_cacheless": {
+        "first_unequal": null,
+        "rows": {
+          "0.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "0.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "1.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_qkv": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_z": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_b": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn.in_proj_a": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_q": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_k": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_v": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_g": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_in_beta": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.kernel_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.linear_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "2.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.input_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.self_attn": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.post_attention_layernorm": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.mlp": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "3.residual_out": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          },
+          "logits": {
+            "equal_bytes": true,
+            "rel_l2": 0.0,
+            "max_abs": 0.0
+          }
+        }
+      }
+    },
+    "first_layer_counterfactuals": {},
+    "ref_argmax": 90,
+    "split_argmax": 90,
+    "ref_logits_sha256": "6bbe700522981cca5450d7f12b552fcfa7840dd02c86804811abfb5194f2f98e",
+    "split_logits_sha256": "6272580681c9756243068f4c792f312aefc8fcda25892ba36cf110d0bf9a8728"
+  }
+}

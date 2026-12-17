@@ -1,0 +1,13 @@
+{
+  "claim_authenticated_by_this_script": false,
+  "measured_claim": "REAL_OFFICIAL_TENSORS_LEAF_OPERATORS_ONLY",
+  "ordinary_4B_loaded": false,
+  "receipt_sha256": "3a050d3e3cc07ee370ce262b74aced4ce8d3a650c1f9c473a78f3dd50dafc8bf",
+  "stage_C": "NOT_EVALUATED",
+  "status": "AUDITED_RECORDED_STRUCTURE_ONLY",
+  "validated_units": [
+    "model.language_model.layers.0.linear_attn.conv1d.weight",
+    "model.language_model.layers.0.linear_attn.in_proj_b.weight",
+    "model.language_model.layers.3.self_attn.k_proj.weight"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "bound_original_parities": 12,
+  "cu": 0,
+  "exact_receipt_sha256": "ce8dfbcce63b41372e9f26d97f87804df9e34656d8fa85725e050359e1eb6de7",
+  "gpu": false,
+  "independent_processes": 2,
+  "native_run": false,
+  "optimizer_steps": 0,
+  "reference": "C-LINUX-G2-CPU-v1",
+  "stage_C": "NOT_EVALUATED",
+  "status": "TWO_INDEPENDENT_CPU_PROCESSES_IDENTICAL",
+  "strict_windows_guard_rejected": true
+}

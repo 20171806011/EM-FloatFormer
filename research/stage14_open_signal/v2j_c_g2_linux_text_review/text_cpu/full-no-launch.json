@@ -1,0 +1,10 @@
+{
+  "actual_verified_source_keys": 0,
+  "device": "cpu",
+  "loaded_723": false,
+  "real_4b_text_forward": false,
+  "reason": "no sealed representative throughput and resource review for this scope",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "stage_C": "NOT_EVALUATED",
+  "status": "PREFLIGHT_STOP"
+}

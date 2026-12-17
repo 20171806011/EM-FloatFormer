@@ -1,0 +1,39 @@
+{
+  "cause": "UNKNOWN",
+  "decision": "NO_GO",
+  "fixtures": [
+    {
+      "block_digest_changed": false,
+      "new_rules": [
+        "INIT_FIXED_COLUMN_SPLIT"
+      ],
+      "new_status": "BLOCKED_INCOMPATIBLE_EVIDENCE",
+      "old_status": "CONSISTENT_METADATA_ONLY",
+      "only_component_digest_changed": "q_r"
+    },
+    {
+      "block_digest_changed": false,
+      "new_rules": [
+        "INIT_FIXED_COLUMN_SPLIT"
+      ],
+      "new_status": "BLOCKED_INCOMPATIBLE_EVIDENCE",
+      "old_status": "CONSISTENT_METADATA_ONLY",
+      "only_component_digest_changed": "q_s"
+    },
+    {
+      "block_digest_changed": false,
+      "new_rules": [
+        "INIT_FIXED_COLUMN_SPLIT"
+      ],
+      "new_status": "BLOCKED_INCOMPATIBLE_EVIDENCE",
+      "old_status": "CONSISTENT_METADATA_ONLY",
+      "only_component_digest_changed": "q_m"
+    }
+  ],
+  "metadata_only": true,
+  "numerical_correctness_attested": false,
+  "original_sha256": "4d61988eb1f0f524da7fc8010d85cc81e3c0ba36ca9a3a2e073dc7a31a09f5b4",
+  "peer_measurements": 0,
+  "strict_v1_sha256": "f950e8c05cdef8bb9c6ff71b50637ec21bfeb91fe58fab2cdd1ded42376d1204",
+  "weights_read": 0
+}

@@ -1,0 +1,44 @@
+{
+  "CU_incurred": 0,
+  "W_calls": 0,
+  "composition_preserved": true,
+  "cuts": {
+    "metadata_only": {
+      "bytes_per_representation": 593920,
+      "different_byte_positions": 0,
+      "equal_exact_BF16_bytes": true,
+      "ordered_sha256": [
+        "deef7ef88a721011c5a795850e987e48a97bb199a3a1d1b5fdd47b149ee5fc3c",
+        "deef7ef88a721011c5a795850e987e48a97bb199a3a1d1b5fdd47b149ee5fc3c"
+      ]
+    },
+    "power_only": {
+      "bytes_per_representation": 593920,
+      "different_byte_positions": 0,
+      "equal_exact_BF16_bytes": true,
+      "ordered_sha256": [
+        "6feef842789b6c468f6f29ba4c8845564492c058016db5ac94a1ac54595cee2f",
+        "6feef842789b6c468f6f29ba4c8845564492c058016db5ac94a1ac54595cee2f"
+      ]
+    }
+  },
+  "full_encoder_calls_in_this_entry": 0,
+  "native_gpu": false,
+  "raw_rows_count": 2,
+  "raw_sha256": [
+    "3b8491ffd3c1363d3b29501ea0be28af76565c7b0cd661529be7c406970a9311",
+    "b7cd97bf3f6981db4c9c62dc194ba2577e90be1105b5cb51098f08b187b33bd1"
+  ],
+  "real_4B_evaluated": false,
+  "ref": "C-LINUX-G2-CPU-v1",
+  "same_default_metadata": true,
+  "same_dense_acquisition_mask": true,
+  "same_point_power": true,
+  "source_encoders_invoked": {
+    "full": 0,
+    "metadata_only": 0,
+    "power_only": 0
+  },
+  "stage_C": "NOT_EVALUATED",
+  "status": "REAL_G2_DIAGNOSTIC_CUTS_ONLY"
+}

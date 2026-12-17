@@ -1,0 +1,66 @@
+{
+  "hidden_initialization_error": "1/2",
+  "horizon_independent_bound": "9/256",
+  "known_initialization_error": "0",
+  "one_step_cost_error": "1/256",
+  "perfect_marginal_mixing_paths": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "physical_noncontracting_counterexample": [
+    [
+      0,
+      0,
+      2
+    ]
+  ],
+  "program_count": 12,
+  "replacement_checks": 3072,
+  "tests": [
+    {
+      "general_gap": "1",
+      "lower": "0",
+      "max_normalized_deviation": "1/256",
+      "n": 1,
+      "observed_gap": "1/8",
+      "program_words": 12,
+      "upper": "1/8"
+    },
+    {
+      "general_gap": "7/8",
+      "lower": "1/64",
+      "max_normalized_deviation": "89/16384",
+      "n": 2,
+      "observed_gap": "13/128",
+      "program_words": 144,
+      "upper": "15/128"
+    },
+    {
+      "general_gap": "37/48",
+      "lower": "41/1536",
+      "max_normalized_deviation": "4513/786432",
+      "n": 3,
+      "observed_gap": "529/6144",
+      "program_words": 1728,
+      "upper": "231/2048"
+    },
+    {
+      "general_gap": "175/256",
+      "lower": "2319/65536",
+      "max_normalized_deviation": "3098113/536870912",
+      "n": 4,
+      "observed_gap": "2389/32768",
+      "program_words": 20736,
+      "upper": "7097/65536"
+    }
+  ],
+  "tv": "1/128"
+}

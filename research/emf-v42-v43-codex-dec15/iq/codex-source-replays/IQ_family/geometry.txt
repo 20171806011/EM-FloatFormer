@@ -1,0 +1,4 @@
+checked 27 direction triples x 64 centers, all oriented multiplicities
+all 3-slot min-distance-3 nonempty sets 3808 {1: 64, 2: 864, 3: 2304, 4: 576}
+center/set pairs 243712 sets with positive selected excess 3264
+PASS capacities, class identities and both overlap counts

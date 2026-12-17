@@ -1,0 +1,29 @@
+{
+  "schema": "stage15_modal_ckpt_sync_manifest_v1",
+  "action_tag": "train_arm_arm_a_tok750000",
+  "sub_action": "train_arm",
+  "overall_rc": 0,
+  "finished_utc": "2026-12-07T19:35:37.470919+00:00",
+  "checkpoints": [
+    {
+      "filename": "stage15_m3b_arm_a_s15002_rolling_resume.pt",
+      "size_bytes": 738604495,
+      "sha256": "a4fd3e0eaae19a53b707b03e345b59d84876f41f9f44ae5ed109351e18afdad9"
+    },
+    {
+      "filename": "stage15_m3b_arm_a_s15002_tok250000.pt",
+      "size_bytes": 738526281,
+      "sha256": "98916ba479e7ff9befb19e4ec1e632cabd2682084049c0babbf63009fe6633cb"
+    },
+    {
+      "filename": "stage15_m3b_arm_a_s15002_tok500000.pt",
+      "size_bytes": 738564297,
+      "sha256": "d9d4d2d432f48d0d1bff75bf38b8285af6e1871ede2510cebf7e6ed7386426bd"
+    },
+    {
+      "filename": "stage15_m3b_arm_a_s15002_tok750000.pt",
+      "size_bytes": 738602953,
+      "sha256": "00e71b7725e247702c5f67f220b3cc0a512ba3b2a5f98e11377ed69084f8b7ae"
+    }
+  ]
+}

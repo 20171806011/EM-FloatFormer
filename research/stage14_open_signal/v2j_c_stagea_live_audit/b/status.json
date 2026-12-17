@@ -1,0 +1,45 @@
+{
+  "scope": "STAGE_A_B_ENGINEERING_ADAPTER_ONLY",
+  "status": "NO_LAUNCH",
+  "baseline": "a2b8275261bcd1a21ff82aaa61138845f6618e8a",
+  "stage_A": "NOT_EVALUATED",
+  "stage_C": "NOT_EVALUATED",
+  "training_steps": 0,
+  "optimizer_steps": 0,
+  "accelerator_used": false,
+  "provider_accessed": false,
+  "real_4b_verified": false,
+  "actual": {
+    "card": null,
+    "compute_capability": null,
+    "native_ledger_sha256": null,
+    "host_sha256": null,
+    "real_frontend_bound": null,
+    "exact_bypass": null,
+    "visible_zero_host": null,
+    "exact_O": null,
+    "cross_partition_N": null,
+    "first_free_divergence": null,
+    "peak_vram": null,
+    "latency": null,
+    "provider_ledger": null
+  },
+  "expected": {
+    "source": "expected_ledger.json",
+    "ledger_sha256": "b1e7032024af25f0f353c6fca7fae378ff36994472b3432f6b7a3e3f9f994b54",
+    "measured": false
+  },
+  "offline": {
+    "metadata": "metadata_checks.json",
+    "adapter": "capture_checks.json",
+    "initial_import": "NO_WRITABLE_TEMP_DIRECTORY_BEFORE_FORWARD",
+    "retry": "CPU_MOCK_ONLY"
+  },
+  "blocked_on": [
+    "external admission and cutoff",
+    "selected accelerator and observed dispatch",
+    "verified physical load",
+    "verified original G2",
+    "private native trace and independently bound accounting"
+  ]
+}

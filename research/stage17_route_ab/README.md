@@ -1,0 +1,47 @@
+# Stage 17: Route A (Prefix-Latched Gated Attention LoRA) vs. Route B (Prompt-Blind U(1)-Invariant Physical Operator)
+
+Stage 17 implements the joint experimental contract reviewed with Cloud Dot2API (Astra 6.3 `persistent`) following the Stage 16 negative closure (`67c244c7`, CI Run `49888726321`) on frozen-host token-local bridges.
+
+## Architecture & Scientific Priorities
+- **Primary Route B (`route_b_operator.py`)**: Strictly **prompt-blind** $U(1)$-invariant cross-burst physical coherence operator (`B0`: energy detector `>= 0.50` over 4-block windows with `>= 2` empty guard blocks, zero query/truth visibility), extracting a single canonical quantized state (`4` slot rows + `6` upper-triangular pair rows across half-windows `h in {0, 1}`, quantized as `round(127 * g)`). Shared identically by:
+  - **Transparent Rule-Program Oracle** (read-only information sufficiency baseline),
+  - **`B-Struct`** (`SYMBOLIC_OPERATOR_INTERFACE`, 100% frozen `Qwen/Qwen3.5-4B`, zero training), and
+  - **`B-Cont`** (`10`-token continuous orthogonal lift `Q_op` of the exact same quantized rows -> tested both frozen zero-shot and with a strictly row-local `4,912`-param rank-8 residual bridge `SharedRowLocalBridge307`).
+- **Bounded Mechanistic Diagnostic Route A (`route_a_targets.py`)**: Explicit per-layer whitelist `PrefixLatchedLoRALinear` (`Qwen3.5-4B` full-attention layers `{3, 7, 11, 15, 19, 23, 27, 31}` `q_proj, k_proj, v_proj, o_proj`, `r = alpha = 16`, `lr = 2e-4`, exact interleaved `q_proj` output-gate channel isolation, `0` non-whitelist trainable parameters) tested first on `A1` (`tied_pilot` + `distributed_agg` anti-shortcut strata); `A2` is strictly gated on `A1 PASS` (`>= 60/64`) and all hard controls passing.
+- **Process & Cache Isolation (`sealed_reader.py`)**: Every physical page is prefilled **once** into an immutable parent cache record (KV + GatedDeltaNet `conv_states` + `recurrent_states` + `prefix_latched` bit); each late query forks an isolated deep-copied child handle (`child_id != parent_id`) via `research/stage14_open_signal/gated_lora.py::clone_session_cache` and verifies parent cache bytes remain bit-identical. Pure-text clean sessions bypass adapters bit-exactly (`max_abs_diff = 0.0`).
+- **Two Negative Controls (`synthetic_panels.py`)**: Both legacy `NULL_68` (zeroed raw tokens) and **TRUE `POWER_68`** (strictly computed from canonical pointwise $|I+jQ|^2$, non-zero on active blocks yet byte-identical across exact C4 equal-power twins, mandatory `0/64` strict ceiling).
+- **Locked 24-Slot Bonferroni Gate (`audit_score.py`)**: Official host `Qwen/Qwen3.5-4B` (`enable_thinking=False`, `0` `<think>` leaks); 8 absolute endpoints (`n = 64` fresh domain-separated mother roots each, $p_0 = 0.80$, $\alpha = 0.05/24 = 0.0020833$: `>= 60 PASS`, `<= 40 FAIL`, `41..59 UNRESOLVED`) + 8 paired two-sided exact McNemar contrasts (`p <= 0.0020833` and advantage `>= 8` roots).
+
+## Module Map
+- [`root_split.py`](root_split.py) — SHA-256 domain-separated seed derivation, disjoint 3-slot & 4-slot spacing layouts, mother-root manifests
+- [`synthetic_panels.py`](synthetic_panels.py) — `A1`, `A2_B1`, `B_ABST`, `B2` panels, TRUE `POWER_68` / `NULL_68`, algebraic impossibility & star-uniqueness verifiers
+- [`route_b_operator.py`](route_b_operator.py) — Prompt-blind `B0` detector, quantized operator state, rule-program oracles, `B-Struct`, `B-Cont` + `SharedRowLocalBridge307`
+- [`route_a_targets.py`](route_a_targets.py) — Explicit per-layer whitelist `PrefixLatchedLoRALinear` with interleaved `Qwen3_5` `q_proj` gate isolation
+- [`sealed_reader.py`](sealed_reader.py) — Shared parent-prefill + read-only child cache fork isolation, fork-vs-uncached parity, pure-text bitwise bypass
+- [`audit_score.py`](audit_score.py) — 24-slot Bonferroni binomial thresholds, exact McNemar paired tests, failure localization taxonomy
+- [`stage17_runner.py`](stage17_runner.py) — Unified CLI (`--mode cpu_precheck|bf16_smoke|route_b|route_a`)
+- [`tests/test_stage17_route_ab.py`](tests/test_stage17_route_ab.py) — Offline CPU unit & contract test suite
+
+## Verified CPU Precheck (`0 CU`)
+Recorded in [`results/stage17_cpu_precheck.json`](results/stage17_cpu_precheck.json) (`all_cpu_prechecks_passed = true`):
+- `A1` (`n = 64`): full 512-sample oracle `64/64` (`tied_pilot 32/32`, `distributed_agg 32/32`), single-sample rank-2 shortcut broken on `distributed_agg` (`16/32 = 50.0%`).
+- `B0` prompt-blind detector + quantized state rule-program oracles: **`64/64`** on `B1`, **`64/64`** on `B_ABST`, **`64/64`** on `B2` (5-page $\pi$-jump star + 2-edge mod-4 composition), with `64/64` byte-identical `POWER_68` states on all three panels.
+- Algebraic verifiers: whole-vertex rotation leaves triangle holonomy invariant (`max_diff = 1.02e-19`); single-slot conjugation breaks $U(1)$ gauge invariance (`diff = 1.4142`); half-window $\pi$-jump star uniquely identifies all 5 classes (`CLEAN`, `S0..S3`).
+- Negative controls & Mock 4B smoke: `POWER_68` & `NULL_68` `64/64` byte-identical, fork-vs-uncached parity `max_diff = 6.7e-7`, pure-text bitwise bypass `max_abs_diff = 0.0`, Route A step-1 `lora_B` & step-2 `lora_A` non-zero gradients verified.
+
+## Live `Qwen/Qwen3.5-4B` BF16 GPU Results (`NVIDIA L4 22.03 GB`, Single-VM Provenance)
+All live BF16 artifacts were executed on a single qualifying BF16 `NVIDIA L4` (`22.03 GB` VRAM, `torch 2.14.1+cu130`, `transformers 5.24.1`, `enable_thinking = False`, commit `885e8c0f`, `8.50 CU` clean single-VM run; `9.88 CU` including prior idle-reclaimed smoke run; well under the `35 CU` Stage 17 ceiling; GPU terminated and confirmed `Active assignments: 0`, `0.00/hr`):
+- Environment & Provenance: [`results/colab_bf16/gpu_env_stage17.json`](results/colab_bf16/gpu_env_stage17.json)
+- Fail-Closed BF16 Smoke (`50.6s`, `all_smoke_checks_passed = true`): [`results/colab_bf16/stage17_bf16_smoke.json`](results/colab_bf16/stage17_bf16_smoke.json) — fork-vs-uncached parity (`B-Struct 0.125`, `B-Cont 0.0`, `Route A 0.125`, all `argmax_match = true` & `parent_cache_intact = true`), `32` wrapped full-attention LoRA modules (`3,145,728` FP32 trainable params, all 8 `q_proj` output gates isolated, `0` non-whitelist params), `step1_lora_B_grad = 1.1213`, `step2_lora_A_grad = 0.0715`, pure-text bitwise bypass `max_abs_diff = 0.0`.
+- **Primary Route B (`6,124.8s`, `weights_byte_unchanged = true`, `0` thinking leaks, `parent_cache_intact_all = true`, `max_abs_diff = 0.0`)**: [`results/colab_bf16/stage17_route_b_bf16.json`](results/colab_bf16/stage17_route_b_bf16.json)
+  - `B0` transparent rule-program oracle on exact same quantized blind state: **`64/64`** on `B1`, `B_ABST`, and `B2` (`64/64` byte-identical `POWER_68`).
+  - `B-Struct` (frozen 4B, `359.7` signal tokens, zero training): `B1 = 2/64` (`214/384 = 55.7%`, FAIL), `B_ABST = 4/64` (`102/256 = 39.8%`, FAIL), `B2 = 0/64` (`jump = 0`, `comp = 5`, `91/448 = 20.3%`, FAIL); `POWER_68 = (0, 0, 0)`, `NULL_68 = (0, 0, 0)`.
+  - `B-Cont-Frozen` (frozen orthogonal lift, `10.0` signal tokens): `B1 = 0/64` (`185/384`), `B_ABST = 1/64` (`98/256`), `B2 = 0/64` (`112/448`).
+  - `B-Cont-Bridge` (`4,912`-param strictly row-local rank-8 residual bridge, `1,344/1,344` non-zero grad steps, `grad1 = 1.599`, `delta = 2.574`, `best_cal = 0.7035`): `B1 = 0/64` (`224/384 = 58.3%` vs `POWER_68` `189/384 = 49.2%`, FAIL), `B_ABST = 0/64` (`73/256`, FAIL), `B2 = 0/64` (`99/448`, FAIL); matched-budget `POWER_68 = (0, 0, 0)`.
+  - Pre-registered failure localization: **`STRUCT_SEMANTIC_OR_REASONING_FAIL`** across `B1`, `B_ABST`, `B2` — physical state is 100% sufficient (`64/64`), yet a frozen non-thinking (`enable_thinking=False`) 4B host cannot execute single-pass multi-step table lookup + sign conjugation + mod-4 composition, nor align 10 continuous operator tokens via a `4,912`-param input-only bridge.
+- **Bounded Diagnostic Route A (`4,957.8s`, `3,145,728` FP32 LoRA params across layers `{3, 7, 11, 15, 19, 23, 27, 31}`, `0` thinking leaks, `parent_cache_intact_all = true`, `max_abs_diff = 0.0`)**: [`results/colab_bf16/stage17_route_a_bf16.json`](results/colab_bf16/stage17_route_a_bf16.json)
+  - Calib selection (`n = 128`): `A1 CE (lambda=0.0)` `best_cal = 0.6961` (`grad1_B = 0.8751`, `grad2_A = 0.1744`) vs `A1 Twin-Margin (lambda=0.25)` `best_cal = 0.6930` (`768/768` non-zero grad steps, `delta_A = 5.634`, `delta_B = 5.007`, `mean_fit_loss ≈ 0.946 ≈ ln 2 + 0.25`) -> selected `lambda = 0.25`.
+  - One-shot blind `A1` (`n = 64` roots, `128` queries): **`13 / 64` (`20.3%`, 95% CI `[11.3%, 32.2%]`, FAIL)** (`tied_pilot`: `8/32` strict, `36/64` queries; `distributed_agg`: `5/32` strict, `30/64` queries; combined `66/128 = 51.56%`).
+  - Matched-budget `A1 POWER_68` (`0/64`, `64/64` byte-identical twin inputs, `best_cal = 0.6959`) and `A1 NULL_68` (`0/64`, `64/64` byte-identical, `best_cal = 0.6947`).
+  - **Mechanistic Twin-Flip Decomposition**: Although `A1_vs_POWER68` McNemar is `13:0` (`p = 0.000244`), exact decomposition of the 64 equal-power twin pairs yields **$N_2 = 13$ both-right, $N_0 = 11$ both-wrong (exact reverse), and $N_1 = 40$ unchanged** (`13 : 11`, two-sided binomial `p = 0.8388`; `tied_pilot 8:4 p = 0.3877`, `distributed_agg 5:7 p = 0.7744`). This proves **causal sensitivity to the first-order raw I/Q vector flip $v \to -v$**, NOT $U(1)$-invariant cross-burst bilinear coherence $\operatorname{Im}(u^\dagger v)$.
+  - **Hard Gate Enforced**: Because `A1 = 13/64` (`FAIL`), **`A2 = NOT_RUN`** (`STOPPED_AT_A1_GATE`).

@@ -1,0 +1,18 @@
+{
+  "A_content_decoder": "01480e0950c6fc2133b4139f43c85039dfe203bfb0ba1a376d7f379d838247b4",
+  "A_package_manifest": "23323fe0b88bff1436375a849a082e094b5a2f4068ec3d0ef9df2b39ca2a30cb",
+  "A_prereg": "21d83fb8f7e16094d24e6ae8ec006c3a2dd0c06706ac3dc4233c25f2dc8e7e19",
+  "A_reference_only_frozen_worker": "c82d8b16c78f5672c261bb77e2e8ac5f05c216110672a86d8adc38c47185e5b0",
+  "B_core_manifest": "0b50bfa3a2c0d131b7365197e2647bbc9a811acf04ef1c7a85fae38a203fec7e",
+  "B_package_manifest": "25bca6f4f090f68eaec5c5628af351892dbb5f2d9d55e0c4c9a27e61fa85780e",
+  "E4_cell_pipe_capacity_only": "82393a90f8eea6b558f8f52e1a853cc6bf09b8f6c23cb5a75a1864e37caa739e",
+  "E4_custody": "3e1bc51faa183025c772b2f5e9e575874a7bac47740d9da0dd0eb5b3ff558c34",
+  "E4_exact_precommit_driver_file_manifest": "bb9b00c72fbd5adf9ae0d7ff6bcf2d26cfdd5fad42ed3e793add7ddfb4764be2",
+  "E4_exact_raw_independent": "45edab8dc2e745fc0cee1958acc62493efeb47cc72d457d89499f8d28a1a0025",
+  "E4_ordered_relay": "f636bfed47c71ff2411d6c1514c6a24f125ca40862d0d001997f1639df9a3f01",
+  "E4_prereg": "cbaad2b8920a13a31dccf1f5ce1f73fa2f16925443b77bd7fe102491ee41b5ca",
+  "E4_prior_phase_relay": "40c1a1e2592cd87f89c8601377aabbda86829aaf7492507a63005985455bd63d",
+  "E4_reference_timing_freeze": "65510f353fa15e6e3c840849e47eac82729ef23e205fc957b6b7e8dfd4d8bc35",
+  "archived_old_reader": "6b9b7e4c262aa7b8d5f91e2a4d16df14c29fae256c23ac9ad3056da8b4758252",
+  "one_real_prefix_producer": "24288b3f8c0ebbeaa6b54700ef3b724f1c38bee9cc7f77f4412a4e0b366836bd"
+}

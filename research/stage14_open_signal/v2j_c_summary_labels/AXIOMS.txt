@@ -1,0 +1,20 @@
+'CacheColors.shared_iff' does not depend on any axioms
+'CacheColors.graph_embedding' depends on axioms: [propext]
+'CacheColors.flip_clash' depends on axioms: [propext]
+'CacheColors.future_clash' depends on axioms: [propext]
+'CacheColors.all_time_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheColors.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheColors.one_color_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheColors.quotient_transport' does not depend on any axioms
+'CacheColors.online_endpoints' does not depend on any axioms
+'CacheColors.quotient_injective' does not depend on any axioms
+'CacheColors.three_quotient' does not depend on any axioms
+'CacheColors.tracks_flip' depends on axioms: [propext]
+'CacheColors.tracks_all' depends on axioms: [propext]
+'CacheColors.tracks_correct' does not depend on any axioms
+'CacheColors.two_online' depends on axioms: [propext]
+'CacheColors.one_online_impossible' does not depend on any axioms
+'CacheColors.same_physical_different_tags' depends on axioms: [propext]
+'CacheColors.emulator_not_fixed' depends on axioms: [propext]
+'CacheColors.both_numerical_emulators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CacheColors.two_state_constant' depends on axioms: [Classical.choice]

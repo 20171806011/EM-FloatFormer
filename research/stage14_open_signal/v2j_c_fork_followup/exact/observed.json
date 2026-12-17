@@ -1,0 +1,2950 @@
+{
+  "chains": {
+    "delayed_bits_one_token": 1,
+    "delayed_bits_unbounded": 2,
+    "delayed_classes_one_token": 2,
+    "delayed_classes_unbounded": 3,
+    "n_range": [
+      2,
+      64
+    ],
+    "tight_N_m_pairs": 2016
+  },
+  "diagnostics": {
+    "columns": [
+      "G",
+      "Gt",
+      "K",
+      "H",
+      "Share",
+      "L",
+      "T",
+      "I",
+      "Ks",
+      "Hs",
+      "End",
+      "Env",
+      "Post",
+      "Probe"
+    ],
+    "rows": [
+      [
+        "clean",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        "-",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "chunk_BF16",
+        "AB",
+        "A",
+        0,
+        0,
+        0,
+        "-",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "chunk_FP32",
+        "AB",
+        "A",
+        0,
+        0,
+        0,
+        "-",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "copy_bad_K",
+        "-",
+        "-",
+        1,
+        0,
+        0,
+        "B",
+        "B",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        1,
+        "-"
+      ],
+      [
+        "copy_bad_H",
+        "-",
+        "-",
+        0,
+        1,
+        0,
+        "A",
+        "A",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        1,
+        "-"
+      ],
+      [
+        "alias_K",
+        "-",
+        "-",
+        0,
+        0,
+        1,
+        "-",
+        "-",
+        "AB",
+        1,
+        0,
+        1,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "alias_K_reverse",
+        "-",
+        "-",
+        0,
+        0,
+        1,
+        "-",
+        "-",
+        "BA",
+        1,
+        0,
+        1,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "alias_H",
+        "-",
+        "-",
+        0,
+        0,
+        1,
+        "-",
+        "-",
+        "AB",
+        0,
+        1,
+        1,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "alias_both_flip",
+        "-",
+        "-",
+        0,
+        0,
+        1,
+        "-",
+        "-",
+        "AB,BA",
+        1,
+        0,
+        0,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "alias_quiet",
+        "-",
+        "-",
+        0,
+        0,
+        1,
+        "-",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "alias_dead_H",
+        "-",
+        "-",
+        0,
+        0,
+        1,
+        "-",
+        "-",
+        "-",
+        0,
+        1,
+        1,
+        0,
+        0,
+        "-"
+      ],
+      [
+        "same_token",
+        "-",
+        "-",
+        0,
+        1,
+        0,
+        "A",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        1,
+        "-"
+      ],
+      [
+        "delayed",
+        "-",
+        "-",
+        0,
+        1,
+        0,
+        "-",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        1,
+        "AB"
+      ],
+      [
+        "invisible",
+        "-",
+        "-",
+        0,
+        1,
+        0,
+        "-",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        0,
+        1,
+        "-"
+      ],
+      [
+        "ambient",
+        "-",
+        "-",
+        0,
+        0,
+        0,
+        "-",
+        "-",
+        "AB",
+        0,
+        0,
+        0,
+        1,
+        0,
+        "-"
+      ]
+    ],
+    "traces": {
+      "alias_H": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                0
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "alias_K": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "alias_K_reverse": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "alias_both_flip": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                0,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "alias_dead_H": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                0
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "alias_quiet": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "ambient": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 0,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 0,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 0,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "chunk_BF16": {
+        "base": {
+          "A": {
+            "packed": [
+              "1",
+              "1/2"
+            ],
+            "post": [
+              "0",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              "0",
+              "1/2"
+            ]
+          },
+          "B": {
+            "packed": [
+              "2",
+              "1/2"
+            ],
+            "post": [
+              "1",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              "1",
+              "1/2"
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              "0",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              "256",
+              1
+            ],
+            "score": [
+              "0",
+              "1/2"
+            ]
+          },
+          "B": {
+            "post": [
+              "1",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              "256",
+              1
+            ],
+            "score": [
+              "1",
+              "1/2"
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "0",
+                1
+              ],
+              "clone_before": [
+                "256",
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                "256",
+                1
+              ],
+              "z": [
+                "0",
+                "1/2"
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "1",
+                1
+              ],
+              "clone_before": [
+                "256",
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                "256",
+                1
+              ],
+              "z": [
+                "1",
+                "1/2"
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "1",
+                1
+              ],
+              "clone_before": [
+                "256",
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                "256",
+                1
+              ],
+              "z": [
+                "1",
+                "1/2"
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "0",
+                1
+              ],
+              "clone_before": [
+                "256",
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                "256",
+                1
+              ],
+              "z": [
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        },
+        "root": [
+          "256",
+          1
+        ]
+      },
+      "chunk_FP32": {
+        "base": {
+          "A": {
+            "packed": [
+              "1",
+              "1/2"
+            ],
+            "post": [
+              "0",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              "0",
+              "1/2"
+            ]
+          },
+          "B": {
+            "packed": [
+              "2",
+              "1/2"
+            ],
+            "post": [
+              "1",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              "1",
+              "1/2"
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              "0",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              "16777216",
+              1
+            ],
+            "score": [
+              "0",
+              "1/2"
+            ]
+          },
+          "B": {
+            "post": [
+              "1",
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              "16777216",
+              1
+            ],
+            "score": [
+              "1",
+              "1/2"
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "0",
+                1
+              ],
+              "clone_before": [
+                "16777216",
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                "16777216",
+                1
+              ],
+              "z": [
+                "0",
+                "1/2"
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "1",
+                1
+              ],
+              "clone_before": [
+                "16777216",
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                "16777216",
+                1
+              ],
+              "z": [
+                "1",
+                "1/2"
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "1",
+                1
+              ],
+              "clone_before": [
+                "16777216",
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                "16777216",
+                1
+              ],
+              "z": [
+                "1",
+                "1/2"
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                "0",
+                1
+              ],
+              "clone_before": [
+                "16777216",
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                "16777216",
+                1
+              ],
+              "z": [
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        },
+        "root": [
+          "16777216",
+          1
+        ]
+      },
+      "clean": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                1,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "copy_bad_H": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              0,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              -1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "copy_bad_K": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              0,
+              1
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              0,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              0,
+              1
+            ],
+            "score": [
+              -1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                0,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                0,
+                1
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "delayed": {
+        "base": {
+          "A": {
+            "packed": [
+              -1,
+              0
+            ],
+            "post": [
+              1,
+              2
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              -1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              -1,
+              0
+            ],
+            "post": [
+              1,
+              2
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              -1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              -1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              -1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              -1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              -1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                1
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                -1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "invisible": {
+        "base": {
+          "A": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      },
+      "same_token": {
+        "base": {
+          "A": {
+            "packed": [
+              2,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              2,
+              0
+            ]
+          },
+          "B": {
+            "packed": [
+              1,
+              0
+            ],
+            "post": [
+              1,
+              1
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "split": [
+              1,
+              0
+            ]
+          }
+        },
+        "isolated": {
+          "A": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              1,
+              0
+            ]
+          },
+          "B": {
+            "post": [
+              1,
+              0
+            ],
+            "probe": [
+              1,
+              0
+            ],
+            "restored": [
+              1,
+              0
+            ],
+            "score": [
+              1,
+              0
+            ]
+          }
+        },
+        "pairs": {
+          "AB": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ],
+          "BA": [
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "B",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            },
+            {
+              "ambient_after": 1,
+              "clone_after": [
+                1,
+                0
+              ],
+              "clone_before": [
+                1,
+                0
+              ],
+              "q": "A",
+              "root_after": [
+                1,
+                1
+              ],
+              "z": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "root": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "finite": [
+    {
+      "N": 2,
+      "alphabet": 2,
+      "canonical_partitions": 2,
+      "finite_same_start": 192,
+      "longest_every_step_by_m": {
+        "1": 1
+      },
+      "longest_start_only_by_m": {
+        "1": 1
+      },
+      "machine_counts_by_m": {
+        "1": 256,
+        "2": 256
+      },
+      "machines": 512,
+      "never_distinguished_same_start": 64,
+      "pair_comparisons": 512,
+      "unrestricted_auxiliary_bit_histogram": {
+        "0": 320,
+        "1": 192
+      },
+      "would_break_N_minus_m_if_projection_only_at_start": 0
+    },
+    {
+      "N": 3,
+      "alphabet": 2,
+      "canonical_partitions": 5,
+      "finite_same_start": 252288,
+      "longest_every_step_by_m": {
+        "1": 2,
+        "2": 1
+      },
+      "longest_start_only_by_m": {
+        "1": 2,
+        "2": 2
+      },
+      "machine_counts_by_m": {
+        "1": 46656,
+        "2": 139968,
+        "3": 46656
+      },
+      "machines": 233280,
+      "never_distinguished_same_start": 27648,
+      "pair_comparisons": 699840,
+      "unrestricted_auxiliary_bit_histogram": {
+        "0": 60372,
+        "1": 137268,
+        "2": 35640
+      },
+      "would_break_N_minus_m_if_projection_only_at_start": 18144
+    },
+    {
+      "N": 4,
+      "alphabet": 1,
+      "canonical_partitions": 15,
+      "finite_same_start": 93888,
+      "longest_every_step_by_m": {
+        "1": 3,
+        "2": 2,
+        "3": 1
+      },
+      "longest_start_only_by_m": {
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "machine_counts_by_m": {
+        "1": 4096,
+        "2": 28672,
+        "3": 24576,
+        "4": 4096
+      },
+      "machines": 61440,
+      "never_distinguished_same_start": 28992,
+      "pair_comparisons": 368640,
+      "unrestricted_auxiliary_bit_histogram": {
+        "0": 11776,
+        "1": 38912,
+        "2": 10752
+      },
+      "would_break_N_minus_m_if_projection_only_at_start": 6144
+    }
+  ],
+  "ordered_budget": [
+    {
+      "fully_covering_test_subsets": 1,
+      "necessary_ordered_executions": 2,
+      "nonempty_fault_subsets": 3,
+      "queries": 2,
+      "repeats": false,
+      "test_subsets": 4
+    },
+    {
+      "fully_covering_test_subsets": 1,
+      "necessary_ordered_executions": 6,
+      "nonempty_fault_subsets": 63,
+      "queries": 3,
+      "repeats": false,
+      "test_subsets": 64
+    },
+    {
+      "fully_covering_test_subsets": 1,
+      "necessary_ordered_executions": 4,
+      "nonempty_fault_subsets": 15,
+      "queries": 2,
+      "repeats": true,
+      "test_subsets": 16
+    }
+  ],
+  "prediction_check": {
+    "matrix_cells": 210,
+    "mismatches": [],
+    "prior_sha256": "d6a42a06b113592acc2d8117a3aa9a505ff0e7e343c80557c9ce9f52c8f9829e"
+  },
+  "schema": "C-fork-independent-v1",
+  "total_machines": 295232,
+  "write_budget": {
+    "feasible": 0,
+    "one_flip_with_redundant_labels": 3,
+    "three_bit_cycle_classes": [
+      0,
+      1,
+      2,
+      0,
+      1,
+      2
+    ],
+    "three_bit_cycle_words": [
+      "000",
+      "001",
+      "011",
+      "111",
+      "110",
+      "100"
+    ],
+    "two_bit_partial_colorings": 256,
+    "unrestricted_bits": 2
+  }
+}

@@ -1,0 +1,741 @@
+{
+  "adjudicated_utc": "2026-12-03T00:06:55Z",
+  "emit_manifests_verified": {
+    "csi": {
+      "artifact_count": 6,
+      "emit_digest_sha256": "b195d820d6ae6309e80e7ecd43f8c409d3e732de6a2d0855cf1d34633f5ca117",
+      "hashes_checked": true,
+      "manifest_file_sha256": "ab3aaf1461fe13f10fc69e5cc649f29e46148168eb6241039b6169c82d6f6c4a",
+      "manifest_path": "research/stage10/csi/csi_emit_manifest.json",
+      "ok": true,
+      "run_id": "stage10_csi_step1a_v1"
+    },
+    "qwen": {
+      "artifact_count": 16,
+      "emit_digest_sha256": "8d759c997ffcb78996fa617684237bdc4e5294bb6b681526d8a6538d6fd2f7d0",
+      "hashes_checked": true,
+      "manifest_file_sha256": "c3a1572949f95143ac215450ea623cb3fe9cdabbd427cc36da9942c2880514d9",
+      "manifest_path": "research/stage10/qwen/gate1_emit_manifest.json",
+      "ok": true,
+      "run_id": "stage10_qwen4b_phase2a_gate0_gate1_v1"
+    },
+    "sdr": {
+      "artifact_count": 5,
+      "emit_digest_sha256": "792d0ca9bf39ab726ffdcd509ee117bfd855666c5fb8916b84a035b031d5c74a",
+      "hashes_checked": true,
+      "manifest_file_sha256": "a4b11ba62be3d2546f3017cd4633ce13780de17bc4cd9591ff180657f075b4b6",
+      "manifest_path": "research/stage10/sdr/sdr_emit_manifest.json",
+      "ok": true,
+      "run_id": "stage10-step1b-sdr-causal-v1"
+    }
+  },
+  "formal_lean4_verification": {
+    "allowed_axioms_only": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compiler_flags": "-DwarningAsError=true",
+    "errors": 0,
+    "file": "research/stage10/formal/Stage10TheoremSuite.lean",
+    "file_sha256": "027b566d0eb09e3cd99d5c29447dcc1f4b81a4c3c482befa7f16c0c413f7b6b5",
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "prohibited_axioms_detected": [],
+    "public_theorems_proved": 7,
+    "status": "LOCAL_PRECHECK_PASS_CI_READY",
+    "theorem_names": [
+      "Stage10.TheoremSuite.single_anchor_unidentifiability_and_counterexample",
+      "Stage10.TheoremSuite.projection_visibility_and_collinear_blindspot",
+      "Stage10.TheoremSuite.collinear_phase_jump_blindspot",
+      "Stage10.TheoremSuite.robust_shrinkage_relative_to_fallback",
+      "Stage10.TheoremSuite.operator_error_to_discrete_decision_margin",
+      "Stage10.TheoremSuite.gated_state_operator_rank_separation",
+      "Stage10.TheoremSuite.gated_state_matrix_factorization_gap"
+    ],
+    "warnings": 0
+  },
+  "lockfile_sha256": "7e1d3cc9f8d0fc24c1040fb89ecc189385387862cbb24d4e62379e6a3d47f517",
+  "schema_version": "stage10.final_three_way_verdict.v1",
+  "sealed_holdouts_audit": {
+    "gate1_final_recheck_256": "REMAINS_SEALED",
+    "gate2_blind_512_batch1": "REMAINS_SEALED",
+    "gate2_blind_512_batch2_GRAY": "REMAINS_SEALED_PRIVATE_ONLY",
+    "gate2_causal_multi_query_128": "REMAINS_SEALED",
+    "gray_retest_batch2_unlocked": false
+  },
+  "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+  "stage9a_immutability_verified": true,
+  "three_independent_verdicts": {
+    "verdict_1_safe_physical_operator_update": {
+      "csi_e_common_summary": {
+        "K=1": {
+          "anchor_interp_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "flat_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "obs_empirical_shrink_flat": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "old_weights": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 168,
+            "gpt_rank_acc": 0.696006,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.556213,
+            "negative_transfer_count": 20,
+            "relative_complex_l2": 1.559253,
+            "theorem3_violations": 0
+          },
+          "safe_no_external_BE_flat": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "u5_safe_anchor_interp": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 33,
+            "gpt_rank_acc": 0.498028,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.467456,
+            "negative_transfer_count": 7,
+            "relative_complex_l2": 0.914973,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 33,
+            "gpt_rank_acc": 0.498028,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.467456,
+            "negative_transfer_count": 7,
+            "relative_complex_l2": 0.914973,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_010": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 43,
+            "gpt_rank_acc": 0.544132,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.532544,
+            "negative_transfer_count": 11,
+            "relative_complex_l2": 1.059764,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_050": {
+            "fallback_count": 14,
+            "fallback_rate": 0.538462,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 25,
+            "gpt_rank_acc": 0.431706,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.424556,
+            "negative_transfer_count": 5,
+            "relative_complex_l2": 1.10036,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_075": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "unregularized_ls_AK": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 129,
+            "gpt_rank_acc": 0.673323,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.636095,
+            "negative_transfer_count": 11,
+            "relative_complex_l2": 1.208621,
+            "theorem3_violations": 0
+          }
+        },
+        "K=2": {
+          "anchor_interp_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 28,
+            "gpt_rank_acc": 0.537475,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.457101,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.064639,
+            "theorem3_violations": 0
+          },
+          "flat_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "obs_empirical_shrink_flat": {
+            "fallback_count": 14,
+            "fallback_rate": 0.538462,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 39,
+            "gpt_rank_acc": 0.494083,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.495562,
+            "negative_transfer_count": 1,
+            "relative_complex_l2": 0.961455,
+            "theorem3_violations": 0
+          },
+          "old_weights": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 168,
+            "gpt_rank_acc": 0.696006,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.556213,
+            "negative_transfer_count": 20,
+            "relative_complex_l2": 1.559253,
+            "theorem3_violations": 0
+          },
+          "safe_no_external_BE_flat": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "u5_safe_anchor_interp": {
+            "fallback_count": 18,
+            "fallback_rate": 0.692308,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 22,
+            "gpt_rank_acc": 0.515039,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.45858,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.94829,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat": {
+            "fallback_count": 18,
+            "fallback_rate": 0.692308,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 25,
+            "gpt_rank_acc": 0.441815,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.443787,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.997789,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_010": {
+            "fallback_count": 23,
+            "fallback_rate": 0.884615,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 25,
+            "gpt_rank_acc": 0.438856,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.442308,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.086527,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_050": {
+            "fallback_count": 14,
+            "fallback_rate": 0.538462,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 29,
+            "gpt_rank_acc": 0.466716,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.45858,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.040554,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_075": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "unregularized_ls_AK": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 117,
+            "gpt_rank_acc": 0.635355,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.591716,
+            "negative_transfer_count": 8,
+            "relative_complex_l2": 1.07429,
+            "theorem3_violations": 0
+          }
+        },
+        "K=3": {
+          "anchor_interp_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 38,
+            "gpt_rank_acc": 0.579142,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.452663,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.05976,
+            "theorem3_violations": 0
+          },
+          "flat_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "obs_empirical_shrink_flat": {
+            "fallback_count": 16,
+            "fallback_rate": 0.615385,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 47,
+            "gpt_rank_acc": 0.51997,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.519231,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.93747,
+            "theorem3_violations": 0
+          },
+          "old_weights": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 168,
+            "gpt_rank_acc": 0.696006,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.556213,
+            "negative_transfer_count": 20,
+            "relative_complex_l2": 1.559253,
+            "theorem3_violations": 0
+          },
+          "safe_no_external_BE_flat": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "u5_safe_anchor_interp": {
+            "fallback_count": 18,
+            "fallback_rate": 0.692308,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 34,
+            "gpt_rank_acc": 0.551529,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.467456,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.935717,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat": {
+            "fallback_count": 18,
+            "fallback_rate": 0.692308,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 30,
+            "gpt_rank_acc": 0.446499,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.449704,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.002002,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_010": {
+            "fallback_count": 23,
+            "fallback_rate": 0.884615,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 27,
+            "gpt_rank_acc": 0.441321,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.445266,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.086474,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_050": {
+            "fallback_count": 17,
+            "fallback_rate": 0.653846,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 29,
+            "gpt_rank_acc": 0.467456,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.460059,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.055281,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_075": {
+            "fallback_count": 25,
+            "fallback_rate": 0.961538,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.429487,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.426036,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.101424,
+            "theorem3_violations": 0
+          },
+          "unregularized_ls_AK": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 111,
+            "gpt_rank_acc": 0.639793,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.633136,
+            "negative_transfer_count": 5,
+            "relative_complex_l2": 0.7987,
+            "theorem3_violations": 0
+          }
+        },
+        "K=4": {
+          "anchor_interp_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 32,
+            "gpt_rank_acc": 0.566321,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.449704,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.99499,
+            "theorem3_violations": 0
+          },
+          "flat_from_late": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "obs_empirical_shrink_flat": {
+            "fallback_count": 15,
+            "fallback_rate": 0.576923,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 41,
+            "gpt_rank_acc": 0.502959,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.505917,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.950607,
+            "theorem3_violations": 0
+          },
+          "old_weights": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 168,
+            "gpt_rank_acc": 0.696006,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.556213,
+            "negative_transfer_count": 20,
+            "relative_complex_l2": 1.559253,
+            "theorem3_violations": 0
+          },
+          "safe_no_external_BE_flat": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "u5_safe_anchor_interp": {
+            "fallback_count": 18,
+            "fallback_rate": 0.692308,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 32,
+            "gpt_rank_acc": 0.541667,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.468935,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.874406,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat": {
+            "fallback_count": 18,
+            "fallback_rate": 0.692308,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 28,
+            "gpt_rank_acc": 0.450937,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.454142,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 0.995794,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_010": {
+            "fallback_count": 23,
+            "fallback_rate": 0.884615,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 27,
+            "gpt_rank_acc": 0.441321,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.445266,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.086498,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_050": {
+            "fallback_count": 16,
+            "fallback_rate": 0.615385,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 26,
+            "gpt_rank_acc": 0.449704,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.446746,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.057186,
+            "theorem3_violations": 0
+          },
+          "u5_safe_flat_delta_075": {
+            "fallback_count": 26,
+            "fallback_rate": 1.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 24,
+            "gpt_rank_acc": 0.423077,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.423077,
+            "negative_transfer_count": 0,
+            "relative_complex_l2": 1.104997,
+            "theorem3_violations": 0
+          },
+          "unregularized_ls_AK": {
+            "fallback_count": 0,
+            "fallback_rate": 0.0,
+            "gpt_exact_mismatches": 0,
+            "gpt_full_panels_correct": 108,
+            "gpt_rank_acc": 0.635602,
+            "gpt_total_panels": 676,
+            "gpt_unsorted_acc": 0.630178,
+            "negative_transfer_count": 5,
+            "relative_complex_l2": 0.78817,
+            "theorem3_violations": 0
+          }
+        }
+      },
+      "key_findings": [
+        "K=1 is strictly UNIDENTIFIABLE for shape drift (Q === 0; Lean Theorem 1 + 7/26 negative transfers on Intel 5300 under unverified delta=0.25). Without an external B_E certificate, strict U5 Theorem 3 enforcement requires 100% fallback (safe_no_external_BE_flat: 0/26 negative transfers).",
+        "For K >= 2 (exposing K-1 >= 1 orthogonal complex residual dims, Lean Theorems 2 & 3), U5 relative-to-fallback certified shrinkage (u5_safe_flat, locked delta=0.25) achieves 0/26 complex L2 negative transfers across all K in {2,3,4} AND across the entire pre-registered sensitivity grid delta in {0.10, 0.25, 0.50, 0.75}, with 0 Theorem 3 violations, improving complex relative L2 over flat_from_late from 1.1050 to 0.9958 at K=4 (and u5_safe_anchor_interp from 0.9950 to 0.8744, 0/26 NT).",
+        "Honest dual-endpoint divergence: because Intel 5300 Modes 2 & 3 suffer strong subcarrier phase decoherence (complex cosine 0.408 / 0.316) while preserving magnitude correlation (0.828 / 0.830), complex fallback to constant C[15] protects complex L2 but collapses ternary magnitude contrast in the frozen 85K sorting GPT (28/676 full panels for u5_safe_flat vs 168/676 for phase-invariant old_weights). Lean Theorem 4 causal margin certification holds with 0 violations (100.0% empirical accuracy on all causally covered bins/pairs, 0.1%-0.7% certified coverage under tight Mode 1 thresholds)."
+      ],
+      "legacy_k1_330c452_parity": "EXACT (< 1e-12 L2, bit-identical 754-panel GPT)",
+      "question": "Under what assumptions is physical operator update provably safe against negative transfer?",
+      "status": "CONDITIONALLY_PROVEN_AND_EMPIRICALLY_VERIFIED_FOR_K_GE_2_COMPLEX_L2_WITH_HONEST_ENDPOINT_DIVERGENCE"
+    },
+    "verdict_2_real_sdr_forward_gain": {
+      "question": "Does strict causal physical operator update yield forward gain on real SDR recordings?",
+      "status": "MIXED_DATASET_DEPENDENT_STRICTLY_CAUSAL",
+      "sub_verdicts": {
+        "cttc_x310_controlled": {
+          "cfo_ramp_neg_pooled_acc": {
+            "frozen_old": 0.295495,
+            "new_pilot_only": 0.774309,
+            "swapped_old_control": 0.772748,
+            "u5_safe_gated": 0.815455,
+            "ungated_phase_track": 0.79438
+          },
+          "cfo_ramp_neg_u5_minus_new_pilot_pp": 4.1146,
+          "cfo_ramp_neg_u5_minus_ungated_pp": 2.1075,
+          "mother_records": 2242,
+          "physical_ici_caveat": "Time-domain CFO multiplication x[n] -> x[n] * exp(j * phi[n]) corresponds in the frequency domain to the dense operator F D_phi F*, which generally produces inter-carrier interference (ICI) and is NEVER claimed to be independent per-bin scaling. Controlled results are digital intervention replays paired 1-to-1 by mother_record_id against identity_sham, reusing real payload ground truth.",
+          "status": "POSITIVE_CFO_RAMP_NEG_GAIN_VIA_NYQUIST_GUARD"
+        },
+        "cttc_x310_natural": {
+          "causal_sync_bit_alignment_recovery": "9/9",
+          "degraded_captures_vs_new_pilot": 0,
+          "offline_upper_bound_u5_acc": 0.909735,
+          "pooled_acc": {
+            "constant_abstain": 0.5,
+            "frozen_old": 0.634255,
+            "new_pilot_only": 0.891141,
+            "swapped_old_control": 0.884004,
+            "u5_safe_gated": 0.909595,
+            "ungated_phase_track": 0.922502
+          },
+          "pooled_nll": {
+            "constant_abstain": 0.693147,
+            "frozen_old": 7.044907,
+            "new_pilot_only": 0.953502,
+            "swapped_old_control": 1.165271,
+            "u5_safe_gated": 0.361709,
+            "ungated_phase_track": 0.210441
+          },
+          "status": "INCONCLUSIVE_VS_NEW_PILOT_PASS_VS_FROZEN_OLD_ZERO_NEGATIVE_TRANSFER",
+          "total_captures": 9,
+          "verdict_note": "u5_safe_gated beats frozen_old (PASS: +28.87 pp mean, sign-flip p1=0.00391) with 0/9 negative transfer vs new_pilot_only, while u5_safe_gated vs new_pilot_only (+1.95 pp) and vs swapped_old_control (+2.67 pp) honestly remain INCONCLUSIVE under strict G=9 cluster inference."
+        },
+        "ofdm_435_controlled_collinear_pi_jump": {
+          "identity_sham_false_alarm_rate": 0.0,
+          "mother_ttis": 50,
+          "pure_Q_max": 0.0,
+          "pure_trig_Q_rate": 0.0,
+          "pure_trig_gain_rate": 1.0,
+          "status": "PASS_GAIN_INNOVATION_CATCHES_Q0_BLINDSPOT"
+        },
+        "ofdm_435_natural": {
+          "burst_655_665_abstain_rate": 1.0,
+          "confirmed_relock_tti": 671,
+          "first_burst_abstain_tti": 655,
+          "full_test_502_741_nll": {
+            "constant_abstain": 0.693147,
+            "frozen_old_preburst": 0.383405,
+            "online_u5_relock_fused": 0.296529,
+            "online_u5_relock_fused_accepted_only": 0.184118,
+            "same_budget_new_pilot_only": 0.585514
+          },
+          "isolated_tti666_false_recovery_rejected": true,
+          "post_relock_unseen_672_741_online_fused": {
+            "ber": 0.126167,
+            "nll": 0.270975,
+            "nll_gain_vs_constant_abstain": 0.422172,
+            "nll_gain_vs_frozen_old_preburst": -0.051645,
+            "nll_gain_vs_frozen_old_pretest": 0.011675,
+            "nll_gain_vs_same_budget_new_pilot_only": -0.072975
+          },
+          "pre_burst_502_654_false_alarm_rate": 0.150327,
+          "status": "MIXED_FULL_STREAM_PROTECTIVE_POST_RELOCK_NEGATIVE_VS_NEW_PILOT"
+        },
+        "pluto_850_controlled": {
+          "cfo_ramp_neg_u5_vs_frozen_old": [
+            0.696429,
+            0.641518
+          ],
+          "phase_jump_pi_frozen_old_acc": 0.0,
+          "phase_jump_pi_u5_safe_gated_acc": 1.0,
+          "status": "PASS_PHASE_JUMP_RECOVERY_MATCHED_ON_CFO"
+        },
+        "pluto_850_natural": {
+          "causal_strict_ok_count": 560,
+          "legacy_x2920_lookahead_past_sym32_rate": 0.916071,
+          "min_causal_margin_samples": 221,
+          "position_prior_control_acc": 0.407143,
+          "status": "PASS_STRICT_CAUSAL_LOCK_FIXED_CEILING_STATIONARY",
+          "total_test_frames": 560,
+          "u5_safe_gated_acc": 1.0
+        }
+      }
+    },
+    "verdict_3_qwen4b_causal_dynamic_operator": {
+      "blind_gate1_key_numbers": {
+        "A3_exact_acc": 1.0,
+        "A5_erased_exact_acc": 0.003906,
+        "A5_erased_keep_flags_exact_acc": 0.003906,
+        "A5_swapped_exact_acc_donor_truth": 0.074219,
+        "A5_swapped_exact_acc_orig_truth": 0.097656,
+        "S0_exact_acc": 0.0,
+        "S2_exact_acc": 0.359375,
+        "S3_clopper_pearson_lcb": 0.048377,
+        "S3_exact_acc": 0.09375,
+        "S3_minus_A5_erased_pp": 8.9844,
+        "S3_minus_A5_swapped_pp": -0.3906,
+        "S3_p3_pred_SAFE_vs_OLD": [
+          58,
+          0
+        ],
+        "S3_vs_A5_swapped_mcnemar_p": 0.709473,
+        "n": 256
+      },
+      "first_principles_explanation": "While pure-text invariance is bit-exact (Gate 0: 128/128, KL == 0.000000 nat) and the live internal W*q_t operator kernel is numerically exact (512/512 rows, max rel err 3.30e-8), the blind Gate 1 evaluation decisively refutes single-layer bounded alpha/beta gate bridging on 100%-frozen Qwen/Qwen3.5-4B (layer 14 of 32, 43,136 params): S3 achieves only 24/256 (9.38%, LCB 4.84%) vs A5_swapped 25/256 (9.77%, diff -0.39 pp, McNemar p=0.7095) and A3 256/256 (100.00%). Non-zero physical inputs merely steer output formatting (format failures drop from 70.31% on A5_erased to 24.61% on S3 and 20.70% on A5_swapped) without transmitting record-specific physics (S3 emits SAFE=58/OLD=0 on P3; A5_swapped vs donor truth is only 7.42%). Dev leverage dissection identifies the exact architectural bottleneck: through frozen RMSNormGated(core, z_t) and frozen out_proj at 1 of 32 residual layers, bounded gates alpha_t, beta_t in (0,1) exert at most ~0.23 nat logit shift even on a noiseless 1-bit flag, 10x smaller than the +2.27 nat frozen language prior.",
+      "gate0_status": "PASS",
+      "gate1_status": "FAIL_GATE1",
+      "gate2_status": "NOT_UNLOCKED_SEALED",
+      "gate3_status": "NOT_UNLOCKED_SEALED",
+      "kernel_audit_status": "PASS",
+      "question": "Does frozen Qwen/Qwen3.5-4B generation causally depend on an internal single-layer alpha/beta dynamic physical operator?",
+      "status": "NEGATIVE_RESULT_GATE0_PASS_KERNEL_PASS_GATE1_STOP"
+    }
+  }
+}

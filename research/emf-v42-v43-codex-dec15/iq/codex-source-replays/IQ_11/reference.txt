@@ -1,0 +1,30 @@
+Fourier type count, equality count: 1216865 9
+h(w)/(w(302-w)) certified minimum, limiting w: 70962701477/20952000000000000000 108
+D, branches: 165024 165025
+A, V, K, Smax: 28945 61952/3 390232775751/305175781250000000 11560107/390625000
+failure >= 3236720719670711/316471068944112695 floor in 1e-12 units: 10227540642
+labels >= 162611540093431361/78696943109785 ceiling: 2067
+required parity error >= 480066868197227/75301917960751300 floor in 1e-12 units: 6375227632
+PASS: any encoder preserving the two parity bits requires >2048 labels.
+Fresh 11-bit example: direct collisions 0; same 12-bit syndrome, new difference 112.
+12-bit check: rank 12, 4047 direct differences, 48 holes, min shifted frequency 40.
+All 384 weights >= 15 forces failure >= 0.010745539367
+remaining cosets 1 failure >= 0.000000000000
+remaining cosets 2 failure >= 0.016669061265
+remaining cosets 3 failure >= 0.022482387277
+remaining cosets 4 failure >= 0.026655720492
+remaining cosets 5 failure >= 0.030009950261
+remaining cosets 6 failure >= 0.032853863208
+remaining cosets 7 failure >= 0.035345051652
+remaining cosets 8+ failure >= 0.037572252330
+Full-fiber mergers and parity-constrained labels obey the same per-label inequality.
+Tables: 36 edits per table: 165024 total enumerated: 5940864
+Tables without a total-bit parity: 36
+Weakest lower bound: 0.014228181727 at k, restart: 8 1 all-bit parity: False
+Columns SHA-256 (u16le): 711c98a7635f7a1f1c8984be1db12ebc488940de0cc6e5c801248b2ce97ca7bc
+All retained tables fail even with clean old word and arbitrary decoder.
+Small check: 65536 subsets; independent counts by size: {0: 1, 1: 16, 2: 48, 3: 32, 4: 8}
+All allocations and (5) passed; exact equalities: 0
+Relaxation: all 18721 distance classes pass; zeros: 16
+Total single-bit edge weight: 14211327101536104/8548237707529 / 384 < 5 per bit
+384 h(5) < 0.00768. This is only a barrier for the two-point first-moment method.

@@ -1,0 +1,188 @@
+{
+  "coverage_sha": "fd3ce50fb7adfb92c47f1069a99b4abd5cd4b18cd054e672afa487b1f0560a20",
+  "cutoff": 1.0986122886681098,
+  "replayed": [
+    {
+      "cell": "common_grid_dual_pilot/setting_06/sigma_25",
+      "clock_posterior": [
+        [
+          8,
+          0.8620772394051405
+        ],
+        [
+          4,
+          0.13792276059485953
+        ],
+        [
+          6,
+          1.2504485758474355e-24
+        ]
+      ],
+      "frozen_ordinal": 2,
+      "result": {
+        "genuine": {
+          "HARD_MAP": {
+            "compatible_hypothesis_pairs": 1,
+            "decision": "A",
+            "score": 60.9970464327709,
+            "valid_region": true
+          },
+          "RAW_MATCHED": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "A",
+            "score": 48.353216092975515,
+            "valid_region": true
+          },
+          "R_CLOCKMIX": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "A",
+            "score": 48.353216092975515,
+            "valid_region": true
+          }
+        },
+        "matched_foil": {
+          "HARD_MAP": {
+            "compatible_hypothesis_pairs": 1,
+            "decision": "R",
+            "score": -17280.222607249998,
+            "valid_region": null
+          },
+          "RAW_MATCHED": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -1367.347332847186,
+            "valid_region": null
+          },
+          "R_CLOCKMIX": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -1367.3472411467249,
+            "valid_region": null
+          }
+        }
+      }
+    },
+    {
+      "cell": "common_grid_dual_pilot/setting_06/sigma_35",
+      "clock_posterior": [
+        [
+          8,
+          0.8199206831049813
+        ],
+        [
+          12,
+          0.1780069211552768
+        ],
+        [
+          6,
+          0.002072395739741842
+        ]
+      ],
+      "frozen_ordinal": 0,
+      "result": {
+        "genuine": {
+          "HARD_MAP": {
+            "compatible_hypothesis_pairs": 2,
+            "decision": "A",
+            "score": 20.224133195177444,
+            "valid_region": true
+          },
+          "RAW_MATCHED": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "A",
+            "score": 40.89275154694921,
+            "valid_region": true
+          },
+          "R_CLOCKMIX": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "A",
+            "score": 40.89274877069006,
+            "valid_region": true
+          }
+        },
+        "matched_foil": {
+          "HARD_MAP": {
+            "compatible_hypothesis_pairs": 2,
+            "decision": "R",
+            "score": -639.3418437413163,
+            "valid_region": null
+          },
+          "RAW_MATCHED": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -622.0965995203733,
+            "valid_region": null
+          },
+          "R_CLOCKMIX": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -622.0965729274017,
+            "valid_region": null
+          }
+        }
+      }
+    },
+    {
+      "cell": "common_grid_dual_pilot/setting_06/sigma_45",
+      "clock_posterior": [
+        [
+          12,
+          0.6806657857390656
+        ],
+        [
+          8,
+          0.3193342053871205
+        ],
+        [
+          6,
+          8.873813962667905e-09
+        ]
+      ],
+      "frozen_ordinal": 1,
+      "result": {
+        "genuine": {
+          "HARD_MAP": {
+            "compatible_hypothesis_pairs": 1,
+            "decision": "A",
+            "score": 32.257564416577395,
+            "valid_region": true
+          },
+          "RAW_MATCHED": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -4.225374714943143,
+            "valid_region": false
+          },
+          "R_CLOCKMIX": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -4.225377509064785,
+            "valid_region": false
+          }
+        },
+        "matched_foil": {
+          "HARD_MAP": {
+            "compatible_hypothesis_pairs": 1,
+            "decision": "R",
+            "score": -376.2196533318018,
+            "valid_region": null
+          },
+          "RAW_MATCHED": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -357.5873643557194,
+            "valid_region": null
+          },
+          "R_CLOCKMIX": {
+            "compatible_hypothesis_pairs": 6,
+            "decision": "R",
+            "score": -357.58736244992235,
+            "valid_region": null
+          }
+        }
+      }
+    }
+  ],
+  "results_sha": "45b4987241f172c8538f0e6a226b44d37ef89954040fc59ae35fa890f207e900",
+  "scope": "replay existing enrollment only; no new case"
+}

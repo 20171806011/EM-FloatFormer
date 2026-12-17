@@ -1,0 +1,26 @@
+{
+  "R": {
+    "10": 6,
+    "12": 5,
+    "14": 4
+  },
+  "all_branches": 495075,
+  "basis_comparisons": 1152,
+  "branches_per_budget": 165025,
+  "edge_case_comparisons": 3072,
+  "edit_index_sha256": "76a6f46862dcc6f1b344b6afab256f854fd526d18d5572d05afa4af60e3fcdd1",
+  "failed_branch_indices_zero_is_true": {
+    "10": [],
+    "12": [],
+    "14": []
+  },
+  "family_scalar_spot_checks": 1290,
+  "old_labels": {
+    "10": 463,
+    "12": 2511,
+    "14": 2511
+  },
+  "random_generator": "NumPy PCG64",
+  "scope": "ONE synthetic old word. Independent branch statistics for the full edit family at each budget. No population inference, GPU, private rows or host.",
+  "seed": 203118
+}

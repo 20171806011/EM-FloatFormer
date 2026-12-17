@@ -1,0 +1,164 @@
+{
+  "V44": {
+    "core_total": 864,
+    "cross_correct": 2304,
+    "cross_total": 2304,
+    "frozen_external_core_correct": 864,
+    "projection_arithmetic": "FP32",
+    "repeated_questions_across_panels": 576,
+    "scope": "matched inverse on the synthetic condition panel; core and cross are not independent.",
+    "unique_mother_roots": 72
+  },
+  "V45": {
+    "BF16_adjacent_shift_checks": [
+      554,
+      576
+    ],
+    "BF16_bin_changes": 24,
+    "BF16_presence_changes": 0,
+    "FP32_adjacent_shift_checks": [
+      576,
+      576
+    ],
+    "n": 1836,
+    "projected_witness_correct": 1836,
+    "roots": 18,
+    "scope": "fixed analytic witness on a fresh synthetic translated panel; adjacent bin movement is stricter than interval-overlap success."
+  },
+  "V46": {
+    "complete_history_translation_tokens": 88,
+    "expanded_routes": 108,
+    "native_executions": 78,
+    "projected_external_correct": 36,
+    "projected_external_n": 36,
+    "query_span": [
+      233,
+      251
+    ],
+    "reference_span": [
+      221,
+      233
+    ],
+    "roots": 2
+  },
+  "V47": {
+    "privileged_oracle_counts": {
+      "ABSENT_correct": 6,
+      "ABSENT_n": 6,
+      "P_correct": 6,
+      "P_n": 6,
+      "Q_correct": 0,
+      "Q_n": 6,
+      "correct": 12,
+      "invalid": 0,
+      "n": 18
+    },
+    "scope": "one restricted synthetic root under a discrete privileged alphabet, not native continuous evidence; second oracle root stayed closed."
+  },
+  "V48": {
+    "paired_native_counts": {
+      "absent_cells": 4,
+      "absent_cells_correct": 4,
+      "absent_double_no": 2,
+      "correct": 8,
+      "legal": 12,
+      "pairs_both_correct": 2,
+      "positive_cells": 8,
+      "positive_cells_correct": 4,
+      "raw_NO": 12,
+      "true_refs_both_layouts_correct": 0
+    },
+    "scope": "six reused waveform/reference pairs, opposite exact single-token candidate queries per pair; no address phase.",
+    "stage2_launched": false
+  },
+  "V49": {
+    "dev": {
+      "class_confusion": {
+        "ABSENT": {
+          "P": 41,
+          "Q": 67
+        },
+        "P": {
+          "P": 37,
+          "Q": 71
+        },
+        "Q": {
+          "P": 41,
+          "Q": 67
+        }
+      },
+      "class_order": {
+        "ABSENT_correct": 0,
+        "ABSENT_n": 108,
+        "P_correct": 37,
+        "P_n": 108,
+        "Q_correct": 67,
+        "Q_n": 108,
+        "ties": 0
+      },
+      "independent_roots": 18,
+      "passed": false,
+      "rows": 324,
+      "strict_roots_correct": 0
+    },
+    "heldout_or_further_stage_opened": false,
+    "one_training_root_readonly_diagnostic": {
+      "F_max": 0.0005021446268074214,
+      "T_min": 0.0004245006712153554,
+      "common_threshold_exists": false,
+      "pooling_max_abs_error": 9.918807658895745e-11
+    },
+    "train": {
+      "Qwen_not_loaded": true,
+      "connector_frozen": true,
+      "epochs": 2,
+      "paired_questions_per_root": 18,
+      "parameters": 59569,
+      "projection_calls": 2592,
+      "roots": 288,
+      "source": "same previously fixed training panel for V49 and V50",
+      "updates": 288
+    }
+  },
+  "V50": {
+    "comparison_scope": "single architecture restriction with same training; new disjoint development roots, not cellwise paired with V49.",
+    "dev": {
+      "class_confusion": {
+        "ABSENT": {
+          "ABSENT": 108
+        },
+        "P": {
+          "ABSENT": 108
+        },
+        "Q": {
+          "ABSENT": 108
+        }
+      },
+      "class_order": {
+        "ABSENT_correct": 108,
+        "ABSENT_n": 108,
+        "P_correct": 0,
+        "P_n": 108,
+        "Q_correct": 0,
+        "Q_n": 108,
+        "ties": 0
+      },
+      "independent_roots": 18,
+      "passed": false,
+      "rows": 324,
+      "strict_roots_correct": 0
+    },
+    "heldout_or_further_stage_opened": false,
+    "train": {
+      "Qwen_not_loaded": true,
+      "connector_frozen": true,
+      "epochs": 2,
+      "paired_questions_per_root": 18,
+      "parameters": 59569,
+      "projection_calls": 2592,
+      "roots": 288,
+      "source": "same previously fixed training panel for V49 and V50",
+      "updates": 288
+    }
+  }
+}

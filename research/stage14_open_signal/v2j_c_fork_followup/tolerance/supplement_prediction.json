@@ -1,0 +1,19 @@
+{
+  "status": "Second, theory-led supplement. Frozen after the original 15x14 run and before implementing the tolerance and retained-handle tests. Not part of the first prediction.",
+  "original_observed_sha256": "dad999faeb1fedc91325f25767898e1c956e534f91e0285ba9b8980244a86920",
+  "comparator": "exact visible P at every step; scalar emission mismatch iff absolute gap strictly greater than 1",
+  "machine": "n states 0..n-1 in a single visible fibre. a increments cyclically, emits 1; b maps n-1 to 0 and fixes other states. b emits 0 on old 0, 2 on old n-1 and 1 elsewhere.",
+  "theoretical_prediction": "For {i,i+d mod n}, 1<=d<n/2, shortest tolerated violation nd-i. If even and antipodal, choose i<n/2 and distance n*(n-1)/2-i. Every pair has a unique distance, covering 1..n*(n-1)/2. So pair {0,floor(n/2)} is extremal. Valid for all n>=2.",
+  "finite_checks": {
+    "n_min": 2,
+    "n_max": 64,
+    "distinct_unpadded_pairs": 43680,
+    "padded": "N=2..64,m=1..N-1: n=N-m+1, other fibres singletons. Add self-loop singleton states with distinct visible projections. Worst witness (N-m+1)(N-m)/2.",
+    "padded_pairs_N_m": 2016,
+    "within_fibre_pairs_across_all_padded": 720720,
+    "separate_machines": "For unary disjoint cycles r and r+1 starting at zero, r=2..16, each emits 1 except its last state emitting 0 or 2 respectively. First gap>1 at input r(r+1).",
+    "separate_examples": 15,
+    "retained_alias": "A and B share a single returned mutable cell carrying different values. In both orders immediate values, local snapshot and root are correct, but the first returned handle changes when the second is computed.",
+    "third_call": "A hidden history fault only on the third call of ABA is invisible to all at-most-two calls, including repeats."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "stage14a_qwen35_4b_l4_run1_audit_v1",
+  "generated_utc": "2026-12-06T01:13:00Z",
+  "gpu": "NVIDIA L4 (22.03 GB, BF16 native)",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.0",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "load_s": 39.97,
+  "native_embed_tokens_l2_norm": {
+    "mean": 0.6558,
+    "median": 0.6520
+  },
+  "gate_lora_module_audit": {
+    "passed": true,
+    "wrapped_modules": 200,
+    "roles": {
+      "full_attn": 32,
+      "deltanet": 72,
+      "mlp": 96,
+      "other": 0
+    },
+    "total_lora_params": 60948480,
+    "forbidden_hits": 0,
+    "nonzero_lora_b_active_sanity_delta": 4.875
+  },
+  "gate_clean_text_256_prompts_32_decode_bypass": {
+    "passed": true,
+    "num_prompts": 256,
+    "decode_steps": 32,
+    "batch_size": 16,
+    "bitwise_exact_full_logit_sha256_matches": "528/528",
+    "max_abs_diff": 0.0,
+    "max_kl": 0.0,
+    "native_capture_s": 88.14,
+    "adapted_bypass_s": 84.42
+  },
+  "gate_hybrid_cache_isolation_and_parity": {
+    "passed": true,
+    "pre_signal_prefix_bitwise_equal": true,
+    "mixed_batch_clean_row0_bitwise_equal": true,
+    "prefill_vs_incremental_followup_top1_match_pct": 100.0,
+    "native_prefill_vs_incremental_top1_match_pct": 94.1,
+    "two_sequential_attachments_top1_match_pct": 100.0
+  },
+  "step5_train_microbench_note": {
+    "run1_caught_bug": "torch.utils.checkpoint recomputation executed outside modality_gate_context (79 vs 44 saved tensors)",
+    "fix_applied": "Moved loss.backward() inside modality_gate_context and added regression test test_modality_gate_gradient_checkpointing_recomputation_consistency (9/9 pytest PASS)",
+    "gpu_rerun_status": "Deferred cleanly due to transient Google Colab HTTP 503 wave on /tun/m/assign; will capture 30-step GPU VRAM/tok-s timing at Stage 14B start."
+  }
+}

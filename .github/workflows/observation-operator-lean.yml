@@ -1,0 +1,60 @@
+name: Observation operator verification
+on:
+  push:
+    branches: [research/observation-to-operator]
+    paths:
+      - 'research/observation_to_operator/**'
+      - '.github/workflows/observation-operator-lean.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.26.0
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz --output "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.26.0
+      - name: Check declarations and print dependencies
+        run: |
+          ~/.elan/bin/lean --version
+          ~/.elan/bin/lean research/observation_to_operator/formal/ObservationOperator.lean
+
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install NumPy and fetch the pinned public inputs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/obsenv"
+          "$RUNNER_TEMP/obsenv/bin/python" -m pip install numpy==2.3.5
+          echo "$RUNNER_TEMP/obsenv/bin" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/bbycroft/llm-viz/9da93742382f1bf36c020c38a1ace454e82c4490/public/gpt-nano-sort-model.json -o "$RUNNER_TEMP/model.json"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/dhalperi/linux-80211n-csitool-supplementary/08ea7cc082c2eb903c0a6fecb0af92d545734673/matlab/sample_data/log.all_csi.6.7.6 -o "$RUNNER_TEMP/intel5300.dat"
+      - name: Verify physics, bit budget and trained attention host
+        working-directory: research/observation_to_operator
+        run: |
+          python verify_physics.py
+          python verify_bits.py
+          python run_host.py
+      - name: Replay the published GPT and measured CSI
+        working-directory: research/observation_to_operator
+        run: |
+          python pretrained/run_pretrained_sorter.py --checkpoint "$RUNNER_TEMP/model.json" --output "$RUNNER_TEMP/synthetic.json"
+          python real_replay/replay_csi.py --data "$RUNNER_TEMP/intel5300.dat" --output "$RUNNER_TEMP/complex.json"
+          python real_replay/run_csi_gpt.py --data "$RUNNER_TEMP/intel5300.dat" --checkpoint "$RUNNER_TEMP/model.json" --output "$RUNNER_TEMP/measured.json"
+          diff --strip-trailing-cr -u pretrained/pretrained_results.json "$RUNNER_TEMP/synthetic.json"
+          diff --strip-trailing-cr -u real_replay/csi_gpt_results.json "$RUNNER_TEMP/measured.json"

@@ -1,0 +1,15 @@
+{
+  "benchmark_wall_s": 9.11,
+  "est_raw_min": 15.21,
+  "est_with_20pct_headroom_min": 18.25,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "max_wall_min": 75.0,
+  "sec_per_eval_dev_arm": 23.066,
+  "sec_per_gate0_full": 71.492,
+  "sec_per_train_step": 0.4402,
+  "total_train_steps": 208,
+  "use_cache_eval": true,
+  "use_grad_ckpt": true,
+  "vram_gb": 39.49,
+  "within_budget": true
+}

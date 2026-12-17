@@ -1,0 +1,33 @@
+{
+  "E_true_min_tau_LR": {
+    "0.050000000000000000000000000000000000": [
+      "0.022551346847682324026637733135431953",
+      "0.025979046350284167809576496822694497"
+    ],
+    "1.000000000000000000000000000000000000": [
+      "0.085384063270828099719139478775002499",
+      "0.108714951442180236244645113714489903"
+    ]
+  },
+  "balanced_oracle_error_interval": [
+    "0.042692031635414049859569739387501249",
+    "0.054357475721090118122322556857244952"
+  ],
+  "bins": 101475,
+  "certified_mass_used_at_least": "0.997388655998467109195886189896477762",
+  "grid_range": [
+    "1.50",
+    "6.00"
+  ],
+  "grid_step": "1/100",
+  "integer_brackets_sha256": "ce36bcec41bfd4006bbccbc4297653e54ab7dcd6f7fa975b7426ab733bc342d8",
+  "lower_miss_if_false_admit_at_most_1_percent": "0.251026936953646480532754662708639060",
+  "model_qualifications": "Population only. No finite-seed, host, non-AWGN, V42, or hardware claim.",
+  "normalization": [
+    "0.398942280401432677939946059934381843",
+    "0.398942280401432677939946059934381893"
+  ],
+  "positive_bins": 101475,
+  "scope": "Ideal independent AWGN, 0 dB, four samples/symbol, QPSK, 192 symbols, two uniform distinct edits; oracle knows clean word and reference phase. One isolated query.",
+  "upper_requires_extra_oracle_information": true
+}

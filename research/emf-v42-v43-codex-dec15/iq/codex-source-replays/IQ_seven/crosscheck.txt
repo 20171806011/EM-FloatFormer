@@ -1,0 +1,6 @@
+Universal directed D bound pairs 84100
+base PASS, frequencies 15 local types 12 shells 18721 signed-contact classes 7, disjoint classes 6, violation 6878947.586547614
+primary PASS, frequencies 15 local types 15 shells 18721 signed-contact classes 7, disjoint classes 6, violation 6916961.12923845
+secondary PASS, frequencies 14 local types 16 shells 18721 signed-contact classes 7, disjoint classes 6, violation 2078728.4982056606
+Distinct local configurations checked 25
+PASS independent sparse-word reconstruction and gluing obstruction.

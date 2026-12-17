@@ -1,0 +1,243 @@
+{
+  "a1_oracles": {
+    "by_subfamily": {
+      "distributed_agg": {
+        "full_ok": 32,
+        "n": 32,
+        "single_sample_ok": 16
+      },
+      "tied_pilot": {
+        "full_ok": 32,
+        "n": 32,
+        "single_sample_ok": 32
+      }
+    },
+    "full_oracle_strict": 64,
+    "single_sample_oracle_strict": 48,
+    "total_roots": 64
+  },
+  "algebraic_verifiers": {
+    "half_window_pi_jump_star": {
+      "flipped_edges_by_page": {
+        "CLEAN": [],
+        "S0": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "S1": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "S2": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "S3": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "unique_star_verified": true
+    },
+    "single_slot_conjugation": {
+      "after_conj_gram_diff": 1.4142135623730951,
+      "before_gram_diff": 0.0,
+      "u1_invariance_broken_by_single_conjugation": true
+    },
+    "whole_vertex_holonomy": {
+      "holonomy_strictly_invariant_under_whole_vertex_rotation": true,
+      "max_triangle_product_diff": 1.0243146702088424e-19
+    }
+  },
+  "all_cpu_prechecks_passed": true,
+  "b0_operator_audit": {
+    "B1": {
+      "blind_detector_exact": 64,
+      "n_roots": 64,
+      "power_68_state_bytes_identical": 64,
+      "rule_program_strict": 64
+    },
+    "B2": {
+      "blind_detector_exact": 64,
+      "n_roots": 64,
+      "power_68_state_bytes_identical": 64,
+      "rule_program_comp_2part_strict": 64,
+      "rule_program_joint_strict": 64,
+      "rule_program_jump_5page_strict": 64
+    },
+    "B_ABST": {
+      "blind_detector_exact": 64,
+      "n_roots": 64,
+      "power_68_state_bytes_identical": 64,
+      "rule_program_strict": 64
+    },
+    "all_b0_prechecks_passed": true
+  },
+  "bonferroni_alpha": 0.0020833333333333333,
+  "manifests": {
+    "A1_blind": {
+      "domain_prefix": "EMFF_STAGE17_ROUTE_AB_V1",
+      "first_root_id": "s17_A1_blind_r0000",
+      "last_root_id": "s17_A1_blind_r0063",
+      "manifest_sha256": "a2ae55689d06242aecdae8c2dd8d26019339232fb081ef4b0eeec1f07a891b41",
+      "n_independent_roots": 64,
+      "panel": "A1",
+      "split": "blind",
+      "unique_pairwise_block_distances": [
+        32
+      ]
+    },
+    "A2_B1_blind": {
+      "domain_prefix": "EMFF_STAGE17_ROUTE_AB_V1",
+      "first_root_id": "s17_A2B1_blind_r0000",
+      "last_root_id": "s17_A2B1_blind_r0063",
+      "manifest_sha256": "b28169a71cb0b774af89beb6625227233193daf45566057b951e6ed7bdd9134a",
+      "n_independent_roots": 64,
+      "panel": "A2_B1",
+      "split": "blind",
+      "unique_pairwise_block_distances": [
+        7,
+        10,
+        13,
+        14,
+        16,
+        17,
+        20,
+        23,
+        26,
+        29,
+        32
+      ]
+    },
+    "B2_blind": {
+      "domain_prefix": "EMFF_STAGE17_ROUTE_AB_V1",
+      "first_root_id": "s17_B2_blind_r0000",
+      "last_root_id": "s17_B2_blind_r0063",
+      "manifest_sha256": "aa52087d1356485cd1e51e3e75f822c9e76de88507e42a181ff8b20e7196ebb3",
+      "n_independent_roots": 64,
+      "panel": "B2",
+      "split": "blind",
+      "unique_pairwise_block_distances": [
+        11,
+        13,
+        15,
+        17,
+        28,
+        30,
+        32,
+        34,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51
+      ]
+    },
+    "B_ABST_blind": {
+      "domain_prefix": "EMFF_STAGE17_ROUTE_AB_V1",
+      "first_root_id": "s17_BABST_blind_r0000",
+      "last_root_id": "s17_BABST_blind_r0063",
+      "manifest_sha256": "1dbfd9d27f69e565fe2293381aaf579aa7e32c994d2533a91e1afdbdddad20b7",
+      "n_independent_roots": 64,
+      "panel": "B_ABST",
+      "split": "blind",
+      "unique_pairwise_block_distances": [
+        11,
+        13,
+        15,
+        17,
+        28,
+        30,
+        32,
+        34,
+        39,
+        41,
+        43,
+        45,
+        47,
+        49,
+        51
+      ]
+    }
+  },
+  "mock_host_smoke": {
+    "fork_vs_uncached_parity": {
+      "argmax_match": true,
+      "max_choice_logit_diff": 6.705522537231445e-07,
+      "parent_cache_intact": true,
+      "passed": true
+    },
+    "pure_text_bitwise_bypass": {
+      "cache_bytes_identical": true,
+      "logits_bytes_identical": true,
+      "max_abs_diff": 0.0,
+      "n_prompts": 2,
+      "passed": true
+    },
+    "route_a_step1_b_grad": 2.0611933466113266,
+    "route_a_step2_a_grad": 0.15774421137748346,
+    "route_a_whitelist_audit": {
+      "audit_passed": true,
+      "num_wrapped_modules": 8,
+      "total_trainable_params": 81920
+    }
+  },
+  "negative_control_byte_equality": {
+    "null_68_exact": [
+      64,
+      64
+    ],
+    "power_68_exact": [
+      64,
+      64
+    ]
+  },
+  "spacing_disjointness": {
+    "3slot_disjoint": true,
+    "4slot_disjoint": true
+  },
+  "suite": "stage17_cpu_precheck_v1",
+  "wall_seconds": 5.297
+}

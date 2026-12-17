@@ -1,0 +1,58 @@
+{
+  "actual_study_roots": 0,
+  "fitted_parameters": 0,
+  "gpu_allocations": 0,
+  "model_loads": 0,
+  "runtime": {
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "threads": 1,
+    "wall_seconds": 0.224885
+  },
+  "scalars": {
+    "geometry": {
+      "arithmetic_match": "same common full projection of all K slots",
+      "k_max": 3,
+      "late_tokens": 12,
+      "limitations": "matching channel width and observations does not assert equal information rank or entropic capacity",
+      "main_raw_receipt_bytes": 14024,
+      "main_tokens": 24,
+      "output_BF16_bytes": 64512,
+      "output_float32_bytes": 129024,
+      "parameter_scalars": 75264,
+      "rank_widths": {
+        "1": [
+          896
+        ],
+        "2": [
+          448,
+          448
+        ],
+        "3": [
+          299,
+          299,
+          298
+        ]
+      }
+    },
+    "negatives": [
+      "different main",
+      "different length",
+      "different power",
+      "duplicate late capture",
+      "label in evidence",
+      "shared old branch"
+    ],
+    "positives": [
+      "matched parameter/dtype/shape/dense-compute",
+      "immutable input",
+      "single candidate equals original",
+      "paired permutation and alias witness",
+      "after-projection zero and fixed RMS",
+      "distinct-period enrollment",
+      "only-reference controls"
+    ],
+    "qualification": "fixture collision is a mathematical counterexample, not a physically observed collision; no model or study data operation",
+    "status": "PASS_CPU_HANDWRITTEN_FIXTURES_ONLY"
+  }
+}

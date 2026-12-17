@@ -1,0 +1,81 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 9,
+      "file": "research/stage12_math/formal/C2_NumeralManifold.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Analysis/Convex/SpecificFunctions/Deriv.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Data/Fin/VecNotation.lean",
+        "Mathlib/Tactic/FinCases.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "a919924fc6c5efa845962f3d37f69bc2fce1c26d60999907c17492306021417d",
+      "theorems": {
+        "Stage12Math.C2.arbitrary_line_quarter_turn_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.barycentric_dual_linear_separability_and_band_realization": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.barycentric_knot_interpolation_exact_and_quadratic_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.frozen_positive_dependence_readout_obstruction": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.helical_three_knot_affine_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.rank1_affine_three_knot_minimax_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.rank1_band_indicator_impossibility": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.rank1_monotone_threshold_counterexamples": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C2.zero_bias_semicircle_three_yes_four_no": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 9
+}

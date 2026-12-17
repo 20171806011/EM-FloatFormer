@@ -1,0 +1,115 @@
+{
+  "action": "synthetic",
+  "bound_runtime_sha256": {
+    "linux_distribution.py": "e1e8230e15ce5e3e9cd678d3ce0fd011d64c20475f68db087373e1cbede079b7",
+    "linux_guard.py": "78139503a87e6cbb70aba701b3507dee2195b07151db6019632a4012aab03bad",
+    "linux_smoke.py": "4e8c3b04685143547f7a856f82184aa23ab4936b942bf1652cd23b0576429e15",
+    "source_sha256.json": "6b0fd9fbd9c9f811da12504a7cf83099583cad7f4462a54918adcbb8afb689fc",
+    "v2j_contract.py": "40c19b890da5186f8061a0866d76219052f8d3a9825eb010eaf15b4f744d0a86"
+  },
+  "environment": {
+    "dependencies_sha256": "3dbc5ce8164efd7912875db92e9ea6c2976c1a5546d691d8edbdde15fd6d8ddc",
+    "installed_files": 17833,
+    "python": "3.12.16",
+    "python_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+    "torch": "2.12.1+cpu",
+    "torch_record_sha256": "6a6a7d6ca1066fb3a3408ceeabc7f3600e2a1a14269a364ab5f68043f3aea99c",
+    "torch_wheel_records": 12064,
+    "torch_wheel_sha256": "ae4bb28409f5370852bd71af221066236c38d647f780d9b0a7240c330a9c12df"
+  },
+  "exit_code": 0,
+  "guard": {
+    "clone3_errno": 38,
+    "clone_flags_exact": 4001536,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "4",
+      "OMP_NUM_THREADS": "4",
+      "OMP_STACKSIZE": "1M",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TORCH_FORCE_WEIGHTS_ONLY_LOAD": "1"
+    },
+    "fork_exec_errno": 1,
+    "kill_on_parent_exit": true,
+    "native_peak": {
+      "max_rss_bytes": 293294080,
+      "threads": 7,
+      "vm_hwm_bytes": 293957632,
+      "vm_peak_bytes": 865644544,
+      "vm_rss_bytes": 293957632,
+      "vm_size_bytes": 865644544
+    },
+    "no_child_checks": 2,
+    "parent_verified": true,
+    "preimport_guard": true,
+    "rlimit_as_hard_bytes": 2999984128,
+    "rlimit_as_soft_bytes": 2999984128,
+    "seccomp_api": 7,
+    "seccomp_bpf_sha256": "4b7fdc5847b2e9dee5237ab3a400d48468fae8f1512e9aca394007cc27e5a090",
+    "seccomp_filter": true,
+    "threads_only": true,
+    "tsync": true
+  },
+  "parent_children_max_rss_bytes": 297259008,
+  "policy": {
+    "admission_rerun": false,
+    "cause": "UNKNOWN",
+    "classification": "DIAGNOSTIC_HISTORY_ONLY",
+    "decision": "NO_GO",
+    "fresh_accessed": false,
+    "gpu_spend_usd": 0,
+    "historical_fits": 0,
+    "historical_updates": 0,
+    "independent_parent_confirmation": false,
+    "phase3a_admitted": false,
+    "selected_arm": null,
+    "windows_intermediates_supplied": false
+  },
+  "prior_r5": {
+    "actual": "3f454bffa0909bb69ce85051eddca124db06007087d7ba40ed700564821cdaac",
+    "expected": "ab776b5f4bae0c3230434aeedca46ee0f85dbd1f7d01f9f5cac74fe5dda6a9ea",
+    "outcome": "ADMISSION_BLOCKED",
+    "summary_sha256": "9056c2df57fa31fcafd9ab837be8ae70b8ba53fcad442eb3292f1ba7c667f6e3",
+    "unchanged": true
+  },
+  "result": {
+    "checkpoints_read": 0,
+    "denials": {
+      "fork_errno": 1,
+      "oversize_mmap_errno": 12,
+      "probes": {
+        "clone3": 38,
+        "clone_invalid": 1,
+        "execve": 1,
+        "execveat": 1,
+        "parent_death_reset": 1,
+        "prlimit_write": 1
+      },
+      "real_thread_created": true,
+      "thread_inherits_guard": true
+    },
+    "stages": [
+      "q_perp",
+      "raw_u_weight",
+      "Q",
+      "R",
+      "diag_R",
+      "diag_sign",
+      "Q_corrected",
+      "U_matmul",
+      "U_contiguous"
+    ],
+    "synthetic_bitwise_equal": true
+  },
+  "schema": "v2j_a2_linux_diagnostic_v1",
+  "synthetic_proof_sha256": null,
+  "tool_sha256": {
+    "basis.py": "209ac7b33100786378e50a44243e43724be63b031a70a900dc08ae70f5d44974",
+    "linux_trace.py": "68ca05bc3ea74af19b9176364c579edd9c48e272a8a63330cd9a5d412da520e2"
+  },
+  "wall_cap_s": 150,
+  "worker_wall_s": 10.066523
+}

@@ -1,0 +1,2 @@
+# Computational runner source
+The original code for the training loop, input construction, evaluation and checked GPU/optimizer contract is preserved here. This snapshot is not a job launcher and performs no billing or deployment operations by itself. Exact replay requires the sealed experiment banks, model checkpoints, the scorer-side dataset implementation and the original provider setup. Those nonpublic execution inputs and account-level setup are not included. See the V39 Git-pinned execution package for the external baseline.

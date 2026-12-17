@@ -1,0 +1,15 @@
+{
+  "benchmark_wall_s": 16.99,
+  "est_raw_min": 25.98,
+  "est_with_20pct_headroom_min": 31.17,
+  "gpu_name": "Tesla T4",
+  "max_wall_min": 90.0,
+  "sec_per_eval_dev_arm": 45.773,
+  "sec_per_gate0_full": 38.208,
+  "sec_per_train_step": 2.2207,
+  "total_train_steps": 208,
+  "use_cache_eval": true,
+  "use_grad_ckpt": true,
+  "vram_gb": 14.56,
+  "within_budget": true
+}

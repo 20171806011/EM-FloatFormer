@@ -1,0 +1,2 @@
+Restricted intersection only: 281 rows, 2288 columns, min yA 0 yb -12787667297658846437/512
+Excluded frequency (40,79) gives -579470475540013799800 so this dual does not cover all frequencies.

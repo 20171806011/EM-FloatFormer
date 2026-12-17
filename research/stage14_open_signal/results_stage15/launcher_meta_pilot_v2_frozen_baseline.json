@@ -1,0 +1,210 @@
+{
+  "schema": "stage15_pilot_v2_colab_launcher_meta_v1",
+  "sub_action": "frozen_baseline",
+  "action_tag": "frozen_baseline",
+  "arm": null,
+  "target_tokens": 750000,
+  "started_utc": "2026-12-07T10:07:41.409696+00:00",
+  "finished_utc": "2026-12-07T10:47:38.697486+00:00",
+  "gpu_tier_provisioned": "L4",
+  "drive_mounted": false,
+  "external_checkpoint_cache_label": "em_floatformer_stage14/checkpoints/stage15_pilot_v2",
+  "out_dir_rel": "research/stage14_open_signal/results_stage15",
+  "download_ok": true,
+  "remote_rc": 1,
+  "dispatch_assertion_present": false,
+  "ckpt_sync_manifest_present": true,
+  "nonempty_checkpoints_ok": true,
+  "synced_checkpoints": [],
+  "launcher_rc": 1,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "42.7",
+      "note": "2466bd44........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "42.9",
+      "note": "a201c4ed........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "1",
+      "pool": "A100-HM",
+      "status": "failed",
+      "elapsed_s": "42.3",
+      "note": "55bc0776........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable"
+    },
+    {
+      "round": "1",
+      "pool": "H100",
+      "status": "failed",
+      "elapsed_s": "43.2",
+      "note": "23122963........&variant=GPU&accelerator=H100: Service Unavailable"
+    },
+    {
+      "round": "1",
+      "pool": "G4",
+      "status": "failed",
+      "elapsed_s": "42.1",
+      "note": "08b4fb5e........&variant=GPU&accelerator=G4: Service Unavailable"
+    },
+    {
+      "round": "2",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "42.3",
+      "note": "b64842ac........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "2",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "41.7",
+      "note": "d356f870........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "2",
+      "pool": "A100-HM",
+      "status": "failed",
+      "elapsed_s": "41.8",
+      "note": "db6dec0e........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable"
+    },
+    {
+      "round": "2",
+      "pool": "H100",
+      "status": "failed",
+      "elapsed_s": "42.8",
+      "note": "3edc90e7........&variant=GPU&accelerator=H100: Service Unavailable"
+    },
+    {
+      "round": "2",
+      "pool": "G4",
+      "status": "failed",
+      "elapsed_s": "42.7",
+      "note": "81e69780........&variant=GPU&accelerator=G4: Service Unavailable"
+    },
+    {
+      "round": "3",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "42.8",
+      "note": "0652efe9........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "3",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "42.5",
+      "note": "14851615........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "3",
+      "pool": "A100-HM",
+      "status": "failed",
+      "elapsed_s": "42.3",
+      "note": "03679332........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable"
+    },
+    {
+      "round": "3",
+      "pool": "H100",
+      "status": "failed",
+      "elapsed_s": "41.8",
+      "note": "54e02de7........&variant=GPU&accelerator=H100: Service Unavailable"
+    },
+    {
+      "round": "3",
+      "pool": "G4",
+      "status": "failed",
+      "elapsed_s": "42.2",
+      "note": "2befa30a........&variant=GPU&accelerator=G4: Service Unavailable"
+    },
+    {
+      "round": "4",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "41.9",
+      "note": "00bdd787........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "4",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "42.4",
+      "note": "3500e36e........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "4",
+      "pool": "A100-HM",
+      "status": "failed",
+      "elapsed_s": "42.6",
+      "note": "03591337........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable"
+    },
+    {
+      "round": "4",
+      "pool": "H100",
+      "status": "failed",
+      "elapsed_s": "42.0",
+      "note": "8fe1258c........&variant=GPU&accelerator=H100: Service Unavailable"
+    },
+    {
+      "round": "4",
+      "pool": "G4",
+      "status": "failed",
+      "elapsed_s": "42.2",
+      "note": "08732878........&variant=GPU&accelerator=G4: Service Unavailable"
+    },
+    {
+      "round": "5",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "43.1",
+      "note": "47f13f11........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "5",
+      "pool": "L4",
+      "status": "failed",
+      "elapsed_s": "41.7",
+      "note": "32ba0751........&variant=GPU&accelerator=L4: Service Unavailable"
+    },
+    {
+      "round": "5",
+      "pool": "A100-HM",
+      "status": "failed",
+      "elapsed_s": "42.0",
+      "note": "625153a4........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable"
+    },
+    {
+      "round": "5",
+      "pool": "H100",
+      "status": "failed",
+      "elapsed_s": "42.3",
+      "note": "756db73e........&variant=GPU&accelerator=H100: Service Unavailable"
+    },
+    {
+      "round": "5",
+      "pool": "G4",
+      "status": "failed",
+      "elapsed_s": "42.3",
+      "note": "f580e411........&variant=GPU&accelerator=G4: Service Unavailable"
+    },
+    {
+      "round": "6",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "42.8",
+      "note": "2385dce0........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "6",
+      "pool": "L4",
+      "status": "PROVISIONED",
+      "elapsed_s": "6.7"
+    }
+  ]
+}

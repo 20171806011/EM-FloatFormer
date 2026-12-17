@@ -1,0 +1,49 @@
+{
+  "clock": {
+    "overall": {
+      "ABSENT_correct": 6,
+      "ABSENT_n": 6,
+      "P_correct": 2,
+      "P_n": 6,
+      "Q_correct": 4,
+      "Q_n": 6,
+      "correct": 12,
+      "fixed_correct": 5,
+      "fixed_n": 8,
+      "invalid": 0,
+      "moved_correct": 1,
+      "moved_n": 4,
+      "n": 18
+    },
+    "support": {
+      "NONE": 6,
+      "R12": 3,
+      "R19": 2,
+      "R26": 4,
+      "R41": 2,
+      "R51": 1
+    }
+  },
+  "plain": {
+    "overall": {
+      "ABSENT_correct": 6,
+      "ABSENT_n": 6,
+      "P_correct": 0,
+      "P_n": 6,
+      "Q_correct": 0,
+      "Q_n": 6,
+      "correct": 6,
+      "fixed_correct": 4,
+      "fixed_n": 8,
+      "invalid": 0,
+      "moved_correct": 0,
+      "moved_n": 4,
+      "n": 18
+    },
+    "support": {
+      "NONE": 6,
+      "R26": 9,
+      "R41": 3
+    }
+  }
+}

@@ -1,0 +1,6 @@
+before PASS 18721 shells 18721 dual columns; exact gap zero.
+after PASS 18721 shells 18721 dual columns; exact gap zero.
+mirror_before PASS 18721 shells 9409 dual columns; exact gap zero.
+mirror_after PASS 18721 shells 9409 dual columns; exact gap zero.
+old_filter_before PASS 18721 shells 9217 dual columns; exact gap zero.
+PASS independent integer recurrence and reciprocal dual checks.

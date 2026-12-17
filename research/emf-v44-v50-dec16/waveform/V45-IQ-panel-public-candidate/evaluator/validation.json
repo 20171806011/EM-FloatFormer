@@ -1,0 +1,24 @@
+{
+  "conditions": {
+    "clock10": 2,
+    "clock12": 2,
+    "clock6": 2,
+    "clock8": 2,
+    "flat20": 2,
+    "flat8": 2,
+    "offgrid8": 2,
+    "pulse8": 2,
+    "sweep8": 2
+  },
+  "feature_pairs": 1836,
+  "independent_roots": 18,
+  "n": 1836,
+  "non_top_dominant_main_rows": 0,
+  "overlap_checks": {
+    "4864": 144,
+    "6528": 288
+  },
+  "raw_pairs": 1836,
+  "sample_unit": "one root; all counterfactuals paired",
+  "source": "independent post-construction verification before scoring"
+}

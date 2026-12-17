@@ -1,0 +1,23 @@
+{
+  "available_disk_bytes": 9889828864,
+  "current_payload_bytes_read": 0,
+  "download_space_with_reserve": false,
+  "expected_file_count": 11,
+  "gpu_used": false,
+  "host_parameters_consumed": 0,
+  "hosted_material_directory_provided": false,
+  "linux_memory_estimate_bytes": 4563677184,
+  "local_snapshot_files_sized": 0,
+  "network": false,
+  "normal_CPU_staging": "MEMORY_BELOW_PINNED_MINIMUM",
+  "optimizer_steps": 0,
+  "parent_ref": "a2b8275261bcd1a21ff82aaa61138845f6618e8a",
+  "prior_f32_conversion_tensors": 48,
+  "prior_stream_sha256": "8ff5cc96de5a17688e2753c858c70ac97791b6bb3d29e00d63dca53f946952b0",
+  "prior_whole_shards_verified": 2,
+  "real_4b_loaded": false,
+  "required_CPU_staging_bytes": 17179869184,
+  "stage_C": "NOT_EVALUATED",
+  "staging_size_bytes": 9342816694,
+  "status": "BLOCKED_NO_LAUNCH"
+}

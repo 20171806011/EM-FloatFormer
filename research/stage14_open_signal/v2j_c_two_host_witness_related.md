@@ -1,0 +1,7 @@
+# Relation of the V2-J two-host witness to DFA intersection
+
+[Ang and Shallit, *Length of the Shortest Word in the Intersection of Regular Languages* (2009), Proposition 1](https://arxiv.org/pdf/0910.1528) gave the tight (pq-1) shortest word for nonempty intersection of two deterministic languages of sizes (p,q), using two input letters. Their transition graphs coincide with those in the [V2-J Lean archive](v2j_c_two_host_witness/README.md), after exchanging the order of the two DFAs and relabeling (1,0) as (a,b). Thus the delayed intersection itself and the binary graph construction should not be claimed as new.
+
+The archive's finite-model interpretation uses one constant visible projection and emits a scalar before taking each transition. On the left, accepting/rejecting states emit 0/1; on the right, accepting/rejecting states emit 2/1. Only simultaneous acceptance gives a gap strictly greater than 1. The DFA needs (pq-1) input symbols to reach that pair; the Mealy convention requires one further input symbol to expose its output gap. This yields a shortest failure of (pq). The Lean archive checks the upper bound and the construction in the tolerance semantics directly. The one-letter impossibility for noncoprime sizes is a separate written argument in the archive; no minimum-alphabet theorem is claimed as kernel-checked.
+
+This comparison is for finite deterministic models and is not a claim about the numerical behavior of a real neural host.

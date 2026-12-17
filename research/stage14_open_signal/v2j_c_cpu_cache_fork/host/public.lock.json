@@ -1,0 +1,14 @@
+{
+  "research/stage14_open_signal/iq_frontend.py": {
+    "git_blob": "c2293e5e983e94b344e10c809344d67ce68beaa3",
+    "sha256": "5865ed7d33b0d44a95e07a38b0eeb957bf46cce41a83ea433080044743e819f8"
+  },
+  "research/stage14_open_signal/phase2_v2e_encoder.py": {
+    "git_blob": "2ea748651214c37c21c821a4c52dfbe3ef252847",
+    "sha256": "8f6b2d4aadbc4b10529fec496d878593ecf71cbf8072bce814b4bd6c6c863894"
+  },
+  "research/stage14_open_signal/phase2_v2f_encoder.py": {
+    "git_blob": "c83b8e6bc17fcd586b74ed33d2f9cb32dbfa0b19",
+    "sha256": "3d531c015c0f03782b556a131ec66b127cec3fd2fa5cc19f37d52a54c3967a46"
+  }
+}

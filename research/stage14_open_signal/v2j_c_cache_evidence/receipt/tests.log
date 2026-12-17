@@ -1,0 +1,17 @@
+test_cancelled_root_corruption (__main__.TestV1.test_cancelled_root_corruption) ... ok
+test_cancelled_sibling_corruption (__main__.TestV1.test_cancelled_sibling_corruption) ... ok
+test_cross_partition_alarm_not_missing_evidence (__main__.TestV1.test_cross_partition_alarm_not_missing_evidence) ... ok
+test_declared_success_and_substituted_threshold_rejected (__main__.TestV1.test_declared_success_and_substituted_threshold_rejected) ... ok
+test_first_last_boundaries_each_question_and_arm (__main__.TestV1.test_first_last_boundaries_each_question_and_arm) ... ok
+test_missing_kv_recurrent_cursor_or_statistics (__main__.TestV1.test_missing_kv_recurrent_cursor_or_statistics) ... ok
+test_orders_cannot_share_root (__main__.TestV1.test_orders_cannot_share_root) ... ok
+test_same_split_signed_zero_not_numerical (__main__.TestV1.test_same_split_signed_zero_not_numerical) ... ok
+test_shared_or_untested_cache (__main__.TestV1.test_shared_or_untested_cache) ... ok
+test_strict_margin_not_weak_inequality (__main__.TestV1.test_strict_margin_not_weak_inequality) ... ok
+test_text_control_is_independent (__main__.TestV1.test_text_control_is_independent) ... ok
+test_toy_not_an_acceptance (__main__.TestV1.test_toy_not_an_acceptance) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.305s
+
+OK

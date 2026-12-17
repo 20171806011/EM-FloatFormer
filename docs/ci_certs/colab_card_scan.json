@@ -1,0 +1,82 @@
+{
+  "kept_qualifying": null,
+  "session_name": null,
+  "results": [
+    {
+      "tier": "A100",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "97d60c8a........&variant=GPU&accelerator=A100: Service Unavailable",
+      "elapsed_s": 9.57
+    },
+    {
+      "tier": "A100 --high-mem",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "1747182e........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable",
+      "elapsed_s": 15.25
+    },
+    {
+      "tier": "H100",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "14c5d046........&variant=GPU&accelerator=H100: Service Unavailable",
+      "elapsed_s": 15.27
+    },
+    {
+      "tier": "H100 --high-mem",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "[colab] Backend rejected accelerator 'H100'. You may not have quota or entitlement for this accelerator on your account. Try a different one (e.g. --gpu T4) or omit --gpu/--tpu for a CPU runtime.",
+      "elapsed_s": 7.29
+    },
+    {
+      "tier": "G4",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "7e4dd0f9........&variant=GPU&accelerator=G4: Service Unavailable",
+      "elapsed_s": 15.12
+    },
+    {
+      "tier": "G4 --high-mem",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "[colab] Backend rejected accelerator 'G4'. You may not have quota or entitlement for this accelerator on your account. Try a different one (e.g. --gpu T4) or omit --gpu/--tpu for a CPU runtime.",
+      "elapsed_s": 10.67
+    },
+    {
+      "tier": "L4",
+      "qualifying_bf16": true,
+      "status": "UNAVAILABLE",
+      "reason": "0a8a3802........&variant=GPU&accelerator=L4: Service Unavailable",
+      "elapsed_s": 15.71
+    },
+    {
+      "tier": "T4 --high-mem",
+      "qualifying_bf16": false,
+      "status": "AVAILABLE",
+      "elapsed_s": 13.51
+    },
+    {
+      "tier": "T4",
+      "qualifying_bf16": false,
+      "status": "AVAILABLE",
+      "elapsed_s": 9.01
+    },
+    {
+      "tier": "TPU V6E1",
+      "qualifying_bf16": false,
+      "status": "UNAVAILABLE",
+      "reason": "TIMEOUT (40s)",
+      "elapsed_s": 40.03
+    },
+    {
+      "tier": "TPU V5E1",
+      "qualifying_bf16": false,
+      "status": "UNAVAILABLE",
+      "reason": "TIMEOUT (40s)",
+      "elapsed_s": 40.03
+    }
+  ],
+  "end_usage": "Current balance: 2600.35 compute units\nUsage rate: 0.00/hr\nActive assignments: 0"
+}

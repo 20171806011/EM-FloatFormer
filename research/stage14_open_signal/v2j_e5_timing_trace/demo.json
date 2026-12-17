@@ -1,0 +1,55 @@
+{
+  "scope": "SYNTHETIC_CONTROLS_ONLY_NOT_CAUSAL",
+  "cases": {
+    "preserved": {
+      "linf": {
+        "Z": 0.0078125,
+        "R": 0.0078125,
+        "Y": 64.0
+      },
+      "first_equal": null,
+      "contrast_reappears": false,
+      "same_output_on_off": true
+    },
+    "encoder": {
+      "linf": {
+        "Z": 0.0,
+        "R": 0.0,
+        "Y": 0.0
+      },
+      "first_equal": "Z",
+      "contrast_reappears": false,
+      "same_output_on_off": true
+    },
+    "reader": {
+      "linf": {
+        "Z": 0.0078125,
+        "R": 0.0,
+        "Y": 0.0
+      },
+      "first_equal": "R",
+      "contrast_reappears": false,
+      "same_output_on_off": true
+    },
+    "clip": {
+      "linf": {
+        "Z": 0.0078125,
+        "R": 0.0078125,
+        "Y": 0
+      },
+      "first_equal": "Y",
+      "contrast_reappears": false,
+      "same_output_on_off": true
+    },
+    "input_rounding": {
+      "linf": {
+        "Z": 0.0,
+        "R": 0.0,
+        "Y": 0.0
+      },
+      "first_equal": "Z",
+      "contrast_reappears": false,
+      "same_output_on_off": true
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "phase1_option_a_modal_gpu_info_v1",
+  "gpu_name": "NVIDIA L4",
+  "sm": "8.9",
+  "vram_gb": 22.08,
+  "bf16_native": true,
+  "tf32_disabled": true,
+  "torch_version": "2.14.1+cu130"
+}

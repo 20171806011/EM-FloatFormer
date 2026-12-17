@@ -1,0 +1,31 @@
+{
+  "schema": "stage14b_colab_launcher_meta_v1",
+  "started_utc": "2026-12-06T05:33:45.214218+00:00",
+  "finished_utc": "2026-12-06T07:36:38.230768+00:00",
+  "gpu_tier": "L4",
+  "drive_mounted": false,
+  "checkpoints_dir": "/content/checkpoints/stage14b",
+  "external_checkpoint_backup_downloaded": true,
+  "external_checkpoint_cache_label": "em_floatformer_stage14/checkpoints/stage14b",
+  "out_dir_rel": "research/stage14_open_signal/results_stage14b",
+  "download_ok": true,
+  "remote_rc": 0,
+  "report_present": true,
+  "markdown_present": true,
+  "launcher_rc": 0,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "A100",
+      "status": "failed",
+      "elapsed_s": "40.4",
+      "note": "5c7f5c49........&variant=GPU&accelerator=A100: Service Unavailable"
+    },
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "PROVISIONED",
+      "elapsed_s": "6.6"
+    }
+  ]
+}

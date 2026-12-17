@@ -1,0 +1,32 @@
+test_byte_order_and_whitespace_bound (__main__.Strict.test_byte_order_and_whitespace_bound) ... ok
+test_changed_frozen_code_rejected_before_loading (__main__.Strict.test_changed_frozen_code_rejected_before_loading) ... ok
+test_duplicate_json_keys (__main__.Strict.test_duplicate_json_keys) ... ok
+test_every_dictionary_closed (__main__.Strict.test_every_dictionary_closed) ... ok
+test_every_list_closed (__main__.Strict.test_every_list_closed) ... ok
+test_every_scalar_exact_type (__main__.Strict.test_every_scalar_exact_type) ... ok
+test_nonfinite_and_overflow (__main__.Strict.test_nonfinite_and_overflow) ... ok
+test_original_and_strict_accept_sealed_only (__main__.Strict.test_original_and_strict_accept_sealed_only) ... ok
+test_reminted_adam_integer (__main__.Strict.test_reminted_adam_integer) ... ok
+test_reminted_adam_positive_but_changed (__main__.Strict.test_reminted_adam_positive_but_changed) ... ok
+test_reminted_adam_true (__main__.Strict.test_reminted_adam_true) ... ok
+test_reminted_changed_logit_but_hex (__main__.Strict.test_reminted_changed_logit_but_hex) ... ok
+test_reminted_changed_sidecar_time (__main__.Strict.test_reminted_changed_sidecar_time) ... ok
+test_reminted_count_as_float (__main__.Strict.test_reminted_count_as_float) ... ok
+test_reminted_extra_historical_updates (__main__.Strict.test_reminted_extra_historical_updates) ... ok
+test_reminted_extra_selected_arm (__main__.Strict.test_reminted_extra_selected_arm) ... ok
+test_reminted_filter_count_bool (__main__.Strict.test_reminted_filter_count_bool) ... ok
+test_reminted_rejects_base_failure (__main__.Strict.test_reminted_rejects_base_failure) ... ok
+test_reminted_same_logit_twice (__main__.Strict.test_reminted_same_logit_twice) ... ok
+test_reminted_tensors_1 (__main__.Strict.test_reminted_tensors_1) ... ok
+test_reminted_tensors_25 (__main__.Strict.test_reminted_tensors_25) ... ok
+test_reminted_top_level_promote (__main__.Strict.test_reminted_top_level_promote) ... ok
+test_reminted_unknown_in_audit (__main__.Strict.test_reminted_unknown_in_audit) ... ok
+test_reminted_unknown_in_manifest (__main__.Strict.test_reminted_unknown_in_manifest) ... ok
+test_reminted_unknown_in_runtime (__main__.Strict.test_reminted_unknown_in_runtime) ... ok
+test_reminted_zero_counter_as_bool (__main__.Strict.test_reminted_zero_counter_as_bool) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.453s
+
+OK
+frozen node inventory: {'objects': 43, 'arrays': 16, 'bool': 25, 'int': 143, 'float': 74, 'str': 205, 'null': 1}

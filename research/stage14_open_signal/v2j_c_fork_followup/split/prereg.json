@@ -1,0 +1,39 @@
+{
+  "version": "v1.0",
+  "scope": "OFFLINE SYNTHETIC CONDITIONAL ONLY; NOT C, NO REAL 4B; no downloads, no GPU, no checkpoint IO",
+  "parent_sha256sums": "0ec122c097e76579e440e96c2f24a2452d50d11e56c85dc317fc67d39fb8ca30",
+  "parent_unchanged": true,
+  "inputs": {
+    "cpu_software": "parent CPU lock and single-thread torch 2.14.1+cpu / Transformers 5.24.0; no FLA",
+    "packet": "same old seed-613 deterministic C25/seeded QR/U; 1 page; BF16 reused for both seeds",
+    "question_tokens": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "shape": [
+      116,
+      6
+    ],
+    "native_prompt": false,
+    "old_calibration_seed": 613,
+    "one_new_random_model_seed": 614,
+    "precision": [
+      "BF16",
+      "FP32 upcast of identical BF16 host, prefix, text embedding; not new FP32 weights"
+    ]
+  },
+  "owner_control": "Seed614 BF16 only. Independently recompute exactly P(116), Q(6) with unshared root; compare to 2 branch clones from prefill, with irrelevant question injected on disposable branch. Require bytes identical across outputs, root, full cache states (K/V/conv/recurrent), shapes and all cursors; graph and backing storage disjoint; no tolerance.",
+  "partition_control": "On 613 BF16: only new whole-call experiments, compare historical sealed hashes. On 614 BF16/FP32: compare monolithic with naturally partitioned 116+6. For both seeds and both requested precision cases, single-variable monolithic interventions holding host inputs, mask, positions, and first-layer kernel q/k/v/g/beta bytes unchanged. Keep same CPU kernel and chunk_size=64. Intercept first DeltaNet only: aligned 64+58 vs off-grid 116+6 vs monolithic 122. Pass FP32 recurrent state, concatenate outputs. No output or g replacement. No change to later layers. Expose state- and output-level changes separately.",
+  "decision": [
+    "H1: aligned64 intervention preserves BF16 final logits for both seeds.",
+    "H2: seed613 off-grid 116 alone reproduces prior split logits bitwise.",
+    "H3: seed614 off-grid 116 alone changes final BF16 logits AND matches independently split BF16 logits; if no downstream difference this is a negative, even if the recurrent state alone changed.",
+    "H4: seed614 natural split FP32 relative-L2 is smaller than BF16. No difference or equality is not a positive."
+  ],
+  "observations": "record masked prompt token order, kernel inputs, prefill+question signatures, logits/first-layer output/recurrent drift, argmax+margin. Use existing engineering limits only as annotations, not owner registration or C acceptance. Report negative and ties.",
+  "stop": "Preflight integrity/architecture/finite invariant failure closes as incomplete; no data search. One experimental sample per listed arm only; fix implementation errors only when no target result is available, with explicit history. Stop with signed hashes and results after both named seeds even if all new observations negative. No further seed, threshold adjustment, repeat of the 1/4/8/16 smoke or extra candidate."
+}

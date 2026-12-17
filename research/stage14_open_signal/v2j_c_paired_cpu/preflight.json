@@ -1,0 +1,14 @@
+{
+  "active_edges": 86,
+  "config_files_checked": {
+    "bytes": 22988598,
+    "files": 9
+  },
+  "hardware": null,
+  "snapshot_files_checked": null,
+  "stage_C": "NOT_EVALUATED",
+  "status": "OFFLINE_REFERENCE_ONLY",
+  "tokenizer_config": "d7f9ba0ac35765754232776356555c59f131b2cc18b066f75c7bfed2c5a4082d",
+  "weights": "7994e2ce610498f348969984fe0fff04cca7c20dd8491d54967036115e9cae28",
+  "wheel_files_checked": null
+}

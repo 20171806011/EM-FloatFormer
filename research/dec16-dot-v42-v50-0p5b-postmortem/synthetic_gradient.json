@@ -1,0 +1,89 @@
+{
+  "V49": {
+    "analytic_gradient_maxres": {
+      "B": 4.6566128730773926e-09,
+      "H": 4.0745362639427185e-10,
+      "R": 2.0372681319713593e-10,
+      "W_H": 2.3283064365386963e-09,
+      "W_R": 5.238689482212067e-10,
+      "b": 1.4901161193847656e-08,
+      "b_si": 1.1641532182693481e-10,
+      "c": 0.0,
+      "q": 1.1641532182693481e-10,
+      "w": 1.4901161193847656e-08
+    },
+    "dimensions": [
+      24,
+      12,
+      32
+    ],
+    "forward_err": 0.0,
+    "grad_b_si_maxabs": 0.0014390259748324752,
+    "grad_c": 1.2049999237060547,
+    "masked_bias_grad_exact_zero": null,
+    "not_historic_gradient": true,
+    "synthetic_gain_quadratic_error": 3.4924596548080444e-10
+  },
+  "V50": {
+    "analytic_gradient_maxres": {
+      "B": 2.7939677238464355e-09,
+      "H": 9.313225746154785e-10,
+      "R": 2.6193447411060333e-10,
+      "W_H": 1.6952981241047382e-09,
+      "W_R": 5.820766091346741e-10,
+      "b": 1.4901161193847656e-08,
+      "b_si": 2.3283064365386963e-10,
+      "c": 1.1920928955078125e-07,
+      "q": 2.3283064365386963e-10,
+      "w": 1.4901161193847656e-08
+    },
+    "dimensions": [
+      24,
+      12,
+      32
+    ],
+    "forward_err": 0.0,
+    "grad_b_si_maxabs": 0.0024829362519085407,
+    "grad_c": 1.2049999237060547,
+    "masked_bias_grad_exact_zero": true,
+    "not_historic_gradient": true,
+    "synthetic_gain_quadratic_error": 3.4924596548080444e-10
+  },
+  "attention": {
+    "uniform_attention_nonconstant_eigenvalues": [
+      0.08333328366279602,
+      0.08333338052034378
+    ],
+    "uniform_constant_eigenvalue": 1.1175870895385742e-08
+  },
+  "inverse": {
+    "fp32_tanh_at_12": 1.0,
+    "naive_rotation_commutator": 0.018506720662117004,
+    "one_hot_left_inverse_maxabs_fp32": 1.8332767099532576e-08,
+    "symmetric_mixture_collision_zero_bias_synthetic": true
+  },
+  "loss": {
+    "balanced_homogeneous_tied_score_rows": [
+      {
+        "CE_deriv": -0.00022235512733459473,
+        "c": -0.001,
+        "half_hinge_deriv": -0.5,
+        "total_deriv": -0.500222384929657
+      },
+      {
+        "CE_deriv": -4.470348358154297e-08,
+        "c": 0.0,
+        "half_hinge_deriv": 0.0,
+        "total_deriv": 0.0
+      },
+      {
+        "CE_deriv": 0.00022217631340026855,
+        "c": 0.001,
+        "half_hinge_deriv": 0.5,
+        "total_deriv": 0.5002222061157227
+      }
+    ],
+    "clamp_min_boundary_derivative": 1.0
+  },
+  "scope": "synthetic CPU, actual public comparators and objective; no fit/checkpoint"
+}

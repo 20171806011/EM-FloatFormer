@@ -1,0 +1,8 @@
+{
+  "status": "Derived after the 2x2 prediction and before the first numerical check. Not part of the original prediction.",
+  "claim": "For all p>=q>=2 the two-letter construction attains pq. If gcd(p,q)>1, one letter cannot and two are minimal.",
+  "construction": "a: x<q-1?x+1:0; y=(y+1)%q. b: x<q-1?x:(x+1)%p; y unchanged. Both projections constant. Old x=p-1 emits 0 else 1; old y=0 emits 2 else 1. Mismatch iff gap>1. Initial (0,0).",
+  "formula": "Forward rank R=p*((min(x,q-1)-y)%q)+x. Every safe state has exactly one next symbol increasing R by 1, the alternative stays or regresses. Only (p-1,0) rejects. Both final symbols reject.",
+  "finite_checks": "All 2<=q<=p<=64 with gcd(p,q)>1. BFS on raw product tables. No rerun of the coprime case. All pre-input state distances equal R. Earliest failure pq; exactly two shortest words. Also check gap threshold 4 for emissions scaled by 3.",
+  "minimal_unary": "All unary transitions of two two-state machines, all four starts: at most three distinct pre-input pairs are reachable from any start; three attainable."
+}

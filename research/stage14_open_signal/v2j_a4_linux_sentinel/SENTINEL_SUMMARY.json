@@ -1,0 +1,82 @@
+{
+  "decision": "NO_GO",
+  "classification": "DIAGNOSTIC_HISTORY_ONLY",
+  "selected_arm": null,
+  "phase3a_admitted": false,
+  "gpu_spend_usd": 0,
+  "independent_parent_confirmation": false,
+  "status": "PARTIAL",
+  "native_fits": 1,
+  "optimizer_steps": 1280,
+  "reused_fits": 0,
+  "WBL": {
+    "onset_and_offset/full116/phase2_promotion": {
+      "W_by_precision": {
+        "fp32": 432,
+        "bf16": 432
+      },
+      "B": null,
+      "L": null,
+      "worst_W": null
+    },
+    "onset_and_offset/full116/in_dist_same_regime": {
+      "W_by_precision": {
+        "fp32": 512,
+        "bf16": 512
+      },
+      "B": null,
+      "L": null,
+      "worst_W": null
+    },
+    "onset_and_offset/full116/phase2_heldout_tpl": {
+      "W_by_precision": {
+        "fp32": 424,
+        "bf16": 424
+      },
+      "B": null,
+      "L": null,
+      "worst_W": null
+    }
+  },
+  "Linux_116_minus_92": null,
+  "historical_count_screen_only": null,
+  "matched_Windows_tests": null,
+  "role_full116_gate": null,
+  "mixed_RF": null,
+  "frequency_ID_historical_comparator": null,
+  "host_gate": null,
+  "selected_arm_reason": "NOT_AUTHORIZED",
+  "timing_moments": {
+    "onset_and_offset/full116/phase2_promotion/2241900/fp32": {
+      "mean_abs_center_samples": 13.344511955976486,
+      "mean_abs_halfwidth_samples": 61.991573721170425,
+      "mean_signed_halfwidth_samples": -61.906379133462906
+    },
+    "onset_and_offset/full116/phase2_promotion/2241900/bf16": {
+      "mean_abs_center_samples": 13.346394687891006,
+      "mean_abs_halfwidth_samples": 61.99816486239433,
+      "mean_signed_halfwidth_samples": -61.91325268149376
+    },
+    "onset_and_offset/full116/in_dist_same_regime/2241900/fp32": {
+      "mean_abs_center_samples": 10.368542045354843,
+      "mean_abs_halfwidth_samples": 9.742426306009293,
+      "mean_signed_halfwidth_samples": -0.7206573784351349
+    },
+    "onset_and_offset/full116/in_dist_same_regime/2241900/bf16": {
+      "mean_abs_center_samples": 10.370591044425964,
+      "mean_abs_halfwidth_samples": 9.73958534002304,
+      "mean_signed_halfwidth_samples": -0.7226852178573608
+    },
+    "onset_and_offset/full116/phase2_heldout_tpl/2241900/fp32": {
+      "mean_abs_center_samples": 10.950851857662201,
+      "mean_abs_halfwidth_samples": 85.23244619369507,
+      "mean_signed_halfwidth_samples": -85.23244619369507
+    },
+    "onset_and_offset/full116/phase2_heldout_tpl/2241900/bf16": {
+      "mean_abs_center_samples": 10.949305921792984,
+      "mean_abs_halfwidth_samples": 85.2350705564022,
+      "mean_signed_halfwidth_samples": -85.2350705564022
+    }
+  },
+  "role_FRW": {}
+}

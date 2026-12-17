@@ -1,0 +1,9 @@
+{
+  "edits": 165024,
+  "zeroSyndromeEdits": 0,
+  "minimumSingleAxisCompetitors": 39,
+  "hardFailure": 0.07518550926683543,
+  "uniformMarginFailure": 0.01942240503245507,
+  "weightedMarginFailure": 0.019374853492489907,
+  "conservativeMarginClassFailure": 0.016921958738001442
+}

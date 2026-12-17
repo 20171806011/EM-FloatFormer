@@ -1,0 +1,3880 @@
+{
+  "cache_source_sha256": "29651e0d89cc34d1af4b7d5d7f2c5dd81b584c8c5336f15652218640ea8465e5",
+  "checkpoint_io": false,
+  "config_class_sha256": "8124bf8c60552159339ea35d6f1e5ca46743473e83bd68a4311684c9e4f68178",
+  "config_sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+  "cuda_used": false,
+  "faults": {
+    "cpu_tiny_payload_bytes": 800,
+    "known_layer_count": 32,
+    "kv31_truncated": {
+      "default_cursor": 4,
+      "new": {
+        "reason": "KV cursor 31",
+        "rejected": true
+      },
+      "old": {
+        "reason": "per-layer KV cursor",
+        "rejected": true
+      },
+      "own_cursor31": 3
+    },
+    "unknown_tensor30": {
+      "added_digest": "cbf3f07a48dd96cb1e2e68f60695ac451684ed06f00e033aae5ef93038cd479e",
+      "changed_digest": "cbf3f07a48dd96cb1e2e68f60695ac451684ed06f00e033aae5ef93038cd479e",
+      "clean_digest": "cbf3f07a48dd96cb1e2e68f60695ac451684ed06f00e033aae5ef93038cd479e",
+      "injected_not_official": true,
+      "new": {
+        "reason": "schema 30: extra ['shadow_state'], missing []",
+        "rejected": true
+      },
+      "old_digest_unchanged": true
+    }
+  },
+  "geometry": {
+    "F": 51904512,
+    "K": 32768,
+    "conv_bytes": 1572864,
+    "conv_bytes_per_layer": 65536,
+    "conv_channels": 8192,
+    "full": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "kv_bytes_per_token_layer": 4096,
+    "linear": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      28,
+      29,
+      30
+    ],
+    "recurrent_bytes": 50331648,
+    "recurrent_bytes_per_layer": 2097152
+  },
+  "gpu_peak_bytes": null,
+  "hypotheses": {
+    "H1": true,
+    "H2": true
+  },
+  "max_cpu_rss_linux_KiB": 368536,
+  "model_constructed": false,
+  "prereg_sha256": "d3026882850a7b97ed20e2a2699308eadb8ae3b8850f00a61fc487269c3959bb",
+  "profiles": [
+    {
+      "geometry": {
+        "T": 116,
+        "appended": [
+          0,
+          0
+        ],
+        "branch_exclusive_bytes": [
+          55705600,
+          55705600
+        ],
+        "conv_bytes": 1572864,
+        "ideal_KV_savings_bytes": 7602176,
+        "ideal_shared_immutable_KV_private_linear_bytes": 159514624,
+        "kv_bytes": 3801088,
+        "pages": 1,
+        "recurrent_bytes": 50331648,
+        "root_bytes": 55705600,
+        "root_plus_exclusive_branches_bytes": 167116800
+      },
+      "meta": {
+        "cursor": 116,
+        "groups": {
+          "conv": 1572864,
+          "keys": 1900544,
+          "recurrent": 50331648,
+          "values": 1900544
+        },
+        "layers": [
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": 116,
+            "cursor_source": "fallback_to_first_KV",
+            "index": 0,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 1,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 2,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 3,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 4,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 5,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 6,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 7,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 8,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 9,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 10,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 11,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 12,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 13,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 14,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 15,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 16,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 17,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 18,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 19,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 20,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 21,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 22,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 23,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 24,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 25,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 26,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 27,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 28,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 29,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 30,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 116,
+            "cursor_source": "own_K",
+            "index": 31,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 237568,
+                "shape": [
+                  1,
+                  4,
+                  116,
+                  256
+                ]
+              }
+            }
+          }
+        ],
+        "logical_bytes": 55705600
+      },
+      "one_more_position": {
+        "cursor": 117,
+        "groups": {
+          "conv": 1572864,
+          "keys": 1916928,
+          "recurrent": 50331648,
+          "values": 1916928
+        },
+        "logical_bytes": 55738368
+      }
+    },
+    {
+      "geometry": {
+        "T": 464,
+        "appended": [
+          0,
+          0
+        ],
+        "branch_exclusive_bytes": [
+          67108864,
+          67108864
+        ],
+        "conv_bytes": 1572864,
+        "ideal_KV_savings_bytes": 30408704,
+        "ideal_shared_immutable_KV_private_linear_bytes": 170917888,
+        "kv_bytes": 15204352,
+        "pages": 4,
+        "recurrent_bytes": 50331648,
+        "root_bytes": 67108864,
+        "root_plus_exclusive_branches_bytes": 201326592
+      },
+      "meta": {
+        "cursor": 464,
+        "groups": {
+          "conv": 1572864,
+          "keys": 7602176,
+          "recurrent": 50331648,
+          "values": 7602176
+        },
+        "layers": [
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": 464,
+            "cursor_source": "fallback_to_first_KV",
+            "index": 0,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 1,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 2,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 3,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 4,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 5,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 6,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 7,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 8,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 9,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 10,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 11,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 12,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 13,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 14,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 15,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 16,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 17,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 18,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 19,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 20,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 21,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 22,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 23,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 24,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 25,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 26,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 27,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 28,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 29,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 30,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 464,
+            "cursor_source": "own_K",
+            "index": 31,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 950272,
+                "shape": [
+                  1,
+                  4,
+                  464,
+                  256
+                ]
+              }
+            }
+          }
+        ],
+        "logical_bytes": 67108864
+      },
+      "one_more_position": {
+        "cursor": 465,
+        "groups": {
+          "conv": 1572864,
+          "keys": 7618560,
+          "recurrent": 50331648,
+          "values": 7618560
+        },
+        "logical_bytes": 67141632
+      }
+    },
+    {
+      "geometry": {
+        "T": 928,
+        "appended": [
+          0,
+          0
+        ],
+        "branch_exclusive_bytes": [
+          82313216,
+          82313216
+        ],
+        "conv_bytes": 1572864,
+        "ideal_KV_savings_bytes": 60817408,
+        "ideal_shared_immutable_KV_private_linear_bytes": 186122240,
+        "kv_bytes": 30408704,
+        "pages": 8,
+        "recurrent_bytes": 50331648,
+        "root_bytes": 82313216,
+        "root_plus_exclusive_branches_bytes": 246939648
+      },
+      "meta": {
+        "cursor": 928,
+        "groups": {
+          "conv": 1572864,
+          "keys": 15204352,
+          "recurrent": 50331648,
+          "values": 15204352
+        },
+        "layers": [
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": 928,
+            "cursor_source": "fallback_to_first_KV",
+            "index": 0,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 1,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 2,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 3,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 4,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 5,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 6,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 7,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 8,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 9,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 10,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 11,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 12,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 13,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 14,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 15,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 16,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 17,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 18,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 19,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 20,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 21,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 22,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 23,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 24,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 25,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 26,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 27,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 28,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 29,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 30,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 928,
+            "cursor_source": "own_K",
+            "index": 31,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 1900544,
+                "shape": [
+                  1,
+                  4,
+                  928,
+                  256
+                ]
+              }
+            }
+          }
+        ],
+        "logical_bytes": 82313216
+      },
+      "one_more_position": {
+        "cursor": 929,
+        "groups": {
+          "conv": 1572864,
+          "keys": 15220736,
+          "recurrent": 50331648,
+          "values": 15220736
+        },
+        "logical_bytes": 82345984
+      }
+    },
+    {
+      "geometry": {
+        "T": 1856,
+        "appended": [
+          0,
+          0
+        ],
+        "branch_exclusive_bytes": [
+          112721920,
+          112721920
+        ],
+        "conv_bytes": 1572864,
+        "ideal_KV_savings_bytes": 121634816,
+        "ideal_shared_immutable_KV_private_linear_bytes": 216530944,
+        "kv_bytes": 60817408,
+        "pages": 16,
+        "recurrent_bytes": 50331648,
+        "root_bytes": 112721920,
+        "root_plus_exclusive_branches_bytes": 338165760
+      },
+      "meta": {
+        "cursor": 1856,
+        "groups": {
+          "conv": 1572864,
+          "keys": 30408704,
+          "recurrent": 50331648,
+          "values": 30408704
+        },
+        "layers": [
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": 1856,
+            "cursor_source": "fallback_to_first_KV",
+            "index": 0,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 1,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 2,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 3,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 4,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 5,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 6,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 7,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 8,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 9,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 10,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 11,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 12,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 13,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 14,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 15,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 16,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 17,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 18,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 19,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 20,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 21,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 22,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 23,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 24,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 25,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 26,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 27,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 28,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 29,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "LinearAttentionLayer",
+            "cursor_api": null,
+            "cursor_source": "none",
+            "index": 30,
+            "kind": "linear_attention",
+            "states": {
+              "conv": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 65536,
+                "shape": [
+                  1,
+                  8192,
+                  4
+                ]
+              },
+              "recurrent": {
+                "dtype": "torch.float32",
+                "logical_bytes": 2097152,
+                "shape": [
+                  1,
+                  32,
+                  128,
+                  128
+                ]
+              }
+            }
+          },
+          {
+            "cache_cls": "DynamicLayer",
+            "cursor_api": 1856,
+            "cursor_source": "own_K",
+            "index": 31,
+            "kind": "full_attention",
+            "states": {
+              "keys": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              },
+              "values": {
+                "dtype": "torch.bfloat16",
+                "logical_bytes": 3801088,
+                "shape": [
+                  1,
+                  4,
+                  1856,
+                  256
+                ]
+              }
+            }
+          }
+        ],
+        "logical_bytes": 112721920
+      },
+      "one_more_position": {
+        "cursor": 1857,
+        "groups": {
+          "conv": 1572864,
+          "keys": 30425088,
+          "recurrent": 50331648,
+          "values": 30425088
+        },
+        "logical_bytes": 112754688
+      }
+    }
+  ],
+  "real_4b": false,
+  "scope": "CPU shape metadata and tiny fault injection only"
+}

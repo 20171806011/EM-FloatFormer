@@ -1,0 +1,39 @@
+{
+  "scope": "SYNTHETIC_NONIDENTIFIABILITY_NOT_HISTORICAL_ROWS",
+  "per_world_precision_cells": 20,
+  "per_world_exact_moments": 60,
+  "worlds": {
+    "lower": {
+      "fp32": {
+        "sentinel_H_joint_members": 176,
+        "sentinel_H_signed_center": 10.943383693695068,
+        "arm04_H_only_joint_failed_pairs": 130,
+        "arm04_H_only_joint_among_lost": 65,
+        "arm05_H_both_narrow_success_pairs": 477
+      },
+      "bf16": {
+        "sentinel_H_joint_members": 176,
+        "sentinel_H_signed_center": 10.942101806402206,
+        "arm04_H_only_joint_failed_pairs": 130,
+        "arm04_H_only_joint_among_lost": 65,
+        "arm05_H_both_narrow_success_pairs": 477
+      }
+    },
+    "upper": {
+      "fp32": {
+        "sentinel_H_joint_members": 0,
+        "sentinel_H_signed_center": -10.943383693695068,
+        "arm04_H_only_joint_failed_pairs": 138,
+        "arm04_H_only_joint_among_lost": 82,
+        "arm05_H_both_narrow_success_pairs": 497
+      },
+      "bf16": {
+        "sentinel_H_joint_members": 0,
+        "sentinel_H_signed_center": -10.932898193597794,
+        "arm04_H_only_joint_failed_pairs": 138,
+        "arm04_H_only_joint_among_lost": 82,
+        "arm05_H_both_narrow_success_pairs": 497
+      }
+    }
+  }
+}

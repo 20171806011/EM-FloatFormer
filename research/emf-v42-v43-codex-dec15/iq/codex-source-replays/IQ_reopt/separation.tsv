@@ -1,0 +1,7 @@
+model	pass	T_before_full_shell_check	negative_shells_in_exact_primal
+before	1	1658.842032	0,190 2,190 1,190
+before	2	1661.599799	1,191 192,0
+before	3	1661.674943	none
+after	1	1691.463743	2,190 0,190 1,190
+after	2	1692.939526	1,191
+after	3	1692.943042	none

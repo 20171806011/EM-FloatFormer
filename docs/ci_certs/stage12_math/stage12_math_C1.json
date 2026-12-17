@@ -1,0 +1,222 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 38,
+      "file": "research/stage12_math/formal/C1_RMSNormSaturation.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "3c8a3cc33c76c6fdf076208b6bc8a0622513c7ecfdff7fb3857c994e660a9872",
+      "theorems": {
+        "Stage12Math.C1.augmented_step_gram": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.augmented_step_order": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.bipolar_extremes_indistinguishable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.center_leverage_tradeoff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.centered_ray_decomposition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.collinear_ray_cases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.lagrange_two_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.normalized_chord_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.one_power_lipschitz_counterexample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_order_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_order_pos_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_ramp_sign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_skew_isometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_sqnorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_step_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.paired_step_order_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.perturbed_step_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.quadrature_order": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_chord_global": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_chord_same_side": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_chord_to_endpoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_circle_or_ellipse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_difference_quotient_tendsto": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_speed_le_envelope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_speed_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_speed_product_eq_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.ray_speed_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.readout_sensitivity_product": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.scaled_write_chord": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.scaled_write_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.skew_antipodal_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.thermometer_sqnorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.threshold_head_optimal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.threshold_slope_and_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.two_write_crowding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.two_write_radial_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.two_write_threshold_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C1.write_gain_perturbation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 38
+}

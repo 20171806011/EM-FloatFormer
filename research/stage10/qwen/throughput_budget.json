@@ -1,0 +1,20 @@
+{
+  "cache_train_wall_s": 11.527,
+  "dry_greedy_32_s": 6.655,
+  "dry_train_step_s": 0.3325,
+  "est_epoch_s": 42.56,
+  "est_eval_256_s": 53.24,
+  "est_total_raw_min": 22.99,
+  "est_total_with_15pct_headroom_min": 26.44,
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "grad_ckpt_stride": 0,
+  "hard_cap_min": 110.0,
+  "planned_epochs": 6,
+  "planned_static_epochs": 3,
+  "tail_max_abs_logit_diff": 0.0,
+  "use_cache_eval": true,
+  "use_cache_vs_uncached_exact_match": false,
+  "use_grad_ckpt": false,
+  "vram_gb": 39.49,
+  "within_cap": true
+}

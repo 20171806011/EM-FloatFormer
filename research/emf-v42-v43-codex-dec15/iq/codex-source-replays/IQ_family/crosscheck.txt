@@ -1,0 +1,7 @@
+x primal OK 18721 shells
+control primal OK 18721 shells and all raw moment identities
+combined primal OK 18721 shells and all raw moment identities
+X dual OK, all 18721 reversed-index tests
+Combined dual OK, 18721 low-degree tests, 4488481 triples via quadratic vertices
+All 35 tight columns checked for the common distance-three obstruction
+PASS independent check of certificate.json

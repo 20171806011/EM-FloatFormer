@@ -1,0 +1,9 @@
+{"scope": "PINNED_SYNTHETIC_CPU_ONLY", "sha256sums": "0ec122c097e76579e440e96c2f24a2452d50d11e56c85dc317fc67d39fb8ca30", "real_4b": false, "stage_C": "NOT_EVALUATED", "count": 16, "logit_bytes_equal": 14, "same_argmax": 16, "strict_margin_certificate": 14, "max_logit_relative_l2": 0.029917706767267863, "one_page_q2_fp32_relative_l2": 2.1085188839081588e-05, "interventions": {"0.g": 0.029917706767267863, "0.g.prefix": 0.029917706767267863, "0.g.suffix": 0.029917706767267863, "0.output": 0.0}}
+Vulnerable standalone summary reproduced: certified 14 -> 16, max relative 0.029917706767267863 -> 0.0; equal-byte logits stayed 14/16.
+Vulnerable standalone summary reproduced: 128 null state metrics, 102 no-share rows absent; unchanged result.
+correctly rejected modified bytes: cpu.json
+correctly rejected modified bytes: partition.json
+correctly rejected modified bytes: verify.py
+correctly rejected modified bytes: SHA256SUMS
+correctly rejected additional report argument
+model modules imported: []

@@ -1,0 +1,23 @@
+{
+  "PUBLIC_SUMMARY.json": "8e4627d83d92a9d28d2ac74deab1b2e1f9519ca7ccb8bcfd08492ae4cc5e6818",
+  "actual_new_reverse_order_reply_bytes_agree_waves": 10,
+  "actual_old_all_ref_order_byte_equal_replies_proved": 20,
+  "compiler-a.jsonl": "d9b13e13424bbc8f13d83cb2f2c792ed01ec25063ceda1d3f78c5a211109d329",
+  "compiler-b.jsonl": "6856374c8ef9ffc6a6fe2ae056acb55902b38eaf8b2704d5b9e2a624b466778e",
+  "freeze.json": "3c84ff3c50a29b1841f48948562276a616646cd3de48469bf1e9d0fc09c8b572",
+  "inputs_opaque.json": "e1d6a0ea83b509f82171b770ceb612bcf1024c61fd8c4e3c0fb8936ccf9141a1",
+  "isolation_denial_labels": [
+    "open",
+    "socket",
+    "lookup",
+    "spawn"
+  ],
+  "one_identical_prefix_per_original_across_both_methods_and_orders": 10,
+  "ordered_capture_and_ref_receipts_public": false,
+  "precommit_seed_sha256": "1c5566719bbfd567803b36ab53f00fc16681bd7bf9a613b77c597b44dc48e402",
+  "sanitized_scope_only": true,
+  "single_encode_seal.json": "429bb464c2ccc7a6694267c4700650654413ad3fec64300e497db2dc71f8b7fc",
+  "stdout_aggregate_sha256": "647db2cf24cc8fd445516c73a26644513cef61f5f9fd6caa0a82af4dd71d16bf",
+  "submissions_sealed.json": "555a2ffb008342aaab428e9e5d788a9331938ea1a03825204734c4130225acb6",
+  "trusted_raw_and_paired.json": "680f9595bf03c286817c3c567aafb35d5ef787f31bec6c76a21877d202618bd7"
+}

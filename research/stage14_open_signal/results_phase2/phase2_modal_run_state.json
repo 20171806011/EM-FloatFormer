@@ -1,0 +1,34 @@
+{
+  "schema": "phase2_modal_run_state_v1",
+  "action_tag": "phase2_step12_eval",
+  "sub_action": "step12_eval",
+  "resume": true,
+  "budget_halted_resumable": false,
+  "halted_before_stage": null,
+  "completed_stages": [
+    "step12_eval"
+  ],
+  "skipped_resume_stages": [],
+  "remaining_stages": [],
+  "budget_ledger": {
+    "max_budget_usd": 1.5,
+    "rate_usd_per_s": 0.000236,
+    "overhead_usd": 0.06,
+    "max_wall_time_s": 5880.0,
+    "final_elapsed_s": 2351.758,
+    "final_estimated_cost_usd": 0.615015,
+    "events": [
+      {
+        "batch": "step12_eval",
+        "elapsed_s": 4.013,
+        "est_batch_s": 2400.0,
+        "projected_elapsed_s": 2404.013,
+        "projected_total_usd": 0.627347,
+        "cap_usd": 1.5,
+        "max_wall_time_s": 5880.0,
+        "allowed": true
+      }
+    ]
+  },
+  "updated_utc": "2026-12-10T17:06:39.353277+00:00"
+}

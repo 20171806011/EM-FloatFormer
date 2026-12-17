@@ -1,0 +1,111 @@
+{
+  "cycle_examples": [
+    {
+      "N": 3,
+      "minimum_mean_at_N": "1/36",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 3,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 2
+    },
+    {
+      "N": 5,
+      "minimum_mean_at_N": "1/400",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 5,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 4
+    },
+    {
+      "N": 7,
+      "minimum_mean_at_N": "1/3136",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 7,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 6
+    },
+    {
+      "N": 9,
+      "minimum_mean_at_N": "1/20736",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 3,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 8
+    },
+    {
+      "N": 11,
+      "minimum_mean_at_N": "1/123904",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 11,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 10
+    },
+    {
+      "N": 13,
+      "minimum_mean_at_N": "1/692224",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 13,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 12
+    },
+    {
+      "N": 15,
+      "minimum_mean_at_N": "1/3686400",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 3,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 14
+    },
+    {
+      "N": 17,
+      "minimum_mean_at_N": "1/18939904",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 17,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 16
+    },
+    {
+      "N": 21,
+      "minimum_mean_at_N": "1/462422016",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 3,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 20
+    },
+    {
+      "N": 31,
+      "minimum_mean_at_N": "1/1031865892864",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 31,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 30
+    },
+    {
+      "N": 101,
+      "minimum_mean_at_N": "1/12931303772928168124667869398040576",
+      "minimum_total_misses_on_last_step": 1,
+      "names_exact_unbounded": 101,
+      "one_handoff_future_visible": 3,
+      "two_names_last_perfect_horizon": 100
+    }
+  ],
+  "edges": {
+    "reset_ignorant_error_conditional_on_reset": "1/2",
+    "reset_perfect_sensor_error": 0,
+    "tie_only_overlapping_cover": true
+  },
+  "mixing_test": {
+    "cases": 1440,
+    "positive_L2": 624,
+    "tight": 36
+  },
+  "stationary_3state": {
+    "only_overlapping": 90,
+    "positive_base_risk": 36,
+    "stable_cover": 552,
+    "stable_partition": 462,
+    "strict_gain_instances": 1044,
+    "two_round_no": 288,
+    "two_round_yes_three_no": 204
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actual_network_payload_reread_bytes": 0,
+  "exact_leaf_receipt_joins": 3,
+  "exact_official_text_tensor_ranges": 128,
+  "expected_scope_bytes_not_transferred_by_this_entry": 8411510272,
+  "formal_receipt_parser_inputs_exact": true,
+  "genuine_decoder_block_or_full_text_executed_here": false,
+  "host_do_not_launch": {
+    "block0_exit": 78,
+    "full_text_exit": 78,
+    "receipt_sha256": "2294250525acb8c8b3517cc59df66fd909a3810fa85d4ae135e5a8900abc6895",
+    "subprocess_disabled_during_test": true
+  },
+  "independent_scope_overclaim_rejections": 5,
+  "no_planned_MTP_or_vision_overlap": true,
+  "stage_C": "NOT_EVALUATED"
+}

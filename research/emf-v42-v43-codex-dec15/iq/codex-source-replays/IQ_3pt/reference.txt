@@ -1,0 +1,60 @@
+--- small.py
+6 x 5 ordered distinct D,D pairs: {(0, 2): 24, (0, 4): 6}
+same distance triangle (3,3,4) from packed (0,D,D) and (0,D,E): (0, 63, 963) (0, 63, 835)
+fixed slot + four free slots: 24 E x 6 D = 144 ordered E,D pairs
+shared single-slot, double-slot: 0 0 difference (1, 3) pairs 24
+shared single-slot, double-slot: 0 1 difference (1, 1) pairs 48
+shared single-slot, double-slot: 1 0 difference (1, 2) pairs 48
+shared single-slot, double-slot: 1 1 difference (1, 0) pairs 24
+compatible D subsets: 10 of 64; each checked with all 24 E
+Dropping A13=0 counterexample: words (packed ints) [0, 55, 207, 3843] V=1 W=2
+n = 3 nonempty min-dist-3 sets by size: {1: 64, 2: 864, 3: 2304, 4: 576}
+eligible by size: {1: 64, 2: 480, 3: 256, 4: 64} actual E,D overlaps: 0
+fixed 16-word slice, n=4: [0, 63, 211, 227, 244, 248, 220, 236, 124, 188, 252, 241, 85, 149, 213, 101]
+n = 4 nonempty min-dist-3 sets by size: {1: 16, 2: 78, 3: 147, 4: 109, 5: 25}
+eligible by size: {1: 16, 2: 67, 3: 99, 4: 53, 5: 6} actual E,D overlaps: 168
+PASS small checks
+--- robust_small.py
+ordered A13 pair has 3 eligible centers: [60, 204, 240] for (y,z)= (253, 0) in [0, 253, 12, 1008]
+n 3 all nonempty H-independent by size {1: 64, 2: 1152, 3: 7680, 4: 19200, 5: 13824, 6: 2304} total 44224
+with distance 1, A13>0, A21>0: 40416 0 40192 raw J numerator sum 107520
+n 4 all nonempty H-independent by size {1: 16, 2: 92, 3: 260, 4: 406, 5: 366, 6: 190, 7: 54, 8: 7} total 1391
+with distance 1, A13>0, A21>0: 1016 0 576 raw J numerator sum 5324
+Additional length-4 slice with A13 pairs: [0, 63, 211, 227, 244, 248, 220, 236, 253, 194, 46, 30, 9, 5, 33, 17]
+n 4 all nonempty H-independent by size {1: 16, 2: 90, 3: 222, 4: 263, 5: 162, 6: 59, 7: 12, 8: 1} total 825
+with distance 1, A13>0, A21>0: 443 373 640 raw J numerator sum 2072
+PASS robust three-point test
+--- sparse.py
+PASS small direct and combinatorial convolution, n = 3,4; inverse-density secant.
+--- verify.py
+A12 14211327101536104/8548237707529 1662.486185780637
+A03 42203088552201992/25644713122587 1645.683784819996
+left 1726128108949518513/8548237707529 201927.94912911733
+right 2923892210910821120/8548237707529 342046.198403626
+gap right-left 1197764101961302607/8548237707529 140118.24927450862
+control h=0 52858362.71322727 342046.198403626
+--- robust.py
+v = 28422654203072208/8548237707529 [floor 1e-6 units: 3324972371 ]
+w = 42203088552201992/8548237707529 [floor 1e-6 units: 4937051354 ]
+u = 0 [floor 1e-6 units: 0 ]
+d = 0 [floor 1e-6 units: 0 ]
+LHS = 1726128108949518513/8548237707529 [floor 1e-6 units: 201927949129 ]
+RHS = 2923892210910821120/8548237707529 [floor 1e-6 units: 342046198403 ]
+required J lower = 1311454718773591439/34192950830116 [floor 1e-6 units: 38354534690 ]
+allowed J upper = 28422654203072208/8548237707529 [floor 1e-6 units: 3324972371 ]
+gap in J = 1197764101961302607/34192950830116 [floor 1e-6 units: 35029562318 ]
+necessary inverse density at fixed low shells = 633192912885161353807/308591381241796900 [floor 1e-6 units: 2051881391 ]
+PASS: pinned relaxation contradicts triple consistency.
+Without the shared-slot bound or with h=0 these tests do not exclude it.
+--- mixture.py
+density elimination rank 10. Endpoints constrained by (142, 1) (6, 113)
+lower density >= 1743266826011477/3578342254954645976 > 1/2053
+upper density <= 17630305115657/35936638023884152 < 1/2038
+mixture inverse density <= 2097177/1024
+independent radius-two convolution agrees: 1726128108949518513/8548237707529
+gap after any allowed mixing >= 304698913969332236767/2188348853127424 > 139236
+PASS: no convex mixture of normalized indicator shell spectra equals the pinned solution.
+--- cut.py
+necessary slack >= 0; actual at pinned vector: -1197764101961302607/8548237707529
+slack at upper bound on average inverse density: -304698913969332236767/2188348853127424
+PASS: checks and two bytewise TSV matches.

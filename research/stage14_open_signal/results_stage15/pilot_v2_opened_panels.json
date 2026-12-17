@@ -1,0 +1,7 @@
+{
+  "schema": "stage15_m3b_opened_panels_v1",
+  "status": "V2_NEGATIVE_STOPPED_FOR_PHASE1",
+  "qual_opened": false,
+  "qual_bridge_opened": false,
+  "panels": {}
+}

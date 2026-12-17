@@ -1,0 +1,178 @@
+{
+  "compact": {
+    "address_numeric": {
+      "history_both_exact": 6,
+      "history_total": 6,
+      "slot_exact": 12,
+      "slot_total": 12
+    },
+    "content": {
+      "counts": {
+        "admitted_P": 12,
+        "admitted_Q": 12,
+        "correct": 36,
+        "no_compatible_clock": 0,
+        "rejected": 12,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {
+        "ABSENT": 34.09304916514742,
+        "P": 21.247949486453845,
+        "Q": 20.573051175212267
+      },
+      "strict_roots": 2
+    },
+    "noise_main": {
+      "counts": {
+        "admitted_P": 0,
+        "admitted_Q": 0,
+        "correct": 36,
+        "no_compatible_clock": 36,
+        "rejected": 36,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {},
+      "strict_roots": 2
+    },
+    "wrong_mother": {
+      "counts": {
+        "admitted_P": 0,
+        "admitted_Q": 0,
+        "correct": 36,
+        "no_compatible_clock": 0,
+        "rejected": 36,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {
+        "ABSENT": 7248.110140313718
+      },
+      "strict_roots": 2
+    }
+  },
+  "limitation": "Four small synthetic construction roots and one V39 readout family; no host, real RF, or general success rate.",
+  "limits": [
+    "Three paths share V39 arithmetic, not three statistically independent replications.",
+    "Pure-background rejection means no compatible clock in these fixtures; wrong-mother rejection used compatible clocks.",
+    "These are waveform-line readouts, not Qwen results."
+  ],
+  "panel": {
+    "content_roots": 2,
+    "contents_per_root": 3,
+    "core_trials": 36,
+    "deliberate_location_layouts": 6,
+    "independently_synthesized": true,
+    "pure_background_trials": 36,
+    "roots_address": 2,
+    "slot_address_count": 12,
+    "wrong_mother_trials": 36
+  },
+  "pre": {
+    "address_numeric": {
+      "history_both_exact": 6,
+      "history_total": 6,
+      "slot_exact": 12,
+      "slot_total": 12
+    },
+    "content": {
+      "counts": {
+        "admitted_P": 12,
+        "admitted_Q": 12,
+        "correct": 36,
+        "no_compatible_clock": 0,
+        "rejected": 12,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {
+        "ABSENT": 34.093051701327994,
+        "P": 21.247950306453927,
+        "Q": 20.573050599520652
+      },
+      "strict_roots": 2
+    },
+    "noise_main": {
+      "counts": {
+        "admitted_P": 0,
+        "admitted_Q": 0,
+        "correct": 36,
+        "no_compatible_clock": 36,
+        "rejected": 36,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {},
+      "strict_roots": 2
+    },
+    "wrong_mother": {
+      "counts": {
+        "admitted_P": 0,
+        "admitted_Q": 0,
+        "correct": 36,
+        "no_compatible_clock": 0,
+        "rejected": 36,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {
+        "ABSENT": 7248.110454914033
+      },
+      "strict_roots": 2
+    }
+  },
+  "raw": {
+    "address_numeric": {
+      "history_both_exact": 6,
+      "history_total": 6,
+      "slot_exact": 12,
+      "slot_total": 12
+    },
+    "content": {
+      "counts": {
+        "admitted_P": 12,
+        "admitted_Q": 12,
+        "correct": 36,
+        "no_compatible_clock": 0,
+        "rejected": 12,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {
+        "ABSENT": 34.093043840410246,
+        "P": 21.24794948144432,
+        "Q": 20.573052179780117
+      },
+      "strict_roots": 2
+    },
+    "noise_main": {
+      "counts": {
+        "admitted_P": 0,
+        "admitted_Q": 0,
+        "correct": 36,
+        "no_compatible_clock": 36,
+        "rejected": 36,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {},
+      "strict_roots": 2
+    },
+    "wrong_mother": {
+      "counts": {
+        "admitted_P": 0,
+        "admitted_Q": 0,
+        "correct": 36,
+        "no_compatible_clock": 0,
+        "rejected": 36,
+        "total": 36,
+        "unresolved": 0
+      },
+      "minimum_log_threshold_slack": {
+        "ABSENT": 7248.109877097366
+      },
+      "strict_roots": 2
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "C-ring-period-51d1948",
+  "stage": "offline synthetic mathematical test; frozen before implementation",
+  "machine": "Every even N>=2: initial state any x in [0,N), one symbol a, emit old-state scalar f(0)=0, f(N/2)=2, f(other)=1; increment modulo N. The visible projection is constant.",
+  "simulation": "A label is all the memory at an output step. Initialization may depend on x. Fixed deterministic read(label) and advance(label) with no extra clock, hidden register, second input or lookahead. History may give several labels for the same physical state. Every step on each common word must have absolute error <=1/2, real representatives allowed.",
+  "predictions": [
+    "Whole-future conflict iff two distinct phases differ by N/2 modulo N. The graph is a nonempty perfect matching of chromatic number 2.",
+    "Write N=k*m, m odd, k=2^r, r>=1. From even a single fixed physical start, every repeated label has time difference divisible by k (transient included), hence the first k labels are distinct. In particular any eventual period is a multiple of k.",
+    "k labels suffice simultaneously for all starts: initialize x mod k, increment mod k, output 1/2 at residue 0, 3/2 at k/2 and 1 elsewhere. Thus minimum general online labels = k, also achievable as a fixed quotient.",
+    "N=4 has graph 2 and online 4. N=6,12,18,24 have online 2,4,2,8, respectively. Powers of two give an unbounded gap.",
+    "The same results hold away from ties with outputs scaled by 3/4 (low=0, middle=3/4, high=3/2), representatives scaled identically, and unchanged tolerance 1/2."
+  ],
+  "checks": {
+    "all_even_N_2_to_64": "enumerate every pair and full future up to one physical lap; check coloring, matching, and constructive simulator for every initial phase",
+    "all_even_N_2_to_32": "for all 1<=d<=64 and transient lengths 0,1,2,5,9, independently group visited positions by abstract tail-and-cycle labels until the pair repeats, from phase zero; feasibility with unconstrained real representatives iff k divides d",
+    "N_2_4_6_8_10_12": "for label counts 1 through 5, enumerate all transition endofunctions and every initial label for physical phase zero, including transients. Feasible iff the reached cycle length is divisible by k. Retain diagnostic rows for impossible and possible cases."
+  },
+  "stop": "no larger empirical search; no model, weights, account, network, GPU, or deployment conclusions"
+}

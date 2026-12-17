@@ -1,0 +1,592 @@
+{
+  "cases": [
+    {
+      "T": 4,
+      "cutoff": 4,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/8",
+        "1/4",
+        "3/8",
+        "1/2"
+      ],
+      "gaps": [
+        1,
+        "always"
+      ],
+      "last_raw": 6,
+      "last_retained": 1,
+      "price": "1/8",
+      "rho": "1/4",
+      "support": "1/8"
+    },
+    {
+      "T": 9,
+      "cutoff": 6,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "12763/33464",
+        "80333/133856",
+        "118515/133856",
+        "302027/267712",
+        "12050597/8566784",
+        "56579919/34267136",
+        "2110429307/1096548352",
+        "9525102961/4386193408",
+        "342840276549/140358189056"
+      ],
+      "gaps": [
+        1,
+        2
+      ],
+      "last_raw": 3474,
+      "last_retained": 548,
+      "price": "12763/33464",
+      "rho": "1/4",
+      "support": "2167/8366"
+    },
+    {
+      "T": 4,
+      "cutoff": 8,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/2",
+        "23/32",
+        "129/128",
+        "341/256"
+      ],
+      "gaps": [
+        2
+      ],
+      "last_raw": 193,
+      "last_retained": 45,
+      "price": "1/2",
+      "rho": "1/4",
+      "support": "4981/16640"
+    },
+    {
+      "T": 4,
+      "cutoff": 11,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/2",
+        "29/32",
+        "153/128",
+        "787/512"
+      ],
+      "gaps": [
+        3
+      ],
+      "last_raw": 282,
+      "last_retained": 57,
+      "price": "11/16",
+      "rho": "1/4",
+      "support": "117609/330752"
+    },
+    {
+      "T": 4,
+      "cutoff": 14,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "837/640",
+        "4223/2560"
+      ],
+      "gaps": [
+        4
+      ],
+      "last_raw": 623,
+      "last_retained": 121,
+      "price": "4/5",
+      "rho": "1/4",
+      "support": "4661801/12132352"
+    },
+    {
+      "T": 4,
+      "cutoff": 16,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "177/128",
+        "883/512"
+      ],
+      "gaps": [
+        4
+      ],
+      "last_raw": 226,
+      "last_retained": 90,
+      "price": "7/8",
+      "rho": "1/4",
+      "support": "2425663/6066176"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 136,
+      "last_retained": 120,
+      "price": "13/8",
+      "rho": "1/4",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/8",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 136,
+      "last_retained": 120,
+      "price": "7/4",
+      "rho": "1/4",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 4,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/3",
+        "2/3",
+        "1",
+        "4/3"
+      ],
+      "gaps": [
+        1,
+        "always"
+      ],
+      "last_raw": 10,
+      "last_retained": 1,
+      "price": "1/3",
+      "rho": "2/5",
+      "support": "1/3"
+    },
+    {
+      "T": 4,
+      "cutoff": 5,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "12763/33464",
+        "50087/66928",
+        "74455/66928",
+        "493729/334640"
+      ],
+      "gaps": [
+        1
+      ],
+      "last_raw": 200,
+      "last_retained": 34,
+      "price": "12763/33464",
+      "rho": "2/5",
+      "support": "36359/100392"
+    },
+    {
+      "T": 4,
+      "cutoff": 11,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/2",
+        "9/10",
+        "67/50",
+        "177/100"
+      ],
+      "gaps": [
+        2
+      ],
+      "last_raw": 242,
+      "last_retained": 40,
+      "price": "1/2",
+      "rho": "2/5",
+      "support": "411/950"
+    },
+    {
+      "T": 4,
+      "cutoff": 21,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/2",
+        "59/60",
+        "427/300",
+        "2831/1500"
+      ],
+      "gaps": [
+        3
+      ],
+      "last_raw": 778,
+      "last_retained": 118,
+      "price": "7/12",
+      "rho": "2/5",
+      "support": "223747/481500"
+    },
+    {
+      "T": 4,
+      "cutoff": 57,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "739/375"
+      ],
+      "gaps": [
+        4
+      ],
+      "last_raw": 226,
+      "last_retained": 121,
+      "price": "2/3",
+      "rho": "2/5",
+      "support": "1042813/2141250"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 216,
+      "last_retained": 120,
+      "price": "3/4",
+      "rho": "2/5",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 166,
+      "last_retained": 120,
+      "price": "4/5",
+      "rho": "2/5",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/3",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 141,
+      "last_retained": 120,
+      "price": "7/8",
+      "rho": "2/5",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 1,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/9",
+        "2/9",
+        "1/3",
+        "4/9"
+      ],
+      "gaps": [
+        1,
+        "always"
+      ],
+      "last_raw": 10,
+      "last_retained": 1,
+      "price": "1/9",
+      "rho": "3/4",
+      "support": "1/9"
+    },
+    {
+      "T": 4,
+      "cutoff": 4,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "12763/33464",
+        "1756469/2409408",
+        "93302669/86738688",
+        "34693415/24395256"
+      ],
+      "gaps": [
+        1
+      ],
+      "last_raw": 702,
+      "last_retained": 124,
+      "price": "12763/33464",
+      "rho": "3/4",
+      "support": "3338503/9637632"
+    },
+    {
+      "T": 4,
+      "cutoff": 11,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/2",
+        "65/72",
+        "65/48",
+        "1033/576"
+      ],
+      "gaps": [
+        2
+      ],
+      "last_raw": 480,
+      "last_retained": 116,
+      "price": "1/2",
+      "rho": "3/4",
+      "support": "69761/156672"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 1020,
+      "last_retained": 435,
+      "price": "17/27",
+      "rho": "3/4",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 978,
+      "last_retained": 411,
+      "price": "25/36",
+      "rho": "3/4",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 894,
+      "last_retained": 379,
+      "price": "163/216",
+      "rho": "3/4",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 894,
+      "last_retained": 379,
+      "price": "4/5",
+      "rho": "3/4",
+      "support": "1/2"
+    },
+    {
+      "T": 4,
+      "cutoff": 0,
+      "d": "1/9",
+      "exact_total_by_horizon": [
+        "1/2",
+        "1",
+        "3/2",
+        "2"
+      ],
+      "gaps": [
+        "never"
+      ],
+      "last_raw": 276,
+      "last_retained": 120,
+      "price": "8/9",
+      "rho": "3/4",
+      "support": "1/2"
+    }
+  ],
+  "comparisons": 101,
+  "cyclic": [
+    {
+      "d": "1/8",
+      "max_gain_deficit_per_tick": "1442888091648/83918764089875",
+      "nonconstant_gap": 1949,
+      "rho": "1/4",
+      "strict": 1949,
+      "upto": 10,
+      "words": 2046
+    },
+    {
+      "d": "1/3",
+      "max_gain_deficit_per_tick": "3699200/229564351",
+      "nonconstant_gap": 1949,
+      "rho": "2/5",
+      "strict": 1949,
+      "upto": 10,
+      "words": 2046
+    },
+    {
+      "d": "1/9",
+      "max_gain_deficit_per_tick": "164025/164383744",
+      "nonconstant_gap": 1949,
+      "rho": "3/4",
+      "strict": 1949,
+      "upto": 10,
+      "words": 2046
+    }
+  ],
+  "instance": {
+    "clock_free_audit": {
+      "feasible": {
+        "error": "6797841/72702280",
+        "prob": "401/512",
+        "reads": "4054511/9087785",
+        "stationary_law": [
+          "3910953/10386040",
+          "1664512/9087785",
+          "3910953/72702280",
+          "2048/5299"
+        ]
+      },
+      "misses_target": {
+        "error": "26593/283336",
+        "prob": "25/32",
+        "reads": "15775/35417",
+        "stationary_law": [
+          "106575/283336",
+          "6496/35417",
+          "15225/283336",
+          "128/331"
+        ]
+      },
+      "period1": {
+        "error": "21/352",
+        "prob": "1",
+        "reads": "23/44",
+        "stationary_law": [
+          "147/352",
+          "7/44",
+          "21/352",
+          "4/11"
+        ]
+      }
+    },
+    "d": "1/8",
+    "epsilon": "3/32",
+    "minimum_mean_reads_by_labels": {
+      "1": "13/16",
+      "2": "22123/51052",
+      "3": "1/4"
+    },
+    "period_certificate": [
+      {
+        "L": 1,
+        "error": "21/352",
+        "priced": "2167/8366",
+        "reads": "23/44"
+      },
+      {
+        "L": 2,
+        "error": "2153/16640",
+        "priced": "2167/8366",
+        "reads": "707/2080"
+      },
+      {
+        "L": 3,
+        "error": "88705/496128",
+        "priced": "748157/2702218",
+        "reads": "15947/62016"
+      },
+      {
+        "L": 4,
+        "error": "2640201/12132352",
+        "priced": "7361071/24780092",
+        "reads": "315875/1516544"
+      },
+      {
+        "L": 5,
+        "error": "13254685/53174272",
+        "priced": "171685643/543037060",
+        "reads": "5828603/33233920"
+      },
+      {
+        "L": 6,
+        "error": "1498837273/5439160320",
+        "priced": "22442573/67329568",
+        "reads": "102966227/679895040"
+      }
+    ],
+    "price_quarter_values": [
+      "1/4",
+      "67/352",
+      "5/32"
+    ],
+    "rho": "1/4",
+    "support_value": "2167/8366",
+    "supporting_price": "12763/33464",
+    "tail_lower": "15/56",
+    "weight_period_1": "6523/12763"
+  },
+  "scope": "binary read-disturb example; expected long-run cost; public time"
+}

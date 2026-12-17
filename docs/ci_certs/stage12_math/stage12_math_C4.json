@@ -1,0 +1,221 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 37,
+      "file": "research/stage12_math/formal/C4_WriteCollisionWindow.lean",
+      "mathlib_modules": [
+        "Mathlib/Analysis/Complex/Exponential.lean",
+        "Mathlib/Analysis/InnerProductSpace/Basic.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Analysis/SpecialFunctions/Exp.lean",
+        "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean",
+        "Mathlib/Topology/Order/IntermediateValue.lean"
+      ],
+      "sha256": "3ec1e851bee4e5e8fa2e5018cfc1774e093bb6e7251a1a559b70d34c44bf35b2",
+      "theorems": {
+        "Stage12Math.C4.ball_min_from_multiplier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.decision_weight_ratio": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.equal_decision_weight_ratio": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.equal_prior_band_nonempty_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.equal_prior_desync_band": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.gradient_sign_dominance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.gram_condition_optimal_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.gram_trace_det_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.kkt_exists_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.knife_edge_equal_slope_and_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.knife_edge_intercept_counterexample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.l2_reg_margin_sign_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.l2_reg_min_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.l2_reg_min_iff_kkt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.opposed_leverage_exists_unique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.opposed_leverage_margin_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.opposed_leverage_min_iff_kkt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.rms_affine_logits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.rms_order_invariance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.rms_scale_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.routed_write_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.sigNeg_range": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.sigNeg_strictAnti": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.simultaneous_grammar_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.softplus_support": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.strict_grammar_vertex_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.takeover_neg_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.takeover_pos_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.twofield_desync_rectangle_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.twofield_min_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.weighted_gradient_sign_dominance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.window_common_differential_equal_norm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.window_kernel_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.window_nonidentifiable_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.window_schur_decomposition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.window_selective_readout_attained": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage12Math.C4.window_selective_readout_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 37
+}

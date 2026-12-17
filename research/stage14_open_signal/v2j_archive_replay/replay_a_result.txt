@@ -1,0 +1,40 @@
+Source revision 1619bded35762e98aa66f8712908e0dc6be211cf | DIAGNOSTIC_HISTORY_ONLY
+5seed_confirm LF bytes 16485066 LF SHA256 44155c05ea3b26ec5fdb4dee61ac702c6051d281f37f5f06fc20a9d1824a6090
+s3_s4_screen LF bytes 11509505 LF SHA256 f714e93a7762abb3f15f81c2f05e22d926b87daef9c75b14537880eedffdf93a
+Run HEAD 752cc0fb4d07cda18037d384f1cf9a86aa44be0e seeds 2241900 2242900 2243900 2244900 2245900 | N=512 per cell
+Historical S3 failed cells {'role': 2, 'timing_frequency': 8, 'mixed_rf': 1}
+Rows: cell arm worst_FP worst_BF B_FP B_BF L floor(461). Comparisons: C25 vs S3.
+AMP P C25 512 512 512 512 0 True
+AMP P S3 512 512 512 512 0 True
+  B C25_only/S3_only=0/0
+  L C25_only/S3_only=0/0
+  V2-I S3 role passed True | hypothetical reverse C25 deficits []
+AMP H C25 488 488 488 488 0 True
+AMP H S3 512 512 512 512 0 True
+  2241900 fp32 W 488/512 C25_only/S3_only=0/24 delta=-24
+  2241900 bf16 W 488/512 C25_only/S3_only=0/24 delta=-24
+  B C25_only/S3_only=0/24
+  L C25_only/S3_only=0/0
+  V2-I S3 role passed True | hypothetical reverse C25 deficits ['W_FP32', 'W_BF16', 'B']
+C5 P C25 512 512 512 512 0 True
+C5 P S3 470 470 470 470 0 True
+  2243900 fp32 W 512/470 C25_only/S3_only=42/0 delta=+42
+  2243900 bf16 W 512/470 C25_only/S3_only=42/0 delta=+42
+  B C25_only/S3_only=42/0
+  L C25_only/S3_only=0/0
+  V2-I S3 role passed False | hypothetical reverse C25 deficits []
+C5 H C25 471 470 471 470 1 True
+C5 H S3 320 320 320 320 0 False
+  2242900 fp32 W 512/457 C25_only/S3_only=55/0 delta=+55
+  2242900 bf16 W 512/457 C25_only/S3_only=55/0 delta=+55
+  2243900 fp32 W 512/320 C25_only/S3_only=192/0 delta=+192
+  2243900 bf16 W 512/320 C25_only/S3_only=192/0 delta=+192
+  2245900 fp32 W 471/495 C25_only/S3_only=1/25 delta=-24
+  2245900 bf16 W 470/495 C25_only/S3_only=1/26 delta=-25
+  L C25 ['fwd'] 2245900 parent_index_0based=461 phase2_heldout_tpl_continuous_c5_phase_s07_fs4100000_high p2_phase2_heldout_tpl_c5_tpl_2
+    member 461 FP32/BF16 abs error (degrees) [5.787546128577524, 5.782872540653538], limit 45
+    member 973 FP32/BF16 abs error (degrees) [44.99827924478938, 45.01388049600283], limit 45
+  B C25_only/S3_only=156/6
+  L C25_only/S3_only=1/0
+  V2-I S3 role passed False | hypothetical reverse C25 deficits ['L']
+Verified 4 reused screen fits, 163840 member decisions, 160 direction vectors, 80 W vectors, 8 five-seed summaries. No V2-J decision.

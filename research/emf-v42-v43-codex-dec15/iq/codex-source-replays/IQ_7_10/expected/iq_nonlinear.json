@@ -1,0 +1,36 @@
+{
+  "C0": "-126109124878336322319/4000000000000000",
+  "Cs": "104745396590077/3125000000",
+  "Cv": "85636111290471/6250000000",
+  "L0": "59/100",
+  "P": "7475685021/2500000",
+  "Q": "7543540431/5000000",
+  "c": "89/40000",
+  "lam": "21/40",
+  "lower_D_times_FA_if_miss_le_one_percent": {
+    "exact": "6624241680609252081/4000000000000000",
+    "lower_decimal": "1656.060420152"
+  },
+  "lower_FA_if_miss_le_one_percent": {
+    "exact": "736026853401028009/73344000000000000000",
+    "lower_decimal": "0.010035270"
+  },
+  "maximum_D_times_FA_under_target": "41256/25",
+  "minimum_location_w_j_a_b": [
+    142,
+    142,
+    8,
+    100
+  ],
+  "minimum_residual": "-55581112326042823/3500000000000000",
+  "r0": "199/200",
+  "residual_floor": -16,
+  "rho": "1/80",
+  "scope": "R3, at most 128 labels, arbitrary measurable old encoder and reference test, shared independent tape allowed",
+  "spectral_pairs": 18721,
+  "t": 21,
+  "unscaled_overlap_lower": {
+    "exact": "1113887185964971154964343277070803288857/500000000000000000000000000000000000000000",
+    "lower_decimal": "0.002227774"
+  }
+}

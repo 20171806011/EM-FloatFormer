@@ -1,0 +1,314 @@
+{
+  "tier0": {
+    "active_layers": [
+      14
+    ],
+    "backbone_total_params": 4205751296,
+    "backbone_trainable_params": 0,
+    "entries": [
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.P",
+        "numel": 40960,
+        "requires_grad": true,
+        "shape": [
+          16,
+          2560
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L14",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L14",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "format_adapter.F_down",
+        "numel": 5120,
+        "requires_grad": true,
+        "shape": [
+          2,
+          2560
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "format_adapter.F_up",
+        "numel": 5120,
+        "requires_grad": true,
+        "shape": [
+          2560,
+          2
+        ]
+      }
+    ],
+    "format_layer_idx": 30,
+    "gate_M_params": 256,
+    "query_P_params": 40960,
+    "residual_R_params": 0,
+    "shared_format_params": 10240,
+    "tier": "tier0",
+    "total_whitelist_params": 51456
+  },
+  "tier1": {
+    "active_layers": [
+      14,
+      22,
+      30
+    ],
+    "backbone_total_params": 4205751296,
+    "backbone_trainable_params": 0,
+    "entries": [
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.P",
+        "numel": 40960,
+        "requires_grad": true,
+        "shape": [
+          16,
+          2560
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L14",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L22",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L30",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L14",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L22",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L30",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "format_adapter.F_down",
+        "numel": 5120,
+        "requires_grad": true,
+        "shape": [
+          2,
+          2560
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "format_adapter.F_up",
+        "numel": 5120,
+        "requires_grad": true,
+        "shape": [
+          2560,
+          2
+        ]
+      }
+    ],
+    "format_layer_idx": 30,
+    "gate_M_params": 768,
+    "query_P_params": 40960,
+    "residual_R_params": 0,
+    "shared_format_params": 10240,
+    "tier": "tier1",
+    "total_whitelist_params": 51968
+  },
+  "tier2": {
+    "active_layers": [
+      14,
+      22,
+      30
+    ],
+    "backbone_total_params": 4205751296,
+    "backbone_trainable_params": 0,
+    "entries": [
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.P",
+        "numel": 40960,
+        "requires_grad": true,
+        "shape": [
+          16,
+          2560
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L14",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L22",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_alpha.L30",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L14",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L22",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.M_beta.L30",
+        "numel": 128,
+        "requires_grad": true,
+        "shape": [
+          32,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.R_res.L14",
+        "numel": 10240,
+        "requires_grad": true,
+        "shape": [
+          2560,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.R_res.L22",
+        "numel": 10240,
+        "requires_grad": true,
+        "shape": [
+          2560,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "bridge.R_res.L30",
+        "numel": 10240,
+        "requires_grad": true,
+        "shape": [
+          2560,
+          4
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "format_adapter.F_down",
+        "numel": 5120,
+        "requires_grad": true,
+        "shape": [
+          2,
+          2560
+        ]
+      },
+      {
+        "dtype": "torch.float32",
+        "name": "format_adapter.F_up",
+        "numel": 5120,
+        "requires_grad": true,
+        "shape": [
+          2560,
+          2
+        ]
+      }
+    ],
+    "format_layer_idx": 30,
+    "gate_M_params": 768,
+    "query_P_params": 40960,
+    "residual_R_params": 30720,
+    "shared_format_params": 10240,
+    "tier": "tier2",
+    "total_whitelist_params": 82688
+  }
+}

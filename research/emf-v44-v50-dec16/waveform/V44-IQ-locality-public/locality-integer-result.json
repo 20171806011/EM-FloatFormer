@@ -1,0 +1,12 @@
+{
+  "arithmetic": "Integer multiples of 2^-149 / 10. FP64 absolute guard G=S_upper * 2^-36.",
+  "counts": {
+    "certified": 576
+  },
+  "envelope": "On remote 768 only, [9*min(power0,power1)/10,11*max(power0,power1)/10] inclusive",
+  "full_roots": 72,
+  "max_coarse_pairs": 4,
+  "min_clearance_samples": 198,
+  "min_floor_gap_over_2G": 2141,
+  "scope": "Local noise frontend only; prescribed empirical power boxes; no prediction guarantee."
+}

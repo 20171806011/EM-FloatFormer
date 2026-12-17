@@ -1,0 +1,18 @@
+{
+  "proof_environment": "CPython 3.12.16 + cryptography 50.0.0, separate from CPU torch environment",
+  "scope": "Offline only; no runtime, no authorization or signing material retained.",
+  "test_engineering": {
+    "elapsed_seconds": 17.602,
+    "exit": 0,
+    "source_sha256": "d50f8ad8de2e2fc961477271702800ce65e65b57bd2eb78c9d2376005e25517f",
+    "status": "OK",
+    "tests": 8
+  },
+  "test_proof": {
+    "elapsed_seconds": 0.006,
+    "exit": 0,
+    "source_sha256": "b1c73e7fcc3fd5354bff316d817f1a0733210c2bee0567413a3e39e8ff054cab",
+    "status": "OK",
+    "tests": 6
+  }
+}

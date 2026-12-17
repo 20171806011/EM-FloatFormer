@@ -1,0 +1,50 @@
+{
+  "phase": 1,
+  "seed": 12001,
+  "gpu_tier": "L4",
+  "dtype": "bf16",
+  "budget_minutes": 70.0,
+  "micro_batch_size": 4,
+  "eval_bucket_bs": 16,
+  "gate0_decode_steps": 8,
+  "out_dir": "research/stage13_pilot/results_phase1_seed1",
+  "remote_rc": 0,
+  "probe_log": [
+    {
+      "round": "1",
+      "pool": "A100",
+      "status": "timeout",
+      "elapsed_s": "73.1",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "A100-HM",
+      "status": "timeout",
+      "elapsed_s": "72.4",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "H100",
+      "status": "timeout",
+      "elapsed_s": "71.3",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "G4",
+      "status": "timeout",
+      "elapsed_s": "72.5",
+      "note": "timeout after 65s"
+    },
+    {
+      "round": "1",
+      "pool": "L4",
+      "status": "PROVISIONED",
+      "elapsed_s": "7.1"
+    }
+  ],
+  "started_utc": "2026-12-05T23:07:29.338570+00:00",
+  "finished_utc": "2026-12-05T23:58:03.802955+00:00"
+}

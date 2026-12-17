@@ -1,0 +1,19 @@
+{
+  "device": "cuda:0",
+  "ledger_sha256": "b1e7032024af25f0f353c6fca7fae378ff36994472b3432f6b7a3e3f9f994b54",
+  "parameters": 723,
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "routes": {
+    "BF16->BF16": 675,
+    "F32->BF16": 48,
+    "excluded": 15
+  },
+  "scope": "EXPECTED_ONLY_NOT_LOADED",
+  "source_files": {
+    "header1.json": "f46b4aa8c303583fedfb3780fd2a3b981300ee9cad9bc624999bac343e799fd7",
+    "header2.json": "270d6faae3bc0e1642498e5ef12d222429a666c781022fb891302e42361b9d66",
+    "mtp_candidate.json": "9d00d7c67eeeee0025a2d638ef40b13f7918d1af4008a237500fb2a20a911882",
+    "qwen.complete.lock.json": "878db28c8d38b9e2fa1489d408ea3e86ba1f9ed8494e65eb4136958d122041b1",
+    "stream.receipt.json": "8ff5cc96de5a17688e2753c858c70ac97791b6bb3d29e00d63dca53f946952b0"
+  }
+}

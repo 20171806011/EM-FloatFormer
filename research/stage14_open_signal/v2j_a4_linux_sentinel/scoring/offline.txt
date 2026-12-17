@@ -1,0 +1,19 @@
+test_01_inputs (__main__.Offline.test_01_inputs) ... ok
+test_02_synthetic_rejected (__main__.Offline.test_02_synthetic_rejected) ... ok
+test_03_bound_scalar_sources (__main__.Offline.test_03_bound_scalar_sources) ... ok
+test_04_no_imputation (__main__.Offline.test_04_no_imputation) ... ok
+test_05_malformed_matrix (__main__.Offline.test_05_malformed_matrix) ... ok
+test_06_intersection_and_direction_not_marginal (__main__.Offline.test_06_intersection_and_direction_not_marginal) ... ok
+test_07_threshold_integer_edges (__main__.Offline.test_07_threshold_integer_edges) ... ok
+test_08_partial_is_partial_not_zero_fill (__main__.Offline.test_08_partial_is_partial_not_zero_fill) ... ok
+test_09_timing_halfwidth (__main__.Offline.test_09_timing_halfwidth) ... ok
+test_10_logical_and_native_must_both_match (__main__.Offline.test_10_logical_and_native_must_both_match) ... ok
+test_11_prior_cannot_be_replaced (__main__.Offline.test_11_prior_cannot_be_replaced) ... ok
+test_12_legacy_negative_controls (__main__.Offline.test_12_legacy_negative_controls) ... ok
+test_13_orientation_and_vector_inventory (__main__.Offline.test_13_orientation_and_vector_inventory) ... ok
+test_14_frequency_boundary (__main__.Offline.test_14_frequency_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 7.081s
+
+OK

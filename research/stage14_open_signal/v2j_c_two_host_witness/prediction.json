@@ -1,0 +1,31 @@
+{
+  "title": "Minimum non-coprime product witness; fixed before any enumeration or implementation.",
+  "domain": "Two independent deterministic complete Mealy machines. Compare identical symbols, constant projections, mismatch iff scalar per-step absolute gap > 1. Initial pair 00.",
+  "size": [
+    2,
+    2
+  ],
+  "alphabet": [
+    "a",
+    "b"
+  ],
+  "transitions": {
+    "a": "toggle both state bits",
+    "b": "reset left bit to 0 and preserve right bit"
+  },
+  "emissions": "Both symbols: left old 1 emits 0, old 0 emits 1; right old 0 emits 2, old 1 emits 1. Thus only pair 10 is a mismatch.",
+  "predicted": "Exact distance 4 for start 00; aba reaches pre-failure 10, so abaa fails at step 4. No shorter word fails. Unary cannot attain 4, two symbols suffice.",
+  "pair_order": [
+    "00",
+    "11",
+    "01",
+    "10"
+  ],
+  "ordered_distances": [
+    4,
+    3,
+    2,
+    1
+  ],
+  "scope": "Only this smallest noncoprime example is a prior prediction. No claim here for larger dimensions."
+}

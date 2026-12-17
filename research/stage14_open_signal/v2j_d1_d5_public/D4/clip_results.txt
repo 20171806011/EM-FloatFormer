@@ -1,0 +1,5 @@
+P vertices 22 sharp ratio 11/4 witness h,a,b 11/8 1 1
+H vertices 20 sharp ratio 7/4 witness h,a,b 4/5 4/5 6/5
+ID vertices 20 sharp ratio 7/5 witness h,a,b 5/8 5/8 11/8
+integer cases incl. zero radius, degenerate, disjoint, and ties: 328910
+boundary checks: OK

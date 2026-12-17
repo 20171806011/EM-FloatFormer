@@ -1,0 +1,342 @@
+[
+  {
+    "tag": "v07",
+    "file": "emf-native-iq-v07.zip",
+    "bytes": 199114,
+    "sha256": "61278dca702c61c7b6a184f35b4aee3a5e11144230c5d9c0b4af5f771d964669",
+    "files": 38,
+    "public_redactions": [
+      "roles-v7-audit/INDEPENDENT_SOURCE.json",
+      "roles-v7-audit/source_review_v7.py",
+      "roles-v7/LOCK.json",
+      "roles-v7/RESULT.json",
+      "roles-v7/STARTED.json",
+      "roles-v7/v7.py"
+    ],
+    "excluded": [
+      "roles-v7/POSTFIX.npy"
+    ]
+  },
+  {
+    "tag": "v08",
+    "file": "emf-native-iq-v08.zip",
+    "bytes": 36536,
+    "sha256": "6ddd0c1589f21a7ae146aa16ae358ed763d827df50377368ddc6eab9dc1b287c",
+    "files": 26,
+    "public_redactions": [
+      "roles-v8/LOCK.json",
+      "roles-v8/RESULT.json",
+      "roles-v8/STARTED.json",
+      "roles-v8/v8.py"
+    ],
+    "excluded": [
+      "roles-v8/POSTFIX.npy"
+    ]
+  },
+  {
+    "tag": "v09",
+    "file": "emf-native-iq-v09.zip",
+    "bytes": 162375,
+    "sha256": "ef5e77607526acf7e4bb3214ba8602dbe5ae3fe26f37bbca255718e4ec214ad3",
+    "files": 34,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v10",
+    "file": "emf-native-iq-v10.zip",
+    "bytes": 25047,
+    "sha256": "23bfa845982115e0e3a42658e2485fa30a82f69fd4265369dd7615de1c50b5b4",
+    "files": 26,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v11",
+    "file": "emf-native-iq-v11.zip",
+    "bytes": 45078,
+    "sha256": "24530c1aef27ef069b67af2a2b101094e5cd2facdb309d50f82b79c0c2ecb943",
+    "files": 22,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v12",
+    "file": "emf-native-iq-v12.zip",
+    "bytes": 462042,
+    "sha256": "47287b4beaa21a6bd410971c84f425ff3a0cd3cef19c337965773994b3145db9",
+    "files": 58,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v13",
+    "file": "emf-native-iq-v13.zip",
+    "bytes": 485271,
+    "sha256": "ed0a5453d9d930ed52539f760180ff91430bb8a42158053e0e91b7c35efac72b",
+    "files": 78,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v14-v0-not-run",
+    "file": "emf-native-iq-v14-v0-not-run.zip",
+    "bytes": 9118,
+    "sha256": "28e028f5e587977889bdc2b91d3643555e885691bafb4ea34195ac34d48a2a4e",
+    "files": 8,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v14-train",
+    "file": "emf-native-iq-v14-train.zip",
+    "bytes": 477477,
+    "sha256": "644ba12fff86c476d7c326664b4cedb7ab7a53424e646ceec518e77596f4ab27",
+    "files": 80,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v15-interrupted",
+    "file": "emf-native-iq-v15-interrupted.zip",
+    "bytes": 472460,
+    "sha256": "172afec734c2949050df67ffdcaa0fe09960d2b551ce000ff097f959769b3c6c",
+    "files": 63,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v15-complete",
+    "file": "emf-native-iq-v15-complete.zip",
+    "bytes": 489164,
+    "sha256": "26784aee1c030561ad441856bfc1809ed89867dbabc0860f049dc0a230469fd6",
+    "files": 92,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v16",
+    "file": "emf-native-iq-v16.zip",
+    "bytes": 493047,
+    "sha256": "272d739d9932a36755b03df2c22c88f642dbcc0269078b43c57a0e7934468c42",
+    "files": 95,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v17",
+    "file": "emf-native-iq-v17.zip",
+    "bytes": 486685,
+    "sha256": "a944830dedc2acd838fb02159b631474949f31a2c59394abcf8a43fd91921824",
+    "files": 81,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v18",
+    "file": "emf-native-iq-v18.zip",
+    "bytes": 472440,
+    "sha256": "0e83158df133b2431d6203110a6aec84c45617ae36451a305fff67ced90666b9",
+    "files": 67,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v19",
+    "file": "emf-native-iq-v19.zip",
+    "bytes": 521770,
+    "sha256": "ecebd55a40a05df73121099d63a8665a68bbfc136ab7874f202707dcf4c8184c",
+    "files": 113,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v20",
+    "file": "emf-native-iq-v20.zip",
+    "bytes": 503482,
+    "sha256": "8184d9084fd015a722748ab6e194420e22bb932db8a5bb7a6e7da787e8d25922",
+    "files": 76,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v21",
+    "file": "emf-native-iq-v21.zip",
+    "bytes": 515319,
+    "sha256": "10aba09b8c22bc66d2dd99e1b8e161774082e70480079f70ba2a709ee5dd7e06",
+    "files": 78,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v22",
+    "file": "emf-native-iq-v22.zip",
+    "bytes": 595984,
+    "sha256": "7129dd5065901fcbfe849d49bb433b5c2d55f69998646a62ad54c97e73e03cde",
+    "files": 84,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v23",
+    "file": "emf-native-iq-v23.zip",
+    "bytes": 723045,
+    "sha256": "da5973accc09237e47167975f8bace45faf23ac7e59f48ebbca099c14e85bfac",
+    "files": 129,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v24",
+    "file": "emf-native-iq-v24.zip",
+    "bytes": 595553,
+    "sha256": "375d0d796ea4a20ee235f7e0e3f5b4ecc868602a109414a0e1b5112db66bd401",
+    "files": 83,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v25",
+    "file": "emf-native-iq-v25.zip",
+    "bytes": 587388,
+    "sha256": "cba657d20dc0fd72716c0f71467cef3c8eda188c1042d1ce1ce530e8e1c639ff",
+    "files": 87,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v26",
+    "file": "emf-native-iq-v26.zip",
+    "bytes": 650927,
+    "sha256": "29e02a0a14b293153b2784706166738fefde2f34e6f2f1d6429a2fdf23e1d530",
+    "files": 133,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v27",
+    "file": "emf-native-iq-v27.zip",
+    "bytes": 505972,
+    "sha256": "117414515d1b0f8fa6aff1a4a64c0f84c704e0e05944523557398f27fc8bc124",
+    "files": 92,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v28",
+    "file": "emf-native-iq-v28.zip",
+    "bytes": 492688,
+    "sha256": "d039d23896b47dcaf23b26162c6a5ed1e6bcff022ea49e6189a99bff453ef4f8",
+    "files": 97,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v29",
+    "file": "emf-native-iq-v29.zip",
+    "bytes": 48678,
+    "sha256": "89dfcfd96c3af61135d4a5890f87bc3e12a29017855ac4f72ea71a6cf1d8267a",
+    "files": 58,
+    "public_redactions": [],
+    "excluded": []
+  },
+  {
+    "tag": "v30",
+    "file": "emf-native-iq-v30.zip",
+    "bytes": 129741,
+    "sha256": "166ce2b5c4cb26ba9fdac50f7842732fb1b543d81075c2c6f2261e98c05ed77d",
+    "files": 131,
+    "public_redactions": [],
+    "excluded": [
+      "private ridge arrays and hidden states not distributed"
+    ]
+  },
+  {
+    "tag": "v31",
+    "file": "emf-native-iq-v31.zip",
+    "bytes": 294027,
+    "sha256": "5156c1dc77be297536461d79b35d9ade1042ed5bcb40b8195abda1e88f1189ed",
+    "files": 91,
+    "public_redactions": [],
+    "excluded": [
+      "private row-reader checkpoints, raw waveforms, host inputs and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v32",
+    "file": "emf-native-iq-v32.zip",
+    "bytes": 330370,
+    "sha256": "5a0fd0d06c6f98e5b4c139d36e4a861db91a77f46fab44c4026a6dc14c8cf94f",
+    "files": 117,
+    "public_redactions": [],
+    "excluded": [
+      "private row-reader checkpoints, raw waveforms, host inputs and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v33",
+    "file": "emf-native-iq-v33.zip",
+    "bytes": 1716116,
+    "sha256": "ee3038eb64b96e944b9080b9ca35e524b4214dc3013c1ee436e03bf7248048c2",
+    "files": 92,
+    "public_redactions": [],
+    "excluded": [
+      "raw waveforms, reference bytes, learned private checkpoints and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v34",
+    "file": "emf-native-iq-v34.zip",
+    "bytes": 3768972,
+    "sha256": "13c17425976266c7a2fcd3e1158e733f7d1015199a6ff854beaddb0874bffb23",
+    "files": 142,
+    "public_redactions": [],
+    "excluded": [
+      "raw waveforms, reference keys, private basis and learned checkpoints or caches not distributed"
+    ]
+  },
+  {
+    "tag": "v35",
+    "file": "emf-native-iq-v35.zip",
+    "bytes": 5836654,
+    "sha256": "bf6ef713828f37eebb333a2eec597d3e313fcc626152261788fce21d4e1e057b",
+    "files": 134,
+    "public_redactions": [],
+    "excluded": [
+      "raw waveforms, reference keys, hidden arrays, weights and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v36a",
+    "file": "emf-native-iq-v36a.zip",
+    "bytes": 3027361,
+    "sha256": "bfb65157d162e8f747a335a76365d427447fa5979c8d1bfe7957bd229e303a93",
+    "files": 184,
+    "public_redactions": [],
+    "excluded": [
+      "private inputs, arrays, learned checkpoints and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v36b",
+    "file": "emf-native-iq-v36b.zip",
+    "bytes": 6059709,
+    "sha256": "5da6018676d5e691e8e108b1531a0710138936e8e69b4fabdceecaeeb158c6ec",
+    "files": 83,
+    "public_redactions": [],
+    "excluded": [
+      "private inputs, arrays, learned checkpoints and caches not distributed"
+    ]
+  },
+  {
+    "tag": "v37",
+    "file": "emf-native-iq-v37.zip",
+    "bytes": 1625447,
+    "sha256": "4db1f9a1e5e1c90d3e05b597381ad573110a149c56a94bf40de20ead221b43c7",
+    "files": 211,
+    "public_redactions": [],
+    "excluded": [
+      "private upstream checkpoints, adapter weights, raw I/Q, reference keys, activations and caches are not distributed"
+    ]
+  }
+]

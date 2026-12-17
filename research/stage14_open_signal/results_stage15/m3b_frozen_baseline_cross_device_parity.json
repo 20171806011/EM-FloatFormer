@@ -1,0 +1,115 @@
+{
+  "schema": "stage15_m3b_frozen_baseline_cross_device_parity_v1",
+  "generated_utc": "2026-12-08T13:58:07.653862+00:00",
+  "baseline_a": {
+    "filename": "m3b_frozen_baseline_a100.json",
+    "generated_utc": "2026-12-07T18:27:11.759623+00:00",
+    "stage14b_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "eval_batch_size": 1,
+    "eval_equal_length_buckets": true,
+    "eval_batch_strategy": "b1_authoritative",
+    "hardware": {
+      "device_type": "cuda",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "sm": "8.0",
+      "vram_gb": 39.52,
+      "provenance_file": "wheel_install_modal_frozen_baseline_a100.json"
+    }
+  },
+  "baseline_b": {
+    "filename": "m3b_frozen_baseline.json",
+    "generated_utc": "2026-12-07T23:23:36.422360+00:00",
+    "stage14b_sha256": "ba4822a0dcffb81cfbb2cbc70f59f27290e7f55ea99bb367537f738dad2fe698",
+    "eval_batch_size": 8,
+    "eval_equal_length_buckets": true,
+    "eval_batch_strategy": "equal_len_scored_exact",
+    "hardware": {
+      "device_type": "cuda",
+      "gpu_name": "NVIDIA L4",
+      "sm": "8.9",
+      "vram_gb": 22.08
+    }
+  },
+  "by_family": {
+    "amplitude_ordering": {
+      "num_rows": 400,
+      "num_pairs": 200,
+      "correct_agreement_count": 391,
+      "correct_agreement_rate": 0.9775,
+      "parsed_agreement_count": 396,
+      "parsed_agreement_rate": 0.99,
+      "raw_output_exact_agreement_count": 383,
+      "raw_output_exact_agreement_rate": 0.9575,
+      "pair_both_correct_agreement_count": 198,
+      "pair_both_correct_agreement_rate": 0.99,
+      "a_both_correct_count": 1,
+      "b_both_correct_count": 3,
+      "a_both_correct_acc": 0.005,
+      "b_both_correct_acc": 0.015,
+      "a_member_acc": 0.4875,
+      "b_member_acc": 0.49
+    },
+    "signed_frequency_offset": {
+      "num_rows": 400,
+      "num_pairs": 200,
+      "correct_agreement_count": 400,
+      "correct_agreement_rate": 1.0,
+      "parsed_agreement_count": 399,
+      "parsed_agreement_rate": 0.9975,
+      "raw_output_exact_agreement_count": 374,
+      "raw_output_exact_agreement_rate": 0.935,
+      "pair_both_correct_agreement_count": 200,
+      "pair_both_correct_agreement_rate": 1.0,
+      "a_both_correct_count": 0,
+      "b_both_correct_count": 0,
+      "a_both_correct_acc": 0.0,
+      "b_both_correct_acc": 0.0,
+      "a_member_acc": 0.0,
+      "b_member_acc": 0.0
+    },
+    "c5_relative_phase": {
+      "num_rows": 400,
+      "num_pairs": 200,
+      "correct_agreement_count": 400,
+      "correct_agreement_rate": 1.0,
+      "parsed_agreement_count": 400,
+      "parsed_agreement_rate": 1.0,
+      "raw_output_exact_agreement_count": 400,
+      "raw_output_exact_agreement_rate": 1.0,
+      "pair_both_correct_agreement_count": 200,
+      "pair_both_correct_agreement_rate": 1.0,
+      "a_both_correct_count": 0,
+      "b_both_correct_count": 0,
+      "a_both_correct_acc": 0.0,
+      "b_both_correct_acc": 0.0,
+      "a_member_acc": 0.0,
+      "b_member_acc": 0.0
+    }
+  },
+  "cont_diag": {
+    "num_rows": 400,
+    "num_pairs": 200,
+    "correct_agreement_count": 400,
+    "correct_agreement_rate": 1.0,
+    "parsed_agreement_count": 400,
+    "parsed_agreement_rate": 1.0,
+    "raw_output_exact_agreement_count": 400,
+    "raw_output_exact_agreement_rate": 1.0,
+    "pair_both_correct_agreement_count": 200,
+    "pair_both_correct_agreement_rate": 1.0,
+    "a_both_correct_count": 0,
+    "b_both_correct_count": 0,
+    "a_both_correct_acc": 0.0,
+    "b_both_correct_acc": 0.0,
+    "a_member_acc": 0.0,
+    "b_member_acc": 0.0
+  },
+  "summary": {
+    "total_rows": 1600,
+    "total_pairs": 800,
+    "overall_correct_agreement_rate": 0.994375,
+    "overall_parsed_agreement_rate": 0.996875,
+    "overall_raw_output_exact_agreement_rate": 0.973125,
+    "overall_pair_both_correct_agreement_rate": 0.9975
+  }
+}

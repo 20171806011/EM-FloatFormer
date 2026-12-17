@@ -1,0 +1,15 @@
+{
+  "A_complete_package_manifest": "71c784cbcc339bdda68c52f73316b23f3236900eef2aed79697c2dda19ad66de",
+  "A_freeze": "b6c210f1bbec0d6401fc3a5e20715c195aa6de2ea7633ee53ffa8d7a1a8d3fa6",
+  "A_pinned_G2_packet_producer": "24288b3f8c0ebbeaa6b54700ef3b724f1c38bee9cc7f77f4412a4e0b366836bd",
+  "A_public_input_only_decoder": "6b9b7e4c262aa7b8d5f91e2a4d16df14c29fae256c23ac9ad3056da8b4758252",
+  "A_public_synthetic_self_test": "b9a3d42fea3c1a720da6e605bcb80184b58945e82767f625763e931e0f4002d0",
+  "B_complete_package_manifest": "9b9b2dd9d956441f38a3d7fc5ea97f196bdfd2c2fb0b16d96ec8fcdacf7c7392",
+  "B_trusted_raw_generation_scoring_core_manifest": "1c5ef82f1716fbd65a4d05cb728f8af5955d83990cf2bdd81e1a25835d19e472",
+  "E4_blind_custody_driver": "9a0f0937b3c3a4bc5bb27428176fcc15c496db57f1f5472e9009b68f3cf53f9e",
+  "E4_cut_worker": "5f5e1c79c187dcae5b09d4ece98439b0f46b6edfc6f0230bd9eb3b65156b4546",
+  "E4_independent_raw_exact_score": "45edab8dc2e745fc0cee1958acc62493efeb47cc72d457d89499f8d28a1a0025",
+  "E4_late_interactive_guard": "40c1a1e2592cd87f89c8601377aabbda86829aaf7492507a63005985455bd63d",
+  "E4_prior_published_seccomp_runner": "8eee0872605492de710db1c5c0cbf68bb4e3d63f185453b45b5dc8f842a78c88",
+  "source_distribution": "This commit distributes only the public input-only reader and its purely synthetic self-test, plus signatures for sealed producer, scorer and custody sources. No bound assets, private inputs, withheld salt, or per-case artifacts are distributed."
+}

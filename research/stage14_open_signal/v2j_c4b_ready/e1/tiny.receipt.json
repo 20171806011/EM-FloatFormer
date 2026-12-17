@@ -1,0 +1,144 @@
+{
+  "after_sha256": "84b40b4f556647789758a1e38ede478a8aa856ee08aaab23fba150e020e6c395",
+  "before_sha256": "84b40b4f556647789758a1e38ede478a8aa856ee08aaab23fba150e020e6c395",
+  "converted_keys": [
+    "model.language_model.layers.0.linear_attn.A_log",
+    "model.language_model.layers.0.linear_attn.norm.weight",
+    "model.language_model.layers.1.linear_attn.dt_bias"
+  ],
+  "finite_logits": true,
+  "fixture_exclusions_only": [
+    "mtp.fc.weight",
+    "mtp.layers.0.input_layernorm.weight",
+    "mtp.layers.0.mlp.down_proj.weight",
+    "mtp.layers.0.mlp.gate_proj.weight",
+    "mtp.layers.0.mlp.up_proj.weight",
+    "mtp.layers.0.post_attention_layernorm.weight",
+    "mtp.layers.0.self_attn.k_norm.weight",
+    "mtp.layers.0.self_attn.k_proj.weight",
+    "mtp.layers.0.self_attn.o_proj.weight",
+    "mtp.layers.0.self_attn.q_norm.weight",
+    "mtp.layers.0.self_attn.q_proj.weight",
+    "mtp.layers.0.self_attn.v_proj.weight",
+    "mtp.norm.weight",
+    "mtp.pre_fc_norm_embedding.weight",
+    "mtp.pre_fc_norm_hidden.weight"
+  ],
+  "fixture_payload_bytes": 47054516,
+  "fixture_profile": "paired",
+  "fixture_shards": {
+    "model.safetensors-00001-of-00002.safetensors": {
+      "bytes": 10093700,
+      "sha256": "ccde168855cd2ad8207f2e169c7ca2ba992a89bfa4a24fdc3ac93e00dc6c7fa3"
+    },
+    "model.safetensors-00002-of-00002.safetensors": {
+      "bytes": 37016984,
+      "sha256": "22b20200d66be66b61bcaed8ac2ed137f0a543ca9c50ddca46b733ba3ec924f4"
+    }
+  },
+  "fixture_source_elements": {
+    "BF16": 23527238,
+    "F32": 10
+  },
+  "gpu_used": false,
+  "launch": false,
+  "ledger_sha256": "fe628d7afba3209dba8cd53e20ccbe67ef00d79af546f5d1b3fa50f69cf3fb78",
+  "loading_trace": {
+    "after_finalize": {
+      "conversion_errors": [],
+      "error_msgs": [],
+      "mismatched_keys": [],
+      "missing_keys": [],
+      "skipped_pp_keys": [],
+      "unexpected_keys": []
+    },
+    "before_filter": {
+      "conversion_errors": [],
+      "error_msgs": [],
+      "mismatched_keys": [],
+      "missing_keys": [],
+      "skipped_pp_keys": [],
+      "unexpected_keys": [
+        "mtp.fc.weight",
+        "mtp.layers.0.input_layernorm.weight",
+        "mtp.layers.0.mlp.down_proj.weight",
+        "mtp.layers.0.mlp.gate_proj.weight",
+        "mtp.layers.0.mlp.up_proj.weight",
+        "mtp.layers.0.post_attention_layernorm.weight",
+        "mtp.layers.0.self_attn.k_norm.weight",
+        "mtp.layers.0.self_attn.k_proj.weight",
+        "mtp.layers.0.self_attn.o_proj.weight",
+        "mtp.layers.0.self_attn.q_norm.weight",
+        "mtp.layers.0.self_attn.q_proj.weight",
+        "mtp.layers.0.self_attn.v_proj.weight",
+        "mtp.norm.weight",
+        "mtp.pre_fc_norm_embedding.weight",
+        "mtp.pre_fc_norm_hidden.weight"
+      ]
+    },
+    "before_finalize": {
+      "conversion_errors": [],
+      "error_msgs": [],
+      "mismatched_keys": [],
+      "missing_keys": [
+        "lm_head.weight"
+      ],
+      "skipped_pp_keys": [],
+      "unexpected_keys": [
+        "mtp.fc.weight",
+        "mtp.layers.0.input_layernorm.weight",
+        "mtp.layers.0.mlp.down_proj.weight",
+        "mtp.layers.0.mlp.gate_proj.weight",
+        "mtp.layers.0.mlp.up_proj.weight",
+        "mtp.layers.0.post_attention_layernorm.weight",
+        "mtp.layers.0.self_attn.k_norm.weight",
+        "mtp.layers.0.self_attn.k_proj.weight",
+        "mtp.layers.0.self_attn.o_proj.weight",
+        "mtp.layers.0.self_attn.q_norm.weight",
+        "mtp.layers.0.self_attn.q_proj.weight",
+        "mtp.layers.0.self_attn.v_proj.weight",
+        "mtp.norm.weight",
+        "mtp.pre_fc_norm_embedding.weight",
+        "mtp.pre_fc_norm_hidden.weight"
+      ]
+    },
+    "reported": {
+      "error_msgs": [],
+      "mismatched_keys": [],
+      "missing_keys": [],
+      "unexpected_keys": []
+    }
+  },
+  "logits_shape": [
+    1,
+    4,
+    97
+  ],
+  "mtp_decision": "CONDITIONAL_EXACT_ONLY",
+  "optimizer_steps": 0,
+  "parameters": 9956656,
+  "raw_keys": 462,
+  "real_4b_loaded": false,
+  "real_exclusions_applied": false,
+  "routes": {
+    "BF16->BF16": 444,
+    "F32->BF16": 3,
+    "excluded": 15
+  },
+  "runtime_keys": 447,
+  "seed": 613,
+  "software": {
+    "transformers_py_sha256": "49bd692e1af4fe3c8e8824b6561ffa37c222d7bf31973e7a9cc4307b9980442b",
+    "versions": {
+      "numpy": "2.3.5",
+      "safetensors": "0.8.0",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.24.0"
+    }
+  },
+  "stage_C": "NOT_EVALUATED",
+  "status": "CPU_SYNTHETIC_ONLY",
+  "tied": {
+    "lm_head.weight": "model.language_model.embed_tokens.weight"
+  }
+}

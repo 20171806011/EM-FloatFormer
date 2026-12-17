@@ -1,0 +1,88 @@
+{
+  "O_stop": {
+    "boundaries": 10,
+    "completed_operations": 6,
+    "first_O_difference": {
+      "cursor": 4,
+      "field": "logits_sha256",
+      "operation": "text.0",
+      "path": "bypass.no_iq"
+    },
+    "launch": false,
+    "operation": "text.0",
+    "path": "bypass.no_iq",
+    "real_4b_verified": false,
+    "stage_C": "NOT_EVALUATED",
+    "status": "INCOMPLETE_STOP"
+  },
+  "clean": {
+    "boundaries": 417,
+    "checkpoints": 354,
+    "clones": 22,
+    "first_free": {
+      "A": null,
+      "B": null
+    },
+    "forwards": 121,
+    "operations": 177,
+    "protected_rechecks": 642
+  },
+  "deliberate_disagreement": {
+    "boundaries": 393,
+    "checkpoints": 324,
+    "clones": 22,
+    "first_free": {
+      "A": 0,
+      "B": 1
+    },
+    "forwards": 115,
+    "operations": 162,
+    "protected_rechecks": 588
+  },
+  "gpu_used": false,
+  "launch": false,
+  "optimizer_steps": 0,
+  "real_4b_verified": false,
+  "rejected": [
+    "true_host_claim",
+    "native_spoof",
+    "source_drift",
+    "extra_encoder",
+    "zero_encoded_twice",
+    "zero_treated_as_bypass",
+    "masked_zero_extra_slot",
+    "masked_nan_encoder_call",
+    "absent_iq_leak",
+    "interposed_text",
+    "root_alias",
+    "recheck_omission",
+    "cursor",
+    "fixed_input",
+    "order_journal",
+    "clock_bool",
+    "nonfinite_time",
+    "swapped_sibling",
+    "uncached_carries_state",
+    "uncached_wrong_join",
+    "whole_wrong_suffix",
+    "gather_drift",
+    "wrong_N_byte",
+    "censored_first_difference",
+    "fake_screen",
+    "fake_byte_match",
+    "rehashed_whole_recurrent",
+    "write_into_completed_branch",
+    "equal_bytes_changed_owner",
+    "incomplete_guard",
+    "false_direct",
+    "omitted_nested_N",
+    "shortened_free",
+    "missing_clone",
+    "fixture_rejected_by_native_checker",
+    "past_first_free_disagreement",
+    "actual_mock_O_logit_drift"
+  ],
+  "rejections": 37,
+  "scope": "ADAPTER_TEST_CPU_MOCK_ONLY",
+  "stage_C": "NOT_EVALUATED"
+}

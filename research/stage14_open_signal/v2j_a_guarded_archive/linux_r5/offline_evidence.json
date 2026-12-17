@@ -1,0 +1,254 @@
+{
+  "decision": "NO_GO",
+  "diagnostic_only": true,
+  "empty_cache_diagnostic": {
+    "blockers": [
+      "CHECKPOINT_MISSING:stage14b",
+      "CHECKPOINT_MISSING:qr_rho0",
+      "CHECKPOINT_MISSING:global_recon_only",
+      "CHECKPOINT_MISSING:const_nuisance"
+    ],
+    "checkpoints_intentionally_absent": true,
+    "status": "BLOCKED",
+    "torch_imported": false,
+    "trained": false
+  },
+  "guard_receipt_sha256": "2edf3893dc35704210275bd6906f2fd91739653b6e57a099f3e370c953230d02",
+  "input_manifest": {
+    "runtime": {
+      "backend": "linux_x86_64_rlimit_as",
+      "code_sha256": {
+        "linux_compute.py": "c2b67e86b9e5930a61fa646f22b905a9a439806540125b0633b0e8efd6f3e353",
+        "linux_control.py": "12c7671abc15aadcba0ea546abd9707deacf6873fa38278777c927890cf76f03",
+        "linux_distribution.py": "e1e8230e15ce5e3e9cd678d3ce0fd011d64c20475f68db087373e1cbede079b7",
+        "linux_guard.py": "78139503a87e6cbb70aba701b3507dee2195b07151db6019632a4012aab03bad",
+        "linux_run.py": "fed302e6e84522178bc29d59cf8695ebdb702c5d754aaa84501c6e2b6b1e6122",
+        "linux_smoke.py": "4e8c3b04685143547f7a856f82184aa23ab4936b942bf1652cd23b0576429e15",
+        "linux_validate.py": "9b545807c4a03220383981772f7627842212df8c71b5444b07b6dff513da5322",
+        "source_sha256.json": "6b0fd9fbd9c9f811da12504a7cf83099583cad7f4462a54918adcbb8afb689fc",
+        "v2j_a.py": "0d7402a88cffaa9d245325456ebe8605e53a8b5684f7b413625ea6fe01d09554",
+        "v2j_associations.py": "cf18edcfef15cc6212d9505c8fbd7d25b09d02b02280610fbe54b27029db952e",
+        "v2j_compute.py": "b1735e340155ef2d464836af1df65655205ac889ac09f4722130be10769cedca",
+        "v2j_contract.py": "40c19b890da5186f8061a0866d76219052f8d3a9825eb010eaf15b4f744d0a86",
+        "v2j_validate.py": "27ef52a2da1e60846985a55043adb0f403b343420547ad9259895866fb7d395e"
+      },
+      "cpus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dependencies_sha256": "3dbc5ce8164efd7912875db92e9ea6c2976c1a5546d691d8edbdde15fd6d8ddc",
+      "distributions": [
+        "filelock-3.20.3.dist-info",
+        "fsspec-2025.12.0.dist-info",
+        "jinja2-3.1.6.dist-info",
+        "markupsafe-3.0.3.dist-info",
+        "mpmath-1.3.0.dist-info",
+        "networkx-3.6.1.dist-info",
+        "numpy-2.3.5.dist-info",
+        "packaging-26.4.dist-info",
+        "pip-26.2.2.dist-info",
+        "scipy-1.17.0.dist-info",
+        "setuptools-80.9.0.dist-info",
+        "sympy-1.14.0.dist-info",
+        "torch-2.12.1+cpu.dist-info",
+        "typing_extensions-4.16.0.dist-info"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "MALLOC_ARENA_MAX": "2",
+        "MKL_NUM_THREADS": "4",
+        "OMP_NUM_THREADS": "4",
+        "OMP_STACKSIZE": "1M",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TORCH_FORCE_WEIGHTS_ONLY_LOAD": "1"
+      },
+      "installed_files": 17833,
+      "kernel": "6.18.64",
+      "python": "3.12.16",
+      "python_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "source_manifest_sha256": "6b0fd9fbd9c9f811da12504a7cf83099583cad7f4462a54918adcbb8afb689fc",
+      "torch": "2.12.1+cpu",
+      "torch_record_sha256": "6a6a7d6ca1066fb3a3408ceeabc7f3600e2a1a14269a364ab5f68043f3aea99c",
+      "torch_wheel_name": "torch-2.12.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "torch_wheel_records": 12064,
+      "torch_wheel_sha256": "ae4bb28409f5370852bd71af221066236c38d647f780d9b0a7240c330a9c12df"
+    },
+    "scope": "smoke"
+  },
+  "native_audit": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "backend": "linux_x86_64_rlimit_as",
+    "clone3_errno": 38,
+    "clone_flags_exact": 4001536,
+    "controller_pid": 61,
+    "cpu_time_s": 56.097625,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "MALLOC_ARENA_MAX": "2",
+      "MKL_NUM_THREADS": "4",
+      "OMP_NUM_THREADS": "4",
+      "OMP_STACKSIZE": "1M",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TORCH_FORCE_WEIGHTS_ONLY_LOAD": "1"
+    },
+    "exit_code": 0,
+    "filter_count_after": 2,
+    "filter_count_before": 1,
+    "fork_exec_errno": 1,
+    "input_fingerprint": "3de8127094b3b6d901caf94bdd85d32e03f60ee7faeee2a249c7a6cddb8d256e",
+    "kill_on_parent_exit": true,
+    "max_rss_bytes": 2042212352,
+    "parent_checked": true,
+    "permit_sha256": null,
+    "preimport_guard": true,
+    "reservation_sha256": "513f21462cc0e7f6cb92547477713cdf5a3738d1bc98d30d65bd0826f8227980",
+    "rlimit_as_hard_bytes": 2999984128,
+    "rlimit_as_soft_bytes": 2999984128,
+    "seccomp_api": 7,
+    "seccomp_arch": 3221225534,
+    "seccomp_bpf_sha256": "4b7fdc5847b2e9dee5237ab3a400d48468fae8f1512e9aca394007cc27e5a090",
+    "seccomp_filter": true,
+    "startup": {
+      "max_rss_bytes": 48689152,
+      "threads": 1,
+      "vm_hwm_bytes": 15237120,
+      "vm_peak_bytes": 42332160,
+      "vm_rss_bytes": 15122432,
+      "vm_size_bytes": 41738240
+    },
+    "threads": 7,
+    "threads_only": true,
+    "tsync": true,
+    "vm_hwm_bytes": 2042212352,
+    "vm_peak_bytes": 2622144512,
+    "vm_rss_bytes": 494919680,
+    "vm_size_bytes": 1072742400,
+    "wall_limit_s": 180,
+    "wall_time_s": 28.373193428000377,
+    "worker_body_sha256": "fc0008d66dc9f5d0561a0367886a3991069c001cb5c093733e5b49fdb7cdfafc",
+    "worker_bytes_sha256": "f45c63da2a331605864fe6e903b198500a97f4f41d087e2fb8b2a7302b7dd340",
+    "worker_pid": 62
+  },
+  "offline_tests": {
+    "passed": 31,
+    "total": 31,
+    "transcript_sha256": "59115f1ae652a4f1fd91310776f94e63aa01cb5e3041f79c21259d66a8a33d21"
+  },
+  "phase3a_admitted": false,
+  "scope": "OFFLINE_EVIDENCE_ONLY_NOT_A_NEW_ADMISSION",
+  "selected_arm": null,
+  "smoke_receipt_sha256": "bd550707c1ddad093b054fad12d701753599f56f6cd450a37fb0ef44d028822f",
+  "synthetic": {
+    "checkpoint_reads": 0,
+    "checks": {
+      "fork_errno": 1,
+      "oversize_mmap_errno": 12,
+      "probes": {
+        "clone3": 38,
+        "clone_invalid": 1,
+        "execve": 1,
+        "execveat": 1,
+        "parent_death_reset": 1,
+        "prlimit_write": 1
+      },
+      "real_thread_created": true,
+      "thread_inherits_guard": true
+    },
+    "compact_bytes": 508166144,
+    "grad_norm": 15.804237365722656,
+    "historical_fits": 0,
+    "historical_updates": 0,
+    "maximum_mapped_packet_bytes": 1216348160,
+    "outputs_sha256": {
+      "first92/bf16": "8692c2be8ca6f436ef746cba8a63636cf009c71071556ff57c5928b3d8d69e51",
+      "first92/fp32": "bee030f6d1e8441c82f98f853110584513cca0f090176d0289fbfc21d2f14b26",
+      "full116/bf16": "d84dd4baa81ae43cfc449642ffd36d9bdf5141ae8f11b980b507cc1ee1b0e76a",
+      "full116/fp32": "27d6767b951e169ab19406c84c798cac1994b58e5bf5295788a3a6e311640b1f"
+    },
+    "resources": {
+      "cleanup": {
+        "max_rss_bytes": 2042212352,
+        "threads": 7,
+        "vm_hwm_bytes": 2042212352,
+        "vm_peak_bytes": 2622144512,
+        "vm_rss_bytes": 527228928,
+        "vm_size_bytes": 1105055744
+      },
+      "compact_4096_mapped_and_owned": {
+        "max_rss_bytes": 1353957376,
+        "threads": 7,
+        "vm_hwm_bytes": 1354539008,
+        "vm_peak_bytes": 1961705472,
+        "vm_rss_bytes": 1354539008,
+        "vm_size_bytes": 1961705472
+      },
+      "imports": {
+        "max_rss_bytes": 280342528,
+        "threads": 4,
+        "vm_hwm_bytes": 280494080,
+        "vm_peak_bytes": 862875648,
+        "vm_rss_bytes": 280494080,
+        "vm_size_bytes": 862875648
+      },
+      "one_materialized_1024": {
+        "max_rss_bytes": 1965895680,
+        "threads": 7,
+        "vm_hwm_bytes": 1965895680,
+        "vm_peak_bytes": 2551738368,
+        "vm_rss_bytes": 1848766464,
+        "vm_size_bytes": 2433765376
+      },
+      "paired_eval": {
+        "max_rss_bytes": 2042212352,
+        "threads": 7,
+        "vm_hwm_bytes": 2042212352,
+        "vm_peak_bytes": 2622144512,
+        "vm_rss_bytes": 1870618624,
+        "vm_size_bytes": 2448445440
+      },
+      "pre_mapping": {
+        "max_rss_bytes": 1353957376,
+        "threads": 7,
+        "vm_hwm_bytes": 1353957376,
+        "vm_peak_bytes": 1961705472,
+        "vm_rss_bytes": 486318080,
+        "vm_size_bytes": 1073594368
+      },
+      "single_adamw_step": {
+        "max_rss_bytes": 1353957376,
+        "threads": 7,
+        "vm_hwm_bytes": 1353957376,
+        "vm_peak_bytes": 1961705472,
+        "vm_rss_bytes": 998686720,
+        "vm_size_bytes": 1586753536
+      }
+    },
+    "scope": "SYNTHETIC_ONLY",
+    "synthetic_loss": 0.6106765270233154,
+    "synthetic_packet_sha256": {
+      "first92": {
+        "bf16": "2848eab82b6d672b4d21da8d11c68abcf02c9edda35c773adfcd7db204d5c3fa",
+        "fp32": "cca38940fd996c2c1ce14c31eda570fba143fc3d1213637c73944064f87b70ef"
+      },
+      "full116": {
+        "bf16": "34f4f436339768ee33cbc9cd9b793dbaf440186e018697d6ea498cc95bdc5102",
+        "fp32": "3f40db47f10f9d5393442d902798afd971a9b7231b64b1e64969a71d2f36f22b"
+      }
+    },
+    "synthetic_updates": 1,
+    "torch_interop": 1,
+    "torch_intra": 4,
+    "torch_version": "2.12.1+cpu"
+  }
+}

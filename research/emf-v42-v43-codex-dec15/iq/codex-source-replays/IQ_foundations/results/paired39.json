@@ -1,0 +1,290 @@
+{
+  "cannot_establish": [
+    "input byte collision",
+    "causal semantics",
+    "V42 performance"
+  ],
+  "condition_mothers": 72,
+  "examples": {
+    "present_absent_prompt_0_different": {
+      "both_correct": false,
+      "condition": "flat20",
+      "fields": [
+        "r0:0",
+        "rn:0"
+      ],
+      "ids": [
+        5537,
+        760
+      ],
+      "layout": 0,
+      "mother": 2,
+      "valid": [
+        false,
+        false
+      ]
+    },
+    "present_absent_prompt_0_same": {
+      "both_correct": false,
+      "condition": "flat20",
+      "fields": [
+        "r0:0",
+        "rn:0"
+      ],
+      "ids": [
+        220,
+        220
+      ],
+      "layout": 0,
+      "mother": 0,
+      "valid": [
+        false,
+        false
+      ]
+    },
+    "present_absent_prompt_1_different": {
+      "both_correct": false,
+      "condition": "flat8",
+      "fields": [
+        "rt:1",
+        "rn:1"
+      ],
+      "ids": [
+        220,
+        25
+      ],
+      "layout": 0,
+      "mother": 2,
+      "valid": [
+        false,
+        false
+      ]
+    },
+    "present_absent_prompt_1_same": {
+      "both_correct": false,
+      "condition": "flat20",
+      "fields": [
+        "rt:1",
+        "rn:1"
+      ],
+      "ids": [
+        7946,
+        7946
+      ],
+      "layout": 0,
+      "mother": 0,
+      "valid": [
+        false,
+        false
+      ]
+    },
+    "two_true_targets_different": {
+      "both_correct": false,
+      "condition": "flat20",
+      "fields": [
+        "r0:0",
+        "r1:0"
+      ],
+      "ids": [
+        220,
+        25
+      ],
+      "layout": 0,
+      "mother": 0,
+      "valid": [
+        false,
+        false
+      ]
+    },
+    "two_true_targets_same": {
+      "both_correct": false,
+      "condition": "flat20",
+      "fields": [
+        "r0:0",
+        "r1:0"
+      ],
+      "ids": [
+        220,
+        220
+      ],
+      "layout": 0,
+      "mother": 1,
+      "valid": [
+        false,
+        false
+      ]
+    }
+  },
+  "per_condition": {
+    "clock10": {
+      "present_absent_prompt_0": {
+        "id_changed": 6,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 2,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 9,
+        "total": 32
+      }
+    },
+    "clock12": {
+      "present_absent_prompt_0": {
+        "id_changed": 6,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 5,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 11,
+        "total": 32
+      }
+    },
+    "clock6": {
+      "present_absent_prompt_0": {
+        "id_changed": 7,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 11,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 8,
+        "total": 32
+      }
+    },
+    "clock8": {
+      "present_absent_prompt_0": {
+        "id_changed": 8,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 5,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 14,
+        "total": 32
+      }
+    },
+    "flat20": {
+      "present_absent_prompt_0": {
+        "id_changed": 4,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 0,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 9,
+        "total": 32
+      }
+    },
+    "flat8": {
+      "present_absent_prompt_0": {
+        "id_changed": 10,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 6,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 15,
+        "total": 32
+      }
+    },
+    "offgrid8": {
+      "present_absent_prompt_0": {
+        "id_changed": 10,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 0,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 24,
+        "total": 32
+      }
+    },
+    "pulse8": {
+      "present_absent_prompt_0": {
+        "id_changed": 11,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 3,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 14,
+        "total": 32
+      }
+    },
+    "sweep8": {
+      "present_absent_prompt_0": {
+        "id_changed": 10,
+        "total": 16
+      },
+      "present_absent_prompt_1": {
+        "id_changed": 3,
+        "total": 16
+      },
+      "two_true_targets": {
+        "id_changed": 14,
+        "total": 32
+      }
+    }
+  },
+  "present_absent_mothers_with_any_change": 55,
+  "scope": "V39 host only, not V42, post-hoc matched output diagnostics, no new credits",
+  "source": [
+    "v39-clock-soft-host-dec15/v39-host-execution.tar.xz",
+    "2f86a69aef806b7adf3b1c330abe3f64c3dcba80a54a60b9a21150b78589bae3"
+  ],
+  "totals": {
+    "present_absent_prompt_0": {
+      "both_correct": 0,
+      "both_invalid": 141,
+      "both_valid": 1,
+      "changed_but_both_invalid": 70,
+      "mothers_with_any_both_correct": 0,
+      "mothers_with_any_id_change": 51,
+      "native_id_changed": 72,
+      "one_or_more_correct": 0,
+      "pairs": 144,
+      "same_native_id": 72
+    },
+    "present_absent_prompt_1": {
+      "both_correct": 0,
+      "both_invalid": 141,
+      "both_valid": 1,
+      "changed_but_both_invalid": 33,
+      "mothers_with_any_both_correct": 0,
+      "mothers_with_any_id_change": 25,
+      "native_id_changed": 35,
+      "one_or_more_correct": 1,
+      "pairs": 144,
+      "same_native_id": 109
+    },
+    "two_true_targets": {
+      "both_correct": 0,
+      "both_invalid": 282,
+      "both_valid": 3,
+      "changed_but_both_invalid": 112,
+      "mothers_with_any_both_correct": 0,
+      "mothers_with_any_id_change": 44,
+      "native_id_changed": 118,
+      "one_or_more_correct": 1,
+      "pairs": 288,
+      "same_native_id": 170
+    }
+  }
+}

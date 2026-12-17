@@ -1,0 +1,57 @@
+{
+  "actual_bf16_power_or_G2_packet_equality": null,
+  "encoded_frontend": false,
+  "gpu": false,
+  "host_evaluated": false,
+  "optimizer_steps": 0,
+  "raw_input": "freeze_12_public_matched_waves",
+  "scales": [
+    {
+      "bin_power_elements": 195456,
+      "center": false,
+      "complex_frequency_lag_numeric_equal": true,
+      "complex_time_lag_numeric_equal": true,
+      "exact_bin_power_bytes": true,
+      "frames": 509,
+      "hann_periodic": true,
+      "hop": 16,
+      "max_bin_power_abs": 0.0,
+      "max_complex_frequency_lag_abs": 0.0,
+      "max_complex_time_lag_abs": 0.0,
+      "n_fft": 64,
+      "paired_spectra": 6
+    },
+    {
+      "bin_power_elements": 192000,
+      "center": false,
+      "complex_frequency_lag_numeric_equal": true,
+      "complex_time_lag_numeric_equal": true,
+      "exact_bin_power_bytes": true,
+      "frames": 125,
+      "hann_periodic": true,
+      "hop": 64,
+      "max_bin_power_abs": 0.0,
+      "max_complex_frequency_lag_abs": 0.0,
+      "max_complex_time_lag_abs": 0.0,
+      "n_fft": 256,
+      "paired_spectra": 6
+    },
+    {
+      "bin_power_elements": 178176,
+      "center": false,
+      "complex_frequency_lag_numeric_equal": true,
+      "complex_time_lag_numeric_equal": true,
+      "exact_bin_power_bytes": true,
+      "frames": 29,
+      "hann_periodic": true,
+      "hop": 256,
+      "max_bin_power_abs": 0.0,
+      "max_complex_frequency_lag_abs": 0.0,
+      "max_complex_time_lag_abs": 0.0,
+      "n_fft": 1024,
+      "paired_spectra": 6
+    }
+  ],
+  "status": "CPU_RAW_FFT_ONLY",
+  "torch": "2.14.1+cpu"
+}

@@ -1,0 +1,27 @@
+{
+  "CU": 0,
+  "GPU": false,
+  "W_invoked": 0,
+  "acquired_mask_same": true,
+  "cuts": {
+    "metadata_only": {
+      "differing_bytes": 0,
+      "equal_exact_bf16": true,
+      "final_bf16_bytes_each": 593920
+    },
+    "power_only": {
+      "differing_bytes": 19033,
+      "equal_exact_bf16": false,
+      "final_bf16_bytes_each": 593920
+    }
+  },
+  "encoders_invoked": 0,
+  "exact_first_pair_from_committed_source": true,
+  "metadata_same_default": true,
+  "no_new_full_encodes": true,
+  "point_power_equal": true,
+  "scope": "FIRST_DECLARED_BLIND_TWIN_CUT_DIAGNOSTICS",
+  "selected_pair_predeclared_first": true,
+  "source_state_frozen": true,
+  "stage_C": "NOT_EVALUATED"
+}

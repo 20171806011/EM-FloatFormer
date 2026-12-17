@@ -1,0 +1,158 @@
+{
+  "exploratory_posthoc_non_confirmatory": true,
+  "host": {
+    "dtype": "bfloat16",
+    "gpu": "NVIDIA L4 22.03 GB",
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "note": "Post-hoc causal mechanism probes executed after Stage 18 pre-registered gates (B-Diag-1 early gate and Route A 128-token thinking smoke truncation) completed. Strictly separate from Stage 18 confirmatory 30-slot Bonferroni endpoints.",
+  "probe1_route_b_bdiag1_ablations_16fit": {
+    "B_P1_trainable_row_local_Win_8L": {
+      "last_loss": 0.36247,
+      "q_ok": 61,
+      "strict": 4
+    },
+    "B_P3_fixed_Qop_8L_lr1e3": {
+      "last_loss": 0.332835,
+      "q_ok": 68,
+      "strict": 3
+    },
+    "stage18_locked_fixed_Qop_8L_lr2e4": {
+      "last_loss": 0.337477,
+      "q_ok": 63,
+      "q_total": 96,
+      "strict": 3
+    },
+    "test_X_bstruct_8L_3p15M_lora_nothink": {
+      "dev16_q": 96,
+      "dev16_strict": 16,
+      "fit16_q": 96,
+      "fit16_strict": 16,
+      "last_loss": 0.0001,
+      "pow16_strict": 0
+    },
+    "test_Y_bcont_norm10p5x_32L_30p47M_lora": {
+      "dev16_q": 41,
+      "dev16_strict": 0,
+      "fit16_q": 59,
+      "fit16_strict": 3,
+      "last_loss": 0.338,
+      "pow16_strict": 0
+    }
+  },
+  "probe2_think_1536_unconstrained": [
+    {
+      "ans": "NO_CLOSE",
+      "close_pos": -1,
+      "dt": 94.95,
+      "n_tok": 1536,
+      "ok": false,
+      "tag": "B1_orig_q0",
+      "truth": "B"
+    },
+    {
+      "ans": "NO_CLOSE",
+      "close_pos": -1,
+      "dt": 93.14,
+      "n_tok": 1536,
+      "ok": false,
+      "tag": "B1_legend_q0",
+      "truth": "B"
+    },
+    {
+      "ans": "A",
+      "close_pos": 938,
+      "dt": 57.15,
+      "n_tok": 944,
+      "ok": true,
+      "tag": "B1_legend_q1",
+      "truth": "A"
+    },
+    {
+      "ans": "A",
+      "close_pos": 1023,
+      "dt": 62.41,
+      "n_tok": 1029,
+      "ok": true,
+      "tag": "B1_legend_flip1_q0",
+      "truth": "A"
+    },
+    {
+      "ans": "(well under 128 tokens)\".\nI need to keep the reasoning short.\n\nReasoning:\n1. Identify Alpha=S2,",
+      "close_pos": 1505,
+      "dt": 93.49,
+      "n_tok": 1536,
+      "ok": false,
+      "tag": "ABST_k0_legend",
+      "truth": "C"
+    },
+    {
+      "ans": "NO_CLOSE",
+      "close_pos": -1,
+      "dt": 93.18,
+      "n_tok": 1536,
+      "ok": false,
+      "tag": "B2_jump_S2_legend",
+      "truth": "B"
+    },
+    {
+      "ans": "NO_CLOSE",
+      "close_pos": -1,
+      "dt": 92.63,
+      "n_tok": 1536,
+      "ok": false,
+      "tag": "B2_comp_legend",
+      "truth": "D"
+    }
+  ],
+  "probe_bcont_signal_norm_sensitivity": {
+    "beta_H_10x": {
+      "choice_diff": [
+        -0.25,
+        0.0
+      ],
+      "grad_sig_norm": 45.61754,
+      "logits_max_diff": 1.375,
+      "sig_tok_norm": 0.669
+    },
+    "beta_H_1x": {
+      "choice_diff": [
+        -0.875,
+        -0.25
+      ],
+      "grad_sig_norm": 644.17377,
+      "logits_max_diff": 2.0625,
+      "sig_tok_norm": 0.067
+    },
+    "rows_diff_l2": 14.521154,
+    "rows_norm": 18.183456,
+    "same_prompt_verified": true,
+    "text_tok_norm": 0.705,
+    "unit_rms_text_match_10p54x": {
+      "choice_diff": [
+        -0.125,
+        0.125
+      ],
+      "grad_sig_norm": 42.62021,
+      "logits_max_diff": 1.625,
+      "sig_tok_norm": 0.705
+    }
+  },
+  "probe_think_512_trace_summary": {
+    "eos_token_ids": [
+      248044,
+      248046
+    ],
+    "finding": "Template and token IDs exact; Qwen3.5-4B natural CoT exceeds 512 tokens even on single-row lookup and trivial (2+0+0) mod 4 arithmetic.",
+    "full_b1_512_closed": false,
+    "given_mod4_512_closed": false,
+    "single_row_512_closed": false,
+    "template_ends_with_open_think": true,
+    "think_token_ids": [
+      248068,
+      248069
+    ]
+  },
+  "suite": "stage18_posthoc_exploratory_mechanism_probes_v1"
+}

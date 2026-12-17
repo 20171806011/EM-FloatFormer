@@ -1,0 +1,236 @@
+{
+  "scope": "Selected aggregate technical fields; no original roots, predictions, seeds, weights, or links.",
+  "v44": {
+    "host_runtime_original_not_in_this_bundle": true,
+    "related_waveform_source_in_companion_archive": true
+  },
+  "v45": {
+    "a1_four_cell_denominator": 432,
+    "a1_strict_four_cell_before_after": [
+      0,
+      12
+    ],
+    "a2_physical_localization_before_after": [
+      0,
+      24
+    ],
+    "a2_positive_denominator": 864,
+    "decision": "NO_GO",
+    "host_stage_receipts": {
+      "after": {
+        "actual_live_cache": true,
+        "branches": 3672,
+        "cells": 1836,
+        "cpu_only": true,
+        "exact_stage_steps": 345,
+        "format_control_branches": 16
+      },
+      "before": {
+        "actual_live_cache": true,
+        "branches": 3672,
+        "cells": 1836,
+        "cpu_only": true,
+        "exact_stage_steps": 0,
+        "format_control_branches": 16
+      }
+    },
+    "independent_roots": 18,
+    "strict_root_before_after": [
+      0,
+      0
+    ]
+  },
+  "v46": {
+    "address_complete_two_candidate_table_correct_out_of_18": 12,
+    "address_original_correct_out_of_18": 6,
+    "binding_correct_by_root_and_far_near_clear": [
+      [
+        6,
+        6,
+        6
+      ],
+      [
+        6,
+        6,
+        6
+      ]
+    ],
+    "binding_root_denominator": 18,
+    "closed_loop_run": false,
+    "run_counts": {
+      "address": {
+        "arms": {
+          "clock": 18,
+          "native": 18
+        },
+        "branches": 36,
+        "cells": 6
+      },
+      "locality": {
+        "c_actual_calls": 6,
+        "counted_reuses": 30,
+        "input_cells": 36,
+        "native_calls": 78,
+        "scored_lanes": 108
+      },
+      "text": {
+        "phase": "text",
+        "rows": 6
+      }
+    },
+    "true_nonempty_address_original_and_table": [
+      0,
+      6
+    ],
+    "true_nonempty_per_interface": 12
+  },
+  "v47": {
+    "forced_full_address_correct_out_of_8": 8,
+    "forced_short_address_legal_out_of_8": 0,
+    "not_native": "the symbol oracle and explicitly forced address are diagnostics only",
+    "oracle_root1_correct": 12,
+    "oracle_root2_run": false,
+    "run_counts": {
+      "blind": {
+        "actual_calls": 12,
+        "cpu_only": true,
+        "rows": 12
+      },
+      "forced": {
+        "actual_calls": 16,
+        "cpu_only": true,
+        "rows": 16
+      },
+      "oracle1": {
+        "actual_calls": 18,
+        "cpu_only": true,
+        "rows": 18
+      }
+    },
+    "unforced_full_address_legal_out_of_6": 0,
+    "unforced_short_address_legal_out_of_6": 0
+  },
+  "v48": {
+    "counts": {
+      "absent_cells": 4,
+      "absent_cells_correct": 4,
+      "absent_double_no": 2,
+      "correct": 8,
+      "legal": 12,
+      "pairs_both_correct": 2,
+      "positive_cells": 8,
+      "positive_cells_correct": 4,
+      "raw_NO": 12,
+      "true_refs_both_layouts_correct": 0
+    },
+    "stage2": false
+  },
+  "v49": {
+    "independent_development": {
+      "classes": {
+        "ABSENT_correct": 0,
+        "ABSENT_n": 108,
+        "P_correct": 37,
+        "P_n": 108,
+        "Q_correct": 67,
+        "Q_n": 108,
+        "ties": 0
+      },
+      "confusion": {
+        "ABSENT": {
+          "P": 41,
+          "Q": 67
+        },
+        "P": {
+          "P": 37,
+          "Q": 71
+        },
+        "Q": {
+          "P": 41,
+          "Q": 67
+        }
+      },
+      "passed": false,
+      "root_n": 18,
+      "strict": 0
+    },
+    "one_train_root_readonly_tap": {
+      "actual_forward_calls": {
+        "captured_late_return": 1,
+        "comparator_forward": 1,
+        "score_late": 1
+      },
+      "fp32_native": true,
+      "grad_steps": 0,
+      "no_grad": true,
+      "observed_pooling_reconstruction_max_absolute_error": 9.918807658895745e-11,
+      "rows": 18,
+      "strict_shared_raw_score_threshold_exists_on_the_inspected_train_root": false,
+      "used_dev_or_held": false
+    },
+    "training": {
+      "actual_steps": 288,
+      "connector_unchanged_in_process": true,
+      "cpu_affinity_count": 4,
+      "frozen_connector_times_updated": 0,
+      "interop_threads": 1,
+      "intraop_threads": 4,
+      "model_parameters": 59569,
+      "optimizer_parameters_only_comparator": true,
+      "original_host_loaded": false,
+      "peak_kib": 506208,
+      "test_accessed": false,
+      "train_projection_calls": 2592,
+      "train_roots": 288,
+      "unique_train_uids": 5184
+    }
+  },
+  "v50": {
+    "independent_development": {
+      "classes": {
+        "ABSENT_correct": 108,
+        "ABSENT_n": 108,
+        "P_correct": 0,
+        "P_n": 108,
+        "Q_correct": 0,
+        "Q_n": 108,
+        "ties": 0
+      },
+      "confusion": {
+        "ABSENT": {
+          "ABSENT": 108
+        },
+        "P": {
+          "ABSENT": 108
+        },
+        "Q": {
+          "ABSENT": 108
+        }
+      },
+      "passed": false,
+      "root_n": 18,
+      "strict": 0
+    },
+    "same_training_new_dev": "development cohorts are distinct; no same-root causal accuracy delta",
+    "support_sizes_each_slot": [
+      12,
+      12
+    ],
+    "training": {
+      "actual_steps": 288,
+      "cpu_affinity_count": 4,
+      "dev_or_held_labels_opened": false,
+      "interop_threads": 1,
+      "intraop_threads": 4,
+      "model_parameters": 59569,
+      "original_connector_byte_identical": true,
+      "original_qwen_loaded": false,
+      "peak_kib": 507208,
+      "physical_histories": 1728,
+      "physical_router_only_change": true,
+      "train_projection_calls": 2592,
+      "train_roots": 288,
+      "unique_train_uids": 5184
+    }
+  }
+}

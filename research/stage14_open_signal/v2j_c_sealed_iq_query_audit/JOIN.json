@@ -1,0 +1,34 @@
+{
+  "C25_cut_certificates": {
+    "metadata_only": {
+      "balanced_two_twin_success_ceiling": "1/2",
+      "exact_C25_BF16_collision": true,
+      "opposite_order_for_same_late_order_question": true
+    },
+    "power_only": {
+      "balanced_two_twin_success_ceiling": "1/2",
+      "exact_C25_BF16_collision": true,
+      "opposite_order_for_same_late_order_question": true
+    }
+  },
+  "CU_incurred": 0,
+  "clean_exact_raw_case_reconciliation": 12,
+  "extra_private_model_inverse_used": false,
+  "full116_exact_collision_witnessed": false,
+  "full116_universal_recovery_proved": false,
+  "independent_correct_answers": 30,
+  "independent_processes": 12,
+  "independently_read_full116_cases": 2,
+  "native_cuda": false,
+  "parent_clean_correct_answers": 252,
+  "perturbation_ambiguous_readout_cases": 2,
+  "perturbation_raw_truth_valid_all": true,
+  "raw_fft_is_not_packet_check": true,
+  "raw_measurement_is_synthetic": true,
+  "real_4b_evaluated": false,
+  "real_RF_campaign_loaded": false,
+  "same_source_truth_in_scope_pair": true,
+  "stage_C": "NOT_EVALUATED",
+  "status": "SCOPED_SEALED_CPU_WITNESS",
+  "training_steps": 0
+}

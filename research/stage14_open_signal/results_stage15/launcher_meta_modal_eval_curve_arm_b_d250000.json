@@ -1,0 +1,99 @@
+{
+  "schema": "stage15_pilot_v2_modal_launcher_meta_v1",
+  "sub_action": "eval_curve",
+  "action_tag": "eval_curve_arm_b_d250000",
+  "arm": "arm_b",
+  "target_tokens": 750000,
+  "gpu": "L4",
+  "gpu_requested": "L4",
+  "gpu_provisioned": "NVIDIA L4",
+  "gpu_sm": "8.9",
+  "gpu_vram_gb": 22.08,
+  "timeout_s": 28800,
+  "app_name": "em-floatformer-stage15-pilot-v2",
+  "work_volume": "stage15-open-signal-work",
+  "hf_volume": "qwen3-model-cache",
+  "started_utc": "2026-12-08T06:59:03.318434+00:00",
+  "finished_utc": "2026-12-08T09:30:28.401536+00:00",
+  "external_checkpoint_cache_label": "em_floatformer_stage14/checkpoints/stage15_pilot_v2",
+  "out_dir_rel": "research/stage14_open_signal/results_stage15",
+  "remote_rc": 0,
+  "remote_exception": null,
+  "dispatch_assertion_present": true,
+  "ckpt_sync_manifest_present": true,
+  "nonempty_checkpoints_ok": true,
+  "synced_checkpoints": [
+    {
+      "filename": "stage15_m3b_arm_a_s15002_rolling_resume.pt",
+      "sha256": "a4fd3e0eaae19a53b707b03e345b59d84876f41f9f44ae5ed109351e18afdad9",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_a_s15002_tok250000.pt",
+      "sha256": "98916ba479e7ff9befb19e4ec1e632cabd2682084049c0babbf63009fe6633cb",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_a_s15002_tok500000.pt",
+      "sha256": "d9d4d2d432f48d0d1bff75bf38b8285af6e1871ede2510cebf7e6ed7386426bd",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_a_s15002_tok750000.pt",
+      "sha256": "00e71b7725e247702c5f67f220b3cc0a512ba3b2a5f98e11377ed69084f8b7ae",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_b_s15002_rolling_resume.pt",
+      "sha256": "54c4a9f38cc75bbfb279bc4c3f3dbb8c8f9bf2d2a1ec88d7e7c1af77ed50285c",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_b_s15002_tok250000.pt",
+      "sha256": "c24112db6e12092114859f97bf300962405f234cd8e51a9b3ffbbc5fd20c6546",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_b_s15002_tok500000.pt",
+      "sha256": "b07d7f688768b7a1ec97f98ea747f0709c18e26fd3aef00b4505186b07bf7391",
+      "verified": true,
+      "skipped_already_local": true
+    },
+    {
+      "filename": "stage15_m3b_arm_b_s15002_tok750000.pt",
+      "sha256": "18c504b79be690991b150503d929b169b5202eff5abb9046e76d901ffa0d0df3",
+      "verified": true,
+      "skipped_already_local": true
+    }
+  ],
+  "container_check": {
+    "lingering_containers": 0,
+    "containers": [],
+    "lingering_apps": 0,
+    "running_apps": [],
+    "clean": true
+  },
+  "billing_before": {
+    "metered_cost_usd": 14.492223,
+    "volumes_cost_usd": 0.87165,
+    "free_storage_usd": -0.87165,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 13.620573,
+    "cap_usd": 27.5,
+    "within_cap": true
+  },
+  "billing_after": {
+    "metered_cost_usd": 16.665181,
+    "volumes_cost_usd": 1.014608,
+    "free_storage_usd": -1.014608,
+    "billed_cost_usd": 0.0,
+    "compute_spend_usd": 15.650573
+  },
+  "launcher_rc": 0
+}
