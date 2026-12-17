@@ -1,0 +1,11 @@
+{
+  "p": 0.15865525393145707,
+  "q": 3.1671241833119965e-05,
+  "threshold": 0.23235099487626498,
+  "threshold_bracket": [
+    ".2323",
+    ".2325"
+  ],
+  "sign_table_rows": 128,
+  "projection_inequalities": 512
+}
