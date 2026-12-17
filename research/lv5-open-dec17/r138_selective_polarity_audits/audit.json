@@ -1,0 +1,31 @@
+{
+  "flag_fixed_then_adaptive": [
+    [
+      "7/4",
+      "13/8"
+    ],
+    [
+      "27/16",
+      "105/64"
+    ]
+  ],
+  "qualification_audits8_maxgroup3_false_certification": "1/32",
+  "qualification_allocation_checks": 494,
+  "analog_two_singletons_K1_rho_fixed_adaptive": [
+    [
+      0.5,
+      1.937402283,
+      1.900245484
+    ],
+    [
+      0.707106781,
+      1.86067376,
+      1.786891253
+    ],
+    [
+      0.9,
+      1.724990457,
+      1.620995783
+    ]
+  ]
+}
