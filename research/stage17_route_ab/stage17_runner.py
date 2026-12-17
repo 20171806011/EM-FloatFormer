@@ -12,6 +12,7 @@ Enforces every locked contract invariant from Dot x Astra 6.3 persistent:
 from __future__ import annotations
 
 import argparse
+from collections import OrderedDict
 import gc
 import json
 import math
@@ -63,6 +64,7 @@ from research.stage17_route_ab.route_b_operator import (
 from research.stage17_route_ab.sealed_reader import (
     PrefilledParentRecord,
     fork_and_query_parent,
+    hash_cache_bytes,
     prefill_parent_page,
     verify_clean_text_bitwise_bypass,
     verify_fork_vs_uncached_parity,
@@ -420,6 +422,7 @@ def _query_prefilled_parent(
     user_suffix: str,
     letters: Sequence[str],
     truth_letter: str,
+    verify_parent_immutable: bool = False,
 ) -> dict[str, Any]:
     _, s_ids, choice_ids = render_prefix_and_suffix(
         bundle,
@@ -435,12 +438,22 @@ def _query_prefilled_parent(
         choice_token_ids=choice_ids,
         device=bundle.device,
         dtype=bundle.dtype,
-        verify_parent_immutable=True,
+        verify_parent_immutable=verify_parent_immutable,
     )
     res["truth_letter"] = truth_letter
     res["correct_free"] = bool(res["legal"] and res["parsed"] == truth_letter)
     res["correct_forced"] = bool(res["forced_pred"] == truth_letter)
     return res
+
+
+def _verify_parent_intact(parent: PrefilledParentRecord) -> bool:
+    after_hash = hash_cache_bytes(parent.cache)
+    if after_hash != parent.cache_sha256:
+        raise RuntimeError(
+            f"Parent cache mutated after child forks! parent={parent.parent_id} "
+            f"before={parent.cache_sha256} after={after_hash}"
+        )
+    return True
 
 
 def evaluate_route_b_panels(
@@ -463,6 +476,25 @@ def evaluate_route_b_panels(
     parent_intact_all = True
     signal_tokens_seen: list[int] = []
 
+    parent_memo: OrderedDict[str, PrefilledParentRecord] = OrderedDict()
+    parent_memo_max = 6
+
+    def _get_or_prefill(st: QuantizedOperatorState, pg: np.ndarray) -> PrefilledParentRecord:
+        nonlocal total_prefills
+        memo_key = f"{interface}:{mode}:{st.state_sha256}"
+        if memo_key in parent_memo:
+            parent_memo.move_to_end(memo_key)
+            return parent_memo[memo_key]
+        parent, _ = _prefill_route_b_page(
+            bundle, st, interface=interface, b_cont_fe=b_cont_fe, b_cont_bridge=b_cont_bridge, page_hash=page_sha256(pg)
+        )
+        parent_memo[memo_key] = parent
+        if len(parent_memo) > parent_memo_max:
+            parent_memo.popitem(last=False)
+        total_prefills += 1
+        signal_tokens_seen.append(parent.n_signal_tokens)
+        return parent
+
     # --- Panel B1 (shared with A2) ---
     b1_root_passes: list[bool] = []
     b1_q_correct = 0
@@ -480,12 +512,8 @@ def evaluate_route_b_panels(
         parents_by_var: dict[str, PrefilledParentRecord] = {}
         for var_name, pg in page_map:
             st = extract_prompt_blind_operator_state(pg, mode=mode)
-            parent, _ = _prefill_route_b_page(
-                bundle, st, interface=interface, b_cont_fe=b_cont_fe, b_cont_bridge=b_cont_bridge, page_hash=page_sha256(pg)
-            )
+            parent = _get_or_prefill(st, pg)
             parents_by_var[var_name] = parent
-            total_prefills += 1
-            signal_tokens_seen.append(parent.n_signal_tokens)
 
             qs = build_a2_b1_late_queries_for_page(r, page_variant=var_name, interface=interface)
             for q in qs:
@@ -500,6 +528,7 @@ def evaluate_route_b_panels(
                     b1_q_correct += 1
                 else:
                     all_ok = False
+            parent_intact_all = parent_intact_all and _verify_parent_intact(parent)
 
         # Wrong-parent causal check on first 8 roots (run base edge-1 query on flip_leaf1 parent -> must NOT match base truth!)
         if run_wrong_parent_check and r_idx < min(8, len(b1_roots)) and mode == "full":
@@ -510,11 +539,14 @@ def evaluate_route_b_panels(
                 user_suffix=base_q0["user_suffix"],
                 letters=base_q0["letters"],
                 truth_letter=base_q0["truth_letter"],
+                verify_parent_immutable=True,
             )
             wrong_parent_total += 1
             if res_wp["legal"] and res_wp["parsed"] != base_q0["truth_letter"]:
                 wrong_parent_hits += 1
         b1_root_passes.append(all_ok)
+        if len(b1_roots) >= 32 and (r_idx + 1) % 16 == 0:
+            print(f"  [{interface}/{mode}] B1 {r_idx + 1}/{len(b1_roots)} strict={sum(b1_root_passes)} ({time.monotonic() - t0:.1f}s)", flush=True)
 
     # --- Panel B_ABST ---
     abst_root_passes: list[bool] = []
@@ -525,15 +557,12 @@ def evaluate_route_b_panels(
     abst_nonorth_correct = 0
     abst_nonorth_total = 0
 
-    for r in b_abst_roots:
+    for a_idx, r in enumerate(b_abst_roots):
         all_ok = True
         for p_tag, qs in build_b_abst_late_queries(r):
             pg = r.page_axis0 if p_tag == "axis0" else r.page_axis_pi
             st = extract_prompt_blind_operator_state(pg, mode=mode)
-            parent, _ = _prefill_route_b_page(
-                bundle, st, interface=interface, b_cont_fe=b_cont_fe, b_cont_bridge=b_cont_bridge, page_hash=page_sha256(pg)
-            )
-            total_prefills += 1
+            parent = _get_or_prefill(st, pg)
             for q in qs:
                 res = _query_prefilled_parent(
                     bundle, parent, user_suffix=q["user_suffix"], letters=q["letters"], truth_letter=q["truth_letter"]
@@ -554,7 +583,10 @@ def evaluate_route_b_panels(
                     abst_q_correct += 1
                 else:
                     all_ok = False
+            parent_intact_all = parent_intact_all and _verify_parent_intact(parent)
         abst_root_passes.append(all_ok)
+        if len(b_abst_roots) >= 32 and (a_idx + 1) % 16 == 0:
+            print(f"  [{interface}/{mode}] B_ABST {a_idx + 1}/{len(b_abst_roots)} strict={sum(abst_root_passes)} ({time.monotonic() - t0:.1f}s)", flush=True)
 
     # --- Panel B2 (5-page jump star + 2-edge phase composition) ---
     b2_root_passes: list[bool] = []
@@ -563,16 +595,13 @@ def evaluate_route_b_panels(
     b2_q_correct = 0
     b2_q_total = 0
 
-    for r in b2_roots:
+    for b2_idx, r in enumerate(b2_roots):
         jump_ok = True
         comp_ok = True
         pages_5 = [("CLEAN", r.page_clean)] + [(f"S{i}", r.page_jump_slots[i]) for i in range(4)]
         for p_tag, pg in pages_5:
             st = extract_prompt_blind_operator_state(pg, mode=mode)
-            parent, _ = _prefill_route_b_page(
-                bundle, st, interface=interface, b_cont_fe=b_cont_fe, b_cont_bridge=b_cont_bridge, page_hash=page_sha256(pg)
-            )
-            total_prefills += 1
+            parent = _get_or_prefill(st, pg)
             jq = build_b2_jump_query(r, p_tag)
             res_j = _query_prefilled_parent(
                 bundle, parent, user_suffix=jq["user_suffix"], letters=jq["letters"], truth_letter=jq["truth_letter"]
@@ -600,10 +629,17 @@ def evaluate_route_b_panels(
                         b2_q_correct += 1
                     else:
                         comp_ok = False
+            parent_intact_all = parent_intact_all and _verify_parent_intact(parent)
 
         b2_jump_root_passes.append(jump_ok)
         b2_comp_root_passes.append(comp_ok)
         b2_root_passes.append(jump_ok and comp_ok)
+        if len(b2_roots) >= 32 and (b2_idx + 1) % 16 == 0:
+            print(f"  [{interface}/{mode}] B2 {b2_idx + 1}/{len(b2_roots)} strict={sum(b2_root_passes)} ({time.monotonic() - t0:.1f}s)", flush=True)
+
+    parent_memo.clear()
+    if bundle.device.type == "cuda":
+        torch.cuda.empty_cache()
 
     return {
         "interface": interface,
@@ -1392,9 +1428,19 @@ def run_route_b_campaign(
     b0_precheck = evaluate_b0_cpu_precheck(b1_blind, b_abst_blind, b2_blind)
 
     # 1. B-Struct (100% frozen host, zero training!)
+    print("[route_b] Running B-Struct full (64 roots each on B1, B_ABST, B2)...", flush=True)
     struct_full = evaluate_route_b_panels(
         bundle, interface="b_struct", mode="full", b1_roots=b1_blind, b_abst_roots=b_abst_blind, b2_roots=b2_blind
     )
+    print(
+        f"[route_b] B-Struct full DONE ({struct_full['wall_seconds']}s): "
+        f"B1={struct_full['B1']['strict_roots']}/{struct_full['B1']['n_roots']} "
+        f"B_ABST={struct_full['B_ABST']['strict_roots']}/{struct_full['B_ABST']['n_roots']} "
+        f"B2={struct_full['B2']['strict_roots']}/{struct_full['B2']['n_roots']} "
+        f"(jump={struct_full['B2']['jump_5page_strict_roots']}, comp={struct_full['B2']['comp_2part_strict_roots']})",
+        flush=True,
+    )
+    print("[route_b] Running B-Struct POWER_68 & NULL_68 negative controls...", flush=True)
     struct_pow = evaluate_route_b_panels(
         bundle, interface="b_struct", mode="power_68", b1_roots=b1_blind, b_abst_roots=b_abst_blind, b2_roots=b2_blind,
         run_wrong_parent_check=False,
@@ -1403,25 +1449,52 @@ def run_route_b_campaign(
         bundle, interface="b_struct", mode="null_68", b1_roots=b1_blind, b_abst_roots=b_abst_blind, b2_roots=b2_blind,
         run_wrong_parent_check=False,
     )
+    print(
+        f"[route_b] B-Struct controls DONE: POWER_68=({struct_pow['B1']['strict_roots']},{struct_pow['B_ABST']['strict_roots']},{struct_pow['B2']['strict_roots']}) "
+        f"NULL_68=({struct_null['B1']['strict_roots']},{struct_null['B_ABST']['strict_roots']},{struct_null['B2']['strict_roots']})",
+        flush=True,
+    )
 
     # 2. B-Cont-Frozen (zero-shot continuous orthogonal lift of exact same quantized rows!)
+    print("[route_b] Running B-Cont-Frozen zero-shot...", flush=True)
     b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms).to(device=bundle.device)
     cont_frozen = evaluate_route_b_panels(
         bundle, interface="b_cont", mode="full", b1_roots=b1_blind, b_abst_roots=b_abst_blind, b2_roots=b2_blind,
         b_cont_fe=b_cont_fe, b_cont_bridge=None,
     )
+    print(
+        f"[route_b] B-Cont-Frozen DONE ({cont_frozen['wall_seconds']}s): "
+        f"B1={cont_frozen['B1']['strict_roots']}/{cont_frozen['B1']['n_roots']} "
+        f"B_ABST={cont_frozen['B_ABST']['strict_roots']}/{cont_frozen['B_ABST']['n_roots']} "
+        f"B2={cont_frozen['B2']['strict_roots']}/{cont_frozen['B2']['n_roots']}",
+        flush=True,
+    )
 
     # 3. B-Cont-Bridge (4,912-param strictly row-local rank-8 bridge trained ONLY on fit/calib!)
+    print(f"[route_b] Training B-Cont-Bridge (4,912 params, epochs={bridge_epochs})...", flush=True)
     cont_bridge, cont_train_sum = train_b_cont_bridge(
         bundle, b_cont_fe, b1_fit=b1_fit, b_abst_fit=b_abst_fit, b2_fit=b2_fit, b1_calib=b1_cal,
         mode="full", epochs=bridge_epochs, batch_size=4, lr=1e-3,
+    )
+    print(
+        f"[route_b] B-Cont-Bridge trained: steps={cont_train_sum['optimizer_steps']} grad1={cont_train_sum['first_step_grad_norm']:.4f} "
+        f"delta={cont_train_sum['param_l2_delta_total']:.4f} best_cal={cont_train_sum['best_calib_loss']:.4f}",
+        flush=True,
     )
     cont_full = evaluate_route_b_panels(
         bundle, interface="b_cont", mode="full", b1_roots=b1_blind, b_abst_roots=b_abst_blind, b2_roots=b2_blind,
         b_cont_fe=b_cont_fe, b_cont_bridge=cont_bridge,
     )
+    print(
+        f"[route_b] B-Cont-Bridge full DONE: "
+        f"B1={cont_full['B1']['strict_roots']}/{cont_full['B1']['n_roots']} "
+        f"B_ABST={cont_full['B_ABST']['strict_roots']}/{cont_full['B_ABST']['n_roots']} "
+        f"B2={cont_full['B2']['strict_roots']}/{cont_full['B2']['n_roots']}",
+        flush=True,
+    )
 
     # Matched-budget POWER_68 control for B-Cont-Bridge
+    print("[route_b] Training & evaluating B-Cont-Bridge POWER_68 control...", flush=True)
     pow_bridge, pow_train_sum = train_b_cont_bridge(
         bundle, b_cont_fe, b1_fit=b1_fit, b_abst_fit=b_abst_fit, b2_fit=b2_fit, b1_calib=b1_cal,
         mode="power_68", epochs=bridge_epochs, batch_size=4, lr=1e-3,
@@ -1523,19 +1596,22 @@ def run_route_a_campaign(
     a1_oracles = eval_a1_oracles(a1_blind)
 
     # 1. Calib selection between pure CE (lambda=0.0) and pre-locked twin-margin (lambda=0.25) — NEVER peeking at blind!
-    # Run lambda=0.0 and lambda=0.25 with eval_blind=False first on calib, then restore winner snapshot for ONE blind pass.
+    print(f"[route_a] Training A1 CE (lambda=0.0, n_fit={n_fit}, epochs={epochs}, rank={rank})...", flush=True)
     reset_route_a_lora_weights(bundle.model, seed_base=17100)
     a1_ce_cal = train_and_eval_route_a1(
         bundle, control_mode="raw_only", fit_roots=a1_fit, calib_roots=a1_cal, blind_roots=(),
         epochs=epochs, batch_pairs=2, lr=lr, twin_margin_lambda=0.0, seed=17601,
     )
+    print(f"[route_a] A1 CE calib DONE: best_cal={a1_ce_cal['training']['best_calib_loss']:.4f} grad1_B={a1_ce_cal['training']['step1_lora_B_grad_norm']:.4f} grad2_A={a1_ce_cal['training']['step2_lora_A_grad_norm']:.4f}", flush=True)
     snap_ce = {n: p.detach().cpu().clone() for n, p in collect_route_a_lora_params(bundle.model)}
 
+    print(f"[route_a] Training A1 Twin-Margin (lambda=0.25, n_fit={n_fit}, epochs={epochs}, rank={rank})...", flush=True)
     reset_route_a_lora_weights(bundle.model, seed_base=17100)
     a1_mar_cal = train_and_eval_route_a1(
         bundle, control_mode="raw_only", fit_roots=a1_fit, calib_roots=a1_cal, blind_roots=(),
         epochs=epochs, batch_pairs=2, lr=lr, twin_margin_lambda=0.25, seed=17601,
     )
+    print(f"[route_a] A1 Twin-Margin calib DONE: best_cal={a1_mar_cal['training']['best_calib_loss']:.4f}", flush=True)
     snap_mar = {n: p.detach().cpu().clone() for n, p in collect_route_a_lora_params(bundle.model)}
 
     use_margin_winner = a1_mar_cal["training"]["best_calib_loss"] < a1_ce_cal["training"]["best_calib_loss"]
@@ -1543,7 +1619,7 @@ def run_route_a_campaign(
     winner_cal = a1_mar_cal if use_margin_winner else a1_ce_cal
     winner_snap = snap_mar if use_margin_winner else snap_ce
 
-    # Restore winner snapshot and evaluate ONCE on fresh blind A1 roots (zero retraining, epochs=0)
+    print(f"[route_a] Selected lambda={selected_lambda} on calib; evaluating ONCE on n={n_blind} blind A1 roots...", flush=True)
     with torch.no_grad():
         for n, p in collect_route_a_lora_params(bundle.model):
             p.copy_(winner_snap[n].to(device=p.device))
@@ -1551,6 +1627,11 @@ def run_route_a_campaign(
     a1_eval_only = train_and_eval_route_a1(
         bundle, control_mode="raw_only", fit_roots=(), calib_roots=(), blind_roots=a1_blind,
         epochs=0, batch_pairs=2, lr=lr, twin_margin_lambda=selected_lambda, seed=17601,
+    )
+    print(
+        f"[route_a] A1 blind DONE: strict={a1_eval_only['blind_eval']['strict_roots']}/{a1_eval_only['blind_eval']['n_roots']} "
+        f"by_subfamily={a1_eval_only['blind_eval']['by_subfamily']}",
+        flush=True,
     )
     a1_ce = {
         "control_mode": "raw_only",
