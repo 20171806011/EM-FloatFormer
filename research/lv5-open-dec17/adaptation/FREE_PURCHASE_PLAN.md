@@ -1,0 +1,2 @@
+# Pre-run lock
+Enumerate all widths 0..3 and 0..5 and all joint ranks i+j<=3. Support weights 8/5 and 1. Expected linear scalar hull (0,0),(3,24/5),(4,6) then flat. Test periodic one full 8-ticket nonlinear purchase per three 4-ticket linear purchases, every phase, 512 prefixes per phase, rate 5 with reserve 3. Expected vector in answered-edge units (9/16,41/8), weighted 241/40. Recheck all nonlinear cells against separation. No physical task.
