@@ -1,0 +1,4 @@
+- For arbitrary mode-dependent comparison partitions, at most L−1 of J common equal-posterior-mass quantile cells can be cut, including a posterior with disconnected density support.
+- The union of one modal fine bin per posterior quantile contains at least the average conditional modal mass; its baseline cardinality is at most J even though it depends on the archive.
+- A bisection of A threshold comparisons yields 2^A equal phase sectors, fixed A thresholds yield at most A+1; an encoded residual subcell preserves the exact equal-grid harmonic utility.
+- A mode-dependent oscillatory sign comparison is not a legal threshold, and would instead achieve the known-task one-bit benchmark using zero archive.
