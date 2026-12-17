@@ -1,0 +1,10 @@
+{
+  "global_DP_checks": 75,
+  "one_parity_layout_checks": 568,
+  "local_R4_global_R4_R7_R8": [
+    "57/64",
+    "3/4",
+    "849/1024",
+    "465/512"
+  ]
+}
