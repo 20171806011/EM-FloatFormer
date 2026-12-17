@@ -1,0 +1,21 @@
+{
+  "best_two_label_mean": "33/49",
+  "binomial_exponents": [
+    0.269332,
+    0.238442,
+    0.218496,
+    0.206132
+  ],
+  "enumerated_books": 2401,
+  "single_random_label_counts": {
+    "0": 16,
+    "1": 9,
+    "1/4": 12,
+    "3/4": 12
+  },
+  "two_label_exceedance": {
+    "1": "801/2401",
+    "1/4": "2145/2401",
+    "3/4": "33/49"
+  }
+}
