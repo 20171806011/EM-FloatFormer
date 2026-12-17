@@ -1,0 +1,12 @@
+{
+  "half_mask_D_7_40_early": 0.4542240787,
+  "simple_late_lower": 0.4564355568,
+  "sharp_scalar_late_lower": 0.4587206575,
+  "scalar_crossover_x": 0.1241875842,
+  "proof_gap_begins_above_D_halfmask": 0.0839609825,
+  "finite_m": 400000,
+  "finite_rate_exists": "4547/10000",
+  "finite_large_code_installed": false,
+  "genie_simulation_good_error": "1/3",
+  "genie_test_bad_error": "1/2"
+}
