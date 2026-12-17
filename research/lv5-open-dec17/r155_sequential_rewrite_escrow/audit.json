@@ -1,0 +1,17 @@
+{
+  "archive_round_caps": [
+    4,
+    4,
+    2,
+    0,
+    0
+  ],
+  "all_fixed_cap_schedules_checked": 3125,
+  "worst_stable_risk": "4563/32768",
+  "one_more_independent_validation_risk": "4563/65536",
+  "four_more_bit_ticks_risk": "2511/32768",
+  "validation_probability_threshold": "76/169",
+  "validation_probability_threshold_decimal": 0.449704142,
+  "word_validation_request_histories": 192,
+  "arbitrary_hidden_future_switch_deterministic_full_bit_ticks_required": 20
+}
