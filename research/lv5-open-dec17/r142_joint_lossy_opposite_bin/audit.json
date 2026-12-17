@@ -1,0 +1,14 @@
+{
+  "R140_D_08_joint_upper": 0.9617442862,
+  "R140_D_08_separate_lower": 1.1956416196,
+  "Hamming_q15_r11_conditional_entropy": 8.2573184489,
+  "Hamming_entropy_classes": [
+    12,
+    14
+  ],
+  "Hamming_outer_inner_blocks": 300000,
+  "Hamming_finite_upper_rate": "13/10",
+  "Hamming_finite_target_D": "13/200",
+  "Hamming_separate_lower": 1.3060374238,
+  "Hamming_outer_existence_only": true
+}
