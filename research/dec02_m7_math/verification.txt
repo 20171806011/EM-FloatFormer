@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compile: lean --trust=0 -DwarningAsError=true
+Replay: leanchecker -v MODULE
+Assignment | 8 axiom reports | replaying Assignment
+Exchange | 15 axiom reports | replaying Exchange
+OneWindow | 7 axiom reports | replaying OneWindow
+OneWindowStats | 16 axiom reports | replaying OneWindowStats
+Pilot | 6 axiom reports | replaying Pilot
+Quantized | 3 axiom reports | replaying Quantized
+Shared | 8 axiom reports | replaying Shared
+ShiftAndSubGaussian | 15 axiom reports | replaying ShiftAndSubGaussian
+MultiShared | 9 axiom reports | replaying MultiShared
+PanelAudit | 2 axiom reports | replaying PanelAudit
+PanelCertificates | 66 axiom reports | replaying PanelCertificates
+old-pilot assignment bounds and independent permutation counts agree
+Verified labeled matchings, full OFDM allocations, archived accuracy gaps, and panel.json
+shared OFDM panel and independent subset enumeration agree
+Verified 11 full folds, 11 host subsets, per-query margins and all primal/dual endpoints from archived rows
+Cloud run: https://github.com/20171806011/EM-FloatFormer/actions/runs/47004964062

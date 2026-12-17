@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'GaussianSandwich.midpoint_bound_cert' does not depend on any axioms
+'GaussianSandwich.tail_bound_cert' does not depend on any axioms
+'GaussianSandwich.mixture_forces_failure' depends on axioms: [propext, Quot.sound]
+'GaussianSandwich.mixture_forces_three_eighths' depends on axioms: [propext, Quot.sound]
+'GaussianSandwich.threshold_cell_optimal' depends on axioms: [propext, Quot.sound]
+'GaussianSandwich.finite_lr_optimal' depends on axioms: [propext, Quot.sound]
+'GaussianSandwich.strict_domination_increases_score' depends on axioms: [propext, Quot.sound]
+'GaussianSandwich.projection_capacity' depends on axioms: [propext]
+'GaussianSandwich.total_capacity' depends on axioms: [propext, Quot.sound]
+'GaussianSandwich.cache_cover_lower' depends on axioms: [propext, Quot.sound]
+pair=0.308537539 radius=0.837425750 triple=0.402353297 equal_prior=0.396628155
+PASS: 9 separations, 90009 interval-radius comparisons
+n=1: exact product-box cover K=2, cardinal lower=2
+n=2: exact product-box cover K=3, cardinal lower=3
+n=3: exact product-box cover K=5, cardinal lower=4

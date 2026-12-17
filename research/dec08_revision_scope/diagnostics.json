@@ -1,0 +1,86 @@
+{
+  "shortcuts": {
+    "history_numeric": {
+      "greedy_tokens": {
+        "R": 270,
+        "G": 70
+      },
+      "field_to_forced_label": {
+        "RIVER->B": 65,
+        "GROVE->B": 86,
+        "RIVER->A": 105,
+        "GROVE->A": 84
+      },
+      "unchanged_conflict_rows": 68,
+      "unchanged_conflict_matches_patch": 34,
+      "direct_keyed_answers_correct": 340
+    },
+    "history_categorical": {
+      "greedy_tokens": {
+        "G": 159,
+        "R": 181
+      },
+      "field_to_forced_label": {
+        "RIVER->A": 63,
+        "GROVE->B": 128,
+        "RIVER->B": 107,
+        "GROVE->A": 42
+      },
+      "unchanged_conflict_rows": 68,
+      "unchanged_conflict_matches_patch": 46,
+      "direct_keyed_answers_correct": 340
+    },
+    "current_numeric": {
+      "greedy_tokens": {
+        "A": 170,
+        "B": 170
+      },
+      "field_to_forced_label": {
+        "RIVER->A": 170,
+        "GROVE->B": 170
+      },
+      "unchanged_conflict_rows": 68,
+      "unchanged_conflict_matches_patch": 34,
+      "direct_keyed_answers_correct": 340
+    },
+    "current_categorical": {
+      "greedy_tokens": {
+        "A": 170,
+        "B": 170
+      },
+      "field_to_forced_label": {
+        "RIVER->A": 170,
+        "GROVE->B": 170
+      },
+      "unchanged_conflict_rows": 68,
+      "unchanged_conflict_matches_patch": 34,
+      "direct_keyed_answers_correct": 340
+    }
+  },
+  "replays": {
+    "concurrent_subset": {
+      "queries": 80,
+      "greedy_agreement": 80,
+      "forced_agreement": 79,
+      "maximum_token_logprob_difference": 0.3033751999999996
+    },
+    "serial_subset": {
+      "queries": 80,
+      "greedy_agreement": 80,
+      "forced_agreement": 79,
+      "maximum_token_logprob_difference": 0.17157270000000047
+    },
+    "serial_repeat": {
+      "queries": 80,
+      "greedy_agreement": 80,
+      "forced_agreement": 79,
+      "maximum_token_logprob_difference": 0.17157270000000047
+    }
+  },
+  "serial_two_runs": {
+    "queries": 80,
+    "greedy_agreement": 80,
+    "forced_agreement": 80,
+    "maximum_token_logprob_difference": 0.0
+  }
+}

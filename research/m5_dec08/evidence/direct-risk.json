@@ -1,0 +1,48 @@
+[
+  {
+    "N": 7,
+    "h": 0,
+    "raw_sheet_budget": 0,
+    "normalization": 686,
+    "fixed_cell_query_actions": 124,
+    "fixed_feasible": 124,
+    "cells_compared": 31,
+    "cells_feasible": 31,
+    "max_frontier": 1,
+    "minimum_labels": 1,
+    "partition": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ]
+  },
+  {
+    "N": 7,
+    "h": 2,
+    "raw_sheet_budget": 56,
+    "normalization": 686,
+    "fixed_cell_query_actions": 124,
+    "fixed_feasible": 60,
+    "cells_compared": 31,
+    "cells_feasible": 15,
+    "max_frontier": 3,
+    "minimum_labels": 3,
+    "partition": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  }
+]

@@ -1,0 +1,63 @@
+name: M5 Lean 4.36 kernel audit
+on:
+  push:
+    branches: [research/dec03-m5-closure]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      MATHLIB_SHA: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the pinned Mathlib
+        run: |
+          git init -q "$HOME/mathlib_v436"
+          git -C "$HOME/mathlib_v436" fetch --quiet --depth=1 https://github.com/leanprover-community/mathlib4.git "$MATHLIB_SHA"
+          git -C "$HOME/mathlib_v436" checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$HOME/mathlib_v436" rev-parse HEAD)" = "$MATHLIB_SHA"
+          git -C "$HOME/mathlib_v436" remote add origin https://github.com/leanprover-community/mathlib4.git
+      - id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.elan
+            ~/mathlib_v436/.lake
+          key: m5-ubuntu-24.04-elan-4.36.0-${{ env.MATHLIB_SHA }}-v1
+      - name: Install Lean
+        run: |
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the imported Mathlib modules and their dependencies
+        run: |
+          mapfile -t modules < <(sed -nE 's/^(public )?import (Mathlib\.[A-Za-z0-9_.]+)$/\2/p' research/m5_fold_memory/*.lean | sort -u)
+          test "${#modules[@]}" -gt 0
+          cd "$HOME/mathlib_v436"
+          lake exe cache get "${modules[@]}"
+          printf 'MATHLIB_LP=%s\n' "$(lake env printenv LEAN_PATH)" >> "$GITHUB_ENV"
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            ~/mathlib_v436/.lake
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Compile, audit axioms, replay, and run independent checks
+        working-directory: research/m5_fold_memory
+        run: python3 -B verify.py --record --objects "$RUNNER_TEMP/m5_olean"
+      - name: Publish the verification transcript
+        working-directory: research/m5_fold_memory
+        run: |
+          for file in build.txt kernel.txt checks.json; do
+            echo "BEGIN M5 EVIDENCE $file"
+            cat "evidence/$file"
+            echo "END M5 EVIDENCE $file"
+          done

@@ -1,0 +1,18 @@
+$ python3 -I -B game_checks.py
+Cartesian worlds, depth feasibility and pair hitting versus general solver: 300 cases
+All simple labeled graphs n=0..5 versus row-deletion subgame: 1100
+Full arbitrary-row minimax cross-check for n<=4 and edges<=3: 54
+house: row degrees=(3, 2, 2, 2, 3), H0=6, F=5, D=4, clean order=(0, 3, 2), first-query deletion lower bounds=[4, 5, 5, 5, 4], arbitrary worlds replayed=40006
+K(2,3): row degrees=(3, 2, 2, 2, 3), H0=6, F=5, D=5, clean order=(0, 1, 2, 3), first-query deletion lower bounds=[5, 5, 5, 5, 5], arbitrary worlds replayed=40006
+Stars (1,): F=2, D=2, clean order=(0,)
+Stars (1, 1, 1): F=6, D=4, clean order=(0, 2, 4)
+Stars (2, 2, 2): F=9, D=5, clean order=(0, 3, 6)
+Stars (4, 1, 1): F=9, D=5, clean order=(0, 5, 7)
+Stars (3, 2, 1): F=9, D=4, clean order=(0, 4, 7)
+Stars (4, 3, 2, 1): F=14, D=5, clean order=(0, 5, 9, 12)
+Stars (3, 3, 3): F=12, D=6, clean order=(0, 4, 8)
+All checks passed.
+
+$ python3 -I -B order_solver.py
+Small panels: 655 fixed/adaptive cross-checks; 287 non-tight full graph comparisons.
+Seed 20261208, 80 larger panels (4..6 rows, 2..3 ages): 80 fixed/adaptive cross-checks; 36 non-tight full graph comparisons.

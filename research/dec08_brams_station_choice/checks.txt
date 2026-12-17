@@ -1,0 +1,7 @@
+BEGENT 13 38846.64 38846.64
+BEHASS 14 17.5 17.5
+BEHUMA 24 274.13 274.13
+BELEUV 14 48.61 48.61
+BELIEG 9 38846.64 38846.64
+BEOUDS 11 48.61 48.61
+Same-station equality, pairing, trace completeness, and frozen intersection verified.

@@ -1,0 +1,73 @@
+https://github.com/20171806011/EM-FloatFormer/actions/runs/47009537799
+Commit a5a5ea6eab36733bd4593bac8407fccaae9293f6
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+lean -DwarningAsError=true -o <object> <module>.lean
+leanchecker -v <module>
+=== AdjacentGrid.lean (6 axiom reports) ===
+replaying AdjacentGrid
+=== Boundary.lean (18 axiom reports) ===
+replaying Boundary
+=== ContinuousTarget.lean (16 axiom reports) ===
+replaying ContinuousTarget
+=== Cubic.lean (26 axiom reports) ===
+replaying Cubic
+=== Examples.lean (21 axiom reports) ===
+replaying Examples
+=== FoldCover.lean (8 axiom reports) ===
+replaying FoldCover
+=== Hall.lean (18 axiom reports) ===
+replaying Hall
+=== LateQueries.lean (18 axiom reports) ===
+replaying LateQueries
+=== Loads.lean (12 axiom reports) ===
+replaying Loads
+=== ModuloExact.lean (38 axiom reports) ===
+replaying ModuloExact
+=== Refinement.lean (11 axiom reports) ===
+replaying Refinement
+=== GaussianFold.lean (40 axiom reports) ===
+replaying GaussianFold
+=== GridRisk.lean (17 axiom reports) ===
+replaying GridRisk
+=== Scalar.lean (12 axiom reports) ===
+replaying Scalar
+=== SignRegime.lean (7 axiom reports) ===
+replaying SignRegime
+=== WrapCodes.lean (18 axiom reports) ===
+replaying WrapCodes
+=== WrapPeriodic.lean (5 axiom reports) ===
+replaying WrapPeriodic
+=== WrapTails.lean (4 axiom reports) ===
+replaying WrapTails
+=== WrapUniform.lean (11 axiom reports) ===
+replaying WrapUniform
+=== GaussianKink.lean (21 axiom reports) ===
+replaying GaussianKink
+=== GaussianProtocol.lean (4 axiom reports) ===
+replaying GaussianProtocol
+=== GaussianSlow.lean (11 axiom reports) ===
+replaying GaussianSlow
+=== GaussianTable.lean (5 axiom reports) ===
+replaying GaussianTable
+=== TableConverse.lean (13 axiom reports) ===
+replaying TableConverse
+=== Threshold.lean (4 axiom reports) ===
+replaying Threshold
+=== Uniform.lean (11 axiom reports) ===
+replaying Uniform
+=== WrapTransfer.lean (19 axiom reports) ===
+replaying WrapTransfer
+=== GaussianCenter.lean (16 axiom reports) ===
+replaying GaussianCenter
+=== GaussianKinkLimit.lean (18 axiom reports) ===
+replaying GaussianKinkLimit
+=== TableProtocol.lean (4 axiom reports) ===
+replaying TableProtocol
+=== TableSource.lean (2 axiom reports) ===
+replaying TableSource
+=== TableGaussianUpper.lean (11 axiom reports) ===
+replaying TableGaussianUpper
+=== TableGlobal.lean (2 axiom reports) ===
+replaying TableGlobal
+Verified 33 modules and 447 axiom reports. Python checks passed.

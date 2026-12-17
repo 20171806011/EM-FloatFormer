@@ -1,0 +1,5 @@
+4341 exact comparisons; includes 2160 extra-anchor and 21 huge-baseline cases
+H=4, endpoints (0,1): T=5 -> [2,3], T=7 -> [1,2,3]
+H=5, endpoints (2,4), T=40 -> [1,2,3]
+First probe at T=5: outside energies [1,2,3,6] miss the needed 4
+H=24, T=100, endpoints (0,0): 3192727797 paths by counting DP; fixed set size 23 without path enumeration

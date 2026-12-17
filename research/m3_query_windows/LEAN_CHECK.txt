@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean --trust=0 -DwarningAsError=true Window.lean
+'M3Window.transport_error' depends on axioms: [propext, Quot.sound]
+'M3Window.signed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Window.clip_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Window.clip_range_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Window.guarded_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M3Window.radius_slack' depends on axioms: [propext, Quot.sound]

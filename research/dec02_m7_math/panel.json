@@ -1,0 +1,406 @@
+{
+  "source": {
+    "revision": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+    "path": "research/stage9a/routing_results.json",
+    "sha256": "e5d609f3dee452a3f5089e836c620faeb7f1d8014931c4a56bfe06babd4d5b26"
+  },
+  "independent_enumeration": {
+    "max_records": 6,
+    "six_cell_tables": 924,
+    "table_radius_pairs": 2217,
+    "enumerated_labeled_matchings": 10731
+  },
+  "ofdm": {
+    "n_train": 170,
+    "n_test": 120,
+    "one_bit_codebook": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "counts_order": [
+      -1,
+      0,
+      1
+    ],
+    "query_denominator": 120,
+    "sum_denominator": 360,
+    "queries": [
+      {
+        "query": 0,
+        "n": 120,
+        "action_zero_counts": [
+          8,
+          108,
+          4
+        ],
+        "action_one_counts": [
+          0,
+          0,
+          0
+        ],
+        "train_fixed": 0,
+        "test_best_fixed": 0,
+        "feasible_alternative_histograms": 1
+      },
+      {
+        "query": 1,
+        "n": 120,
+        "action_zero_counts": [
+          2,
+          62,
+          4
+        ],
+        "action_one_counts": [
+          1,
+          45,
+          6
+        ],
+        "train_fixed": 0,
+        "test_best_fixed": 1,
+        "feasible_alternative_histograms": 44
+      },
+      {
+        "query": 2,
+        "n": 120,
+        "action_zero_counts": [
+          4,
+          61,
+          3
+        ],
+        "action_one_counts": [
+          2,
+          49,
+          1
+        ],
+        "train_fixed": 1,
+        "test_best_fixed": 0,
+        "feasible_alternative_histograms": 35
+      }
+    ],
+    "sum_scope": "Product of separate per-query exchange classes, each with radius k.",
+    "thresholds_for_sum": {
+      "train": {
+        "first_lower_nonpositive": 2,
+        "first_lower_negative": 2,
+        "first_upper_positive": 0
+      },
+      "test_best": {
+        "first_lower_nonpositive": 0,
+        "first_lower_negative": 0,
+        "first_upper_positive": 1
+      }
+    },
+    "saturation_k": 6,
+    "bounds": [
+      {
+        "k": 0,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              5,
+              5
+            ],
+            "test_best": [
+              -2,
+              -2
+            ]
+          },
+          {
+            "train": [
+              1,
+              1
+            ],
+            "test_best": [
+              -1,
+              -1
+            ]
+          }
+        ],
+        "train": [
+          6,
+          6
+        ],
+        "test_best": [
+          -3,
+          -3
+        ]
+      },
+      {
+        "k": 1,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              3,
+              7
+            ],
+            "test_best": [
+              -4,
+              0
+            ]
+          },
+          {
+            "train": [
+              -1,
+              3
+            ],
+            "test_best": [
+              -3,
+              1
+            ]
+          }
+        ],
+        "train": [
+          2,
+          10
+        ],
+        "test_best": [
+          -7,
+          1
+        ]
+      },
+      {
+        "k": 2,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              1,
+              8
+            ],
+            "test_best": [
+              -6,
+              1
+            ]
+          },
+          {
+            "train": [
+              -2,
+              5
+            ],
+            "test_best": [
+              -4,
+              3
+            ]
+          }
+        ],
+        "train": [
+          -1,
+          13
+        ],
+        "test_best": [
+          -10,
+          4
+        ]
+      },
+      {
+        "k": 3,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              0,
+              9
+            ],
+            "test_best": [
+              -7,
+              2
+            ]
+          },
+          {
+            "train": [
+              -3,
+              6
+            ],
+            "test_best": [
+              -5,
+              4
+            ]
+          }
+        ],
+        "train": [
+          -3,
+          15
+        ],
+        "test_best": [
+          -12,
+          6
+        ]
+      },
+      {
+        "k": 4,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              -1,
+              10
+            ],
+            "test_best": [
+              -8,
+              3
+            ]
+          },
+          {
+            "train": [
+              -4,
+              6
+            ],
+            "test_best": [
+              -6,
+              4
+            ]
+          }
+        ],
+        "train": [
+          -5,
+          16
+        ],
+        "test_best": [
+          -14,
+          7
+        ]
+      },
+      {
+        "k": 5,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              -2,
+              10
+            ],
+            "test_best": [
+              -9,
+              3
+            ]
+          },
+          {
+            "train": [
+              -4,
+              6
+            ],
+            "test_best": [
+              -6,
+              4
+            ]
+          }
+        ],
+        "train": [
+          -6,
+          16
+        ],
+        "test_best": [
+          -15,
+          7
+        ]
+      },
+      {
+        "k": 6,
+        "by_query": [
+          {
+            "train": [
+              0,
+              0
+            ],
+            "test_best": [
+              0,
+              0
+            ]
+          },
+          {
+            "train": [
+              -3,
+              10
+            ],
+            "test_best": [
+              -10,
+              3
+            ]
+          },
+          {
+            "train": [
+              -4,
+              6
+            ],
+            "test_best": [
+              -6,
+              4
+            ]
+          }
+        ],
+        "train": [
+          -7,
+          16
+        ],
+        "test_best": [
+          -16,
+          7
+        ]
+      }
+    ]
+  }
+}

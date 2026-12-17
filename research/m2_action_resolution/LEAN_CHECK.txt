@@ -1,0 +1,7 @@
+Command: lean --stdin --trust=0 -DwarningAsError=true < ActionResolution.lean
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'M2ActionResolution.centered_interval_swap' depends on axioms: [propext, Quot.sound]
+'M2ActionResolution.gaussian_ratio_polynomial' depends on axioms: [propext, Quot.sound]
+'M2ActionResolution.shifted_sq' depends on axioms: [propext, Quot.sound]
+'M2ActionResolution.likelihood_exponent_bound' depends on axioms: [propext, Quot.sound]
+'M2ActionResolution.balance_after_cut' depends on axioms: [propext, Quot.sound]

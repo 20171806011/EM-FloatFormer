@@ -1,0 +1,879 @@
+{
+  "bytes": 12,
+  "experiments": [
+    {
+      "aligned_better_episode_count": 0,
+      "aligned_pct_change_vs_cache": 46.39631431294402,
+      "episode_count": 10,
+      "episode_equal_mse": {
+        "aligned": 39.30722722931672,
+        "cache_only": 26.84987488502726,
+        "lag_refit": 35.86934440937186,
+        "lag_same_fit": 38.29225587576325,
+        "uniform_aligned": 34.90788480203653
+      },
+      "episodes": [
+        {
+          "date": "2022-11-23",
+          "id": "stationary10",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 41.23451987090872,
+            "cache_only": 25.91815071889971,
+            "lag_refit": 39.06788531173739,
+            "lag_same_fit": 40.62886152094815,
+            "uniform_aligned": 33.81224822542593
+          },
+          "n": 93,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary11",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 59.65607799200313,
+            "cache_only": 42.27174276856851,
+            "lag_refit": 57.56825390348494,
+            "lag_same_fit": 57.03394034101143,
+            "uniform_aligned": 56.29382629654027
+          },
+          "n": 68,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary12",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 53.70174200172869,
+            "cache_only": 37.14284482034416,
+            "lag_refit": 36.29633041484636,
+            "lag_same_fit": 54.918201423611656,
+            "uniform_aligned": 50.495419163686556
+          },
+          "n": 64,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary13",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 30.34951511601909,
+            "cache_only": 19.34612168181383,
+            "lag_refit": 29.685705374414876,
+            "lag_same_fit": 30.37853239610662,
+            "uniform_aligned": 25.50071011172334
+          },
+          "n": 74,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary4",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 24.258065490815095,
+            "cache_only": 15.343342889790677,
+            "lag_refit": 23.681305288695004,
+            "lag_same_fit": 23.149964142454504,
+            "uniform_aligned": 19.449737808217616
+          },
+          "n": 78,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary5",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 31.915608128814807,
+            "cache_only": 20.87765704394346,
+            "lag_refit": 29.459885492435273,
+            "lag_same_fit": 29.395324946927175,
+            "uniform_aligned": 26.392109046144583
+          },
+          "n": 78,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary6",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 54.22680833000813,
+            "cache_only": 34.184499491874256,
+            "lag_refit": 50.3335481047615,
+            "lag_same_fit": 51.82341778278476,
+            "uniform_aligned": 46.39942220678262
+          },
+          "n": 73,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary7",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 28.757259195604224,
+            "cache_only": 22.970254621389557,
+            "lag_refit": 28.498426614742304,
+            "lag_same_fit": 27.484520640390745,
+            "uniform_aligned": 27.253092121610095
+          },
+          "n": 70,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary8",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 42.15720072009534,
+            "cache_only": 32.3822243332008,
+            "lag_refit": 38.27720972799475,
+            "lag_same_fit": 41.320438712688336,
+            "uniform_aligned": 39.72986539264502
+          },
+          "n": 64,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary9",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ],
+          "mse": {
+            "aligned": 26.815475447169984,
+            "cache_only": 18.061910480447626,
+            "lag_refit": 25.824893860606284,
+            "lag_same_fit": 26.789356850709208,
+            "uniform_aligned": 23.75241764758927
+          },
+          "n": 60,
+          "source": [
+            "ebc-nuc1-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp"
+          ]
+        }
+      ],
+      "frozen_success": false,
+      "label": "April to November",
+      "lag_seconds": {
+        "max": 230.0,
+        "median": 4.0,
+        "min": 3.0
+      },
+      "mse_by_target": {
+        "cbrssdr1-bes-comp": {
+          "aligned": 32.9919867598868,
+          "cache_only": 23.050043800772038,
+          "lag_refit": 23.21054617022254,
+          "lag_same_fit": 32.75339053892815,
+          "uniform_aligned": 31.681884891509903
+        },
+        "cbrssdr1-honors-comp": {
+          "aligned": 30.66681757793978,
+          "cache_only": 29.37822498846426,
+          "lag_refit": 29.7872873616209,
+          "lag_same_fit": 30.566017372425655,
+          "uniform_aligned": 29.774494801032432
+        },
+        "cbrssdr1-hospital-comp": {
+          "aligned": 56.10295157715852,
+          "cache_only": 40.6871892021574,
+          "lag_refit": 55.35822146136728,
+          "lag_same_fit": 54.500422836421464,
+          "uniform_aligned": 59.12817838217105
+        },
+        "cbrssdr1-ustar-comp": {
+          "aligned": 61.644469071776214,
+          "cache_only": 24.236546770377736,
+          "lag_refit": 56.01460572417413,
+          "lag_same_fit": 59.077542109784375,
+          "uniform_aligned": 39.63376600870246
+        },
+        "ebc-nuc1-b210": {
+          "aligned": 17.17318742722969,
+          "cache_only": 12.070517284408695,
+          "lag_refit": 15.44203829543191,
+          "lag_same_fit": 16.354284639454306,
+          "uniform_aligned": 14.888202975615693
+        },
+        "guesthouse-nuc2-b210": {
+          "aligned": 37.26395096190932,
+          "cache_only": 31.676727263983423,
+          "lag_refit": 35.403367443414446,
+          "lag_same_fit": 36.5018777575656,
+          "uniform_aligned": 34.340781753187635
+        }
+      },
+      "record_count": 722,
+      "record_equal_mse": {
+        "aligned": 39.10567912074389,
+        "cache_only": 26.562912556043827,
+        "lag_refit": 35.846466417619354,
+        "lag_same_fit": 38.056781625563715,
+        "uniform_aligned": 34.52863354031239
+      },
+      "target_forecasts": 4332
+    },
+    {
+      "aligned_better_episode_count": 1,
+      "aligned_pct_change_vs_cache": 11.95774206797,
+      "episode_count": 3,
+      "episode_equal_mse": {
+        "aligned": 15.476221045021816,
+        "cache_only": 13.82327006525921,
+        "lag_refit": 15.505197659659254,
+        "lag_same_fit": 15.861869403084565,
+        "uniform_aligned": 14.318552850066295
+      },
+      "episodes": [
+        {
+          "date": "2022-04-25",
+          "id": "stationary0",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 12.883729477809815,
+            "cache_only": 12.41752938548099,
+            "lag_refit": 12.236705653070892,
+            "lag_same_fit": 12.857904394249958,
+            "uniform_aligned": 12.112888429986034
+          },
+          "n": 65,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-04-25",
+          "id": "stationary1",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 24.12228006935943,
+            "cache_only": 17.71541921256079,
+            "lag_refit": 22.87712217597392,
+            "lag_same_fit": 24.286736102427657,
+            "uniform_aligned": 18.982303225555412
+          },
+          "n": 73,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-04-25",
+          "id": "stationary2",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 9.422653587896207,
+            "cache_only": 11.336861597735853,
+            "lag_refit": 11.40176514993295,
+            "lag_same_fit": 10.440967712576077,
+            "uniform_aligned": 11.860466894657442
+          },
+          "n": 2,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        }
+      ],
+      "frozen_success": false,
+      "label": "November to April",
+      "lag_seconds": {
+        "max": 89.0,
+        "median": 4.0,
+        "min": 3.0
+      },
+      "mse_by_target": {
+        "cbrssdr1-bes-comp": {
+          "aligned": 13.840203756189155,
+          "cache_only": 14.688485676801518,
+          "lag_refit": 13.540315242689331,
+          "lag_same_fit": 15.454548743229012,
+          "uniform_aligned": 14.761790948627038
+        },
+        "cbrssdr1-honors-comp": {
+          "aligned": 2.520396998180731,
+          "cache_only": 2.394094482792502,
+          "lag_refit": 2.5300238378636632,
+          "lag_same_fit": 2.800406489493098,
+          "uniform_aligned": 2.655921906859899
+        },
+        "cbrssdr1-hospital-comp": {
+          "aligned": 43.68386179776626,
+          "cache_only": 38.01180928187549,
+          "lag_refit": 43.97022463266629,
+          "lag_same_fit": 43.4738750814285,
+          "uniform_aligned": 38.059294437609665
+        },
+        "cbrssdr1-ustar-comp": {
+          "aligned": 14.74398336134203,
+          "cache_only": 15.640973932358596,
+          "lag_refit": 15.571789633320428,
+          "lag_same_fit": 15.840694366198193,
+          "uniform_aligned": 16.14868665999027
+        },
+        "ebc-nuc1-b210": {
+          "aligned": 6.408823829344423,
+          "cache_only": 7.126267861871554,
+          "lag_refit": 6.130579146042474,
+          "lag_same_fit": 6.1810702395865,
+          "uniform_aligned": 7.430573800591351
+        },
+        "guesthouse-nuc2-b210": {
+          "aligned": 11.6600565273083,
+          "cache_only": 5.077989155855597,
+          "lag_refit": 11.288253465373337,
+          "lag_same_fit": 11.420621498572082,
+          "uniform_aligned": 6.85504934671956
+        }
+      },
+      "record_count": 140,
+      "record_equal_mse": {
+        "aligned": 18.694386916404774,
+        "cache_only": 15.16456239834767,
+        "lag_refit": 17.772995118539786,
+        "lag_same_fit": 18.782696118061562,
+        "uniform_aligned": 15.691191551456804
+      },
+      "target_forecasts": 840
+    },
+    {
+      "aligned_better_episode_count": 4,
+      "aligned_pct_change_vs_cache": -0.12595530680272748,
+      "episode_count": 10,
+      "episode_equal_mse": {
+        "aligned": 26.816056042739675,
+        "cache_only": 26.84987488502726,
+        "lag_refit": 26.759834639814592,
+        "lag_same_fit": 26.896496122617545,
+        "uniform_aligned": 26.892909373032865
+      },
+      "episodes": [
+        {
+          "date": "2022-11-23",
+          "id": "stationary10",
+          "lag_source": [
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 26.28455789872884,
+            "cache_only": 25.91815071889971,
+            "lag_refit": 25.163273475843454,
+            "lag_same_fit": 26.31379731890227,
+            "uniform_aligned": 26.374954695520895
+          },
+          "n": 93,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-bes-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary11",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "ebc-nuc1-b210",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 36.57367726401249,
+            "cache_only": 42.27174276856851,
+            "lag_refit": 36.593759282033226,
+            "lag_same_fit": 37.19353864429922,
+            "uniform_aligned": 40.80948170548246
+          },
+          "n": 68,
+          "source": [
+            "cbrssdr1-hospital-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary12",
+          "lag_source": [
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 35.420243100667385,
+            "cache_only": 37.14284482034416,
+            "lag_refit": 34.613721043794335,
+            "lag_same_fit": 35.02229807307166,
+            "uniform_aligned": 36.654593759904344
+          },
+          "n": 64,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "guesthouse-nuc2-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary13",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 19.851658540747867,
+            "cache_only": 19.34612168181383,
+            "lag_refit": 20.02817168476319,
+            "lag_same_fit": 19.729472921032052,
+            "uniform_aligned": 19.501709374737988
+          },
+          "n": 74,
+          "source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary4",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 15.55953349155692,
+            "cache_only": 15.343342889790677,
+            "lag_refit": 14.946752463780596,
+            "lag_same_fit": 15.104845531082793,
+            "uniform_aligned": 15.486855910488728
+          },
+          "n": 78,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary5",
+          "lag_source": [
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 22.16282966898305,
+            "cache_only": 20.87765704394346,
+            "lag_refit": 22.290719920218418,
+            "lag_same_fit": 21.876635940477616,
+            "uniform_aligned": 21.21358637589461
+          },
+          "n": 78,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary6",
+          "lag_source": [
+            "cbrssdr1-ustar-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "ebc-nuc1-b210",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 32.82215697185319,
+            "cache_only": 34.184499491874256,
+            "lag_refit": 33.753810212945886,
+            "lag_same_fit": 33.78149821688374,
+            "uniform_aligned": 33.783192590942086
+          },
+          "n": 73,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary7",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 24.408406995005976,
+            "cache_only": 22.970254621389557,
+            "lag_refit": 24.505137230893578,
+            "lag_same_fit": 23.71084688775146,
+            "uniform_aligned": 23.472079036374428
+          },
+          "n": 70,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary8",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "ebc-nuc1-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 37.071340798641295,
+            "cache_only": 32.3822243332008,
+            "lag_refit": 36.84920228056662,
+            "lag_same_fit": 36.84941590413428,
+            "uniform_aligned": 33.21472190561081
+          },
+          "n": 64,
+          "source": [
+            "ebc-nuc1-b210",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "ebc-nuc1-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        },
+        {
+          "date": "2022-11-23",
+          "id": "stationary9",
+          "lag_source": [
+            "cbrssdr1-hospital-comp",
+            "ebc-nuc1-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-honors-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ],
+          "mse": {
+            "aligned": 18.006155697199773,
+            "cache_only": 18.061910480447626,
+            "lag_refit": 18.853798803306656,
+            "lag_same_fit": 19.38261178854041,
+            "uniform_aligned": 18.417918375372324
+          },
+          "n": 60,
+          "source": [
+            "cbrssdr1-ustar-comp",
+            "guesthouse-nuc2-b210",
+            "guesthouse-nuc2-b210",
+            "cbrssdr1-bes-comp",
+            "cbrssdr1-hospital-comp",
+            "cbrssdr1-hospital-comp"
+          ]
+        }
+      ],
+      "frozen_success": false,
+      "label": "November leave episode out",
+      "lag_seconds": {
+        "max": 230.0,
+        "median": 4.0,
+        "min": 3.0
+      },
+      "mse_by_target": {
+        "cbrssdr1-bes-comp": {
+          "aligned": 23.58015168524951,
+          "cache_only": 23.050043800772038,
+          "lag_refit": 23.94947842093689,
+          "lag_same_fit": 23.804176363788205,
+          "uniform_aligned": 23.144205914911005
+        },
+        "cbrssdr1-honors-comp": {
+          "aligned": 31.24970931714858,
+          "cache_only": 29.37822498846426,
+          "lag_refit": 30.746608589736212,
+          "lag_same_fit": 31.61897159146228,
+          "uniform_aligned": 29.70529017823862
+        },
+        "cbrssdr1-hospital-comp": {
+          "aligned": 38.55714100827136,
+          "cache_only": 40.6871892021574,
+          "lag_refit": 37.94741098907677,
+          "lag_same_fit": 38.00253744219509,
+          "uniform_aligned": 40.542879495056
+        },
+        "cbrssdr1-ustar-comp": {
+          "aligned": 24.96291009103691,
+          "cache_only": 24.236546770377736,
+          "lag_refit": 25.58891815397414,
+          "lag_same_fit": 25.369881553704325,
+          "uniform_aligned": 24.19049258698859
+        },
+        "ebc-nuc1-b210": {
+          "aligned": 12.619809815286313,
+          "cache_only": 12.070517284408695,
+          "lag_refit": 12.420857543206914,
+          "lag_same_fit": 12.630079236590865,
+          "uniform_aligned": 12.211317493237024
+        },
+        "guesthouse-nuc2-b210": {
+          "aligned": 29.926614339445404,
+          "cache_only": 31.676727263983423,
+          "lag_refit": 29.90573414195664,
+          "lag_same_fit": 29.953330547964537,
+          "uniform_aligned": 31.56327056976597
+        }
+      },
+      "record_count": 722,
+      "record_equal_mse": {
+        "aligned": 26.547475979301296,
+        "cache_only": 26.562912556043827,
+        "lag_refit": 26.453476991303603,
+        "lag_same_fit": 26.605866181768782,
+        "uniform_aligned": 26.61995350626739
+      },
+      "target_forecasts": 4332
+    }
+  ],
+  "receiver_ids": [
+    "cbrssdr1-bes-comp",
+    "cbrssdr1-honors-comp",
+    "cbrssdr1-hospital-comp",
+    "cbrssdr1-ustar-comp",
+    "ebc-nuc1-b210",
+    "guesthouse-nuc2-b210"
+  ]
+}

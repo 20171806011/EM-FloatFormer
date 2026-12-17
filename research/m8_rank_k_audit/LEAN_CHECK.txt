@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean --trust=0 -DwarningAsError=true Bounds.lean
+'M8RankK.before_failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8RankK.before_requires_full_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8RankK.at_failure_requires_full_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8RankK.full_erasure_suffices' depends on axioms: [propext, Quot.sound]
+'M8RankK.full_addition_suffices' depends on axioms: [propext, Quot.sound]
+'M8RankK.positive_critical_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8RankK.negative_critical_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8RankK.nonempty_uniform_edge_requires_rank' depends on axioms: [propext, Quot.sound]
+'M8RankK.envelope_pascal_positive' depends on axioms: [propext, Quot.sound]
+'M8RankK.envelope_pascal_rank_boundary' depends on axioms: [propext, Quot.sound]
+'M8RankK.envelope_cone_equality' depends on axioms: [propext, Quot.sound]
+'M8RankK.choose_one' depends on axioms: [propext]
+'M8RankK.choose_pos' depends on axioms: [propext, Quot.sound]
+'M8RankK.certified_bound' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,36 @@
+Lean 4 Kernel Verification Ledger
+=================================
+Module:      CalibrationAttribution.lean
+Toolchain:   leanprover/lean4:v4.36.0 + mathlib4 v4.36.0
+Command:     lake env lean -DwarningAsError=true CalibrationAttribution.lean
+Exit Code:   0
+Warnings:    0
+Theorems:    22
+Sorry/Admit: 0
+Elapsed:     19.42s
+Verdict:     VERIFIED BY LEAN 4 KERNEL (Standard Axioms Only)
+
+Axiom Audit Output (#print axioms)
+----------------------------------
+'CalibrationAttribution.logisticNLL_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.logisticNLL_scale_blowup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.mixFloor_strict_sign_pres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.mixFloor_decision_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.mixFloor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.mixFloor_nll_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.minimax_const_mag_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.minimax_const_mag_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.minimax_nonconst_adversary_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.mixFloor_objective_second_deriv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.reversal_and_damped_recovery_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.observational_nonidentifiable_of_deterministic_coupling' does not depend on any axioms
+'CalibrationAttribution.swap_sensitivity_template_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.swap_sensitivity_bystander_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.quadratic_attribution_pythagorean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.quadratic_attribution_strictly_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.hier_var_eq_deff_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.hier_var_session_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.pooled_variance_expectation_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.session_count_irreducible_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.cost_variance_square_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CalibrationAttribution.cost_variance_optimal_attained' depends on axioms: [propext, Classical.choice, Quot.sound]

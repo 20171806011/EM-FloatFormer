@@ -1,0 +1,105 @@
+{
+  "source": "ec55c0e41d31148d236a37461aff4e0a0fe74fe9",
+  "input_sha256": {
+    "host": "4bc092f7c17713de180a8106ebc114744c4da93e3c7a2099223c9a2316509f1a",
+    "truth": "9f3c72be83e780eeca5fb5639509b53982990bbaf7fa8ef2274dec67e6a454e8",
+    "results": "e5d609f3dee452a3f5089e836c620faeb7f1d8014931c4a56bfe06babd4d5b26"
+  },
+  "ofdm_rows": 32,
+  "questions": 3,
+  "bits": 1,
+  "gain_denominator": 96,
+  "fixed": [
+    0,
+    0,
+    1
+  ],
+  "codebook": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "successes": {
+    "active": 94,
+    "frozen_fixed": 91
+  },
+  "score_histograms": [
+    {
+      "0": 20,
+      "1": 1
+    },
+    {
+      "0": 8,
+      "1": 3
+    }
+  ],
+  "whole_record_bounds": [
+    {
+      "k": 0,
+      "lower": 3,
+      "upper": 3
+    },
+    {
+      "k": 1,
+      "lower": 2,
+      "upper": 4
+    },
+    {
+      "k": 2,
+      "lower": 1,
+      "upper": 4
+    },
+    {
+      "k": 3,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 4,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 5,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 6,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 7,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 8,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 9,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 10,
+      "lower": 0,
+      "upper": 4
+    },
+    {
+      "k": 11,
+      "lower": 0,
+      "upper": 4
+    }
+  ]
+}

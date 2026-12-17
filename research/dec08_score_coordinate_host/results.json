@@ -1,0 +1,214 @@
+{
+  "db": {
+    "both_tokens_present": 120,
+    "complete_pairs": 60,
+    "greedy_other": 0,
+    "label_token_greedy_correct": 60,
+    "paired_correct": 56.0,
+    "paired_correct_by_event": {
+      "105": [
+        6.0,
+        6
+      ],
+      "166": [
+        6.0,
+        6
+      ],
+      "188": [
+        5.0,
+        6
+      ],
+      "39": [
+        5.0,
+        6
+      ],
+      "477": [
+        6.0,
+        6
+      ],
+      "49": [
+        6.0,
+        6
+      ],
+      "532": [
+        6.0,
+        6
+      ],
+      "57": [
+        5.0,
+        6
+      ],
+      "79": [
+        5.0,
+        6
+      ],
+      "92": [
+        6.0,
+        6
+      ]
+    },
+    "paired_ties": 0,
+    "paired_true_signed_margin_mean": 0.120241,
+    "rows": 120,
+    "single_logodds_correct": 60.0
+  },
+  "erased": {
+    "both_tokens_present": 120,
+    "complete_pairs": 60,
+    "greedy_other": 0,
+    "label_token_greedy_correct": 60,
+    "paired_correct": 30.0,
+    "paired_correct_by_event": {
+      "105": [
+        3.0,
+        6
+      ],
+      "166": [
+        3.0,
+        6
+      ],
+      "188": [
+        3.0,
+        6
+      ],
+      "39": [
+        3.0,
+        6
+      ],
+      "477": [
+        3.0,
+        6
+      ],
+      "49": [
+        3.0,
+        6
+      ],
+      "532": [
+        3.0,
+        6
+      ],
+      "57": [
+        3.0,
+        6
+      ],
+      "79": [
+        3.0,
+        6
+      ],
+      "92": [
+        3.0,
+        6
+      ]
+    },
+    "paired_ties": 60,
+    "paired_true_signed_margin_mean": 0.0,
+    "rows": 120,
+    "single_logodds_correct": 60.0
+  },
+  "millidb": {
+    "both_tokens_present": 120,
+    "complete_pairs": 60,
+    "greedy_other": 0,
+    "label_token_greedy_correct": 60,
+    "paired_correct": 50.0,
+    "paired_correct_by_event": {
+      "105": [
+        5.0,
+        6
+      ],
+      "166": [
+        5.0,
+        6
+      ],
+      "188": [
+        6.0,
+        6
+      ],
+      "39": [
+        5.0,
+        6
+      ],
+      "477": [
+        3.0,
+        6
+      ],
+      "49": [
+        6.0,
+        6
+      ],
+      "532": [
+        6.0,
+        6
+      ],
+      "57": [
+        3.0,
+        6
+      ],
+      "79": [
+        6.0,
+        6
+      ],
+      "92": [
+        5.0,
+        6
+      ]
+    },
+    "paired_ties": 0,
+    "paired_true_signed_margin_mean": 0.079851,
+    "rows": 120,
+    "single_logodds_correct": 60.0
+  },
+  "shifted_db": {
+    "both_tokens_present": 120,
+    "complete_pairs": 60,
+    "greedy_other": 0,
+    "label_token_greedy_correct": 60,
+    "paired_correct": 13.0,
+    "paired_correct_by_event": {
+      "105": [
+        0.0,
+        6
+      ],
+      "166": [
+        2.0,
+        6
+      ],
+      "188": [
+        0.0,
+        6
+      ],
+      "39": [
+        0.0,
+        6
+      ],
+      "477": [
+        0.0,
+        6
+      ],
+      "49": [
+        4.0,
+        6
+      ],
+      "532": [
+        0.0,
+        6
+      ],
+      "57": [
+        3.0,
+        6
+      ],
+      "79": [
+        4.0,
+        6
+      ],
+      "92": [
+        0.0,
+        6
+      ]
+    },
+    "paired_ties": 0,
+    "paired_true_signed_margin_mean": -0.091573,
+    "rows": 120,
+    "single_logodds_correct": 60.0
+  }
+}

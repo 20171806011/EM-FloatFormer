@@ -1,0 +1,102 @@
+{
+  "offered": 998,
+  "no_api": 874,
+  "robust_eligible": 120,
+  "chosen_counts": {
+    "abstain": 878,
+    "BEHUMA": 23,
+    "BELEUV": 25,
+    "BELIEG": 8,
+    "BEOUDS": 17,
+    "BEGENT": 19,
+    "BEHASS": 28
+  },
+  "in_file_both": 101,
+  "after_clock_skip": 101,
+  "clock_skips": [],
+  "api_header_conflict_offered": 71,
+  "nominal_robust_route_disagreement_offered": 12,
+  "same_fixed_count": 16,
+  "distinct_fixed_count": 85,
+  "files": 85,
+  "nominal_vs_robust_when_different": {
+    "n": 5,
+    "median_delta_db": 6.439913,
+    "mean_delta_db": 7.312024,
+    "wins": 3,
+    "ties": 0,
+    "losses": 2
+  },
+  "all": {
+    "target": {
+      "n": 101,
+      "median_delta_db": 4.328454,
+      "mean_delta_db": 5.764493,
+      "wins": 70,
+      "ties": 16,
+      "losses": 15
+    },
+    "contrast": {
+      "n": 101,
+      "median_delta_db": 2.514896,
+      "mean_delta_db": 3.484349,
+      "wins": 58,
+      "ties": 16,
+      "losses": 27
+    }
+  },
+  "changed": {
+    "target": {
+      "n": 85,
+      "median_delta_db": 6.081135,
+      "mean_delta_db": 6.849574,
+      "wins": 70,
+      "ties": 0,
+      "losses": 15
+    },
+    "contrast": {
+      "n": 85,
+      "median_delta_db": 4.254502,
+      "mean_delta_db": 4.140227,
+      "wins": 58,
+      "ties": 0,
+      "losses": 27
+    }
+  },
+  "changed_both_eligible": {
+    "target": {
+      "n": 16,
+      "median_delta_db": 4.399344,
+      "mean_delta_db": 5.403593,
+      "wins": 13,
+      "ties": 0,
+      "losses": 3
+    },
+    "contrast": {
+      "n": 16,
+      "median_delta_db": 2.332507,
+      "mean_delta_db": 0.474117,
+      "wins": 9,
+      "ties": 0,
+      "losses": 7
+    }
+  },
+  "changed_fixed_not_certified": {
+    "target": {
+      "n": 69,
+      "median_delta_db": 6.498775,
+      "mean_delta_db": 7.184874,
+      "wins": 57,
+      "ties": 0,
+      "losses": 12
+    },
+    "contrast": {
+      "n": 69,
+      "median_delta_db": 5.171991,
+      "mean_delta_db": 4.990339,
+      "wins": 49,
+      "ties": 0,
+      "losses": 20
+    }
+  }
+}

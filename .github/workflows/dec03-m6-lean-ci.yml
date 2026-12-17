@@ -1,0 +1,74 @@
+name: M6 Lean 4.36 closure
+
+on:
+  push:
+    branches: [research/dec03-m6-closure]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dec03-m6-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      MATHLIB_SHA: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      PART: research/dec02_m6_math
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned mathlib
+        run: |
+          git init -q "$HOME/mathlib_v436"
+          git -C "$HOME/mathlib_v436" fetch --depth=1 https://github.com/leanprover-community/mathlib4 "$MATHLIB_SHA"
+          git -C "$HOME/mathlib_v436" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$HOME/mathlib_v436" rev-parse HEAD)" = "$MATHLIB_SHA"
+      - name: Restore toolchain and mathlib objects
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            ~/mathlib_v436/.lake
+          key: m6-v436-${{ runner.os }}-${{ runner.arch }}-${{ env.MATHLIB_SHA }}-v1
+      - name: Install pinned Lean
+        run: |
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          toolchain="$(cat "$PART/lean-toolchain")"
+          test "$toolchain" = leanprover/lean4:v4.36.0
+          elan toolchain install "$toolchain"
+          echo "ELAN_TOOLCHAIN=$toolchain" >> "$GITHUB_ENV"
+      - name: Fetch exact imported mathlib modules
+        shell: bash
+        run: |
+          mapfile -t mods < <(sed -nE 's/^(public )?import (Mathlib\.[[:alnum:]_.]+).*$/\2/p' "$PART"/*.lean | LC_ALL=C sort -u)
+          test "${#mods[@]}" -gt 0
+          printf '%s\n' "${mods[@]}"
+          cd "$HOME/mathlib_v436"
+          lake exe cache get "${mods[@]}"
+          raw="$(lake env printenv LEAN_PATH)"
+          lp="$(RAW="$raw" python3 -B -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["RAW"].split(os.pathsep) if p))')"
+          echo "MATHLIB_LP=$lp" >> "$GITHUB_ENV"
+      - name: Compile, kernel-replay and run finite checks
+        run: |
+          export LEAN_PATH="$MATHLIB_LP"
+          python3 -B "$PART/verify_all.py" --record
+      - name: Upload complete verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m6-evidence-${{ github.sha }}
+          path: |
+            research/dec02_m6_math/evidence/lean-axioms.txt
+            research/dec02_m6_math/evidence/exhaustive.txt
+            research/dec02_m6_math/evidence/build-diagnostics.txt
+          if-no-files-found: error
+

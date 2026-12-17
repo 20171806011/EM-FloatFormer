@@ -1,0 +1,2 @@
+5166 panels, 644013 complete feasible truth tables: exact match
+11 exact cone extremizers (ranks 2–4)

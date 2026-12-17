@@ -1,0 +1,119 @@
+{
+  "n": 573,
+  "perseids": 366,
+  "api": {
+    "by_station": {
+      "BEGENT": 27,
+      "BEHASS": 36,
+      "BEHUMA": 34,
+      "BELEUV": 31,
+      "BELIEG": 33,
+      "BEOUDS": 36
+    },
+    "link_count": {
+      "0": 488,
+      "1": 34,
+      "2": 16,
+      "3": 20,
+      "4": 6,
+      "5": 7,
+      "6": 2
+    }
+  },
+  "bra1": {
+    "by_station": {
+      "BEGENT": 26,
+      "BEHASS": 36,
+      "BEHUMA": 34,
+      "BELEUV": 31,
+      "BELIEG": 26,
+      "BEOUDS": 36
+    },
+    "link_count": {
+      "0": 484,
+      "1": 40,
+      "2": 23,
+      "3": 12,
+      "4": 5,
+      "5": 7,
+      "6": 2
+    }
+  },
+  "header_rx_only": {
+    "by_station": {
+      "BEGENT": 27,
+      "BEHASS": 36,
+      "BEHUMA": 34,
+      "BELEUV": 31,
+      "BELIEG": 33,
+      "BEOUDS": 36
+    },
+    "link_count": {
+      "0": 488,
+      "1": 34,
+      "2": 16,
+      "3": 20,
+      "4": 6,
+      "5": 7,
+      "6": 2
+    }
+  },
+  "header_tx_only": {
+    "by_station": {
+      "BEGENT": 26,
+      "BEHASS": 36,
+      "BEHUMA": 34,
+      "BELEUV": 31,
+      "BELIEG": 26,
+      "BEOUDS": 36
+    },
+    "link_count": {
+      "0": 484,
+      "1": 40,
+      "2": 23,
+      "3": 12,
+      "4": 5,
+      "5": 7,
+      "6": 2
+    }
+  },
+  "different_eligible_sets": 42,
+  "different_selected_radio": 20,
+  "no_geometry_in_either": 479,
+  "any_common_station": 80,
+  "intersect_humain": 34,
+  "common_links": 171,
+  "common_time_abs_diff_ms": [
+    0.838,
+    116.114,
+    239.455
+  ],
+  "different_set_vs_api_by_swap": {
+    "header_rx_only": 0,
+    "header_tx_only": 42
+  },
+  "tx_offset_m": {
+    "BEGENT": 38846.642,
+    "BEHASS": 17.496,
+    "BEHUMA": 274.129,
+    "BELEUV": 48.612,
+    "BELIEG": 38846.642,
+    "BEOUDS": 48.612
+  },
+  "rx_offset_m": {
+    "BEGENT": 0.0,
+    "BEHASS": 4.094,
+    "BEHUMA": 35.589,
+    "BELEUV": 0.0,
+    "BELIEG": 0.0,
+    "BEOUDS": 142.634
+  },
+  "eligible_set_ambiguity_by_station": {
+    "BEGENT": 19,
+    "BEHASS": 0,
+    "BEHUMA": 0,
+    "BELEUV": 0,
+    "BELIEG": 25,
+    "BEOUDS": 0
+  }
+}

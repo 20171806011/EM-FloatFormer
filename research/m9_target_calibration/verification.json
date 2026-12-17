@@ -1,0 +1,337 @@
+{
+  "absolute_shrinkage": {
+    "diagonal_mse": "6",
+    "diagonal_weights": [
+      "2/3",
+      "0"
+    ],
+    "example_rows": [
+      [
+        3,
+        1,
+        0,
+        5
+      ],
+      [
+        1,
+        3,
+        0,
+        1
+      ]
+    ],
+    "pooled_mse": "62/7",
+    "pooled_weight": "2/7",
+    "scalar_cases": 96,
+    "signed_corner_evaluations": 13824
+  },
+  "adaptive_energy": {
+    "branches": [
+      {
+        "even_readings": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "legal": 9,
+        "safe": 6,
+        "selected_site": 1,
+        "worst_remaining_energy_width_by_site": [
+          16,
+          4,
+          16,
+          16,
+          16,
+          12,
+          16
+        ]
+      },
+      {
+        "even_readings": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "legal": 9,
+        "safe": 6,
+        "selected_site": 5,
+        "worst_remaining_energy_width_by_site": [
+          16,
+          12,
+          16,
+          16,
+          16,
+          4,
+          16
+        ]
+      }
+    ],
+    "fixed_sites_deciding_both": [],
+    "threshold": 40
+  },
+  "cloud_run": {
+    "attempt": 1,
+    "commit": "5d97dee06a42cf6554e8747185c7a2620d4cfef0",
+    "runner": "ubuntu-24.04",
+    "url": "https://github.com/20171806011/EM-FloatFormer/actions/runs/47001104915"
+  },
+  "complex_lens": {
+    "center": [
+      10,
+      2
+    ],
+    "enclosing_radius": 4,
+    "integer_points": 25,
+    "probe_centers": [
+      [
+        7,
+        2
+      ],
+      [
+        13,
+        2
+      ]
+    ],
+    "probe_radii": [
+      5,
+      5
+    ]
+  },
+  "coupled_readout": {
+    "absolute_example": {
+      "enclosing_ball_squared": 401,
+      "first_row_feedback_mse": 2,
+      "no_feedback_mse": 4,
+      "radii": [
+        1,
+        20
+      ],
+      "threshold": 4
+    },
+    "coupled_optimum": [
+      "1/3",
+      "2/3"
+    ],
+    "minimum_excess": "-13/3",
+    "signed_corner_evaluations": 1352
+  },
+  "curvature": {
+    "comparisons": 21303,
+    "endpoint_error": 1,
+    "max_gap": 6,
+    "second_difference_bound": 1
+  },
+  "design_check": {
+    "H_k_pairs": 105,
+    "H_k_r_triples": 1120,
+    "H_max": 14,
+    "H_min": 1,
+    "designs": 16383
+  },
+  "formal_verification": {
+    "audited_public_declarations": {
+      "AbsoluteCone": 9,
+      "AbsoluteTransfer": 10,
+      "Adaptive": 13,
+      "Bridge": 5,
+      "CenteredTransfer": 28,
+      "CoupledReadout": 12,
+      "Envelope": 9,
+      "Fiber": 9,
+      "GateExample": 3,
+      "Grid": 9,
+      "Limits": 8,
+      "MultiGapAdaptive": 18,
+      "Readout": 3,
+      "Refinement": 7,
+      "SmoothAndSubGaussian": 13,
+      "Statistical": 6
+    },
+    "lean": "4.36.0",
+    "mathlib": "v4.36.0",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "replayed_modules": [
+      "AbsoluteCone",
+      "AbsoluteTransfer",
+      "CenteredTransfer",
+      "CoupledReadout",
+      "Envelope",
+      "GateExample",
+      "Grid",
+      "Limits",
+      "SmoothAndSubGaussian",
+      "Bridge",
+      "Fiber",
+      "Adaptive",
+      "Readout",
+      "Refinement",
+      "Statistical",
+      "MultiGapAdaptive"
+    ],
+    "warning_as_error": true
+  },
+  "prior_shrinkage": {
+    "gain_after": 1,
+    "gain_before": -109,
+    "retained_future_bias_bound": 11,
+    "scalar_cases": 108
+  },
+  "refinement_check": {
+    "H_max": 9,
+    "base_designs": 511,
+    "nested_design_pairs": 9841
+  },
+  "signed_calibration": {
+    "compatible": 1836,
+    "scale": "half units",
+    "signed_counterexample": {
+      "centered_radius": 5.5,
+      "lower": -10,
+      "origin_radius": 10,
+      "upper": 1
+    },
+    "transcripts_with_model_parameters": 4650
+  },
+  "subgaussian_check": {
+    "alpha": "1/10",
+    "confidence_radius": 2.8615885665909766,
+    "probes": 3,
+    "simultaneous_failure_exact": "29701/1000000",
+    "variance_proxy": 1
+  },
+  "threshold_example": {
+    "H": 4,
+    "after_midpoint": [
+      {
+        "Q_lt_4_for_all_worlds": true,
+        "energy_values": [
+          0,
+          1,
+          2
+        ],
+        "peak_values": [
+          0,
+          1
+        ],
+        "reports": [
+          0,
+          0,
+          0
+        ],
+        "sites": [
+          0,
+          2,
+          4
+        ],
+        "worlds": 4
+      },
+      {
+        "Q_lt_4_for_all_worlds": true,
+        "energy_values": [
+          1,
+          2,
+          3
+        ],
+        "peak_values": [
+          1
+        ],
+        "reports": [
+          0,
+          1,
+          0
+        ],
+        "sites": [
+          0,
+          2,
+          4
+        ],
+        "worlds": 4
+      },
+      {
+        "Q_lt_4_for_all_worlds": false,
+        "energy_values": [
+          6
+        ],
+        "peak_values": [
+          2
+        ],
+        "reports": [
+          0,
+          2,
+          0
+        ],
+        "sites": [
+          0,
+          2,
+          4
+        ],
+        "worlds": 1
+      }
+    ],
+    "e": 0,
+    "endpoints_only": {
+      "Q_lt_4_for_all_worlds": false,
+      "energy_values": [
+        0,
+        1,
+        2,
+        3,
+        6
+      ],
+      "peak_values": [
+        0,
+        1,
+        2
+      ],
+      "reports": [
+        0,
+        0
+      ],
+      "sites": [
+        0,
+        4
+      ],
+      "worlds": 9
+    }
+  },
+  "transcript_check": {
+    "H_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "consistent_transcript_extrema_sha256": "41419b83ca3b7e47d6fa2f1bfea9691a3168e477b7e974f893cec575bb159dfa",
+    "counts": {
+      "compatible_worlds_summed_over_transcripts": 292160,
+      "consistent": 12878,
+      "design_noise_pairs": 64,
+      "infeasible": 12122,
+      "transcripts": 25000
+    },
+    "counts_with_a_repeated_site": {
+      "compatible_worlds_summed_over_transcripts": 213305,
+      "consistent": 9564,
+      "design_noise_pairs": 32,
+      "infeasible": 10436,
+      "transcripts": 20000
+    },
+    "e_values": [
+      0,
+      1
+    ],
+    "report_alphabet": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

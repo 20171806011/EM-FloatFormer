@@ -1,0 +1,6 @@
+'ShapeCert.sum_multiplicative' depends on axioms: [propext, Quot.sound]
+'ShapeCert.transfer_optimum' depends on axioms: [propext, Quot.sound]
+'ShapeCert.common_offset' depends on axioms: [propext, Quot.sound]
+'ShapeCert.contrast_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShapeCert.comparison_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShapeCert.certify_sign' depends on axioms: [propext, Classical.choice, Quot.sound]

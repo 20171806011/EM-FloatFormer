@@ -1,0 +1,62 @@
+[
+  {
+    "wav": "RAD_BEDOUR_20260812_0130_BEGENT_SYS001.wav",
+    "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=12&hours=01&minutes=30",
+    "tx": [
+      50.251,
+      4.1,
+      200.3
+    ],
+    "rx": [
+      51.02325,
+      3.710111,
+      24.0
+    ],
+    "sha256_first_2048": "6de8e90966e0492704f17fdec5640d29ffb614e7edf65f455c9299e5be465567"
+  },
+  {
+    "wav": "RAD_BEDOUR_20260812_0230_BEGENT_SYS001.wav",
+    "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BEGENT_SYS001&year=2026&month=08&day=12&hours=02&minutes=30",
+    "tx": [
+      50.251,
+      4.1,
+      200.3
+    ],
+    "rx": [
+      51.02325,
+      3.710111,
+      24.0
+    ],
+    "sha256_first_2048": "7005601cc24e247d97f6b5eda6080f53ae975f9ddbe12daee6e31b271c519139"
+  },
+  {
+    "wav": "RAD_BEDOUR_20260812_0130_BELIEG_SYS001.wav",
+    "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=12&hours=01&minutes=30",
+    "tx": [
+      50.251,
+      4.1,
+      200.3
+    ],
+    "rx": [
+      50.58263,
+      5.56649,
+      239.0
+    ],
+    "sha256_first_2048": "66002ef606928e09ed83b827efe62207cfea82d0f157e4adee8f08ce0d316ce8"
+  },
+  {
+    "wav": "RAD_BEDOUR_20260812_0230_BELIEG_SYS001.wav",
+    "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=12&hours=02&minutes=30",
+    "tx": [
+      50.251,
+      4.1,
+      200.3
+    ],
+    "rx": [
+      50.58263,
+      5.56649,
+      239.0
+    ],
+    "sha256_first_2048": "4e9e40cded964afb66e0b16da89a07f6a16c7b16151c4ffae5bda74aa26550e1"
+  }
+]

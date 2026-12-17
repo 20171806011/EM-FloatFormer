@@ -1,0 +1,8 @@
+test_projection_reference (test_geometry.Tests.test_projection_reference) ... ok
+test_symmetric_bistatic (test_geometry.Tests.test_symmetric_bistatic) ... ok
+test_wgs84_endpoints (test_geometry.Tests.test_wgs84_endpoints) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.547s
+
+OK

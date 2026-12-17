@@ -1,0 +1,41 @@
+{
+  "examples": {
+    "base": {
+      "ambiguous_one_edge": true,
+      "ambiguous_one_relay": true,
+      "edge_cut": 2,
+      "edges": 6,
+      "vertex_cut": 2
+    },
+    "irrelevant": {
+      "ambiguous_one_edge": true,
+      "ambiguous_one_relay": true,
+      "edge_cut": 2,
+      "edges": 7,
+      "vertex_cut": 2
+    },
+    "separate_relays": {
+      "ambiguous_one_edge": false,
+      "ambiguous_one_relay": false,
+      "edge_cut": 3,
+      "edges": 9,
+      "vertex_cut": 3
+    },
+    "shared_relay": {
+      "ambiguous_one_edge": false,
+      "ambiguous_one_relay": true,
+      "edge_cut": 3,
+      "edges": 9,
+      "vertex_cut": 1
+    },
+    "targeted": {
+      "ambiguous_one_edge": false,
+      "ambiguous_one_relay": false,
+      "edge_cut": 3,
+      "edges": 7,
+      "vertex_cut": null
+    }
+  },
+  "received_words_checked": 17227,
+  "small_graph_queries_and_budgets": 1640
+}

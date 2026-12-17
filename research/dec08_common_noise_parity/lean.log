@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'CommonNoise.xor_common' does not depend on any axioms
+'CommonNoise.force_first' does not depend on any axioms
+'CommonNoise.forced_route' depends on axioms: [propext]
+'CommonNoise.zero_error_reduces_to_pair' depends on axioms: [propext]
+'CommonNoise.independent_can_force' does not depend on any axioms
+'CommonNoise.independent_has_shared_answer' depends on axioms: [propext]
+'CommonNoise.two_bsc_min_sum' depends on axioms: [propext, Quot.sound]
+'CommonNoise.six_columns_cover' depends on axioms: [propext]
+'CommonNoise.all_six_masks_correct' depends on axioms: [propext]
+'CommonNoise.six_kernel_size' depends on axioms: [propext]

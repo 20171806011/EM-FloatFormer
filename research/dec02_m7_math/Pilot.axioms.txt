@@ -1,0 +1,6 @@
+'M7.Pilot.flow_identity' depends on axioms: [propext, Quot.sound]
+'M7.Pilot.balanced_crossings' depends on axioms: [propext, Quot.sound]
+'M7.Pilot.crossings_le_candidates' depends on axioms: [propext, Quot.sound]
+'M7.Pilot.observable_budget' depends on axioms: [propext, Quot.sound]
+'M7.Pilot.separated_pilots' depends on axioms: [propext, Quot.sound]
+'M7.Pilot.separated_candidates_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
