@@ -1,0 +1,15 @@
+{
+  "interleaved_optimum_checks": {
+    "1/4": 3892,
+    "1/2": 3892,
+    "2/3": 3892
+  },
+  "worst_group_by_durable_split": {
+    "0": "11/16",
+    "1": "13/16",
+    "2": "11/16"
+  },
+  "no_hint": "23/32",
+  "hint_before_durable_placement": "15/16",
+  "exact_early_target": 1
+}
