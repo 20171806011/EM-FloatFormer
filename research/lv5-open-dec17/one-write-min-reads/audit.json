@@ -1,0 +1,67 @@
+{
+  "exact_exhaustive_feasible_by_read_cost": {
+    "GF2_L3": {
+      "2": 1,
+      "3": 1
+    },
+    "GF3_L4": {
+      "4": 8,
+      "5": 16
+    },
+    "GF5_L4": {
+      "4": 192,
+      "5": 768
+    }
+  },
+  "compiled_fixtures": [
+    {
+      "L": 3,
+      "r": 2,
+      "field": 2,
+      "own_reads": 1,
+      "cross_reads": 1,
+      "mask_checks": 7
+    },
+    {
+      "L": 4,
+      "r": 2,
+      "field": 3,
+      "own_reads": 2,
+      "cross_reads": 2,
+      "mask_checks": 11
+    },
+    {
+      "L": 6,
+      "r": 3,
+      "field": 7,
+      "own_reads": 3,
+      "cross_reads": 6,
+      "mask_checks": 42
+    },
+    {
+      "L": 8,
+      "r": 4,
+      "field": 11,
+      "own_reads": 4,
+      "cross_reads": 12,
+      "mask_checks": 163
+    },
+    {
+      "L": 9,
+      "r": 6,
+      "field": 11,
+      "own_reads": 3,
+      "cross_reads": 15,
+      "mask_checks": 466
+    },
+    {
+      "L": 5,
+      "r": 5,
+      "field": 7,
+      "own_reads": 0,
+      "cross_reads": 0,
+      "mask_checks": 32
+    }
+  ],
+  "total_actual_mask_recoveries": 721
+}
