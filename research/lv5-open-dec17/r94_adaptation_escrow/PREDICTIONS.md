@@ -1,0 +1,2 @@
+For four-letter words and a 4:1 mode prior, enumerate every distinct output-edge portfolio of size four and eight; compare actual average success to the static upper. Directly simulate a fixed nested encoder/decoder pair over all input pairs for 30 spaced choices of initial credits C, final credits B and audit caps, without feeding the revelation flag to the decoder. A separate BSC truth-likelihood enumeration must report mode risks 1/5, 1/5, 11/80 for 0, 1, 2 reads.
+Replay: python audit.py | cmp - audit.json

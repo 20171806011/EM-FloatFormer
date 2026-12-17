@@ -1,0 +1,13 @@
+{
+  "noisy_mode_bayes_errors": [
+    "1/5",
+    "1/5",
+    "11/80"
+  ],
+  "partial_escrow_two_trials": "11/90",
+  "static_optima": {
+    "2": "17/20",
+    "3": "9/10"
+  },
+  "two_cut_cases": 30
+}
