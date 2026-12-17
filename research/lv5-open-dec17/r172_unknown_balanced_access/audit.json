@@ -1,0 +1,8 @@
+{
+  "minimax_partition_laws": 10,
+  "robust_archive_pairs_worst": 2,
+  "exact_partition_pairs_worst": 4,
+  "ambiguous_laws_after_certificate": 4,
+  "six_bit_fixed_layout_witness_risk": "1/8",
+  "six_bit_paid_shuffled_layout_risk": "3/40"
+}
