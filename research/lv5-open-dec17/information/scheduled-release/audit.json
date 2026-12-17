@@ -1,0 +1,23 @@
+{
+  "periodic_formula_instances": 330,
+  "terminal_width_checks": 2310,
+  "irregular_calendar_lower_checks": 183640,
+  "rational_monitor_traces": 4096,
+  "rational_control_counts": {
+    "none": 512,
+    "cap": 1664,
+    "rounded": 3328,
+    "rounded_cap": 1408,
+    "high": 1920
+  },
+  "timely_release_but_expired": {
+    "change_tick": 5,
+    "latch_tick": 10,
+    "release_tick": 12,
+    "latest_window": [
+      9,
+      12
+    ],
+    "expired_bad_record": 5
+  }
+}
