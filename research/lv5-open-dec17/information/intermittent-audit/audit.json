@@ -1,0 +1,26 @@
+{
+  "capped_adaptive": {
+    "history_count": 13,
+    "mean_paid_under_null": "25/8",
+    "null_alarm": "5/8",
+    "null_budget_cap_alarm": "7/32",
+    "timely_window_alarm": "73/128",
+    "max_paid": 5
+  },
+  "uncapped_adaptive": {
+    "history_count": 21,
+    "mean_paid_under_null": "105/32",
+    "null_alarm": "7/16",
+    "null_budget_cap_alarm": "0",
+    "timely_window_alarm": "27/64",
+    "max_paid": 8
+  },
+  "fixed_calendar": {
+    "history_count": 157,
+    "mean_paid_under_null": "49/8",
+    "null_alarm": "7/16",
+    "null_budget_cap_alarm": "0",
+    "timely_window_alarm": "27/64",
+    "max_paid": 8
+  }
+}
