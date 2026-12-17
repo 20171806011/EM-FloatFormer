@@ -1,0 +1,10 @@
+{
+  "all_laws": 1024,
+  "balanced_suffix_marginals": 12,
+  "balanced_parity_marginals": 9,
+  "ones_per_marginal": 512,
+  "charged_receiver_calls": 10240,
+  "hybrid_calls_per_law": 10,
+  "exact_open_parity_calls": 8,
+  "masked_binary_suffix_equalities": 128
+}
