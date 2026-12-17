@@ -1,0 +1,73 @@
+{
+  "scan_matches_interval_DP": 22620,
+  "expiration_monotonicity_checks": 65808,
+  "causal_trajectory_fixtures": [
+    {
+      "widths": [
+        1,
+        2,
+        1
+      ],
+      "full_recoveries": 27,
+      "live_nonzero_shrink_events": 1,
+      "new_row_initialized_from_previous_nonempty_state": 3,
+      "irrelevant_arrivals": 0,
+      "matrix_tries": 1
+    },
+    {
+      "widths": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        5,
+        3,
+        2,
+        2,
+        2
+      ],
+      "full_recoveries": 303,
+      "live_nonzero_shrink_events": 1,
+      "new_row_initialized_from_previous_nonempty_state": 6,
+      "irrelevant_arrivals": 0,
+      "matrix_tries": 1
+    },
+    {
+      "widths": [
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "full_recoveries": 21,
+      "live_nonzero_shrink_events": 0,
+      "new_row_initialized_from_previous_nonempty_state": 3,
+      "irrelevant_arrivals": 9,
+      "matrix_tries": 1
+    },
+    {
+      "widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        4,
+        4,
+        1,
+        1
+      ],
+      "full_recoveries": 387,
+      "live_nonzero_shrink_events": 1,
+      "new_row_initialized_from_previous_nonempty_state": 9,
+      "irrelevant_arrivals": 0,
+      "matrix_tries": 1
+    }
+  ]
+}
