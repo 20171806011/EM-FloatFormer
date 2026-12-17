@@ -1,0 +1,12 @@
+{
+  "exploratory_error_count": 0,
+  "fixed_list_verified_discrete_calls": 80000,
+  "max_actual_reads": 3,
+  "minimum_private_drift_error_below_625": 1.2520032051282051e-05,
+  "paired_output_or_cost_differences": 0,
+  "sigma_main": 0.15,
+  "sigma_private": 0.11,
+  "synthetic_continuous_calls": 4000,
+  "three_read_bound_main": 0.005557081038782461,
+  "three_read_bound_private": 7.567848606094497e-06
+}
