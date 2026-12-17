@@ -1,0 +1,2 @@
+Verify the nested Markov point channels entry by entry with exact rational arithmetic over three local projective spaces, including perfect fine fidelity, baseline coarse fidelity and interior pairs. Exhaust the two-coordinate delayed routing fixture on PG(1,2), expecting 5/6 under rewrite. Separately verify the analytic leading-rate example 7/8 vs 11/16 (q=2, λ=1/2, γ=3/4) without treating the finite fixture as a proof of the limiting capacity.
+Replay: python audit.py | cmp - audit.json
