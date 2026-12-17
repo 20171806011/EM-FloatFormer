@@ -1,0 +1,25 @@
+{
+  "base_vote_rounds": 89,
+  "stages": [
+    {
+      "j": 3,
+      "bundles": 48,
+      "stage_plus_survival": 2.359989913957856e-80,
+      "cumulative_minus_survival": 0.9999999947759584
+    },
+    {
+      "j": 4,
+      "bundles": 96,
+      "stage_plus_survival": 3.85922150089891e-148,
+      "cumulative_minus_survival": 0.99999999477097
+    },
+    {
+      "j": 5,
+      "bundles": 192,
+      "stage_plus_survival": 2.973192453062928e-277,
+      "cumulative_minus_survival": 0.9999999947709652
+    }
+  ],
+  "expected_adverse_rounds": 272.98749336945616,
+  "tree_cases": 3
+}

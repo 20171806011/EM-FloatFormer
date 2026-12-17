@@ -1,0 +1,3 @@
+- At Δ=1/8 and n=ceil(log(16)/(2Δ²)), exact binomial base votes satisfy r+≥15/16 and r−≤1/16.
+- Exact whole-screen favorable rejection through stages j=3,4,5 is below the analytic union limit 1/2; exact adverse survival drops by ≤1/64 each stage.
+- A three-state apparatus with mixed coins and one truthful underlying flip likelihood obeys the stationary likelihood-ratio tree bound. Check same after adding common reset.
