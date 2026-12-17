@@ -1,0 +1,9 @@
+{
+  "exact_policy_cases": 85,
+  "example_thresholds": [
+    "13/8",
+    "2",
+    "19/8"
+  ],
+  "noiseless_identification_example": "3/8"
+}

@@ -1,0 +1,2 @@
+Check the sorted policy against every deterministic terminal allocation (MAP, anti-MAP, hedge, audit) for four unequal posteriors, every audit cap and all integer rollback thresholds through all-words erasure. Independently check the 3/8 noiseless unique-pair certificate in the four-bin, three-pair fixture and the exact target/fixed/forced-fixed rate values 13/8,2,19/8 for the declared t=1 example. All validation synthetic arithmetic.
+Replay: python audit.py | cmp - audit.json
