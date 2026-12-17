@@ -1,0 +1,1318 @@
+{
+  "parent_commit": "91925acd42a1de063383e5ae5256073826da9ac1",
+  "axis": "nominal",
+  "potential_targets": 1131,
+  "files": [
+    {
+      "event": "79",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "79",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "79",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "105",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "105",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "105",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "188",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "188",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 7,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "188",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "477",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "477",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "477",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "532",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "532",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "532",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "92",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "92",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "92",
+      "station": "BEGENT_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "92",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "39",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "39",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 3,
+      "valid_beacon_bins": 31,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "39",
+      "station": "BEGENT_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "39",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "49",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "49",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 1,
+      "valid_beacon_bins": 28,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "49",
+      "station": "BEGENT_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "49",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "57",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "57",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "57",
+      "station": "BEGENT_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 2,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "57",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "57",
+      "station": "BELEUV_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "57",
+      "station": "BEHASS_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "166",
+      "station": "BEHUMA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "166",
+      "station": "BEDINA_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "166",
+      "station": "BEGENT_SYS001",
+      "reference_hz": 1000.0,
+      "n": 0,
+      "valid_beacon_bins": 0,
+      "valid_calibrator_bins": 0
+    },
+    {
+      "event": "166",
+      "station": "BELIEG_SYS001",
+      "reference_hz": 1000.0,
+      "n": 2,
+      "valid_beacon_bins": 29,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "166",
+      "station": "BELEUV_SYS001",
+      "reference_hz": 1000.0,
+      "n": 29,
+      "valid_beacon_bins": 56,
+      "valid_calibrator_bins": 56
+    },
+    {
+      "event": "166",
+      "station": "BEHASS_SYS001",
+      "reference_hz": 1000.0,
+      "n": 1,
+      "valid_beacon_bins": 40,
+      "valid_calibrator_bins": 56
+    }
+  ],
+  "summaries": {
+    "ALL": {
+      "5": {
+        "n": 471,
+        "files": 20,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.1351,
+            "mean_hz": 3.451235,
+            "p95_hz": 5.146432,
+            "per_wav_mean_hz": 4.338303,
+            "within_1_hz": 158
+          },
+          "old_calibrator": {
+            "median_hz": 0.008607,
+            "mean_hz": 0.526213,
+            "p95_hz": 2.940827,
+            "per_wav_mean_hz": 1.528751,
+            "within_1_hz": 411
+          },
+          "old_beacon": {
+            "median_hz": 0.002902,
+            "mean_hz": 0.268267,
+            "p95_hz": 0.966726,
+            "per_wav_mean_hz": 0.333451,
+            "within_1_hz": 447
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.008499,
+            "mean_hz": 0.526417,
+            "p95_hz": 2.940744,
+            "per_wav_mean_hz": 1.531464,
+            "within_1_hz": 411
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.003535,
+            "mean_hz": 0.268617,
+            "p95_hz": 0.96659,
+            "per_wav_mean_hz": 0.331186,
+            "within_1_hz": 447
+          }
+        }
+      },
+      "30": {
+        "n": 471,
+        "files": 20,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.1351,
+            "mean_hz": 3.451235,
+            "p95_hz": 5.146432,
+            "per_wav_mean_hz": 4.338303,
+            "within_1_hz": 158
+          },
+          "old_calibrator": {
+            "median_hz": 0.008386,
+            "mean_hz": 0.526439,
+            "p95_hz": 2.940918,
+            "per_wav_mean_hz": 1.533657,
+            "within_1_hz": 411
+          },
+          "old_beacon": {
+            "median_hz": 0.00294,
+            "mean_hz": 0.599823,
+            "p95_hz": 4.857884,
+            "per_wav_mean_hz": 1.206064,
+            "within_1_hz": 427
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.008499,
+            "mean_hz": 0.526417,
+            "p95_hz": 2.940744,
+            "per_wav_mean_hz": 1.531464,
+            "within_1_hz": 411
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.00351,
+            "mean_hz": 0.600249,
+            "p95_hz": 4.860513,
+            "per_wav_mean_hz": 1.208544,
+            "within_1_hz": 427
+          }
+        }
+      },
+      "60": {
+        "n": 471,
+        "files": 20,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.1351,
+            "mean_hz": 3.451235,
+            "p95_hz": 5.146432,
+            "per_wav_mean_hz": 4.338303,
+            "within_1_hz": 158
+          },
+          "old_calibrator": {
+            "median_hz": 0.008351,
+            "mean_hz": 0.526255,
+            "p95_hz": 2.940978,
+            "per_wav_mean_hz": 1.53175,
+            "within_1_hz": 411
+          },
+          "old_beacon": {
+            "median_hz": 0.003222,
+            "mean_hz": 0.877185,
+            "p95_hz": 5.933128,
+            "per_wav_mean_hz": 2.54773,
+            "within_1_hz": 412
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.008499,
+            "mean_hz": 0.526417,
+            "p95_hz": 2.940744,
+            "per_wav_mean_hz": 1.531464,
+            "within_1_hz": 411
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.0038,
+            "mean_hz": 0.877448,
+            "p95_hz": 5.948531,
+            "per_wav_mean_hz": 2.548674,
+            "within_1_hz": 412
+          }
+        }
+      },
+      "120": {
+        "n": 471,
+        "files": 20,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.1351,
+            "mean_hz": 3.451235,
+            "p95_hz": 5.146432,
+            "per_wav_mean_hz": 4.338303,
+            "within_1_hz": 158
+          },
+          "old_calibrator": {
+            "median_hz": 0.008507,
+            "mean_hz": 0.52662,
+            "p95_hz": 2.940773,
+            "per_wav_mean_hz": 1.540485,
+            "within_1_hz": 411
+          },
+          "old_beacon": {
+            "median_hz": 0.003439,
+            "mean_hz": 0.748859,
+            "p95_hz": 6.035341,
+            "per_wav_mean_hz": 2.827036,
+            "within_1_hz": 424
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.008499,
+            "mean_hz": 0.526417,
+            "p95_hz": 2.940744,
+            "per_wav_mean_hz": 1.531464,
+            "within_1_hz": 411
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.004134,
+            "mean_hz": 0.749546,
+            "p95_hz": 6.031421,
+            "per_wav_mean_hz": 2.836991,
+            "within_1_hz": 424
+          }
+        }
+      }
+    },
+    "BEDINA_SYS001": {
+      "5": {
+        "n": 62,
+        "files": 4,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.001977,
+            "mean_hz": 1.166635,
+            "p95_hz": 12.998299,
+            "per_wav_mean_hz": 8.298621,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.001929,
+            "mean_hz": 0.81517,
+            "p95_hz": 9.906875,
+            "per_wav_mean_hz": 5.939377,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.003577,
+            "mean_hz": 0.097406,
+            "p95_hz": 0.796285,
+            "per_wav_mean_hz": 0.627459,
+            "within_1_hz": 59
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00209,
+            "mean_hz": 0.816551,
+            "p95_hz": 9.943307,
+            "per_wav_mean_hz": 5.953115,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.002944,
+            "mean_hz": 0.095946,
+            "p95_hz": 0.759957,
+            "per_wav_mean_hz": 0.613678,
+            "within_1_hz": 59
+          }
+        }
+      },
+      "30": {
+        "n": 62,
+        "files": 4,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.001977,
+            "mean_hz": 1.166635,
+            "p95_hz": 12.998299,
+            "per_wav_mean_hz": 8.298621,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.002293,
+            "mean_hz": 0.817081,
+            "p95_hz": 9.989453,
+            "per_wav_mean_hz": 5.963767,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.002863,
+            "mean_hz": 0.679874,
+            "p95_hz": 2.600442,
+            "per_wav_mean_hz": 3.955147,
+            "within_1_hz": 58
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00209,
+            "mean_hz": 0.816551,
+            "p95_hz": 9.943307,
+            "per_wav_mean_hz": 5.953115,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.003215,
+            "mean_hz": 0.68041,
+            "p95_hz": 2.646678,
+            "per_wav_mean_hz": 3.965802,
+            "within_1_hz": 58
+          }
+        }
+      },
+      "60": {
+        "n": 62,
+        "files": 4,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.001977,
+            "mean_hz": 1.166635,
+            "p95_hz": 12.998299,
+            "per_wav_mean_hz": 8.298621,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.001893,
+            "mean_hz": 0.815967,
+            "p95_hz": 9.972574,
+            "per_wav_mean_hz": 5.955726,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.003113,
+            "mean_hz": 1.771068,
+            "p95_hz": 5.629849,
+            "per_wav_mean_hz": 10.11235,
+            "within_1_hz": 58
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00209,
+            "mean_hz": 0.816551,
+            "p95_hz": 9.943307,
+            "per_wav_mean_hz": 5.953115,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.003241,
+            "mean_hz": 1.770762,
+            "p95_hz": 5.659166,
+            "per_wav_mean_hz": 10.115109,
+            "within_1_hz": 58
+          }
+        }
+      },
+      "120": {
+        "n": 62,
+        "files": 4,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.001977,
+            "mean_hz": 1.166635,
+            "p95_hz": 12.998299,
+            "per_wav_mean_hz": 8.298621,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.001978,
+            "mean_hz": 0.818805,
+            "p95_hz": 10.142218,
+            "per_wav_mean_hz": 5.999937,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.003067,
+            "mean_hz": 1.712447,
+            "p95_hz": 18.152486,
+            "per_wav_mean_hz": 12.006633,
+            "within_1_hz": 58
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00209,
+            "mean_hz": 0.816551,
+            "p95_hz": 9.943307,
+            "per_wav_mean_hz": 5.953115,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.002827,
+            "mean_hz": 1.714768,
+            "p95_hz": 18.351567,
+            "per_wav_mean_hz": 12.053491,
+            "within_1_hz": 58
+          }
+        }
+      }
+    },
+    "BEGENT_SYS001": {},
+    "BEHASS_SYS001": {
+      "5": {
+        "n": 30,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.00527,
+            "mean_hz": 0.337057,
+            "p95_hz": 2.638024,
+            "per_wav_mean_hz": 0.179587,
+            "within_1_hz": 27
+          },
+          "old_calibrator": {
+            "median_hz": 0.005184,
+            "mean_hz": 0.337428,
+            "p95_hz": 2.637309,
+            "per_wav_mean_hz": 0.180042,
+            "within_1_hz": 27
+          },
+          "old_beacon": {
+            "median_hz": 0.006387,
+            "mean_hz": 0.604532,
+            "p95_hz": 4.08099,
+            "per_wav_mean_hz": 0.316566,
+            "within_1_hz": 25
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00624,
+            "mean_hz": 0.337365,
+            "p95_hz": 2.639164,
+            "per_wav_mean_hz": 0.17968,
+            "within_1_hz": 27
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.007533,
+            "mean_hz": 0.604366,
+            "p95_hz": 4.075489,
+            "per_wav_mean_hz": 0.31681,
+            "within_1_hz": 25
+          }
+        }
+      },
+      "30": {
+        "n": 30,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.00527,
+            "mean_hz": 0.337057,
+            "p95_hz": 2.638024,
+            "per_wav_mean_hz": 0.179587,
+            "within_1_hz": 27
+          },
+          "old_calibrator": {
+            "median_hz": 0.00567,
+            "mean_hz": 0.337928,
+            "p95_hz": 2.638247,
+            "per_wav_mean_hz": 0.180918,
+            "within_1_hz": 27
+          },
+          "old_beacon": {
+            "median_hz": 0.007531,
+            "mean_hz": 0.659972,
+            "p95_hz": 4.081625,
+            "per_wav_mean_hz": 0.343848,
+            "within_1_hz": 24
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00624,
+            "mean_hz": 0.337365,
+            "p95_hz": 2.639164,
+            "per_wav_mean_hz": 0.17968,
+            "within_1_hz": 27
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.007374,
+            "mean_hz": 0.659652,
+            "p95_hz": 4.078596,
+            "per_wav_mean_hz": 0.344629,
+            "within_1_hz": 24
+          }
+        }
+      },
+      "60": {
+        "n": 30,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.00527,
+            "mean_hz": 0.337057,
+            "p95_hz": 2.638024,
+            "per_wav_mean_hz": 0.179587,
+            "within_1_hz": 27
+          },
+          "old_calibrator": {
+            "median_hz": 0.004979,
+            "mean_hz": 0.3373,
+            "p95_hz": 2.640337,
+            "per_wav_mean_hz": 0.177993,
+            "within_1_hz": 27
+          },
+          "old_beacon": {
+            "median_hz": 0.012746,
+            "mean_hz": 0.70381,
+            "p95_hz": 3.196355,
+            "per_wav_mean_hz": 0.372751,
+            "within_1_hz": 23
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00624,
+            "mean_hz": 0.337365,
+            "p95_hz": 2.639164,
+            "per_wav_mean_hz": 0.17968,
+            "within_1_hz": 27
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.01195,
+            "mean_hz": 0.703595,
+            "p95_hz": 3.190176,
+            "per_wav_mean_hz": 0.374292,
+            "within_1_hz": 23
+          }
+        }
+      },
+      "120": {
+        "n": 30,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.00527,
+            "mean_hz": 0.337057,
+            "p95_hz": 2.638024,
+            "per_wav_mean_hz": 0.179587,
+            "within_1_hz": 27
+          },
+          "old_calibrator": {
+            "median_hz": 0.005965,
+            "mean_hz": 0.33704,
+            "p95_hz": 2.636039,
+            "per_wav_mean_hz": 0.176884,
+            "within_1_hz": 27
+          },
+          "old_beacon": {
+            "median_hz": 0.013957,
+            "mean_hz": 0.601602,
+            "p95_hz": 3.203246,
+            "per_wav_mean_hz": 0.313448,
+            "within_1_hz": 24
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.00624,
+            "mean_hz": 0.337365,
+            "p95_hz": 2.639164,
+            "per_wav_mean_hz": 0.17968,
+            "within_1_hz": 27
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.013015,
+            "mean_hz": 0.602153,
+            "p95_hz": 3.201211,
+            "per_wav_mean_hz": 0.316361,
+            "within_1_hz": 24
+          }
+        }
+      }
+    },
+    "BEHUMA_SYS001": {
+      "5": {
+        "n": 290,
+        "files": 10,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.140219,
+            "mean_hz": 4.997542,
+            "p95_hz": 5.146125,
+            "per_wav_mean_hz": 4.997542,
+            "within_1_hz": 1
+          },
+          "old_calibrator": {
+            "median_hz": 0.010692,
+            "mean_hz": 0.321971,
+            "p95_hz": 1.686098,
+            "per_wav_mean_hz": 0.321971,
+            "within_1_hz": 254
+          },
+          "old_beacon": {
+            "median_hz": 0.00201,
+            "mean_hz": 0.185435,
+            "p95_hz": 0.059249,
+            "per_wav_mean_hz": 0.185435,
+            "within_1_hz": 280
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.010785,
+            "mean_hz": 0.321981,
+            "p95_hz": 1.686533,
+            "per_wav_mean_hz": 0.321981,
+            "within_1_hz": 254
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.002859,
+            "mean_hz": 0.18623,
+            "p95_hz": 0.062554,
+            "per_wav_mean_hz": 0.18623,
+            "within_1_hz": 280
+          }
+        }
+      },
+      "30": {
+        "n": 290,
+        "files": 10,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.140219,
+            "mean_hz": 4.997542,
+            "p95_hz": 5.146125,
+            "per_wav_mean_hz": 4.997542,
+            "within_1_hz": 1
+          },
+          "old_calibrator": {
+            "median_hz": 0.010824,
+            "mean_hz": 0.321886,
+            "p95_hz": 1.684062,
+            "per_wav_mean_hz": 0.321886,
+            "within_1_hz": 254
+          },
+          "old_beacon": {
+            "median_hz": 0.001975,
+            "mean_hz": 0.328686,
+            "p95_hz": 0.43976,
+            "per_wav_mean_hz": 0.328686,
+            "within_1_hz": 278
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.010785,
+            "mean_hz": 0.321981,
+            "p95_hz": 1.686533,
+            "per_wav_mean_hz": 0.321981,
+            "within_1_hz": 254
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.00284,
+            "mean_hz": 0.329268,
+            "p95_hz": 0.436465,
+            "per_wav_mean_hz": 0.329268,
+            "within_1_hz": 278
+          }
+        }
+      },
+      "60": {
+        "n": 290,
+        "files": 10,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.140219,
+            "mean_hz": 4.997542,
+            "p95_hz": 5.146125,
+            "per_wav_mean_hz": 4.997542,
+            "within_1_hz": 1
+          },
+          "old_calibrator": {
+            "median_hz": 0.011007,
+            "mean_hz": 0.321916,
+            "p95_hz": 1.679438,
+            "per_wav_mean_hz": 0.321916,
+            "within_1_hz": 254
+          },
+          "old_beacon": {
+            "median_hz": 0.002442,
+            "mean_hz": 0.383886,
+            "p95_hz": 1.697234,
+            "per_wav_mean_hz": 0.383886,
+            "within_1_hz": 274
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.010785,
+            "mean_hz": 0.321981,
+            "p95_hz": 1.686533,
+            "per_wav_mean_hz": 0.321981,
+            "within_1_hz": 254
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.002928,
+            "mean_hz": 0.384371,
+            "p95_hz": 1.700939,
+            "per_wav_mean_hz": 0.384371,
+            "within_1_hz": 274
+          }
+        }
+      },
+      "120": {
+        "n": 290,
+        "files": 10,
+        "by_method": {
+          "nominal": {
+            "median_hz": 5.140219,
+            "mean_hz": 4.997542,
+            "p95_hz": 5.146125,
+            "per_wav_mean_hz": 4.997542,
+            "within_1_hz": 1
+          },
+          "old_calibrator": {
+            "median_hz": 0.010863,
+            "mean_hz": 0.321867,
+            "p95_hz": 1.683635,
+            "per_wav_mean_hz": 0.321867,
+            "within_1_hz": 254
+          },
+          "old_beacon": {
+            "median_hz": 0.002651,
+            "mean_hz": 0.253233,
+            "p95_hz": 0.527873,
+            "per_wav_mean_hz": 0.253233,
+            "within_1_hz": 281
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.010785,
+            "mean_hz": 0.321981,
+            "p95_hz": 1.686533,
+            "per_wav_mean_hz": 0.321981,
+            "within_1_hz": 254
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.003491,
+            "mean_hz": 0.253743,
+            "p95_hz": 0.527511,
+            "per_wav_mean_hz": 0.253743,
+            "within_1_hz": 281
+          }
+        }
+      }
+    },
+    "BELEUV_SYS001": {
+      "5": {
+        "n": 58,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.002454,
+            "mean_hz": 0.018936,
+            "p95_hz": 0.010428,
+            "per_wav_mean_hz": 0.018936,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.002751,
+            "mean_hz": 0.019127,
+            "p95_hz": 0.010481,
+            "per_wav_mean_hz": 0.019127,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.004722,
+            "mean_hz": 0.036218,
+            "p95_hz": 0.03676,
+            "per_wav_mean_hz": 0.036218,
+            "within_1_hz": 58
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.003103,
+            "mean_hz": 0.019302,
+            "p95_hz": 0.011491,
+            "per_wav_mean_hz": 0.019302,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.00548,
+            "mean_hz": 0.03672,
+            "p95_hz": 0.036035,
+            "per_wav_mean_hz": 0.03672,
+            "within_1_hz": 58
+          }
+        }
+      },
+      "30": {
+        "n": 58,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.002454,
+            "mean_hz": 0.018936,
+            "p95_hz": 0.010428,
+            "per_wav_mean_hz": 0.018936,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.002895,
+            "mean_hz": 0.019085,
+            "p95_hz": 0.010415,
+            "per_wav_mean_hz": 0.019085,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.004159,
+            "mean_hz": 0.035625,
+            "p95_hz": 0.036001,
+            "per_wav_mean_hz": 0.035625,
+            "within_1_hz": 58
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.003103,
+            "mean_hz": 0.019302,
+            "p95_hz": 0.011491,
+            "per_wav_mean_hz": 0.019302,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.004559,
+            "mean_hz": 0.035823,
+            "p95_hz": 0.035943,
+            "per_wav_mean_hz": 0.035823,
+            "within_1_hz": 58
+          }
+        }
+      },
+      "60": {
+        "n": 58,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.002454,
+            "mean_hz": 0.018936,
+            "p95_hz": 0.010428,
+            "per_wav_mean_hz": 0.018936,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.002757,
+            "mean_hz": 0.018961,
+            "p95_hz": 0.01017,
+            "per_wav_mean_hz": 0.018961,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.004793,
+            "mean_hz": 0.137848,
+            "p95_hz": 0.895994,
+            "per_wav_mean_hz": 0.137848,
+            "within_1_hz": 55
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.003103,
+            "mean_hz": 0.019302,
+            "p95_hz": 0.011491,
+            "per_wav_mean_hz": 0.019302,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.004091,
+            "mean_hz": 0.138044,
+            "p95_hz": 0.896017,
+            "per_wav_mean_hz": 0.138044,
+            "within_1_hz": 55
+          }
+        }
+      },
+      "120": {
+        "n": 58,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 0.002454,
+            "mean_hz": 0.018936,
+            "p95_hz": 0.010428,
+            "per_wav_mean_hz": 0.018936,
+            "within_1_hz": 58
+          },
+          "old_calibrator": {
+            "median_hz": 0.003053,
+            "mean_hz": 0.019259,
+            "p95_hz": 0.010901,
+            "per_wav_mean_hz": 0.019259,
+            "within_1_hz": 58
+          },
+          "old_beacon": {
+            "median_hz": 0.005272,
+            "mean_hz": 0.213386,
+            "p95_hz": 1.607519,
+            "per_wav_mean_hz": 0.213386,
+            "within_1_hz": 53
+          },
+          "fresh_calibrator": {
+            "median_hz": 0.003103,
+            "mean_hz": 0.019302,
+            "p95_hz": 0.011491,
+            "per_wav_mean_hz": 0.019302,
+            "within_1_hz": 58
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.005638,
+            "mean_hz": 0.213701,
+            "p95_hz": 1.60609,
+            "per_wav_mean_hz": 0.213701,
+            "within_1_hz": 53
+          }
+        }
+      }
+    },
+    "BELIEG_SYS001": {
+      "5": {
+        "n": 31,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 2.11062,
+            "mean_hz": 2.990421,
+            "p95_hz": 9.372775,
+            "per_wav_mean_hz": 1.599556,
+            "within_1_hz": 14
+          },
+          "old_calibrator": {
+            "median_hz": 2.110529,
+            "mean_hz": 2.990385,
+            "p95_hz": 9.372735,
+            "per_wav_mean_hz": 1.599731,
+            "within_1_hz": 14
+          },
+          "old_beacon": {
+            "median_hz": 0.30732,
+            "mean_hz": 1.493614,
+            "p95_hz": 9.6109,
+            "per_wav_mean_hz": 0.799633,
+            "within_1_hz": 25
+          },
+          "fresh_calibrator": {
+            "median_hz": 2.110559,
+            "mean_hz": 2.990371,
+            "p95_hz": 9.372763,
+            "per_wav_mean_hz": 1.599521,
+            "within_1_hz": 14
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 0.307383,
+            "mean_hz": 1.493628,
+            "p95_hz": 9.611002,
+            "per_wav_mean_hz": 0.799827,
+            "within_1_hz": 25
+          }
+        }
+      },
+      "30": {
+        "n": 31,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 2.11062,
+            "mean_hz": 2.990421,
+            "p95_hz": 9.372775,
+            "per_wav_mean_hz": 1.599556,
+            "within_1_hz": 14
+          },
+          "old_calibrator": {
+            "median_hz": 2.110331,
+            "mean_hz": 2.990388,
+            "p95_hz": 9.372693,
+            "per_wav_mean_hz": 1.599597,
+            "within_1_hz": 14
+          },
+          "old_beacon": {
+            "median_hz": 2.130463,
+            "mean_hz": 3.973552,
+            "p95_hz": 11.561944,
+            "per_wav_mean_hz": 2.127445,
+            "within_1_hz": 9
+          },
+          "fresh_calibrator": {
+            "median_hz": 2.110559,
+            "mean_hz": 2.990371,
+            "p95_hz": 9.372763,
+            "per_wav_mean_hz": 1.599521,
+            "within_1_hz": 14
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 2.130449,
+            "mean_hz": 3.973451,
+            "p95_hz": 11.561782,
+            "per_wav_mean_hz": 2.127041,
+            "within_1_hz": 9
+          }
+        }
+      },
+      "60": {
+        "n": 31,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 2.11062,
+            "mean_hz": 2.990421,
+            "p95_hz": 9.372775,
+            "per_wav_mean_hz": 1.599556,
+            "within_1_hz": 14
+          },
+          "old_calibrator": {
+            "median_hz": 2.110893,
+            "mean_hz": 2.990378,
+            "p95_hz": 9.372556,
+            "per_wav_mean_hz": 1.599515,
+            "within_1_hz": 14
+          },
+          "old_beacon": {
+            "median_hz": 5.080863,
+            "mean_hz": 5.255213,
+            "p95_hz": 9.372824,
+            "per_wav_mean_hz": 2.822576,
+            "within_1_hz": 2
+          },
+          "fresh_calibrator": {
+            "median_hz": 2.110559,
+            "mean_hz": 2.990371,
+            "p95_hz": 9.372763,
+            "per_wav_mean_hz": 1.599521,
+            "within_1_hz": 14
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 5.080398,
+            "mean_hz": 5.255113,
+            "p95_hz": 9.3727,
+            "per_wav_mean_hz": 2.822334,
+            "within_1_hz": 2
+          }
+        }
+      },
+      "120": {
+        "n": 31,
+        "files": 2,
+        "by_method": {
+          "nominal": {
+            "median_hz": 2.11062,
+            "mean_hz": 2.990421,
+            "p95_hz": 9.372775,
+            "per_wav_mean_hz": 1.599556,
+            "within_1_hz": 14
+          },
+          "old_calibrator": {
+            "median_hz": 2.110065,
+            "mean_hz": 2.990407,
+            "p95_hz": 9.372902,
+            "per_wav_mean_hz": 1.5995,
+            "within_1_hz": 14
+          },
+          "old_beacon": {
+            "median_hz": 3.127174,
+            "mean_hz": 4.602547,
+            "p95_hz": 10.726938,
+            "per_wav_mean_hz": 2.464092,
+            "within_1_hz": 8
+          },
+          "fresh_calibrator": {
+            "median_hz": 2.110559,
+            "mean_hz": 2.990371,
+            "p95_hz": 9.372763,
+            "per_wav_mean_hz": 1.599521,
+            "within_1_hz": 14
+          },
+          "fresh_plus_old_bias": {
+            "median_hz": 3.127097,
+            "mean_hz": 4.602442,
+            "p95_hz": 10.726857,
+            "per_wav_mean_hz": 2.46415,
+            "within_1_hz": 8
+          }
+        }
+      }
+    }
+  }
+}

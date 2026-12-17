@@ -1,0 +1,1266 @@
+{
+  "data_sha256": "c657ee8635275145b11c9e4ed3b4647b876f8acb638e61e7b1a6a18f27e0472a",
+  "folds": [
+    {
+      "groups": {
+        "0": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              43,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 43
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              43,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 43
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              43,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 43
+          },
+          "keep_old_bits": [
+            43,
+            64
+          ],
+          "n": 66,
+          "observed_net": 0,
+          "old": 43,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              43,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 43
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "1": {
+          "always_marginal": {
+            "accept": 3,
+            "bits": [
+              3,
+              1
+            ],
+            "harm": 1,
+            "help": 1,
+            "panel": 1
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              1,
+              2
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 1
+          },
+          "joint_pair_gate": {
+            "accept": 1,
+            "bits": [
+              2,
+              2
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 1
+          },
+          "keep_old_bits": [
+            1,
+            2
+          ],
+          "n": 3,
+          "observed_net": 0,
+          "old": 1,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              1,
+              2
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 1
+          },
+          "possible_ambiguous": 3,
+          "predicted_net_num": 2
+        },
+        "2": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              0,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              0,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              0,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "keep_old_bits": [
+            0,
+            0
+          ],
+          "n": 0,
+          "observed_net": 0,
+          "old": 0,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              0,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "ALL": {
+          "always_marginal": {
+            "accept": 3,
+            "bits": [
+              46,
+              65
+            ],
+            "harm": 1,
+            "help": 1,
+            "panel": 44
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              44,
+              66
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "joint_pair_gate": {
+            "accept": 1,
+            "bits": [
+              45,
+              66
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "keep_old_bits": [
+            44,
+            66
+          ],
+          "n": 69,
+          "observed_net": 0,
+          "old": 44,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              44,
+              66
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "possible_ambiguous": 3,
+          "predicted_net_num": 2
+        }
+      },
+      "held": 1,
+      "n": 69,
+      "sham_groups": {
+        "0": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              41,
+              61
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 41
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              41,
+              61
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 41
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              41,
+              61
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 41
+          },
+          "keep_old_bits": [
+            41,
+            61
+          ],
+          "n": 63,
+          "observed_net": 0,
+          "old": 41,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              41,
+              61
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 41
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "1": {
+          "always_marginal": {
+            "accept": 4,
+            "bits": [
+              4,
+              0
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 0
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              3,
+              3
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 3
+          },
+          "joint_pair_gate": {
+            "accept": 1,
+            "bits": [
+              4,
+              3
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 3
+          },
+          "keep_old_bits": [
+            3,
+            3
+          ],
+          "n": 4,
+          "observed_net": -3,
+          "old": 3,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              3,
+              3
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 3
+          },
+          "possible_ambiguous": 4,
+          "predicted_net_num": 3
+        },
+        "2": {
+          "always_marginal": {
+            "accept": 2,
+            "bits": [
+              2,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "interval_gate": {
+            "accept": 2,
+            "bits": [
+              2,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "joint_pair_gate": {
+            "accept": 2,
+            "bits": [
+              2,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "keep_old_bits": [
+            0,
+            2
+          ],
+          "n": 2,
+          "observed_net": 0,
+          "old": 0,
+          "one_flip_keep": {
+            "accept": 2,
+            "bits": [
+              2,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 2
+        },
+        "ALL": {
+          "always_marginal": {
+            "accept": 6,
+            "bits": [
+              47,
+              61
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 41
+          },
+          "interval_gate": {
+            "accept": 2,
+            "bits": [
+              46,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "joint_pair_gate": {
+            "accept": 3,
+            "bits": [
+              47,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "keep_old_bits": [
+            44,
+            66
+          ],
+          "n": 69,
+          "observed_net": -3,
+          "old": 44,
+          "one_flip_keep": {
+            "accept": 2,
+            "bits": [
+              46,
+              64
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "possible_ambiguous": 4,
+          "predicted_net_num": 5
+        }
+      },
+      "threshold": [
+        -0.07582143749999999,
+        -0.06250068749999999
+      ]
+    },
+    {
+      "groups": {
+        "0": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              77,
+              74
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 65
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              77,
+              74
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 65
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              77,
+              74
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 65
+          },
+          "keep_old_bits": [
+            77,
+            74
+          ],
+          "n": 88,
+          "observed_net": 0,
+          "old": 65,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              77,
+              74
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 65
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "1": {
+          "always_marginal": {
+            "accept": 9,
+            "bits": [
+              6,
+              8
+            ],
+            "harm": 1,
+            "help": 6,
+            "panel": 6
+          },
+          "interval_gate": {
+            "accept": 1,
+            "bits": [
+              5,
+              5
+            ],
+            "harm": 0,
+            "help": 1,
+            "panel": 2
+          },
+          "joint_pair_gate": {
+            "accept": 6,
+            "bits": [
+              5,
+              8
+            ],
+            "harm": 0,
+            "help": 4,
+            "panel": 5
+          },
+          "keep_old_bits": [
+            5,
+            4
+          ],
+          "n": 9,
+          "observed_net": 5,
+          "old": 1,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              5,
+              4
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 1
+          },
+          "possible_ambiguous": 7,
+          "predicted_net_num": 16
+        },
+        "2": {
+          "always_marginal": {
+            "accept": 9,
+            "bits": [
+              4,
+              4
+            ],
+            "harm": 4,
+            "help": 3,
+            "panel": 3
+          },
+          "interval_gate": {
+            "accept": 9,
+            "bits": [
+              4,
+              4
+            ],
+            "harm": 4,
+            "help": 3,
+            "panel": 3
+          },
+          "joint_pair_gate": {
+            "accept": 9,
+            "bits": [
+              4,
+              4
+            ],
+            "harm": 4,
+            "help": 3,
+            "panel": 3
+          },
+          "keep_old_bits": [
+            5,
+            5
+          ],
+          "n": 9,
+          "observed_net": -1,
+          "old": 4,
+          "one_flip_keep": {
+            "accept": 9,
+            "bits": [
+              4,
+              4
+            ],
+            "harm": 4,
+            "help": 3,
+            "panel": 3
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 32
+        },
+        "ALL": {
+          "always_marginal": {
+            "accept": 18,
+            "bits": [
+              87,
+              86
+            ],
+            "harm": 5,
+            "help": 9,
+            "panel": 74
+          },
+          "interval_gate": {
+            "accept": 10,
+            "bits": [
+              86,
+              83
+            ],
+            "harm": 4,
+            "help": 4,
+            "panel": 70
+          },
+          "joint_pair_gate": {
+            "accept": 15,
+            "bits": [
+              86,
+              86
+            ],
+            "harm": 4,
+            "help": 7,
+            "panel": 73
+          },
+          "keep_old_bits": [
+            87,
+            83
+          ],
+          "n": 106,
+          "observed_net": 4,
+          "old": 70,
+          "one_flip_keep": {
+            "accept": 9,
+            "bits": [
+              86,
+              82
+            ],
+            "harm": 4,
+            "help": 3,
+            "panel": 69
+          },
+          "possible_ambiguous": 7,
+          "predicted_net_num": 48
+        }
+      },
+      "held": 2,
+      "n": 106,
+      "sham_groups": {
+        "0": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              52,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              52,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              52,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "keep_old_bits": [
+            52,
+            50
+          ],
+          "n": 62,
+          "observed_net": 0,
+          "old": 44,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              52,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 44
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "1": {
+          "always_marginal": {
+            "accept": 32,
+            "bits": [
+              9,
+              19
+            ],
+            "harm": 18,
+            "help": 4,
+            "panel": 4
+          },
+          "interval_gate": {
+            "accept": 5,
+            "bits": [
+              21,
+              24
+            ],
+            "harm": 3,
+            "help": 1,
+            "panel": 16
+          },
+          "joint_pair_gate": {
+            "accept": 15,
+            "bits": [
+              19,
+              22
+            ],
+            "harm": 6,
+            "help": 3,
+            "panel": 15
+          },
+          "keep_old_bits": [
+            25,
+            23
+          ],
+          "n": 32,
+          "observed_net": -14,
+          "old": 18,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              25,
+              23
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 18
+          },
+          "possible_ambiguous": 26,
+          "predicted_net_num": 28
+        },
+        "2": {
+          "always_marginal": {
+            "accept": 12,
+            "bits": [
+              2,
+              2
+            ],
+            "harm": 8,
+            "help": 0,
+            "panel": 0
+          },
+          "interval_gate": {
+            "accept": 12,
+            "bits": [
+              2,
+              2
+            ],
+            "harm": 8,
+            "help": 0,
+            "panel": 0
+          },
+          "joint_pair_gate": {
+            "accept": 12,
+            "bits": [
+              2,
+              2
+            ],
+            "harm": 8,
+            "help": 0,
+            "panel": 0
+          },
+          "keep_old_bits": [
+            10,
+            10
+          ],
+          "n": 12,
+          "observed_net": -8,
+          "old": 8,
+          "one_flip_keep": {
+            "accept": 12,
+            "bits": [
+              2,
+              2
+            ],
+            "harm": 8,
+            "help": 0,
+            "panel": 0
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 76
+        },
+        "ALL": {
+          "always_marginal": {
+            "accept": 44,
+            "bits": [
+              63,
+              71
+            ],
+            "harm": 26,
+            "help": 4,
+            "panel": 48
+          },
+          "interval_gate": {
+            "accept": 17,
+            "bits": [
+              75,
+              76
+            ],
+            "harm": 11,
+            "help": 1,
+            "panel": 60
+          },
+          "joint_pair_gate": {
+            "accept": 27,
+            "bits": [
+              73,
+              74
+            ],
+            "harm": 14,
+            "help": 3,
+            "panel": 59
+          },
+          "keep_old_bits": [
+            87,
+            83
+          ],
+          "n": 106,
+          "observed_net": -22,
+          "old": 70,
+          "one_flip_keep": {
+            "accept": 12,
+            "bits": [
+              79,
+              75
+            ],
+            "harm": 8,
+            "help": 0,
+            "panel": 62
+          },
+          "possible_ambiguous": 26,
+          "predicted_net_num": 104
+        }
+      },
+      "threshold": [
+        -0.09523625,
+        -0.021275375000000016
+      ]
+    },
+    {
+      "groups": {
+        "0": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              82,
+              76
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 67
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              82,
+              76
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 67
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              82,
+              76
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 67
+          },
+          "keep_old_bits": [
+            82,
+            76
+          ],
+          "n": 93,
+          "observed_net": 0,
+          "old": 67,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              82,
+              76
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 67
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "1": {
+          "always_marginal": {
+            "accept": 10,
+            "bits": [
+              5,
+              4
+            ],
+            "harm": 1,
+            "help": 3,
+            "panel": 3
+          },
+          "interval_gate": {
+            "accept": 1,
+            "bits": [
+              7,
+              3
+            ],
+            "harm": 0,
+            "help": 1,
+            "panel": 2
+          },
+          "joint_pair_gate": {
+            "accept": 6,
+            "bits": [
+              7,
+              4
+            ],
+            "harm": 0,
+            "help": 3,
+            "panel": 4
+          },
+          "keep_old_bits": [
+            7,
+            2
+          ],
+          "n": 10,
+          "observed_net": 2,
+          "old": 1,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              7,
+              2
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 1
+          },
+          "possible_ambiguous": 9,
+          "predicted_net_num": 23
+        },
+        "2": {
+          "always_marginal": {
+            "accept": 1,
+            "bits": [
+              1,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "interval_gate": {
+            "accept": 1,
+            "bits": [
+              1,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "joint_pair_gate": {
+            "accept": 1,
+            "bits": [
+              1,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "keep_old_bits": [
+            0,
+            1
+          ],
+          "n": 1,
+          "observed_net": 0,
+          "old": 0,
+          "one_flip_keep": {
+            "accept": 1,
+            "bits": [
+              1,
+              0
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 0
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 2
+        },
+        "ALL": {
+          "always_marginal": {
+            "accept": 11,
+            "bits": [
+              88,
+              80
+            ],
+            "harm": 1,
+            "help": 3,
+            "panel": 70
+          },
+          "interval_gate": {
+            "accept": 2,
+            "bits": [
+              90,
+              79
+            ],
+            "harm": 0,
+            "help": 1,
+            "panel": 69
+          },
+          "joint_pair_gate": {
+            "accept": 7,
+            "bits": [
+              90,
+              80
+            ],
+            "harm": 0,
+            "help": 3,
+            "panel": 71
+          },
+          "keep_old_bits": [
+            89,
+            79
+          ],
+          "n": 104,
+          "observed_net": 2,
+          "old": 68,
+          "one_flip_keep": {
+            "accept": 1,
+            "bits": [
+              90,
+              78
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 68
+          },
+          "possible_ambiguous": 9,
+          "predicted_net_num": 25
+        }
+      },
+      "held": 3,
+      "n": 104,
+      "sham_groups": {
+        "0": {
+          "always_marginal": {
+            "accept": 0,
+            "bits": [
+              61,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 47
+          },
+          "interval_gate": {
+            "accept": 0,
+            "bits": [
+              61,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 47
+          },
+          "joint_pair_gate": {
+            "accept": 0,
+            "bits": [
+              61,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 47
+          },
+          "keep_old_bits": [
+            61,
+            50
+          ],
+          "n": 65,
+          "observed_net": 0,
+          "old": 47,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              61,
+              50
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 47
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 0
+        },
+        "1": {
+          "always_marginal": {
+            "accept": 34,
+            "bits": [
+              8,
+              21
+            ],
+            "harm": 18,
+            "help": 4,
+            "panel": 4
+          },
+          "interval_gate": {
+            "accept": 1,
+            "bits": [
+              24,
+              24
+            ],
+            "harm": 1,
+            "help": 0,
+            "panel": 17
+          },
+          "joint_pair_gate": {
+            "accept": 10,
+            "bits": [
+              22,
+              25
+            ],
+            "harm": 2,
+            "help": 3,
+            "panel": 19
+          },
+          "keep_old_bits": [
+            24,
+            25
+          ],
+          "n": 34,
+          "observed_net": -14,
+          "old": 18,
+          "one_flip_keep": {
+            "accept": 0,
+            "bits": [
+              24,
+              25
+            ],
+            "harm": 0,
+            "help": 0,
+            "panel": 18
+          },
+          "possible_ambiguous": 32,
+          "predicted_net_num": -5
+        },
+        "2": {
+          "always_marginal": {
+            "accept": 5,
+            "bits": [
+              1,
+              1
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 0
+          },
+          "interval_gate": {
+            "accept": 5,
+            "bits": [
+              1,
+              1
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 0
+          },
+          "joint_pair_gate": {
+            "accept": 5,
+            "bits": [
+              1,
+              1
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 0
+          },
+          "keep_old_bits": [
+            4,
+            4
+          ],
+          "n": 5,
+          "observed_net": -3,
+          "old": 3,
+          "one_flip_keep": {
+            "accept": 5,
+            "bits": [
+              1,
+              1
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 0
+          },
+          "possible_ambiguous": 0,
+          "predicted_net_num": 13
+        },
+        "ALL": {
+          "always_marginal": {
+            "accept": 39,
+            "bits": [
+              70,
+              72
+            ],
+            "harm": 21,
+            "help": 4,
+            "panel": 51
+          },
+          "interval_gate": {
+            "accept": 6,
+            "bits": [
+              86,
+              75
+            ],
+            "harm": 4,
+            "help": 0,
+            "panel": 64
+          },
+          "joint_pair_gate": {
+            "accept": 15,
+            "bits": [
+              84,
+              76
+            ],
+            "harm": 5,
+            "help": 3,
+            "panel": 66
+          },
+          "keep_old_bits": [
+            89,
+            79
+          ],
+          "n": 104,
+          "observed_net": -17,
+          "old": 68,
+          "one_flip_keep": {
+            "accept": 5,
+            "bits": [
+              86,
+              76
+            ],
+            "harm": 3,
+            "help": 0,
+            "panel": 65
+          },
+          "possible_ambiguous": 32,
+          "predicted_net_num": 8
+        }
+      },
+      "threshold": [
+        -0.1306815,
+        0.02380750000000001
+      ]
+    }
+  ],
+  "neighbors": 15
+}
