@@ -1,0 +1,1 @@
+PASS: unchanged reader, mirrored validation, receipt trust, and unselected-arm blind boundary.

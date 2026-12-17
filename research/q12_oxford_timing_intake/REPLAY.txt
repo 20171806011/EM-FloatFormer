@@ -1,0 +1,4 @@
+NO_GO_PHYSICAL label_independent_radar_free, old_vs_new_timing_independent_bound, label_motion_uncertainty_envelope, trajectory_independent_of_train_hold_graph, whole_traversal_prelocked
+Original-valid byte tests: 256 uint8 values and 6 invalid types/values.
+Conditional scale change only: relative = 1/72 of 4.32 cm scale; 3000 equal spacings = 9/5 m difference.
+No recording, held value, benchmark score or synchronization simulation was generated.

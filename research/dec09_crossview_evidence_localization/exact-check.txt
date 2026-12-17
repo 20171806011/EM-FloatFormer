@@ -1,0 +1,5 @@
+Exact unit-circle transfer pairs / matched original complex reports: 31
+Equal-power complex input pairs with both power reports equal: 33759
+Unrestricted complex pairs with exact imbalance gap and conserved power: 2511
+Strict indexed causal labels, diverse lawful phase-preserving edits: 1674
+Synthetic gap 21/125; noise radius 21/250 gives common report 1/2.

@@ -1,0 +1,163 @@
+{
+  "finite_encode_query": {
+    "covered_physical_reads": 1536,
+    "covered_query_noise_cases": 1536,
+    "distinct_states": 257,
+    "encoded_states_per_word": [
+      128,
+      0,
+      128,
+      1
+    ],
+    "exception_word": 3,
+    "max_covered_absolute_error_over_r": "0.0312500000",
+    "public_translate_count": 3,
+    "r": "2^-88"
+  },
+  "fixed_menu_upper_exponents": {
+    "2": "7/8",
+    "3": "15/16",
+    "4": "23/24",
+    "5": "31/32",
+    "6": "39/40",
+    "7": "47/48",
+    "8": "55/56",
+    "9": "63/64"
+  },
+  "integer_crt": [
+    {
+      "minimum_gaps": [
+        3,
+        5
+      ],
+      "radices": [
+        3,
+        5
+      ],
+      "tuples": 15
+    },
+    {
+      "minimum_gaps": [
+        5,
+        7,
+        11
+      ],
+      "radices": [
+        5,
+        7,
+        11
+      ],
+      "tuples": 385
+    },
+    {
+      "minimum_gaps": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "radices": [
+        5,
+        7,
+        11,
+        13
+      ],
+      "tuples": 5005
+    },
+    {
+      "minimum_gaps": [
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "radices": [
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "tuples": 323323
+    }
+  ],
+  "integer_triple": [
+    {
+      "minimum_gaps": [
+        17,
+        2,
+        15
+      ],
+      "radices": [
+        2,
+        2,
+        2
+      ],
+      "tuples": 8
+    },
+    {
+      "minimum_gaps": [
+        2,
+        2,
+        2
+      ],
+      "radices": [
+        4,
+        4,
+        4
+      ],
+      "tuples": 64
+    },
+    {
+      "minimum_gaps": [
+        2,
+        2,
+        2
+      ],
+      "radices": [
+        8,
+        8,
+        8
+      ],
+      "tuples": 512
+    },
+    {
+      "minimum_gaps": [
+        2,
+        2,
+        2
+      ],
+      "radices": [
+        15,
+        15,
+        15
+      ],
+      "tuples": 3375
+    }
+  ],
+  "physical_read": [
+    {
+      "K": 4,
+      "decoded_cases": 19152,
+      "max_absolute_error_over_r": "0.1249999923",
+      "r": "2^-88",
+      "v_wrap_signs": [
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "K": 8,
+      "decoded_cases": 94192,
+      "max_absolute_error_over_r": "0.1249999980",
+      "r": "2^-96",
+      "v_wrap_signs": [
+        -1,
+        0,
+        1
+      ]
+    }
+  ]
+}

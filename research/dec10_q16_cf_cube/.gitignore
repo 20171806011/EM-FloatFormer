@@ -1,0 +1,4 @@
+/raw/
+/.lake/
+*.olean
+__pycache__/

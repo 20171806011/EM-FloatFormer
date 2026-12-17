@@ -1,0 +1,108 @@
+{
+  "all_single_cause_centers": {
+    "A/new/-1": {
+      "episode": "0",
+      "receiver_A": "1/8",
+      "shared": "-1/8"
+    },
+    "A/new/0": {
+      "episode": "0",
+      "receiver_A": "1/8",
+      "shared": "0"
+    },
+    "A/new/1": {
+      "episode": "0",
+      "receiver_A": "1/8",
+      "shared": "1/8"
+    },
+    "A/old/-1": {
+      "episode": "1/8",
+      "receiver_A": "1/8",
+      "shared": "-1/8"
+    },
+    "A/old/0": {
+      "episode": "1/8",
+      "receiver_A": "1/8",
+      "shared": "0"
+    },
+    "A/old/1": {
+      "episode": "1/8",
+      "receiver_A": "1/8",
+      "shared": "1/8"
+    },
+    "B/new/-1": {
+      "episode": "0",
+      "receiver_A": "0",
+      "shared": "-1/8"
+    },
+    "B/new/0": {
+      "episode": "0",
+      "receiver_A": "0",
+      "shared": "0"
+    },
+    "B/new/1": {
+      "episode": "0",
+      "receiver_A": "0",
+      "shared": "1/8"
+    },
+    "B/old/-1": {
+      "episode": "0",
+      "receiver_A": "0",
+      "shared": "-1/8"
+    },
+    "B/old/0": {
+      "episode": "0",
+      "receiver_A": "0",
+      "shared": "0"
+    },
+    "B/old/1": {
+      "episode": "0",
+      "receiver_A": "0",
+      "shared": "1/8"
+    }
+  },
+  "common_noise_amplifications_row_tone_k_then_episode_device_transfer": [
+    [
+      -1,
+      4,
+      2,
+      1
+    ],
+    [
+      0,
+      3,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      2,
+      1
+    ]
+  ],
+  "curvature_control_family_checks": 36,
+  "curvature_control_nonzero": "5/16",
+  "declared_probe_count": 12,
+  "initial_feedback": "1/8 radian",
+  "mixed_exact_inverse_checks": 4374,
+  "opposite_B_shared_targets_after_same_A_feedback": [
+    "1/32",
+    "-1/32"
+  ],
+  "scope": "synthetic phase feedback; neither an RF acquisition nor a model-weight experiment",
+  "sparse_noisy_bands_checked": 385,
+  "uniform_safe_updates_finite_grid_checked": 97,
+  "unique_probe_truth_bands_centers": {
+    "episode": "0",
+    "receiver_A": "1/8",
+    "shared": "-1/8"
+  },
+  "unique_three_way_single_cause_probe": [
+    "A",
+    "new",
+    -1
+  ],
+  "wrong_scope_affine_patch_can_pass_curvature_but_fail_absolute_tasks": true,
+  "wrong_single_tone_patch_breaks_curvature": true
+}

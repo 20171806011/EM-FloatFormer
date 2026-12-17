@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "attained_difference_witnesses": 7820,
+    "attained_endpoint_pair_witnesses": 10802,
+    "cases": 726,
+    "equality_only_tag_checks": 5344,
+    "inconsistent_cases": 289,
+    "observed_tag_checks": 40080,
+    "pair_interval_checks": 4326,
+    "physically_feasible_assignments": 3708,
+    "tag_ambiguous": 758,
+    "tag_different": 9137,
+    "tag_inconsistent": 28786,
+    "tag_same": 1399,
+    "untagged_ambiguous": 280,
+    "untagged_different": 917,
+    "untagged_same": 139
+  },
+  "explicit": {
+    "actual_tags_00": [
+      -2,
+      0,
+      2
+    ],
+    "actual_tags_11": [
+      0
+    ],
+    "after_authentic_common_frame": {
+      "difference_interval": [
+        0,
+        0
+      ],
+      "possible_true_epoch_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "before_authentic_common_frame": {
+      "difference_interval": [
+        -1,
+        1
+      ],
+      "possible_true_epoch_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "each_adjacent_feasible_but_full_clock_inconsistent": true,
+    "half_wrap_edge": {
+      "difference_interval": [
+        0,
+        1
+      ],
+      "possible_true_epoch_pairs": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "non_tie_nearest_fails_small_drift": {
+      "difference_interval": [
+        -1,
+        0
+      ],
+      "possible_true_epoch_pairs": [
+        [
+          1001,
+          1000
+        ],
+        [
+          1001,
+          1001
+        ]
+      ]
+    },
+    "strict_below_half_absolute_box": {
+      "difference_interval": [
+        0,
+        0
+      ],
+      "possible_true_epoch_pairs": [
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  },
+  "scope": "exact_synthetic_periodic_transmitter"
+}

@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+direct all-pair, lattice differential, rational margins and DAG replay match
+'UnequalPilot.no_cover_is_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.no_negative_at_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.no_assignment_above_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.two_open_intervals_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.same_start_replace' depends on axioms: [propext]
+'UnequalPilot.terminal_not_self_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.prefix_or_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.cap_charge_on_the_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalPilot.weighted_strict' depends on axioms: [propext, Quot.sound]
+'UnequalPilot.example_shortest_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Unequal
+ten audited mathematical declarations

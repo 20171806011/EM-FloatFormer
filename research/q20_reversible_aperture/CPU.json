@@ -1,0 +1,126 @@
+{
+  "cases_per_tuple": 72,
+  "comparison_synthetic_aperture_tuples": 9,
+  "controlled_wait": {
+    "raw_until_query_idle_bits": 4368,
+    "resident_raw_bits": 4096,
+    "same_mandatory_raw_eager_idle_bits": 4391,
+    "sidecar_bits": 23,
+    "wire_bits": 272,
+    "with_true_release_eager_idle_bits": 295
+  },
+  "counts": {
+    "clear_rebuild_tree": {
+      "False": {
+        "compute_ticks": 1068,
+        "modular_updates": 1036,
+        "node_actions": 22,
+        "reserved_output_bits": 272,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 1024,
+        "scratch_bit_ticks": 60492,
+        "scratch_peak_bits": 90,
+        "serialization_xor_bit_ticks": 32,
+        "total_bit_ticks": 4725516,
+        "total_peak_bits": 4458
+      },
+      "True": {
+        "compute_ticks": 1091,
+        "modular_updates": 1036,
+        "node_actions": 22,
+        "reserved_output_bits": 295,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 1024,
+        "scratch_bit_ticks": 62102,
+        "scratch_peak_bits": 90,
+        "serialization_xor_bit_ticks": 55,
+        "total_bit_ticks": 4852683,
+        "total_peak_bits": 4481
+      }
+    },
+    "direct": {
+      "False": {
+        "compute_ticks": 548,
+        "modular_updates": 516,
+        "node_actions": 6,
+        "reserved_output_bits": 272,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 512,
+        "scratch_bit_ticks": 20184,
+        "scratch_peak_bits": 70,
+        "serialization_xor_bit_ticks": 32,
+        "total_bit_ticks": 2413848,
+        "total_peak_bits": 4438
+      },
+      "True": {
+        "compute_ticks": 571,
+        "modular_updates": 516,
+        "node_actions": 6,
+        "reserved_output_bits": 295,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 512,
+        "scratch_bit_ticks": 21794,
+        "scratch_peak_bits": 70,
+        "serialization_xor_bit_ticks": 55,
+        "total_bit_ticks": 2529055,
+        "total_peak_bits": 4461
+      }
+    },
+    "full_tree": {
+      "False": {
+        "compute_ticks": 556,
+        "modular_updates": 524,
+        "node_actions": 14,
+        "reserved_output_bits": 272,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 512,
+        "scratch_bit_ticks": 34828,
+        "scratch_peak_bits": 158,
+        "serialization_xor_bit_ticks": 32,
+        "total_bit_ticks": 2463436,
+        "total_peak_bits": 4526
+      },
+      "True": {
+        "compute_ticks": 579,
+        "modular_updates": 524,
+        "node_actions": 14,
+        "reserved_output_bits": 295,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 512,
+        "scratch_bit_ticks": 38462,
+        "scratch_peak_bits": 158,
+        "serialization_xor_bit_ticks": 55,
+        "total_bit_ticks": 2580851,
+        "total_peak_bits": 4549
+      }
+    },
+    "root_only": {
+      "False": {
+        "compute_ticks": 544,
+        "modular_updates": 512,
+        "node_actions": 2,
+        "reserved_output_bits": 272,
+        "resident_aperture_bits": 4096,
+        "sample_operand_reads": 512,
+        "scratch_bit_ticks": 13056,
+        "scratch_peak_bits": 24,
+        "serialization_xor_bit_ticks": 32,
+        "total_bit_ticks": 2389248,
+        "total_peak_bits": 4392
+      }
+    }
+  },
+  "wire_and_optional_sidecar_comparisons": 4536,
+  "wire_receipt_sha256": "ac5d40a4f20345536a53ab0a0c5370b456f89a99edb1f841e910a822d7ae50c7",
+  "witness_distinct_half_sums": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      -1
+    ]
+  ],
+  "witness_identical_wire_hex": "000000c30000000000000000000000c30000000000000000000000c3000000000000"
+}

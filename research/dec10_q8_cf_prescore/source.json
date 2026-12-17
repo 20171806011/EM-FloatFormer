@@ -1,0 +1,37 @@
+{
+ "archive_doi": "10.18419/DARUS-3151",
+ "record_bytes": 172412,
+ "window_records": 12,
+ "windows": 4,
+ "tensors_shape": [
+  21,
+  1024,
+  2
+ ],
+ "parents": {
+  "cf13": {
+   "file_id": 148664,
+   "point_count": 26464,
+   "bytes": 4562711168,
+   "etag": "83fffc84d1dcf08fbe34f34ca4d30abe-871",
+   "publisher_MD5": "5f397fe2e58dd0d12b23418be59da476"
+  },
+  "cf14": {
+   "file_id": 148665,
+   "point_count": 35640,
+   "bytes": 6144763680,
+   "etag": "16e2eeb02b84297a722f04a153eefd68-1173",
+   "publisher_MD5": "4a99851746304b2c56cb0fec6c2cf4d9"
+  },
+  "cf15": {
+   "file_id": 148666,
+   "point_count": 12702,
+   "bytes": 2189977224,
+   "etag": "30e85d4d2080419f8d377a299104fe7b-418",
+   "publisher_MD5": "8a5011ed47d18fbb81b667d4141cf6ad"
+  }
+ },
+ "publisher_offsets": "https://dichasus.github.io/datasets/data/dichasus-cf1x-part2/reftx-offsets-dichasus-cf1x-part2.json",
+ "publisher_page": "https://dichasus.github.io/datasets/data/dichasus-cf1x-part2/",
+ "offsets_sha256": "603401da14349bbd2a48e7b416db80ee7bb575a7d6f78b1e8fb60dc0e8e4314c"
+}

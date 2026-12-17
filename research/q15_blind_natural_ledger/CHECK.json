@@ -1,0 +1,108 @@
+{
+  "boxes": {
+    "alarm_hidden": [
+      5,
+      12
+    ],
+    "quiet_hidden": [
+      8,
+      24
+    ],
+    "total21_feasible": [
+      [
+        5,
+        16
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        12,
+        9
+      ]
+    ]
+  },
+  "example_unchanged_digital_control": {
+    "hits": 96,
+    "n": 96,
+    "not_used_for_natural_metrics": true
+  },
+  "input": "constructed finite ledger, not observed natural RF",
+  "interval_cases": 44800,
+  "linked_independent_adaptive_full_power_minimum_false_pass_0_to_4_reads": [
+    "1",
+    "5/12",
+    "5/33",
+    "1/22",
+    "1/99"
+  ],
+  "natural_metrics": {
+    "best_box_corner": {
+      "FN": 18,
+      "FP": 0,
+      "TN": 62,
+      "TP": 20,
+      "conditional_FPR": "0",
+      "false_alerts_per_hour_T1": 0,
+      "natural_positives": 38,
+      "precision": "1",
+      "recall": "10/19"
+    },
+    "high_same_total": {
+      "FN": 19,
+      "FP": 0,
+      "TN": 61,
+      "TP": 20,
+      "conditional_FPR": "0",
+      "false_alerts_per_hour_T1": 0,
+      "natural_positives": 39,
+      "precision": "1",
+      "recall": "20/39"
+    },
+    "low_same_total": {
+      "FN": 26,
+      "FP": 7,
+      "TN": 54,
+      "TP": 13,
+      "conditional_FPR": "7/61",
+      "false_alerts_per_hour_T1": 7,
+      "natural_positives": 39,
+      "precision": "13/20",
+      "recall": "1/3"
+    },
+    "worst_box_corner": {
+      "FN": 34,
+      "FP": 7,
+      "TN": 46,
+      "TP": 13,
+      "conditional_FPR": "7/53",
+      "false_alerts_per_hour_T1": 7,
+      "natural_positives": 47,
+      "precision": "13/20",
+      "recall": "13/47"
+    }
+  },
+  "pooled_unlinked_hypergeom_counts_checked": 3486,
+  "two_world_linked_alpha5pct_minimal_reads": 3
+}

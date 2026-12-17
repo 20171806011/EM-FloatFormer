@@ -1,0 +1,10 @@
+'BalancedBridge.power_rotate' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.two_port_norm' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.sq_gap' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.shared_imag_cancel' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.diff_dot' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.unbalanced_gap' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.balanced_invisible' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.overlap_at_equality' depends on axioms: [propext, Quot.sound]
+'BalancedBridge.rational_worlds' depends on axioms: [propext]
+'BalancedBridge.rational_power_margin' does not depend on any axioms

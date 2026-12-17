@@ -1,0 +1,4 @@
+matched exact modules + carrier + complex sideband ratio: held mixed powers 10/36 versus 2/36
+676 rational lift, Fourier, margin and reconstruction checks; 26 phases with one-pair counterfits
+nonzero three-mode cancellation: sideband real contrast alone sufficient; aligned harmonics: first contrast enough
+scope: synthetic exact coherent sum at one tick; no held measurement, host or hardware run

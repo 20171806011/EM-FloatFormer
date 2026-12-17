@@ -1,0 +1,316 @@
+{
+  "fit_lock_sha256": "e5e2a6dbcbee4c8f1b758597f358e16ab70d93718b40f84f15379b0a2206d250",
+  "gates_by_radio_and_exact_alignment": {
+    "ax210": {
+      "held_old_each_low": true,
+      "run_touched_high": false,
+      "run_untouched_both_low": false
+    },
+    "exact": {
+      "held_old_timing": true,
+      "run_timing": true,
+      "run_touched_decision_agreement": true,
+      "run_touched_numeric_agreement": true
+    },
+    "iwl5300": {
+      "held_old_each_low": true,
+      "run_touched_high": false,
+      "run_untouched_both_low": false
+    }
+  },
+  "holdouts": {
+    "old_hold": {
+      "ax210": {
+        "comparative_host_time_pair": {
+          "touched": {
+            "abs_circular_gap_le_pi_over_8": 247,
+            "abs_circular_gap_median_rad": 0.0048976497382426576,
+            "agree_alarm": 247,
+            "both_alarm": 0,
+            "both_quiet": 247,
+            "pairs": 247
+          },
+          "untouched_left": {
+            "abs_circular_gap_le_pi_over_8": 247,
+            "abs_circular_gap_median_rad": 0.011153138569006599,
+            "agree_alarm": 247,
+            "both_alarm": 0,
+            "both_quiet": 247,
+            "pairs": 247
+          },
+          "untouched_right": {
+            "abs_circular_gap_le_pi_over_8": 247,
+            "abs_circular_gap_median_rad": 0.009638469171696407,
+            "agree_alarm": 247,
+            "both_alarm": 0,
+            "both_quiet": 247,
+            "pairs": 247
+          }
+        },
+        "individual_radio_features": {
+          "ax210": {
+            "touched": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": 0.0004145173581247996,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 248,
+              "positive_ge_pi_over_4": 0
+            },
+            "untouched_left": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": 0.0012799718403789862,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 248,
+              "positive_ge_pi_over_4": 0
+            },
+            "untouched_right": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": 0.0003608834337722033,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 248,
+              "positive_ge_pi_over_4": 0
+            }
+          },
+          "iwl5300": {
+            "touched": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": -6.259866980948017e-09,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 249,
+              "positive_ge_pi_over_4": 0
+            },
+            "untouched_left": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": -0.00052080124244086,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 249,
+              "positive_ge_pi_over_4": 0
+            },
+            "untouched_right": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": -0.0018854584598470693,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 249,
+              "positive_ge_pi_over_4": 0
+            }
+          }
+        },
+        "qualified_exact_pair": {
+          "touched": {
+            "abs_circular_gap_le_pi_over_8": 247,
+            "abs_circular_gap_median_rad": 0.0048976497382426576,
+            "agree_alarm": 247,
+            "both_alarm": 0,
+            "both_quiet": 247,
+            "pairs": 247
+          },
+          "untouched_left": {
+            "abs_circular_gap_le_pi_over_8": 247,
+            "abs_circular_gap_median_rad": 0.011153138569006599,
+            "agree_alarm": 247,
+            "both_alarm": 0,
+            "both_quiet": 247,
+            "pairs": 247
+          },
+          "untouched_right": {
+            "abs_circular_gap_le_pi_over_8": 247,
+            "abs_circular_gap_median_rad": 0.009638469171696407,
+            "agree_alarm": 247,
+            "both_alarm": 0,
+            "both_quiet": 247,
+            "pairs": 247
+          }
+        },
+        "timing": {
+          "exact_keys": 247,
+          "exact_old_offset_p99_abs_ns": 7345,
+          "exact_raw_p99_abs_ns": 7130,
+          "exact_timing_gate_pass": true,
+          "time_nearest_old_offset": {
+            "pairs": 247,
+            "same_sequence_keys": 247,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 0
+          },
+          "time_nearest_raw": {
+            "pairs": 247,
+            "same_sequence_keys": 247,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 0
+          },
+          "timing_cap_ns": 500015
+        }
+      },
+      "x310": {
+        "timing": {
+          "exact_keys": 249,
+          "exact_old_offset_p99_abs_ns": 349109,
+          "exact_raw_p99_abs_ns": 1288445,
+          "exact_timing_gate_pass": true,
+          "time_nearest_old_offset": {
+            "pairs": 249,
+            "same_sequence_keys": 249,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 0
+          },
+          "time_nearest_raw": {
+            "pairs": 0,
+            "same_sequence_keys": 0,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 0
+          },
+          "timing_cap_ns": 500015
+        }
+      }
+    },
+    "run_hold": {
+      "ax210": {
+        "comparative_host_time_pair": {
+          "touched": {
+            "abs_circular_gap_le_pi_over_8": 999,
+            "abs_circular_gap_median_rad": 0.04373165150647857,
+            "agree_alarm": 999,
+            "both_alarm": 0,
+            "both_quiet": 999,
+            "pairs": 999
+          },
+          "untouched_left": {
+            "abs_circular_gap_le_pi_over_8": 999,
+            "abs_circular_gap_median_rad": 0.09379368231188334,
+            "agree_alarm": 497,
+            "both_alarm": 134,
+            "both_quiet": 363,
+            "pairs": 999
+          },
+          "untouched_right": {
+            "abs_circular_gap_le_pi_over_8": 999,
+            "abs_circular_gap_median_rad": 0.17869111971475168,
+            "agree_alarm": 509,
+            "both_alarm": 174,
+            "both_quiet": 335,
+            "pairs": 999
+          }
+        },
+        "individual_radio_features": {
+          "ax210": {
+            "touched": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": 0.043701763754941864,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 1000,
+              "positive_ge_pi_over_4": 0
+            },
+            "untouched_left": {
+              "alarm_abs_ge_pi_over_4": 461,
+              "circular_mean_rad": 0.7776910570471535,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 1000,
+              "positive_ge_pi_over_4": 461
+            },
+            "untouched_right": {
+              "alarm_abs_ge_pi_over_4": 461,
+              "circular_mean_rad": 0.7442308441850742,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 1000,
+              "positive_ge_pi_over_4": 461
+            }
+          },
+          "iwl5300": {
+            "touched": {
+              "alarm_abs_ge_pi_over_4": 0,
+              "circular_mean_rad": -4.685150456943554e-10,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 999,
+              "positive_ge_pi_over_4": 0
+            },
+            "untouched_left": {
+              "alarm_abs_ge_pi_over_4": 309,
+              "circular_mean_rad": 0.7779097225355636,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 999,
+              "positive_ge_pi_over_4": 309
+            },
+            "untouched_right": {
+              "alarm_abs_ge_pi_over_4": 377,
+              "circular_mean_rad": 0.7815079104190948,
+              "negative_le_minus_pi_over_4": 0,
+              "observed": 999,
+              "positive_ge_pi_over_4": 377
+            }
+          }
+        },
+        "qualified_exact_pair": {
+          "touched": {
+            "abs_circular_gap_le_pi_over_8": 999,
+            "abs_circular_gap_median_rad": 0.04373165150647857,
+            "agree_alarm": 999,
+            "both_alarm": 0,
+            "both_quiet": 999,
+            "pairs": 999
+          },
+          "untouched_left": {
+            "abs_circular_gap_le_pi_over_8": 999,
+            "abs_circular_gap_median_rad": 0.09379368231188334,
+            "agree_alarm": 497,
+            "both_alarm": 134,
+            "both_quiet": 363,
+            "pairs": 999
+          },
+          "untouched_right": {
+            "abs_circular_gap_le_pi_over_8": 999,
+            "abs_circular_gap_median_rad": 0.17869111971475168,
+            "agree_alarm": 509,
+            "both_alarm": 174,
+            "both_quiet": 335,
+            "pairs": 999
+          }
+        },
+        "timing": {
+          "exact_keys": 999,
+          "exact_old_offset_p99_abs_ns": 4545,
+          "exact_raw_p99_abs_ns": 4370,
+          "exact_timing_gate_pass": true,
+          "time_nearest_old_offset": {
+            "pairs": 999,
+            "same_sequence_keys": 999,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 0
+          },
+          "time_nearest_raw": {
+            "pairs": 999,
+            "same_sequence_keys": 999,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 0
+          },
+          "timing_cap_ns": 500015
+        }
+      },
+      "x310": {
+        "timing": {
+          "exact_keys": 999,
+          "exact_old_offset_p99_abs_ns": 604397,
+          "exact_raw_p99_abs_ns": 1073566,
+          "exact_timing_gate_pass": false,
+          "time_nearest_old_offset": {
+            "pairs": 557,
+            "same_sequence_keys": 555,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 2
+          },
+          "time_nearest_raw": {
+            "pairs": 1,
+            "same_sequence_keys": 0,
+            "timing_cap_ns": 500015,
+            "wrong_sequence_keys": 1
+          },
+          "timing_cap_ns": 500015
+        }
+      }
+    }
+  },
+  "native_gate_tested": false,
+  "phase_change_cut_rad": 0.7853981633974483,
+  "raw_gap_cut_rad": 0.39269908169872414,
+  "subset_scope": "one_wired_deployment",
+  "verdict": "NO_GO"
+}

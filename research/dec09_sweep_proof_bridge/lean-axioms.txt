@@ -1,0 +1,22 @@
+'SweepBridge.Scalar.exchangePowers' does not depend on any axioms
+'SweepBridge.Scalar.twoTapPowerChoices' depends on axioms: [propext]
+'SweepBridge.Scalar.changedIdentity' does not depend on any axioms
+'SweepBridge.Scalar.edgeSumIdentified' does not depend on any axioms
+'SweepBridge.Scalar.stableTapAmplitude' does not depend on any axioms
+'SweepBridge.Scalar.turnPower' depends on axioms: [propext]
+'SweepBridge.Scalar.turnCommon' depends on axioms: [propext]
+'SweepBridge.Scalar.turnCross' depends on axioms: [propext]
+'SweepBridge.Scalar.turnOrthogonalPair' depends on axioms: [propext]
+'SweepBridge.rowStatusUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.changedForcesSameSum' does not depend on any axioms
+'SweepBridge.everyTapStatusOnWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.changedWalkSameSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.onePowerOrientationOnComponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.switchReciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.switchSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.switchCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.switchBalancedCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.switchRowOrtho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.arbitraryComponentSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.distinctEnabledOrientations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepBridge.switchAllBalancedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]

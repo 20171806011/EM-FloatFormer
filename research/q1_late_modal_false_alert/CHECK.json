@@ -1,0 +1,97 @@
+{
+  "archive_table_reduction": {
+    "artificially_granting_all_rows_would_strictly_help": 2648,
+    "cases": 4096
+  },
+  "binary_flip_example": {
+    "cases": [
+      {
+        "chips": 12,
+        "max_certain_mismatch": 0,
+        "power": "0.031676352",
+        "randomized_next": "0.000000000"
+      },
+      {
+        "chips": 32,
+        "max_certain_mismatch": 5,
+        "power": "0.264031416",
+        "randomized_next": "0.889161458"
+      },
+      {
+        "chips": 64,
+        "max_certain_mismatch": 17,
+        "power": "0.737224389",
+        "randomized_next": "0.669402367"
+      },
+      {
+        "chips": 128,
+        "max_certain_mismatch": 43,
+        "power": "0.992851441",
+        "randomized_next": "0.893093627"
+      }
+    ],
+    "eta": "1/4",
+    "local_false_size": "1/4096"
+  },
+  "data": "synthetic finite laws; no receiver measurements",
+  "dyadic_budget": {
+    "M": 32,
+    "R": 64,
+    "alpha": "1/64",
+    "external_archive_symbol_count": 384,
+    "known_mode_cache_bits": 12,
+    "m": 12,
+    "pairs_archive_bits_cache_bits": [
+      [
+        0,
+        384
+      ],
+      [
+        4,
+        256
+      ],
+      [
+        8,
+        128
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "per_hour_T10": "5.625000000"
+  },
+  "exact_small_partitions": {
+    "best_null_size_by_labels": {
+      "M1m2": {
+        "1": "1",
+        "2": "1/2",
+        "3": "3/8",
+        "4": "1/4"
+      },
+      "M2m1": {
+        "1": "1",
+        "2": "3/4",
+        "3": "5/8",
+        "4": "1/2"
+      },
+      "M3m1": {
+        "1": "1",
+        "2": "5/6",
+        "3": "3/4",
+        "4": "2/3",
+        "5": "5/8",
+        "6": "7/12",
+        "7": "13/24",
+        "8": "1/2"
+      }
+    },
+    "count": 4170
+  },
+  "two_label_split": {
+    "best_null_size": "3/4",
+    "cases": 32768,
+    "chips": 2,
+    "modes": 2
+  }
+}

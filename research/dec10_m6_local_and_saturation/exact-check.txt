@@ -1,0 +1,5 @@
+sorted six-dimensional systematic profiles: 54264
+at least one query missing: 22948
+covers all but at least one query has a unique mask: 31316
+double coverage of all queries: 0
+example: 1,2,4,8,16,32,63,48,16,32; covers all? True first unique mask target: 3

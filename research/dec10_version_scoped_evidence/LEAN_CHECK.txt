@@ -1,0 +1,27 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building ScopedEvidence
+'ScopedEvidence.sign_not' does not depend on any axioms
+'ScopedEvidence.sign_nonzero' does not depend on any axioms
+'ScopedEvidence.completeDefault' depends on axioms: [propext]
+'ScopedEvidence.covered_gives_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.compatible_flip_missing' does not depend on any axioms
+'ScopedEvidence.read_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.read_flip_in_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.read_flip_outside_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.missing_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.determined_iff_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.covered_after_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.split_certifies_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.split_does_not_certify_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.split_does_not_certify_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.other_version_not_a_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.shared_gate_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.opposite_fork_brier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.opposite_fork_brier_minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.opposite_fork_brier_achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScopedEvidence.full_wire_retains_intervention' depends on axioms: [propext]
+'ScopedEvidence.erased_effective_input_collides' does not depend on any axioms
+'ScopedEvidence.erased_reader_invariant' does not depend on any axioms
+replaying ScopedEvidence
+PASS: one module compiled and kernel-replayed

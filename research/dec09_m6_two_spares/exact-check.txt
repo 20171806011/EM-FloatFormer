@@ -1,0 +1,4 @@
+PASS 6783 relation-code type panels / 476748 direct coset count witnesses
+PASS 5460 append-only cache mask pairs; 5+5 disjoint 6 beats, one additional shared dependency 5 beats
+PASS 484 disjoint nonlinear systematic-spare pairs with exact adaptive trees
+PASS dimension arithmetic n=1..100; first unrestricted gap n=7 (3 vs 4)

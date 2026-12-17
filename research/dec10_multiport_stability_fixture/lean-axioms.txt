@@ -1,0 +1,6 @@
+'MultiportStabilityFixture.phase_is_unit' does not depend on any axioms
+'MultiportStabilityFixture.fixed_cross_products' does not depend on any axioms
+'MultiportStabilityFixture.old_report_gap_nonzero' does not depend on any axioms
+'MultiportStabilityFixture.old_midpoint_inside_both_error_disks' does not depend on any axioms
+'MultiportStabilityFixture.opposite_indexed_edits' does not depend on any axioms
+'MultiportStabilityFixture.pilot_gap' does not depend on any axioms

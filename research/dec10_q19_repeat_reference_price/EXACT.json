@@ -1,0 +1,338 @@
+{
+  "branch_policy_counts": {
+    "11": {
+      "complete_legal_updates": 1008,
+      "distinct_count_triples": 32,
+      "valid_first_branch_actions": 116
+    },
+    "12": {
+      "complete_legal_updates": 10688,
+      "distinct_count_triples": 74,
+      "valid_first_branch_actions": 116
+    }
+  },
+  "count_triples_e_same_different_out_of_8": {
+    "11": [
+      [
+        4,
+        0,
+        8
+      ],
+      [
+        4,
+        3,
+        7
+      ],
+      [
+        4,
+        4,
+        4
+      ],
+      [
+        6,
+        7,
+        3
+      ],
+      [
+        8,
+        8,
+        0
+      ]
+    ],
+    "12": [
+      [
+        4,
+        0,
+        4
+      ],
+      [
+        6,
+        0,
+        2
+      ],
+      [
+        8,
+        0,
+        0
+      ]
+    ],
+    "21": [
+      [
+        0,
+        0,
+        8
+      ],
+      [
+        0,
+        3,
+        7
+      ],
+      [
+        0,
+        4,
+        4
+      ],
+      [
+        0,
+        7,
+        3
+      ],
+      [
+        0,
+        8,
+        0
+      ]
+    ],
+    "22": [
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "exact_weight_panels": 735,
+  "first_cache_maps": 16,
+  "orbit_representatives": {
+    "11": {
+      "0000": [
+        [
+          8,
+          0,
+          8
+        ]
+      ],
+      "0001": [
+        [
+          6,
+          0,
+          8
+        ],
+        [
+          6,
+          3,
+          7
+        ],
+        [
+          6,
+          6,
+          6
+        ]
+      ],
+      "0011": [
+        [
+          4,
+          0,
+          8
+        ],
+        [
+          4,
+          3,
+          7
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          7,
+          3
+        ],
+        [
+          8,
+          8,
+          0
+        ]
+      ],
+      "0101": [
+        [
+          4,
+          0,
+          8
+        ],
+        [
+          4,
+          3,
+          7
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          6,
+          7,
+          3
+        ],
+        [
+          8,
+          8,
+          0
+        ]
+      ],
+      "0110": [
+        [
+          8,
+          0,
+          8
+        ],
+        [
+          8,
+          3,
+          7
+        ],
+        [
+          8,
+          4,
+          4
+        ],
+        [
+          8,
+          7,
+          3
+        ],
+        [
+          8,
+          8,
+          0
+        ]
+      ]
+    },
+    "12": {
+      "0000": [
+        [
+          8,
+          0,
+          8
+        ]
+      ],
+      "0001": [
+        [
+          6,
+          0,
+          4
+        ]
+      ],
+      "0011": [
+        [
+          4,
+          0,
+          4
+        ],
+        [
+          6,
+          0,
+          2
+        ],
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "0101": [
+        [
+          4,
+          0,
+          4
+        ],
+        [
+          6,
+          0,
+          2
+        ],
+        [
+          8,
+          0,
+          0
+        ]
+      ],
+      "0110": [
+        [
+          8,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "paired_workload_examples": {
+    "19/20": {
+      "best_one_bit_location": "before_first_question",
+      "carry_gain": "1/40",
+      "initial_gain": "1/5",
+      "min_cost": {
+        "11": "1/4",
+        "12": "9/40",
+        "21": "1/20",
+        "22": "0"
+      }
+    },
+    "9/20": {
+      "best_one_bit_location": "carry_between_answers",
+      "carry_gain": "3/10",
+      "initial_gain": "1/4",
+      "min_cost": {
+        "11": "7/10",
+        "12": "2/5",
+        "21": "9/20",
+        "22": "0"
+      }
+    }
+  },
+  "single_task_min_read_probability_from_one_old_bit": "1/2",
+  "source_worlds": 4,
+  "synthetic_two_mode_implementation": [
+    {
+      "fixed_fixture_samples": [
+        2,
+        0,
+        0,
+        -2
+      ],
+      "typed_projection_signs": [
+        0,
+        0
+      ]
+    },
+    {
+      "fixed_fixture_samples": [
+        0,
+        2,
+        -2,
+        0
+      ],
+      "typed_projection_signs": [
+        0,
+        1
+      ]
+    },
+    {
+      "fixed_fixture_samples": [
+        0,
+        -2,
+        2,
+        0
+      ],
+      "typed_projection_signs": [
+        1,
+        0
+      ]
+    },
+    {
+      "fixed_fixture_samples": [
+        -2,
+        0,
+        0,
+        2
+      ],
+      "typed_projection_signs": [
+        1,
+        1
+      ]
+    }
+  ]
+}

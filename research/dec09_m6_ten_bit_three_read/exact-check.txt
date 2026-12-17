@@ -1,0 +1,5 @@
+11 slots: independent shortest read histogram 1 11 41 75
+analytic recipe 128 cases; witness answer pairs 16384
+11-slot relation words 16 covering radius 3 punctured Hamming radius 1
+10-slot linear obstruction: duplicate costs 1; eight distinct types witness >=4; six-cube 56<64
+unrestricted width is 10 or 11; no nonlinear encoder searched

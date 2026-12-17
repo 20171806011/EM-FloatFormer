@@ -1,0 +1,4 @@
+potential_affine_collision_sets=32
+allowed_on_mixed_projection=16
+tested=648 rank_mod_affine_3=644 affine_cap_at_most_8=340 strict_affine_cap_pass=0
+adaptive/fixed histogram

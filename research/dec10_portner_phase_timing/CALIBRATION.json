@@ -1,0 +1,54 @@
+{
+  "archive_sha256": "9e36612b6769ade7d96349ad0a4b42d18eac25fb018e03c769e4fdca2e8d42aa",
+  "calibration": {
+    "ax210": {
+      "touched": {
+        "angle_rad": 0.004958686218730534,
+        "calibration_count": 250,
+        "concentration": 0.9999684434076309
+      },
+      "untouched_left": {
+        "angle_rad": 0.004389418016451414,
+        "calibration_count": 250,
+        "concentration": 0.9999755151005599
+      },
+      "untouched_right": {
+        "angle_rad": 0.0003348829450386443,
+        "calibration_count": 250,
+        "concentration": 0.9999772302632887
+      }
+    },
+    "iwl5300": {
+      "touched": {
+        "angle_rad": -4.3990183806270085e-09,
+        "calibration_count": 250,
+        "concentration": 0.9999999999998841
+      },
+      "untouched_left": {
+        "angle_rad": 0.02070791628334402,
+        "calibration_count": 250,
+        "concentration": 0.999887603016599
+      },
+      "untouched_right": {
+        "angle_rad": 0.002868114495667665,
+        "calibration_count": 250,
+        "concentration": 0.9998961584362787
+      }
+    }
+  },
+  "pair_offsets": {
+    "ax210": {
+      "anchor_period_ns": 2000063,
+      "exact_calibration_keys": 250,
+      "offset_ns_added_to_left": 215,
+      "timing_cap_ns": 500015
+    },
+    "x310": {
+      "anchor_period_ns": 2000063,
+      "exact_calibration_keys": 250,
+      "offset_ns_added_to_left": 1178936,
+      "timing_cap_ns": 500015
+    }
+  },
+  "protocol_sha256": "b4548910bd1daf9caf861b13c3a06d420b1fc39ab8c87aba1508d509e7f6ec9d"
+}

@@ -1,0 +1,210 @@
+{
+  "morano_zenodo_18153931": {
+    "archive_bytes": 7311651,
+    "archive_sha256": "332dbb01d6e905717cd3c7bffb4f3b7dc09e21a121897358c6afedffd6bdd52d",
+    "excluded_interfered_keys": [
+      "dataset_MCPD_TWCFR/data/interfered/setup_1_interference_ch19_bw2_sir2_0.json",
+      "dataset_MCPD_TWCFR/data/interfered/setup_2_interference_ch19_bw2_sir2_0.json",
+      "dataset_MCPD_TWCFR/data/interfered/setup_3_interference_ch19_bw2_sir2_0.json"
+    ],
+    "raw": [
+      {
+        "bytes": 1059299,
+        "exact_derived_tones": 16960,
+        "first_last_measurement_index": [
+          0,
+          105
+        ],
+        "frequency_step_hz": 500000.0,
+        "key": "dataset_MCPD_TWCFR/data/raw/setup_1.json",
+        "measurements": 106,
+        "raw_fields": [
+          "init",
+          "measurement_index",
+          "ref",
+          "twcfr"
+        ],
+        "raw_top_level_fields": [
+          "bandwidth",
+          "description",
+          "freq_step",
+          "measurements",
+          "measurements_count",
+          "true_distance"
+        ],
+        "setup_distance_m": 2.0,
+        "sha256": "a514b7e631fa5e59c5619fd8c74a50700f4f4461b44b8e3ba32a6e6a309782d0"
+      },
+      {
+        "bytes": 4355222,
+        "exact_derived_tones": 70560,
+        "first_last_measurement_index": [
+          0,
+          440
+        ],
+        "frequency_step_hz": 500000.0,
+        "key": "dataset_MCPD_TWCFR/data/raw/setup_2.json",
+        "measurements": 441,
+        "raw_fields": [
+          "init",
+          "measurement_index",
+          "ref",
+          "twcfr"
+        ],
+        "raw_top_level_fields": [
+          "bandwidth",
+          "description",
+          "freq_step",
+          "measurements",
+          "measurements_count",
+          "true_distance"
+        ],
+        "setup_distance_m": 3.0,
+        "sha256": "1fbc1c975c3592aa5a733e234805b0fffbcc8109c8267ac372e08991faa46ee2"
+      },
+      {
+        "bytes": 3955675,
+        "exact_derived_tones": 64480,
+        "first_last_measurement_index": [
+          0,
+          402
+        ],
+        "frequency_step_hz": 500000.0,
+        "key": "dataset_MCPD_TWCFR/data/raw/setup_3.json",
+        "measurements": 403,
+        "raw_fields": [
+          "init",
+          "measurement_index",
+          "ref",
+          "twcfr"
+        ],
+        "raw_top_level_fields": [
+          "bandwidth",
+          "description",
+          "freq_step",
+          "measurements",
+          "measurements_count",
+          "true_distance"
+        ],
+        "setup_distance_m": 4.0,
+        "sha256": "0ebd4fba3e9b6df3b4a68bb5edcbcbb5ff7c8fd7fd51196859530135741b1d74"
+      }
+    ],
+    "tone_checks": 152000
+  },
+  "native_host_run": false,
+  "physical_gate": "BLOCKED_NO_INSTRUMENT_PROVENANCE",
+  "portner_4tu_v4": {
+    "archive_bytes": 7093536,
+    "archive_sha256": "9e36612b6769ade7d96349ad0a4b42d18eac25fb018e03c769e4fdca2e8d42aa",
+    "auxiliary_check_same_filter_frame_for_named_pair": true,
+    "both_arms": [
+      "iwl5300",
+      "x310"
+    ],
+    "campaign_name": "methodology",
+    "distinct_reported_modified_idx": [
+      -16
+    ],
+    "distinct_reported_scale": [
+      2
+    ],
+    "groups": {
+      "idx_16_run_run": {
+        "example_lowest_joined_sequence": {
+          "filter_frame_iwl": "f004679029ee8b5b238c47710bbb1ac9",
+          "meta_id_iwl": "c08f60f5064f3879fef5cc5e176e7707",
+          "meta_id_x310": "f1f6b51d568fef26a22bee945111b446",
+          "sequence_number": 0,
+          "timestamp_iwl": "2025-02-06 14:33:38.941637051",
+          "timestamp_x310": "2025-02-06 14:33:38.945083949"
+        },
+        "iwl5300_x310_common_keys": 999,
+        "iwl5300_x310_in_run_same_filter": true,
+        "keys_seen_anywhere": 1000,
+        "receiver_packet_key_counts": {
+          "ESP1": 1000,
+          "ESP2": 999,
+          "asus1": 947,
+          "asus2": 960,
+          "ax210": 1000,
+          "iwl5300": 999,
+          "qca": 997,
+          "x310": 1000
+        },
+        "shared_keys_all_8": 934
+      },
+      "idx_16_run_warmup": {
+        "example_lowest_joined_sequence": {
+          "filter_frame_iwl": "f004679029ee8b5b238c47710bbb1ac9",
+          "meta_id_iwl": "8437deb99069862d5c6522eb1749dda5",
+          "meta_id_x310": "2916c83fd19a9e391520d9c4e78585f2",
+          "sequence_number": 0,
+          "timestamp_iwl": "2025-02-06 14:33:08.320193699",
+          "timestamp_x310": "2025-02-06 14:33:08.323457918"
+        },
+        "iwl5300_x310_common_keys": 499,
+        "iwl5300_x310_in_run_same_filter": true,
+        "keys_seen_anywhere": 500,
+        "receiver_packet_key_counts": {
+          "ESP1": 500,
+          "ESP2": 496,
+          "asus1": 494,
+          "asus2": 493,
+          "ax210": 498,
+          "iwl5300": 499,
+          "qca": 498,
+          "x310": 500
+        },
+        "shared_keys_all_8": 480
+      }
+    },
+    "join_key": [
+      "collection_name",
+      "sequence_number"
+    ],
+    "members": {
+      "methodology/csi.parquet": {
+        "bytes": 6822430,
+        "sha256": "f452523fe1842afb63c1863dea7f54f27794655d70da05a159749db1f16de65c"
+      },
+      "methodology/meta.parquet": {
+        "bytes": 7362,
+        "sha256": "e2165560e7d3cabafc8ad954954a59d28ff885608a0fd35dbec1732d9bcee258"
+      }
+    },
+    "n_receiver_collection_meta_rows": 16,
+    "n_rows": 11880,
+    "parquet_original_key_lists": {
+      "csi": [
+        "meta_id",
+        "timestamp",
+        "sequence_number",
+        "csi_abs",
+        "csi_phase",
+        "rssi",
+        "antenna_rssi",
+        "agc"
+      ],
+      "meta": [
+        "meta_id",
+        "collection_start",
+        "collection_stop",
+        "channel",
+        "bandwidth",
+        "antenna_idxs",
+        "stream_idxs",
+        "subcarrier_idxs",
+        "receiver_name",
+        "filter_frame",
+        "collection_name",
+        "schedule_name",
+        "campaign_name",
+        "modified_idx",
+        "scale"
+      ]
+    },
+    "schedule_name": "idx_16_run",
+    "sequence_values_reused_across_warmup_and_run": 500
+  }
+}

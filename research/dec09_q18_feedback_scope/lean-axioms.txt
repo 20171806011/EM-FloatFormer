@@ -1,0 +1,10 @@
+'FeedbackScope.identicalFeedback' does not depend on any axioms
+'FeedbackScope.uniqueThreeWayProbe' depends on axioms: [propext]
+'FeedbackScope.noNonzeroUniformUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackScope.sparseReportBandsDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackScope.curvaturePreserved' depends on axioms: [propext, Quot.sound]
+'FeedbackScope.heldCurrentNotEnoughForTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackScope.mixedInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackScope.heldSameToneErrorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackScope.heldOppositeToneEpisodeErrorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackScope.amplificationWitness' depends on axioms: [propext, Classical.choice, Quot.sound]

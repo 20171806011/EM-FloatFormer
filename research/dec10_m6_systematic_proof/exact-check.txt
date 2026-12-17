@@ -1,0 +1,2 @@
+rank-four sorted profiles: 330 first high-query witness with no raw pair: 123 first high-query witness with one raw pair: 207
+3-bit Boolean truth tables: 256 with all seven nonzero derivatives balanced: 0

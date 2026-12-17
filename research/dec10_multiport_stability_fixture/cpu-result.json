@@ -1,0 +1,504 @@
+{
+  "public_measured_receipts": {
+    "analytic_rule": "select measured row nearest 10 GHz before comparing, break ties toward lower frequency; power ratio=10^(S_dB/10)",
+    "archive_doi": "10.5281/zenodo.23262762",
+    "archive_md5": "0f639dcd9e125aa1af19e4e3d8b2faac",
+    "authors": [
+      "Luka Podbregar",
+      "Aljaž Blatnik"
+    ],
+    "evidence_class": "external measured single-port VNA drive receipts, no inferred simultaneous absolute phase or simulated label",
+    "license": "CC BY 4.0",
+    "rows": [
+      {
+        "design": "D1",
+        "frequency_GHz": 10.008,
+        "measured_relative_phase_between_output_2_and_3_deg": [
+          -2.54763,
+          178.017
+        ],
+        "measured_rows_per_trace": [
+          1000,
+          1000
+        ],
+        "port2_linear_power_from_separate_port1_port4_drives": [
+          0.463603814,
+          0.479372372
+        ],
+        "recorded_through_transmission_dB": {
+          "S21_dB": -3.33853,
+          "S24_dB": -3.19327,
+          "S31_dB": -3.19879,
+          "S34_dB": -3.19018
+        },
+        "signed_separate_drive_power_difference": -0.015768558
+      },
+      {
+        "design": "D2",
+        "frequency_GHz": 10.008,
+        "measured_relative_phase_between_output_2_and_3_deg": [
+          1.56628,
+          -179.852
+        ],
+        "measured_rows_per_trace": [
+          1000,
+          1000
+        ],
+        "port2_linear_power_from_separate_port1_port4_drives": [
+          0.456429809,
+          0.477356675
+        ],
+        "recorded_through_transmission_dB": {
+          "S21_dB": -3.40626,
+          "S24_dB": -3.21157,
+          "S31_dB": -3.1316,
+          "S34_dB": -3.59637
+        },
+        "signed_separate_drive_power_difference": -0.020926866
+      },
+      {
+        "design": "D3",
+        "frequency_GHz": 10.008,
+        "measured_relative_phase_between_output_2_and_3_deg": [
+          -2.96599,
+          177.418
+        ],
+        "measured_rows_per_trace": [
+          1000,
+          1000
+        ],
+        "port2_linear_power_from_separate_port1_port4_drives": [
+          0.458968627,
+          0.466357537
+        ],
+        "recorded_through_transmission_dB": {
+          "S21_dB": -3.38217,
+          "S24_dB": -3.31281,
+          "S31_dB": -3.25002,
+          "S34_dB": -3.33507
+        },
+        "signed_separate_drive_power_difference": -0.00738891
+      }
+    ],
+    "unknown": [
+      "sample-to-sample absolute instrument uncertainty",
+      "coherent same-output phase relation across sum and difference drives",
+      "phase-diverse balanced sweep and calibrated common complex vector",
+      "matched one-window edit truth"
+    ]
+  },
+  "simulation": {
+    "coherent_common_A": [
+      [
+        {
+          "exact": "4995997/5000005",
+          "value": 0.999198400802
+        },
+        {
+          "exact": "7996/5000005",
+          "value": 0.001599198401
+        }
+      ],
+      [
+        {
+          "exact": "5004003/5000005",
+          "value": 1.0007995992
+        },
+        {
+          "exact": "2004/5000005",
+          "value": 0.000400799599
+        }
+      ],
+      [
+        {
+          "exact": "999999/1000001",
+          "value": 0.999998000002
+        },
+        {
+          "exact": "2000/1000001",
+          "value": 0.001999998
+        }
+      ],
+      [
+        {
+          "exact": "1",
+          "value": 1.0
+        },
+        {
+          "exact": "0",
+          "value": 0.0
+        }
+      ]
+    ],
+    "coherent_common_B": [
+      [
+        {
+          "exact": "4996003/5000005",
+          "value": 0.9991996008
+        },
+        {
+          "exact": "1996/5000005",
+          "value": 0.000399199601
+        }
+      ],
+      [
+        {
+          "exact": "5003997/5000005",
+          "value": 1.000798399202
+        },
+        {
+          "exact": "8004/5000005",
+          "value": 0.001600798399
+        }
+      ],
+      [
+        {
+          "exact": "999999/1000001",
+          "value": 0.999998000002
+        },
+        {
+          "exact": "2000/1000001",
+          "value": 0.001999998
+        }
+      ],
+      [
+        {
+          "exact": "1",
+          "value": 1.0
+        },
+        {
+          "exact": "0",
+          "value": 0.0
+        }
+      ]
+    ],
+    "coherent_common_common_report": [
+      [
+        {
+          "exact": "999200/1000001",
+          "value": 0.999199000801
+        },
+        {
+          "exact": "4996/5000005",
+          "value": 0.000999199001
+        }
+      ],
+      [
+        {
+          "exact": "1000800/1000001",
+          "value": 1.000798999201
+        },
+        {
+          "exact": "5004/5000005",
+          "value": 0.001000798999
+        }
+      ],
+      [
+        {
+          "exact": "999999/1000001",
+          "value": 0.999998000002
+        },
+        {
+          "exact": "2000/1000001",
+          "value": 0.001999998
+        }
+      ],
+      [
+        {
+          "exact": "1",
+          "value": 1.0
+        },
+        {
+          "exact": "0",
+          "value": 0.0
+        }
+      ]
+    ],
+    "coherent_differential_gap_voltage_units": 0.848528137424,
+    "coherent_error_radius": {
+      "exact": "1/1000",
+      "value": 0.001
+    },
+    "coherent_error_test_exact": {
+      "gap_squared": {
+        "exact": "36/25000025",
+        "value": 1.439999e-06
+      },
+      "midpoint_error_squared": {
+        "exact": "9/25000025",
+        "value": 3.6e-07
+      },
+      "radius_squared": {
+        "exact": "1/1000000",
+        "value": 1e-06
+      }
+    },
+    "common_can_be_observationally_equal": true,
+    "decisive_window_by_world": [
+      [
+        "W3"
+      ],
+      [
+        "W4"
+      ]
+    ],
+    "evidence_class": "simulated ideal passive reciprocal lossless network; formulas evaluated exactly over rational complex values",
+    "exact_unitary_symmetric_both": true,
+    "max_common_complex_gap": 0.0011999994,
+    "min_coherent_error_admitting_midpoint": 0.0005999997,
+    "min_strict_edit_margin": {
+      "exact": "8968009/40000040",
+      "value": 0.2242000008
+    },
+    "original_balanced_power": [
+      {
+        "exact": "998401/1000001",
+        "value": 0.9984000016
+      },
+      {
+        "exact": "998401/1000001",
+        "value": 0.9984000016
+      }
+    ],
+    "phase_sweep_reports_identical": 256,
+    "physical_phase_offset_rad": 0.001999999333,
+    "row_off_diagonal_products_identical": true,
+    "sensitivity_sweep": [
+      {
+        "common_min_robust_error_boundary": 0.0,
+        "common_reports_can_coincide": true,
+        "exact_old_common_resolves_given_balanced_powers": false,
+        "tan_half_angle": "0"
+      },
+      {
+        "common_min_robust_error_boundary": 6e-05,
+        "common_reports_can_coincide": true,
+        "exact_old_common_resolves_given_balanced_powers": true,
+        "tan_half_angle": "1/10000"
+      },
+      {
+        "common_min_robust_error_boundary": 0.0005999997,
+        "common_reports_can_coincide": true,
+        "exact_old_common_resolves_given_balanced_powers": true,
+        "tan_half_angle": "1/1000"
+      },
+      {
+        "common_min_robust_error_boundary": 0.005999700022,
+        "common_reports_can_coincide": false,
+        "exact_old_common_resolves_given_balanced_powers": true,
+        "tan_half_angle": "1/100"
+      },
+      {
+        "common_min_robust_error_boundary": 0.059702231413,
+        "common_reports_can_coincide": false,
+        "exact_old_common_resolves_given_balanced_powers": true,
+        "tan_half_angle": "1/10"
+      }
+    ],
+    "source_studies": [
+      "657ab9e81e986ffc7218c430d0fbcb8235f159ff",
+      "9d6ae45b9396e4fafe21354be1cf8457f76a244a"
+    ],
+    "support": "fixed reciprocal K2,2, nonzero on exactly eight entries in both worlds",
+    "threshold": {
+      "exact": "3/8",
+      "value": 0.375
+    },
+    "two_edit_drops": [
+      [
+        {
+          "exact": "2996003/5000005",
+          "value": 0.5992000008
+        },
+        {
+          "exact": "2984003/20000020",
+          "value": 0.1492000008
+        }
+      ],
+      [
+        {
+          "exact": "2984003/20000020",
+          "value": 0.1492000008
+        },
+        {
+          "exact": "2996003/5000005",
+          "value": 0.5992000008
+        }
+      ]
+    ],
+    "unit_energy_pilots": {
+      "balanced_same_active_inputs": {
+        "P1_means": [
+          {
+            "exact": "998401/2000002",
+            "value": 0.4992000008
+          },
+          {
+            "exact": "998401/2000002",
+            "value": 0.4992000008
+          }
+        ],
+        "certified_at_meter_error_1_over_1000": false,
+        "gap": {
+          "exact": "0",
+          "value": 0.0
+        },
+        "max_uniform_error_strictly_less_than": {
+          "exact": "0",
+          "value": 0.0
+        },
+        "midpoint_decision_threshold": {
+          "exact": "998401/2000002",
+          "value": 0.4992000008
+        },
+        "normalized_input_powers": [
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "1/2",
+            "value": 0.5
+          },
+          {
+            "exact": "1/2",
+            "value": 0.5
+          }
+        ]
+      },
+      "both_on_4_over_5_vs_3_over_5": {
+        "P1_means": [
+          {
+            "exact": "73/125",
+            "value": 0.584
+          },
+          {
+            "exact": "52/125",
+            "value": 0.416
+          }
+        ],
+        "certified_at_meter_error_1_over_1000": true,
+        "gap": {
+          "exact": "21/125",
+          "value": 0.168
+        },
+        "max_uniform_error_strictly_less_than": {
+          "exact": "21/250",
+          "value": 0.084
+        },
+        "midpoint_decision_threshold": {
+          "exact": "1/2",
+          "value": 0.5
+        },
+        "normalized_input_powers": [
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "16/25",
+            "value": 0.64
+          },
+          {
+            "exact": "9/25",
+            "value": 0.36
+          }
+        ]
+      },
+      "max_imbalance_if_each_power_at_least_1_over_10": {
+        "P1_means": [
+          {
+            "exact": "37/50",
+            "value": 0.74
+          },
+          {
+            "exact": "13/50",
+            "value": 0.26
+          }
+        ],
+        "certified_at_meter_error_1_over_1000": true,
+        "gap": {
+          "exact": "12/25",
+          "value": 0.48
+        },
+        "max_uniform_error_strictly_less_than": {
+          "exact": "6/25",
+          "value": 0.24
+        },
+        "midpoint_decision_threshold": {
+          "exact": "1/2",
+          "value": 0.5
+        },
+        "normalized_input_powers": [
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "9/10",
+            "value": 0.9
+          },
+          {
+            "exact": "1/10",
+            "value": 0.1
+          }
+        ]
+      },
+      "single_input_W3": {
+        "P1_means": [
+          {
+            "exact": "4/5",
+            "value": 0.8
+          },
+          {
+            "exact": "1/5",
+            "value": 0.2
+          }
+        ],
+        "certified_at_meter_error_1_over_1000": true,
+        "gap": {
+          "exact": "3/5",
+          "value": 0.6
+        },
+        "max_uniform_error_strictly_less_than": {
+          "exact": "3/10",
+          "value": 0.3
+        },
+        "midpoint_decision_threshold": {
+          "exact": "1/2",
+          "value": 0.5
+        },
+        "normalized_input_powers": [
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "0",
+            "value": 0.0
+          },
+          {
+            "exact": "1",
+            "value": 1.0
+          },
+          {
+            "exact": "0",
+            "value": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

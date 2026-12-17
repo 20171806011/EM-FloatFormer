@@ -1,0 +1,7 @@
+name = "q8_cf_prescore"
+version = "0.1.0"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

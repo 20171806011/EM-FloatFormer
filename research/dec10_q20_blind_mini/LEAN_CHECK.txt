@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building BlindMini
+'Q20.matching_cost' does not depend on any axioms
+'Q20.opposite_answers_one' does not depend on any axioms
+'Q20.split_equal_nonmatch' does not depend on any axioms
+'Q20.split_hit_upper' depends on axioms: [propext, Quot.sound]
+'Q20.split_grounded_upper' depends on axioms: [propext, Quot.sound]
+'Q20.split_paid_attains' does not depend on any axioms
+'Q20.split_unpaid_guess_attains' does not depend on any axioms
+'Q20.fork_brier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.fork_brier_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.mixed_brier_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.mixed_brier_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.sum_fork_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.sum_fork_grounded_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.pooled_cost_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.pooled_cost_grounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q20.matching_selective_expected_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BlindMini
+PASS: one module compiled and kernel-replayed

@@ -1,0 +1,36 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Ledger
+'Q15BlindLedger.canonical_finite_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.any_finite_completion_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.ceiling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.interval_closed_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.association_zero_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.association_no_exclusive_but_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.without_upper_bound_no_exclusives_uninformative' depends on axioms: [propext]
+'Q15BlindLedger.sharp_integer_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Ledger
+building Score
+'Q15BlindLedger.nondecreasing_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.eval_alarms_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.eval_misses_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.detection_metric_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.same_extremes_for_three_metrics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.exact_conditional_audit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.fixed_tp_distinct_fn_separates_recall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.possible_low_natural_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.possible_high_natural_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.natural_outputs_differ_with_equal_prevalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.both_worlds_total_hidden_21' does not depend on any axioms
+replaying Score
+building Audit
+'Q15BlindLedger.pooled_equivalence_for_every_quota' does not depend on any axioms
+'Q15BlindLedger.same_all_pooled_audit_distributions' does not depend on any axioms
+'Q15BlindLedger.one_linked_stratum_plus_total' depends on axioms: [propext, Quot.sound]
+'Q15BlindLedger.exact_census_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.two_reads_conditional_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.three_reads_conditional_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.fixture_exact_five_percent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q15BlindLedger.pooled_membership_changes_without_prevalence' does not depend on any axioms
+replaying Audit
+natural ledger, unlinked census, and linked audit fixtures byte-match

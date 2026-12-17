@@ -1,0 +1,4 @@
+Exact arbitrary separated digit subsets: 1946
+Literal eight-field source charts, including negative P quotients: 344166
+Physical-action checks under rational inverse surrogate: 963990
+Joint sensor/target window occupancy checks: 605337

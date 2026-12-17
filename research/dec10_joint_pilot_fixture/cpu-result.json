@@ -1,0 +1,619 @@
+{
+  "artifact": "exact rational simulation of registered two-block receiver; not measured",
+  "protocol_sha256": "363c94f3f06dcfbeff9098d9d66a26648a0fa0c61ca0aa65b7d17ad2164b6a9a",
+  "public_record_scope": {
+    "actual_individually_excited_file_count": 6,
+    "archive_doi": "10.5281/zenodo.23262762",
+    "archive_md5": "0f639dcd9e125aa1af19e4e3d8b2faac",
+    "assessment": "not an external validation of the coupled two-block result; no large data sought",
+    "conservative_scope": "only existing publisher-supplied single-drive measurements, no new experiment; unknown cross-source phase and uncertainty",
+    "data_computed_from_measurements": "nearest-10-GHz output-2 magnitudes from separate sum and difference source drives",
+    "dual_drive_coherent_experiment_files": 0,
+    "hardware_truth_missing": [
+      "two physical four-port blocks connected to the same hybrid",
+      "alternating separate/in-phase/quadrature runs under same clock",
+      "relative complex phase at the same output across source drives",
+      "independent meter baseline and cross-shot error bounds",
+      "both indexed edit ground truths"
+    ],
+    "hypothetical_equal_weight_simultaneous_coherent_power_range_not_measured": {
+      "D1": [
+        6.5926e-05,
+        0.94291026
+      ],
+      "D2": [
+        0.000117261,
+        0.933669223
+      ],
+      "D3": [
+        1.4751e-05,
+        0.925311413
+      ]
+    },
+    "license": "CC BY 4.0"
+  },
+  "results": {
+    "half_coherent": {
+      "joint_in_phase": {
+        "fixed_error_tests": [
+          {
+            "both_bits_uniformly_identifiable": false,
+            "number_distinct_confusable_pairs": 1,
+            "per_scalar_error": "1/50",
+            "shared_baseline_radius": "0",
+            "witnesses": {
+              "-+/+-": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "41/100",
+                  "9/100"
+                ],
+                "residuals_by_world": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "both_bits_uniformly_identifiable": false,
+            "number_distinct_confusable_pairs": 1,
+            "per_scalar_error": "1/10",
+            "shared_baseline_radius": "0",
+            "witnesses": {
+              "-+/+-": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "41/100",
+                  "9/100"
+                ],
+                "residuals_by_world": [
+                  [
+                    "0",
+                    "0"
+                  ],
+                  [
+                    "0",
+                    "0"
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "independent_per_output_box_error_boundary": "0",
+        "min_max_coordinate_gap": "0",
+        "noiseless_reports": {
+          "++": [
+            "4/5",
+            "0"
+          ],
+          "+-": [
+            "41/100",
+            "9/100"
+          ],
+          "-+": [
+            "41/100",
+            "9/100"
+          ],
+          "--": [
+            "1/5",
+            "0"
+          ]
+        },
+        "power_readings": 2,
+        "shared_bias_control": {
+          "both_bits_uniformly_identifiable": false,
+          "number_distinct_confusable_pairs": 1,
+          "per_scalar_error": "1/100",
+          "shared_baseline_radius": "3/20",
+          "witnesses": {
+            "-+/+-": {
+              "baseline_by_world": [
+                "0",
+                "0"
+              ],
+              "observed": [
+                "41/100",
+                "9/100"
+              ],
+              "residuals_by_world": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          }
+        },
+        "shots": 1,
+        "total_input_energy": "1"
+      },
+      "joint_quadrature": {
+        "fixed_error_tests": [
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/50",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          },
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/10",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          }
+        ],
+        "independent_per_output_box_error_boundary": "3/25",
+        "min_max_coordinate_gap": "6/25",
+        "noiseless_reports": {
+          "++": [
+            "2/5",
+            "2/5"
+          ],
+          "+-": [
+            "13/100",
+            "37/100"
+          ],
+          "-+": [
+            "37/100",
+            "13/100"
+          ],
+          "--": [
+            "1/10",
+            "1/10"
+          ]
+        },
+        "power_readings": 2,
+        "shared_bias_control": {
+          "both_bits_uniformly_identifiable": false,
+          "number_distinct_confusable_pairs": 1,
+          "per_scalar_error": "1/100",
+          "shared_baseline_radius": "3/20",
+          "witnesses": {
+            "--/++": {
+              "baseline_by_world": [
+                "29/200",
+                "-29/200"
+              ],
+              "observed": [
+                "1/4",
+                "1/4"
+              ],
+              "residuals_by_world": [
+                [
+                  "1/200",
+                  "1/200"
+                ],
+                [
+                  "-1/200",
+                  "-1/200"
+                ]
+              ]
+            }
+          }
+        },
+        "shots": 1,
+        "total_input_energy": "1"
+      },
+      "separate": {
+        "fixed_error_tests": [
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/50",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          },
+          {
+            "both_bits_uniformly_identifiable": false,
+            "number_distinct_confusable_pairs": 6,
+            "per_scalar_error": "1/10",
+            "shared_baseline_radius": "0",
+            "witnesses": {
+              "+-/++": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "1/5",
+                  "1/8"
+                ],
+                "residuals_by_world": [
+                  [
+                    "0",
+                    "3/40"
+                  ],
+                  [
+                    "0",
+                    "-3/40"
+                  ]
+                ]
+              },
+              "-+/++": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "1/8",
+                  "1/5"
+                ],
+                "residuals_by_world": [
+                  [
+                    "3/40",
+                    "0"
+                  ],
+                  [
+                    "-3/40",
+                    "0"
+                  ]
+                ]
+              },
+              "-+/+-": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "1/8",
+                  "1/8"
+                ],
+                "residuals_by_world": [
+                  [
+                    "3/40",
+                    "-3/40"
+                  ],
+                  [
+                    "-3/40",
+                    "3/40"
+                  ]
+                ]
+              },
+              "--/++": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "1/8",
+                  "1/8"
+                ],
+                "residuals_by_world": [
+                  [
+                    "3/40",
+                    "3/40"
+                  ],
+                  [
+                    "-3/40",
+                    "-3/40"
+                  ]
+                ]
+              },
+              "--/+-": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "1/8",
+                  "1/20"
+                ],
+                "residuals_by_world": [
+                  [
+                    "3/40",
+                    "0"
+                  ],
+                  [
+                    "-3/40",
+                    "0"
+                  ]
+                ]
+              },
+              "--/-+": {
+                "baseline_by_world": [
+                  "0",
+                  "0"
+                ],
+                "observed": [
+                  "1/20",
+                  "1/8"
+                ],
+                "residuals_by_world": [
+                  [
+                    "0",
+                    "3/40"
+                  ],
+                  [
+                    "0",
+                    "-3/40"
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "independent_per_output_box_error_boundary": "3/40",
+        "min_max_coordinate_gap": "3/20",
+        "noiseless_reports": {
+          "++": [
+            "1/5",
+            "1/5"
+          ],
+          "+-": [
+            "1/5",
+            "1/20"
+          ],
+          "-+": [
+            "1/20",
+            "1/5"
+          ],
+          "--": [
+            "1/20",
+            "1/20"
+          ]
+        },
+        "power_readings": 2,
+        "shared_bias_control": {
+          "both_bits_uniformly_identifiable": false,
+          "number_distinct_confusable_pairs": 1,
+          "per_scalar_error": "1/100",
+          "shared_baseline_radius": "3/20",
+          "witnesses": {
+            "--/++": {
+              "baseline_by_world": [
+                "3/40",
+                "-3/40"
+              ],
+              "observed": [
+                "1/8",
+                "1/8"
+              ],
+              "residuals_by_world": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            }
+          }
+        },
+        "shots": 2,
+        "total_input_energy": "1"
+      }
+    },
+    "none": {
+      "joint_in_phase": {
+        "fixed_error_tests": [
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/50",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          },
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/10",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          }
+        ],
+        "independent_per_output_box_error_boundary": "3/20",
+        "min_max_coordinate_gap": "3/10",
+        "noiseless_reports": {
+          "++": [
+            "2/5",
+            "2/5"
+          ],
+          "+-": [
+            "2/5",
+            "1/10"
+          ],
+          "-+": [
+            "1/10",
+            "2/5"
+          ],
+          "--": [
+            "1/10",
+            "1/10"
+          ]
+        },
+        "power_readings": 2,
+        "shared_bias_control": {
+          "both_bits_uniformly_identifiable": false,
+          "number_distinct_confusable_pairs": 1,
+          "per_scalar_error": "1/100",
+          "shared_baseline_radius": "3/20",
+          "witnesses": {
+            "--/++": {
+              "baseline_by_world": [
+                "29/200",
+                "-29/200"
+              ],
+              "observed": [
+                "1/4",
+                "1/4"
+              ],
+              "residuals_by_world": [
+                [
+                  "1/200",
+                  "1/200"
+                ],
+                [
+                  "-1/200",
+                  "-1/200"
+                ]
+              ]
+            }
+          }
+        },
+        "shots": 1,
+        "total_input_energy": "1"
+      },
+      "joint_quadrature": {
+        "fixed_error_tests": [
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/50",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          },
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/10",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          }
+        ],
+        "independent_per_output_box_error_boundary": "3/20",
+        "min_max_coordinate_gap": "3/10",
+        "noiseless_reports": {
+          "++": [
+            "2/5",
+            "2/5"
+          ],
+          "+-": [
+            "2/5",
+            "1/10"
+          ],
+          "-+": [
+            "1/10",
+            "2/5"
+          ],
+          "--": [
+            "1/10",
+            "1/10"
+          ]
+        },
+        "power_readings": 2,
+        "shared_bias_control": {
+          "both_bits_uniformly_identifiable": false,
+          "number_distinct_confusable_pairs": 1,
+          "per_scalar_error": "1/100",
+          "shared_baseline_radius": "3/20",
+          "witnesses": {
+            "--/++": {
+              "baseline_by_world": [
+                "29/200",
+                "-29/200"
+              ],
+              "observed": [
+                "1/4",
+                "1/4"
+              ],
+              "residuals_by_world": [
+                [
+                  "1/200",
+                  "1/200"
+                ],
+                [
+                  "-1/200",
+                  "-1/200"
+                ]
+              ]
+            }
+          }
+        },
+        "shots": 1,
+        "total_input_energy": "1"
+      },
+      "separate": {
+        "fixed_error_tests": [
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/50",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          },
+          {
+            "both_bits_uniformly_identifiable": true,
+            "number_distinct_confusable_pairs": 0,
+            "per_scalar_error": "1/10",
+            "shared_baseline_radius": "0",
+            "witnesses": {}
+          }
+        ],
+        "independent_per_output_box_error_boundary": "3/20",
+        "min_max_coordinate_gap": "3/10",
+        "noiseless_reports": {
+          "++": [
+            "2/5",
+            "2/5"
+          ],
+          "+-": [
+            "2/5",
+            "1/10"
+          ],
+          "-+": [
+            "1/10",
+            "2/5"
+          ],
+          "--": [
+            "1/10",
+            "1/10"
+          ]
+        },
+        "power_readings": 2,
+        "shared_bias_control": {
+          "both_bits_uniformly_identifiable": false,
+          "number_distinct_confusable_pairs": 1,
+          "per_scalar_error": "1/100",
+          "shared_baseline_radius": "3/20",
+          "witnesses": {
+            "--/++": {
+              "baseline_by_world": [
+                "29/200",
+                "-29/200"
+              ],
+              "observed": [
+                "1/4",
+                "1/4"
+              ],
+              "residuals_by_world": [
+                [
+                  "1/200",
+                  "1/200"
+                ],
+                [
+                  "-1/200",
+                  "-1/200"
+                ]
+              ]
+            }
+          }
+        },
+        "shots": 2,
+        "total_input_energy": "1"
+      }
+    }
+  },
+  "upstream": "95e7e8267a8c48b9237f3e6c81de3dc2f004768a"
+}

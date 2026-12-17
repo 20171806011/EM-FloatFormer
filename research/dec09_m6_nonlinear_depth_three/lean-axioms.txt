@@ -1,0 +1,10 @@
+'DepthThree.countConvexity' depends on axioms: [propext, Quot.sound]
+'DepthThree.occupancyAggregate' depends on axioms: [propext, Quot.sound]
+'DepthThree.minimumOrderedNearPairs' depends on axioms: [propext, Quot.sound]
+'DepthThree.translatedBallIntersection' depends on axioms: [propext]
+'DepthThree.degreeThreeDiagonal' depends on axioms: [propext]
+'DepthThree.nearGramKernel' depends on axioms: [propext]
+'DepthThree.squaredNearContribution' depends on axioms: [propext, Quot.sound]
+'DepthThree.reciprocalRemainderNumerator' depends on axioms: [propext, Quot.sound]
+'DepthThree.strictTraceContradiction' does not depend on any axioms
+'DepthThree.fourReadLinearConstruction' does not depend on any axioms

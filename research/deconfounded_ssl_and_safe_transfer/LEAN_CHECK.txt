@@ -1,0 +1,64 @@
+Lean 4 Kernel Verification Audit — Track U5 (DeconfoundedSafeTransfer.lean)
+===========================================================================
+Toolchain:      leanprover/lean4:v4.36.0 + mathlib4 v4.36.0
+Command:        lake env lean -DwarningAsError=true MathLab/Scratch/U5Check.lean
+Imports:        Mathlib.Analysis.InnerProductSpace.Basic
+                Mathlib.Data.Matrix.Mul
+                Mathlib.Data.Fintype.Pi
+                Mathlib.Tactic
+Exit Code:      0
+Warnings:       0
+Sorry / Admit:  0
+Theorems:       18 / 18 verified by Lean 4 kernel
+Axioms:         Strictly standard Lean kernel axioms [propext, Classical.choice, Quot.sound]
+
+Verbatim `#print axioms` Output
+-------------------------------
+'DeconfoundedSafeTransfer.shortcut_beats_phys_pred_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeconfoundedSafeTransfer.shortcut_beats_phys_gaussian_mi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeconfoundedSafeTransfer.shortcut_dominates_rank1_weighted_correlation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.pure_shortcut_same_file_swap_zero_sensitivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.gauge_projection_strips_dc_and_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.within_session_permutation_annihilates_nuisance_cov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.within_session_nuisance_leakage_strictly_hurts_corr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.action_diversity_annihilates_nuisance_leakage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.action_operator_conjugacy_and_swap_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.factorial_two_by_two_contrast_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.factorial_walsh_hadamard_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeconfoundedSafeTransfer.pure_memorization_and_calibration_signatures' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.equivariant_operator_necessary_and_sufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.misspecified_linear_risk_identity_and_wc_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.naive_ls_ill_conditioned_blowup_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.minimax_abs_cone_fallback_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeconfoundedSafeTransfer.minimax_abs_cone_strict_gain_inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DeconfoundedSafeTransfer.prior_adversarial_cone_kkt_and_residual_gate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+VERDICT: VERIFIED BY LEAN 4 KERNEL (18/18 theorems, 0 warnings, 0 sorry, standard axioms only)

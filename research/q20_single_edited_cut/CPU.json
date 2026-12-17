@@ -1,0 +1,29 @@
+{
+  "central_alphabet": 16645891,
+  "edited_bits": 24,
+  "native": {
+    "central_constructed_sidecars": 110,
+    "full_width_interval_checks": 1377034,
+    "full_width_total_levels": 33,
+    "manifest_blob": "8bba11db6d48e4adcb18d86acea334dc5863e900",
+    "native_cases": 72,
+    "native_source_vectors": 348,
+    "native_wires": 25056,
+    "selected_total_fiber_sizes": {
+      "0": 1,
+      "1": 3,
+      "127": 8256,
+      "65535": 8380480,
+      "65662": 8388608,
+      "8388480": 16645891
+    },
+    "source_blob": "b358a3359c88e73a2f71247db9d163f68be8c249"
+  },
+  "raw_bits": 16,
+  "small": {
+    "exhaustive_xyz": 96628,
+    "levels_with_holes": 432,
+    "profiles": 49,
+    "total_levels": 1519
+  }
+}

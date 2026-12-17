@@ -1,0 +1,12 @@
+'CoherentReadout.phase_port_identity' does not depend on any axioms
+'CoherentReadout.parity_append' depends on axioms: [propext]
+'CoherentReadout.stored_total_recovers_subset' does not depend on any axioms
+'CoherentReadout.shorter_side_with_spare' depends on axioms: [propext, Quot.sound]
+'CoherentReadout.complementary_plan_achieves_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoherentReadout.localized_cost_formula' depends on axioms: [propext, Quot.sound]
+'CoherentReadout.opposite_masks_fill_the_width' depends on axioms: [propext, Quot.sound]
+'CoherentReadout.full_cube_card' depends on axioms: [propext, Quot.sound]
+'CoherentReadout.finite_half_dimension_witnesses' does not depend on any axioms
+'CoherentReadout.full_cube_char_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoherentReadout.identical_queried_path_gives_same_result' depends on axioms: [propext]
+'CoherentReadout.corrupt_spare_neighbor_requires_original_cell' depends on axioms: [propext, Quot.sound]

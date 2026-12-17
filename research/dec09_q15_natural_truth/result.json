@@ -1,0 +1,376 @@
+{
+  "artifact_sha256": {
+    "events.csv": "9c0b97b4b6edd966eb73c3fc1c94619e7b322e47510aa3e678d0f8db39268591",
+    "fetch.py": "79468db748c2111d23e1971d4a6cc3c05904e0a51874a82d9002d0477b03adbc",
+    "full-results.json": "94e3f41d17e7bdeae86339e583f8a7874b5add4270ac96f2d06cc6a7c7e79d70",
+    "search_replay.py": "d1afd3113f648b5452fdf172eda7e3ccc14d4511c2317ad1f9c7df411206e01d",
+    "timing-replay.py": "9ac80dbd83967bae0f6737328f0c64b7d3fbd5be9e642299d3ec40901406d7a0",
+    "timing-results.json": "466932fbe4cddbd973c19feb02cb5c955ecfd585cec3f9f0a6bf8fb15b1e4e01"
+  },
+  "centered": {
+    "events": 10,
+    "featureless_timestamp_only_hits": 10,
+    "radio_strict_top": {
+      "humain": 9,
+      "strongest": 9,
+      "two_station": 8
+    }
+  },
+  "distinct_parent_hashes": 39,
+  "events": [
+    {
+      "cams_optical_start_utc": "2020-07-29T23:14:00",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 43.658,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 43.658,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 12.208,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "79",
+      "full_search_archived_alert_count": 4,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 3,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "44/705",
+        "float": 0.062411347517730496
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "1640/423",
+        "float": 3.8770685579196216
+      },
+      "full_search_total_scored_frames": 2115,
+      "receiver_count": 3,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2020-07-29T23:36:28",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 34.432,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 34.432,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 10.566,
+          "strict_top": 0
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "105",
+      "full_search_archived_alert_count": 3,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 2,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "11/235",
+        "float": 0.04680851063829787
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "410/141",
+        "float": 2.9078014184397163
+      },
+      "full_search_total_scored_frames": 2115,
+      "receiver_count": 3,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2020-07-30T00:51:27",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 25.622,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 26.181,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 25.622,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "188",
+      "full_search_archived_alert_count": 15,
+      "full_search_archived_neighborhood_hit": 0,
+      "full_search_archived_off_reference": 15,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "11/47",
+        "float": 0.23404255319148937
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "2050/141",
+        "float": 14.539007092198581
+      },
+      "full_search_total_scored_frames": 2115,
+      "receiver_count": 3,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2020-07-30T22:07:59",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 31.723,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 31.723,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 18.424,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "477",
+      "full_search_archived_alert_count": 1,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 0,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "11/697",
+        "float": 0.015781922525107604
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "2026/2091",
+        "float": 0.9689143950263032
+      },
+      "full_search_total_scored_frames": 2091,
+      "receiver_count": 3,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2020-07-30T23:03:23",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 34.283,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 34.283,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 17.183,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "532",
+      "full_search_archived_alert_count": 1,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 0,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "11/697",
+        "float": 0.015781922525107604
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "2026/2091",
+        "float": 0.9689143950263032
+      },
+      "full_search_total_scored_frames": 2091,
+      "receiver_count": 3,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2022-03-23T00:44:00",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 28.429,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 28.429,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 22.209,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "92",
+      "full_search_archived_alert_count": 0,
+      "full_search_archived_neighborhood_hit": 0,
+      "full_search_archived_off_reference": 0,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "0",
+        "float": 0.0
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "0",
+        "float": 0.0
+      },
+      "full_search_total_scored_frames": 2099,
+      "receiver_count": 4,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2022-04-27T22:28:05",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 11.361,
+          "strict_top": 0
+        },
+        "strongest": {
+          "relative_optical_db": 21.063,
+          "strict_top": 0
+        },
+        "two_station": {
+          "relative_optical_db": 11.361,
+          "strict_top": 0
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "39",
+      "full_search_archived_alert_count": 14,
+      "full_search_archived_neighborhood_hit": 0,
+      "full_search_archived_off_reference": 14,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "462/2099",
+        "float": 0.22010481181515007
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "28476/2099",
+        "float": 13.566460219151978
+      },
+      "full_search_total_scored_frames": 2099,
+      "receiver_count": 4,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2022-04-27T23:07:25",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 40.762,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 40.762,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 24.437,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "49",
+      "full_search_archived_alert_count": 1,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 0,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "33/2107",
+        "float": 0.01566207878500237
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "2042/2107",
+        "float": 0.9691504508780256
+      },
+      "full_search_total_scored_frames": 2107,
+      "receiver_count": 4,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2025-01-31T20:33:55",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 22.964,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 41.235,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 36.235,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "57",
+      "full_search_archived_alert_count": 3,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 2,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "99/2131",
+        "float": 0.04645706241201314
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "6198/2131",
+        "float": 2.9084936649460347
+      },
+      "full_search_total_scored_frames": 2131,
+      "receiver_count": 6,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    },
+    {
+      "cams_optical_start_utc": "2025-01-31T23:36:28",
+      "centered_numeric_rank": {
+        "humain": {
+          "relative_optical_db": 38.485,
+          "strict_top": 1
+        },
+        "strongest": {
+          "relative_optical_db": 45.386,
+          "strict_top": 1
+        },
+        "two_station": {
+          "relative_optical_db": 38.485,
+          "strict_top": 1
+        }
+      },
+      "centered_timestamp_only_hit": true,
+      "event": "166",
+      "full_search_archived_alert_count": 4,
+      "full_search_archived_neighborhood_hit": 1,
+      "full_search_archived_off_reference": 2,
+      "full_search_clock_expected_neighborhood_hit": {
+        "exact": "44/713",
+        "float": 0.061711079943899017
+      },
+      "full_search_clock_expected_off_reference": {
+        "exact": "8296/2139",
+        "float": 3.8784478728377745
+      },
+      "full_search_total_scored_frames": 2139,
+      "receiver_count": 6,
+      "this_scan_trigger_independently_matched_to_RF_echo": null
+    }
+  ],
+  "full_search": {
+    "archived_neighborhood_hits": 7,
+    "archived_off_reference_alerts": 38,
+    "same_alert_count_clock_expected_hits": {
+      "exact": "2373321250712279846/3301960311254400915",
+      "float": 0.7187612893537976
+    },
+    "same_alert_count_clock_expected_off_reference": {
+      "exact": "88329270385234225436/1981176186752640549",
+      "float": 44.58425806642434
+    },
+    "training_target_off_reference_per_hour": 48
+  },
+  "optical_catalog_primary_source": "https://doi.org/10.1029/2025RS008305",
+  "optical_metadata_matches": 10,
+  "parent_station_files": 39,
+  "proof_scope": {
+    "independent_RF_echo_identity": "not exported for any of these detector triggers",
+    "nearby_radio_trigger": "timestamp association only",
+    "off_reference_verified_negative": "not exported",
+    "optical_conditioned_file_selection": "BRAMS availability/selection is not RF truth",
+    "optical_object_and_reported_optical_start": "CAMS observational catalog",
+    "population_precision_recall": "not evaluable from this sample"
+  }
+}

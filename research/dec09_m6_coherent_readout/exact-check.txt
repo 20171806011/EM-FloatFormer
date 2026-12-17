@@ -1,0 +1,4 @@
+PASS monomial bounds and exact complement schedules for n=1..100
+PASS optimal adaptive depth across all 24 two-bit and 1680 three-bit codes for two modes
+PASS 302 systematic-spare adaptive tables; locality formula holds, including nonlinear spares exhaustively at n≤3
+PASS 7 fully nonlocal spare bits with one defective codeword provide no worst-case gain

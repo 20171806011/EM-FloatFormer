@@ -1,0 +1,11 @@
+{
+  "small_graph_stages": 2044,
+  "disjoint_blocks": [
+    256,
+    "4",
+    16,
+    256,
+    64,
+    "4"
+  ]
+}

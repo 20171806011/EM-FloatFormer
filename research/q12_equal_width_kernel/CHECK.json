@@ -1,0 +1,68 @@
+{
+  "basis_checks": 45,
+  "benchmarks": {
+    "12,9": {
+      "all_equal_width_rows": 220,
+      "kernel_dimension": 12,
+      "minimal_additional_pair_scores": 12,
+      "rank": 54
+    },
+    "6,3": {
+      "all_equal_width_rows": 20,
+      "kernel_dimension": 5,
+      "minimal_additional_pair_scores": 5,
+      "rank": 10
+    },
+    "6,4": {
+      "all_equal_width_rows": 15,
+      "kernel_dimension": 1,
+      "minimal_additional_pair_scores": 1,
+      "rank": 14
+    },
+    "7,5": {
+      "all_equal_width_rows": 21,
+      "kernel_dimension": 7,
+      "minimal_additional_pair_scores": 7,
+      "rank": 14
+    },
+    "8,6": {
+      "all_equal_width_rows": 28,
+      "kernel_dimension": 0,
+      "minimal_additional_pair_scores": 0,
+      "rank": 28
+    }
+  },
+  "data": "exact coherent synthetic control, no real waveforms or host",
+  "exhaustive_quadratic_tables_checked": 100416,
+  "synthetic_IQ_gate": {
+    "0": {
+      "answers_differ": 0,
+      "packet_count": 4
+    },
+    "1": {
+      "answers_differ": 0,
+      "packet_count": 24
+    },
+    "2": {
+      "answers_differ": 20,
+      "packet_count": 60
+    },
+    "3": {
+      "answers_differ": 0,
+      "packet_count": 80
+    },
+    "4": {
+      "answers_differ": 40,
+      "packet_count": 60
+    },
+    "5": {
+      "answers_differ": 0,
+      "packet_count": 24
+    },
+    "6": {
+      "answers_differ": 4,
+      "packet_count": 4
+    }
+  },
+  "width_cells": 8014
+}

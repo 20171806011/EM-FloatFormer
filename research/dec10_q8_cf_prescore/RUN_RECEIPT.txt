@@ -1,0 +1,21 @@
+Run order from Dec 10 2026 UTC on existing range cache
+2026-12-10 14:01:28Z: protocols V1 hash verified. Blind stage stopped at the
+receipt timing rule. No blind export or forecast existed. No candidate CSI or
+held tachymeter value was interpreted. Only the blind extractor's already
+authorized fields were touched by that attempt.
+Time-only inventory then inspected timestamp scalar metadata and found four
+gaps >0.2 s: CF13 excerpt 3/block 1 0.431640625 s; CF14 excerpt 1/block 2
+0.240234375 s and excerpt 2/block 1 0.81640625 s; CF15 excerpt 3/block 1
+0.240234375 s. Original fixed source addresses/temporal blocks were not changed.
+V2 lock changed only the handling of time violations from complete stop to
+common evaluation ineligibility. Threshold, addresses, action options, risk
+models, baseline rules and test outcome were unchanged and still blind.
+2026-12-10T14:01:55+00:00
+PROTOCOL.md: OK
+PROTOCOL_V1.md: OK
+blind 36 8186f75c598e314a5b477c07aeede93ade304da5fff85cdee9954c6dba78dedb
+a132cfd5ab1e22a74f9a98fc40abc2cbbc6b6a59b68614dc27c342c81a7165ce
+2026-12-10T14:02:29+00:00
+FORECAST_COMMIT a132cfd5ab1e22a74f9a98fc40abc2cbbc6b6a59b68614dc27c342c81a7165ce
+candidates 24 0a64fd132174375ab088e7d2b840519acb506f0cad12078a5a51868a8a9545c9
+truth 24 a2e2869fcfb8fb04fa2b746116bfe3ef926614e94779e53e93ddf328680dcb30

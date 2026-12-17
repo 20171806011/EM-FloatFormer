@@ -1,0 +1,3 @@
+PASS all 32 exact real-log menu ranks and 282,624 even-phase-grid worlds
+PASS skew saturation in 5,625 schedules and 1,225 faster-leg placement panels
+PASS independent circular branch reports, including equality: 109,800

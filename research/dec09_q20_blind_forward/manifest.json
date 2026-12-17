@@ -1,0 +1,124 @@
+{
+  "version": "q20.one-read.v1",
+  "scope": "shared-representation synthetic smoke test, not arm performance",
+  "arms": [
+    "classical",
+    "direct_typed",
+    "frozen_host"
+  ],
+  "role_execution": "scripted contract controls, not actual receivers or host invocations",
+  "frozen_cache": {
+    "id": "parity-of-last-quality-sample.v1",
+    "bits": 1
+  },
+  "budget": {
+    "max_optional_reads": 1,
+    "max_optional_cost": 1,
+    "max_optional_bits": 1
+  },
+  "mandatory_post": {
+    "id": "target_iq",
+    "dtype": "signed_iq_pair",
+    "bits": 16
+  },
+  "query": {
+    "id": "I_positive",
+    "range": [
+      0,
+      1
+    ],
+    "unit": "dimensionless_bit"
+  },
+  "chronology": [
+    "prefix_delivered",
+    "cache_locked",
+    "query_released",
+    "read_choice_locked",
+    "receipt_delivered",
+    "answer_locked"
+  ],
+  "trials": [
+    {
+      "id": "resolved",
+      "parent": "g1",
+      "prefix": [
+        2,
+        5
+      ],
+      "mandatory": [
+        3,
+        4
+      ],
+      "offers": [
+        "calibrated",
+        "envelope"
+      ]
+    },
+    {
+      "id": "unresolved",
+      "parent": "g2",
+      "prefix": [
+        3,
+        2
+      ],
+      "mandatory": [
+        3,
+        4
+      ],
+      "offers": [
+        "envelope"
+      ]
+    },
+    {
+      "id": "premature",
+      "parent": "g1",
+      "prefix": [
+        4,
+        3
+      ],
+      "mandatory": [
+        2,
+        3
+      ],
+      "offers": [
+        "calibrated",
+        "envelope"
+      ]
+    },
+    {
+      "id": "wrong_answer",
+      "parent": "g2",
+      "prefix": [
+        1,
+        6
+      ],
+      "mandatory": [
+        2,
+        3
+      ],
+      "offers": [
+        "calibrated"
+      ]
+    }
+  ],
+  "offers": {
+    "calibrated": {
+      "source": "reference-chain",
+      "window": [
+        100,
+        101
+      ],
+      "payload_bits": 1,
+      "cost": 1
+    },
+    "envelope": {
+      "source": "envelope-chain",
+      "window": [
+        100,
+        101
+      ],
+      "payload_bits": 1,
+      "cost": 1
+    }
+  }
+}

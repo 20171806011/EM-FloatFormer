@@ -1,0 +1,3 @@
+'Directions.concrete_zero_projection_has_no_collision' depends on axioms: [propext]
+profiles=816; allowed directions=4504; rank failures=0
+histogram=[187, 0, 0, 0, 0, 0, 220, 136, 225, 48, 0, 0, 0, 0, 0, 0]

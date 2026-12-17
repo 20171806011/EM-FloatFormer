@@ -1,0 +1,5 @@
+Exact row-degree-two reciprocal support patterns through n=8: 74045
+Passing no-singleton-intersection supports, all pairs or squares: 1117
+Direct per-port powers on phase-grid inputs, four compatible worlds: 17496
+Independent complementary block orientations identified by two pinned scalars.
+Exact finite mixed-phase contrasts, dense control and unequal-common positive control pass.

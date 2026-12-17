@@ -1,0 +1,2 @@
+local witness: injective, local 57, old global bound max 64 (attained); outside multiplicity ≤7, Walsh magnitude 8
+rank-two witness: 1,024 affine fits, best 8/16; non-affine span rank exactly 2; missing 15 and 27, discrepancy Walsh at 20 = -32

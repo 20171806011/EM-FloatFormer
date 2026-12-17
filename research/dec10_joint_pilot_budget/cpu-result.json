@@ -1,0 +1,11 @@
+{
+  "hetero_all_single_flips_separate_but_joint_alias": true,
+  "heterogeneous_panels_exact": 192,
+  "integer_tick_minimum_energy_at_eta_4": {
+    "one_shot_one_duplex_block_three_outputs": 14,
+    "one_shot_two_outputs": 27,
+    "one_shot_two_outputs_plus_noiseless_reference": 10,
+    "two_shots_two_outputs_each": 18
+  },
+  "uniform_panels_exact": 5880
+}

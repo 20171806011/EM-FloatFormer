@@ -1,0 +1,66 @@
+{
+  "schema": "fixed_two_block_joint_pilot_v1",
+  "upstream": "95e7e8267a8c48b9237f3e6c81de3dc2f004768a",
+  "port": "Each source block is the preceding four-port witness; drive W3, route registered output 1 into the indicated detector mixer",
+  "two_bits": [
+    "--",
+    "-+",
+    "+-",
+    "++"
+  ],
+  "energy_budget": "1",
+  "power_read_budget": 2,
+  "energy_by_block": [
+    "1/2",
+    "1/2"
+  ],
+  "per_scalar_box_errors": [
+    "1/50",
+    "1/10"
+  ],
+  "shared_bias_control": {
+    "radius": "3/20",
+    "independent_residual_radius": "1/100"
+  },
+  "recipes": [
+    "separate",
+    "joint_in_phase",
+    "joint_quadrature"
+  ],
+  "mixers": [
+    "none",
+    "half_coherent"
+  ],
+  "primary_endpoint": "Both indexed window labels have a unique feasible pair for every allowed measurement report; never score the two bits separately as joint success",
+  "preregistered_expected": {
+    "none": {
+      "separate": [
+        true,
+        true
+      ],
+      "joint_in_phase": [
+        true,
+        true
+      ],
+      "joint_quadrature": [
+        true,
+        true
+      ]
+    },
+    "half_coherent": {
+      "separate": [
+        true,
+        false
+      ],
+      "joint_in_phase": [
+        false,
+        false
+      ],
+      "joint_quadrature": [
+        true,
+        true
+      ]
+    }
+  },
+  "public_data_scope": "Use pinned previous VNA ZIP only, measured D1/D2/D3 at nearest 10 GHz. Record whether true paired dual-source or phase-coherent detector-mixer shots and cross-shot bias bounds are present. No higher volume dataset."
+}

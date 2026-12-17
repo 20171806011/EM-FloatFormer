@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building SparseBridge
+'SparseBridge.all_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.factor_bounded_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.factor_implies_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.factor_implies_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.exact_cell_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.exact_bridge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.zero_diagonal_unresolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.shared_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.reciprocal_span_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.positive_pair_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.diameter_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.diameter_achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.bridge_ratio_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.signed_ratio_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.both_physical_worlds_achieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.output_radius_at_least_half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.stable_on_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.active_connected_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.cut_flip_preserves_observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.cut_flip_differs_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.zero_edge_certifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.zero_diagonal_nonzero_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.scale_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.preserves_bound_under_component_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.one_half_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBridge.unstructured_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SparseBridge
+PASS: one module compiled and kernel-replayed

@@ -1,0 +1,32 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Wiring
+'Wiring.run_len' depends on axioms: [propext]
+'Wiring.run_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.run_before_flip' depends on axioms: [propext, Quot.sound]
+'Wiring.first_flip_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.replies_eq_trace' depends on axioms: [propext, Quot.sound]
+'Wiring.same_world_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.stable_wire_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.last_index_is_clean' depends on axioms: [propext, Quot.sound]
+'Wiring.binary_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.trace_eq_replies' depends on axioms: [propext, Quot.sound]
+'Wiring.persistent_binary_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.trusted_four_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.untrusted_five_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.good_union' does not depend on any axioms
+'Wiring.axes_fit' does not depend on any axioms
+'Wiring.axis₁_mix_fit' does not depend on any axioms
+'Wiring.axis₂_mix_fit' does not depend on any axioms
+'Wiring.trusted_five_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.cancel_pair' does not depend on any axioms
+'Wiring.cancel_pair_left' does not depend on any axioms
+'Wiring.all_six_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.grouped_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.closed_prefix_identifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.median_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.rx_grouped_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.rx_common_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wiring.rx_lower_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Wiring
+PASS: one module compiled and kernel-replayed

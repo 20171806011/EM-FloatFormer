@@ -1,0 +1,50 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Scope
+'Q18Loss.gap_symm' depends on axioms: [propext, Quot.sound]
+'Q18Loss.positive_gap_overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.convex_square_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.clamp_inside' depends on axioms: [propext]
+'Q18Loss.square_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.bandD_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.bandT_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.ordered_zero_transfer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.lower_device_at_most_low_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.sub_max_to_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.transfer_device_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.transfer_odd_write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.zero_residual_blocks_shared_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.old_center_unchanged' depends on axioms: [propext, Quot.sound]
+'Q18Loss.old_curvature_unchanged' depends on axioms: [propext, Quot.sound]
+'Q18Loss.fresh_negative_scope_rows' depends on axioms: [propext, Quot.sound]
+replaying Scope
+building Offset
+'Q18Loss.clipped_min' depends on axioms: [propext, Quot.sound]
+'Q18Loss.low_branch_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.tri_low_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.tri_middle_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.tri_high_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.eDevice_le_eTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.negative_sign_is_not_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.triple_sign_relabel' depends on axioms: [propext, Quot.sound]
+'Q18Loss.auth_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.auth_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.high_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.high_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.low_turn_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.low_turn_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.low_max_at_clipped_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.optimal_triple_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Offset
+building Report
+'Q18Loss.full_device_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.full_transfer_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.expand_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.point_cap_authorization_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.point_cap_diagnosis_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.point_boundary_shared_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.wide_cap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.tri_boundary_equal_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q18Loss.wide_prior_shared_receipts' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Report
+unsigned loss geometry, exact optimizer and equality witnesses byte-match

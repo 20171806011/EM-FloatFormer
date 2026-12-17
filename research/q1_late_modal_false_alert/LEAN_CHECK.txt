@@ -1,0 +1,43 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building CellLaw
+'Q1LateModal.constant_weights_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.product_mass_for_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.message_mass_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.no_miss_label_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.encoderFiber_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.no_miss_fiber_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.finite_zero_miss_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.alphabet_collision_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CellLaw
+building Archive
+'Q1LateModal.null_depends_only_on_decisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.hypothetical_read_table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.candidate_local_archival_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.pooled_expected_false_alerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.whole_record_archival_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.mixed_context_keeps_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.bit_word_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.prefix_accept_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.prefix_fingerprint_no_miss' does not depend on any axioms
+'Q1LateModal.prefix_fingerprint_exact_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Archive
+building BinaryRisk
+'Q1LateModal.finite_log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.binary_event_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.binary_zero_miss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.dyadic_threshold_rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BinaryRisk
+building WeakWord
+'Q1LateModal.phi_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.phi_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.phi_slope_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.contracted_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.gap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.gap_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.gap_nonnegative_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.single_uniform_bit_BSC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.phi_equal_binary_nats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q1LateModal.one_uniform_bit_exact_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying WeakWord
+late mode cache/archive and binomial fixtures byte-match

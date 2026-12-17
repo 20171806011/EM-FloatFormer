@@ -1,0 +1,51 @@
+{
+  "bernoulli_variance_tables": 320,
+  "data": "finite potential outcome fixtures only",
+  "hard_quota_fixtures": {
+    "2": {
+      "B": 1,
+      "exact_worst_risk": "1",
+      "matched_bernoulli_variance_ratio": "2",
+      "unbiased_symmetric_count_system_rank": 4
+    },
+    "3": {
+      "B": 1,
+      "exact_worst_risk": "1/2",
+      "matched_bernoulli_variance_ratio": "4/3",
+      "unbiased_symmetric_count_system_rank": 6
+    },
+    "4": {
+      "B": 1,
+      "exact_worst_risk": "4/9",
+      "matched_bernoulli_variance_ratio": "4/3",
+      "unbiased_symmetric_count_system_rank": 8
+    },
+    "5": {
+      "B": 1,
+      "exact_worst_risk": "3/8",
+      "matched_bernoulli_variance_ratio": "6/5",
+      "unbiased_symmetric_count_system_rank": 10
+    },
+    "6": {
+      "B": 1,
+      "exact_worst_risk": "9/25",
+      "matched_bernoulli_variance_ratio": "6/5",
+      "unbiased_symmetric_count_system_rank": 12
+    }
+  },
+  "hard_quota_tables": 25488,
+  "paired_ambiguity": {
+    "full_selected_reply_and_truth_identical": true,
+    "pi_only_high": "1/2",
+    "pi_only_low": "1/4",
+    "same_gain": "1/4"
+  },
+  "sparse_budget_example": {
+    "bernoulli_no_comparator_probability": 0.36323244,
+    "bernoulli_worst_variance": "2/195",
+    "disagreement": 40,
+    "eligible": 200,
+    "expected_or_quota": 1,
+    "quota_worst_variance": "16/1521"
+  }
+}

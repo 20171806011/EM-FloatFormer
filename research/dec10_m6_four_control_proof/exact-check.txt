@@ -1,0 +1,5 @@
+sorted W profiles: 816
+directions checked: 12240
+allowed directions histogram: 0:187, 6:220, 7:136, 8:225, 9:48
+allowed directions total: 4504
+allowed directions whose unique-witness contrasts fail to span V-perp: 0

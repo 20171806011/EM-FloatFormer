@@ -1,0 +1,8 @@
+exact one-reference moments / factorial-bound tests=5184
+independent rational LP timing vertices considered=8968
+illustration: N=100, whole-record alpha=.01, want correct first-block alarm .8
+energy brackets: necessary local .8 at a=.0001, sufficient local .8/.99 at a=.0001
+known shape, known scale: 12.6260 .. 12.7749
+unknown shape r=16, known scale: 26.3728 .. 26.6169
+known shape, 16 eligible noise modes: 17.1127 .. 17.3178
+unknown shape r=16, 1 eligible noise mode: 257481.9949 .. 264080.5590

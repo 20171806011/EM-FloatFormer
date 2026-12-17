@@ -1,0 +1,3 @@
+Exact paired interior and rejected digit-carry controls
+source triples: 5800 safe p,w: 5176 4280 carry p,w: 624 870 negative-P interiors: 305
+five exact cell-volume identities; four digit counts, five noise scales

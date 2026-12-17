@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 10 source-to-native-wire independent reference admission receipt",
+  "description": "Referee-only evidence document, not a host prompt. Cryptographic signer and replay validation are additional admission gates, not implied by JSON shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "study_id", "frozen", "split_receipt", "group_receipts", "producer_attestation", "reference_attestation", "verification_attestation"],
+  "properties": {
+    "schema_version": {"const": "emff.stage10.source_to_wire_receipt.v1"},
+    "status": {"enum": ["candidate_unverified", "referee_verified_not_host_authorized"]},
+    "study_id": {"minLength": 1, "type": "string"},
+    "frozen": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["stage10_repo_commit", "contracts_sha256", "producer_commit", "producer_code_sha256", "producer_config_sha256", "basis_sha256", "anchor_reference_sha256", "clock_manifest_sha256", "prompt_sha256", "oracle_recipe_sha256", "case_manifest_sha256", "quantization_scale", "packet_bytes", "anchor_index", "physical_question", "margin_amp_min"],
+      "properties": {
+        "stage10_repo_commit": {"$ref": "#/$defs/commit"},
+        "contracts_sha256": {"$ref": "#/$defs/sha256"},
+        "producer_commit": {"$ref": "#/$defs/commit"},
+        "producer_code_sha256": {"$ref": "#/$defs/sha256"},
+        "producer_config_sha256": {"$ref": "#/$defs/sha256"},
+        "basis_sha256": {"$ref": "#/$defs/sha256"},
+        "anchor_reference_sha256": {"$ref": "#/$defs/sha256"},
+        "clock_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "prompt_sha256": {"$ref": "#/$defs/sha256"},
+        "oracle_recipe_sha256": {"$ref": "#/$defs/sha256"},
+        "case_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "quantization_scale": {"const": 32},
+        "packet_bytes": {"const": 34},
+        "anchor_index": {"const": 0},
+        "physical_question": {"const": "old-window P1 e1 normalized amplitude >= 1.00"},
+        "margin_amp_min": {"const": 0.12}
+      }
+    },
+    "split_receipt": {
+      "additionalProperties": false,
+      "type": "object",
+      "required": ["source_grouping_rule", "excluded_parent_digests_manifest_sha256", "held_parent_membership_manifest_sha256", "holdout_contract_signed_utc", "scorer_visibility_manifest_sha256"],
+      "properties": {
+        "source_grouping_rule": {"type": "string", "minLength": 1},
+        "excluded_parent_digests_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "held_parent_membership_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "holdout_contract_signed_utc": {"type": "string", "format": "date-time"},
+        "scorer_visibility_manifest_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "group_receipts": {
+      "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/group"}
+    },
+    "producer_attestation": {"$ref": "#/$defs/signer"},
+    "reference_attestation": {"$ref": "#/$defs/signer"},
+    "verification_attestation": {"$ref": "#/$defs/signer"}
+  },
+  "$defs": {
+    "commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "signer": {
+      "additionalProperties": false, "type": "object",
+      "required": ["trusted_signer_id", "detached_signature_artifact_sha256", "payload_sha256", "signed_utc"],
+      "properties": {
+        "trusted_signer_id": {"type": "string", "minLength": 1},
+        "detached_signature_artifact_sha256": {"$ref": "#/$defs/sha256"},
+        "payload_sha256": {"$ref": "#/$defs/sha256"},
+        "signed_utc": {"type": "string", "format": "date-time"}
+      }
+    },
+    "window": {
+      "additionalProperties": false, "type": "object",
+      "required": ["acquisition_id", "receiver_chain_id", "parent_source_sha256", "clock_id", "first_sample_inclusive", "last_sample_exclusive", "sample_rate_hz_numerator", "sample_rate_hz_denominator", "window_digest_sha256"],
+      "properties": {
+        "acquisition_id": {"type": "string", "minLength": 1},
+        "receiver_chain_id": {"type": "string", "minLength": 1},
+        "parent_source_sha256": {"$ref": "#/$defs/sha256"},
+        "clock_id": {"type": "string", "minLength": 1},
+        "first_sample_inclusive": {"type": "integer", "minimum": 0},
+        "last_sample_exclusive": {"type": "integer", "minimum": 1},
+        "sample_rate_hz_numerator": {"type": "integer", "minimum": 1},
+        "sample_rate_hz_denominator": {"type": "integer", "minimum": 1},
+        "window_digest_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "case": {
+      "additionalProperties": false, "type": "object",
+      "required": ["native_record_id", "native_example_id", "cell", "old_window", "new_evidence_window", "intervention_manifest_sha256", "intervention_scope", "prequant_and_gate_trace_sha256", "producer_replay_report_sha256", "wire_packet_hex", "wire_packet_sha256", "independent_truth"],
+      "properties": {
+        "native_record_id": {"type": "string", "minLength": 1},
+        "native_example_id": {"type": "string", "minLength": 1},
+        "cell": {"enum": ["low_baseline", "high_baseline", "low_nuisance", "high_nuisance"]},
+        "old_window": {"$ref": "#/$defs/window"},
+        "new_evidence_window": {"$ref": "#/$defs/window"},
+        "intervention_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "intervention_scope": {"enum": ["matched_measured_captures", "logged_digital_control_on_acquired_source"]},
+        "prequant_and_gate_trace_sha256": {"$ref": "#/$defs/sha256"},
+        "producer_replay_report_sha256": {"$ref": "#/$defs/sha256"},
+        "wire_packet_hex": {"type": "string", "pattern": "^[a-f0-9]{68}$"},
+        "wire_packet_sha256": {"$ref": "#/$defs/sha256"},
+        "independent_truth": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "reference": {
+      "additionalProperties": false, "type": "object",
+      "required": ["method", "reference_event_id", "reference_source_sha256", "calibrated_reference_manifest_sha256", "cross_clock_alignment_report_sha256", "target_old_window_sha256", "target_prompt_sha256", "normalized_amplitude_lower", "normalized_amplitude_upper", "answer", "derived_from_native_wire_or_host"],
+      "properties": {
+        "method": {"enum": ["independent_calibrated_measurement", "independently_logged_physical_setting_with_calibrated_response"]},
+        "reference_event_id": {"type": "string", "minLength": 1},
+        "reference_source_sha256": {"$ref": "#/$defs/sha256"},
+        "calibrated_reference_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "cross_clock_alignment_report_sha256": {"$ref": "#/$defs/sha256"},
+        "target_old_window_sha256": {"$ref": "#/$defs/sha256"},
+        "target_prompt_sha256": {"$ref": "#/$defs/sha256"},
+        "normalized_amplitude_lower": {"type": "number", "minimum": 0},
+        "normalized_amplitude_upper": {"type": "number", "minimum": 0},
+        "answer": {"enum": ["LO", "HI"]},
+        "derived_from_native_wire_or_host": {"const": false}
+      }
+    },
+    "group": {
+      "additionalProperties": false, "type": "object",
+      "required": ["group_id", "case_parent_manifest_sha256", "matching_and_exclusion_report_sha256", "common_two_status_bytes", "cases"],
+      "properties": {
+        "group_id": {"minLength": 1, "type": "string"},
+        "case_parent_manifest_sha256": {"$ref": "#/$defs/sha256"},
+        "matching_and_exclusion_report_sha256": {"$ref": "#/$defs/sha256"},
+        "common_two_status_bytes": {"type": "string", "pattern": "^[a-f0-9]{4}$"},
+        "cases": {
+          "type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/case"},
+          "allOf": [
+            {"contains": {"properties": {"cell": {"const": "low_baseline"}}, "required": ["cell"]}, "maxContains": 1},
+            {"contains": {"properties": {"cell": {"const": "high_baseline"}}, "required": ["cell"]}, "maxContains": 1},
+            {"contains": {"properties": {"cell": {"const": "low_nuisance"}}, "required": ["cell"]}, "maxContains": 1},
+            {"contains": {"properties": {"cell": {"const": "high_nuisance"}}, "required": ["cell"]}, "maxContains": 1}
+          ]
+        }
+      }
+    }
+  }
+}

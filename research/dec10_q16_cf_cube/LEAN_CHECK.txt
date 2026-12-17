@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Cube
+'Q16Cube.cube_add' depends on axioms: [propext]
+'Q16Cube.cube_sub' depends on axioms: [propext]
+'Q16Cube.pairwise_nuisance' depends on axioms: [propext]
+'Q16Cube.invariant' depends on axioms: [propext]
+'Q16Cube.complete_gauge' depends on axioms: [propext, Quot.sound]
+'Q16Cube.cocorrection' depends on axioms: [propext]
+'Q16Cube.differential_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q16Cube.anchor_invisible' does not depend on any axioms
+'Q16Cube.old_invisible' does not depend on any axioms
+'Q16Cube.drift_aliased' depends on axioms: [propext]
+'Q16Cube.opposite_cube' depends on axioms: [propext]
+'Q16Cube.opposite_circular_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q16Cube.complete_gauge_mul' depends on axioms: [propext, Quot.sound]
+replaying Cube
+PASS: one module compiled and kernel-replayed
