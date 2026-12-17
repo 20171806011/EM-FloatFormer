@@ -1,0 +1,80 @@
+{
+  "timing_policy_clip": {
+    "policy_errors_early_late_named_early_named_late": [
+      "1/4",
+      "3/8",
+      "1/4",
+      "1/4"
+    ],
+    "exact_weighted_payload_mask_mode_cases": 3072,
+    "archive_payload_bits": 2,
+    "mask_rank_bits": 3,
+    "ordinary_paid_opposite_attempts": 4
+  },
+  "tree_policy_clip": {
+    "stored_static_adaptive": [
+      4,
+      3
+    ],
+    "pooled_error_each_leaf": "1/8",
+    "prototype_member_attempts_each": 3,
+    "ordinary_paid_late_opposite_bits": 4,
+    "conditional_archive_mode_payload_checks": 1024,
+    "matched_fixture_roots": 512,
+    "static_candidate_count": 4,
+    "max_explicit_address_bits_per_attempt": 5
+  },
+  "reset_policy_clip": {
+    "matched": {
+      "statuses": [
+        "NO_PASS",
+        "CHECK_PASS_DECLARED_MODEL"
+      ],
+      "member_attempts": 6,
+      "opened_sessions": 2,
+      "path_payload_parities": 3,
+      "matched_path_id_bits": 3
+    },
+    "wrong_root": {
+      "statuses": [
+        "ROOT_MISMATCH"
+      ],
+      "member_attempts": 0,
+      "opened_sessions": 1,
+      "path_payload_parities": 0,
+      "matched_path_id_bits": 0
+    },
+    "shared": {
+      "statuses": [
+        "NO_PASS",
+        "NO_PASS"
+      ],
+      "member_attempts": 4,
+      "opened_sessions": 2,
+      "path_payload_parities": 0,
+      "matched_path_id_bits": 0
+    },
+    "shadow_wrong_root_honest_replies_identical": true,
+    "separate_fresh_raw_complement_glitch_equal": true,
+    "fresh_noisy_walk": {
+      "attempts": 70,
+      "attempt_cap": 120,
+      "returns_correct_path": true,
+      "backtracks": 1,
+      "virtual_leaf_confirm_steps": 7,
+      "ordinary_paid_opposite_bits": 3
+    },
+    "tail_control": {
+      "independent_n6": "1/64",
+      "shared_n6": "54814/759375",
+      "shared_linear_risk_floor": "1/32"
+    }
+  },
+  "analytic_checks": {
+    "timing_early_rate": 0.4542240787,
+    "timing_late_lower": 0.4564355568,
+    "named_before_both_timing_exact": 0.3309841649,
+    "h32_static_lower": 29052,
+    "h32_adaptive_upper": 24
+  }
+}

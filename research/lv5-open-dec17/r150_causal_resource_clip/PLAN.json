@@ -1,0 +1,6 @@
+{
+  "timing":{"m":4,"k":2,"archive_bits":2,"actual_truth":"all binary A,B; all masks; both fixed modes","late_static_positions":[0,1],"expected_policy_errors":["1/4","3/8","1/4","1/4"]},
+  "tree":{"height":4,"retained_depth":3,"hard_membership_cap":4,"static_queries":["1","01","11"],"expected_static_adaptive_archive":[4,3],"expected_each_mode_leaf_error":"1/8","expected_calls":3},
+  "reset":{"height":3,"root":"fixture.R","leaf":"101","matched_calls":6,"wrong_same_reply_calls":0,"shared_jam_calls":4,"fresh_vote_repeats":5,"fresh_steps":12,"fresh_flip_positions_zero_based":[0,1,2,6,12,27,49],"expected_fresh_attempts":70,"expected_actual_backtracks":1},
+  "claims":"timing fixture policy scores only; tree fixture costs only; reset fixture tests declared semantics only; analytic certificates are separate"
+}
