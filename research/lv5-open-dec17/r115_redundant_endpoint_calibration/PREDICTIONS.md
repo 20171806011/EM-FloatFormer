@@ -1,0 +1,2 @@
+At p=1/4 and two local bundles with cap eight, enumerate every integer fixed allocation and independently replay every noise tape for threshold steps ±2, recording exact reliability K and completion fraction rather than asserting a finite winner a priori. Exhaust true length-one through length-four complete-path noise signs, expecting biases 1/2,1/4,1/8,1/16. Analytic thresholds are asymptotic; no operational instrument is run.
+Replay: python audit.py | cmp - audit.json
