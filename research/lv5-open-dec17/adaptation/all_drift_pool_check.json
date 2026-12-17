@@ -1,0 +1,11 @@
+{
+  "correct_residual_mean_slack": "1/18",
+  "depth": 8,
+  "input_words": 65536,
+  "mixed_withdrawals": 24552,
+  "overflow_events": 14530,
+  "prefixes": 87380,
+  "simultaneous_pool_expansions": 10613,
+  "withdrawals": 29160,
+  "wrong_aggregate_mean_excess": "1/17"
+}
