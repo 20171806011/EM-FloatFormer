@@ -1,0 +1,3 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'HiddenPartition.saturated_common_decoder' depends on axioms: [Quot.sound]
+'HiddenPartition.any_screen_change_at_tested_group' depends on axioms: [propext]
