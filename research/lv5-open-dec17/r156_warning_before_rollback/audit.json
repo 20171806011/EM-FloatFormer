@@ -1,0 +1,27 @@
+{
+  "identical_raw_alert_demand_law": true,
+  "early": {
+    "total": "5317/32000",
+    "error": "141/1280",
+    "starts": "14/25",
+    "false_starts": "6/25",
+    "caught": "8/25"
+  },
+  "late": {
+    "total": "353/1280",
+    "error": "45/256",
+    "starts": "1",
+    "false_starts": "3/4",
+    "caught": "1/4"
+  },
+  "policy_counts_early_late": [
+    64,
+    8
+  ],
+  "explicit_prefix_outcomes_checked": 240,
+  "no_cold_alert_gain": "0",
+  "same_early_warning_adverse_minimax": "15/32",
+  "pre_restore_hot_payload_bits": 0,
+  "physically_resident_cold_payload_bits": 4,
+  "transient_added_hot_bits_on_restore": 4
+}
