@@ -111,6 +111,11 @@
 - **Track 2 · Stage 3B 严格 `raw-only` `307D` 残差桥接 L4 BF16 实测**：[gpu_env_track2.json](../../research/stage16_three_tracks/results/colab_bf16/gpu_env_track2.json) · [track2_stage3b_colA_bf16.json](../../research/stage16_three_tracks/results/colab_bf16/track2_stage3b_colA_bf16.json) · [track2_stage3b_colB_bf16.json](../../research/stage16_three_tracks/results/colab_bf16/track2_stage3b_colB_bf16.json) · [track2_stage3b_colC_bf16.json](../../research/stage16_three_tracks/results/colab_bf16/track2_stage3b_colC_bf16.json)（全三列 `768/768` 非零梯度步、`oracle=64/64`、纯文本旁路 `max_abs_diff=0.0`、`power_only=0/64`；`bridge` 与 `soft_tokens` 均收敛至 `ln 2` 随机熵底线且固定间距 `0/16`、盲测 `0/64`，证实冻结宿主逐词元桥接阴性边界）
 - **Track 3 · LV5 四进程 OS 隔离基准**：[track3_lv5_isolated_bench.json](../../research/stage16_three_tracks/results/track3_lv5_isolated_bench.json)（`N=4,000`/工况、6/6 故障注入 fail-closed 全过、`q=0.02/0.10/0.25` 方向性 Holm 与 TOST 全过、`NO_HARDWARE_SDR_ATTACHED` 诚实标注）
 
+### 5.6 Stage 17 Route B（无问题 $U(1)$ 物理算子）vs Route A（全注意力门控 LoRA）L4 BF16 实测归档（2026-12-17）
+
+- **总目录与校验清单**：[research/stage17_route_ab/README.md](../../research/stage17_route_ab/README.md) · [SHA256SUMS](../../research/stage17_route_ab/SHA256SUMS) · [stage17_cpu_precheck.json](../../research/stage17_route_ab/results/stage17_cpu_precheck.json)
+- **单机 L4 BF16 实测产物（`Qwen/Qwen3.5-4B`, `8.50 CU` 干净单机实跑 / 含重跑总计 `9.88 CU`）**：[gpu_env_stage17.json](../../research/stage17_route_ab/results/colab_bf16/gpu_env_stage17.json) · [stage17_bf16_smoke.json](../../research/stage17_route_ab/results/colab_bf16/stage17_bf16_smoke.json)（`all_smoke_checks_passed = true`、缓存 fork 一致、8 层 `q_proj` 门控隔离、纯文本旁路 `0.0`）· [stage17_route_b_bf16.json](../../research/stage17_route_ab/results/colab_bf16/stage17_route_b_bf16.json)（`B0` 规则程序三盘 `64/64`，冻结无思考 4B `B-Struct` `2/64, 4/64, 0/64`，`B-Cont-Frozen` `0/64, 1/64, 0/64`，`B-Cont-Bridge` `0/64, 0/64, 0/64`，双负控全 `0/64`，定位 `STRUCT_SEMANTIC_OR_REASONING_FAIL`）· [stage17_route_a_bf16.json](../../research/stage17_route_ab/results/colab_bf16/stage17_route_a_bf16.json)（`3.15M` 全注意力门控 LoRA `A1` `13/64` FAIL，精确分解为双对 `13` vs 双反 `11` vs 未翻转 `40` `p=0.8388`、`mean_fit_loss ≈ 0.946 ≈ ln 2 + 0.25`，双负控 `0/64`，严格止损 `A2 = NOT_RUN`）
+
 ---
 
 ## 6. 明确保留在本地、禁止同步至公开仓库的文件类别
