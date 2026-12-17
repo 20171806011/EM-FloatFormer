@@ -1,0 +1,2 @@
+Verify exact agreement of three independent descriptions: 120 three-set menus over three listed points with call budgets 1–3, expanding complete deterministic binary response trees before comparing against ceil(τ/A); 1,080 padded decisions testing the whole-bit threshold map; and all 1,024 subsets of the interval menu on four ordered points checking greedy with dual certificates against unrestricted subset-cover dynamic programming. No machine-proof or measured timing claim.
+Replay: python audit.py | cmp - audit.json
