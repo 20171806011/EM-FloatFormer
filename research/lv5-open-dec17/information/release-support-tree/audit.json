@@ -1,0 +1,14 @@
+{
+  "binary_exact_recoveries": 48,
+  "field5_two_disclosures_exact_recoveries": 13750,
+  "knowledge_timing_dimension_fixtures": 28,
+  "binary_widths_before_vs_after": [
+    2,
+    1
+  ],
+  "field5_widths_before_and_after_two_disclosures": [
+    4,
+    4,
+    2
+  ]
+}
