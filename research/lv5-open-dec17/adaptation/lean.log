@@ -1,0 +1,10 @@
+'Credit.suffix' depends on axioms: [propext]
+'Credit.eraseCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit.distinctBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit.shortenedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit.scalarCodeCertificate' does not depend on any axioms
+'Credit.staticLower' depends on axioms: [propext, Quot.sound]
+'Credit.dynamicStrict' depends on axioms: [propext, Quot.sound]
+'Credit.amgmAux' depends on axioms: [propext, Quot.sound]
+'Credit.adaptiveUpper' depends on axioms: [propext, Quot.sound]
+'Credit.debtBound' depends on axioms: [propext, Quot.sound]
