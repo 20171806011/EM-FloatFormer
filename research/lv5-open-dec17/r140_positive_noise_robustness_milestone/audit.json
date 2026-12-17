@@ -1,0 +1,51 @@
+{
+  "columns": [
+    "case",
+    "early_context_minimax",
+    "late_context_minimax"
+  ],
+  "frontier": [
+    [
+      "no_phase_ticket",
+      "5/32",
+      "7/32"
+    ],
+    [
+      "weak",
+      "5/32",
+      "29/160"
+    ],
+    [
+      "strong",
+      "3/32",
+      "3/32"
+    ],
+    [
+      "trusted_true",
+      "0",
+      "0"
+    ],
+    [
+      "no_phase_ticket_noisy_K1",
+      "25/128",
+      "7/32"
+    ]
+  ],
+  "two_bit_no_phase_ticket_error": "0",
+  "pointwise_paired_fault_cases": 128,
+  "pooled_equal_error": "1/2",
+  "diagnoses": {
+    "wrong_source": {
+      "SOURCE_MISMATCH": "1",
+      "relative_phase_residual": "0"
+    },
+    "invalid_abstraction": {
+      "VALID_ON_ROOT": "1/2",
+      "relative_phase_residual": "1/2",
+      "ABSTRACTION_RESIDUAL": "1/2"
+    },
+    "without_truth": {
+      "NO_COVERAGE": "1"
+    }
+  }
+}
