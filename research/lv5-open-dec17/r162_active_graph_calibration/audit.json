@@ -1,0 +1,11 @@
+{
+  "subsets": 65535,
+  "adaptive_replays": 16,
+  "distinct_adaptive_traces": 16,
+  "small_scanning_worst": 6,
+  "leaf_multiplicity": 27,
+  "guaranteed_small_install_lower": 39,
+  "membership_exact_constructed_upper": 189,
+  "trusted_vector_calls": 3,
+  "heldout_reset_pass_at_c2_J2": "1/16"
+}
