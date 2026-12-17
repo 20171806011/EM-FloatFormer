@@ -1,0 +1,66 @@
+{
+  "adaptive_widths_h1_to_h4": {
+    "1": [
+      2,
+      1
+    ],
+    "2": [
+      6,
+      3,
+      2
+    ],
+    "3": [
+      14,
+      7,
+      4,
+      3
+    ],
+    "4": [
+      30,
+      15,
+      8,
+      5,
+      4
+    ]
+  },
+  "static_widths_small_schedules": {
+    "1": [
+      2,
+      1,
+      1
+    ],
+    "2": [
+      6,
+      3,
+      3,
+      2
+    ],
+    "3": [
+      14,
+      7,
+      7,
+      4,
+      4
+    ],
+    "4": [
+      30,
+      15,
+      15,
+      8,
+      8,
+      8
+    ]
+  },
+  "static_explicit_vs_tree_cut_checks": 18,
+  "all_K_closed_form_vs_tree_cut_checks": 126,
+  "h4_K4_adaptive_static": [
+    4,
+    8
+  ],
+  "h3_K2_adaptive_static": [
+    4,
+    7
+  ],
+  "pooled_common_anchor_example_error_h12_L120": "1/22",
+  "same_example_zero_error_static_lower_with_12_probes": 756
+}
