@@ -1,0 +1,25 @@
+{
+  "payload_pair_checks": 36,
+  "phase_scores": [
+    "9/26",
+    "2/13"
+  ],
+  "reference_scores": [
+    "13/50",
+    "6/25"
+  ],
+  "gaussian_two_point": [
+    {
+      "sigma_over_gamma": 1,
+      "error": 0.02275013194817922
+    },
+    {
+      "sigma_over_gamma": 2,
+      "error": 0.15865525393145707
+    },
+    {
+      "sigma_over_gamma": 4,
+      "error": 0.3085375387259869
+    }
+  ]
+}
