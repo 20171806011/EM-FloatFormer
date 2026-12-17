@@ -1,0 +1,4 @@
+- D8 mixed family with supports {1},{1,5},{0,2,4,6},{0,1,3} has 141 invariant archive states, 585 named states and eight timing marks, not 585/8 archive states.
+- D12 supports {1,7},{2,6} have orbit sizes 2,3 but six universal timing marks, not three. D8 {1,5} projects delay 2 to the same ray but not the same full waveform.
+- In D4 the exact best unmatched same-support squared coherence is the one-phase increment formula wherever more than one orbit exists. One-orbit supports have no such nonmatch.
+- Exact phase-only full-ticket collision leaves different relative lag modulo L, repaired by a timing mark. Verify no nearest-choice can disambiguate at the computed raw radius using midpoint geometry (numerical illustration only).
