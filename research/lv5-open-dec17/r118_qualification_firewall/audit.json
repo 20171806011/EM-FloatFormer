@@ -1,0 +1,367 @@
+{
+  "exact": {
+    "either_fault_final": "1/2",
+    "fresh_repeat_agreement": "5/8",
+    "fresh_retained": "377/512",
+    "independent_stale": "1/2",
+    "latched_repeat_agreement": "1",
+    "latched_retained": "5/8",
+    "one_copy": "5/8",
+    "reader_fault_retained": "377/512",
+    "weak_orientations": {
+      "-1": {
+        "truth_match": "3/8",
+        "weak_match": "1/2"
+      },
+      "1": {
+        "truth_match": "5/8",
+        "weak_match": "1/2"
+      }
+    },
+    "wire_retained": "1/2"
+  },
+  "fixed_realization": {
+    "fresh": {
+      "ledger": {
+        "anchor_attempted": 10,
+        "anchor_delivered": 8,
+        "anchor_missing": 2,
+        "attempted": 32,
+        "duplicate_rejected": 1,
+        "independent_reset": 31,
+        "matched_truth_pairs": 7,
+        "score_copies": 348,
+        "stale_challenges": 6,
+        "stale_partner_unavailable": 1,
+        "stale_routes_rejected": 6,
+        "transport_missing": 2,
+        "unpaired_anchor": 1,
+        "usable_report_roots": 29,
+        "weak_missing": 0,
+        "weak_pairs": 0
+      },
+      "scores": {
+        "counterfactual_other_bank": {
+          "eligible": 2,
+          "hits": 1,
+          "rate": "1/2"
+        },
+        "first_two_repeat_agreement": {
+          "eligible": 116,
+          "hits": 73,
+          "rate": "73/116"
+        },
+        "isolated_wrong_root_control": {
+          "eligible": 6,
+          "hits": 4,
+          "rate": "2/3"
+        },
+        "raw_one": {
+          "eligible": 7,
+          "hits": 6,
+          "rate": "6/7"
+        },
+        "reader": {
+          "eligible": 7,
+          "hits": 7,
+          "rate": "1"
+        },
+        "retained": {
+          "eligible": 7,
+          "hits": 7,
+          "rate": "1"
+        },
+        "weak": {
+          "eligible": 0,
+          "hits": 0,
+          "rate": "no_coverage"
+        }
+      }
+    },
+    "latched": {
+      "ledger": {
+        "anchor_attempted": 10,
+        "anchor_delivered": 8,
+        "anchor_missing": 2,
+        "attempted": 32,
+        "duplicate_rejected": 1,
+        "independent_reset": 31,
+        "matched_truth_pairs": 7,
+        "score_copies": 348,
+        "stale_challenges": 6,
+        "stale_partner_unavailable": 1,
+        "stale_routes_rejected": 6,
+        "transport_missing": 2,
+        "unpaired_anchor": 1,
+        "usable_report_roots": 29,
+        "weak_missing": 0,
+        "weak_pairs": 0
+      },
+      "scores": {
+        "counterfactual_other_bank": {
+          "eligible": 2,
+          "hits": 1,
+          "rate": "1/2"
+        },
+        "first_two_repeat_agreement": {
+          "eligible": 116,
+          "hits": 116,
+          "rate": "1"
+        },
+        "isolated_wrong_root_control": {
+          "eligible": 6,
+          "hits": 3,
+          "rate": "1/2"
+        },
+        "raw_one": {
+          "eligible": 7,
+          "hits": 6,
+          "rate": "6/7"
+        },
+        "reader": {
+          "eligible": 7,
+          "hits": 6,
+          "rate": "6/7"
+        },
+        "retained": {
+          "eligible": 7,
+          "hits": 6,
+          "rate": "6/7"
+        },
+        "weak": {
+          "eligible": 0,
+          "hits": 0,
+          "rate": "no_coverage"
+        }
+      }
+    },
+    "reader_inversion": {
+      "ledger": {
+        "anchor_attempted": 10,
+        "anchor_delivered": 8,
+        "anchor_missing": 2,
+        "attempted": 32,
+        "duplicate_rejected": 1,
+        "independent_reset": 31,
+        "matched_truth_pairs": 7,
+        "score_copies": 348,
+        "stale_challenges": 6,
+        "stale_partner_unavailable": 1,
+        "stale_routes_rejected": 6,
+        "transport_missing": 2,
+        "unpaired_anchor": 1,
+        "usable_report_roots": 29,
+        "weak_missing": 0,
+        "weak_pairs": 0
+      },
+      "scores": {
+        "counterfactual_other_bank": {
+          "eligible": 2,
+          "hits": 1,
+          "rate": "1/2"
+        },
+        "first_two_repeat_agreement": {
+          "eligible": 116,
+          "hits": 73,
+          "rate": "73/116"
+        },
+        "isolated_wrong_root_control": {
+          "eligible": 6,
+          "hits": 3,
+          "rate": "1/2"
+        },
+        "raw_one": {
+          "eligible": 7,
+          "hits": 6,
+          "rate": "6/7"
+        },
+        "reader": {
+          "eligible": 7,
+          "hits": 3,
+          "rate": "3/7"
+        },
+        "retained": {
+          "eligible": 7,
+          "hits": 7,
+          "rate": "1"
+        },
+        "weak": {
+          "eligible": 0,
+          "hits": 0,
+          "rate": "no_coverage"
+        }
+      }
+    },
+    "weak_negative": {
+      "ledger": {
+        "anchor_attempted": 10,
+        "anchor_delivered": 8,
+        "anchor_missing": 2,
+        "attempted": 32,
+        "duplicate_rejected": 1,
+        "independent_reset": 31,
+        "matched_truth_pairs": 7,
+        "score_copies": 348,
+        "stale_challenges": 6,
+        "stale_partner_unavailable": 1,
+        "stale_routes_rejected": 6,
+        "transport_missing": 2,
+        "unpaired_anchor": 1,
+        "usable_report_roots": 29,
+        "weak_missing": 8,
+        "weak_pairs": 21
+      },
+      "scores": {
+        "counterfactual_other_bank": {
+          "eligible": 2,
+          "hits": 1,
+          "rate": "1/2"
+        },
+        "first_two_repeat_agreement": {
+          "eligible": 116,
+          "hits": 116,
+          "rate": "1"
+        },
+        "isolated_wrong_root_control": {
+          "eligible": 6,
+          "hits": 4,
+          "rate": "2/3"
+        },
+        "raw_one": {
+          "eligible": 7,
+          "hits": 1,
+          "rate": "1/7"
+        },
+        "reader": {
+          "eligible": 7,
+          "hits": 1,
+          "rate": "1/7"
+        },
+        "retained": {
+          "eligible": 7,
+          "hits": 1,
+          "rate": "1/7"
+        },
+        "weak": {
+          "eligible": 21,
+          "hits": 14,
+          "rate": "2/3"
+        }
+      }
+    },
+    "weak_positive": {
+      "ledger": {
+        "anchor_attempted": 10,
+        "anchor_delivered": 8,
+        "anchor_missing": 2,
+        "attempted": 32,
+        "duplicate_rejected": 1,
+        "independent_reset": 31,
+        "matched_truth_pairs": 7,
+        "score_copies": 348,
+        "stale_challenges": 6,
+        "stale_partner_unavailable": 1,
+        "stale_routes_rejected": 6,
+        "transport_missing": 2,
+        "unpaired_anchor": 1,
+        "usable_report_roots": 29,
+        "weak_missing": 8,
+        "weak_pairs": 21
+      },
+      "scores": {
+        "counterfactual_other_bank": {
+          "eligible": 2,
+          "hits": 2,
+          "rate": "1"
+        },
+        "first_two_repeat_agreement": {
+          "eligible": 116,
+          "hits": 116,
+          "rate": "1"
+        },
+        "isolated_wrong_root_control": {
+          "eligible": 6,
+          "hits": 4,
+          "rate": "2/3"
+        },
+        "raw_one": {
+          "eligible": 7,
+          "hits": 3,
+          "rate": "3/7"
+        },
+        "reader": {
+          "eligible": 7,
+          "hits": 3,
+          "rate": "3/7"
+        },
+        "retained": {
+          "eligible": 7,
+          "hits": 3,
+          "rate": "3/7"
+        },
+        "weak": {
+          "eligible": 21,
+          "hits": 14,
+          "rate": "2/3"
+        }
+      }
+    },
+    "wire_inversion": {
+      "ledger": {
+        "anchor_attempted": 10,
+        "anchor_delivered": 8,
+        "anchor_missing": 2,
+        "attempted": 32,
+        "duplicate_rejected": 1,
+        "independent_reset": 31,
+        "matched_truth_pairs": 7,
+        "score_copies": 348,
+        "stale_challenges": 6,
+        "stale_partner_unavailable": 1,
+        "stale_routes_rejected": 6,
+        "transport_missing": 2,
+        "unpaired_anchor": 1,
+        "usable_report_roots": 29,
+        "weak_missing": 0,
+        "weak_pairs": 0
+      },
+      "scores": {
+        "counterfactual_other_bank": {
+          "eligible": 2,
+          "hits": 1,
+          "rate": "1/2"
+        },
+        "first_two_repeat_agreement": {
+          "eligible": 116,
+          "hits": 73,
+          "rate": "73/116"
+        },
+        "isolated_wrong_root_control": {
+          "eligible": 6,
+          "hits": 3,
+          "rate": "1/2"
+        },
+        "raw_one": {
+          "eligible": 7,
+          "hits": 2,
+          "rate": "2/7"
+        },
+        "reader": {
+          "eligible": 7,
+          "hits": 3,
+          "rate": "3/7"
+        },
+        "retained": {
+          "eligible": 7,
+          "hits": 3,
+          "rate": "3/7"
+        },
+        "weak": {
+          "eligible": 0,
+          "hits": 0,
+          "rate": "no_coverage"
+        }
+      }
+    }
+  }
+}
