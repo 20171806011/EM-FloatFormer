@@ -1,0 +1,15 @@
+{
+  "graph_errors": {
+    "0": 1,
+    "1/4": 45,
+    "3/8": 210
+  },
+  "adaptive_maps": 256,
+  "adaptive_leaves": 29,
+  "raw_sign_checks": 8192,
+  "k": 5,
+  "L": "27508/27",
+  "required_good_fraction": "3/5",
+  "membership_certified_lower": 6052,
+  "aligned_upper": 8
+}
