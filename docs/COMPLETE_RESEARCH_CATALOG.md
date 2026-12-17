@@ -1,14 +1,14 @@
 # EM-FloatFormer Complete Research Catalog (`main` Unified Archive)
 
-本目录索引由 `main` 统一合并树自动生成，覆盖 **全部 697 条历史研究分支（0 条未合入）**、**697 个 `research/` 专题目录**、**5 个 `papers/` 论文集（16 份 PDF）** 与 **3,211 个 `.lean` 形式化文件**。所有链接均为 `main` 内相对路径，可直接点击阅读。
+Auto-generated from the unified `main` tree, indexing **all 697 historical research branches (0 unmerged)**, **697 `research/` directories**, **5 `papers/` suites (16 PDFs)**, and **3,211 `.lean` formalization files**. Every link resolves directly inside `main`.
 
-- 返回总路线成果图：[`README.md`](../README.md)
-- 机器可读合并清单：[`BRANCH_INTEGRATION_MANIFEST.json`](BRANCH_INTEGRATION_MANIFEST.json)
-- 阶段进展与报告索引：[`RESEARCH_PROGRESS.md`](RESEARCH_PROGRESS.md) · [`reports/INDEX.md`](reports/INDEX.md)
+- Back to Master Research Roadmap: [`README.md`](../README.md)
+- Machine-readable branch provenance manifest: [`BRANCH_INTEGRATION_MANIFEST.json`](BRANCH_INTEGRATION_MANIFEST.json)
+- Stage progress & forensics index: [`RESEARCH_PROGRESS.md`](RESEARCH_PROGRESS.md) · [`reports/INDEX.md`](reports/INDEX.md)
 
-## 1. 论文集与 PDF 总表（5 大论文集 / 16 份 PDF）
+## 1. Papers & PDFs Inventory (5 Paper Suites / 16 PDFs)
 
-| 论文 / 报告 | `main` 内路径 |
+| Document | Path on `main` |
 |---|---|
 | `reconstruction_results.pdf` | [`p10/payload_reconstruction/reconstruction_results.pdf`](../p10/payload_reconstruction/reconstruction_results.pdf) |
 | `paper.pdf` | [`papers/decision_relevant_memory/paper.pdf`](../papers/decision_relevant_memory/paper.pdf) |
@@ -27,14 +27,14 @@
 | `fig4_sinr_and_cost.pdf` | [`research/realdata_sdr_ofdm/figures/fig4_sinr_and_cost.pdf`](../research/realdata_sdr_ofdm/figures/fig4_sinr_and_cost.pdf) |
 | `retention-recomputation.pdf` | [`research/reversible-clock/paper-en/retention-recomputation.pdf`](../research/reversible-clock/paper-en/retention-recomputation.pdf) |
 
-## 2. 全部 697 个 `research/` 研究专题目录（按七大纪元分组）
+## 2. All 697 `research/` Modules (Grouped by Epoch)
 
-### Epoch I · 物理接收机、真实 SDR 实采与载荷重构 (P4–P12 & Real-Data)（7 个专题 · 0 个 `.lean`）
+### Epoch I · Physics-Native Receivers, Real SDR Captures & Payload Reconstruction (P4–P12) (7 modules · 0 `.lean` files)
 
 <details>
-<summary>点击展开全部 7 个专题目录</summary>
+<summary>Expand all 7 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/content_addressing_scalar`](../research/content_addressing_scalar/REPORT.md) | 9 | 0 | 2 | 1　结论 |
 | [`research/p12_stage5_fusion_neural`](../research/p12_stage5_fusion_neural/REPORT.md) | 30 | 0 | 11 | EM-FloatFormer Phase 12 一致性修复后离格后验融合升级与 Stage 5 对称平行传输神经残差对照研究报告 |
@@ -46,12 +46,12 @@
 
 </details>
 
-### Epoch II · 延迟查询前沿、反馈加权与通用数学工具箱 (Stage 1–7 & Universal Toolkit)（17 个专题 · 26 个 `.lean`）
+### Epoch II · Late-Query Frontier, Feedback Weighting & Universal Math Toolkit (Stage 1–7) (17 modules · 26 `.lean` files)
 
 <details>
-<summary>点击展开全部 17 个专题目录</summary>
+<summary>Expand all 17 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/abcde_convergence_2026_11_22`](../research/abcde_convergence_2026_11_22/README.md) | 92 | 0 | 9 | EM-FloatFormer 五组会合与接收机配对实验 |
 | [`research/fourphase_memory_pilot`](../research/fourphase_memory_pilot/README.md) | 24 | 0 | 8 | 两个四相符号、一份缓存、一枚延迟导频 |
@@ -73,12 +73,12 @@
 
 </details>
 
-### Epoch III · Stage 8 M1–M9 纯数与信息论前沿及 Dec02–Dec08 闭环（60 个专题 · 321 个 `.lean`）
+### Epoch III · Stage 8 M1–M9 Pure-Math Frontier & Dec02–Dec08 Closures (60 modules · 321 `.lean` files)
 
 <details>
-<summary>点击展开全部 60 个专题目录</summary>
+<summary>Expand all 60 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/dec02_m3_math`](../research/dec02_m3_math/README.md) | 46 | 27 | 4 | M3 曲线查询的记忆指数 |
 | [`research/dec02_m6_math`](../research/dec02_m6_math/REPORT.md) | 43 | 31 | 3 | M6 · 共享缓存、并行比较与带噪单读 |
@@ -143,12 +143,12 @@
 
 </details>
 
-### Epoch IV · 大模型几何解剖与 Stage 12 C1–C5 五大障碍定理 (Stage 9–12)（9 个专题 · 8 个 `.lean`）
+### Epoch IV · LLM Geometric Dissection & Stage 12 C1–C5 Obstruction Theorems (Stage 9–12) (9 modules · 8 `.lean` files)
 
 <details>
-<summary>点击展开全部 9 个专题目录</summary>
+<summary>Expand all 9 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/observation_to_operator`](../research/observation_to_operator/README.md) | 18 | 1 | 6 | 从电磁观测到可复用的模型权重 |
 | [`research/stage10`](../research/stage10/README.md) | 79 | 1 | 16 | EM-FloatFormer Stage 10: Observation-to-Operator v2 (`research/stage10/`) |
@@ -162,12 +162,12 @@
 
 </details>
 
-### Epoch V-A · Dec05–Dec10 观测耦合、溯源审计、校准与有限记忆专题群（405 个专题 · 429 个 `.lean`）
+### Epoch V-A · Dec05–Dec10 Observation-Coupling, Provenance, Calibration & Finite-Memory Studies (405 modules · 429 `.lean` files)
 
 <details>
-<summary>点击展开全部 405 个专题目录</summary>
+<summary>Expand all 405 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/a2_curvature_gaussian`](../research/a2_curvature_gaussian/README.md) | 30 | 2 | 2 | A2: vanishing curvature and Gaussian observation noise |
 | [`research/adaptive-chirp-pilot-choice`](../research/adaptive-chirp-pilot-choice/README.md) | 6 | 1 | 1 | Five pilot windows: when an ambiguous reading tells you exactly where to look next |
@@ -577,12 +577,12 @@
 
 </details>
 
-### Epoch V-B · LV5 因果记忆理论大系、可逆时钟 Zenodo 与 Dec14–Dec15 扩展（185 个专题 · 2405 个 `.lean`）
+### Epoch V-B · LV5 Causal Memory Series, Reversible-Clock Zenodo & Dec14–Dec15 Extensions (185 modules · 2405 `.lean` files)
 
 <details>
-<summary>点击展开全部 185 个专题目录</summary>
+<summary>Expand all 185 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/causal-active-evidence-amplification`](../research/causal-active-evidence-amplification/README.md) | 30 | 12 | 6 | 主动取证时，哪些历史能共用一个状态？ |
 | [`research/causal-active-risk-region`](../research/causal-active-risk-region/README.md) | 10 | 4 | 1 | C · Which successful histories can a small controller realize? |
@@ -772,12 +772,12 @@
 
 </details>
 
-### Epoch VII · Dec17 LV5 未知世界安全遗忘与 Stage 19 92-定理 Lean 4.36.0 闭环（3 个专题 · 16 个 `.lean`）
+### Epoch VII · Dec17 LV5 Safe Forgetting Track & Stage 19 92-Theorem Lean 4.36.0 Bridge (3 modules · 16 `.lean` files)
 
 <details>
-<summary>点击展开全部 3 个专题目录</summary>
+<summary>Expand all 3 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/lv5-open-dec17`](../research/lv5-open-dec17/README.md) | 269 | 12 | 62 | Resource-bounded cognition: what knowledge lets an agent forget? |
 | [`research/stage19_lv5_bridge`](../research/stage19_lv5_bridge/README.md) | 16 | 4 | 6 | Stage 19 LV5-to-EM-FloatFormer Bridge: Formal Lean 4.36.0 Proofs & Continuous Complex64 `B0` Verification |
@@ -785,12 +785,12 @@
 
 </details>
 
-### Epoch VI · 开放电磁信号宿主实证长征、V2-J/V37–V50 与 Stage 18 B-Struct 突破（11 个专题 · 6 个 `.lean`）
+### Epoch VI · Open-Signal LLM Campaign, V2-J/V37–V50 & Stage 18 B-Struct Breakthrough (11 modules · 6 `.lean` files)
 
 <details>
-<summary>点击展开全部 11 个专题目录</summary>
+<summary>Expand all 11 modules</summary>
 
-| 专题目录 | 文件 | `.lean` | `.py` | 主题标题 |
+| Module | Files | `.lean` | `.py` | Title |
 |---|---:|---:|---:|---|
 | [`research/dec16_c5_bytegate`](../research/dec16_c5_bytegate/README.md) | 3 | 0 | 2 | C5 frozen-0.5B: development and custody contract |
 | [`research/dec16_c5_evidence_preflight`](../research/dec16_c5_evidence_preflight/README.md) | 2 | 0 | 1 | Stage 15 evidence-only preflight |
@@ -806,9 +806,9 @@
 
 </details>
 
-## 3. 16 批主题章节合入记录（全部 630 条原独立分支 + 既有 67 条 LV5 快照 = 697 条分支 100% 合入 `main`）
+## 3. Thematic Chapter Merge Batches (630 Newly Merged + 67 Prior LV5 Snapshots = 697 Branches on `main`)
 
-| 批次 | 合并提交 | 合入分支数 | 章节主题 |
+| Batch | Merge Commit | Branches Merged | Chapter Theme |
 |---:|---|---:|---|
 | 1 | `9a5fed7c` | 31 | Epoch 1: P4-P12 Physical Receivers, Real-Data SDR & Payload Reconstruction |
 | 2 | `fb87a96d` | 60 | Epoch 2: Stage 1-7 Physical Phase Cache, Late-Query Frontier & Universal Toolkit (Part 1/2) |
