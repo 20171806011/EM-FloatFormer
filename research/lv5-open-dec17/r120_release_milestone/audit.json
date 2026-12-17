@@ -1,0 +1,207 @@
+{
+  "arms": {
+    "drift": {
+      "alternate_words": 2,
+      "archive_words": 8,
+      "certified_recipe": {
+        "0": 0,
+        "1": 1
+      },
+      "forensic_truth_scores": 6,
+      "guard_cost": {
+        "canary_archive_words": 2,
+        "independent_roots": 3,
+        "late_canary_tags": 1,
+        "swap_scores": 4,
+        "truth_anchors": 3
+      },
+      "guard_status": [
+        "profile_contradiction",
+        "pass",
+        "pass"
+      ],
+      "postcut_wrong_alternative_present": [
+        false,
+        false
+      ],
+      "production_late_tags": 1,
+      "qualification": {
+        "attempts": 3,
+        "duplicate_rejected": 0,
+        "independent_roots": 3,
+        "no_contrast": 1,
+        "swap_scores": 6,
+        "truth_anchors": 2
+      },
+      "released": 4,
+      "released_hits": 4,
+      "required_words": 8,
+      "unguarded_hits": 4
+    },
+    "heldout_no_contrast": {
+      "alternate_words": 2,
+      "archive_words": 8,
+      "certified_recipe": {
+        "0": 0,
+        "1": 1
+      },
+      "forensic_truth_scores": 6,
+      "guard_cost": {
+        "canary_archive_words": 2,
+        "independent_roots": 3,
+        "late_canary_tags": 1,
+        "swap_scores": 4,
+        "truth_anchors": 2
+      },
+      "guard_status": [
+        "no_contrast_no_coverage",
+        "pass",
+        "pass"
+      ],
+      "postcut_wrong_alternative_present": [],
+      "production_late_tags": 1,
+      "qualification": {
+        "attempts": 3,
+        "duplicate_rejected": 0,
+        "independent_roots": 3,
+        "no_contrast": 1,
+        "swap_scores": 6,
+        "truth_anchors": 2
+      },
+      "released": 4,
+      "released_hits": 4,
+      "required_words": 8,
+      "unguarded_hits": 6
+    },
+    "latched_training": {
+      "certified_recipe": {
+        "0": 0
+      },
+      "qualification": {
+        "attempts": 3,
+        "duplicate_rejected": 1,
+        "independent_roots": 2,
+        "no_contrast": 1,
+        "swap_scores": 4,
+        "truth_anchors": 1
+      },
+      "release_status": "insufficient_archive",
+      "released": 0,
+      "required_words": 10
+    },
+    "reader_fault": {
+      "alternate_words": 2,
+      "archive_words": 8,
+      "certified_recipe": {
+        "0": 0,
+        "1": 1
+      },
+      "forensic_truth_scores": 6,
+      "guard_cost": {
+        "canary_archive_words": 2,
+        "independent_roots": 3,
+        "late_canary_tags": 1,
+        "swap_scores": 4,
+        "truth_anchors": 3
+      },
+      "guard_status": [
+        "pass",
+        "pass",
+        "reader_contradiction"
+      ],
+      "postcut_wrong_alternative_present": [
+        true,
+        true
+      ],
+      "production_late_tags": 1,
+      "qualification": {
+        "attempts": 3,
+        "duplicate_rejected": 0,
+        "independent_roots": 3,
+        "no_contrast": 1,
+        "swap_scores": 6,
+        "truth_anchors": 2
+      },
+      "released": 4,
+      "released_hits": 4,
+      "required_words": 8,
+      "unguarded_hits": 4
+    },
+    "source_shuffle": {
+      "alternate_words": 2,
+      "archive_words": 8,
+      "certified_recipe": {
+        "0": 0,
+        "1": 1
+      },
+      "forensic_truth_scores": 6,
+      "guard_cost": {
+        "canary_archive_words": 2,
+        "independent_roots": 3,
+        "late_canary_tags": 1,
+        "swap_scores": 4,
+        "truth_anchors": 3
+      },
+      "guard_status": [
+        "wrong_root_no_coverage",
+        "pass",
+        "pass"
+      ],
+      "postcut_wrong_alternative_present": [],
+      "production_late_tags": 1,
+      "qualification": {
+        "attempts": 3,
+        "duplicate_rejected": 0,
+        "independent_roots": 3,
+        "no_contrast": 1,
+        "swap_scores": 6,
+        "truth_anchors": 2
+      },
+      "released": 4,
+      "released_hits": 4,
+      "required_words": 8,
+      "unguarded_hits": 6
+    },
+    "stable": {
+      "alternate_words": 2,
+      "archive_words": 8,
+      "certified_recipe": {
+        "0": 0,
+        "1": 1
+      },
+      "forensic_truth_scores": 6,
+      "guard_cost": {
+        "canary_archive_words": 2,
+        "independent_roots": 3,
+        "late_canary_tags": 1,
+        "swap_scores": 4,
+        "truth_anchors": 3
+      },
+      "guard_status": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "postcut_wrong_alternative_present": [],
+      "production_late_tags": 1,
+      "qualification": {
+        "attempts": 3,
+        "duplicate_rejected": 0,
+        "independent_roots": 3,
+        "no_contrast": 1,
+        "swap_scores": 6,
+        "truth_anchors": 2
+      },
+      "released": 6,
+      "released_hits": 6,
+      "required_words": 8,
+      "unguarded_hits": 6
+    }
+  },
+  "resampled_control": {
+    "blind_guard_pass": "1/4",
+    "cases": 16,
+    "full_production_success_given_blind_pass": "1/4",
+    "release_status": "no_stable_profile_contract"
+  }
+}
