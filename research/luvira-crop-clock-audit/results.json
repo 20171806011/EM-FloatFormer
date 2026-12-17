@@ -1,0 +1,42 @@
+{
+  "by_day": {
+    "2022-05-07": {
+      "both_exact": 29,
+      "both_within_20": 29,
+      "onset_exact": 29,
+      "rows": 29,
+      "stop_exact": 29
+    },
+    "2022-05-08": {
+      "both_exact": 44,
+      "both_within_20": 44,
+      "onset_exact": 44,
+      "rows": 44,
+      "stop_exact": 44
+    },
+    "2022-05-09": {
+      "both_exact": 15,
+      "both_within_20": 16,
+      "onset_exact": 15,
+      "rows": 16,
+      "stop_exact": 16
+    }
+  },
+  "exceptions": [
+    {
+      "absolute_error_frames": [
+        20,
+        0
+      ],
+      "name": "random_rect1"
+    }
+  ],
+  "primary": {
+    "both_exact": 88,
+    "both_within_20": 89,
+    "onset_exact": 88,
+    "rows": 89,
+    "stop_exact": 89
+  },
+  "source_projection_sha256": "6c6839d8a6100f3688f14830aeb6ae55293c4f581682069b6cbaee50fc20c1a6"
+}

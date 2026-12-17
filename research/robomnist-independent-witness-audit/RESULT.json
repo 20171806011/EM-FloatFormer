@@ -1,0 +1,213 @@
+{
+  "inactive_arm_pass": true,
+  "lock_sha256": "2f8baacf4b8fd7c1328b6a2c7e8aadb530edd2662c508ed3b134b83a1aa7e784",
+  "post_gate_order_check": {
+    "attempts": 1624,
+    "guard_completions": 4,
+    "positive_gap_splits_per_completion": 406,
+    "post_gate": true,
+    "qualifying_splits_over_all_completions": 0
+  },
+  "primary_support_pass": false,
+  "recording_parents": 1,
+  "rf_fit_performed": false,
+  "rf_score": null,
+  "support": {
+    "R1": {
+      "prefix": {
+        "blocks": [
+          0,
+          13
+        ],
+        "moving": 12,
+        "moving_bits": "00111111111111",
+        "quiet": 2,
+        "speed_range_mps": [
+          "0.000023600",
+          "0.792231257"
+        ]
+      },
+      "suffix": {
+        "blocks": [
+          16,
+          29
+        ],
+        "moving": 2,
+        "moving_bits": "11000000000000",
+        "quiet": 12,
+        "speed_range_mps": [
+          "0.000020033",
+          "0.489647421"
+        ]
+      }
+    },
+    "R2": {
+      "prefix": {
+        "blocks": [
+          0,
+          13
+        ],
+        "moving": 0,
+        "moving_bits": "00000000000000",
+        "quiet": 14,
+        "speed_range_mps": [
+          "0.000011654",
+          "0.002232556"
+        ]
+      },
+      "suffix": {
+        "blocks": [
+          16,
+          29
+        ],
+        "moving": 0,
+        "moving_bits": "00000000000000",
+        "quiet": 14,
+        "speed_range_mps": [
+          "0.000010601",
+          "0.001270489"
+        ]
+      }
+    }
+  },
+  "timing": {
+    "all_450_stamps_equal": true,
+    "export_clock_numeric_gate": true,
+    "old_to_witness_ns": [
+      33208212,
+      33609725
+    ],
+    "pairwise_max_skew_ns": {
+      "M1_M2": 0,
+      "M1_R1": 0,
+      "M1_R2": 0,
+      "M2_R1": 0,
+      "M2_R2": 0,
+      "R1_R2": 0
+    },
+    "per_register": {
+      "M1": {
+        "distinct_steps": 447,
+        "first_ns": 0,
+        "last_ns": 14966546869,
+        "step_ns": [
+          32835823,
+          33991972
+        ],
+        "unique_stamps": 450,
+        "vector_sha256": "cd0c4afec72450c9b79eb47de5e01a9670a59616c387fe81242cf589f529d195"
+      },
+      "M2": {
+        "distinct_steps": 447,
+        "first_ns": 0,
+        "last_ns": 14966546869,
+        "step_ns": [
+          32835823,
+          33991972
+        ],
+        "unique_stamps": 450,
+        "vector_sha256": "cd0c4afec72450c9b79eb47de5e01a9670a59616c387fe81242cf589f529d195"
+      },
+      "R1": {
+        "distinct_steps": 447,
+        "first_ns": 0,
+        "last_ns": 14966546869,
+        "step_ns": [
+          32835823,
+          33991972
+        ],
+        "unique_stamps": 450,
+        "vector_sha256": "cd0c4afec72450c9b79eb47de5e01a9670a59616c387fe81242cf589f529d195"
+      },
+      "R2": {
+        "distinct_steps": 447,
+        "first_ns": 0,
+        "last_ns": 14966546869,
+        "step_ns": [
+          32835823,
+          33991972
+        ],
+        "unique_stamps": 450,
+        "vector_sha256": "cd0c4afec72450c9b79eb47de5e01a9670a59616c387fe81242cf589f529d195"
+      }
+    },
+    "witness_to_truth_ns": [
+      133099771,
+      133512782
+    ]
+  },
+  "used_registers": {
+    "M1": {
+      "columns": [
+        "RSS",
+        "complex_csi",
+        "module_number",
+        "time_stamp_ns"
+      ],
+      "duplicate_complex_rows": [],
+      "shape": [
+        450,
+        256
+      ]
+    },
+    "M2": {
+      "columns": [
+        "RSS",
+        "complex_csi",
+        "module_number",
+        "time_stamp_ns"
+      ],
+      "duplicate_complex_rows": [],
+      "shape": [
+        450,
+        256
+      ]
+    },
+    "R1": {
+      "columns": [
+        "EE_positions",
+        "joint_positions",
+        "robot_number",
+        "time_stamp_ns"
+      ],
+      "duplicate_joint_rows": [
+        [
+          196,
+          197
+        ],
+        [
+          260,
+          261
+        ]
+      ],
+      "duplicate_positions": [
+        [
+          196,
+          197
+        ],
+        [
+          260,
+          261
+        ]
+      ],
+      "shape": [
+        450,
+        3
+      ]
+    },
+    "R2": {
+      "columns": [
+        "EE_positions",
+        "joint_positions",
+        "robot_number",
+        "time_stamp_ns"
+      ],
+      "duplicate_joint_rows": [],
+      "duplicate_positions": [],
+      "shape": [
+        450,
+        3
+      ]
+    }
+  }
+}

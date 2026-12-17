@@ -1,0 +1,38 @@
+{
+  "results/energy/20260920T181846Z_mobilenetv2_fp16_25W_dvfs_e3e0867e26c9/bench.log": {
+    "bytes": 55484,
+    "sha256": "14a9b828ad8aa1a55e8bb3154f4a8f50cc25c6946431c0c7325e57393ee230fe"
+  },
+  "results/energy/20260920T181846Z_mobilenetv2_fp16_25W_dvfs_e3e0867e26c9/idle_telemetry.csv": {
+    "bytes": 20508,
+    "sha256": "e57f7d026e612dc2b263e9f8567acd84d94f80ffb3dbc706371b3fec20fcb9e9"
+  },
+  "results/energy/20260920T181846Z_mobilenetv2_fp16_25W_dvfs_e3e0867e26c9/result.json": {
+    "bytes": 5020,
+    "sha256": "3fc24f51c9cd980da2139bf3d9feef0f4cb4181e59eb5bcf7d280b59ddd67bac"
+  },
+  "results/energy/20260920T181846Z_mobilenetv2_fp16_25W_dvfs_e3e0867e26c9/telemetry.csv": {
+    "bytes": 91169,
+    "sha256": "44b3e5637fde00b06e681db70b20caed1d0fc8f62ae0b5683b0d881b44f00163"
+  },
+  "results/energy/20260920T182811Z_mobilenetv2_fp16_25W_pinned_e3e0867e26c9/bench.log": {
+    "bytes": 56028,
+    "sha256": "7c9afd0efd7cd20985745349cca24aa60e5bd456042255947602e56715584492"
+  },
+  "results/energy/20260920T182811Z_mobilenetv2_fp16_25W_pinned_e3e0867e26c9/idle_telemetry.csv": {
+    "bytes": 21991,
+    "sha256": "2b6b3ce0e320f6be51918a6b5782cee2b54be45424250edfda90315eff695a68"
+  },
+  "results/energy/20260920T182811Z_mobilenetv2_fp16_25W_pinned_e3e0867e26c9/result.json": {
+    "bytes": 5016,
+    "sha256": "05414331d6d51e1b46658ccc8c8d528c45e681f3b3c1c6161b5d155dd8280d3b"
+  },
+  "results/energy/20260920T182811Z_mobilenetv2_fp16_25W_pinned_e3e0867e26c9/telemetry.csv": {
+    "bytes": 92004,
+    "sha256": "1b07c0739daa4fdef49b87bbbdef1e4384efbff1b12c6fd012bcc5cff191ac7a"
+  },
+  "results/run/20260920T102737Z_bff3273/eval_trt_fp16.log": {
+    "bytes": 1035,
+    "sha256": "25c2f5cb31da30907371bbc9a84f68b4826e98f8c4ad7a04d68223c08a04a99d"
+  }
+}

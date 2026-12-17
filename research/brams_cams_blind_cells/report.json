@@ -1,0 +1,363 @@
+{
+  "events": [
+    {
+      "id": 79,
+      "split": "dev",
+      "stamp": "20200729_2310",
+      "reference_s": 240.43,
+      "t_begin_s": 0.0,
+      "t_end_s": 0.58,
+      "target_s": 240.72,
+      "cell_start_s": 240,
+      "best_s": 240.6416652,
+      "peak_minus_target_s": -0.0783348,
+      "rf_rank": 1,
+      "off_rank": 1,
+      "naive_rank": 2
+    },
+    {
+      "id": 105,
+      "split": "dev",
+      "stamp": "20200729_2335",
+      "reference_s": 87.99,
+      "t_begin_s": -0.02,
+      "t_end_s": 0.55,
+      "target_s": 88.275,
+      "cell_start_s": 85,
+      "best_s": 88.2092327,
+      "peak_minus_target_s": -0.0657673,
+      "rf_rank": 1,
+      "off_rank": 7,
+      "naive_rank": 1
+    },
+    {
+      "id": 188,
+      "split": "dev",
+      "stamp": "20200730_0050",
+      "reference_s": 87.48,
+      "t_begin_s": -0.18,
+      "t_end_s": 1.04,
+      "target_s": 88.09,
+      "cell_start_s": 85,
+      "best_s": 171.3151642,
+      "peak_minus_target_s": 83.2251642,
+      "rf_rank": 2,
+      "off_rank": 1,
+      "naive_rank": 2
+    },
+    {
+      "id": 282,
+      "split": "dev",
+      "stamp": "20200730_0140",
+      "reference_s": 268.81,
+      "t_begin_s": -0.12,
+      "t_end_s": 0.26,
+      "target_s": 269.0,
+      "cell_start_s": 265,
+      "best_s": 93.7163462,
+      "peak_minus_target_s": -175.2836538,
+      "rf_rank": 4,
+      "off_rank": 30,
+      "naive_rank": 4
+    },
+    {
+      "id": 477,
+      "split": "held",
+      "stamp": "20200730_2205",
+      "reference_s": 178.98,
+      "t_begin_s": -0.03,
+      "t_end_s": 0.54,
+      "target_s": 179.265,
+      "cell_start_s": 175,
+      "best_s": 180.0196843,
+      "peak_minus_target_s": 0.7546843,
+      "rf_rank": 4,
+      "off_rank": 1,
+      "naive_rank": 1
+    },
+    {
+      "id": 532,
+      "split": "held",
+      "stamp": "20200730_2300",
+      "reference_s": 202.61,
+      "t_begin_s": -0.06,
+      "t_end_s": 0.53,
+      "target_s": 202.905,
+      "cell_start_s": 200,
+      "best_s": 203.3698295,
+      "peak_minus_target_s": 0.4648295,
+      "rf_rank": 1,
+      "off_rank": 6,
+      "naive_rank": 1
+    },
+    {
+      "id": 536,
+      "split": "held",
+      "stamp": "20200730_2305",
+      "reference_s": 114.95,
+      "t_begin_s": -0.05,
+      "t_end_s": 0.48,
+      "target_s": 115.215,
+      "cell_start_s": 115,
+      "best_s": 233.703519,
+      "peak_minus_target_s": 118.488519,
+      "rf_rank": 12,
+      "off_rank": 53,
+      "naive_rank": 30
+    },
+    {
+      "id": 598,
+      "split": "held",
+      "stamp": "20200730_2340",
+      "reference_s": 233.74,
+      "t_begin_s": -0.25,
+      "t_end_s": 2.21,
+      "target_s": 234.97,
+      "cell_start_s": 230,
+      "best_s": 69.4229095,
+      "peak_minus_target_s": -165.5470905,
+      "rf_rank": 17,
+      "off_rank": 7,
+      "naive_rank": 14
+    },
+    {
+      "id": 709,
+      "split": "held",
+      "stamp": "20200731_0045",
+      "reference_s": 220.64,
+      "t_begin_s": -0.11,
+      "t_end_s": 0.34,
+      "target_s": 220.865,
+      "cell_start_s": 220,
+      "best_s": 80.920098,
+      "peak_minus_target_s": -139.944902,
+      "rf_rank": 2,
+      "off_rank": 5,
+      "naive_rank": 2
+    },
+    {
+      "id": 773,
+      "split": "held",
+      "stamp": "20200731_0125",
+      "reference_s": 38.24,
+      "t_begin_s": -0.04,
+      "t_end_s": 0.24,
+      "target_s": 38.38,
+      "cell_start_s": 35,
+      "best_s": 72.2760341,
+      "peak_minus_target_s": 33.8960341,
+      "rf_rank": 7,
+      "off_rank": 42,
+      "naive_rank": 6
+    }
+  ],
+  "dev_median_s": 164.4975,
+  "held": {
+    "centre": {
+      "ranks": [
+        12,
+        22,
+        13,
+        34,
+        30,
+        45
+      ],
+      "sum": 156,
+      "top1": 0,
+      "top3": 0
+    },
+    "dev": {
+      "ranks": [
+        6,
+        16,
+        19,
+        28,
+        24,
+        51
+      ],
+      "sum": 144,
+      "top1": 0,
+      "top3": 0
+    },
+    "oracle": {
+      "ranks": [
+        3,
+        4,
+        2,
+        6,
+        5,
+        1
+      ],
+      "sum": 21,
+      "top1": 1,
+      "top3": 3
+    },
+    "rf": {
+      "ranks": [
+        4,
+        1,
+        12,
+        17,
+        2,
+        7
+      ],
+      "sum": 43,
+      "top1": 1,
+      "top3": 2
+    },
+    "off": {
+      "ranks": [
+        1,
+        6,
+        53,
+        7,
+        5,
+        42
+      ],
+      "sum": 114,
+      "top1": 1,
+      "top3": 1
+    },
+    "naive": {
+      "ranks": [
+        1,
+        1,
+        30,
+        14,
+        2,
+        6
+      ],
+      "sum": 54,
+      "top1": 2,
+      "top3": 3
+    }
+  },
+  "held_rf_matrix": [
+    [
+      4,
+      43,
+      8,
+      28,
+      7,
+      39
+    ],
+    [
+      13,
+      1,
+      54,
+      42,
+      11,
+      34
+    ],
+    [
+      53,
+      28,
+      12,
+      1,
+      40,
+      33
+    ],
+    [
+      13,
+      19,
+      5,
+      17,
+      36,
+      15
+    ],
+    [
+      6,
+      25,
+      4,
+      16,
+      2,
+      56
+    ],
+    [
+      3,
+      9,
+      15,
+      43,
+      5,
+      7
+    ]
+  ],
+  "assignment": {
+    "total": 720,
+    "min": 20,
+    "median": 123.0,
+    "max": 285,
+    "strictly_better": 9,
+    "tied": 1,
+    "no_worse": 10
+  },
+  "rf_sensitivity": {
+    "-2": {
+      "ranks": [
+        4,
+        1,
+        44,
+        17,
+        34,
+        7
+      ],
+      "sum": 107,
+      "top1": 1,
+      "top3": 1
+    },
+    "-1": {
+      "ranks": [
+        4,
+        1,
+        44,
+        17,
+        34,
+        7
+      ],
+      "sum": 107,
+      "top1": 1,
+      "top3": 1
+    },
+    "0": {
+      "ranks": [
+        4,
+        1,
+        12,
+        17,
+        2,
+        7
+      ],
+      "sum": 43,
+      "top1": 1,
+      "top3": 2
+    },
+    "1": {
+      "ranks": [
+        1,
+        1,
+        12,
+        3,
+        2,
+        7
+      ],
+      "sum": 26,
+      "top1": 2,
+      "top3": 4
+    },
+    "2": {
+      "ranks": [
+        1,
+        1,
+        12,
+        3,
+        2,
+        17
+      ],
+      "sum": 36,
+      "top1": 2,
+      "top3": 4
+    }
+  },
+  "scan_sha256": "6aeaf74a608765fd60d0126048c7612827c0302ba7840ac310695808ce7a4c9d",
+  "protocol_sha256": "8523d5f9580da4ad36e870c450553455d9c27541c20d708aace96228054de3f6"
+}
