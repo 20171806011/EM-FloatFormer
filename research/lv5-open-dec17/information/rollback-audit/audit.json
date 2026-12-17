@@ -1,0 +1,8 @@
+{
+  "conditional_fixed_outside_payload_cases": 14576,
+  "all_guess_candidates": 2377152,
+  "independent_variable_alarm_joint_success": "19/64",
+  "single_query_phase_mask_error": "3/10",
+  "same_phase_scheme_full_length_joint_success": "1/8",
+  "unavailable_old_bits_are_flagged_not_migrated": true
+}
