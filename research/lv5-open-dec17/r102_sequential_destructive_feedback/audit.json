@@ -1,0 +1,18 @@
+{
+  "best_no_archive": "49/64",
+  "controller_tables": 1024,
+  "success_by_archive_symbols": {
+    "fixed": [
+      "9/16",
+      "7/8"
+    ],
+    "map": [
+      "49/64",
+      "31/32"
+    ],
+    "shuffle": [
+      "9/16",
+      "7/8"
+    ]
+  }
+}
