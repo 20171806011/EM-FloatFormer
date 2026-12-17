@@ -1,0 +1,35 @@
+{
+  "examples": [
+    {
+      "b": 0,
+      "q": 2,
+      "error_cap": "1/8",
+      "lower": 17,
+      "split_upper": 32
+    },
+    {
+      "b": 0,
+      "q": 3,
+      "error_cap": "1/8",
+      "lower": 10,
+      "split_upper": 20
+    },
+    {
+      "b": 2,
+      "q": 2,
+      "error_cap": "1/8",
+      "lower": 8,
+      "split_upper": 16
+    }
+  ],
+  "queries": 490304,
+  "nonlinear_encoders": 65536,
+  "small_optimal_pooled_errors": [
+    "3/16",
+    "3/16"
+  ],
+  "source_noise_errors": [
+    "1/8",
+    "37/128"
+  ]
+}
