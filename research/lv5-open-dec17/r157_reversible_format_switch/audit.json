@@ -1,0 +1,16 @@
+{
+  "pareto": [
+    [
+      0,
+      2
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "no_preview": "6/5",
+  "preview": "2/3",
+  "price_threshold": "8/15",
+  "grid_checks": 10201
+}
