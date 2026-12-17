@@ -1,0 +1,25 @@
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:90:22: error(lean.unknownIdentifier): Unknown identifier `common_pathPrefix`
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:153:4: error: No goals to be solved
+/workspace/scratch/942faac06ec6/em-floatformer-probe-backtracking/research/probe_backtracking/Backtracking.lean:167:34: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵i̵l̵t̵_̵c̵o̵n̵s̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵]̵[̲t̲i̲l̲t̲_̲c̲o̲n̲s̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ProbeBacktracking.common_le_length' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.common_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.wrong_parent_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.progress_certifies_leaf' depends on axioms: [propext, sorryAx, Quot.sound]
+'ProbeBacktracking.signed_validator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.two_test_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.tilt_cons' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProbeBacktracking.conditional_mgf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ProbeBacktracking.failure_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.fixed_time_error' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

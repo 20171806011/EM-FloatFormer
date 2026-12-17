@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "seed": 2026112907,
+  "full_source_regressions": [
+    {
+      "m": 1,
+      "joint_smoothness_s": 0,
+      "eta": 0.03125,
+      "nu": 5.7957192389419895e-06,
+      "trials": 200000,
+      "adaptive_calls": 2,
+      "preselected_calls": 2,
+      "adaptive_normalized_risk": 6.5e-05,
+      "written_adaptive_upper": 0.003910064697265625,
+      "preselected_free_location_width_magnitude_risk": 0.1900525851846415,
+      "miss_fraction": 0.750575,
+      "subtraction_roundoff_to_noise_ratio": 3.831182908811256e-11,
+      "scope": "representable finite-source functional test; asymptotic floor audited separately below"
+    },
+    {
+      "m": 2,
+      "joint_smoothness_s": 1,
+      "eta": 0.03125,
+      "nu": 1.4149705173198217e-09,
+      "trials": 200000,
+      "adaptive_calls": 2,
+      "preselected_calls": 2,
+      "adaptive_normalized_risk": 0.000355,
+      "written_adaptive_upper": 0.003910064697265625,
+      "preselected_free_location_width_magnitude_risk": 0.18894373624760716,
+      "miss_fraction": 0.749095,
+      "subtraction_roundoff_to_noise_ratio": 1.5692525194490905e-07,
+      "scope": "representable finite-source functional test; asymptotic floor audited separately below"
+    }
+  ],
+  "polynomial_floor_audits": [
+    {
+      "m": 1,
+      "log_eta": -10.317766166719343,
+      "log_nu": -19.25412134026453,
+      "log_eta_power_m_plus_2": -30.953298500158027,
+      "scope": "analytic log-budget audit; no floating waveform simulation at this tiny noise"
+    },
+    {
+      "m": 2,
+      "log_eta": -15.16979643063896,
+      "log_nu": -44.2787771607803,
+      "log_eta_power_m_plus_2": -60.67918572255584,
+      "scope": "analytic log-budget audit; no floating waveform simulation at this tiny noise"
+    },
+    {
+      "m": 5,
+      "log_eta": -29.72588722239781,
+      "log_nu": -177.41332491811664,
+      "log_eta_power_m_plus_2": -208.08121055678467,
+      "scope": "analytic log-budget audit; no floating waveform simulation at this tiny noise"
+    },
+    {
+      "m": 12,
+      "log_eta": -63.690099069835135,
+      "log_nu": -827.3816486341958,
+      "log_eta_power_m_plus_2": -891.6613869776919,
+      "scope": "analytic log-budget audit; no floating waveform simulation at this tiny noise"
+    }
+  ],
+  "unbounded_loss_counter": {
+    "TV_formula": "e",
+    "same_fixed_loss": "max(x,0)",
+    "expectation_gap": 1,
+    "scope": "two-atom arithmetic and written measure construction, not a sensing lower"
+  }
+}

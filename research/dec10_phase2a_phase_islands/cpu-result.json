@@ -1,0 +1,35 @@
+{
+  "fft_scales": [
+    64,
+    256,
+    1024
+  ],
+  "max_unnormalized_primitive_difference": 0.0,
+  "opposite_coherent_probe_observations": 24,
+  "optimal_cache_only_hits_out_of_8": {
+    "drop": 4,
+    "keep": 8
+  },
+  "pinned_commit": "eff5d5f08f3f39185478efd8acab157f76599fcd",
+  "raw_scalar_or_complex_entries_compared": 6936024,
+  "sample_count": 8192,
+  "short_gap_positive_control_detected": true,
+  "templates": {
+    "heldout": {
+      "max_zero_gap_samples": 3840,
+      "min_zero_gap_samples": 1536,
+      "templates": 8
+    },
+    "promotion": {
+      "max_zero_gap_samples": 4352,
+      "min_zero_gap_samples": 2688,
+      "templates": 8
+    },
+    "proxy_and_probe_train": {
+      "max_zero_gap_samples": 2560,
+      "min_zero_gap_samples": 1280,
+      "templates": 8
+    }
+  },
+  "widest_time_product_footprint": 1280
+}

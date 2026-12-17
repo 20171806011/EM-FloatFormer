@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "cases": 160,
+  "arithmetic": "exact rational",
+  "risk_formulas": [
+    "complete raw Gaussian moments",
+    "complete finite Hermite energies"
+  ],
+  "scope": "independent diagnostic of the finite polynomial risk formula, not the all-source theorem"
+}

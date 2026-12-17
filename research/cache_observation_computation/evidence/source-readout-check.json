@@ -1,0 +1,11 @@
+{
+  "compression_loss_nats": 0.063287824418456,
+  "hard_branch_accuracy": 0.2285,
+  "hard_branch_accuracy_regret": 0.34199999999999997,
+  "mixture_optimal_accuracy": 0.5705,
+  "pilot_accuracy_with_full_prior": 0.81,
+  "pilot_accuracy_with_old_winner": 0.7500000000000001,
+  "proper_score_excess_nats": 0.10719258329809178,
+  "toy_verbalizer_gains": 1,
+  "toy_verbalizer_losses": 2
+}

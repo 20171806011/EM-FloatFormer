@@ -1,0 +1,3431 @@
+{
+  "mode": "posthoc_power_audit_sensitivity",
+  "protocol_tag": "frozen-real-cache / controlled-feedback (disjoint fresh seeds, 4x N power audit)",
+  "tau": 2.0,
+  "N_cal_fit": 65536,
+  "N_cal_est": 262144,
+  "N_test": 262144,
+  "alpha_cal": 0.02,
+  "alpha_test": 0.03,
+  "L_cal_bonferroni": 160,
+  "L_test_bonferroni": 256,
+  "frozen_encoder_sha256": {
+    "equivariant_b8_s17.npz": "e67d9fbafb90791ab19549de7789798d818286d7f52d7ac566cc39df71e78356",
+    "plain_b8_s17.npz": "d1857b226a496b5ce1013d28fde61944e45a42bf7afbf2361f953b38d130dd08",
+    "physical.py": "6f0839cb897089206dc48a93a9da05583762eb463fe71772f4ebfba91f1cff73",
+    "learned.py": "5197b296d6527ba3602d4b8319c34dea278c662b50ab6945b3b3fb009ba45245"
+  },
+  "elapsed_seconds": 16.957,
+  "overall_verdict": "PASS",
+  "verdict_counts": {
+    "PASS": 212,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0
+  },
+  "conditions": {
+    "C1_coherent_2db": {
+      "condition": "C1_coherent_2db",
+      "snr_db": 2.0,
+      "drift_type": "coherent",
+      "cp_theory": 1.0,
+      "eta_clean": 0.5204998778130467,
+      "eta_eff_theory": 0.5204998778130467,
+      "F_certified": {
+        "val": 0.35011340467513086,
+        "lo": 0.3501134046751172,
+        "hi": 0.3501134046751445
+      },
+      "channel_calibration_est": {
+        "diag0": [
+          0.521209716796875,
+          0.5134327098222111,
+          0.5289867237715389
+        ],
+        "diag1": [
+          0.5211944580078125,
+          0.5134173681311556,
+          0.5289715478844694
+        ],
+        "off01": [
+          -0.001312255859375,
+          -0.01039319477615695,
+          0.007768683057406949
+        ],
+        "off10": [
+          -0.0012969970703125,
+          -0.010377936164192981,
+          0.007783942023567981
+        ]
+      },
+      "channel_test_audit": {
+        "diag0": [
+          0.5205612182617188,
+          0.5127559498525798,
+          0.5283664866708577
+        ],
+        "diag1": [
+          0.5231246948242188,
+          0.5153334208311612,
+          0.5309159688172763
+        ],
+        "off01": [
+          0.00156402587890625,
+          -0.007545689816945807,
+          0.010673741574758307
+        ],
+        "off10": [
+          -0.00099945068359375,
+          -0.010109172837127768,
+          0.008110271469940268
+        ],
+        "verdicts": {
+          "E3_C1_coherent_2db_diag0_eta_eff": "PASS",
+          "E3_C1_coherent_2db_diag1_eta_eff": "PASS",
+          "E3_C1_coherent_2db_off01_zero_crosstalk": "PASS",
+          "E3_C1_coherent_2db_off10_zero_crosstalk": "PASS"
+        }
+      },
+      "physical_group_separation_verdict": "PASS",
+      "encoders": {
+        "full_iq": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.2927818298339844,
+          "ber_guided_ci": [
+            0.28936465610483253,
+            0.2962151814298449
+          ],
+          "ber_guided_pred": 0.29375601364846915,
+          "ber_guided_diff_ci": [
+            -0.008231410383049254,
+            0.006887023644125578
+          ],
+          "ber_port0": 0.3787841796875,
+          "ber_port1": 0.3778114318847656,
+          "ber_uniform_blind": 0.378936767578125,
+          "ber_best_blind": 0.3778114318847656,
+          "ber_best_blind_pred": 0.37972633419576113,
+          "ber_best_blind_diff_ci": [
+            -0.008467305235146938,
+            0.005010091441700448
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.08600234985351562,
+            "ci": [
+              0.08090511139092121,
+              0.09109228748825676
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.08502960205078125,
+            "ci": [
+              0.07993486452200968,
+              0.0901171213040263
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.000972747802734375,
+            "ci": [
+              -0.005827736292766034,
+              0.007773149444181476
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.04538927713873428,
+            "pred": 0.04494278990709089,
+            "diff_ci": [
+              -0.0032056044613071252,
+              0.003812956260954861
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.05838506221275848,
+            "pred": 0.05808011980486753,
+            "diff_ci": [
+              -0.0019480429218522374,
+              0.0025579277376340873
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.012995785074024206,
+            "ci": [
+              0.012034122195328265,
+              0.013957447952720147
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.371246337890625,
+          "full_symbol_best_blind_acc": 0.37151336669921875,
+          "full_symbol_ser_diff": {
+            "est": 0.00026702880859375,
+            "ci": [
+              -0.005837679349810609,
+              0.006371714323240074
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.00010039442441557908,
+            "ci": [
+              -0.0034020757509735148,
+              0.0036028645998046733
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 5.2397854558454334e-05,
+            "ci": [
+              -0.0018688210375858991,
+              0.0019736167467028077
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": {
+            "num_bins": 17,
+            "coarse_guided_ber": 0.2927818298339844,
+            "pred_coarse_guided_ber": 0.29376586795946474
+          },
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b8": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.2927818298339844,
+          "ber_guided_ci": [
+            0.28936465610483253,
+            0.2962151814298449
+          ],
+          "ber_guided_pred": 0.29375601364846915,
+          "ber_guided_diff_ci": [
+            -0.008231410383049254,
+            0.006887023644125578
+          ],
+          "ber_port0": 0.38555908203125,
+          "ber_port1": 0.3850555419921875,
+          "ber_uniform_blind": 0.3853111267089844,
+          "ber_best_blind": 0.3850555419921875,
+          "ber_best_blind_pred": 0.38595996672747673,
+          "ber_best_blind_diff_ci": [
+            -0.0073417736997672955,
+            0.0058868020513420105
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.09277725219726562,
+            "ci": [
+              0.08769598130792634,
+              0.09785064690927887
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.09227371215820312,
+            "ci": [
+              0.08719262896553774,
+              0.09734696192024694
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0005035400390625,
+            "ci": [
+              -0.0062998473906242525,
+              0.00730688478671096
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.04483412544576932,
+            "pred": 0.04436121682689429,
+            "diff_ci": [
+              -0.0031747815480843225,
+              0.0038373513196512873
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.05763989519535326,
+            "pred": 0.05732854576500636,
+            "diff_ci": [
+              -0.001976624740213699,
+              0.0025993236009074494
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.012805769749583954,
+            "ci": [
+              0.011842562635224547,
+              0.01376897686394336
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.36650848388671875,
+          "full_symbol_best_blind_acc": 0.366119384765625,
+          "full_symbol_ser_diff": {
+            "est": -0.00038909912109375,
+            "ci": [
+              -0.006010310441721262,
+              0.005232145208480282
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -6.206612375562153e-05,
+            "ci": [
+              -0.0035251874299629597,
+              0.0034010551824517165
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -5.953913537292595e-05,
+            "ci": [
+              -0.0019719977916026364,
+              0.0018529195208567843
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "equivariant_b8_s17": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.2927818298339844,
+          "ber_guided_ci": [
+            0.28936465610483253,
+            0.2962151814298449
+          ],
+          "ber_guided_pred": 0.29375601364846915,
+          "ber_guided_diff_ci": [
+            -0.008231410383049254,
+            0.006887023644125578
+          ],
+          "ber_port0": 0.3821258544921875,
+          "ber_port1": 0.3810272216796875,
+          "ber_uniform_blind": 0.3826446533203125,
+          "ber_best_blind": 0.3810272216796875,
+          "ber_best_blind_pred": 0.38305014399289183,
+          "ber_best_blind_diff_ci": [
+            -0.008560796770649914,
+            0.004879068928973829
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.08934402465820312,
+            "ci": [
+              0.0838365413577395,
+              0.09484392757660393
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.08824539184570312,
+            "ci": [
+              0.08367364446189254,
+              0.09280964017000934
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0010986328125,
+            "ci": [
+              -0.005694561492100458,
+              0.007891733992199168
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.04481695432153116,
+            "pred": 0.0443265267930193,
+            "diff_ci": [
+              -0.003145367487687567,
+              0.003843618448634227
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.05765582846465599,
+            "pred": 0.05728371540784208,
+            "diff_ci": [
+              -0.0018977363937026995,
+              0.002641962507330481
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.012838874143124823,
+            "ci": [
+              0.011877912152896734,
+              0.013799836133352911
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3662834167480469,
+          "full_symbol_best_blind_acc": 0.3675384521484375,
+          "full_symbol_ser_diff": {
+            "est": 0.001255035400390625,
+            "ci": [
+              -0.004825914796750375,
+              0.007335879170005111
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.00010049435077837999,
+            "ci": [
+              -0.0033640005298560807,
+              0.0035649892314128405
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 7.10262057099081e-05,
+            "ci": [
+              -0.0018415162449755915,
+              0.001983568656395408
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "plain_b8_s17": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.29479217529296875,
+          "ber_guided_ci": [
+            0.2913680760869044,
+            0.2982322953891104
+          ],
+          "ber_guided_pred": 0.29564625673500944,
+          "ber_guided_diff_ci": [
+            -0.008109810045215493,
+            0.0070008956394577715
+          ],
+          "ber_port0": 0.38246917724609375,
+          "ber_port1": 0.3801536560058594,
+          "ber_uniform_blind": 0.3823814392089844,
+          "ber_best_blind": 0.3801536560058594,
+          "ber_best_blind_pred": 0.3808501551904899,
+          "ber_best_blind_diff_ci": [
+            -0.0072465337668732865,
+            0.006223167078118708
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.087677001953125,
+            "ci": [
+              0.08227015932819255,
+              0.09307640475855145
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.08536148071289062,
+            "ci": [
+              0.07989149099628777,
+              0.0908242276373118
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.002315521240234375,
+            "ci": [
+              -0.004802535230119309,
+              0.009433381464651502
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.04453346144490247,
+            "pred": 0.04410113710921083,
+            "diff_ci": [
+              -0.003190552925572833,
+              0.0037740186331402456
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.057332866804700136,
+            "pred": 0.056992441549111025,
+            "diff_ci": [
+              -0.001920964410861238,
+              0.002601814922039418
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.012799405359797655,
+            "ci": [
+              0.011841393018523431,
+              0.013757417701071879
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3679237365722656,
+          "full_symbol_best_blind_acc": 0.3683509826660156,
+          "full_symbol_ser_diff": {
+            "est": 0.00042724609375,
+            "ci": [
+              -0.005753251609839888,
+              0.006607707569282889
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.00019422308175970468,
+            "ci": [
+              -0.003356287189070396,
+              0.0037447333525898055
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.00012320830406755854,
+            "ci": [
+              -0.001832733346915636,
+              0.002079149955050753
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b4": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.2927818298339844,
+          "ber_guided_ci": [
+            0.28936465610483253,
+            0.2962151814298449
+          ],
+          "ber_guided_pred": 0.29375601364846915,
+          "ber_guided_diff_ci": [
+            -0.008231410383049254,
+            0.006887023644125578
+          ],
+          "ber_port0": 0.39679718017578125,
+          "ber_port1": 0.39569854736328125,
+          "ber_uniform_blind": 0.3961067199707031,
+          "ber_best_blind": 0.39569854736328125,
+          "ber_best_blind_pred": 0.3968308500245441,
+          "ber_best_blind_diff_ci": [
+            -0.007403024394525726,
+            0.005461010269694477
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.10401535034179688,
+            "ci": [
+              0.09896886502081474,
+              0.10905300489664262
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.10291671752929688,
+            "ci": [
+              0.09786472139377275,
+              0.10795997625591161
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0010986328125,
+            "ci": [
+              -0.005704152697855153,
+              0.007901325198377246
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.042938126545078566,
+            "pred": 0.04253656204199184,
+            "diff_ci": [
+              -0.0032151800458929056,
+              0.003743404196627484
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.05524895450860584,
+            "pred": 0.05497052195899118,
+            "diff_ci": [
+              -0.0020882713118896626,
+              0.0026451364111189438
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.01231082796352727,
+            "ci": [
+              0.011343900151022908,
+              0.013277755776031632
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3558998107910156,
+          "full_symbol_best_blind_acc": 0.3550071716308594,
+          "full_symbol_ser_diff": {
+            "est": -0.00089263916015625,
+            "ci": [
+              -0.006269911682405038,
+              0.004484709108975887
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 7.021778670300783e-05,
+            "ci": [
+              -0.0033239886836105856,
+              0.0034644242570166014
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 3.302127049488022e-05,
+            "ci": [
+              -0.0018474208970201125,
+              0.001913463438009873
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "2bit_relative": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.4997138977050781,
+          "ber_guided_ci": [
+            0.49595040246387334,
+            0.5034774152811565
+          ],
+          "ber_guided_pred": 0.5,
+          "ber_guided_diff_ci": [
+            -0.004098441200081404,
+            0.0035262589451112714
+          ],
+          "ber_port0": 0.4997138977050781,
+          "ber_port1": 0.4997138977050781,
+          "ber_uniform_blind": 0.4997138977050781,
+          "ber_best_blind": 0.4997138977050781,
+          "ber_best_blind_pred": 0.5,
+          "ber_best_blind_diff_ci": [
+            -0.004098441200081404,
+            0.0035262589451112714
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "verdict_separation_gt_005": "FAIL",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.00011874649204608352,
+              0.00011874649204608352
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.0001252363482686736,
+              0.0001252363482686736
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0,
+            "ci": [
+              -9.290884227366494e-05,
+              9.290884227366494e-05
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.2510719299316406,
+          "full_symbol_best_blind_acc": 0.2510719299316406,
+          "full_symbol_ser_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00018581768454732989,
+              0.00018581768454732989
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00037163536909465977,
+              0.00037163536909465977
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        }
+      },
+      "verdicts": {
+        "E3_C1_coherent_2db_diag0_eta_eff": "PASS",
+        "E3_C1_coherent_2db_diag1_eta_eff": "PASS",
+        "E3_C1_coherent_2db_off01_zero_crosstalk": "PASS",
+        "E3_C1_coherent_2db_off10_zero_crosstalk": "PASS",
+        "E3_C1_coherent_2db_full_iq_guided_ber_tost": "PASS",
+        "E3_C1_coherent_2db_full_iq_blind_ber_tost": "PASS",
+        "E3_C1_coherent_2db_full_iq_guided_mse1b_tost": "PASS",
+        "E3_C1_coherent_2db_full_iq_guided_msean_tost": "PASS",
+        "E3_C1_coherent_2db_full_iq_sym_ser_zero": "PASS",
+        "E3_C1_coherent_2db_full_iq_sym_nll_zero": "PASS",
+        "E3_C1_coherent_2db_full_iq_sym_brier_zero": "PASS",
+        "E3_C1_coherent_2db_full_iq_scale_invariance": "PASS",
+        "E3_C1_coherent_2db_hand_b8_guided_ber_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b8_blind_ber_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b8_guided_mse1b_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b8_guided_msean_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b8_sym_ser_zero": "PASS",
+        "E3_C1_coherent_2db_hand_b8_sym_nll_zero": "PASS",
+        "E3_C1_coherent_2db_hand_b8_sym_brier_zero": "PASS",
+        "E3_C1_coherent_2db_hand_b8_scale_invariance": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_guided_ber_tost": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_blind_ber_tost": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_guided_msean_tost": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_sym_ser_zero": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_sym_nll_zero": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_sym_brier_zero": "PASS",
+        "E3_C1_coherent_2db_equivariant_b8_s17_scale_invariance": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_guided_ber_tost": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_blind_ber_tost": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_guided_msean_tost": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_sym_ser_zero": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_sym_nll_zero": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_sym_brier_zero": "PASS",
+        "E3_C1_coherent_2db_plain_b8_s17_scale_invariance": "PASS",
+        "E3_C1_coherent_2db_hand_b4_guided_ber_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b4_blind_ber_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b4_guided_mse1b_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b4_guided_msean_tost": "PASS",
+        "E3_C1_coherent_2db_hand_b4_sym_ser_zero": "PASS",
+        "E3_C1_coherent_2db_hand_b4_sym_nll_zero": "PASS",
+        "E3_C1_coherent_2db_hand_b4_sym_brier_zero": "PASS",
+        "E3_C1_coherent_2db_hand_b4_scale_invariance": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_guided_ber_tost": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_blind_ber_tost": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_guided_mse1b_tost": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_guided_msean_tost": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_sym_ser_zero": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_sym_nll_zero": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_sym_brier_zero": "PASS",
+        "E3_C1_coherent_2db_2bit_relative_scale_invariance": "PASS",
+        "E3_C1_coherent_2db_physical_group_separation": "PASS"
+      }
+    },
+    "C2_discrete_walk": {
+      "condition": "C2_discrete_walk",
+      "snr_db": 2.0,
+      "drift_type": "discrete",
+      "cp_theory": 0.5082545039289766,
+      "eta_clean": 0.5204998778130467,
+      "eta_eff_theory": 0.264546407192963,
+      "F_certified": {
+        "val": 0.35011340467513086,
+        "lo": 0.3501134046751172,
+        "hi": 0.3501134046751445
+      },
+      "channel_calibration_est": {
+        "diag0": [
+          0.2628326416015625,
+          0.2540644753504811,
+          0.2716008078526439
+        ],
+        "diag1": [
+          0.2666778564453125,
+          0.25791908213277737,
+          0.27543663075784763
+        ],
+        "off01": [
+          -0.0006561279296875,
+          -0.009737072591295446,
+          0.008424816731920446
+        ],
+        "off10": [
+          -0.0011138916015625,
+          -0.010194832659061548,
+          0.007967049455936548
+        ]
+      },
+      "channel_test_audit": {
+        "diag0": [
+          0.26610565185546875,
+          0.2573176868766124,
+          0.2748936168343251
+        ],
+        "diag1": [
+          0.26462554931640625,
+          0.25583394897228756,
+          0.27341714966052494
+        ],
+        "off01": [
+          -0.00141143798828125,
+          -0.010521155709951028,
+          0.007698279733388528
+        ],
+        "off10": [
+          0.00049591064453125,
+          -0.008613814868740858,
+          0.009605636157803358
+        ],
+        "verdicts": {
+          "E3_C2_discrete_walk_diag0_eta_eff": "PASS",
+          "E3_C2_discrete_walk_diag1_eta_eff": "PASS",
+          "E3_C2_discrete_walk_off01_zero_crosstalk": "PASS",
+          "E3_C2_discrete_walk_off10_zero_crosstalk": "PASS"
+        }
+      },
+      "physical_group_separation_verdict": "PASS",
+      "encoders": {
+        "full_iq": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.39458465576171875,
+          "ber_guided_ci": [
+            0.39090981327125074,
+            0.3982677277481465
+          ],
+          "ber_guided_pred": 0.3952149224423579,
+          "ber_guided_diff_ci": [
+            -0.008968059830511133,
+            0.007920474115796161
+          ],
+          "ber_port0": 0.4388885498046875,
+          "ber_port1": 0.4389076232910156,
+          "ber_uniform_blind": 0.438568115234375,
+          "ber_best_blind": 0.4389076232910156,
+          "ber_best_blind_pred": 0.4389758253366147,
+          "ber_best_blind_diff_ci": [
+            -0.006846741441674464,
+            0.00686209059825843
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.04430389404296875,
+            "ci": [
+              0.03913533360292146,
+              0.0494686939274291
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.044322967529296875,
+            "ci": [
+              0.03915170544626029,
+              0.04949046745228311
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -1.9073486328125e-05,
+            "ci": [
+              -0.006819590409038012,
+              0.0067814450531279435
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.011675267155519444,
+            "pred": 0.011601363681113353,
+            "diff_ci": [
+              -0.0020357896813850817,
+              0.002094008987441512
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.015207103713119901,
+            "pred": 0.014992584881620618,
+            "diff_ci": [
+              -0.0010374957859457176,
+              0.0014665334489442714
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.00353183655760046,
+            "ci": [
+              0.0029379888436604938,
+              0.0041256842715404266
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.31241607666015625,
+          "full_symbol_best_blind_acc": 0.3114967346191406,
+          "full_symbol_ser_diff": {
+            "est": -0.000919342041015625,
+            "ci": [
+              -0.006611709267828586,
+              0.004773103172041326
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.00041109155267513714,
+            "ci": [
+              -0.0024067617047993407,
+              0.0015845785994490665
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00021159413043016245,
+            "ci": [
+              -0.0014743693820517124,
+              0.0010511811211913876
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": {
+            "num_bins": 17,
+            "coarse_guided_ber": 0.39458465576171875,
+            "pred_coarse_guided_ber": 0.39515012338145655
+          },
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b8": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.39458465576171875,
+          "ber_guided_ci": [
+            0.39090981327125074,
+            0.3982677277481465
+          ],
+          "ber_guided_pred": 0.3952149224423579,
+          "ber_guided_diff_ci": [
+            -0.008968059830511133,
+            0.007920474115796161
+          ],
+          "ber_port0": 0.4412078857421875,
+          "ber_port1": 0.4415397644042969,
+          "ber_uniform_blind": 0.4405784606933594,
+          "ber_best_blind": 0.4415397644042969,
+          "ber_best_blind_pred": 0.44213854674218855,
+          "ber_best_blind_diff_ci": [
+            -0.007232407563560417,
+            0.006179651424263133
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.04662322998046875,
+            "ci": [
+              0.041462881047473615,
+              0.05177962144187222
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.046955108642578125,
+            "ci": [
+              0.041792511114139314,
+              0.0521137205415325
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.000331878662109375,
+            "ci": [
+              -0.007126945015378916,
+              0.006463215822616747
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.011531695183349415,
+            "pred": 0.011450600283529844,
+            "diff_ci": [
+              -0.002015702399753653,
+              0.002088547233249999
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.015004048520486448,
+            "pred": 0.01479775148983651,
+            "diff_ci": [
+              -0.0010475883030190876,
+              0.0014601823643189508
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0034723533371370336,
+            "ci": [
+              0.0028808740457616075,
+              0.00406383262851246
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3084831237792969,
+          "full_symbol_best_blind_acc": 0.30865478515625,
+          "full_symbol_ser_diff": {
+            "est": 0.000171661376953125,
+            "ci": [
+              -0.004645341335473174,
+              0.004988649510329346
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.00046424982154955107,
+            "ci": [
+              -0.002443283557407149,
+              0.0015147839143080473
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00023216996935962483,
+            "ci": [
+              -0.0014868326927713544,
+              0.0010224927540521047
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "equivariant_b8_s17": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.39458465576171875,
+          "ber_guided_ci": [
+            0.39090981327125074,
+            0.3982677277481465
+          ],
+          "ber_guided_pred": 0.3952149224423579,
+          "ber_guided_diff_ci": [
+            -0.008968059830511133,
+            0.007920474115796161
+          ],
+          "ber_port0": 0.4390220642089844,
+          "ber_port1": 0.4409294128417969,
+          "ber_uniform_blind": 0.4394493103027344,
+          "ber_best_blind": 0.4409294128417969,
+          "ber_best_blind_pred": 0.4406772766096835,
+          "ber_best_blind_diff_ci": [
+            -0.006473152438355001,
+            0.007127424390338422
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.044437408447265625,
+            "ci": [
+              0.038857885487513094,
+              0.0500131614225242
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.046344757080078125,
+            "ci": [
+              0.041649282041223354,
+              0.05103629508042938
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.0019073486328125,
+            "ci": [
+              -0.00871088956231833,
+              0.004896353971066109
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.011524671653354543,
+            "pred": 0.011444410632863174,
+            "diff_ci": [
+              -0.002013212985268846,
+              0.0020847383105291797
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.014999598690212756,
+            "pred": 0.014789752528200757,
+            "diff_ci": [
+              -0.0010403264718173693,
+              0.0014600187958413533
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0034749270368582153,
+            "ci": [
+              0.002883885219829374,
+              0.004065968853887057
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3092079162597656,
+          "full_symbol_best_blind_acc": 0.3086585998535156,
+          "full_symbol_ser_diff": {
+            "est": -0.00054931640625,
+            "ci": [
+              -0.006230441030429884,
+              0.0051318548160268485
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.00037040295906408806,
+            "ci": [
+              -0.002346634999416508,
+              0.0016058290812883322
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00019201497945382708,
+            "ci": [
+              -0.0014455556064499509,
+              0.0010615256475422965
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "plain_b8_s17": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.39566802978515625,
+          "ber_guided_ci": [
+            0.39199139660428484,
+            0.39935280788296545
+          ],
+          "ber_guided_pred": 0.39623367396084125,
+          "ber_guided_diff_ci": [
+            -0.008874773864082308,
+            0.00795561000666617
+          ],
+          "ber_port0": 0.43834686279296875,
+          "ber_port1": 0.4390411376953125,
+          "ber_uniform_blind": 0.4380683898925781,
+          "ber_best_blind": 0.4390411376953125,
+          "ber_best_blind_pred": 0.43960352562833993,
+          "ber_best_blind_diff_ci": [
+            -0.00732077153973737,
+            0.006347155539994265
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.0426788330078125,
+            "ci": [
+              0.037203261733764356,
+              0.048150783081036555
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.04337310791015625,
+            "ci": [
+              0.037841119930982464,
+              0.04890141601120726
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.00069427490234375,
+            "ci": [
+              -0.007813665335747955,
+              0.006425174372475584
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.011391528535228648,
+            "pred": 0.01138111715611481,
+            "diff_ci": [
+              -0.0020761237413103283,
+              0.002008402406269741
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.014856411189386541,
+            "pred": 0.014707957590236046,
+            "diff_ci": [
+              -0.0010996510104587156,
+              0.0013965582087596927
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0034648826541578974,
+            "ci": [
+              0.0028746383114803637,
+              0.004055126996835431
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3104209899902344,
+          "full_symbol_best_blind_acc": 0.3094139099121094,
+          "full_symbol_ser_diff": {
+            "est": -0.001007080078125,
+            "ci": [
+              -0.006775279855276151,
+              0.004761205121857431
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.000233461115021887,
+            "ci": [
+              -0.0022519092302047787,
+              0.001784987000161005
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00012220608533014283,
+            "ci": [
+              -0.001397238367212376,
+              0.0011528261965520904
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b4": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.39458465576171875,
+          "ber_guided_ci": [
+            0.39090981327125074,
+            0.3982677277481465
+          ],
+          "ber_guided_pred": 0.3952149224423579,
+          "ber_guided_diff_ci": [
+            -0.008968059830511133,
+            0.007920474115796161
+          ],
+          "ber_port0": 0.4461326599121094,
+          "ber_port1": 0.44732666015625,
+          "ber_uniform_blind": 0.44611358642578125,
+          "ber_best_blind": 0.44732666015625,
+          "ber_best_blind_pred": 0.44778784936771576,
+          "ber_best_blind_diff_ci": [
+            -0.0068584244938323935,
+            0.006070199500379292
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.051548004150390625,
+            "ci": [
+              0.04639865562012885,
+              0.056692977109797885
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.05274200439453125,
+            "ci": [
+              0.04759201167608308,
+              0.057887520194203804
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.001194000244140625,
+            "ci": [
+              -0.007984368133061387,
+              0.005596468853570763
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.011111955837876485,
+            "pred": 0.010979911437011384,
+            "diff_ci": [
+              -0.0019195822824185863,
+              0.0020956874256114286
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.014416877714976236,
+            "pred": 0.014189474508075442,
+            "diff_ci": [
+              -0.0010250682496638578,
+              0.0014798746634654344
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.003304921877099759,
+            "ci": [
+              0.002721607041358069,
+              0.003888236712841449
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3031158447265625,
+          "full_symbol_best_blind_acc": 0.3025779724121094,
+          "full_symbol_ser_diff": {
+            "est": -0.000537872314453125,
+            "ci": [
+              -0.005620110243264503,
+              0.004544411274958082
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.0004072281141524702,
+            "ci": [
+              -0.0023277437043093844,
+              0.001513287476004444
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.0002005993130035495,
+            "ci": [
+              -0.0014267415200118721,
+              0.001025542894004773
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "2bit_relative": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.4988746643066406,
+          "ber_guided_ci": [
+            0.49511121073455533,
+            0.5026382057292195
+          ],
+          "ber_guided_pred": 0.5,
+          "ber_guided_diff_ci": [
+            -0.0049142215374261555,
+            0.002663638001200952
+          ],
+          "ber_port0": 0.4988746643066406,
+          "ber_port1": 0.4988746643066406,
+          "ber_uniform_blind": 0.4988746643066406,
+          "ber_best_blind": 0.4988746643066406,
+          "ber_best_blind_pred": 0.5,
+          "ber_best_blind_diff_ci": [
+            -0.0049142215374261555,
+            0.002663638001200952
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "verdict_separation_gt_005": "FAIL",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -9.991382158076813e-05,
+              9.991382158076813e-05
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.00010125976899161254,
+              0.00010125976899161254
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0,
+            "ci": [
+              -9.290884227366494e-05,
+              9.290884227366494e-05
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.2502632141113281,
+          "full_symbol_best_blind_acc": 0.2502632141113281,
+          "full_symbol_ser_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00018581768454732989,
+              0.00018581768454732989
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00037163536909465977,
+              0.00037163536909465977
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        }
+      },
+      "verdicts": {
+        "E3_C2_discrete_walk_diag0_eta_eff": "PASS",
+        "E3_C2_discrete_walk_diag1_eta_eff": "PASS",
+        "E3_C2_discrete_walk_off01_zero_crosstalk": "PASS",
+        "E3_C2_discrete_walk_off10_zero_crosstalk": "PASS",
+        "E3_C2_discrete_walk_full_iq_guided_ber_tost": "PASS",
+        "E3_C2_discrete_walk_full_iq_blind_ber_tost": "PASS",
+        "E3_C2_discrete_walk_full_iq_guided_mse1b_tost": "PASS",
+        "E3_C2_discrete_walk_full_iq_guided_msean_tost": "PASS",
+        "E3_C2_discrete_walk_full_iq_sym_ser_zero": "PASS",
+        "E3_C2_discrete_walk_full_iq_sym_nll_zero": "PASS",
+        "E3_C2_discrete_walk_full_iq_sym_brier_zero": "PASS",
+        "E3_C2_discrete_walk_full_iq_scale_invariance": "PASS",
+        "E3_C2_discrete_walk_hand_b8_guided_ber_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b8_blind_ber_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b8_guided_mse1b_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b8_guided_msean_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b8_sym_ser_zero": "PASS",
+        "E3_C2_discrete_walk_hand_b8_sym_nll_zero": "PASS",
+        "E3_C2_discrete_walk_hand_b8_sym_brier_zero": "PASS",
+        "E3_C2_discrete_walk_hand_b8_scale_invariance": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_guided_ber_tost": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_blind_ber_tost": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_guided_msean_tost": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_sym_ser_zero": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_sym_nll_zero": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_sym_brier_zero": "PASS",
+        "E3_C2_discrete_walk_equivariant_b8_s17_scale_invariance": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_guided_ber_tost": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_blind_ber_tost": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_guided_msean_tost": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_sym_ser_zero": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_sym_nll_zero": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_sym_brier_zero": "PASS",
+        "E3_C2_discrete_walk_plain_b8_s17_scale_invariance": "PASS",
+        "E3_C2_discrete_walk_hand_b4_guided_ber_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b4_blind_ber_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b4_guided_mse1b_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b4_guided_msean_tost": "PASS",
+        "E3_C2_discrete_walk_hand_b4_sym_ser_zero": "PASS",
+        "E3_C2_discrete_walk_hand_b4_sym_nll_zero": "PASS",
+        "E3_C2_discrete_walk_hand_b4_sym_brier_zero": "PASS",
+        "E3_C2_discrete_walk_hand_b4_scale_invariance": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_guided_ber_tost": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_blind_ber_tost": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_guided_mse1b_tost": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_guided_msean_tost": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_sym_ser_zero": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_sym_nll_zero": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_sym_brier_zero": "PASS",
+        "E3_C2_discrete_walk_2bit_relative_scale_invariance": "PASS",
+        "E3_C2_discrete_walk_physical_group_separation": "PASS"
+      }
+    },
+    "C5_snr_0db": {
+      "condition": "C5_snr_0db",
+      "snr_db": 0.0,
+      "drift_type": "coherent",
+      "cp_theory": 1.0,
+      "eta_clean": 0.5204998778130467,
+      "eta_eff_theory": 0.5204998778130467,
+      "F_certified": {
+        "val": 0.35011340467513086,
+        "lo": 0.3501134046751172,
+        "hi": 0.3501134046751445
+      },
+      "channel_calibration_est": {
+        "diag0": [
+          0.518890380859375,
+          0.5111008109597999,
+          0.5266799507589501
+        ],
+        "diag1": [
+          0.52191162109375,
+          0.5141384312147769,
+          0.5296848109727231
+        ],
+        "off01": [
+          0.00019073486328125,
+          -0.008890211551445518,
+          0.009271681278008018
+        ],
+        "off10": [
+          -0.00283050537109375,
+          -0.011911416310147235,
+          0.006250405567959735
+        ]
+      },
+      "channel_test_audit": {
+        "diag0": [
+          0.519287109375,
+          0.5114749204899937,
+          0.5270992982600063
+        ],
+        "diag1": [
+          0.5191650390625,
+          0.5113521883572839,
+          0.5269778897677161
+        ],
+        "off01": [
+          -6.866455078125e-05,
+          -0.009178391140332825,
+          0.009041062038770325
+        ],
+        "off10": [
+          5.340576171875e-05,
+          -0.009056320836143862,
+          0.009163132359581362
+        ],
+        "verdicts": {
+          "E3_C5_snr_0db_diag0_eta_eff": "PASS",
+          "E3_C5_snr_0db_diag1_eta_eff": "PASS",
+          "E3_C5_snr_0db_off01_zero_crosstalk": "PASS",
+          "E3_C5_snr_0db_off10_zero_crosstalk": "PASS"
+        }
+      },
+      "physical_group_separation_verdict": "PASS",
+      "encoders": {
+        "full_iq": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.3224525451660156,
+          "ber_guided_ci": [
+            0.31894110758352,
+            0.32597784387912554
+          ],
+          "ber_guided_pred": 0.322330055936706,
+          "ber_guided_diff_ci": [
+            -0.007820125926683685,
+            0.008050335977658807
+          ],
+          "ber_port0": 0.38885498046875,
+          "ber_port1": 0.3909645080566406,
+          "ber_uniform_blind": 0.38863372802734375,
+          "ber_best_blind": 0.38885498046875,
+          "ber_best_blind_pred": 0.39030732727157336,
+          "ber_best_blind_diff_ci": [
+            -0.008436705578635184,
+            0.00554422993678344
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.06640243530273438,
+            "ci": [
+              0.061267183474251086,
+              0.07153205052566428
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.068511962890625,
+            "ci": [
+              0.06337165899423534,
+              0.07364645115300901
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.002109527587890625,
+            "ci": [
+              -0.008912865233690087,
+              0.004693988869780064
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.03421428379554186,
+            "pred": 0.03445803014295405,
+            "diff_ci": [
+              -0.003498535368525575,
+              0.0029883455321165625
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.04431160460345174,
+            "pred": 0.04453053588973449,
+            "diff_ci": [
+              -0.0023810174583948004,
+              0.0019431548858292527
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.01009732080790988,
+            "ci": [
+              0.009216202902642943,
+              0.010978438713176816
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.35929107666015625,
+          "full_symbol_best_blind_acc": 0.36040496826171875,
+          "full_symbol_ser_diff": {
+            "est": 0.0011138916015625,
+            "ci": [
+              -0.004913402843663622,
+              0.00714109158449025
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.00011714916953105655,
+            "ci": [
+              -0.003366418621920245,
+              0.0031321202828581314
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -7.078667010382141e-05,
+            "ci": [
+              -0.0018952944992233845,
+              0.0017537211590157417
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": {
+            "num_bins": 17,
+            "coarse_guided_ber": 0.3224525451660156,
+            "pred_coarse_guided_ber": 0.32243206054362783
+          },
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b8": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.3224525451660156,
+          "ber_guided_ci": [
+            0.31894110758352,
+            0.32597784387912554
+          ],
+          "ber_guided_pred": 0.322330055936706,
+          "ber_guided_diff_ci": [
+            -0.007820125926683685,
+            0.008050335977658807
+          ],
+          "ber_port0": 0.3997993469238281,
+          "ber_port1": 0.40027618408203125,
+          "ber_uniform_blind": 0.3986625671386719,
+          "ber_best_blind": 0.3997993469238281,
+          "ber_best_blind_pred": 0.39990944446328436,
+          "ber_best_blind_diff_ci": [
+            -0.006850676947572576,
+            0.006642573489467507
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.0773468017578125,
+            "ci": [
+              0.0722305591790826,
+              0.08245647850112588
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.07782363891601562,
+            "ci": [
+              0.07270761394740691,
+              0.08293305756800577
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.000476837158203125,
+            "ci": [
+              -0.007279061083828836,
+              0.006325427186040872
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.03247614524401835,
+            "pred": 0.032665701320692866,
+            "diff_ci": [
+              -0.0036751303668094773,
+              0.003267319889826252
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.04195202971973545,
+            "pred": 0.04221428732257061,
+            "diff_ci": [
+              -0.0027634531922283573,
+              0.0022389379865579845
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.009475884475717103,
+            "ci": [
+              0.008476108052466541,
+              0.010475660898967665
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3496513366699219,
+          "full_symbol_best_blind_acc": 0.34923553466796875,
+          "full_symbol_ser_diff": {
+            "est": -0.000415802001953125,
+            "ci": [
+              -0.005843863585397818,
+              0.005012294863169231
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.0003285636356400029,
+            "ci": [
+              -0.003987763236157507,
+              0.0033306359648775006
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00018935606317763777,
+            "ci": [
+              -0.002188948074390344,
+              0.0018102359480350685
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "equivariant_b8_s17": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.3224525451660156,
+          "ber_guided_ci": [
+            0.31894110758352,
+            0.32597784387912554
+          ],
+          "ber_guided_pred": 0.322330055936706,
+          "ber_guided_diff_ci": [
+            -0.007820125926683685,
+            0.008050335977658807
+          ],
+          "ber_port0": 0.394744873046875,
+          "ber_port1": 0.3959465026855469,
+          "ber_uniform_blind": 0.39403533935546875,
+          "ber_best_blind": 0.394744873046875,
+          "ber_best_blind_pred": 0.39557300444122134,
+          "ber_best_blind_diff_ci": [
+            -0.007760351386932651,
+            0.006119209160901973
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.07229232788085938,
+            "ci": [
+              0.06676422633600042,
+              0.0778142959379399
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.07349395751953125,
+            "ci": [
+              0.06884568584294559,
+              0.07813598498819721
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.001201629638671875,
+            "ci": [
+              -0.008001188579432578,
+              0.005598031157137889
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.032859539939874685,
+            "pred": 0.03302957571520819,
+            "diff_ci": [
+              -0.003653871931641059,
+              0.003285898008319618
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.04251216070827712,
+            "pred": 0.04268452667511332,
+            "diff_ci": [
+              -0.0026468661393373727,
+              0.00230213420566492
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.009652620768402431,
+            "ci": [
+              0.008657605618004422,
+              0.01064763591880044
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.35410308837890625,
+          "full_symbol_best_blind_acc": 0.3541374206542969,
+          "full_symbol_ser_diff": {
+            "est": 3.4332275390625e-05,
+            "ci": [
+              -0.0059556630231717145,
+              0.006024324662359498
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.0002637448476288388,
+            "ci": [
+              -0.003914738586040835,
+              0.003387248890783157
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00013283336192320197,
+            "ci": [
+              -0.0021283757864743232,
+              0.001862709062627919
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "plain_b8_s17": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.3234062194824219,
+          "ber_guided_ci": [
+            0.3198920277793301,
+            0.32693419785446604
+          ],
+          "ber_guided_pred": 0.3234111876180308,
+          "ber_guided_diff_ci": [
+            -0.007938115397983114,
+            0.007914046498018579
+          ],
+          "ber_port0": 0.39373779296875,
+          "ber_port1": 0.3925285339355469,
+          "ber_uniform_blind": 0.39192962646484375,
+          "ber_best_blind": 0.3925285339355469,
+          "ber_best_blind_pred": 0.39268204442651267,
+          "ber_best_blind_diff_ci": [
+            -0.007115388774703468,
+            0.006821787391679213
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.07033157348632812,
+            "ci": [
+              0.06490551710841876,
+              0.07575166203670804
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.069122314453125,
+            "ci": [
+              0.06361604738421045,
+              0.07462271684605902
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.001209259033203125,
+            "ci": [
+              -0.005906733101748329,
+              0.008325148680489447
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.032807812190635534,
+            "pred": 0.032933566199621025,
+            "diff_ci": [
+              -0.003597283155771694,
+              0.0033180322481246027
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.04240469196683843,
+            "pred": 0.04256045239803267,
+            "diff_ci": [
+              -0.0026185926234296025,
+              0.0023070717610410713
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.009596879776202907,
+            "ci": [
+              0.008605323743063517,
+              0.010588435809342297
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3554267883300781,
+          "full_symbol_best_blind_acc": 0.355743408203125,
+          "full_symbol_ser_diff": {
+            "est": 0.000316619873046875,
+            "ci": [
+              -0.005792519782849864,
+              0.006425732680004126
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.00013022148282507468,
+            "ci": [
+              -0.0038792637948134863,
+              0.0036188208291633365
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -7.001003974045567e-05,
+            "ci": [
+              -0.0021120007106574406,
+              0.001971980631176529
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b4": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.3224525451660156,
+          "ber_guided_ci": [
+            0.31894110758352,
+            0.32597784387912554
+          ],
+          "ber_guided_pred": 0.322330055936706,
+          "ber_guided_diff_ci": [
+            -0.007820125926683685,
+            0.008050335977658807
+          ],
+          "ber_port0": 0.41120147705078125,
+          "ber_port1": 0.41110992431640625,
+          "ber_uniform_blind": 0.40973663330078125,
+          "ber_best_blind": 0.41120147705078125,
+          "ber_best_blind_pred": 0.4111635388062575,
+          "ber_best_blind_diff_ci": [
+            -0.006451242331977802,
+            0.006540582011446916
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.08874893188476562,
+            "ci": [
+              0.08365571844357025,
+              0.09383461128186828
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.08865737915039062,
+            "ci": [
+              0.08356415084626535,
+              0.09374308118295561
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 9.1552734375e-05,
+            "ci": [
+              -0.006713819407113492,
+              0.006896917115500029
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.030707676930355803,
+            "pred": 0.030758167736885167,
+            "diff_ci": [
+              -0.0034949039882494273,
+              0.003362601954947267
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.03963231143756646,
+            "pred": 0.03974915822603716,
+            "diff_ci": [
+              -0.0026855416540077642,
+              0.0024518480770663043
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.008924634507210674,
+            "ci": [
+              0.007921965334233777,
+              0.00992730368018757
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.33916473388671875,
+          "full_symbol_best_blind_acc": 0.33821868896484375,
+          "full_symbol_ser_diff": {
+            "est": -0.000946044921875,
+            "ci": [
+              -0.006499144409913199,
+              0.0046071348288931335
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.0008058326950202396,
+            "ci": [
+              -0.00439743398219389,
+              0.00278576859215341
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.0003789583899650536,
+            "ci": [
+              -0.0023522292829053102,
+              0.0015943125029752028
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "2bit_relative": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.4998588562011719,
+          "ber_guided_ci": [
+            0.4960953548358706,
+            0.5036223685850065
+          ],
+          "ber_guided_pred": 0.5,
+          "ber_guided_diff_ci": [
+            -0.0039535532855367594,
+            0.003671276706413873
+          ],
+          "ber_port0": 0.4998588562011719,
+          "ber_port1": 0.4998588562011719,
+          "ber_uniform_blind": 0.4998588562011719,
+          "ber_best_blind": 0.4998588562011719,
+          "ber_best_blind_pred": 0.5,
+          "ber_best_blind_diff_ci": [
+            -0.0039535532855367594,
+            0.003671276706413873
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "verdict_separation_gt_005": "FAIL",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.00011881473131633769,
+              0.00011881473131633769
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.0001252363482686736,
+              0.0001252363482686736
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0,
+            "ci": [
+              -9.290884227366494e-05,
+              9.290884227366494e-05
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.2488250732421875,
+          "full_symbol_best_blind_acc": 0.2488250732421875,
+          "full_symbol_ser_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00018581768454732989,
+              0.00018581768454732989
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00037163536909465977,
+              0.00037163536909465977
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        }
+      },
+      "verdicts": {
+        "E3_C5_snr_0db_diag0_eta_eff": "PASS",
+        "E3_C5_snr_0db_diag1_eta_eff": "PASS",
+        "E3_C5_snr_0db_off01_zero_crosstalk": "PASS",
+        "E3_C5_snr_0db_off10_zero_crosstalk": "PASS",
+        "E3_C5_snr_0db_full_iq_guided_ber_tost": "PASS",
+        "E3_C5_snr_0db_full_iq_blind_ber_tost": "PASS",
+        "E3_C5_snr_0db_full_iq_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_0db_full_iq_guided_msean_tost": "PASS",
+        "E3_C5_snr_0db_full_iq_sym_ser_zero": "PASS",
+        "E3_C5_snr_0db_full_iq_sym_nll_zero": "PASS",
+        "E3_C5_snr_0db_full_iq_sym_brier_zero": "PASS",
+        "E3_C5_snr_0db_full_iq_scale_invariance": "PASS",
+        "E3_C5_snr_0db_hand_b8_guided_ber_tost": "PASS",
+        "E3_C5_snr_0db_hand_b8_blind_ber_tost": "PASS",
+        "E3_C5_snr_0db_hand_b8_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_0db_hand_b8_guided_msean_tost": "PASS",
+        "E3_C5_snr_0db_hand_b8_sym_ser_zero": "PASS",
+        "E3_C5_snr_0db_hand_b8_sym_nll_zero": "PASS",
+        "E3_C5_snr_0db_hand_b8_sym_brier_zero": "PASS",
+        "E3_C5_snr_0db_hand_b8_scale_invariance": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_guided_ber_tost": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_blind_ber_tost": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_guided_msean_tost": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_sym_ser_zero": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_sym_nll_zero": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_sym_brier_zero": "PASS",
+        "E3_C5_snr_0db_equivariant_b8_s17_scale_invariance": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_guided_ber_tost": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_blind_ber_tost": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_guided_msean_tost": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_sym_ser_zero": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_sym_nll_zero": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_sym_brier_zero": "PASS",
+        "E3_C5_snr_0db_plain_b8_s17_scale_invariance": "PASS",
+        "E3_C5_snr_0db_hand_b4_guided_ber_tost": "PASS",
+        "E3_C5_snr_0db_hand_b4_blind_ber_tost": "PASS",
+        "E3_C5_snr_0db_hand_b4_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_0db_hand_b4_guided_msean_tost": "PASS",
+        "E3_C5_snr_0db_hand_b4_sym_ser_zero": "PASS",
+        "E3_C5_snr_0db_hand_b4_sym_nll_zero": "PASS",
+        "E3_C5_snr_0db_hand_b4_sym_brier_zero": "PASS",
+        "E3_C5_snr_0db_hand_b4_scale_invariance": "PASS",
+        "E3_C5_snr_0db_2bit_relative_guided_ber_tost": "PASS",
+        "E3_C5_snr_0db_2bit_relative_blind_ber_tost": "PASS",
+        "E3_C5_snr_0db_2bit_relative_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_0db_2bit_relative_guided_msean_tost": "PASS",
+        "E3_C5_snr_0db_2bit_relative_sym_ser_zero": "PASS",
+        "E3_C5_snr_0db_2bit_relative_sym_nll_zero": "PASS",
+        "E3_C5_snr_0db_2bit_relative_sym_brier_zero": "PASS",
+        "E3_C5_snr_0db_2bit_relative_scale_invariance": "PASS",
+        "E3_C5_snr_0db_physical_group_separation": "PASS"
+      }
+    },
+    "C5_snr_6db": {
+      "condition": "C5_snr_6db",
+      "snr_db": 6.0,
+      "drift_type": "coherent",
+      "cp_theory": 1.0,
+      "eta_clean": 0.5204998778130467,
+      "eta_eff_theory": 0.5204998778130467,
+      "F_certified": {
+        "val": 0.35011340467513086,
+        "lo": 0.3501134046751172,
+        "hi": 0.3501134046751445
+      },
+      "channel_calibration_est": {
+        "diag0": [
+          0.520050048828125,
+          0.5122667507911327,
+          0.5278333468651173
+        ],
+        "diag1": [
+          0.5178756713867188,
+          0.5100806293198545,
+          0.525670713453583
+        ],
+        "off01": [
+          -0.002227783203125,
+          -0.011308707703453286,
+          0.006853141297203286
+        ],
+        "off10": [
+          -5.340576171875e-05,
+          -0.009134352325580996,
+          0.009027540802143496
+        ]
+      },
+      "channel_test_audit": {
+        "diag0": [
+          0.518524169921875,
+          0.5107078481537543,
+          0.5263404916899957
+        ],
+        "diag1": [
+          0.5172576904296875,
+          0.5094345264133491,
+          0.5250808544460259
+        ],
+        "off01": [
+          -0.00301361083984375,
+          -0.012123296927538182,
+          0.006096075247850682
+        ],
+        "off10": [
+          -0.00174713134765625,
+          -0.010856844338261772,
+          0.007362581642949272
+        ],
+        "verdicts": {
+          "E3_C5_snr_6db_diag0_eta_eff": "PASS",
+          "E3_C5_snr_6db_diag1_eta_eff": "PASS",
+          "E3_C5_snr_6db_off01_zero_crosstalk": "PASS",
+          "E3_C5_snr_6db_off10_zero_crosstalk": "PASS"
+        }
+      },
+      "physical_group_separation_verdict": "PASS",
+      "encoders": {
+        "full_iq": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.25249481201171875,
+          "ber_guided_ci": [
+            0.24923415374638094,
+            0.255774794151906
+          ],
+          "ber_guided_pred": 0.25177554140191294,
+          "ber_guided_diff_ci": [
+            -0.008039608201001108,
+            0.00804429884762492
+          ],
+          "ber_port0": 0.3714561462402344,
+          "ber_port1": 0.370849609375,
+          "ber_uniform_blind": 0.3713417053222656,
+          "ber_best_blind": 0.3714561462402344,
+          "ber_best_blind_pred": 0.37079632549648067,
+          "ber_best_blind_diff_ci": [
+            -0.0067457766589160695,
+            0.007350788335559577
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.11896133422851562,
+            "ci": [
+              0.1139615999999151,
+              0.12395096789626099
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.11835479736328125,
+            "ci": [
+              0.1133565043811176,
+              0.12334304126224321
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.000606536865234375,
+            "ci": [
+              -0.006196698914627874,
+              0.0074097212326330875
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.06191714881095193,
+            "pred": 0.06231624938394428,
+            "diff_ci": [
+              -0.004418384105913747,
+              0.004306342838733802
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.07999514462490644,
+            "pred": 0.0805320550302206,
+            "diff_ci": [
+              -0.002718923271063836,
+              0.0016451024604354908
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.018077995813954514,
+            "ci": [
+              0.017003092947076873,
+              0.019152898680832156
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.378631591796875,
+          "full_symbol_best_blind_acc": 0.378631591796875,
+          "full_symbol_ser_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.006150484994095068,
+              0.006150484994095068
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.0001825313370540846,
+            "ci": [
+              -0.003549883433309791,
+              0.003914946107417961
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.00012996871723984597,
+            "ci": [
+              -0.0018465176346717698,
+              0.0021064550691514616
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": {
+            "num_bins": 17,
+            "coarse_guided_ber": 0.2524909973144531,
+            "pred_coarse_guided_ber": 0.2517866057846704
+          },
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b8": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.25249481201171875,
+          "ber_guided_ci": [
+            0.24923415374638094,
+            0.255774794151906
+          ],
+          "ber_guided_pred": 0.25177554140191294,
+          "ber_guided_diff_ci": [
+            -0.008039608201001108,
+            0.00804429884762492
+          ],
+          "ber_port0": 0.37134552001953125,
+          "ber_port1": 0.3708992004394531,
+          "ber_uniform_blind": 0.37119293212890625,
+          "ber_best_blind": 0.37134552001953125,
+          "ber_best_blind_pred": 0.3716818805559312,
+          "ber_best_blind_diff_ci": [
+            -0.007720923408948699,
+            0.0063387239078475655
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.1188507080078125,
+            "ci": [
+              0.11386284377314049,
+              0.12382848086373717
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.11840438842773438,
+            "ci": [
+              0.11340746594714401,
+              0.12339125758993401
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.000446319580078125,
+            "ci": [
+              -0.006350858965644024,
+              0.007243460293880927
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.06063064882963876,
+            "pred": 0.060999970593834905,
+            "diff_ci": [
+              -0.004094508940994598,
+              0.004028856393698016
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.07832552679723455,
+            "pred": 0.07883101177090801,
+            "diff_ci": [
+              -0.0024583718117044406,
+              0.0014474018643575032
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.017694877967595776,
+            "ci": [
+              0.016736005536383682,
+              0.01865375039880787
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3766365051269531,
+          "full_symbol_best_blind_acc": 0.3780975341796875,
+          "full_symbol_ser_diff": {
+            "est": 0.001461029052734375,
+            "ci": [
+              -0.003924887475528771,
+              0.0068468216034011375
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.00016706749788123084,
+            "ci": [
+              -0.003079812528820917,
+              0.003413947524583379
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.0001427917368801823,
+            "ci": [
+              -0.0016593505524165168,
+              0.0019449340261768814
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "equivariant_b8_s17": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.25249481201171875,
+          "ber_guided_ci": [
+            0.24923415374638094,
+            0.255774794151906
+          ],
+          "ber_guided_pred": 0.25177554140191294,
+          "ber_guided_diff_ci": [
+            -0.008039608201001108,
+            0.00804429884762492
+          ],
+          "ber_port0": 0.371917724609375,
+          "ber_port1": 0.3729515075683594,
+          "ber_uniform_blind": 0.3716163635253906,
+          "ber_best_blind": 0.371917724609375,
+          "ber_best_blind_pred": 0.3715845886323593,
+          "ber_best_blind_diff_ci": [
+            -0.007064371440525297,
+            0.0070208856585894375
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.11942291259765625,
+            "ci": [
+              0.11382781987367337,
+              0.1250078738737347
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.12045669555664062,
+            "ci": [
+              0.11626575608529119,
+              0.12463738492639491
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": -0.001033782958984375,
+            "ci": [
+              -0.007836081811612633,
+              0.005768603521207366
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.0598373643051583,
+            "pred": 0.060294432192061195,
+            "diff_ci": [
+              -0.004165471370606508,
+              0.003916120515452155
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.07736183990011164,
+            "pred": 0.07791923582227055,
+            "diff_ci": [
+              -0.002514817035241715,
+              0.0014000251909238731
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.017524475594953327,
+            "ci": [
+              0.016565123736662905,
+              0.01848382745324375
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3789710998535156,
+          "full_symbol_best_blind_acc": 0.3783454895019531,
+          "full_symbol_ser_diff": {
+            "est": -0.0006256103515625,
+            "ci": [
+              -0.006774448767466107,
+              0.005523281113741174
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.00011808362472574678,
+            "ci": [
+              -0.0031919734968085464,
+              0.0034281407462600404
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 4.9780916401712314e-05,
+            "ci": [
+              -0.0017737323912311637,
+              0.0018732942240345881
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "plain_b8_s17": {
+          "best_blind_port_fit": 1,
+          "ber_guided": 0.2542762756347656,
+          "ber_guided_ci": [
+            0.2510079488681505,
+            0.2575637871518015
+          ],
+          "ber_guided_pred": 0.2536647917137229,
+          "ber_guided_diff_ci": [
+            -0.00815629233569437,
+            0.007957829886355683
+          ],
+          "ber_port0": 0.37220001220703125,
+          "ber_port1": 0.370849609375,
+          "ber_uniform_blind": 0.3712730407714844,
+          "ber_best_blind": 0.370849609375,
+          "ber_best_blind_pred": 0.37043892659356337,
+          "ber_best_blind_diff_ci": [
+            -0.007002463986593543,
+            0.007107185183492626
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.11792373657226562,
+            "ci": [
+              0.11244829259981347,
+              0.12338917493933456
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.11657333374023438,
+            "ci": [
+              0.11111604791721054,
+              0.1220207283253239
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.00135040283203125,
+            "ci": [
+              -0.005852404537471989,
+              0.008553095755433948
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.05968017532091266,
+            "pred": 0.06007653709796519,
+            "diff_ci": [
+              -0.004104237389209266,
+              0.003973575309207195
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.07710706369522742,
+            "pred": 0.07763764731394361,
+            "diff_ci": [
+              -0.002494076279809951,
+              0.001432909042377556
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.017426888374314744,
+            "ci": [
+              0.0164676395447592,
+              0.01838613720387029
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.378875732421875,
+          "full_symbol_best_blind_acc": 0.3783454895019531,
+          "full_symbol_ser_diff": {
+            "est": -0.000530242919921875,
+            "ci": [
+              -0.006740618671883303,
+              0.005680177792719898
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": -0.0005415282419520331,
+            "ci": [
+              -0.0039056213288943074,
+              0.0028225648449902415
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": -0.00026565175056657276,
+            "ci": [
+              -0.002117327902569182,
+              0.0015860244014360369
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "hand_b4": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.25249481201171875,
+          "ber_guided_ci": [
+            0.24923415374638094,
+            0.255774794151906
+          ],
+          "ber_guided_pred": 0.25177554140191294,
+          "ber_guided_diff_ci": [
+            -0.008039608201001108,
+            0.00804429884762492
+          ],
+          "ber_port0": 0.37579345703125,
+          "ber_port1": 0.3749656677246094,
+          "ber_uniform_blind": 0.37505340576171875,
+          "ber_best_blind": 0.37579345703125,
+          "ber_best_blind_pred": 0.37613149689725145,
+          "ber_best_blind_diff_ci": [
+            -0.007639883956296223,
+            0.006280268725124938
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.12329864501953125,
+            "ci": [
+              0.11832400533270616,
+              0.12826281537846823
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.12247085571289062,
+            "ci": [
+              0.11748377752703507,
+              0.12744753509776835
+            ]
+          },
+          "verdict_separation_gt_005": "PASS",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.000827789306640625,
+            "ci": [
+              -0.0059733124499546375,
+              0.007628820896472821
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.05954468072109904,
+            "pred": 0.05984116844827847,
+            "diff_ci": [
+              -0.003919925585555865,
+              0.003985131426547148
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.07692990894017486,
+            "pred": 0.07733347751495305,
+            "diff_ci": [
+              -0.002328727858051091,
+              0.0015215907084946828
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.017385228219075854,
+            "ci": [
+              0.016468208061883066,
+              0.01830224837626864
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.3728904724121094,
+          "full_symbol_best_blind_acc": 0.3743133544921875,
+          "full_symbol_ser_diff": {
+            "est": 0.001422882080078125,
+            "ci": [
+              -0.004271449852321363,
+              0.0071170933119953095
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.00021399706423774019,
+            "ci": [
+              -0.0027996889763715425,
+              0.003227683104847023
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.00010063625293677773,
+            "ci": [
+              -0.0016008588325341754,
+              0.0018021313384077309
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        },
+        "2bit_relative": {
+          "best_blind_port_fit": 0,
+          "ber_guided": 0.4982643127441406,
+          "ber_guided_ci": [
+            0.49450089613302095,
+            0.5020278648534786
+          ],
+          "ber_guided_pred": 0.5,
+          "ber_guided_diff_ci": [
+            -0.005547841034586165,
+            0.0020766020210857272
+          ],
+          "ber_port0": 0.4982643127441406,
+          "ber_port1": 0.4982643127441406,
+          "ber_uniform_blind": 0.4982643127441406,
+          "ber_best_blind": 0.4982643127441406,
+          "ber_best_blind_pred": 0.5,
+          "ber_best_blind_diff_ci": [
+            -0.005547841034586165,
+            0.0020766020210857272
+          ],
+          "guided_ber_adv_vs_port0": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "guided_ber_adv_vs_port1": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "verdict_separation_gt_005": "FAIL",
+          "blind_port0_minus_port1_ber": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "mse_gain_1bit_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.00011863394456845065,
+              0.00011863394456845065
+            ]
+          },
+          "mse_gain_analog_norm": {
+            "emp": 0.0,
+            "pred": 0.0,
+            "diff_ci": [
+              -0.0001252363482686736,
+              0.0001252363482686736
+            ]
+          },
+          "analog_minus_1bit_mse_gain": {
+            "est": 0.0,
+            "ci": [
+              -9.290884227366494e-05,
+              9.290884227366494e-05
+            ]
+          },
+          "analog_vs_1bit_ber_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ]
+          },
+          "full_symbol_guided_acc": 0.2492523193359375,
+          "full_symbol_best_blind_acc": 0.2492523193359375,
+          "full_symbol_ser_diff": {
+            "est": 0.0,
+            "ci": [
+              -3.981713064325374e-05,
+              3.981713064325374e-05
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_nll_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00018581768454732989,
+              0.00018581768454732989
+            ],
+            "verdict": "PASS"
+          },
+          "full_symbol_brier_diff": {
+            "est": 0.0,
+            "ci": [
+              -0.00037163536909465977,
+              0.00037163536909465977
+            ],
+            "verdict": "PASS"
+          },
+          "scale_invariance": {
+            "kappa_0.5": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            },
+            "kappa_2.0": {
+              "route_flips": 0,
+              "hard_decision_flips": 0
+            }
+          },
+          "coarse_binned_diag": null,
+          "verdicts": {
+            "guided_ber_tost": "PASS",
+            "blind_ber_tost": "PASS",
+            "guided_mse1b_tost": "PASS",
+            "guided_msean_tost": "PASS",
+            "sym_ser_zero": "PASS",
+            "sym_nll_zero": "PASS",
+            "sym_brier_zero": "PASS",
+            "scale_invariance": "PASS"
+          }
+        }
+      },
+      "verdicts": {
+        "E3_C5_snr_6db_diag0_eta_eff": "PASS",
+        "E3_C5_snr_6db_diag1_eta_eff": "PASS",
+        "E3_C5_snr_6db_off01_zero_crosstalk": "PASS",
+        "E3_C5_snr_6db_off10_zero_crosstalk": "PASS",
+        "E3_C5_snr_6db_full_iq_guided_ber_tost": "PASS",
+        "E3_C5_snr_6db_full_iq_blind_ber_tost": "PASS",
+        "E3_C5_snr_6db_full_iq_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_6db_full_iq_guided_msean_tost": "PASS",
+        "E3_C5_snr_6db_full_iq_sym_ser_zero": "PASS",
+        "E3_C5_snr_6db_full_iq_sym_nll_zero": "PASS",
+        "E3_C5_snr_6db_full_iq_sym_brier_zero": "PASS",
+        "E3_C5_snr_6db_full_iq_scale_invariance": "PASS",
+        "E3_C5_snr_6db_hand_b8_guided_ber_tost": "PASS",
+        "E3_C5_snr_6db_hand_b8_blind_ber_tost": "PASS",
+        "E3_C5_snr_6db_hand_b8_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_6db_hand_b8_guided_msean_tost": "PASS",
+        "E3_C5_snr_6db_hand_b8_sym_ser_zero": "PASS",
+        "E3_C5_snr_6db_hand_b8_sym_nll_zero": "PASS",
+        "E3_C5_snr_6db_hand_b8_sym_brier_zero": "PASS",
+        "E3_C5_snr_6db_hand_b8_scale_invariance": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_guided_ber_tost": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_blind_ber_tost": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_guided_msean_tost": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_sym_ser_zero": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_sym_nll_zero": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_sym_brier_zero": "PASS",
+        "E3_C5_snr_6db_equivariant_b8_s17_scale_invariance": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_guided_ber_tost": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_blind_ber_tost": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_guided_msean_tost": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_sym_ser_zero": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_sym_nll_zero": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_sym_brier_zero": "PASS",
+        "E3_C5_snr_6db_plain_b8_s17_scale_invariance": "PASS",
+        "E3_C5_snr_6db_hand_b4_guided_ber_tost": "PASS",
+        "E3_C5_snr_6db_hand_b4_blind_ber_tost": "PASS",
+        "E3_C5_snr_6db_hand_b4_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_6db_hand_b4_guided_msean_tost": "PASS",
+        "E3_C5_snr_6db_hand_b4_sym_ser_zero": "PASS",
+        "E3_C5_snr_6db_hand_b4_sym_nll_zero": "PASS",
+        "E3_C5_snr_6db_hand_b4_sym_brier_zero": "PASS",
+        "E3_C5_snr_6db_hand_b4_scale_invariance": "PASS",
+        "E3_C5_snr_6db_2bit_relative_guided_ber_tost": "PASS",
+        "E3_C5_snr_6db_2bit_relative_blind_ber_tost": "PASS",
+        "E3_C5_snr_6db_2bit_relative_guided_mse1b_tost": "PASS",
+        "E3_C5_snr_6db_2bit_relative_guided_msean_tost": "PASS",
+        "E3_C5_snr_6db_2bit_relative_sym_ser_zero": "PASS",
+        "E3_C5_snr_6db_2bit_relative_sym_nll_zero": "PASS",
+        "E3_C5_snr_6db_2bit_relative_sym_brier_zero": "PASS",
+        "E3_C5_snr_6db_2bit_relative_scale_invariance": "PASS",
+        "E3_C5_snr_6db_physical_group_separation": "PASS"
+      }
+    }
+  }
+}

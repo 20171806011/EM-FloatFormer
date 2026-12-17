@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "mpmath": "1.3.0",
+  "arithmetic": "mpmath",
+  "dps": 80,
+  "certificate": {
+    "bits": 14,
+    "n": 32768,
+    "degree_cap": 32767,
+    "coefficient_fraction_bits": 36,
+    "coefficient_signed_bits": 44,
+    "frequency_upper": 1280,
+    "amplitude_upper": 45,
+    "interpolation_lhs_sha256": "53c924d074997361a14b31a382e13698a0f39d690f9fa387be4c9b29190e0391",
+    "interpolation_rhs_sha256": "a2b3f3aa84357b764bdd972e5b5a238e0e03b0afda3d4b910fe4d8289f55c13b",
+    "interpolation_lhs_bits": 436575,
+    "interpolation_rhs_bits": 444255,
+    "moment_check": [
+      131068,
+      147456
+    ],
+    "gaussian_tail_power2_exponent": 401408,
+    "tail_lhs_bits": 162,
+    "machine_fraction_bits": 73,
+    "machine_integer_allowance": 39,
+    "machine_word_bits": 128,
+    "machine_product_bits": 256,
+    "raw_uniform_risk_over_r2": "21/64",
+    "engineering_uniform_risk_over_r2": "21/32 + 1/8192 + 1/64 < 1"
+  },
+  "rows": [
+    {
+      "case": 3,
+      "source": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "0.0",
+      "message": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "degree": 2053,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "789b9d5156a6e379c7bdfcfb22405beed5853ea1bd9024a2a54d573f3605c49f",
+      "full_gaussian_risk_over_r2": "0.011090937317713840092286580139625",
+      "hermite_energies": 2054,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.1053129572033718797727",
+          "machine_difference_over_r": "8.249784034984300791342e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.105311404143651840255",
+          "machine_difference_over_r": "6.298857883717370074657e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.1053145740023399581602",
+          "machine_difference_over_r": "1.279930067690785403719e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0,
+      "coefficient_audit": {
+        "dps": 80,
+        "all_coefficients": 32768,
+        "max_quant_error_over_grid": "0.499699989091242217057327037611",
+        "max_fast_dct_error": "3.7392056470467661778588394789e-15",
+        "scope": "Independent MP FFT comparison of EVERY coefficient; numerical, not interval-certified transcendental evaluation."
+      }
+    }
+  ],
+  "actual_observation_calls": 3,
+  "elapsed_seconds": 72.76239317699947,
+  "scope": "Finite-point full Gaussian normalized-Hermite identity. All polynomial energies included; no noise cutoff. Floating/MP diagnostics are not interval risk certificates. Engineering fallback is explicitly a different reader."
+}

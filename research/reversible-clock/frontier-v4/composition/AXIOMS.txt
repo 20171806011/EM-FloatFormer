@@ -1,0 +1,10 @@
+'SerialFrontier.parked_le_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.serialized_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.serialized_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.strictly_lighter_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.sorted_mixed_le_serial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.sorted_mixed_strict' depends on axioms: [propext]
+'SerialFrontier.mixed_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.energy_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.expensive_before_cheaper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SerialFrontier.weighted_witness_capacity' does not depend on any axioms

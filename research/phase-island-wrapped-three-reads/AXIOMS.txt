@@ -1,0 +1,5 @@
+'WrappedPhase.covering_requires_six_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WrappedPhase.covering_at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WrappedPhase.largest_gap_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WrappedPhase.symmetric_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WrappedPhase.middle_interval_contains_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

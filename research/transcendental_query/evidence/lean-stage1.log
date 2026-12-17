@@ -1,0 +1,246 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3229 file(s)
+Unpacked in 136 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.4kpBm29ws5/Curvature.olean
+
+=== Approximation.lean ===
+/tmp/tmp.4kpBm29ws5/Approximation.lean:37:37: warning: unused variable `hP`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'TrueQuery.projection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrueQuery.perturbation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrueQuery.nonzero_gap_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrueQuery.collapsed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrueQuery.collapsed_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrueQuery.field_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TrueQuery.query_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+12bb1471d618d3d1aa9a102a795c6c7b72d3b1bd25c70f97d5112885a3484240  /tmp/tmp.4kpBm29ws5/Approximation.olean
+
+=== PolynomialAddresses.lean ===
+/tmp/tmp.4kpBm29ws5/PolynomialAddresses.lean:34:11: error: don't know how to synthesize implicit argument `a`
+  @mul_le_mul_of_nonneg_right ℝ Real.instMul Real.instMonoidWithZero.toMulZeroOneClass.toMulZeroClass.toZero
+    Real.instPreorder (t ^ ?m.149) 1 (↑(a i)) IsOrderedRing.toMulPosMono ha1 (pow_nonneg ht ?m.149)
+context:
+t : ℝ
+ht : 0 ≤ t
+ht1 : t ≤ 1
+m : ℕ
+a : Fin (m + 1) → ℕ
+i : Fin (m + 1)
+hi : 0 < a i
+ha1 : 1 ≤ ↑(a i)
+hp : t ^ m ≤ t ^ ↑i
+hs : ↑(a i) * t ^ ↑i ≤ ∑ j, ↑(a j) * t ^ ↑j
+⊢ ℝ
+/tmp/tmp.4kpBm29ws5/PolynomialAddresses.lean:34:57: error: don't know how to synthesize placeholder for argument `n`
+context:
+t : ℝ
+ht : 0 ≤ t
+ht1 : t ≤ 1
+m : ℕ
+a : Fin (m + 1) → ℕ
+i : Fin (m + 1)
+hi : 0 < a i
+ha1 : 1 ≤ ↑(a i)
+hp : t ^ m ≤ t ^ ↑i
+hs : ↑(a i) * t ^ ↑i ≤ ∑ j, ↑(a j) * t ^ ↑j
+⊢ ℕ
+/tmp/tmp.4kpBm29ws5/PolynomialAddresses.lean:34:7: error: failed to infer `have` declaration type
+/tmp/tmp.4kpBm29ws5/PolynomialAddresses.lean:27:32: error: unsolved goals
+t : ℝ
+ht : 0 ≤ t
+ht1 : t ≤ 1
+m : ℕ
+a : Fin (m + 1) → ℕ
+i : Fin (m + 1)
+hi : 0 < a i
+ha1 : 1 ≤ ↑(a i)
+hp : t ^ m ≤ t ^ ↑i
+hs : ↑(a i) * t ^ ↑i ≤ ∑ j, ↑(a j) * t ^ ↑j
+⊢ t ^ m ≤ ∑ i, ↑(a i) * t ^ ↑i
+/tmp/tmp.4kpBm29ws5/PolynomialAddresses.lean:59:5: warning: unused variable `hN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.4kpBm29ws5/PolynomialAddresses.lean:70:45: warning: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'RealAddresses.transcendental_polynomial_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.shift_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.shift_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.shift_coeff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.real_address_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.box_first_gap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RealAddresses.hole_covering_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.spacing_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.growth_requires_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.polynomial_box_log_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.raw_box_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.quadratic_budget_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealAddresses.raw_separate_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== RationalFiber.lean ===
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.4kpBm29ws5/RationalFiber.lean:130:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.4kpBm29ws5/RationalFiber.lean:130:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.4kpBm29ws5/RationalFiber.lean:130:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'TranscendentalFiber.determinant_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.certified_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.residue_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.F_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.alias_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.ordered_target_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.gaussian_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.nuisance_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.per_message_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranscendentalFiber.message_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+274c93e6e952a5e46c0923567867da62a83388d7443609a866900c687cf449f8  /tmp/tmp.4kpBm29ws5/RationalFiber.olean
+
+=== ZExpCertificates.lean ===
+/tmp/tmp.4kpBm29ws5/ZExpCertificates.lean:43:2: error: mod_cast has type
+  |8544 * (Real.exp 1 - 2) - 6137| ≤ ↑(1 / ↑(2 * 512))
+but is expected to have type
+  |8544 * (Real.exp 1 - 2) - 6137| ≤ 1 / ↑(2 * 512)
+/tmp/tmp.4kpBm29ws5/ZExpCertificates.lean:58:2: error: mod_cast has type
+  |398959 * (Real.exp 1 - 2) - 286565| ≤ ↑(1 / ↑(2 * 131072))
+but is expected to have type
+  |398959 * (Real.exp 1 - 2) - 286565| ≤ 1 / ↑(2 * 131072)
+/tmp/tmp.4kpBm29ws5/ZExpCertificates.lean:73:2: error: mod_cast has type
+  |196677847971 * (Real.exp 1 - 2) - 141270124258| ≤ ↑(1 / ↑(2 * 8589934592))
+but is expected to have type
+  |196677847971 * (Real.exp 1 - 2) - 141270124258| ≤ 1 / ↑(2 * 8589934592)
+/tmp/tmp.4kpBm29ws5/ZExpCertificates.lean:88:2: error: mod_cast has type
+  |122501544009741683039 * (Real.exp 1 - 2) - 87990633020373456003| ≤ ↑(1 / ↑(2 * 36893488147419103232))
+but is expected to have type
+  |122501544009741683039 * (Real.exp 1 - 2) - 87990633020373456003| ≤ 1 / ↑(2 * 36893488147419103232)
+'ExpCertificates.exp_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.interval_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.query_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.exp_gap_32' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.scale_conditions_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.actual_fiber_32' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.exp_gap_64' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.scale_conditions_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.actual_fiber_64' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.exp_gap_128' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.scale_conditions_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.actual_fiber_128' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.exp_gap_256' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ExpCertificates.scale_conditions_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpCertificates.actual_fiber_256' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

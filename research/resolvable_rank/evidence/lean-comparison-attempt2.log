@@ -1,0 +1,30 @@
+/tmp/tmp.34iEhfeXLE/Comparison.lean:22:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:35:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:37:39: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:64:35: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:98:52: warning: unused variable `htv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.34iEhfeXLE/Comparison.lean:132:5: warning: unused variable `he`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ResolvableComparison.gaussian_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.gaussian_relative_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.one_step_kl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.overlap_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.overlap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.real_history_affinity_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.affinity_tv_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.kl_accumulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.two_comparison_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.replay_mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableComparison.missing_length_counter' depends on axioms: [propext, Classical.choice, Quot.sound]

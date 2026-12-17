@@ -1,0 +1,5 @@
+n=1; 2 equality maps; optimum=0; seed_support=1
+n=2; 4 equality maps; optimum=1/2; seed_support=2
+n=3; 6 equality maps; optimum=2/3; seed_support=3
+n=4; 8 equality maps; optimum=3/4; seed_support=4
+65812 exact deterministic-map checks

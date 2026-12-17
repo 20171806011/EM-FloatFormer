@@ -1,0 +1,52 @@
+/tmp/tmp.OOkkLOInJ7/Probe.lean:27:40: warning: This simp argument is unused:
+  mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵u̵m̵_̵a̵d̵d̵_̵d̵i̵s̵t̵r̵i̵b̵,̵s̵u̵m̵_̵s̵u̵b̵_̵d̵i̵s̵t̵r̵i̵b̵,̵m̵u̵l̵_̵s̵u̵m̵]̵[̲s̲u̲m̲_̲a̲d̲d̲_̲d̲i̲s̲t̲r̲i̲b̲,̲ ̲s̲u̲m̲_̲s̲u̲b̲_̲d̲i̲s̲t̲r̲i̲b̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:25:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:66:10: warning: This simp argument is unused:
+  sum_ite
+
+Hint: Omit it from the simp argument list.
+  simp [s̵u̵m̵_̵i̵t̵e̵,̵hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:70:10: warning: This simp argument is unused:
+  sum_ite
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵s̵u̵m̵_̵i̵t̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:106:57: warning: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:140:6: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_id`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:139:36: error: unsolved goals
+a : ℝ
+⊢ 1 / (2 * a) * ∫ (x : ℝ) in -a..a, x = 0
+/tmp/tmp.OOkkLOInJ7/Probe.lean:146:6: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_pow`
+/tmp/tmp.OOkkLOInJ7/Probe.lean:145:42: error: unsolved goals
+a : ℝ
+ha : 0 < a
+⊢ 1 / (2 * a) * ∫ (x : ℝ) in -a..a, x ^ 2 = a ^ 2 / 3
+'MechanismProbe.transcript_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.onehot_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.posterior_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.posterior_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.uniform_cell_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.weighted_cell_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.transcript_risk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.onehot_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.adaptive_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.concrete_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.no_harm_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.supported_gain_improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MechanismProbe.uniform_coordinate_mean' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MechanismProbe.uniform_coordinate_square' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MechanismProbe.continuous_isotropic_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

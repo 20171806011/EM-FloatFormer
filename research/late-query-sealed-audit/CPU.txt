@@ -1,0 +1,2 @@
+288 exact chi-square comparisons
+20 queries, gap 0.1, errors 0.1 each: necessary N >= 1980

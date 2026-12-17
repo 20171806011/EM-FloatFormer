@@ -1,0 +1,23 @@
+/tmp/tmp.5tbVv2qB4c/Geometry.lean:57:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cos (π / 2)
+in the target expression
+  cos (pi / 2) * cos x + sin (pi / 2) * sin x = sin x
+
+case right
+pi x : ℝ
+⊢ cos (pi / 2) * cos x + sin (pi / 2) * sin x = sin x
+/tmp/tmp.5tbVv2qB4c/Geometry.lean:71:12: error: failed to synthesize
+  HMul { r // 0 ≤ r } ℝ≥0 ?m.167
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'SensingGeometry.max_volume_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.coordinate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.gaussian_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_basis' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensingGeometry.circle_one_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensingGeometry.reconstruct_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.transcript_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.decision_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.raw_call_budget' depends on axioms: [propext]

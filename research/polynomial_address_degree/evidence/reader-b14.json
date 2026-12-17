@@ -1,0 +1,332 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "mpmath": "1.3.0",
+  "dps": 900,
+  "baseline": "e835381d3d012ca1179c471c65778d40841b7f26",
+  "cache": "unchanged tau=1/2 tangent plus two signed-floor residues",
+  "bits_precision": 14,
+  "H": "0.6845239809958747079122329000358247646343",
+  "J": 25,
+  "degree_certificate": {
+    "bits": 14,
+    "J": 25,
+    "omega_integer": 1280,
+    "A0": 45,
+    "n": 4192,
+    "degree": 4191,
+    "inequality": "256 A0^2 D^2 Omega^(2n) a_(2n) <= D^n (n!)^2",
+    "lhs_sha256": "ef0d1b9c5f9ab07348e1fa6bafd3b90eb538aca1d20414053f6b4ceab2a5e0c9",
+    "rhs_sha256": "dba92a16a74d5067c77533e40fd0d1f885e120b90787b5624653856a5d8cf952",
+    "lhs_bits": 147464,
+    "rhs_bits": 147496,
+    "upper_risk_bound_over_r2": "21/64",
+    "H_upper": "3585/4096",
+    "U_lower": 5,
+    "U_upper": 9
+  },
+  "source_query_cases": 9,
+  "actual_observation_calls": 27,
+  "conditional_risk": "complete Gaussian via finite polynomial Hermite energies; NO cutoff or Monte Carlo",
+  "scope": "MP numerical diagnostics at finite source points. Uniform source/all-scale guarantee is the separate written proof; no finite-precision coefficient storage guarantee.",
+  "elapsed_seconds": 200.23305479699775,
+  "rows": [
+    {
+      "source_xyz": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "0.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 0,
+        "w_index": 266,
+        "residue_a": 0,
+        "residue_b": 24185
+      },
+      "full_gaussian_mse_over_r2": "5.184275052213862183610298288478643702926e-62",
+      "mean_bias_over_r": "8.49860097598698231590255813313e-39",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "3.70507480419140212867065e-111"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "4.58938958116833479797038e-28"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-4.24881710837287697121555e-29"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "0.5",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 0,
+        "w_index": 266,
+        "residue_a": 0,
+        "residue_b": 24185
+      },
+      "full_gaussian_mse_over_r2": "0.01400822221301166783214897442352855375697",
+      "mean_bias_over_r": "-0.118356335753569474182695932599",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.118356335753569474182698"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.118356335753463404986899"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.118356335753580757688418"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "1.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 0,
+        "w_index": 266,
+        "residue_a": 0,
+        "residue_b": 24185
+      },
+      "full_gaussian_mse_over_r2": "0.05603288885204667132859776186486817799981",
+      "mean_bias_over_r": "-0.236712671507138948365395802821",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.236712671507138948365396"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.236712671507138948365396"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.236712671507138948365396"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "0.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "full_gaussian_mse_over_r2": "0.0110912006118146548094072018020479716974",
+      "mean_bias_over_r": "-0.105314769200785199315646343666",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.105314769200785199315646"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.10531476920078519931323"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.105314769200785199316747"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "0.5",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "full_gaussian_mse_over_r2": "0.00829783970735113603672371735176042381535",
+      "mean_bias_over_r": "-0.0910924788736761517969352437871",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.0910924788736761535161268"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.0910923383997741510161658"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.0910925462514395033744052"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "1.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "full_gaussian_mse_over_r2": "0.005909025887184776948319303237488356960448",
+      "mean_bias_over_r": "-0.0768701885465671077166072496128",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.0768701885465671077166072"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.0768701885465671077140672"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.0768701885465671077176537"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "0.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "full_gaussian_mse_over_r2": "0.0001765477106275395629674439112387257022787",
+      "mean_bias_over_r": "-0.013287125747412024961860028172",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.01328712574741202496186"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.0132871257474120249165752"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.0132871257474120249780767"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "0.5",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "full_gaussian_mse_over_r2": "0.01181390612023230556550741959601295555217",
+      "mean_bias_over_r": "-0.108691794171557889331355249213",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.108691794171557922659778"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.108689827074726862661571"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.108692433125971180396668"
+        }
+      ]
+    },
+    {
+      "source_xyz": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "1.0",
+      "degree": 4191,
+      "cache_indices": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "full_gaussian_mse_over_r2": "0.04165536604407952862464191414692694138311",
+      "mean_bias_over_r": "-0.204096462595703820357696530178",
+      "hermite_terms_included": 4192,
+      "all_terms_nonnegative": true,
+      "one_read_runs": [
+        {
+          "Z": "0.0",
+          "error_over_r": "-0.204096462595703820357697"
+        },
+        {
+          "Z": "6.96565163062266355",
+          "error_over_r": "-0.204096462595703820298201"
+        },
+        {
+          "Z": "-6.96565163062266355",
+          "error_over_r": "-0.204096462595703820369941"
+        }
+      ]
+    }
+  ]
+}

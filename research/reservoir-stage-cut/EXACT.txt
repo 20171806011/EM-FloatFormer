@@ -1,0 +1,41 @@
+FIFO vs direct path expansion: 147456 traces; 1032192 frame checks
+Swapping the two stages, no resets: 16128 exact passive frame comparisons
+one-second lag, scalar passive linear decoder, columns: iid / correlated
+1 2 instant 0 9/16
+1 2 filter_only 4/5 121/128
+1 2 raw_device 1/2 7/8
+1 2 filtered_device 9/14 63/68
+2 1 instant 0 9/16
+2 1 filter_only 1/2 7/8
+2 1 raw_device 4/5 121/128
+2 1 filtered_device 9/14 63/68
+1 -1 instant 0 9/16
+1 -1 filter_only 1/2 1/8
+1 -1 raw_device 1/2 7/8
+1 -1 filtered_device 0 0
+matched +/- pair half-contrasts at query, columns: keep, early D, early R, late D, late R, late both
+1 2 instant 1s 0 0 0 0 0 0
+1 2 instant 2s 0 0 0 0 0 0
+1 2 filter_only 1s 2 2 2 2 0 0
+1 2 filter_only 2s 0 0 0 0 0 0
+1 2 raw_device 1s 1 1 1 0 1 0
+1 2 raw_device 2s 0 0 0 0 0 0
+1 2 filtered_device 1s 3 3 3 2 1 0
+1 2 filtered_device 2s 2 0 2 2 0 0
+2 1 instant 1s 0 0 0 0 0 0
+2 1 instant 2s 0 0 0 0 0 0
+2 1 filter_only 1s 1 1 1 1 0 0
+2 1 filter_only 2s 0 0 0 0 0 0
+2 1 raw_device 1s 2 2 2 0 2 0
+2 1 raw_device 2s 0 0 0 0 0 0
+2 1 filtered_device 1s 3 3 3 1 2 0
+2 1 filtered_device 2s 2 0 2 2 0 0
+1 -1 instant 1s 0 0 0 0 0 0
+1 -1 instant 2s 0 0 0 0 0 0
+1 -1 filter_only 1s -1 -1 -1 -1 0 0
+1 -1 filter_only 2s 0 0 0 0 0 0
+1 -1 raw_device 1s 1 1 1 0 1 0
+1 -1 raw_device 2s 0 0 0 0 0 0
+1 -1 filtered_device 1s 0 0 0 -1 1 0
+1 -1 filtered_device 2s -1 0 -1 -1 0 0
+Matched endpoints: 5184 checks over 8/16/32 Hz; all d=1 s, cuts at -1.5 s and -0.5 s

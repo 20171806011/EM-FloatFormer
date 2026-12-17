@@ -1,0 +1,7 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+Attempting to download 2 file(s) from leanprover-community/mathlib4 cache
+Downloaded: 1 file(s) [attempted 1/2 = 50%, 1 KB/s]Downloaded: 2 file(s) [attempted 2/2 = 100%, 1 KB/s]
+Decompressing 2003 file(s)
+Unpacked in 101 ms
+Completed successfully!

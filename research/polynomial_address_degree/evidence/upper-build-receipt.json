@@ -1,0 +1,26 @@
+{
+  "baseline": "e835381d3d012ca1179c471c65778d40841b7f26",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/polynomial_address_degree/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "axiom_outputs": 78,
+  "new_declarations": 15,
+  "inherited_declarations": 63,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sources_sha256": {
+    "AddressUpper.lean": "fb428d1f7d91c2521f2152ec6cc97a8d6eddd0e903723f153024a75837b1c903",
+    "GaussianApproximation.lean": "31b22e8cda2deacaa47a7a43eb89b0b498d9533087ef04fb77e88a55c139a12d"
+  },
+  "rejected_attempts": [
+    "upper-attempt1.log",
+    "upper-attempt2.log",
+    "upper-attempt3.log",
+    "upper-attempt4.log"
+  ]
+}

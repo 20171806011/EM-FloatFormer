@@ -1,0 +1,11 @@
+{
+  "research/noise_geometry/NoiseScale.lean": "951ff3d947f4d9912c898704ec0912a041e643aea10541b3d5237f5cdd36e11e",
+  "research/noise_geometry/Geometry.lean": "0579575697dfc9838923849f4e70de7c0f684be6cafac727ca420737616a7c53",
+  "research/noise_geometry/Locality.lean": "366b66972cad17483d41c4af479582f26df4538394f82b17a7d08c8de9b73ac8",
+  "research/noise_geometry/check.sh": "adaf9056f3653e7b8311cdb247e33186def283bf47742b39414672d54d5971c9",
+  "research/noise_geometry/check_noise.py": "22553ad67da9019ad4819c2561d12be119cd8b473da9c2756eacf645dcc8a5f2",
+  "research/noise_geometry/check_geometry.py": "6af20c6e631d94c7224583331a4c86ba05e1fa05250bc38c8b047db67f6c76a7",
+  "research/noise_geometry/check_locality.py": "c7832f407728ea56d027b18b6537372d60e4fc7b2c2685cd4486557a1d66b59e",
+  "research/probe_backtracking/Backtracking.lean": "ac4c768aa11843e72a750241a9e2c0c68af83246d9f0a7c32410bb2afb2a1071",
+  "research/probe_backtracking/GaussianProbe.lean": "2852e80a9f30ba481b46469cd86bafdcc33ffbecef3a234368602024b1a94bda"
+}

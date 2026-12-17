@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "seed": 2026112905,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "fixed_sensor_experiments": [
+    {
+      "A": 0.015625,
+      "h": 0.015625,
+      "nu": 0.0009765625,
+      "trials": 100000,
+      "adaptive_raw_calls": 200000,
+      "preselected_raw_calls": 200000,
+      "adaptive_mean_loss": 0.0,
+      "adaptive_loss_SE": 0.0,
+      "preselected_with_free_x_mean_loss": 0.8877069749056973,
+      "preselected_loss_SE": 0.0010073145453056015,
+      "miss_fraction": 0.87547,
+      "preselected_points": [
+        0.375,
+        0.625
+      ],
+      "analytic_adaptive_upper": 0.00536740204644019,
+      "universal_preselected_lower": 0.875
+    },
+    {
+      "A": 0.015625,
+      "h": 0.015625,
+      "nu": 0.0078125,
+      "trials": 100000,
+      "adaptive_raw_calls": 200000,
+      "preselected_raw_calls": 200000,
+      "adaptive_mean_loss": 0.44416,
+      "adaptive_loss_SE": 0.003974138508125858,
+      "preselected_with_free_x_mean_loss": 0.9064431876072375,
+      "preselected_loss_SE": 0.0010012412397046085,
+      "miss_fraction": 0.87444,
+      "preselected_points": [
+        0.375,
+        0.625
+      ],
+      "analytic_adaptive_upper": 14.119950441353527,
+      "universal_preselected_lower": 0.875
+    }
+  ],
+  "profile_checks": 20001,
+  "fixed_source_noise_curve": [
+    {
+      "eta": 0.25,
+      "h_eta": 0.001953125,
+      "log_nu": -262147.56228733645,
+      "adaptive_calls": 2,
+      "preselected_required_calls_at_least": 8.0,
+      "risk_upper": 0.1259765625,
+      "simulation": "NOT RUN: ordinary doubles cannot represent this noise amplitude; analytic/log-budget audit only"
+    },
+    {
+      "eta": 0.1,
+      "h_eta": 0.00078125,
+      "log_nu": -1638403.6487792467,
+      "adaptive_calls": 2,
+      "preselected_required_calls_at_least": 20.0,
+      "risk_upper": 0.05015625,
+      "simulation": "NOT RUN: ordinary doubles cannot represent this noise amplitude; analytic/log-budget audit only"
+    },
+    {
+      "eta": 0.01,
+      "h_eta": 7.8125e-05,
+      "log_nu": -163840003.81672162,
+      "adaptive_calls": 2,
+      "preselected_required_calls_at_least": 200.0,
+      "risk_upper": 0.0050015625,
+      "simulation": "NOT RUN: ordinary doubles cannot represent this noise amplitude; analytic/log-budget audit only"
+    },
+    {
+      "eta": 0.001,
+      "h_eta": 7.8125e-06,
+      "log_nu": -16384000003.942215,
+      "adaptive_calls": 2,
+      "preselected_required_calls_at_least": 2000.0,
+      "risk_upper": 0.000500015625,
+      "simulation": "NOT RUN: ordinary doubles cannot represent this noise amplitude; analytic/log-budget audit only"
+    }
+  ],
+  "scope": "Monte Carlo at fixed representable A=h only. All-scale fixed-source conclusion is analytic, not simulated. No Gaussian noise or outcome is clipped; only the chosen physical action is clipped to its legal domain."
+}

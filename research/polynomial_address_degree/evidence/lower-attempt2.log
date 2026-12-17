@@ -1,0 +1,325 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3229 file(s)
+Unpacked in 99 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.Hb2jsMlzlN/Curvature.olean
+
+=== QuadraticGaussian ===
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:21:65: warning: This simp argument is unused:
+  Quad.eval
+
+Hint: Omit it from the simp argument list.
+  simp [Quad.e̵v̵a̵l̵,̵Q̵u̵a̵d̵.̵slope]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:21:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:21:87: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:38:90: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵p̵o̵w̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵i̵d̵_̵e̵q̵]̵[̲P̲i̲.̲p̲o̲w̲_̲a̲p̲p̲l̲y̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:38:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:38:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:43:66: warning: This simp argument is unused:
+  Pi.pow_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵p̵o̵w̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵i̵d̵_̵e̵q̵]̵[̲P̲i̲.̲a̲d̲d̲_̲a̲p̲p̲l̲y̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:43:79: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵p̵o̵w̵_̵a̵p̵p̵l̵y̵,̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵i̵d̵_̵e̵q̵]̵[̲P̲i̲.̲p̲o̲w̲_̲a̲p̲p̲l̲y̲,̲ ̲i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:43:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:43:99: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:49:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:49:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:55:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:55:71: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.lean:107:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'QuadraticReadout.eval_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.smooth_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_pow_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mgf_d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.normal_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.integral_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.hermite_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.conditional_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.conditional_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.mean_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.slope_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+27ffeeb75bc10f3087ede51f90202166fd4760f303d3eda4fb9d0e9d4bc33e5e  /tmp/tmp.Hb2jsMlzlN/QuadraticGaussian.olean
+
+=== QuadraticCapacity ===
+/tmp/tmp.Hb2jsMlzlN/QuadraticCapacity.lean:114:27: warning: unused variable `hL`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'QuadraticReadout.secant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.secant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.prediction_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_slab_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.source_density_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.markov_noise_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.good_event_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.message_capacity_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.message_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.nearest_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticReadout.target_from_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+56f0fc73155a6af39a07c7047f2d77b564d483487004c7eb7cfa62eee6582497  /tmp/tmp.Hb2jsMlzlN/QuadraticCapacity.olean
+
+=== DegreeCost ===
+/tmp/tmp.Hb2jsMlzlN/DegreeCost.lean:33:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/DegreeCost.lean:34:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.Hb2jsMlzlN/DegreeCost.lean:105:56: warning: This simp argument is unused:
+  integral_id_gaussianReal
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵n̵t̵e̵g̵r̵a̵l̵_̵c̵o̵n̵s̵t̵_̵m̵u̵l̵,̵h̵A̵,̵h̵B̵,̵n̵o̵r̵m̵a̵l̵_̵s̵e̵c̵o̵n̵d̵,̵i̵n̵t̵e̵g̵r̵a̵l̵_̵i̵d̵_̵g̵a̵u̵s̵s̵i̵a̵n̵R̵e̵a̵l̵]̵[̲i̲n̲t̲e̲g̲r̲a̲l̲_̲c̲o̲n̲s̲t̲_̲m̲u̲l̲,̲ ̲h̲A̲,̲ ̲h̲B̲,̲ ̲n̲o̲r̲m̲a̲l̲_̲s̲e̲c̲o̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/DegreeCost.lean:107:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PolynomialReadout.polynomial_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.pdf_weight_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.normal_pdf_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.polynomial_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.gaussian_projection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.gaussian_projection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.level_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.level_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.four_root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.zero_or_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.component_count' depends on axioms: [propext, Quot.sound]
+'PolynomialReadout.interval_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.component_diameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.degree_message_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.degree_memory_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.cubic_endpoint_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.degree_product_simplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.component_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialReadout.finite_union_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+a320232d2c1d92765bdea89607691d8fd053f0c7b23547f8c180e57c6ceb394c  /tmp/tmp.Hb2jsMlzlN/DegreeCost.olean
+
+=== GaussianApproximation ===
+/tmp/tmp.Hb2jsMlzlN/GaussianApproximation.lean:33:12: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [eval_pow, ̲eval_add, ̲eval_C, ̲eval_mul, ̲eval_X, ̲derivative_pow,
+  ̵  ̵ ̵ ̵derivative_add,
+  ̲ ̲ ̲ ̲ ̲derivative_C, ̲derivative_mul, ̲derivative_X, ̲zero_add, ̲zero_mul,
+  ̵  ̵ ̵ ̵mul_one,a̵d̵d̵_̵z̵ ̲er̵o̵,̵e̵val_natCast,
+  ̲ ̲ ̲ ̲ ̲Nat.add_sub_cancel] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/GaussianApproximation.lean:33:21: warning: This simp argument is unused:
+  eval_natCast
+
+Hint: Omit it from the simp argument list.
+  simp only [̵e̵v̵a̵l̵_̵p̵o̵w̵,̵e̵v̵a̵l̵_̵a̵d̵d̵,̵e̵v̵a̵l̵_̵C̵,̵e̵v̵a̵l̵_̵m̵u̵l̵,̵e̵v̵a̵l̵_̵X̵,̵d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵p̵o̵w̵,̵
+  ̵ ̵ ̵ ̵ ̵d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵a̵d̵d̵,̵d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵C̵,̵d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵m̵u̵l̵,̵d̵e̵r̵i̵v̵a̵t̵i̵v̵e̵_̵X̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵
+  ̵ ̵ ̵ ̵ ̵m̵u̵l̵_̵o̵n̵e̵,̵a̵d̵d̵_̵z̵e̵r̵o̵,̵e̵v̵a̵l̵_̵n̵a̵t̵C̵a̵s̵t̵,̵N̵a̵t̵.̵a̵d̵d̵_̵s̵u̵b̵_̵c̵a̵n̵c̵e̵l̵]̵[̲e̲v̲a̲l̲_̲p̲o̲w̲,̲ ̲e̲v̲a̲l̲_̲a̲d̲d̲,̲ ̲e̲v̲a̲l̲_̲C̲,̲ ̲e̲v̲a̲l̲_̲m̲u̲l̲,̲ ̲e̲v̲a̲l̲_̲X̲,̲ ̲d̲e̲r̲i̲v̲a̲t̲i̲v̲e̲_̲p̲o̲w̲,̲ ̲d̲e̲r̲i̲v̲a̲t̲i̲v̲e̲_̲a̲d̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲d̲e̲r̲i̲v̲a̲t̲i̲v̲e̲_̲C̲,̲ ̲d̲e̲r̲i̲v̲a̲t̲i̲v̲e̲_̲m̲u̲l̲,̲ ̲d̲e̲r̲i̲v̲a̲t̲i̲v̲e̲_̲X̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲s̲u̲b̲_̲c̲a̲n̲c̲e̲l̲]̲ at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.Hb2jsMlzlN/GaussianApproximation.lean:44:13: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵]̵ ̵at hi
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PolynomialAddress.shifted_power_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.shifted_moment_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.kernel_normalization_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.kernel_fourier_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.gaussian_remainder_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.factorial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.degree_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+6803b513007c19a8f21e583e645b6839e449e3b65f74f48a936abcb1a5760fb2  /tmp/tmp.Hb2jsMlzlN/GaussianApproximation.olean
+
+=== AddressUpper ===
+'PolynomialAddress.inherited_quarter_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.smoothed_good_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.unbounded_tail_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.tail_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.tail_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.full_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.raw_real_polynomial_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+ecbacdfdc72e233f3db44e6f7e3642726834b25395a50774311b8273c7a596f4  /tmp/tmp.Hb2jsMlzlN/AddressUpper.olean
+
+=== OrbitLower ===
+/tmp/tmp.Hb2jsMlzlN/OrbitLower.lean:14:33: warning: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.Hb2jsMlzlN/OrbitLower.lean:26:21: warning: This simp argument is unused:
+  Int.mul_emod
+
+Hint: Omit it from the simp argument list.
+  simp [Int.add_emod,̵I̵n̵t̵.̵m̵u̵l̵_̵e̵m̵o̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PolynomialAddress.orbit_preserves_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.orbit_sensor_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.orbit_half_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.floor_residue_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.interior_orbit_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.transformed_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.interior_box_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.orbit_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.root_between_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.orbit_good_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.orbit_mass_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.orbit_degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.original_good_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolynomialAddress.critical_bad_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2acb3e023cfb12c2ad8d0c420cfea439a377bab84d10fb658edacd6ffa771c4e  /tmp/tmp.Hb2jsMlzlN/OrbitLower.olean

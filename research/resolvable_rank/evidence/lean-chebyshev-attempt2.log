@@ -1,0 +1,44 @@
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:140:42: error: unsolved goals
+case h.e'_3
+q : ℕ
+theta : ℝ
+hz : ∀ (k : Fin q), ∑ j, cos (↑(↑k + 1) * angle (q + 1) ↑j) = 0
+k l : Fin q
+⊢ (if k = l then (↑q + 1) / 2 else 0) = if ↑k = ↑l then (↑q + 1) / 2 else 0
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:165:2: error: linarith failed to find a contradiction
+case h
+q : ℕ
+theta : ℝ
+hs : ∑ k, cos (↑(↑k + 1) * theta) ^ 2 ≤ ↑q
+hc : 1 / (↑q + 1) * (↑q + 1) = 1
+hq : 0 < ↑q + 1
+a✝ : (2 - 1 / (↑q + 1)) * (↑q + 1) < 1 + 2 * ∑ x, cos ((↑↑x + 1) * theta) ^ 2
+⊢ False
+failed
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:171:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∏ i, ?f i (x i)
+in the target expression
+  ∑ x, ∏ x_1, weight q (theta x_1) (x x_1) ^ 2 ≤ 2 ^ p
+
+p q : ℕ
+theta : Fin p → ℝ
+⊢ ∑ x, ∏ x_1, weight q (theta x_1) (x x_1) ^ 2 ≤ 2 ^ p
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:187:50: error: Type mismatch: After simplification, term
+  add_le_add ho ha
+ has type
+  |original| + |aliased| ≤ 1 + 1
+but is expected to have type
+  |original| + |aliased| ≤ 2
+'ResolvableChebyshev.action_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.cosine_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_cross_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_dct_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.frame_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.tensor_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.alias_error_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.finite_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

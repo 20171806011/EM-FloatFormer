@@ -1,0 +1,39 @@
+{
+  "baseline": "e835381d3d012ca1179c471c65778d40841b7f26",
+  "upper_milestone": "7d33f8454083c996d727430b4202b43741ec0e8c",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/polynomial_address_degree/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "axiom_outputs": 92,
+  "new_declarations_this_turn": 29,
+  "inherited_declarations": 63,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sources_sha256": {
+    "AddressUpper.lean": "fb428d1f7d91c2521f2152ec6cc97a8d6eddd0e903723f153024a75837b1c903",
+    "GaussianApproximation.lean": "31b22e8cda2deacaa47a7a43eb89b0b498d9533087ef04fb77e88a55c139a12d",
+    "OrbitLower.lean": "ec04602fdec706ece8a23f61d651d1b0b428adeac3e0b496279ccb8d9f2bae6b"
+  },
+  "successful_oleans_sha256": {
+    "Curvature.olean": "5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6",
+    "QuadraticGaussian.olean": "27ffeeb75bc10f3087ede51f90202166fd4760f303d3eda4fb9d0e9d4bc33e5e",
+    "QuadraticCapacity.olean": "56f0fc73155a6af39a07c7047f2d77b564d483487004c7eb7cfa62eee6582497",
+    "DegreeCost.olean": "a320232d2c1d92765bdea89607691d8fd053f0c7b23547f8c180e57c6ceb394c",
+    "GaussianApproximation.olean": "6803b513007c19a8f21e583e645b6839e449e3b65f74f48a936abcb1a5760fb2",
+    "AddressUpper.olean": "ecbacdfdc72e233f3db44e6f7e3642726834b25395a50774311b8273c7a596f4",
+    "OrbitLower.olean": "2acb3e023cfb12c2ad8d0c420cfea439a377bab84d10fb658edacd6ffa771c4e"
+  },
+  "rejected_attempts": [
+    "upper-attempt1.log",
+    "upper-attempt2.log",
+    "upper-attempt3.log",
+    "upper-attempt4.log",
+    "lower-attempt1.log"
+  ],
+  "formal_boundary": "Core lemmas compiled; complete Gaussian approximation and original-source/seed/phase integration assemblies and asymptotic squeeze remain written, not end-to-end formalized."
+}

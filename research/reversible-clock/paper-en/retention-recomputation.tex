@@ -1,0 +1,217 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.79in,bottom=0.79in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{array}
+\definecolor{accent}{HTML}{153E59}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{1.5em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sgnplus}[1]{\left[#1\right]_+}
+\newcommand{\repobase}{https://github.com/20171806011/EM-FloatFormer}
+\newcommand{\proofbase}{https://github.com/20171806011/EM-FloatFormer/tree/0b12a86b7867ed6351863ecad3fa86b0c4929a23/research/reversible-clock/frontier-v4}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{Reversible computation under a deadline}}
+\fancyhead[R]{\small Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={When Does More Memory Save Energy?},pdfauthor={EM-FloatFormer research project},pdfsubject={Retention and recomputation in serial reversible schedules}}
+\begin{document}
+\begin{center}
+{\small\bfseries\textcolor{accent}{THEORY NOTE\quad /\quad 10 DECEMBER 2026}}\\[1.05em]
+{\LARGE\bfseries When Does More Memory Save Energy?}\\[0.5em]
+{\large A Retention--Recomputation Theorem for Reversible Schedules}\\[0.8em]
+{\normalsize EM-FloatFormer research project \quad $\cdot$ \quad Working draft}
+\end{center}
+
+\begin{abstract}
+We study serial reversible evaluation under a peak memory cap and a hard completion deadline. An operation of duration $t$ pays a reciprocal-time switching cost and a retention cost proportional to the live memory it carries. We show that extra memory can strictly lower the global minimum energy on every feasible single-output dependency graph below full capacity when the deadline is sufficiently tight. The proof retains a value across one interval and removes its uncomputation and subsequent recomputation; it extends to unequal value sizes and unequal forward and reverse switching coefficients. The guarantee does not imply diminishing returns. On a ten-vertex graph of maximum indegree two, adding an eighth slot saves more than six times what the seventh slot saves, at the same finite deadline. We also identify when independent modules can be serialized without loss and distinguish a free capacity allowance from a device whose idle cells draw power. These are results in an explicit scheduling model; no device energy is measured.
+\end{abstract}
+
+\section{Introduction}
+
+A reversible implementation can remove an intermediate value by uncomputing it and reconstruct it if needed later. Retaining that value avoids switching work but consumes memory and, in a device with nonzero retention power, may also consume energy. The question here is whether that trade can be decided at the level of the \emph{optimal schedule}, when both the order of operations and their durations may change.
+
+Our principal result gives a sufficient regime in which relaxing a feasible memory cap necessarily saves energy. Its proof is local, but it applies to an unknown global optimum: any below-full-capacity clean evaluation has a value that it clears and later reconstructs, and the theorem compares the optimum with a legal modification. We then show why that conclusion cannot be strengthened to a universal diminishing-returns law. A second result gives an exact condition for combining the frontiers of independent modules. A final distinction concerns installed memory: the answer can change when an unused slot costs energy even after the computation has finished.
+
+\paragraph{Prior work.}
+Reversible pebbling formalizes time--space tradeoffs for computations \cite{bennett,knill,ltv,kralovic}. Knill gives a move-optimal recurrence for a line; Yokoyama's more recent counting analysis gives the exact time exponent at minimum space and provides a recurrence from which low-order increment counts at larger capacities can be derived \cite{yokoyama}. We do not claim priority for the underlying line tradeoff or for selective erasure. Blocki, Holman, and Lee study cumulative occupancy and space--time cost in parallel reversible pebbling \cite{blocki}. Those objectives are distinct from optimizing a continuous duration for each move.
+
+The reciprocal switching and linear leakage terms are already present in adiabatic device models; see Frank and Shukla's single-cycle analysis \cite[Appendix A]{frank}. At the algorithmic level, Demaine et al. study energy defined via information erasure \cite{demaine}, and Aupy et al. optimize checkpoint placement and execution speed under deadlines in a fault-recovery setting \cite{aupy}. Thumann and Soloveichik derive a priced separator recurrence and an optimal repeated-block law on lines. Their fixed-completion-time extension permits a different period for each schedule, but uses the same period for all its moves and does not charge retention in proportion to live occupancy \cite[Appendix C]{thumann}. The object of this paper is the joint optimum with occupancy-dependent retention and individually chosen move durations.
+
+\section{Model and fixed-route optimization}\label{sec:model}
+
+Let $G=(V,A)$ be a finite directed acyclic graph of computed values. Every vertex is an ancestor of, or is equal to, a designated output $z$. Permanent external inputs are free and are not in $V$. A live set $S\subseteq V$ can toggle $v$ if all parents of $v$ are live. The same positive prerequisite applies to placement and to removal. No operation depends on the \emph{absence} of another value. The schedule starts at $\varnothing$ and stops at $\{z\}$.
+
+Value $v$ has size $w_v>0$; the weight of $S$ is $W(S)=\sum_{v\in S}w_v$. Peak memory is the maximum endpoint weight. A toggle of $v$ in direction $\sigma\in\{+,-\}$, from $S$ to $S'$, with duration $t>0$ has energy
+\begin{equation}\label{eq:move}
+  \frac{a_v^\sigma}{t}+\gamma m t,
+  \qquad m=\frac{W(S)+W(S')}{2},
+  \qquad a_v^\sigma>0,\quad\gamma>0 .
+\end{equation}
+The coefficients for other toggles are unchanged if an additional value is retained. The makespan is at most $D>0$. Apart from Section~\ref{sec:installed}, billing ends at delivery and charges only live memory. There is no erasure primitive, clock switching fee, minimum step duration, or parallel execution. Write $\EE(M,D)$ for the minimum energy at capacity $M$, with value $+\infty$ if infeasible.
+
+A timed optimum may be taken to have no repeated configuration: remove the nonempty segment between two occurrences of the same live set, preserving the other clocks. Energy strictly decreases and time does not increase. For fixed $D$ there are only finitely many simple routes. Along any one of them, the energy diverges if any positive switching term is driven to zero duration, so a feasible timed minimum exists.
+
+For a fixed route $P$, write $a_i$ and $m_i$ for the coefficients of its moves. Minimizing each move at time price $\lambda\ge0$ gives
+\begin{equation}\label{eq:dual}
+  E_P(D)=\max_{\lambda\ge0}
+     \left\{2\sum_{i\in P}\sqrt{a_i(\gamma m_i+\lambda)}-\lambda D\right\}.
+\end{equation}
+Indeed the individual minimizing duration is $\sqrt{a_i/(\gamma m_i+\lambda)}$. The sum of these durations decreases continuously to zero with $\lambda$; use $\lambda=0$ if its sum is at most $D$, and otherwise choose the unique price that makes the sum $D$. Such a price proves equality. The global optimum is the minimum of \eqref{eq:dual} over feasible routes; we do not exchange the order of its minimum and maximum.
+
+\section{A weighted retention exchange}\label{sec:exchange}
+
+Suppose a route removes $v$ and next restores it after an intervening interval of duration $R$. Let $x,y>0$ be the two toggle durations, and $m_-,m_+$ their original midpoint weights. Keep $v$ throughout the interval, delete the two toggles, and preserve every other duration. All intervening moves act on other values; adding $v$ cannot falsify their prerequisites. The starting and final states are unchanged. Peak memory rises by at most $w_v$, and the modified route finishes earlier. The exact energy saved by this modification, with no clock reoptimization, is
+\begin{equation}\label{eq:local}
+  \frac{a_v^-}{x}+\frac{a_v^+}{y}
+  +\gamma(m_-x+m_+y)-\gamma w_v R.
+\end{equation}
+The energy cost of holding an extra value can be compared directly from three quantities: the two eliminated switching costs, the two eliminated retention charges, and the extra occupancy-time in the interval. The comparison is for two schedules, not automatically for two global optima.
+
+\begin{theorem}[Weighted capacity gain]\label{thm:weighted}
+Define $b=\min_{v\in V}w_v$, $W=\sum_{v\in V}w_v$, and $A_v=\sqrt{a_v^-}+\sqrt{a_v^+}$. If $M<W$ is feasible, there is a value $v$ that is removed and restored along a simple optimum at $(M,D)$ for which
+\begin{equation}\label{eq:weighted}
+\EE(M,D)-\EE(M+w_v,D)>
+     2A_v\sqrt{\gamma(b+3w_v/2)}-\gamma w_vD.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First, suppose no value is placed more than once. Every ancestor must be placed at some time, by the prerequisite rule and the fact that $z$ is placed. Each internal value has a single live interval. The parents of $z$ are live at the placement of $z$. If an internal value is live at that moment, its own parents were required both at its earlier placement and at its later removal. Because their live intervals are single intervals, those parents must also be live at the placement of $z$. Backward induction over the ancestors then puts all $W$ units live immediately after the placement of $z$. Hence a path below $W$ must restore a previously removed value.
+
+Choose a simple optimum and such a removal and restoration pair of $v$. Put $\Delta=x+y$. As the route never returns to its initially empty set, the lower-weight endpoint of either deleted operation weighs at least $b$; the midpoint therefore weighs at least $b+w_v/2$. An earlier placement of $v$ occupies positive time outside the interval, so $R+\Delta<D$. Finally,
+\[
+ \frac{a_v^-}{x}+\frac{a_v^+}{y}\ge \frac{A_v^2}{\Delta}
+\]
+by Cauchy--Schwarz. Substituting these facts into \eqref{eq:local} shows that the saving is strictly greater than
+\[
+ \frac{A_v^2}{\Delta}+\gamma(b+3w_v/2)\Delta-\gamma w_vD.
+\]
+The first two terms sum to at least $2A_v\sqrt{\gamma(b+3w_v/2)}$ by the arithmetic--geometric mean inequality. The edited route is feasible at $M+w_v$, so reoptimizing can only improve the claimed bound.
+\end{proof}
+
+\begin{corollary}[A uniform short-deadline guarantee]\label{cor:short}
+Let $w_{\max}=\max_v w_v$ and $a_{\min}=\min_{v,\sigma}a_v^\sigma$. At every feasible $M<W$, increasing the capacity by $w_{\max}$ strictly lowers the optimum whenever
+\begin{equation}\label{eq:threshold}
+ D\le \frac{4\sqrt{a_{\min}/\gamma}}{w_{\max}}\sqrt{b+3w_{\max}/2}.
+\end{equation}
+In particular, with unit sizes and a common coefficient $\alpha$,
+\begin{equation}\label{eq:uniform}
+ \EE(M,D)-\EE(M+1,D)>2\sqrt{10\alpha\gamma}-\gamma D .
+\end{equation}
+Thus every feasible extra slot strictly helps up to full capacity whenever $D\le 2\sqrt{10\alpha/\gamma}$.
+\end{corollary}
+
+\begin{proof}
+Use $A_v\ge2\sqrt{a_{\min}}$ in \eqref{eq:weighted}. The function $\sqrt{b+3w/2}/w$ decreases with $w>0$ because its square is $b/w^2+3/(2w)$. The right-hand side is nonnegative at the stated deadline, and the inequality is strict. Allowing more capacity can only further reduce the optimum. Unit weights give \eqref{eq:uniform} directly.
+\end{proof}
+
+As a separate time--space consequence of the same route edit, in the unit-weight case the minimum move count drops by at least two at each feasible adjacent capacity below $|V|$. This does not require a short deadline. It does not, by itself, prove an energy law for long deadlines, because the retention interval in \eqref{eq:local} can then be costly.
+
+\section{Marginal capacity gains can increase}\label{sec:gains}
+
+Free capacity is always weakly beneficial, since all smaller-capacity schedules remain feasible. The next result disproves discrete convexity of $\EE(M,D)$ as a general law.
+
+Use ten vertices numbered $0,\ldots,9$, with output $9$. In the following list, bit $i$ of a mask denotes parent $i$:
+\[
+ (0,1,3,3,12,16,48,64,160,256).
+\]
+The graph has maximum indegree two, and every vertex is an ancestor of the output. The models at capacities $6,7,8$ use identical unit weights, unit switching coefficients, $\gamma=1$, and $D=100$.
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}r r r c@{}}
+\toprule
+Capacity & Reachable states & Certified witness moves & Global energy interval\\
+\midrule
+6 & 845  & 27 & $[96.853289977157,\ 96.853289977184]$\\
+7 & 968  & 25 & $[95.827794198439,\ 95.827794198464]$\\
+8 & 1013 & 23 & $[88.916132454657,\ 88.916132454680]$\\
+\bottomrule
+\end{tabular}
+\caption{Directed rational enclosures; all capacities use the same finite deadline.}
+\label{tab:gains}
+\end{table}
+ 
+Adding successive slots saves about $1.0255$ and $6.9117$, respectively: the latter is more than six times the former. A second, six-vertex fixture is supplied in the artifact. Neither construction compares a finite optimum with an infeasible one.
+
+\paragraph{How the bounds are certified.}
+The free minimum of an edge of midpoint $m$ is $2\sqrt m$, a lower bound even if a deadline is imposed. Round each such weight down on a rational grid. An integer shortest-path potential is checked against every reachable legal edge; telescoping the inequalities gives a global lower bound. A separately replayed legal route is rounded up in energy and assigned its true free minimizing clocks, $1/\sqrt m$. Its time is at most $27\sqrt2<100$ in the longest reported case. Thus the interval endpoints in Table~\ref{tab:gains} are valid for the hard-deadline problem. No approximate ordering of floating-point optimizer outputs is used to accept the witness.
+
+Corollary~\ref{cor:short} concerns strict improvement, not decreasing marginal improvement. Its displayed threshold is sufficient, not known here to be sharp. Existing line certificates in the same normalization also show a ceiling on any universal strict-improvement guarantee: in a nine-vertex line the ninth slot has zero marginal value at the certified switch $D_*\simeq10.050767$ and above \cite{artifact}. By contrast, \eqref{eq:uniform} guarantees strict positivity through $2\sqrt{10}\simeq6.324555$. Determining the first possible vanishing gain across the entire graph class remains open.
+
+\section{When separate modules compose}\label{sec:composition}
+
+The exact frontier is easier to compute when it admits a valid decomposition. Consider independent modules, each beginning empty and ending at a prescribed local output. A move changes only one module. Modules may share a fixed read-only anchor, already accounted for as a baseline, but do not test each other's local values. Sizes of different modules add. Let $u_j$ denote the final live weight of module $j$. Suppose every nonempty state in module $j$ weighs at least $u_j$.
+
+\begin{theorem}[Serialization with a parked-output floor]\label{thm:composition}
+Let $F_j(C,t;b)$ denote the local optimum for module $j$ at capacity $C$ and deadline $t$, with retention billed as if other modules continuously occupy $b$. Then the global optimum is
+\[
+ \min_{\pi}
+ \inf_{\substack{t_q>0\sum_q t_q\le D}}
+ \sum_{q} F_{\pi(q)}(M-b_q,t_q;b_q),
+ \qquad b_q=\sum_{r<q}u_{\pi(r)} .
+\]
+Infeasible local optima are $+\infty$. The formula also holds with permitted positive clock durations restricted separately for each local move, provided that these restrictions do not depend on the interleaving or past clock choices.
+\end{theorem}
+
+\begin{proof}
+In each projected module route discard the prefix up to its last return to empty; other modules' operations still execute. The surviving local moves remain legal and do not cost more after this trimming. Order modules by their first surviving departures from empty. During each surviving move of a given module, each earlier module was nonempty at both endpoints and so weighed at least its parked output. Run each projected route contiguously in that order, retaining the original durations. At each move, now-parked earlier modules weigh no more than before, and later modules are absent. Capacity and energy cannot increase. Conversely the displayed expression concatenates choices that are feasible for the product system. Taking infima proves equality.
+\end{proof}
+
+\paragraph{Why independence alone is insufficient.}
+Take two three-vertex chains $x\to a\to b$, each requiring both $a$ and $b$ as final output. The temporary $x$ can be cleared once $a$ is live. With unit sizes, the best serial route has midpoint multiset
+\[
+ (0.5,1.5,1.5,1.5,2.5,3.5,3.5,3.5).
+\]
+Each chain must contain its first $+x$, last $+a$, last $+b$, and last $-x$; the three noninitial selected moves have local midpoint at least $1.5$. The later chain pays another two units of load throughout. The displayed lower multiset is attained by doing $+x,+a,-x,+b$ in each chain. Instead do the first three moves in both chains, then both $+b$ moves. The resulting multiset is
+\[
+ (0.5,1.5,1.5,1.5,2.5,2.5,2.5,3.5),
+\]
+which is strictly cheaper at every positive deadline when $\gamma>0$: take the best serial clocks and match them by sorted midpoint, reducing two retention contributions without changing total time or switching work. The full artifact also certifies global optimality of this interleaving for unit sizes. If each temporary $x$ has weight two while outputs remain unit weight, the interleaving uses peak four, whereas any serial route needs at least five at the later module's last $+a$. Independent modules can therefore need an interface state smaller than their eventual output.
+
+\section{Installed capacity is a different objective}\label{sec:installed}
+
+Now let an installed unit cell draw power $1$ when live and $\rho\in[0,1]$ when idle. Meter all machines until the same horizon $D$, assuming that after delivery every local cell is idle and the external transfer is not charged. If $\chi\ge0$ is a per-job charge per installed cell, the resulting objective at fixed capacity $M$ is
+\[
+ (\rho D+\chi)M+\sum_i(1/t_i+(1-\rho)m_i t_i),
+\]
+where unit switching coefficients are used for exposition. For $r=\sqrt{1-\rho}>0$, changing variables to $t_i'=rt_i$ yields the exact reduction
+\begin{equation}\label{eq:installed}
+ J(M,\rho,D)=(\rho D+\chi)M+r\,\EE(M,rD),
+\end{equation}
+with the right-hand $\EE$ normalized to unit live retention power. At $\rho=1$, the variable contribution is instead $L_M^2/D$, where $L_M$ is the shortest move count. Equation~\eqref{eq:installed} makes the distinction explicit: the installed base charge grows with capacity, while the remaining cost probes the \emph{same} free-capacity frontier at an effective shorter deadline.
+
+One consequence is that raising idle draw need not decrease the optimal installed capacity. For instance, at $N=21$ and $D=12.5$ on a line, capacity $20$ strictly beats $21$ when $\rho=0.05$ and $\chi=0$; at $\rho=0.999$ capacity $21$ beats every smaller feasible capacity. The artifact gives rational certificates and an asymptotic provisioning law. For clarity, the smaller device only needs to beat $21$ in the first comparison; it need not be the unique global optimum there.
+
+\section{Scope, open problems, and reproducibility}
+
+The exchange theorem separates three statements: giving a scheduler more room cannot hurt in a free-cap model; it strictly helps in a uniform short-deadline regime; and its marginal value need not decrease. The latter two hold together because they concern different properties of the optimum. They are claims about serial reversible schedules, not all computation. Data movement, nonlinear leakage, quantized clocks, irreversible resets, negative prerequisites, and faults may invalidate the exchange or its cost accounting. The simplest open mathematical question is to tighten the universal deadline guarantee, or construct an extremal family showing where it must stop. A hardware validation would require measuring the switching and retention coefficients rather than interpreting normalized costs as joules.
+
+\paragraph{Artifacts.}
+The pinned \href{\proofbase}{research branch snapshot} provides the graph masks, exact arithmetic replays, and Lean~4 declarations. Across the weighted proof and its three supporting packages, 37 named Lean statements were recompiled with kernel trust set to zero and independently checked with \texttt{leanchecker}. These check local inequalities, state-edit prerequisites, occupancy comparisons and certificate lemmas. The global graph arguments and conclusions of the written proofs are not presented as a single end-to-end Lean development. The CPU replays are not device experiments.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bennett} C. H. Bennett. Time/space trade-offs for reversible computation. \emph{SIAM Journal on Computing}, 18(4):766--776, 1989. \href{https://doi.org/10.1137/0218053}{doi:10.1137/0218053}.
+\bibitem{knill} E. Knill. An analysis of Bennett's pebble game. \href{https://arxiv.org/abs/math/9508218}{arXiv:math/9508218}, 1995.
+\bibitem{ltv} M. Li, J. Tromp, and P. Vit\'anyi. Reversible simulation of irreversible computation. \emph{Physica D}, 120:168--176, 1998. \href{https://arxiv.org/abs/quant-ph/9703009}{arXiv:quant-ph/9703009}.
+\bibitem{kralovic} R. Kr\'alovi\v{c}. Time and space complexity of reversible pebbling. \emph{RAIRO. Theoretical Informatics and Applications}, 38(2):137--161, 2004. \href{https://doi.org/10.1051/ita:2004008}{doi:10.1051/ita:2004008}.
+\bibitem{yokoyama} T. Yokoyama. The exact growth rate of space-optimal reversible pebbling on chains. \href{https://arxiv.org/abs/2609.15062}{arXiv:2609.15062}, 2026.
+\bibitem{blocki} J. Blocki, B. Holman, and S. Lee. The impact of reversibility on parallel pebbling. \href{https://eprint.iacr.org/2024/334}{IACR ePrint 2024/334}, 2024.
+\bibitem{frank} M. P. Frank and K. Shukla. Quantum foundations of classical reversible computing. \emph{Entropy}, 23(6):701, 2021. \href{https://doi.org/10.3390/e23060701}{doi:10.3390/e23060701}.
+\bibitem{demaine} E. D. Demaine, J. Lynch, G. J. Mirano, and N. Tyagi. Energy-efficient algorithms. \emph{ITCS}, pp.~321--332, 2016. \href{https://arxiv.org/abs/1605.08448}{arXiv:1605.08448}.
+\bibitem{aupy} G. Aupy, A. Benoit, R. Melhem, P. Renaud-Goud, and Y. Robert. Energy-aware checkpointing of divisible tasks with soft or hard deadlines. \href{https://arxiv.org/abs/1302.3720}{arXiv:1302.3720}, 2013.
+\bibitem{thumann} M. C. Thumann and D. Soloveichik. Energy-optimal scheduling for clocked reversible computing. \href{https://arxiv.org/abs/2610.24435}{arXiv:2610.24435}, 2026.
+\bibitem{artifact} EM-FloatFormer research project. \href{https://github.com/20171806011/EM-FloatFormer/tree/9219b5ded631422ce9c07ac594e93e7b1fc8da53/research/reversible-clock/frontier-v3}{Line and last-slot certificates}; \href{\proofbase}{weighted and general-DAG certificates}. Pinned project snapshots, 10 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+'SeedSupport.perpendicular_slices_meet' depends on axioms: [propext]
+'SeedSupport.disjoint_half_slices_same_coordinate' depends on axioms: [propext]
+'SeedSupport.balanced_losses_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSupport.positive_coordinate_mass_requires_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSupport.dyadic_half_cell_fixes_one' depends on axioms: [propext]

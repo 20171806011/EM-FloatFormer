@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "case": 0,
+  "precisions": [
+    500,
+    700
+  ],
+  "agreement": "all 40 reported risk digits",
+  "risk_over_r2": "8.987137362135955755036249369256643035292e-66"
+}

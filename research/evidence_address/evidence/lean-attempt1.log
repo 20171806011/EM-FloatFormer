@@ -1,0 +1,195 @@
+Preserved stage: /tmp/tmp.JSLXwwftml
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+Attempting to download 1 file(s) from leanprover-community/mathlib4 cache
+Downloaded: 1 file(s) [attempted 1/1 = 100%, 5 KB/s]Downloaded: 1 file(s) [attempted 1/1 = 100%, 5 KB/s]
+Decompressing 3229 file(s)
+Unpacked in 192 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== GaussianProbe ===
+/tmp/tmp.JSLXwwftml/GaussianProbe.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.JSLXwwftml/GaussianProbe.lean:26:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.JSLXwwftml/GaussianProbe.lean:53:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit GaussianProbe: 0
+3def261b82a3bfd4e95e3c196e570e1b80c02a7265d25203e88e0498fb60c46b  /tmp/tmp.JSLXwwftml/GaussianProbe.olean
+
+=== Core ===
+/tmp/tmp.JSLXwwftml/Core.lean:38:4: error: mod_cast has type
+  (hitAddresses enc path x).card ≤ Fintype.card (Fin N)
+but is expected to have type
+  (hitAddresses enc path x).card ≤ N
+/tmp/tmp.JSLXwwftml/Core.lean:92:4: error: Type mismatch: After simplification, term
+  Real.log_le_sub_one_of_pos
+    (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))
+ has type
+  Real.log 2 ≤ 2 - 1
+but is expected to have type
+  Real.log 2 ≤ 1
+/tmp/tmp.JSLXwwftml/Core.lean:110:19: error(lean.unknownIdentifier): Unknown identifier `deal`
+/tmp/tmp.JSLXwwftml/Core.lean:110:14: error: failed to synthesize
+  LT (1 / 2)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.JSLXwwftml/Core.lean:110:19: error: failed to synthesize
+  HAdd ℝ ℝ (Type ?u.3545)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.JSLXwwftml/Core.lean:110:14: error: failed to synthesize
+  HDiv ℕ ℕ (Type ?u.3546)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.JSLXwwftml/Core.lean:111:36: error: linarith failed to find a contradiction
+case h
+ideal perturbed rho info tv : ℝ
+hideal : InitialSeg (fun x1 x2 => sorry) fun x1 x2 => sorry
+htransfer : ideal ≤ perturbed + tv
+a✝ : perturbed + rho + info + tv < 1 / 2
+⊢ False
+failed
+'EvidenceAddress.joint_code_hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.hit_fraction_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EvidenceAddress.histories_equal_without_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.coupled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.xor_miss_determines_content' does not depend on any axioms
+'EvidenceAddress.exchange_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceAddress.small_memory_term' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EvidenceAddress.constant_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.JSLXwwftml/Core.lean:122:14: error(lean.unknownIdentifier): Unknown constant `EvidenceAddress.leakage_exchange`
+Exit Core: 1
+
+=== RandomAccess ===
+/tmp/tmp.JSLXwwftml/RandomAccess.lean:68:4: error: Type mismatch
+  Finset.single_le_sum (fun c hc => LT.lt.le (exp_pos (?m.74 c))) (Finset.mem_univ (encoder x))
+has type
+  rexp (?m.74 (encoder x)) ≤ ∑ x, rexp (?m.74 x)
+but is expected to have type
+  rexp (lambda * score x (words (encoder x))) ≤ ∑ c, rexp (lambda * score x (words c))
+/tmp/tmp.JSLXwwftml/RandomAccess.lean:149:4: error: linarith failed to find a contradiction
+case h1.h
+M L e S : ℝ
+hM : 0 < M
+hL : 0 ≤ L
+he : S = M * (1 - 2 * e)
+hb : S ≤ √(2 * M * L)
+h1 : √(2 * M * L) ^ 2 = 2 * M * L
+h2 : √(L / (2 * M)) ^ 2 = L / (2 * M)
+hn1 : 0 ≤ √(2 * M * L)
+hn2 : 0 ≤ √(L / (2 * M))
+hc : L / (2 * M) * (2 * M) = L
+a✝ : √(2 * M * L) < 2 * M * √(L / (2 * M))
+⊢ False
+failed
+'EvidenceRAC.bit_score_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.score_error_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.spin_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.codeword_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.codeword_mgf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.selected_mgf_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EvidenceRAC.jensen_average_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.average_const_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.selected_log_mgf' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EvidenceRAC.subgaussian_selection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvidenceRAC.random_access_score_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'EvidenceRAC.error_from_correlation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Exit RandomAccess: 1

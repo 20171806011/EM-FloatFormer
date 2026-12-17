@@ -1,0 +1,199 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+Attempting to download 48 file(s) from leanprover-community/mathlib4 cache
+Downloaded: 1 file(s) [attempted 1/48 = 2%, 1 KB/s]Downloaded: 2 file(s) [attempted 2/48 = 4%, 22 KB/s]Downloaded: 3 file(s) [attempted 3/48 = 6%, 14 KB/s]Downloaded: 8 file(s) [attempted 8/48 = 16%, 37 KB/s]Downloaded: 13 file(s) [attempted 13/48 = 27%, 204 KB/s]Downloaded: 17 file(s) [attempted 17/48 = 35%, 459 KB/s]Downloaded: 22 file(s) [attempted 22/48 = 45%, 278 KB/s]Downloaded: 26 file(s) [attempted 26/48 = 54%, 293 KB/s]Downloaded: 33 file(s) [attempted 33/48 = 68%, 69 KB/s]Downloaded: 35 file(s) [attempted 35/48 = 72%, 58 KB/s]Downloaded: 38 file(s) [attempted 38/48 = 79%, 18 KB/s]Downloaded: 42 file(s) [attempted 42/48 = 87%, 173 KB/s]Downloaded: 44 file(s) [attempted 44/48 = 91%, 139 KB/s]Downloaded: 48 file(s) [attempted 48/48 = 100%, 139 KB/s]
+Decompressing 3132 file(s)
+Unpacked in 278 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.arEVoegfcH/Curvature.olean
+
+=== AField.lean ===
+/tmp/tmp.arEVoegfcH/AField.lean:14:50: error: Function expected at
+  Basis
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+/tmp/tmp.arEVoegfcH/AField.lean:15:52: error: unsolved goals
+x✝ : Sort u_3
+Basis : x✝
+ι : Type u_1
+E : Type u_2
+inst✝³ : Fintype ι
+inst✝² : DecidableEq ι
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+b : sorry
+x : E
+⊢ ‖x - ∑ i, ↑⌊?m.17⌋ • sorry‖ ≤ ∑ i, ‖?m.44‖
+/tmp/tmp.arEVoegfcH/AField.lean:33:15: error: failed to synthesize
+  Norm (mixedEmbedding.mixedSpace K)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.arEVoegfcH/AField.lean:34:11: error: failed to synthesize
+  Norm (mixedEmbedding.mixedSpace K)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.arEVoegfcH/AField.lean:75:10: error: unexpected token 'in'; expected ','
+/tmp/tmp.arEVoegfcH/AField.lean:121:55: error: No goals to be solved
+/tmp/tmp.arEVoegfcH/AField.lean:151:14: error(lean.unknownIdentifier): Unknown constant `AlgebraicCache.basis_cover_bound`
+'AlgebraicCache.integer_cover' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AlgebraicCache.principal_quotient_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.principal_quotient_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.integer_norm_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.arEVoegfcH/AField.lean:156:14: error(lean.unknownIdentifier): Unknown constant `AlgebraicCache.real_place_gap`
+'AlgebraicCache.finite_embedding_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.complex_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.principal_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.external_scale_error' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AlgebraicCache.weighted_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.asymmetric_integrality' depends on axioms: [propext, Quot.sound]
+'AlgebraicCache.universal_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlgebraicCache.critical_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Cubic.lean ===
+/tmp/tmp.arEVoegfcH/Cubic.lean:57:60: error: failed to synthesize
+  OfNat (Type ?u.7737) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type ?u.7737
+due to the absence of the instance above
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/tmp/tmp.arEVoegfcH/Cubic.lean:57:63: error: Function expected at
+  nternalSq
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  a
+/tmp/tmp.arEVoegfcH/Cubic.lean:80:37: error(lean.unknownIdentifier): Unknown identifier `internal_nonzero`
+/tmp/tmp.arEVoegfcH/Cubic.lean:82:42: error(lean.unknownIdentifier): Unknown identifier `internal_nonzero`
+/tmp/tmp.arEVoegfcH/Cubic.lean:75:74: error: unsolved goals
+a b c : ℤ
+M : ℝ
+hM : 0 < M
+hv : value a b c ≠ 0
+hc : internalSq a b c ≤ M
+hN : a ^ 3 + 2 * b ^ 3 + 4 * c ^ 3 - 6 * a * b * c ≠ 0
+hn : 1 ≤ |value a b c| * |internalSq a b c|
+⊢ 1 / M ≤ |value a b c|
+/tmp/tmp.arEVoegfcH/Cubic.lean:120:49: warning: unused variable `hr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CubicAddress.alpha_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.alpha_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.alpha_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.complex_pair_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+/tmp/tmp.arEVoegfcH/Cubic.lean:131:14: error(lean.unknownIdentifier): Unknown constant `CubicAddress.internal_nonzero`
+'CubicAddress.cubic_gap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CubicAddress.rounding_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.complex_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.projection_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.norm_pair_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.scaled_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicAddress.guard' depends on axioms: [propext, Classical.choice, Quot.sound]

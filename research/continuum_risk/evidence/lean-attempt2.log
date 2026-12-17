@@ -1,0 +1,320 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 69 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.NeZKK5aL0j/Curvature.olean
+
+=== Escape.lean ===
+/tmp/tmp.NeZKK5aL0j/Escape.lean:16:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.NeZKK5aL0j/Escape.lean:31:22: error: unexpected token '|'; expected ')'
+/tmp/tmp.NeZKK5aL0j/Escape.lean:44:4: error: linarith failed to find a contradiction
+case h
+z zq u uq t Δ : ℝ
+ht : t ∈ Set.Icc 0 1
+hz : |zq - z| ≤ Δ / 2
+hu : |uq - u| ≤ Δ / 2
+hi : zq - t * uq - (z - t * u) = zq - z - t * (uq - u)
+hΔ : 0 ≤ Δ / 2
+a✝ : Δ / 2 < t * |uq - u|
+⊢ False
+failed
+'ContinuumRisk.branch_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.branch_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.zero_action_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.nearest_branch' does not depend on any axioms
+'ContinuumRisk.target_quantized' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+=== GaussianPair.lean ===
+/tmp/tmp.NeZKK5aL0j/GaussianPair.lean:35:4: error: linarith failed to find a contradiction
+case h
+m y σ : ℝ
+hσ : 0 < σ
+hy : |y - m| ≤ 4 * σ
+hn : √(2 * Real.pi * σ ^ 2) = σ * √(2 * Real.pi)
+a✝ : -(y - m) ^ 2 < -8 * (2 * σ ^ 2)
+⊢ False
+failed
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.NeZKK5aL0j/GaussianPair.lean:77:49: error: unsolved goals
+g : ℝ → ℝ
+m m' σ T T' : ℝ
+hσ : 0 < σ
+hmean : |m' - m| ≤ 3 * σ
+hf : Integrable (fun y => gaussianPDFReal m ⟨σ ^ 2, ⋯⟩ y * (g y - T) ^ 2) ℙ
+hf' : Integrable (fun y => gaussianPDFReal m' ⟨σ ^ 2, ⋯⟩ y * (g y - T') ^ 2) ℙ
+f : ℝ → ℝ := fun y => gaussianPDFReal m ⟨σ ^ 2, ⋯⟩ y * (g y - T) ^ 2 + gaussianPDFReal m' ⟨σ ^ 2, ⋯⟩ y * (g y - T') ^ 2
+hfi : Integrable f ℙ
+hn : ∀ (y : ℝ), 0 ≤ f y
+hi :
+  Real.exp (-8) / (σ * √(2 * Real.pi)) * (T' - T) ^ 2 / 2 * ℙ.real (Icc (m - σ) (m + σ)) ≤
+    ∫ (x : ℝ) in Icc (m - σ) (m + σ),
+      gaussianPDFReal m ⟨σ ^ 2, ⋯⟩ x * (g x - T) ^ 2 + gaussianPDFReal m' ⟨σ ^ 2, ⋯⟩ x * (g x - T') ^ 2
+⊢ (ENNReal.ofReal (σ * 2)).toReal = σ * 2
+/tmp/tmp.NeZKK5aL0j/GaussianPair.lean:78:39: warning: This simp argument is unused:
+  ENNReal.toReal_ofReal (by linarith : 0 ≤ m + σ - (m - σ))
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵e̵a̵s̵u̵r̵e̵.̵r̵e̵a̵l̵,̵R̵e̵a̵l̵.̵v̵o̵l̵u̵m̵e̵_̵I̵c̵c̵,̵E̵N̵N̵R̵e̵a̵l̵.̵t̵o̵R̵e̵a̵l̵_̵o̵f̵R̵e̵a̵l̵ ̵(̵b̵y̵ ̵l̵i̵n̵a̵r̵i̵t̵h̵ ̵:̵ ̵0̵≤̵m̵+̵σ̵-̵(̵m̵-̵σ̵)̵)̵]̵[̲M̲e̲a̲s̲u̲r̲e̲.̲r̲e̲a̲l̲,̲ ̲R̲e̲a̲l̲.̲v̲o̲l̲u̲m̲e̲_̲I̲c̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'ContinuumRisk.overlapConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.weighted_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_pointwise' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_integrated' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_gap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Geometry.lean ===
+/tmp/tmp.NeZKK5aL0j/Geometry.lean:22:43: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.NeZKK5aL0j/Geometry.lean:49:4: error: linarith failed to find a contradiction
+case h
+c dT dW dR ds a t h σ μ : ℝ
+hc : 2 ≤ c
+hc3 : c ≤ 3
+hσ : 0 ≤ σ
+hh : 0 < h
+ht : t ∈ Set.Icc 0 1
+hT : |dT| ≤ σ
+hW : |dW| ≤ σ
+hR : |dR| ≤ σ
+hs : |ds| ≤ h
+ha : |t - a| ≤ σ / h
+hid : c * μ = dT - dW + t * dR + (t - a) * c * ds
+hc0 : 0 < c
+hb : |(t - a) * c * ds| ≤ 3 * σ
+a✝ : σ < t * |dR|
+⊢ False
+failed
+/tmp/tmp.NeZKK5aL0j/Geometry.lean:71:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.NeZKK5aL0j/Geometry.lean:79:52: error: No goals to be solved
+/tmp/tmp.NeZKK5aL0j/Geometry.lean:92:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.NeZKK5aL0j/Geometry.lean:120:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  96 * (u / 2) * (u ^ 4) ^ 2
+in the target expression
+  β * κ * u ^ 6 ≤ (u ^ 4) ^ 2 * (96 * (u / 2))
+
+β κ R u : ℝ
+hu : 0 < u
+hκ : 0 < κ
+hl : κ * β * (u ^ 2) ^ 3 / (96 * (u / 2)) ≤ R
+hr : R ≤ (u ^ 4) ^ 2
+hden : 0 < 96 * (u / 2)
+hh : β * κ * u ^ 6 ≤ (u ^ 4) ^ 2 * (96 * (u / 2))
+hp : 0 < u ^ 6
+he : 96 * (u / 2) * (u ^ 4) ^ 2 = 48 * u ^ 3 * u ^ 6
+he' : κ * β * (u ^ 2) ^ 3 = β * κ * u ^ 6
+⊢ β * κ ≤ 48 * u ^ 3
+'ContinuumRisk.sensor_target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.local_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.sensor_close' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_target' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.rectangle_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.critical_crossing_mass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+=== PairBudget.lean ===
+/tmp/tmp.NeZKK5aL0j/PairBudget.lean:19:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : X × X), (f ∘ Prod.fst) a + (f ∘ Prod.snd) a ∂π
+in the target expression
+  ∫ (p : X × X), f p.1 + f p.2 ∂π ≤ 2 * ∫ (x : X), f x ∂P
+
+X : Type u_1
+inst✝ : MeasurableSpace X
+P : Measure X
+π : Measure (X × X)
+f : X → ℝ
+hleft : Measure.map Prod.fst π ≤ P
+hright : Measure.map Prod.snd π ≤ P
+hf : Integrable f P
+hn : ∀ (x : X), 0 ≤ f x
+hl : Integrable f (Measure.map Prod.fst π)
+hr : Integrable f (Measure.map Prod.snd π)
+hlf : Integrable (f ∘ Prod.fst) π
+hrf : Integrable (f ∘ Prod.snd) π
+⊢ ∫ (p : X × X), f p.1 + f p.2 ∂π ≤ 2 * ∫ (x : X), f x ∂P
+/tmp/tmp.NeZKK5aL0j/PairBudget.lean:41:5: warning: unused variable `hw`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.NeZKK5aL0j/PairBudget.lean:66:56: error: expected token
+/tmp/tmp.NeZKK5aL0j/PairBudget.lean:66:25: error: unsolved goals
+R : ℝ → ℝ
+B : ℝ
+hR : IntegrableOn R (Icc 0 1) volume
+hB : B < ∫ (t : ℝ) in Icc 0 1, R t
+hn : ¬∃ t ∈ Icc 0 1, B < R t
+hp : ∀ t ∈ Icc 0 1, R t ≤ B
+⊢ ¬1 = sorry ()
+/tmp/tmp.NeZKK5aL0j/PairBudget.lean:62:30: error: unsolved goals
+R : ℝ → ℝ
+B : ℝ
+hR : IntegrableOn R (Icc 0 1) volume
+hB : B < ∫ (t : ℝ) in Icc 0 1, R t
+hn : ¬∃ t ∈ Icc 0 1, B < R t
+hp : ∀ t ∈ Icc 0 1, R t ≤ B
+hi : MeasurableSet (Icc 0 1) → (∀ x ∈ Icc 0 1, R x ≤ B) → ∫ (x : ℝ) in Icc 0 1, R x ≤ ∫ (x : ℝ) in Icc 0 1, B
+⊢ False
+/tmp/tmp.NeZKK5aL0j/PairBudget.lean:72:43: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ContinuumRisk.pair_marginal_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_energy_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.finite_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.some_common_query' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== SharedAction.lean ===
+/tmp/tmp.NeZKK5aL0j/SharedAction.lean:53:18: error: linarith failed to find a contradiction
+case left.h
+v s a Z σ L : ℝ
+hv : v ∈ Set.Icc 0 L
+hs : s ∈ Set.Icc 0 L
+ha : a ∈ Set.Icc 0 1
+hσ : 0 ≤ σ
+hZ : |Z| ≤ 4
+hp : 0 ≤ a * s
+hup : a * s ≤ L
+hn : -4 ≤ Z ∧ Z ≤ 4
+a✝ : v - a * s + σ * Z < -L - 4 * σ
+⊢ False
+failed
+/tmp/tmp.NeZKK5aL0j/SharedAction.lean:53:18: error: linarith failed to find a contradiction
+case right.h
+v s a Z σ L : ℝ
+hv : v ∈ Set.Icc 0 L
+hs : s ∈ Set.Icc 0 L
+ha : a ∈ Set.Icc 0 1
+hσ : 0 ≤ σ
+hZ : |Z| ≤ 4
+hp : 0 ≤ a * s
+hup : a * s ≤ L
+hn : -4 ≤ Z ∧ Z ≤ 4
+a✝ : L + 4 * σ < v - a * s + σ * Z
+⊢ False
+failed
+/tmp/tmp.NeZKK5aL0j/SharedAction.lean:66:56: error: No goals to be solved
+'ContinuumRisk.endpoint_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.endpoint_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.nuisance_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.nuisance_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.bounded_observation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ContinuumRisk.shared_action_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.overlap_good_mass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

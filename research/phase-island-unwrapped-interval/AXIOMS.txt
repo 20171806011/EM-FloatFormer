@@ -1,0 +1,5 @@
+'PhaseInterval.common_read_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseInterval.midpoint_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseInterval.path_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseInterval.clipped_metric_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseInterval.unavoidable_radius' depends on axioms: [propext, Classical.choice, Quot.sound]

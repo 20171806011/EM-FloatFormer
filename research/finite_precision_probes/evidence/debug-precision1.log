@@ -1,0 +1,25 @@
+Try this:
+  ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/tmp/tmp.OOkkLOInJ7/Precision.lean:95:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FinitePrecision.cheb_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.cheb_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.cheb_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.cheb_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.series_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.dyadic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.approximate_then_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.cosine_average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.tail_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.full_integral_from_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.raw_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.engineering_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.machine_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.cheb_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.cheb_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePrecision.gaussian_polynomial_square_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,281 @@
+{
+  "rows": [
+    {
+      "r_power": 32,
+      "matrix": "u_scaled",
+      "G": [
+        [
+          0.5857864376269049,
+          0
+        ],
+        [
+          0,
+          0.41421356237309515
+        ]
+      ],
+      "period_ratio": 1.0,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 129,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        21.17356969911776,
+        25.558759565731048,
+        29.94394943234434,
+        24.806379931782338
+      ]
+    },
+    {
+      "r_power": 32,
+      "matrix": "rotation",
+      "G": [
+        [
+          0.9323273456060345,
+          -0.361615431964962
+        ],
+        [
+          0.361615431964962,
+          0.9323273456060345
+        ]
+      ],
+      "period_ratio": 1.0,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 244,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        4.485184897259217,
+        8.024509037602966,
+        7.0786482806874975,
+        7.417257018388971
+      ]
+    },
+    {
+      "r_power": 32,
+      "matrix": "varying_shear",
+      "G": [
+        [
+          1,
+          0.1767766952966369
+        ],
+        [
+          0.41421356237309515,
+          1
+        ]
+      ],
+      "period_ratio": 1.31,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 186,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        10.283912674572457,
+        11.136177712910703,
+        11.988442751248948,
+        10.989952149804711
+      ]
+    },
+    {
+      "r_power": 32,
+      "matrix": "varying_rotation",
+      "G": [
+        [
+          0.984415647742286,
+          -0.17585742088446438
+        ],
+        [
+          0.17585742088446438,
+          0.984415647742286
+        ]
+      ],
+      "period_ratio": 1.176776695296637,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 270,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        2.56677708815734,
+        5.014350643100844,
+        2.181192998141689,
+        6.248910754643093
+      ]
+    },
+    {
+      "r_power": 48,
+      "matrix": "u_scaled",
+      "G": [
+        [
+          0.5857864376269049,
+          0
+        ],
+        [
+          0,
+          0.41421356237309515
+        ]
+      ],
+      "period_ratio": 1.0,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 1744,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        21.05672627806944,
+        1.806381535480425,
+        29.778707881623728,
+        12.334744674515127
+      ]
+    },
+    {
+      "r_power": 48,
+      "matrix": "rotation",
+      "G": [
+        [
+          0.9323273456060345,
+          -0.361615431964962
+        ],
+        [
+          0.361615431964962,
+          0.9323273456060345
+        ]
+      ],
+      "period_ratio": 1.0,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 3254,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        0.48554350188564077,
+        0.24277175094281087,
+        0.48554350188562173,
+        0.08570179368537041
+      ]
+    },
+    {
+      "r_power": 48,
+      "matrix": "varying_shear",
+      "G": [
+        [
+          1,
+          0.14433756729740643
+        ],
+        [
+          0.41421356237309515,
+          1
+        ]
+      ],
+      "period_ratio": 1.31,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 2596,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        0.7161571507416079,
+        0.33227433653937205,
+        0.8836929002876274,
+        0.231478583307987
+      ]
+    },
+    {
+      "r_power": 48,
+      "matrix": "varying_rotation",
+      "G": [
+        [
+          0.989601405270071,
+          -0.14383691698413417
+        ],
+        [
+          0.14383691698413417,
+          0.989601405270071
+        ]
+      ],
+      "period_ratio": 1.1443375672974065,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 3686,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        0.024835752517516397,
+        0.3501750129569088,
+        0.22519877836279048,
+        0.5596840280603858
+      ]
+    },
+    {
+      "r_power": 64,
+      "matrix": "u_scaled",
+      "G": [
+        [
+          0.5857864376269049,
+          0
+        ],
+        [
+          0,
+          0.41421356237309515
+        ]
+      ],
+      "period_ratio": 1.0,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 16310,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        20.984425617117424,
+        0.12793479097728336,
+        29.676459306336827,
+        12.292391927897683
+      ]
+    },
+    {
+      "r_power": 64,
+      "matrix": "rotation",
+      "G": [
+        [
+          0.9323273456060345,
+          -0.361615431964962
+        ],
+        [
+          0.361615431964962,
+          0.9323273456060345
+        ]
+      ],
+      "period_ratio": 1.0,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 16640,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        0.060682619145373914,
+        0.030341309572703576,
+        0.06068261914540715,
+        0.08540752684415238
+      ]
+    },
+    {
+      "r_power": 64,
+      "matrix": "varying_shear",
+      "G": [
+        [
+          1,
+          0.125
+        ],
+        [
+          0.41421356237309515,
+          1
+        ]
+      ],
+      "period_ratio": 1.31,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 16640,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        0.08102252830982126,
+        0.02178084415715936,
+        0.13038385197427801,
+        0.002421803628611475
+      ]
+    },
+    {
+      "r_power": 64,
+      "matrix": "varying_rotation",
+      "G": [
+        [
+          0.992197667229329,
+          -0.12467473338522769
+        ],
+        [
+          0.12467473338522769,
+          0.992197667229329
+        ]
+      ],
+      "period_ratio": 1.125,
+      "enumerated_alias_box": 64,
+      "strictly_source_feasible_aliases": 16640,
+      "minimum_nonzero_target_shift_over_sigmaU": [
+        0.12764594109444047,
+        0.012285315183483319,
+        0.07191325652650944,
+        0.0810327216598335
+      ]
+    }
+  ],
+  "scope": "bounded exact-period translations evaluated numerically; strict source-interior filter; no complete action search, decoder risk, positive-mass lower bound or universal family exclusion"
+}

@@ -1,0 +1,45 @@
+{
+  "baseline": "26ad918a6271e9748bd0c623c00ce19a00f9e77a",
+  "first_stage": "d990eb376e45fe096c40c8fbcaa8180dea787523",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/joint_cache_degree/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "total_axiom_outputs": 133,
+  "new_declarations": 41,
+  "inherited": 92,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_sha256": {
+    "research/joint_cache_degree/JointDegree.lean": "f0609a285bcfe2fa2e302f9bc9027c4672a95b88ac3693c382e1d7f191b3ef63",
+    "research/joint_cache_degree/TiltedCapacity.lean": "0e50ca98fd020f9cddacfbd0d8df73823618fd623ff75fb3a42c66b98de3e50f",
+    "research/joint_cache_degree/UniversalDegree.lean": "81d2ed958e2cb11ca81235cfce4b0ad7748ecc1fee3abef4e54284a402542dc7",
+    "research/joint_cache_degree/check.sh": "14c4e5bf8ee41a6d82cdb1bb1b7f4c9fb277310c8dbcc4d2b4b0e1b43112a942",
+    "research/joint_cache_degree/check_joint_reader.py": "75f2b81d407cde1f03e9437066d08484edd56b3c3b70ba3f81aec6d8d902a24e",
+    "research/joint_cache_degree/check_spectral_tail.py": "2dd358412964e709786e3c2cc4f3f44468ca4185488178a25f0fa1f83ffa3ecb"
+  },
+  "olean_sha256": {
+    "Curvature.olean": "5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6",
+    "QuadraticGaussian.olean": "27ffeeb75bc10f3087ede51f90202166fd4760f303d3eda4fb9d0e9d4bc33e5e",
+    "QuadraticCapacity.olean": "56f0fc73155a6af39a07c7047f2d77b564d483487004c7eb7cfa62eee6582497",
+    "DegreeCost.olean": "a320232d2c1d92765bdea89607691d8fd053f0c7b23547f8c180e57c6ceb394c",
+    "GaussianApproximation.olean": "6803b513007c19a8f21e583e645b6839e449e3b65f74f48a936abcb1a5760fb2",
+    "AddressUpper.olean": "ecbacdfdc72e233f3db44e6f7e3642726834b25395a50774311b8273c7a596f4",
+    "OrbitLower.olean": "2acb3e023cfb12c2ad8d0c420cfea439a377bab84d10fb658edacd6ffa771c4e",
+    "JointDegree.olean": "9a08a08c7087734ccfdd4cdeb51d26af0ec0f37eca2bccd7ac3556e274d5a426",
+    "TiltedCapacity.olean": "0d909f1977ef92f2bc951bf12e868fc465df98541a5afd4bbe19d712dca6c715",
+    "UniversalDegree.olean": "13ba8e92315b1e6c44acafd142809df8ef208c30615f5e19966d3a4650e5f2a4"
+  },
+  "rejected_attempts": [
+    "attempt1.log",
+    "tilted-attempt1.log",
+    "universal-attempt1.log",
+    "universal-attempt2.log",
+    "universal-attempt3.log"
+  ],
+  "full_theorem_end_to_end_lean": false
+}

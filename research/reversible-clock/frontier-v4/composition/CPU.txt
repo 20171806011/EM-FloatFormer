@@ -1,0 +1,4 @@
+all-state price integer-oracle serialization cases: 336
+temporary weight 1 mixed/serial minima peak 4 4 witness midpoints doubled [1, 3, 3, 3, 5, 5, 5, 7] [1, 3, 3, 3, 5, 7, 7, 7]
+temporary weight 2 mixed/serial minima peak 4 5 witness midpoints doubled [2, 4, 4, 5, 5, 6, 7, 7] [2, 3, 4, 5, 6, 7, 8, 9]
+six-site unit witness full state oracles / strict gap: 24

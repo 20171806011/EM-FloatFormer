@@ -1,0 +1,7 @@
+N=21,D=25/2: low_ratio_installed_penalty 5/8
+smaller scaled deadline 121/10: A lower minus B upper exceeds 164892291669/1000000000000
+rho=999/1000: uniform full A beats all smaller capacities by at least 26837/32800
+exact BFS, fully charged boundary tests 21
+c=2.5, rho=0.05: provisioned fraction (decimal smoke) 0.969790816306
+c=2.5, rho=0.999: provisioned fraction (decimal smoke) 1.000000000000
+independent decimal minimizations 23

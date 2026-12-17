@@ -1,0 +1,13 @@
+a16f6e6ee58db81d6ed9eefe3a81b1fb295f9cd9	refs/heads/main
+351a81fa0d52368e49cdbe429cf47b0cb2b4d0f4	refs/heads/research/phase2-a2-curvature-gaussian
+c5c94e8264a34f6fa885c315123a34efd2ef3df3	refs/heads/research/phase2-algebraic-query-fields
+c1cac030e44977b923accfd86cb7fd83c2b573c2	refs/heads/research/phase2-cache-observation-computation
+e25b65b0d7ef6ad8fb277a0178f993a153f079dd	refs/heads/research/phase2-continuum-risk
+f761f5c8e0ecb15fd78fe7bd715b94434355c1f5	refs/heads/research/phase2-four-query-repair-cost
+3637bf1bb6d3f6bf412e171023f99cbec2c6d4ff	refs/heads/research/phase2-four-query-rigidity
+acf03eacdabb4c5337b425031281f5820259e715	refs/heads/research/phase2-liouville-clusters
+97017ee62ab93e4910fa0b2fc934fc60224d752f	refs/heads/research/phase2-noisy-index
+5396999567076eea25ea9a7e5d99c20fbb5f5cf9	refs/heads/research/phase2-one-read-continuum
+2851c353784853215a826609f4ba44516aa5a640	refs/heads/research/phase2-redesigned-addresses
+fa76ca6b2f8dceac4d497c18bcf35fd5ef7f9e22	refs/heads/research/phase2-sensor-bin-certificates
+71fca9910c2b3f2a334958a638591d076bc7ae4e	refs/heads/research/phase2-transcendental-query

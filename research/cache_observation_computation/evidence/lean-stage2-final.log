@@ -1,0 +1,188 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 2290 file(s)
+Unpacked in 52 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.lf4UbbIBlK/Curvature.olean
+
+=== CellExperiment.lean ===
+'CellExperiment.seed_pairwise' depends on axioms: [propext, Quot.sound]
+'CellExperiment.seed_no_common' depends on axioms: [propext, Quot.sound]
+'CellExperiment.seed_one_bit' depends on axioms: [propext]
+'CellExperiment.circle_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellExperiment.circle_common_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellExperiment.circle_collision_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellExperiment.circle_positive_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellExperiment.circle_negative_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CellExperiment.indistinguishable_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+53ee430c2e7540129740816fca133ad21f002afd6637fa8f481c9a940e09adc0  /tmp/tmp.lf4UbbIBlK/CellExperiment.olean
+
+=== FeedbackComputation.lean ===
+/tmp/tmp.lf4UbbIBlK/FeedbackComputation.lean:15:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.lf4UbbIBlK/FeedbackComputation.lean:23:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.lf4UbbIBlK/FeedbackComputation.lean:26:5: warning: unused variable `hα`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FeedbackComputation.silu_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.supplied_gain_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.finite_gate_not_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.phasor_linear_filter_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.affine_product_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.affine_product_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.identical_probe_feedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.opposite_update_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.no_common_strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.separating_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeedbackComputation.transported_cache_necessary' does not depend on any axioms
+'FeedbackComputation.prior_variance_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+43c687614f32229cb06ca330a07aafbfe0399e1ea0cd2f585bea6bc64120027a  /tmp/tmp.lf4UbbIBlK/FeedbackComputation.olean
+
+=== JointNoiseCurvature.lean ===
+/tmp/tmp.lf4UbbIBlK/JointNoiseCurvature.lean:50:5: warning: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.lf4UbbIBlK/JointNoiseCurvature.lean:113:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.lf4UbbIBlK/JointNoiseCurvature.lean:116:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JointNoiseCurvature.observation_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.endpoint_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.actual_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.transfer_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.gap_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.sqrt_gap_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.seven_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointNoiseCurvature.alias_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+61825f40f816f4e51644855a3cf013fdb2ad48def4d5e3c133f7d82a13a36adb  /tmp/tmp.lf4UbbIBlK/JointNoiseCurvature.olean
+
+=== TwoReads.lean ===
+/tmp/tmp.lf4UbbIBlK/TwoReads.lean:42:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.lf4UbbIBlK/TwoReads.lean:42:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'TwoReads.endpoint_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.same_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.lattice_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.nearest_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.guard_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.decoder_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.good_bad_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.bounded_gain_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.information_budget_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.three_quarters_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.noisy_encoder_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.noisy_encoder_floor_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5ad1a99107f494faab78cb3e5c1e6772a9976a158e46b51d7a009a4614b93e5  /tmp/tmp.lf4UbbIBlK/TwoReads.olean

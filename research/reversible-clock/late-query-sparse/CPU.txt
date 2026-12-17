@@ -1,0 +1,3 @@
+16 exact rational-product comparisons; minimizers are OR and NOR
+OR worst loss = 0.121002838624
+Uniform coordinate seed worst loss = 0.168645033309

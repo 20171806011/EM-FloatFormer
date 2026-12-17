@@ -1,0 +1,35 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "precision": 100,
+  "seed": 2026112906,
+  "rows": [
+    {
+      "r_power": 20,
+      "extra_label_choices": 2,
+      "extra_fixed_bits": 1,
+      "one_read_checks": 2400,
+      "two_read_checks": 6000,
+      "largest_one_read_error_over_r": "0.249950879488290332361006768277131880837601509184288065514548941515582535370711694497684313649184768",
+      "largest_two_read_error_over_r": "0.249950879488290332361006768277131880837601509184288065514548941515582535370711694497684313648136192"
+    },
+    {
+      "r_power": 80,
+      "extra_label_choices": 33719,
+      "extra_fixed_bits": 16,
+      "one_read_checks": 2400,
+      "two_read_checks": 6000,
+      "largest_one_read_error_over_r": "0.2491764867128269614009636412820042736254005446333591828985411684888105583977665043806642650631634944",
+      "largest_two_read_error_over_r": "0.2491764867128269614009636412820042736254005446333591828985411684888105583977665043806642650631634944"
+    },
+    {
+      "r_power": 120,
+      "extra_label_choices": 28499685,
+      "extra_fixed_bits": 25,
+      "one_read_checks": 2400,
+      "two_read_checks": 6000,
+      "largest_one_read_error_over_r": "0.249997492606104582564115337927552874074500169753989976021925853307910903552015791228822211323232256",
+      "largest_two_read_error_over_r": "0.2499974926061045825641153379275528740745001697539899760219258531749881039735242039384415052951977984"
+    }
+  ],
+  "scope": "finite explicit decoder checks including all guard corners; no optimality inference"
+}

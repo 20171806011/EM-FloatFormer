@@ -1,0 +1,37 @@
+{
+  "status": "DIAGNOSTIC_COMPLETED",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seed": 2026112909,
+  "N": 1024,
+  "m": 10,
+  "tau": 1.0,
+  "delta": 0.1,
+  "repetitions_per_level": 10,
+  "probes_each": 100,
+  "global_patch_index_bits": 10,
+  "dictionary": "ONLY internal binary-tree nodes; -1 left, +1 right, 0 outside",
+  "exact_small_and_random_designs_checked": 33006,
+  "chosen_noiseless_transcript_count": 201,
+  "noiseless_bayes_risk": "823/1024",
+  "all_preselected_noisy_lower_bound": "823/1024",
+  "adaptive_gaussian_union_error_bound": 0.06737946999085467,
+  "adaptive_patch_risk_upper": 0.2,
+  "trials": 4000,
+  "actual_probe_calls": 800000,
+  "adaptive": {
+    "mean": 0.018,
+    "standard_error": 0.0029868428662346625
+  },
+  "preselected_MAP_m_bit_patch": {
+    "mean": 1.98,
+    "standard_error": 0.0031468199215882574
+  },
+  "preselected_relaxed_posterior_oracle": {
+    "mean": 0.9987059508870441,
+    "standard_error": 5.4501797212478424e-05
+  },
+  "query_risk_identity": "For independent X uniform on [-sqrt(3),sqrt(3)]^N, E[(dot(w-e_theta,X))^2]=sum_j(w_j-e_theta_j)^2.",
+  "scope": "All-design lower is written proof; exhaustive checks are finite regressions. Noisy runs are Monte Carlo with reported SE. Relaxed posterior oracle gets MORE storage than the m-bit patch, so its lower bound remains valid under the actual budget.",
+  "elapsed_seconds": 6.801198933004343
+}

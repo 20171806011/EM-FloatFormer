@@ -1,0 +1,1 @@
+8778 point pairs; 89712 proper-subfamily color checks; 53108 private support masks; 2401 exact weighted bounds

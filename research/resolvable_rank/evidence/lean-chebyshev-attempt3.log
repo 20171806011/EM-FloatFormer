@@ -1,0 +1,23 @@
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:153:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:153:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:152:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.cBMidaNio9/Chebyshev.lean:177:56: error: not a positivity goal
+'ResolvableChebyshev.action_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.cosine_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_cross_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_dct_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.frame_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.tensor_energy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ResolvableChebyshev.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.alias_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.finite_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

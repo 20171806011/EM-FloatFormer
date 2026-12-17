@@ -1,0 +1,58 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "decimal_precision": 110,
+  "original_query_t": 0,
+  "original_action_a": 0,
+  "message": "one shared message for union of two boxes",
+  "sigma": "0.0009765625",
+  "r": "9.5367431640625E-7",
+  "d": "0.00000762939453125",
+  "source_s_interval": [
+    "0.2",
+    "0.3"
+  ],
+  "actual_total_source_mass": "6.0005127058847756052894168400036588500260942907127163656318165380673015478325036704096795473749368893345810739E-13",
+  "fixed_bin_deficit": 0,
+  "conditional_analytic_risk_lower_bound_numeric": "7.5261123208446968619650135993901311524644316403841656910907057741840163568004059496147018303402254845394151562E-7",
+  "within_cluster_z_variance": "7.4014868308343769361575444539388020833333333333333333333333333333333333333333333333333333333333333333333333333E-17",
+  "boxes": [
+    {
+      "sensor_bin": 255,
+      "target_bin_lo": 52428,
+      "target_bin_hi": 52428,
+      "mass": "2.9995238684957733858543996056915243009184331960121848330994480859461774946227348655137282140572586300123792595E-13",
+      "vlo": "0.249725341796875",
+      "vhi": "0.249786376953125",
+      "zlo": "0.39999998509883880615234375",
+      "zhi": "0.40000001490116119384765625"
+    },
+    {
+      "sensor_bin": 256,
+      "target_bin_lo": 78643,
+      "target_bin_hi": 78643,
+      "mass": "3.0009888373890022194350172343121345491076610947005315325323684521211240532097688048959513333176782593222018144E-13",
+      "vlo": "0.250213623046875",
+      "vhi": "0.250274658203125",
+      "zlo": "0.59999998509883880615234375",
+      "zhi": "0.60000001490116119384765625"
+    }
+  ],
+  "quadrature": [
+    {
+      "nodes": 64,
+      "conditional_between_cluster_bayes_risk": 0.00941072097056517,
+      "posterior_reader_risk": 0.009410720970565167,
+      "quadrature_abs_error": 8.706453683490037e-15,
+      "omitted_gaussian_tail_bound": 3.0493790214981404e-30
+    },
+    {
+      "nodes": 96,
+      "conditional_between_cluster_bayes_risk": 0.009410720970565174,
+      "posterior_reader_risk": 0.009410720970565167,
+      "quadrature_abs_error": 8.706494275724237e-15,
+      "omitted_gaussian_tail_bound": 3.0493790214981404e-30
+    }
+  ],
+  "scope": "conditional positive-volume counterexample; no all-source rate claim; quadrature is not proof"
+}

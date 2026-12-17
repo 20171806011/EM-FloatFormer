@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "arithmetic": "fractions.Fraction, exact rational",
+  "cases": 252,
+  "degree_cases": [
+    {
+      "degree": 0,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    },
+    {
+      "degree": 1,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    },
+    {
+      "degree": 2,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    },
+    {
+      "degree": 3,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    },
+    {
+      "degree": 4,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    },
+    {
+      "degree": 8,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    },
+    {
+      "degree": 16,
+      "cases": 36,
+      "exact_rational_identities": true,
+      "residual_nonnegative": true
+    }
+  ],
+  "cubic_shortcut_counterexamples": [
+    {
+      "sigma": "1/16",
+      "mean_gap": "1/16",
+      "both_endpoint_slopes": "0"
+    },
+    {
+      "sigma": "1/1048576",
+      "mean_gap": "1/16",
+      "both_endpoint_slopes": "0"
+    }
+  ],
+  "necessary_degree_scaling": [
+    {
+      "degree_exponent": "0",
+      "product_exponent": "1/8"
+    },
+    {
+      "degree_exponent": "1/16",
+      "product_exponent": "1/16"
+    },
+    {
+      "degree_exponent": "1/8",
+      "product_exponent": "0"
+    },
+    {
+      "degree_exponent": "1/4",
+      "product_exponent": "-1/8"
+    }
+  ],
+  "scope": "Finite polynomial/Gaussian-moment diagnostics only; no new full-source upper bound, fitted slope, or degree sufficiency claim."
+}

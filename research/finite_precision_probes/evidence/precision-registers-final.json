@@ -1,0 +1,750 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "mpmath": "1.3.0",
+  "arithmetic": "numpy longdouble",
+  "dps": 80,
+  "certificate": {
+    "bits": 14,
+    "n": 32768,
+    "degree_cap": 32767,
+    "coefficient_fraction_bits": 36,
+    "coefficient_signed_bits": 44,
+    "frequency_upper": 1280,
+    "amplitude_upper": 45,
+    "interpolation_lhs_sha256": "53c924d074997361a14b31a382e13698a0f39d690f9fa387be4c9b29190e0391",
+    "interpolation_rhs_sha256": "a2b3f3aa84357b764bdd972e5b5a238e0e03b0afda3d4b910fe4d8289f55c13b",
+    "interpolation_lhs_bits": 436575,
+    "interpolation_rhs_bits": 444255,
+    "moment_check": [
+      131068,
+      147456
+    ],
+    "gaussian_tail_power2_exponent": 401408,
+    "tail_lhs_bits": 162,
+    "machine_fraction_bits": 73,
+    "machine_integer_allowance": 39,
+    "machine_word_bits": 128,
+    "machine_product_bits": 256,
+    "raw_uniform_risk_over_r2": "21/64",
+    "engineering_uniform_risk_over_r2": "21/32 + 1/8192 + 1/64 < 1"
+  },
+  "rows": [
+    {
+      "case": 0,
+      "source": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "0.0",
+      "message": {
+        "anchor": 0,
+        "w_index": 266,
+        "residue_a": 0,
+        "residue_b": 24185
+      },
+      "degree": 1481,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "a083978c5764b329f772431e22e5096fd30e797b5700a0400884df095522ae2e",
+      "full_gaussian_risk_over_r2": "1.5981761405838470854687588352e-12",
+      "hermite_energies": 1482,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "0.000001430511474609375",
+          "machine_difference_over_r": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "0.000004285336362677614294906",
+          "machine_difference_over_r": "4.083498165447051320165e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 143
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "0.000001935206614500523311583",
+          "machine_difference_over_r": "9.244576654898040554315e-19",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 143
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 1,
+      "source": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "0.5",
+      "message": {
+        "anchor": 0,
+        "w_index": 266,
+        "residue_a": 0,
+        "residue_b": 24185
+      },
+      "degree": 2943,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "410e4bee89613bcbf09d95a08fe9a48d4d7427e7910e2ba3de5748f104167c0f",
+      "full_gaussian_risk_over_r2": "0.01400883690003276866951053312",
+      "hermite_energies": 2944,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.118360996246337890625",
+          "machine_difference_over_r": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 77,
+          "max_product_bits": 0
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.1183549511404183990349",
+          "machine_difference_over_r": "1.214195682124782200101e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 77,
+          "max_product_bits": 143
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.1183501937444167837261",
+          "machine_difference_over_r": "2.508484410803613877031e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 77,
+          "max_product_bits": 143
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 150
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 77,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 77,
+          "max_product_bits": 150
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 2,
+      "source": [
+        "0",
+        "0",
+        "0"
+      ],
+      "query": "1.0",
+      "message": {
+        "anchor": 0,
+        "w_index": 266,
+        "residue_a": 0,
+        "residue_b": 24185
+      },
+      "degree": 1481,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "5f7d519c7927a9f718952ea7d0f7628ea9894857223dc080f19900b736ec76c6",
+      "full_gaussian_risk_over_r2": "0.05603286607287615529573941248",
+      "hermite_energies": 1482,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.23671245574951171875",
+          "machine_difference_over_r": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.2367119494762726223283",
+          "machine_difference_over_r": "2.535170934897736858262e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 143
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.2367104266636461537641",
+          "machine_difference_over_r": "3.093873784648409186767e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 143
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 3,
+      "source": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "0.0",
+      "message": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "degree": 2053,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "789b9d5156a6e379c7bdfcfb22405beed5853ea1bd9024a2a54d573f3605c49f",
+      "full_gaussian_risk_over_r2": "0.011090937317715435191472750592",
+      "hermite_energies": 2054,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.1053129572033718797727",
+          "machine_difference_over_r": "8.249784034984300791342e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 147
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.105311404143651840255",
+          "machine_difference_over_r": "6.298857883717370074657e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 147
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.1053145740023399581602",
+          "machine_difference_over_r": "1.279930067690785403719e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 147
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 4,
+      "source": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "0.5",
+      "message": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "degree": 4082,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "818ecd4a75e70b71ac8847c5adc972bd0a9bdb07a4908672e396b809b62aecd1",
+      "full_gaussian_risk_over_r2": "0.0082974726492484088954355712",
+      "hermite_energies": 4083,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.09108807969586275724673",
+          "machine_difference_over_r": "1.922065239184650621659e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 145
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.09109715117331310983616",
+          "machine_difference_over_r": "1.090144137434372156616e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 146
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.09109894504000914074351",
+          "machine_difference_over_r": "1.604740207993475398879e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 145
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 5,
+      "source": [
+        ".8",
+        ".6",
+        ".4"
+      ],
+      "query": "1.0",
+      "message": {
+        "anchor": 13,
+        "w_index": 150,
+        "residue_a": 26214,
+        "residue_b": 49172
+      },
+      "degree": 2050,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "3bf809bfb35ab5aa6f9fa83abd47324c0b5d099e7bb4200a435a75df550ab37b",
+      "full_gaussian_risk_over_r2": "0.005908854473211410557180051456",
+      "hermite_energies": 2051,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.07686828594519114469233",
+          "machine_difference_over_r": "3.0456164949742705146e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 145
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.07686871461304133436425",
+          "machine_difference_over_r": "1.066523575544650557631e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 144
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.07687368854047570502266",
+          "machine_difference_over_r": "1.158804995092582022836e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 145
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 6,
+      "source": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "0.0",
+      "message": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "degree": 2172,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "975052ccec2dfd2c73d38820e39bd72120f2504c810ca62e9118054e299971d9",
+      "full_gaussian_risk_over_r2": "0.00017658605081037919240551661568",
+      "hermite_energies": 2173,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.01328871953240067473829",
+          "machine_difference_over_r": "1.221849689364450082287e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 148
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.01328562166557109163276",
+          "machine_difference_over_r": "6.345787972391458960964e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 148
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.01328849923816422789557",
+          "machine_difference_over_r": "5.722312302052544765169e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 147
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 7,
+      "source": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "0.5",
+      "message": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "degree": 4322,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "7f9bb54f48a024b0e66aeb12e502b910eb37606acc25590b1da4d12337da54fe",
+      "full_gaussian_risk_over_r2": "0.011813700028977428363479089152",
+      "hermite_energies": 4323,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.1086950265499999179426",
+          "machine_difference_over_r": "2.728609257622331454521e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 147
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.1086930539826179725166",
+          "machine_difference_over_r": "1.072771177203309312837e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 147
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.1086893030017487135158",
+          "machine_difference_over_r": "8.713274531987714455996e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 146
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    },
+    {
+      "case": 8,
+      "source": [
+        "1",
+        "1",
+        "1"
+      ],
+      "query": "1.0",
+      "message": {
+        "anchor": 15,
+        "w_index": 133,
+        "residue_a": 65536,
+        "residue_b": 68481
+      },
+      "degree": 2169,
+      "coefficient_fraction_bits": 36,
+      "coefficient_hash": "fa69806fd197f13b1c49499477350dea5e887e82085d73785a9168a7f0515015",
+      "full_gaussian_risk_over_r2": "0.04165497197371485461944467456",
+      "hermite_energies": 2170,
+      "one_read_tests": [
+        {
+          "Z": "0.0",
+          "raw_error_over_r": "-0.2040958134762897658814",
+          "machine_difference_over_r": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "Z": "6.965651630622664",
+          "raw_error_over_r": "-0.2041016309798871495584",
+          "machine_difference_over_r": "5.782017590428580277419e-18",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 144
+        },
+        {
+          "Z": "-6.965651630622664",
+          "raw_error_over_r": "-0.2040944474628213103538",
+          "machine_difference_over_r": "1.304116189993204226356e-17",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 144
+        }
+      ],
+      "machine_extreme_tests": [
+        {
+          "y": "-9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        },
+        {
+          "y": "-8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "0.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 0
+        },
+        {
+          "y": "8.0",
+          "flag": "CENTRAL",
+          "max_intermediate_bits": 78,
+          "max_product_bits": 151
+        },
+        {
+          "y": "9.0",
+          "flag": "OUT_OF_RANGE",
+          "max_intermediate_bits": 0,
+          "max_product_bits": 0
+        }
+      ],
+      "omitted_polynomial_energies": 0
+    }
+  ],
+  "actual_observation_calls": 27,
+  "elapsed_seconds": 3.7130846040017786,
+  "scope": "Finite-point full Gaussian normalized-Hermite identity. All polynomial energies included; no noise cutoff. Floating/MP diagnostics are not interval risk certificates. Engineering fallback is explicitly a different reader."
+}

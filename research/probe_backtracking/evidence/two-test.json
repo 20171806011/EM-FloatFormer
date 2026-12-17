@@ -1,0 +1,435 @@
+{
+  "status": "PASS",
+  "baseline": "468a5379bf9cf2fbaa841360d5e42398ec82e0d2",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seed": 2026112911,
+  "all_state_history_geometry_checks": 97902,
+  "minimum_gaussian_good_step_probability": 0.9976611248188769,
+  "small_full_gaussian_CDF_propagations": [
+    {
+      "m": 1,
+      "theta": 0,
+      "R": 32,
+      "T": 8,
+      "bound": "214358881/2147483648",
+      "failure": 4.169836823637287e-10,
+      "expected_raw_calls": 255.99999999999997,
+      "final_support_states": 9
+    },
+    {
+      "m": 1,
+      "theta": 1,
+      "R": 32,
+      "T": 8,
+      "bound": "214358881/2147483648",
+      "failure": 4.1698368236373007e-10,
+      "expected_raw_calls": 255.99999999999997,
+      "final_support_states": 9
+    },
+    {
+      "m": 2,
+      "theta": 0,
+      "R": 32,
+      "T": 10,
+      "bound": "25937424601/274877906944",
+      "failure": 2.9199649447277192e-12,
+      "expected_raw_calls": 352.0751957512991,
+      "final_support_states": 21
+    },
+    {
+      "m": 2,
+      "theta": 1,
+      "R": 32,
+      "T": 10,
+      "bound": "25937424601/274877906944",
+      "failure": 2.91996494472774e-12,
+      "expected_raw_calls": 352.0751957512991,
+      "final_support_states": 21
+    },
+    {
+      "m": 2,
+      "theta": 2,
+      "R": 32,
+      "T": 10,
+      "bound": "25937424601/274877906944",
+      "failure": 2.9199649447277293e-12,
+      "expected_raw_calls": 352.07519575129913,
+      "final_support_states": 21
+    },
+    {
+      "m": 2,
+      "theta": 3,
+      "R": 32,
+      "T": 10,
+      "bound": "25937424601/274877906944",
+      "failure": 2.919964944727748e-12,
+      "expected_raw_calls": 352.07519575129913,
+      "final_support_states": 21
+    },
+    {
+      "m": 3,
+      "theta": 0,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429572e-11,
+      "expected_raw_calls": 448.1503915031036,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 1,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429643e-11,
+      "expected_raw_calls": 448.15039150310355,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 2,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429637e-11,
+      "expected_raw_calls": 448.1503915031036,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 3,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.05627902724297e-11,
+      "expected_raw_calls": 448.15039150310355,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 4,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429614e-11,
+      "expected_raw_calls": 448.1503915031036,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 5,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429672e-11,
+      "expected_raw_calls": 448.1503915031036,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 6,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429672e-11,
+      "expected_raw_calls": 448.1503915031036,
+      "final_support_states": 45
+    },
+    {
+      "m": 3,
+      "theta": 7,
+      "R": 32,
+      "T": 12,
+      "bound": "3138428376721/35184372088832",
+      "failure": 2.0562790272429734e-11,
+      "expected_raw_calls": 448.15039150310355,
+      "final_support_states": 45
+    }
+  ],
+  "stress_full_CDF": [
+    {
+      "failure": 0.08975121549791781,
+      "expected_raw_calls": 28.12451824509824,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791779,
+      "expected_raw_calls": 28.12451824509824,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791779,
+      "expected_raw_calls": 28.124518245098237,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791777,
+      "expected_raw_calls": 28.124518245098237,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791781,
+      "expected_raw_calls": 28.12451824509824,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791779,
+      "expected_raw_calls": 28.12451824509824,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791779,
+      "expected_raw_calls": 28.124518245098237,
+      "final_support_states": 93
+    },
+    {
+      "failure": 0.08975121549791777,
+      "expected_raw_calls": 28.124518245098237,
+      "final_support_states": 93
+    }
+  ],
+  "recovery": {
+    "guess": 0,
+    "reached": true,
+    "state": [
+      4,
+      2
+    ],
+    "first_leaf": [
+      2,
+      2
+    ],
+    "trace": [
+      {
+        "round": 1,
+        "before": [
+          1,
+          0
+        ],
+        "after": [
+          3,
+          0
+        ]
+      },
+      {
+        "round": 2,
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          6,
+          0
+        ]
+      },
+      {
+        "round": 3,
+        "before": [
+          6,
+          0
+        ],
+        "after": [
+          3,
+          0
+        ]
+      },
+      {
+        "round": 4,
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          1,
+          0
+        ]
+      },
+      {
+        "round": 5,
+        "before": [
+          1,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      {
+        "round": 6,
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          4,
+          0
+        ]
+      },
+      {
+        "round": 7,
+        "before": [
+          4,
+          0
+        ],
+        "after": [
+          4,
+          1
+        ]
+      },
+      {
+        "round": 8,
+        "before": [
+          4,
+          1
+        ],
+        "after": [
+          4,
+          2
+        ]
+      }
+    ],
+    "raw_calls": 320,
+    "probe_batches": [
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": 1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": 1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 3,
+        "mean": 0,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 3,
+        "mean": 0,
+        "observed_batch_mean": 0.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 2,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 2,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      },
+      {
+        "node": 2,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 32
+      }
+    ],
+    "scope": "Forced strict-margin regression, not random sampling. A neighborhood of every batch mean preserves this wrong-leaf/recovery event and has positive Gaussian probability."
+  },
+  "monte_carlo": [
+    {
+      "m": 10,
+      "delta": "1/10",
+      "tau": 1.0,
+      "R": 32,
+      "T": 25,
+      "max_raw_calls": 1600,
+      "certified_parameters": true,
+      "analytic_failure_bound": "108347059433883722041830251/1237940039285380274899124224",
+      "trials": 1000,
+      "certification_failures": 0,
+      "misidentifications": 0,
+      "observed_patch_loss": 0.0,
+      "actual_raw_calls": 1088736,
+      "recovered_after_wrong_first_leaf": 0,
+      "global_patch_index_bits": 10,
+      "extra_persistent_sample_bits": 0
+    },
+    {
+      "m": 40,
+      "delta": "1/1000",
+      "tau": 1.0,
+      "R": 32,
+      "T": 93,
+      "max_raw_calls": 5952,
+      "certified_parameters": true,
+      "analytic_failure_bound": "7071633096370052987228539828633738974356170631457211738505541698256245203345476712315048679844731/8749002899132047697490008908470485461412677723572849745703082425639811996797503692894052708092215296",
+      "trials": 1000,
+      "certification_failures": 0,
+      "misidentifications": 0,
+      "observed_patch_loss": 0.0,
+      "actual_raw_calls": 4226784,
+      "recovered_after_wrong_first_leaf": 0,
+      "global_patch_index_bits": 40,
+      "extra_persistent_sample_bits": 0
+    },
+    {
+      "m": 160,
+      "delta": "1/10",
+      "tau": 1.0,
+      "R": 32,
+      "T": 303,
+      "max_raw_calls": 19392,
+      "certified_parameters": true,
+      "analytic_failure_bound": "3483241635926760276239670296061783033856385373964443346380512727207030807448244020315627244532223540371618455651157976598330893796730564039193972812374440994792715667315064916696072753116546554132476003724628552320667084135787252303417928004684992625923335554734448200360162656232011377981776056433588143239686879331/48256457640483526790736996345261885416402018013988046254372920519692978755949818346967788625106125949665803400115206697318508323999832505432847356782135608177546840733663168278805472312472633443174306792848764674320699568611310171751523817932405366025164140823449795139392236379439950593039113881265164914919783530496",
+      "trials": 200,
+      "certification_failures": 0,
+      "misidentifications": 0,
+      "observed_patch_loss": 0.0,
+      "actual_raw_calls": 2959008,
+      "recovered_after_wrong_first_leaf": 0,
+      "global_patch_index_bits": 160,
+      "extra_persistent_sample_bits": 0
+    },
+    {
+      "m": 3,
+      "delta": "1/10",
+      "tau": 1.0,
+      "R": 1,
+      "T": 24,
+      "max_raw_calls": 48,
+      "certified_parameters": false,
+      "analytic_failure_bound": null,
+      "trials": 4000,
+      "certification_failures": 381,
+      "misidentifications": 328,
+      "observed_patch_loss": 0.164,
+      "actual_raw_calls": 112427,
+      "recovered_after_wrong_first_leaf": 600,
+      "global_patch_index_bits": 3,
+      "extra_persistent_sample_bits": 0
+    }
+  ],
+  "scope": "CDF decisions integrate the full Gaussian distribution numerically, not outward-certified intervals. Monte Carlo is separate. Lean and written proof establish all-scale bounds. Stress override is NOT claimed to satisfy the certified p>=7/8 parameters. Every validation call is counted; no leaf oracle, early stopping, or extra sample cache.",
+  "elapsed_seconds": 7.267458214999351
+}

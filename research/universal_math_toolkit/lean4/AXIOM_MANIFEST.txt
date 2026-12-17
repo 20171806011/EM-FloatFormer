@@ -1,0 +1,92 @@
+=== Lean 4 Formal Verification ===
+File: MathLab\Projects\UniversalToolkit\QuadraticFlux.lean
+'UniversalToolkit.QuadraticFlux.quadratic_flux_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalToolkit.QuadraticFlux.quadratic_flux_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalToolkit.QuadraticFlux.exact_trajectory_perturbation_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuadraticFlux.generalized_erase_dissipation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuadraticFlux.generalized_erase_nonexpansive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuadraticFlux.window_contraction_geometric_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== Audit Summary ===
+Elapsed: 203.02s
+CompilerExitCode: 0
+StaticAudit: CLEAN (no sorry / admit / native_decide / custom axioms)
+VERDICT: VERIFIED BY LEAN 4 KERNEL
+=== Lean 4 Formal Verification ===
+File: MathLab\Projects\UniversalToolkit\QuotientHarmonicSieve.lean
+'UniversalToolkit.QuotientHarmonicSieve.measurable_codebook_envelope_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuotientHarmonicSieve.surrogate_maximizer_regret_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuotientHarmonicSieve.fenchel_young_gibbs_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuotientHarmonicSieve.coset_harmonic_frequency_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.QuotientHarmonicSieve.harmonic_bridge_zero_offset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== Audit Summary ===
+Elapsed: 67.06s
+CompilerExitCode: 0
+StaticAudit: CLEAN (no sorry / admit / native_decide / custom axioms)
+VERDICT: VERIFIED BY LEAN 4 KERNEL
+=== Lean 4 Formal Verification ===
+File: MathLab\Projects\UniversalToolkit\IncidenceCulling.lean
+'UniversalToolkit.IncidenceCulling.disjoint_holder_risk_culling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.IncidenceCulling.two_point_quadratic_bayes_pointwise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.IncidenceCulling.gaussian_harmonic_mean_sech_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.IncidenceCulling.slope_separated_strip_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.IncidenceCulling.kovari_sos_turan_bipartite_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.IncidenceCulling.hybrid_source_slice_risk_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== Audit Summary ===
+Elapsed: 19.41s
+CompilerExitCode: 0
+StaticAudit: CLEAN (no sorry / admit / native_decide / custom axioms)
+VERDICT: VERIFIED BY LEAN 4 KERNEL
+=== Lean 4 Formal Verification ===
+File: MathLab\Projects\UniversalToolkit\ArchitectureGate.lean
+'UniversalToolkit.ArchitectureGate.fiber_replay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalToolkit.ArchitectureGate.collision_pair_error_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.ArchitectureGate.noncommutative_reflection_neg_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.ArchitectureGate.reordered_reflection_squares_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.ArchitectureGate.affine_no_double_alternation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UniversalToolkit.ArchitectureGate.relu_piece_growth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalToolkit.ArchitectureGate.unknown_channel_minimax_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== Audit Summary ===
+Elapsed: 12.34s
+CompilerExitCode: 0
+StaticAudit: CLEAN (no sorry / admit / native_decide / custom axioms)
+VERDICT: VERIFIED BY LEAN 4 KERNEL

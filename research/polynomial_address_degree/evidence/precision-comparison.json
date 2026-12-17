@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "case_index": 6,
+  "dps": [
+    900,
+    1100
+  ],
+  "reported_risk_digits_equal": 40,
+  "risk_over_r2": "0.0001765477106275395629674439112387257022787"
+}

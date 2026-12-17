@@ -1,0 +1,48 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "precision": 200,
+  "seed": 2026112913,
+  "rows": [
+    {
+      "r_power": 48,
+      "states": 38,
+      "outputs": 608,
+      "maximum_error_over_r": "0.1064878451466909434422108933865975889852268075964964660451650677215532479258769372255175006465452269879756667734189704652692591570472282770367247842571660091832021493902537204634728963618605627342848",
+      "fixed_bits_upper": 137,
+      "log2_inverse_epsilon": 96,
+      "complex_pair_used": true,
+      "scan_pairs": 1369
+    },
+    {
+      "r_power": 80,
+      "states": 38,
+      "outputs": 608,
+      "maximum_error_over_r": "0.1233786821774272781224205169497773129983825192611616992697827902077064721967304407276883251486032476556550586756426638764786350690344376559337977831688522166491756925203750435690786162530062232977408",
+      "fixed_bits_upper": 194,
+      "log2_inverse_epsilon": 160,
+      "complex_pair_used": true,
+      "scan_pairs": 1369
+    },
+    {
+      "r_power": 120,
+      "states": 38,
+      "outputs": 608,
+      "maximum_error_over_r": "0.11481721306096143993255644777346310344604283182595443881181143693466407922419629861165908106078401821809117319188885443582949943507916149323639501940843990429298924492916942180276595543853386531078144",
+      "fixed_bits_upper": 264,
+      "log2_inverse_epsilon": 240,
+      "complex_pair_used": true,
+      "scan_pairs": 1369
+    },
+    {
+      "r_power": 256,
+      "states": 38,
+      "outputs": 608,
+      "maximum_error_over_r": "0.11860962220630242073234432853145756357589579130043441917191036803861711986069294302008465145834704083865235783936366715672390359649249428365617397097432394699407412842076561836867912477097549478494208",
+      "fixed_bits_upper": 503,
+      "log2_inverse_epsilon": 512,
+      "complex_pair_used": true,
+      "scan_pairs": 1369
+    }
+  ],
+  "scope": "actual encoder then late query, one original sensor read, cubic decoder with complex norm filter; guarded tests, not an empirical Gaussian tail estimate"
+}

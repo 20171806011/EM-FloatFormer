@@ -1,0 +1,180 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 2692 file(s)
+Unpacked in 165 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Curvature.lean ===
+'A2Curvature.remainder_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.decode_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.reconstruction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.equal_action_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.exp_mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.mixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.endpoint_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.slice_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.five_eighths_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.affine_is_not_curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Curvature.diagonal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6  /tmp/tmp.bP1xhvvZ62/Curvature.olean
+
+=== Gaussian.lean ===
+'A2Gaussian.normal_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.conditional_mse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.risk_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.small_noise_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.tangent_noise_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.ignore_sensor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.gaussian_pdf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.likelihood_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.demand_band_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Gaussian.noisy_cover_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+8ed7797d65d62beaa0d7675bc4eb012f823dc191a582e9929f8e7fe9b1a97bad  /tmp/tmp.bP1xhvvZ62/Gaussian.olean
+
+=== TwoReads.lean ===
+/tmp/tmp.bP1xhvvZ62/TwoReads.lean:42:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.bP1xhvvZ62/TwoReads.lean:42:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'TwoReads.endpoint_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.same_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.lattice_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.nearest_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.guard_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.decoder_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.good_bad_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.bounded_gain_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.information_budget_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.three_quarters_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.noisy_encoder_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReads.noisy_encoder_floor_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+e5ad1a99107f494faab78cb3e5c1e6772a9976a158e46b51d7a009a4614b93e5  /tmp/tmp.bP1xhvvZ62/TwoReads.olean
+
+=== Affine.lean ===
+/tmp/tmp.bP1xhvvZ62/Affine.lean:31:2: error: linarith failed to find a contradiction
+case h
+a b β₀ β₁ : ℝ
+ha : a ∈ Set.Icc 0 1
+hb : b ∈ Set.Icc 0 1
+h₀ : |β₀| ≤ 1 / 4
+h₁ : |β₁| ≤ 1 / 4
+hma : |β₀ * a| ≤ 1 / 4
+hmb : |β₁ * b| ≤ 1 / 4
+ht : |-(β₀ * a) + β₁ * b| ≤ |β₀ * a| + |β₁ * b|
+a✝ : 1 / 2 < |-β₀ * a + β₁ * b|
+⊢ False
+failed
+'AffineReadout.conditional_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineReadout.small_action_coefficient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'AffineReadout.shifted_expanding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineReadout.successful_s_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineReadout.successful_z_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineReadout.endpoint_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineReadout.markov_noise_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineReadout.four_bad_events_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Grid.lean ===
+/tmp/tmp.bP1xhvvZ62/Grid.lean:25:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'RationalGrid.residue_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.lattice_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.target_quantization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.coarse_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.tail_risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.bit_count_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalGrid.selected_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+dd062241d38fee7a322924ef302cef9a091cb8d54ece828a0526051804fefb97  /tmp/tmp.bP1xhvvZ62/Grid.olean

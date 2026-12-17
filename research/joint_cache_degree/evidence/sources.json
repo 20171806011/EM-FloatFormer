@@ -1,0 +1,50 @@
+{
+  "baseline": "26ad918a6271e9748bd0c623c00ce19a00f9e77a",
+  "sources": [
+    {
+      "path": "docs/LONG_TERM_RESEARCH_PLAN.md",
+      "git_blob": "ce9784de5aca497fb1062bedc1b3deea5a25a8cf",
+      "sha256": "2f9293e3920a6157f8e21bf5407425fedb30c5efc75202fe548024beb3674c1f"
+    },
+    {
+      "path": "research/polynomial_address_degree/NEXT_TASK.md",
+      "git_blob": "b248a27c71319c0997eb0a1115bbefbb8e1bbda9",
+      "sha256": "83629fdf8bba94de82297d780c76d16f9d21d8d6598adfe5b0c596b136494959"
+    },
+    {
+      "path": "research/polynomial_address_degree/UPPER_BOUND.md",
+      "git_blob": "d317e00fa58896ed6e4d192db683275505f57029",
+      "sha256": "80256ab9162a4ae92d087c79b222d9659ab82f0f85553ca445d89985b7b055ed"
+    },
+    {
+      "path": "research/polynomial_address_degree/ORBIT_LOWER.md",
+      "git_blob": "9214835cd2c206aaf7bd34bcbff176022fb05d22",
+      "sha256": "d5ac26207f0aa7a14919f5b23072758358e0b1468152a721d367cd894766a187"
+    },
+    {
+      "path": "research/polynomial_address_degree/PROBLEM_MAP.md",
+      "git_blob": "02923d9f687a7b2ac3a8925df1c29f7dc8c2a911",
+      "sha256": "1fd693870ce665442c98aa676aa0fe1f4a273bcb4f56d5140fa7b287037f67bc"
+    },
+    {
+      "path": "research/polynomial_address_degree/check_reader.py",
+      "git_blob": "3601769c529615593d2268f25c38a90e37a2df0f",
+      "sha256": "e36339eb910967042c6b8f280b1330acc86c7186f3f7046cc45beab19033dabb"
+    },
+    {
+      "path": "research/quadratic_readout/FIXED_DEGREE.md",
+      "git_blob": "05fdfafcf429ec306682cec7367b158e5d899432",
+      "sha256": "18c483e7c52b1ee2ee2984dd8a4d62678b8587f6f1aed02aaf686dc117214541"
+    },
+    {
+      "path": "research/quadratic_readout/DegreeCost.lean",
+      "git_blob": "043bffd5ba18b94d8b5b482d4c2d451c9c274a14",
+      "sha256": "f22b4c363ed047300f1e1d36dc7bb3b22c27ef04b45ec99b4884d313ce72f922"
+    },
+    {
+      "path": "research/cache_observation_computation/FEEDBACK_AND_COMPUTATION.md",
+      "git_blob": "27a3e48ca3d8034ddc2b774d25f61deac3d2a369",
+      "sha256": "45224f3f574b784287cb0399010fdff8a900232b02fba5301f1c8439a704ebfb"
+    }
+  ]
+}

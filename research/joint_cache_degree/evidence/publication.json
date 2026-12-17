@@ -1,0 +1,152 @@
+{
+  "verified_utc": "2026-11-29T12:19:54.030287+00:00",
+  "baseline": "26ad918a6271e9748bd0c623c00ce19a00f9e77a",
+  "branch": "research/phase2-joint-cache-degree",
+  "first_stage": "d990eb376e45fe096c40c8fbcaa8180dea787523",
+  "proof_stage": {
+    "sha": "0db9297a133d1ed1e62dda1fa95e8821bb18fbe3",
+    "tree": "4c3514b19e5194701c34a18ffcfa39be3400bbfe",
+    "parent": [
+      "d990eb376e45fe096c40c8fbcaa8180dea787523"
+    ],
+    "files": [
+      {
+        "path": "research/joint_cache_degree/FORMAL_COVERAGE.md",
+        "blob": "b22a9b000ea09235eec3175353df13d5c0ce477c"
+      },
+      {
+        "path": "research/joint_cache_degree/LOCALISATION.md",
+        "blob": "cfea06e8220818129bdff06a2cb8fadd57bfd908"
+      },
+      {
+        "path": "research/joint_cache_degree/NEXT_TASK.md",
+        "blob": "e94b9bc66517d8f65a3b2011ff6fd9feaefdffac"
+      },
+      {
+        "path": "research/joint_cache_degree/PROBLEM_MAP.md",
+        "blob": "26e7d27f69687c42cf8fcd2f923b1d42fa547128"
+      },
+      {
+        "path": "research/joint_cache_degree/README.md",
+        "blob": "cee2dadce91fd1752ee8b659a0db3b548ca38bbe"
+      },
+      {
+        "path": "research/joint_cache_degree/TRADEOFF.md",
+        "blob": "0c7efd095480008f6b16bc79d47372fa73779ef5"
+      },
+      {
+        "path": "research/joint_cache_degree/TiltedCapacity.lean",
+        "blob": "8ae7f411823bff75c53ec4964b6f25adaa98741f"
+      },
+      {
+        "path": "research/joint_cache_degree/UNIVERSAL_DEGREE.md",
+        "blob": "6c126aa395e0735229e27991c34be8fbcc1e30fd"
+      },
+      {
+        "path": "research/joint_cache_degree/UniversalDegree.lean",
+        "blob": "3341226fffaceb40a2068faa5460b2414ef1fa9a"
+      },
+      {
+        "path": "research/joint_cache_degree/VERIFICATION.md",
+        "blob": "426f174d1535386c3a858eadbba3c3c46dd6b62f"
+      },
+      {
+        "path": "research/joint_cache_degree/check.sh",
+        "blob": "d8d99b23d35f811c1ab250a9a85425163eb4fd9d"
+      },
+      {
+        "path": "research/joint_cache_degree/check_spectral_tail.py",
+        "blob": "2b72e518a93ce0af7acaed40a8410f91adf5c18a"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/AXIOMS-final.txt",
+        "blob": "18b7ff553c54af2224d3972fdad7e27886e63472"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/final-build.json",
+        "blob": "b91e0e4bbebdeef43adb8ab7f3ffdf291736f750"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/lean-final.log",
+        "blob": "dbc73062e6e6b2d854be5322b7e9f2c49d1b8b66"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/spectral-tail.json",
+        "blob": "43638e75b025762694f282d05b60579148390dbe"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/tilted-attempt1.log",
+        "blob": "031561962caebbe9ddd30fe28c1538c3619fbdb0"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/universal-attempt1.log",
+        "blob": "84c74f7f6a57667293279642014f3af27a7bd488"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/universal-attempt2.log",
+        "blob": "6795d4394a1ddf41f34a2038d089406eae214827"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/universal-attempt3.log",
+        "blob": "bb60bb1ed232c36608bbade249249812b4c26bf3"
+      },
+      {
+        "path": "research/joint_cache_degree/evidence/universal-attempt4.log",
+        "blob": "dbc73062e6e6b2d854be5322b7e9f2c49d1b8b66"
+      }
+    ],
+    "url": "https://github.com/20171806011/EM-FloatFormer/commit/0db9297a133d1ed1e62dda1fa95e8821bb18fbe3"
+  },
+  "verification": [
+    "GitHub API exact commit/tree/parent and 21 changed blob identities",
+    "git fetch; exact tree equality to compiled local source",
+    "git ls-remote --heads; all 50 original refs unchanged",
+    "git diff baseline restricted to research/joint_cache_degree"
+  ],
+  "old_refs_unchanged": 50,
+  "new_refs": [
+    "refs/heads/research/phase2-joint-cache-degree"
+  ],
+  "baseline_diff_paths": [
+    "research/joint_cache_degree/.gitattributes",
+    "research/joint_cache_degree/FORMAL_COVERAGE.md",
+    "research/joint_cache_degree/JointDegree.lean",
+    "research/joint_cache_degree/LOCALISATION.md",
+    "research/joint_cache_degree/NEXT_TASK.md",
+    "research/joint_cache_degree/PROBLEM_MAP.md",
+    "research/joint_cache_degree/README.md",
+    "research/joint_cache_degree/TRADEOFF.md",
+    "research/joint_cache_degree/TiltedCapacity.lean",
+    "research/joint_cache_degree/UNIVERSAL_DEGREE.md",
+    "research/joint_cache_degree/UniversalDegree.lean",
+    "research/joint_cache_degree/VERIFICATION.md",
+    "research/joint_cache_degree/check.sh",
+    "research/joint_cache_degree/check_joint_reader.py",
+    "research/joint_cache_degree/check_spectral_tail.py",
+    "research/joint_cache_degree/evidence/AXIOMS-final.txt",
+    "research/joint_cache_degree/evidence/AXIOMS-tradeoff.txt",
+    "research/joint_cache_degree/evidence/attempt1.log",
+    "research/joint_cache_degree/evidence/attempt2.log",
+    "research/joint_cache_degree/evidence/degree-certificates.json",
+    "research/joint_cache_degree/evidence/final-build.json",
+    "research/joint_cache_degree/evidence/highprecision-case.txt",
+    "research/joint_cache_degree/evidence/joint-reader-highprecision-progress.log",
+    "research/joint_cache_degree/evidence/joint-reader-highprecision.json",
+    "research/joint_cache_degree/evidence/joint-reader-progress.log",
+    "research/joint_cache_degree/evidence/joint-reader.json",
+    "research/joint_cache_degree/evidence/lean-final.log",
+    "research/joint_cache_degree/evidence/lean-tradeoff.log",
+    "research/joint_cache_degree/evidence/precision-comparison.json",
+    "research/joint_cache_degree/evidence/refs-before.txt",
+    "research/joint_cache_degree/evidence/sources.json",
+    "research/joint_cache_degree/evidence/spectral-tail.json",
+    "research/joint_cache_degree/evidence/tilted-attempt1.log",
+    "research/joint_cache_degree/evidence/tradeoff-build.json",
+    "research/joint_cache_degree/evidence/universal-attempt1.log",
+    "research/joint_cache_degree/evidence/universal-attempt2.log",
+    "research/joint_cache_degree/evidence/universal-attempt3.log",
+    "research/joint_cache_degree/evidence/universal-attempt4.log"
+  ],
+  "write_blockers": [],
+  "end_to_end_lean": false
+}

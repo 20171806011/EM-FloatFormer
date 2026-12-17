@@ -1,0 +1,34 @@
+/tmp/tmp.8iezPjW5BP/Approximation.lean:21:17: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  simp [Feature,̵ ̵F̵i̵n̵t̵y̵p̵e̵.̵c̵a̵r̵d̵_̵f̵u̵n̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/tmp.8iezPjW5BP/Approximation.lean:85:40: warning: unused variable `hg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.8iezPjW5BP/Approximation.lean:112:5: warning: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.8iezPjW5BP/Approximation.lean:112:16: warning: unused variable `hB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.8iezPjW5BP/Approximation.lean:113:16: warning: unused variable `hth`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.8iezPjW5BP/Approximation.lean:145:16: warning: unused variable `hH`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ResolvableApproximation.feature_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.cell_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.cell_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.tensor_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.patched_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.ray_taylor_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.coordinate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.order_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.mesh_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.call_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableApproximation.log_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,117 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3071 file(s)
+Unpacked in 96 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+/tmp/tmp.ZmXR3aRKdi/Chebyshev.lean:153:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.ZmXR3aRKdi/Chebyshev.lean:153:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/tmp/tmp.ZmXR3aRKdi/Chebyshev.lean:152:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ResolvableChebyshev.action_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.cosine_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_cos_cross_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.node_dct_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.frame_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.weight_energy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.tensor_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.alias_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResolvableChebyshev.finite_tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Chebyshev: 0
+10e88dd33d339adae4f0e0fe1967d132e7ee6298226f77cbaade298be354c570  /tmp/tmp.ZmXR3aRKdi/Chebyshev.olean

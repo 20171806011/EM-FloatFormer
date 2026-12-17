@@ -1,0 +1,11 @@
+{
+  "baseline": "5396999567076eea25ea9a7e5d99c20fbb5f5cf9",
+  "lean_exit": 0,
+  "numeric_exit": 0,
+  "new_declarations": 13,
+  "inherited_declarations": 51,
+  "sources": {
+    "research/four_query_rigidity/AliasPair.lean": "cbc838d9658b186ad8401f71cb49df28ba3ca44e8f62f07c24e3e538045f4bde"
+  },
+  "log_sha256": "98f972159e47a08037651f6ba097129f86cff668162db1ef2347c6806c7d6950"
+}

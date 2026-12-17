@@ -1,0 +1,21 @@
+{
+  "baseline": "2851c353784853215a826609f4ba44516aa5a640",
+  "checkpoint": "9ab08030b504258f7f7ba011bc0f73efaaecde9b",
+  "tree": "b38b486ca0e7152fad9007c44e8c617f7a0302cc",
+  "new_branch": "research/phase2-algebraic-query-fields",
+  "git_transport_head_verified": true,
+  "api_single_parent_verified": true,
+  "api_tree_matches_local": true,
+  "readme_bytes_match": true,
+  "axioms_bytes_match": true,
+  "protected_heads_unchanged": {
+    "main": "a16f6e6ee58db81d6ed9eefe3a81b1fb295f9cd9",
+    "research/phase2-a2-curvature-gaussian": "351a81fa0d52368e49cdbe429cf47b0cb2b4d0f4",
+    "research/phase2-cache-observation-computation": "c1cac030e44977b923accfd86cb7fd83c2b573c2",
+    "research/phase2-four-query-repair-cost": "f761f5c8e0ecb15fd78fe7bd715b94434355c1f5",
+    "research/phase2-four-query-rigidity": "3637bf1bb6d3f6bf412e171023f99cbec2c6d4ff",
+    "research/phase2-noisy-index": "97017ee62ab93e4910fa0b2fc934fc60224d752f",
+    "research/phase2-one-read-continuum": "5396999567076eea25ea9a7e5d99c20fbb5f5cf9",
+    "research/phase2-redesigned-addresses": "2851c353784853215a826609f4ba44516aa5a640"
+  }
+}

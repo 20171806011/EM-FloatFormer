@@ -1,0 +1,13 @@
+{
+  "commit": "6ede193fc373f0839786292278b1c05837683d30",
+  "parent": "64bb6748b6fefb78b86281513cb9b892a8bf5447",
+  "tree": "4ccb7429c472086ced4aa2a4626a0db1d1122045",
+  "api_and_independent_git_fetch": "PASS",
+  "all_accepted_source_hashes": "PASS",
+  "all_old_heads_unchanged": 54,
+  "remote_heads": 55,
+  "distinct_accepted_axiom_outputs": 66,
+  "new_declarations": 46,
+  "physical_root_regression": "PASS",
+  "format_check": "Code/docs/scripts/JSON pass; raw rejected Lean logs retain original whitespace."
+}

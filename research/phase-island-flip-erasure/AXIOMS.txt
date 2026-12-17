@@ -1,0 +1,4 @@
+'IslandCuts.flip_cut_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IslandCuts.disjoint_paths_majority' depends on axioms: [propext, Quot.sound]
+'IslandCuts.conflict_ball_triangle' depends on axioms: [propext, Quot.sound]
+'IslandCuts.pair_difference' does not depend on any axioms

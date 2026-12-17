@@ -1,0 +1,23 @@
+{
+  "baseline": "5396999567076eea25ea9a7e5d99c20fbb5f5cf9",
+  "first_checkpoint": "3d775e7de571a5d8022b62928a6dbf08b4e2edac",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "observed_lean_exit": 0,
+  "observed_repair_check_exit": 0,
+  "new_declarations": 22,
+  "inherited_declarations": 51,
+  "command": "./research/four_query_rigidity/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "source_hashes": {
+    "research/four_query_rigidity/AliasPair.lean": "cbc838d9658b186ad8401f71cb49df28ba3ca44e8f62f07c24e3e538045f4bde",
+    "research/four_query_rigidity/Repair.lean": "3ca7447edbdcf24dff665681839054d5ef8b702c205b673bda53c4dea2ba39af",
+    "research/a2_curvature_gaussian/Curvature.lean": "111f7fa2ce85198e848f00b9bfcd5a866eb070f730d844b2c04fee77ca3d42c8",
+    "research/a2_curvature_gaussian/Gaussian.lean": "cd3154ea324ab6830085735d0eb52aa76387a4566065f415628cf4131a441123",
+    "research/cache_observation_computation/TwoReads.lean": "cdbbfd2897ee281c77f1d6e272a8f0a5b2bbc90afd3506d55ba099e86f131d3c",
+    "research/one_read_continuum/Grid.lean": "9474fe244ede0291739272fb244d3016e19187443ee28834023345fea0acaaff",
+    "research/one_read_continuum/QueryArithmetic.lean": "ea920c547a171e0d1d99335df8efb8fab0dc11714375a3a235ee021760cd4829"
+  },
+  "log_sha256": "be2568644c17de6f1e53c963f43d8ce0ecfa3edccd832669258c38003ffee1d9",
+  "scope": "Checked core lemmas; full operational risk and coding theorems have written probability/measure assemblies."
+}

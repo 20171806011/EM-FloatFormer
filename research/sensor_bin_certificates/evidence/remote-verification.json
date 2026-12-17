@@ -1,0 +1,29 @@
+{
+  "baseline": "e25b65b0d7ef6ad8fb277a0178f993a153f079dd",
+  "branch": "research/phase2-sensor-bin-certificates",
+  "stage1_commit": "861ec701a144cb52a91d59fa042bddb443239bbc",
+  "followup_commit": "4ee15ba6df100cb8f02760049e5c9eb701442096",
+  "followup_tree": "e0e4fa8c49605dfc4dd6d4e01d8c263f10c699a4",
+  "commit_ref_and_git_fetch_verified": true,
+  "raw_files_exactly_verified": [
+    "evidence/lean-final.log",
+    "AVERAGE_QUERIES.md",
+    "NEXT_TASK.md"
+  ],
+  "research_checksum_artifacts_verified": 37,
+  "research_git_blob_bytes_verified": 37,
+  "all_38_changed_paths_inside_new_directory": true,
+  "old_protected_refs_unchanged": 12,
+  "final_axiom_outputs": 52,
+  "new_theorems": 39,
+  "inherited_theorems": 13,
+  "axiom_union": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "successful_final_build_no_sorryAx_or_errors": true,
+  "full_operational_assembly_formalized": false,
+  "general_continuum_interval": "[7/8,1] unchanged",
+  "next_candidate_polynomial_reader_is_unverified": true
+}

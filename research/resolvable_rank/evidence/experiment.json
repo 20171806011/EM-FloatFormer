@@ -1,0 +1,47 @@
+{
+  "K": 6,
+  "noise": 0.4,
+  "numpy": "2.3.5",
+  "physical_calls_per_trial": 54,
+  "python": "3.12.14",
+  "rank": 3,
+  "scope": "finite numerical regression; analytic theorem is in PROOF.md",
+  "seed": 20261129,
+  "stats": {
+    "direct_f": {
+      "risk": 0.00964953816003692
+    },
+    "direct_g": {
+      "risk": 0.00960071633329939
+    },
+    "kl_same_history": {
+      "mean_conditional_drift": 0.0009477554867036706,
+      "mean_log_ratio": 0.0011353224218736916,
+      "pathwise_drift_max": 0.001861807868769037,
+      "proved_drift_bound": 0.0018749999999999997
+    },
+    "length_counter": {
+      "Chebyshev_TV_lower": 0.92,
+      "mean_shift": 0.1,
+      "physical_length": 10000,
+      "wrong_K1_bound": 0.05
+    },
+    "proved_tv_upper": 0.12247448713915889,
+    "replay_f": {
+      "innovation_mean": -0.00010521608199143779,
+      "innovation_second_moment": 1.002134874390273,
+      "max_conditional_mean_error": 0.011311851424784858,
+      "risk": 0.009674458612919311
+    },
+    "replay_g": {
+      "innovation_mean": 0.0007184436917105082,
+      "innovation_second_moment": 1.0002712126885178,
+      "max_conditional_mean_error": 6.661338147750939e-16,
+      "risk": 0.009622364968221228
+    },
+    "risk_difference": 2.4920452882390767e-05
+  },
+  "status": "PASS",
+  "trials": 65536,
+  "uniform_error": 0.01
+}

@@ -1,0 +1,205 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3230 file(s)
+Unpacked in 136 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== Backtracking ===
+'ProbeBacktracking.common_le_length' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.common_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.edge_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.wrong_parent_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.progress_certifies_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.signed_validator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.two_tail_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.tilt_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.conditional_mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.failure_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.fixed_time_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.common_append_off' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.wrong_chain_progress' depends on axioms: [propext, Quot.sound]
+'ProbeBacktracking.true_chain_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.dyadic_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBacktracking.accumulated_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Backtracking: 0
+817de02273ce8a2053a4afec6c0781e2a20a0bdcc1617b9181be3a716ac07c50  /tmp/tmp.83xqw2yOcG/Backtracking.olean
+
+=== GaussianProbe ===
+/tmp/tmp.83xqw2yOcG/GaussianProbe.lean:21:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.83xqw2yOcG/GaussianProbe.lean:26:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.83xqw2yOcG/GaussianProbe.lean:53:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ProbeGaussian.gaussian_upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.exp_neg_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.half_unit_batch_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.gaussian_affinity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeGaussian.bounded_mean_affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit GaussianProbe: 0
+3def261b82a3bfd4e95e3c196e570e1b80c02a7265d25203e88e0498fb60c46b  /tmp/tmp.83xqw2yOcG/GaussianProbe.olean
+
+=== NoiseScale ===
+/tmp/tmp.83xqw2yOcG/NoiseScale.lean:49:36: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵o̵m̵e̵n̵t̵_̵c̵o̵n̵s̵,̵i̵t̵e̵_̵t̵r̵u̵e̵,̵i̵t̵e̵_̵f̵a̵l̵s̵e̵,̵o̵n̵e̵_̵m̵u̵l̵]̵[̲m̲o̲m̲e̲n̲t̲_̲c̲o̲n̲s̲,̲ ̲i̲t̲e̲_̲t̲r̲u̲e̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'NoiseScale.score_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.moment_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.avg_mono_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.conditional_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.local_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.failure_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.pointwise_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.batch_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.schedule_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.fano_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.combine_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseScale.scheduled_confidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit NoiseScale: 0
+6a8589eaaa2fb28fd8e4f49c1a9cdcb72f1a23bdfbb6f51a3ca61d24e709627a  /tmp/tmp.83xqw2yOcG/NoiseScale.olean
+
+=== Geometry ===
+'SensingGeometry.max_volume_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.coordinate_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.variance_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.gaussian_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.circle_one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.reconstruct_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.transcript_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.decision_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.raw_call_budget' depends on axioms: [propext]
+'SensingGeometry.expected_design_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.precision_trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensingGeometry.precision_trace_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Geometry: 0
+1b3fc84dbab64476cd1e46ef6166b5308144b692275c63cd2d392471e08142a2  /tmp/tmp.83xqw2yOcG/Geometry.olean
+
+=== Locality ===
+'LocalSensing.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.profile_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.profile_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.profile_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.amplitude_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.amplitude_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.amplitude_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.amplitude_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.locator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.guard_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.located_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.positive_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.negative_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.continuous_positive_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.continuous_negative_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.unobserved_sign_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.finite_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.finite_risk_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.coverage_integral_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.total_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.full_source_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalSensing.two_read_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit Locality: 0
+ec2daf5a96f0c96f5f3d97f89dd1eacefe1879ec20f87efb1dd5a37f085751e3  /tmp/tmp.83xqw2yOcG/Locality.olean

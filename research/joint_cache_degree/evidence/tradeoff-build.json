@@ -1,0 +1,19 @@
+{
+  "baseline": "26ad918a6271e9748bd0c623c00ce19a00f9e77a",
+  "lean": "4.24.0",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/joint_cache_degree/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "total_axiom_outputs": 105,
+  "new_declarations": 13,
+  "inherited": 92,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": "f0609a285bcfe2fa2e302f9bc9027c4672a95b88ac3693c382e1d7f191b3ef63",
+  "rejected_attempts": [
+    "attempt1.log"
+  ]
+}

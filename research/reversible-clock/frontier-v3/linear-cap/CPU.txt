@@ -1,0 +1,8 @@
+explicit legal paths/analytic histograms 2925
+deadline/feasible-tail/scale grid 1099
+all-path fixed-price shortest-path lower tests (including infeasible) 162
+N=256 M=128 c=4 certified normalized E* in [2546749,2740434]/1e6
+N=1024 M=512 c=4 certified normalized E* in [2550903,2645521]/1e6
+N=4096 M=2048 c=4 certified normalized E* in [2551939,2598653]/1e6
+N=16384 M=8192 c=4 certified normalized E* in [2552198,2575401]/1e6
+N=65536 M=32768 c=4 certified normalized E* in [2552263,2563826]/1e6

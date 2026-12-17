@@ -1,0 +1,76 @@
+{
+  "checked_utc": "2026-11-29T08:57:19.090585+00:00",
+  "overall_baseline": "acf03eacdabb4c5337b425031281f5820259e715",
+  "followup_parent": "da89a37c110fed09c58aa74a1e4f37b2019e318c",
+  "followup_parent_tree": "0e0d5ec772f2d92a5211d58ee4c75c5434845c62",
+  "branch": "research/phase2-continuum-risk",
+  "worktree": "/workspace/scratch/942faac06ec6/em-floatformer-continuum-risk",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "python_version": "3.12.14",
+  "lean_command": "bash research/continuum_risk/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4 > research/continuum_risk/evidence/lean-grid-attempt3.log 2>&1",
+  "lean_exit_code": 0,
+  "authoritative_log": "evidence/lean-grid-final.log (byte-identical to successful grid attempt3)",
+  "full_axioms": "evidence/AXIOMS-grid.txt",
+  "declaration_counts": {
+    "Escape.lean": 6,
+    "GaussianPair.lean": 8,
+    "Geometry.lean": 8,
+    "PairBudget.lean": 5,
+    "SharedAction.lean": 9,
+    "ZGridCells.lean": 24
+  },
+  "checkpoint_declarations": 60,
+  "inherited_declarations": 14,
+  "complete_axiom_outputs": 74,
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "credited_reused_grid_arithmetic": [
+    "tau_irrational",
+    "action_approx",
+    "quadratic_gap"
+  ],
+  "failed_grid_runs": {
+    "attempt1": {
+      "exit_code": 1,
+      "reason": "ceil product order, finite-product membership, casts, division normalization"
+    },
+    "attempt2": {
+      "exit_code": 1,
+      "reason": "one remaining finite-product membership normalization"
+    }
+  },
+  "grid_command": "python3 -B research/continuum_risk/check_grid_cells.py > research/continuum_risk/evidence/grid-cells.json",
+  "grid_exit_code": 0,
+  "dense_grid_m": 128,
+  "dense_Q": 16,
+  "dense_holes": 2048,
+  "tested_dense_actions": 43,
+  "minimum_actual_edges": 9408,
+  "sparse_cases": 9720,
+  "max_sparse_error_over_r": 0.03125,
+  "existing_complete_codec_cases": 15624,
+  "existing_complete_codec_source_unchanged": true,
+  "formal_scope": "actual finite matching counts, Dirichlet and quadratic gap, fine-box geometry, arbitrary-action mean overlap, balanced mass/risk constants, sparse integer sensor gap and readout guards",
+  "written_scope": "normalized products of actual restricted measures and all-message/seed assembly; sparse inverse-F and nearest-center assembly, Gaussian tails and regime asymptotics; no arbitrary-encoder density theorem or all-source sparse cover",
+  "source_sha256": {
+    "Escape.lean": "fde923161a49703a34757287fadc7cb6908b10868f40ec30a03130c1708927c9",
+    "GaussianPair.lean": "61d1962b0f67e76309a23c0d9d6654e6081bdfa4b9df11e3b42ce0a02d931a30",
+    "Geometry.lean": "a93db44e35eb74feb2815f92476e4d9f5debedafa8a99b243fa5b27d200e5f12",
+    "PairBudget.lean": "53cc8fda74aa4922d20078425cadc4f1afd2e7a0036293e28d4fa72972a6d932",
+    "SharedAction.lean": "b0f67da129f3973ba41d8752c2239fc8814965c0f0fc2133bc9403ee7837eaf6",
+    "ZGridCells.lean": "ecc719aea89b3812ab3875804ef0b6209b8d9108d1dd8458d49c0868153794cb",
+    "check.sh": "58141281c4476ff5d5ef7d2d1806ee0019bed3d4fadd246af1f45dd2e7d7056f",
+    "check_codec.py": "ff9c0fdd6d5a8831c6d57f82ae73355f736479d9d1af0a3065ce22cd096afd53",
+    "check_grid_cells.py": "d2ff4b980b4d62a6729da532200006d4a1d10cd82566b96255624866be2e6dd4"
+  },
+  "evidence_sha256": {
+    "lean-grid-final.log": "b7caa84c56444270543c37ddc09cf278213422dea89dd8fd8745204d22c5a5d2",
+    "AXIOMS-grid.txt": "0d6d4e987753cc14b66c34fc10d96f4d102758c25c00ed3c97dcfb6e0dc38578",
+    "grid-cells.json": "88c31e6d72ab3f665c0d3cf666aba4e92c459c81e62502fc878f8b4c731911bf"
+  }
+}

@@ -1,0 +1,4 @@
+'Rare.joint_min_sum' depends on axioms: [propext]
+'Rare.joint_strict_coordinate' depends on axioms: [propext]
+'Rare.symmetric_joint_masses' depends on axioms: [propext]
+'Rare.rare_range_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

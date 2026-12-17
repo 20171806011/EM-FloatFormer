@@ -1,0 +1,179 @@
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 3228 file(s)
+Unpacked in 68 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+{"version": "1.1.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/leanprover-community/plausible",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "name": "plausible",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/LeanSearchClient",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "name": "LeanSearchClient",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/import-graph",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "d768126816be17600904726ca7976b185786e6b9",
+   "name": "importGraph",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/ProofWidgets4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "name": "proofwidgets",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "v0.0.74",
+   "inherited": false,
+   "configFile": "lakefile.lean"},
+  {"url": "https://github.com/leanprover-community/aesop",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "name": "aesop",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/quote4",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "name": "Qq",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "master",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover-community/batteries",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover-community",
+   "rev": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "name": "batteries",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": false,
+   "configFile": "lakefile.toml"},
+  {"url": "https://github.com/leanprover/lean4-cli",
+   "type": "git",
+   "subDir": null,
+   "scope": "leanprover",
+   "rev": "91c18fa62838ad0ab7384c03c9684d99d306e1da",
+   "name": "Cli",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "main",
+   "inherited": true,
+   "configFile": "lakefile.toml"}],
+ "name": "mathlib",
+ "lakeDir": ".lake"}
+
+=== GaussianPair ===
+/tmp/tmp.EQwmV6xI7n/GaussianPair.lean:124:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/tmp/tmp.EQwmV6xI7n/GaussianPair.lean:124:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'ContinuumRisk.overlapConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.weighted_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_pair_integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_gap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.gaussian_lower_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.common_subdensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+540d4eafb66c1a90d2ea35f3dcc31be24eaaa0319afe29fe10038e783b69376e  /tmp/tmp.EQwmV6xI7n/GaussianPair.olean
+
+=== PairBudget ===
+/tmp/tmp.EQwmV6xI7n/PairBudget.lean:44:5: warning: unused variable `hw`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.EQwmV6xI7n/PairBudget.lean:75:43: warning: unused variable `hh`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ContinuumRisk.pair_marginal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.pair_energy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.finite_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.some_common_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ContinuumRisk.crossing_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+315a78e7c8b0c65c60a51dcb5d2d39ab6c64805fe1622a7356b180130369a28f  /tmp/tmp.EQwmV6xI7n/PairBudget.olean
+
+=== ProductCoupling ===
+'SensorBins.normalized_product_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.zero_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.weight_le_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.weight_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.weight_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.weight_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.unequal_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+621586b118c6cd103cfc316ec441fada306d89959d112f5794cd57746890f45f  /tmp/tmp.EQwmV6xI7n/ProductCoupling.olean
+
+=== BinCertificates ===
+'SensorBins.finite_risk_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.actual_mean_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.actual_target_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.risk_from_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.sum_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.close_means_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+5d1d0f04eb46eaf6b7aed35b140faef3abd7af1ecf1137cb94289dfb5334a54a  /tmp/tmp.EQwmV6xI7n/BinCertificates.olean
+
+=== GridConcentration ===
+/tmp/tmp.EQwmV6xI7n/GridConcentration.lean:82:5: warning: unused variable `hη`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.EQwmV6xI7n/GridConcentration.lean:109:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/tmp.EQwmV6xI7n/GridConcentration.lean:122:4: error: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff₀ hσ).mpr`
+  ?m.141 ≤ ?m.142 / σ
+with the goal
+  C * (8 * (σ / (128 * C)) + 32 * ρ) / σ ≤ 3 / 16
+
+Note: The full type of `(le_div_iff₀ hσ).mpr` is
+  ?m.141 * σ ≤ ?m.142 → ?m.141 ≤ ?m.142 / σ
+
+case right
+C σ ρ : ℝ
+hC : 0 < C
+hσ : 0 < σ
+hρ : 0 ≤ ρ
+hsmall : ρ ≤ σ / (256 * C)
+hb : ρ * (256 * C) ≤ σ
+⊢ C * (8 * (σ / (128 * C)) + 32 * ρ) / σ ≤ 3 / 16
+/tmp/tmp.EQwmV6xI7n/GridConcentration.lean:130:38: warning: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/tmp.EQwmV6xI7n/GridConcentration.lean:145:9: warning: `mul_le_mul_right` has been deprecated: Use `mul_le_mul_iff_left₀` instead
+'SensorBins.rectangular_irrational_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.separated_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.interval_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.concentration_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.target_width_budget' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SensorBins.diffuse_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SensorBins.critical_diffuse_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

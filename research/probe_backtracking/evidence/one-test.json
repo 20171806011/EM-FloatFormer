@@ -1,0 +1,272 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seed": 2026112912,
+  "geometry_checks": 97902,
+  "minimum_certified_parameter_good_probability": 0.9953222650189528,
+  "physical_to_compressed_checks": 27174,
+  "max_transition_roundoff": 1.6653345369377348e-16,
+  "exact_fixture_lower_units": 908161559008548,
+  "Q": 1000000000000000,
+  "independent_CDF_intervals": {
+    "A": [
+      887327153149166,
+      887327153149167
+    ],
+    "B": [
+      12171691826870,
+      12171691826871
+    ],
+    "D": [
+      396668227708133,
+      396668227708134
+    ],
+    "C": [
+      940483550771496,
+      940483550771497
+    ],
+    "E": [
+      28373408244690,
+      28373408244691
+    ],
+    "F": [
+      431245115067960,
+      431245115067961
+    ]
+  },
+  "fixture_monte_carlo": [
+    {
+      "m": 10,
+      "q": 3,
+      "T": 18,
+      "tau": 1.0,
+      "h": 0.3,
+      "g": 0.1,
+      "raw_calls_each": 54,
+      "trials": 4000,
+      "certification_failures": 395,
+      "misidentifications": 394,
+      "observed_patch_loss": 0.197,
+      "actual_raw_calls": 216000,
+      "recovered_after_wrong_first_leaf": 53,
+      "global_mechanism_bits": 10,
+      "extra_sample_cache_bits": 0
+    }
+  ],
+  "asymptotic_monte_carlo": [
+    {
+      "m": 10,
+      "q": 32,
+      "T": 25,
+      "tau": 1.0,
+      "h": 0.5,
+      "g": 0.5,
+      "raw_calls_each": 800,
+      "trials": 1000,
+      "certification_failures": 0,
+      "misidentifications": 0,
+      "observed_patch_loss": 0.0,
+      "actual_raw_calls": 800000,
+      "recovered_after_wrong_first_leaf": 0,
+      "global_mechanism_bits": 10,
+      "extra_sample_cache_bits": 0,
+      "delta": "1/10",
+      "analytic_failure_bound": "108347059433883722041830251/1237940039285380274899124224"
+    },
+    {
+      "m": 40,
+      "q": 32,
+      "T": 93,
+      "tau": 1.0,
+      "h": 0.5,
+      "g": 0.5,
+      "raw_calls_each": 2976,
+      "trials": 1000,
+      "certification_failures": 0,
+      "misidentifications": 0,
+      "observed_patch_loss": 0.0,
+      "actual_raw_calls": 2976000,
+      "recovered_after_wrong_first_leaf": 0,
+      "global_mechanism_bits": 40,
+      "extra_sample_cache_bits": 0,
+      "delta": "1/1000",
+      "analytic_failure_bound": "7071633096370052987228539828633738974356170631457211738505541698256245203345476712315048679844731/8749002899132047697490008908470485461412677723572849745703082425639811996797503692894052708092215296"
+    },
+    {
+      "m": 160,
+      "q": 32,
+      "T": 303,
+      "tau": 1.0,
+      "h": 0.5,
+      "g": 0.5,
+      "raw_calls_each": 9696,
+      "trials": 200,
+      "certification_failures": 0,
+      "misidentifications": 0,
+      "observed_patch_loss": 0.0,
+      "actual_raw_calls": 1939200,
+      "recovered_after_wrong_first_leaf": 0,
+      "global_mechanism_bits": 160,
+      "extra_sample_cache_bits": 0,
+      "delta": "1/10",
+      "analytic_failure_bound": "3483241635926760276239670296061783033856385373964443346380512727207030807448244020315627244532223540371618455651157976598330893796730564039193972812374440994792715667315064916696072753116546554132476003724628552320667084135787252303417928004684992625923335554734448200360162656232011377981776056433588143239686879331/48256457640483526790736996345261885416402018013988046254372920519692978755949818346967788625106125949665803400115206697318508323999832505432847356782135608177546840733663168278805472312472633443174306792848764674320699568611310171751523817932405366025164140823449795139392236379439950593039113881265164914919783530496"
+    }
+  ],
+  "recovery": {
+    "state": [
+      4,
+      2
+    ],
+    "reached": true,
+    "guess": 0,
+    "first_leaf": [
+      2,
+      2
+    ],
+    "trace": [
+      {
+        "round": 1,
+        "before": [
+          1,
+          0
+        ],
+        "after": [
+          3,
+          0
+        ]
+      },
+      {
+        "round": 2,
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          6,
+          0
+        ]
+      },
+      {
+        "round": 3,
+        "before": [
+          6,
+          0
+        ],
+        "after": [
+          3,
+          0
+        ]
+      },
+      {
+        "round": 4,
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          1,
+          0
+        ]
+      },
+      {
+        "round": 5,
+        "before": [
+          1,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      {
+        "round": 6,
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          4,
+          0
+        ]
+      },
+      {
+        "round": 7,
+        "before": [
+          4,
+          0
+        ],
+        "after": [
+          4,
+          1
+        ]
+      },
+      {
+        "round": 8,
+        "before": [
+          4,
+          1
+        ],
+        "after": [
+          4,
+          2
+        ]
+      }
+    ],
+    "raw_calls": 24,
+    "batches": [
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": 1.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 3,
+        "mean": 0,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 3,
+        "mean": 0,
+        "observed_batch_mean": 0.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 3,
+        "mean": 0,
+        "observed_batch_mean": 0.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 1,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 2,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 2,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 3
+      },
+      {
+        "node": 2,
+        "mean": -1,
+        "observed_batch_mean": -1.0,
+        "raw_calls": 3
+      }
+    ],
+    "scope": "Forced strict-margin regression. An open Gaussian-probability neighborhood preserves every decision. It is not a random-sampling risk estimate."
+  },
+  "scope": "Actual one-batch feedback policy; every legal physical call is counted. Floating transition checks and Monte Carlo are diagnostics. The independent exact rational certificate proves the fixture subject to the written analytic/operational assembly, not to sampling. q=3 does NOT satisfy the uniform-drift certificate.",
+  "elapsed_seconds": 7.577062700001989
+}

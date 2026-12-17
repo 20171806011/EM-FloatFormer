@@ -1,0 +1,25 @@
+{
+  "bits": 14,
+  "n": 32768,
+  "degree_cap": 32767,
+  "coefficient_fraction_bits": 36,
+  "coefficient_signed_bits": 44,
+  "frequency_upper": 1280,
+  "amplitude_upper": 45,
+  "interpolation_lhs_sha256": "53c924d074997361a14b31a382e13698a0f39d690f9fa387be4c9b29190e0391",
+  "interpolation_rhs_sha256": "a2b3f3aa84357b764bdd972e5b5a238e0e03b0afda3d4b910fe4d8289f55c13b",
+  "interpolation_lhs_bits": 436575,
+  "interpolation_rhs_bits": 444255,
+  "moment_check": [
+    131068,
+    147456
+  ],
+  "gaussian_tail_power2_exponent": 401408,
+  "tail_lhs_bits": 162,
+  "machine_fraction_bits": 73,
+  "machine_integer_allowance": 39,
+  "machine_word_bits": 128,
+  "machine_product_bits": 256,
+  "raw_uniform_risk_over_r2": "21/64",
+  "engineering_uniform_risk_over_r2": "21/32 + 1/8192 + 1/64 < 1"
+}

@@ -1,0 +1,297 @@
+{
+  "baseline": "351a81fa0d52368e49cdbe429cf47b0cb2b4d0f4",
+  "files": [
+    {
+      "path": "docs/LONG_TERM_RESEARCH_PLAN.md",
+      "exists": true,
+      "git_blob": "ce9784de5aca497fb1062bedc1b3deea5a25a8cf",
+      "sha256": "8e1e409ab4749ed85031cb14b7f25547daacfa8a4a91408c98f24e4c76e78f65",
+      "bytes": 36978
+    },
+    {
+      "path": "research/a2_curvature_gaussian/CURVATURE_PROOF.md",
+      "exists": true,
+      "git_blob": "e2788e455162a0aad741c7d33aa2b3828f307a5a",
+      "sha256": "ac4857b4af11d1ef15bb7b6976da3250cc87e358236d57affc04f09f3cd611ab",
+      "bytes": 10953
+    },
+    {
+      "path": "research/a2_curvature_gaussian/GAUSSIAN_STAGE.md",
+      "exists": true,
+      "git_blob": "f0460e8ed82e082fd0d9fb184bfbcfa09f8c530e",
+      "sha256": "1b0216f2751a9105058441530850bfa04dc4908f949d36c56a300d366f021858",
+      "bytes": 10814
+    },
+    {
+      "path": "research/a2_curvature_gaussian/VERIFICATION.md",
+      "exists": true,
+      "git_blob": "3285896db7844c2ef66bcac4cc67eb51a8085104",
+      "sha256": "d1bb8ee803f1b8d3ea7dcf86562af5e037874837949b9833e076993eb745dc96",
+      "bytes": 11029
+    },
+    {
+      "path": "research/late_query_cache/PHASE2_NOISY_INDEX.md",
+      "exists": true,
+      "git_blob": "14a9777d13e10dec849df3265fa4c350efe55146",
+      "sha256": "239c8b734db93c38da2925efc2995241fb85cbe001e953a36bdebc6f4719005d",
+      "bytes": 13310
+    },
+    {
+      "path": "research/late_query_cache/PHASE2_MATRICES.md",
+      "exists": true,
+      "git_blob": "6919179ef6eba8c023dfccd9127a38cf79290dc8",
+      "sha256": "117fdc11d2190d6c3cca32cbdf5129f0b1ba239e68d00eab27e707ca4ac679ac",
+      "bytes": 15175
+    },
+    {
+      "path": "research/late_query_cache/PHASE2_FIBERS.md",
+      "exists": true,
+      "git_blob": "eef5e7a0f67c12901b9b831035d1dd971f012f1a",
+      "sha256": "1a21dc0f7d05afd006d3d46313fe804d02b5c85b42276fdf60170300022ac841",
+      "bytes": 14167
+    },
+    {
+      "path": "research/stage4_math_and_design/discussions/W1/prompt_r1.md",
+      "exists": true,
+      "git_blob": "c151a4b9a1e744cae80e5f589998fe8ddf5805bf",
+      "sha256": "84bfb37b419fa087ee3a62264d7ede6e93435b6a7c2813d96a503deec31d54ae",
+      "bytes": 7047
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N1/prompt_r1.md",
+      "exists": true,
+      "git_blob": "69b547249c07965dbafaa44227e211297b9a9d32",
+      "sha256": "d4959bd7cbb78370f2c0a96440b95b3508f74ec7deba8f37f6b9a27f575753c8",
+      "bytes": 6263
+    },
+    {
+      "path": "research/stage3b_math/B/B_transport.md",
+      "exists": true,
+      "git_blob": "b08269d32b19d7647a9334a1ed9bbdeeccc5395e",
+      "sha256": "02234c5c7feaf5a69743dc8e028f81877efed163cb000d035a92ec129f854138",
+      "bytes": 7728
+    },
+    {
+      "path": "research/stage3b_math/B/check_b.py",
+      "exists": true,
+      "git_blob": "53f8f541390165fc410cdee9927012fad1ba2460",
+      "sha256": "f2733fa4638e36a65f829ca37cbd3246caf5f87b194104f385481427af0660c8",
+      "bytes": 5665
+    },
+    {
+      "path": "research/stage3b_math/C/C_host.md",
+      "exists": true,
+      "git_blob": "c6cba3a8e64095e258e34a2abfc1409569f7d922",
+      "sha256": "4da12f4625bd5b903380282b45632ea1a8e176fb73db543af01ffc3b67531a78",
+      "bytes": 9024
+    },
+    {
+      "path": "research/stage3b_math/C/check_c.py",
+      "exists": true,
+      "git_blob": "ebfa7902cb432f0ac77e11c2a384ae7ec739f17a",
+      "sha256": "8a7843ef369764e4ed6c2e0aec0cfc685319ab58d80ffd8156fca7123eca1f8b",
+      "bytes": 3344
+    },
+    {
+      "path": "research/stage4_math_and_design/M1/THEOREM_M1.md",
+      "exists": true,
+      "git_blob": "efa78344823e7b5251b2ff34ca5846a75b91fc76",
+      "sha256": "f1a8e23f7d1f5fac18945d708f4c5ecdc10c1ffb4bd801f7b4289dc8301c1026",
+      "bytes": 49131
+    },
+    {
+      "path": "research/stage4_math_and_design/M3/THEOREM_M3.md",
+      "exists": true,
+      "git_blob": "8d3b2176c291ad0b4e2c51d7803d15aecf572f5d",
+      "sha256": "1a9f819a66283325f0ac1e71a59345fca1891db52ad5dd9b271fdac7ee4ac8d7",
+      "bytes": 46174
+    },
+    {
+      "path": "research/stage4_math_and_design/M3/ref_pool.py",
+      "exists": true,
+      "git_blob": "942b65dccc73c60922c4787a956a64e920ce464e",
+      "sha256": "8f4d7fb1659dd9bb41cfbba636417c2a7d0d4aaecb097d47da74a1da2982ad46",
+      "bytes": 17765
+    },
+    {
+      "path": "research/stage4_math_and_design/M6/THEOREM_M6.md",
+      "exists": true,
+      "git_blob": "db3aca8a1ec7ea8de444fd6212ed2559b0ca42bc",
+      "sha256": "ee2aa489ddb9e7fb2f5baa040a4cd1d1f1f1d0c5a0c19e949804554a02dfbb54",
+      "bytes": 59983
+    },
+    {
+      "path": "research/stage4_real_and_surgical/STAGE5_6_COLAB_SCALING_REPORT.md",
+      "exists": true,
+      "git_blob": "cdbcd2eea569ffbc3c859cbabe4f31d2dc657cf4",
+      "sha256": "2cd0481883d33875ea0a0f5482218c7c9a81c87c9b8783d399af1945b3a625ed",
+      "bytes": 38103
+    },
+    {
+      "path": "research/stage4_real_and_surgical/ROUTE_A_CN_SFT_REPORT.md",
+      "exists": true,
+      "git_blob": "26b767e18a11a1401001470cb02549e21f301776",
+      "sha256": "fac609532461b833f253614d524474ef3d98b571eeafddde4f30fc1cff47c74b",
+      "bytes": 13162
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W1/THEOREM_W1.md",
+      "exists": true,
+      "git_blob": "cff50bc0649fe96a63f403c82c22426fbc6b5537",
+      "sha256": "e0dda55171b359b1503b64572bf3ad757100e89c3e5a53633c35291eaad7ea8e",
+      "bytes": 79787
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W1/verify_w1.py",
+      "exists": true,
+      "git_blob": "5bc80354257e6329be4284cb6d9dbb89c4496474",
+      "sha256": "fefa551f48a5cf13c7163cfd654faebf1cb16e291a3befeadf2a65edebd15e77",
+      "bytes": 107644
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W1/results_w1.json",
+      "exists": true,
+      "git_blob": "ca3c4cda04da6d9e57db5808f518e5fafb5706ff",
+      "sha256": "0b8a6f65ada53d6a2811aee67c952695fbd9bf90ba56af69070661048f08e071",
+      "bytes": 91746
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W2/THEOREM_W2.md",
+      "exists": true,
+      "git_blob": "2b41db123628a8904b9c15a88c42701e874136ad",
+      "sha256": "5abb24a489d464328c78432a7602469417040e6b86d48859efaaf3e264301b68",
+      "bytes": 88890
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W2/verify_w2.py",
+      "exists": true,
+      "git_blob": "d125d1012304be3a4e4cae2bb2bf3bee526d493e",
+      "sha256": "c82730b812626b88568706167a5518bb808265044558e2ec958e44628136cd49",
+      "bytes": 149452
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W2/results_w2.json",
+      "exists": true,
+      "git_blob": "b125f30d795f79b3e519e35b190866a00baaabe9",
+      "sha256": "8d384412067f983ae71401659a33e3ff423c67b267eed109a4febf38616cd4d7",
+      "bytes": 418901
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md",
+      "exists": true,
+      "git_blob": "1f66902ec45adf73bc054a855a0514e22dc5a372",
+      "sha256": "e0f0a5dfe4d13febdd5cf86a23965f2605101b6945546cec02447c38497e7cbe",
+      "bytes": 47592
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W3/verify_w3.py",
+      "exists": true,
+      "git_blob": "2cca16dd535f186f77b5dc58b439b732e075f790",
+      "sha256": "b679132710bf173f7586964e3e993c92ee87db414fd257ee89768564531761c9",
+      "bytes": 119799
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W3/results_w3.json",
+      "exists": true,
+      "git_blob": "600683ebce224298149b96569f86eb2c91018481",
+      "sha256": "cea4507b94629c72722bf01f9c67620a21831438b94d5e5c3b2c8f468791cb66",
+      "bytes": 153280
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W4/THEOREM_W4.md",
+      "exists": true,
+      "git_blob": "5a7d5bd14a3bc49fcd5c92672bf3c6c6b69e6d62",
+      "sha256": "61f3e7b58af125961eba9c84822b4359542080a599d3514f4ff39d29081bd274",
+      "bytes": 63592
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W4/verify_w4.py",
+      "exists": true,
+      "git_blob": "4c279d7db39ccd960723c3126c595611c3b6bd83",
+      "sha256": "a9a6c06783157ac5f4681dd6d4ba149bfb5a6d3539141b5119ba0f1d2944516c",
+      "bytes": 151464
+    },
+    {
+      "path": "research/stage4_math_and_design/weight_mod/W4/results_w4.json",
+      "exists": true,
+      "git_blob": "2633950b3da18efca9424cef492e634cbfbdefef",
+      "sha256": "890f44627696dd64477cc85421a173245ed8e73ff2705176cfd4b182cbd9c6e9",
+      "bytes": 125434
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N1/THEOREM_N1.md",
+      "exists": true,
+      "git_blob": "358786dfa6f06d2b8157b9422e23d2c752ca7438",
+      "sha256": "6865b4fd0924ec2857e269c2f722d5818bd4412e98b6127580f93af4794c3369",
+      "bytes": 75157
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N1/verify_n1.py",
+      "exists": true,
+      "git_blob": "2ea8870afb15808e0e8f5871e4349ada1b712b59",
+      "sha256": "a52c8e9cfa46ab52ce739c6521e7839bd8af5a96c708c3ffcd694b8efbb5ab39",
+      "bytes": 114065
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N1/results_n1.json",
+      "exists": true,
+      "git_blob": "4461e97cd5ff9bdfec326a8a6f41d6c9f60bcd29",
+      "sha256": "e677e1eb46f318e34c8ab1508647c95abfed3fa02b9beb7a947c17191c29f9ae",
+      "bytes": 32388
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N2/THEOREM_N2.md",
+      "exists": true,
+      "git_blob": "5be7f5985c70dd447e0f378912ae0ef8b46002b6",
+      "sha256": "7a557f38f8bb9ae52ebe5ed13a149c958e2f7571a5afda5ebfc208a86935a6f2",
+      "bytes": 70101
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N2/verify_n2.py",
+      "exists": true,
+      "git_blob": "fa84df847ecaaa183056495442315bf488570d9a",
+      "sha256": "b0e9e9e4c545fe9dbe723da6e892ef0b76956dd8fb69bc3eb7a59df05a5033a8",
+      "bytes": 131436
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N2/results_n2.json",
+      "exists": false
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md",
+      "exists": true,
+      "git_blob": "91f16a7ea05ab24307ae0d8997dfd65e8fae239c",
+      "sha256": "40c305916e634647eec583e4bf95ba4faef33b35626c09ca6eb3befacfc973f3",
+      "bytes": 69323
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py",
+      "exists": true,
+      "git_blob": "772ca88ffc573cf878b5331d6bf5cfc2289cbd9e",
+      "sha256": "d29a2ff06391fe5084c7b98a9d7e9ca889a7d7dd8b2f1ef842b3b962c4615a71",
+      "bytes": 139661
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N3/results_n3.json",
+      "exists": false
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md",
+      "exists": true,
+      "git_blob": "1a783f504cef4090f6c603d2d0c4c73a3122f3fe",
+      "sha256": "b80fdf4c8e55cb2e078973ad6e21c9de542535387bd0b6aa9bc1061929817ec0",
+      "bytes": 59451
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py",
+      "exists": true,
+      "git_blob": "9b16dab6a8e9e55fdbc59f894c684ab360d1ee47",
+      "sha256": "6b293f063df0159128a1a3d9a4c9773cd34559a4121a1d08e939f929780ca16b",
+      "bytes": 172327
+    },
+    {
+      "path": "research/stage4_real_and_surgical/neuron_surgery/N4/results_n4.json",
+      "exists": false
+    }
+  ]
+}

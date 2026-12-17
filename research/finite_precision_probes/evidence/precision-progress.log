@@ -1,0 +1,9 @@
+{"case": 0, "degree": 1481, "full_gaussian_risk_over_r2": "1.5981761405838470854687588352e-12"}
+{"case": 1, "degree": 2943, "full_gaussian_risk_over_r2": "0.01400883690003276866951053312"}
+{"case": 2, "degree": 1481, "full_gaussian_risk_over_r2": "0.05603286607287615529573941248"}
+{"case": 3, "degree": 2053, "full_gaussian_risk_over_r2": "0.011090937317715435191472750592"}
+{"case": 4, "degree": 4082, "full_gaussian_risk_over_r2": "0.0082974726492484088954355712"}
+{"case": 5, "degree": 2050, "full_gaussian_risk_over_r2": "0.005908854473211410557180051456"}
+{"case": 6, "degree": 2172, "full_gaussian_risk_over_r2": "0.00017658605081037919240551661568"}
+{"case": 7, "degree": 4322, "full_gaussian_risk_over_r2": "0.011813700028977428363479089152"}
+{"case": 8, "degree": 2169, "full_gaussian_risk_over_r2": "0.04165497197371485461944467456"}

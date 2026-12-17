@@ -1,0 +1,7 @@
+'SelectorOrder.neutral_split_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorOrder.target_split_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorOrder.order_prism_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorOrder.deterministic_worst_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorOrder.public_mix_lower_each_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorOrder.equal_mix_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectorOrder.visible_vertex_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

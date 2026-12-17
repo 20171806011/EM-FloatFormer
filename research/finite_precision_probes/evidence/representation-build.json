@@ -1,0 +1,40 @@
+{
+  "baseline": "802b9ea3e34f0f433cbeb0c99989f2fe8b7cd996",
+  "lean": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/finite_precision_probes/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "total_axiom_outputs": 154,
+  "new_declarations": 21,
+  "inherited": 133,
+  "end_to_end_operational_theorem": false,
+  "source_sha256": {
+    "research/finite_precision_probes/Precision.lean": "6d46a16c003d763936692faeb38448d99ccc923a2974b30eba46273b86c6dc02",
+    "research/finite_precision_probes/Machine.lean": "42db6740fc98f03410a6021b8ef480bbbace210a90d15cd713c326709953cb2f",
+    "research/finite_precision_probes/check.sh": "1004a890aad124d6e7478e1354396fae95eab700736fa403583f5fdee9131c03",
+    "research/finite_precision_probes/check_precision.py": "4b9cfe9bdacba0971fffea617db9d02248e6ce9f34f5a36ece415ee34e48417b"
+  },
+  "olean_sha256": {
+    "Curvature.olean": "5b5fa5bc6d80722ea81146e7aff60fbe11735c076aac5ee1d40394ae3f90a8c6",
+    "QuadraticGaussian.olean": "27ffeeb75bc10f3087ede51f90202166fd4760f303d3eda4fb9d0e9d4bc33e5e",
+    "QuadraticCapacity.olean": "56f0fc73155a6af39a07c7047f2d77b564d483487004c7eb7cfa62eee6582497",
+    "DegreeCost.olean": "a320232d2c1d92765bdea89607691d8fd053f0c7b23547f8c180e57c6ceb394c",
+    "GaussianApproximation.olean": "6803b513007c19a8f21e583e645b6839e449e3b65f74f48a936abcb1a5760fb2",
+    "AddressUpper.olean": "ecbacdfdc72e233f3db44e6f7e3642726834b25395a50774311b8273c7a596f4",
+    "OrbitLower.olean": "2acb3e023cfb12c2ad8d0c420cfea439a377bab84d10fb658edacd6ffa771c4e",
+    "JointDegree.olean": "9a08a08c7087734ccfdd4cdeb51d26af0ec0f37eca2bccd7ac3556e274d5a426",
+    "TiltedCapacity.olean": "0d909f1977ef92f2bc951bf12e868fc465df98541a5afd4bbe19d712dca6c715",
+    "UniversalDegree.olean": "13ba8e92315b1e6c44acafd142809df8ef208c30615f5e19966d3a4650e5f2a4",
+    "Precision.olean": "2f9c5e05b6b8522c3571b70c56430e68526fe0edca3c29331c2d637a52eb6284",
+    "Machine.olean": "846a4dd90767cfb1ef5b7ceec8cf9ae1b494c3fabd0f3d6f8e928426b3f88b3a"
+  },
+  "rejected_logs": [
+    "lean-attempt1.log",
+    "lean-attempt2.log"
+  ],
+  "accepted_new_file_debug_logs": [
+    "debug-precision1.log",
+    "debug-machine1.log"
+  ]
+}

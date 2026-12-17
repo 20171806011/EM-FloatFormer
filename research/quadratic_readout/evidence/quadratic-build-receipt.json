@@ -1,0 +1,25 @@
+{
+  "baseline": "fa76ca6b2f8dceac4d497c18bcf35fd5ef7f9e22",
+  "lean_version": "4.24.0",
+  "lean_commit": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "command": "bash research/quadratic_readout/check.sh /workspace/scratch/942faac06ec6/tooling/mathlib4",
+  "exit_code": 0,
+  "axiom_outputs": 44,
+  "new_declarations": 30,
+  "inherited_declarations": 14,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "rejected_attempt_logs": [
+    "lean-attempt1.log",
+    "lean-attempt2.log",
+    "lean-attempt3.log",
+    "lean-attempt4.log"
+  ],
+  "successful_log": "lean-quadratic.log",
+  "python_command": "python3 research/quadratic_readout/check_quadratic.py",
+  "python_exit_code": 0
+}

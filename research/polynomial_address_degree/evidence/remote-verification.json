@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "utc_checked": "2026-11-29T11:18:48.259473+00:00",
+  "baseline": "e835381d3d012ca1179c471c65778d40841b7f26",
+  "branch": "research/phase2-polynomial-address-degree",
+  "upper_milestone": {
+    "sha": "7d33f8454083c996d727430b4202b43741ec0e8c",
+    "tree": "3e68fac21b31963abd62df145dd084f9cc8f34d4",
+    "parent": "e835381d3d012ca1179c471c65778d40841b7f26"
+  },
+  "math_milestone": {
+    "sha": "7a1fb101e2896098c50ada64f276c9064a254529",
+    "tree": "6f8bb4dc87426803c6ca3d1d1d8d9e83a1c6395a",
+    "parents": [
+      "7d33f8454083c996d727430b4202b43741ec0e8c"
+    ],
+    "url": "https://github.com/20171806011/EM-FloatFormer/commit/7a1fb101e2896098c50ada64f276c9064a254529",
+    "files": [
+      {
+        "path": "research/polynomial_address_degree/NEXT_TASK.md",
+        "blob": "b248a27c71319c0997eb0a1115bbefbb8e1bbda9"
+      },
+      {
+        "path": "research/polynomial_address_degree/NUMERICS.md",
+        "blob": "e2614a85eec7be9510b850ec5ec815eee9905f3c"
+      },
+      {
+        "path": "research/polynomial_address_degree/ORBIT_LOWER.md",
+        "blob": "9214835cd2c206aaf7bd34bcbff176022fb05d22"
+      },
+      {
+        "path": "research/polynomial_address_degree/OrbitLower.lean",
+        "blob": "4feae7c21b0f9cd7a8d85dc148f4e51ec309a5e3"
+      },
+      {
+        "path": "research/polynomial_address_degree/PROBLEM_MAP.md",
+        "blob": "02923d9f687a7b2ac3a8925df1c29f7dc8c2a911"
+      },
+      {
+        "path": "research/polynomial_address_degree/README.md",
+        "blob": "9373f3ffad0c6ff806c990e6aadfeca602aac53e"
+      },
+      {
+        "path": "research/polynomial_address_degree/VERIFICATION.md",
+        "blob": "9fb63287e6a5117bf6e726bf99bf24382a263a48"
+      },
+      {
+        "path": "research/polynomial_address_degree/check_orbits.py",
+        "blob": "bf75b573c2829aa44495620b5dfc11577293545a"
+      },
+      {
+        "path": "research/polynomial_address_degree/evidence/AXIOMS-final.txt",
+        "blob": "4177a623c26059371ebc3406bc39ecb88a619f95"
+      },
+      {
+        "path": "research/polynomial_address_degree/evidence/final-build-receipt.json",
+        "blob": "eadd02bc968d84b33dcd72870af240b0a4ebef28"
+      },
+      {
+        "path": "research/polynomial_address_degree/evidence/lean-final.log",
+        "blob": "6d6e00120cc3387b4decbae6700d9b5fc741b4d8"
+      },
+      {
+        "path": "research/polynomial_address_degree/evidence/lower-attempt1.log",
+        "blob": "f9049922124eda5c2e29e3b2f4021bc69bf1674f"
+      },
+      {
+        "path": "research/polynomial_address_degree/evidence/lower-attempt2.log",
+        "blob": "6d6e00120cc3387b4decbae6700d9b5fc741b4d8"
+      },
+      {
+        "path": "research/polynomial_address_degree/evidence/orbits.json",
+        "blob": "8b2f1990dd953579180ae42d3840d03d9067e7be"
+      }
+    ]
+  },
+  "verification": [
+    "GitHub API commit/tree/parent and changed-file blob SHAs",
+    "CLI fetched remote head, same tree as locally executed work; isolated branch aligned",
+    "All nine inherited source blobs unchanged from the pinned baseline",
+    "Fourteen protected refs unchanged from before snapshot; only new branch updated",
+    "All changed files confined to research/polynomial_address_degree"
+  ],
+  "protected_refs": {
+    "refs/heads/main": "a16f6e6ee58db81d6ed9eefe3a81b1fb295f9cd9",
+    "refs/heads/research/phase2-a2-curvature-gaussian": "351a81fa0d52368e49cdbe429cf47b0cb2b4d0f4",
+    "refs/heads/research/phase2-algebraic-query-fields": "c5c94e8264a34f6fa885c315123a34efd2ef3df3",
+    "refs/heads/research/phase2-cache-observation-computation": "c1cac030e44977b923accfd86cb7fd83c2b573c2",
+    "refs/heads/research/phase2-continuum-risk": "e25b65b0d7ef6ad8fb277a0178f993a153f079dd",
+    "refs/heads/research/phase2-four-query-repair-cost": "f761f5c8e0ecb15fd78fe7bd715b94434355c1f5",
+    "refs/heads/research/phase2-four-query-rigidity": "3637bf1bb6d3f6bf412e171023f99cbec2c6d4ff",
+    "refs/heads/research/phase2-liouville-clusters": "acf03eacdabb4c5337b425031281f5820259e715",
+    "refs/heads/research/phase2-noisy-index": "97017ee62ab93e4910fa0b2fc934fc60224d752f",
+    "refs/heads/research/phase2-one-read-continuum": "5396999567076eea25ea9a7e5d99c20fbb5f5cf9",
+    "refs/heads/research/phase2-quadratic-readout": "e835381d3d012ca1179c471c65778d40841b7f26",
+    "refs/heads/research/phase2-redesigned-addresses": "2851c353784853215a826609f4ba44516aa5a640",
+    "refs/heads/research/phase2-sensor-bin-certificates": "fa76ca6b2f8dceac4d497c18bcf35fd5ef7f9e22",
+    "refs/heads/research/phase2-transcendental-query": "71fca9910c2b3f2a334958a638591d076bc7ae4e"
+  },
+  "changed_deliverables_at_math_commit": 38,
+  "commands": [
+    "git fetch origin research/phase2-polynomial-address-degree",
+    "git ls-remote --heads origin",
+    "git rev-parse FETCH_HEAD FETCH_HEAD^{tree}",
+    "git diff --name-only e835381d3d012ca1179c471c65778d40841b7f26 HEAD"
+  ],
+  "note": "This receipt verifies the immutable mathematical milestone. A later metadata-only commit publishes this receipt and SHA256SUMS; its SHA is reported externally after verification."
+}

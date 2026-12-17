@@ -1,0 +1,274 @@
+{
+  "phase": {
+    "gaussian_phase_sd_rad": 0.18,
+    "phase_prior_midpoints": 512,
+    "gauss_hermite_nodes": 32,
+    "chart_exp_phasor_mse": 0.032138971455,
+    "intrinsic_observed_phasor_mse": 0.032138971455,
+    "bayes_phasor_mse": 0.0318807430834,
+    "rotation_rad": 0.0981747704247,
+    "cut_crossing_fraction": 0.015625,
+    "principal_angle_increment_mse_rad2": 0.616850275068,
+    "mean_squared_raw_angle_difference_rad2": 0.60721198952,
+    "mean_squared_rotation_chord": 0.00963054665561,
+    "noiseless_chart_phasor_mse": 1.38434884024e-32,
+    "baseband_frequency_hz": 178.253536263,
+    "sample_lag_seconds": 0.000375,
+    "max_gauge_residual": 1.42108547152e-14,
+    "max_frequency_residual_hz": 3.97903932026e-13
+  },
+  "m5": {
+    "quantity": "achieved Bayes MSE of the posterior mean for a fixed threshold encoder",
+    "prior_and_target": "uniform midpoint grid on [0,1], T(x)=x",
+    "initial_means": {
+      "bi_lipschitz": "x",
+      "cosine_four_branches": "cos(4*pi*x)",
+      "two_clipping_plateaus": "clip(x,0.25,0.75)",
+      "modulo_four_branches": "frac(4*x)"
+    },
+    "tau": 0.055,
+    "sigma": 0.04,
+    "message_counts": [
+      1,
+      2,
+      8
+    ],
+    "message_thresholds": "equal spacing in the range of the initial mean; two open tails",
+    "followup_means": {
+      "constant": "0",
+      "repeat_quotient": "psi(x)",
+      "identity": "x"
+    },
+    "grids_states_and_interior_followup_bins": [
+      [
+        128,
+        96
+      ],
+      [
+        256,
+        192
+      ]
+    ],
+    "followup_edges": "uniform on [min_mean-8*sigma,max_mean+8*sigma], plus two tails",
+    "fine_grid_risks": {
+      "bi_lipschitz": {
+        "1": {
+          "constant": 0.0833320617676,
+          "repeat_quotient": 0.00148976519558,
+          "identity": 0.00148976519558
+        },
+        "2": {
+          "constant": 0.0223360392309,
+          "repeat_quotient": 0.00142129435471,
+          "identity": 0.00142129435471
+        },
+        "8": {
+          "constant": 0.0038975212872,
+          "repeat_quotient": 0.00111505693912,
+          "identity": 0.00111505693912
+        }
+      },
+      "cosine_four_branches": {
+        "1": {
+          "constant": 0.0833320617676,
+          "repeat_quotient": 0.0833320617676,
+          "identity": 0.00148976519558
+        },
+        "2": {
+          "constant": 0.0833320617676,
+          "repeat_quotient": 0.0833320617676,
+          "identity": 0.00103874679361
+        },
+        "8": {
+          "constant": 0.0833320617676,
+          "repeat_quotient": 0.0833320617676,
+          "identity": 0.000431684769407
+        }
+      },
+      "two_clipping_plateaus": {
+        "1": {
+          "constant": 0.0833320617676,
+          "repeat_quotient": 0.00673739831931,
+          "identity": 0.00148976519558
+        },
+        "2": {
+          "constant": 0.022336531255,
+          "repeat_quotient": 0.00666023385179,
+          "identity": 0.00142129879317
+        },
+        "8": {
+          "constant": 0.00952120130072,
+          "repeat_quotient": 0.00594939077968,
+          "identity": 0.00125749475056
+        }
+      },
+      "modulo_four_branches": {
+        "1": {
+          "constant": 0.0833320617676,
+          "repeat_quotient": 0.0782180667749,
+          "identity": 0.00148976519558
+        },
+        "2": {
+          "constant": 0.0795203991676,
+          "repeat_quotient": 0.0782137873473,
+          "identity": 0.000983292609043
+        },
+        "8": {
+          "constant": 0.0783684337687,
+          "repeat_quotient": 0.0781946455813,
+          "identity": 0.000309644843814
+        }
+      }
+    },
+    "max_abs_change_on_refinement_by_model": {
+      "bi_lipschitz": 1.61156210261e-05,
+      "cosine_four_branches": 1.61156210261e-05,
+      "two_clipping_plateaus": 1.61156210261e-05,
+      "modulo_four_branches": 1.61156210261e-05
+    },
+    "adaptive_two_action_example": {
+      "state_midpoints": 32,
+      "interior_followup_bins": 64,
+      "followup_means": [
+        "min(x,0.5)",
+        "max(x-0.5,0)"
+      ],
+      "selected_action_per_message": [
+        0,
+        1
+      ],
+      "cell_action_costs": [
+        [
+          0.00077756235541,
+          0.0110012823064
+        ],
+        [
+          0.0110012823064,
+          0.00077756235541
+        ]
+      ],
+      "best_fixed_action_mse": 0.0117788446619,
+      "best_message_action_mse": 0.00155512471082
+    },
+    "finite_binary_encoder_search": {
+      "state_midpoints": 32,
+      "interior_followup_bins": 32,
+      "initial_observation_symbols": 6,
+      "binary_codes_up_to_label_exchange": 32,
+      "followup_means": [
+        "min(x,0.5)",
+        "max(x-0.5,0)",
+        "x"
+      ],
+      "risks": {
+        "bi_lipschitz": {
+          "best_binary_risk": 0.001440157299,
+          "encoder_by_increasing_symbol": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "selected_action_per_message": [
+            2,
+            2
+          ],
+          "middle_threshold_risk": 0.00158980828575,
+          "full_six_symbol_risk": 0.00125232561779
+        },
+        "cosine_four_branches": {
+          "best_binary_risk": 0.00103634978512,
+          "encoder_by_increasing_symbol": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "selected_action_per_message": [
+            2,
+            2
+          ],
+          "middle_threshold_risk": 0.00111783037721,
+          "full_six_symbol_risk": 0.00044687935093
+        },
+        "two_clipping_plateaus": {
+          "best_binary_risk": 0.00153553125723,
+          "encoder_by_increasing_symbol": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "selected_action_per_message": [
+            2,
+            2
+          ],
+          "middle_threshold_risk": 0.00158981406098,
+          "full_six_symbol_risk": 0.00135296584749
+        },
+        "modulo_four_branches": {
+          "best_binary_risk": 0.00108436904712,
+          "encoder_by_increasing_symbol": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "selected_action_per_message": [
+            2,
+            2
+          ],
+          "middle_threshold_risk": 0.00108436904712,
+          "full_six_symbol_risk": 0.000412584951229
+        }
+      }
+    },
+    "identical_distance_swap": {
+      "prior": "continuous uniform on [0,1]",
+      "target": "x",
+      "message_count": 1,
+      "method": "analytic posterior first moment, adaptive 1-D continuous-output integration",
+      "omitted_tail_bound": 1.52397060483e-23,
+      "rows": [
+        {
+          "sigma_equals_tau": 0.125,
+          "small_shift": 0.001953125,
+          "tested_state_count": 68,
+          "half_shift_followup_mse": 0.0515096485559,
+          "half_shift_lower_bound": 0.0111554475421,
+          "small_shift_followup_mse": 0.0135839827258,
+          "small_shift_upper_bound": 0.017578125,
+          "risk_ratio": 3.79194008087
+        },
+        {
+          "sigma_equals_tau": 0.0625,
+          "small_shift": 0.000244140625,
+          "tested_state_count": 68,
+          "half_shift_followup_mse": 0.0309145847925,
+          "half_shift_lower_bound": 0.00557772377103,
+          "small_shift_followup_mse": 0.00368098927667,
+          "small_shift_upper_bound": 0.004150390625,
+          "risk_ratio": 8.39844467585
+        },
+        {
+          "sigma_equals_tau": 0.03125,
+          "small_shift": 3.0517578125e-05,
+          "tested_state_count": 68,
+          "half_shift_followup_mse": 0.0165992351984,
+          "half_shift_lower_bound": 0.00278886188551,
+          "small_shift_followup_mse": 0.000950204233185,
+          "small_shift_upper_bound": 0.00100708007812,
+          "risk_ratio": 17.4691236039
+        }
+      ]
+    }
+  }
+}
