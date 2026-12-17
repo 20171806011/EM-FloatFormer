@@ -1,0 +1,2 @@
+Use K=4, p=1/4, Δ=1/8 and eligibility 1/2. Joint likelihood replay must agree with the closed-form mixture χ² across two disjoint bundles, two repeated bundles, and two fully scored roots respectively. Enumerate all 2,500 ordered four-task length/width scenarios and check the list-scheduling span ceiling from direct transitions. These finite computations test ingredients and do not verify asymptotic orders by simulation.
+Replay: python audit.py | cmp - audit.json
