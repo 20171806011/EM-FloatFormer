@@ -1,0 +1,12 @@
+{
+  "bf16_supported": true,
+  "cu_rate_assumed_per_hr": 2.73,
+  "cuda_version": "13.0",
+  "gpu_name": "NVIDIA L4",
+  "python_version": "3.13.18",
+  "repo_branch": "research/stage10-obs-to-operator-v2",
+  "repo_head_sha": "67a5c0559889e9c42240ff9df38b1ba6c5805f0b",
+  "started_utc": "2026-12-17T10:33:02Z",
+  "torch_version": "2.14.1+cu130",
+  "vram_gb": 22.03
+}

@@ -1,0 +1,194 @@
+{
+  "full_decision": "GO_TO_ROUTE_A_FULL",
+  "micro_diagnostics": {
+    "nothink": {
+      "given_class_mod4_ok": "0/4",
+      "single_row_quadrant_ok": "4/4"
+    },
+    "think": {
+      "given_class_mod4_ok": "0/4",
+      "single_row_quadrant_ok": "0/4"
+    }
+  },
+  "nothink_smoke": {
+    "B1": {
+      "n_roots": 8,
+      "query_correct": 24,
+      "query_legal": 48,
+      "query_total": 48,
+      "root_passes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "strict_roots": 0
+    },
+    "B2": {
+      "comp_2part_strict_roots": 1,
+      "jump_5page_strict_roots": 0,
+      "n_roots": 8,
+      "query_correct": 12,
+      "query_legal": 56,
+      "query_total": 56,
+      "root_passes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "strict_roots": 0
+    },
+    "B_ABST": {
+      "by_phase": {
+        "k0": {
+          "n": 8,
+          "ok": 2
+        },
+        "k1_pos": {
+          "n": 8,
+          "ok": 4
+        },
+        "k2_pi": {
+          "n": 8,
+          "ok": 2
+        },
+        "k3_neg": {
+          "n": 8,
+          "ok": 2
+        }
+      },
+      "n_roots": 8,
+      "query_correct": 10,
+      "query_legal": 32,
+      "query_total": 32,
+      "root_passes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "strict_roots": 0
+    },
+    "enable_thinking": false,
+    "gate_mode": "frozen",
+    "interface": "b_struct",
+    "invalid_reasons": {},
+    "latency_p50_s": 0.1585,
+    "latency_p95_s": 0.1617,
+    "mean_gen_tokens": 2.0,
+    "mean_think_tokens": 0.0,
+    "mode": "full",
+    "parent_cache_intact_all": true,
+    "total_child_queries": 136,
+    "total_parent_prefills": 96,
+    "wall_seconds": 42.226
+  },
+  "projected_full_cu_128_upper": 23.86,
+  "projected_full_cu_observed": 23.08,
+  "projected_full_seconds_128_upper": 31464.5,
+  "projected_full_seconds_observed": 30435.6,
+  "suite": "stage18_route_a_smoke_v1",
+  "think_smoke": {
+    "B1": {
+      "n_roots": 8,
+      "query_correct": 0,
+      "query_legal": 0,
+      "query_total": 48,
+      "root_passes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "strict_roots": 0
+    },
+    "B2": {
+      "comp_2part_strict_roots": 0,
+      "jump_5page_strict_roots": 0,
+      "n_roots": 8,
+      "query_correct": 0,
+      "query_legal": 0,
+      "query_total": 56,
+      "root_passes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "strict_roots": 0
+    },
+    "B_ABST": {
+      "by_phase": {
+        "k0": {
+          "n": 8,
+          "ok": 0
+        },
+        "k1_pos": {
+          "n": 8,
+          "ok": 0
+        },
+        "k2_pi": {
+          "n": 8,
+          "ok": 0
+        },
+        "k3_neg": {
+          "n": 8,
+          "ok": 0
+        }
+      },
+      "n_roots": 8,
+      "query_correct": 0,
+      "query_legal": 0,
+      "query_total": 32,
+      "root_passes": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "strict_roots": 0
+    },
+    "enable_thinking": true,
+    "gate_mode": "frozen",
+    "interface": "b_struct",
+    "invalid_reasons": {
+      "MISSING_THINK_CLOSE_OR_EXCEEDED_128": 136
+    },
+    "latency_p50_s": 7.8902,
+    "latency_p95_s": 8.0002,
+    "mean_gen_tokens": 129.0,
+    "mean_think_tokens": 129.0,
+    "mode": "full",
+    "parent_cache_intact_all": true,
+    "total_child_queries": 136,
+    "total_parent_prefills": 96,
+    "wall_seconds": 1093.431
+  },
+  "wall_seconds": 1281.859,
+  "weights_byte_unchanged": true
+}
