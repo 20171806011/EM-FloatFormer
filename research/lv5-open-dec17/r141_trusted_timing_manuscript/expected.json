@@ -1,0 +1,36 @@
+{
+  "one_shot_no_phase_audit": [
+    "5/32",
+    "7/32"
+  ],
+  "four_root_deterministic_common_archive_errors": [
+    "3/16",
+    "3/16"
+  ],
+  "radius_nine_ball_m64": 32671244073,
+  "m64_noninstalled_existence_upper_lt": "1133/8000",
+  "block_symmetric_outer_lower_R1_no_audit": 0.05886705,
+  "t1_late_overwrite_widths": [
+    [
+      4,
+      3,
+      2
+    ],
+    [
+      4,
+      3,
+      2
+    ],
+    [
+      3,
+      2,
+      2
+    ]
+  ],
+  "paired_fault_frequencies": {
+    "equal_prediction_error": "1/2",
+    "wrong_root_mismatch": "1",
+    "wrong_root_phase_residual": "0",
+    "correct_root_abstraction_residual": "1/2"
+  }
+}
