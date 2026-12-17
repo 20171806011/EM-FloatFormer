@@ -1,0 +1,42 @@
+{
+  "no_pilot_MSE": 0.681690114,
+  "matched_MSE_1_3": [
+    0.619944085,
+    0.576896298
+  ],
+  "latched_3_MSE": 0.619944085,
+  "partition_columns": [
+    "d",
+    "K",
+    "best_fixed_MSE",
+    "best_adaptive_MSE"
+  ],
+  "partitions": [
+    [
+      2,
+      2,
+      0.667662642,
+      0.667662642
+    ],
+    [
+      2,
+      4,
+      0.650817099,
+      0.619944085
+    ],
+    [
+      3,
+      4,
+      0.661108104,
+      0.647652602
+    ],
+    [
+      4,
+      4,
+      0.666253607,
+      0.660942226
+    ]
+  ],
+  "envelope_exact_adaptive": 0.181690114,
+  "envelope_quarter_noise_adaptive_bound": 0.290126098
+}
