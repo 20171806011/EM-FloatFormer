@@ -1,0 +1,1549 @@
+{
+  "inputs": [
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "sample_rate_hz": 6048,
+      "sha256": "66aab66c8d1da61795dd794ee8420e89e8ec4f1dcf6b36c4916a323644aafd35",
+      "tiles": [
+        23,
+        33
+      ]
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "sample_rate_hz": 6048,
+      "sha256": "430f920aed9eccae208b1f13bcb02711d59ced4fb51fd816e6cef3526538be24",
+      "tiles": [
+        9,
+        57
+      ]
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "sample_rate_hz": 5512,
+      "sha256": "1793e9dcdefc40e37b72457a736a7eb5a2f26933f7817b12d1a2d1d47b3a995e",
+      "tiles": [
+        24,
+        48
+      ]
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "sample_rate_hz": 6048,
+      "sha256": "f169c3979ae6c1be946bb3d19a0b634efbb026b7804f5ab3c276e2a5acb706f5",
+      "tiles": [
+        22,
+        33
+      ]
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "sample_rate_hz": 6048,
+      "sha256": "c0ac79744b34b9be7601cc183a5da608f577f58fdd85d7d2102e2851443b46f3",
+      "tiles": [
+        29,
+        56
+      ]
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "sample_rate_hz": 6048,
+      "sha256": "b3f3afdba2670a3680e9dea900990897cb0f14075e9f7464e095dee622c25905",
+      "tiles": [
+        0,
+        63
+      ]
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "sample_rate_hz": 6048,
+      "sha256": "01835021be734bdb56cf7a5fd9f960e272650bf6e0c1d514032274e81da83099",
+      "tiles": [
+        23,
+        56
+      ]
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "sample_rate_hz": 6048,
+      "sha256": "27472f21e45e8799c304869fdf0fa16b793de173b16708fcdaed153822ca5f2d",
+      "tiles": [
+        5,
+        49
+      ]
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "sample_rate_hz": 5512,
+      "sha256": "d69eb50ddf388b1d7f15da3aa239af61bce17c1ddcd571a201cbae9c86deb708",
+      "tiles": [
+        9,
+        40
+      ]
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "sample_rate_hz": 6048,
+      "sha256": "ec93134ad2942e57b87202d96c46b52547bf9507f78c9d3c3726892f5ea15606",
+      "tiles": [
+        24,
+        59
+      ]
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "sample_rate_hz": 6048,
+      "sha256": "d97c6f9af413f4c13afadc481e530f37a838f184146ce1463ad9c54584a8d0e9",
+      "tiles": [
+        27,
+        53
+      ]
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "sample_rate_hz": 6048,
+      "sha256": "9d89c88c20362ec1164e1d7e2f3d11f319b2af16efb7644a3482df397b00d1db",
+      "tiles": [
+        3,
+        59
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEGENT",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 2,
+      "full": 2,
+      "edges": 2,
+      "sham_same_and_correct": 0
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHASS",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 2
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEHUMA",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": -18,
+      "reader": "blind",
+      "joint": 2,
+      "localized": 2,
+      "full": 2,
+      "edges": 2,
+      "sham_same_and_correct": 0
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 2
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELEUV",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BELIEG",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": -18,
+      "reader": "blind",
+      "joint": 1,
+      "localized": 0,
+      "full": 0,
+      "edges": 0,
+      "sham_same_and_correct": 0
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 12,
+      "station": "BEOUDS",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEGENT",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": -18,
+      "reader": "blind",
+      "joint": 1,
+      "localized": 1,
+      "full": 1,
+      "edges": 0,
+      "sham_same_and_correct": 1
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 2,
+      "localized": 4,
+      "full": 2,
+      "edges": 2,
+      "sham_same_and_correct": 2
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHASS",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": -18,
+      "reader": "blind",
+      "joint": 1,
+      "localized": 1,
+      "full": 1,
+      "edges": 0,
+      "sham_same_and_correct": 0
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEHUMA",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELEUV",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BELIEG",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": -18,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 2,
+      "full": 2,
+      "edges": 2,
+      "sham_same_and_correct": 2
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": -18,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": -12,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": -12,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": -6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": -6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": 0,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": 0,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": 6,
+      "reader": "blind",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    },
+    {
+      "day": 13,
+      "station": "BEOUDS",
+      "db": 6,
+      "reader": "given_tiles",
+      "joint": 4,
+      "localized": 4,
+      "full": 4,
+      "edges": 8,
+      "sham_same_and_correct": 4
+    }
+  ],
+  "missing": [],
+  "summary": [
+    {
+      "reader": "given_tiles",
+      "db": -18,
+      "files": 12,
+      "joint": 46,
+      "localized": 48,
+      "full": 46,
+      "edges": 90,
+      "sham_same_and_correct": 44
+    },
+    {
+      "reader": "given_tiles",
+      "db": -12,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "given_tiles",
+      "db": -6,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "given_tiles",
+      "db": 0,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "given_tiles",
+      "db": 6,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "blind",
+      "db": -18,
+      "files": 12,
+      "joint": 37,
+      "localized": 32,
+      "full": 32,
+      "edges": 54,
+      "sham_same_and_correct": 25
+    },
+    {
+      "reader": "blind",
+      "db": -12,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "blind",
+      "db": -6,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "blind",
+      "db": 0,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    },
+    {
+      "reader": "blind",
+      "db": 6,
+      "files": 12,
+      "joint": 48,
+      "localized": 48,
+      "full": 48,
+      "edges": 96,
+      "sham_same_and_correct": 48
+    }
+  ]
+}

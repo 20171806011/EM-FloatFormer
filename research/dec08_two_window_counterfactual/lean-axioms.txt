@@ -1,0 +1,6 @@
+'physical_passes' does not depend on any axioms
+'proxy_factual' does not depend on any axioms
+'constant_proxy' does not depend on any axioms
+'keep_only_first' does not depend on any axioms
+'sham_stability_not_joint' does not depend on any axioms
+'any_first_observer' depends on axioms: [propext, Quot.sound]

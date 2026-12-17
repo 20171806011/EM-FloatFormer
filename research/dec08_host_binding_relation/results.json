@@ -1,0 +1,231 @@
+{
+  "distinct_visible_categorical_prompts_by_source_template": {
+    "current-categorical": 8,
+    "history-categorical": 28
+  },
+  "five_index_replays": {
+    "current-categorical concurrent_subset": {
+      "joint": 1,
+      "matches_full_pair_predictions": 4,
+      "n": 5,
+      "oracle_relation_joint": 5
+    },
+    "current-categorical serial_repeat": {
+      "joint": 3,
+      "matches_full_pair_predictions": 4,
+      "n": 5,
+      "oracle_relation_joint": 5
+    },
+    "current-categorical serial_subset": {
+      "joint": 3,
+      "matches_full_pair_predictions": 4,
+      "n": 5,
+      "oracle_relation_joint": 5
+    },
+    "current-numeric concurrent_subset": {
+      "joint": 1,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 4
+    },
+    "current-numeric serial_repeat": {
+      "joint": 1,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 4
+    },
+    "current-numeric serial_subset": {
+      "joint": 1,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 4
+    },
+    "history-categorical concurrent_subset": {
+      "joint": 3,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 5
+    },
+    "history-categorical serial_repeat": {
+      "joint": 3,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 5
+    },
+    "history-categorical serial_subset": {
+      "joint": 3,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 5
+    },
+    "history-numeric concurrent_subset": {
+      "joint": 0,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 1
+    },
+    "history-numeric serial_repeat": {
+      "joint": 0,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 1
+    },
+    "history-numeric serial_subset": {
+      "joint": 0,
+      "matches_full_pair_predictions": 5,
+      "n": 5,
+      "oracle_relation_joint": 1
+    }
+  },
+  "input_sha256": {
+    "logits-current-categorical.csv": "8102627d10c4eb162d83e513dce51634f010925e974cd731e1036ce463a16d15",
+    "logits-current-numeric.csv": "ecc6088a9ebabcbdd1823e255456cd0a4762a5bd394447141ead765c052e70c9",
+    "logits-history-categorical.csv": "299d935f57ecb6bdb29675eca45692fdfe5d88959ad1933222fb0a60b78a0c8f",
+    "logits-history-numeric.csv": "5a11d023f88a855f6e0cd0a813aa4cfebee08aa3d825c2d9b0ce34b460ec8dec",
+    "source.csv": "7c8ff6a8243f550c6fc741fe6ea3818fb032b8d877c890481380161d29aec535",
+    "subset-logits.csv": "bfa9e516d32e399d366bec295ed63400b59664ac55a3bedbbb9972a0d0f9238b"
+  },
+  "results": {
+    "current-categorical": {
+      "all": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 85,
+        "oracle_ties": 0,
+        "parents": 85,
+        "same_pred_nonzero": 57,
+        "swap_joint": 23,
+        "swap_stable": 54,
+        "swap_tie_episodes": 0,
+        "swap_update": 54
+      },
+      "different": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 34,
+        "oracle_ties": 0,
+        "parents": 34,
+        "same_pred_nonzero": 34,
+        "swap_joint": 0,
+        "swap_stable": 17,
+        "swap_tie_episodes": 0,
+        "swap_update": 17
+      },
+      "same": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 51,
+        "oracle_ties": 0,
+        "parents": 51,
+        "same_pred_nonzero": 23,
+        "swap_joint": 23,
+        "swap_stable": 37,
+        "swap_tie_episodes": 0,
+        "swap_update": 37
+      }
+    },
+    "current-numeric": {
+      "all": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 64,
+        "oracle_ties": 0,
+        "parents": 85,
+        "same_pred_nonzero": 39,
+        "swap_joint": 35,
+        "swap_stable": 54,
+        "swap_tie_episodes": 0,
+        "swap_update": 60
+      },
+      "different": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 24,
+        "oracle_ties": 0,
+        "parents": 34,
+        "same_pred_nonzero": 16,
+        "swap_joint": 16,
+        "swap_stable": 26,
+        "swap_tie_episodes": 0,
+        "swap_update": 22
+      },
+      "same": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 40,
+        "oracle_ties": 0,
+        "parents": 51,
+        "same_pred_nonzero": 23,
+        "swap_joint": 19,
+        "swap_stable": 28,
+        "swap_tie_episodes": 0,
+        "swap_update": 38
+      }
+    },
+    "history-categorical": {
+      "all": {
+        "one_pass_both_orientations": 25,
+        "oracle_relation_joint": 79,
+        "oracle_ties": 0,
+        "parents": 85,
+        "same_pred_nonzero": 85,
+        "swap_joint": 51,
+        "swap_stable": 51,
+        "swap_tie_episodes": 0,
+        "swap_update": 85
+      },
+      "different": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 28,
+        "oracle_ties": 0,
+        "parents": 34,
+        "same_pred_nonzero": 34,
+        "swap_joint": 0,
+        "swap_stable": 0,
+        "swap_tie_episodes": 0,
+        "swap_update": 34
+      },
+      "same": {
+        "one_pass_both_orientations": 25,
+        "oracle_relation_joint": 51,
+        "oracle_ties": 0,
+        "parents": 51,
+        "same_pred_nonzero": 51,
+        "swap_joint": 51,
+        "swap_stable": 51,
+        "swap_tie_episodes": 0,
+        "swap_update": 51
+      }
+    },
+    "history-numeric": {
+      "all": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 32,
+        "oracle_ties": 0,
+        "parents": 85,
+        "same_pred_nonzero": 78,
+        "swap_joint": 20,
+        "swap_stable": 35,
+        "swap_tie_episodes": 0,
+        "swap_update": 42
+      },
+      "different": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 8,
+        "oracle_ties": 0,
+        "parents": 34,
+        "same_pred_nonzero": 32,
+        "swap_joint": 1,
+        "swap_stable": 16,
+        "swap_tie_episodes": 0,
+        "swap_update": 18
+      },
+      "same": {
+        "one_pass_both_orientations": 0,
+        "oracle_relation_joint": 24,
+        "oracle_ties": 0,
+        "parents": 51,
+        "same_pred_nonzero": 46,
+        "swap_joint": 19,
+        "swap_stable": 19,
+        "swap_tie_episodes": 0,
+        "swap_update": 24
+      }
+    }
+  },
+  "source_commit": "b41d10d66e916ef27ea738e6067b14063635b5be"
+}
