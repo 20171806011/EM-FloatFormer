@@ -1,0 +1,33 @@
+{
+  "branch_ratios_M0_M1": [
+    [
+      "4/5",
+      "8/7"
+    ],
+    [
+      "8/7",
+      "4/5"
+    ]
+  ],
+  "perfect_fixed_mse": 0.845392341,
+  "perfect_adaptive_mse": 0.818108636,
+  "guaranteed_adaptive_improvement_vs_perfect_fixed_at_sd_1e-4": 0.022879382,
+  "unrestricted_optimal_fixed_mse": 0.681690114,
+  "analog_numeric": [
+    {
+      "noise_sd": 0.1,
+      "frozen_fixed": 0.853031924,
+      "frozen_adaptive": 0.826421644
+    },
+    {
+      "noise_sd": 0.25,
+      "frozen_fixed": 0.863897148,
+      "frozen_adaptive": 0.838810929
+    },
+    {
+      "noise_sd": 0.5,
+      "frozen_fixed": 0.879229501,
+      "frozen_adaptive": 0.857626532
+    }
+  ]
+}
