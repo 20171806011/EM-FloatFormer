@@ -1,0 +1,4 @@
+- m=4,A=3 exact hit rate max(3/4,1-p); p=1/4 tie.
+- m=8,A=4: formula max(1/2,3(1-p)/4,(1-p)^2). The thirds/quarters crossover should be exactly p=1/3 and p=1/4.
+- No genuinely adaptive mixed policy beats the formula when A<=a+1; independently compute unrestricted integer Bellman values.
+- Exhaust all masks and private shifts at representative rational p and confirm equal hit rate for every fixed selector. No simulation error tolerance.
