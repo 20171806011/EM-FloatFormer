@@ -1,0 +1,4 @@
+- Fractional congruence fixtures distinguish gcd aliases from a gcd-one near alias. K={0,6,10} has period 1/2; K={0,q,q+2}, q odd, has no nonzero exact alias modulo 1.
+- At t=(q−1)/(2q), q-bin phase is exactly unchanged while (q+2)-bin differs by −1/q turn. The profiled chord separation scales like 1/q, even though the lag remains near half a period.
+- A finite consistency-arc algorithm contains each deliberately off-grid truth in the known {0,1} pilot case under the stated uniform perturbations, including wrap and nonzero receiver phase.
+- Equal calibrated raw data with uncalibrated data-bin gains produce opposite true source-amplitude labels even if the timing tag is exact.
