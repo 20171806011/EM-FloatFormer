@@ -1,0 +1,1 @@
+{"affine_groups": 127, "frontier": {"0": {"avg_and_paid_worst_error": "3/14", "zero_leaf_optimal_correct": 44, "zero_leaf_worlds": 7}, "1": {"avg_and_paid_worst_error": "1/14", "zero_leaf_optimal_correct": 20, "zero_leaf_worlds": 3}, "2": {"avg_and_paid_worst_error": "0", "zero_leaf_optimal_correct": 8, "zero_leaf_worlds": 1}}, "paid_seed_bits": 3}
