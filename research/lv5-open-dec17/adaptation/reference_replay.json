@@ -1,0 +1,210 @@
+{
+  "rows": [
+    {
+      "auditor_replies_0_1_erasure": [
+        7016,
+        5318,
+        4088
+      ],
+      "calibration_reads_paid": 131072,
+      "calibration_ticks_analytically_accounted": 262656,
+      "case": "healthy",
+      "first_pass_production_tick": 24790,
+      "first_reject_production_tick": null,
+      "pilot_counts_by_primary_and_truth": [
+        [
+          [
+            24505,
+            1586,
+            6677
+          ],
+          [
+            3259,
+            19675,
+            9834
+          ]
+        ],
+        [
+          [
+            24589,
+            1681,
+            6498
+          ],
+          [
+            3352,
+            19579,
+            9837
+          ]
+        ]
+      ],
+      "prefixes_made_unsupported_by_guard": 0,
+      "production_audit_reads_paid": 16422,
+      "production_ticks": 65536,
+      "seed": 82001,
+      "terminal_conservative_risk_interval": [
+        "0",
+        "58109991/501334780"
+      ],
+      "terminal_interval_decimals": [
+        0.0,
+        0.11591055182726401
+      ],
+      "true_realized_risk": "3299/65536"
+    },
+    {
+      "auditor_replies_0_1_erasure": [
+        7033,
+        5227,
+        4134
+      ],
+      "calibration_reads_paid": 131072,
+      "calibration_ticks_analytically_accounted": 262656,
+      "case": "bad",
+      "first_pass_production_tick": null,
+      "first_reject_production_tick": 24613,
+      "pilot_counts_by_primary_and_truth": [
+        [
+          [
+            24585,
+            1624,
+            6559
+          ],
+          [
+            3262,
+            19652,
+            9854
+          ]
+        ],
+        [
+          [
+            24733,
+            1632,
+            6403
+          ],
+          [
+            3268,
+            19702,
+            9798
+          ]
+        ]
+      ],
+      "prefixes_made_unsupported_by_guard": 0,
+      "production_audit_reads_paid": 16394,
+      "production_ticks": 65536,
+      "seed": 82002,
+      "terminal_conservative_risk_interval": [
+        "289993547/1525660650",
+        "18397969/56505950"
+      ],
+      "terminal_interval_decimals": [
+        0.1900773589461064,
+        0.32559348174838226
+      ],
+      "true_realized_risk": "8125/32768"
+    },
+    {
+      "auditor_replies_0_1_erasure": [
+        6937,
+        5296,
+        4246
+      ],
+      "calibration_reads_paid": 131072,
+      "calibration_ticks_analytically_accounted": 262656,
+      "case": "shifted",
+      "first_pass_production_tick": null,
+      "first_reject_production_tick": null,
+      "pilot_counts_by_primary_and_truth": [
+        [
+          [
+            24697,
+            1561,
+            6510
+          ],
+          [
+            3297,
+            19551,
+            9920
+          ]
+        ],
+        [
+          [
+            24545,
+            1629,
+            6594
+          ],
+          [
+            3203,
+            19606,
+            9959
+          ]
+        ]
+      ],
+      "prefixes_made_unsupported_by_guard": 0,
+      "production_audit_reads_paid": 16479,
+      "production_ticks": 65536,
+      "seed": 82003,
+      "terminal_conservative_risk_interval": [
+        "269/42800",
+        "26815339/91343760"
+      ],
+      "terminal_interval_decimals": [
+        0.0062850467289719625,
+        0.2935650886278384
+      ],
+      "true_realized_risk": "6507/65536"
+    },
+    {
+      "auditor_replies_0_1_erasure": [
+        465,
+        315,
+        243
+      ],
+      "calibration_reads_paid": 131072,
+      "calibration_ticks_analytically_accounted": 8388608,
+      "case": "clipping",
+      "first_pass_production_tick": null,
+      "first_reject_production_tick": null,
+      "pilot_counts_by_primary_and_truth": [
+        [
+          [
+            24469,
+            1658,
+            6641
+          ],
+          [
+            3237,
+            19686,
+            9845
+          ]
+        ],
+        [
+          [
+            24645,
+            1664,
+            6459
+          ],
+          [
+            3320,
+            19685,
+            9763
+          ]
+        ]
+      ],
+      "prefixes_made_unsupported_by_guard": 61372,
+      "production_audit_reads_paid": 1023,
+      "production_ticks": 65536,
+      "seed": 82004,
+      "terminal_conservative_risk_interval": [
+        "0",
+        "1105844055777/1159097344000"
+      ],
+      "terminal_interval_decimals": [
+        0.0,
+        0.9540562416964696
+      ],
+      "true_realized_risk": "3381/65536"
+    }
+  ],
+  "total_calibration_reads": 524288,
+  "total_production_prefixes": 262144
+}

@@ -1,0 +1,66 @@
+{
+  "correlation": {
+    "checked_complete_receipt_transcripts": 2184,
+    "invalid_marginal_deconvolution_risk": "0",
+    "risk_by_world": {
+      "0": "0",
+      "1": "1/5"
+    },
+    "same_calibrated_marginal_error": "1/10",
+    "same_primary_reference_disagreement": "1/10"
+  },
+  "repetition": {
+    "majority": [
+      {
+        "independent_TV": "4/5",
+        "independent_error": "1/10",
+        "repeats": 1,
+        "shared_TV": "16/25",
+        "shared_error": "9/50"
+      },
+      {
+        "independent_TV": "118/125",
+        "independent_error": "7/250",
+        "repeats": 3,
+        "shared_TV": "472/625",
+        "shared_error": "153/1250"
+      },
+      {
+        "independent_TV": "6143/6250",
+        "independent_error": "107/12500",
+        "repeats": 5,
+        "shared_TV": "12286/15625",
+        "shared_error": "3339/31250"
+      },
+      {
+        "independent_TV": "12477727/12500000",
+        "independent_error": "22273/25000000",
+        "repeats": 9,
+        "shared_TV": "12477727/15625000",
+        "shared_error": "3147273/31250000"
+      },
+      {
+        "independent_TV": "15623949222251/15625000000000",
+        "independent_error": "1050777749/31250000000000",
+        "repeats": 15,
+        "shared_TV": "15623949222251/19531250000000",
+        "shared_error": "3907300777749/39062500000000"
+      }
+    ],
+    "pair_disagreement_any_shared_flip_rate": "9/50"
+  },
+  "strength": {
+    "best_full_transcript_TV": "13/20",
+    "minimum_unbiased_range": "20/13",
+    "only_valid_1_gap": "11/20",
+    "single_coordinate_parity_fiber": [
+      "0",
+      "1"
+    ],
+    "unbiased_proxy": [
+      "-5/13",
+      "15/13",
+      "15/13"
+    ]
+  }
+}

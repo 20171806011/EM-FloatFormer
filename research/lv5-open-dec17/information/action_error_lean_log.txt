@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'ActionError.product_natAbs_bound' depends on axioms: [propext]
+'ActionError.filtered_product_upper' depends on axioms: [propext]
+'ActionError.fair_flip_averages' does not depend on any axioms
+'ActionError.paid_seed_charge' depends on axioms: [propext, Quot.sound]
