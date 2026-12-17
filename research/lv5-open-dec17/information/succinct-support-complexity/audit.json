@@ -1,0 +1,38 @@
+{
+  "lexicographic_circuit_fixtures": [
+    {
+      "true_oracle_transcript": "000",
+      "gate_count": 159,
+      "width": 1,
+      "enumerated_tapes": 4096
+    },
+    {
+      "true_oracle_transcript": "111",
+      "gate_count": 152,
+      "width": 8,
+      "enumerated_tapes": 4096
+    },
+    {
+      "true_oracle_transcript": "101",
+      "gate_count": 156,
+      "width": 6,
+      "enumerated_tapes": 4096
+    },
+    {
+      "true_oracle_transcript": "100",
+      "gate_count": 154,
+      "width": 5,
+      "enumerated_tapes": 4096
+    }
+  ],
+  "SAT_gap_widths_L8": [
+    1,
+    8,
+    8
+  ],
+  "bounded_additive_bitset_fixtures": 625,
+  "explicit_DAG_root_support": [
+    0,
+    2
+  ]
+}
