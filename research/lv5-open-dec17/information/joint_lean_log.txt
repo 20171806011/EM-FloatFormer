@@ -1,0 +1,6 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'JointFront.light_min' depends on axioms: [propext, Quot.sound]
+'JointFront.heavy_min' depends on axioms: [propext, Quot.sound]
+'JointFront.minima_attained' does not depend on any axioms
+'JointFront.intensity_mix' depends on axioms: [propext, Quot.sound]
+'JointFront.positive_gap' depends on axioms: [propext, Quot.sound]

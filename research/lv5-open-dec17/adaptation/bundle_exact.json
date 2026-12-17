@@ -1,0 +1,84 @@
+{
+  "dyadic_support_inequalities": 1105,
+  "exact_partitions": [
+    {
+      "k": 2,
+      "max_answered_edge_word_pairs_by_B": {
+        "0": [
+          0,
+          0
+        ],
+        "1": [
+          4,
+          4
+        ],
+        "2": [
+          4,
+          4
+        ]
+      },
+      "partitions": 15
+    },
+    {
+      "k": 3,
+      "max_answered_edge_word_pairs_by_B": {
+        "0": [
+          0,
+          0
+        ],
+        "1": [
+          8,
+          2
+        ],
+        "2": [
+          24,
+          8
+        ],
+        "3": [
+          24,
+          8
+        ]
+      },
+      "partitions": 4140
+    },
+    {
+      "B": 1,
+      "k": 4,
+      "optimal_exposed_word_count": 2,
+      "optimal_oblivious_pair_word_count": 16,
+      "partitions": 32768
+    }
+  ],
+  "failure_negative": {
+    "conditional_truth_support_sizes": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "equal_joint_probe_log": true,
+    "equal_marginal_calibration": true,
+    "parity_errors": [
+      "0",
+      "1/5"
+    ]
+  },
+  "prediction": {
+    "one_group_coverages": [
+      "9/112",
+      "3/112",
+      "3/4",
+      "21/2048"
+    ],
+    "two_group_early_cost": "3/2",
+    "two_group_late_cost": "3"
+  }
+}
