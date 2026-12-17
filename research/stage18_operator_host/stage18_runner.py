@@ -44,6 +44,7 @@ from research.stage17_route_ab.route_a_targets import (
 )
 from research.stage17_route_ab.route_b_operator import (
     BContOperatorFrontend,
+    PAIR_INDICES,
     QuantizedOperatorState,
     encode_operator_state_to_307d_rows,
     extract_prompt_blind_operator_state,
@@ -589,7 +590,7 @@ def evaluate_s18_main_panels(
                     all_ok = False
             parent_intact_all = parent_intact_all and _verify_parent_intact(parent)
         b1_passes.append(all_ok)
-        if len(b1_roots) >= 32 and (idx + 1) % 16 == 0:
+        if (idx + 1) % 8 == 0 or (idx + 1) == len(b1_roots):
             print(f"  [{log_tag}/{mode}] B1 {idx + 1}/{len(b1_roots)} strict={sum(b1_passes)} ({time.monotonic() - t0:.1f}s)", flush=True)
 
     # --- B_ABST ---
@@ -619,7 +620,7 @@ def evaluate_s18_main_panels(
                     all_ok = False
             parent_intact_all = parent_intact_all and _verify_parent_intact(parent)
         ab_passes.append(all_ok)
-        if len(abst_roots) >= 32 and (idx + 1) % 16 == 0:
+        if (idx + 1) % 8 == 0 or (idx + 1) == len(abst_roots):
             print(f"  [{log_tag}/{mode}] B_ABST {idx + 1}/{len(abst_roots)} strict={sum(ab_passes)} ({time.monotonic() - t0:.1f}s)", flush=True)
 
     # --- B2 ---
@@ -649,7 +650,7 @@ def evaluate_s18_main_panels(
         b2_jump_ok_roots += int(j_ok)
         b2_comp_ok_roots += int(c_ok)
         b2_passes.append(j_ok and c_ok)
-        if len(b2_roots) >= 32 and (idx + 1) % 16 == 0:
+        if (idx + 1) % 8 == 0 or (idx + 1) == len(b2_roots):
             print(f"  [{log_tag}/{mode}] B2 {idx + 1}/{len(b2_roots)} strict={sum(b2_passes)} ({time.monotonic() - t0:.1f}s)", flush=True)
 
     memo.clear()

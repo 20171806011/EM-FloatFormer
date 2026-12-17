@@ -229,6 +229,13 @@ class TestStage18Contracts(unittest.TestCase):
             sm = json.loads(p_sm.read_text(encoding="utf-8"))
             self.assertTrue(sm["all_smoke_checks_passed"])
 
+            p_as = Path(td) / "a_smoke.json"
+            rc3 = s18_main(["--mode", "route_a_smoke", "--n-smoke", "1", "--device", "cpu", "--dtype", "float32", "--mock", "--out", str(p_as)])
+            self.assertEqual(rc3, 0)
+            a_sm = json.loads(p_as.read_text(encoding="utf-8"))
+            self.assertTrue(a_sm["weights_byte_unchanged"])
+            self.assertIn("single_row_quadrant_ok", a_sm["micro_diagnostics"]["nothink"])
+
 
 if __name__ == "__main__":
     unittest.main()
