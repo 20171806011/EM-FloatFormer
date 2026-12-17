@@ -1,0 +1,25 @@
+{
+  "graphs": 512,
+  "nonadaptive_subdesigns": 19683,
+  "spanning_tree_call_sum": 1913,
+  "factorial_alias_contexts": 4,
+  "budget_checks": 36,
+  "B6_success": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "1/4",
+      "1909/4096"
+    ],
+    [
+      "1/2",
+      "57/64"
+    ],
+    [
+      "1",
+      "1"
+    ]
+  ]
+}

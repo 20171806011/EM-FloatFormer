@@ -1,0 +1,3 @@
+- For every support graph in a 3×3 bipartite domain, exact nonadaptive E-only / C-only / both classification width equals the total size of spanning trees of non-single-edge components.
+- An independent factorial source/nuisance fixture with a refreshed source-ID bypass produces identical native evidence-use and bypass tables on all legal interventions despite exact readout.
+- Exact hard-budget acceptance with one rare distinguishing nuisance context equals the probability of at least two qualifying visits, including degenerate ρ=0 and ρ=1.
