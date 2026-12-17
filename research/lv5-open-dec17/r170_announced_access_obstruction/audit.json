@@ -1,0 +1,22 @@
+{
+  "adaptive_fiber_size": 32,
+  "adaptive_named": 66,
+  "fixed_named": 58,
+  "witness_target": 35,
+  "availability": {
+    "halves": {
+      "eligibility_sets": 2,
+      "escrow": 6,
+      "queries": 131072,
+      "calls": 98304
+    },
+    "all_msets": {
+      "eligibility_sets": 70,
+      "escrow": 7,
+      "queries": 4587520,
+      "calls": 2293760
+    }
+  },
+  "large_escrow_halves": 28,
+  "large_escrow_all_sets": 31
+}
