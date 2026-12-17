@@ -1,0 +1,49 @@
+{
+  "families": [
+    {
+      "A": 5,
+      "a": 10,
+      "rank": 8,
+      "spread": 5,
+      "compressed": 8
+    },
+    {
+      "A": 6,
+      "a": 18,
+      "rank": 15,
+      "spread": 6,
+      "compressed": 16
+    },
+    {
+      "A": 7,
+      "a": 28,
+      "rank": 24,
+      "spread": 7,
+      "compressed": 32
+    },
+    {
+      "A": 8,
+      "a": 40,
+      "rank": 35,
+      "spread": 8,
+      "compressed": 64
+    },
+    {
+      "A": 9,
+      "a": 54,
+      "rank": 48,
+      "spread": 9,
+      "compressed": 128
+    },
+    {
+      "A": 10,
+      "a": 70,
+      "rank": 63,
+      "spread": 10,
+      "compressed": 256
+    }
+  ],
+  "all_noise_cases_A5": 2048,
+  "translated_incidence": 8192,
+  "spread_subsets_checked": 386
+}

@@ -1,0 +1,4 @@
+- With A=5,d=2,a=10, both helper matrices have rank 8; all singleton matrices have rank 1.
+- Spread's first possible dependency needs all five helpers from a circuit. Compressed has dependency after two duplicated-row reads.
+- The constructed eight-selector compressed coset hits on every one of its eight members, under all 256 latent-noise choices, with ≤5 paid actions.
+- Relaxed decision-tree bound is 8 compressed vs 5 spread in this fixture; translated coset hits balance all selectors.
