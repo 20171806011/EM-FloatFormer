@@ -1,0 +1,30 @@
+{
+  "groups_passed": [
+    "inputs",
+    "lean",
+    "theory",
+    "sync",
+    "reference",
+    "routing",
+    "recovery",
+    "host"
+  ],
+  "elapsed_seconds_by_command": {
+    "inputs": 18.261,
+    "lean": 20.773,
+    "theory": 9.855,
+    "sync": 106.762,
+    "reference": 31.464,
+    "reference_reserve": 27.584,
+    "routing": 59.122,
+    "attribution": 1.156,
+    "recovery": 245.402,
+    "host": 1.095
+  },
+  "sync_json_excluded_timing_keys": [
+    "load_seconds",
+    "ms_per_Msample",
+    "speedup",
+    "wall_seconds"
+  ]
+}

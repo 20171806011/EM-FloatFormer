@@ -1,0 +1,46 @@
+{
+  "scalar": {
+    "pair_optimum_gap": [
+      0.08211794175904157,
+      0.08211794439550321
+    ],
+    "feasible_rate": 0.49999999711405774,
+    "rational_intervals": 19,
+    "deepest_bisection": 12,
+    "homogeneous_gap": [
+      0.110027864438,
+      0.110027864439
+    ]
+  },
+  "same_seal": {
+    "n": 961,
+    "payload": 721,
+    "seed_bits": 15,
+    "seal": 736,
+    "credit_bits": 1,
+    "lengths": {
+      "690": 7688,
+      "721": 22103
+    },
+    "seeds": 29791,
+    "class_pairs": 961,
+    "multiplicity": 31,
+    "paths": 59582,
+    "errors": 1984,
+    "risk": "32/961"
+  },
+  "persistent_hidden_mode": [
+    {
+      "k3_b2": "21/32",
+      "checks": 28
+    },
+    {
+      "k3_b2": "26941/29791",
+      "checks": 28
+    },
+    {
+      "k3_b2": "2897/4608",
+      "checks": 28
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "partitions": 36908,
+  "support_checks": 6300,
+  "hull_checks": 7692,
+  "paid_prefix_checks": 512,
+  "masked_parity_checks": 2752512,
+  "coverage_at_4": "7/12",
+  "coverage_at_5": "2/3"
+}

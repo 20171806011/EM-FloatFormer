@@ -1,0 +1,14 @@
+{
+  "cttc/work/sources/source_QPSK.dat": "6dc9635b72b34f2d792f7ec6522a0450181397fb616262b629ee593e35f3f1cb",
+  "ofdm/ofdm_valset_4_8_sdr.pth": "e760079a888f37d8c33b21f327646930b4f2cb4511e8a309bcde22c6b1332058",
+  "pluto/QPSKlink.mat": "c029532908f9702fea4be3ce37d0e1de9138019e12dd06e228abb1b83525f2b7",
+  "cttc/work/data/f2450_snr20_QPSK/file_2.dat": "20c521344958acda0cd30dcd0449a41ab16d472e6942bee0d5e539c788c7a4db",
+  "cttc/work/data/f2450_snr10_QPSK/file_2.dat": "b91aba4447771e7dfd149515067ee64e1303ae44c6669d65504f17899070f331",
+  "cttc/work/data/f2450_snr0_QPSK/file_2.dat": "7c390cdf2a55f800c2a1ad46e0cdf732630cc9cc3a48ab763d6f39184c3ff615",
+  "cttc/work/data/f708_snr20_QPSK/file_2.dat": "8d05494ec48bae4456f4f96cbfb3a648fc81c9bf161388432e82d05f89b8a361",
+  "cttc/work/data/f708_snr10_QPSK/file_2.dat": "6a7cd6c531d9125a2baa66c391de06d83d1079deebb4cf240a6bf2755051c1d9",
+  "cttc/work/data/f708_snr0_QPSK/file_2.dat": "1b7815e226e3ececc50f9a9027a5e15f3fbd09514bb86889b912ba51596c4b85",
+  "cttc/work/data/f433_snr20_QPSK/file_2.dat": "379753c9b2f1d151d3228b7d8661a9d79e2ac182116ceb22f5b26275483b3e17",
+  "cttc/work/data/f433_snr10_QPSK/file_2.dat": "103d64391bd4dd85ac249bc6f75a5503c92a365e99e7d43bbe4a7d8774786b00",
+  "cttc/work/data/f433_snr0_QPSK/file_2.dat": "98d19a36fbc990d9fd7214eb7855482703f76650b5fca7ef1d513730e9541d54"
+}

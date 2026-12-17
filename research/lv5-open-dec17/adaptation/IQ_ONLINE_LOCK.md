@@ -1,0 +1,2 @@
+# Before CPU check
+Keep the two-slot payload/authenticated pilot interface unchanged. Test all discrete sign/noise outcomes for hit-only drift evidence and payoff formulas at d=0, 1/25, 1/2 and at the crossing rounded to a rational interval. Exhaustively check deterministic 0/1 drift words through length eight for the ideal affine-gradient projected update (reported separate from noisy analysis). No analog recordings, new model calls, or training.

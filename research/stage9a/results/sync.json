@@ -1,0 +1,3243 @@
+{
+  "protocol_sha256": "2e1bcbc7d5a7c68049076626b977d9b500ce71d808d4b03f225fb557c2a98fb0",
+  "pluto": {
+    "sha256": "c029532908f9702fea4be3ce37d0e1de9138019e12dd06e228abb1b83525f2b7",
+    "load_seconds": 30.991998800000147,
+    "samples": 997920,
+    "methods": {
+      "1": {
+        "wall_seconds": 2.9834791999978734,
+        "captures": [
+          {
+            "column": 4800,
+            "detected": true,
+            "start": 173.44908320925762,
+            "score": 0.9637025756396597,
+            "cfo_rad_per_sample": 1.0209908987957215e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4817,
+            "detected": true,
+            "start": 2897.4215679769663,
+            "score": 0.9657444384309617,
+            "cfo_rad_per_sample": -5.318607214749569e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4834,
+            "detected": true,
+            "start": 2758.096265853532,
+            "score": 0.9919967094212334,
+            "cfo_rad_per_sample": 2.677155400363965e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4851,
+            "detected": true,
+            "start": 390.1260235839593,
+            "score": 0.9916457458897071,
+            "cfo_rad_per_sample": -3.814023055758933e-09,
+            "bit_errors": 0
+          },
+          {
+            "column": 4868,
+            "detected": true,
+            "start": 4886.1308332623175,
+            "score": 0.9915016934838426,
+            "cfo_rad_per_sample": 3.9065974609305463e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4885,
+            "detected": true,
+            "start": 2952.3347498818835,
+            "score": 0.9797994250317168,
+            "cfo_rad_per_sample": -1.6326050663049082e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4902,
+            "detected": true,
+            "start": 3248.32778284749,
+            "score": 0.9799621711426895,
+            "cfo_rad_per_sample": 2.9242642446502394e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4919,
+            "detected": true,
+            "start": 2320.3321371941056,
+            "score": 0.979673863596882,
+            "cfo_rad_per_sample": -4.731491023290252e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4936,
+            "detected": true,
+            "start": 4760.942179241974,
+            "score": 0.9800853448647927,
+            "cfo_rad_per_sample": -5.732785673841598e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4953,
+            "detected": true,
+            "start": 4276.945326461127,
+            "score": 0.9804611567081555,
+            "cfo_rad_per_sample": 4.877263332702338e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4970,
+            "detected": true,
+            "start": 2876.4347964821386,
+            "score": 0.9665296219482482,
+            "cfo_rad_per_sample": 2.5464569695205203e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4987,
+            "detected": true,
+            "start": 3292.467975335139,
+            "score": 0.9646722556185576,
+            "cfo_rad_per_sample": -2.0431609646905036e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5004,
+            "detected": true,
+            "start": 4414.425944367886,
+            "score": 0.9644918436092178,
+            "cfo_rad_per_sample": 2.3383996911376478e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5021,
+            "detected": true,
+            "start": 2722.8240113311545,
+            "score": 0.9917905984026347,
+            "cfo_rad_per_sample": 1.9810159712852468e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5038,
+            "detected": true,
+            "start": 1092.7782844029136,
+            "score": 0.9916760526544679,
+            "cfo_rad_per_sample": 1.4579832962241082e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5055,
+            "detected": true,
+            "start": 4634.793113704292,
+            "score": 0.9918065823734352,
+            "cfo_rad_per_sample": -1.5109270905321907e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5072,
+            "detected": true,
+            "start": 583.1739535206048,
+            "score": 0.9757169656575498,
+            "cfo_rad_per_sample": 3.654662000444082e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5089,
+            "detected": true,
+            "start": 2785.191791090196,
+            "score": 0.9746830922535569,
+            "cfo_rad_per_sample": 2.9725218487400857e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5106,
+            "detected": true,
+            "start": 4209.1528750933685,
+            "score": 0.9751894770453362,
+            "cfo_rad_per_sample": -2.48225784624025e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5123,
+            "detected": true,
+            "start": 1633.33225843364,
+            "score": 0.988294123489955,
+            "cfo_rad_per_sample": -4.075080921341266e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5140,
+            "detected": true,
+            "start": 3557.2913566868524,
+            "score": 0.9895914428848874,
+            "cfo_rad_per_sample": 5.061797786592728e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5157,
+            "detected": true,
+            "start": 91.34775868283886,
+            "score": 0.9890426451760536,
+            "cfo_rad_per_sample": -6.665486291730925e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5174,
+            "detected": true,
+            "start": 1441.932064322312,
+            "score": 0.980871483093063,
+            "cfo_rad_per_sample": -6.487261363497329e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5191,
+            "detected": true,
+            "start": 243.9031181258432,
+            "score": 0.9811423320946411,
+            "cfo_rad_per_sample": 1.0256394965662842e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5208,
+            "detected": true,
+            "start": 3911.900123754717,
+            "score": 0.9809894228192909,
+            "cfo_rad_per_sample": 1.0868222157042178e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5225,
+            "detected": true,
+            "start": 100.56170158932369,
+            "score": 0.9907325061800832,
+            "cfo_rad_per_sample": -6.76022203166097e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5242,
+            "detected": true,
+            "start": 3786.5039244690656,
+            "score": 0.9907887906486292,
+            "cfo_rad_per_sample": 6.403330536115738e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5259,
+            "detected": true,
+            "start": 4046.528427566187,
+            "score": 0.9899084277175472,
+            "cfo_rad_per_sample": 5.71723083137638e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5276,
+            "detected": true,
+            "start": 3990.769101674366,
+            "score": 0.978031656450011,
+            "cfo_rad_per_sample": 3.407398859659831e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5293,
+            "detected": true,
+            "start": 4216.7564913362685,
+            "score": 0.9784456131885095,
+            "cfo_rad_per_sample": 4.738661421773334e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5310,
+            "detected": true,
+            "start": 3154.782819150861,
+            "score": 0.9773952104451908,
+            "cfo_rad_per_sample": 5.803322733660775e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5327,
+            "detected": true,
+            "start": 3491.933167514135,
+            "score": 0.9846233002116103,
+            "cfo_rad_per_sample": 5.392659832501695e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5344,
+            "detected": true,
+            "start": 4487.913200338635,
+            "score": 0.9844220986922028,
+            "cfo_rad_per_sample": 4.5248967898447833e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5361,
+            "detected": true,
+            "start": 697.902919303243,
+            "score": 0.9846728704624305,
+            "cfo_rad_per_sample": 3.535003795857645e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5378,
+            "detected": true,
+            "start": 2463.9215497363743,
+            "score": 0.9850842966201293,
+            "cfo_rad_per_sample": -3.6460345625759115e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5395,
+            "detected": true,
+            "start": 3629.9468735185546,
+            "score": 0.9838802142158828,
+            "cfo_rad_per_sample": -1.916718651450032e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5412,
+            "detected": true,
+            "start": 4559.925208013296,
+            "score": 0.983920524588358,
+            "cfo_rad_per_sample": -9.160825039356178e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5429,
+            "detected": true,
+            "start": 3346.774040840836,
+            "score": 0.9921035328725128,
+            "cfo_rad_per_sample": 7.025210098141716e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5446,
+            "detected": true,
+            "start": 4434.7649917332255,
+            "score": 0.9925302941612846,
+            "cfo_rad_per_sample": -2.1487468897941565e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5463,
+            "detected": true,
+            "start": 214.79659383117232,
+            "score": 0.991378847024102,
+            "cfo_rad_per_sample": 3.8743402535421034e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5480,
+            "detected": true,
+            "start": 3032.767670713275,
+            "score": 0.992340163189313,
+            "cfo_rad_per_sample": 9.932334438735056e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5497,
+            "detected": true,
+            "start": 1444.7735987261026,
+            "score": 0.9921089033813496,
+            "cfo_rad_per_sample": 7.494720251535967e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5514,
+            "detected": true,
+            "start": 180.74828115230082,
+            "score": 0.9919720680628783,
+            "cfo_rad_per_sample": 6.938371197542264e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5531,
+            "detected": true,
+            "start": 1371.7741585330664,
+            "score": 0.9905910607269405,
+            "cfo_rad_per_sample": 2.35144074799286e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5548,
+            "detected": true,
+            "start": 1795.7956579033432,
+            "score": 0.9906026895006813,
+            "cfo_rad_per_sample": 5.326394106276215e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5565,
+            "detected": true,
+            "start": 4097.78549800695,
+            "score": 0.9903172293786431,
+            "cfo_rad_per_sample": 8.717696699831221e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5582,
+            "detected": true,
+            "start": 3449.781038093447,
+            "score": 0.990346346842458,
+            "cfo_rad_per_sample": 9.609122080580582e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5599,
+            "detected": true,
+            "start": 263.78329193114683,
+            "score": 0.9903362301855109,
+            "cfo_rad_per_sample": 2.963884894381322e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5616,
+            "detected": true,
+            "start": 4115.770709711291,
+            "score": 0.9901211826146866,
+            "cfo_rad_per_sample": 1.003257172655255e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5633,
+            "detected": true,
+            "start": 1960.3297972566172,
+            "score": 0.9824648781552412,
+            "cfo_rad_per_sample": -2.473604134080695e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5650,
+            "detected": true,
+            "start": 46.33568547061418,
+            "score": 0.9803750905521903,
+            "cfo_rad_per_sample": -3.8651288912025473e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5667,
+            "detected": true,
+            "start": 4068.3052857657153,
+            "score": 0.982533387338902,
+            "cfo_rad_per_sample": 1.0192901494779757e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5684,
+            "detected": true,
+            "start": 4578.29097518895,
+            "score": 0.9818208718407989,
+            "cfo_rad_per_sample": -5.3623126217326714e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5701,
+            "detected": true,
+            "start": 2122.2930831455933,
+            "score": 0.9831823132275028,
+            "cfo_rad_per_sample": 6.339813504988949e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5718,
+            "detected": true,
+            "start": 154.28681601128173,
+            "score": 0.9818678626156949,
+            "cfo_rad_per_sample": 3.692217895092206e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5735,
+            "detected": true,
+            "start": 1743.7111541146373,
+            "score": 0.9873408959450629,
+            "cfo_rad_per_sample": -6.269000882711557e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5752,
+            "detected": true,
+            "start": 4023.736791980674,
+            "score": 0.9864223246767138,
+            "cfo_rad_per_sample": 6.783314304248917e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5769,
+            "detected": true,
+            "start": 3759.7413651057964,
+            "score": 0.986412385419346,
+            "cfo_rad_per_sample": 1.2326706570410538e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5786,
+            "detected": true,
+            "start": 615.6581557082061,
+            "score": 0.9865828021832156,
+            "cfo_rad_per_sample": 1.5448993450725481e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5803,
+            "detected": true,
+            "start": 1837.7244983044936,
+            "score": 0.9860566898141865,
+            "cfo_rad_per_sample": 7.831625384463382e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5820,
+            "detected": true,
+            "start": 447.9809449297215,
+            "score": 0.9880013209846976,
+            "cfo_rad_per_sample": 7.604661356982968e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5837,
+            "detected": true,
+            "start": 2403.9808585164683,
+            "score": 0.9880537263777807,
+            "cfo_rad_per_sample": 5.148665675531245e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5854,
+            "detected": true,
+            "start": 1791.9703094053561,
+            "score": 0.9890814515234716,
+            "cfo_rad_per_sample": 7.959199137985706e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5871,
+            "detected": true,
+            "start": 3133.989194631512,
+            "score": 0.987773127670075,
+            "cfo_rad_per_sample": -1.4895813942458186e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5888,
+            "detected": true,
+            "start": 3873.9647369867957,
+            "score": 0.9889064049302738,
+            "cfo_rad_per_sample": 3.286091553505569e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5905,
+            "detected": true,
+            "start": 3591.9860556563212,
+            "score": 0.9880254072990261,
+            "cfo_rad_per_sample": -2.536511428410276e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5922,
+            "detected": true,
+            "start": 3074.0763753389583,
+            "score": 0.988661493972765,
+            "cfo_rad_per_sample": 4.982248333001893e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5939,
+            "detected": true,
+            "start": 3502.0733358835855,
+            "score": 0.988016011742406,
+            "cfo_rad_per_sample": 2.1381237606946676e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5956,
+            "detected": true,
+            "start": 1888.0492095152829,
+            "score": 0.9889059370357559,
+            "cfo_rad_per_sample": 1.554955942704091e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5973,
+            "detected": true,
+            "start": 646.0787116439031,
+            "score": 0.9879637918170675,
+            "cfo_rad_per_sample": 1.7713537090457975e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5990,
+            "detected": true,
+            "start": 1224.0217878880408,
+            "score": 0.9877085759942159,
+            "cfo_rad_per_sample": 1.316103023580379e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6007,
+            "detected": true,
+            "start": 1316.06905276455,
+            "score": 0.9881000166612838,
+            "cfo_rad_per_sample": 3.4067964565659325e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6024,
+            "detected": true,
+            "start": 337.04500549458345,
+            "score": 0.9863053872738856,
+            "cfo_rad_per_sample": 2.9179308700212645e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6041,
+            "detected": true,
+            "start": 3803.0415778028337,
+            "score": 0.9861940126812432,
+            "cfo_rad_per_sample": 1.8622590615118426e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6058,
+            "detected": true,
+            "start": 1679.01960952828,
+            "score": 0.985893997542273,
+            "cfo_rad_per_sample": 2.0379287427261708e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6075,
+            "detected": true,
+            "start": 345.0332377847683,
+            "score": 0.9858949471282863,
+            "cfo_rad_per_sample": 2.297289779923472e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6092,
+            "detected": true,
+            "start": 4253.039383694093,
+            "score": 0.9865627423067921,
+            "cfo_rad_per_sample": 2.175002240590633e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6109,
+            "detected": true,
+            "start": 75.0607003330763,
+            "score": 0.9856623432346963,
+            "cfo_rad_per_sample": 2.728409035914829e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6126,
+            "detected": true,
+            "start": 2437.185267527396,
+            "score": 0.9878117704721406,
+            "cfo_rad_per_sample": 9.357124485725921e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6143,
+            "detected": true,
+            "start": 1421.2086457697792,
+            "score": 0.987678950561672,
+            "cfo_rad_per_sample": 8.216851191329105e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6160,
+            "detected": true,
+            "start": 163.22597589049266,
+            "score": 0.987358537404088,
+            "cfo_rad_per_sample": 2.2876197435257453e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6177,
+            "detected": true,
+            "start": 169.2285661862735,
+            "score": 0.987808404459731,
+            "cfo_rad_per_sample": 2.6096630978235414e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6194,
+            "detected": true,
+            "start": 3271.1947068188006,
+            "score": 0.9875359696327325,
+            "cfo_rad_per_sample": -3.316712063101549e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6211,
+            "detected": true,
+            "start": 1180.9215139460753,
+            "score": 0.9786026705205992,
+            "cfo_rad_per_sample": 4.750178454236852e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6228,
+            "detected": true,
+            "start": 236.91187790296843,
+            "score": 0.9786103201121477,
+            "cfo_rad_per_sample": 1.2320076440653158e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6245,
+            "detected": true,
+            "start": 1380.9202187617364,
+            "score": 0.9771186921396816,
+            "cfo_rad_per_sample": -5.961568390447942e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6262,
+            "detected": true,
+            "start": 1482.883769174282,
+            "score": 0.9768767854826476,
+            "cfo_rad_per_sample": 4.449717438084975e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6279,
+            "detected": true,
+            "start": 1042.9390241299277,
+            "score": 0.9772499445705781,
+            "cfo_rad_per_sample": 9.010790173696088e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6296,
+            "detected": true,
+            "start": 202.91292020547874,
+            "score": 0.9778505374282364,
+            "cfo_rad_per_sample": 2.857043346877964e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6313,
+            "detected": true,
+            "start": 2489.7402001583646,
+            "score": 0.9865070757508577,
+            "cfo_rad_per_sample": 7.410977675121219e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6330,
+            "detected": true,
+            "start": 819.8164743588537,
+            "score": 0.9855011777222473,
+            "cfo_rad_per_sample": 5.369253423331039e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6347,
+            "detected": true,
+            "start": 2673.7772316207606,
+            "score": 0.9852490036258168,
+            "cfo_rad_per_sample": 1.5252787436890815e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6364,
+            "detected": true,
+            "start": 2443.800330191736,
+            "score": 0.9851400540275749,
+            "cfo_rad_per_sample": 4.7129121542509115e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6381,
+            "detected": true,
+            "start": 3531.782845148751,
+            "score": 0.9850414526253045,
+            "cfo_rad_per_sample": 7.343029470316002e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6398,
+            "detected": true,
+            "start": 2283.771445546853,
+            "score": 0.9855394387536064,
+            "cfo_rad_per_sample": 1.7049929334057702e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6415,
+            "detected": true,
+            "start": 2098.3031771393357,
+            "score": 0.9635960618486591,
+            "cfo_rad_per_sample": -4.28952117790542e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6432,
+            "detected": true,
+            "start": 594.3392592671494,
+            "score": 0.9632798528699629,
+            "cfo_rad_per_sample": -3.1208499364318354e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6449,
+            "detected": true,
+            "start": 1194.3400592773335,
+            "score": 0.9637903707061867,
+            "cfo_rad_per_sample": -2.598609185836736e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6466,
+            "detected": true,
+            "start": 3544.2883149326412,
+            "score": 0.9640874108045933,
+            "cfo_rad_per_sample": 3.844978877284106e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6483,
+            "detected": true,
+            "start": 2370.298565274024,
+            "score": 0.9640442267587347,
+            "cfo_rad_per_sample": 1.9364298269566561e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6500,
+            "detected": true,
+            "start": 3668.3237350698987,
+            "score": 0.9629531175815272,
+            "cfo_rad_per_sample": 3.425585057970787e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6517,
+            "detected": true,
+            "start": 1552.3506527746379,
+            "score": 0.9898196341807539,
+            "cfo_rad_per_sample": 5.890916024024288e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6534,
+            "detected": true,
+            "start": 2330.389479620115,
+            "score": 0.9899307722932004,
+            "cfo_rad_per_sample": 1.1922515806786362e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6551,
+            "detected": true,
+            "start": 3076.3653743523137,
+            "score": 0.99017488424358,
+            "cfo_rad_per_sample": 7.015976330472364e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6568,
+            "detected": true,
+            "start": 1908.3614780293701,
+            "score": 0.9898275031852991,
+            "cfo_rad_per_sample": 9.427014331791609e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6585,
+            "detected": true,
+            "start": 2070.360651909439,
+            "score": 0.9901674430871787,
+            "cfo_rad_per_sample": 8.364459351887778e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6602,
+            "detected": true,
+            "start": 3518.399956594141,
+            "score": 0.9900668004386455,
+            "cfo_rad_per_sample": 5.615366038881124e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6619,
+            "detected": true,
+            "start": 639.1830167509313,
+            "score": 0.983841830478965,
+            "cfo_rad_per_sample": 1.0742577687201518e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6636,
+            "detected": true,
+            "start": 2035.1686125483466,
+            "score": 0.9853326124098158,
+            "cfo_rad_per_sample": 6.719240142653386e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6653,
+            "detected": true,
+            "start": 871.1660268477907,
+            "score": 0.9859107383744805,
+            "cfo_rad_per_sample": 9.227586570121939e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6670,
+            "detected": true,
+            "start": 1231.211217528066,
+            "score": 0.9835388801130015,
+            "cfo_rad_per_sample": 3.51262352769337e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6687,
+            "detected": true,
+            "start": 1875.1692998063759,
+            "score": 0.984833146832379,
+            "cfo_rad_per_sample": 1.1460377006895012e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6704,
+            "detected": true,
+            "start": 915.7277240639927,
+            "score": 0.9823856062155518,
+            "cfo_rad_per_sample": 1.0160743148021755e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6721,
+            "detected": true,
+            "start": 3667.7221827625226,
+            "score": 0.9792085015765983,
+            "cfo_rad_per_sample": 3.586532474155464e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6738,
+            "detected": true,
+            "start": 3991.7188984970385,
+            "score": 0.9800013016937359,
+            "cfo_rad_per_sample": 5.250197044381546e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6755,
+            "detected": true,
+            "start": 1791.680507980149,
+            "score": 0.9801034768121617,
+            "cfo_rad_per_sample": 5.859474185854197e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6772,
+            "detected": true,
+            "start": 657.7035526067292,
+            "score": 0.9815201744428835,
+            "cfo_rad_per_sample": 5.942189119874485e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6789,
+            "detected": true,
+            "start": 2223.75035825257,
+            "score": 0.9795257088141086,
+            "cfo_rad_per_sample": 2.6852060164812773e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6806,
+            "detected": true,
+            "start": 3364.080307918043,
+            "score": 0.9641379815885501,
+            "cfo_rad_per_sample": 3.3076630816573187e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6823,
+            "detected": true,
+            "start": 4870.154677144365,
+            "score": 0.9649038184885034,
+            "cfo_rad_per_sample": 1.9504818954460678e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6840,
+            "detected": true,
+            "start": 2944.2039300386077,
+            "score": 0.9670718439175755,
+            "cfo_rad_per_sample": -2.1959865643155008e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6857,
+            "detected": true,
+            "start": 1852.2091287990359,
+            "score": 0.9651500610270082,
+            "cfo_rad_per_sample": -2.0145089365541935e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6874,
+            "detected": true,
+            "start": 2826.186354235849,
+            "score": 0.9645172801455217,
+            "cfo_rad_per_sample": 9.74134655691506e-09,
+            "bit_errors": 0
+          },
+          {
+            "column": 6891,
+            "detected": true,
+            "start": 1142.1634979070977,
+            "score": 0.9681751281167801,
+            "cfo_rad_per_sample": 4.7128659576946306e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6908,
+            "detected": true,
+            "start": 4740.932375994318,
+            "score": 0.991407415383517,
+            "cfo_rad_per_sample": 4.911036249102345e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6925,
+            "detected": true,
+            "start": 552.9546659311353,
+            "score": 0.9912621763008946,
+            "cfo_rad_per_sample": 4.0792889656528596e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6942,
+            "detected": true,
+            "start": 2028.967614782504,
+            "score": 0.9913369271740768,
+            "cfo_rad_per_sample": 6.698459083776152e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6959,
+            "detected": true,
+            "start": 1264.9596202233229,
+            "score": 0.9916817650894505,
+            "cfo_rad_per_sample": 1.1545514488326651e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6976,
+            "detected": true,
+            "start": 2980.9653338945736,
+            "score": 0.9914928302635814,
+            "cfo_rad_per_sample": 7.579397846249833e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6993,
+            "detected": true,
+            "start": 1366.9385944604796,
+            "score": 0.9919261668541433,
+            "cfo_rad_per_sample": -2.988629155821862e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 7010,
+            "detected": true,
+            "start": 1197.9121526350862,
+            "score": 0.9856465561367123,
+            "cfo_rad_per_sample": -2.260374030955727e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 7027,
+            "detected": true,
+            "start": 4745.921837644401,
+            "score": 0.9857270337710852,
+            "cfo_rad_per_sample": 7.459853169700456e-07,
+            "bit_errors": 0
+          }
+        ],
+        "p_miss": {
+          "count": 0,
+          "total": 132,
+          "rate": 0.0
+        },
+        "p_fa": {
+          "count": 0,
+          "total": 0,
+          "rate": null
+        },
+        "ber_detected": {
+          "count": 0,
+          "total": 26400,
+          "rate": 0.0
+        },
+        "ms_per_Msample": 2989.697771362307
+      },
+      "4": {
+        "wall_seconds": 1.1311582000012095,
+        "captures": [
+          {
+            "column": 4800,
+            "detected": true,
+            "start": 173.44908320925762,
+            "score": 0.9637025756396597,
+            "cfo_rad_per_sample": 1.0209908987957215e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4817,
+            "detected": true,
+            "start": 2897.4215679769663,
+            "score": 0.9657444384309617,
+            "cfo_rad_per_sample": -5.318607214749569e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4834,
+            "detected": true,
+            "start": 2758.096265853532,
+            "score": 0.9919967094212334,
+            "cfo_rad_per_sample": 2.677155400363965e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4851,
+            "detected": true,
+            "start": 390.1260235839593,
+            "score": 0.9916457458897071,
+            "cfo_rad_per_sample": -3.814023055758933e-09,
+            "bit_errors": 0
+          },
+          {
+            "column": 4868,
+            "detected": true,
+            "start": 4886.130833262317,
+            "score": 0.9915016934838426,
+            "cfo_rad_per_sample": 3.9065974609305463e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4885,
+            "detected": true,
+            "start": 2952.3347498818835,
+            "score": 0.9797994250317168,
+            "cfo_rad_per_sample": -1.6326050663049082e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4902,
+            "detected": true,
+            "start": 3248.32778284749,
+            "score": 0.9799621711426895,
+            "cfo_rad_per_sample": 2.9242642446502394e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 4919,
+            "detected": true,
+            "start": 2320.3321371941056,
+            "score": 0.979673863596882,
+            "cfo_rad_per_sample": -4.731491023290252e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4936,
+            "detected": true,
+            "start": 4760.942179241974,
+            "score": 0.9800853448647927,
+            "cfo_rad_per_sample": -5.732785673841598e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4953,
+            "detected": true,
+            "start": 4276.945326461127,
+            "score": 0.9804611567081555,
+            "cfo_rad_per_sample": 4.877263332702338e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4970,
+            "detected": true,
+            "start": 2876.4347964821386,
+            "score": 0.9665296219482482,
+            "cfo_rad_per_sample": 2.5464569695205203e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 4987,
+            "detected": true,
+            "start": 3292.467975335139,
+            "score": 0.9646722556185576,
+            "cfo_rad_per_sample": -2.0431609646905036e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5004,
+            "detected": true,
+            "start": 1894.4663429631848,
+            "score": 0.9644317545798614,
+            "cfo_rad_per_sample": 2.3383996911376478e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5021,
+            "detected": true,
+            "start": 2722.8240113311545,
+            "score": 0.9917905984026347,
+            "cfo_rad_per_sample": 1.9810159712852468e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5038,
+            "detected": true,
+            "start": 1092.7782844029136,
+            "score": 0.9916760526544679,
+            "cfo_rad_per_sample": 1.4579832962241082e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5055,
+            "detected": true,
+            "start": 4634.793113704292,
+            "score": 0.9918065823734352,
+            "cfo_rad_per_sample": -1.5109270905321907e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5072,
+            "detected": true,
+            "start": 583.1739535206048,
+            "score": 0.9757169656575498,
+            "cfo_rad_per_sample": 3.654662000444082e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5089,
+            "detected": true,
+            "start": 2785.191791090196,
+            "score": 0.9746830922535569,
+            "cfo_rad_per_sample": 2.9725218487400857e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5106,
+            "detected": true,
+            "start": 4209.1528750933685,
+            "score": 0.9751894770453362,
+            "cfo_rad_per_sample": -2.48225784624025e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5123,
+            "detected": true,
+            "start": 1633.33225843364,
+            "score": 0.988294123489955,
+            "cfo_rad_per_sample": -4.075080921341266e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5140,
+            "detected": true,
+            "start": 3557.2913566868524,
+            "score": 0.9895914428848874,
+            "cfo_rad_per_sample": 5.061797786592728e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5157,
+            "detected": true,
+            "start": 91.34775868283891,
+            "score": 0.9890426451760536,
+            "cfo_rad_per_sample": -6.665486291730925e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5174,
+            "detected": true,
+            "start": 1441.932064322312,
+            "score": 0.980871483093063,
+            "cfo_rad_per_sample": -6.487261363497329e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5191,
+            "detected": true,
+            "start": 243.9031181258432,
+            "score": 0.9811423320946411,
+            "cfo_rad_per_sample": 1.0256394965662842e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5208,
+            "detected": true,
+            "start": 3911.900123754717,
+            "score": 0.9809894228192909,
+            "cfo_rad_per_sample": 1.0868222157042178e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5225,
+            "detected": true,
+            "start": 100.56170158932369,
+            "score": 0.9907325061800832,
+            "cfo_rad_per_sample": -6.76022203166097e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5242,
+            "detected": true,
+            "start": 3786.5039244690656,
+            "score": 0.9907887906486292,
+            "cfo_rad_per_sample": 6.403330536115738e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5259,
+            "detected": true,
+            "start": 4046.528427566187,
+            "score": 0.9899084277175472,
+            "cfo_rad_per_sample": 5.71723083137638e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5276,
+            "detected": true,
+            "start": 3990.769101674366,
+            "score": 0.978031656450011,
+            "cfo_rad_per_sample": 3.407398859659831e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5293,
+            "detected": true,
+            "start": 4216.7564913362685,
+            "score": 0.9784456131885095,
+            "cfo_rad_per_sample": 4.738661421773334e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5310,
+            "detected": true,
+            "start": 3154.782819150861,
+            "score": 0.9773952104451908,
+            "cfo_rad_per_sample": 5.803322733660775e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5327,
+            "detected": true,
+            "start": 3491.933167514135,
+            "score": 0.9846233002116103,
+            "cfo_rad_per_sample": 5.392659832501695e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5344,
+            "detected": true,
+            "start": 4487.913200338635,
+            "score": 0.9844220986922028,
+            "cfo_rad_per_sample": 4.5248967898447833e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5361,
+            "detected": true,
+            "start": 697.902919303243,
+            "score": 0.9846728704624305,
+            "cfo_rad_per_sample": 3.535003795857645e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5378,
+            "detected": true,
+            "start": 2463.9215497363743,
+            "score": 0.9850842966201293,
+            "cfo_rad_per_sample": -3.6460345625759115e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5395,
+            "detected": true,
+            "start": 3629.9468735185546,
+            "score": 0.9838802142158828,
+            "cfo_rad_per_sample": -1.916718651450032e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5412,
+            "detected": true,
+            "start": 4559.925208013296,
+            "score": 0.983920524588358,
+            "cfo_rad_per_sample": -9.160825039356178e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5429,
+            "detected": true,
+            "start": 3346.774040840836,
+            "score": 0.9921035328725128,
+            "cfo_rad_per_sample": 7.025210098141716e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5446,
+            "detected": true,
+            "start": 4434.7649917332255,
+            "score": 0.9925302941612846,
+            "cfo_rad_per_sample": -2.1487468897941565e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5463,
+            "detected": true,
+            "start": 2734.812403599537,
+            "score": 0.9913230571268269,
+            "cfo_rad_per_sample": 3.8743402535421034e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5480,
+            "detected": true,
+            "start": 3032.767670713275,
+            "score": 0.992340163189313,
+            "cfo_rad_per_sample": 9.932334438735056e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5497,
+            "detected": true,
+            "start": 1444.7735987261026,
+            "score": 0.9921089033813496,
+            "cfo_rad_per_sample": 7.494720251535967e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5514,
+            "detected": true,
+            "start": 180.74828115230082,
+            "score": 0.9919720680628783,
+            "cfo_rad_per_sample": 6.938371197542264e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5531,
+            "detected": true,
+            "start": 1371.7741585330664,
+            "score": 0.9905910607269405,
+            "cfo_rad_per_sample": 2.35144074799286e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5548,
+            "detected": true,
+            "start": 1795.7956579033432,
+            "score": 0.9906026895006813,
+            "cfo_rad_per_sample": 5.326394106276215e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5565,
+            "detected": true,
+            "start": 4097.78549800695,
+            "score": 0.9903172293786431,
+            "cfo_rad_per_sample": 8.717696699831221e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5582,
+            "detected": true,
+            "start": 3449.781038093447,
+            "score": 0.990346346842458,
+            "cfo_rad_per_sample": 9.609122080580582e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5599,
+            "detected": true,
+            "start": 263.78329193114683,
+            "score": 0.9903362301855109,
+            "cfo_rad_per_sample": 2.963884894381322e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5616,
+            "detected": true,
+            "start": 4115.770709711291,
+            "score": 0.9901211826146866,
+            "cfo_rad_per_sample": 1.003257172655255e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5633,
+            "detected": true,
+            "start": 1960.3297972566172,
+            "score": 0.9824648781552412,
+            "cfo_rad_per_sample": -2.473604134080695e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5650,
+            "detected": true,
+            "start": 46.33568547061418,
+            "score": 0.9803750905521903,
+            "cfo_rad_per_sample": -3.8651288912025473e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5667,
+            "detected": true,
+            "start": 4068.3052857657153,
+            "score": 0.982533387338902,
+            "cfo_rad_per_sample": 1.0192901494779757e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5684,
+            "detected": true,
+            "start": 4578.29097518895,
+            "score": 0.9818208718407989,
+            "cfo_rad_per_sample": -5.3623126217326714e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5701,
+            "detected": true,
+            "start": 2122.2930831455933,
+            "score": 0.9831823132275028,
+            "cfo_rad_per_sample": 6.339813504988949e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5718,
+            "detected": true,
+            "start": 154.28681601128176,
+            "score": 0.9818678626156949,
+            "cfo_rad_per_sample": 3.692217895092206e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5735,
+            "detected": true,
+            "start": 1743.7111541146373,
+            "score": 0.9873408959450629,
+            "cfo_rad_per_sample": -6.269000882711557e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5752,
+            "detected": true,
+            "start": 4023.736791980674,
+            "score": 0.9864223246767138,
+            "cfo_rad_per_sample": 6.783314304248917e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5769,
+            "detected": true,
+            "start": 3759.7413651057964,
+            "score": 0.986412385419346,
+            "cfo_rad_per_sample": 1.2326706570410538e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5786,
+            "detected": true,
+            "start": 615.6581557082061,
+            "score": 0.9865828021832156,
+            "cfo_rad_per_sample": 1.5448993450725481e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5803,
+            "detected": true,
+            "start": 1837.7244983044936,
+            "score": 0.9860566898141865,
+            "cfo_rad_per_sample": 7.831625384463382e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5820,
+            "detected": true,
+            "start": 447.98094492972143,
+            "score": 0.9880013209846976,
+            "cfo_rad_per_sample": 7.604661356982968e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5837,
+            "detected": true,
+            "start": 2403.9808585164683,
+            "score": 0.9880537263777807,
+            "cfo_rad_per_sample": 5.148665675531245e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5854,
+            "detected": true,
+            "start": 1791.9703094053561,
+            "score": 0.9890814515234716,
+            "cfo_rad_per_sample": 7.959199137985706e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5871,
+            "detected": true,
+            "start": 3133.989194631512,
+            "score": 0.987773127670075,
+            "cfo_rad_per_sample": -1.4895813942458186e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5888,
+            "detected": true,
+            "start": 3873.9647369867957,
+            "score": 0.9889064049302738,
+            "cfo_rad_per_sample": 3.286091553505569e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5905,
+            "detected": true,
+            "start": 3591.9860556563212,
+            "score": 0.9880254072990261,
+            "cfo_rad_per_sample": -2.536511428410276e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 5922,
+            "detected": true,
+            "start": 3074.0763753389583,
+            "score": 0.988661493972765,
+            "cfo_rad_per_sample": 4.982248333001893e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5939,
+            "detected": true,
+            "start": 982.1062955021256,
+            "score": 0.9877240631396765,
+            "cfo_rad_per_sample": 2.1381237606946676e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5956,
+            "detected": true,
+            "start": 1888.0492095152829,
+            "score": 0.9889059370357559,
+            "cfo_rad_per_sample": 1.554955942704091e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 5973,
+            "detected": true,
+            "start": 646.0787116439031,
+            "score": 0.9879637918170675,
+            "cfo_rad_per_sample": 1.7713537090457975e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 5990,
+            "detected": true,
+            "start": 1224.0217878880408,
+            "score": 0.9877085759942159,
+            "cfo_rad_per_sample": 1.316103023580379e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6007,
+            "detected": true,
+            "start": 1316.06905276455,
+            "score": 0.9881000166612838,
+            "cfo_rad_per_sample": 3.4067964565659325e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6024,
+            "detected": true,
+            "start": 337.04500549458345,
+            "score": 0.9863053872738856,
+            "cfo_rad_per_sample": 2.9179308700212645e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6041,
+            "detected": true,
+            "start": 3803.0415778028337,
+            "score": 0.9861940126812432,
+            "cfo_rad_per_sample": 1.8622590615118426e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6058,
+            "detected": true,
+            "start": 4199.069618092854,
+            "score": 0.9856804267145638,
+            "cfo_rad_per_sample": 2.0379287427261708e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6075,
+            "detected": true,
+            "start": 345.0332377847683,
+            "score": 0.9858949471282863,
+            "cfo_rad_per_sample": 2.297289779923472e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6092,
+            "detected": true,
+            "start": 4253.039383694093,
+            "score": 0.9865627423067921,
+            "cfo_rad_per_sample": 2.175002240590633e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6109,
+            "detected": true,
+            "start": 75.0607003330763,
+            "score": 0.9856623432346963,
+            "cfo_rad_per_sample": 2.728409035914829e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6126,
+            "detected": true,
+            "start": 2437.185267527396,
+            "score": 0.9878117704721406,
+            "cfo_rad_per_sample": 9.357124485725921e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6143,
+            "detected": true,
+            "start": 1421.2086457697792,
+            "score": 0.987678950561672,
+            "cfo_rad_per_sample": 8.216851191329105e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6160,
+            "detected": true,
+            "start": 163.22597589049266,
+            "score": 0.987358537404088,
+            "cfo_rad_per_sample": 2.2876197435257453e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6177,
+            "detected": true,
+            "start": 2689.1988648475503,
+            "score": 0.9877327160443818,
+            "cfo_rad_per_sample": 2.6096630978235414e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6194,
+            "detected": true,
+            "start": 3271.1947068188006,
+            "score": 0.9875359696327325,
+            "cfo_rad_per_sample": -3.316712063101549e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6211,
+            "detected": true,
+            "start": 1180.9215139460753,
+            "score": 0.9786026705205992,
+            "cfo_rad_per_sample": 4.750178454236852e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6228,
+            "detected": true,
+            "start": 236.91187790296843,
+            "score": 0.9786103201121477,
+            "cfo_rad_per_sample": 1.2320076440653158e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6245,
+            "detected": true,
+            "start": 1380.9202187617364,
+            "score": 0.9771186921396816,
+            "cfo_rad_per_sample": -5.961568390447942e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6262,
+            "detected": true,
+            "start": 1482.883769174282,
+            "score": 0.9768767854826476,
+            "cfo_rad_per_sample": 4.449717438084975e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6279,
+            "detected": true,
+            "start": 1042.9390241299277,
+            "score": 0.9772499445705781,
+            "cfo_rad_per_sample": 9.010790173696088e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6296,
+            "detected": true,
+            "start": 202.91292020547874,
+            "score": 0.9778505374282364,
+            "cfo_rad_per_sample": 2.857043346877964e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6313,
+            "detected": true,
+            "start": 2489.7402001583646,
+            "score": 0.9865070757508577,
+            "cfo_rad_per_sample": 7.410977675121219e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6330,
+            "detected": true,
+            "start": 819.8164743588537,
+            "score": 0.9855011777222473,
+            "cfo_rad_per_sample": 5.369253423331039e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6347,
+            "detected": true,
+            "start": 2673.7772316207606,
+            "score": 0.9852490036258168,
+            "cfo_rad_per_sample": 1.5252787436890815e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6364,
+            "detected": true,
+            "start": 2443.800330191736,
+            "score": 0.9851400540275749,
+            "cfo_rad_per_sample": 4.7129121542509115e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6381,
+            "detected": true,
+            "start": 3531.782845148751,
+            "score": 0.9850414526253045,
+            "cfo_rad_per_sample": 7.343029470316002e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6398,
+            "detected": true,
+            "start": 2283.771445546853,
+            "score": 0.9855394387536064,
+            "cfo_rad_per_sample": 1.7049929334057702e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6415,
+            "detected": true,
+            "start": 2098.3031771393357,
+            "score": 0.9635960618486591,
+            "cfo_rad_per_sample": -4.28952117790542e-08,
+            "bit_errors": 0
+          },
+          {
+            "column": 6432,
+            "detected": true,
+            "start": 594.3392592671493,
+            "score": 0.9632798528699629,
+            "cfo_rad_per_sample": -3.1208499364318354e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6449,
+            "detected": true,
+            "start": 1194.3400592773335,
+            "score": 0.9637903707061867,
+            "cfo_rad_per_sample": -2.598609185836736e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6466,
+            "detected": true,
+            "start": 3544.2883149326412,
+            "score": 0.9640874108045933,
+            "cfo_rad_per_sample": 3.844978877284106e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6483,
+            "detected": true,
+            "start": 2370.298565274024,
+            "score": 0.9640442267587347,
+            "cfo_rad_per_sample": 1.9364298269566561e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6500,
+            "detected": true,
+            "start": 3668.3237350698987,
+            "score": 0.9629531175815272,
+            "cfo_rad_per_sample": 3.425585057970787e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6517,
+            "detected": true,
+            "start": 1552.3506527746379,
+            "score": 0.9898196341807539,
+            "cfo_rad_per_sample": 5.890916024024288e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6534,
+            "detected": true,
+            "start": 2330.389479620115,
+            "score": 0.9899307722932004,
+            "cfo_rad_per_sample": 1.1922515806786362e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6551,
+            "detected": true,
+            "start": 3076.3653743523137,
+            "score": 0.99017488424358,
+            "cfo_rad_per_sample": 7.015976330472364e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6568,
+            "detected": true,
+            "start": 1908.3614780293701,
+            "score": 0.9898275031852991,
+            "cfo_rad_per_sample": 9.427014331791609e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6585,
+            "detected": true,
+            "start": 2070.360651909439,
+            "score": 0.9901674430871787,
+            "cfo_rad_per_sample": 8.364459351887778e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6602,
+            "detected": true,
+            "start": 3518.399956594141,
+            "score": 0.9900668004386455,
+            "cfo_rad_per_sample": 5.615366038881124e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6619,
+            "detected": true,
+            "start": 639.1830167509313,
+            "score": 0.983841830478965,
+            "cfo_rad_per_sample": 1.0742577687201518e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6636,
+            "detected": true,
+            "start": 2035.1686125483466,
+            "score": 0.9853326124098158,
+            "cfo_rad_per_sample": 6.719240142653386e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6653,
+            "detected": true,
+            "start": 871.1660268477907,
+            "score": 0.9859107383744805,
+            "cfo_rad_per_sample": 9.227586570121939e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6670,
+            "detected": true,
+            "start": 1231.211217528066,
+            "score": 0.9835388801130015,
+            "cfo_rad_per_sample": 3.51262352769337e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6687,
+            "detected": true,
+            "start": 1875.1692998063759,
+            "score": 0.984833146832379,
+            "cfo_rad_per_sample": 1.1460377006895012e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6704,
+            "detected": true,
+            "start": 915.7277240639927,
+            "score": 0.9823856062155518,
+            "cfo_rad_per_sample": 1.0160743148021755e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6721,
+            "detected": true,
+            "start": 3667.7221827625226,
+            "score": 0.9792085015765983,
+            "cfo_rad_per_sample": 3.586532474155464e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6738,
+            "detected": true,
+            "start": 3991.7188984970385,
+            "score": 0.9800013016937359,
+            "cfo_rad_per_sample": 5.250197044381546e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6755,
+            "detected": true,
+            "start": 1791.680507980149,
+            "score": 0.9801034768121617,
+            "cfo_rad_per_sample": 5.859474185854197e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6772,
+            "detected": true,
+            "start": 657.7035526067292,
+            "score": 0.9815201744428835,
+            "cfo_rad_per_sample": 5.942189119874485e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6789,
+            "detected": true,
+            "start": 2223.75035825257,
+            "score": 0.9795257088141086,
+            "cfo_rad_per_sample": 2.6852060164812773e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6806,
+            "detected": true,
+            "start": 3364.080307918043,
+            "score": 0.9641379815885501,
+            "cfo_rad_per_sample": 3.3076630816573187e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6823,
+            "detected": true,
+            "start": 2350.180456132201,
+            "score": 0.9647870096922901,
+            "cfo_rad_per_sample": 1.9504818954460678e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6840,
+            "detected": true,
+            "start": 2944.2039300386077,
+            "score": 0.9670718439175755,
+            "cfo_rad_per_sample": -2.1959865643155008e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6857,
+            "detected": true,
+            "start": 1852.2091287990359,
+            "score": 0.9651500610270082,
+            "cfo_rad_per_sample": -2.0145089365541935e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6874,
+            "detected": true,
+            "start": 2826.186354235849,
+            "score": 0.9645172801455217,
+            "cfo_rad_per_sample": 9.74134655691506e-09,
+            "bit_errors": 0
+          },
+          {
+            "column": 6891,
+            "detected": true,
+            "start": 1142.1634979070977,
+            "score": 0.9681751281167801,
+            "cfo_rad_per_sample": 4.7128659576946306e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6908,
+            "detected": true,
+            "start": 4740.932375994318,
+            "score": 0.991407415383517,
+            "cfo_rad_per_sample": 4.911036249102345e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6925,
+            "detected": true,
+            "start": 552.9546659311353,
+            "score": 0.9912621763008946,
+            "cfo_rad_per_sample": 4.0792889656528596e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6942,
+            "detected": true,
+            "start": 4548.916482519823,
+            "score": 0.9911601062012285,
+            "cfo_rad_per_sample": 6.698459083776152e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6959,
+            "detected": true,
+            "start": 1264.9596202233229,
+            "score": 0.9916817650894505,
+            "cfo_rad_per_sample": 1.1545514488326651e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 6976,
+            "detected": true,
+            "start": 2980.9653338945736,
+            "score": 0.9914928302635814,
+            "cfo_rad_per_sample": 7.579397846249833e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 6993,
+            "detected": true,
+            "start": 1366.9385944604796,
+            "score": 0.9919261668541433,
+            "cfo_rad_per_sample": -2.988629155821862e-07,
+            "bit_errors": 0
+          },
+          {
+            "column": 7010,
+            "detected": true,
+            "start": 1197.9121526350862,
+            "score": 0.9856465561367123,
+            "cfo_rad_per_sample": -2.260374030955727e-06,
+            "bit_errors": 0
+          },
+          {
+            "column": 7027,
+            "detected": true,
+            "start": 2225.892918892325,
+            "score": 0.9855971982993716,
+            "cfo_rad_per_sample": 7.459853169700456e-07,
+            "bit_errors": 0
+          }
+        ],
+        "p_miss": {
+          "count": 0,
+          "total": 132,
+          "rate": 0.0
+        },
+        "p_fa": {
+          "count": 0,
+          "total": 0,
+          "rate": null
+        },
+        "ber_detected": {
+          "count": 0,
+          "total": 26400,
+          "rate": 0.0
+        },
+        "ms_per_Msample": 1133.5159131004584
+      }
+    },
+    "speedup": 2.6375437140398956
+  },
+  "cttc": {
+    "sessions": {
+      "f2450_snr0_QPSK": {
+        "load_seconds": 0.13114200000018172,
+        "sha256": "14cdb93e54351c5d9b2ac254a4f670863dd4a83bfa7ed48695186d64bf2460d2",
+        "methods": {
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3424949.1808060785,
+                "detected": true,
+                "raw_start": 3424821.0871918304,
+                "score": 0.7392593026161194,
+                "parity": 0,
+                "cfo_hz": -1470.982237352675,
+                "bit_errors": 20
+              },
+              {
+                "expected_filtered_sample": 5424950.227279121,
+                "detected": true,
+                "raw_start": 5424822.430238557,
+                "score": 0.7241270542144775,
+                "parity": 0,
+                "cfo_hz": -1146.4428411819868,
+                "bit_errors": 16
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 36,
+              "total": 384,
+              "rate": 0.09375
+            },
+            "wall_seconds": 9.028777600000012,
+            "ms_per_Msample": 1253.9968888888905
+          },
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3424949.1808060785,
+                "detected": true,
+                "raw_start": 3424821.0871918304,
+                "score": 0.7392593026161194,
+                "parity": 0,
+                "cfo_hz": -1470.982237352675,
+                "bit_errors": 20
+              },
+              {
+                "expected_filtered_sample": 5424950.227279121,
+                "detected": true,
+                "raw_start": 5424822.430238557,
+                "score": 0.7241270542144775,
+                "parity": 0,
+                "cfo_hz": -1146.4428411819868,
+                "bit_errors": 16
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 36,
+              "total": 384,
+              "rate": 0.09375
+            },
+            "wall_seconds": 4.582985500000177,
+            "ms_per_Msample": 636.5257638889135
+          }
+        }
+      },
+      "f2450_snr10_QPSK": {
+        "load_seconds": 0.11622860000034052,
+        "sha256": "3d56b0f14b97755ecdfae2011f011165a6837c2caa363a9cbfaedc0dfcd53d0c",
+        "methods": {
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428518.9992090045,
+                "detected": true,
+                "raw_start": 3428391.0729423612,
+                "score": 0.9416175484657288,
+                "parity": 0,
+                "cfo_hz": -1027.8202053391572,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5428519.9608452525,
+                "detected": true,
+                "raw_start": 5428391.9433589345,
+                "score": 0.9248340725898743,
+                "parity": 0,
+                "cfo_hz": -1100.2880759723914,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 9,
+              "total": 75,
+              "rate": 0.12
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 5.161575399999947,
+            "ms_per_Msample": 716.8854722222148
+          },
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428518.9992090045,
+                "detected": true,
+                "raw_start": 3428391.0729423612,
+                "score": 0.9416175484657288,
+                "parity": 0,
+                "cfo_hz": -1027.8202053391572,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5428519.9608452525,
+                "detected": true,
+                "raw_start": 5428391.9433589345,
+                "score": 0.9248340725898743,
+                "parity": 0,
+                "cfo_hz": -1100.2880759723914,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 9,
+              "total": 75,
+              "rate": 0.12
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 7.583491900000354,
+            "ms_per_Msample": 1053.262763888938
+          }
+        }
+      },
+      "f2450_snr20_QPSK": {
+        "load_seconds": 0.16251120000015362,
+        "sha256": "c6596f98fd9705c475b8b07340facb6ad7dbc4906e6f196ac2f207a275544ab1",
+        "methods": {
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428432.42777471,
+                "detected": true,
+                "raw_start": 3428304.4740356077,
+                "score": 0.9401822686195374,
+                "parity": 0,
+                "cfo_hz": -1214.2702224791178,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5428433.442420977,
+                "detected": true,
+                "raw_start": 5428305.468390422,
+                "score": 0.9346303343772888,
+                "parity": 0,
+                "cfo_hz": -1263.1853454980085,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 7.702693099999578,
+            "ms_per_Msample": 1069.8184861110526
+          },
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428432.42777471,
+                "detected": true,
+                "raw_start": 3428304.4740356077,
+                "score": 0.9401822686195374,
+                "parity": 0,
+                "cfo_hz": -1214.2702224791178,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5428433.442420977,
+                "detected": true,
+                "raw_start": 5428305.468390422,
+                "score": 0.9346303343772888,
+                "parity": 0,
+                "cfo_hz": -1263.1853454980085,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 4.153528700000152,
+            "ms_per_Msample": 576.8789861111321
+          }
+        }
+      },
+      "f433_snr0_QPSK": {
+        "load_seconds": 0.12190169999985301,
+        "sha256": "84f47c34c7daac92412742af7133ac984b2e713408b8b6e57665708c07a64e43",
+        "methods": {
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 4456623.472788647,
+                "detected": true,
+                "raw_start": 4456495.525455213,
+                "score": 0.8691884875297546,
+                "parity": 1,
+                "cfo_hz": 154.0437728356003,
+                "bit_errors": 10
+              },
+              {
+                "expected_filtered_sample": 6456624.199824763,
+                "detected": true,
+                "raw_start": 6456496.084104909,
+                "score": 0.8487639427185059,
+                "parity": 1,
+                "cfo_hz": 83.17403715358249,
+                "bit_errors": 19
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 29,
+              "total": 384,
+              "rate": 0.07552083333333333
+            },
+            "wall_seconds": 4.407010500000069,
+            "ms_per_Msample": 612.0847916666763
+          },
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 4456623.472788647,
+                "detected": true,
+                "raw_start": 4456495.525455213,
+                "score": 0.8691884875297546,
+                "parity": 1,
+                "cfo_hz": 154.0437728356003,
+                "bit_errors": 10
+              },
+              {
+                "expected_filtered_sample": 6456624.199824763,
+                "detected": true,
+                "raw_start": 6456496.084104909,
+                "score": 0.8487639427185059,
+                "parity": 1,
+                "cfo_hz": 83.17403715358249,
+                "bit_errors": 19
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 29,
+              "total": 384,
+              "rate": 0.07552083333333333
+            },
+            "wall_seconds": 7.491220400000202,
+            "ms_per_Msample": 1040.4472777778058
+          }
+        }
+      },
+      "f433_snr10_QPSK": {
+        "load_seconds": 0.12763889999996536,
+        "sha256": "d635beed43c87efd7cbf6988157296d8259c556c34c6c3594d345eec539bf085",
+        "methods": {
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428842.9237329913,
+                "detected": true,
+                "raw_start": 3428714.8993218644,
+                "score": 0.957612931728363,
+                "parity": 0,
+                "cfo_hz": -276.17965290264317,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5428843.934083567,
+                "detected": true,
+                "raw_start": 5428715.932295128,
+                "score": 0.9633772373199463,
+                "parity": 0,
+                "cfo_hz": -333.7607294920709,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 7.243309800000134,
+            "ms_per_Msample": 1006.0152500000186
+          },
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428842.9237329913,
+                "detected": true,
+                "raw_start": 3428714.8993218644,
+                "score": 0.957612931728363,
+                "parity": 0,
+                "cfo_hz": -276.17965290264317,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5428843.934083567,
+                "detected": true,
+                "raw_start": 5428715.932295128,
+                "score": 0.9633772373199463,
+                "parity": 0,
+                "cfo_hz": -333.7607294920709,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 4.050052099999903,
+            "ms_per_Msample": 562.5072361110977
+          }
+        }
+      },
+      "f433_snr20_QPSK": {
+        "load_seconds": 0.14205360000005385,
+        "sha256": "058e3fa662941648faac9512e2b0695a81fd5d9cdcab62bfb6c245d394c4a01c",
+        "methods": {
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 4457442.536024794,
+                "detected": true,
+                "raw_start": 4457314.550968162,
+                "score": 0.9749184250831604,
+                "parity": 1,
+                "cfo_hz": -216.27553430652603,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 6457443.316966625,
+                "detected": true,
+                "raw_start": 6457315.323403121,
+                "score": 0.9825688004493713,
+                "parity": 1,
+                "cfo_hz": -91.62979080564155,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 5.381617300000016,
+            "ms_per_Msample": 747.4468472222245
+          },
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 4457442.536024794,
+                "detected": true,
+                "raw_start": 4457314.550968162,
+                "score": 0.9749184250831604,
+                "parity": 1,
+                "cfo_hz": -216.27553430652603,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 6457443.316966625,
+                "detected": true,
+                "raw_start": 6457315.323403121,
+                "score": 0.9825688004493713,
+                "parity": 1,
+                "cfo_hz": -91.62979080564155,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 8.607656400000451,
+            "ms_per_Msample": 1195.5078333333959
+          }
+        }
+      },
+      "f708_snr0_QPSK": {
+        "load_seconds": 0.1832091000001128,
+        "sha256": "6f67ca836a315aafa5e00328a54fae5a0e350dac96d4e9070012205fb24062dd",
+        "methods": {
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428916.6619186085,
+                "detected": true,
+                "raw_start": 3428788.81451868,
+                "score": 0.5248657464981079,
+                "parity": 0,
+                "cfo_hz": -1709.6672474213615,
+                "bit_errors": 89
+              },
+              {
+                "expected_filtered_sample": 5428917.708885718,
+                "detected": true,
+                "raw_start": 5428789.889987975,
+                "score": 0.5365679264068604,
+                "parity": 0,
+                "cfo_hz": 46.42157688438518,
+                "bit_errors": 60
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 59,
+              "total": 215,
+              "rate": 0.2744186046511628
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 149,
+              "total": 384,
+              "rate": 0.3880208333333333
+            },
+            "wall_seconds": 10.21351040000036,
+            "ms_per_Msample": 1418.543111111161
+          },
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3428916.6619186085,
+                "detected": false
+              },
+              {
+                "expected_filtered_sample": 5428917.708885718,
+                "detected": true,
+                "raw_start": 5428789.889987975,
+                "score": 0.5365679264068604,
+                "parity": 0,
+                "cfo_hz": 46.42157688438518,
+                "bit_errors": 60
+              }
+            ],
+            "marker_miss": {
+              "count": 1,
+              "total": 2,
+              "rate": 0.5
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 59,
+              "total": 215,
+              "rate": 0.2744186046511628
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 60,
+              "total": 192,
+              "rate": 0.3125
+            },
+            "wall_seconds": 7.363391999999749,
+            "ms_per_Msample": 1022.6933333332985
+          }
+        }
+      },
+      "f708_snr10_QPSK": {
+        "load_seconds": 0.5205125999996199,
+        "sha256": "962c8e5a41d8d4b6827dc8c6ef09bb7a931d1ae4c19c89203794bf1b482cb21e",
+        "methods": {
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3426344.154319334,
+                "detected": true,
+                "raw_start": 3426216.153273993,
+                "score": 0.9709974527359009,
+                "parity": 0,
+                "cfo_hz": -5.209259632321378,
+                "bit_errors": 14
+              },
+              {
+                "expected_filtered_sample": 5426345.206128017,
+                "detected": true,
+                "raw_start": 5426217.264176788,
+                "score": 0.9502946734428406,
+                "parity": 0,
+                "cfo_hz": -574.6347207927506,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 14,
+              "total": 384,
+              "rate": 0.036458333333333336
+            },
+            "wall_seconds": 2.288730300000225,
+            "ms_per_Msample": 317.87920833336455
+          },
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3426344.154319334,
+                "detected": true,
+                "raw_start": 3426216.153273993,
+                "score": 0.9709974527359009,
+                "parity": 0,
+                "cfo_hz": -5.209259632321378,
+                "bit_errors": 14
+              },
+              {
+                "expected_filtered_sample": 5426345.206128017,
+                "detected": true,
+                "raw_start": 5426217.264176788,
+                "score": 0.9502946734428406,
+                "parity": 0,
+                "cfo_hz": -574.6347207927506,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 14,
+              "total": 384,
+              "rate": 0.036458333333333336
+            },
+            "wall_seconds": 12.687904400000207,
+            "ms_per_Msample": 1762.208944444473
+          }
+        }
+      },
+      "f708_snr20_QPSK": {
+        "load_seconds": 0.2199878000001263,
+        "sha256": "1f2b2b22c2345df8b2e67f0a7a44e525a65615723cf878eb63f231dc302e2436",
+        "methods": {
+          "1": {
+            "events": [
+              {
+                "expected_filtered_sample": 3425597.421262918,
+                "detected": true,
+                "raw_start": 3425469.4578116336,
+                "score": 0.973185658454895,
+                "parity": 0,
+                "cfo_hz": -407.97094685121493,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5425598.53028021,
+                "detected": true,
+                "raw_start": 5425470.542095294,
+                "score": 0.9757910966873169,
+                "parity": 0,
+                "cfo_hz": -357.5875125812378,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 10.750483300000269,
+            "ms_per_Msample": 1493.122680555593
+          },
+          "2": {
+            "events": [
+              {
+                "expected_filtered_sample": 3425597.421262918,
+                "detected": true,
+                "raw_start": 3425469.4578116336,
+                "score": 0.973185658454895,
+                "parity": 0,
+                "cfo_hz": -407.97094685121493,
+                "bit_errors": 0
+              },
+              {
+                "expected_filtered_sample": 5425598.53028021,
+                "detected": true,
+                "raw_start": 5425470.542095294,
+                "score": 0.9757910966873169,
+                "parity": 0,
+                "cfo_hz": -357.5875125812378,
+                "bit_errors": 0
+              }
+            ],
+            "marker_miss": {
+              "count": 0,
+              "total": 2,
+              "rate": 0.0
+            },
+            "marker_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "active_unmatched_peaks": 0,
+            "rf_presence_miss": {
+              "count": 0,
+              "total": 215,
+              "rate": 0.0
+            },
+            "rf_presence_fa": {
+              "count": 0,
+              "total": 75,
+              "rate": 0.0
+            },
+            "ber_detected": {
+              "count": 0,
+              "total": 384,
+              "rate": 0.0
+            },
+            "wall_seconds": 6.772718400000031,
+            "ms_per_Msample": 940.6553333333376
+          }
+        }
+      }
+    },
+    "summary": {
+      "all": {
+        "1": {
+          "ms_per_Msample": 1254.7692484568145,
+          "marker_miss": {
+            "count": 0,
+            "total": 18,
+            "rate": 0.0
+          },
+          "marker_fa": {
+            "count": 0,
+            "total": 675,
+            "rate": 0.0
+          },
+          "rf_presence_miss": {
+            "count": 59,
+            "total": 1935,
+            "rate": 0.03049095607235142
+          },
+          "rf_presence_fa": {
+            "count": 9,
+            "total": 675,
+            "rate": 0.013333333333333334
+          },
+          "ber_detected": {
+            "count": 228,
+            "total": 3456,
+            "rate": 0.06597222222222222
+          },
+          "active_unmatched_peaks": 0
+        },
+        "2": {
+          "ms_per_Msample": 681.5063302469177,
+          "marker_miss": {
+            "count": 1,
+            "total": 18,
+            "rate": 0.05555555555555555
+          },
+          "marker_fa": {
+            "count": 0,
+            "total": 675,
+            "rate": 0.0
+          },
+          "rf_presence_miss": {
+            "count": 59,
+            "total": 1935,
+            "rate": 0.03049095607235142
+          },
+          "rf_presence_fa": {
+            "count": 9,
+            "total": 675,
+            "rate": 0.013333333333333334
+          },
+          "ber_detected": {
+            "count": 139,
+            "total": 3264,
+            "rate": 0.04258578431372549
+          },
+          "active_unmatched_peaks": 0
+        },
+        "speedup": 1.8411703498076046
+      },
+      "nominal_0db": {
+        "1": {
+          "ms_per_Msample": 1237.6624259259524,
+          "marker_miss": {
+            "count": 0,
+            "total": 6,
+            "rate": 0.0
+          },
+          "marker_fa": {
+            "count": 0,
+            "total": 225,
+            "rate": 0.0
+          },
+          "rf_presence_miss": {
+            "count": 59,
+            "total": 645,
+            "rate": 0.09147286821705426
+          },
+          "rf_presence_fa": {
+            "count": 0,
+            "total": 225,
+            "rate": 0.0
+          },
+          "ber_detected": {
+            "count": 214,
+            "total": 1152,
+            "rate": 0.1857638888888889
+          },
+          "active_unmatched_peaks": 0
+        },
+        "2": {
+          "ms_per_Msample": 757.1012962962961,
+          "marker_miss": {
+            "count": 1,
+            "total": 6,
+            "rate": 0.16666666666666666
+          },
+          "marker_fa": {
+            "count": 0,
+            "total": 225,
+            "rate": 0.0
+          },
+          "rf_presence_miss": {
+            "count": 59,
+            "total": 645,
+            "rate": 0.09147286821705426
+          },
+          "rf_presence_fa": {
+            "count": 0,
+            "total": 225,
+            "rate": 0.0
+          },
+          "ber_detected": {
+            "count": 125,
+            "total": 960,
+            "rate": 0.13020833333333334
+          },
+          "active_unmatched_peaks": 0
+        },
+        "speedup": 1.6347382206060652
+      }
+    },
+    "samples_per_session": 7200000
+  }
+}

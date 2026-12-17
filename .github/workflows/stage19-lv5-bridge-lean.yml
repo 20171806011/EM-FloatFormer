@@ -1,0 +1,166 @@
+name: Stage 19 LV5 Bridge Lean 4.36.0 & Continuous I/Q CI
+
+on:
+  push:
+    branches:
+      - "research/stage19*"
+      - research/stage10-obs-to-operator-v2
+    paths:
+      - "research/stage19_lv5_bridge/**"
+      - "scripts/ci/stage19_lv5_lean_audit.py"
+      - ".github/workflows/stage19-lv5-bridge-lean.yml"
+  pull_request:
+    branches:
+      - research/stage10-obs-to-operator-v2
+      - main
+    paths:
+      - "research/stage19_lv5_bridge/**"
+      - "scripts/ci/stage19_lv5_lean_audit.py"
+      - ".github/workflows/stage19-lv5-bridge-lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lv5-lean:
+    name: Lean 4.36.0 (${{ matrix.id }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: LV5_01_ChannelFactorization
+            file: research/stage19_lv5_bridge/formal/LV5_01_ChannelFactorization.lean
+          - id: LV5_02_HermiteMarginalLaw
+            file: research/stage19_lv5_bridge/formal/LV5_02_HermiteMarginalLaw.lean
+          - id: LV5_03_MomentsAndCalibrationWall
+            file: research/stage19_lv5_bridge/formal/LV5_03_MomentsAndCalibrationWall.lean
+          - id: LV5_04_FallibleReferenceAndTimingFlip
+            file: research/stage19_lv5_bridge/formal/LV5_04_FallibleReferenceAndTimingFlip.lean
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned mathlib4 (fc4f59e5)
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compute module-specific Mathlib cache key
+        id: cache-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODULES=$(python -B scripts/ci/stage19_lv5_lean_audit.py --repo-root "$GITHUB_WORKSPACE" --files "${{ matrix.file }}" --print-cache-modules)
+          MOD_HASH=$(printf '%s' "$MODULES" | sha256sum | cut -c1-16)
+          echo "modules=$MODULES" >> "$GITHUB_OUTPUT"
+          echo "key=stage19-lv5-lean4.36.0-fc4f59e5-${{ runner.os }}-${{ matrix.id }}-$MOD_HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Restore elan and Mathlib olean cache
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: ${{ steps.cache-key.outputs.key }}
+          restore-keys: |
+            stage19-lv5-lean4.36.0-fc4f59e5-${{ runner.os }}-${{ matrix.id }}-
+            stage19-lv5-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage12-lean4.36.0-fc4f59e5-${{ runner.os }}-
+
+      - name: Install elan and fetch pinned Mathlib olean cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          MODULES="${{ steps.cache-key.outputs.modules }}"
+          echo "Fetching Mathlib cache for ${{ matrix.id }}: $MODULES"
+          pushd mathlib > /dev/null
+          if [ -n "$MODULES" ]; then
+            lake exe cache get $MODULES
+          fi
+          elan default "$(tr -d '\r\n' < lean-toolchain)"
+          lean --version
+          popd > /dev/null
+
+      - name: Save elan and Mathlib olean cache
+        if: steps.cache-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: ${{ steps.cache-key.outputs.key }}
+
+      - name: Verify ${{ matrix.id }} Lean 4.36.0 proofs (-DwarningAsError=true & strict 3-axiom whitelist)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUMMARY_ARGS=()
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            SUMMARY_ARGS=(--summary-md "$GITHUB_STEP_SUMMARY")
+          fi
+          python -B -u scripts/ci/stage19_lv5_lean_audit.py \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --mathlib-dir "$GITHUB_WORKSPACE/mathlib" \
+            --files "${{ matrix.file }}" \
+            --out "$RUNNER_TEMP/stage19_${{ matrix.id }}.json" \
+            "${SUMMARY_ARGS[@]}"
+
+      - name: Upload ${{ matrix.id }} verification certificate
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage19-lv5-lean-${{ matrix.id }}
+          path: ${{ runner.temp }}/stage19_${{ matrix.id }}.json
+          if-no-files-found: ignore
+
+  verify-continuous-iq-bridge:
+    name: Continuous I/Q B0 Bridge & Audit Suite
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pytest
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Run Stage 19 LV5 Bridge pytest and pre-registered continuous I/Q verification
+        run: |
+          set -euo pipefail
+          PYTHONPATH="$GITHUB_WORKSPACE" python -B -m pytest research/stage19_lv5_bridge/tests/test_stage19_lv5_bridge.py -v
+          PYTHONPATH="$GITHUB_WORKSPACE" python -B research/stage19_lv5_bridge/run_stage19_lv5_bridge.py --quick --out "$RUNNER_TEMP/stage19_lv5_quick_ci.json"
+          python -c 'import json, pathlib, os; d=json.loads(pathlib.Path(os.environ["RUNNER_TEMP"], "stage19_lv5_quick_ci.json").read_text()); assert d["all_gates_passed"], d["gates"]; print("ALL GATES PASSED:", d["gates_passed_count"], "/", d["gates_total_count"])'
+
+      - name: Upload continuous I/Q verification report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage19-lv5-iq-bridge-ci
+          path: ${{ runner.temp }}/stage19_lv5_quick_ci.json
+          if-no-files-found: ignore

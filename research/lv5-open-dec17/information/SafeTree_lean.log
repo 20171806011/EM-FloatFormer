@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'SafeTree.path_inj' does not depend on any axioms
+'SafeTree.nodup_subset_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeTree.seal_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SafeTree.xor_child_sep' depends on axioms: [propext, Quot.sound]
+'SafeTree.accumulated_safe' depends on axioms: [propext]
+'SafeTree.local_reuse' depends on axioms: [propext, Quot.sound]
+'SafeTree.no_collapsed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]

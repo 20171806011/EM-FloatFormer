@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+source research/m2_m3_exact_frontier/M2M3Exact.lean
+source SHA256 d4e97abd7915e10250104d24dcaf83ef36e24373018485c9eb1eaaa70ab189ac
+'A2Frontier.cluster_mse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.tangent_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.centered_mse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.strict_ray_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.thick_line_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.exponential_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.common_column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.two_query_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.crowding_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.grid_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.spaced_grid_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2Frontier.rank_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0
+compiled object bytes 1168616

@@ -1,0 +1,42 @@
+{
+  "intervals": {
+    "d_star": [
+      0.00401790169748,
+      0.00401790169749
+    ],
+    "q_star": [
+      0.5196234766340307,
+      0.5196234766340737
+    ],
+    "hidden_optimum": [
+      0.06213486146954309,
+      0.06213486146957159
+    ],
+    "posterior_independent_optimum": [
+      0.110027864438,
+      0.110027864439
+    ],
+    "exposed": "1/8"
+  },
+  "toy": {
+    "first_data_bits": 4,
+    "first_offset_bits": 1,
+    "credit_bits": 1,
+    "input_query_cases": 131072,
+    "paths": 524288,
+    "weighted_loss": "1/16"
+  },
+  "learned": {
+    "mixtures": 165,
+    "costs": {
+      "0": "0",
+      "1/5": "1/10",
+      "1/2": "1/4"
+    },
+    "hard_violation": [
+      "0",
+      "1/2"
+    ]
+  },
+  "forward_cases": 96
+}

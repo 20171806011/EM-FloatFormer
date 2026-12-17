@@ -1,0 +1,13 @@
+{
+  "excluded_wall_clock_fields": [
+    "load_seconds",
+    "ms_per_Msample",
+    "speedup",
+    "wall_seconds"
+  ],
+  "deterministic_json_sha256": [
+    "2b26787af4c01e2931cb29a5febcbf827901923f1fab68df17c70e0eec611e33",
+    "2b26787af4c01e2931cb29a5febcbf827901923f1fab68df17c70e0eec611e33"
+  ],
+  "match": true
+}

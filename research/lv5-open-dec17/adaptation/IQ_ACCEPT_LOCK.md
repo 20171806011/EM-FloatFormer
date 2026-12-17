@@ -1,0 +1,2 @@
+# Pre-run robustness points
+Use published nominal I/Q values, d=.04 and .5, and equal old/pilot matched-average counts n=8,9,12,16. Print robust loss gaps and allowable sum of arm TV radii. For three-symbol evidence use ε=.01,.02,.03,.035,.04, calculate corrected likelihood overhead and positive post-change drift condition; check each extremum over the three-symbol TV ball by exact transfer between vertices. Negative control has common session-wide conditional disagreement but nominal one-time marginals. No claim of having calibrated a fixture or observed enough real pairs.

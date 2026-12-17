@@ -1,0 +1,62 @@
+[
+  {
+    "actual_per_miss": 0.050229644775390624,
+    "actual_per_tick": 0.012557411193847656,
+    "effective_fraction_A_on_misses": 0.497344970703125,
+    "intended_per_miss": 0.04970703125,
+    "misses": 262144,
+    "paid": 65525,
+    "requested": 65815,
+    "seed": 290,
+    "ticks": 1048576,
+    "trace": "half"
+  },
+  {
+    "actual_per_miss": 0.00141143798828125,
+    "actual_per_tick": 0.0003528594970703125,
+    "effective_fraction_A_on_misses": 0.7472152709960938,
+    "intended_per_miss": 0.0,
+    "misses": 262144,
+    "paid": 65496,
+    "requested": 66266,
+    "seed": 291,
+    "ticks": 1048576,
+    "trace": "heavy"
+  },
+  {
+    "actual_per_miss": 0.0,
+    "actual_per_tick": 0.0,
+    "effective_fraction_A_on_misses": 0.0,
+    "intended_per_miss": 0.0,
+    "misses": 262144,
+    "paid": 0,
+    "requested": 0,
+    "seed": 292,
+    "ticks": 1048576,
+    "trace": "light"
+  },
+  {
+    "actual_per_miss": 0.01510009765625,
+    "actual_per_tick": 0.0037750244140625,
+    "effective_fraction_A_on_misses": 0.4117698669433594,
+    "intended_per_miss": 0.01510009765625,
+    "misses": 262144,
+    "paid": 42921,
+    "requested": 42921,
+    "seed": 293,
+    "ticks": 1048576,
+    "trace": "alternating"
+  },
+  {
+    "actual_per_miss": 0.018709564208984376,
+    "actual_per_tick": 0.004677391052246094,
+    "effective_fraction_A_on_misses": 0.13143539428710938,
+    "intended_per_miss": 0.018709564208984376,
+    "misses": 262144,
+    "paid": 64809,
+    "requested": 64809,
+    "seed": 294,
+    "ticks": 1048576,
+    "trace": "asymmetric"
+  }
+]

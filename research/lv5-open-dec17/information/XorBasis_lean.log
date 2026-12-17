@@ -1,0 +1,9 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'XorBasis.repr_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorBasis.join_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorBasis.quotient_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorBasis.phase_code_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'XorBasis.duplicate_iff_dependent' depends on axioms: [propext, Quot.sound]
+'XorBasis.span_safe' depends on axioms: [propext, Quot.sound]
+'XorBasis.reject_distinct_but_dependent' depends on axioms: [propext]
+'XorBasis.positive_transversal_example' depends on axioms: [propext, Classical.choice, Quot.sound]

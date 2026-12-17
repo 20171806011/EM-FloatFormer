@@ -1,0 +1,2 @@
+# Locked synthetic check
+Use reset regimes .04 and .5; alpha=.01, beta=.05, horizons 1,000 and 10,000. Check hit-only three-symbol likelihood drift and its normalization, calculate conservative detection lengths from the analytic boundary, and compare full-reset genie and reduced-evidence packing lower bounds. Independently compare penalized recursion to explicit likelihood over all starting times on the eight-tick three-symbol cube. No seeded coverage claim or equipment.

@@ -1,0 +1,39 @@
+{
+  "dp_support_checks": 7290,
+  "feasible_path_sets": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "fair_path": "1/2",
+  "average_path": "2/3",
+  "star_pair_probability": "1/3",
+  "noise_checks": 48
+}

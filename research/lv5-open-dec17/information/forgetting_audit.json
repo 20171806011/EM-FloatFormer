@@ -1,0 +1,1 @@
+{"chains": 32000, "common_bits_different_targets": 2, "common_bits_same_target": 1, "correlated_pullbacks": [[0, 1, 2, 3, 4, 5, 6, 7], [0, 3, 4, 7]], "distinct_graphs": 72}

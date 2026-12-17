@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "draft": "M1_M2_M3_M4_DRAFT.md v2.1 (#70)",
+    "timestamp": "2026-11-30 01:27:42"
+  },
+  "tests": {
+    "m4_k_uniform_and_mc": {
+      "test": "M4.1 K-uniform bit bound (<= Psi2 + 17) & midpoint-coset MC MSE (< r^2/64)",
+      "cfgs_tested": 402,
+      "bit_bound_violations": 0,
+      "max_excess_over_psi2": 16.380502777753627,
+      "worst_cfg": {
+        "r": 1e-12,
+        "sigma": 1e-09,
+        "K": 100,
+        "b_ub": 64,
+        "psi2": 47.61949722224637,
+        "excess": 16.380502777753627
+      },
+      "mc_violations_above_r2_over_64": 0,
+      "mc_records": [
+        {
+          "r": 0.05,
+          "sigma": 0.25,
+          "K": 2,
+          "max_mse_over_r2": 0.0005982722361777953
+        },
+        {
+          "r": 0.02,
+          "sigma": 0.15,
+          "K": 3,
+          "max_mse_over_r2": 0.0005986892542919274
+        },
+        {
+          "r": 0.01,
+          "sigma": 0.1,
+          "K": 200,
+          "max_mse_over_r2": 0.0005948230118475761
+        },
+        {
+          "r": 0.01,
+          "sigma": 0.001,
+          "K": 2,
+          "max_mse_over_r2": 0.000594346086752169
+        }
+      ],
+      "status": "PASS",
+      "elapsed_s": 0.17
+    },
+    "m4_strip_and_kernels": {
+      "test": "M4.1(2) two-point strip barrier (>192 for u>=200), tail prefactor, coupling kernel",
+      "min_barrier_val_at_u200": 1059.6634733096075,
+      "strip_violations": 0,
+      "tail_violations": 0,
+      "coupling_violations": 0,
+      "status": "PASS",
+      "elapsed_s": 0.017
+    },
+    "m1_0_1_2_packing_radix_and_line109": {
+      "test": "M1.0-M1.2 All-scale dilates, radix-R(C) dominance, Line 109 N*2^{-L} in (1/2, 1] (v2.1)",
+      "lemma_m1_0_dilate_found": true,
+      "lemma_m1_0_H": 617,
+      "lemma_m1_0_a_const": 0.0003225159260625,
+      "radix_R": 8.0,
+      "radix_dominance_violations": 0,
+      "line109_violations": 0,
+      "status": "PASS",
+      "elapsed_s": 0.02
+    },
+    "m1_3_sqrt2_construction": {
+      "test": "M1.3 exact Z[sqrt(2)] m^3 independent-set construction (theta in {2, sqrt(2)}) & norm gap",
+      "violations": 0,
+      "norm_gap_violations": 0,
+      "records": [
+        {
+          "theta": "2",
+          "m": 2,
+          "size": 8,
+          "expected_m3": 8,
+          "min_w": 2634,
+          "collisions": 0
+        },
+        {
+          "theta": "2",
+          "m": 3,
+          "size": 27,
+          "expected_m3": 27,
+          "min_w": 4902,
+          "collisions": 0
+        },
+        {
+          "theta": "2",
+          "m": 5,
+          "size": 125,
+          "expected_m3": 125,
+          "min_w": 11343,
+          "collisions": 0
+        },
+        {
+          "theta": "2",
+          "m": 8,
+          "size": 512,
+          "expected_m3": 512,
+          "min_w": 25760,
+          "collisions": 0
+        },
+        {
+          "theta": "sqrt2",
+          "m": 2,
+          "size": 8,
+          "expected_m3": 8,
+          "min_w": 2634,
+          "collisions": 0
+        },
+        {
+          "theta": "sqrt2",
+          "m": 3,
+          "size": 27,
+          "expected_m3": 27,
+          "min_w": 4902,
+          "collisions": 0
+        },
+        {
+          "theta": "sqrt2",
+          "m": 5,
+          "size": 125,
+          "expected_m3": 125,
+          "min_w": 11343,
+          "collisions": 0
+        },
+        {
+          "theta": "sqrt2",
+          "m": 8,
+          "size": 512,
+          "expected_m3": 512,
+          "min_w": 25760,
+          "collisions": 0
+        }
+      ],
+      "status": "PASS",
+      "elapsed_s": 0.456
+    },
+    "m1_3_line120_scube_constellation": {
+      "test": "M1.3 Line 120 v2.1 S_K^3 constellation (50-digit mpmath across pos/neg/small/irrational theta)",
+      "admissibility_violations": 0,
+      "sep_le_Dstar_violations": 0,
+      "records": [
+        {
+          "theta": "-2.5",
+          "K": 410.47397074850295,
+          "min_sep_across_all_6": 2.9273402727117457,
+          "R_over_K2": 6.1501866483047
+        },
+        {
+          "theta": "-0.3",
+          "K": 1131.1158958753447,
+          "min_sep_across_all_6": 2.4200032287521593,
+          "R_over_K2": 3.8020695050122093
+        },
+        {
+          "theta": "0.4",
+          "K": 32007.337877574224,
+          "min_sep_across_all_6": 91.30554029573076,
+          "R_over_K2": 0.10514189652192604
+        },
+        {
+          "theta": "sqrt2",
+          "K": 554.2524355684811,
+          "min_sep_across_all_6": 3.9527122095697567,
+          "R_over_K2": 3.4557502817010963
+        },
+        {
+          "theta": "2.0",
+          "K": 410.47397074850295,
+          "min_sep_across_all_6": 2.9273402727117457,
+          "R_over_K2": 5.466972599482388
+        },
+        {
+          "theta": "pi",
+          "K": 5826.611229543976,
+          "min_sep_across_all_6": 41.55311888492211,
+          "R_over_K2": 0.49494793781379914
+        }
+      ],
+      "status": "PASS",
+      "elapsed_s": 6.345
+    },
+    "m1_3_cs_lp_cf": {
+      "test": "M1.3 sign-split CS z-range bound (pos/neg theta) & guarded CF shift",
+      "cs_z_range_violations": 0,
+      "cf_shift_violations": 0,
+      "status": "PASS",
+      "elapsed_s": 0.001
+    },
+    "m2_1_collision_and_dyadic": {
+      "test": "M2.1 vertical offset |j'-j|<=D+3, bin count<=3/sigma, Dyadic Maximal-Bin Culling",
+      "vertical_offset_violations": 0,
+      "sensor_bin_violations": 0,
+      "max_sigma_times_bins": 2.772584722239781,
+      "dyadic_culling_violations": 0,
+      "culling_records": [
+        {
+          "map": "constant_0.5",
+          "fail1": 0.0,
+          "fail2": 0.0,
+          "4_bad": 0.25,
+          "surviving": 1.0
+        },
+        {
+          "map": "endpoint_1.0",
+          "fail1": 0.0,
+          "fail2": 0.0,
+          "4_bad": 0.25,
+          "surviving": 1.0
+        },
+        {
+          "map": "clustered_0_and_1",
+          "fail1": 0.0,
+          "fail2": 0.099609375,
+          "4_bad": 0.25,
+          "surviving": 0.900390625
+        },
+        {
+          "map": "uniform_linear",
+          "fail1": 0.0,
+          "fail2": 0.125,
+          "4_bad": 0.25,
+          "surviving": 0.875
+        },
+        {
+          "map": "cantor_like",
+          "fail1": 0.0,
+          "fail2": 0.1669921875,
+          "4_bad": 0.25,
+          "surviving": 0.8330078125
+        },
+        {
+          "map": "random_sparse",
+          "fail1": 0.015625,
+          "fail2": 0.16015625,
+          "4_bad": 0.25,
+          "surviving": 0.83984375
+        }
+      ],
+      "status": "PASS",
+      "elapsed_s": 0.023
+    },
+    "m2_2_and_m2_3_boundary_trap": {
+      "test": "M2.2-M2.3 joint exponent continuity & Boundary Constant Trap (sigma = 0.1 r continuum)",
+      "exponent_violations": 0,
+      "boundary_trap_violations": 0,
+      "max_trap_mse_over_r2": 0.09665946221931175,
+      "sample_trap_records": [
+        {
+          "r": 0.05,
+          "delta": 0.0,
+          "max_a": 0.3333333333333333,
+          "max_mse_over_r2": 0.09595188623593481
+        },
+        {
+          "r": 0.05,
+          "delta": 0.05,
+          "max_a": 0.36447076595720374,
+          "max_mse_over_r2": 0.09604206530417363
+        },
+        {
+          "r": 0.05,
+          "delta": 0.5,
+          "max_a": 0.659686396944839,
+          "max_mse_over_r2": 0.0962212905713222
+        },
+        {
+          "r": 0.05,
+          "delta": 1.0,
+          "max_a": 1.0,
+          "max_mse_over_r2": 0.09665946221931175
+        },
+        {
+          "r": 0.01,
+          "delta": 0.0,
+          "max_a": 0.3333333333333333,
+          "max_mse_over_r2": 0.09578536547481861
+        },
+        {
+          "r": 0.01,
+          "delta": 0.05,
+          "max_a": 0.3666666666666667,
+          "max_mse_over_r2": 0.09626552837986875
+        }
+      ],
+      "status": "PASS",
+      "elapsed_s": 1.236
+    },
+    "m3_1_unconditional_7_8": {
+      "test": "M3.1 unconditional 7/8 kernels (vertical z-rep, quarter-slope readout, guard & clip)",
+      "min_vertical_gap_over_h": 2.5951259381226786,
+      "vertical_gap_violations": 0,
+      "max_readout_identity_err": 1.3322676295501878e-15,
+      "legal_action_violations": 0,
+      "max_action_seen": 0.7477712133256424,
+      "guard_err_over_half_rho": 0.3672207183117763,
+      "rho_over_h_div_8": 0.03512025246543171,
+      "guard_and_clip_ok": true,
+      "status": "PASS",
+      "elapsed_s": 0.017
+    },
+    "m3_2_growing_grid_and_v1_fixes": {
+      "test": "M3.2 growing-grid dyadic crowding, Veronese <= inequality, Omega(eps^{-(1-beta)/4}) reader bound",
+      "veronese_violations": 0,
+      "reader_exponent_violations": 0,
+      "growing_grid_level_violations": 0,
+      "status": "PASS",
+      "elapsed_s": 0.001
+    }
+  },
+  "summary": {
+    "total_tests": 10,
+    "passed": 10,
+    "failed": [],
+    "overall_verdict": "CERTIFIED_PASS",
+    "total_elapsed_s": 8.287
+  }
+}

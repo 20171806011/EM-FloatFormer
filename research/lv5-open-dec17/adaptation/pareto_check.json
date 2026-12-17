@@ -1,0 +1,15 @@
+{
+  "brackets": {
+    "crosscheck": "rational quartic and direct radicals",
+    "regret_bracket": [
+      "3911211/4000000000",
+      "24445069/25000000000"
+    ],
+    "s_bracket": [
+      "234406507/625000000",
+      "3750504113/10000000000"
+    ]
+  },
+  "phase_count_tests": 38208,
+  "price_tests": 16512
+}

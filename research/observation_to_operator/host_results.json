@@ -1,0 +1,448 @@
+{
+  "protocol": {
+    "seeds": {
+      "split": 3129,
+      "fit": 9214,
+      "channels": 7321,
+      "pilot": 5553,
+      "queries": 9821
+    },
+    "fft_bins": 64,
+    "channels": 32,
+    "queries_per_channel": 12,
+    "candidates_per_query": 4,
+    "channels_model": "four complex taps, unit L2 norm, causal lags 0..16, circular block",
+    "address_train": [
+      57,
+      46,
+      7,
+      55,
+      11,
+      22,
+      48,
+      13,
+      49,
+      0,
+      19,
+      61,
+      43,
+      15,
+      42,
+      10,
+      53,
+      59,
+      30,
+      52,
+      63,
+      14,
+      27,
+      56,
+      3,
+      4,
+      26,
+      29,
+      58,
+      16,
+      62,
+      51,
+      47,
+      28,
+      50,
+      5,
+      24,
+      31,
+      32,
+      9,
+      21,
+      33,
+      2,
+      1,
+      45,
+      54,
+      17,
+      44
+    ],
+    "address_test": [
+      34,
+      35,
+      6,
+      36,
+      23,
+      20,
+      37,
+      60,
+      39,
+      12,
+      18,
+      41,
+      38,
+      25,
+      40,
+      8
+    ],
+    "host": "single cross-attention decoder with Fourier-diagonal structured value map and residual samplewise ReLU envelope head; no pretrained language model",
+    "write": "one pilot before all queries; analytic one-step channel gradient, complex128, N coefficients; no query or answer labels",
+    "calibration": "address-only cross entropy (48 addresses, 1200 Adam steps), independent synthetic absolute-amplitude regression (8192 scalars)",
+    "host_trainable_parameters": 60,
+    "host_frozen_sha256_float64": "3140d6f0e6bed1821cf77d0cc331ea7dee03c43c9418638e0ff9b7fbec68bbcf",
+    "evaluation": "paired comparisons; all candidate and query addresses from separate 16-address pool; independent seeded new analogue probes",
+    "normalization": "sqrt(total squared error / total true squared norm) over all 32 channels and 384 queries; unitless"
+  },
+  "routing": {
+    "correct": 384,
+    "total": 384,
+    "min_target_probability": 0.9947966900789628
+  },
+  "metrics": {
+    "matched": {
+      "waveform_relative_l2": 0.001565465663253855,
+      "envelope_relative_l2": 0.002908053127832242
+    },
+    "pilot_20dB": {
+      "waveform_relative_l2": 0.10000438885511602,
+      "envelope_relative_l2": 0.07007843491421929
+    },
+    "swapped_channel": {
+      "waveform_relative_l2": 1.4247988899251085,
+      "envelope_relative_l2": 0.6192552463662617
+    },
+    "erased": {
+      "waveform_relative_l2": 1.0,
+      "envelope_relative_l2": 1.0
+    },
+    "identity": {
+      "waveform_relative_l2": 1.4514441661268822,
+      "envelope_relative_l2": 0.5889851556292209
+    },
+    "wrong_request": {
+      "waveform_relative_l2": 1.419994720370827,
+      "envelope_relative_l2": 0.6560717248486967
+    },
+    "direct_known_address": {
+      "waveform_relative_l2": 4.676340100695388e-16,
+      "envelope_relative_l2": 3.6213716430339916e-16
+    }
+  },
+  "per_channel_waveform_relative_l2": [
+    {
+      "channel": 0,
+      "matched": 0.0017776543137079169,
+      "pilot_20dB": 0.10211177577071522,
+      "swapped_channel": 1.5283665815163374,
+      "erased": 1.0,
+      "identity": 1.735494479513201,
+      "wrong_request": 1.427115724226702,
+      "direct_known_address": 4.283747386230462e-16
+    },
+    {
+      "channel": 1,
+      "matched": 0.0004821178239495296,
+      "pilot_20dB": 0.09977680572406361,
+      "swapped_channel": 1.4651934944733354,
+      "erased": 1.0,
+      "identity": 0.9708951828321659,
+      "wrong_request": 1.410759096597784,
+      "direct_known_address": 4.55872717677552e-16
+    },
+    {
+      "channel": 2,
+      "matched": 0.000572062500067806,
+      "pilot_20dB": 0.0972055665222203,
+      "swapped_channel": 1.3439911432756388,
+      "erased": 1.0,
+      "identity": 1.4948698806727245,
+      "wrong_request": 1.4061567261676675,
+      "direct_known_address": 4.622262902930112e-16
+    },
+    {
+      "channel": 3,
+      "matched": 0.001299358331070091,
+      "pilot_20dB": 0.0991307406470045,
+      "swapped_channel": 1.4674768859186866,
+      "erased": 1.0,
+      "identity": 1.5079081629329791,
+      "wrong_request": 1.4149910716788856,
+      "direct_known_address": 4.567297381062788e-16
+    },
+    {
+      "channel": 4,
+      "matched": 0.0020863017121243435,
+      "pilot_20dB": 0.0973792004929764,
+      "swapped_channel": 1.4752588624038225,
+      "erased": 1.0,
+      "identity": 1.1971435042665985,
+      "wrong_request": 1.400002036061192,
+      "direct_known_address": 4.487980752230748e-16
+    },
+    {
+      "channel": 5,
+      "matched": 0.0012673411344712158,
+      "pilot_20dB": 0.09585129652078941,
+      "swapped_channel": 1.2931703904289327,
+      "erased": 1.0,
+      "identity": 1.2612209598040431,
+      "wrong_request": 1.3847804054861492,
+      "direct_known_address": 5.06755234862989e-16
+    },
+    {
+      "channel": 6,
+      "matched": 0.0017813466923814298,
+      "pilot_20dB": 0.09886489180551518,
+      "swapped_channel": 1.2572739705588774,
+      "erased": 1.0,
+      "identity": 1.6286000412298798,
+      "wrong_request": 1.4265793582914672,
+      "direct_known_address": 4.710577990396898e-16
+    },
+    {
+      "channel": 7,
+      "matched": 0.0010452161424557088,
+      "pilot_20dB": 0.09960188844252874,
+      "swapped_channel": 1.14668368144698,
+      "erased": 1.0,
+      "identity": 1.41568168247167,
+      "wrong_request": 1.4405236159402686,
+      "direct_known_address": 4.584747852161439e-16
+    },
+    {
+      "channel": 8,
+      "matched": 0.0020949350054466293,
+      "pilot_20dB": 0.09989683099691984,
+      "swapped_channel": 1.3573131446195457,
+      "erased": 1.0,
+      "identity": 1.3673839720769372,
+      "wrong_request": 1.42356264921328,
+      "direct_known_address": 4.2426863595223044e-16
+    },
+    {
+      "channel": 9,
+      "matched": 0.0015503935690467862,
+      "pilot_20dB": 0.10035119518253033,
+      "swapped_channel": 1.3558778200413975,
+      "erased": 1.0,
+      "identity": 1.611291081359649,
+      "wrong_request": 1.4159579537061608,
+      "direct_known_address": 4.805147276385895e-16
+    },
+    {
+      "channel": 10,
+      "matched": 0.002240485056334846,
+      "pilot_20dB": 0.10113470328300159,
+      "swapped_channel": 1.3672088998781344,
+      "erased": 1.0,
+      "identity": 1.4871323539363435,
+      "wrong_request": 1.457173029591944,
+      "direct_known_address": 4.527197261246946e-16
+    },
+    {
+      "channel": 11,
+      "matched": 0.0013472810764559645,
+      "pilot_20dB": 0.10215802582832748,
+      "swapped_channel": 1.348580076524671,
+      "erased": 1.0,
+      "identity": 1.2864133584522826,
+      "wrong_request": 1.4092165535880108,
+      "direct_known_address": 4.970894024602035e-16
+    },
+    {
+      "channel": 12,
+      "matched": 0.0020580255534170104,
+      "pilot_20dB": 0.09617504466270835,
+      "swapped_channel": 1.3943253466488352,
+      "erased": 1.0,
+      "identity": 1.2517068691384077,
+      "wrong_request": 1.4171968060756874,
+      "direct_known_address": 5.645288335918733e-16
+    },
+    {
+      "channel": 13,
+      "matched": 5.6608311366050385e-06,
+      "pilot_20dB": 0.10082843785058011,
+      "swapped_channel": 1.408361517120839,
+      "erased": 1.0,
+      "identity": 1.5789974250433623,
+      "wrong_request": 1.4095931745324435,
+      "direct_known_address": 4.830961251876087e-16
+    },
+    {
+      "channel": 14,
+      "matched": 0.001637951574766272,
+      "pilot_20dB": 0.09728145891512263,
+      "swapped_channel": 1.5913671854458313,
+      "erased": 1.0,
+      "identity": 1.89755752366253,
+      "wrong_request": 1.3830254778346633,
+      "direct_known_address": 5.154616441978961e-16
+    },
+    {
+      "channel": 15,
+      "matched": 0.002634799591246932,
+      "pilot_20dB": 0.10548302568990431,
+      "swapped_channel": 1.4865335479939052,
+      "erased": 1.0,
+      "identity": 1.1634422267661415,
+      "wrong_request": 1.3749543374296709,
+      "direct_known_address": 5.085481329675097e-16
+    },
+    {
+      "channel": 16,
+      "matched": 0.0008640821003479818,
+      "pilot_20dB": 0.10119778304195073,
+      "swapped_channel": 1.348729943231673,
+      "erased": 1.0,
+      "identity": 1.5794358193242803,
+      "wrong_request": 1.4290671492659488,
+      "direct_known_address": 4.426283784193481e-16
+    },
+    {
+      "channel": 17,
+      "matched": 0.0009054918579960165,
+      "pilot_20dB": 0.1020229217500014,
+      "swapped_channel": 1.4698568855275835,
+      "erased": 1.0,
+      "identity": 1.666022102597836,
+      "wrong_request": 1.4695260134586103,
+      "direct_known_address": 4.3766168573858043e-16
+    },
+    {
+      "channel": 18,
+      "matched": 0.0012153311797517702,
+      "pilot_20dB": 0.10008195725549467,
+      "swapped_channel": 1.3024805543319071,
+      "erased": 1.0,
+      "identity": 1.5675560805309485,
+      "wrong_request": 1.4052116077557957,
+      "direct_known_address": 4.464089953114284e-16
+    },
+    {
+      "channel": 19,
+      "matched": 0.0004762969285316386,
+      "pilot_20dB": 0.0976642281311566,
+      "swapped_channel": 1.7668502575888327,
+      "erased": 1.0,
+      "identity": 1.5817396478901968,
+      "wrong_request": 1.4522454845284472,
+      "direct_known_address": 4.957229281274162e-16
+    },
+    {
+      "channel": 20,
+      "matched": 0.00138011076652602,
+      "pilot_20dB": 0.1021293101834554,
+      "swapped_channel": 1.3608776389216548,
+      "erased": 1.0,
+      "identity": 1.493807153646161,
+      "wrong_request": 1.393664777392329,
+      "direct_known_address": 5.000619084184245e-16
+    },
+    {
+      "channel": 21,
+      "matched": 0.0006090227147694607,
+      "pilot_20dB": 0.10048932741551338,
+      "swapped_channel": 1.446978375676114,
+      "erased": 1.0,
+      "identity": 1.3015019123952196,
+      "wrong_request": 1.4310555352249474,
+      "direct_known_address": 4.520288625907523e-16
+    },
+    {
+      "channel": 22,
+      "matched": 0.0010703682923306169,
+      "pilot_20dB": 0.09821253591020478,
+      "swapped_channel": 1.5247699419405645,
+      "erased": 1.0,
+      "identity": 1.0256355078289587,
+      "wrong_request": 1.4325389446135202,
+      "direct_known_address": 5.592745846765946e-16
+    },
+    {
+      "channel": 23,
+      "matched": 0.0019023321663015381,
+      "pilot_20dB": 0.0995389014171945,
+      "swapped_channel": 1.3654321242538157,
+      "erased": 1.0,
+      "identity": 1.7263952294362506,
+      "wrong_request": 1.4216788268207925,
+      "direct_known_address": 4.519939112240726e-16
+    },
+    {
+      "channel": 24,
+      "matched": 0.001254386275975791,
+      "pilot_20dB": 0.10115155825841715,
+      "swapped_channel": 1.6081537273901125,
+      "erased": 1.0,
+      "identity": 1.5732550840816688,
+      "wrong_request": 1.4339247017983867,
+      "direct_known_address": 4.212556293789864e-16
+    },
+    {
+      "channel": 25,
+      "matched": 0.001370964916567511,
+      "pilot_20dB": 0.09852018404673125,
+      "swapped_channel": 1.5537146623686477,
+      "erased": 1.0,
+      "identity": 1.4003464590916312,
+      "wrong_request": 1.474392186657436,
+      "direct_known_address": 5.177410919078141e-16
+    },
+    {
+      "channel": 26,
+      "matched": 0.002005848828146089,
+      "pilot_20dB": 0.10196185488972827,
+      "swapped_channel": 1.4560278719097244,
+      "erased": 1.0,
+      "identity": 1.618131150185357,
+      "wrong_request": 1.40523589995607,
+      "direct_known_address": 5.031292057196281e-16
+    },
+    {
+      "channel": 27,
+      "matched": 0.0022133887285095293,
+      "pilot_20dB": 0.09929542635056113,
+      "swapped_channel": 1.3391536326132236,
+      "erased": 1.0,
+      "identity": 1.2598047790076685,
+      "wrong_request": 1.4178267211655755,
+      "direct_known_address": 3.962961869329665e-16
+    },
+    {
+      "channel": 28,
+      "matched": 0.002300398935483896,
+      "pilot_20dB": 0.1023720891743798,
+      "swapped_channel": 1.670138630635126,
+      "erased": 1.0,
+      "identity": 0.997534855588402,
+      "wrong_request": 1.4928951011714042,
+      "direct_known_address": 3.6938050182845263e-16
+    },
+    {
+      "channel": 29,
+      "matched": 0.0015755450077478415,
+      "pilot_20dB": 0.10214294204953178,
+      "swapped_channel": 1.3034733672186927,
+      "erased": 1.0,
+      "identity": 1.3805309725442834,
+      "wrong_request": 1.3632498552785413,
+      "direct_known_address": 4.864199574775374e-16
+    },
+    {
+      "channel": 30,
+      "matched": 0.001494323494077736,
+      "pilot_20dB": 0.10093371662094772,
+      "swapped_channel": 1.3511994921116008,
+      "erased": 1.0,
+      "identity": 1.3968163512453569,
+      "wrong_request": 1.3733166889706019,
+      "direct_known_address": 4.0563170106183063e-16
+    },
+    {
+      "channel": 31,
+      "matched": 0.0014728735537066777,
+      "pilot_20dB": 0.09911725886192828,
+      "swapped_channel": 1.3666570316584477,
+      "erased": 1.0,
+      "identity": 1.5219327648738508,
+      "wrong_request": 1.4556554211481367,
+      "direct_known_address": 3.99368977568415e-16
+    }
+  ]
+}

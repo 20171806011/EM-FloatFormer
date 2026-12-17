@@ -1,0 +1,27 @@
+{
+  "drift": [
+    0.04,
+    0.5
+  ],
+  "receipt": [
+    0.1859827255110227,
+    0.5
+  ],
+  "information": 0.12539520338314022,
+  "log_range": 1.4763277917047635,
+  "recursion_checks": 52488,
+  "rows": [
+    {
+      "T": 1000,
+      "evidence_lower": 56,
+      "full_genie_lower": 10,
+      "evidence_upper": 369
+    },
+    {
+      "T": 10000,
+      "evidence_lower": 71,
+      "full_genie_lower": 12,
+      "evidence_upper": 398
+    }
+  ]
+}

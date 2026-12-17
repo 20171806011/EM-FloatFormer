@@ -1,0 +1,385 @@
+{
+  "source_commit": "08ea7cc082c2eb903c0a6fecb0af92d545734673",
+  "source_sha256": "a0f9b73e7532d10a87113f2d276572925ef6070da200742d2a9c61355ccd0e88",
+  "data_bytes": 11455,
+  "received_packets": 29,
+  "write_packets": [
+    72,
+    82,
+    91
+  ],
+  "test_packets": 26,
+  "held_out_bin_values": 754,
+  "late_bin_zero_based": 15,
+  "units": "Intel internal complex CSI",
+  "relative_complex_l2": {
+    "all": {
+      "old_weights": 1.5865659356402415,
+      "late_one_bin": 1.2321340793865072,
+      "flat_from_late": 1.1286138057930524,
+      "halfband_rotated_plus_late": 1.176981136363892,
+      "erased": 1.0
+    },
+    "1": {
+      "old_weights": 1.296151623215664,
+      "late_one_bin": 0.4689610816669091,
+      "flat_from_late": 1.2943912454281785,
+      "halfband_rotated_plus_late": 0.8282977049676873,
+      "erased": 1.0
+    },
+    "2": {
+      "old_weights": 1.5179613824127711,
+      "late_one_bin": 0.9660278605884707,
+      "flat_from_late": 1.0821385060471134,
+      "halfband_rotated_plus_late": 1.2869897042392706,
+      "erased": 1.0
+    },
+    "3": {
+      "old_weights": 1.6445747107376811,
+      "late_one_bin": 1.380737841710022,
+      "flat_from_late": 1.1235654721102255,
+      "halfband_rotated_plus_late": 1.1703539713015851,
+      "erased": 1.0
+    }
+  },
+  "cases": [
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 73,
+      "target_energy": 4867.0,
+      "squared_errors": {
+        "old_weights": 3464.0,
+        "late_one_bin": 73.77777777777779,
+        "flat_from_late": 8256.0,
+        "halfband_rotated_plus_late": 2669.846153846154,
+        "erased": 4867.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 74,
+      "target_energy": 4947.0,
+      "squared_errors": {
+        "old_weights": 4624.0,
+        "late_one_bin": 120.68376068376068,
+        "flat_from_late": 7992.0,
+        "halfband_rotated_plus_late": 2516.9076923076927,
+        "erased": 4947.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 75,
+      "target_energy": 4934.0,
+      "squared_errors": {
+        "old_weights": 12925.0,
+        "late_one_bin": 100.59829059829065,
+        "flat_from_late": 8110.0,
+        "halfband_rotated_plus_late": 2663.692307692308,
+        "erased": 4934.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 76,
+      "target_energy": 4881.0,
+      "squared_errors": {
+        "old_weights": 7422.0,
+        "late_one_bin": 212.1538461538461,
+        "flat_from_late": 8070.0,
+        "halfband_rotated_plus_late": 2604.0,
+        "erased": 4881.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 77,
+      "target_energy": 4963.0,
+      "squared_errors": {
+        "old_weights": 19616.0,
+        "late_one_bin": 275.931623931624,
+        "flat_from_late": 8120.0,
+        "halfband_rotated_plus_late": 2600.523076923077,
+        "erased": 4963.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 78,
+      "target_energy": 4949.0,
+      "squared_errors": {
+        "old_weights": 8254.0,
+        "late_one_bin": 256.4957264957265,
+        "flat_from_late": 8164.0,
+        "halfband_rotated_plus_late": 2966.7538461538466,
+        "erased": 4949.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 79,
+      "target_energy": 4860.0,
+      "squared_errors": {
+        "old_weights": 9333.0,
+        "late_one_bin": 1609.0,
+        "flat_from_late": 7977.0,
+        "halfband_rotated_plus_late": 3555.184615384616,
+        "erased": 4860.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 80,
+      "target_energy": 4902.0,
+      "squared_errors": {
+        "old_weights": 5757.0,
+        "late_one_bin": 5743.495726495725,
+        "flat_from_late": 9267.0,
+        "halfband_rotated_plus_late": 7317.307692307692,
+        "erased": 4902.0
+      }
+    },
+    {
+      "mode_ntx": 1,
+      "old_packet": 72,
+      "test_packet": 81,
+      "target_energy": 4992.0,
+      "squared_errors": {
+        "old_weights": 3021.0,
+        "late_one_bin": 1349.4188034188032,
+        "flat_from_late": 8258.0,
+        "halfband_rotated_plus_late": 3495.569230769231,
+        "erased": 4992.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 83,
+      "target_energy": 14862.0,
+      "squared_errors": {
+        "old_weights": 35439.0,
+        "late_one_bin": 16625.2518597237,
+        "flat_from_late": 13342.0,
+        "halfband_rotated_plus_late": 15740.14308426073,
+        "erased": 14862.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 84,
+      "target_energy": 16920.0,
+      "squared_errors": {
+        "old_weights": 41133.0,
+        "late_one_bin": 11633.94792773645,
+        "flat_from_late": 22125.0,
+        "halfband_rotated_plus_late": 33351.0413354531,
+        "erased": 16920.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 85,
+      "target_energy": 14942.0,
+      "squared_errors": {
+        "old_weights": 35465.0,
+        "late_one_bin": 17076.24335812965,
+        "flat_from_late": 11595.0,
+        "halfband_rotated_plus_late": 14588.564387917326,
+        "erased": 14942.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 86,
+      "target_energy": 13484.0,
+      "squared_errors": {
+        "old_weights": 46153.0,
+        "late_one_bin": 10004.263549415515,
+        "flat_from_late": 17998.0,
+        "halfband_rotated_plus_late": 28188.556438791733,
+        "erased": 13484.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 87,
+      "target_energy": 17607.0,
+      "squared_errors": {
+        "old_weights": 17788.0,
+        "late_one_bin": 1894.9373007438896,
+        "flat_from_late": 34516.0,
+        "halfband_rotated_plus_late": 53320.429252782196,
+        "erased": 17607.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 88,
+      "target_energy": 24124.0,
+      "squared_errors": {
+        "old_weights": 45317.0,
+        "late_one_bin": 35844.651434643994,
+        "flat_from_late": 26375.0,
+        "halfband_rotated_plus_late": 30605.305246422897,
+        "erased": 24124.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 89,
+      "target_energy": 18766.0,
+      "squared_errors": {
+        "old_weights": 43191.0,
+        "late_one_bin": 21339.136025504777,
+        "flat_from_late": 14727.0,
+        "halfband_rotated_plus_late": 18508.71383147854,
+        "erased": 18766.0
+      }
+    },
+    {
+      "mode_ntx": 2,
+      "old_packet": 82,
+      "test_packet": 90,
+      "target_energy": 13674.0,
+      "squared_errors": {
+        "old_weights": 45151.0,
+        "late_one_bin": 10985.371944739638,
+        "flat_from_late": 16683.0,
+        "halfband_rotated_plus_late": 28274.89507154213,
+        "erased": 13674.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 92,
+      "target_energy": 44572.0,
+      "squared_errors": {
+        "old_weights": 103043.00000000001,
+        "late_one_bin": 90123.12000000002,
+        "flat_from_late": 47886.0,
+        "halfband_rotated_plus_late": 80661.144638404,
+        "erased": 44572.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 93,
+      "target_energy": 27476.0,
+      "squared_errors": {
+        "old_weights": 92003.0,
+        "late_one_bin": 138540.48275862067,
+        "flat_from_late": 51898.0,
+        "halfband_rotated_plus_late": 63851.650872817954,
+        "erased": 27476.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 94,
+      "target_energy": 37374.0,
+      "squared_errors": {
+        "old_weights": 143719.0,
+        "late_one_bin": 79979.27448275863,
+        "flat_from_late": 51134.0,
+        "halfband_rotated_plus_late": 48769.47132169575,
+        "erased": 37374.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 95,
+      "target_energy": 27178.0,
+      "squared_errors": {
+        "old_weights": 72585.0,
+        "late_one_bin": 133266.51310344826,
+        "flat_from_late": 50564.0,
+        "halfband_rotated_plus_late": 61165.59850374065,
+        "erased": 27178.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 96,
+      "target_energy": 29185.0,
+      "squared_errors": {
+        "old_weights": 110754.0,
+        "late_one_bin": 48043.175172413794,
+        "flat_from_late": 26730.0,
+        "halfband_rotated_plus_late": 38499.42643391522,
+        "erased": 29185.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 97,
+      "target_energy": 37394.0,
+      "squared_errors": {
+        "old_weights": 75021.0,
+        "late_one_bin": 56905.900689655165,
+        "flat_from_late": 45698.0,
+        "halfband_rotated_plus_late": 47516.97256857855,
+        "erased": 37394.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 98,
+      "target_energy": 29125.0,
+      "squared_errors": {
+        "old_weights": 118848.0,
+        "late_one_bin": 56655.300689655174,
+        "flat_from_late": 31345.0,
+        "halfband_rotated_plus_late": 40867.189526184535,
+        "erased": 29125.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 99,
+      "target_energy": 73604.0,
+      "squared_errors": {
+        "old_weights": 12071.0,
+        "late_one_bin": 6484.240000000001,
+        "flat_from_late": 74730.0,
+        "halfband_rotated_plus_late": 43647.1271820449,
+        "erased": 73604.0
+      }
+    },
+    {
+      "mode_ntx": 3,
+      "old_packet": 91,
+      "test_packet": 100,
+      "target_energy": 44634.0,
+      "squared_errors": {
+        "old_weights": 220041.0,
+        "late_one_bin": 58288.227586206915,
+        "flat_from_late": 62539.0,
+        "halfband_rotated_plus_late": 55168.758104738146,
+        "erased": 44634.0
+      }
+    }
+  ]
+}

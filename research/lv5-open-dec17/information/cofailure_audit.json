@@ -1,0 +1,157 @@
+{
+  "charged_seed": {
+    "exhaustive_layout_witness_calls": 401408,
+    "fixed_layout_bad_pair_error": "1/2",
+    "layout_panel": [
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 16,
+        "r": 1,
+        "s": 1,
+        "worst_collisions_of_512": 0
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 16,
+        "r": 4,
+        "s": 1,
+        "worst_collisions_of_512": 0
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 16,
+        "r": 8,
+        "s": 1,
+        "worst_collisions_of_512": 0
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 16,
+        "r": 14,
+        "s": 1,
+        "worst_collisions_of_512": 0
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 32,
+        "charged_seed_bits": 9,
+        "k": 63,
+        "r": 1,
+        "s": 2,
+        "worst_collisions_of_512": 20
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 63,
+        "r": 4,
+        "s": 4,
+        "worst_collisions_of_512": 42
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 63,
+        "r": 31,
+        "s": 4,
+        "worst_collisions_of_512": 42
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 63,
+        "r": 61,
+        "s": 4,
+        "worst_collisions_of_512": 40
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 64,
+        "charged_seed_bits": 9,
+        "k": 127,
+        "r": 1,
+        "s": 2,
+        "worst_collisions_of_512": 13
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 26,
+        "charged_seed_bits": 9,
+        "k": 127,
+        "r": 4,
+        "s": 5,
+        "worst_collisions_of_512": 32
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 127,
+        "r": 63,
+        "s": 8,
+        "worst_collisions_of_512": 49
+      },
+      {
+        "bits_per_frame_by_explicit_construction": 16,
+        "charged_seed_bits": 9,
+        "k": 127,
+        "r": 125,
+        "s": 8,
+        "worst_collisions_of_512": 49
+      }
+    ],
+    "witness_maximum_error": "1/56"
+  },
+  "early_pilot": {
+    "1/4": "1/8",
+    "3/8": "3/16"
+  },
+  "full_surviving": {
+    "exhaustive_recoveries": 15168,
+    "graphs": 94,
+    "k3_marginal_matrix_determinant": -2,
+    "k4_examples": {
+      "[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]": 3,
+      "[(0, 1), (2, 3)]": 2,
+      "[]": 0
+    }
+  },
+  "one_probe": {
+    "graphs": 64,
+    "greedy_counterexample": {
+      "greedy_group_count": 2,
+      "greedy_pair_count": 2,
+      "max_group_count": 3,
+      "optimal_pairs": 1,
+      "witness_groups": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    "larger_fibres_checked": 1343092
+  },
+  "simplex_check": {
+    "integer_bins": 195,
+    "rational_points": 9139,
+    "within_bin_tv_pair_checks": 449110
+  },
+  "two_probe": {
+    "complete_K6_queries": 1920,
+    "complete_bits": 3,
+    "matching_bits": 2,
+    "matching_queries": 384,
+    "max_probes": 2
+  }
+}

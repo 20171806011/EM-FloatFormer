@@ -1,0 +1,17 @@
+{
+  "bad_mat_shape": "mat_shape",
+  "counter_gap": "duplicate_or_missing_counter",
+  "duplicate_id": "duplicate_episode",
+  "good": {
+    "physical_acceptance": false,
+    "samples_per_frame": 72,
+    "toy_frames": 2
+  },
+  "illegal_tx_bit": "tx_bits",
+  "missing_bytes": "sample_bytes",
+  "nonfinite": "nonfinite",
+  "wrong_endian_bytes": "fixture_waveform_mismatch",
+  "wrong_endian_declared": "declared_endian_layout",
+  "wrong_offset_actual": "fixture_waveform_mismatch",
+  "wrong_offset_declared": "sample_offsets"
+}

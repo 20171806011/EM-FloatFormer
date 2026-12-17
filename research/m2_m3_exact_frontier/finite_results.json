@@ -1,0 +1,608 @@
+{
+  "r": 0.0625,
+  "sensor_interior_intervals": 512,
+  "action_intervals": 32,
+  "source": "eight independent-coordinate midpoint-quantile product atoms, equiprobable",
+  "messages": 2,
+  "query_intervals_ray": 16,
+  "dyadic_count": {
+    "sorted_action_bad_configurations": 41184,
+    "maximum_dirty_to_bad_ratio": 3.0,
+    "maximum_light_rejections": 0,
+    "grid": "5 queries; 9 actions; depth 3"
+  },
+  "dyadic_geometry": {
+    "random_tables": 1000,
+    "retained_pair_scales_checked": 4000,
+    "maximum_light_fraction": 0.0625,
+    "queries": 1024,
+    "sigma": 0.0625
+  },
+  "rays": [
+    {
+      "v_prior": "user_uniform",
+      "kappa": 0.1,
+      "delta": 0,
+      "risk_over_budget": 6.8731883570356045e-40,
+      "deterministic_mse": 2.684839201967033e-42,
+      "shared_seed_mse": 2.684839201967033e-42,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 0.1,
+      "delta": 1,
+      "risk_over_budget": 4.247788035895074e-39,
+      "deterministic_mse": 1.6417615574191725e-41,
+      "shared_seed_mse": 1.6592922015215132e-41,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 89
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 0.3333333333333333,
+      "delta": 0,
+      "risk_over_budget": 0.0005275373143264326,
+      "deterministic_mse": 2.0606926340876274e-06,
+      "shared_seed_mse": 2.0606926340876274e-06,
+      "dual_lower": 2.0606926340876274e-06,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 0.3333333333333333,
+      "delta": 1,
+      "risk_over_budget": 0.0032603015891310766,
+      "deterministic_mse": 1.2735553082543268e-05,
+      "shared_seed_mse": 1.2735553082543268e-05,
+      "dual_lower": 1.2735553082543268e-05,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 0.5,
+      "delta": 0,
+      "risk_over_budget": 0.08774687676837571,
+      "deterministic_mse": 0.0003427612373764676,
+      "shared_seed_mse": 0.0003427612373764676,
+      "dual_lower": 0.0003427612373764676,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 0.5,
+      "delta": 1,
+      "risk_over_budget": 0.5358647866050243,
+      "deterministic_mse": 0.0020932218226758764,
+      "shared_seed_mse": 0.0020932218226758764,
+      "dual_lower": 0.0020932218226758764,
+      "optimal_deterministic_mask": 102
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 1,
+      "delta": 0,
+      "risk_over_budget": 2.4178023713446835,
+      "deterministic_mse": 0.00944454051306517,
+      "shared_seed_mse": 0.00944454051306517,
+      "dual_lower": 0.00944454051306517,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 1,
+      "delta": 1,
+      "risk_over_budget": 8.192600800439978,
+      "deterministic_mse": 0.032002346876718664,
+      "shared_seed_mse": 0.032002346876718664,
+      "dual_lower": 0.032002346876718664,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 2,
+      "delta": 0,
+      "risk_over_budget": 4.332168182386392,
+      "deterministic_mse": 0.016922531962446842,
+      "shared_seed_mse": 0.016922531962446842,
+      "dual_lower": 0.016922531962446842,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 2,
+      "delta": 1,
+      "risk_over_budget": 12.66933288901417,
+      "deterministic_mse": 0.0494895815977116,
+      "shared_seed_mse": 0.0494895815977116,
+      "dual_lower": 0.0494895815977116,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 8,
+      "delta": 0,
+      "risk_over_budget": 6.578039566979638,
+      "deterministic_mse": 0.02569546705851421,
+      "shared_seed_mse": 0.02569546705851421,
+      "dual_lower": 0.02569546705851421,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 8,
+      "delta": 1,
+      "risk_over_budget": 15.999999999999993,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 32,
+      "delta": 0,
+      "risk_over_budget": 7.195138709293456,
+      "deterministic_mse": 0.028106010583177563,
+      "shared_seed_mse": 0.028106010583177563,
+      "dual_lower": 0.028106010583177563,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 32,
+      "delta": 1,
+      "risk_over_budget": 15.999999999999993,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 2048,
+      "delta": 0,
+      "risk_over_budget": 7.245655709239104,
+      "deterministic_mse": 0.02830334261421525,
+      "shared_seed_mse": 0.02830334261421525,
+      "dual_lower": 0.02830334261421525,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "kappa": 2048,
+      "delta": 1,
+      "risk_over_budget": 15.999999999999995,
+      "deterministic_mse": 0.06249999999999998,
+      "shared_seed_mse": 0.06249999999999998,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 0.1,
+      "delta": 0,
+      "risk_over_budget": 2.882998760428866e-39,
+      "deterministic_mse": 1.1261713907925257e-41,
+      "shared_seed_mse": 1.1261713907925257e-41,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 0.1,
+      "delta": 1,
+      "risk_over_budget": 1.7817593532867916e-38,
+      "deterministic_mse": 6.95999747377653e-41,
+      "shared_seed_mse": 6.95999747377653e-41,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 0.3333333333333333,
+      "delta": 0,
+      "risk_over_budget": 0.0009270022555716667,
+      "deterministic_mse": 3.621102560826823e-06,
+      "shared_seed_mse": 3.621102560826823e-06,
+      "dual_lower": 3.621102560826823e-06,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 0.3333333333333333,
+      "delta": 1,
+      "risk_over_budget": 0.005419212270559552,
+      "deterministic_mse": 2.116879793187325e-05,
+      "shared_seed_mse": 2.116879793187325e-05,
+      "dual_lower": 2.116879793187325e-05,
+      "optimal_deterministic_mask": 102
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 0.5,
+      "delta": 0,
+      "risk_over_budget": 0.11187710931406644,
+      "deterministic_mse": 0.00043701995825807204,
+      "shared_seed_mse": 0.00043701995825807204,
+      "dual_lower": 0.00043701995825807204,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 0.5,
+      "delta": 1,
+      "risk_over_budget": 0.6846359260133535,
+      "deterministic_mse": 0.0026743590859896623,
+      "shared_seed_mse": 0.0026743590859896623,
+      "dual_lower": 0.0026743590859896623,
+      "optimal_deterministic_mask": 102
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 1,
+      "delta": 0,
+      "risk_over_budget": 2.590147155984983,
+      "deterministic_mse": 0.01011776232806634,
+      "shared_seed_mse": 0.01011776232806634,
+      "dual_lower": 0.01011776232806634,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 1,
+      "delta": 1,
+      "risk_over_budget": 8.199225401626501,
+      "deterministic_mse": 0.03202822422510352,
+      "shared_seed_mse": 0.03202822422510352,
+      "dual_lower": 0.03202822422510352,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 2,
+      "delta": 0,
+      "risk_over_budget": 4.28045653114842,
+      "deterministic_mse": 0.016720533324798517,
+      "shared_seed_mse": 0.016720533324798517,
+      "dual_lower": 0.016720533324798517,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 2,
+      "delta": 1,
+      "risk_over_budget": 12.719759735524534,
+      "deterministic_mse": 0.04968656146689271,
+      "shared_seed_mse": 0.04968656146689271,
+      "dual_lower": 0.04968656146689271,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 8,
+      "delta": 0,
+      "risk_over_budget": 6.57418958763969,
+      "deterministic_mse": 0.02568042807671754,
+      "shared_seed_mse": 0.02568042807671754,
+      "dual_lower": 0.02568042807671754,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 8,
+      "delta": 1,
+      "risk_over_budget": 15.999999999999993,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.062499999999999965,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 32,
+      "delta": 0,
+      "risk_over_budget": 7.195117221223576,
+      "deterministic_mse": 0.028105926645404594,
+      "shared_seed_mse": 0.028105926645404594,
+      "dual_lower": 0.028105926645404594,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 32,
+      "delta": 1,
+      "risk_over_budget": 15.999999999999991,
+      "deterministic_mse": 0.062499999999999965,
+      "shared_seed_mse": 0.062499999999999965,
+      "dual_lower": 0.06249999999999996,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 2048,
+      "delta": 0,
+      "risk_over_budget": 7.245655709237789,
+      "deterministic_mse": 0.028303342614210112,
+      "shared_seed_mse": 0.028303342614210112,
+      "dual_lower": 0.028303342614210112,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "kappa": 2048,
+      "delta": 1,
+      "risk_over_budget": 15.999999999999993,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    }
+  ],
+  "grids": [
+    {
+      "v_prior": "user_uniform",
+      "P": 1,
+      "delta": 0,
+      "deterministic_mse": 0.021585858077966216,
+      "shared_seed_mse": 0.021585858077966216,
+      "dual_lower": 0.021585858077966216,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 1,
+      "delta": 1,
+      "deterministic_mse": 0.062499999999999965,
+      "shared_seed_mse": 0.062499999999999965,
+      "dual_lower": 0.062499999999999965,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 2,
+      "delta": 0,
+      "deterministic_mse": 0.021585858077966216,
+      "shared_seed_mse": 0.021585858077966216,
+      "dual_lower": 0.021585858077966216,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 2,
+      "delta": 1,
+      "deterministic_mse": 0.062499999999999965,
+      "shared_seed_mse": 0.062499999999999965,
+      "dual_lower": 0.062499999999999965,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 4,
+      "delta": 0,
+      "deterministic_mse": 0.021585858077966216,
+      "shared_seed_mse": 0.021585858077966216,
+      "dual_lower": 0.021585858077966216,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 4,
+      "delta": 1,
+      "deterministic_mse": 0.062499999999999965,
+      "shared_seed_mse": 0.062499999999999965,
+      "dual_lower": 0.06249999999999996,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 8,
+      "delta": 0,
+      "deterministic_mse": 0.021585858077966216,
+      "shared_seed_mse": 0.021585858077966216,
+      "dual_lower": 0.021585858077966216,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 8,
+      "delta": 1,
+      "deterministic_mse": 0.062499999999999965,
+      "shared_seed_mse": 0.062499999999999965,
+      "dual_lower": 0.06249999999999996,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 16,
+      "delta": 0,
+      "deterministic_mse": 0.021585858077966216,
+      "shared_seed_mse": 0.021585858077966216,
+      "dual_lower": 0.021585858077966216,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "user_uniform",
+      "P": 16,
+      "delta": 1,
+      "deterministic_mse": 0.062499999999999965,
+      "shared_seed_mse": 0.062499999999999965,
+      "dual_lower": 0.06249999999999996,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "P": 1,
+      "delta": 0,
+      "deterministic_mse": 0.021479519269007652,
+      "shared_seed_mse": 0.021479519269007652,
+      "dual_lower": 0.021479519269007652,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "P": 1,
+      "delta": 1,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "P": 2,
+      "delta": 0,
+      "deterministic_mse": 0.021479519269007652,
+      "shared_seed_mse": 0.021479519269007652,
+      "dual_lower": 0.021479519269007652,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "P": 2,
+      "delta": 1,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "P": 4,
+      "delta": 0,
+      "deterministic_mse": 0.021479519269007652,
+      "shared_seed_mse": 0.021479519269007652,
+      "dual_lower": 0.021479519269007652,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "P": 4,
+      "delta": 1,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "P": 8,
+      "delta": 0,
+      "deterministic_mse": 0.021479519269007652,
+      "shared_seed_mse": 0.021479519269007652,
+      "dual_lower": 0.021479519269007652,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "P": 8,
+      "delta": 1,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "v_prior": "repository",
+      "P": 16,
+      "delta": 0,
+      "deterministic_mse": 0.021479519269007652,
+      "shared_seed_mse": 0.021479519269007652,
+      "dual_lower": 0.021479519269007652,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "v_prior": "repository",
+      "P": 16,
+      "delta": 1,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    }
+  ],
+  "refinement": [
+    {
+      "kappa": 0.1,
+      "action_intervals": 16,
+      "sensor_intervals": 256,
+      "deterministic_mse": 3.3387794063350564e-41,
+      "shared_seed_mse": 3.3387794063350564e-41,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "kappa": 0.1,
+      "action_intervals": 32,
+      "sensor_intervals": 512,
+      "deterministic_mse": 1.6417615574191725e-41,
+      "shared_seed_mse": 1.6592922015215132e-41,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 89
+    },
+    {
+      "kappa": 0.1,
+      "action_intervals": 64,
+      "sensor_intervals": 1024,
+      "deterministic_mse": 6.168659717938892e-44,
+      "shared_seed_mse": 6.168659717938892e-44,
+      "dual_lower": 0.0,
+      "optimal_deterministic_mask": 85
+    },
+    {
+      "kappa": 1,
+      "action_intervals": 16,
+      "sensor_intervals": 256,
+      "deterministic_mse": 0.032006567282466473,
+      "shared_seed_mse": 0.032006567282466473,
+      "dual_lower": 0.032006567282466473,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "kappa": 1,
+      "action_intervals": 32,
+      "sensor_intervals": 512,
+      "deterministic_mse": 0.032002346876718664,
+      "shared_seed_mse": 0.032002346876718664,
+      "dual_lower": 0.032002346876718664,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "kappa": 1,
+      "action_intervals": 64,
+      "sensor_intervals": 1024,
+      "deterministic_mse": 0.032001292883032016,
+      "shared_seed_mse": 0.032001292883032016,
+      "dual_lower": 0.032001292883032016,
+      "optimal_deterministic_mask": 43
+    },
+    {
+      "kappa": 8,
+      "action_intervals": 16,
+      "sensor_intervals": 256,
+      "deterministic_mse": 0.062499999999999986,
+      "shared_seed_mse": 0.062499999999999986,
+      "dual_lower": 0.062499999999999986,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "kappa": 8,
+      "action_intervals": 32,
+      "sensor_intervals": 512,
+      "deterministic_mse": 0.06249999999999997,
+      "shared_seed_mse": 0.06249999999999997,
+      "dual_lower": 0.06249999999999997,
+      "optimal_deterministic_mask": 15
+    },
+    {
+      "kappa": 8,
+      "action_intervals": 64,
+      "sensor_intervals": 1024,
+      "deterministic_mse": 0.062499999999999944,
+      "shared_seed_mse": 0.062499999999999944,
+      "dual_lower": 0.062499999999999944,
+      "optimal_deterministic_mask": 15
+    }
+  ]
+}

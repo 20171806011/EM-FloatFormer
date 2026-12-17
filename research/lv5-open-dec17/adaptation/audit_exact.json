@@ -1,0 +1,29 @@
+{
+  "adaptive": {
+    "expected_centered_error": "0",
+    "expected_zero_detection_wealth": "1",
+    "leaves": 1024,
+    "local_conditional_moment_checks": 2046
+  },
+  "block": {
+    "exact_value_vectors": 243,
+    "population": 5,
+    "prob_retained": "2/5",
+    "samples": 2,
+    "subsets": 10
+  },
+  "minimal_negative": {
+    "affordable": 2,
+    "all_selected_probability_exemplar": "1/105",
+    "eligible": 3,
+    "first_accept_errors": [
+      0,
+      1
+    ],
+    "observed_logs_equal": true,
+    "weighted_shortfalls": [
+      "0",
+      "1/2"
+    ]
+  }
+}

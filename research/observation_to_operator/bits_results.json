@@ -1,0 +1,15 @@
+{
+  "bins": 8,
+  "active": 2,
+  "nonzero_symbols": 4,
+  "distinct_messages": 448,
+  "logical_bits": 9,
+  "byte_aligned_bytes": 2,
+  "queries_per_state": 24,
+  "cases": 10752,
+  "max_spectral_l2_error": 2.742180287037472e-16,
+  "scalar_minimax": {
+    "rational_cell_extrema_checked": 1068,
+    "three_bits_noise_one_eighth_exact_radius": "15/64"
+  }
+}

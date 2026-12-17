@@ -1,0 +1,151 @@
+{
+  "analytic_address_lower_fixture": {
+    "best_possible_balanced_correlation_upper": 0.548907345571,
+    "maximising_folded_distance": 38,
+    "proposed_saved_addresses": 38,
+    "q": 128
+  },
+  "analytic_address_upper_fixture": {
+    "a": 30,
+    "action_size_cap": 8098,
+    "q": 128,
+    "worst_case_skew_ones": [
+      0,
+      63
+    ],
+    "worst_error": 0.188797623094,
+    "worst_error_exact": "255534502205186510834857967238942092084248122175024768287415679953594878275389/1353483682775738242020719601306247410567244364592328903850990080977704914363200"
+  },
+  "analytic_read_fixtures": [
+    {
+      "achieved_epsilon": 0.19050899704,
+      "max_save_not_ruled_out_by_fourier": 43,
+      "q": 32,
+      "save_achieved": 15,
+      "save_over_q": 0.46875
+    },
+    {
+      "achieved_epsilon": 0.198521793205,
+      "max_save_not_ruled_out_by_fourier": 66,
+      "q": 64,
+      "save_achieved": 32,
+      "save_over_q": 0.5
+    },
+    {
+      "achieved_epsilon": 0.199997329012,
+      "max_save_not_ruled_out_by_fourier": 109,
+      "q": 128,
+      "save_achieved": 65,
+      "save_over_q": 0.5078125
+    },
+    {
+      "achieved_epsilon": 0.199545356535,
+      "max_save_not_ruled_out_by_fourier": 189,
+      "q": 256,
+      "save_achieved": 130,
+      "save_over_q": 0.5078125
+    },
+    {
+      "achieved_epsilon": 0.199907713525,
+      "max_save_not_ruled_out_by_fourier": 342,
+      "q": 512,
+      "save_achieved": 261,
+      "save_over_q": 0.509765625
+    }
+  ],
+  "even_moment_tables": [
+    {
+      "biased_fixed_tables": 64,
+      "maximiser_counts": [
+        4,
+        4,
+        4
+      ],
+      "moment_max_numerators": [
+        8,
+        32,
+        128
+      ],
+      "predicate_sign_tables_exhausted": 4,
+      "q": 2
+    },
+    {
+      "biased_fixed_tables": 64,
+      "maximiser_counts": [
+        32768,
+        64,
+        64
+      ],
+      "moment_max_numerators": [
+        960,
+        110400,
+        22983360
+      ],
+      "predicate_sign_tables_exhausted": 32768,
+      "q": 3
+    }
+  ],
+  "exhaustive_micro_reads": {
+    "coins_per_pair": 12,
+    "exact_pointwise_epsilon": "1/6",
+    "true_payload_support_pairs": 960
+  },
+  "moment_finite_diagnostics": [
+    {
+      "even_moment_exponent": 24,
+      "log_weight_sum_normalized": 0.075427303091,
+      "q": 12
+    },
+    {
+      "even_moment_exponent": 58,
+      "log_weight_sum_normalized": 0.053955465462,
+      "q": 24
+    },
+    {
+      "even_moment_exponent": 140,
+      "log_weight_sum_normalized": 0.034577524943,
+      "q": 48
+    },
+    {
+      "even_moment_exponent": 330,
+      "log_weight_sum_normalized": 0.021437905383,
+      "q": 96
+    },
+    {
+      "even_moment_exponent": 758,
+      "log_weight_sum_normalized": 0.013623752006,
+      "q": 192
+    }
+  ],
+  "paid_seed_codec": {
+    "bits": 228,
+    "blocks": 3,
+    "exhausted_seeds_per_payload": 64,
+    "m": 6,
+    "max_observed_pointwise_error": "15/64",
+    "payloads": 12,
+    "q": 16,
+    "supports_per_payload": 50,
+    "uncharged_seed_wrong_count": 222
+  },
+  "recurrence_crosschecks": {
+    "2": 3,
+    "3": 7,
+    "4": 13,
+    "6": 31
+  },
+  "scope": "synthetic exact/analytical; no RF, no ML; error caps are pointwise",
+  "small_address": {
+    "q2_preagreed_membership_upload_bits": 0,
+    "q2_structural_action_size_and_new_reads": [
+      1,
+      1
+    ],
+    "q3_exact_optimal_worst_error_by_address_cap": {
+      "0": "1/2",
+      "1": "1/2",
+      "2": "1/3",
+      "3": "0"
+    }
+  }
+}

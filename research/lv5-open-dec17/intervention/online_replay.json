@@ -1,0 +1,54 @@
+{
+  "hamming": {
+    "all_masks": 32768,
+    "syndromes": [
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "private_risk": "81/3200",
+    "exposed_risk": "767/3200",
+    "max_candidate_label_bits": 1852,
+    "stream_decisions": 58064,
+    "asymptotic_rate": "11/30"
+  },
+  "hazard": {
+    "paths_times": 812,
+    "hazard": "2/7",
+    "final_residual": "78125/823543"
+  },
+  "nontransitive": {
+    "tau": "5/2",
+    "greedy_counts": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        22
+      ],
+      [
+        4,
+        60
+      ]
+    ]
+  }
+}

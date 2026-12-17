@@ -1,0 +1,13 @@
+{
+  "edge_subsets": 886,
+  "partitions": 8310,
+  "c4_vs_closure_at_B2": [
+    2,
+    3
+  ],
+  "path_vs_triangle_pair_rates": [
+    "1/2",
+    "1/3"
+  ],
+  "joint_support_checks": 8
+}

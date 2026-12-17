@@ -1,0 +1,28 @@
+{
+  "intervals": {
+    "adaptive": [
+      0.39378009623535143,
+      0.3937802113276191
+    ],
+    "fixed_at_least": 0.4029204370748101,
+    "k": [
+      0.030302981845328487,
+      0.03035486062215025
+    ],
+    "negative_magnitude_at_least": 2.0774808588801075,
+    "positive_terms_at_most": 1.2883409277958153,
+    "outer_at_most": [
+      0.39141527702537043,
+      0.3910627339606393
+    ]
+  },
+  "exhaustive_toy": {
+    "n": 5,
+    "inputs": 32,
+    "permuted_lottery_cases": 29760,
+    "exact_fallback_tests": 320,
+    "pointwise_risk_tests": 160,
+    "risk": "1/20",
+    "joint_type_covers": 30
+  }
+}

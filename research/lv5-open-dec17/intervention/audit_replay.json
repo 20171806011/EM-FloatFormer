@@ -1,0 +1,17 @@
+{
+  "witness": {
+    "binomial_N": 512,
+    "cutoff": 162,
+    "false_trigger": 0.0010613685967608465,
+    "power": 0.9983019773858777,
+    "selected_bad": 0.9290911387500391,
+    "blind": 0.0253125,
+    "noisy": 0.2376273289937596,
+    "exposed": 0.2396875
+  },
+  "scores": 224,
+  "predictable": {
+    "path_pairs": 12288,
+    "truncated": 1024
+  }
+}

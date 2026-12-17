@@ -1,0 +1,449 @@
+{
+  "counterexample": {
+    "dynamic": "1/20",
+    "fixed_lower_bound": "5/82",
+    "partition_types": [
+      96,
+      32
+    ],
+    "strategies": 128,
+    "strict_gap_at_least": "9/820"
+  },
+  "finite_asymptotic_optimum_rate_three_quarters": 0.004430282177368726,
+  "negative_control": {
+    "first_violation_t": 1093,
+    "paid": 69
+  },
+  "ogd_paths": 66066,
+  "pumping": {
+    "graphs": 530,
+    "start_cases": 1570
+  },
+  "simulation": {
+    "mean_error": {
+      "bank": 0.00010132789611816406,
+      "finite_miss": 0.001146554946899414,
+      "finite_time": 0.015519380569458008
+    },
+    "packets_per_root": 262144,
+    "paths": [
+      {
+        "bank": {
+          "miss": 65524,
+          "paid": 16288,
+          "refused": 0,
+          "requested": 16288,
+          "wrong": 0
+        },
+        "changes": 65524,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65524,
+          "paid": 15754,
+          "refused": 534,
+          "requested": 16288,
+          "wrong": 269
+        },
+        "finite_time": {
+          "miss": 65445,
+          "paid": 8192,
+          "refused": 8100,
+          "requested": 16292,
+          "wrong": 4032
+        },
+        "seed": 73001
+      },
+      {
+        "bank": {
+          "miss": 65535,
+          "paid": 16329,
+          "refused": 0,
+          "requested": 16329,
+          "wrong": 0
+        },
+        "changes": 65535,
+        "clipped": 217,
+        "finite_miss": {
+          "miss": 65535,
+          "paid": 15732,
+          "refused": 597,
+          "requested": 16329,
+          "wrong": 302
+        },
+        "finite_time": {
+          "miss": 65371,
+          "paid": 8192,
+          "refused": 8083,
+          "requested": 16275,
+          "wrong": 3989
+        },
+        "seed": 73002
+      },
+      {
+        "bank": {
+          "miss": 65535,
+          "paid": 16378,
+          "refused": 146,
+          "requested": 16524,
+          "wrong": 72
+        },
+        "changes": 65535,
+        "clipped": 226,
+        "finite_miss": {
+          "miss": 65535,
+          "paid": 15827,
+          "refused": 697,
+          "requested": 16524,
+          "wrong": 358
+        },
+        "finite_time": {
+          "miss": 65368,
+          "paid": 8189,
+          "refused": 8195,
+          "requested": 16384,
+          "wrong": 4063
+        },
+        "seed": 73003
+      },
+      {
+        "bank": {
+          "miss": 65454,
+          "paid": 16108,
+          "refused": 0,
+          "requested": 16108,
+          "wrong": 0
+        },
+        "changes": 65454,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65454,
+          "paid": 15636,
+          "refused": 472,
+          "requested": 16108,
+          "wrong": 257
+        },
+        "finite_time": {
+          "miss": 65404,
+          "paid": 8192,
+          "refused": 7865,
+          "requested": 16057,
+          "wrong": 3966
+        },
+        "seed": 73004
+      },
+      {
+        "bank": {
+          "miss": 65535,
+          "paid": 16379,
+          "refused": 43,
+          "requested": 16422,
+          "wrong": 23
+        },
+        "changes": 65535,
+        "clipped": 151,
+        "finite_miss": {
+          "miss": 65535,
+          "paid": 15808,
+          "refused": 614,
+          "requested": 16422,
+          "wrong": 307
+        },
+        "finite_time": {
+          "miss": 65543,
+          "paid": 8192,
+          "refused": 8293,
+          "requested": 16485,
+          "wrong": 4152
+        },
+        "seed": 73005
+      },
+      {
+        "bank": {
+          "miss": 65536,
+          "paid": 16172,
+          "refused": 0,
+          "requested": 16172,
+          "wrong": 0
+        },
+        "changes": 65536,
+        "clipped": 52,
+        "finite_miss": {
+          "miss": 65536,
+          "paid": 15745,
+          "refused": 427,
+          "requested": 16172,
+          "wrong": 206
+        },
+        "finite_time": {
+          "miss": 65478,
+          "paid": 8192,
+          "refused": 7951,
+          "requested": 16143,
+          "wrong": 3976
+        },
+        "seed": 73006
+      },
+      {
+        "bank": {
+          "miss": 65267,
+          "paid": 16383,
+          "refused": 71,
+          "requested": 16454,
+          "wrong": 44
+        },
+        "changes": 65267,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65267,
+          "paid": 15829,
+          "refused": 625,
+          "requested": 16454,
+          "wrong": 327
+        },
+        "finite_time": {
+          "miss": 65117,
+          "paid": 8192,
+          "refused": 8238,
+          "requested": 16430,
+          "wrong": 4012
+        },
+        "seed": 73007
+      },
+      {
+        "bank": {
+          "miss": 65535,
+          "paid": 16365,
+          "refused": 44,
+          "requested": 16409,
+          "wrong": 24
+        },
+        "changes": 65535,
+        "clipped": 212,
+        "finite_miss": {
+          "miss": 65535,
+          "paid": 15840,
+          "refused": 569,
+          "requested": 16409,
+          "wrong": 293
+        },
+        "finite_time": {
+          "miss": 65305,
+          "paid": 8188,
+          "refused": 8084,
+          "requested": 16272,
+          "wrong": 4080
+        },
+        "seed": 73008
+      },
+      {
+        "bank": {
+          "miss": 65535,
+          "paid": 16382,
+          "refused": 104,
+          "requested": 16486,
+          "wrong": 52
+        },
+        "changes": 65535,
+        "clipped": 28,
+        "finite_miss": {
+          "miss": 65535,
+          "paid": 15812,
+          "refused": 674,
+          "requested": 16486,
+          "wrong": 323
+        },
+        "finite_time": {
+          "miss": 65638,
+          "paid": 8192,
+          "refused": 8340,
+          "requested": 16532,
+          "wrong": 4209
+        },
+        "seed": 73009
+      },
+      {
+        "bank": {
+          "miss": 65360,
+          "paid": 16383,
+          "refused": 37,
+          "requested": 16420,
+          "wrong": 19
+        },
+        "changes": 65360,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65360,
+          "paid": 15801,
+          "refused": 619,
+          "requested": 16420,
+          "wrong": 302
+        },
+        "finite_time": {
+          "miss": 65444,
+          "paid": 8192,
+          "refused": 8208,
+          "requested": 16400,
+          "wrong": 4080
+        },
+        "seed": 73010
+      },
+      {
+        "bank": {
+          "miss": 65511,
+          "paid": 16306,
+          "refused": 0,
+          "requested": 16306,
+          "wrong": 0
+        },
+        "changes": 65511,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65511,
+          "paid": 15727,
+          "refused": 579,
+          "requested": 16306,
+          "wrong": 290
+        },
+        "finite_time": {
+          "miss": 65609,
+          "paid": 8192,
+          "refused": 8154,
+          "requested": 16346,
+          "wrong": 4024
+        },
+        "seed": 73011
+      },
+      {
+        "bank": {
+          "miss": 65489,
+          "paid": 16383,
+          "refused": 13,
+          "requested": 16396,
+          "wrong": 9
+        },
+        "changes": 65489,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65489,
+          "paid": 15732,
+          "refused": 664,
+          "requested": 16396,
+          "wrong": 316
+        },
+        "finite_time": {
+          "miss": 65344,
+          "paid": 8192,
+          "refused": 8155,
+          "requested": 16347,
+          "wrong": 3953
+        },
+        "seed": 73012
+      },
+      {
+        "bank": {
+          "miss": 65535,
+          "paid": 16259,
+          "refused": 0,
+          "requested": 16259,
+          "wrong": 0
+        },
+        "changes": 65535,
+        "clipped": 22,
+        "finite_miss": {
+          "miss": 65535,
+          "paid": 15762,
+          "refused": 497,
+          "requested": 16259,
+          "wrong": 251
+        },
+        "finite_time": {
+          "miss": 65824,
+          "paid": 8192,
+          "refused": 8167,
+          "requested": 16359,
+          "wrong": 4079
+        },
+        "seed": 73013
+      },
+      {
+        "bank": {
+          "miss": 65350,
+          "paid": 16383,
+          "refused": 139,
+          "requested": 16522,
+          "wrong": 72
+        },
+        "changes": 65350,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65350,
+          "paid": 15772,
+          "refused": 750,
+          "requested": 16522,
+          "wrong": 368
+        },
+        "finite_time": {
+          "miss": 65433,
+          "paid": 8192,
+          "refused": 8358,
+          "requested": 16550,
+          "wrong": 4187
+        },
+        "seed": 73014
+      },
+      {
+        "bank": {
+          "miss": 65385,
+          "paid": 16383,
+          "refused": 95,
+          "requested": 16478,
+          "wrong": 54
+        },
+        "changes": 65385,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65385,
+          "paid": 15833,
+          "refused": 645,
+          "requested": 16478,
+          "wrong": 317
+        },
+        "finite_time": {
+          "miss": 65444,
+          "paid": 8192,
+          "refused": 8321,
+          "requested": 16513,
+          "wrong": 4161
+        },
+        "seed": 73015
+      },
+      {
+        "bank": {
+          "miss": 65390,
+          "paid": 16383,
+          "refused": 111,
+          "requested": 16494,
+          "wrong": 56
+        },
+        "changes": 65390,
+        "clipped": 0,
+        "finite_miss": {
+          "miss": 65390,
+          "paid": 15846,
+          "refused": 648,
+          "requested": 16494,
+          "wrong": 323
+        },
+        "finite_time": {
+          "miss": 65472,
+          "paid": 8192,
+          "refused": 8335,
+          "requested": 16527,
+          "wrong": 4130
+        },
+        "seed": 73016
+      }
+    ],
+    "root_count": 16
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "emff_stage19_lv5_bridge_preregistered_predictions_v1",
+  "domain_prefix": "EMFF_STAGE19_LV5_BRIDGE_V1",
+  "frozen_before_simulation": true,
+  "disjoint_from_existing_holdouts": true,
+  "operator_interface": {
+    "source": "research.stage17_route_ab.route_b_operator.extract_prompt_blind_operator_state",
+    "struct_table": "research.stage18_operator_host.panels_s18.render_s18_struct_table",
+    "page_samples": 8192,
+    "burst_len": 512,
+    "half_burst_len": 256
+  },
+  "E1_drift_timing_flip": {
+    "description": "Continuous complex64 I/Q shared-LO phase drift timing reversal & private randomized timing minimax breakthrough on prompt-blind B0 operator",
+    "snr_db_equal": -12.0,
+    "total_samples_equal": 512,
+    "n_trials_per_point": 2000,
+    "analytical_predictions": {
+      "sigma_eff_early": 0.525601,
+      "sigma_eff_late": 0.743312,
+      "early_err_at_zero_drift": 0.028547,
+      "late_err_constant": 0.089259,
+      "exact_flip_threshold_rad": 0.678388,
+      "drift_grid_rad": [0.0, 0.25, 0.45, 0.678388, 0.9, 1.15, 1.4],
+      "predicted_early_err_grid": [0.028547, 0.033077, 0.048337, 0.089259, 0.150208, 0.22818, 0.302262],
+      "acceptance_assertions": {
+        "low_drift_0p25_early_beats_late_by_at_least": 0.035,
+        "high_drift_1p15_late_beats_early_by_at_least": 0.10,
+        "empirical_crossover_bracket_rad": [0.55, 0.80],
+        "power68_control_err_within": [0.46, 0.54]
+      }
+    },
+    "two_world_private_timing_minimax": {
+      "world0": {"name": "low_drift_late_jammer", "drift_rad": 0.15, "late_snr_db": -14.5},
+      "world1": {"name": "high_drift_clean_late", "drift_rad": 1.15, "late_snr_db": -10.5},
+      "n_trials_per_world": 3000,
+      "analytical_e0": 0.030025,
+      "analytical_l0": 0.153519,
+      "analytical_e1": 0.22818,
+      "analytical_l1": 0.056966,
+      "analytical_alpha_star": 0.327623,
+      "analytical_private_mix_worst": 0.11306,
+      "analytical_exposed_coin_worst": 0.177983,
+      "acceptance_assertions": {
+        "private_mix_beats_pure_early_by_at_least": 0.08,
+        "private_mix_beats_pure_late_by_at_least": 0.025,
+        "exposed_coin_worse_than_private_mix_by_at_least": 0.04
+      }
+    },
+    "multi_query_reuse_nonuniform_vs_uniform": {
+      "description": "Two delayed pair queries on the same sealed 4-burst B0 page with 1 fresh reread credit (Round 7 REUSE.md translation)",
+      "n_trials": 3000,
+      "predicted_nonuniform_beats_uniform_joint_err": true,
+      "min_joint_error_reduction": 0.01
+    }
+  },
+  "E2_fallible_audit_gate": {
+    "description": "Stage 19 production 3-layer audit gate: (1) zero-metadata-leak verifier for B-Struct, (2) 0% vs 20% correlated fallible-reference twin blindspot on continuous B0 streams + locked context row-space inversion, (3) priced sequential blind auditor with fail-closed zero-coverage envelope",
+    "twin_blindspot": {
+      "n_samples_per_arm": 8000,
+      "healthy_true_err": 0.0,
+      "broken_true_err": 0.20,
+      "shared_ref_marginal_accuracy": 0.80,
+      "shared_observed_agreement": 0.80,
+      "decision_threshold": 0.15,
+      "acceptance_assertions": {
+        "max_marginal_log_tv_diff": 0.03,
+        "healthy_locked_upper_lt": 0.145,
+        "broken_locked_lower_gt": 0.15
+      }
+    },
+    "priced_sequential_auditor": {
+      "n_requests": 2000,
+      "hard_audit_budget": 400,
+      "acceptance_assertions": {
+        "fail_closed_envelope_covers_true_error_rate": true,
+        "zero_budget_exhaustion_strictly_monotone_conservative": true
+      }
+    }
+  },
+  "E3_holonomy_k2_vs_k3_budget": {
+    "description": "Direct bridge from Round 8 Hermite-root second-order law (r_1=0 for k=1,2 vs r_2=1 for k=3,4 vs r_3=sqrt(3) for k=5,6) to B0 k=2 pairwise coherence vs k=3 Bargmann U(1)-gauge-invariant triangle holonomy",
+    "hermite_roots_predicted": {
+      "k1_k2": 0.0,
+      "k3_k4": 1.0,
+      "k5_k6": 1.7320508075688772,
+      "k7_k8": 2.3344142183389773
+    },
+    "b0_u1_holonomy_invariance": {
+      "n_pages": 64,
+      "max_global_u1_pair_diff": 1e-5,
+      "max_local_u1_bargmann_diff": 1e-5,
+      "k2_matched_k3_chirality_twin_im_gap_min": 1.8,
+      "power68_chirality_gap_exact": 0.0
+    }
+  }
+}

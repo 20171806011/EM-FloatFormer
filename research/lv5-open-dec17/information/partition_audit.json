@@ -1,0 +1,484 @@
+{
+  "explicit_code": {
+    "paid_live_bits": 2,
+    "stored_bits": 3,
+    "target_recoveries": 41472
+  },
+  "occupancy_panel": [
+    {
+      "a": 0.4,
+      "active_unseen": 230,
+      "actual_uncertain_groups": 30,
+      "late_memory_lower_bits": 77,
+      "paid": 44,
+      "passive_unvisited": 243,
+      "pathwise_min_groups": 21,
+      "q": 32,
+      "seed": 0
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 241,
+      "actual_uncertain_groups": 31,
+      "late_memory_lower_bits": 78,
+      "paid": 44,
+      "passive_unvisited": 257,
+      "pathwise_min_groups": 21,
+      "q": 32,
+      "seed": 1
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 252,
+      "actual_uncertain_groups": 30,
+      "late_memory_lower_bits": 79,
+      "paid": 44,
+      "passive_unvisited": 272,
+      "pathwise_min_groups": 21,
+      "q": 32,
+      "seed": 2
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 256,
+      "actual_uncertain_groups": 31,
+      "late_memory_lower_bits": 80,
+      "paid": 44,
+      "passive_unvisited": 273,
+      "pathwise_min_groups": 21,
+      "q": 32,
+      "seed": 3
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 62,
+      "actual_uncertain_groups": 22,
+      "late_memory_lower_bits": 40,
+      "paid": 77,
+      "passive_unvisited": 85,
+      "pathwise_min_groups": 0,
+      "q": 32,
+      "seed": 0
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 51,
+      "actual_uncertain_groups": 21,
+      "late_memory_lower_bits": 34,
+      "paid": 77,
+      "passive_unvisited": 78,
+      "pathwise_min_groups": 0,
+      "q": 32,
+      "seed": 1
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 55,
+      "actual_uncertain_groups": 20,
+      "late_memory_lower_bits": 36,
+      "paid": 77,
+      "passive_unvisited": 79,
+      "pathwise_min_groups": 0,
+      "q": 32,
+      "seed": 2
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 61,
+      "actual_uncertain_groups": 22,
+      "late_memory_lower_bits": 39,
+      "paid": 77,
+      "passive_unvisited": 83,
+      "pathwise_min_groups": 0,
+      "q": 32,
+      "seed": 3
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 709,
+      "actual_uncertain_groups": 61,
+      "late_memory_lower_bits": 176,
+      "paid": 106,
+      "passive_unvisited": 743,
+      "pathwise_min_groups": 47,
+      "q": 64,
+      "seed": 0
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 750,
+      "actual_uncertain_groups": 62,
+      "late_memory_lower_bits": 183,
+      "paid": 106,
+      "passive_unvisited": 782,
+      "pathwise_min_groups": 46,
+      "q": 64,
+      "seed": 1
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 749,
+      "actual_uncertain_groups": 61,
+      "late_memory_lower_bits": 178,
+      "paid": 106,
+      "passive_unvisited": 785,
+      "pathwise_min_groups": 47,
+      "q": 64,
+      "seed": 2
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 711,
+      "actual_uncertain_groups": 62,
+      "late_memory_lower_bits": 181,
+      "paid": 106,
+      "passive_unvisited": 748,
+      "pathwise_min_groups": 47,
+      "q": 64,
+      "seed": 3
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 155,
+      "actual_uncertain_groups": 46,
+      "late_memory_lower_bits": 91,
+      "paid": 186,
+      "passive_unvisited": 213,
+      "pathwise_min_groups": 0,
+      "q": 64,
+      "seed": 0
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 165,
+      "actual_uncertain_groups": 50,
+      "late_memory_lower_bits": 98,
+      "paid": 186,
+      "passive_unvisited": 228,
+      "pathwise_min_groups": 0,
+      "q": 64,
+      "seed": 1
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 185,
+      "actual_uncertain_groups": 48,
+      "late_memory_lower_bits": 100,
+      "paid": 186,
+      "passive_unvisited": 238,
+      "pathwise_min_groups": 0,
+      "q": 64,
+      "seed": 2
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 169,
+      "actual_uncertain_groups": 47,
+      "late_memory_lower_bits": 94,
+      "paid": 186,
+      "passive_unvisited": 230,
+      "pathwise_min_groups": 0,
+      "q": 64,
+      "seed": 3
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 2245,
+      "actual_uncertain_groups": 124,
+      "late_memory_lower_bits": 406,
+      "paid": 248,
+      "passive_unvisited": 2326,
+      "pathwise_min_groups": 101,
+      "q": 128,
+      "seed": 0
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 2209,
+      "actual_uncertain_groups": 124,
+      "late_memory_lower_bits": 404,
+      "paid": 248,
+      "passive_unvisited": 2292,
+      "pathwise_min_groups": 101,
+      "q": 128,
+      "seed": 1
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 2326,
+      "actual_uncertain_groups": 124,
+      "late_memory_lower_bits": 409,
+      "paid": 248,
+      "passive_unvisited": 2407,
+      "pathwise_min_groups": 101,
+      "q": 128,
+      "seed": 2
+    },
+    {
+      "a": 0.4,
+      "active_unseen": 2288,
+      "actual_uncertain_groups": 124,
+      "late_memory_lower_bits": 407,
+      "paid": 248,
+      "passive_unvisited": 2382,
+      "pathwise_min_groups": 101,
+      "q": 128,
+      "seed": 3
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 434,
+      "actual_uncertain_groups": 101,
+      "late_memory_lower_bits": 220,
+      "paid": 434,
+      "passive_unvisited": 541,
+      "pathwise_min_groups": 0,
+      "q": 128,
+      "seed": 0
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 430,
+      "actual_uncertain_groups": 101,
+      "late_memory_lower_bits": 220,
+      "paid": 434,
+      "passive_unvisited": 542,
+      "pathwise_min_groups": 0,
+      "q": 128,
+      "seed": 1
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 469,
+      "actual_uncertain_groups": 101,
+      "late_memory_lower_bits": 226,
+      "paid": 434,
+      "passive_unvisited": 591,
+      "pathwise_min_groups": 0,
+      "q": 128,
+      "seed": 2
+    },
+    {
+      "a": 0.7,
+      "active_unseen": 434,
+      "actual_uncertain_groups": 102,
+      "late_memory_lower_bits": 223,
+      "paid": 434,
+      "passive_unvisited": 545,
+      "pathwise_min_groups": 0,
+      "q": 128,
+      "seed": 3
+    }
+  ],
+  "permanent_checks": {
+    "largest_passive_collision_nontrivial": 0.5555555555555556,
+    "overlap_matrices": 55,
+    "smallest_observed_exp_constant": 0.752038698388137
+  },
+  "q4_closure": {
+    "bits_lower": 7,
+    "extension_constructions": 495,
+    "packing_ball": 79,
+    "unseen_tracks": 12
+  },
+  "screen_coupling": {
+    "conditional_laws": 18,
+    "coupled_atoms": 567,
+    "different_group_choices_at_most": 1
+  },
+  "small": [
+    {
+      "closure_examples": [
+        {
+          "calibrations": 0,
+          "checked_sets": 6,
+          "replaceable_erasures": 2,
+          "unseen": 4
+        },
+        {
+          "calibrations": 1,
+          "checked_sets": 1,
+          "replaceable_erasures": 2,
+          "unseen": 2
+        },
+        {
+          "calibrations": 2,
+          "checked_sets": 1,
+          "replaceable_erasures": 0,
+          "unseen": 0
+        }
+      ],
+      "common_late_transversal_pairs": 3,
+      "disjoint_samples_compatible_count": 2,
+      "partitions": 3,
+      "q": 2,
+      "sample_counts": [
+        {
+          "histogram": {
+            "3": 1
+          },
+          "m": 0,
+          "sample_sequence_count": 1,
+          "unique_candidate_subsets": 1,
+          "unique_probability": "0"
+        },
+        {
+          "histogram": {
+            "2": 4
+          },
+          "m": 1,
+          "sample_sequence_count": 4,
+          "unique_candidate_subsets": 2,
+          "unique_probability": "0"
+        },
+        {
+          "histogram": {
+            "1": 8,
+            "2": 8
+          },
+          "m": 2,
+          "sample_sequence_count": 16,
+          "unique_candidate_subsets": 3,
+          "unique_probability": "1/2"
+        },
+        {
+          "histogram": {
+            "1": 48,
+            "2": 16
+          },
+          "m": 3,
+          "sample_sequence_count": 64,
+          "unique_candidate_subsets": 3,
+          "unique_probability": "3/4"
+        },
+        {
+          "histogram": {
+            "1": 224,
+            "2": 32
+          },
+          "m": 4,
+          "sample_sequence_count": 256,
+          "unique_candidate_subsets": 3,
+          "unique_probability": "7/8"
+        },
+        {
+          "histogram": {
+            "1": 960,
+            "2": 64
+          },
+          "m": 5,
+          "sample_sequence_count": 1024,
+          "unique_candidate_subsets": 3,
+          "unique_probability": "15/16"
+        },
+        {
+          "histogram": {
+            "1": 3968,
+            "2": 128
+          },
+          "m": 6,
+          "sample_sequence_count": 4096,
+          "unique_candidate_subsets": 3,
+          "unique_probability": "31/32"
+        }
+      ],
+      "smallest_common_transversal_count": 2,
+      "true_transversals": 4
+    },
+    {
+      "closure_examples": [
+        {
+          "calibrations": 0,
+          "checked_sets": 84,
+          "replaceable_erasures": 3,
+          "unseen": 9
+        },
+        {
+          "calibrations": 1,
+          "checked_sets": 20,
+          "replaceable_erasures": 3,
+          "unseen": 6
+        },
+        {
+          "calibrations": 2,
+          "checked_sets": 1,
+          "replaceable_erasures": 3,
+          "unseen": 3
+        }
+      ],
+      "common_late_transversal_pairs": 39060,
+      "disjoint_samples_compatible_count": 36,
+      "partitions": 280,
+      "q": 3,
+      "sample_counts": [
+        {
+          "histogram": {
+            "280": 1
+          },
+          "m": 0,
+          "sample_sequence_count": 1,
+          "unique_candidate_subsets": 1,
+          "unique_probability": "0"
+        },
+        {
+          "histogram": {
+            "90": 27
+          },
+          "m": 1,
+          "sample_sequence_count": 27,
+          "unique_candidate_subsets": 27,
+          "unique_probability": "0"
+        },
+        {
+          "histogram": {
+            "24": 324,
+            "30": 162,
+            "36": 216,
+            "90": 27
+          },
+          "m": 2,
+          "sample_sequence_count": 729,
+          "unique_candidate_subsets": 306,
+          "unique_probability": "0"
+        },
+        {
+          "histogram": {
+            "4": 324,
+            "6": 3402,
+            "8": 3888,
+            "12": 9720,
+            "24": 972,
+            "30": 486,
+            "36": 864,
+            "90": 27
+          },
+          "m": 3,
+          "sample_sequence_count": 19683,
+          "unique_candidate_subsets": 1161,
+          "unique_probability": "0"
+        },
+        {
+          "histogram": {
+            "1": 1944,
+            "2": 108864,
+            "3": 15552,
+            "4": 211896,
+            "6": 78732,
+            "8": 28512,
+            "12": 79704,
+            "24": 2268,
+            "30": 1134,
+            "36": 2808,
+            "90": 27
+          },
+          "m": 4,
+          "sample_sequence_count": 531441,
+          "unique_candidate_subsets": 1441,
+          "unique_probability": "8/2187"
+        }
+      ],
+      "smallest_common_transversal_count": 6,
+      "true_transversals": 27
+    }
+  ]
+}

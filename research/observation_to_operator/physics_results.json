@@ -1,0 +1,52 @@
+{
+  "seed": 20261202,
+  "bins": 64,
+  "dtype": "complex128",
+  "gradient": {
+    "unseen_complex_probes": 128,
+    "gradient_check_max_coordinate_error": 6.131407058289218e-15,
+    "held_out_time_prediction_relative_l2": 3.7819702399748495e-16
+  },
+  "masked": {
+    "unmeasured_bin": 13,
+    "old_spectra_l2_distance": 3.7014170050654225e-15,
+    "different_oracle_targets_l2_distance": 2.0,
+    "noiseless_two_worlds_minimax_error_lower_bound": 1.0,
+    "observed_band_prediction_relative_l2": 5.26258372809792e-16,
+    "after_targeted_pilot_worst_two_world_relative_l2": 4.512646948592027e-16
+  },
+  "bounded_noise": {
+    "spectral_noise_l2_budget": 0.2,
+    "maximizing_bin": 2,
+    "upper_bound_and_exact_minimax_radius": 0.873128476469025,
+    "two_worlds_half_distance": 0.873128476469025,
+    "random_boundary_noises": 400,
+    "largest_random_query_error": 0.42345541182824065
+  },
+  "gaussian_noise": {
+    "draws": 8192,
+    "complex_noise_rms_per_bin": 0.15,
+    "analytic_spectral_squared_error": 1.6449173840464417,
+    "observed_mean_spectral_squared_error": 1.6368887630991251,
+    "standard_error_from_exact_variance": 0.004211675082861659,
+    "standardized_difference": -1.9062773811747804
+  },
+  "design_and_rank": {
+    "query_envelope": [
+      1.0,
+      2.0
+    ],
+    "pilot_energy_budget": 5.0,
+    "optimal_bin_energies": [
+      1.0,
+      4.0
+    ],
+    "optimal_unit_noise_radius": 1.0,
+    "white_unit_noise_radius": 1.2649110640673518,
+    "scalar_gain": 1.75,
+    "exact_additive_patch_rank_from_identity": 64,
+    "tested_truncated_rank": 4,
+    "best_rank_r_operator_error": 0.75,
+    "scalar_gate_parameter_count": 1
+  }
+}

@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'ActionWidth.unread_pair_collision' does not depend on any axioms
+'ActionWidth.opposite_support_choices' depends on axioms: [propext]
+'ActionWidth.partial_budget_lower' depends on axioms: [propext, Quot.sound]
+'ActionWidth.complement_normalisation' does not depend on any axioms

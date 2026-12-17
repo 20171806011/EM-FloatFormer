@@ -1,0 +1,1 @@
+Before run: m=3, b=2, k=0,1,2, uniform exact error 3/14, 1/14, 0. Exhaustively test 4^8 nonlinear seals on the zero-leaf world sets. A paid three-bit cyclic field selector must attain each error for every X/world; do not impute transcript or seed to the seal bits if they are not separately passed. Every candidate world group must pass the affine/certificate equivalence.

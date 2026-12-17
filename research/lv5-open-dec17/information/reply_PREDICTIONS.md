@@ -1,0 +1,1 @@
+Before execution: for N=6,g=2,t=2,L≤3, disjoint skip blocks maximise the union of supports that avoid at least one block. Exchange must never reduce coverage in all N=6 fixtures. Check the inclusion-exclusion counts and the difference between one and two replies. With t=q at q=128, the one-block and two-block exact cover probabilities should be within .015 of e^-1 and 2e^-1−e^-2.

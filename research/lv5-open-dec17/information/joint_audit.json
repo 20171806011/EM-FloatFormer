@@ -1,0 +1,160 @@
+{
+  "analytic_grid": {
+    "exact_local_fronts_checked": 11544,
+    "joint_witness": {
+      "beta": "5/8",
+      "intensity": "9/16",
+      "mix_smaller": "3/4",
+      "small_guessed": "1/4"
+    },
+    "unit_tau_read_address_exponents": {
+      "1/2": "9/8",
+      "1/3": "49/48",
+      "1/4": "1",
+      "1/5": "1",
+      "3/5": "289/240",
+      "7/10": "7/5"
+    }
+  },
+  "finite_pointwise_achievability": {
+    "cap": 2,
+    "q": 3,
+    "skipped": 2,
+    "worst_error": "7/18",
+    "worst_error_per_true_weight": {
+      "0": "3/10",
+      "1": "13/45",
+      "2": "7/18",
+      "3": "11/30",
+      "4": "7/18",
+      "5": "13/45",
+      "6": "3/10"
+    }
+  },
+  "finite_tilted_grant_game": [
+    {
+      "address_limit": 1,
+      "bias": 1.0,
+      "brute_crosschecked": true,
+      "exact_bias": "1",
+      "q": 2,
+      "skipped": 1,
+      "small_weight": 1,
+      "states": 2
+    },
+    {
+      "address_limit": 2,
+      "bias": 0.8375,
+      "brute_crosschecked": true,
+      "exact_bias": "67/80",
+      "q": 3,
+      "skipped": 2,
+      "small_weight": 2,
+      "states": 3
+    },
+    {
+      "address_limit": 4,
+      "bias": 0.26473214285714286,
+      "brute_crosschecked": false,
+      "exact_bias": "593/2240",
+      "q": 4,
+      "skipped": 4,
+      "small_weight": 5,
+      "states": 5
+    },
+    {
+      "address_limit": 24,
+      "bias": 0.31499029696102393,
+      "brute_crosschecked": false,
+      "exact_bias": "4090896919/12987374400",
+      "q": 8,
+      "skipped": 8,
+      "small_weight": 26,
+      "states": 9
+    }
+  ],
+  "scope": "synthetic; no data, model or hardware; finite tests not the asymptotic converse",
+  "tilted_count_profiles": [
+    {
+      "action_profiles": {
+        "large_extra_guesses": {
+          "tilted": 0.190068287302,
+          "uniform": 0.126764199122
+        },
+        "large_optimised": {
+          "tilted": 0.320051471202,
+          "uniform": 0.213828550207
+        },
+        "mixed_folded_control": {
+          "tilted": -0.0,
+          "uniform": 0.0
+        },
+        "small_no_guesses": {
+          "tilted": 0.272950896491,
+          "uniform": 0.359115968233
+        },
+        "small_optimised": {
+          "tilted": 0.312609004569,
+          "uniform": 0.359115968233
+        }
+      },
+      "binomial_color_count_abs_bias": "1/85070591730234615865843651857942052864",
+      "known_color_count_bias": 1,
+      "q": 64
+    },
+    {
+      "action_profiles": {
+        "large_extra_guesses": {
+          "tilted": 0.19351284672,
+          "uniform": 0.131078215342
+        },
+        "large_optimised": {
+          "tilted": 0.322342870211,
+          "uniform": 0.218517286361
+        },
+        "mixed_folded_control": {
+          "tilted": -0.0,
+          "uniform": 0.0
+        },
+        "small_no_guesses": {
+          "tilted": 0.279794528484,
+          "uniform": 0.363533387284
+        },
+        "small_optimised": {
+          "tilted": 0.318700068686,
+          "uniform": 0.363533387284
+        }
+      },
+      "binomial_color_count_abs_bias": "1/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+      "known_color_count_bias": 1,
+      "q": 128
+    },
+    {
+      "action_profiles": {
+        "large_extra_guesses": {
+          "tilted": 0.195217740752,
+          "uniform": 0.133213747968
+        },
+        "large_optimised": {
+          "tilted": 0.323495453431,
+          "uniform": 0.22083302285
+        },
+        "mixed_folded_control": {
+          "tilted": -0.0,
+          "uniform": -0.0
+        },
+        "small_no_guesses": {
+          "tilted": 0.283166064889,
+          "uniform": 0.365715199967
+        },
+        "small_optimised": {
+          "tilted": 0.321693213333,
+          "uniform": 0.365715199967
+        }
+      },
+      "binomial_color_count_abs_bias": "1/3351951982485649274893506249551461531869841455148098344430890360930441007518386744200468574541725856922507964546621512713438470702986642486608412251521024",
+      "known_color_count_bias": 1,
+      "q": 256
+    }
+  ]
+}

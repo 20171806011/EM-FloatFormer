@@ -1,0 +1,226 @@
+{
+  "binary_accuracy_no_pilot": [
+    "7/10",
+    "7/10",
+    "7/10",
+    "7/10"
+  ],
+  "binary_accuracy_with_pilot": [
+    "7/10",
+    "19/25",
+    "39/50",
+    "41/50"
+  ],
+  "codebook_gains": {
+    "common_sign": [
+      "0",
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "correlated_biased": [
+      "0",
+      "1/10",
+      "1/5",
+      "1/5"
+    ],
+    "iid": [
+      "0",
+      "1/4",
+      "1/3",
+      "1/2"
+    ],
+    "unequal_erasure": [
+      "0",
+      "73/384",
+      "101/384",
+      "13/48"
+    ]
+  },
+  "complex_phase": {
+    "joint_quadrature_error": 2.0014830212433605e-16,
+    "known_anchor_noiseless_accuracy": 1.0,
+    "posterior_real_imag": [
+      0.15707994394435695,
+      -0.5037391305801794
+    ],
+    "zero_coherence_first_harmonic": 6.123233995736766e-17
+  },
+  "continuous_mc": {
+    "mean_relative_posterior_modulus": 0.4039231134631367,
+    "n": 131072,
+    "pilot_snr": {
+      "0.0": {
+        "full_factorized_prediction": 0.0,
+        "full_gain": 0.0,
+        "one_bit_gain": 0.0,
+        "pilot_check": {
+          "sample_mean": 0.0,
+          "se": 0.0,
+          "target": 0.0
+        },
+        "pilot_rho": 0.0,
+        "residuals": {
+          "full": {
+            "sample_mean": 0.0,
+            "se": 0.0,
+            "target": 0.0
+          },
+          "full_snr_factorization": {
+            "sample_mean": 0.0,
+            "se": 0.0,
+            "target": 0.0
+          },
+          "one_bit": {
+            "sample_mean": 0.0,
+            "se": 0.0,
+            "target": 0.0
+          },
+          "one_bit_snr_factorization": {
+            "sample_mean": 0.0,
+            "se": 0.0,
+            "target": 0.0
+          }
+        }
+      },
+      "0.25": {
+        "full_factorized_prediction": 0.07768566801722783,
+        "full_gain": 0.07759592385330745,
+        "one_bit_gain": 0.041669843758401715,
+        "pilot_check": {
+          "sample_mean": 0.4162903629221607,
+          "se": 0.00047006369608519307,
+          "target": 0.41706343254043154
+        },
+        "pilot_rho": 0.41706343254043154,
+        "residuals": {
+          "full": {
+            "sample_mean": -0.00028697016508196643,
+            "se": 0.0006187583397167308,
+            "target": 0.0
+          },
+          "full_snr_factorization": {
+            "sample_mean": -8.97441639203635e-05,
+            "se": 0.00011087633680689199,
+            "target": 0.0
+          },
+          "one_bit": {
+            "sample_mean": -0.0005759140480941406,
+            "se": 0.0005433480891312873,
+            "target": 0.0
+          },
+          "one_bit_snr_factorization": {
+            "sample_mean": -0.00016488258839321513,
+            "se": 9.902698967203925e-05,
+            "target": 0.0
+          }
+        }
+      },
+      "1.0": {
+        "full_factorized_prediction": 0.13230110041208065,
+        "full_gain": 0.13215131034196495,
+        "one_bit_gain": 0.07100923642514444,
+        "pilot_check": {
+          "sample_mean": 0.709623160304626,
+          "se": 0.00046674644016730005,
+          "target": 0.7102719520221183
+        },
+        "pilot_rho": 0.7102719520221183,
+        "residuals": {
+          "full": {
+            "sample_mean": 0.0002048933920498903,
+            "se": 0.00054960245270962,
+            "target": 0.0
+          },
+          "full_snr_factorization": {
+            "sample_mean": -0.00014979007011567419,
+            "se": 0.00013924517721862614,
+            "target": 0.0
+          },
+          "one_bit": {
+            "sample_mean": -0.0004622997512044002,
+            "se": 0.0005069239749999036,
+            "target": 0.0
+          },
+          "one_bit_snr_factorization": {
+            "sample_mean": -0.0002365991631113431,
+            "se": 0.0001292441308914523,
+            "target": 0.0
+          }
+        }
+      },
+      "16.0": {
+        "full_factorized_prediction": 0.18328331773371945,
+        "full_gain": 0.18321679444276898,
+        "one_bit_gain": 0.09862080001174121,
+        "pilot_check": {
+          "sample_mean": 0.9839659819055465,
+          "se": 8.718236055453676e-06,
+          "target": 0.983975185802249
+        },
+        "pilot_rho": 0.983975185802249,
+        "residuals": {
+          "full": {
+            "sample_mean": -0.0005752260716877672,
+            "se": 0.0004568342866302705,
+            "target": 0.0
+          },
+          "full_snr_factorization": {
+            "sample_mean": -6.652329095047259e-05,
+            "se": 0.00014526315047867078,
+            "target": 0.0
+          },
+          "one_bit": {
+            "sample_mean": -0.0003940097174831173,
+            "se": 0.0004542494045608135,
+            "target": 0.0
+          },
+          "one_bit_snr_factorization": {
+            "sample_mean": -7.96120079176274e-05,
+            "se": 5.5809115515127907e-05,
+            "target": 0.0
+          }
+        }
+      },
+      "4.0": {
+        "full_factorized_prediction": 0.172926144532134,
+        "full_gain": 0.17288229450440917,
+        "one_bit_gain": 0.09296695058383135,
+        "pilot_check": {
+          "sample_mean": 0.9283107200084533,
+          "se": 0.00012438658031391033,
+          "target": 0.9283716450576284
+        },
+        "pilot_rho": 0.9283716450576284,
+        "residuals": {
+          "full": {
+            "sample_mean": -0.0002862026005965699,
+            "se": 0.000478161764934757,
+            "target": 0.0
+          },
+          "full_snr_factorization": {
+            "sample_mean": -4.385002772475507e-05,
+            "se": 0.00013915723566972695,
+            "target": 0.0
+          },
+          "one_bit": {
+            "sample_mean": -0.00015943316574273375,
+            "se": 0.0004673473904656826,
+            "target": 0.0
+          },
+          "one_bit_snr_factorization": {
+            "sample_mean": -0.0001559911292247624,
+            "se": 0.0001006573686879147,
+            "target": 0.0
+          }
+        }
+      }
+    },
+    "relative_calibration": {
+      "sample_mean": 0.002600908997397063,
+      "se": 0.0016244104816431789,
+      "target": 0.0
+    },
+    "seed": 918017
+  }
+}

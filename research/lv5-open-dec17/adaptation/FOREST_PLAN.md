@@ -1,0 +1,2 @@
+# Pre-run exact checks
+P4 (three edges), width 3, B=2: enumerate all affordable edge sets and verify p1+p3≤1, max-average 2/3 and max-min 1/2. Three-leaf star: all 2/3 via pair sampling, requiring fractional matching if represented at that demand. Compare tree-DP with exhaustive edge-set supports for five-point path, star and fork, signed weight grid {0,1,2}, every B and probe cap. Verify noise support can delete the center-to-leaf edges of one branch while leaving the other branch certifiable. No physical reads.

@@ -1,0 +1,564 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 14,
+      "file": "research/stage19_lv5_bridge/formal/LV5_01_ChannelFactorization.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Analysis/Complex/Norm.lean",
+        "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+        "Mathlib/Basic/Complex/Basic.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Data/Finset/Dedup.lean",
+        "Mathlib/Data/Fintype/BigOperators.lean",
+        "Mathlib/Data/Fintype/Pi.lean",
+        "Mathlib/Data/Fintype/Pigeonhole.lean",
+        "Mathlib/Data/Fintype/Powerset.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "74b32f1e10a261f137e4ae97c62500ae202b078db2e1c740ba2b3635a7f0b384",
+      "theorems": {
+        "Stage19LV5.ChannelFactorization.adaptive_all_miss_collapse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.allMissFinset_card_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.allMissTrace_length_le": [],
+        "Stage19LV5.ChannelFactorization.b0_global_u1_invariance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.b0_local_u1_gauge_transform": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.b0_pair_modulus_local_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.bargmann_triangle_holonomy_local_u1_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.conditional_miss_factorization_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.det_sealing_pigeonhole_half": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.factorization_breaks_with_prior_cue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.finset_minimax_pushforward": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.independent_mix_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.k2_vs_k3_algebraic_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.ChannelFactorization.power_only_erases_phase_and_holonomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    },
+    {
+      "audited_count": 39,
+      "file": "research/stage19_lv5_bridge/formal/LV5_02_HermiteMarginalLaw.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Algebra/Polynomial/Degree/Domain.lean",
+        "Mathlib/Algebra/Polynomial/Derivative.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Data/Nat/Factorial/Basic.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "64130f8f9debbab9ab67c31c9e4982528f9859630e65c398107df7a42e6d95f8",
+      "theorems": {
+        "Stage19LV5.HermiteMarginal.asymmetric_step_exact_variance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.asymmetric_step_expected_kl_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.asymmetric_step_kl_cancel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.asymmetric_step_valid_probs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.asymmetric_step_zero_mean": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.counting_converse_bridge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.counting_converse_bridge_pow2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussE_linear": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussE_mul_He_succ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussE_orthog_lt_degree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussE_sq_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussE_stein": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussMoment_even": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gaussMoment_odd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gauss_hermite_quad_j1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gauss_hermite_quad_j1_deg2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gauss_hermite_quad_j2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gauss_hermite_quad_j2_deg4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gauss_hermite_quad_j3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.gauss_hermite_quad_j3_deg6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.halfspace_pos_j1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.halfspace_pos_j2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.halfspace_pos_j3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_closed_forms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_deriv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_largest_root_j1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_largest_root_j2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_largest_root_j3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_largest_root_j4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_largest_root_quotients": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_natDegree_and_leadingCoeff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_norm_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.he_orthog_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.hermite_converse_tail_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.hermite_roots_strict_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.moment_matching_poly_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.moment_matching_tail_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.witness_gaussE_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.HermiteMarginal.witness_nonpos_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    },
+    {
+      "audited_count": 20,
+      "file": "research/stage19_lv5_bridge/formal/LV5_03_MomentsAndCalibrationWall.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "Mathlib/Algebra/Order/Archimedean/Real/Basic.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Algebra/Order/Floor/Semiring.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Data/Fintype/BigOperators.lean",
+        "Mathlib/Data/Fintype/Card.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/FinCases.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "167baa720c629ba270a355559ea04e9f27b5d07d027b059cd20dbdd416f8657b",
+      "theorems": {
+        "Stage19LV5.MomentsCalibrationWall.calibration_wall_risk_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.centered_pos_part_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.conditional_tv_cylinder_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.const_diag_eq_dim": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.deleted_hull_ball_radius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.deleted_mean_drift_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.discrete_pow_tangent_ineq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.expensive_perfect_calibration_loses": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.jensen_convex_pow_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.linfty_le_sqrt_dim_l2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.m_reveal_preview_coupling_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.m_reveal_tv_coupling_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.metadata_uncharged_instrument_impossible_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.metadata_zero_error_counting_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.parseval_span": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.probEvent_sub_le_tvDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.repaired_moment_exact_and_tv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.saturated_fibre_pair_incompatible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.symmetric_subspace_pos_mass_ge_inv_2D": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.MomentsCalibrationWall.tvDist_stepDist_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    },
+    {
+      "audited_count": 19,
+      "file": "research/stage19_lv5_bridge/formal/LV5_04_FallibleReferenceAndTimingFlip.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "84e26710112d88ce090a4dbed4cd893a3475e4fb63d1728910f5ddebd0052432",
+      "theorems": {
+        "Stage19LV5.AuditAndTiming.binaryTV_eq_abs": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.binary_tv_amplification_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.binary_tv_amplification_est_kernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.binary_tv_amplification_tight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.correlated_ref_auditor_impossibility": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.correlated_ref_blindspot_0_vs_20": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.correlated_ref_blindspot_family": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.exposed_timing_loses_advantage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.locked_context_inversion_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.priced_audit_adaptive_ht_unbiased": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.priced_audit_envelope_monotone_in_exhaustion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.priced_audit_fail_closed_envelope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.priced_audit_unbiased_covered_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.priced_audit_zero_budget_fail_closed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.private_timing_beats_both_fixed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.private_timing_minimax_optimal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.stratified_locked_error_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.timing_flip_threshold_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage19LV5.AuditAndTiming.timing_flip_threshold_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 92
+}
