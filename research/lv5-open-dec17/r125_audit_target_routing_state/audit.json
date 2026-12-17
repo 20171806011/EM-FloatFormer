@@ -1,0 +1,25 @@
+{
+  "expected_roots_by_batch": [
+    "592/3",
+    "208",
+    "800/3"
+  ],
+  "fifo_reachable_tables": [
+    1,
+    4,
+    10,
+    20,
+    35
+  ],
+  "receipt_suffix_bits_at_8_slots": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "synchronized_message_alphabets": [
+    4,
+    6,
+    1
+  ]
+}
