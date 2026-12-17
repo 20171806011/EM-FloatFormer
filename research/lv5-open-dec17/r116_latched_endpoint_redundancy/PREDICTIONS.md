@@ -1,0 +1,2 @@
+L=16 even-count mixture H=1 must match one-latch probability 1/4 and simultaneous two-latch probability 1/16 of iid flips, hence all sixteen local 2×2 read traces agree exactly at intrinsic p=1/4. The global latch parities differ: exact signed mean one versus 2^−16, giving same-policy squared endpoint-evidence ratio 4^16. Separately compute optimal adaptive reliability K at six local scores on two virtual links by exact DP (not a Monte Carlo fit). No practical reporter independence inferred.
+Replay: python audit.py | cmp - audit.json
