@@ -1,0 +1,2 @@
+Exhaust explicit permutations on four actuators and find calibration depths 0,1,2,2 for the four frozen future mask menus. Independently brute minimax live games over actual feasible mode masks and adaptive audit-answer branches; compare costs to majority-removal allocation for one/two groups, every quota and three pilot/data cost ratios. Fixed and reset interventions share their single-root response law; no empirical transport is claimed.
+Replay: python audit.py | cmp - audit.json
