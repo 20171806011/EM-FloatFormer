@@ -1,0 +1,2 @@
+Two banks of four coordinates, within-bank order-two tasks and at most four charged scores per root. Enumerate all 163 masks against 12 alternatives and check exact equality unless the mask contains the interaction. Independently sum exact bank-mixture χ² over one, two and three full-vector captures and compare to the orthogonal-likelihood identity. Computational evidence checks the finite ingredients, not the asymptotic theorem.
+Replay: python audit.py | cmp - audit.json

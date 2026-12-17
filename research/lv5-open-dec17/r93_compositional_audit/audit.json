@@ -1,0 +1,9 @@
+{
+  "marginal_checks": 1956,
+  "masks": 163,
+  "mixture_chi_square": [
+    "1/96",
+    "11/512",
+    "817/24576"
+  ]
+}
