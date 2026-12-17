@@ -1,0 +1,9 @@
+{
+  "budget_cases": 73,
+  "subset_checks": 247777,
+  "memo_states": 671293,
+  "retry_checks": 320,
+  "nonbalanced_full_feasible": false,
+  "boundary_A4_e1": 4,
+  "boundary_A5_e1": 8
+}
