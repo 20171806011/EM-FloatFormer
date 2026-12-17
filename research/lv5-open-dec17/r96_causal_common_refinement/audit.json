@@ -1,0 +1,37 @@
+{
+  "fano_transversal_optimum": 7,
+  "geometries": [
+    {
+      "branches": 2,
+      "histories": 49,
+      "labels": 7,
+      "q": 2,
+      "r": 2
+    },
+    {
+      "branches": 3,
+      "histories": 3375,
+      "labels": 15,
+      "q": 2,
+      "r": 3
+    },
+    {
+      "branches": 2,
+      "histories": 1600,
+      "labels": 13,
+      "q": 3,
+      "r": 3
+    },
+    {
+      "branches": 3,
+      "histories": 29791,
+      "labels": 15,
+      "q": 2,
+      "r": 4
+    }
+  ],
+  "r94_r95_signatures": [
+    16,
+    6
+  ]
+}
