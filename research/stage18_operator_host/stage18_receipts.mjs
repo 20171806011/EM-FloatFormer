@@ -89,10 +89,10 @@ function parseCore(frame,lex,letters,maxNewTokens){
     decoded=lex.decode(content.slice(),{skipSpecialTokens:false,cleanUpTokenizationSpaces:false});
   }catch{return fail("TOKENIZER_ADAPTER_ERROR",n);}
   if(typeof decoded!=="string")return fail("TOKENIZER_ADAPTER_ERROR",n);
-  if(/<\/?think\b/i.test(decoded))return fail("THINK_MARKUP_FORBIDDEN",n);
+  if(/<\/?think\b/i.test(decoded))return {...fail("THINK_MARKUP_FORBIDDEN",n),rawFinal:decoded};
   const letter=trimAscii(decoded);
-  if(letter.length!==1||!letters.includes(letter))return fail("INVALID_FINAL_LETTER",n);
-  return {legal:true,status:"LEGAL_FRAME",letter,rawTokenCount:n};
+  if(letter.length!==1||!letters.includes(letter))return {...fail("INVALID_FINAL_LETTER",n),rawFinal:decoded};
+  return {legal:true,status:"LEGAL_FRAME",letter,rawTokenCount:n,rawFinal:decoded};
 }
 function parseNativeFrame(frame,adapter,letters,{maxNewTokens=5}={}){
   if(!validAlphabet(letters)||!validCap(maxNewTokens))throw new TypeError("INVALID_FRAME_POLICY");
@@ -137,6 +137,15 @@ function compilePlan(provided,lex){
     }
     parentPlan.set(pk,canonical);
   }
+  for(const p of parentPlan.values()){
+    const baseline=[...p.queryKeys].map(k=>queryPlan.get(k).queryId).sort();
+    for(const arm of ARMS){
+      const sibling=parentPlan.get(key(p.rootId,p.pageId,arm));
+      if(!sibling)throw new TypeError("MANDATORY_CONTROL_ARM_MISSING");
+      const siblingQueries=[...sibling.queryKeys].map(k=>queryPlan.get(k).queryId).sort();
+      if(!equalArray(baseline,siblingQueries))throw new TypeError("CONTROL_QUERY_COVERAGE_CHANGED");
+    }
+  }
   return {runId:provided.runId,modelRevision:provided.modelRevision,maxNewTokens:provided.maxNewTokens,parentPlan,queryPlan};
 }
 function createNativeRuntimeAuditor(providedPlan,tokenizerAdapter){
@@ -148,7 +157,7 @@ function createNativeRuntimeAuditor(providedPlan,tokenizerAdapter){
       return {...runtimeEvidence,receiptStatus:"NO_RECEIPTS",receiptIntegrity:null,errors:[],frames:[],
         plannedParents:plan.parentPlan.size,plannedQueries:plan.queryPlan.size,legalFrames:0,correctFrames:0};
     const errors=[],seenParents=new Map(),seenChildren=new Map(),parentIds=new Set(),childIds=new Set();
-    const eventIds=new Set(),eventIndices=new Set();
+    const eventIds=new Set(),eventIndices=new Set(),fullDigestBindings=new Map();
     const fail=(code,where)=>errors.push({code,where});
     function event(x,where){
       if(!str(x.eventId)||eventIds.has(x.eventId)||!natural(x.eventIndex)||eventIndices.has(x.eventIndex)){
@@ -174,6 +183,11 @@ function createNativeRuntimeAuditor(providedPlan,tokenizerAdapter){
       if(p.prefillCount!==1)fail("NOT_EXACTLY_ONE_PARENT_PREFILL",pk);
       if(!validateSeal(p.sealBefore,expected.prefixIds.length)||!sameSeal(p.sealBefore,p.sealAfter))
         fail("PARENT_SEAL_OR_CURSOR_CHANGED",pk);
+      else if(p.arm==="FULL"){
+        const dk=key(p.rootId,p.sealBefore.kvDigest),first=fullDigestBindings.get(dk);
+        if(first&&!equalArray(first,expected.prefixIds))fail("ALIASED_FULL_CACHE_CONTENT_FOR_DISTINCT_PREFIXES",pk);
+        else fullDigestBindings.set(dk,expected.prefixIds);
+      }
     }
     for(const c of packet.children){
       // Reject rather than ignore extra fields: candidate outputs cannot submit truthClass,
@@ -218,15 +232,19 @@ function createNativeRuntimeAuditor(providedPlan,tokenizerAdapter){
       const p=plan.parentPlan.get(q.pk),c=seenChildren.get(qk);
       const parsed=!c?{legal:false,status:"MISSING_FRAME",letter:null,rawTokenCount:0}:
         parseCore(c.frame,lex,Object.keys(q.options),plan.maxNewTokens);
+      // Keep genuine inputs available to the private evaluator, not in CLI summaries.
+      const rawEvidence={rawFinal:parsed.rawFinal??null,rawTokenIds:
+        exactKeys(c?.frame,frameFields)&&finiteArray(c.frame.tokenIds,natural,0)?c.frame.tokenIds.slice():null,
+        observedStopReason:exactKeys(c?.frame,frameFields)?c.frame.stopReason:null};
       if(errors.length!==0&&parsed.legal){
         frames.push({rootId:p.rootId,pageId:p.pageId,arm:p.arm,queryId:q.queryId,
           truthClass:q.truthClass,frameStatus:parsed.status,receiptUsable:false,legal:false,correct:false,
-          letter:parsed.letter,rawTokenCount:parsed.rawTokenCount});
+          letter:parsed.letter,rawTokenCount:parsed.rawTokenCount,...rawEvidence});
         continue;
       }
       frames.push({rootId:p.rootId,pageId:p.pageId,arm:p.arm,queryId:q.queryId,
         truthClass:q.truthClass,frameStatus:parsed.status,receiptUsable:errors.length===0,legal:parsed.legal,
-        correct:parsed.legal&&q.options[parsed.letter]===q.truthClass,letter:parsed.letter,rawTokenCount:parsed.rawTokenCount});
+        correct:parsed.legal&&q.options[parsed.letter]===q.truthClass,letter:parsed.letter,rawTokenCount:parsed.rawTokenCount,...rawEvidence});
     }
     return {...runtimeEvidence,receiptStatus:errors.length?"INVALID_RECEIPTS":"RECEIPTS_CONSISTENT",
       receiptIntegrity:errors.length===0,errors,frames,identicalControlComparisons,conflictingTruthControlComparisons,
@@ -317,7 +335,7 @@ function runNativeReceiptDevFixtures(){
   }
   const has=(out,code)=>out.errors.some(e=>e.code===code);
   audit("synthetic well-formed, two late children per isolated parent and contradiction controls",()=>{},
-    r=>r.receiptIntegrity&&r.plannedParents===6&&r.plannedQueries===12&&r.legalFrames===12&&r.correctFrames===10&&
+    r=>r.receiptIntegrity&&r.plannedParents===6&&r.plannedQueries===12&&r.legalFrames===12&&r.correctFrames===10&&r.frames[0].rawFinal==="A"&&r.frames[0].rawTokenIds[1]===MODEL_EOS_ID&&r.frames[0].observedStopReason==="EOS"&&
       r.identicalControlComparisons===4&&r.conflictingTruthControlComparisons===2);
   audit("numeric B2 composition classes remain numbers including zero",(p)=>{
     for(const parent of p.parents){
@@ -359,6 +377,13 @@ function runNativeReceiptDevFixtures(){
     r=>has(r,"WRONG_PHYSICAL_OR_OPERATOR_RECEIPT"));
   audit("second parent prefill disqualifies receipt",(_p,ev)=>ev.parents[0].prefillCount=2,
     r=>has(r,"NOT_EXACTLY_ONE_PARENT_PREFILL"));
+  audit("different actual FULL prefixes cannot report identical content within one root",(_p,ev)=>{
+    const digest=ev.parents[0].sealBefore.kvDigest, later=ev.parents[3];
+    later.sealBefore.kvDigest=later.sealAfter.kvDigest=digest;
+    ev.children.filter(q=>q.parentId===later.parentId).forEach(q=>{
+      q.parentSealBefore.kvDigest=q.parentSealAfter.kvDigest=digest;
+    });
+  },r=>has(r,"ALIASED_FULL_CACHE_CONTENT_FOR_DISTINCT_PREFIXES"));
   audit("candidate output may not overwrite truth",(_p,ev)=>ev.children[0].truthClass="NEG",
     r=>has(r,"INVALID_CHILD_RECORD_OR_TRUTH_OVERRIDE")&&r.frames[0].truthClass==="POS"&&r.correctFrames===0);
   audit("candidate raw frame may not carry a replacement truth",(_p,ev)=>ev.children[0].frame.truthClass="NEG",
@@ -379,6 +404,8 @@ function runNativeReceiptDevFixtures(){
     check(thrown,name);cases.push({name,status:"REJECTED_PLAN"});
   }
   rejected("thinking mode not silently enabled",p=>p.frameMode="THINKING");
+  rejected("planned FULL alone cannot omit whole controls",p=>p.parents=p.parents.filter(x=>x.arm==="FULL"));
+  rejected("a registered control cannot silently omit a query",p=>p.parents[1].queries.pop());
   rejected("control prompt may not swap its independent truth",p=>p.parents[1].queries[0].truthClass="NEG");
   rejected("numeric B2 classes cannot be mixed with strings",p=>{
     p.parents[0].queries[0].options={A:0,B:1,C:"2",D:3};p.parents[0].queries[0].truthClass=0;
