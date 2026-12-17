@@ -1,0 +1,44 @@
+{
+  "quadrature_rows": [
+    {
+      "e": 0.25,
+      "split": 0.5,
+      "phase_gap": 0.7,
+      "l2_ratio": 1.0073712762462004,
+      "kl_ratio_numerical": 0.8983415829043897
+    },
+    {
+      "e": 0.0625,
+      "split": 0.5,
+      "phase_gap": 0.7,
+      "l2_ratio": 1.0004596459624888,
+      "kl_ratio_numerical": 0.9751674544651834
+    },
+    {
+      "e": 0.00390625,
+      "split": 0.5,
+      "phase_gap": 0.7,
+      "l2_ratio": 1.0000017952177254,
+      "kl_ratio_numerical": 1.003225383230177
+    },
+    {
+      "e": 0.00390625,
+      "split": 0.1,
+      "phase_gap": 0.007,
+      "l2_ratio": 1.0000019073456399,
+      "kl_ratio_numerical": 1.003225274991676
+    },
+    {
+      "e": 0.00390625,
+      "split": 0.5,
+      "phase_gap": 0.007,
+      "l2_ratio": 1.000001907338163,
+      "kl_ratio_numerical": 1.0032252719799217
+    }
+  ],
+  "one_endpoint_gap": 0,
+  "allocation_fixture": {
+    "full_then_remainder_squares": 33,
+    "equal_three_squares": 27
+  }
+}
