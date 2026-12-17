@@ -133,6 +133,9 @@ export function validateB1Fixtures(rows, {expectedRoots = 64, requireTokenIds = 
     const base = by.get("e0|base"), layout = base.layout, s = base.signs;
     if (!qaCheck(errors,qaSlotList(layout,3) && Array.isArray(s) && s.length === 2 &&
         s.every(x => x === -1 || x === 1),`${rid}: bad base layout/signs`)) continue;
+    const otherBase = by.get("e1|base");
+    qaCheck(errors,base.question!==otherBase.question && base.suffix!==otherBase.suffix &&
+      !qaSameArray(base.suffixTokenIds,otherBase.suffixTokenIds),`${rid}: distinct late B1 edges require distinct real questions/suffixes`);
     let totalMax = 0; const dirs = [], opts = [];
     for (let e = 0; e < 2; ++e) {
       const g = ["base","flip0","flip1"].map(p => by.get(`e${e}|${p}`)), d = g[0].direction;
@@ -299,6 +302,9 @@ export function validateB2Fixtures(rows, {expectedRoots = 64, requireTokenIds = 
     if (!qaCheck(errors,qaSameArray(qaSort(cr.map(x=>x.compId)),["c0","c1"]),`${rid}: duplicate or missing composition ID`)) continue;
     cr.sort((a,b)=>a.compId.localeCompare(b.compId));
     const clean=jr.find(x=>x.pageId==="jump-CLEAN");
+    const comparisons=[[cr[0],cr[1]],[cr[0],clean],[cr[1],clean]];
+    for(const [left,right] of comparisons) if(right) qaCheck(errors,left.question!==right.question && left.suffix!==right.suffix &&
+      !qaSameArray(left.suffixTokenIds,right.suffixTokenIds),`${rid}: different physical queries require distinct real questions/suffixes`);
     if (requireSameParent || cr.some(x=>x.parentId!=null) || clean?.parentId!=null) {
       const pid=clean?.parentId;
       qaCheck(errors,typeof pid==="string" && pid.trim()!=="" && cr.every(x=>x.parentId===pid),`${rid}: two late composition queries did not use the same CLEAN parent`);
@@ -369,7 +375,7 @@ export function scoreQueryAuditMotherRoots(expectedRows, observations) {
   for (const [id,x] of manifest) {
     const ob=submitted.get(id);
     if (!ob) { ++missingQueries; roots.set(x.rootId,false); }
-    else if (ob.legal !== true || !Object.hasOwn(x.options ?? {},ob.answerLetter)) { ++illegalQueries; roots.set(x.rootId,false); }
+    else if (ob.legal !== true || typeof ob.answerLetter!=="string" || !/^[A-E]$/.test(ob.answerLetter) || !Object.hasOwn(x.options ?? {},ob.answerLetter)) { ++illegalQueries; roots.set(x.rootId,false); }
     else if (x.truthLetter === ob.answerLetter) ++correctQueries;
     else roots.set(x.rootId,false);
   }
@@ -428,6 +434,15 @@ export function runQueryAuditSelfTest() {
   stable[1].suffixTokenIds[0]++; assert(!validateB1Fixtures(stable,{requireTokenIds:true}).ok,"Reject same text with divergent tokenizer IDs");
   const sparse=b1.map(x=>({...x,suffixTokenIds:Array(2)})); assert(!validateB1Fixtures(sparse,{requireTokenIds:true}).ok,"Sparse IDs are not tokenizer evidence");
   assert(!validateB1Fixtures(b1,{requireTokenIds:true}).ok,"Text-only metadata cannot be called actual attachment audit");
+  const aliasB1=clone(b1), a0=aliasB1[0];
+  aliasB1.filter(r=>r.rootId===a0.rootId&&r.edgeId==="e1").forEach(r=>{r.question=a0.question;r.suffix=a0.suffix;});
+  assert(!validateB1Fixtures(aliasB1).ok,"Two physical B1 edges cannot share one rendered question");
+  const aliasB2=clone(b2), b0=aliasB2.find(r=>r.compId==="c0"), bOther=aliasB2.find(r=>r.rootId===b0.rootId&&r.compId==="c1");
+  bOther.question=b0.question;bOther.suffix=b0.suffix;
+  assert(!validateB2Fixtures(aliasB2).ok,"Two nonalias B2 descriptors cannot share one rendered question");
+  const aliasTokensB2=b2.map(r=>({...r,suffixTokenIds:Array.from(r.suffix,c=>c.charCodeAt(0))}));
+  const idB0=aliasTokensB2.find(r=>r.compId==="c0");aliasTokensB2.find(r=>r.compId==="c1"&&r.rootId===idB0.rootId).suffixTokenIds=idB0.suffixTokenIds.slice();
+  assert(!validateB2Fixtures(aliasTokensB2,{requireTokenIds:true}).ok,"Different human-readable queries cannot share actual tokens");
   const imbalance=clone(b1); const bad=imbalance[0].rootId, donor=imbalance[6].rootId;
   const rebalanced=imbalance.filter(x=>x.rootId!==donor).concat(imbalance.filter(x=>x.rootId===bad).map(x=>({...x,rootId:donor})));
   assert(!validateB1Fixtures(rebalanced).ok && validateB1Fixtures(rebalanced,{balanceMode:"report"}).ok,"Fixed design flags cells; iid report mode logs");
