@@ -285,7 +285,7 @@ def _b_cont_two_token_ce_loss(
     embed_layer = bundle.model.get_input_embeddings()
     rows_t = torch.stack([it["rows"] for it in micro_batch], dim=0).to(device=bundle.device)
     with torch.no_grad():
-        sig_embs = b_cont_fe.lift_rows(rows_t, bridge=None, out_dtype=bundle.dtype)
+        sig_embs = b_cont_fe.lift_rows(rows_t, bridge=None, out_dtype=bundle.dtype).to(device=bundle.device)
 
     seqs: list[torch.Tensor] = []
     pos_letter: list[int] = []
@@ -975,7 +975,7 @@ def run_bf16_smoke(device: str = "cuda", dtype_str: str = "bfloat16", mock: bool
 
     # 3. Inject 32-module Full-Attention Prefix-Latched LoRA & check B-Cont parity
     wl_audit = inject_whitelist_full_attn_lora(bundle.model, rank=16, alpha=16.0, seed_base=18100)
-    b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms)
+    b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms).to(device=bundle.device)
     par_cont_lora = verify_fork_vs_uncached_parity(
         bundle.model, bundle.tokenizer, prefix_ids=p_nt, signal_embeds=b_cont_fe(st0, out_dtype=bundle.dtype),
         suffix_ids=s_nt, choice_token_ids=c_ids, device=bundle.device, dtype=bundle.dtype,
@@ -1060,7 +1060,7 @@ def run_route_b_early(
     bundle = load_host_bundle("C", device=device, dtype_str=dtype_str, mock=mock)
     ref_snaps = verify_deceptive_text_native_bypass(bundle.model, bundle.tokenizer, device=bundle.device)["snapshots"]
     wl_audit = inject_whitelist_full_attn_lora(bundle.model, rank=16, alpha=16.0, seed_base=18100)
-    b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms)
+    b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms).to(device=bundle.device)
 
     # --- B-Diag-1: 16 B1 fit replay roots, <= 128 optimizer steps -> >= 15/16 strict ---
     print("[route_b_early] B-Diag-1: 16 B1 fit roots, <=128 steps (target >=15/16 strict)...", flush=True)
@@ -1180,7 +1180,7 @@ def run_route_b_prod(
     t0 = time.monotonic()
     bundle = load_host_bundle("C", device=device, dtype_str=dtype_str, mock=mock)
     ref_snaps = verify_deceptive_text_native_bypass(bundle.model, bundle.tokenizer, device=bundle.device)["snapshots"]
-    b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms)
+    b_cont_fe = BContOperatorFrontend(hidden_size=bundle.hidden_size, beta_H=bundle.embed_rms).to(device=bundle.device)
 
     b1_fit, ab_fit, b2_fit = build_s18_b1_panel("fit", n_fit), build_s18_abst_panel("fit", n_fit), build_s18_b2_panel("fit", n_fit)
     b1_cal, ab_cal, b2_cal = build_s18_b1_panel("calib", n_calib), build_s18_abst_panel("calib", n_calib), build_s18_b2_panel("calib", n_calib)
