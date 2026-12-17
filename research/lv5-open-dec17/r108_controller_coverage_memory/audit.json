@@ -1,0 +1,9 @@
+{
+  "exact_cover_numbers": {
+    "(5, 4, 2)": 3,
+    "(6, 3, 2)": 6,
+    "(7, 3, 2)": 7
+  },
+  "maximum_streamed_protected": 7,
+  "streamed_hot_histories": 70
+}
