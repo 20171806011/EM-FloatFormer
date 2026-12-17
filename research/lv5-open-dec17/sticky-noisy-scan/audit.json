@@ -1,0 +1,54 @@
+{
+  "exact_transition_tables_checked": 5184,
+  "unique_frontiers": [
+    9,
+    54,
+    528
+  ],
+  "exact_jumps": 8,
+  "false_survival_telescopes": true,
+  "alpha": 0.2075187496394219,
+  "beta": 0.2618595071429149,
+  "upper_fixtures": [
+    {
+      "k": 2,
+      "r": 6,
+      "runs": 17,
+      "slots": 408,
+      "false_total_upper": 0.016569177120651233,
+      "true_miss": 0.03572842428658747
+    },
+    {
+      "k": 4,
+      "r": 6,
+      "runs": 17,
+      "slots": 816,
+      "false_total_upper": 0.033138354241302466,
+      "true_miss": 0.03572842428658747
+    },
+    {
+      "k": 8,
+      "r": 7,
+      "runs": 23,
+      "slots": 2576,
+      "false_total_upper": 0.022445863965766543,
+      "true_miss": 0.03705636281675417
+    },
+    {
+      "k": 16,
+      "r": 8,
+      "runs": 30,
+      "slots": 7680,
+      "false_total_upper": 0.014645196958961363,
+      "true_miss": 0.042231894883134884
+    },
+    {
+      "k": 64,
+      "r": 9,
+      "runs": 40,
+      "slots": 46080,
+      "false_total_upper": 0.019529797206982745,
+      "true_miss": 0.04406348095663834
+    }
+  ]
+}

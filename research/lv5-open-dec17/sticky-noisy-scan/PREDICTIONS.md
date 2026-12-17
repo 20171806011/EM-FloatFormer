@@ -1,0 +1,3 @@
+- Exact enumeration of small two-live/one-sticky-accept controllers obeys the live-state power-law and first-hit/horizon ROC power bound, including merged paths and deterministic transitions.
+- For a monotone ordered scan, changing the true comparator bit at one boundary multiplies its eventual signed output jump by later false-update survival; the false tail telescopes.
+- Constant true miss and per-boundary false O(1/k) in the rare-run construction protect the final sign: the last true boundary matters, earlier misses need not all be correct.
