@@ -1,0 +1,3 @@
+- One-bit Gaussian halfspace J=2/π is the optimum among all binary encoders; threshold deviations have smaller objective. Leading KL retained fraction is J/2=1/π, not 1/2.
+- Antipodal sector bit has first conditional mean zero on both labels, while conditional second harmonic means are ±4/π.
+- Fixed one-bit likelihood quadrature approaches (ab/2)·sin²(ω/2)·(2/π), including a small-angle unbalanced split. Unarchived late endpoint alone has exactly unchanged law under arbitrary phase hypotheses.
