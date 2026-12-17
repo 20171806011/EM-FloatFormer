@@ -1,0 +1,12 @@
+'ClockTruth.affineBand' depends on axioms: [propext, Quot.sound]
+'ClockTruth.maxBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTruth.minBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTruth.lowerConeBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTruth.upperConeBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTruth.lowerConeBelowTrue' depends on axioms: [propext, Quot.sound]
+'ClockTruth.upperConeAboveTrue' depends on axioms: [propext, Quot.sound]
+'ClockTruth.finiteLowerEnvelopeBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockTruth.intervalGapSum' depends on axioms: [propext, Quot.sound]
+'ClockTruth.minimumCoverageRadius' depends on axioms: [propext, Quot.sound]
+'ClockTruth.twoAnchorEvidenceAlias' does not depend on any axioms
+'ClockTruth.interiorPlacementCover' depends on axioms: [propext, Classical.choice, Quot.sound]

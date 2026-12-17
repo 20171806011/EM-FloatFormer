@@ -1,0 +1,6 @@
+SIMULATION ONLY: synthetic counters with artificial piecewise rates; no host energy experiment.
+All four cumulative units give identical exact Joule intervals and equal A/B answer counts.
+Fixed slots: idle and preparation separate; paired AB/BA and distinct active markers.
+Uncertain sample times and cumulative errors widen intervals, still enclose exact fixture truth.
+Rejected 17 malformed or misbound synthetic receipts: wrong cumulative energy unit; different clock or boot; meter identity/scope mismatch; unproven counter reset/wrap status; counter sample omitted or reordered; counter gap too large or clock brackets overlap; missing close boundary bracket; counter gap too large or clock brackets overlap; counter decrease: wrap/reset or corruption; counter jump exceeds locked power bound; wrong fixture; unequal/missing work; missing or extra slot; slot or completion mismatch; invalid measured/locked slot boundaries; wrong or altered lock digest; synthetic/physical mismatch.
+No hardware access, workload timing, or host power measurement was performed.

@@ -1,0 +1,5 @@
+17155 exact finite matching optima, including odd-bin deficits
+2218 common-good grid separations; 15625 exact shear identities
+64 rational average-risk panels with pre-state matchings
+15 intermediate exponents and κ=1/8 threshold arithmetic
+all checks passed; no model, sensor data or numerical Gaussian fit

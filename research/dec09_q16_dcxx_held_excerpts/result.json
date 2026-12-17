@@ -1,0 +1,102 @@
+{
+  "beta": 0.9330438688,
+  "beta_fit_n": 32,
+  "fit_quality_n": {
+    "dc31": 32,
+    "dc41": 32
+  },
+  "held_view_readiness_and_results": {
+    "dc32": {
+      "coverage_pass": true,
+      "eligible_ordinal_groups": 8,
+      "go": false,
+      "metrics": {
+        "constant_session_score_rank_control": {
+          "both_order_correct": 0,
+          "correct_presentations": 5
+        },
+        "north_residual": {
+          "MAE": 4.375385502,
+          "RMSE": 5.3278117938,
+          "both_order_correct": 3,
+          "correct_presentations": 6
+        },
+        "north_residual_shuffled": {
+          "MAE": 4.7482833822,
+          "RMSE": 5.6389519566,
+          "both_order_correct": 1,
+          "correct_presentations": 2
+        },
+        "position_only": {
+          "MAE": 4.0669591869,
+          "RMSE": 4.3784609214,
+          "both_order_correct": 5,
+          "correct_presentations": 10
+        },
+        "shared_additive": {
+          "MAE": 4.4210205516,
+          "RMSE": 5.030343378,
+          "both_order_correct": 3,
+          "correct_presentations": 6
+        }
+      },
+      "n_eligible": 32,
+      "n_excluded": 0,
+      "nonincreasing_time_step_in_archive_excerpt": 9,
+      "paired_rank_before_near_ties": 16,
+      "paired_rank_retained": 5,
+      "unique_publisher_times_in_excerpt": 32,
+      "unscored_by_precommitted_rule": {}
+    },
+    "dc42": {
+      "coverage_pass": true,
+      "eligible_ordinal_groups": 8,
+      "go": false,
+      "metrics": {
+        "constant_session_score_rank_control": {
+          "both_order_correct": 0,
+          "correct_presentations": 10
+        },
+        "north_residual": {
+          "MAE": 4.2791507998,
+          "RMSE": 5.3860357782,
+          "both_order_correct": 7,
+          "correct_presentations": 14
+        },
+        "north_residual_shuffled": {
+          "MAE": 4.2025225771,
+          "RMSE": 5.2497395429,
+          "both_order_correct": 5,
+          "correct_presentations": 10
+        },
+        "position_only": {
+          "MAE": 3.9073269686,
+          "RMSE": 4.4119211603,
+          "both_order_correct": 4,
+          "correct_presentations": 8
+        },
+        "shared_additive": {
+          "MAE": 4.3636652693,
+          "RMSE": 5.4967969438,
+          "both_order_correct": 7,
+          "correct_presentations": 14
+        }
+      },
+      "n_eligible": 29,
+      "n_excluded": 3,
+      "nonincreasing_time_step_in_archive_excerpt": 8,
+      "paired_rank_before_near_ties": 14,
+      "paired_rank_retained": 10,
+      "unique_publisher_times_in_excerpt": 32,
+      "unscored_by_precommitted_rule": {
+        "position_support": 3
+      }
+    }
+  },
+  "prediction_commit_sha256": "f0547f3c469fee07fc2035c5af0aca31c1e035101433067046c1085d1c1f0813",
+  "sampled_parents_total_frames": 128,
+  "scope": "four distinct public DICHASUS parent excerpts; same-record matching, not all frames or calibrated phase",
+  "source_manifest_sha256": "ee69a1f5f0c2589d04ad3a123e067fd317a8c906882ee0dc38c6cff325a9a04e",
+  "verdict": "NO_GO",
+  "visibility": "dc31 only N; dc41 paired fit; dc32/dc42 held S scorer only"
+}

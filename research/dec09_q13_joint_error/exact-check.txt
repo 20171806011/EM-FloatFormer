@@ -1,0 +1,3 @@
+Two-route exact lower/upper: 625,482 integer parameter worlds; 54 radii attained at report (0,0)
+Same full two-report law and same per-edge error marginals; 4 aliased outcomes, truth changes in all 4; conditional support radii from complete loading records 0 vs 2
+Diamond LP replay: 512 exact rational primal/dual matches; 32 strict signed-circulation gains beyond any convex path mixture

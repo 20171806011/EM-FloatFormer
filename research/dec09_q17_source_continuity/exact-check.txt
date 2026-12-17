@@ -1,0 +1,5 @@
+axial distance-pair/known-radius tests=4352
+analytic interpolation identity and normalized weight cases=2368
+certified rational annulus power margin tests: near=81, far=132
+far fixture pass vs return powers: [0.0160704319,0.0160704320] [0.0163907422,0.0163907423]
+all controls synthetic; no RF observations or model calls

@@ -1,0 +1,51 @@
+{
+  "clock_and_receipts_eligible": true,
+  "catalog_complete_for_scope": true,
+  "one_catalog_event_present": true,
+  "relative_rate": [
+    "9999/10000",
+    "10001/10000"
+  ],
+  "anchors": [
+    {
+      "record": [
+        0,
+        0
+      ],
+      "truth": [
+        0,
+        0
+      ]
+    },
+    {
+      "record": [
+        120,
+        120
+      ],
+      "truth": [
+        120,
+        120
+      ]
+    }
+  ],
+  "candidate_window": [
+    "59999/1000",
+    "60001/1000"
+  ],
+  "events": [
+    {
+      "event_id": "earlier",
+      "truth_interval": [
+        "59996/1000",
+        "59996/1000"
+      ]
+    },
+    {
+      "event_id": "later",
+      "truth_interval": [
+        "60004/1000",
+        "60004/1000"
+      ]
+    }
+  ]
+}

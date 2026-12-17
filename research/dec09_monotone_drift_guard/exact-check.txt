@@ -1,0 +1,6 @@
+729 fixed interval histories, 570 realizable; verified all realized integer states
+89100 direct forecast-guard comparisons, 9864 exact boundary ties, 9900 common safe/stale pairs
+rational Hz: planned t=100, certificate deadline needs s>92.5; overlap z=0.625 at equality
+at 94 seconds a bit against 0.640 Hz has a 0.625 vs 0.655 Hz strict report gap
+unknown new-lineage offset aliases safe and stale at all 21 tested times, including t=100; matched differential cancels it
+all prospective tolerance signatures: 32896 exact states; 16 bits at M=255

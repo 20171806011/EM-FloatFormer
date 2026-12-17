@@ -1,0 +1,8 @@
+finite independent exact absorption and duration cases=8320
+binary conformance K=1: bounds -4,+4, cap=32, null avg=7.79746, changed per checkpoint=7.79746
+binary conformance K=2: bounds -4,+4, cap=32, null avg=7.74997, changed per checkpoint=7.79746
+binary conformance K=8: bounds -4,+6, cap=32, null avg=7.92077, changed per checkpoint=11.70931
+binary conformance K=32: bounds -4,+7, cap=64, null avg=7.93434, changed per checkpoint=13.72828
+binary conformance K=128: bounds -4,+8, cap=64, null avg=7.92038, changed per checkpoint=15.70322
+binary conformance K=512: bounds -4,+10, cap=64, null avg=7.96537, changed per checkpoint=19.65222
+Gaussian bound illustration I=0.5, K=128, delta=0.05: null/checkpoint <= 11.35982, changed <= 19.67759, hard cap=141, fixed lower/checkpoint=25.04209

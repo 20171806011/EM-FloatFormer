@@ -1,0 +1,6 @@
+Exact rational quadrature: 9 unit vectors, 40 pair/action margins, 10 chord-separation pairs
+Arc radius 1/1000, output budget +/-9/100, chord error tolerance 1/100
+Bad edges by row: [[(0, 1), (0, 4), (1, 4)], [(0, 4), (1, 4), (2, 3)], [(2, 4), (3, 4)], [(1, 3), (2, 4), (3, 4)]]
+Minimal incompatibilities: [(0, 1, 2, 3), (0, 4), (1, 4), (2, 4), (3, 4)]
+A0/A1 independently require 2/2 labels; shared exactly 3; noiseless shared 1
+Gaussian tail constants: forced bad-pair 43/500; uniform good decoder 93/1000

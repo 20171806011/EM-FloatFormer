@@ -1,0 +1,11 @@
+'CrossClockAlias.rationalRatioPeriod' depends on axioms: [propext]
+'CrossClockAlias.rationalRatioPeriodAttains' depends on axioms: [propext, Quot.sound]
+'CrossClockAlias.fullTapeAlias' depends on axioms: [propext]
+'CrossClockAlias.resetAbsorbsLag' depends on axioms: [propext, Quot.sound]
+'CrossClockAlias.bandDifferencesSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossClockAlias.laterWindingCannotIncreaseMargin' depends on axioms: [propext, Quot.sound]
+'CrossClockAlias.firstWindingAttainsBalancedBound' depends on axioms: [propext, Quot.sound]
+'CrossClockAlias.boundaryReportsCanCoincide' depends on axioms: [propext, Quot.sound]
+'CrossClockAlias.closedFrequencyPairHasNoCommonTarget' depends on axioms: [propext, Quot.sound]
+'CrossClockAlias.concreteTwoClockAlias' depends on axioms: [propext]
+'CrossClockAlias.fixedFixtureLagTrade' does not depend on any axioms

@@ -1,0 +1,4 @@
+'PhasePower.square_sum_pair' depends on axioms: [propext, Quot.sound]
+'PhasePower.square_sum_diff' depends on axioms: [propext, Quot.sound]
+'PhasePower.conjugate_control_same_power' depends on axioms: [propext, Quot.sound]
+'PhasePower.conjugate_control_power_factor' depends on axioms: [propext, Quot.sound]

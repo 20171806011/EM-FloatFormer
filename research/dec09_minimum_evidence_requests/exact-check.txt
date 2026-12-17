@@ -1,0 +1,12 @@
+colorful m=3, n=7: 5040 exact signatures; 13 request bits; 16 bits with private offset and subsequent answer
+all nonzero queries: same report cost 4, fair unresolved target; 35280 colored signatures checked
+independent exhaustive affine worlds: 7168 resolving-set tests, 50176 one-flip comparisons
+joint query cancellation: {0,2} xor {1,2} -> minimal {0,1}; union is not minimal
+m=2, multiplicity=1, n=3: d=2, exact request bits=3
+m=3, multiplicity=2, n=14: d=8, exact request bits=30
+m=4, multiplicity=1, n=15: d=8, exact request bits=41
+m=5, multiplicity=1, n=31: d=16, exact request bits=113
+m=6, multiplicity=1, n=63: d=32, exact request bits=290
+sparse n=4,d=2,tasks=2: minimal upfront plans 36 labels (6 bits)
+one extra pilot/query: independent 9 labels (4 separately packed bits), joint 7 labels (3 bits)
+exact optima=96; 65536 codebooks verified against both direct coverage and rectangle dual

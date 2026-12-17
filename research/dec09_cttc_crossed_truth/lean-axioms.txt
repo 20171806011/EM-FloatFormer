@@ -1,0 +1,5 @@
+'ExactHardBridge.invert_binary_correctness' does not depend on any axioms
+'ExactHardBridge.bit_gain_on_same_target' does not depend on any axioms
+'ExactHardBridge.group_accuracy_from_one_subtotal' depends on axioms: [propext, Quot.sound]
+'ExactHardBridge.two_strata_interval_exact' depends on axioms: [propext, Quot.sound]
+'ExactHardBridge.common_pool_transfers_one_subtotal' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+PASS direct exhaustive signed-index schedules: 729
+PASS independent-batch intersections: 531,441
+PASS target-equivalence decisions on all distinct tested subgroup pairs: 49
+PASS exact two-path raw tone aliases in Q(zeta_6): 61
+PASS shared independent third-ray, period-3, refined-grid, and relative-timing controls, scalar-analyzer blind quadrature, held cross-ratio; held normalized analyzer powers 1 versus 0

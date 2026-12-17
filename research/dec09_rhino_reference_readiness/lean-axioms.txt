@@ -1,0 +1,4 @@
+'DelayReceipt.common_clock_cancels' depends on axioms: [propext, Quot.sound]
+'DelayReceipt.unknown_delay_origin_alias' depends on axioms: [propext, Quot.sound]
+'DelayReceipt.robust_resolution_cell' depends on axioms: [propext, Quot.sound]
+'DelayReceipt.touching_bands_at_margin' depends on axioms: [propext, Quot.sound]

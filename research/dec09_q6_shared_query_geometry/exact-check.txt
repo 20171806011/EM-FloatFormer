@@ -1,0 +1,7 @@
+One frozen five-mode coherent source, same post-seal budget: zero physical reads.
+1875 exact Walsh tapes: identical each (all numeric targets, one rank slope) law, different joint rank-slope law.
+Fixed finite-grid separation checks: 70679.
+Fine / coarse exact guarded comparisons: 3618750 / 367500.
+Exact graph-color oracle: 32 finite panels, 3..18 necessary labels (finite lattice fixtures, not exact continuum counts).
+Common vs independent residual: 6 scales of separated product packings; closing analytical first coefficients 4 vs 5.
+Analytic/rational CPU only; no new acquisition, model call or RF claim.

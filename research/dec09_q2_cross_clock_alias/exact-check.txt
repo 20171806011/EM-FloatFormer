@@ -1,0 +1,10 @@
+Locked rational two-clock fixture: same analytic I/Q tapes (16+16 samples),
+with both an independent scale counterpart and an absolute-clock alias counterpart.
+Compatible Hz bands: 250..260, 3250..3380
+Max-margin lag 1/6120 s; margin 299/612 turns; equality noise 299/1224 turns fails.
+At phase error 1/50 turns, this lag leaves an entire 130-Hz band possible for one report.
+Lag 9/8000 s enables uniformly +/-20 Hz; 1000 sample reports independently checked.
+Exact lift panels: 1400; delay optimizer panels: 884;
+exact latency-window/control comparisons (includes equality endpoints): 113800;
+finite equally spaced alias margin checks: 1010.
+All CPU/analytic or integer checks; no RF collection, calibration attestation, or host run.

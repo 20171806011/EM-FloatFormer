@@ -1,0 +1,3 @@
+PASS 55,370 exact nonmonotone crossing witnesses
+PASS 864 rational curved-inverse panels (symbolically 21,532,751,833,994,664 legal vertical pairs)
+PASS 21,844 fixed-uniform-query aggregation panels, no state-revealed choice

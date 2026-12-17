@@ -1,0 +1,7 @@
+Degree-3 taps /12: (2,-1,1,1) and (1,1,-1,2).
+Exact same full autocorrelation, coherent DC and 60-degree complex probe.
+Patch loss delta: -7/128 for both at 60 degrees; at Nyquist -15/128 versus +1/128.
+90-degree alternative reports differ by squared complex distance 1/72.
+Fixed blind panels: 488; exact full-response rational evaluations: 14640.
+Alternative spectral candidate replays: 119 factor/shift filters; uniform-noise obstruction checks: 270.
+No RF acquisition, calibration attestation, host score, or hardware-energy measurement.

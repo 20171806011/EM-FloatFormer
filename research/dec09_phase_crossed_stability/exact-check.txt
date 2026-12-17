@@ -1,0 +1,7 @@
+Independent uniform QPSK: 39,711 three-slot banks; 2,827 balanced banks; 635,376 exact Q/P checks; all pair-dispersion, TV, MAP and chord-risk checks pass
+Independent unbalanced example: slot masks [(0, 2), (2, 0), (4, 4)] cell counts [5, 2, 2, 1, 4, 1, 1, 0] Bayes chord losses 1/2 41/80
+Full-support blend eta=1/100, 1 modes: joint S failure=1/400, joint B failure=1/4
+Full-support blend eta=1/100, 2 modes: joint S failure=7/1600, joint B failure=7/16
+Full-support blend eta=1/100, 3 modes: joint S failure=37/6400, joint B failure=37/64
+The correlated one-mode exchange: deployed S failure=0, crossed S failure=1/8, crossed union=1/4, late B failure=1/4, uncovered cross mass=1/8
+32-tick phase jitter: +/-1 tick each stream, 1/16 signed-lane flips; best S failure at t=2 and B failure at 2t=4 both 1/16

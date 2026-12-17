@@ -1,0 +1,16 @@
+'LateReadout.phase_one_late_two_exact' does not depend on any axioms
+'LateReadout.phase_two_late_one_exact' does not depend on any axioms
+'LateReadout.covariance_values_recover_triple' does not depend on any axioms
+'LateReadout.both_record_flips_preserve_targets' does not depend on any axioms
+'LateReadout.invariant_product_factors_same_toggle' depends on axioms: [propext]
+'LateReadout.invariant_toggle_constant_on_left' depends on axioms: [propext]
+'LateReadout.xor_equal_codes_cross_swapped' depends on axioms: [propext]
+'LateReadout.mod4_fiber_collision_implies_same_left_parity' depends on axioms: [propext, Quot.sound]
+'LateReadout.gaussian_quadrants_product_result' does not depend on any axioms
+'LateReadout.same_sum_and_parity_determine_both' does not depend on any axioms
+'LateReadout.sumOver_zero' depends on axioms: [propext]
+'LateReadout.sumOver_unique' depends on axioms: [propext]
+'LateReadout.nonbase_impulse_only_one_row' depends on axioms: [propext, Quot.sound]
+'LateReadout.every_changed_row_coefficient_zero' depends on axioms: [propext, Quot.sound]
+'LateReadout.every_witness_row_coefficient_zero' depends on axioms: [propext, Quot.sound]
+'LateReadout.width_count_for_minimum_phase_fails_quadratic' depends on axioms: [propext, Quot.sound]

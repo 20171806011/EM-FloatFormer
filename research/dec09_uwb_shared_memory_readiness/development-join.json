@@ -1,0 +1,120 @@
+{
+  "parallel_measurements/3db_midas3/TAU_Hertsi/LOS1/unaligned_processed_data.csv": {
+    "sha256": "f09251ed07355d3f6048cbc86845408e0067d1a2abcd0354a5f626a434901ff7",
+    "field_signature": [
+      "timestamp",
+      "true_distance",
+      "measured_distance",
+      "toa",
+      "cir",
+      "los_nlos_label"
+    ],
+    "same_row_truth": [
+      [
+        [
+          "1.0",
+          "0",
+          true
+        ],
+        599
+      ],
+      [
+        [
+          "1.8",
+          "0",
+          true
+        ],
+        600
+      ],
+      [
+        [
+          "2.6",
+          "0",
+          true
+        ],
+        600
+      ],
+      [
+        [
+          "3.4000000000000004",
+          "0",
+          true
+        ],
+        599
+      ],
+      [
+        [
+          "4.2",
+          "0",
+          true
+        ],
+        600
+      ],
+      [
+        [
+          "5.0",
+          "0",
+          true
+        ],
+        600
+      ],
+      [
+        [
+          "5.800000000000001",
+          "0",
+          true
+        ],
+        599
+      ]
+    ],
+    "six_column_records": 4197,
+    "other_row_counts": {}
+  },
+  "parallel_measurements/3db_midas3/TAU_Hertsi/NLOS1/unaligned_processed_data.csv": {
+    "sha256": "4c2906ad151e651b64a06d5172d3e51f5c1e2420f2774ad2bae746b998b8ba7f",
+    "field_signature": [
+      "timestamp",
+      "true_distance",
+      "measured_distance",
+      "toa",
+      "cir",
+      "los_nlos_label"
+    ],
+    "same_row_truth": [
+      [
+        [
+          "3.41",
+          "1",
+          true
+        ],
+        599
+      ],
+      [
+        [
+          "5.845",
+          "1",
+          true
+        ],
+        600
+      ],
+      [
+        [
+          "6.245",
+          "1",
+          true
+        ],
+        600
+      ],
+      [
+        [
+          "9.07",
+          "1",
+          true
+        ],
+        600
+      ]
+    ],
+    "six_column_records": 2399,
+    "other_row_counts": {}
+  }
+}

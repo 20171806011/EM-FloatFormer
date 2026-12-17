@@ -1,0 +1,8 @@
+PASS 4,059 exact two-reflection same-report cases with rational phasors
+PASS 10,560 first-axis contiguous-posterior comparisons, 7,432 adaptive posteriors, 6,528 fixed-placement checks (numerical)
+sector L/pi=0.5, bound=0.01: adaptive radius=0.01000024, fixed radius=0.01080013
+sector L/pi=0.5, bound=0.10: adaptive radius=0.10020294, fixed radius=0.10625589
+sector L/pi=0.5, bound=0.30: adaptive radius=0.30487631, fixed radius=0.31366094
+sector L/pi=1.0, bound=0.01: adaptive radius=0.01004092, fixed radius=0.01404433
+sector L/pi=1.0, bound=0.10: adaptive radius=0.10262975, fixed radius=0.13326352
+sector L/pi=1.0, bound=0.30: adaptive radius=0.31597051, fixed radius=0.37186701

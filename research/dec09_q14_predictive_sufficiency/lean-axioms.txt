@@ -1,0 +1,12 @@
+'PredictiveViews.opposite_modes_product' depends on axioms: [propext]
+'PredictiveViews.phase_blind_quadrature' depends on axioms: [propext, Quot.sound]
+'PredictiveViews.signed_mixed_power' depends on axioms: [propext, Quot.sound]
+'PredictiveViews.exact_binary_power_codec_drops_residual' does not depend on any axioms
+'PredictiveViews.matching_marginals_but_opposite_relation' does not depend on any axioms
+'PredictiveViews.full_two_mode_joint_recovered_from_coherent_view' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PredictiveViews.null_observable_checkerboard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictiveViews.unresolved_fair_ref_reverses_labels' does not depend on any axioms
+'PredictiveViews.logged_ref_exactly_recovers_relative_phase' does not depend on any axioms
+'PredictiveViews.binary_probability_vector_square' depends on axioms: [propext, Quot.sound]

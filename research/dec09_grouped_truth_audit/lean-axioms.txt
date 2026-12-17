@@ -1,0 +1,18 @@
+'GroupAudit.below_each_top_face' depends on axioms: [propext]
+'GroupAudit.no_joint_accept_under_a_failed_face' depends on axioms: [propext]
+'GroupAudit.release_subset_each_approval' depends on axioms: [propext, Quot.sound]
+'GroupAudit.shared_safe_size' does not depend on any axioms
+'GroupAudit.shared_worst_safe_power' does not depend on any axioms
+'GroupAudit.independent_alpha_level_power' does not depend on any axioms
+'GroupAudit.unrestricted_safe_size' does not depend on any axioms
+'GroupAudit.unrestricted_worst_safe_power' does not depend on any axioms
+'GroupAudit.monotone_optimum_arithmetic' depends on axioms: [propext, Quot.sound]
+'GroupAudit.unrestricted_optimum_arithmetic' depends on axioms: [propext, Quot.sound]
+'GroupAudit.no_nonempty_deterministic_gate' depends on axioms: [propext, Quot.sound]
+'GroupAudit.selection_ratio_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupAudit.one_delivered_sign' depends on axioms: [propext, Quot.sound]
+'GroupAudit.censor_worlds_same_ids' does not depend on any axioms
+'GroupAudit.finite_censor_risk_ratio' does not depend on any axioms
+'GroupAudit.asymmetric_gate_bound' depends on axioms: [propext, Quot.sound]
+'GroupAudit.asymmetric_monotone_bound' depends on axioms: [propext, Quot.sound]
+'GroupAudit.censor_exact_finite_interval' does not depend on any axioms

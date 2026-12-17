@@ -1,0 +1,10 @@
+'SurplusRead.zero_value' depends on axioms: [propext]
+'SurplusRead.polar_quadratic' depends on axioms: [propext]
+'SurplusRead.polar_radical' depends on axioms: [propext]
+'SurplusRead.joint_kernel_determines_two_span' depends on axioms: [propext]
+'SurplusRead.xor_linear' does not depend on any axioms
+'SurplusRead.common_correction_for_same_indicator' depends on axioms: [propext]
+'SurplusRead.binary_dependency_affine' does not depend on any axioms
+'SurplusRead.fixed_plan_one_dependency_gives_constant_correction' does not depend on any axioms
+'SurplusRead.half_cell_saturates_quarters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SurplusRead.branches_join_to_quadratic' does not depend on any axioms

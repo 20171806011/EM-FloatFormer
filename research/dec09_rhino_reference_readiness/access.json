@@ -1,0 +1,34 @@
+{
+  "doi_metadata": {
+    "body_sha256": "5966c50ee0c1d905df8dc41b12bd6f2218855528b476e83f7990d9712579440a",
+    "media": "application/json",
+    "security_interstitial": false,
+    "size": 18497,
+    "source": "https://api.datacite.org/dois/10.71758/refodat.72",
+    "status": 200
+  },
+  "publisher_docs": {
+    "body_sha256": "856a09fffd3044494cde7be283be4b7c005312fd62989ee2f34d4624c1353ad0",
+    "media": "text/html",
+    "security_interstitial": false,
+    "size": 75050,
+    "source": "https://ems-tu-ilmenau.github.io/dataset/rhino/",
+    "status": 200
+  },
+  "repository_landing": {
+    "body_sha256": "465c88eaaf6eddc1724cdfb46231941a6dc5577222dfda9faed64e211672f070",
+    "media": "text/html",
+    "security_interstitial": true,
+    "size": 10869,
+    "source": "https://refodat.de/receive/refodat_mods_00000072",
+    "status": 200
+  },
+  "repository_public_object_meta": {
+    "body_sha256": "0dbb587fc8b47f69bfc9bd74209887c86e85765b40241db833d5179fbe82370b",
+    "media": "application/xml",
+    "security_interstitial": false,
+    "size": 19332,
+    "source": "https://refodat.de/api/v2/objects/refodat_mods_00000072",
+    "status": 200
+  }
+}

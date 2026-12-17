@@ -1,0 +1,7 @@
+three-mode nonlinear atlas: 16 innovation spaces, 14336 direct arbitrary-cell/late-query comparisons; 2032 exact shared budget families
+four-mode atlas: 67 spaces, 71824 true-min subspace/leaf tests, 71824 arbitrary-budget linear cost checks, 10098 affine offset controls
+mixed current/old questions: 11960 exact linear-code true-read minima, 4424 even-complete-current impossibilities checked directly
+same two-sign meter: current bit 0 old+1 read; change bit 1 old+1 read, impossible with no old even at full current acquisition
+coupled staggered pilots: b=1 with q-dependent 1 read, 2 with same pilot, 2 after adding zero-read stable query; 128 affine round trips
+three coupled signatures a,b,a+b with two ports each: 48 complete late queries, exact 3 old bits + 1 current bit
+surplus outside exact-minimum theorem: stable 2-sign contrast 1 old bit at 0/1 reads, 0 old bits at 2 reads

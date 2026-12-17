@@ -1,0 +1,211 @@
+{
+  "all_checks_passed": true,
+  "blocked_public_archive": {
+    "decision": "BLOCKED_MISSING_OR_INVALID_RECEIPT",
+    "reason": "'schema'",
+    "recommend_expansion": false
+  },
+  "fail_closed_invalid_receipts": {
+    "altered_shared_offer": "offered owner inventory digest mismatch",
+    "answer_defined_offered": "response-derived or endogenous offered workload",
+    "archive_aggregate": "'schema'",
+    "different_input_wire": "not comparable target path",
+    "different_runtime_config": "not comparable target path",
+    "dropped_offered_reply": "not exactly all offered query responses",
+    "fake_clock": "unsupported accounting or clock",
+    "hidden_zero_offer_admission": "missing admitted records",
+    "output_difference": "output not same canonical oracle answer",
+    "promise_not_prefrozen": "policy not frozen before scope or invalid monitoring interval",
+    "right_censored": "missing or right-censored lifetimes",
+    "same_query_id_different_offer_time": "different offered clock boundary",
+    "started_before_promotion": "impossible completion, hidden preparation or unmatched clock",
+    "synthetic_relabel_without_out_of_band_approval": "BLOCKED_UNATTESTED_TARGET_RECEIPT",
+    "uncharged_promotion": "missing or inconsistent preparation charge",
+    "unknown_warm_in": "unmeasured warm-in"
+  },
+  "synthetic_overlap_case": {
+    "canonical_receipt_sha256": "449f537e2245568fff905c333504efdfe3a7939f7d40f12511585a8d0ec30eb8",
+    "decision": "BLOCKED_SYNTHETIC_NOT_TRAFFIC",
+    "fixed_policy_panel_checks_pass": false,
+    "limits": {
+      "max_offer_wall_ns": 12,
+      "max_offers_per_record": 2,
+      "max_retained_payload_B": 400
+    },
+    "observed_panel": {
+      "baseline_payload_cap_pass": true,
+      "baseline_wall_deadline_pass": true,
+      "max_offer_to_answer_wall_ns": {
+        "compact_wire": 12,
+        "expanded": 8
+      },
+      "offer_count_histogram_including_zero": {
+        "0": 1,
+        "2": 2
+      },
+      "p95_offer_to_answer_wall_ns": {
+        "compact_wire": 12,
+        "expanded": 8
+      },
+      "paired_wall_directions": {
+        "expanded_faster": 4
+      },
+      "per_parent": {
+        "P0": {
+          "admitted": 1,
+          "compact_cpu_ns": 20,
+          "expanded_cpu_ns": 15,
+          "query_offers": 2,
+          "zero_offer": 0
+        },
+        "P1": {
+          "admitted": 2,
+          "compact_cpu_ns": 20,
+          "expanded_cpu_ns": 18,
+          "query_offers": 2,
+          "zero_offer": 1
+        }
+      },
+      "promote_thread_cpu_ns": {
+        "compact_wire": 0,
+        "expanded": 9
+      },
+      "retained_payload_peak_B": {
+        "compact_wire": 68,
+        "expanded": 516
+      },
+      "total_thread_cpu_ns": {
+        "compact_wire": 40,
+        "expanded": 33
+      }
+    },
+    "panel_failure_reasons": [
+      "EXPANDED_EXCEEDS_RETAINED_PAYLOAD_CAP"
+    ],
+    "recommend_expansion": false,
+    "selection_unit": "never per-record by its realized future revisit count"
+  },
+  "synthetic_prepare_wait_fails_wall_deadline": {
+    "canonical_receipt_sha256": "892929994862ab01a7e7eed109f2d13130f27920b494732b2cc5fc84201c8b4c",
+    "decision": "BLOCKED_SYNTHETIC_NOT_TRAFFIC",
+    "fixed_policy_panel_checks_pass": false,
+    "limits": {
+      "max_offer_wall_ns": 12,
+      "max_offers_per_record": 2,
+      "max_retained_payload_B": 400
+    },
+    "observed_panel": {
+      "baseline_payload_cap_pass": true,
+      "baseline_wall_deadline_pass": true,
+      "max_offer_to_answer_wall_ns": {
+        "compact_wire": 12,
+        "expanded": 14
+      },
+      "offer_count_histogram_including_zero": {
+        "0": 1,
+        "2": 2
+      },
+      "p95_offer_to_answer_wall_ns": {
+        "compact_wire": 12,
+        "expanded": 14
+      },
+      "paired_wall_directions": {
+        "expanded_faster": 3,
+        "expanded_slower": 1
+      },
+      "per_parent": {
+        "P0": {
+          "admitted": 1,
+          "compact_cpu_ns": 20,
+          "expanded_cpu_ns": 15,
+          "query_offers": 2,
+          "zero_offer": 0
+        },
+        "P1": {
+          "admitted": 2,
+          "compact_cpu_ns": 20,
+          "expanded_cpu_ns": 18,
+          "query_offers": 2,
+          "zero_offer": 1
+        }
+      },
+      "promote_thread_cpu_ns": {
+        "compact_wire": 0,
+        "expanded": 9
+      },
+      "retained_payload_peak_B": {
+        "compact_wire": 34,
+        "expanded": 258
+      },
+      "total_thread_cpu_ns": {
+        "compact_wire": 40,
+        "expanded": 33
+      }
+    },
+    "panel_failure_reasons": [
+      "EXPANDED_MISSES_OFFER_TO_ANSWER_DEADLINE"
+    ],
+    "recommend_expansion": false,
+    "selection_unit": "never per-record by its realized future revisit count"
+  },
+  "synthetic_serial_case": {
+    "canonical_receipt_sha256": "827e020287c16baee6c06b83c6dd4716f26a21e5f97837a4e1fcfc535b545b71",
+    "decision": "BLOCKED_SYNTHETIC_NOT_TRAFFIC",
+    "fixed_policy_panel_checks_pass": true,
+    "limits": {
+      "max_offer_wall_ns": 12,
+      "max_offers_per_record": 2,
+      "max_retained_payload_B": 400
+    },
+    "observed_panel": {
+      "baseline_payload_cap_pass": true,
+      "baseline_wall_deadline_pass": true,
+      "max_offer_to_answer_wall_ns": {
+        "compact_wire": 12,
+        "expanded": 8
+      },
+      "offer_count_histogram_including_zero": {
+        "0": 1,
+        "2": 2
+      },
+      "p95_offer_to_answer_wall_ns": {
+        "compact_wire": 12,
+        "expanded": 8
+      },
+      "paired_wall_directions": {
+        "expanded_faster": 4
+      },
+      "per_parent": {
+        "P0": {
+          "admitted": 1,
+          "compact_cpu_ns": 20,
+          "expanded_cpu_ns": 15,
+          "query_offers": 2,
+          "zero_offer": 0
+        },
+        "P1": {
+          "admitted": 2,
+          "compact_cpu_ns": 20,
+          "expanded_cpu_ns": 18,
+          "query_offers": 2,
+          "zero_offer": 1
+        }
+      },
+      "promote_thread_cpu_ns": {
+        "compact_wire": 0,
+        "expanded": 9
+      },
+      "retained_payload_peak_B": {
+        "compact_wire": 34,
+        "expanded": 258
+      },
+      "total_thread_cpu_ns": {
+        "compact_wire": 40,
+        "expanded": 33
+      }
+    },
+    "panel_failure_reasons": [],
+    "recommend_expansion": false,
+    "selection_unit": "never per-record by its realized future revisit count"
+  }
+}

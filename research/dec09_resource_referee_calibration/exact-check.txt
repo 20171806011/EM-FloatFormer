@@ -1,0 +1,5 @@
+Complete one-judge laws match with full support; true gains +1/24 vs -1/24; only D/J2 or only J1/J2 additional pairs remain ambiguous
+A noisy dependent copy leaves all three visible variables identical yet falsely gives rho1=1
+Above-chance asymmetric referee: true constant-plus accuracy 1/3, proxy agreement 17/30
+Complete non-fair latent table reconstruction: 5,120 exact candidate-scale checks
+Fixed subset calibration criterion: 14,364 exact interval/width cases including ties

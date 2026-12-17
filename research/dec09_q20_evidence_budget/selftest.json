@@ -1,0 +1,149 @@
+{
+  "adjudication_examples": [
+    {
+      "claim": "pool_score",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "no common endpoint/units/independence contract; no cross-archive score is defined",
+      "rows": [
+        "powder_routing",
+        "mcpd_external_range"
+      ]
+    },
+    {
+      "claim": "independent_replication",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "same recording parents under multiple scores or policies",
+      "rows": [
+        "mcpd_phase",
+        "mcpd_external_range"
+      ]
+    },
+    {
+      "claim": "independent_replication",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "physical parent identity not established",
+      "rows": [
+        "stage10_gate1",
+        "stage10_native_shape"
+      ]
+    },
+    {
+      "claim": "readout_causality",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "no source-linked, fixed-status coordinate-changing native host run: Stage 10 has historical host outputs and separate synthetic codec readiness",
+      "rows": [
+        "stage10_gate1"
+      ]
+    },
+    {
+      "claim": "readout_causality",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "no source-linked, fixed-status coordinate-changing native host run: Stage 10 has historical host outputs and separate synthetic codec readiness",
+      "rows": [
+        "stage10_native_shape"
+      ]
+    },
+    {
+      "claim": "independent_physical_truth",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "archive target, packet rule, model-free construction, or signal statistic is not an external physical adjudicator for this endpoint",
+      "rows": [
+        "mcpd_phase"
+      ]
+    },
+    {
+      "claim": "independent_physical_truth",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "archive target, packet rule, model-free construction, or signal statistic is not an external physical adjudicator for this endpoint",
+      "rows": [
+        "mcpd_prediction"
+      ]
+    },
+    {
+      "claim": "independent_physical_truth",
+      "decision": "WITHIN_SCOPE",
+      "reason": "publisher-declared fixture geometry scores this range endpoint only, not the cause or identity of a reflection",
+      "rows": [
+        "mcpd_external_range"
+      ]
+    },
+    {
+      "claim": "matched_consumption",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "extra read, unmatched native access, or synthetic-only setup prevents equal consumed information claim",
+      "rows": [
+        "dichasus_position_reference"
+      ]
+    },
+    {
+      "claim": "same_offered_interface",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "only shared context with an ablated read, historical arm carrier or synthetic codec; equal offered read rights are not demonstrated",
+      "rows": [
+        "dichasus_position_reference"
+      ]
+    },
+    {
+      "claim": "shared_score_context",
+      "decision": "WITHIN_SCOPE",
+      "reason": "shared pre-query background and scored target; actual furnished evidence or reads may differ",
+      "rows": [
+        "dichasus_position_reference"
+      ]
+    },
+    {
+      "claim": "same_offered_interface",
+      "decision": "WITHIN_SCOPE",
+      "reason": "matching declared offered archive input types and resource allowance within this comparison, not a live broker audit",
+      "rows": [
+        "dichasus_matched_vs_shuffled"
+      ]
+    },
+    {
+      "claim": "matched_consumption",
+      "decision": "WITHIN_SCOPE",
+      "reason": "matching declared input/read amount within this endpoint; not equal memory traffic, model parameters or energy",
+      "rows": [
+        "dichasus_matched_vs_shuffled"
+      ]
+    },
+    {
+      "claim": "matched_consumption",
+      "decision": "WITHIN_SCOPE",
+      "reason": "matching declared input/read amount within this endpoint; not equal memory traffic, model parameters or energy",
+      "rows": [
+        "powder_routing"
+      ]
+    },
+    {
+      "claim": "matched_consumption",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "extra read, unmatched native access, or synthetic-only setup prevents equal consumed information claim",
+      "rows": [
+        "powder_cache_reference"
+      ]
+    },
+    {
+      "claim": "common_three_way_blind",
+      "decision": "NOT_ESTABLISHED",
+      "reason": "no classical receiver/direct typed reader/frozen host triplet has matching raw input, sealed cache, read budget and independent truth receipts",
+      "rows": [
+        "stage10_gate1",
+        "stage10_native_shape"
+      ]
+    }
+  ],
+  "claim_decisions_checked": 16,
+  "failure_messages": {
+    "declare fold same held source reused": "POWDER held/fit fold receipts",
+    "denominator erases excluded frames": "denominator mismatch",
+    "disguise extra read under same cost": "same claimed cost, different measured input allowances",
+    "fake physical oracle": "oracle class incompatible with receipts",
+    "inherit unknown parent identity from wire": "unproved parent identity",
+    "invented host run": "host called vs model-free provenance",
+    "missing pre-query budget": "missing budget",
+    "same held parent placed in fit": "parent overlap or unknown lineage",
+    "unreported exclusions": "denominator mismatch"
+  },
+  "negative_manifest_mutations_checked": 9
+}

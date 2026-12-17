@@ -1,0 +1,4 @@
+n=3: 16 innovation spaces, 52224 fixed-cell tests, 30393 large-cell adaptive tests, 118 supported half cells, 12 genuinely nonaffine, 48 common-coset witnesses
+n=4: 2 innovation spaces, 0 fixed-cell tests, 1757063 large-cell adaptive tests, 54 supported half cells, 24 genuinely nonaffine, 80 common-coset witnesses
+actual nonlinear balanced cache x₂+x₀(x₂+x₃) handles two tasks adaptively, but linear old bit x₂ matches both
+smaller cell: distinct quadratic zero sets contain the same quarter cell; half-size saturation cannot be reused

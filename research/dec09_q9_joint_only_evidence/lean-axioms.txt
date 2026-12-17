@@ -1,0 +1,12 @@
+'JointEvidence.oddLengthAtomUpper' depends on axioms: [propext, Quot.sound]
+'JointEvidence.evenLengthAtomUpper' depends on axioms: [propext, Quot.sound]
+'JointEvidence.oddLayerFirstTwoMoments' depends on axioms: [propext, Quot.sound]
+'JointEvidence.evenLayerFirstTwoMoments' depends on axioms: [propext, Quot.sound]
+'JointEvidence.nonnegativeWeight' depends on axioms: [propext]
+'JointEvidence.allTranslatedDistinctTriplesCovered' depends on axioms: [propext, Quot.sound]
+'JointEvidence.checkedRationalDualCoverage' depends on axioms: [propext]
+'JointEvidence.threeReadoutWitnessColumns' does not depend on any axioms
+'JointEvidence.threeReadoutWitnessPairwise' depends on axioms: [propext]
+'JointEvidence.threeReadoutWitnessGain' does not depend on any axioms
+'JointEvidence.exactEqualEntropyLedger' does not depend on any axioms
+'JointEvidence.attenuatedStillRanksHigher' does not depend on any axioms

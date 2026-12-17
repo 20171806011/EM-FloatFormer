@@ -1,0 +1,13 @@
+{
+  "archive": "existing BRAMS typed revision replay, no RF reopened",
+  "commit": "34cfb6f11b08920fceaf97eaf9bddfbc72f393dd",
+  "protocol": "https://github.com/20171806011/EM-FloatFormer/blob/34cfb6f11b08920fceaf97eaf9bddfbc72f393dd/research/dec09_brams_typed_revision/PROTOCOL.md",
+  "fixtures": "https://github.com/20171806011/EM-FloatFormer/blob/34cfb6f11b08920fceaf97eaf9bddfbc72f393dd/research/dec09_brams_typed_revision/fixtures.json",
+  "archived_top_level_fields": ["inputs", "missing", "states", "edges"],
+  "inputs": {"rows": 4, "fields": ["id", "url", "fs", "sha256", "locations", "seed"]},
+  "states": {"rows": 16, "fields": ["id", "world", "truth", "codes", "packed_hex", "read"]},
+  "edges": {"rows": 32, "fields": ["id", "old", "new", "key", "patch", "patch_code"]},
+  "archive_proves": "shared physical source, deterministic digital planting/paired selector and prompt replay per declared identifier",
+  "archive_does_not_prove": "signed continuous error loadings, independent calibration truth, or independent physical acquisitions from repeated presentations",
+  "noise_scores": null
+}

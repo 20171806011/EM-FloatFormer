@@ -1,0 +1,978 @@
+{
+  "bandwidth_hz": 160000000,
+  "by_angle_deg": {
+    "0": {
+      "direct_candidate_delay_ns": 2.068098,
+      "max_direct_to_any_sphere_ns": 29.053432,
+      "max_sphere_to_sphere_ns": 19.947133,
+      "min_direct_to_either_sphere_max_ns": 21.329401,
+      "min_pairwise_candidate_gap_max_ns": 13.548136,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 12110,
+        "1.5": 8627,
+        "2.0": 1855
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 15600,
+        "1.5": 13952,
+        "2.0": 9149
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.174398,
+        31.12153
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.174397,
+        31.121529
+      ]
+    },
+    "10": {
+      "direct_candidate_delay_ns": 2.764381,
+      "max_direct_to_any_sphere_ns": 28.331427,
+      "max_sphere_to_sphere_ns": 19.848926,
+      "min_direct_to_either_sphere_max_ns": 20.620028,
+      "min_pairwise_candidate_gap_max_ns": 13.128328,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 12098,
+        "1.5": 7148,
+        "2.0": 1083
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 15600,
+        "1.5": 12489,
+        "2.0": 8401
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.246611,
+        31.095809
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.246611,
+        31.095809
+      ]
+    },
+    "100": {
+      "direct_candidate_delay_ns": 16.25473,
+      "max_direct_to_any_sphere_ns": 12.351112,
+      "max_sphere_to_sphere_ns": 11.976319,
+      "min_direct_to_either_sphere_max_ns": 5.980711,
+      "min_pairwise_candidate_gap_max_ns": 4.013554,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        16.624276,
+        28.605842
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        16.624276,
+        28.605842
+      ]
+    },
+    "110": {
+      "direct_candidate_delay_ns": 17.363962,
+      "max_direct_to_any_sphere_ns": 10.728257,
+      "max_sphere_to_sphere_ns": 10.606257,
+      "min_direct_to_either_sphere_max_ns": 4.673609,
+      "min_pairwise_candidate_gap_max_ns": 3.158947,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        17.482478,
+        28.092219
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        17.482478,
+        28.092219
+      ]
+    },
+    "120": {
+      "direct_candidate_delay_ns": 18.343842,
+      "max_direct_to_any_sphere_ns": 9.191786,
+      "max_sphere_to_sphere_ns": 9.184361,
+      "min_direct_to_either_sphere_max_ns": 3.499415,
+      "min_pairwise_candidate_gap_max_ns": 2.381354,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        18.350298,
+        27.535628
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        18.350298,
+        27.535628
+      ]
+    },
+    "130": {
+      "direct_candidate_delay_ns": 19.186482,
+      "max_direct_to_any_sphere_ns": 7.751278,
+      "max_sphere_to_sphere_ns": 7.71994,
+      "min_direct_to_either_sphere_max_ns": 2.471649,
+      "min_pairwise_candidate_gap_max_ns": 1.693753,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        19.186482,
+        26.93776
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        19.186482,
+        26.93776
+      ]
+    },
+    "140": {
+      "direct_candidate_delay_ns": 19.88517,
+      "max_direct_to_any_sphere_ns": 6.415321,
+      "max_sphere_to_sphere_ns": 6.22168,
+      "min_direct_to_either_sphere_max_ns": 1.604934,
+      "min_pairwise_candidate_gap_max_ns": 1.107814,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        19.88517,
+        26.300492
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        19.88517,
+        26.300491
+      ]
+    },
+    "150": {
+      "direct_candidate_delay_ns": 20.434376,
+      "max_direct_to_any_sphere_ns": 5.191523,
+      "max_sphere_to_sphere_ns": 4.698153,
+      "min_direct_to_either_sphere_max_ns": 0.913825,
+      "min_pairwise_candidate_gap_max_ns": 0.63415,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        20.434376,
+        25.625899
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        20.434376,
+        25.625899
+      ]
+    },
+    "160": {
+      "direct_candidate_delay_ns": 20.829775,
+      "max_direct_to_any_sphere_ns": 4.086498,
+      "max_sphere_to_sphere_ns": 3.159065,
+      "min_direct_to_either_sphere_max_ns": 0.952603,
+      "min_pairwise_candidate_gap_max_ns": 0.952603,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        20.829775,
+        24.916273
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        20.829775,
+        24.916273
+      ]
+    },
+    "170": {
+      "direct_candidate_delay_ns": 21.06826,
+      "max_direct_to_any_sphere_ns": 3.105889,
+      "max_sphere_to_sphere_ns": 1.621077,
+      "min_direct_to_either_sphere_max_ns": 1.535654,
+      "min_pairwise_candidate_gap_max_ns": 1.535654,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        21.06826,
+        24.174149
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        21.06826,
+        24.174148
+      ]
+    },
+    "180": {
+      "direct_candidate_delay_ns": 21.147963,
+      "max_direct_to_any_sphere_ns": 2.254363,
+      "max_sphere_to_sphere_ns": 0.160436,
+      "min_direct_to_either_sphere_max_ns": 2.250556,
+      "min_pairwise_candidate_gap_max_ns": 0.160436,
+      "role": "coverage_and_abstention_control_not_RF_scored",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        21.147963,
+        23.402326
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        21.147963,
+        23.402326
+      ]
+    },
+    "190": {
+      "direct_candidate_delay_ns": 21.06826,
+      "max_direct_to_any_sphere_ns": 3.105889,
+      "max_sphere_to_sphere_ns": 1.621078,
+      "min_direct_to_either_sphere_max_ns": 1.535654,
+      "min_pairwise_candidate_gap_max_ns": 1.535654,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        21.06826,
+        24.174149
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        21.06826,
+        24.174149
+      ]
+    },
+    "20": {
+      "direct_candidate_delay_ns": 4.199272,
+      "max_direct_to_any_sphere_ns": 26.819442,
+      "max_sphere_to_sphere_ns": 19.557723,
+      "min_direct_to_either_sphere_max_ns": 19.145983,
+      "min_pairwise_candidate_gap_max_ns": 12.242261,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 12069,
+        "1.5": 5107,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 15600,
+        "1.5": 10495,
+        "2.0": 6919
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.459947,
+        31.018714
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.459948,
+        31.018713
+      ]
+    },
+    "200": {
+      "direct_candidate_delay_ns": 20.829774,
+      "max_direct_to_any_sphere_ns": 4.086501,
+      "max_sphere_to_sphere_ns": 3.159068,
+      "min_direct_to_either_sphere_max_ns": 0.952602,
+      "min_pairwise_candidate_gap_max_ns": 0.952602,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        20.829774,
+        24.916274
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        20.829774,
+        24.916274
+      ]
+    },
+    "210": {
+      "direct_candidate_delay_ns": 20.434376,
+      "max_direct_to_any_sphere_ns": 5.191524,
+      "max_sphere_to_sphere_ns": 4.698153,
+      "min_direct_to_either_sphere_max_ns": 0.913885,
+      "min_pairwise_candidate_gap_max_ns": 0.634197,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        20.434376,
+        25.625899
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        20.434376,
+        25.625899
+      ]
+    },
+    "220": {
+      "direct_candidate_delay_ns": 19.88517,
+      "max_direct_to_any_sphere_ns": 6.415322,
+      "max_sphere_to_sphere_ns": 6.221682,
+      "min_direct_to_either_sphere_max_ns": 1.605378,
+      "min_pairwise_candidate_gap_max_ns": 1.107512,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        19.88517,
+        26.300492
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        19.88517,
+        26.300492
+      ]
+    },
+    "230": {
+      "direct_candidate_delay_ns": 19.186481,
+      "max_direct_to_any_sphere_ns": 7.75128,
+      "max_sphere_to_sphere_ns": 7.719941,
+      "min_direct_to_either_sphere_max_ns": 2.471203,
+      "min_pairwise_candidate_gap_max_ns": 1.69425,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        19.186481,
+        26.937761
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        19.186481,
+        26.937761
+      ]
+    },
+    "240": {
+      "direct_candidate_delay_ns": 18.343841,
+      "max_direct_to_any_sphere_ns": 9.191787,
+      "max_sphere_to_sphere_ns": 9.184362,
+      "min_direct_to_either_sphere_max_ns": 3.499698,
+      "min_pairwise_candidate_gap_max_ns": 2.381636,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        18.350297,
+        27.535628
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        18.350297,
+        27.535628
+      ]
+    },
+    "250": {
+      "direct_candidate_delay_ns": 17.363962,
+      "max_direct_to_any_sphere_ns": 10.728257,
+      "max_sphere_to_sphere_ns": 10.606259,
+      "min_direct_to_either_sphere_max_ns": 4.673735,
+      "min_pairwise_candidate_gap_max_ns": 3.158377,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        17.482478,
+        28.092219
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        17.482478,
+        28.09222
+      ]
+    },
+    "260": {
+      "direct_candidate_delay_ns": 16.25473,
+      "max_direct_to_any_sphere_ns": 12.351114,
+      "max_sphere_to_sphere_ns": 11.976321,
+      "min_direct_to_either_sphere_max_ns": 5.980611,
+      "min_pairwise_candidate_gap_max_ns": 4.013388,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        16.624275,
+        28.605843
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        16.624275,
+        28.605843
+      ]
+    },
+    "270": {
+      "direct_candidate_delay_ns": 15.025202,
+      "max_direct_to_any_sphere_ns": 14.049778,
+      "max_sphere_to_sphere_ns": 13.2843,
+      "min_direct_to_either_sphere_max_ns": 7.403783,
+      "min_pairwise_candidate_gap_max_ns": 4.934643,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 1566,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        15.784353,
+        29.07498
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        15.784353,
+        29.07498
+      ]
+    },
+    "280": {
+      "direct_candidate_delay_ns": 13.685651,
+      "max_direct_to_any_sphere_ns": 15.812626,
+      "max_sphere_to_sphere_ns": 14.518742,
+      "min_direct_to_either_sphere_max_ns": 8.927102,
+      "min_pairwise_candidate_gap_max_ns": 5.910151,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 3420,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        14.972778,
+        29.498277
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        14.972778,
+        29.498277
+      ]
+    },
+    "290": {
+      "direct_candidate_delay_ns": 12.247698,
+      "max_direct_to_any_sphere_ns": 17.626838,
+      "max_sphere_to_sphere_ns": 15.666732,
+      "min_direct_to_either_sphere_max_ns": 10.537346,
+      "min_pairwise_candidate_gap_max_ns": 6.931849,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 1244,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 5217,
+        "1.5": 1419,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        14.201213,
+        29.874536
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        14.201212,
+        29.874536
+      ]
+    },
+    "30": {
+      "direct_candidate_delay_ns": 5.826635,
+      "max_direct_to_any_sphere_ns": 25.063814,
+      "max_sphere_to_sphere_ns": 19.083169,
+      "min_direct_to_either_sphere_max_ns": 17.45359,
+      "min_pairwise_candidate_gap_max_ns": 11.217281,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 10164,
+        "1.5": 3182,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 13742,
+        "1.5": 8645,
+        "2.0": 5259
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.805092,
+        30.890448
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.805092,
+        30.890449
+      ]
+    },
+    "300": {
+      "direct_candidate_delay_ns": 10.724592,
+      "max_direct_to_any_sphere_ns": 19.478117,
+      "max_sphere_to_sphere_ns": 16.713781,
+      "min_direct_to_either_sphere_max_ns": 12.215549,
+      "min_pairwise_candidate_gap_max_ns": 7.986635,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 3189,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 7010,
+        "1.5": 3292,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        13.483022,
+        30.202709
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        13.483022,
+        30.202709
+      ]
+    },
+    "310": {
+      "direct_candidate_delay_ns": 9.13194,
+      "max_direct_to_any_sphere_ns": 21.34996,
+      "max_sphere_to_sphere_ns": 17.643828,
+      "min_direct_to_either_sphere_max_ns": 13.944296,
+      "min_pairwise_candidate_gap_max_ns": 9.062575,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 5160,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 8867,
+        "1.5": 5087,
+        "2.0": 1643
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        12.833247,
+        30.4819
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        12.833248,
+        30.4819
+      ]
+    },
+    "320": {
+      "direct_candidate_delay_ns": 7.489552,
+      "max_direct_to_any_sphere_ns": 23.2218,
+      "max_sphere_to_sphere_ns": 18.439556,
+      "min_direct_to_either_sphere_max_ns": 15.700416,
+      "min_pairwise_candidate_gap_max_ns": 10.145433,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 7293,
+        "1.5": 1305,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 10913,
+        "1.5": 6856,
+        "2.0": 3488
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        12.268277,
+        30.711351
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        12.268278,
+        30.711351
+      ]
+    },
+    "330": {
+      "direct_candidate_delay_ns": 5.826632,
+      "max_direct_to_any_sphere_ns": 25.063817,
+      "max_sphere_to_sphere_ns": 19.083171,
+      "min_direct_to_either_sphere_max_ns": 17.453724,
+      "min_pairwise_candidate_gap_max_ns": 11.217446,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 10192,
+        "1.5": 3199,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 13749,
+        "1.5": 8642,
+        "2.0": 5240
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.805091,
+        30.890449
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.805091,
+        30.890449
+      ]
+    },
+    "340": {
+      "direct_candidate_delay_ns": 4.199274,
+      "max_direct_to_any_sphere_ns": 26.819439,
+      "max_sphere_to_sphere_ns": 19.557722,
+      "min_direct_to_either_sphere_max_ns": 19.146316,
+      "min_pairwise_candidate_gap_max_ns": 12.242723,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 12083,
+        "1.5": 5126,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 15600,
+        "1.5": 10501,
+        "2.0": 6910
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.459947,
+        31.018714
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.459948,
+        31.018714
+      ]
+    },
+    "350": {
+      "direct_candidate_delay_ns": 2.764379,
+      "max_direct_to_any_sphere_ns": 28.33143,
+      "max_sphere_to_sphere_ns": 19.848926,
+      "min_direct_to_either_sphere_max_ns": 20.620317,
+      "min_pairwise_candidate_gap_max_ns": 13.128481,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 12105,
+        "1.5": 7159,
+        "2.0": 1086
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 15600,
+        "1.5": 12494,
+        "2.0": 8400
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        11.246611,
+        31.09581
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        11.246611,
+        31.095809
+      ]
+    },
+    "40": {
+      "direct_candidate_delay_ns": 7.489555,
+      "max_direct_to_any_sphere_ns": 23.221797,
+      "max_sphere_to_sphere_ns": 18.439555,
+      "min_direct_to_either_sphere_max_ns": 15.699185,
+      "min_pairwise_candidate_gap_max_ns": 10.144457,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 7265,
+        "1.5": 1300,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 10907,
+        "1.5": 6873,
+        "2.0": 3511
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        12.268278,
+        30.711351
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        12.268279,
+        30.711351
+      ]
+    },
+    "50": {
+      "direct_candidate_delay_ns": 9.13194,
+      "max_direct_to_any_sphere_ns": 21.34996,
+      "max_sphere_to_sphere_ns": 17.643828,
+      "min_direct_to_either_sphere_max_ns": 13.943072,
+      "min_pairwise_candidate_gap_max_ns": 9.062065,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 5142,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 8872,
+        "1.5": 5113,
+        "2.0": 1657
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        12.833247,
+        30.4819
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        12.833247,
+        30.4819
+      ]
+    },
+    "60": {
+      "direct_candidate_delay_ns": 10.724592,
+      "max_direct_to_any_sphere_ns": 19.478117,
+      "max_sphere_to_sphere_ns": 16.713781,
+      "min_direct_to_either_sphere_max_ns": 12.215825,
+      "min_pairwise_candidate_gap_max_ns": 7.986553,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 3184,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 7029,
+        "1.5": 3314,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        13.483022,
+        30.202708
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        13.483022,
+        30.202708
+      ]
+    },
+    "70": {
+      "direct_candidate_delay_ns": 12.247702,
+      "max_direct_to_any_sphere_ns": 17.626832,
+      "max_sphere_to_sphere_ns": 15.666729,
+      "min_direct_to_either_sphere_max_ns": 10.536987,
+      "min_pairwise_candidate_gap_max_ns": 6.931893,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 1243,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 5238,
+        "1.5": 1430,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        14.201215,
+        29.874534
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        14.201215,
+        29.874534
+      ]
+    },
+    "80": {
+      "direct_candidate_delay_ns": 13.685656,
+      "max_direct_to_any_sphere_ns": 15.81262,
+      "max_sphere_to_sphere_ns": 14.518737,
+      "min_direct_to_either_sphere_max_ns": 8.928188,
+      "min_pairwise_candidate_gap_max_ns": 5.911212,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 3435,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        14.972781,
+        29.498276
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        14.972781,
+        29.498276
+      ]
+    },
+    "90": {
+      "direct_candidate_delay_ns": 15.025202,
+      "max_direct_to_any_sphere_ns": 14.049777,
+      "max_sphere_to_sphere_ns": 13.2843,
+      "min_direct_to_either_sphere_max_ns": 7.403593,
+      "min_pairwise_candidate_gap_max_ns": 4.934194,
+      "role": "geometry_candidate_audit_only",
+      "snapshots_all_three_pairwise_clear_by_bandwidth_cells": {
+        "1.0": 0,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "snapshots_direct_clear_of_both_spheres_by_bandwidth_cells": {
+        "1.0": 1571,
+        "1.5": 0,
+        "2.0": 0
+      },
+      "sphere1_geometric_delay_minmax_ns": [
+        15.784354,
+        29.074979
+      ],
+      "sphere2_geometric_delay_minmax_ns": [
+        15.784354,
+        29.07498
+      ]
+    }
+  },
+  "independent_mechanical_encoder_documented": true,
+  "index_range_inclusive": [
+    0,
+    15599
+  ],
+  "max_sphere_midpoint_offset_from_archive_origin_m": 1.5499999523163128,
+  "max_timestamp_difference_from_nominal_grid_s": 0.0,
+  "nominal_inverse_bandwidth_ns": 6.25,
+  "ready_for_described_RF_score": false,
+  "receiver_angle_count": 36,
+  "release": "BLOCKED_NO_ABSOLUTE_PATH_SCORE",
+  "representative_trajectories_no_per_angle_axis": true,
+  "scope": "actual published mechanical pose arrays; nominal center-path geometry only; no held CIR/CFR decoded or scored",
+  "source_pose_sha256": {
+    "rx": "a18e91b6db23d039c1bc9809fdb47f39f3558e8cd9913744ba3b019a12050545",
+    "sphere1": "35fc92418282edcd9d73f3171cbfb5b3ca66c34ae0ad1b98004721c912d7f33b",
+    "sphere2": "449507f01edc2cbe53f60f0d4ce856ec19e507324e60ad25d81cba5dda4babe8",
+    "tx": "8e4f07126ee6ddd02e89757bc9c02de0a151b0f257cc125b74fe050ac4803061"
+  },
+  "sources": {
+    "data_dict": "https://ems-tu-ilmenau.github.io/dataset/rhino/",
+    "doi": "https://doi.org/10.71758/refodat.72",
+    "measurement_setup": "https://doi.org/10.1049/iet-map.2019.0991",
+    "rights": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "speed_of_light_m_per_s": 299792458,
+  "sphere_first_last_timestamp_s": [
+    0.0,
+    0.998336
+  ],
+  "sphere_index_and_timestamp_axes_exactly_equal": true,
+  "sphere_pose_rows_each": 15600,
+  "sphere_shared_clock_axis_is_not_each_angle_capture_timestamp": true,
+  "unverified_requirements": [
+    "same_held_parent_per_run_mechanical_axis_and_phase_join",
+    "independent_aperture_to_CFR_zero_delay_receipt_with_uncertainty"
+  ]
+}
