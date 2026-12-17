@@ -772,19 +772,6 @@ Auto-generated from the unified `main` tree, indexing **all 697 historical resea
 
 </details>
 
-### Epoch VII · Dec17 LV5 Safe Forgetting Track & Stage 19 92-Theorem Lean 4.36.0 Bridge (3 modules · 16 `.lean` files)
-
-<details>
-<summary>Expand all 3 modules</summary>
-
-| Module | Files | `.lean` | `.py` | Title |
-|---|---:|---:|---:|---|
-| [`research/lv5-open-dec17`](../research/lv5-open-dec17/README.md) | 269 | 12 | 62 | Resource-bounded cognition: what knowledge lets an agent forget? |
-| [`research/stage19_lv5_bridge`](../research/stage19_lv5_bridge/README.md) | 16 | 4 | 6 | Stage 19 LV5-to-EM-FloatFormer Bridge: Formal Lean 4.36.0 Proofs & Continuous Complex64 `B0` Verification |
-| [`research/stage19_routec_bcont`](../research/stage19_routec_bcont/PREREG_CONTRACT.zh.md) | 1 | 0 | 0 | Stage 19 预注册终审：先定位断点，再谈放大 |
-
-</details>
-
 ### Epoch VI · Open-Signal LLM Campaign, V2-J/V37–V50 & Stage 18 B-Struct Breakthrough (11 modules · 6 `.lean` files)
 
 <details>
@@ -803,6 +790,19 @@ Auto-generated from the unified `main` tree, indexing **all 697 historical resea
 | [`research/stage16_three_tracks`](../research/stage16_three_tracks/README.md) | 44 | 0 | 32 | Stage 16 Three-Track Execution Package |
 | [`research/stage17_route_ab`](../research/stage17_route_ab/README.md) | 16 | 0 | 9 | Stage 17: Route A (Prefix-Latched Gated Attention LoRA) vs. Route B (Prompt-Blind U(1)-Invariant Physical Oper |
 | [`research/stage18_operator_host`](../research/stage18_operator_host/README.md) | 29 | 0 | 7 | Stage 18: Prompt-Blind Physical Coherence Operator (`B0`) × Unlocked Host Capability |
+
+</details>
+
+### Epoch VII · Dec17 LV5 Safe Forgetting Track & Stage 19 92-Theorem Lean 4.36.0 Bridge (3 modules · 16 `.lean` files)
+
+<details>
+<summary>Expand all 3 modules</summary>
+
+| Module | Files | `.lean` | `.py` | Title |
+|---|---:|---:|---:|---|
+| [`research/lv5-open-dec17`](../research/lv5-open-dec17/README.md) | 269 | 12 | 62 | Resource-bounded cognition: what knowledge lets an agent forget? |
+| [`research/stage19_lv5_bridge`](../research/stage19_lv5_bridge/README.md) | 16 | 4 | 6 | Stage 19 LV5-to-EM-FloatFormer Bridge: Formal Lean 4.36.0 Proofs & Continuous Complex64 `B0` Verification |
+| [`research/stage19_routec_bcont`](../research/stage19_routec_bcont/PREREG_CONTRACT.zh.md) | 1 | 0 | 0 | Stage 19 预注册终审：先定位断点，再谈放大 |
 
 </details>
 
