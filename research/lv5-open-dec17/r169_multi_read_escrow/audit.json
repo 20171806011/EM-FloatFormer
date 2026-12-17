@@ -1,0 +1,42 @@
+{
+  "eight_linear_systematic_checked": 5984,
+  "eight_best_syndrome_coverage": 29,
+  "fixtures": [
+    {
+      "test": "complement5",
+      "n": 5,
+      "eligible": 5,
+      "escrow": 1,
+      "basis_cover_lower": 1,
+      "exact_queries": 1024,
+      "actual_raw_coordinate_reads": 1600
+    },
+    {
+      "test": "complement5_plus2_unreadable",
+      "n": 7,
+      "eligible": 5,
+      "escrow": 3,
+      "basis_cover_lower": 3,
+      "exact_queries": 16384,
+      "actual_raw_coordinate_reads": 25600
+    },
+    {
+      "test": "linear_exact8",
+      "n": 8,
+      "eligible": 8,
+      "escrow": 4,
+      "basis_cover_lower": 3,
+      "exact_queries": 65536,
+      "actual_raw_coordinate_reads": 102400
+    },
+    {
+      "test": "full_exact9",
+      "n": 9,
+      "eligible": 9,
+      "escrow": 4,
+      "basis_cover_lower": 4,
+      "exact_queries": 262144,
+      "actual_raw_coordinate_reads": 434176
+    }
+  ]
+}
