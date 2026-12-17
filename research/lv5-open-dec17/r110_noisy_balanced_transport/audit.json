@@ -1,0 +1,37 @@
+{
+  "exact_small_balanced": [
+    {
+      "error_per_lane": "1/2",
+      "posterior_ball": [
+        "1/6",
+        "1/2"
+      ],
+      "t": 0
+    },
+    {
+      "error_per_lane": "1/4",
+      "posterior_ball": [
+        "15/32",
+        "27/32"
+      ],
+      "t": 1
+    },
+    {
+      "error_per_lane": "1/4",
+      "posterior_ball": [
+        "2511/4096",
+        "3807/4096"
+      ],
+      "t": 2
+    },
+    {
+      "error_per_lane": "5/32",
+      "posterior_ball": [
+        "755487/1048576",
+        "1012581/1048576"
+      ],
+      "t": 3
+    }
+  ],
+  "row_tapes": 4369
+}
