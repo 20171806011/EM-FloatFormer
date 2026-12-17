@@ -1,0 +1,17 @@
+{
+  "fixture": "two-bit context, two-bit label, affine rank-one pairing defect",
+  "trusted_graph": [1, 2],
+  "qualification_contexts": [0, 1, 2, 3],
+  "hidden_receiver_partner_swap": [0, 2, 1, 3],
+  "withheld_contexts": [1, 2],
+  "late_paid_read_cap": 2,
+  "expected": {
+    "clean": ["COMPACT", 4, 16, 2, 128, 0, 256],
+    "visible_mismatch": ["AMBIENT", 8, 16, 0, 128, 0, 256],
+    "hidden_mismatch": ["AMBIENT", 8, 16, 2, 128, 0, 256],
+    "hidden_no_room": ["NO_COVERAGE", 0, 16, 2, 0, 0, 0],
+    "no_audit_negative": ["UNQUALIFIED_NEGATIVE", 4, 16, 0, 128, 32, 128]
+  },
+  "tuple_fields": ["disposition","archive_bits","binary_qualification_calls","withheld_full_vector_calls","scored_queries","wrong_answers","paid_archive_reads"],
+  "scope": "No physical measurement and no paid compute or real test scheduling."
+}

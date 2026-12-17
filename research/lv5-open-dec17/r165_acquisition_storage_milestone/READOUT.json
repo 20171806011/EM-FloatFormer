@@ -1,0 +1,80 @@
+{
+  "policy_ledger": {
+    "clean": [
+      "COMPACT",
+      4,
+      16,
+      2,
+      128,
+      0,
+      256
+    ],
+    "visible_mismatch": [
+      "AMBIENT",
+      8,
+      16,
+      0,
+      128,
+      0,
+      256
+    ],
+    "hidden_mismatch": [
+      "AMBIENT",
+      8,
+      16,
+      2,
+      128,
+      0,
+      256
+    ],
+    "hidden_no_room": [
+      "NO_COVERAGE",
+      0,
+      16,
+      2,
+      0,
+      0,
+      0
+    ],
+    "no_audit_negative": [
+      "UNQUALIFIED_NEGATIVE",
+      4,
+      16,
+      0,
+      128,
+      32,
+      128
+    ]
+  },
+  "full_ticket_marginals_equal": true,
+  "immutable_tickets": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "qualification_address_routing_bits_per_case": 64,
+  "withheld_response_bits_per_certified_attempt": 4,
+  "pairing_maps": 96,
+  "independent_heldout_patterns": 8064
+}
