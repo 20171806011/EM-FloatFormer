@@ -1,0 +1,454 @@
+{
+  "charges": "per attempt, not per success",
+  "executed_post_setup_prefixes": 819200,
+  "rows": [
+    {
+      "apparent_reference_count": 21990,
+      "audited_per_metric": [
+        5421,
+        2698,
+        5943
+      ],
+      "denominators": [
+        43690,
+        21990,
+        87382
+      ],
+      "end_bounds2": [
+        [
+          -4300,
+          4332
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          0,
+          10272
+        ]
+      ],
+      "fallback_errors_on_paid": 21845,
+      "first_conditional_rejection_post_setup": null,
+      "first_joint_pass_post_setup": 97106,
+      "first_metric_rejection_post_setup": [
+        null,
+        null,
+        null
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        0,
+        48
+      ],
+      "paid_audits": 11364,
+      "paid_primary_attempts": 43690,
+      "post_setup_ticks": 131072,
+      "scenario": "healthy",
+      "seed": 81001,
+      "tally2": [
+        -169,
+        0,
+        1470
+      ],
+      "truthful_reference_count": 21990,
+      "worst_case_uncovered_events_per_metric": [
+        0,
+        0,
+        0
+      ],
+      "zero_probability_design": 0,
+      "zero_probability_funding": 0
+    },
+    {
+      "apparent_reference_count": 21845,
+      "audited_per_metric": [
+        5527,
+        2813,
+        6256
+      ],
+      "denominators": [
+        43690,
+        21845,
+        87382
+      ],
+      "end_bounds2": [
+        [
+          17396,
+          26028
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          0,
+          13128
+        ]
+      ],
+      "fallback_errors_on_paid": 21845,
+      "first_conditional_rejection_post_setup": 6885,
+      "first_joint_pass_post_setup": null,
+      "first_metric_rejection_post_setup": [
+        11265,
+        null,
+        null
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        0,
+        57
+      ],
+      "paid_audits": 11783,
+      "paid_primary_attempts": 43690,
+      "post_setup_ticks": 131072,
+      "scenario": "selected",
+      "seed": 81002,
+      "tally2": [
+        21845,
+        0,
+        1392
+      ],
+      "truthful_reference_count": 21845,
+      "worst_case_uncovered_events_per_metric": [
+        0,
+        0,
+        0
+      ],
+      "zero_probability_design": 0,
+      "zero_probability_funding": 0
+    },
+    {
+      "apparent_reference_count": 27375,
+      "audited_per_metric": [
+        5320,
+        3307,
+        6076
+      ],
+      "denominators": [
+        43690,
+        27375,
+        87382
+      ],
+      "end_bounds2": [
+        [
+          -4404,
+          4228
+        ],
+        [
+          8527,
+          14495
+        ],
+        [
+          0,
+          9880
+        ]
+      ],
+      "fallback_errors_on_paid": 21845,
+      "first_conditional_rejection_post_setup": null,
+      "first_joint_pass_post_setup": null,
+      "first_metric_rejection_post_setup": [
+        null,
+        20385,
+        null
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        662,
+        39
+      ],
+      "paid_audits": 11396,
+      "paid_primary_attempts": 43690,
+      "post_setup_ticks": 131072,
+      "scenario": "false_accept",
+      "seed": 81003,
+      "tally2": [
+        17,
+        11084,
+        1260
+      ],
+      "truthful_reference_count": 21833,
+      "worst_case_uncovered_events_per_metric": [
+        0,
+        0,
+        0
+      ],
+      "zero_probability_design": 0,
+      "zero_probability_funding": 0
+    },
+    {
+      "apparent_reference_count": 21812,
+      "audited_per_metric": [
+        5402,
+        2773,
+        6398
+      ],
+      "denominators": [
+        43690,
+        21812,
+        87382
+      ],
+      "end_bounds2": [
+        [
+          -5212,
+          3420
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          26372,
+          43448
+        ]
+      ],
+      "fallback_errors_on_paid": 21845,
+      "first_conditional_rejection_post_setup": null,
+      "first_joint_pass_post_setup": null,
+      "first_metric_rejection_post_setup": [
+        null,
+        null,
+        6926
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        0,
+        1295
+      ],
+      "paid_audits": 11800,
+      "paid_primary_attempts": 43690,
+      "post_setup_ticks": 131072,
+      "scenario": "silent",
+      "seed": 81004,
+      "tally2": [
+        -159,
+        0,
+        35058
+      ],
+      "truthful_reference_count": 21812,
+      "worst_case_uncovered_events_per_metric": [
+        0,
+        0,
+        0
+      ],
+      "zero_probability_design": 0,
+      "zero_probability_funding": 0
+    },
+    {
+      "apparent_reference_count": 21998,
+      "audited_per_metric": [
+        5506,
+        2809,
+        6018
+      ],
+      "denominators": [
+        43690,
+        21998,
+        87382
+      ],
+      "end_bounds2": [
+        [
+          -4876,
+          3756
+        ],
+        [
+          0,
+          128
+        ],
+        [
+          0,
+          9080
+        ]
+      ],
+      "fallback_errors_on_paid": 22368,
+      "first_conditional_rejection_post_setup": null,
+      "first_joint_pass_post_setup": 42959,
+      "first_metric_rejection_post_setup": [
+        null,
+        null,
+        null
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        0,
+        50
+      ],
+      "paid_audits": 11524,
+      "paid_primary_attempts": 43690,
+      "post_setup_ticks": 131072,
+      "scenario": "adaptive",
+      "seed": 81005,
+      "tally2": [
+        -324,
+        0,
+        1344
+      ],
+      "truthful_reference_count": 21998,
+      "worst_case_uncovered_events_per_metric": [
+        0,
+        0,
+        0
+      ],
+      "zero_probability_design": 0,
+      "zero_probability_funding": 0
+    },
+    {
+      "apparent_reference_count": 21896,
+      "audited_per_metric": [
+        2788,
+        1382,
+        5460
+      ],
+      "denominators": [
+        43690,
+        21896,
+        87382
+      ],
+      "end_bounds2": [
+        [
+          -24829,
+          24829
+        ],
+        [
+          0,
+          21900
+        ],
+        [
+          0,
+          10440
+        ]
+      ],
+      "fallback_errors_on_paid": 21845,
+      "first_conditional_rejection_post_setup": null,
+      "first_joint_pass_post_setup": null,
+      "first_metric_rejection_post_setup": [
+        null,
+        null,
+        null
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        0,
+        49
+      ],
+      "paid_audits": 8248,
+      "paid_primary_attempts": 43690,
+      "post_setup_ticks": 131072,
+      "scenario": "unsupported",
+      "seed": 81006,
+      "tally2": [
+        73,
+        0,
+        1418
+      ],
+      "truthful_reference_count": 21896,
+      "worst_case_uncovered_events_per_metric": [
+        21845,
+        10886,
+        0
+      ],
+      "zero_probability_design": 21845,
+      "zero_probability_funding": 0
+    },
+    {
+      "apparent_reference_count": 5551,
+      "audited_per_metric": [
+        257,
+        126,
+        256
+      ],
+      "denominators": [
+        10922,
+        5551,
+        21846
+      ],
+      "end_bounds2": [
+        [
+          -9697,
+          9825
+        ],
+        [
+          0,
+          9210
+        ],
+        [
+          0,
+          37707
+        ]
+      ],
+      "fallback_errors_on_paid": 5461,
+      "first_conditional_rejection_post_setup": null,
+      "first_joint_pass_post_setup": null,
+      "first_metric_rejection_post_setup": [
+        null,
+        null,
+        null
+      ],
+      "initial_debit": 4,
+      "metric_names": [
+        "shortfall",
+        "false_ref",
+        "silent_first"
+      ],
+      "observed_flagged_defects": [
+        0,
+        0,
+        1
+      ],
+      "paid_audits": 513,
+      "paid_primary_attempts": 10922,
+      "post_setup_ticks": 32768,
+      "scenario": "budget_clipping",
+      "seed": 81007,
+      "tally2": [
+        -51,
+        0,
+        364
+      ],
+      "truthful_reference_count": 5551,
+      "worst_case_uncovered_events_per_metric": [
+        8949,
+        4541,
+        18029
+      ],
+      "zero_probability_design": 0,
+      "zero_probability_funding": 26978
+    }
+  ]
+}
