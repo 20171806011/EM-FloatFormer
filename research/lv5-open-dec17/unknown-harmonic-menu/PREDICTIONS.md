@@ -1,0 +1,3 @@
+- A known nonzero harmonic has one-bit optimum 4/π², independent of its frequency. Uniform 2H phase sectors attain at least this value for all first H harmonics.
+- Conditional complex means of a uniform prior at each adjacent pair of a divisibility chain vanish by exact cyclotomic preimage symmetry. Replacing this by an arbitrary unordered collection of frequencies is not justified.
+- Finite cyclic-grid examples respect Parseval's cell budget once the unpaired Nyquist frequency (if present) is excluded. Entropy bound on a dyadic subsequence holds for all binary grid partitions in the small checked fixture.
