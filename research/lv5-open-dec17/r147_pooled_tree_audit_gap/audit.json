@@ -1,0 +1,8 @@
+{
+  "nonlinear_h2_transcript_weight_checks": 57,
+  "h32_K32_pooled_risk": "1/8",
+  "certified_static_lower": 29052,
+  "explicit_static_upper": 1048579,
+  "explicit_adaptive_upper": 24,
+  "added_common_anchors": 0
+}
