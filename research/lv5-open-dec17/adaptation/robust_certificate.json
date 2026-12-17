@@ -1,0 +1,44 @@
+{
+  "binary_seal": {
+    "deterministic_codes": 4096,
+    "distinct_integer_profiles": 77,
+    "perfect_curve_with_mean_truth_as_service": "0",
+    "risk_half_truth_all_requests": "1/8",
+    "truth_rate_trials": [
+      "0",
+      "1/7",
+      "1/2",
+      "5/7",
+      "1"
+    ]
+  },
+  "forecast": {
+    "all_mode_report_words": 59049,
+    "prefix_interval_checks": 1180980
+  },
+  "selection": {
+    "correlated_receipts": [
+      {
+        "actual_error_units": 512,
+        "attempts": 1024,
+        "fallback_errors": 512,
+        "modeled_error_units": "256",
+        "true_good": 512,
+        "weighted_shortfall": "256"
+      },
+      {
+        "actual_error_units": 0,
+        "attempts": 1024,
+        "fallback_errors": 512,
+        "modeled_error_units": "256",
+        "true_good": 512,
+        "weighted_shortfall": "-256"
+      }
+    ],
+    "success_meter_negative": {
+      "correct_attempts": 10,
+      "meter_claims_spent": 6,
+      "wrong_attempts": 11
+    }
+  }
+}

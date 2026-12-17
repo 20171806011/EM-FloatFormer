@@ -1,0 +1,77 @@
+{
+  "fourier": {
+    "max_list_threshold_one_fourth": 7,
+    "max_list_threshold_one_half": 3,
+    "profiles": 6561
+  },
+  "linear": {
+    "2": {
+      "matrices_or_types": 256,
+      "valid": 54
+    },
+    "3": {
+      "matrices_or_types": 5005,
+      "valid": 952
+    }
+  },
+  "metadata": {
+    "common_late_f0": [
+      0,
+      1,
+      2
+    ],
+    "metadata_bits_exact": 7,
+    "partitions": 90,
+    "target_recoveries": 138240,
+    "truth_bypass_bits_if_not_forbidden": 1
+  },
+  "nonlinear_full_tables": [
+    {
+      "m": 2,
+      "minimal_principal_failure_dimensions": {
+        "2": 1
+      },
+      "normalised_functions_tested": 1
+    },
+    {
+      "m": 3,
+      "minimal_principal_failure_dimensions": {
+        "2": 7,
+        "3": 1
+      },
+      "normalised_functions_tested": 8
+    },
+    {
+      "m": 4,
+      "minimal_principal_failure_dimensions": {
+        "2": 4087,
+        "3": 8,
+        "4": 1
+      },
+      "normalised_functions_tested": 4096
+    }
+  ],
+  "nonlinear_parity_solver": [
+    {
+      "base_pair_clauses": 276,
+      "branch_visits": 29,
+      "m": 5,
+      "result": "unsat",
+      "units": 69
+    },
+    {
+      "base_pair_clauses": 1440,
+      "branch_visits": 483,
+      "m": 6,
+      "result": "unsat",
+      "units": 1231
+    },
+    {
+      "base_pair_clauses": 6672,
+      "branch_visits": 5001,
+      "m": 7,
+      "result": "inconclusive",
+      "units": 19225
+    }
+  ]
+}

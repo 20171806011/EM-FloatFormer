@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Metadata.witness_becomes_guaranteed' depends on axioms: [propext]
+'Metadata.full_flip_collides' depends on axioms: [propext, Quot.sound]
+'Metadata.cycle_is_not_injective' depends on axioms: [propext, Quot.sound]
+'Metadata.toggle_preserved_by_extension' does not depend on any axioms
