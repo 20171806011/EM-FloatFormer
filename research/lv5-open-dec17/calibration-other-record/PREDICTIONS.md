@@ -1,0 +1,3 @@
+- Three paid probes on a two-digit selector cover all four target indices with helper queries but at most three with target-only queries.
+- For three binary selector digits and three total probes, the exact one-label cell cardinalities for two primary bits are 20 (helper-enabled) and 17 (target-only).
+- Any unflagged helper policy that ignores the helper mark cannot use the hit/miss tree proof; under positively probable marked erasures the no-error hard cap returns to the target-only rate.
