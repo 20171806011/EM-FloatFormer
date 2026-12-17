@@ -1,0 +1,10 @@
+'RatePareto.one_label_baseline' does not depend on any axioms
+'RatePareto.separated_time_tri' depends on axioms: [propext]
+'RatePareto.shared_zero_conflict' depends on axioms: [propext]
+'RatePareto.within_class_time_hits_bound' depends on axioms: [propext]
+'RatePareto.two_label_pareto_lower' does not depend on any axioms
+'RatePareto.three_label_pareto_lower' does not depend on any axioms
+'RatePareto.both_two_label_vertices' does not depend on any axioms
+'RatePareto.both_three_label_vertices' does not depend on any axioms
+'RatePareto.four_label_perfect' does not depend on any axioms
+'RatePareto.fixed_head_routing' does not depend on any axioms

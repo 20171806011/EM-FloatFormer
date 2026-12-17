@@ -1,0 +1,12 @@
+'UnknownCalibration.fast_wrong_bound' does not depend on any axioms
+'UnknownCalibration.slow_penalty_bound' does not depend on any axioms
+'UnknownCalibration.controlled_alias' depends on axioms: [propext]
+'UnknownCalibration.right_residue' depends on axioms: [propext]
+'UnknownCalibration.antipodal_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnknownCalibration.posterior_failure' depends on axioms: [propext, Quot.sound]
+'UnknownCalibration.posterior_monotone' depends on axioms: [propext, Quot.sound]
+'UnknownCalibration.bsc_single_domination' does not depend on any axioms
+'UnknownCalibration.bsc_tape_domination' depends on axioms: [propext]
+'UnknownCalibration.active_allocation_bound' depends on axioms: [propext, Quot.sound]
+'UnknownCalibration.fixed_allocation_bound' depends on axioms: [propext, Quot.sound]
+'UnknownCalibration.world_alias' depends on axioms: [propext, Quot.sound]

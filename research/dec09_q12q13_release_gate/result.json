@@ -1,0 +1,504 @@
+{
+  "brams": {
+    "arms": {
+      "history": {
+        "aggregate_coverage_pass": false,
+        "counts": {
+          "cases": 32,
+          "complete_responses": 21,
+          "detector_exact": 10,
+          "detector_state_mismatch": 11,
+          "explicit_abstention": 0,
+          "external_exact": 4,
+          "external_targets": 32,
+          "invalid_fields": 11,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "external_truth_mismatch"
+        ],
+        "external_kind": "digital_planting",
+        "external_release": "FAIL",
+        "external_truth_track": "FAIL",
+        "group_coverage_below_floor": [],
+        "group_kind": "source_recording",
+        "groups": {
+          "16-BEGENT": {
+            "complete_responses": 5,
+            "intended": 8
+          },
+          "16-BEHASS": {
+            "complete_responses": 6,
+            "intended": 8
+          },
+          "17-BEGENT": {
+            "complete_responses": 6,
+            "intended": 8
+          },
+          "17-BEHASS": {
+            "complete_responses": 4,
+            "intended": 8
+          }
+        },
+        "state_blockers": [
+          "response_integrity",
+          "detector_state",
+          "aggregate_coverage"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      },
+      "snapshot": {
+        "aggregate_coverage_pass": false,
+        "counts": {
+          "cases": 32,
+          "complete_responses": 12,
+          "detector_exact": 12,
+          "detector_state_mismatch": 0,
+          "explicit_abstention": 0,
+          "external_exact": 10,
+          "external_targets": 32,
+          "invalid_fields": 20,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "external_truth_mismatch"
+        ],
+        "external_kind": "digital_planting",
+        "external_release": "FAIL",
+        "external_truth_track": "FAIL",
+        "group_coverage_below_floor": [
+          "17-BEHASS"
+        ],
+        "group_kind": "source_recording",
+        "groups": {
+          "16-BEGENT": {
+            "complete_responses": 4,
+            "intended": 8
+          },
+          "16-BEHASS": {
+            "complete_responses": 4,
+            "intended": 8
+          },
+          "17-BEGENT": {
+            "complete_responses": 4,
+            "intended": 8
+          },
+          "17-BEHASS": {
+            "complete_responses": 0,
+            "intended": 8
+          }
+        },
+        "state_blockers": [
+          "response_integrity",
+          "aggregate_coverage",
+          "group_coverage"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      }
+    },
+    "controls": {
+      "exact_detector_control": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 32,
+          "complete_responses": 32,
+          "detector_exact": 32,
+          "detector_state_mismatch": 0,
+          "explicit_abstention": 0,
+          "external_exact": 18,
+          "external_targets": 32,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "external_truth_mismatch"
+        ],
+        "external_kind": "digital_planting",
+        "external_release": "FAIL",
+        "external_truth_track": "FAIL",
+        "group_coverage_below_floor": [],
+        "group_kind": "source_recording",
+        "groups": {
+          "16-BEGENT": {
+            "complete_responses": 8,
+            "intended": 8
+          },
+          "16-BEHASS": {
+            "complete_responses": 8,
+            "intended": 8
+          },
+          "17-BEGENT": {
+            "complete_responses": 8,
+            "intended": 8
+          },
+          "17-BEHASS": {
+            "complete_responses": 8,
+            "intended": 8
+          }
+        },
+        "state_blockers": [],
+        "state_release": "PASS",
+        "unmanifested_cases": []
+      },
+      "group_blackout_control": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 32,
+          "complete_responses": 24,
+          "detector_exact": 24,
+          "detector_state_mismatch": 0,
+          "explicit_abstention": 8,
+          "external_exact": 10,
+          "external_targets": 32,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "external_truth_mismatch"
+        ],
+        "external_kind": "digital_planting",
+        "external_release": "FAIL",
+        "external_truth_track": "FAIL",
+        "group_coverage_below_floor": [
+          "16-BEGENT"
+        ],
+        "group_kind": "source_recording",
+        "groups": {
+          "16-BEGENT": {
+            "complete_responses": 0,
+            "intended": 8
+          },
+          "16-BEHASS": {
+            "complete_responses": 8,
+            "intended": 8
+          },
+          "17-BEGENT": {
+            "complete_responses": 8,
+            "intended": 8
+          },
+          "17-BEHASS": {
+            "complete_responses": 8,
+            "intended": 8
+          }
+        },
+        "state_blockers": [
+          "group_coverage"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      },
+      "missing_control": {
+        "case": "16-BEGENT/00->01/Second",
+        "issue": {
+          "type": "missing_response"
+        }
+      },
+      "omission_control": {
+        "case": "16-BEGENT/00->01/Second",
+        "issue": {
+          "omitted_updates": [
+            "Second"
+          ],
+          "redundant_delta_fields": [],
+          "type": "detector_state_mismatch",
+          "unauthorized_rewrites": [],
+          "wrong": [
+            "Second"
+          ]
+        }
+      }
+    },
+    "join": {
+      "available_required_outputs": 78,
+      "full_archive_unique": 78,
+      "missing_unique": 0,
+      "required_unique_outputs": 78
+    }
+  },
+  "pinned_sources": {
+    "brams-fixtures.json": {
+      "path": "34cfb6f11b08920fceaf97eaf9bddfbc72f393dd/research/dec09_brams_typed_revision/fixtures.json",
+      "sha256": "ec1dad3d44c9dfc9de2213e7e628e33bf29675466fad2202c6300bc71404ac17"
+    },
+    "brams-outputs.jsonl": {
+      "path": "34cfb6f11b08920fceaf97eaf9bddfbc72f393dd/research/dec09_brams_typed_revision/outputs.jsonl",
+      "sha256": "29162a80ab5988f0fd46aa22684f04c290e1ade954519e7eb9a879e459ecbb86"
+    },
+    "host-greedy.jsonl": {
+      "path": "25539eb39a8142f953b6f9fec0c0f1054fee12b8/research/dec09_frozen_host_emission/greedy_raw.jsonl",
+      "sha256": "65bda751774e9322e66f05cb4b87fabeb571db022a39a04865a2f58976c9f5bc"
+    },
+    "host-inputs.json": {
+      "path": "25539eb39a8142f953b6f9fec0c0f1054fee12b8/research/dec09_frozen_host_emission/inputs.json",
+      "sha256": "1279b9e8345e2d5e4522959dd05fd2a5e19ff63924ca6abc20e46f1aed21a883"
+    }
+  },
+  "synthetic": {
+    "arms": {
+      "history": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 16,
+          "complete_responses": 16,
+          "detector_exact": 4,
+          "detector_state_mismatch": 12,
+          "explicit_abstention": 0,
+          "external_exact": 0,
+          "external_targets": 0,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "independent_external_truth_unavailable"
+        ],
+        "external_kind": null,
+        "external_release": "BLOCKED",
+        "external_truth_track": "BLOCKED",
+        "group_coverage_below_floor": [],
+        "group_kind": "scripted_initial_state_family",
+        "groups": {
+          "AA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "AB": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BB": {
+            "complete_responses": 4,
+            "intended": 4
+          }
+        },
+        "state_blockers": [
+          "detector_state"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      },
+      "routed": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 16,
+          "complete_responses": 16,
+          "detector_exact": 4,
+          "detector_state_mismatch": 12,
+          "explicit_abstention": 0,
+          "external_exact": 0,
+          "external_targets": 0,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "independent_external_truth_unavailable"
+        ],
+        "external_kind": null,
+        "external_release": "BLOCKED",
+        "external_truth_track": "BLOCKED",
+        "group_coverage_below_floor": [],
+        "group_kind": "scripted_initial_state_family",
+        "groups": {
+          "AA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "AB": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BB": {
+            "complete_responses": 4,
+            "intended": 4
+          }
+        },
+        "state_blockers": [
+          "detector_state"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      },
+      "snapshot": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 16,
+          "complete_responses": 16,
+          "detector_exact": 0,
+          "detector_state_mismatch": 16,
+          "explicit_abstention": 0,
+          "external_exact": 0,
+          "external_targets": 0,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "independent_external_truth_unavailable"
+        ],
+        "external_kind": null,
+        "external_release": "BLOCKED",
+        "external_truth_track": "BLOCKED",
+        "group_coverage_below_floor": [],
+        "group_kind": "scripted_initial_state_family",
+        "groups": {
+          "AA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "AB": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BB": {
+            "complete_responses": 4,
+            "intended": 4
+          }
+        },
+        "state_blockers": [
+          "detector_state"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      }
+    },
+    "controls": {
+      "exact_detector_control": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 16,
+          "complete_responses": 16,
+          "detector_exact": 16,
+          "detector_state_mismatch": 0,
+          "explicit_abstention": 0,
+          "external_exact": 0,
+          "external_targets": 0,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "independent_external_truth_unavailable"
+        ],
+        "external_kind": null,
+        "external_release": "BLOCKED",
+        "external_truth_track": "BLOCKED",
+        "group_coverage_below_floor": [],
+        "group_kind": "scripted_initial_state_family",
+        "groups": {
+          "AA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "AB": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BB": {
+            "complete_responses": 4,
+            "intended": 4
+          }
+        },
+        "state_blockers": [],
+        "state_release": "PASS",
+        "unmanifested_cases": []
+      },
+      "group_blackout_control": {
+        "aggregate_coverage_pass": true,
+        "counts": {
+          "cases": 16,
+          "complete_responses": 12,
+          "detector_exact": 12,
+          "detector_state_mismatch": 0,
+          "explicit_abstention": 4,
+          "external_exact": 0,
+          "external_targets": 0,
+          "invalid_fields": 0,
+          "invalid_packet": 0,
+          "missing_response": 0
+        },
+        "external_blockers": [
+          "independent_external_truth_unavailable"
+        ],
+        "external_kind": null,
+        "external_release": "BLOCKED",
+        "external_truth_track": "BLOCKED",
+        "group_coverage_below_floor": [
+          "AA"
+        ],
+        "group_kind": "scripted_initial_state_family",
+        "groups": {
+          "AA": {
+            "complete_responses": 0,
+            "intended": 4
+          },
+          "AB": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BA": {
+            "complete_responses": 4,
+            "intended": 4
+          },
+          "BB": {
+            "complete_responses": 4,
+            "intended": 4
+          }
+        },
+        "state_blockers": [
+          "group_coverage"
+        ],
+        "state_release": "FAIL",
+        "unmanifested_cases": []
+      },
+      "missing_control": {
+        "case": "AA-Lark-B",
+        "issue": {
+          "type": "missing_response"
+        }
+      },
+      "omission_control": {
+        "case": "AA-Lark-B",
+        "issue": {
+          "omitted_updates": [
+            "Lark"
+          ],
+          "redundant_delta_fields": [],
+          "type": "detector_state_mismatch",
+          "unauthorized_rewrites": [],
+          "wrong": [
+            "Lark"
+          ]
+        }
+      }
+    },
+    "join": {
+      "available_required_outputs": 44,
+      "full_archive_unique": 44,
+      "missing_unique": 0,
+      "required_unique_outputs": 44
+    }
+  }
+}

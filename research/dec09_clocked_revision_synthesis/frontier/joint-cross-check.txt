@@ -1,0 +1,1 @@
+Joint cross-check: held_view's 24 crossed receipt cells, alias branch, stale/mismatch and exact high-tier interval agree.

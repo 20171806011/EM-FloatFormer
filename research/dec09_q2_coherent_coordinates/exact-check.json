@@ -1,0 +1,116 @@
+{
+  "isolated_window_step": {
+    "signal_bytes_identical_between_hypotheses": true,
+    "with_trusted_reference_shared_jump_turns": "0",
+    "with_trusted_reference_signal_only_jump_turns": "1/4"
+  },
+  "one_known_tone_clock_worlds": {
+    "fields": [
+      "actual_Fs_Hz",
+      "actual_LO_Hz",
+      "actual_target_Hz"
+    ],
+    "joint_IQ_of_ref100_and_target_byte_identical": true,
+    "ref300_breaks_the_equivalence": true,
+    "values": [
+      [
+        1000,
+        0,
+        200
+      ],
+      [
+        1200,
+        -20,
+        220
+      ]
+    ]
+  },
+  "records": {
+    "actual_faster_sampling_correct_clock": {
+      "corrected_boundary_jump_turns": "0",
+      "elapsed_index0_to_4_s": "2/625",
+      "exact_phase_amplitude_signature": "119b779c6e7c84552c4b1c87524d8fc86924c6a5cc18f800489b1b7ebd7fa3c4",
+      "first_declared_Hz": "125",
+      "first_intra_cycles_per_sample": "1/10",
+      "first_phase_turns": "0",
+      "mean_power": 1,
+      "second_intra_cycles_per_sample": "1/10"
+    },
+    "actual_faster_sampling_wrong_nominal_clock": {
+      "corrected_boundary_jump_turns": "0",
+      "elapsed_index0_to_4_s": "1/250",
+      "exact_phase_amplitude_signature": "119b779c6e7c84552c4b1c87524d8fc86924c6a5cc18f800489b1b7ebd7fa3c4",
+      "first_declared_Hz": "100",
+      "first_intra_cycles_per_sample": "1/10",
+      "first_phase_turns": "0",
+      "mean_power": 1,
+      "second_intra_cycles_per_sample": "1/10"
+    },
+    "base": {
+      "corrected_boundary_jump_turns": "0",
+      "elapsed_index0_to_4_s": "1/250",
+      "exact_phase_amplitude_signature": "b2393802b6c157b56fe4cf841c7ca158be72cc029e8658fc1e03ee6f24621f99",
+      "first_declared_Hz": "125",
+      "first_intra_cycles_per_sample": "1/8",
+      "first_phase_turns": "0",
+      "mean_power": 1,
+      "second_intra_cycles_per_sample": "1/8"
+    },
+    "global_phase": {
+      "corrected_boundary_jump_turns": "0",
+      "elapsed_index0_to_4_s": "1/250",
+      "exact_phase_amplitude_signature": "3608850d4b7931e7ecffc129b179057dc3b4fcd770678dab421ce7daf33adeb0",
+      "first_declared_Hz": "125",
+      "first_intra_cycles_per_sample": "1/8",
+      "first_phase_turns": "1/4",
+      "mean_power": 1,
+      "second_intra_cycles_per_sample": "1/8"
+    },
+    "local_phase_step": {
+      "corrected_boundary_jump_turns": "1/4",
+      "elapsed_index0_to_4_s": "1/250",
+      "exact_phase_amplitude_signature": "9e7831faa20666869487c860ecab1e66c82e2ea81b2476a5ee6ac8f96186589e",
+      "first_declared_Hz": "125",
+      "first_intra_cycles_per_sample": "1/8",
+      "first_phase_turns": "0",
+      "mean_power": 1,
+      "second_intra_cycles_per_sample": "1/8"
+    },
+    "metadata_only_double_clock": {
+      "corrected_boundary_jump_turns": "0",
+      "elapsed_index0_to_4_s": "1/500",
+      "exact_phase_amplitude_signature": "b2393802b6c157b56fe4cf841c7ca158be72cc029e8658fc1e03ee6f24621f99",
+      "first_declared_Hz": "250",
+      "first_intra_cycles_per_sample": "1/8",
+      "first_phase_turns": "0",
+      "mean_power": 1,
+      "second_intra_cycles_per_sample": "1/8"
+    },
+    "uniform_gain2": {
+      "corrected_boundary_jump_turns": "0",
+      "elapsed_index0_to_4_s": "1/250",
+      "exact_phase_amplitude_signature": "45c8373609a47d9bd6323eedbc98832fea77f6813d6b68d2e51e3c06bed8935e",
+      "first_declared_Hz": "125",
+      "first_intra_cycles_per_sample": "1/8",
+      "first_phase_turns": "0",
+      "mean_power": 4,
+      "second_intra_cycles_per_sample": "1/8"
+    }
+  },
+  "two_tone_clock_receipts": {
+    "could_have_zero_spacing": {
+      "sample_rate_hz": [
+        "40000/3",
+        null
+      ],
+      "status": "unbounded_above"
+    },
+    "well_separated": {
+      "sample_rate_hz": [
+        "20000/21",
+        "20000/19"
+      ],
+      "status": "bounded_rate"
+    }
+  }
+}

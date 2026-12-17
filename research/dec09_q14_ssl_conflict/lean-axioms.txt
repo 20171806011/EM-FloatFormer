@@ -1,0 +1,9 @@
+'SSLConflict.complete_table' does not depend on any axioms
+'SSLConflict.masked_optimum' does not depend on any axioms
+'SSLConflict.cross_optimum' does not depend on any axioms
+'SSLConflict.task_separation' does not depend on any axioms
+'SSLConflict.gains_table' depends on axioms: [propext]
+'SSLConflict.mixed_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SSLConflict.tone_energy' depends on axioms: [propext, Quot.sound]
+'SSLConflict.coherent_held' does not depend on any axioms
+'SSLConflict.parity_robust_optimum' depends on axioms: [propext]

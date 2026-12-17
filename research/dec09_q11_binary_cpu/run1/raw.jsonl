@@ -1,0 +1,10 @@
+{"arm":"intact","case_id":"intact-q11_236d8f2213cb","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":514,"total_tokens":516}}
+{"arm":"intact","case_id":"intact-q11_3508a2d646b5","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":511,"total_tokens":513}}
+{"arm":"format","case_id":"format-LO","finish_reason":"stop","raw_output":"LO","usage":{"completion_tokens":2,"prompt_tokens":132,"total_tokens":134}}
+{"arm":"intact","case_id":"intact-q11_b6cdb527b10e","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":511,"total_tokens":513}}
+{"arm":"format","case_id":"format-HI","finish_reason":"stop","raw_output":"LO","usage":{"completion_tokens":2,"prompt_tokens":132,"total_tokens":134}}
+{"arm":"intact","case_id":"intact-q11_bdd2134500fb","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":511,"total_tokens":513}}
+{"arm":"intact","case_id":"intact-q11_53c7d6b7ad3f","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":511,"total_tokens":513}}
+{"arm":"intact","case_id":"intact-q11_896fdfbc613c","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":514,"total_tokens":516}}
+{"arm":"intact","case_id":"intact-q11_1fbad890f079","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":514,"total_tokens":516}}
+{"arm":"intact","case_id":"intact-q11_7a4e78d9d138","finish_reason":"stop","raw_output":"HI","usage":{"completion_tokens":2,"prompt_tokens":514,"total_tokens":516}}

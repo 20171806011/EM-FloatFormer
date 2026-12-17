@@ -1,0 +1,7 @@
+'CurvatureCertificate.tent4' depends on axioms: [propext, Quot.sound]
+'CurvatureCertificate.midpointLower4' depends on axioms: [propext, Quot.sound]
+'CurvatureCertificate.midpointUpperWithThird4' depends on axioms: [propext, Quot.sound]
+'CurvatureCertificate.noisyMidpointInterval4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvatureCertificate.bothIntervalEndpointsAttained' does not depend on any axioms
+'CurvatureCertificate.sameAnchorsCanBeUnsafe' does not depend on any axioms
+'CurvatureCertificate.bracketDoesNotCertifyExtrapolation' does not depend on any axioms

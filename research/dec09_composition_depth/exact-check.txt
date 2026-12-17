@@ -1,0 +1,4 @@
+M=9 (depth, distinct addressed modes, signatures, minimum bits): [(0, 1, 2, 1), (1, 2, 4, 2), (2, 4, 16, 4), (3, 8, 256, 8), (4, 9, 512, 9), (5, 9, 512, 9), (6, 9, 512, 9)]
+65,024 spectral query comparisons across all 512 independent sign states; all 4,096 streamed parity-subselection decodes agree at depth 3.
+46,850 modular DFT coefficient identities, M odd 3..51; both spectral transforms are permutations.
+25,550 address words across 50 odd mode counts and depths 0..8.

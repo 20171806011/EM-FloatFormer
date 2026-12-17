@@ -1,0 +1,7 @@
+'SelectiveRevision.sharedXorCancels' does not depend on any axioms
+'SelectiveRevision.preserveOld' depends on axioms: [propext, Quot.sound]
+'SelectiveRevision.remapNewEq' depends on axioms: [propext]
+'SelectiveRevision.newlyLinkedExactlyCross' depends on axioms: [propext, Quot.sound]
+'SelectiveRevision.learnedParity' depends on axioms: [propext, Quot.sound]
+'SelectiveRevision.oldAndNewMarginalsUnchanged' does not depend on any axioms
+'SelectiveRevision.sameMarginalsDifferentRequiredRevision' does not depend on any axioms

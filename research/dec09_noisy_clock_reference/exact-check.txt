@@ -1,0 +1,4 @@
+Geometry: 390,852 symmetry-reduced input/parameter cases; 147,361 nonempty feasible sets; 404 exact radius-e parameter cases, 6 exact radius-2e boundary cases.
+Direct communication oracle: 10,032 old partitions across 24 parameter settings (M=5,6,7); unrestricted bridge-message unions solved by exact minimum set cover.
+Boundary example M=6,e=f=1,q=3,r=2; minimum D at C=1..6: ['impossible', 'impossible', 'impossible', 6, 6, 2]
+256 ticks, target ±4: e=0 minimum splits [(5, 7), (6, 6), (7, 5)] ; e=1 minimum splits [(6, 6)]

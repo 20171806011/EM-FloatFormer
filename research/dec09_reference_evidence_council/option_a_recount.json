@@ -1,0 +1,91 @@
+{
+  "sha256": "ea204cbfb635498696fe0c95cface9d6bb281245f1d06a673ff7e3d997b568d4",
+  "records": {
+    "opt_a_eval": {
+      "amplitude_ordering": {
+        "both": 0,
+        "min_other_rows": 11,
+        "max_other_rows": 12,
+        "identical_rounded_raw": 275,
+        "opposite_pred": 0
+      },
+      "open_signed_frequency": {
+        "both": 396,
+        "min_other_rows": 13,
+        "max_other_rows": 14,
+        "both_sign": 512,
+        "templates": {
+          "opt_a_opt_a_eval_freq_nv_2304": [
+            85,
+            128
+          ],
+          "opt_a_opt_a_eval_freq_nv_3840": [
+            107,
+            128
+          ],
+          "opt_a_opt_a_eval_freq_nv_5632": [
+            97,
+            128
+          ],
+          "opt_a_opt_a_eval_freq_nv_7680": [
+            107,
+            128
+          ]
+        }
+      },
+      "onset_and_offset": {
+        "both": 0,
+        "min_other_rows": 15,
+        "max_other_rows": 16
+      },
+      "continuous_c5_phase": {
+        "both": 0,
+        "min_other_rows": 13,
+        "max_other_rows": 14
+      }
+    },
+    "opt_a_heldout_tpl": {
+      "amplitude_ordering": {
+        "both": 0,
+        "min_other_rows": 11,
+        "max_other_rows": 12,
+        "identical_rounded_raw": 244,
+        "opposite_pred": 0
+      },
+      "open_signed_frequency": {
+        "both": 360,
+        "min_other_rows": 13,
+        "max_other_rows": 14,
+        "both_sign": 512,
+        "templates": {
+          "opt_a_opt_a_heldout_tpl_freq_nv_1536": [
+            85,
+            128
+          ],
+          "opt_a_opt_a_heldout_tpl_freq_nv_3072": [
+            74,
+            128
+          ],
+          "opt_a_opt_a_heldout_tpl_freq_nv_4608": [
+            105,
+            128
+          ],
+          "opt_a_opt_a_heldout_tpl_freq_nv_6656": [
+            96,
+            128
+          ]
+        }
+      },
+      "onset_and_offset": {
+        "both": 0,
+        "min_other_rows": 15,
+        "max_other_rows": 16
+      },
+      "continuous_c5_phase": {
+        "both": 0,
+        "min_other_rows": 13,
+        "max_other_rows": 14
+      }
+    }
+  }
+}

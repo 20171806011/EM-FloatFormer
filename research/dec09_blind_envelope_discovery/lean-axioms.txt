@@ -1,0 +1,8 @@
+'BlindEnvelope.weighted_alert_total' depends on axioms: [propext, Quot.sound]
+'BlindEnvelope.min_alert_bound' depends on axioms: [propext, Quot.sound]
+'BlindEnvelope.envelope_likelihood_bound' does not depend on any axioms
+'BlindEnvelope.envelope_count_orders_mixture' depends on axioms: [propext, Quot.sound]
+'BlindEnvelope.global_test_cutoff' does not depend on any axioms
+'BlindEnvelope.global_power_strict_range' does not depend on any axioms
+'BlindEnvelope.causal_hazard_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindEnvelope.exact_numerical_gap' does not depend on any axioms

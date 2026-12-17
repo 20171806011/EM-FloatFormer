@@ -1,0 +1,8 @@
+'CrossedFactors.rectangleTelescopes' depends on axioms: [propext, Quot.sound]
+'CrossedFactors.pathSaturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossedFactors.anyRouteUpper' depends on axioms: [propext, Quot.sound]
+'CrossedFactors.twoSidedRectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossedFactors.rectangleEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossedFactors.disjointIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossedFactors.rejectAllAnchorReadings' depends on axioms: [propext, Quot.sound]
+'CrossedFactors.middleUnanchored' depends on axioms: [propext, Classical.choice, Quot.sound]

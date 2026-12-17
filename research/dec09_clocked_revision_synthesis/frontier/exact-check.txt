@@ -1,0 +1,9 @@
+All 15 old partitions checked: independent worlds 16, shared-support worlds 6.
+independent aligned, soft labels 4
+independent aligned, hard labels impossible
+independent remote B, soft labels impossible
+certified shared change remote B, soft labels 2
+certified shared change remote B, hard labels impossible
+One-ref alias: cycles (1/10,1/5) in both worlds; second reference 3/10 vs 4/15.
+Exact bounded-clock intervals (Fs,true Hz): {(1000, 200): ['198', '202'], (1000, 220): ['218', '222'], (1200, 200): ['988/5', '1012/5'], (1200, 220): ['1088/5', '1112/5']}
+Same 1/4 single-read marginal: q=7 iid error 289/4096 ; persistent floor 1/8 > 1/10.

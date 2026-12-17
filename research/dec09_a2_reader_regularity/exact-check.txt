@@ -1,0 +1,5 @@
+2304 exact slope/curvature mesh intervals; 74052 rational plateau-shift checks
+138240 signed residue identities
+81000 original continuous-state/guard evaluations across 36 scale-grid settings
+243000 supported translation endpoints; smallest tested normalized quarter-period slack ~ 0.024963
+all diagnostics passed (rational and Decimal; no inference, no measurements)

@@ -1,0 +1,13 @@
+'CompositionDepth.no_new_split' does not depend on any axioms
+'CompositionDepth.nonexpansive_words' does not depend on any axioms
+'CompositionDepth.digit_le' does not depend on any axioms
+'CompositionDepth.address_bound' depends on axioms: [propext, Quot.sound]
+'CompositionDepth.realize_address' depends on axioms: [propext, Quot.sound]
+'CompositionDepth.reduce_inner_mod' depends on axioms: [propext]
+'CompositionDepth.pull_at_zero' depends on axioms: [propext]
+'CompositionDepth.reach_small' depends on axioms: [propext, Quot.sound]
+'CompositionDepth.emitted_coordinate' depends on axioms: [propext]
+'CompositionDepth.odd_has_inverse' depends on axioms: [propext, Quot.sound]
+'CompositionDepth.disjoint_fixed_tolerance' depends on axioms: [propext, Quot.sound]
+'CompositionDepth.closure_propagates' does not depend on any axioms
+'CompositionDepth.nine_mode_depths' does not depend on any axioms

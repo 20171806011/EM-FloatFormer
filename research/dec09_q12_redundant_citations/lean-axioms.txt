@@ -1,0 +1,9 @@
+'RedundantWaveformEvidence.oracleShowsRedundancy' does not depend on any axioms
+'RedundantWaveformEvidence.singlesDoNotSeparate' does not depend on any axioms
+'RedundantWaveformEvidence.jointSeparates' does not depend on any axioms
+'RedundantWaveformEvidence.flipAnyCellDisproves' depends on axioms: [propext]
+'RedundantWaveformEvidence.answerCannotReadPriority' does not depend on any axioms
+'RedundantWaveformEvidence.differentWitnessAtIdenticalBase' does not depend on any axioms
+'RedundantWaveformEvidence.exactMatchedControls' depends on axioms: [propext]
+'RedundantWaveformEvidence.waveformTruthTable' depends on axioms: [propext]
+'RedundantWaveformEvidence.shamTargetsSame' depends on axioms: [propext]

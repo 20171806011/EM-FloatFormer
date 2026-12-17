@@ -1,0 +1,151 @@
+{
+  "intact": {
+    "correct": 4,
+    "invalid": 0,
+    "rows": 8,
+    "valid": 8,
+    "wrong_if_valid": 4
+  },
+  "intact_cells": [
+    {
+      "N": 0,
+      "P": 0,
+      "S": 0,
+      "arm": "intact",
+      "case_id": "intact-q11_3508a2d646b5",
+      "expected": 0,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 0,
+      "P": 0,
+      "S": 1,
+      "arm": "intact",
+      "case_id": "intact-q11_896fdfbc613c",
+      "expected": 0,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 1,
+      "P": 0,
+      "S": 0,
+      "arm": "intact",
+      "case_id": "intact-q11_53c7d6b7ad3f",
+      "expected": 0,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 1,
+      "P": 0,
+      "S": 1,
+      "arm": "intact",
+      "case_id": "intact-q11_7a4e78d9d138",
+      "expected": 0,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 0,
+      "P": 1,
+      "S": 0,
+      "arm": "intact",
+      "case_id": "intact-q11_bdd2134500fb",
+      "expected": 1,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 0,
+      "P": 1,
+      "S": 1,
+      "arm": "intact",
+      "case_id": "intact-q11_1fbad890f079",
+      "expected": 1,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 1,
+      "P": 1,
+      "S": 0,
+      "arm": "intact",
+      "case_id": "intact-q11_b6cdb527b10e",
+      "expected": 1,
+      "prediction": 1,
+      "raw_output": "HI"
+    },
+    {
+      "N": 1,
+      "P": 1,
+      "S": 1,
+      "arm": "intact",
+      "case_id": "intact-q11_236d8f2213cb",
+      "expected": 1,
+      "prediction": 1,
+      "raw_output": "HI"
+    }
+  ],
+  "intact_pairs": {
+    "N": {
+      "1->1": 4
+    },
+    "P": {
+      "1->1": 4
+    },
+    "S_bundle": {
+      "1->1": 4
+    }
+  },
+  "oracle_pairs": {
+    "N": {
+      "0->0": 2,
+      "1->1": 2
+    },
+    "P": {
+      "0->1": 4
+    },
+    "S_bundle": {
+      "0->0": 2,
+      "1->1": 2
+    }
+  },
+  "positive_control_cells": [
+    {
+      "arm": "format",
+      "case_id": "format-LO",
+      "expected": 0,
+      "prediction": 0,
+      "raw_output": "LO"
+    },
+    {
+      "arm": "format",
+      "case_id": "format-HI",
+      "expected": 1,
+      "prediction": 0,
+      "raw_output": "LO"
+    }
+  ],
+  "status_proxy_pairs": {
+    "N": {
+      "0->0": 2,
+      "1->1": 2
+    },
+    "P": {
+      "0->0": 2,
+      "1->1": 2
+    },
+    "S_bundle": {
+      "0->1": 4
+    }
+  },
+  "supplied_answer": {
+    "correct": 1,
+    "invalid": 0,
+    "rows": 2,
+    "valid": 2,
+    "wrong_if_valid": 1
+  }
+}

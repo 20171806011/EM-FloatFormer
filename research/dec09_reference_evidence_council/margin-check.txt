@@ -1,0 +1,13 @@
+PASS: 125 parameter triples; 37597 old-vector instances; both maps and exact range counts.
+PASS: all unsaturated at-most-s restrictions, including ties, s=0 and s=m-1.
+m=32 B=255 h=0: 5 bits
+m=32 B=255 h=1: 36 bits
+m=32 B=255 h=2: 55 bits
+m=32 B=255 h=7: 98 bits
+m=32 B=255 h=254: 253 bits
+m=32 B=255 h=255: 253 bits
+m=32 B=255 h=256: 253 bits
+m=32 B=255 h=1 at most 0 challengers: 5 bits
+m=32 B=255 h=1 at most 1 challengers: 10 bits
+m=32 B=255 h=1 at most 2 challengers: 14 bits
+m=32 B=255 h=1 at most 31 challengers: 36 bits

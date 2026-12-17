@@ -1,0 +1,6 @@
+'CircularBridge.uniqueLift' depends on axioms: [propext, Quot.sound]
+'CircularBridge.endpointSlopeNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularBridge.rightExtrapolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularBridge.sharpRightWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularBridge.wideAlias' does not depend on any axioms
+'CircularBridge.adjacentUpperForCase' depends on axioms: [propext, Classical.choice, Quot.sound]

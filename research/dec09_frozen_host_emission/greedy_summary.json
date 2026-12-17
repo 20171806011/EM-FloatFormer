@@ -1,0 +1,20 @@
+{
+  "history": {
+    "exact_fields": 16,
+    "exact_joint": 4,
+    "invalid_fields": 0,
+    "unequal_joint": 0
+  },
+  "routed": {
+    "exact_fields": 16,
+    "exact_joint": 4,
+    "invalid_fields": 0,
+    "unequal_joint": 0
+  },
+  "snapshot": {
+    "exact_fields": 16,
+    "exact_joint": 0,
+    "invalid_fields": 0,
+    "unequal_joint": 0
+  }
+}

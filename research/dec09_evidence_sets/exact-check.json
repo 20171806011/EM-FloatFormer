@@ -1,0 +1,99 @@
+{
+  "adversarial_flip_decodes": 2393,
+  "all_positive_two_unasked_pool_certificates": 2170,
+  "dense_alias_worlds": 516,
+  "dummy_impossibility_packets_checked": 2106,
+  "dummy_recovery_worlds": 1032,
+  "example": {
+    "mandatory_distinct_slots": 3,
+    "minimum_authentic_neutral_slots_for_unrestricted_noiseless_recovery": 2,
+    "noiseless_adaptive_minimax": 219,
+    "one_wrong_report_adaptive_lower_only": 438,
+    "one_wrong_report_nonadaptive_optimum": 439,
+    "promised_at_least_b_inactive_families": 4017,
+    "real_slots": 12,
+    "same_promised_family_with_authenticated_neutral_slots_noiseless_optimum": 12
+  },
+  "noiseless_decodes_after_skip_cases": 11505,
+  "robust_pair_distances_checked": 9720,
+  "scope": "exact finite one-bit pool oracle, not physical receiver measurement",
+  "small_noiseless_minimax": [
+    {
+      "b": 2,
+      "minimax_noiseless": 2,
+      "n": 3
+    },
+    {
+      "b": 2,
+      "minimax_noiseless": 5,
+      "n": 4
+    },
+    {
+      "b": 3,
+      "minimax_noiseless": 3,
+      "n": 4
+    },
+    {
+      "b": 2,
+      "minimax_noiseless": 9,
+      "n": 5
+    },
+    {
+      "b": 3,
+      "minimax_noiseless": 9,
+      "n": 5
+    },
+    {
+      "b": 4,
+      "minimax_noiseless": 4,
+      "n": 5
+    },
+    {
+      "b": 2,
+      "minimax_noiseless": 14,
+      "n": 6
+    },
+    {
+      "b": 3,
+      "minimax_noiseless": 19,
+      "n": 6
+    },
+    {
+      "b": 4,
+      "minimax_noiseless": 14,
+      "n": 6
+    },
+    {
+      "b": 5,
+      "minimax_noiseless": 5,
+      "n": 6
+    },
+    {
+      "b": 2,
+      "minimax_noiseless": 20,
+      "n": 7
+    },
+    {
+      "b": 3,
+      "minimax_noiseless": 34,
+      "n": 7
+    },
+    {
+      "b": 4,
+      "minimax_noiseless": 34,
+      "n": 7
+    },
+    {
+      "b": 5,
+      "minimax_noiseless": 20,
+      "n": 7
+    },
+    {
+      "b": 6,
+      "minimax_noiseless": 6,
+      "n": 7
+    }
+  ],
+  "small_nonadaptive_repetition_allocations": 10744,
+  "unrestricted_three_witness_mask_menus": 256
+}

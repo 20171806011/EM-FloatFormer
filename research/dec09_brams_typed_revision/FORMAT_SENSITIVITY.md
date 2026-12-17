@@ -1,0 +1,5 @@
+# Post-hoc check: are these just format errors?
+
+Run `python -B format_sensitivity.py . | cmp - format-sensitivity.json` from the published folder. This is an independent re-score of the archived prompts and generations, not a second model fit or a change to the locked primary metric. The permissive rule removes exactly one literal prefix, either `First: ` or `Second: ` as requested. It does not accept the wrong key, infer a label, fix a tile, or search an answer sentence for a convenient substring.
+
+In the history arm, 53/64 after-change fields are well-formed under the locked grammar; removing the correct prefix raises that to 64/64. Against the encoded selector output, exact edited-record recovery rises from 10/32 to 13/32 and exact untouched-record recovery from 29/32 to 30/32. Requiring both fields and evidence tiles correct before **and** after still only rises from 2/32 to 4/32 (selector target) or from 0/32 to 1/32 (planted truth). The snapshot is unchanged. Format accounts for part of the loss, not all. These are four parent recordings and 32 dependent edits, not an accuracy estimate for a population of radio events.

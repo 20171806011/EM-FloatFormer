@@ -1,0 +1,104 @@
+{
+  "dataset_doi": "https://doi.org/10.18419/darus-3831",
+  "document_sha256": "2e85ce422bdccee2c3ababef53a296253ee33638132c31ed3f5cbf53f49cd9bb",
+  "metadata_only": true,
+  "physical_array_views": [
+    "north",
+    "south"
+  ],
+  "published_record_shape": [
+    64,
+    1024,
+    2
+  ],
+  "publisher_document": "https://dichasus.github.io/datasets/data/dichasus-dcxx/",
+  "runs": {
+    "dc31": {
+      "gain_dB": 66,
+      "north": "trainable",
+      "reported_duration": "238.9 s",
+      "reported_points": 3857,
+      "route_family": "T-Rex",
+      "scene": "nw_blocker",
+      "south": "sealed_unseen_cell",
+      "split": "fit"
+    },
+    "dc32": {
+      "gain_dB": 66,
+      "north": "inference_only",
+      "reported_duration": "244.7 s",
+      "reported_points": 4495,
+      "route_family": "T-Rex",
+      "scene": "nw_blocker",
+      "south": "scorer_only",
+      "split": "held_crossed"
+    },
+    "dc41": {
+      "gain_dB": 66,
+      "north": "trainable",
+      "reported_duration": "183.2 s",
+      "reported_points": 3282,
+      "route_family": "T-Rex",
+      "scene": "open",
+      "south": "trainable",
+      "split": "fit"
+    },
+    "dc42": {
+      "gain_dB": 66,
+      "north": "inference_only",
+      "reported_duration": "182.3 s",
+      "reported_points": 3308,
+      "route_family": "T-Rex",
+      "scene": "open",
+      "south": "scorer_only",
+      "split": "held_open_control"
+    }
+  },
+  "split_checks": {
+    "fit": [
+      [
+        "north",
+        "nw_blocker"
+      ],
+      [
+        "north",
+        "open"
+      ],
+      [
+        "south",
+        "open"
+      ]
+    ],
+    "inference": [
+      [
+        "north",
+        "nw_blocker"
+      ],
+      [
+        "north",
+        "open"
+      ]
+    ],
+    "score": [
+      [
+        "south",
+        "nw_blocker"
+      ],
+      [
+        "south",
+        "open"
+      ]
+    ],
+    "synthetic_id_only_pair_sanity": {
+      "A": {
+        "both_correct": false,
+        "correct_per_two": 1
+      },
+      "B": {
+        "both_correct": false,
+        "correct_per_two": 1
+      }
+    }
+  },
+  "whole_file_repeat_is_not_verified_hardware_or_day_independence": true
+}

@@ -1,0 +1,11 @@
+'MeshSaturation.common_good_mass' depends on axioms: [propext, Quot.sound]
+'MeshSaturation.anticons_small' depends on axioms: [propext, Quot.sound]
+'MeshSaturation.screening_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSaturation.scale_product' depends on axioms: [propext, Quot.sound]
+'MeshSaturation.likelihood_power_margin' depends on axioms: [propext, Quot.sound]
+'MeshSaturation.coarse_pair_localizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSaturation.pair_two_queries' depends on axioms: [propext, Quot.sound]
+'MeshSaturation.bounded_sensor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSaturation.bin_thinning_abstraction' does not depend on any axioms
+'MeshSaturation.dense_grid_model_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSaturation.likelihood_completes_square' depends on axioms: [propext, Quot.sound]

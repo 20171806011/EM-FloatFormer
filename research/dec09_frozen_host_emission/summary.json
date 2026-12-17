@@ -1,0 +1,209 @@
+{
+  "history": {
+    "unique_prompts": 32,
+    "total": {
+      "field": [
+        16,
+        32
+      ],
+      "joint": [
+        4,
+        16
+      ]
+    },
+    "changed_True": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        2,
+        8
+      ]
+    },
+    "changed_False": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        2,
+        8
+      ]
+    },
+    "unequal_True": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        0,
+        8
+      ]
+    },
+    "unequal_False": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        4,
+        8
+      ]
+    },
+    "edited_True": [
+      8,
+      16
+    ],
+    "edited_False": [
+      8,
+      16
+    ],
+    "Lark": [
+      8,
+      16
+    ],
+    "Moss": [
+      8,
+      16
+    ]
+  },
+  "snapshot": {
+    "unique_prompts": 8,
+    "total": {
+      "field": [
+        16,
+        32
+      ],
+      "joint": [
+        0,
+        16
+      ]
+    },
+    "changed_True": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        0,
+        8
+      ]
+    },
+    "changed_False": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        0,
+        8
+      ]
+    },
+    "unequal_True": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        0,
+        8
+      ]
+    },
+    "unequal_False": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        0,
+        8
+      ]
+    },
+    "edited_True": [
+      8,
+      16
+    ],
+    "edited_False": [
+      8,
+      16
+    ],
+    "Lark": [
+      8,
+      16
+    ],
+    "Moss": [
+      8,
+      16
+    ]
+  },
+  "routed": {
+    "unique_prompts": 4,
+    "total": {
+      "field": [
+        16,
+        32
+      ],
+      "joint": [
+        4,
+        16
+      ]
+    },
+    "changed_True": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        2,
+        8
+      ]
+    },
+    "changed_False": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        2,
+        8
+      ]
+    },
+    "unequal_True": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        0,
+        8
+      ]
+    },
+    "unequal_False": {
+      "field": [
+        8,
+        16
+      ],
+      "joint": [
+        4,
+        8
+      ]
+    },
+    "edited_True": [
+      8,
+      16
+    ],
+    "edited_False": [
+      8,
+      16
+    ],
+    "Lark": [
+      8,
+      16
+    ],
+    "Moss": [
+      8,
+      16
+    ]
+  }
+}

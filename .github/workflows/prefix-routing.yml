@@ -1,0 +1,46 @@
+name: Verify prefix-routing dynamics
+on:
+  push:
+    branches: [research/noncommutative-prefix-routing]
+    paths:
+      - research/prefix_routing_dynamics/Routing.lean
+      - research/prefix_routing_dynamics/full_query.py
+      - research/prefix_routing_dynamics/verify.py
+      - .github/workflows/prefix-routing.yml
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/prefix_routing_dynamics
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+      - name: Install Lean and obtain Mathlib objects
+        working-directory: mathlib
+        run: |
+          curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Data/Matrix/Mul.lean Mathlib/Data/Fintype/Pi.lean Mathlib/Tactic.lean
+      - name: Check kernels and print axiom dependencies
+        working-directory: mathlib
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake env lean "$GITHUB_WORKSPACE/research/prefix_routing_dynamics/Routing.lean" | tee "$RUNNER_TEMP/lean.log"
+          ! grep -E 'sorryAx|Lean\.ofReduceBool' "$RUNNER_TEMP/lean.log"
+        shell: bash
+  dynamics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/prefix_routing_dynamics
+      - run: python -m pip install numpy
+      - run: python research/prefix_routing_dynamics/verify.py
+      - run: python research/prefix_routing_dynamics/full_query.py

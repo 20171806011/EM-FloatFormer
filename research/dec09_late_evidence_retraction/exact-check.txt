@@ -1,0 +1,4 @@
+k= 0 single signatures= 64 two groups bits= [6, 12]
+k= 1 single signatures= 3968 two groups bits= [12, 24]
+k= 2 single signatures= 238080 two groups bits= [18, 36]
+verified 45 parameter cases and 8666 prefix states

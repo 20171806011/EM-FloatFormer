@@ -1,0 +1,13 @@
+q= 1: active policy risk 0.3828125000; balanced preselected policy worst risk 0.5000000000
+q= 2: active policy risk 0.2692871094; balanced preselected policy worst risk 0.2656250000
+q= 3: active policy risk 0.2137546539; balanced preselected policy worst risk 0.2528076172
+q= 4: active policy risk 0.1658638120; balanced preselected policy worst risk 0.2528076172
+q= 6: active policy risk 0.1084395325; balanced preselected policy worst risk 0.1570125222
+q= 8: active policy risk 0.0734129346; balanced preselected policy worst risk 0.1564074536
+q=12: active policy risk 0.0355254389; balanced preselected policy worst risk 0.1035239212
+q=16: active policy risk 0.0178663971; balanced preselected policy worst risk 0.0705570723
+q=24: active policy risk 0.0047898536; balanced preselected policy worst risk 0.0343275082
+q=32: active policy risk 0.0013403943; balanced preselected policy worst risk 0.0172998384
+q=48: active policy risk 0.0001121427; balanced preselected policy worst risk 0.0046468487
+17,768 exact cue-history terminal states, all six truths explicitly through q=4, wrong-count and last-error tails checked.
+Exact asymptotic optima (nats/read): nonadaptive 0.071920518113, adaptive 0.143841036226; cue exponent 0.725416441129.

@@ -1,0 +1,11 @@
+waveform population: 64 equiprobable atoms; 4 unique inputs; metadata absent
+encoder_class | labeled_encoders | masked_MSE | cross_MSE | U_acc V_acc coherent_acc
+constant | 2 | 12 | 12 | 1/2 1/2 1/2
+U | 2 | 3 | 11 | 1 1/2 1/2
+V | 2 | 11 | 3 | 1/2 1 1/2
+coherent | 2 | 12 | 12 | 1/2 1/2 1
+singleton | 8 | 26/3 | 26/3 | 3/4 3/4 3/4
+exact mixtures checked: 101; all optimal maps discard coherent label
+best deterministic one-bit worst task accuracy: 3/4
+two-bit readout control: MSE 2, 2; all three held tasks 1
+all checks passed; NO model calls, RF recordings, or empirical claims

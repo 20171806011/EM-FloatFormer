@@ -1,0 +1,9 @@
+'ScoreUpdate.relative_and_anchor' depends on axioms: [propext, Quot.sound]
+'ScoreUpdate.both_32x8' does not depend on any axioms
+'ScoreUpdate.beats_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreUpdate.threshold_identifiable' depends on axioms: [propext, Quot.sound]
+'ScoreUpdate.anchor_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreUpdate.replacement_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreUpdate.translation_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreUpdate.absolute_32x8' does not depend on any axioms
+'ScoreUpdate.additive_32x8' does not depend on any axioms

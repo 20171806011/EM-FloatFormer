@@ -1,0 +1,54 @@
+{
+  "read_changed": {
+    "snapshot": {
+      "n": 24,
+      "edited_correct": 18,
+      "untouched_correct": 18,
+      "all_after": 12,
+      "edited_still_old": 0,
+      "edited_malformed": 0
+    },
+    "history": {
+      "n": 24,
+      "edited_correct": 6,
+      "untouched_correct": 21,
+      "all_after": 6,
+      "edited_still_old": 8,
+      "edited_malformed": 6
+    }
+  },
+  "selector_correct_both_sides": {
+    "snapshot": {
+      "n": 16,
+      "edited_correct": 12,
+      "untouched_correct": 12,
+      "all_after": 8,
+      "edited_still_old": 0,
+      "edited_malformed": 0
+    },
+    "history": {
+      "n": 16,
+      "edited_correct": 3,
+      "untouched_correct": 13,
+      "all_after": 3,
+      "edited_still_old": 7,
+      "edited_malformed": 4
+    }
+  },
+  "read_unchanged": {
+    "snapshot": {
+      "n": 8,
+      "edited_correct": 4,
+      "untouched_correct": 4,
+      "all_after": 0,
+      "edited_malformed": 0
+    },
+    "history": {
+      "n": 8,
+      "edited_correct": 4,
+      "untouched_correct": 8,
+      "all_after": 4,
+      "edited_malformed": 4
+    }
+  }
+}

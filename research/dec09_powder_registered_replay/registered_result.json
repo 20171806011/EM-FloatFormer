@@ -1,0 +1,514 @@
+{
+  "campaigns": {
+    "2022-04-25": {
+      "archive_same_day_record_keys_reused_across_parents": 0,
+      "entire_held_parents": [
+        {
+          "id": "stationary0",
+          "mse": {
+            "cache": 12.4175293855,
+            "fixed": 12.8837294778,
+            "posthoc_same_slope_best": 10.4813428054,
+            "routed": 12.4672719638,
+            "same_route_previous_key": 12.4713940372
+          },
+          "n_suffix_records": 65,
+          "oldest_score_key": "2022-04-25 15:10:26",
+          "routed_minus_cache": 0.0497425783,
+          "routed_minus_fixed": -0.416457514,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 176,
+            "tie": 0,
+            "worse": 214
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 185,
+            "tie": 65,
+            "worse": 140
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 3,
+            "tie": 1,
+            "worse": 2
+          },
+          "switched_forecasts": 325,
+          "target_forecasts": 390,
+          "target_source_pairs_switched": 5
+        },
+        {
+          "id": "stationary1",
+          "mse": {
+            "cache": 17.7154192126,
+            "fixed": 24.1222800694,
+            "posthoc_same_slope_best": 15.9045474484,
+            "routed": 15.9257960768,
+            "same_route_previous_key": 15.9478244988
+          },
+          "n_suffix_records": 73,
+          "oldest_score_key": "2022-04-25 15:17:29",
+          "routed_minus_cache": -1.7896231358,
+          "routed_minus_fixed": -8.1964839926,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 294,
+            "tie": 0,
+            "worse": 144
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 268,
+            "tie": 146,
+            "worse": 24
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 4,
+            "tie": 2,
+            "worse": 0
+          },
+          "switched_forecasts": 292,
+          "target_forecasts": 438,
+          "target_source_pairs_switched": 4
+        },
+        {
+          "id": "stationary2",
+          "mse": {
+            "cache": 11.3368615977,
+            "fixed": 9.4226535879,
+            "posthoc_same_slope_best": 8.7727273968,
+            "routed": 11.3477553913,
+            "same_route_previous_key": 11.2972552794
+          },
+          "n_suffix_records": 2,
+          "oldest_score_key": "2022-04-25 15:56:44",
+          "routed_minus_cache": 0.0108937935,
+          "routed_minus_fixed": 1.9251018034,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 5,
+            "tie": 0,
+            "worse": 7
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 2,
+            "tie": 4,
+            "worse": 6
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 2,
+            "tie": 2,
+            "worse": 2
+          },
+          "switched_forecasts": 8,
+          "target_forecasts": 12,
+          "target_source_pairs_switched": 4
+        }
+      ],
+      "episode_equal_mse": {
+        "cache": 13.8232700653,
+        "fixed": 15.476221045,
+        "posthoc_same_slope_best": 11.7195392169,
+        "routed": 13.246941144,
+        "same_route_previous_key": 13.2388246051
+      },
+      "fit_day": "2022-11-23",
+      "go_for_this_day": false,
+      "parent_count": 3,
+      "parent_target_switches": 13,
+      "prior_key_lag_seconds": {
+        "max": 89.0,
+        "median": 4.0,
+        "min": 3.0
+      },
+      "routed_vs_cache_individual_forecasts": {
+        "better": 475,
+        "tie": 0,
+        "worse": 365
+      },
+      "routed_vs_cache_parents": {
+        "better": 1,
+        "tie": 0,
+        "worse": 2
+      },
+      "routed_vs_fixed_individual_forecasts": {
+        "better": 455,
+        "tie": 215,
+        "worse": 170
+      },
+      "routed_vs_fixed_parents": {
+        "better": 2,
+        "tie": 0,
+        "worse": 1
+      },
+      "suffix_records": 140,
+      "switched_forecasts": 625,
+      "target_forecasts": 840
+    },
+    "2022-11-23": {
+      "archive_same_day_record_keys_reused_across_parents": 0,
+      "entire_held_parents": [
+        {
+          "id": "stationary10",
+          "mse": {
+            "cache": 25.9181507189,
+            "fixed": 41.2345198709,
+            "posthoc_same_slope_best": 22.0459743238,
+            "routed": 40.6153895485,
+            "same_route_previous_key": 40.7797752886
+          },
+          "n_suffix_records": 93,
+          "oldest_score_key": "2022-11-23 12:12:34",
+          "routed_minus_cache": 14.6972388296,
+          "routed_minus_fixed": -0.6191303224,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 221,
+            "tie": 0,
+            "worse": 337
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 173,
+            "tie": 186,
+            "worse": 199
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 2,
+            "tie": 2,
+            "worse": 2
+          },
+          "switched_forecasts": 372,
+          "target_forecasts": 558,
+          "target_source_pairs_switched": 4
+        },
+        {
+          "id": "stationary11",
+          "mse": {
+            "cache": 42.2717427686,
+            "fixed": 59.656077992,
+            "posthoc_same_slope_best": 39.0828370081,
+            "routed": 62.8280892349,
+            "same_route_previous_key": 60.9722062925
+          },
+          "n_suffix_records": 68,
+          "oldest_score_key": "2022-11-23 12:28:18",
+          "routed_minus_cache": 20.5563464663,
+          "routed_minus_fixed": 3.1720112429,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 156,
+            "tie": 0,
+            "worse": 252
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 129,
+            "tie": 136,
+            "worse": 143
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 2,
+            "tie": 2,
+            "worse": 2
+          },
+          "switched_forecasts": 272,
+          "target_forecasts": 408,
+          "target_source_pairs_switched": 4
+        },
+        {
+          "id": "stationary12",
+          "mse": {
+            "cache": 37.1428448203,
+            "fixed": 53.7017420017,
+            "posthoc_same_slope_best": 29.0115719968,
+            "routed": 30.670960448,
+            "same_route_previous_key": 30.6133342017
+          },
+          "n_suffix_records": 64,
+          "oldest_score_key": "2022-11-23 12:46:03",
+          "routed_minus_cache": -6.4718843723,
+          "routed_minus_fixed": -23.0307815537,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 229,
+            "tie": 0,
+            "worse": 155
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 249,
+            "tie": 64,
+            "worse": 71
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 5,
+            "tie": 1,
+            "worse": 0
+          },
+          "switched_forecasts": 320,
+          "target_forecasts": 384,
+          "target_source_pairs_switched": 5
+        },
+        {
+          "id": "stationary13",
+          "mse": {
+            "cache": 19.3461216818,
+            "fixed": 30.349515116,
+            "posthoc_same_slope_best": 19.3681203052,
+            "routed": 23.2532271978,
+            "same_route_previous_key": 22.6986953895
+          },
+          "n_suffix_records": 74,
+          "oldest_score_key": "2022-11-23 13:02:23",
+          "routed_minus_cache": 3.907105516,
+          "routed_minus_fixed": -7.0962879182,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 213,
+            "tie": 0,
+            "worse": 231
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 182,
+            "tie": 148,
+            "worse": 114
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 4,
+            "tie": 2,
+            "worse": 0
+          },
+          "switched_forecasts": 296,
+          "target_forecasts": 444,
+          "target_source_pairs_switched": 4
+        },
+        {
+          "id": "stationary4",
+          "mse": {
+            "cache": 15.3433428898,
+            "fixed": 24.2580654908,
+            "posthoc_same_slope_best": 15.7157781144,
+            "routed": 19.7420561952,
+            "same_route_previous_key": 17.8690992174
+          },
+          "n_suffix_records": 78,
+          "oldest_score_key": "2022-11-23 10:33:14",
+          "routed_minus_cache": 4.3987133054,
+          "routed_minus_fixed": -4.5160092957,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 217,
+            "tie": 0,
+            "worse": 251
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 225,
+            "tie": 78,
+            "worse": 165
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 5,
+            "tie": 1,
+            "worse": 0
+          },
+          "switched_forecasts": 390,
+          "target_forecasts": 468,
+          "target_source_pairs_switched": 5
+        },
+        {
+          "id": "stationary5",
+          "mse": {
+            "cache": 20.8776570439,
+            "fixed": 31.9156081288,
+            "posthoc_same_slope_best": 20.7274387643,
+            "routed": 26.3852493055,
+            "same_route_previous_key": 24.8266677121
+          },
+          "n_suffix_records": 78,
+          "oldest_score_key": "2022-11-23 10:55:20",
+          "routed_minus_cache": 5.5075922616,
+          "routed_minus_fixed": -5.5303588233,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 240,
+            "tie": 0,
+            "worse": 228
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 112,
+            "tie": 312,
+            "worse": 44
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 2,
+            "tie": 4,
+            "worse": 0
+          },
+          "switched_forecasts": 156,
+          "target_forecasts": 468,
+          "target_source_pairs_switched": 2
+        },
+        {
+          "id": "stationary6",
+          "mse": {
+            "cache": 34.1844994919,
+            "fixed": 54.22680833,
+            "posthoc_same_slope_best": 33.682487916,
+            "routed": 50.8979814656,
+            "same_route_previous_key": 50.8900560062
+          },
+          "n_suffix_records": 73,
+          "oldest_score_key": "2022-11-23 11:12:12",
+          "routed_minus_cache": 16.7134819737,
+          "routed_minus_fixed": -3.3288268644,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 168,
+            "tie": 0,
+            "worse": 270
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 116,
+            "tie": 219,
+            "worse": 103
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 3,
+            "tie": 3,
+            "worse": 0
+          },
+          "switched_forecasts": 219,
+          "target_forecasts": 438,
+          "target_source_pairs_switched": 3
+        },
+        {
+          "id": "stationary7",
+          "mse": {
+            "cache": 22.9702546214,
+            "fixed": 28.7572591956,
+            "posthoc_same_slope_best": 22.2192095573,
+            "routed": 27.5194297522,
+            "same_route_previous_key": 27.2116033771
+          },
+          "n_suffix_records": 70,
+          "oldest_score_key": "2022-11-23 11:29:55",
+          "routed_minus_cache": 4.5491751309,
+          "routed_minus_fixed": -1.2378294434,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 197,
+            "tie": 0,
+            "worse": 223
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 87,
+            "tie": 280,
+            "worse": 53
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 2,
+            "tie": 4,
+            "worse": 0
+          },
+          "switched_forecasts": 140,
+          "target_forecasts": 420,
+          "target_source_pairs_switched": 2
+        },
+        {
+          "id": "stationary8",
+          "mse": {
+            "cache": 32.3822243332,
+            "fixed": 42.1572007201,
+            "posthoc_same_slope_best": 30.5784246375,
+            "routed": 44.9547193377,
+            "same_route_previous_key": 46.0933923483
+          },
+          "n_suffix_records": 64,
+          "oldest_score_key": "2022-11-23 11:45:02",
+          "routed_minus_cache": 12.5724950045,
+          "routed_minus_fixed": 2.7975186177,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 179,
+            "tie": 0,
+            "worse": 205
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 148,
+            "tie": 64,
+            "worse": 172
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 3,
+            "tie": 1,
+            "worse": 2
+          },
+          "switched_forecasts": 320,
+          "target_forecasts": 384,
+          "target_source_pairs_switched": 5
+        },
+        {
+          "id": "stationary9",
+          "mse": {
+            "cache": 18.0619104804,
+            "fixed": 26.8154754472,
+            "posthoc_same_slope_best": 18.7144160342,
+            "routed": 23.9042149267,
+            "same_route_previous_key": 24.2751350198
+          },
+          "n_suffix_records": 60,
+          "oldest_score_key": "2022-11-23 11:59:43",
+          "routed_minus_cache": 5.8423044463,
+          "routed_minus_fixed": -2.9112605204,
+          "routed_vs_cache_individual_forecasts": {
+            "better": 125,
+            "tie": 0,
+            "worse": 235
+          },
+          "routed_vs_fixed_individual_forecasts": {
+            "better": 127,
+            "tie": 120,
+            "worse": 113
+          },
+          "routed_vs_fixed_target_cells": {
+            "better": 3,
+            "tie": 2,
+            "worse": 1
+          },
+          "switched_forecasts": 240,
+          "target_forecasts": 360,
+          "target_source_pairs_switched": 4
+        }
+      ],
+      "episode_equal_mse": {
+        "cache": 26.849874885,
+        "fixed": 39.3072272293,
+        "posthoc_same_slope_best": 25.1146258658,
+        "routed": 35.0771317412,
+        "same_route_previous_key": 34.6229964853
+      },
+      "fit_day": "2022-04-25",
+      "go_for_this_day": false,
+      "parent_count": 10,
+      "parent_target_switches": 38,
+      "prior_key_lag_seconds": {
+        "max": 230.0,
+        "median": 4.0,
+        "min": 3.0
+      },
+      "routed_vs_cache_individual_forecasts": {
+        "better": 1945,
+        "tie": 0,
+        "worse": 2387
+      },
+      "routed_vs_cache_parents": {
+        "better": 1,
+        "tie": 0,
+        "worse": 9
+      },
+      "routed_vs_fixed_individual_forecasts": {
+        "better": 1548,
+        "tie": 1607,
+        "worse": 1177
+      },
+      "routed_vs_fixed_parents": {
+        "better": 8,
+        "tie": 0,
+        "worse": 2
+      },
+      "suffix_records": 722,
+      "switched_forecasts": 2725,
+      "target_forecasts": 4332
+    }
+  },
+  "commit_sha256": "3f6786c7b047bbe3621b8702bdc9ffb0cfa77a90354bbc5dd7742b6c0599eae6",
+  "go_rule": "strict improvement each day and no whole-parent regression vs fixed or cache",
+  "no_receiver_truth_read_before_commit": true,
+  "result": "NO_GO",
+  "same_structured_key_observation_source_only": true,
+  "scope": "held-recording one-selected-RSS-read replay, not live retake or independent device clock proof"
+}

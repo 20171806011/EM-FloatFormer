@@ -1,0 +1,66 @@
+{
+  "matching-prefix/history/read": {
+    "after_full": 12,
+    "count": 32,
+    "edge_full": 4,
+    "untouched_full": 30,
+    "updated_full": 13,
+    "valid_after_fields": 64
+  },
+  "matching-prefix/history/truth": {
+    "after_full": 5,
+    "count": 32,
+    "edge_full": 1,
+    "untouched_full": 18,
+    "updated_full": 7,
+    "valid_after_fields": 64
+  },
+  "matching-prefix/snapshot/read": {
+    "after_full": 12,
+    "count": 32,
+    "edge_full": 2,
+    "untouched_full": 22,
+    "updated_full": 22,
+    "valid_after_fields": 64
+  },
+  "matching-prefix/snapshot/truth": {
+    "after_full": 10,
+    "count": 32,
+    "edge_full": 0,
+    "untouched_full": 16,
+    "updated_full": 16,
+    "valid_after_fields": 64
+  },
+  "strict/history/read": {
+    "after_full": 10,
+    "count": 32,
+    "edge_full": 2,
+    "untouched_full": 29,
+    "updated_full": 10,
+    "valid_after_fields": 53
+  },
+  "strict/history/truth": {
+    "after_full": 4,
+    "count": 32,
+    "edge_full": 0,
+    "untouched_full": 17,
+    "updated_full": 5,
+    "valid_after_fields": 53
+  },
+  "strict/snapshot/read": {
+    "after_full": 12,
+    "count": 32,
+    "edge_full": 2,
+    "untouched_full": 22,
+    "updated_full": 22,
+    "valid_after_fields": 64
+  },
+  "strict/snapshot/truth": {
+    "after_full": 10,
+    "count": 32,
+    "edge_full": 0,
+    "untouched_full": 16,
+    "updated_full": 16,
+    "valid_after_fields": 64
+  }
+}

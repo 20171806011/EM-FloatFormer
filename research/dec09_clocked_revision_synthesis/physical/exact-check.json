@@ -1,0 +1,440 @@
+{
+  "crossed_cases": [
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_second_reference"
+      ],
+      "receipt_kind": "matched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "wrong_source",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "stale_or_wrong_epoch",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": "20",
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [],
+      "receipt_kind": "matched",
+      "status": "report"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "wrong_source"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "stale_or_wrong_epoch"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_retained_old_value",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "matched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_retained_old_value",
+        "wrong_source",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_retained_old_value",
+        "stale_or_wrong_epoch",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_retained_old_value"
+      ],
+      "receipt_kind": "matched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_retained_old_value",
+        "wrong_source"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "A",
+      "reasons": [
+        "missing_retained_old_value",
+        "stale_or_wrong_epoch"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_second_reference"
+      ],
+      "receipt_kind": "matched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "wrong_source",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "stale_or_wrong_epoch",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": "0",
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [],
+      "receipt_kind": "matched",
+      "status": "report"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "wrong_source"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "full_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "stale_or_wrong_epoch"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_retained_old_value",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "matched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_retained_old_value",
+        "wrong_source",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": null,
+      "new_reference_tones": 1,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_retained_old_value",
+        "stale_or_wrong_epoch",
+        "missing_second_reference"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_retained_old_value"
+      ],
+      "receipt_kind": "matched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_retained_old_value",
+        "wrong_source"
+      ],
+      "receipt_kind": "mismatched",
+      "status": "abstain"
+    },
+    {
+      "answer_Hz_change": null,
+      "cache": "empty_before_query",
+      "diagnostic_not_requested_truth": {
+        "received_F_samples_per_s": "1200",
+        "received_LO_Hz": "-20",
+        "received_measured_carrier_Hz": "220"
+      },
+      "new_reference_tones": 2,
+      "new_target_tones": 1,
+      "query": "B",
+      "reasons": [
+        "missing_retained_old_value",
+        "stale_or_wrong_epoch"
+      ],
+      "receipt_kind": "stale",
+      "status": "abstain"
+    }
+  ],
+  "difference_only_old_cache_collision": {
+    "old_difference_Hz": 0,
+    "true_requested_changes_Hz": [
+      20,
+      0
+    ]
+  },
+  "exact_frame_cannot_repair_wrong_source_or_epoch": {
+    "mismatched": {
+      "exact_received_value_Hz": "220",
+      "two_compatible_requested_changes_Hz": [
+        0,
+        20
+      ],
+      "typed_decision": {
+        "answer_Hz_change": null,
+        "diagnostic_not_requested_truth": {
+          "received_F_samples_per_s": "1200",
+          "received_LO_Hz": "-20",
+          "received_measured_carrier_Hz": "220"
+        },
+        "reasons": [
+          "wrong_source"
+        ],
+        "status": "abstain"
+      }
+    },
+    "stale": {
+      "exact_received_value_Hz": "220",
+      "two_compatible_requested_changes_Hz": [
+        0,
+        20
+      ],
+      "typed_decision": {
+        "answer_Hz_change": null,
+        "diagnostic_not_requested_truth": {
+          "received_F_samples_per_s": "1200",
+          "received_LO_Hz": "-20",
+          "received_measured_carrier_Hz": "220"
+        },
+        "reasons": [
+          "stale_or_wrong_epoch"
+        ],
+        "status": "abstain"
+      }
+    }
+  },
+  "new_value_interval_with_three_1_over_1000_cycle_errors_Hz": [
+    "1088/5",
+    "1112/5"
+  ],
+  "raw_rate_subtraction_negative_control": {
+    "actual_change_Hz": 20,
+    "old_and_new_cycles_per_sample": "1/5"
+  },
+  "single_reference_identical_receipt": {
+    "reference_and_target_analytic_IQ_bytes_equal": true,
+    "with_second_reference_correct_answers_Hz": [
+      0,
+      20
+    ]
+  }
+}

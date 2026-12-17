@@ -1,0 +1,2110 @@
+{
+  "archived_omission_examples": {
+    "history": {
+      "case": [
+        "16-BEGENT",
+        "10",
+        "11",
+        "Second"
+      ],
+      "check": {
+        "complete": false,
+        "local": true,
+        "omitted": [
+          "Second"
+        ],
+        "wrong": []
+      },
+      "field_status": [
+        "valid",
+        "valid"
+      ],
+      "packet": {},
+      "raw": [
+        [
+          "B@08",
+          "stop"
+        ],
+        [
+          "A@51",
+          "stop"
+        ]
+      ],
+      "status": "derived_delta"
+    }
+  },
+  "archived_strict_pairs_projected_to_delta": {
+    "history": {
+      "complete_strict_pairs": 21,
+      "derived_detector_complete": 10,
+      "derived_detector_local": 17,
+      "derived_detector_local_pass_with_omission": 7,
+      "derived_detector_omission": 7,
+      "missing_fields": 0,
+      "n": 32,
+      "out_of_scope_fields": 2,
+      "syntax_invalid_fields": 11,
+      "unfinished_fields": 0
+    },
+    "snapshot": {
+      "complete_strict_pairs": 12,
+      "derived_detector_complete": 12,
+      "derived_detector_local": 12,
+      "derived_detector_local_pass_with_omission": 0,
+      "derived_detector_omission": 0,
+      "missing_fields": 0,
+      "n": 32,
+      "out_of_scope_fields": 20,
+      "syntax_invalid_fields": 0,
+      "unfinished_fields": 0
+    }
+  },
+  "control_examples": {
+    "detector_empty_delta": {
+      "case": [
+        "17-BEHASS",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "complete": true,
+        "local": true,
+        "omitted": [],
+        "wrong": []
+      },
+      "packet": {},
+      "planting": {
+        "complete": false,
+        "local": true,
+        "omitted": [
+          "First"
+        ],
+        "wrong": []
+      }
+    },
+    "detector_expected_delta": {
+      "case": [
+        "16-BEGENT",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "complete": true,
+        "local": true,
+        "omitted": [],
+        "wrong": []
+      },
+      "packet": {
+        "First": "B@08"
+      },
+      "planting": {
+        "complete": true,
+        "local": true,
+        "omitted": [],
+        "wrong": []
+      }
+    },
+    "omitted_detector_edit": {
+      "case": [
+        "16-BEGENT",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "complete": false,
+        "local": true,
+        "omitted": [
+          "First"
+        ],
+        "wrong": []
+      },
+      "packet": {},
+      "planting": {
+        "complete": false,
+        "local": true,
+        "omitted": [
+          "First"
+        ],
+        "wrong": []
+      }
+    },
+    "unauthorized_untouched_update": {
+      "case": [
+        "16-BEGENT",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "complete": false,
+        "local": false,
+        "omitted": [
+          "First"
+        ],
+        "wrong": [
+          "Second"
+        ]
+      },
+      "packet": {
+        "Second": "A@51"
+      },
+      "planting": {
+        "complete": false,
+        "local": false,
+        "omitted": [
+          "First"
+        ],
+        "wrong": [
+          "Second"
+        ]
+      }
+    }
+  },
+  "controls": {
+    "detector_empty_delta": {
+      "detector_complete": 8,
+      "detector_local": 8,
+      "n": 8,
+      "planting_complete": 0
+    },
+    "detector_expected_delta": {
+      "detector_complete": 32,
+      "detector_local": 32,
+      "n": 32,
+      "planting_complete": 20
+    },
+    "omitted_detector_edit": {
+      "detector_complete": 0,
+      "detector_local": 24,
+      "n": 24,
+      "planting_complete": 0
+    },
+    "unauthorized_untouched_update": {
+      "detector_complete": 0,
+      "detector_local": 0,
+      "n": 32,
+      "planting_complete": 0
+    }
+  },
+  "inputs": {
+    "fixtures.json": {
+      "git_blob": "5ba80bd46d84f840be0d84fca3325ce48564133d",
+      "sha256": "ec1dad3d44c9dfc9de2213e7e628e33bf29675466fad2202c6300bc71404ac17"
+    },
+    "outputs.jsonl": {
+      "git_blob": "a051b9194f6176e455fb44e841365fc28285f918",
+      "sha256": "29162a80ab5988f0fd46aa22684f04c290e1ade954519e7eb9a879e459ecbb86"
+    }
+  },
+  "parents": 4,
+  "per_transition": [
+    {
+      "case": [
+        "16-BEGENT",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "First": "B@08"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "out_of_scope"
+          ],
+          "raw": [
+            [
+              "First: B@08",
+              "stop"
+            ],
+            [
+              "B@05",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@51",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "B@08"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "00",
+        "01",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@39"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: A@05",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@39",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "B@39"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "01",
+        "11",
+        "First"
+      ],
+      "detector": {
+        "First": "B@08"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@08"
+          },
+          "raw": [
+            [
+              "B@08",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@08"
+          },
+          "raw": [
+            [
+              "B@08",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "First": "B@08"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "01",
+        "00",
+        "Second"
+      ],
+      "detector": {
+        "Second": "A@51"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "A@51"
+          },
+          "raw": [
+            [
+              "A@05",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "A@51"
+          },
+          "raw": [
+            [
+              "A@05",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "Second": "A@51"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "10",
+        "00",
+        "First"
+      ],
+      "detector": {
+        "First": "A@05"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "A@05"
+          },
+          "raw": [
+            [
+              "A@05",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "A@05"
+          },
+          "raw": [
+            [
+              "A@05",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "First": "A@05"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "10",
+        "11",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@39"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@08",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@39"
+          },
+          "raw": [
+            [
+              "B@08",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "Second": "B@39"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "11",
+        "01",
+        "First"
+      ],
+      "detector": {
+        "First": "A@05"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: B@08",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@39",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "A@05"
+      }
+    },
+    {
+      "case": [
+        "16-BEGENT",
+        "11",
+        "10",
+        "Second"
+      ],
+      "detector": {
+        "Second": "A@51"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@08",
+              "stop"
+            ],
+            [
+              "B@39",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@51",
+              "stop"
+            ],
+            [
+              "A@51",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "A@51"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "First": "B@15"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": false,
+            "omitted": [],
+            "wrong": [
+              "First"
+            ]
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@21"
+          },
+          "raw": [
+            [
+              "B@21",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@15"
+          },
+          "raw": [
+            [
+              "B@15",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "First": "B@15"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "00",
+        "01",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@58"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@58"
+          },
+          "raw": [
+            [
+              "A@21",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@58",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "B@58"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "01",
+        "11",
+        "First"
+      ],
+      "detector": {
+        "First": "B@15"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": false,
+            "omitted": [],
+            "wrong": [
+              "First"
+            ]
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@21"
+          },
+          "raw": [
+            [
+              "B@21",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@15"
+          },
+          "raw": [
+            [
+              "B@15",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "First": "B@15"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "01",
+        "00",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@37"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "A@21",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@37",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "A@33"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "10",
+        "00",
+        "First"
+      ],
+      "detector": {
+        "First": "A@21"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: B@15",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@37",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "A@00"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "10",
+        "11",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@58"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@58"
+          },
+          "raw": [
+            [
+              "B@15",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@58"
+          },
+          "raw": [
+            [
+              "B@15",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "Second": "B@58"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "11",
+        "01",
+        "First"
+      ],
+      "detector": {
+        "First": "A@21"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: A@21",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@58",
+              "stop"
+            ],
+            [
+              "B@58",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "A@00"
+      }
+    },
+    {
+      "case": [
+        "16-BEHASS",
+        "11",
+        "10",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@37"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@37"
+          },
+          "raw": [
+            [
+              "B@15",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@37"
+          },
+          "raw": [
+            [
+              "B@15",
+              "stop"
+            ],
+            [
+              "B@37",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "Second": "A@33"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {
+        "First": "B@19"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: B@19",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@55",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "B@19"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "00",
+        "01",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@51"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "A@03",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@51",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "B@51"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "01",
+        "11",
+        "First"
+      ],
+      "detector": {
+        "First": "B@19"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": false,
+            "omitted": [],
+            "wrong": [
+              "First"
+            ]
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@03"
+          },
+          "raw": [
+            [
+              "B@03",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "B@19"
+          },
+          "raw": [
+            [
+              "B@19",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "First": "B@19"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "01",
+        "00",
+        "Second"
+      ],
+      "detector": {
+        "Second": "A@55"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "A@03",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "A@55"
+          },
+          "raw": [
+            [
+              "A@03",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "Second": "A@55"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "10",
+        "00",
+        "First"
+      ],
+      "detector": {
+        "First": "A@03"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": false,
+            "omitted": [],
+            "wrong": [
+              "First"
+            ]
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "A@19"
+          },
+          "raw": [
+            [
+              "A@19",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "First": "A@03"
+          },
+          "raw": [
+            [
+              "A@03",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "First": "A@03"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "10",
+        "11",
+        "Second"
+      ],
+      "detector": {
+        "Second": "B@51"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@19",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {
+            "Second": "B@51"
+          },
+          "raw": [
+            [
+              "B@19",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        }
+      },
+      "planting": {
+        "Second": "B@51"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "11",
+        "01",
+        "First"
+      ],
+      "detector": {
+        "First": "A@03"
+      },
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "out_of_scope"
+          ],
+          "raw": [
+            [
+              "First: B@19",
+              "stop"
+            ],
+            [
+              "B@19",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "B@51",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "A@03"
+      }
+    },
+    {
+      "case": [
+        "17-BEGENT",
+        "11",
+        "10",
+        "Second"
+      ],
+      "detector": {
+        "Second": "A@55"
+      },
+      "host": {
+        "history": {
+          "check": {
+            "complete": false,
+            "local": true,
+            "omitted": [
+              "Second"
+            ],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@19",
+              "stop"
+            ],
+            [
+              "B@51",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@55",
+              "stop"
+            ],
+            [
+              "A@55",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "A@55"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "00",
+        "10",
+        "First"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "B@18"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "00",
+        "01",
+        "Second"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@01",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "B@55"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "01",
+        "11",
+        "First"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "B@18"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "01",
+        "00",
+        "Second"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@01",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "A@45"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "10",
+        "00",
+        "First"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "A@29"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "10",
+        "11",
+        "Second"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@01",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "B@55"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "11",
+        "01",
+        "First"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "field_status": [
+            "syntax",
+            "valid"
+          ],
+          "raw": [
+            [
+              "First: A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "First": "A@29"
+      }
+    },
+    {
+      "case": [
+        "17-BEHASS",
+        "11",
+        "10",
+        "Second"
+      ],
+      "detector": {},
+      "host": {
+        "history": {
+          "check": {
+            "complete": true,
+            "local": true,
+            "omitted": [],
+            "wrong": []
+          },
+          "field_status": [
+            "valid",
+            "valid"
+          ],
+          "packet": {},
+          "raw": [
+            [
+              "B@01",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "derived_delta"
+        },
+        "snapshot": {
+          "field_status": [
+            "out_of_scope",
+            "valid"
+          ],
+          "raw": [
+            [
+              "A@44",
+              "stop"
+            ],
+            [
+              "A@44",
+              "stop"
+            ]
+          ],
+          "status": "missing_or_invalid"
+        }
+      },
+      "planting": {
+        "Second": "A@45"
+      }
+    }
+  ],
+  "pinned_commit": "34cfb6f11b08920fceaf97eaf9bddfbc72f393dd",
+  "prompt_coverage": {
+    "archived_parent_ids_are_not_in_host_prompts": true,
+    "cross_parent_unique": 0,
+    "extra_unique": [],
+    "missing_unique": [],
+    "multi_use_unique": 30,
+    "unique_expected": 78,
+    "unique_present": 78
+  },
+  "synthetic_missing_output_control": {
+    "affected_history_calls_missing": 1,
+    "case": [
+      "16-BEGENT",
+      "00",
+      "10",
+      "First"
+    ],
+    "detector_manifest_controls_unchanged": true,
+    "first_case_history_not_scored_as_no_change": true,
+    "unique_host_rows_removed": 1
+  },
+  "transitions": 32,
+  "worlds": 16
+}

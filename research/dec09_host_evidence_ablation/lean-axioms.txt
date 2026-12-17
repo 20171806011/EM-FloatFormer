@@ -1,0 +1,9 @@
+'HostEvidence.all_legacy_predictions' does not depend on any axioms
+'HostEvidence.legacy_outputs_exact' does not depend on any axioms
+'HostEvidence.valid_physical_flip' does not depend on any axioms
+'HostEvidence.cue_gate' does not depend on any axioms
+'HostEvidence.proxy_N_flip' does not depend on any axioms
+'HostEvidence.every_cell_necessary' depends on axioms: [propext, Quot.sound]
+'HostEvidence.balanced_pair_count' depends on axioms: [propext, Quot.sound]
+'HostEvidence.paired_correct_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostEvidence.missing_term_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

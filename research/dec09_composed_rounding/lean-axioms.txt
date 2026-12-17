@@ -1,0 +1,9 @@
+'Composition.floor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.nearest_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Composition.odd_multiple_tie_flip' depends on axioms: [propext, Quot.sound]
+'Composition.split_witness' does not depend on any axioms
+'Composition.normalized_representatives_zero' does not depend on any axioms
+'Composition.ignoring_ties_31' does not depend on any axioms
+'Composition.including_ties_33' does not depend on any axioms
+'Composition.guard_collisions' does not depend on any axioms
+'Composition.bit_width_certificate' does not depend on any axioms

@@ -1,0 +1,4 @@
+20 exact empirical interval laws; 640 separate state screenings; 92037 common-ancestor checks
+97 exact random occupancy tails, including direct 50037 draws for small bins
+1681 likelihood polynomials; 5049 exact included-grid denominator cases
+all deterministic audits passed; no RF, inference or simulated Gaussian needed

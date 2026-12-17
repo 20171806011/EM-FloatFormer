@@ -1,0 +1,2 @@
+Subset pairs: 86367 proper sum arcs: 31324
+M=256 r=4: minimum total 12 bits; (5,7), (6,6), (7,5)

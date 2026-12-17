@@ -1,0 +1,599 @@
+{
+  "cf0x->cf12": {
+    "naive_ABC_indices_really_in_source_D": [
+      4,
+      9,
+      11,
+      20,
+      23
+    ],
+    "naive_ABC_indices_in_common_source_D_target": [
+      11,
+      23
+    ],
+    "matched_slot_count_by_array": {
+      "A": 8,
+      "B": 5,
+      "C": 6,
+      "D": 5
+    },
+    "same_slot_by_index": 0,
+    "wrong_array_by_index": 17,
+    "pairs": [
+      {
+        "physical_slot": "A1",
+        "src_index": 6,
+        "dst_index": 4,
+        "naive_src_slot": "D6",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A2",
+        "src_index": 2,
+        "dst_index": 1,
+        "naive_src_slot": "C3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A3",
+        "src_index": 16,
+        "dst_index": 11,
+        "naive_src_slot": "D2",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A4",
+        "src_index": 18,
+        "dst_index": 13,
+        "naive_src_slot": "C6",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A5",
+        "src_index": 28,
+        "dst_index": 20,
+        "naive_src_slot": "D1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A6",
+        "src_index": 5,
+        "dst_index": 3,
+        "naive_src_slot": "C1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A7",
+        "src_index": 10,
+        "dst_index": 5,
+        "naive_src_slot": "A6",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "A8",
+        "src_index": 14,
+        "dst_index": 9,
+        "naive_src_slot": "D3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B3",
+        "src_index": 22,
+        "dst_index": 16,
+        "naive_src_slot": "A3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B4",
+        "src_index": 15,
+        "dst_index": 10,
+        "naive_src_slot": "A7",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B5",
+        "src_index": 30,
+        "dst_index": 22,
+        "naive_src_slot": "B3",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "B7",
+        "src_index": 21,
+        "dst_index": 15,
+        "naive_src_slot": "B4",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "B8",
+        "src_index": 25,
+        "dst_index": 18,
+        "naive_src_slot": "A4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C1",
+        "src_index": 3,
+        "dst_index": 2,
+        "naive_src_slot": "A2",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C3",
+        "src_index": 1,
+        "dst_index": 0,
+        "naive_src_slot": "C5",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C4",
+        "src_index": 12,
+        "dst_index": 7,
+        "naive_src_slot": "C2",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C6",
+        "src_index": 13,
+        "dst_index": 8,
+        "naive_src_slot": "B2",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C7",
+        "src_index": 31,
+        "dst_index": 23,
+        "naive_src_slot": "D7",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C8",
+        "src_index": 29,
+        "dst_index": 21,
+        "naive_src_slot": "B7",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D2",
+        "src_index": 11,
+        "dst_index": 6,
+        "naive_src_slot": "A1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D4",
+        "src_index": 27,
+        "dst_index": 19,
+        "naive_src_slot": "D5",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "D5",
+        "src_index": 19,
+        "dst_index": 14,
+        "naive_src_slot": "A8",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D7",
+        "src_index": 23,
+        "dst_index": 17,
+        "naive_src_slot": "D8",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "D8",
+        "src_index": 17,
+        "dst_index": 12,
+        "naive_src_slot": "C4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      }
+    ]
+  },
+  "cf0x->cf13": {
+    "naive_ABC_indices_really_in_source_D": [
+      4,
+      9,
+      17,
+      19,
+      20
+    ],
+    "naive_ABC_indices_in_common_source_D_target": [
+      17
+    ],
+    "matched_slot_count_by_array": {
+      "A": 8,
+      "B": 5,
+      "C": 5,
+      "D": 3
+    },
+    "same_slot_by_index": 0,
+    "wrong_array_by_index": 16,
+    "pairs": [
+      {
+        "physical_slot": "A1",
+        "src_index": 6,
+        "dst_index": 3,
+        "naive_src_slot": "C1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A2",
+        "src_index": 2,
+        "dst_index": 1,
+        "naive_src_slot": "C3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A3",
+        "src_index": 16,
+        "dst_index": 10,
+        "naive_src_slot": "A7",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "A4",
+        "src_index": 18,
+        "dst_index": 12,
+        "naive_src_slot": "C4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A5",
+        "src_index": 28,
+        "dst_index": 17,
+        "naive_src_slot": "D8",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A6",
+        "src_index": 5,
+        "dst_index": 2,
+        "naive_src_slot": "A2",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "A7",
+        "src_index": 10,
+        "dst_index": 4,
+        "naive_src_slot": "D6",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A8",
+        "src_index": 14,
+        "dst_index": 8,
+        "naive_src_slot": "B2",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B3",
+        "src_index": 22,
+        "dst_index": 14,
+        "naive_src_slot": "A8",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B4",
+        "src_index": 15,
+        "dst_index": 9,
+        "naive_src_slot": "D3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B5",
+        "src_index": 30,
+        "dst_index": 19,
+        "naive_src_slot": "D5",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B7",
+        "src_index": 21,
+        "dst_index": 13,
+        "naive_src_slot": "C6",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B8",
+        "src_index": 25,
+        "dst_index": 16,
+        "naive_src_slot": "A3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C3",
+        "src_index": 1,
+        "dst_index": 0,
+        "naive_src_slot": "C5",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C4",
+        "src_index": 12,
+        "dst_index": 6,
+        "naive_src_slot": "A1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C6",
+        "src_index": 13,
+        "dst_index": 7,
+        "naive_src_slot": "C2",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C7",
+        "src_index": 31,
+        "dst_index": 20,
+        "naive_src_slot": "D1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C8",
+        "src_index": 29,
+        "dst_index": 18,
+        "naive_src_slot": "A4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D2",
+        "src_index": 11,
+        "dst_index": 5,
+        "naive_src_slot": "A6",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D7",
+        "src_index": 23,
+        "dst_index": 15,
+        "naive_src_slot": "B4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D8",
+        "src_index": 17,
+        "dst_index": 11,
+        "naive_src_slot": "D2",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      }
+    ]
+  },
+  "cf12->cf13": {
+    "naive_ABC_indices_really_in_source_D": [
+      6,
+      12,
+      14,
+      17,
+      19
+    ],
+    "naive_ABC_indices_in_common_source_D_target": [
+      6,
+      12,
+      17
+    ],
+    "matched_slot_count_by_array": {
+      "A": 8,
+      "B": 5,
+      "C": 5,
+      "D": 3
+    },
+    "same_slot_by_index": 2,
+    "wrong_array_by_index": 15,
+    "pairs": [
+      {
+        "physical_slot": "A1",
+        "src_index": 4,
+        "dst_index": 3,
+        "naive_src_slot": "A6",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "A2",
+        "src_index": 1,
+        "dst_index": 1,
+        "naive_src_slot": "A2",
+        "same_slot_by_index": true,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "A3",
+        "src_index": 11,
+        "dst_index": 10,
+        "naive_src_slot": "B4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A4",
+        "src_index": 13,
+        "dst_index": 12,
+        "naive_src_slot": "D8",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A5",
+        "src_index": 20,
+        "dst_index": 17,
+        "naive_src_slot": "D7",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A6",
+        "src_index": 3,
+        "dst_index": 2,
+        "naive_src_slot": "C1",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "A7",
+        "src_index": 5,
+        "dst_index": 4,
+        "naive_src_slot": "A1",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "A8",
+        "src_index": 9,
+        "dst_index": 8,
+        "naive_src_slot": "C6",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B3",
+        "src_index": 16,
+        "dst_index": 14,
+        "naive_src_slot": "D5",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B4",
+        "src_index": 10,
+        "dst_index": 9,
+        "naive_src_slot": "A8",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B5",
+        "src_index": 22,
+        "dst_index": 19,
+        "naive_src_slot": "D4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B7",
+        "src_index": 15,
+        "dst_index": 13,
+        "naive_src_slot": "A4",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "B8",
+        "src_index": 18,
+        "dst_index": 16,
+        "naive_src_slot": "B3",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C3",
+        "src_index": 0,
+        "dst_index": 0,
+        "naive_src_slot": "C3",
+        "same_slot_by_index": true,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C4",
+        "src_index": 7,
+        "dst_index": 6,
+        "naive_src_slot": "D2",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C6",
+        "src_index": 8,
+        "dst_index": 7,
+        "naive_src_slot": "C4",
+        "same_slot_by_index": false,
+        "same_array_by_index": true
+      },
+      {
+        "physical_slot": "C7",
+        "src_index": 23,
+        "dst_index": 20,
+        "naive_src_slot": "A5",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "C8",
+        "src_index": 21,
+        "dst_index": 18,
+        "naive_src_slot": "B8",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D2",
+        "src_index": 6,
+        "dst_index": 5,
+        "naive_src_slot": "A7",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D7",
+        "src_index": 17,
+        "dst_index": 15,
+        "naive_src_slot": "B7",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      },
+      {
+        "physical_slot": "D8",
+        "src_index": 12,
+        "dst_index": 11,
+        "naive_src_slot": "A3",
+        "same_slot_by_index": false,
+        "same_array_by_index": false
+      }
+    ]
+  }
+}

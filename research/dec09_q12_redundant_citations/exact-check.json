@@ -1,0 +1,286 @@
+{
+  "Boolean_readers_enumerated": 16,
+  "controlled_waveform_cases": [
+    {
+      "I_Q": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "case": "base",
+      "exact_projected_energy_normalized": [
+        "1",
+        "1"
+      ],
+      "expected_presence": 1,
+      "same_metadata": {
+        "encoding": "synthetic_4iq_per_window",
+        "gain": "unit_magnitude",
+        "shared_clock": true,
+        "window_order": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "I_Q": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "case": "drop_first",
+      "exact_projected_energy_normalized": [
+        "0",
+        "1"
+      ],
+      "expected_presence": 1,
+      "same_metadata": {
+        "encoding": "synthetic_4iq_per_window",
+        "gain": "unit_magnitude",
+        "shared_clock": true,
+        "window_order": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "I_Q": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "case": "drop_second",
+      "exact_projected_energy_normalized": [
+        "1",
+        "0"
+      ],
+      "expected_presence": 1,
+      "same_metadata": {
+        "encoding": "synthetic_4iq_per_window",
+        "gain": "unit_magnitude",
+        "shared_clock": true,
+        "window_order": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "I_Q": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ]
+      ],
+      "case": "drop_both",
+      "exact_projected_energy_normalized": [
+        "0",
+        "0"
+      ],
+      "expected_presence": 0,
+      "same_metadata": {
+        "encoding": "synthetic_4iq_per_window",
+        "gain": "unit_magnitude",
+        "shared_clock": true,
+        "window_order": [
+          "first",
+          "second"
+        ]
+      }
+    },
+    {
+      "I_Q": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            -1
+          ]
+        ]
+      ],
+      "case": "joint_phase_only_sham",
+      "exact_projected_energy_normalized": [
+        "1",
+        "1"
+      ],
+      "expected_presence": 1,
+      "same_metadata": {
+        "encoding": "synthetic_4iq_per_window",
+        "gain": "unit_magnitude",
+        "shared_clock": true,
+        "window_order": [
+          "first",
+          "second"
+        ]
+      }
+    }
+  ],
+  "different_operational_witness_paths_can_return_identical_answers": true,
+  "necessity_first_given_second_absent": 1,
+  "necessity_first_given_second_present": 0,
+  "proper_observation_subsets_defeated": 15,
+  "scope": "synthetic exact I/Q and Boolean attribution test, no model output",
+  "shared_coherent_phase_settings": 34
+}

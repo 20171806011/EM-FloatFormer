@@ -1,0 +1,61 @@
+{
+  "api": {
+    "cache_prompt": false,
+    "max_tokens": 24,
+    "seed": 19011,
+    "stream": false,
+    "temperature": 0
+  },
+  "files": {
+    "audit.py": "119eee951c72eb33661e7d95fc9fcfa061b217986d4e0506d0d9dd31555980aa",
+    "inputs.jsonl": "50262801971a3954fe8c410ba0018aad4b6e68cbc00777bdbe2bcd9e56468c0d",
+    "old_inputs.jsonl": "b77654d99204f7f58b0b1003f90a5624ce50be451e6b03898242b5d31e0b917a",
+    "old_lock.json": "036bf03fcbdc6fab129a84b76a885a97fdd4be70a33d2e43a1b36b3555bb8868",
+    "old_truth.jsonl": "b7c5b12648d4655fcb2dbd053179e430f5b3bcc778472b95bbe9017751087f55",
+    "prepare.py": "0ccc1568db851f6273cc97326f41491a46eb9ba0a82926c36a835e1b727be2ca",
+    "protocol.md": "2ff088afbc89a9ccf734e942668ed5b4304843350efbf04cc9b56bfb03d98b5f",
+    "run.py": "37b3d71bfcffa6c03fe4c3af27126de1bd632d8b33d7c937f58a4c6f44c4dc08",
+    "truth.jsonl": "588cba6e65124a343bc64b5907555c30f3f9a4a9a7454c0fdd1768bea1efaceb"
+  },
+  "llama_cpp": "b6113, a0552c8b, CPU",
+  "locked_utc": "2026-12-09T04:16:21.849270+00:00",
+  "model": {
+    "bytes": 491400032,
+    "name": "Qwen2.5-0.5B-Instruct Q4_K_M",
+    "origin_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "previous_lock_sha256": "036bf03fcbdc6fab129a84b76a885a97fdd4be70a33d2e43a1b36b3555bb8868",
+  "runtime": {
+    "libggml-base.so": "9bdd3fd207c9a62fb396a0fe51d1dbb9f1a51b264b675ba46f804aec599c414a",
+    "libggml-cpu-alderlake.so": "622515d296cd633242720c6bcaf69c6b8915020d5f80dd0f66a6637c2eaac97e",
+    "libggml-cpu-haswell.so": "3f05a085f33821b8f436f5d9370034bde582c383077929518aa1967560eaf2c3",
+    "libggml-cpu-icelake.so": "197991484413fb0699f5cf6b405f73e6b310c2e057935d8c4571c1f691291717",
+    "libggml-cpu-sandybridge.so": "9f05230bb99fad591dfe9a7f2647971457a4ddf9680f295cf4c85f4589b82895",
+    "libggml-cpu-sapphirerapids.so": "49c27e275346e35d874bcdc70b2dc8dcba0f2fb459ee0f9e57edf92b6c094596",
+    "libggml-cpu-skylakex.so": "ca49fe15be25230206f5802837ae13e490241e6f3afcb12ce77d32fc19ebe948",
+    "libggml-cpu-sse42.so": "62dda1d5e7623655cb440d36f996c045e4fc5b4aa64f17fd97a4788fc970c1ed",
+    "libggml-cpu-x64.so": "c77328e0603a3807696544407137eb64bdee6d8247f1c1d3e755a9284f6551a5",
+    "libggml-rpc.so": "55010576130d5a3649a856cdebc523a17764ef31efc8e0cfe999477ea2d34447",
+    "libggml.so": "86d66b99b179942f4b75b32c20350c36bceaeeace2b8efc3b69ce783c110e736",
+    "libllama.so": "330b0c9d8493013a5df857b2804f865d0cfd0470f3872fe14f74103c30b86b13",
+    "libmtmd.so": "8322dbc9ce35427f1f019b9b187cb3dac2be4e4b04fd1b930a73731561ab8534",
+    "llama-server": "51b81cb3721298c1bf00c5c809d6b28790e1c7467595ff2ddf3c22b2706f2118"
+  },
+  "schema": "q11-binary-cpu-lock-v1",
+  "server_args": [
+    "-c",
+    "1024",
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "-np",
+    "1",
+    "-ngl",
+    "0",
+    "--host",
+    "127.0.0.1",
+    "--no-warmup"
+  ]
+}

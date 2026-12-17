@@ -1,0 +1,8 @@
+44 exact full-transcript Bayes/minimax checks; both primary channels have marginal error 1/4.
+q=1: iid beta=1/4, persistent beta=1/4
+q=5: iid beta=53/512, persistent beta=131/864
+q=7: iid beta=289/4096, persistent beta=6449/46656
+q=10: iid beta=6413/131072, persistent beta=442453/3359232
+Independent minimum label count: all 4,140 arbitrary old partitions for each of 48 three-mode wiring/hard-mask instances.
+52,608 pair-conflict versus cycle-coset comparisons for four modes and four source supports.
+Two crossed modes, both soft: 1 bit on independent source, 0 bits on repetition source; one hard target: 2 bits on independent source.

@@ -1,0 +1,10 @@
+'PhasePatch.shifted_relative' depends on axioms: [propext, Quot.sound]
+'PhasePatch.increment_commutes' depends on axioms: [propext, Quot.sound]
+'PhasePatch.congruent_add' depends on axioms: [propext]
+'PhasePatch.rebase' depends on axioms: [propext]
+'PhasePatch.reset_observes_unchanged' depends on axioms: [propext]
+'PhasePatch.relative_and_known_reference' depends on axioms: [propext]
+'PhasePatch.reset_breaks_gauge' depends on axioms: [propext, Quot.sound]
+'PhasePatch.unknown_clock_offset' depends on axioms: [propext, Quot.sound]
+'PhasePatch.unknown_same_clock_cancels' depends on axioms: [propext, Quot.sound]
+'PhasePatch.bits_example' does not depend on any axioms

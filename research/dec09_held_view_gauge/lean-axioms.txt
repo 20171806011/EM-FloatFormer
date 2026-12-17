@@ -1,0 +1,5 @@
+'HeldViewGauge.phaseRampCancels' depends on axioms: [propext, Quot.sound]
+'HeldViewGauge.equalCurvatureAffine' depends on axioms: [propext, Quot.sound]
+'HeldViewGauge.evenAnchorAlias' does not depend on any axioms
+'HeldViewGauge.noEvenOnlyCorrectPredictor' depends on axioms: [propext, Quot.sound]
+'HeldViewGauge.adjacentAnchorSeparates' does not depend on any axioms
