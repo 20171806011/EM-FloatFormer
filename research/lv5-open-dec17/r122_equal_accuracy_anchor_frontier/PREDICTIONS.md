@@ -1,0 +1,2 @@
+For N=4, enumerate all 256 deterministic one-bit encoders, optimizing the production reader separately. All worlds have optimal hit 5/8. Hidden-match acting bias must equal s/16, exact s=4 has squared bias 1/16 and no selective stronger witness, while s=1 has a unit-bias event of probability 1/32. Also test fractional s=1/2 and 3/2 on exact stochastic kernels with a single reported bit. Falsifiers here are finite conditional distributions, not reported hardware observations.
+Replay: python audit.py | cmp - audit.json
