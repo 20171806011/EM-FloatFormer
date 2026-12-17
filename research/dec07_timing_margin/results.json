@@ -1,0 +1,100 @@
+{
+  "1": {
+    "all_bins": 115716,
+    "choice_time_reads": 505119,
+    "choose": {
+      "at_most": [
+        0.0,
+        0.00064672,
+        0.02808198
+      ],
+      "mean_ms": 17.963755,
+      "quantiles_ms": [
+        16.201973,
+        29.619932,
+        48.254964
+      ]
+    },
+    "chosen_payload_reads": 0,
+    "first": {
+      "at_most": [
+        0.0,
+        0.00064672,
+        0.02605559
+      ],
+      "mean_ms": 19.345744,
+      "quantiles_ms": [
+        18.007994,
+        31.983566,
+        48.262062
+      ]
+    },
+    "first_time_reads": 278328,
+    "four_present": 69582,
+    "fraction_strictly_tighter": 0.18405622,
+    "last_control": {
+      "at_most": [
+        0.0,
+        5.749e-05,
+        0.00399529
+      ],
+      "mean_ms": 21.512226,
+      "quantiles_ms": [
+        19.249558,
+        39.604187,
+        48.848913
+      ]
+    },
+    "tail_sha": "feb10f7c2df0a505748853237597614570902dcf659b35c423119f2768c3ba7d",
+    "time_sha": "0424dc81d5936b2612e5dc4200ea89a29206f02173c8b093467faf2d71846cc8"
+  },
+  "2": {
+    "all_bins": 98170,
+    "choice_time_reads": 553295,
+    "choose": {
+      "at_most": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_ms": 20.395782,
+      "quantiles_ms": [
+        17.344475,
+        37.444329,
+        47.267914
+      ]
+    },
+    "chosen_payload_reads": 0,
+    "first": {
+      "at_most": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_ms": 20.714401,
+      "quantiles_ms": [
+        17.981052,
+        38.132906,
+        47.292421
+      ]
+    },
+    "first_time_reads": 297272,
+    "four_present": 74318,
+    "fraction_strictly_tighter": 0.04447106,
+    "last_control": {
+      "at_most": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_ms": 28.061887,
+      "quantiles_ms": [
+        29.207945,
+        43.836403,
+        48.338602
+      ]
+    },
+    "tail_sha": "1ebd4287fa3baefd6311c7f26b90d885cb5ed3af8c907f3b89e2ba245f01b6e7",
+    "time_sha": "d41494482413e62029ac9c395f6b71a1fe33fdfe2534ec229b55726d1f9d44d0"
+  }
+}

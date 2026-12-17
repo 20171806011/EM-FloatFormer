@@ -1,0 +1,8 @@
+'NoisyParity.risk_sum_identity' depends on axioms: [propext, Quot.sound]
+'NoisyParity.affine_averaged_risk_floor' depends on axioms: [propext, Quot.sound]
+'NoisyParity.any_decoder_three_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyParity.affine_three_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyParity.affine_no_four_below_half' depends on axioms: [propext, Quot.sound]
+'NoisyParity.affine_three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoisyParity.xor_four_witness' depends on axioms: [propext, Quot.sound]
+'NoisyParity.one_read_no_three' depends on axioms: [propext, Classical.choice, Quot.sound]

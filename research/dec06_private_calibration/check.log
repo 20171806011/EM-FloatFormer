@@ -1,0 +1,5 @@
+Simplex coordinate checks, n=1..12: 90114
+Hadamard order 2 coordinate checks: 2
+Hadamard order 4 coordinate checks: 24
+Hadamard order 8 coordinate checks: 896
+Hadamard order 16 coordinate checks: 491520

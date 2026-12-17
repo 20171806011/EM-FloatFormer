@@ -1,0 +1,8 @@
+'TimestampMargin.by_parts' depends on axioms: [propext, Quot.sound]
+'TimestampMargin.zero_total' depends on axioms: [propext, Quot.sound]
+'TimestampMargin.charge_le' depends on axioms: [propext]
+'TimestampMargin.peak_attains' depends on axioms: [propext]
+'TimestampMargin.peak_feasible' depends on axioms: [propext, Quot.sound]
+'TimestampMargin.charge_mirror' depends on axioms: [propext, Quot.sound]
+'TimestampMargin.feasible_mirror' depends on axioms: [propext, Quot.sound]
+'TimestampMargin.charge_ge' depends on axioms: [propext, Quot.sound]

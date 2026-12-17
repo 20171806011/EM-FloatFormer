@@ -1,0 +1,75 @@
+{
+  "replay": {
+    "A/1": {
+      "common": 8186,
+      "common_over_no_read_nondeadline_headroom_pct": 30.45418,
+      "equal_energy_max_shaped_late_panels_for_guaranteed_strict_win": 267,
+      "n": 23258,
+      "no_read": 6275,
+      "shaped": 8454,
+      "shaped_over_common_nondeadline_headroom_pct": 3.27388,
+      "shaped_over_common_robust_headroom_pct_if_at_most_ceil_1pct_late": 0.42756,
+      "shaped_over_no_read_nondeadline_headroom_pct": 34.7251
+    },
+    "A/16": {
+      "common": 7406,
+      "common_over_no_read_nondeadline_headroom_pct": 59.30308,
+      "equal_energy_max_shaped_late_panels_for_guaranteed_strict_win": 166,
+      "n": 23258,
+      "no_read": 4649,
+      "shaped": 7573,
+      "shaped_over_common_nondeadline_headroom_pct": 2.25493,
+      "shaped_over_common_robust_headroom_pct_if_at_most_ceil_1pct_late": -0.89117,
+      "shaped_over_no_read_nondeadline_headroom_pct": 62.89525
+    },
+    "A/4": {
+      "common": 8848,
+      "common_over_no_read_nondeadline_headroom_pct": 46.56286,
+      "equal_energy_max_shaped_late_panels_for_guaranteed_strict_win": 137,
+      "n": 23258,
+      "no_read": 6037,
+      "shaped": 8986,
+      "shaped_over_common_nondeadline_headroom_pct": 1.55967,
+      "shaped_over_common_robust_headroom_pct_if_at_most_ceil_1pct_late": -1.07369,
+      "shaped_over_no_read_nondeadline_headroom_pct": 48.84877
+    },
+    "C/1": {
+      "common": 5335,
+      "common_over_no_read_nondeadline_headroom_pct": 33.60882,
+      "equal_energy_max_shaped_late_panels_for_guaranteed_strict_win": 17,
+      "n": 18299,
+      "no_read": 3993,
+      "shaped": 5353,
+      "shaped_over_common_nondeadline_headroom_pct": 0.33739,
+      "shaped_over_common_robust_headroom_pct_if_at_most_ceil_1pct_late": -3.09278,
+      "shaped_over_no_read_nondeadline_headroom_pct": 34.0596
+    },
+    "C/16": {
+      "common": 4251,
+      "common_over_no_read_nondeadline_headroom_pct": 24.11679,
+      "equal_energy_max_shaped_late_panels_for_guaranteed_strict_win": 77,
+      "n": 18299,
+      "no_read": 3425,
+      "shaped": 4329,
+      "shaped_over_common_nondeadline_headroom_pct": 1.83486,
+      "shaped_over_common_robust_headroom_pct_if_at_most_ceil_1pct_late": -2.47001,
+      "shaped_over_no_read_nondeadline_headroom_pct": 26.39416
+    },
+    "C/4": {
+      "common": 4828,
+      "common_over_no_read_nondeadline_headroom_pct": 23.47826,
+      "equal_energy_max_shaped_late_panels_for_guaranteed_strict_win": 198,
+      "n": 18299,
+      "no_read": 3910,
+      "shaped": 5027,
+      "shaped_over_common_nondeadline_headroom_pct": 4.12179,
+      "shaped_over_common_robust_headroom_pct_if_at_most_ceil_1pct_late": 0.3314,
+      "shaped_over_no_read_nondeadline_headroom_pct": 28.56777
+    }
+  },
+  "self_test": {
+    "finite_overlap_cases": 246015,
+    "three_pct_less_energy_best_ratio": "873/950",
+    "three_pct_less_energy_worst_ratio": "1843/1800"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "uji_unseen": {
+    "n": 714,
+    "mean_full_IDs": 13.942577030812325,
+    "mean_policy_IDs_reference_class": [
+      13.942577030812325,
+      13.831932773109244
+    ],
+    "mean_policy_passes_reference_class": [
+      3.6484593837535013,
+      3.5756302521008405
+    ],
+    "full_answers": 714,
+    "full_physical_correct": 562,
+    "flags_legend": [
+      "exact_reference",
+      "sufficient_class",
+      "independent_reference",
+      "independent_class",
+      "actual_reference_agreement",
+      "actual_class_agreement"
+    ],
+    "prefix": {
+      "4": {
+        "all_flags": [
+          5,
+          7,
+          5,
+          7,
+          38,
+          406
+        ],
+        "actually_shorter_n": 709,
+        "actually_shorter_flags": [
+          0,
+          2,
+          0,
+          2,
+          33,
+          401
+        ]
+      },
+      "8": {
+        "all_flags": [
+          60,
+          77,
+          60,
+          75,
+          114,
+          561
+        ],
+        "actually_shorter_n": 654,
+        "actually_shorter_flags": [
+          0,
+          17,
+          0,
+          15,
+          54,
+          501
+        ]
+      },
+      "12": {
+        "all_flags": [
+          186,
+          219,
+          186,
+          218,
+          324,
+          635
+        ],
+        "actually_shorter_n": 528,
+        "actually_shorter_flags": [
+          0,
+          33,
+          0,
+          32,
+          138,
+          449
+        ]
+      },
+      "16": {
+        "all_flags": [
+          714,
+          714,
+          714,
+          714,
+          714,
+          714
+        ],
+        "actually_shorter_n": 0,
+        "actually_shorter_flags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "tampere_leave_device": {
+    "n": 4648,
+    "mean_full_IDs": 15.11854561101549,
+    "mean_policy_IDs_reference_class": [
+      15.114888123924269,
+      14.67276247848537
+    ],
+    "mean_policy_passes_reference_class": [
+      3.831540447504303,
+      3.7013769363166955
+    ],
+    "full_answers": 4648,
+    "full_physical_correct": 3963,
+    "flags_legend": [
+      "exact_reference",
+      "sufficient_class",
+      "independent_reference",
+      "independent_class",
+      "actual_reference_agreement",
+      "actual_class_agreement"
+    ],
+    "prefix": {
+      "4": {
+        "all_flags": [
+          113,
+          129,
+          113,
+          128,
+          404,
+          2900
+        ],
+        "actually_shorter_n": 4536,
+        "actually_shorter_flags": [
+          1,
+          17,
+          1,
+          16,
+          292,
+          2788
+        ]
+      },
+      "8": {
+        "all_flags": [
+          246,
+          280,
+          246,
+          278,
+          982,
+          3754
+        ],
+        "actually_shorter_n": 4408,
+        "actually_shorter_flags": [
+          6,
+          40,
+          6,
+          38,
+          742,
+          3514
+        ]
+      },
+      "12": {
+        "all_flags": [
+          424,
+          979,
+          419,
+          924,
+          2179,
+          4201
+        ],
+        "actually_shorter_n": 4233,
+        "actually_shorter_flags": [
+          9,
+          564,
+          4,
+          509,
+          1764,
+          3786
+        ]
+      },
+      "16": {
+        "all_flags": [
+          4648,
+          4648,
+          4648,
+          4648,
+          4648,
+          4648
+        ],
+        "actually_shorter_n": 0,
+        "actually_shorter_flags": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

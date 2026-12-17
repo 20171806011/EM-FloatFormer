@@ -1,0 +1,5 @@
+'GainCeiling.pivot_le' depends on axioms: [propext]
+'GainCeiling.active_lower_le_pivot' depends on axioms: [propext]
+'GainCeiling.pivot_preserves_hits' depends on axioms: [propext]
+'GainCeiling.pivot_is_left_edge_or_zero' depends on axioms: [propext, Quot.sound]
+'GainCeiling.disjoint_individually_reachable' depends on axioms: [propext, Quot.sound]

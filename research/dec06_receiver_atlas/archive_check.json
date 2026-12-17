@@ -1,0 +1,59 @@
+{
+  "collection_start_max": "2025-02-21 18:18:19.536228",
+  "collection_start_min": "2025-02-19 19:05:32.912398",
+  "members": [
+    {
+      "compressed": 0,
+      "crc32": 0,
+      "name": "single_scs_ch11/",
+      "offset": 0,
+      "plain": 0
+    },
+    {
+      "compressed": 274842,
+      "crc32": 1919770316,
+      "name": "single_scs_ch11/meta.parquet",
+      "offset": 74,
+      "plain": 280733
+    },
+    {
+      "compressed": 9988980792,
+      "crc32": 2221409018,
+      "name": "single_scs_ch11/csi.parquet",
+      "offset": 275002,
+      "plain": 10010240400
+    }
+  ],
+  "metadata_rows": 9920,
+  "range_bytes": 340538,
+  "unique": {
+    "bandwidth": [
+      20
+    ],
+    "channel": [
+      11
+    ],
+    "receiver_name": [
+      "ESP1",
+      "ESP2",
+      "asus1",
+      "asus2",
+      "ax210",
+      "iwl5300",
+      "qca",
+      "x310"
+    ],
+    "rep_nr": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  }
+}

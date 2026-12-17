@@ -1,0 +1,22 @@
+{
+  "exact_minor_checks": 800,
+  "numeric_ramp_checks": 800,
+  "anchored_saturation_checks": 80,
+  "missing_bin_witness": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "alternating_gap_alias_counts": {
+    "2^1": 2,
+    "2^2": 4,
+    "2^5": 32,
+    "4^1": 4,
+    "4^2": 16,
+    "4^5": 1024,
+    "8^1": 8,
+    "8^2": 64,
+    "8^5": 32768
+  }
+}

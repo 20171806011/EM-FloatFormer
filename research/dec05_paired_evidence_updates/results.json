@@ -1,0 +1,561 @@
+{
+  "capture_commit": "08ea7cc082c2eb903c0a6fecb0af92d545734673",
+  "capture_sha256": "a0f9b73e7532d10a87113f2d276572925ef6070da200742d2a9c61355ccd0e88",
+  "panels": 754,
+  "unique_bin_targets": 754,
+  "bin_transitions": {
+    "stay_wrong": 213,
+    "help": 123,
+    "harm": 67,
+    "stay_right": 351
+  },
+  "panel_transitions": {
+    "stay_wrong": 543,
+    "help": 37,
+    "harm": 69,
+    "stay_right": 105
+  },
+  "summary": {
+    "unchanged_panel": 213,
+    "mixed_panel": 3,
+    "harmed_panels_old_binwise_wrong": 19,
+    "harm_from_panel_marginals_alone": [
+      32,
+      174
+    ]
+  },
+  "counterexample": {
+    "packet": 96,
+    "mode": 3,
+    "panel_index": 25,
+    "frequency_groups": [
+      1,
+      0,
+      21,
+      9,
+      19,
+      5
+    ],
+    "gain_magnitude": 0.4653511836644783,
+    "old": [
+      1,
+      1,
+      0,
+      2,
+      0,
+      0
+    ],
+    "updated": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "truth": [
+      0,
+      0,
+      2,
+      0,
+      1,
+      1
+    ]
+  },
+  "packets": [
+    {
+      "packet": 73,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 4,
+        "help": 1,
+        "harm": 4,
+        "stay_right": 20
+      },
+      "panel_transitions": {
+        "stay_wrong": 22,
+        "help": 2,
+        "harm": 5,
+        "stay_right": 0
+      },
+      "unchanged_panel": 13,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 74,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 2,
+        "help": 0,
+        "harm": 5,
+        "stay_right": 22
+      },
+      "panel_transitions": {
+        "stay_wrong": 7,
+        "help": 5,
+        "harm": 12,
+        "stay_right": 5
+      },
+      "unchanged_panel": 6,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 75,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 3,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 26
+      },
+      "panel_transitions": {
+        "stay_wrong": 10,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 19
+      },
+      "unchanged_panel": 29,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 76,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 7,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 22
+      },
+      "panel_transitions": {
+        "stay_wrong": 22,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 7
+      },
+      "unchanged_panel": 29,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 77,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 1,
+        "help": 1,
+        "harm": 3,
+        "stay_right": 24
+      },
+      "panel_transitions": {
+        "stay_wrong": 7,
+        "help": 5,
+        "harm": 10,
+        "stay_right": 7
+      },
+      "unchanged_panel": 9,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 78,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 3,
+        "help": 0,
+        "harm": 4,
+        "stay_right": 22
+      },
+      "panel_transitions": {
+        "stay_wrong": 18,
+        "help": 0,
+        "harm": 10,
+        "stay_right": 1
+      },
+      "unchanged_panel": 9,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 79,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 4,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 25
+      },
+      "panel_transitions": {
+        "stay_wrong": 15,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 14
+      },
+      "unchanged_panel": 29,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 80,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 3,
+        "help": 2,
+        "harm": 3,
+        "stay_right": 21
+      },
+      "panel_transitions": {
+        "stay_wrong": 19,
+        "help": 4,
+        "harm": 4,
+        "stay_right": 2
+      },
+      "unchanged_panel": 13,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 81,
+      "mode": 1,
+      "bin_transitions": {
+        "stay_wrong": 3,
+        "help": 2,
+        "harm": 2,
+        "stay_right": 22
+      },
+      "panel_transitions": {
+        "stay_wrong": 16,
+        "help": 6,
+        "harm": 3,
+        "stay_right": 4
+      },
+      "unchanged_panel": 13,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 83,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 11,
+        "help": 13,
+        "harm": 3,
+        "stay_right": 2
+      },
+      "panel_transitions": {
+        "stay_wrong": 28,
+        "help": 0,
+        "harm": 1,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 1
+    },
+    {
+      "packet": 84,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 18,
+        "help": 4,
+        "harm": 1,
+        "stay_right": 6
+      },
+      "panel_transitions": {
+        "stay_wrong": 27,
+        "help": 1,
+        "harm": 1,
+        "stay_right": 0
+      },
+      "unchanged_panel": 1,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 1
+    },
+    {
+      "packet": 85,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 11,
+        "help": 13,
+        "harm": 3,
+        "stay_right": 2
+      },
+      "panel_transitions": {
+        "stay_wrong": 28,
+        "help": 0,
+        "harm": 1,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 1
+    },
+    {
+      "packet": 86,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 16,
+        "help": 4,
+        "harm": 1,
+        "stay_right": 8
+      },
+      "panel_transitions": {
+        "stay_wrong": 26,
+        "help": 0,
+        "harm": 3,
+        "stay_right": 0
+      },
+      "unchanged_panel": 1,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 3
+    },
+    {
+      "packet": 87,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 1,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 28
+      },
+      "panel_transitions": {
+        "stay_wrong": 6,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 23
+      },
+      "unchanged_panel": 29,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 88,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 12,
+        "help": 6,
+        "harm": 7,
+        "stay_right": 4
+      },
+      "panel_transitions": {
+        "stay_wrong": 26,
+        "help": 0,
+        "harm": 3,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 3
+    },
+    {
+      "packet": 89,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 15,
+        "help": 11,
+        "harm": 3,
+        "stay_right": 0
+      },
+      "panel_transitions": {
+        "stay_wrong": 29,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 90,
+      "mode": 2,
+      "bin_transitions": {
+        "stay_wrong": 16,
+        "help": 4,
+        "harm": 1,
+        "stay_right": 8
+      },
+      "panel_transitions": {
+        "stay_wrong": 26,
+        "help": 0,
+        "harm": 3,
+        "stay_right": 0
+      },
+      "unchanged_panel": 1,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 3
+    },
+    {
+      "packet": 92,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 12,
+        "help": 3,
+        "harm": 4,
+        "stay_right": 10
+      },
+      "panel_transitions": {
+        "stay_wrong": 27,
+        "help": 0,
+        "harm": 2,
+        "stay_right": 0
+      },
+      "unchanged_panel": 2,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 2
+    },
+    {
+      "packet": 93,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 14,
+        "help": 5,
+        "harm": 3,
+        "stay_right": 7
+      },
+      "panel_transitions": {
+        "stay_wrong": 29,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 0
+      },
+      "unchanged_panel": 2,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 94,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 6,
+        "help": 7,
+        "harm": 4,
+        "stay_right": 12
+      },
+      "panel_transitions": {
+        "stay_wrong": 21,
+        "help": 8,
+        "harm": 0,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 95,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 15,
+        "help": 4,
+        "harm": 3,
+        "stay_right": 7
+      },
+      "panel_transitions": {
+        "stay_wrong": 29,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 0
+      },
+      "unchanged_panel": 2,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 96,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 8,
+        "help": 14,
+        "harm": 3,
+        "stay_right": 4
+      },
+      "panel_transitions": {
+        "stay_wrong": 25,
+        "help": 2,
+        "harm": 2,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 1,
+      "harmed_panels_old_binwise_wrong": 2
+    },
+    {
+      "packet": 97,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 8,
+        "help": 12,
+        "harm": 3,
+        "stay_right": 6
+      },
+      "panel_transitions": {
+        "stay_wrong": 26,
+        "help": 2,
+        "harm": 1,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 1,
+      "harmed_panels_old_binwise_wrong": 1
+    },
+    {
+      "packet": 98,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 7,
+        "help": 14,
+        "harm": 3,
+        "stay_right": 5
+      },
+      "panel_transitions": {
+        "stay_wrong": 25,
+        "help": 2,
+        "harm": 2,
+        "stay_right": 0
+      },
+      "unchanged_panel": 0,
+      "mixed_panel": 1,
+      "harmed_panels_old_binwise_wrong": 2
+    },
+    {
+      "packet": 99,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 0,
+        "help": 0,
+        "harm": 1,
+        "stay_right": 28
+      },
+      "panel_transitions": {
+        "stay_wrong": 0,
+        "help": 0,
+        "harm": 6,
+        "stay_right": 23
+      },
+      "unchanged_panel": 23,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    },
+    {
+      "packet": 100,
+      "mode": 3,
+      "bin_transitions": {
+        "stay_wrong": 13,
+        "help": 3,
+        "harm": 3,
+        "stay_right": 10
+      },
+      "panel_transitions": {
+        "stay_wrong": 29,
+        "help": 0,
+        "harm": 0,
+        "stay_right": 0
+      },
+      "unchanged_panel": 2,
+      "mixed_panel": 0,
+      "harmed_panels_old_binwise_wrong": 0
+    }
+  ]
+}

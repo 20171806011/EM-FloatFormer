@@ -1,0 +1,9 @@
+'Routing.checked_policy_table' does not depend on any axioms
+'Routing.exhaustive' depends on axioms: [propext, Quot.sound]
+'Routing.arbitrary_policy' depends on axioms: [propext, Quot.sound]
+'Routing.witness_counts' does not depend on any axioms
+'Routing.calibration_tables' does not depend on any axioms
+'Routing.conditional_counts' does not depend on any axioms
+'Routing.weighted_bound' does not depend on any axioms
+'Routing.weighted_gap' depends on axioms: [propext, Quot.sound]
+'Routing.paired_gap' depends on axioms: [propext, Quot.sound]

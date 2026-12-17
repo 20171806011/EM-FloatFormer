@@ -1,0 +1,174 @@
+{
+  "archive_sha256": "c657ee8635275145b11c9e4ed3b4647b876f8acb638e61e7b1a6a18f27e0472a",
+  "protocol_sha256": "ad32d799504904a34a16330fa118bb7c0fc705d0f37bc4dd6fa1df4517dee3c1",
+  "environments": [
+    {
+      "environment": 1,
+      "eligible": 69,
+      "excluded": 35,
+      "test_positive": 41,
+      "fixed_primary_receiver": 3,
+      "fixed_primary": 44,
+      "first_only": 44,
+      "adaptive": 44,
+      "routing_counts": [
+        0,
+        69,
+        0
+      ],
+      "uniform_expected": "44",
+      "shuffled_same_counts_expected": "44",
+      "adaptive_help": 0,
+      "adaptive_harm": 0,
+      "fixed_candidates": [
+        43,
+        44,
+        45
+      ],
+      "broad_training_selected_pair": [
+        1,
+        3
+      ],
+      "broad_training_selected_correct": 44,
+      "broad_all_pairs_correct": [
+        [
+          44,
+          43,
+          44,
+          45
+        ],
+        [
+          46,
+          26,
+          36,
+          39
+        ],
+        [
+          46,
+          32,
+          27,
+          42
+        ],
+        [
+          46,
+          42,
+          46,
+          44
+        ]
+      ],
+      "hindsight_candidate_oracle": 46
+    },
+    {
+      "environment": 2,
+      "eligible": 106,
+      "excluded": 0,
+      "test_positive": 52,
+      "fixed_primary_receiver": 4,
+      "fixed_primary": 57,
+      "first_only": 65,
+      "adaptive": 59,
+      "routing_counts": [
+        19,
+        35,
+        52
+      ],
+      "uniform_expected": "59",
+      "shuffled_same_counts_expected": "3102/53",
+      "adaptive_help": 4,
+      "adaptive_harm": 2,
+      "fixed_candidates": [
+        60,
+        60,
+        57
+      ],
+      "broad_training_selected_pair": [
+        1,
+        1
+      ],
+      "broad_training_selected_correct": 62,
+      "broad_all_pairs_correct": [
+        [
+          62,
+          60,
+          60,
+          57
+        ],
+        [
+          60,
+          41,
+          53,
+          46
+        ],
+        [
+          68,
+          49,
+          52,
+          64
+        ],
+        [
+          61,
+          49,
+          64,
+          54
+        ]
+      ],
+      "hindsight_candidate_oracle": 71
+    },
+    {
+      "environment": 3,
+      "eligible": 104,
+      "excluded": 0,
+      "test_positive": 54,
+      "fixed_primary_receiver": 2,
+      "fixed_primary": 56,
+      "first_only": 54,
+      "adaptive": 59,
+      "routing_counts": [
+        76,
+        13,
+        15
+      ],
+      "uniform_expected": "61",
+      "shuffled_same_counts_expected": "6017/104",
+      "adaptive_help": 4,
+      "adaptive_harm": 1,
+      "fixed_candidates": [
+        56,
+        72,
+        55
+      ],
+      "broad_training_selected_pair": [
+        4,
+        3
+      ],
+      "broad_training_selected_correct": 64,
+      "broad_all_pairs_correct": [
+        [
+          63,
+          56,
+          72,
+          55
+        ],
+        [
+          61,
+          46,
+          59,
+          59
+        ],
+        [
+          63,
+          47,
+          55,
+          52
+        ],
+        [
+          58,
+          49,
+          64,
+          56
+        ]
+      ],
+      "hindsight_candidate_oracle": 87
+    }
+  ]
+}

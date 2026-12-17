@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base='https://darus.uni-stuttgart.de/api/access/datafile'
+for row in '55 68595 6148332170' '57 68615 5822924927'; do
+ read -r run id size <<<"$row"
+ for q in 1 2 3; do
+  a=$((size*q/4)); z=$((a+16777215))
+  (curl -fsSL --retry 2 --max-time 60 --max-filesize 16777216 -r "$a-$z" -D "r$run-$q.h" "$base/$id" -o "r$run-$q.bin" &&
+   grep -qi "^content-range: bytes $a-$z/$size" "r$run-$q.h") &
+  pids+=("$!")
+ done
+done
+for pid in "${pids[@]}"; do wait "$pid"; done
+curl -fsSL --retry 2 --max-time 30 "$base/68616" -o spec.json

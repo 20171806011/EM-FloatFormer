@@ -1,0 +1,62 @@
+{
+  "all_panel_flags_match": 748026,
+  "cases": 36,
+  "distinct_panel_multisets": 28,
+  "exhaustive_grade_sequences": 729,
+  "panel_correct": {
+    "1": {
+      "A": {
+        "learned_common_direction": 8186,
+        "learned_no_read": 6275,
+        "raw_scalar": 7705,
+        "retain": 5750,
+        "shaped_mismatched": 5741,
+        "shaped_real": 8454
+      },
+      "C": {
+        "learned_common_direction": 5335,
+        "learned_no_read": 3993,
+        "raw_scalar": 4808,
+        "retain": 3429,
+        "shaped_mismatched": 3712,
+        "shaped_real": 5353
+      }
+    },
+    "16": {
+      "A": {
+        "learned_common_direction": 7406,
+        "learned_no_read": 4649,
+        "raw_scalar": 7170,
+        "retain": 3974,
+        "shaped_mismatched": 3897,
+        "shaped_real": 7573
+      },
+      "C": {
+        "learned_common_direction": 4251,
+        "learned_no_read": 3425,
+        "raw_scalar": 4180,
+        "retain": 2395,
+        "shaped_mismatched": 2821,
+        "shaped_real": 4329
+      }
+    },
+    "4": {
+      "A": {
+        "learned_common_direction": 8848,
+        "learned_no_read": 6037,
+        "raw_scalar": 7776,
+        "retain": 4776,
+        "shaped_mismatched": 4943,
+        "shaped_real": 8986
+      },
+      "C": {
+        "learned_common_direction": 4828,
+        "learned_no_read": 3910,
+        "raw_scalar": 4484,
+        "retain": 3006,
+        "shaped_mismatched": 3127,
+        "shaped_real": 5027
+      }
+    }
+  }
+}

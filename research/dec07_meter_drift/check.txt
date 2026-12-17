@@ -1,0 +1,5 @@
+meter weights [-1, 2, 0, -2, 1] half-quantum worst case 6
+meter weights [-1, 2, -2, 2, -1] half-quantum worst case 8
+meter weights [-1, 2, 0, -2, 2, -2, 0, 2, -1] half-quantum worst case 12
+symmetric boundary tests 1197
+twenty-minute example: signal 306/5 J; ceilings [Fraction(108, 1), Fraction(144, 1), Fraction(216, 1)] J; cubic bound crossover 1/18750000 W/s^3

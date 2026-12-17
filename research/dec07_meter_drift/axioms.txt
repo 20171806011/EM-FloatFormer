@@ -1,0 +1,10 @@
+'Meter.unequal_moments' does not depend on any axioms
+'Meter.equal_no_short_quadratic' depends on axioms: [propext]
+'Meter.equal_eight_exact' depends on axioms: [propext]
+'Meter.equal_eight_cubic' depends on axioms: [propext]
+'Meter.four_equal_moments' depends on axioms: [propext]
+'Meter.unequal_round_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.unequal_round_attains' depends on axioms: [propext, Quot.sound]
+'Meter.eight_round_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Meter.eight_round_attains' depends on axioms: [propext, Quot.sound]
+'Meter.four_round_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,62 @@
+{
+  "ab_token_ids": [
+    49,
+    50
+  ],
+  "arms": {
+    "erased": {
+      "ambiguous_prompt_rows": 192,
+      "content_exact_AB": 8,
+      "correct": 96,
+      "signed_mean_log_odds": 0.0,
+      "total": 192
+    },
+    "full": {
+      "ambiguous_prompt_rows": 0,
+      "content_exact_AB": 83,
+      "correct": 48,
+      "signed_mean_log_odds": 0.00319249,
+      "total": 96
+    },
+    "irrelevant_swap": {
+      "ambiguous_prompt_rows": 0,
+      "content_exact_AB": 88,
+      "correct": 48,
+      "signed_mean_log_odds": 0.0072768,
+      "total": 96
+    },
+    "status": {
+      "ambiguous_prompt_rows": 192,
+      "content_exact_AB": 192,
+      "correct": 96,
+      "signed_mean_log_odds": 0.0,
+      "total": 192
+    },
+    "target_swap": {
+      "ambiguous_prompt_rows": 0,
+      "content_exact_AB": 84,
+      "correct": 48,
+      "signed_mean_log_odds": -0.00746478,
+      "total": 96
+    }
+  },
+  "direct_integer_correct": {
+    "full": 96,
+    "irrelevant_swap": 96,
+    "target_swap": 96
+  },
+  "groups": 12,
+  "paired": {
+    "irrelevant_swap": {
+      "joint_correct": 48,
+      "label_changed": 0,
+      "prediction_changed": 0
+    },
+    "target_swap": {
+      "joint_correct": 0,
+      "label_changed": 96,
+      "prediction_changed": 0
+    }
+  },
+  "unique_prompts": 320
+}

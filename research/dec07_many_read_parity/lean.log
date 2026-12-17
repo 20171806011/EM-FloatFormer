@@ -1,0 +1,6 @@
+'ManyRead.length_reads_le' depends on axioms: [propext]
+'ManyRead.equal_on_path' depends on axioms: [propext, Quot.sound]
+'ManyRead.poly_correct' depends on axioms: [propext, Quot.sound]
+'ManyRead.poly_degree' depends on axioms: [propext, Quot.sound]
+'ManyRead.eval_xorTrees' depends on axioms: [propext]
+'ManyRead.depth_xorTrees' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,4 @@
+'Contrast.removes_main_effects' depends on axioms: [propext, Quot.sound]
+'Contrast.null_by_reference' depends on axioms: [propext, Quot.sound]
+'Contrast.null_by_reading' depends on axioms: [propext, Quot.sound]
+'Contrast.greedy_can_ignore_uniformly' depends on axioms: [propext, Classical.choice, Quot.sound]

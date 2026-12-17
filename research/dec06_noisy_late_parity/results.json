@@ -1,0 +1,188 @@
+{
+  "p_points": 101,
+  "rule_corner_risks_checked": 14544,
+  "samples": {
+    "0": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          0,
+          40000
+        ],
+        "any": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "one": [
+          0,
+          0,
+          40000,
+          40000
+        ]
+      },
+      "randomized_affine_risk_numerator": 40000,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    },
+    "10": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          3900,
+          38000
+        ],
+        "any": [
+          0,
+          0,
+          3800,
+          3800
+        ],
+        "one": [
+          0,
+          0,
+          38000,
+          38000
+        ]
+      },
+      "randomized_affine_risk_numerator": 47600,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    },
+    "100": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          20000,
+          20000
+        ],
+        "any": [
+          0,
+          0,
+          20000,
+          20000
+        ],
+        "one": [
+          0,
+          0,
+          20000,
+          20000
+        ]
+      },
+      "randomized_affine_risk_numerator": 80000,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    },
+    "20": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          7600,
+          36000
+        ],
+        "any": [
+          0,
+          0,
+          7200,
+          7200
+        ],
+        "one": [
+          0,
+          0,
+          36000,
+          36000
+        ]
+      },
+      "randomized_affine_risk_numerator": 54400,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    },
+    "40": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          14400,
+          32000
+        ],
+        "any": [
+          0,
+          0,
+          12800,
+          12800
+        ],
+        "one": [
+          0,
+          0,
+          32000,
+          32000
+        ]
+      },
+      "randomized_affine_risk_numerator": 65600,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    },
+    "60": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          20400,
+          28000
+        ],
+        "any": [
+          0,
+          0,
+          16800,
+          16800
+        ],
+        "one": [
+          0,
+          0,
+          28000,
+          28000
+        ]
+      },
+      "randomized_affine_risk_numerator": 73600,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    },
+    "80": {
+      "channel_denominator": 200,
+      "kth_corner_minima": {
+        "affine": [
+          0,
+          0,
+          24000,
+          24000
+        ],
+        "any": [
+          0,
+          0,
+          19200,
+          19200
+        ],
+        "one": [
+          0,
+          0,
+          24000,
+          24000
+        ]
+      },
+      "randomized_affine_risk_numerator": 78400,
+      "randomized_denominator": 160000,
+      "risk_denominator": 40000
+    }
+  }
+}

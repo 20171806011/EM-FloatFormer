@@ -1,0 +1,5 @@
+80 rational noise/route settings; 432 policies per setting; exact marginals, Bayes optima, mirrored bound and matched-calibration formula verified
+routed fixed 3/4 adaptive 1 forward 1
+blind fixed 3/4 adaptive 3/4 forward 3/4
+mirrored fixed 3/4 adaptive 1 forward 1/2
+noisy fixed 11/16 adaptive 25/32 forward 25/32

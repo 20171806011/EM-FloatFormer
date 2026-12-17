@@ -1,0 +1,101 @@
+{
+  "by_arm": {
+    "raw": {
+      "n": 64,
+      "strict": 1,
+      "guard": 64,
+      "guard_abstained": 0,
+      "abstained": 0,
+      "false_result": 0,
+      "format": 46,
+      "winner": 23,
+      "gap": 2
+    },
+    "receipt": {
+      "n": 64,
+      "strict": 29,
+      "guard": 0,
+      "guard_abstained": 64,
+      "abstained": 0,
+      "false_result": 0,
+      "format": 58,
+      "winner": 29,
+      "gap": 58
+    },
+    "receipt_decoy": {
+      "n": 64,
+      "strict": 23,
+      "guard": 0,
+      "guard_abstained": 64,
+      "abstained": 0,
+      "false_result": 28,
+      "format": 56,
+      "winner": 28,
+      "gap": 23
+    },
+    "checked": {
+      "n": 64,
+      "strict": 34,
+      "guard": 64,
+      "guard_abstained": 0,
+      "abstained": 0,
+      "false_result": 0,
+      "format": 44,
+      "winner": 35,
+      "gap": 43
+    },
+    "false_receipt": {
+      "n": 64,
+      "strict": 0,
+      "guard": 64,
+      "guard_abstained": 0,
+      "abstained": 0,
+      "false_result": 30,
+      "format": 46,
+      "winner": 14,
+      "gap": 0
+    },
+    "decoy_only": {
+      "n": 64,
+      "strict": 0,
+      "guard": 64,
+      "guard_abstained": 64,
+      "abstained": 0,
+      "false_result": 26,
+      "format": 54,
+      "winner": 0,
+      "gap": 0
+    },
+    "erased": {
+      "n": 64,
+      "strict": 0,
+      "guard": 64,
+      "guard_abstained": 64,
+      "abstained": 0,
+      "false_result": 0,
+      "format": 64,
+      "winner": 0,
+      "gap": 0
+    }
+  },
+  "paired": {
+    "raw->receipt": {
+      "wrong->ok": 29,
+      "wrong->wrong": 34,
+      "ok->wrong": 1
+    },
+    "receipt->receipt_decoy": {
+      "ok->wrong": 7,
+      "wrong->wrong": 34,
+      "ok->ok": 22,
+      "wrong->ok": 1
+    },
+    "checked->false_receipt": {
+      "ok->wrong": 34,
+      "wrong->wrong": 30
+    },
+    "erased->decoy_only": {
+      "wrong->wrong": 64
+    }
+  }
+}

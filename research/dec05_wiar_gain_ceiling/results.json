@@ -1,0 +1,109 @@
+{
+  "by_lag": {
+    "1": {
+      "actual_read_harms": 243,
+      "actual_read_improves": 516,
+      "actual_read_ties": 109,
+      "hindsight_switch": 10338,
+      "individual_oracle": 21170,
+      "observed": 8846,
+      "old": 5296,
+      "operator_irrecoverable": 4002,
+      "opportunities": 868,
+      "oracle_no_gain_over_old": 64,
+      "panels": 25172,
+      "shared_oracle": 15466
+    },
+    "4": {
+      "actual_read_harms": 219,
+      "actual_read_improves": 555,
+      "actual_read_ties": 94,
+      "hindsight_switch": 10319,
+      "individual_oracle": 21142,
+      "observed": 9128,
+      "old": 4219,
+      "operator_irrecoverable": 4030,
+      "opportunities": 868,
+      "oracle_no_gain_over_old": 50,
+      "panels": 25172,
+      "shared_oracle": 15860
+    },
+    "16": {
+      "actual_read_harms": 185,
+      "actual_read_improves": 578,
+      "actual_read_ties": 105,
+      "hindsight_switch": 10191,
+      "individual_oracle": 20828,
+      "observed": 9193,
+      "old": 3506,
+      "operator_irrecoverable": 4344,
+      "opportunities": 868,
+      "oracle_no_gain_over_old": 44,
+      "panels": 25172,
+      "shared_oracle": 16041
+    }
+  },
+  "excluded_zero_anchors": 0,
+  "format_exclusions": [
+    [
+      13,
+      4,
+      "frame format"
+    ],
+    [
+      16,
+      5,
+      "frame format"
+    ]
+  ],
+  "numerical_test_cases": 4081,
+  "sha256": "d1cf536d7695bb6f20442575c8a83d51a998d89b3e24046d19ca17086415106f",
+  "trials_used": 148,
+  "witness": {
+    "1": {
+      "activity": 12,
+      "actual_gain": 0.8997933144632355,
+      "best_shared_gain": 0.9854622170988312,
+      "individually_reachable": 20,
+      "observed_correct": 1,
+      "old_correct": 9,
+      "reference": 32,
+      "shared_correct": 17,
+      "thresholds": [
+        21.702314991136475,
+        24.39889821190473
+      ],
+      "trial": 1
+    },
+    "4": {
+      "activity": 12,
+      "actual_gain": 0.9767949837949478,
+      "best_shared_gain": 0.9813569752808133,
+      "individually_reachable": 27,
+      "observed_correct": 20,
+      "old_correct": 19,
+      "reference": 64,
+      "shared_correct": 23,
+      "thresholds": [
+        22.888981258133242,
+        25.902494639994156
+      ],
+      "trial": 1
+    },
+    "16": {
+      "activity": 12,
+      "actual_gain": 0.7493116106856057,
+      "best_shared_gain": 0.8253221051404278,
+      "individually_reachable": 23,
+      "observed_correct": 10,
+      "old_correct": 0,
+      "reference": 64,
+      "shared_correct": 19,
+      "thresholds": [
+        22.888981258133242,
+        25.902494639994156
+      ],
+      "trial": 1
+    }
+  }
+}

@@ -1,0 +1,6 @@
+'Prefix.compare_cancel' depends on axioms: [propext, Quot.sound]
+'Prefix.tail_linear' depends on axioms: [propext, Quot.sound]
+'Prefix.prefixes_dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prefix.three_cost_steps' depends on axioms: [propext, Quot.sound]
+'Prefix.four_coefficients' depends on axioms: [propext, Quot.sound]
+'Prefix.example_joint' does not depend on any axioms

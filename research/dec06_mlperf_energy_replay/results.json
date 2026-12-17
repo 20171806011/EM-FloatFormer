@@ -1,0 +1,119 @@
+{
+  "distinct_performance_power_bundles": 3,
+  "ratio_server_vs_offline_energy_per_sample": {
+    "99": 1.04575,
+    "99.9": 1.04456
+  },
+  "rows": [
+    {
+      "accuracy": {
+        "rouge1": 44.7482,
+        "rouge2": 22.3577,
+        "rougeL": 29.1381,
+        "rougeLsum": 42.2582
+      },
+      "hashes": {
+        "accuracy": "faf8f5df1eb76ecb238d888e6fa6ce7247f1d93f054be873e280ed34efba8b90",
+        "mlperf_log_detail": "1e4049937ca261e73f113f1e3b35991f5137595f7c0be8112213e9f3762042af",
+        "mlperf_log_summary": "cb7b02d59165d4f2f5f299228e74814f0d0c8c782568b2b88e6141aa14333152",
+        "spl": "eb9211c613d68752a45e57910ae39a0528ca368479a9546199ed972761f92d9d"
+      },
+      "joules_per_completed_sample": 27.6246146,
+      "joules_per_output_token": 0.1010699,
+      "meter_samples": 2677,
+      "output_tokens_s": 102909.0,
+      "samples_s": 376.512,
+      "scenario": "Offline",
+      "tier": "99",
+      "watts": 10400.9989,
+      "window_begin": "07-28-2025 08:14:05.414",
+      "window_end": "07-28-2025 08:58:41.598",
+      "window_shift_max_watt_difference": 1.12477
+    },
+    {
+      "accuracy": {
+        "rouge1": 44.7482,
+        "rouge2": 22.3577,
+        "rougeL": 29.1381,
+        "rougeLsum": 42.2582
+      },
+      "hashes": {
+        "accuracy": "44670d5ea0885026aad071a6594e6bf10450ad41194f31046f10c5b3b283cb5e",
+        "mlperf_log_detail": "1e4049937ca261e73f113f1e3b35991f5137595f7c0be8112213e9f3762042af",
+        "mlperf_log_summary": "cb7b02d59165d4f2f5f299228e74814f0d0c8c782568b2b88e6141aa14333152",
+        "spl": "eb9211c613d68752a45e57910ae39a0528ca368479a9546199ed972761f92d9d"
+      },
+      "joules_per_completed_sample": 27.6246146,
+      "joules_per_output_token": 0.1010699,
+      "meter_samples": 2677,
+      "output_tokens_s": 102909.0,
+      "samples_s": 376.512,
+      "scenario": "Offline",
+      "tier": "99.9",
+      "watts": 10400.9989,
+      "window_begin": "07-28-2025 08:14:05.414",
+      "window_end": "07-28-2025 08:58:41.598",
+      "window_shift_max_watt_difference": 1.12477
+    },
+    {
+      "accuracy": {
+        "rouge1": 44.751,
+        "rouge2": 22.3605,
+        "rougeL": 29.138,
+        "rougeLsum": 42.2568
+      },
+      "hashes": {
+        "accuracy": "13b5a71395c7f04f4209f1ea366b908b1964d57bc44f2538287bfa5f1c7129de",
+        "mlperf_log_detail": "294883e88d522484c56628f333ff19f0e4b2c945734ef9ffc836e8b6f50a77d9",
+        "mlperf_log_summary": "ce8ee1c456d622a823678bc9daa369c729312820e2f0189f2a2536d46bead3af",
+        "spl": "040c73a6453ca15a6ac3e498eb167537b9b71b3dc3f9b75bf61e517d0751ff34"
+      },
+      "joules_per_completed_sample": 28.8883164,
+      "joules_per_output_token": 0.105308,
+      "meter_samples": 2464,
+      "output_tokens_s": 99159.27,
+      "p99_first_token_ms": 424.7918,
+      "p99_per_output_token_ms": 131.3832,
+      "samples_s": 361.47,
+      "scenario": "Server",
+      "tier": "99",
+      "watts": 10442.2597,
+      "window_begin": "07-28-2025 04:22:26.087",
+      "window_end": "07-28-2025 05:03:30.364",
+      "window_shift_max_watt_difference": 0.28612
+    },
+    {
+      "accuracy": {
+        "rouge1": 44.758,
+        "rouge2": 22.3636,
+        "rougeL": 29.1481,
+        "rougeLsum": 42.2662
+      },
+      "hashes": {
+        "accuracy": "41d20e7e9d797f55b5adfb721869c00bf8d38c858f821a96b4724eeab66ede61",
+        "mlperf_log_detail": "b51d14efa9c5df212b6bbc4f440e47783c16bb9b05b47e1e0f4e5d04ab299c63",
+        "mlperf_log_summary": "28f04dd7b2cb1c2db105c33a0119b482fe506f2af3b72b94a31c59b1bbee66ed",
+        "spl": "8e4bda23f2e8d798ea56f3be38e08937e0c243295c8d4c09ec505820b8faf0a6"
+      },
+      "joules_per_completed_sample": 28.8554462,
+      "joules_per_output_token": 0.1051844,
+      "meter_samples": 2463,
+      "output_tokens_s": 99203.92,
+      "p99_first_token_ms": 412.106,
+      "p99_per_output_token_ms": 128.3782,
+      "samples_s": 361.62,
+      "scenario": "Server",
+      "tier": "99.9",
+      "watts": 10434.7065,
+      "window_begin": "07-28-2025 15:17:09.908",
+      "window_end": "07-28-2025 15:58:12.984",
+      "window_shift_max_watt_difference": 0.17702
+    }
+  ],
+  "system": {
+    "accelerator": "NVIDIA B200-SXM-180GB",
+    "framework": "TensorRT 10.8, CUDA 12.8",
+    "n": 8,
+    "sha256": "282052a421d020781c06a84196dd10d94252f8e1c9d056ed23f3718ef139aea2"
+  }
+}

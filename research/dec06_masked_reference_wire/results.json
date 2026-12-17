@@ -1,0 +1,61 @@
+{
+  "modes": {
+    "all_erased": {
+      "forced_physical_correct": 112,
+      "forced_score_match": 112,
+      "rows": 224,
+      "strict_answered": 0,
+      "strict_physical_correct": 0,
+      "strict_score_match": 0,
+      "wire_sha256": "c729aac31d4925b958c00fe972c36c1e95eb3951508b47567e5ee039c0ac2bb8"
+    },
+    "complete": {
+      "forced_physical_correct": 148,
+      "forced_score_match": 224,
+      "rows": 224,
+      "strict_answered": 224,
+      "strict_physical_correct": 148,
+      "strict_score_match": 224,
+      "wire_sha256": "83f27b17be6c2a8e2149ed0d42201a89f26e90b6d5b018079229befb5b7ebb29"
+    },
+    "coordinates_only": {
+      "forced_physical_correct": 112,
+      "forced_score_match": 112,
+      "rows": 224,
+      "strict_answered": 0,
+      "strict_physical_correct": 0,
+      "strict_score_match": 0,
+      "wire_sha256": "8b1dfd101fdc985784a5048f67f2f3d22f3c6ab3c59dce9f9d3e16ed0108b3f5"
+    },
+    "reference_only": {
+      "forced_physical_correct": 112,
+      "forced_score_match": 112,
+      "rows": 224,
+      "strict_answered": 0,
+      "strict_physical_correct": 0,
+      "strict_score_match": 0,
+      "wire_sha256": "3ada4f1a4c58661ff2621e9161f13d1f811ab992142255e0acedb36a28d0371a"
+    },
+    "swap_coordinates": {
+      "forced_physical_correct": 76,
+      "forced_score_match": 0,
+      "rows": 224,
+      "strict_answered": 224,
+      "strict_physical_correct": 76,
+      "strict_score_match": 0,
+      "wire_sha256": "aad92e0f48e7e9967f723b9ef7a87dc4cfcf57178b77e6d8caea70d623a07fc3"
+    },
+    "wrong_reference": {
+      "forced_physical_correct": 76,
+      "forced_score_match": 0,
+      "rows": 224,
+      "strict_answered": 224,
+      "strict_physical_correct": 76,
+      "strict_score_match": 0,
+      "wire_sha256": "2f48b24974ab0406dc26ef0be753b8dbf0e0b8778ec9af863cd4cd9f892f9e0c"
+    }
+  },
+  "records_bytes": 34,
+  "trials": 56,
+  "unique_anchors": 32
+}

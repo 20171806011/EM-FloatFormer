@@ -1,0 +1,6 @@
+'Coupling.mask_involution' depends on axioms: [Quot.sound]
+'Coupling.opposed_errors' depends on axioms: [propext]
+'Coupling.colliding_cache_pair' depends on axioms: [propext]
+'Coupling.noiseless_exact_requires_injection' depends on axioms: [propext, Quot.sound]
+'Coupling.one_read_with_mask' does not depend on any axioms
+'Coupling.weighted_cell_min' depends on axioms: [propext, Quot.sound]
