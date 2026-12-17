@@ -1,0 +1,3 @@
+- 3 blocks with starts (1,8,64) and sector alphabet 8 give exactly independent coarse sectors by rational interval enumeration.
+- Non-divisible separated starts give nonzero but bounded average conditional-TV and total-correlation penalty, governed by the previous-boundary count instead of cardinality of past label tuples.
+- For prime-ratio blocks q^j{1,...,H}, the longest divisible chain is exactly K+floor(log₂H), despite the product-scale common archive lower bound.
