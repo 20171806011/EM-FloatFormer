@@ -1,0 +1,31 @@
+{
+  "scope": "signed Gaussian synthetic exact moments and numeric quadrature",
+  "rows": [
+    {
+      "s": 0,
+      "oracle_floor": "5/9",
+      "optimal_bits_at_3_5": 1.660964047,
+      "optimal_bits_at_9_20": null,
+      "early_centered_sign_mse": 0.717057879,
+      "late_raw_sign_mse": 0.717057879
+    },
+    {
+      "s": 1,
+      "oracle_floor": "3/7",
+      "optimal_bits_at_3_5": 0.868482797,
+      "optimal_bits_at_9_20": 2.368482797,
+      "early_centered_sign_mse": 0.636217273,
+      "late_raw_sign_mse": 0.669465993
+    },
+    {
+      "s": 3,
+      "oracle_floor": "1/3",
+      "optimal_bits_at_3_5": 0.660964047,
+      "optimal_bits_at_9_20": 1.257286586,
+      "early_centered_sign_mse": 0.575586818,
+      "late_raw_sign_mse": 0.637787212
+    }
+  ],
+  "latched_3_floor": "3/7",
+  "latched_3_bits_at_3_5": 0.868482797
+}
