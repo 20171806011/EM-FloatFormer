@@ -1,0 +1,3 @@
+# Pre-run lock: symmetric joint bundles
+
+No physical reads or prior data. Enumerate all two-label partitions of four measured bits split 2+2 and all partitions of three measured bits split 2+1. Check the rank-mass supporting lines for capacities through 6, and the upper hull against all integer bundle widths for 2≤m≤10, 0≤B≤2m. Key counterexample to exclusive scheduling: m=3, B=3, a=4 yields 7/12, compared to 1/2 even with an unlimited exclusive budget. At a=5 the joint guarantee is 2/3; check all pair identities and mask combinations for the implemented balanced schedule, including both phases and all group swaps. No asymmetric or online-adaptive-within-packet claims.
