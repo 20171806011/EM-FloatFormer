@@ -1,0 +1,57 @@
+{
+  "irregular_3_over_GF3": {
+    "latest_window_restorations": 8019,
+    "designated_cube_inputs": 18,
+    "exact_widths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "period_2_rolling_4_over_GF5": {
+    "latest_window_restorations": 9375,
+    "designated_cube_inputs": 80,
+    "exact_widths": [
+      1,
+      2,
+      2,
+      2
+    ]
+  },
+  "every_tick_3_over_GF3": {
+    "latest_window_restorations": 15309,
+    "designated_cube_inputs": 78,
+    "exact_widths": [
+      1,
+      2,
+      3,
+      3,
+      2,
+      1
+    ]
+  },
+  "parity_update_collision": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "period_2_window_4_one_erasure_interior_widths": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ]
+}
