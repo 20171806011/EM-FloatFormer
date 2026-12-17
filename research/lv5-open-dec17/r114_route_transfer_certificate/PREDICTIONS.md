@@ -1,0 +1,2 @@
+Fixed synthetic graph joins a length-three target path to a separate triangle at its source. At p=1/4 enumerate every projected mask of up to three edges and full truth contrast. Only the triangle can reject reset at that cap edge-only; only the target path can distinguish gauge polarity with a paid truth XOR. Complete edge-only vectors match across gauges. Even-parity masses respectively 9/16 versus 1/2 and 9/16 versus 7/16. No RF/model work.
+Replay: python audit.py | cmp - audit.json
