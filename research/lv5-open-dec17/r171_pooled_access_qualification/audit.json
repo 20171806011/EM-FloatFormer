@@ -1,0 +1,15 @@
+{
+  "profiles": 3049,
+  "linear_risks_k1_to_k3": [
+    "0",
+    "5/112",
+    "45/224"
+  ],
+  "deployed_query_replays": 4718592,
+  "error_halves": "0",
+  "error_all_halfsets": "5/112",
+  "same_pair_consistency": "3/7",
+  "opposite_pair_consistency": "4/7",
+  "four_matched_roots_miss": "81/2401",
+  "one_complete_eligible_set_miss": "1/35"
+}
