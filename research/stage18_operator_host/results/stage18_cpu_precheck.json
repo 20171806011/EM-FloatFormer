@@ -1,0 +1,214 @@
+{
+  "all_cpu_prechecks_passed": true,
+  "mock_2tok_train": {
+    "delta_lora_A": 0.014896733869880842,
+    "delta_lora_B": 0.028632819476304045,
+    "step1_lora_B_grad_norm": 1.9818492452005585,
+    "step2_lora_A_grad_norm": 0.03833119410384563
+  },
+  "mock_deceptive_text_bypass": {
+    "cache_bytes_identical": true,
+    "logits_bytes_identical": true,
+    "max_abs_diff": 0.0,
+    "n_prompts": 2,
+    "passed": true
+  },
+  "mock_whitelist_audit": {
+    "audit_passed": true,
+    "forbidden_hits": [],
+    "non_lora_trainable": [],
+    "num_wrapped_modules": 8,
+    "q_gate_isolated_layers": [],
+    "total_model_params": 1887360,
+    "total_trainable_params": 81920,
+    "wrapped_modules": [
+      {
+        "in_features": 320,
+        "layer_idx": 0,
+        "lora_params": 10240,
+        "name": "layers.0.self_attn.k_proj",
+        "out_features": 320,
+        "proj": "k_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 0,
+        "lora_params": 10240,
+        "name": "layers.0.self_attn.o_proj",
+        "out_features": 320,
+        "proj": "o_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 0,
+        "lora_params": 10240,
+        "name": "layers.0.self_attn.q_proj",
+        "out_features": 320,
+        "proj": "q_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 0,
+        "lora_params": 10240,
+        "name": "layers.0.self_attn.v_proj",
+        "out_features": 320,
+        "proj": "v_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 1,
+        "lora_params": 10240,
+        "name": "layers.1.self_attn.k_proj",
+        "out_features": 320,
+        "proj": "k_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 1,
+        "lora_params": 10240,
+        "name": "layers.1.self_attn.o_proj",
+        "out_features": 320,
+        "proj": "o_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 1,
+        "lora_params": 10240,
+        "name": "layers.1.self_attn.q_proj",
+        "out_features": 320,
+        "proj": "q_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      },
+      {
+        "in_features": 320,
+        "layer_idx": 1,
+        "lora_params": 10240,
+        "name": "layers.1.self_attn.v_proj",
+        "out_features": 320,
+        "proj": "v_proj",
+        "q_gate_isolated": false,
+        "rank": 16
+      }
+    ]
+  },
+  "oracle_audit": {
+    "B1": {
+      "b0": 64,
+      "det": 64,
+      "min_im_margin": 1.7986,
+      "n": 64,
+      "pow_eq": 64,
+      "raw": 64
+    },
+    "B2": {
+      "b0": 64,
+      "det": 64,
+      "n": 64,
+      "pow_eq": 64,
+      "raw": 64,
+      "zero_parity_enum": {
+        "joint_16_cells_all_equal_16": true,
+        "max_cell": 16,
+        "min_cell": 16,
+        "one_edge_unsolvable": true,
+        "passed": true,
+        "total_states": 256
+      }
+    },
+    "B_ABST": {
+      "b0": 64,
+      "det": 64,
+      "min_margin": 1.7542,
+      "n": 64,
+      "pow_eq": 64,
+      "raw": 64
+    },
+    "DIR": {
+      "b0": 64,
+      "n": 64,
+      "pow_eq": 64
+    },
+    "ENG": {
+      "cross_zero_ok": 8,
+      "max_cross_gram": 0.0,
+      "n": 8,
+      "perm_ok": 8,
+      "pow_eq": 8,
+      "rule_ok": 8
+    },
+    "all_passed": true
+  },
+  "spacings_disjoint": {
+    "blind_d3": [
+      7,
+      10,
+      13,
+      14,
+      16,
+      17,
+      20,
+      23,
+      26,
+      29,
+      32
+    ],
+    "blind_d4": [
+      11,
+      13,
+      15,
+      17,
+      28,
+      30,
+      32,
+      34,
+      39,
+      41,
+      43,
+      45,
+      47,
+      49,
+      51
+    ],
+    "fit_d3": [
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      30
+    ],
+    "fit_d4": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "passed": true
+  },
+  "stats_30slot_verified": true,
+  "struct_header_parity_clean": true,
+  "suite": "stage18_cpu_precheck_v1",
+  "wall_seconds": 8.094
+}
