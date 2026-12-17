@@ -1,0 +1,47 @@
+{
+  "exact_correlation_and_streaming": [
+    {
+      "n": 2,
+      "Q": "115/603979776",
+      "streaming_exact": true,
+      "rounding_l1": "1691/20127744",
+      "rounding_envelope": "23/12288"
+    },
+    {
+      "n": 3,
+      "Q": "683/679477248",
+      "streaming_exact": true,
+      "rounding_l1": "851/15095808",
+      "rounding_envelope": "85/24576"
+    },
+    {
+      "n": 5,
+      "Q": "4189375/440301256704",
+      "streaming_exact": true,
+      "rounding_l1": "93487/543449088",
+      "rounding_envelope": "4625/663552"
+    },
+    {
+      "n": 8,
+      "Q": "26946957091/320979616137216",
+      "streaming_exact": true,
+      "rounding_l1": "16915/35271936",
+      "rounding_envelope": "27407/2239488"
+    }
+  ],
+  "equal_first_distinct_second_moment": true,
+  "quartic_carrier_gap": [
+    {
+      "a": "1/8",
+      "ratio_series_to_leading": 1.0026071356411417
+    },
+    {
+      "a": "1/32",
+      "ratio_series_to_leading": 1.0001627720069437
+    },
+    {
+      "a": "1/128",
+      "ratio_series_to_leading": 1.0000101725713144
+    }
+  ]
+}
