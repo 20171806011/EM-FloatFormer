@@ -1,0 +1,4 @@
+- Exact rational complex fixture swaps winning references even when source and two references get three independently assigned quarter-turn phases.
+- At the declared angular ceiling, two distinct safe match assignments produce identical full raw and reference tickets; the same construction with a unit orthogonal dummy changes match to no-match.
+- A single signed quadrature test with fixed projective line distinguishes phase signs that all magnitude tests on those snapshots miss.
+- For positive residual angular slack the projective net budget scales with 2(d−1) log₂(1/slack), not 2d log₂(1/slack) nor a separately charged common phase bin.
