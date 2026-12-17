@@ -1,0 +1,20 @@
+{
+  "exact_deployment_archive_labels": [
+    16,
+    64,
+    256
+  ],
+  "per_context_swap_counts": [
+    [
+      8,
+      4
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "pooled_anonymous_equal": true,
+  "qualification_dp_cases": 225,
+  "readiness_example": "11/16"
+}
