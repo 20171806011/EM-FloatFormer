@@ -1,0 +1,3 @@
+- On every six-query feedback transcript, exact rational posterior-median implementation normalizes to one; at each fixed true phase the density is precisely the product of the matched/mismatched likelihood multipliers.
+- Finite lower-bound transfer witness: fair-feedback straddling mass ≤A/J, and probability of high LR equals the iid lower-tail flip event even for a recursive threshold path.
+- Known p gives binary information rate 1−h₂(p), whereas one erased attempt in a hard-bounded erasure channel consumes one slot but no successful comparison; do not model independent flips as counted erasures.
