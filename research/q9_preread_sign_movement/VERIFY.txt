@@ -1,0 +1,2 @@
+PASS: all three commitments and held scores reproduced.
+PASS: 3 forecasts reproduced with all scorer directories removed; 9 altered digest/model/prefix cases rejected.

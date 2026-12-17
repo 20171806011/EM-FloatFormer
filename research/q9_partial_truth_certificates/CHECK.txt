@@ -1,0 +1,27 @@
+Exact tiny junction-tree enumeration: 3680 margin signatures, 3902 attainable integer counts.
+Exact sorted candidate comparisons checked against all decision trees: 1064.
+Pinned Intel trace, 26 later packets, 754 overlapping panels, one recording.
+Unique address transitions (wrong->wrong, help, harm, right->right): 213, 123, 67, 351.
+Sorted panel transitions (wrong->wrong, help, harm, right->right): 543, 37, 69, 105.
+Signed new-minus-old whole-correct counts; widths 1 through 6:
+  rank/pooled: [[-174, 212], [-79, 109], [-44, 37], [-33, -7], [-32, -25], [-32, -32]]
+  rank/old whole correctness: [[-113, 204], [-74, 107], [-44, 37], [-33, -9], [-32, -25], [-32, -32]]
+  rank/old correctness mask: [[-113, 94], [-47, 7], [-38, -17], [-32, -29], [-32, -32], [-32, -32]]
+  rank/packet plus old whole correctness: [[-70, 103], [-48, 33], [-40, -8], [-33, -29], [-32, -32], [-32, -32]]
+  address/pooled: [[-150, 324], [-150, 170], [-150, 89], [-61, 39], [-35, 2], [-28, -28]]
+  address/old whole correctness: [[-64, 316], [-62, 158], [-59, 79], [-54, 32], [-35, -2], [-28, -28]]
+  address/old correctness mask: [[-64, 103], [-61, 28], [-54, 1], [-39, -14], [-31, -24], [-28, -28]]
+  address/packet plus old whole correctness: [[-60, 312], [-59, 155], [-45, 75], [-36, 30], [-32, -2], [-28, -28]]
+  Built and rechecked 1472 exact endpoint completions across nonempty strata.
+Known new candidate, hidden truth: changed 541; indistinguishable old/new 213.
+  static vs adaptive worst-case rank probes: [((0, 0), 213), ((2, 2), 7), ((3, 2), 13), ((3, 3), 82), ((4, 3), 48), ((4, 4), 187), ((5, 3), 23), ((5, 4), 132), ((6, 4), 48), ((6, 5), 1)]
+  aggregate per-panel budgets: static 2308; adaptive 1972.
+Candidate not yet known; gain menu all gains: qualifying panels 754 (assumed, not calibrated)
+  static depth histogram [(6, 754)]
+  adaptive depth histogram [(4, 566), (5, 188)]
+Candidate not yet known; gain menu [0.8,1.25]: qualifying panels 348 (assumed, not calibrated)
+  static depth histogram [(2, 2), (3, 4), (4, 25), (5, 35), (6, 282)]
+  adaptive depth histogram [(2, 2), (3, 4), (4, 238), (5, 104)]
+Candidate not yet known; gain menu [0.9,1.1]: qualifying panels 319 (assumed, not calibrated)
+  static depth histogram [(0, 4), (3, 3), (4, 49), (5, 112), (6, 151)]
+  adaptive depth histogram [(0, 4), (3, 12), (4, 219), (5, 84)]

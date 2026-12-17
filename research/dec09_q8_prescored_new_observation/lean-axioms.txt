@@ -1,0 +1,9 @@
+'Prescored.strict_full_support' does not depend on any axioms
+'Prescored.unlabelled_complete_table' does not depend on any axioms
+'Prescored.truth_and_every_two_reports_agree' depends on axioms: [propext]
+'Prescored.full_disagreement_truth_cannot_separate' does not depend on any axioms
+'Prescored.full_agreement_truth_cannot_separate' does not depend on any axioms
+'Prescored.conditional_average_over_unseen_window' depends on axioms: [propext, Quot.sound]
+'Prescored.bayes_two_sign_value' depends on axioms: [propext, Quot.sound]
+'Prescored.frozen_vs_recalibrated_rank' depends on axioms: [propext, Quot.sound]
+'Prescored.exact_disputed_prefix_reversal' does not depend on any axioms

@@ -1,0 +1,12 @@
+'DriftingClock.exact_endpoints_hide_curvature' depends on axioms: [propext, Quot.sound]
+'DriftingClock.draw_difference_decomposition' depends on axioms: [propext, Quot.sound]
+'DriftingClock.spread_translation' depends on axioms: [propext, Quot.sound]
+'DriftingClock.centered_spread' depends on axioms: [propext, Quot.sound]
+'DriftingClock.add_unknown_intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DriftingClock.clock_slot_load' depends on axioms: [propext, Quot.sound]
+'DriftingClock.least_step_clock_for_delta' depends on axioms: [propext, Quot.sound]
+'DriftingClock.least_step_clock_is_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DriftingClock.decreasing_left_branch' depends on axioms: [propext, Quot.sound]
+'DriftingClock.increasing_right_branch' depends on axioms: [propext, Quot.sound]
+'DriftingClock.alias_curve_contrast_left' depends on axioms: [propext, Quot.sound]
+'DriftingClock.phase_and_time_contact_fixture' does not depend on any axioms

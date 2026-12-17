@@ -1,0 +1,7 @@
+Identical complete labeled controls: 3 patterns x 64 episodes.
+Held alias: 2 worlds x 64 states; full report and same-axis calibration laws match.
+s=-1: d=1/4 K=0 M=E[DR]=-1/2 C=1/2 full-switch gains (+,-)=(-3/4,5/4)
+s=+1: d=1/4 K=0 M=E[DR]=1/2 C=-1/2 full-switch gains (+,-)=(5/4,-3/4)
+Marginally identical R=Y+W vs reusing B=Y+F: E[DR]=+/-1/2 vs 0.
+Exact old-prefix A=B=0: 16 rows/world, opposite signed gains 7/4 and -9/4.
+1296 exact blend-gain checks; maximum safe common full-information-free blend is 4/7.

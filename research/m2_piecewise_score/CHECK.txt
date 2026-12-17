@@ -1,0 +1,4 @@
+Exact forward/reverse-slope sign symmetric floor on 79200 monotone schedule/filter pairs; largest absolute slope 12.
+Three source-weighted budget checks, including a message with within-piece variation 5/2.
+Uniform coupling permutations across 715 distinct schedules.
+Exact exponents: low event (Fraction(88, 1), Fraction(88, 1), Fraction(7948, 1), Fraction(90, 1)); tube 3131 plus radius; bias gap 8/3; normalized bit coefficient 385/512.

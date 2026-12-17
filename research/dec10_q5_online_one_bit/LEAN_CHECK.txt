@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building OnlineOneBit
+'Q5.prefix_partition_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.first_axis_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.second_axis_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.singleton_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.mean_balance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.mixed_alpha_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.arbitrary_one_bit_prefix_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.prefix_axes_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.tilt_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.tilt_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.joint_diagonal_cell_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.conditional_adjacent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.two_modes_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.max_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.constant_short_gap_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.Concrete.concrete_upper_for_every_codebook' depends on axioms: [propext]
+'Q5.Concrete.concrete_attainment' depends on axioms: [propext]
+replaying OnlineOneBit
+PASS: one module compiled and kernel-replayed

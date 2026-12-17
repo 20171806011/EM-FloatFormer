@@ -1,0 +1,3 @@
+'TwoEditBudget.allocation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoEditBudget.separate_tests_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoEditBudget.two_reads_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]

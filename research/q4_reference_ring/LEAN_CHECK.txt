@@ -1,0 +1,27 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building ReferenceRing
+'Q4Ring.repair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.corrected_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.repair_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.zero_closure_immutable' depends on axioms: [propext, Quot.sound]
+'Q4Ring.good_tone' depends on axioms: [propext]
+'Q4Ring.effect_only_its_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.binary_capacity' depends on axioms: [propext, Quot.sound]
+'Q4Ring.arc_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.arc_wrap_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.endpoints_len' depends on axioms: [propext, Quot.sound]
+'Q4Ring.fixed_reference_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Ring.balanced_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ReferenceRing
+building RecordCut
+'Q4Cut.diff_agree_iff_level' depends on axioms: [propext]
+'Q4Cut.witness_inside' depends on axioms: [propext]
+'Q4Cut.witness_cross' depends on axioms: [propext]
+'Q4Cut.mix_transcript' depends on axioms: [propext]
+'Q4Cut.target_cut_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4Cut.component_purchase_lower' depends on axioms: [propext, Quot.sound]
+'Q4Cut.ring_component_size' depends on axioms: [propext, Quot.sound]
+'Q4Cut.repeated_cut_strength' depends on axioms: [propext, Quot.sound]
+'Q4Cut.closed_boxes_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RecordCut

@@ -1,0 +1,48 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building ClockRisk
+'Q2PhaseClock.symmetric_estimate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.one_sided_estimate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.optimal_tap_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.optimized_secRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.extremizer_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.reciprocal_midpoint_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.hz_extremal_half_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.no_answer_better_than_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.one_sided_cost_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClockRisk
+building SmoothClock
+'Q2PhaseClock.continuous_velocityBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.velocity_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.velocity_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.timeBump_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.integral_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.bump_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.timeBump_at_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.bump_saturates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.bump_nonneg_on_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.bump_nondec_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.bump_matches_all_timestamps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.Taylor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.Taylor_from_clock_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SmoothClock
+building Oracle
+'Q2PhaseClock.timestamp_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.decode_two_stamps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.clipped_inverse_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.pair_against_entire_timestamp_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.same_oracle_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Oracle
+building JointClock
+'Q2PhaseClock.continuous_sideVel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.side_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.side_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.side_bump_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.side_bump_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.local_bump_zero_off_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.local_bump_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.local_bump_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.local_bump_speed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q2PhaseClock.local_bump_speed_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying JointClock
+phase clock finite-aperture and joint receipt witnesses byte-match

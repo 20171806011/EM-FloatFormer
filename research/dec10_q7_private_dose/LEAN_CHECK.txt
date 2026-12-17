@@ -1,0 +1,23 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building PrivateDose
+'PrivateDose.slice_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.slice_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.E_witness_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.E_inverse_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.probabilistic_thinning_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.undisturbed_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.E_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.EF_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.F_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.E_upper_small_dose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.chi_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.chi_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.variance_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.paired_loss_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.finite_overlap_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.two_point_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.dose_peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateDose.total_dose_peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrivateDose
+PASS: one module compiled and kernel-replayed

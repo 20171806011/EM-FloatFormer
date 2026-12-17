@@ -1,0 +1,12 @@
+'WrappedGuard.winding_shape' depends on axioms: [propext, Quot.sound]
+'WrappedGuard.residual_interpolation' depends on axioms: [propext, Quot.sound]
+'WrappedGuard.bounded_conserved_convex_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WrappedGuard.guard_integer_strip' depends on axioms: [propext, Quot.sound]
+'WrappedGuard.half_square_parity' depends on axioms: [propext]
+'WrappedGuard.reflected_quadratic_change' depends on axioms: [propext, Quot.sound]
+'WrappedGuard.increasing_quadratic_change' depends on axioms: [propext, Quot.sound]
+'WrappedGuard.early_branch_ceiling' depends on axioms: [propext, Quot.sound]
+'WrappedGuard.half_step_alias' does not depend on any axioms
+'WrappedGuard.hundred_grid_winner' does not depend on any axioms
+'WrappedGuard.hundred_grid_exact_unique_max' does not depend on any axioms
+'WrappedGuard.normalized_fixture_budget' does not depend on any axioms

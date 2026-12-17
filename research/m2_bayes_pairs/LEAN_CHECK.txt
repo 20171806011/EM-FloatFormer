@@ -1,0 +1,90 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building frozen dependency Complementary
+replaying Complementary
+building frozen dependency Gain
+replaying Gain
+building Anchor
+'M2PairAnchor.carrier_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairAnchor.translate_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairAnchor.physical_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairAnchor.paired_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Anchor
+building FarPhase
+'M2FarPhase.arc_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.arc_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.arc_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.arc_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.one_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.phase_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.phase_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.bounded_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.far_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2FarPhase.coincident_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FarPhase
+building Frame
+'M2PairFrame.unit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairFrame.mix_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairFrame.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairFrame.common_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairFrame.three_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairFrame.shared_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairFrame.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Frame
+building KernelPair
+'M2PairKernel.mean_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.curvature_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.combine_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.three_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.label_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.deficit_from_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.both_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.common_band_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.screened_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairKernel.common_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying KernelPair
+building MidPhase
+'M2MidPhase.transverse_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.mid_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.two_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.longitudinal_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.middle_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.transverse_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.hit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.hit_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.transverse_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2MidPhase.transverse_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MidPhase
+building Near
+'M2PairNear.wave_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.coefficient_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.combo_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.positive_at_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.wave_freq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.short_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.centered_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.phase_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.near_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairNear.transport_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Near
+building NearArea
+'M2NearArea.sensor_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2NearArea.sensor_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2NearArea.near_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying NearArea
+building Prior
+'M2PairPrior.volume_to_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairPrior.common_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Prior
+building SourceMass
+'M2PairSource.fiber_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.residual_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.normalized_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.mem_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.full_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.cell_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.tile_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.source_grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2PairSource.two_grid_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SourceMass
+PASS: all local sources compiled and replayed

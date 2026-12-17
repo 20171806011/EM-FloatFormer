@@ -1,0 +1,14 @@
+'C5RobustPhase.arc_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.longer_arc_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.legal_third_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.closed_interval_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.common_calibration_cancels' depends on axioms: [propext, Quot.sound]
+'C5RobustPhase.mass_le_cap' depends on axioms: [propext, Quot.sound]
+'C5RobustPhase.bounded_positive_gaps_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.rejects_iff_all_gaps_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.optimal_discrete_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.half_ticks_center_cover' depends on axioms: [propext, Quot.sound]
+'C5RobustPhase.hetero_example_clear' does not depend on any axioms
+'C5RobustPhase.hetero_right_angle_fails' does not depend on any axioms
+'C5RobustPhase.every_design_can_collide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5RobustPhase.two_individual_collisions_no_common' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,31 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building OldNoise
+'Q4OldNoise.slope_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.slope_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.band_loss_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.band_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.closed_band_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.infeasible_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.common_report_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.midpoint_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.wide_pair_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OldNoise
+building RingWitness
+'Q4OldNoise.bounded_sum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.repair_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.compress_faults' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.repaired_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.repaired_in_uses_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.repaired_out_uses_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.splice_preserves_opposite_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.opposite_targets_dominate_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.signed_cut_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.monotone_box_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.boxLine_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.boxLine_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.same_fault_line_dominates_probes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.common_report_after_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q4OldNoise.shared_adaptive_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RingWitness
+CPU verifier and examples byte-match

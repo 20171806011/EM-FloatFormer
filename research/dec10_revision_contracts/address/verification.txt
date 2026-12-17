@@ -1,0 +1,55 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'LocalRevision.update_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.exact_decoder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.safe_partial_iff_cover' depends on axioms: [Classical.choice]
+'LocalRevision.hits_iff_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.marked_count_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.PairCover.cap_step' depends on axioms: [propext, Quot.sound]
+'LocalRevision.PairCover.disjoint_adjacent_counts' depends on axioms: [propext, Quot.sound]
+'LocalRevision.PairCover.complement_sum' depends on axioms: [propext, Quot.sound]
+'LocalRevision.PairCover.diff_single_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.PairCover.cut_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.PairCover.pair_cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.PairCover.same_color_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.PairCover.edges_perm' depends on axioms: [propext, Quot.sound]
+'LocalRevision.PairCover.cap_balanced' depends on axioms: [propext, Quot.sound]
+'LocalRevision.PairCover.mantel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalRevision.PairCover.same_color_pair' does not depend on any axioms
+{
+  "quotient_parameter_triples": 285,
+  "pair_dictionaries_checked": 33864,
+  "small_universe_results": [
+    {
+      "n": 3,
+      "feasible_pair_dictionaries": 7,
+      "optimum_t1_k3": 1,
+      "optimum_t2_k3": 1,
+      "optimum_t3_k3": 1,
+      "total_pair_dictionaries": 8
+    },
+    {
+      "n": 4,
+      "feasible_pair_dictionaries": 41,
+      "optimum_t1_k3": 2,
+      "optimum_t2_k3": 2,
+      "optimum_t3_k3": 4,
+      "total_pair_dictionaries": 64
+    },
+    {
+      "n": 5,
+      "feasible_pair_dictionaries": 388,
+      "optimum_t1_k3": 3,
+      "optimum_t2_k3": 4,
+      "optimum_t3_k3": 10,
+      "total_pair_dictionaries": 1024
+    },
+    {
+      "n": 6,
+      "feasible_pair_dictionaries": 5789,
+      "optimum_t1_k3": 4,
+      "optimum_t2_k3": 6,
+      "optimum_t3_k3": 20,
+      "total_pair_dictionaries": 32768
+    }
+  ]
+}

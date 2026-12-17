@@ -1,0 +1,13 @@
+'OperatorBridge.both_signs_edge' depends on axioms: [propext, Quot.sound]
+'OperatorBridge.both_signs_real_edge' depends on axioms: [propext, Quot.sound]
+'OperatorBridge.same_sign_squared_residual' depends on axioms: [propext, Quot.sound]
+'OperatorBridge.xwin_squared_edge_sign_invariance' depends on axioms: [propext, Quot.sound]
+'OperatorBridge.nonzero_opposite_edges_both_consistent' does not depend on any axioms
+'OperatorBridge.real_collinear_imaginary_alias' does not depend on any axioms
+'OperatorBridge.nonzero_equal_imaginary_alias' does not depend on any axioms
+'OperatorBridge.no_h_constraint_from_backbone_term' does not depend on any axioms
+'OperatorBridge.equal_recon_and_operator_loss' depends on axioms: [propext]
+'OperatorBridge.target_decodes' does not depend on any axioms
+'OperatorBridge.no_reader_gets_both_twins' does not depend on any axioms
+'OperatorBridge.signed_target_floor' depends on axioms: [propext, Quot.sound]
+'OperatorBridge.phase_blind_pair_floor' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+Exact rational involution, old/outside identity, new marginal covariance geometry: 648
+Exact clean-energy swap/blind mismatch and squared-gain identities: 2100
+24 complete dyadic 8192-sample twins; equal FP32 page RMS in six reduction orders.
+True observed local mean-square values exchanged; source gap range in tick-square units: 16001/128 68159/512
+Possible affected spectral bins in the modeled frontend, zero-based: [(64, (0, 1, 4, 5)), (256, (0, 1, 4, 5)), (1024, (0, 1, 4, 5))]

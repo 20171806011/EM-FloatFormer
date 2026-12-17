@@ -1,0 +1,6 @@
+Exact clipped weighted geometry: 18 messages, 20894 ordered pairs, all capacity inequalities pass.
+Physical 2-branch Gaussian quadrature: passing through the same prediction at one y does not cancel the risk.
+t=0.000  extra actual risk of merged message 0.0001643925
+t=0.125  extra actual risk of merged message 0.0001437549
+t=1.000  extra actual risk of merged message 0.0000000372
+Grid doubling max change 4.498e-07. No rate inferred from these samples.

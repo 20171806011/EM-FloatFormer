@@ -1,0 +1,14 @@
+'C5Causal.same_grid' does not depend on any axioms
+'C5Causal.role_only_one_hit' does not depend on any axioms
+'C5Causal.same_truth_opposite_role' does not depend on any axioms
+'C5Causal.same_tag_factual' depends on axioms: [propext]
+'C5Causal.opposite_twin_perfect' depends on axioms: [propext]
+'C5Causal.third_phase_separates' depends on axioms: [propext]
+'C5Causal.no_h_change_no_intervention_change' does not depend on any axioms
+'C5Causal.attribution_balance' depends on axioms: [propext, Quot.sound]
+'C5Causal.two_directional_contrasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5Causal.confidence_not_phase' does not depend on any axioms
+'C5Causal.independent_two_by_two_identifies' depends on axioms: [propext]
+'C5Causal.same_truth_test_alone_is_not_sufficient' does not depend on any axioms
+'C5Causal.missing_cell_cannot_certify' depends on axioms: [propext]
+'C5Causal.perfect_h_only_does_not_identify_full_use' does not depend on any axioms

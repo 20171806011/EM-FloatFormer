@@ -1,0 +1,14 @@
+{
+  "binary_grid_counts": {
+    "factual_fail": 12,
+    "one_direction_only": 2,
+    "two_direction_donor_following": 1,
+    "two_direction_recipient_following": 1
+  },
+  "fixed_L_panel_literal_correct_of_4": 4,
+  "fixed_L_panel_role_correct_of_4": 2,
+  "optimal_role_only_h_only_correct_of_4": 2,
+  "orthogonal_rotation": "off_target_or_invalid",
+  "role_only_donor_following_parent_count": 2,
+  "role_only_same_truth_opposite_role_correct_of_4": 0
+}

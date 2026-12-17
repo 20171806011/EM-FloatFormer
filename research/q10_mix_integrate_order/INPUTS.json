@@ -1,0 +1,35 @@
+{
+  "archive": "BRAMS BIRA-IASB, doi:10.18758/x620ti37, CC BY 4.0",
+  "inputs": [
+    {
+      "day": 10,
+      "sample_rate_hz": 6048,
+      "sha256": "223a383e690bb803f62eb327d8bd679404c515bba4a627410ae0d438040a0325",
+      "station": "BELIEG",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=10&hours=01&minutes=05"
+    },
+    {
+      "day": 11,
+      "sample_rate_hz": 6048,
+      "sha256": "78a4b4740074c0588c41cc11cd9ff957499b2946bd87b2f94f780491a8ce24e6",
+      "station": "BELIEG",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=11&hours=01&minutes=05"
+    },
+    {
+      "day": 14,
+      "sample_rate_hz": 6048,
+      "sha256": "07685e43347ec0c4c27441a6e5f37807d4831ab42814162f52c8313cb535d436",
+      "station": "BELIEG",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=14&hours=01&minutes=05"
+    },
+    {
+      "day": 15,
+      "sample_rate_hz": 6048,
+      "sha256": "12de7485cf58e4d0ec67cef7c32bb7fd3e254c0cc4ecdd4b8d0888cbcf07ffa4",
+      "station": "BELIEG",
+      "url": "https://brams.aeronomie.be/downloader.php?type=wav&system=BELIEG_SYS001&year=2026&month=08&day=15&hours=01&minutes=05"
+    }
+  ],
+  "source_path": "research/dec09_brams_localizer_holdout/results.json",
+  "upstream_commit": "274cdd6dd73b19f0ecd0a23b8a3f1213bc942858"
+}

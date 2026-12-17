@@ -1,0 +1,63 @@
+[
+  {
+    "B": 75,
+    "eta": 100,
+    "half_gaps": [
+      138,
+      138,
+      138,
+      138,
+      138
+    ],
+    "compatible_unordered_triples": 0
+  },
+  {
+    "B": 100,
+    "eta": 100,
+    "half_gaps": [
+      151,
+      151,
+      151,
+      151,
+      151
+    ],
+    "compatible_unordered_triples": 0
+  },
+  {
+    "B": 140,
+    "eta": 100,
+    "half_gaps": [
+      151,
+      151,
+      151,
+      151,
+      191
+    ],
+    "compatible_unordered_triples": 0
+  },
+  {
+    "B": 100,
+    "eta": 100,
+    "half_gaps": [
+      150,
+      150,
+      150,
+      150,
+      150
+    ],
+    "compatible_unordered_triples": 570
+  },
+  {
+    "B": 140,
+    "eta": 100,
+    "half_gaps": [
+      151,
+      151,
+      151,
+      151,
+      189
+    ],
+    "compatible_unordered_triples": 30
+  }
+]
+560 additional exact parameter cases passed (eta=4).

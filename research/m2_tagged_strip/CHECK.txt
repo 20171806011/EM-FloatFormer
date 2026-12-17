@@ -1,0 +1,11 @@
+Grid exact certificate (N versus r): no direct strip 9/5, strip-paid 12/7.
+Direct two-dimensional Gaussian/phase quadrature: max error 3.11e-15; three gains exceed 1/32.
+Exp-V physical prior (seed fixed; diagnostic, NOT a uniform proof).
+r        max_t(risk/r^2-1)/r^.4  min_t(tag saving)/r^2.4  max_t(tag saving)/r^2.4
+1e-04     -0.0274249                 0.0217401                   0.0434809
+1e-06     -0.0237922                 0.0217414                   0.0434831
+1e-08     -0.0223692                 0.0217402                   0.0434806
+No-direct nonuniform S strip (U=0): r, max risk excess and min active gain divided by r^(16/7).
+1e-04  -0.0118505  0.0112331
+1e-06  -0.0109154  0.0107758
+1e-08  -0.0106641  0.0106563

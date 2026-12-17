@@ -1,0 +1,8 @@
+# Lean 及独立复算
+
+运行 **./verify.sh**。验证所用 Lean 为 4.36.0，mathlib 固定 **fc4f59e577feb1a4956671bc04ac18aaaf8cd842**；把其编译输出与依赖目录置于 LEAN_PATH、工具链 bin 置于 PATH。无数据依赖，无训练或网络。保留实际逐项公理和 leanchecker 重放输出于 LEAN_CHECK.txt。
+
+- **41 项数学声明**：Anchor.lean 10 项（非零首样本、三至五抽头的重建、4 点仅镜像、锚的相位/模约束、第二样本误差式与多项式插值条件）；Spectrum.lean 8 项（有限样本多项式、全谱乘单项式，次数、互异单位角的精确插值，正滞后自相关系数）；Flip.lean 15 项（反序功率不变、共因子、显式三块及五抽头整族）；FixedRead.lean 4 项（任意固定实线性泛函的核、全谱碰撞、有限已知候选的自适应精确投影）；FiniteCode.lean 4 项（任意码的确切标签下界与一位功率编码）。
+- 没有 native_decide 外部信任、无未检验占位或自定义公理。公理集合只见 propext、Classical.choice、Quot.sound。物理采集接线、兼容谱的多项式因子候选有限的书面接合、闭带噪声余量解释和固定长度 bit 账本是书面步骤；不声称形式化真实 ADC 或上轮宿主。
+- 独立 CPU 用有理数复运算直接分组正滞后自相关和两个复锚：三抽头 Gaussian 小格 648 个形状无碰撞；四抽头 5,832 个形状有 224 个碰撞对，全部精确等于允许镜像；五抽头全正 1..4 小格 1,024 个形状有 4 个非镜像碰撞对（共 100 个同锚等功率对）。另外检查 81 个有理单位方向下的恒锚、等谱及 567 个线性读数见证。小格是交叉核查，不是证明全部连续结论的采样替代，也不是自然电磁录制。
+- 与 [Q16 增益/相位斜率商](https://github.com/20171806011/EM-FloatFormer/tree/22265b33b3cfc2cdcc58bdf05f67adb69ab5b67c/research/dec09_held_view_gauge)、[U3 参考系](https://github.com/20171806011/EM-FloatFormer/tree/06534bc69d8c572365115a8b5085e1bcd0845cf3/research/equivariant_and_m5_quotient)、[校正接收机帧的真实 MCPD](https://github.com/20171806011/EM-FloatFormer/tree/1538f6bb517119bf61fbadb92052edac3a074b5b/research/dec09_mcpd_power_phase_audit)、[双窗 H/D 功率与替换证据](https://github.com/20171806011/EM-FloatFormer/tree/aab37f1373d15274bcc0ba578312725c2debb0c7/research/dec09_q10_composed_evidence)和[上轮 Q10 复终端](https://github.com/20171806011/EM-FloatFormer/tree/79e88d3d782a38a0d332d1124e8c5c294f88ed11/research/q10_mix_integrate_order)区分：这里已知同一物理参考并消除允许的平移、整体相位，目标却只给全谱功率，仍由部分因子翻转产生新的歧义。未重开该轮四日原 PCM，也未声称完成未知接收机复谱的恢复。

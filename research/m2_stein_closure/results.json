@@ -1,0 +1,85 @@
+{
+  "binary_overlap": {
+    "mesh": "1/64",
+    "upper_times_1e6_ceil": 971311
+  },
+  "certified_tent": {
+    "certified_ray_product": "229/100",
+    "integration_subdivisions_per_unit": 384,
+    "pooled_layers": 495,
+    "radial_layers": 1536,
+    "tent_radius": "21/5",
+    "upper_bound_times_1e9_ceil": 2289981080
+  },
+  "finite_query_replicas": {
+    "diagnostics": [
+      {
+        "delta": 0,
+        "maximum_tested_risk_over_r_squared": 0.01559587845,
+        "query_state_pairs": 3465
+      },
+      {
+        "delta": 1,
+        "maximum_tested_risk_over_r_squared": 0.25453909908,
+        "query_state_pairs": 3465
+      }
+    ],
+    "kappa": 1.5,
+    "queries": [
+      0.0,
+      0.125,
+      0.5,
+      0.8,
+      1.0
+    ],
+    "r": 0.015625,
+    "radix": 128
+  },
+  "gaussian_periodic_readout": [
+    {
+      "first_harmonic_damping": 2.68e-09,
+      "period_over_sigma": 1.0,
+      "phase_fraction": 0.19,
+      "smoothed_saw": 7.9e-10,
+      "staircase_gain": 0.99999999803,
+      "two_chaos_floor": 0.99999999606,
+      "variance": 1.08333332929
+    },
+    {
+      "first_harmonic_damping": 0.00719188336,
+      "period_over_sigma": 2.0,
+      "phase_fraction": 0.19,
+      "smoothed_saw": 0.00425697654,
+      "staircase_gain": 0.99470497841,
+      "two_chaos_floor": 0.99032060979,
+      "variance": 1.32165217319
+    },
+    {
+      "first_harmonic_damping": 0.29121293321,
+      "period_over_sigma": 4.0,
+      "phase_fraction": 0.19,
+      "smoothed_saw": 0.34160916288,
+      "staircase_gain": 0.77513668195,
+      "two_chaos_floor": 0.93673614648,
+      "variance": 1.590997204
+    },
+    {
+      "first_harmonic_damping": 0.73460294433,
+      "period_over_sigma": 8.0,
+      "phase_fraction": 0.19,
+      "smoothed_saw": 1.46744718252,
+      "staircase_gain": 0.14738725685,
+      "two_chaos_floor": 0.0885233273,
+      "variance": 0.41766291085
+    },
+    {
+      "first_harmonic_damping": 0.9257914512,
+      "period_over_sigma": 16.0,
+      "phase_fraction": 0.19,
+      "smoothed_saw": 3.03999436055,
+      "staircase_gain": 2.90309e-05,
+      "two_chaos_floor": 1.121e-08,
+      "variance": 9.023124e-05
+    }
+  ]
+}

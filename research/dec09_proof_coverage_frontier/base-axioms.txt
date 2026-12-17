@@ -1,0 +1,10 @@
+'RouteCapacity.exact_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteCapacity.ambiguity_lower_from_counts' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.consecutive_ambiguity' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.exact_span_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RouteCapacity.leaf_le_cap' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.abstract_tree_capacity' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.cap_splits' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.abstract_capacity_attained' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.two_line_overlap' depends on axioms: [propext, Quot.sound]
+'RouteCapacity.fixed_budget_fixture' does not depend on any axioms

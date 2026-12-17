@@ -1,0 +1,831 @@
+{
+  "n_distinct_original_deployment_groups": 3,
+  "n_eligible": 279,
+  "outcome_column_order": [
+    "locate",
+    "compare",
+    "forecast"
+  ],
+  "per_original_deployment": {
+    "1": {
+      "counterfactual_synthetic_only": {
+        "no_wave_fair_coin": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "69/2",
+            "69/2",
+            "69/2"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_compare": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "69/2",
+            "69",
+            "69/2"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_forecast_XOR": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            100.0
+          ],
+          "hits": [
+            "69/2",
+            "69/2",
+            "69"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_loc": {
+          "accuracy_percent": [
+            100.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "69",
+            "69/2",
+            "69/2"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_uniform_public_allocation": {
+          "accuracy_percent": [
+            66.6667,
+            66.6667,
+            66.6667
+          ],
+          "hits": [
+            "46",
+            "46",
+            "46"
+          ],
+          "worst_task_accuracy_percent": 66.6667
+        },
+        "shared_1_parity_orientation": {
+          "accuracy_percent": [
+            85.5072,
+            89.8551,
+            60.8696
+          ],
+          "hits": [
+            "59",
+            "62",
+            "42"
+          ],
+          "worst_task_accuracy_percent": 60.8696
+        },
+        "shared_1_persistence_control": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.7246
+          ],
+          "hits": [
+            "69/2",
+            "69",
+            "35"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "shared_2_XOR": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "hits": [
+            "69",
+            "69",
+            "69"
+          ],
+          "worst_task_accuracy_percent": 100.0
+        },
+        "shared_2_persistence": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            50.7246
+          ],
+          "hits": [
+            "69",
+            "69",
+            "35"
+          ],
+          "worst_task_accuracy_percent": 50.7246
+        }
+      },
+      "joint": {
+        "000": 11,
+        "001": 14,
+        "010": 7,
+        "011": 3,
+        "100": 3,
+        "101": 4,
+        "110": 5,
+        "111": 22
+      },
+      "marginal_ones": [
+        34,
+        37,
+        43
+      ],
+      "n": 69,
+      "optimistic_best_fixed_constant_accuracy_percent_real": [
+        50.7246,
+        53.6232,
+        62.3188
+      ],
+      "parity_disagree": 46,
+      "parity_disagree_u_v": {
+        "00": 14,
+        "01": 7,
+        "10": 3,
+        "11": 22
+      },
+      "scores": {
+        "no_wave_fair_coin": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "69/2",
+            "69/2",
+            "69/2"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_compare": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "69/2",
+            "69",
+            "69/2"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_forecast_XOR": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            33.3333
+          ],
+          "hits": [
+            "69/2",
+            "69/2",
+            "23"
+          ],
+          "worst_task_accuracy_percent": 33.3333
+        },
+        "private_1_focus_loc": {
+          "accuracy_percent": [
+            100.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "69",
+            "69/2",
+            "69/2"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_uniform_public_allocation": {
+          "accuracy_percent": [
+            66.6667,
+            66.6667,
+            44.4444
+          ],
+          "hits": [
+            "46",
+            "46",
+            "92/3"
+          ],
+          "worst_task_accuracy_percent": 44.4444
+        },
+        "shared_1_parity_orientation": {
+          "accuracy_percent": [
+            85.5072,
+            89.8551,
+            57.971
+          ],
+          "hits": [
+            "59",
+            "62",
+            "40"
+          ],
+          "worst_task_accuracy_percent": 57.971
+        },
+        "shared_1_persistence_control": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            56.5217
+          ],
+          "hits": [
+            "69/2",
+            "69",
+            "39"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "shared_2_XOR": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            33.3333
+          ],
+          "hits": [
+            "69",
+            "69",
+            "23"
+          ],
+          "worst_task_accuracy_percent": 33.3333
+        },
+        "shared_2_persistence": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            56.5217
+          ],
+          "hits": [
+            "69",
+            "69",
+            "39"
+          ],
+          "worst_task_accuracy_percent": 56.5217
+        }
+      },
+      "ties": [
+        0,
+        3,
+        0
+      ]
+    },
+    "2": {
+      "counterfactual_synthetic_only": {
+        "no_wave_fair_coin": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "53",
+            "53",
+            "53"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_compare": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "53",
+            "106",
+            "53"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_forecast_XOR": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            100.0
+          ],
+          "hits": [
+            "53",
+            "53",
+            "106"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_loc": {
+          "accuracy_percent": [
+            100.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "106",
+            "53",
+            "53"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_uniform_public_allocation": {
+          "accuracy_percent": [
+            66.6667,
+            66.6667,
+            66.6667
+          ],
+          "hits": [
+            "212/3",
+            "212/3",
+            "212/3"
+          ],
+          "worst_task_accuracy_percent": 66.6667
+        },
+        "shared_1_parity_orientation": {
+          "accuracy_percent": [
+            81.1321,
+            76.4151,
+            72.6415
+          ],
+          "hits": [
+            "86",
+            "81",
+            "77"
+          ],
+          "worst_task_accuracy_percent": 72.6415
+        },
+        "shared_1_persistence_control": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            49.0566
+          ],
+          "hits": [
+            "53",
+            "106",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 49.0566
+        },
+        "shared_2_XOR": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "hits": [
+            "106",
+            "106",
+            "106"
+          ],
+          "worst_task_accuracy_percent": 100.0
+        },
+        "shared_2_persistence": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            49.0566
+          ],
+          "hits": [
+            "106",
+            "106",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 49.0566
+        }
+      },
+      "joint": {
+        "000": 21,
+        "001": 11,
+        "010": 8,
+        "011": 12,
+        "100": 8,
+        "101": 17,
+        "110": 15,
+        "111": 14
+      },
+      "marginal_ones": [
+        54,
+        49,
+        54
+      ],
+      "n": 106,
+      "optimistic_best_fixed_constant_accuracy_percent_real": [
+        50.9434,
+        53.7736,
+        50.9434
+      ],
+      "parity_disagree": 41,
+      "parity_disagree_u_v": {
+        "00": 11,
+        "01": 8,
+        "10": 8,
+        "11": 14
+      },
+      "scores": {
+        "no_wave_fair_coin": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "53",
+            "53",
+            "53"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_compare": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "53",
+            "106",
+            "53"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_forecast_XOR": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            61.3208
+          ],
+          "hits": [
+            "53",
+            "53",
+            "65"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_loc": {
+          "accuracy_percent": [
+            100.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "106",
+            "53",
+            "53"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_uniform_public_allocation": {
+          "accuracy_percent": [
+            66.6667,
+            66.6667,
+            53.7736
+          ],
+          "hits": [
+            "212/3",
+            "212/3",
+            "57"
+          ],
+          "worst_task_accuracy_percent": 53.7736
+        },
+        "shared_1_parity_orientation": {
+          "accuracy_percent": [
+            81.1321,
+            76.4151,
+            60.3774
+          ],
+          "hits": [
+            "86",
+            "81",
+            "64"
+          ],
+          "worst_task_accuracy_percent": 60.3774
+        },
+        "shared_1_persistence_control": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            51.8868
+          ],
+          "hits": [
+            "53",
+            "106",
+            "55"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "shared_2_XOR": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            61.3208
+          ],
+          "hits": [
+            "106",
+            "106",
+            "65"
+          ],
+          "worst_task_accuracy_percent": 61.3208
+        },
+        "shared_2_persistence": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            51.8868
+          ],
+          "hits": [
+            "106",
+            "106",
+            "55"
+          ],
+          "worst_task_accuracy_percent": 51.8868
+        }
+      },
+      "ties": [
+        0,
+        0,
+        0
+      ]
+    },
+    "3": {
+      "counterfactual_synthetic_only": {
+        "no_wave_fair_coin": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "52",
+            "52",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_compare": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "52",
+            "104",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_forecast_XOR": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            100.0
+          ],
+          "hits": [
+            "52",
+            "52",
+            "104"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_loc": {
+          "accuracy_percent": [
+            100.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "104",
+            "52",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_uniform_public_allocation": {
+          "accuracy_percent": [
+            66.6667,
+            66.6667,
+            66.6667
+          ],
+          "hits": [
+            "208/3",
+            "208/3",
+            "208/3"
+          ],
+          "worst_task_accuracy_percent": 66.6667
+        },
+        "shared_1_parity_orientation": {
+          "accuracy_percent": [
+            79.8077,
+            78.8462,
+            71.1538
+          ],
+          "hits": [
+            "83",
+            "82",
+            "74"
+          ],
+          "worst_task_accuracy_percent": 71.1538
+        },
+        "shared_1_persistence_control": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "52",
+            "104",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "shared_2_XOR": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "hits": [
+            "104",
+            "104",
+            "104"
+          ],
+          "worst_task_accuracy_percent": 100.0
+        },
+        "shared_2_persistence": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "104",
+            "104",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        }
+      },
+      "joint": {
+        "000": 20,
+        "001": 11,
+        "010": 14,
+        "011": 7,
+        "100": 5,
+        "101": 17,
+        "110": 18,
+        "111": 12
+      },
+      "marginal_ones": [
+        52,
+        51,
+        47
+      ],
+      "n": 104,
+      "optimistic_best_fixed_constant_accuracy_percent_real": [
+        50.0,
+        50.9615,
+        54.8077
+      ],
+      "parity_disagree": 42,
+      "parity_disagree_u_v": {
+        "00": 11,
+        "01": 14,
+        "10": 5,
+        "11": 12
+      },
+      "scores": {
+        "no_wave_fair_coin": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "52",
+            "52",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_compare": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            50.0
+          ],
+          "hits": [
+            "52",
+            "104",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_forecast_XOR": {
+          "accuracy_percent": [
+            50.0,
+            50.0,
+            59.6154
+          ],
+          "hits": [
+            "52",
+            "52",
+            "62"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_focus_loc": {
+          "accuracy_percent": [
+            100.0,
+            50.0,
+            50.0
+          ],
+          "hits": [
+            "104",
+            "52",
+            "52"
+          ],
+          "worst_task_accuracy_percent": 50.0
+        },
+        "private_1_uniform_public_allocation": {
+          "accuracy_percent": [
+            66.6667,
+            66.6667,
+            53.2051
+          ],
+          "hits": [
+            "208/3",
+            "208/3",
+            "166/3"
+          ],
+          "worst_task_accuracy_percent": 53.2051
+        },
+        "shared_1_parity_orientation": {
+          "accuracy_percent": [
+            79.8077,
+            78.8462,
+            53.8462
+          ],
+          "hits": [
+            "83",
+            "82",
+            "56"
+          ],
+          "worst_task_accuracy_percent": 53.8462
+        },
+        "shared_1_persistence_control": {
+          "accuracy_percent": [
+            50.0,
+            100.0,
+            42.3077
+          ],
+          "hits": [
+            "52",
+            "104",
+            "44"
+          ],
+          "worst_task_accuracy_percent": 42.3077
+        },
+        "shared_2_XOR": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            59.6154
+          ],
+          "hits": [
+            "104",
+            "104",
+            "62"
+          ],
+          "worst_task_accuracy_percent": 59.6154
+        },
+        "shared_2_persistence": {
+          "accuracy_percent": [
+            100.0,
+            100.0,
+            42.3077
+          ],
+          "hits": [
+            "104",
+            "104",
+            "44"
+          ],
+          "worst_task_accuracy_percent": 42.3077
+        }
+      },
+      "ties": [
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "policy_sha256": "bd3366d3138bb5f746a9123c5c5abc71ee05b3e2f0578fe9671bd28c71adf4bd"
+}

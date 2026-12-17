@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean option -DwarningAsError=true
+Exit code 0
+
+'M2SteinClosure.gaussian_tilt_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.hermite_two_mode_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.risk_controls_two_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.translated_mean_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.quadratic_translation_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.strict_slope_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.single_mode_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.weighted_action_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.periodic_gain_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.lattice_sine_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.overlap_risk_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.hinge_second_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.supported_tent_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.tent_cubic_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.tent_mesh_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2SteinClosure.monotone_prefix_pool' depends on axioms: [propext, Classical.choice, Quot.sound]

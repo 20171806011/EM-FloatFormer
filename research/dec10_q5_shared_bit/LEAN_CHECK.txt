@@ -1,0 +1,24 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building SharedBit
+'Q5.gap_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.max_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.two_question_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.mix_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.mix_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.centered_guess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.exact_pair_support_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.diagonal_cell_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.opposite_diagonal_cell_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.diag_opt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.bestPair_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.symBest_as_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.finite_symmetric_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.diagonal_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.max_positive_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.dominance_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.both_correct_support_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Q5.avg_correct_per_record_cap' does not depend on any axioms
+'Q5.example_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SharedBit
+PASS: one module compiled and kernel-replayed

@@ -1,0 +1,5 @@
+'UniformRank.flip_requires_gap' depends on axioms: [propext, Quot.sound]
+'UniformRank.noReverse' depends on axioms: [propext, Quot.sound]
+'UniformRank.distinct_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRank.cannot_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformRank.six_middle_lower_band_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building MergeRisk
+'M2Merge.centered_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.variance_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.pair_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.fit_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.perturb_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.affine_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.intercept_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MergeRisk
+building MergePacking
+'M2Merge.pair_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.local_from_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.risk_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.weighted_bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.nonuniform_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2Merge.uniform_rate_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MergePacking

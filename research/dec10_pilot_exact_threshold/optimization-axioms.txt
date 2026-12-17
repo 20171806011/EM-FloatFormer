@@ -1,0 +1,4 @@
+'PilotOptimization.adjacent_numerator' depends on axioms: [propext, Quot.sound]
+'PilotOptimization.adjacent_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotOptimization.fixed_gap_numerator' depends on axioms: [propext, Quot.sound]
+'PilotOptimization.square_gap_numerator' depends on axioms: [propext, Quot.sound]

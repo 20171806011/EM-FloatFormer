@@ -1,0 +1,132 @@
+{
+  "adaptive_leaf_budget_panels": 220,
+  "balanced_compositions_checked": 127894,
+  "direct_table_correct_pairs_out_of_36_by_message_budget_1_to_6": {
+    "0,0": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "0,1": [
+      6,
+      12,
+      18,
+      18,
+      18,
+      18
+    ],
+    "0,2": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ],
+    "1,0": [
+      6,
+      12,
+      18,
+      18,
+      18,
+      18
+    ],
+    "1,1": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ],
+    "1,2": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ],
+    "2,0": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ],
+    "2,1": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ],
+    "2,2": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36
+    ]
+  },
+  "explicit_three_slot_code_correct_by_old_message_and_report": {
+    "named_lookup": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "slot_lookup": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "fixed_constructed_world_pairs_checked": 629271,
+  "integer_wave_contract": {
+    "active_components_each_burst": 4,
+    "coefficient_view_count": 3,
+    "distinct_reattachments": 24,
+    "named_mask_reports_checked": 384,
+    "passive_transcripts": 1,
+    "world_pairs": 576
+  },
+  "partitions_of_old_three_slot_permutations": 203,
+  "reversed_solo_correct_pairs_out_of_36_by_message_budget_1_to_6": [
+    6,
+    10,
+    12,
+    14,
+    16,
+    18
+  ]
+}

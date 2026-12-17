@@ -1,0 +1,3 @@
+'PilotTermination.one_world_all_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotTermination.acc_of_no_infinite_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotTermination.force_expensive_prefix' depends on axioms: [propext, Quot.sound]

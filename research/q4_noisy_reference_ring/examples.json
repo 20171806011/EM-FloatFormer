@@ -1,0 +1,57 @@
+{
+  "units": "single unwrapped reference coordinate; arbitrary common calibrated units",
+  "scenarios": [
+    {
+      "name": "same_archive_error_on_edge_2",
+      "old_reports": [0, 0, 0, 0],
+      "old_radii": [1, 1, 2, 1],
+      "target_pair": [0, 2],
+      "target_tolerance": "5/2",
+      "fresh_menu": [
+        {"id": "pair_0_3", "pair": [0, 3], "bounded_error": 1, "same_registered_session": true, "independent_current_measurement": true},
+        {"id": "pair_2_3", "pair": [2, 3], "bounded_error": 1, "same_registered_session": true, "independent_current_measurement": true}
+      ]
+    },
+    {
+      "name": "same_archive_error_on_edge_3",
+      "old_reports": [0, 0, 0, 0],
+      "old_radii": [1, 1, 1, 2],
+      "target_pair": [0, 2],
+      "target_tolerance": "5/2",
+      "fresh_menu": [
+        {"id": "pair_0_3", "pair": [0, 3], "bounded_error": 1, "same_registered_session": true, "independent_current_measurement": true},
+        {"id": "pair_2_3", "pair": [2, 3], "bounded_error": 1, "same_registered_session": true, "independent_current_measurement": true}
+      ]
+    },
+    {
+      "name": "useful_pair_unavailable_in_this_session",
+      "old_reports": [0, 0, 0, 0],
+      "old_radii": [1, 1, 2, 1],
+      "target_pair": [0, 2],
+      "target_tolerance": "5/2",
+      "fresh_menu": [
+        {"id": "pair_0_3", "pair": [0, 3], "bounded_error": 1, "same_registered_session": true, "independent_current_measurement": true},
+        {"id": "pair_2_3_stale", "pair": [2, 3], "bounded_error": 1, "same_registered_session": false, "independent_current_measurement": false},
+        {"id": "noisy_pair_0_2", "pair": [0, 2], "bounded_error": 3, "same_registered_session": true, "independent_current_measurement": true}
+      ]
+    },
+    {
+      "name": "zero_reads_at_wider_budget",
+      "old_reports": [0, 0, 0, 0],
+      "old_radii": [1, 1, 2, 1],
+      "target_pair": [0, 2],
+      "target_tolerance": 3,
+      "fresh_menu": []
+    },
+    {
+      "name": "direct_read_resolves_branches_more_accurately_than_its_own_radius",
+      "old_reports": [6, 0, 0, 0],
+      "old_radii": ["1/10", "1/10", "1/10", "1/10"],
+      "target_pair": [0, 2],
+      "target_tolerance": "1/5",
+      "fresh_menu": [
+        {"id": "pair_0_2", "pair": [0, 2], "bounded_error": 1, "same_registered_session": true, "independent_current_measurement": true}
+      ]
+    }
+  ]
+}

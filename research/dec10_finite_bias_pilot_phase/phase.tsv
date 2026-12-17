@@ -1,0 +1,8 @@
+label	n	B	triples	compatible	protocol_energy	fixed_infimum
+five_low_middle	5	75	4960	0	866	875
+five_b_equals_eta	5	100	4960	0	957	1000
+five_upper_middle	5	140	4960	0	997	1000
+five_touch_equal	5	100	4960	570	951	1000
+five_touch_unequal	5	140	4960	30	994	1000
+six_lower_band	6	60	41664	0	947	960
+six_above_five_band	6	150	41664	0	1158	1200

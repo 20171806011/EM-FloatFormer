@@ -1,0 +1,5 @@
+108 exact raw-phase polytope minima; includes continuous linear frequency ramps
+SI pilot: center gap 550, half-offset gap 400 (contact), 3/4-offset gap 0 microturns
+contact ledger: common phase taps [1,993,2001]/10000 turns, timing errors +/- 9/4 microseconds
+33 raw phase shape checks; exact-input one additional target tap best at +/- 1/2
+scope: coherent synthetic data and calibrated deterministic bounds, no receiver measurement

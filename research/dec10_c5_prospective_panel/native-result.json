@@ -1,0 +1,31 @@
+{
+  "artifact": "native CPU tensor route only; fresh random encoder and both lanes untrained; no labels read",
+  "batches": 12,
+  "eligible_mixed_rows": 2304,
+  "input_sha256": "25a871e9743e19cd15303162ece764a0df8f45d35160735c54f71aac0b72fd78",
+  "native": "eff5d5f08f3f39185478efd8acab157f76599fcd",
+  "native_mix_calls": 48,
+  "native_relation_forwards": 24,
+  "results": {
+    "bf16": {
+      "changed_mixed_rows": 2304,
+      "donor_h_exact_before_mix": 96,
+      "identity_replays_exact": 96,
+      "inverted_cross_closer_to_donor_than_recipient": 96,
+      "max_abs_recovered_s_change": 0.0002780929207801819,
+      "pre_mix_lanes_identical": 96,
+      "protected_rows_identical": 96
+    },
+    "fp32": {
+      "changed_mixed_rows": 2304,
+      "donor_h_exact_before_mix": 96,
+      "identity_replays_exact": 96,
+      "inverted_cross_closer_to_donor_than_recipient": 96,
+      "max_abs_recovered_s_change": 8.940696716308594e-08,
+      "pre_mix_lanes_identical": 96,
+      "protected_rows_identical": 96
+    }
+  },
+  "rows": 96,
+  "torch": "2.8.0+cpu"
+}

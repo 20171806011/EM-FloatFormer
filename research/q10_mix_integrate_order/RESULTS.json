@@ -1,0 +1,501 @@
+{
+  "native_iq_or_hardware_check": false,
+  "parents": [
+    {
+      "ambiguous_keys": 960,
+      "blocks": 8192,
+      "blocks_in_their_parent_with_an_ambiguous_key": 2073,
+      "day": 10,
+      "distinct_exact_atomic_keys": 7047,
+      "extremal_witness": {
+        "actual_samples": [
+          [
+            71,
+            -49,
+            -49
+          ],
+          [
+            71,
+            -4,
+            -94
+          ]
+        ],
+        "atom_first_sample_sum": [
+          71,
+          -27
+        ],
+        "original_zero_based_block_indices": [
+          4335,
+          3222
+        ]
+      },
+      "largest_hidden_midpoint_span_pcm": 45,
+      "rotation": {
+        "identity": {
+          "actual_witness_mixer_first_complex": [
+            [
+              -9,
+              0
+            ],
+            [
+              -9,
+              0
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": 0,
+          "gain_per_unit_hidden_x1_component_linf": 0,
+          "number_different_numeric_order_results": 0,
+          "number_distinct_power_after_reversing_order": 0,
+          "phasor_real_imag_denominator": [
+            1,
+            0,
+            1
+          ],
+          "wrong_order_max_component_error": 0,
+          "wrong_order_rms_of_component_maximum": 0.0
+        },
+        "quarter": {
+          "actual_witness_mixer_first_complex": [
+            [
+              40,
+              "-49/3"
+            ],
+            [
+              55,
+              "-4/3"
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "15/2",
+          "gain_per_unit_hidden_x1_component_linf": "1/3",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8188,
+          "phasor_real_imag_denominator": [
+            0,
+            1,
+            1
+          ],
+          "wrong_order_max_component_error": 92,
+          "wrong_order_rms_of_component_maximum": 42.16915946
+        },
+        "small": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "-552595/66049",
+              "-1202656/198147"
+            ],
+            [
+              "-529585/66049",
+              "-1566976/198147"
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "60720/66049",
+          "gain_per_unit_hidden_x1_component_linf": "8096/198147",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8189,
+          "phasor_real_imag_denominator": [
+            255,
+            32,
+            257
+          ],
+          "wrong_order_max_component_error": "2255872/198147",
+          "wrong_order_rms_of_component_maximum": 5.09187637
+        }
+      },
+      "whole_locked_menu_minimum_extra_labels_finite_support": {
+        "0": {
+          "max_over_fibers_labels": 4,
+          "peak_fixed_side_bits": 2
+        },
+        "1": {
+          "max_over_fibers_labels": 3,
+          "peak_fixed_side_bits": 2
+        },
+        "16": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        },
+        "4": {
+          "max_over_fibers_labels": 2,
+          "peak_fixed_side_bits": 1
+        },
+        "64": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        }
+      }
+    },
+    {
+      "ambiguous_keys": 1041,
+      "blocks": 8192,
+      "blocks_in_their_parent_with_an_ambiguous_key": 2212,
+      "day": 11,
+      "distinct_exact_atomic_keys": 6986,
+      "extremal_witness": {
+        "actual_samples": [
+          [
+            -62,
+            -25,
+            88
+          ],
+          [
+            -62,
+            18,
+            45
+          ]
+        ],
+        "atom_first_sample_sum": [
+          -62,
+          1
+        ],
+        "original_zero_based_block_indices": [
+          355,
+          2976
+        ]
+      },
+      "largest_hidden_midpoint_span_pcm": 43,
+      "rotation": {
+        "identity": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "1/3",
+              0
+            ],
+            [
+              "1/3",
+              0
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": 0,
+          "gain_per_unit_hidden_x1_component_linf": 0,
+          "number_different_numeric_order_results": 0,
+          "number_distinct_power_after_reversing_order": 0,
+          "phasor_real_imag_denominator": [
+            1,
+            0,
+            1
+          ],
+          "wrong_order_max_component_error": 0,
+          "wrong_order_rms_of_component_maximum": 0.0
+        },
+        "quarter": {
+          "actual_witness_mixer_first_complex": [
+            [
+              -50,
+              "-25/3"
+            ],
+            [
+              "-107/3",
+              6
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "43/6",
+          "gain_per_unit_hidden_x1_component_linf": "1/3",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8185,
+          "phasor_real_imag_denominator": [
+            0,
+            1,
+            1
+          ],
+          "wrong_order_max_component_error": "248/3",
+          "wrong_order_rms_of_component_maximum": 42.16821334
+        },
+        "small": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "-33775/66049",
+              "1230560/198147"
+            ],
+            [
+              "-35363/198147",
+              "294144/66049"
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "174064/198147",
+          "gain_per_unit_hidden_x1_component_linf": "8096/198147",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8185,
+          "phasor_real_imag_denominator": [
+            255,
+            32,
+            257
+          ],
+          "wrong_order_max_component_error": "2026240/198147",
+          "wrong_order_rms_of_component_maximum": 5.09092945
+        }
+      },
+      "whole_locked_menu_minimum_extra_labels_finite_support": {
+        "0": {
+          "max_over_fibers_labels": 5,
+          "peak_fixed_side_bits": 3
+        },
+        "1": {
+          "max_over_fibers_labels": 4,
+          "peak_fixed_side_bits": 2
+        },
+        "16": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        },
+        "4": {
+          "max_over_fibers_labels": 2,
+          "peak_fixed_side_bits": 1
+        },
+        "64": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        }
+      }
+    },
+    {
+      "ambiguous_keys": 1043,
+      "blocks": 8192,
+      "blocks_in_their_parent_with_an_ambiguous_key": 2243,
+      "day": 14,
+      "distinct_exact_atomic_keys": 6933,
+      "extremal_witness": {
+        "actual_samples": [
+          [
+            86,
+            -23,
+            -67
+          ],
+          [
+            86,
+            18,
+            -108
+          ]
+        ],
+        "atom_first_sample_sum": [
+          86,
+          -4
+        ],
+        "original_zero_based_block_indices": [
+          1666,
+          5003
+        ]
+      },
+      "largest_hidden_midpoint_span_pcm": 41,
+      "rotation": {
+        "identity": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "-4/3",
+              0
+            ],
+            [
+              "-4/3",
+              0
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": 0,
+          "gain_per_unit_hidden_x1_component_linf": 0,
+          "number_different_numeric_order_results": 0,
+          "number_distinct_power_after_reversing_order": 0,
+          "phasor_real_imag_denominator": [
+            1,
+            0,
+            1
+          ],
+          "wrong_order_max_component_error": 0,
+          "wrong_order_rms_of_component_maximum": 0.0
+        },
+        "quarter": {
+          "actual_witness_mixer_first_complex": [
+            [
+              51,
+              "-23/3"
+            ],
+            [
+              "194/3",
+              6
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "41/6",
+          "gain_per_unit_hidden_x1_component_linf": "1/3",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8191,
+          "phasor_real_imag_denominator": [
+            0,
+            1,
+            1
+          ],
+          "wrong_order_max_component_error": 85,
+          "wrong_order_rms_of_component_maximum": 42.17320537
+        },
+        "small": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "-38386/66049",
+              "-1282592/198147"
+            ],
+            [
+              "-52264/198147",
+              "-538176/66049"
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "165968/198147",
+          "gain_per_unit_hidden_x1_component_linf": "8096/198147",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8191,
+          "phasor_real_imag_denominator": [
+            255,
+            32,
+            257
+          ],
+          "wrong_order_max_component_error": "2085472/198147",
+          "wrong_order_rms_of_component_maximum": 5.08675936
+        }
+      },
+      "whole_locked_menu_minimum_extra_labels_finite_support": {
+        "0": {
+          "max_over_fibers_labels": 5,
+          "peak_fixed_side_bits": 3
+        },
+        "1": {
+          "max_over_fibers_labels": 4,
+          "peak_fixed_side_bits": 2
+        },
+        "16": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        },
+        "4": {
+          "max_over_fibers_labels": 2,
+          "peak_fixed_side_bits": 1
+        },
+        "64": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        }
+      }
+    },
+    {
+      "ambiguous_keys": 1077,
+      "blocks": 8192,
+      "blocks_in_their_parent_with_an_ambiguous_key": 2330,
+      "day": 15,
+      "distinct_exact_atomic_keys": 6891,
+      "extremal_witness": {
+        "actual_samples": [
+          [
+            -52,
+            -23,
+            80
+          ],
+          [
+            -52,
+            42,
+            15
+          ]
+        ],
+        "atom_first_sample_sum": [
+          -52,
+          5
+        ],
+        "original_zero_based_block_indices": [
+          7438,
+          889
+        ]
+      },
+      "largest_hidden_midpoint_span_pcm": 65,
+      "rotation": {
+        "identity": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "5/3",
+              0
+            ],
+            [
+              "5/3",
+              0
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": 0,
+          "gain_per_unit_hidden_x1_component_linf": 0,
+          "number_different_numeric_order_results": 0,
+          "number_distinct_power_after_reversing_order": 0,
+          "phasor_real_imag_denominator": [
+            1,
+            0,
+            1
+          ],
+          "wrong_order_max_component_error": 0,
+          "wrong_order_rms_of_component_maximum": 0.0
+        },
+        "quarter": {
+          "actual_witness_mixer_first_complex": [
+            [
+              -44,
+              "-23/3"
+            ],
+            [
+              "-67/3",
+              14
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "65/6",
+          "gain_per_unit_hidden_x1_component_linf": "1/3",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8188,
+          "phasor_real_imag_denominator": [
+            0,
+            1,
+            1
+          ],
+          "wrong_order_max_component_error": 81,
+          "wrong_order_rms_of_component_maximum": 41.85072563
+        },
+        "small": {
+          "actual_witness_mixer_first_complex": [
+            [
+              "59409/66049",
+              "1116448/198147"
+            ],
+            [
+              "277937/198147",
+              "196736/66049"
+            ]
+          ],
+          "atom_only_best_finite_support_worst_radius_linf": "263120/198147",
+          "gain_per_unit_hidden_x1_component_linf": "8096/198147",
+          "number_different_numeric_order_results": 8192,
+          "number_distinct_power_after_reversing_order": 8188,
+          "phasor_real_imag_denominator": [
+            255,
+            32,
+            257
+          ],
+          "wrong_order_max_component_error": "1987424/198147",
+          "wrong_order_rms_of_component_maximum": 5.04848027
+        }
+      },
+      "whole_locked_menu_minimum_extra_labels_finite_support": {
+        "0": {
+          "max_over_fibers_labels": 5,
+          "peak_fixed_side_bits": 3
+        },
+        "1": {
+          "max_over_fibers_labels": 4,
+          "peak_fixed_side_bits": 2
+        },
+        "16": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        },
+        "4": {
+          "max_over_fibers_labels": 2,
+          "peak_fixed_side_bits": 1
+        },
+        "64": {
+          "max_over_fibers_labels": 1,
+          "peak_fixed_side_bits": 0
+        }
+      }
+    }
+  ],
+  "public_real_audio": true,
+  "shared_station": "BELIEG",
+  "synthetic_digital_transform_on_archived_pcm": true,
+  "total_non_overlapping_three_sample_blocks": 32768
+}

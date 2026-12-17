@@ -1,0 +1,8 @@
+Integer certificate: 2047 autocorrelation coefficients, n=1..1024 (powers of two).
+Rational certificate: six symmetric rank bands preserve their stated lengths and zero first moments.
+Floating diagnostic: direct finite-window source posterior and outer Gaussian score.
+n   min_t max_label sqrt(n)*(1-q'/d_i)   max |bias|/Delta   max scaled leading-term error
+ 16                           0.076108           0.376768                       0.001320
+ 32                           0.083478           0.466506                       0.001346
+128                           0.084233           0.395867                       0.000576
+Mesh doubling: maximum change among eight derivative ratios at n=32, t=1/2: 0.00000101

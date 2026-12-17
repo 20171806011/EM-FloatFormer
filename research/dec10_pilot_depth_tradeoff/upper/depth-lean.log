@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PilotDepth.splitFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotDepth.splitInternal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotDepth.rankPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotDepth.exactThirtyMin' depends on axioms: [propext, Quot.sound]
+'PilotDepth.strictThreeShotExample' does not depend on any axioms
+'PilotDepth.radixBudget' depends on axioms: [propext]
+'PilotDepth.radixIdent' depends on axioms: [propext, Quot.sound]

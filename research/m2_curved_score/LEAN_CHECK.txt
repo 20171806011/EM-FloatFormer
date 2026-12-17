@@ -1,0 +1,42 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+building Closure
+'M2CurvedClosure.coupled_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedClosure.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Closure
+building Energy
+'M2CurvedEnergy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.risk_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.tube_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.bias_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.quadratic_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.bootstrap_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.curvature_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.polylog_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedEnergy.arbitrary_slope_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Energy
+building Frequency
+'M2CurvedFrequency.frequency_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.nonstationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.phase_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.phase_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.half_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.schur_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.schur_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedFrequency.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Frequency
+building Geometry
+'M2CurvedGeometry.second_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedGeometry.two_target_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedGeometry.rectangle_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedGeometry.positive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedGeometry.conditional_width_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedGeometry.upper_width_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Geometry
+building Tube
+'M2CurvedTube.measurable_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedTube.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedTube.tube_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M2CurvedTube.tube_score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tube
+PASS: five source modules compiled and kernel-replayed

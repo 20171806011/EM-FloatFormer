@@ -1,0 +1,5 @@
+All interval-world subsets checked for release/blanking: 968
+Exact minimax/partition budgets (all lawful reads, no recurrence assumed): 1200
+Exact adaptive oracle states visited: 5020
+N=18,k=3: 1 retained bit needs 4 registered reads for no blanks;
+with 2 reads it needs 4 allowed blanks. Identical-current-reference control passes.

@@ -1,0 +1,16 @@
+# Formal and numerical coverage
+
+Lean 4.36.0, mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. See the four modules and [the replay log](LEAN_CHECK.txt) for 37 `#print axioms` results. Only Lean's usual `propext`, `Classical.choice`, `Quot.sound` occur. No `sorry`, admitted theorem, or native decision procedure is used.
+
+| Module | Checked content |
+| --- | --- |
+| [ClockRisk](ClockRisk.lean), 9 theorems | Two- and one-sided noisy remainder bounds, the actual clipped optimal symmetric placement, algebraic conditions for the continuous extremizer, reciprocal midpoint and exact extreme reciprocal half-gap, two-world inequality, strict penalty for using center as part of a two-anchor frequency pair. |
+| [SmoothClock](SmoothClock.lean), 13 theorems | Continuous Lipschitz triangular velocity, actual real interval integral and derivative, finite-aperture bump height or saturation, all pointwise timestamp inequalities, and the Lipschitz-speed Taylor remainder for both signs. |
+| [Oracle](Oracle.lean), 5 theorems | A `Certified` clock comprises a real timestamp function, a declared actual derivative, the speed guard and the Lipschitz guard. Proves the achieved two-timestamp derivative bound on such clocks, the clipped Hz estimator, and existence of two actual certified clocks producing the same affine report at *every* legal phase, with equal-to-target extreme speeds. Also checks that identical full reporters give identical deterministic query paths. |
+| [JointClock](JointClock.lean), 10 theorems | Actual derivative, pointwise regularity and endpoint values of the one-sided integral perturbation; explicit real \(C^{1,1}\) local timestamp bump off-support zero, positive center, and all derivative bounds. |
+
+The `Certified` structure is global on the reals whereas the observed interval is finite. This is not an extra restriction on the lower witnesses; they are built globally and may be restricted to the aperture. For the upper bound, an aperture-only \(C^{1,1}\) clock satisfying the speed and Lipschitz conditions extends globally by constant endpoint velocities and affine exterior times, preserving the same guards.
+
+**Written, not end-to-end formalized:** embedding the indexed complex observations into the common reparameterization worlds; the full oracle protocol and decoder minimax quantifiers assembled from checked bounds; the time-only shift floor; the one-sided mirror/scaling, best one-sided aperture after replacing η by 2η, and the two-case finite adaptive joint impossibility using the two checked bump families; zero-parameter edge regimes and experimental assumptions. The `same_oracle_path` theorem is for equal complete reporters, not in isolation a proof of the path-specific joint extension.
+
+[verify.py](verify.py) independently exercises finite rational parameter grids and exact witnesses, including cap-active, optimum-interior, prior-saturated and unsaturated cases. It checks 144 model cases and 7,056 common-report marks; the common-history theorem for a continuum of points comes from Lean/proof, not sample density. It also checks 252 sided pairs and 144 off-center two-anchor cases and reproduces the exact toy Hz numbers. This is no empirical clock benchmark.

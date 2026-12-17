@@ -1,0 +1,45 @@
+{
+  "envelope_support_cases": 176463,
+  "fixed_six": {
+    "n": 6,
+    "optimal_gain_index": 3,
+    "pairs": 2016,
+    "threshold": 11
+  },
+  "two_sign_case": {
+    "action": [
+      0,
+      181,
+      161,
+      -60
+    ],
+    "cost": 402,
+    "fixed_infimum": 440,
+    "nontrivial_cutoff_example": {
+      "candidates": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "pivot": 1,
+      "reports": [
+        0,
+        -319,
+        -79
+      ]
+    },
+    "report_pairs_by_candidate_count": [
+      90570,
+      491354,
+      62885,
+      0,
+      0
+    ],
+    "reverse_replays": 3395790
+  }
+}
