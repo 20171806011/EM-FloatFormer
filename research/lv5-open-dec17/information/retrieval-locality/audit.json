@@ -1,0 +1,25 @@
+{
+  "all_small_address_schedules": [
+    {
+      "alpha_hist": {
+        "2": 1
+      },
+      "n": 3
+    },
+    {
+      "alpha_hist": {
+        "1": 57,
+        "2": 24
+      },
+      "n": 4
+    }
+  ],
+  "disjoint_triplet_n6_alpha": 4,
+  "literal_support_rows": 124,
+  "overlapping_cycles": {
+    "4": 1,
+    "5": 1,
+    "6": 2,
+    "7": 1
+  }
+}
