@@ -1,0 +1,16 @@
+{
+  "field_q": 256,
+  "coefficient_bits": 8,
+  "irreducible_binary_poly": "0b100011011",
+  "fixed_minors": 51,
+  "degree_sum": 86,
+  "verified_nonzero_inverse_elements": 255,
+  "zero_table_rejected": true,
+  "seeded_numeric_draws": 1,
+  "coefficient_slots": 49,
+  "inverse_table_field_entries": 172,
+  "persistent_payload_symbol_peak": 4,
+  "transient_release_residual_peak": 4,
+  "full_recoveries": 168,
+  "trusted_visible_reads_charged": 510
+}
