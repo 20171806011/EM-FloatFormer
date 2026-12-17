@@ -1,0 +1,32 @@
+{
+  "width_two_transition_checks": 6336,
+  "max_exact_TV_by_depth": [
+    "1/2",
+    "1",
+    "1"
+  ],
+  "three_state_scan_error_numeric": 0.010484460206524028,
+  "six_test_bound_numeric": 0.019463322191676714,
+  "simultaneous_ceiling_scale": [
+    {
+      "A": 100,
+      "joint_over_W": 55.280266648538266,
+      "geom_over_W": 55.280266648538266
+    },
+    {
+      "A": 400,
+      "joint_over_W": 165.55210706502874,
+      "geom_over_W": 218.34329603455706
+    },
+    {
+      "A": 1600,
+      "joint_over_W": 328.42205029891375,
+      "geom_over_W": 870.628009501241
+    },
+    {
+      "A": 6400,
+      "joint_over_W": 654.1760481010548,
+      "geom_over_W": 3479.7561748334165
+    }
+  ]
+}
