@@ -1,0 +1,7 @@
+{
+  "missing_witness": "inconclusive_witness",
+  "reset": "common_reset",
+  "route_alias": "wrong_target",
+  "shared_source": "co_source_false_reference",
+  "stable": "stable"
+}
