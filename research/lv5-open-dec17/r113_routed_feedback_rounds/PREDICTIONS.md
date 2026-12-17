@@ -1,0 +1,2 @@
+One batch must read the entire tree; fully adaptive needs L+1 calls. For depths 1,2,3, exactly two batches need 2,4,6 calls; compute via exhaustive first-batch choices and all answer assignments, deriving second-batch essential-variable counts rather than assuming the balanced upper is optimal. Exhaust all depth-three masks to verify the clean-subtree step whenever its certified descents fit. The analytic scaling and no-reread tape claims are separate from this finite arithmetic audit.
+Replay: python audit.py | cmp - audit.json
