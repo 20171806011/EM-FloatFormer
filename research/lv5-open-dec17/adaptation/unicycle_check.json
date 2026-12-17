@@ -1,0 +1,8 @@
+{
+  "weighted_subset_profiles": 43328,
+  "partitions": 4140,
+  "support_checks": 64,
+  "triangle_equal": 3,
+  "heavy_bridge": 4,
+  "uncertified_ring_removed": true
+}
