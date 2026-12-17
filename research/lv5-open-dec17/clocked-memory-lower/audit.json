@@ -1,0 +1,32 @@
+{
+  "masked_product_checks": 384,
+  "two_state": [
+    {
+      "delta": "1/8",
+      "rule_checks": 1040,
+      "max_gap_depth4": "111/256"
+    },
+    {
+      "delta": "1/16",
+      "rule_checks": 1040,
+      "max_gap_depth4": "435/2048"
+    },
+    {
+      "delta": "1/32",
+      "rule_checks": 1040,
+      "max_gap_depth4": "1731/16384"
+    }
+  ],
+  "tribes": [
+    {
+      "j": 3,
+      "K": 38,
+      "n": 114
+    },
+    {
+      "j": 6,
+      "K": 2148,
+      "n": 12888
+    }
+  ]
+}

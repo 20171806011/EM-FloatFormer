@@ -1,0 +1,3 @@
+- Independent fair masking maps the full three-flip product from 1/2±2Δ to 1/4±Δ, not just individual marginals.
+- Integrated width-two deterministic program states remain within the stated O(Δ) bound across arbitrary enumerated clock-indexed rules; check using exact rational endpoints.
+- The clocked width-three tribes witness clears both fixed-sample probability thresholds at Δ=1/8 and 1/16.
