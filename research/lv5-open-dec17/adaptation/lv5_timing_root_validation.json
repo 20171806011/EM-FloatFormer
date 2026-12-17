@@ -1,0 +1,57 @@
+{
+  "alpha_family": 0.05,
+  "results": [
+    {
+      "counts_neither_late_only_early_only_both": [
+        8244193,
+        826098,
+        168161,
+        761548
+      ],
+      "d": 0.04,
+      "direction_matches_lock": true,
+      "early_error": 0.0929709,
+      "early_minus_late": -0.06579370000000001,
+      "late_error": 0.1587646,
+      "reset_observed": 0.0399672,
+      "roots": 10000000,
+      "seed": 2718281828,
+      "simultaneous_paired_interval": [
+        -0.06684066121450052,
+        -0.0647467387854995
+      ],
+      "unrelated_pilot_error": [
+        0.5002676,
+        0.5000099
+      ],
+      "unrelated_pilot_interval_radius": 0.0005234806072502586
+    },
+    {
+      "counts_neither_late_only_early_only_both": [
+        6304719,
+        1191044,
+        2106232,
+        398005
+      ],
+      "d": 0.5,
+      "direction_matches_lock": true,
+      "early_error": 0.2504237,
+      "early_minus_late": 0.09151880000000004,
+      "late_error": 0.1589049,
+      "reset_observed": 0.4999783,
+      "roots": 10000000,
+      "seed": 2718281829,
+      "simultaneous_paired_interval": [
+        0.09047183878549953,
+        0.09256576121450055
+      ],
+      "unrelated_pilot_error": [
+        0.4999025,
+        0.5001216
+      ],
+      "unrelated_pilot_interval_radius": 0.0005234806072502586
+    }
+  ],
+  "rng": "NumPy PCG64",
+  "scope": "synthetic complex Gaussian sufficient-statistic samples only, no full waveform acquisition and no Qwen"
+}
