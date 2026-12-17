@@ -1,0 +1,201 @@
+{
+  "attempts": {
+    "rnd": {
+      "bf16_audit": {
+        "analytic_u24_recovery_max_err": 0.0003266334533691406,
+        "dtype": "torch.bfloat16",
+        "embed_c": 0.6592190364684776,
+        "inv_tol": 0.05,
+        "min_counterfactual_max_abs_diff": 0.03338623046875,
+        "null_68_max_abs_diff": 0.0,
+        "padding_cols_24_63_max_abs": 0.0,
+        "passed": true,
+        "power_68_max_abs_diff": 0.0,
+        "proj_variant": "rnd",
+        "zero_vocab_or_op_sidechannels": true
+      },
+      "passed": false,
+      "proj_telemetry": {
+        "algorithm": "build_nested_orthogonal_matrix_qr_positive",
+        "hidden_size": 2560,
+        "orthonormality_err_l2": 3.3314025067853394e-07,
+        "precision": "float32_qr",
+        "proj_dim": 64,
+        "proj_variant": "rnd",
+        "seed": 19201
+      },
+      "stage1_atomic": {
+        "gate": {
+          "B1_atomic_flip_ok": 2,
+          "B2_atomic_flip_ok": 0,
+          "B_ABST_atomic_flip_ok": 3,
+          "n_roots": 16,
+          "passed": false,
+          "required": 15
+        },
+        "train": {
+          "first_2_steps_telemetry": [
+            {
+              "ce_loss": 0.6313125975430012,
+              "counterfactual_both_correct_rate": 0.0,
+              "counterfactual_flip_count": 1,
+              "counterfactual_flip_rate": 0.125,
+              "margin_loss": 0.23811895959079266,
+              "margin_only_grad_norm": 0.2325860632599196,
+              "n_diff_pairs": 8,
+              "n_pairs": 8,
+              "step": 0,
+              "total_loss": 0.8694315571337938
+            },
+            {
+              "ce_loss": 0.7158948853611946,
+              "counterfactual_both_correct_rate": 0.125,
+              "counterfactual_flip_count": 1,
+              "counterfactual_flip_rate": 0.125,
+              "margin_loss": 0.24644270539283752,
+              "margin_only_grad_norm": 0.2611428263397722,
+              "n_diff_pairs": 8,
+              "n_pairs": 8,
+              "step": 1,
+              "total_loss": 0.9623375907540321
+            }
+          ],
+          "mean_final_loss": 0.022557,
+          "steps_run": 192,
+          "wall_seconds": 752.007,
+          "warmup_steps": 16
+        }
+      },
+      "stage2_composite": {
+        "passed": false,
+        "status": "SKIPPED_AFTER_STAGE1_FAIL"
+      }
+    },
+    "svd": {
+      "bf16_audit": {
+        "analytic_u24_recovery_max_err": 0.0006126761436462402,
+        "dtype": "torch.bfloat16",
+        "embed_c": 0.6592190364684776,
+        "inv_tol": 0.05,
+        "min_counterfactual_max_abs_diff": 0.0408935546875,
+        "null_68_max_abs_diff": 0.0,
+        "padding_cols_24_63_max_abs": 0.0,
+        "passed": true,
+        "power_68_max_abs_diff": 0.0,
+        "proj_variant": "svd",
+        "zero_vocab_or_op_sidechannels": true
+      },
+      "passed": false,
+      "proj_telemetry": {
+        "algorithm": "cpu_fp64_eigh_centered_gram_top64_canonical_sign",
+        "hidden_size": 2560,
+        "normalized_frob_residual": 0.9522962498401512,
+        "orthonormality_err_l2": 3.667672678459428e-15,
+        "precision": "float64",
+        "proj_dim": 64,
+        "proj_variant": "svd",
+        "seed": null,
+        "sigma_1": 49.84520694933427,
+        "sigma_64": 8.18378750812351,
+        "sigma_65": 8.180791109981326,
+        "vocab_size": 248320
+      },
+      "stage1_atomic": {
+        "gate": {
+          "B1_atomic_flip_ok": 2,
+          "B2_atomic_flip_ok": 1,
+          "B_ABST_atomic_flip_ok": 2,
+          "n_roots": 16,
+          "passed": false,
+          "required": 15
+        },
+        "train": {
+          "first_2_steps_telemetry": [
+            {
+              "ce_loss": 0.7147036865353584,
+              "counterfactual_both_correct_rate": 0.0,
+              "counterfactual_flip_count": 0,
+              "counterfactual_flip_rate": 0.0,
+              "margin_loss": 0.24020554684102535,
+              "margin_only_grad_norm": 0.22820369248129924,
+              "n_diff_pairs": 8,
+              "n_pairs": 8,
+              "step": 0,
+              "total_loss": 0.9549092333763838
+            },
+            {
+              "ce_loss": 0.7277781665325165,
+              "counterfactual_both_correct_rate": 0.0,
+              "counterfactual_flip_count": 0,
+              "counterfactual_flip_rate": 0.0,
+              "margin_loss": 0.24000173807144165,
+              "margin_only_grad_norm": 0.12424727887650025,
+              "n_diff_pairs": 8,
+              "n_pairs": 8,
+              "step": 1,
+              "total_loss": 0.9677799046039581
+            }
+          ],
+          "mean_final_loss": 0.239955,
+          "steps_run": 192,
+          "wall_seconds": 783.98,
+          "warmup_steps": 16
+        }
+      },
+      "stage2_composite": {
+        "passed": false,
+        "status": "SKIPPED_AFTER_STAGE1_FAIL"
+      }
+    }
+  },
+  "early_gate_passed": false,
+  "env_telemetry": {
+    "allow_tf32_matmul": false,
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "flash_linear_attention_available": true,
+    "flash_linear_attention_version": "0.6.1",
+    "gpu_name": "NVIDIA L4",
+    "hidden_size": 2560,
+    "is_mock": false,
+    "num_layers": 32,
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "vram_total_gb": 22.034
+  },
+  "measured_embed_c": 0.6592190364684776,
+  "production_decision": "NOT_RUN_EARLY_GATE",
+  "selected_arch": null,
+  "selected_proj": null,
+  "suite": "stage19_track19b_diag_v1",
+  "wall_seconds": 1704.135,
+  "whitelist_audit": {
+    "arch_variant": "attn",
+    "audit_passed": true,
+    "forbidden_hits": [],
+    "non_lora_trainable": [],
+    "num_wrapped_modules": 32,
+    "q_gate_isolated_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "role_lora_params": {
+      "full_attn": 3145728,
+      "mlp": 0,
+      "other": 0
+    },
+    "role_module_counts": {
+      "full_attn": 32,
+      "mlp": 0,
+      "other": 0
+    },
+    "total_model_params": 4542411264,
+    "total_trainable_params": 3145728
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "attempts": {
+    "attn": {
+      "arch_variant": "attn",
+      "diag1": {
+        "eval": {
+          "B1_strict": 16,
+          "B2_strict": 16,
+          "B_ABST_strict": 16,
+          "early_exit": false,
+          "passed": true,
+          "required": 15,
+          "step": 256
+        },
+        "passed": true,
+        "train": {
+          "check_results": {
+            "128": {
+              "B1_strict": 14,
+              "B2_strict": 15,
+              "B_ABST_strict": 16,
+              "early_exit": false,
+              "passed": false,
+              "required": 15,
+              "step": 128
+            },
+            "256": {
+              "B1_strict": 16,
+              "B2_strict": 16,
+              "B_ABST_strict": 16,
+              "early_exit": false,
+              "passed": true,
+              "required": 15,
+              "step": 256
+            }
+          },
+          "early_stopped_at": null,
+          "mean_final_loss": 4e-06,
+          "steps_run": 256,
+          "total_steps_schedule": 256,
+          "wall_seconds": 1827.647,
+          "warmup_steps": 13
+        }
+      },
+      "diag2": {
+        "deceptive_text_native_bypass": {
+          "cache_bytes_identical": true,
+          "logits_bytes_identical": true,
+          "max_abs_diff": 0.0,
+          "n_prompts": 2,
+          "passed": true
+        },
+        "dev_full": {
+          "B1": {
+            "n_roots": 64,
+            "query_correct": 384,
+            "query_legal": 384,
+            "query_total": 384,
+            "strict_roots": 64
+          },
+          "B2": {
+            "comp_2part_strict_roots": 3,
+            "jump_5page_strict_roots": 63,
+            "n_roots": 64,
+            "query_correct": 349,
+            "query_legal": 448,
+            "query_total": 448,
+            "strict_roots": 3
+          },
+          "B_ABST": {
+            "by_phase": {
+              "k0": {
+                "n": 64,
+                "ok": 64
+              },
+              "k1_pos": {
+                "n": 64,
+                "ok": 64
+              },
+              "k2_pi": {
+                "n": 64,
+                "ok": 64
+              },
+              "k3_neg": {
+                "n": 64,
+                "ok": 64
+              }
+            },
+            "n_roots": 64,
+            "query_correct": 256,
+            "query_legal": 256,
+            "query_total": 256,
+            "strict_roots": 64
+          }
+        },
+        "dev_null_68": {
+          "B1": 0,
+          "B2": 0,
+          "B_ABST": 0
+        },
+        "dev_power_68": {
+          "B1": 0,
+          "B2": 0,
+          "B_ABST": 0
+        },
+        "dev_required_per_panel": 57,
+        "eng_8": {
+          "conformal_mask_ood_abstain_diag": 8,
+          "n_roots": 8,
+          "parent_cache_intact_all": true,
+          "recalculated_uncertain_abstain_ok": 8,
+          "row_permutation_invariant_ok": 6,
+          "selective_readout_engineering_accepted": false,
+          "strict_2x2_selective_roots": 4,
+          "wall_seconds": 51.071
+        },
+        "passed": false,
+        "status": "EVALUATED",
+        "train": {
+          "check_results": {},
+          "early_stopped_at": null,
+          "mean_final_loss": 0.115083,
+          "steps_run": 256,
+          "total_steps_schedule": 256,
+          "wall_seconds": 1529.393,
+          "warmup_steps": 13
+        }
+      },
+      "passed": false,
+      "whitelist_audit": {
+        "arch_variant": "attn",
+        "audit_passed": true,
+        "forbidden_hits": [],
+        "non_lora_trainable": [],
+        "num_wrapped_modules": 32,
+        "q_gate_isolated_layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "role_lora_params": {
+          "full_attn": 3145728,
+          "mlp": 0,
+          "other": 0
+        },
+        "role_module_counts": {
+          "full_attn": 32,
+          "mlp": 0,
+          "other": 0
+        },
+        "total_model_params": 4542411264,
+        "total_trainable_params": 3145728
+      }
+    },
+    "attn_mlp": {
+      "arch_variant": "attn_mlp",
+      "diag1": {
+        "eval": {
+          "B1_strict": 16,
+          "B2_strict": 16,
+          "B_ABST_strict": 16,
+          "early_exit": false,
+          "passed": true,
+          "required": 15,
+          "step": 256
+        },
+        "passed": true,
+        "train": {
+          "check_results": {
+            "128": {
+              "B1_strict": 16,
+              "B2_strict": 10,
+              "B_ABST_strict": 16,
+              "early_exit": false,
+              "passed": false,
+              "required": 15,
+              "step": 128
+            },
+            "256": {
+              "B1_strict": 16,
+              "B2_strict": 16,
+              "B_ABST_strict": 16,
+              "early_exit": false,
+              "passed": true,
+              "required": 15,
+              "step": 256
+            }
+          },
+          "early_stopped_at": null,
+          "mean_final_loss": 2.7e-05,
+          "steps_run": 256,
+          "total_steps_schedule": 256,
+          "wall_seconds": 1918.719,
+          "warmup_steps": 13
+        }
+      },
+      "diag2": {
+        "deceptive_text_native_bypass": {
+          "cache_bytes_identical": true,
+          "logits_bytes_identical": true,
+          "max_abs_diff": 0.0,
+          "n_prompts": 2,
+          "passed": true
+        },
+        "dev_full": {
+          "B1": {
+            "n_roots": 64,
+            "query_correct": 384,
+            "query_legal": 384,
+            "query_total": 384,
+            "strict_roots": 64
+          },
+          "B2": {
+            "comp_2part_strict_roots": 4,
+            "jump_5page_strict_roots": 63,
+            "n_roots": 64,
+            "query_correct": 353,
+            "query_legal": 448,
+            "query_total": 448,
+            "strict_roots": 4
+          },
+          "B_ABST": {
+            "by_phase": {
+              "k0": {
+                "n": 64,
+                "ok": 64
+              },
+              "k1_pos": {
+                "n": 64,
+                "ok": 64
+              },
+              "k2_pi": {
+                "n": 64,
+                "ok": 64
+              },
+              "k3_neg": {
+                "n": 64,
+                "ok": 64
+              }
+            },
+            "n_roots": 64,
+            "query_correct": 256,
+            "query_legal": 256,
+            "query_total": 256,
+            "strict_roots": 64
+          }
+        },
+        "dev_null_68": {
+          "B1": 0,
+          "B2": 0,
+          "B_ABST": 0
+        },
+        "dev_power_68": {
+          "B1": 0,
+          "B2": 0,
+          "B_ABST": 0
+        },
+        "dev_required_per_panel": 57,
+        "eng_8": {
+          "conformal_mask_ood_abstain_diag": 8,
+          "n_roots": 8,
+          "parent_cache_intact_all": true,
+          "recalculated_uncertain_abstain_ok": 8,
+          "row_permutation_invariant_ok": 6,
+          "selective_readout_engineering_accepted": false,
+          "strict_2x2_selective_roots": 1,
+          "wall_seconds": 56.751
+        },
+        "passed": false,
+        "status": "EVALUATED",
+        "train": {
+          "check_results": {},
+          "early_stopped_at": null,
+          "mean_final_loss": 0.117307,
+          "steps_run": 256,
+          "total_steps_schedule": 256,
+          "wall_seconds": 1618.393,
+          "warmup_steps": 13
+        }
+      },
+      "passed": false,
+      "whitelist_audit": {
+        "arch_variant": "attn_mlp",
+        "audit_passed": true,
+        "forbidden_hits": [],
+        "non_lora_trainable": [],
+        "num_wrapped_modules": 56,
+        "q_gate_isolated_layers": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27,
+          31
+        ],
+        "role_lora_params": {
+          "full_attn": 3145728,
+          "mlp": 4521984,
+          "other": 0
+        },
+        "role_module_counts": {
+          "full_attn": 32,
+          "mlp": 24,
+          "other": 0
+        },
+        "total_model_params": 4546933248,
+        "total_trainable_params": 7667712
+      }
+    }
+  },
+  "early_gate_passed": false,
+  "production_decision": "NOT_RUN_EARLY_GATE",
+  "selected_arch": null,
+  "selected_proj": null,
+  "suite": "stage19_track19a_diag_v1",
+  "wall_seconds": 9898.345
+}
