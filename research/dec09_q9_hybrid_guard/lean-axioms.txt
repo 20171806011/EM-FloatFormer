@@ -1,0 +1,14 @@
+'HybridGuard.overlapping_closed_reports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridGuard.lower_role_polynomial' depends on axioms: [propext, Quot.sound]
+'HybridGuard.strict_pair_enters_lower_role' depends on axioms: [propext, Quot.sound]
+'HybridGuard.same_opposite_neighbor' depends on axioms: [propext]
+'HybridGuard.square_guard_simple_width' depends on axioms: [propext, Quot.sound]
+'HybridGuard.separated_repeated_stripes' depends on axioms: [propext, Quot.sound]
+'HybridGuard.endpoints_never_double_count_cross_role' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridGuard.high_labels_share_at_closed_threshold' depends on axioms: [propext, Quot.sound]
+'HybridGuard.mirrored_pair_forms_all_four_cross_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridGuard.triangle_with_opposite_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HybridGuard.seven_rational_points_make_induced_cycle' does not depend on any axioms
+'HybridGuard.odd_seven_not_bipartite' depends on axioms: [propext]
+'HybridGuard.connected_label_fixture_arithmetic' does not depend on any axioms
+'HybridGuard.signed_transition_fixtures' does not depend on any axioms

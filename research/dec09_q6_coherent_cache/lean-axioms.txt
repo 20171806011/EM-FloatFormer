@@ -1,0 +1,12 @@
+'coherentPortReal' depends on axioms: [propext, Quot.sound]
+'coherentPortQuad' depends on axioms: [propext, Quot.sound]
+'signedPilotSumDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'commonReportGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'targetNoIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'intervalSameMod' depends on axioms: [propext, Quot.sound]
+'rootDifferenceCore' depends on axioms: [propext, Quot.sound]
+'polarCosFractionNumerator' depends on axioms: [propext, Quot.sound]
+'angleWidthFactorNumerator' depends on axioms: [propext, Quot.sound]
+'halfChartUnit' depends on axioms: [propext, Quot.sound]
+'angularCrossTerm' depends on axioms: [propext, Quot.sound]
+'thickCornerExample' does not depend on any axioms

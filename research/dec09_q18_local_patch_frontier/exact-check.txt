@@ -1,0 +1,8 @@
+triad rank-one budgets: 729 exhaustive; 160 feasible by three exact checks
+four-mode rational nonuniform budgets: 1536 exact cycle-vs-path checks; 16 feasible
+rank/collateral exact witnesses and strict exclusions: 160 targets per rank
+unit held target old-budget multipliers: rank 1 = 4; rank 2 = 4/25; rank 3 = 0
+fixed coherent pilot menu: 1122 exact endpoint/interior worlds; 70686 report checks
+largest strict admissible scalar noise radii: direct 3/4, direct 3/4, sum 0, contrast 1
+at target G = 15/64 square-units, one contrast needs exact rank-one old max 3/64; rank two needs 0
+simulation/theory only: no RF data, chip cost, or weight run

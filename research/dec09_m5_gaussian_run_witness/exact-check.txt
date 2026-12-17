@@ -1,0 +1,6 @@
+a=1/2, b=3/2: monotone triple [308537,308538]/10^6, worst triple [402353,402354]/10^6, full [441261,441262]/10^6
+a=3/4, b=2: monotone triple [265985,265986]/10^6, worst triple [334367,334368]/10^6, full [378910,378911]/10^6
+a=1, b=3/2: monotone triple [401293,401294]/10^6, worst triple [413836,413837]/10^6, full [448901,448902]/10^6
+3 rigorous rational CDF panels; 12 independent mixture-sign point checks
+active-boundary algebra control: 5 alternating-run terms to 4, all 3 roots and orientation retained
+scope: exact analytic/synthetic probabilities, no data or hosted model

@@ -1,0 +1,10 @@
+'ProbeBeforeWrite.larger_residual_keeps_gain' depends on axioms: [propext, Quot.sound]
+'ProbeBeforeWrite.gain_interval_factor' depends on axioms: [propext, Quot.sound]
+'ProbeBeforeWrite.cross_mode_norm_identity' depends on axioms: [propext, Quot.sound]
+'ProbeBeforeWrite.three_reports_overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBeforeWrite.two_reports_overlap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeBeforeWrite.nearest_gap_half_span' depends on axioms: [propext, Quot.sound]
+'ProbeBeforeWrite.same_sum_all_worlds' depends on axioms: [propext, Quot.sound]
+'ProbeBeforeWrite.crossed_centers' depends on axioms: [propext]
+'ProbeBeforeWrite.exact_rational_fixture' does not depend on any axioms
+'ProbeBeforeWrite.rational_probe_certificates' does not depend on any axioms

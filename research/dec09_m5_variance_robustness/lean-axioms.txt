@@ -1,0 +1,10 @@
+'VarianceRobustness.lower_tail_matching' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.wider_tail_is_strict' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.quadratic_ratio_difference' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.logconvex_two_boundary_weights_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VarianceRobustness.boundary_equalization' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.two_cut_pair_improving_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VarianceRobustness.pointwise_randomization_cannot_improve' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.fixed_gap_absorbs_stability_cost' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.scaled_concrete_ratio_bracket' depends on axioms: [propext, Quot.sound]
+'VarianceRobustness.concrete_cap_inequalities' does not depend on any axioms

@@ -1,0 +1,3 @@
+A: baseline P+=2, P-=0; W1-anchored P+=8/5; decrease=2/5, NO-HIT
+B: baseline P+=2, P-=0; W1-anchored P+=2/5; decrease=8/5, HIT
+PASS plan arithmetic only; requires real receipt and original native packet audit; GATE1_STOP unchanged

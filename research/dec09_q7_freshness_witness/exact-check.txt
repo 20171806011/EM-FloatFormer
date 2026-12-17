@@ -1,0 +1,5 @@
+exact controls; one-offset blind directions 86 equilateral radii/directions 946
+two fixed-offset longest-side aliases 3740 three-report interval checks 1715
+re-emitted old center with matched power P=16: live 24,12,12; both report 21,15,15
+literal old number with matched power P=8: live 12,6,6; both report 9,9,9
+controlled none/multiple intervention cases are synthetic; no ancestry or measured detection claim

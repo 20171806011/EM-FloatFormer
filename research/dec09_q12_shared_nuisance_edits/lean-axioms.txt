@@ -1,0 +1,11 @@
+'SharedGain.weighted_same_power_edits' does not depend on any axioms
+'SharedGain.false_matched_control_and_clamp' does not depend on any axioms
+'SharedGain.reserve_exact_clamp' depends on axioms: [propext, Quot.sound]
+'SharedGain.inverse_gain_shortfall_numerator' depends on axioms: [propext, Quot.sound]
+'SharedGain.three_uncertainty_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedGain.fold_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedGain.alternative_null_same_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedGain.fold_gap_at_baseline' depends on axioms: [propext, Quot.sound]
+'SharedGain.symmetric_minimax_two_worlds' depends on axioms: [propext, Quot.sound]
+'SharedGain.strict_detection_margin' depends on axioms: [propext, Quot.sound]
+'SharedGain.fixture_shortfall' depends on axioms: [propext]

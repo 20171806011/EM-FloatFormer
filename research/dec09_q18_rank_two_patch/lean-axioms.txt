@@ -1,0 +1,13 @@
+'leftAdjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rankTwoIdentitySchur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'absoluteDetUpper' depends on axioms: [propext]
+'maximalDetSigns' depends on axioms: [propext]
+'topLeftSchurExpansion' depends on axioms: [propext, Quot.sound]
+'middleBandProduct' depends on axioms: [propext, Quot.sound]
+'middleBandUpper' depends on axioms: [propext, Quot.sound]
+'biasedBreakpointLeft' does not depend on any axioms
+'biasedBreakpointRight' does not depend on any axioms
+'rationalConstructionNumerators' does not depend on any axioms
+'rankTwoPositiveCapExclusion' does not depend on any axioms
+'equalEndpointScales' does not depend on any axioms
+'asymVersusSymBudget' does not depend on any axioms

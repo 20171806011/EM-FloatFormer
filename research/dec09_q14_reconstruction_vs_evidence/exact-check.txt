@@ -1,0 +1,7 @@
+exact physical flip probabilities: 1/8 3/8 3/8 1/8 1/8 3/8 3/8 1/8
+256 binary maps: 8 waveform-optimal, 2 revision-optimal, 18 normalized tradeoff equalities
+waveform recapture maximum 1/4+√2/8; its optimal risk forecasts are chance, scalar Brier 3/16
+revision predictor scalar Brier 11/64, risk class perfect, zero coherent recapture
+same-risk adjacent 2/6 partition: 2/3 waveform and 1/3 revision recapture; risk class accuracy 3/4
+hidden mixtures of waveform-optimal maps: 576 ; no risk discrimination
+synthetic arithmetic/analytic model only; no learned host or physical acquisition

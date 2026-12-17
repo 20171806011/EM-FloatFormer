@@ -1,0 +1,5 @@
+Exact same-contrast, opposite-margin gauge witnesses: 18; known-white-witness masking endpoints: 32.
+Crossed three-/four-shot covariance reconstructions: 480, including unequal private variances and unknown coupled common errors.
+Known operational RMSE cross-checks: 200; one-shot coupled failure with fixed RMSE.
+Four-shot planning fixture: M=2, Var R=5, Var S=9; conservative 5%-risk certification with gap 2 uses >1800 independent panels.
+Synthetic Gaussian covariance algebra only; no RF, device, recording, or measurement result.

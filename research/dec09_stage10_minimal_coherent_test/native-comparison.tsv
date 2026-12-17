@@ -1,0 +1,8 @@
+# Public source comparison only, no archive/readout execution.
+# old ea02fff70b1fe4009ba41ff39dd7fbd5619601ca vs 5cf2e3d9f02c168fa2fa9560059516bb89f3a0af; cmp status 0 on all five
+path	sha256 at both commits
+research/stage10/common/contracts.py	53170d118675e76313f3cb51d0953567257058221f2f45c82e046b5fcb10465b
+research/stage10/sdr/u5_operators.py	1ca00167795aa13711bacc5f3c0fd8911ce0625815e6eda36e0cb8bb3973d243
+research/stage10/qwen/blind_inputs/PROTOCOL_SPEC.md	38eaf7a6c09408d4ea02042f6d8460169b1b4b8982af11f89af124563a552b01
+research/stage10/qwen/baselines.py	1489bc96c7ae2ca77728162decaebc33aa215da1a3e619e12f7b7174d4821b8a
+research/stage10/verdict/README.md	07680d2913333ed7ea3e1f157b20e564515fbedf1e28d3da4c6590bf1fe639fc

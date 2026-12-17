@@ -1,0 +1,5 @@
+Separated orthogonal menus (delta=pi/6), exact angular witnesses:
+  shared-axis contact assignments rejected: 92,400
+  full per-label orthogonal contact assignments rejected: 831,600
+  expanded-closed-semicircle two-root checks: 24,045
+Sharp small-positive-noise two-message limit: sin(pi/12) = (sqrt(6)-sqrt(2))/4 (written proof)

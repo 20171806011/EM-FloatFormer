@@ -1,0 +1,5 @@
+Exact covariance Gram cases: 2114; exact fresh-but-masked choices: 72.
+Exact normalized proper-prior covariance matrices: 60; exact fusion inequalities: 1539.
+Analytic Gaussian powers at alpha .05 with witness SD .5 sigma: unconditional 0.513549, conditional 0.380746, arbitrary coupling 0.283747.
+For 80% power at alpha .05: required variance ratio 59.850020; independent-witness SD/sigma caps 0.184349 unconditional and 0.130355 conditional.
+Analytic model only; no data collection or field evidence of lineage, witness, or receiver power.

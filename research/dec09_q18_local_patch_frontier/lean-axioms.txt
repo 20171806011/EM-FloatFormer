@@ -1,0 +1,18 @@
+'improvementFormula' depends on axioms: [propext, Quot.sound]
+'oppositeResiduals' depends on axioms: [propext, Quot.sound]
+'coordinatePair' depends on axioms: [propext, Quot.sound]
+'openRankOnePath' depends on axioms: [propext, Quot.sound]
+'closedRankOnePath' depends on axioms: [propext, Quot.sound]
+'scaledTriangleExclusion' depends on axioms: [propext, Quot.sound]
+'attainedDiagonal' does not depend on any axioms
+'attainedRowSum' depends on axioms: [propext]
+'attainedTwoMinor' depends on axioms: [propext]
+'attainedBudgets' does not depend on any axioms
+'scaleCorner' depends on axioms: [propext, Quot.sound]
+'strictRowPivot' depends on axioms: [propext, Quot.sound]
+'directOneCollision' does not depend on any axioms
+'directTwoCollision' does not depend on any axioms
+'sumCollision' does not depend on any axioms
+'diffStrictSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'endpointHeldBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'twoCoordinateRationalTargets' does not depend on any axioms

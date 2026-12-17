@@ -1,0 +1,4 @@
+PASS candidate orbit counts [(1, 408), (2, 720), (4, 192)]; 912 adaptive-fourth panels, 1872 pairwise collision audits
+PASS an ordinary fourth ray can collide; alternate fourth separates exactly
+PASS 96 exact outcome-adaptive three-probe transcripts with four admissible classes
+PASS nearby nonconjugate calibrations: identical base reports and shrinking fourth-report gap

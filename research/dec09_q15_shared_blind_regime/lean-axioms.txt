@@ -1,0 +1,10 @@
+'SharedBlind.transferProduct' depends on axioms: [propext, Quot.sound]
+'SharedBlind.strictTransferProduct' depends on axioms: [propext, Quot.sound]
+'SharedBlind.oneEventNumeratorInvariant' depends on axioms: [propext, Quot.sound]
+'SharedBlind.transferFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedBlind.residualCount' depends on axioms: [propext, Quot.sound]
+'SharedBlind.residualCountAchievable' depends on axioms: [propext, Quot.sound]
+'SharedBlind.noRoomForMisses' depends on axioms: [propext, Quot.sound]
+'SharedBlind.exhaustiveSmallN3L2B2' does not depend on any axioms
+'SharedBlind.compactAndSpreadExactly' does not depend on any axioms
+'SharedBlind.oddBudgetRemainder' does not depend on any axioms

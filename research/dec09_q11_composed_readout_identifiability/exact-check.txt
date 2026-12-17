@@ -1,0 +1,8 @@
+physical rational phasor pairs: 625 ; six exact scores: -36/85 -84/85 +8/17 -8/17 +84/85 +36/85
+complete guard-menu cases: 1099 ; hole counterexample ordered path length 3 but 2 feature values
+2 frozen captures: 4 score subsets, exact minimum 2; full table 2
+3 frozen captures: 64 score subsets, exact minimum 5; full table 6
+4 frozen captures: 4096 score subsets, exact minimum 8; full table 12
+5 frozen captures: 1048576 score subsets, exact minimum 12; full table 20
+balanced lawful comparison schedules: 96 ; m=3 requires five typed answers and two words
+synthetic mathematical replay only; actual native receipt and frozen-host behavior untested

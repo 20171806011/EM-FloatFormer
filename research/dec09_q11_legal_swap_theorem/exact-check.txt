@@ -1,0 +1,5 @@
+Exact constant-energy analytic physical cycle cells: 336; lawful one-axis swaps: 336.
+Six-cell fixture: no legal rectangle; one edge per single-block rejection vs three XOR-only interactions.
+Odd 3+3 split: no difference-only audit; absolute endpoint cost 4; one lawful bridge enables cost 3.
+Weighted T-join / arbitrary compatible responses: 270; minimum contradictory quotient checks: 270; full additive-audit menus: 270.
+Synthetic support only. No held sample, stage score, host run, physical capture, or use of hidden metadata.

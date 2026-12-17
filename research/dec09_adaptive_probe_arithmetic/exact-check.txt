@@ -1,0 +1,5 @@
+exact weighted interval grid: 127 points; 4033 candidate radii; floor(1e6 K R_grid): [(1, 499829), (2, 600559), (4, 656755), (8, 695405), (16, 697908), (32, 541438)]
+two physical projections, exact rational switching: 7112 endpoint controls; K=8 sampled errors ×1e6 floors: {2: 232728, 8: 124999, 32: 124999, 128: 124999}
+two fixed unit switch directions, one sign comparison, affine error 1/3 on 254 controls
+six-point gain-obstruction rational checks: 2250
+noiseless synthetic math only; no model, capture, gain/energy measurement

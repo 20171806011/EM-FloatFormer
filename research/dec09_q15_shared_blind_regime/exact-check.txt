@@ -1,0 +1,6 @@
+exact synthetic; schedules 26208 schedule-event-count checks 176118
+strict two-partial-slot exchanges 2109 literal no-hit checks 384 unqualified-frame checks 1272
+2 reads, 2 missed tiles, N=3: compact 1/3 spread 5/12
+N=120, m>=12, L=2, alpha=1/20: minimum port-window reads 51 vs spread-only 53
+same 51 reads: compact 0.048569736 spread 0.053820156
+no real signals or labels consumed; endpoint/replay outputs are not a detector score

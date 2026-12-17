@@ -1,0 +1,11 @@
+'SelectiveAudit.forecast_difference_cancels_parent_square' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.support_moment_envelope' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.chord_attains_envelope' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.chord_matches_mean' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.centered_prior_same_mean' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.centered_prior_distinct_moment' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.pair_agreement_moment' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.identifies_candidate_cancellation' depends on axioms: [propext, Quot.sound]
+'SelectiveAudit.positive_weight_extremes' depends on axioms: [propext]
+'SelectiveAudit.negative_weight_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelectiveAudit.equal_single_report_different_pair_table' does not depend on any axioms

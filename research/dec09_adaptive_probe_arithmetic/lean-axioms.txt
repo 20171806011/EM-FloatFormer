@@ -1,0 +1,8 @@
+'AdaptiveArithmetic.endpoints_force_intercept_and_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveArithmetic.squared_residual_identity' depends on axioms: [propext, Quot.sound]
+'AdaptiveArithmetic.bounded_circle_residual' depends on axioms: [propext, Quot.sound]
+'AdaptiveArithmetic.scaled_even_polynomial' depends on axioms: [propext, Quot.sound]
+'AdaptiveArithmetic.six_sample_quartic_residual' depends on axioms: [propext, Quot.sound]
+'AdaptiveArithmetic.six_sample_guard_nonzero' depends on axioms: [propext, Quot.sound]
+'AdaptiveArithmetic.common_gain_identity' depends on axioms: [propext, Quot.sound]
+'AdaptiveArithmetic.fixed_affine_update_terms' depends on axioms: [propext, Quot.sound]

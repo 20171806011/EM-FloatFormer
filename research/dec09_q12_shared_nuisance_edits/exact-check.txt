@@ -1,0 +1,6 @@
+equal added physical power: direct and gain-only both score [0,1/56,0]
+only one new lawful exact clamp: gain stays 1/6; direct 1/56 versus gain-only 0
+216 calibration/reserve/noise panels: sharp matched edit and all-report lower witnesses
+3632 feasible direct finite-table evaluations; all-edit worst radii exact
+gain reserves: drop 2 -> d=0; drop only 1 -> d=1/42
+scope: deterministic synthetic front-end and bounded score errors; no physical data or host run

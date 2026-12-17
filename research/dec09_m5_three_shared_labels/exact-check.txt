@@ -1,0 +1,4 @@
+Exact rational phase/threshold cases: 5596
+Matched guarded report checks (two tasks, both threshold endpoints): 190264
+Deliberate small-target errors only, by task: 1955 1955
+Exactly three used labels per checked width; no Gaussian probabilities numerically inferred.

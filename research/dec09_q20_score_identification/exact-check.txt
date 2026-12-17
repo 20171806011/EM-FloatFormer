@@ -1,0 +1,8 @@
+four locked paired strata each: [first dual, canonical LL dual, finite semantic-mass dual, typed greedy dual]
+format_foil [0, 4, 0, 0] matched oriented odds ratios 1,1,1,1
+renderer [4, 0, 4, 4] matched oriented odds ratios 9,9,9,9
+prior [0, 0, 0, 0] matched oriented odds ratios 4,4,4,4
+order [0, 0, 0, 0] matched oriented odds ratios 1,1,1,1
+order-only foil passes both unmatched pairs; both rejected on different prompts before scoring
+typed statuses: PASS,SYNTAX,SCHEMA,SYMBOL,WRONG_VALUE,WRONG_EVIDENCE,ABSTAIN ; finite render conditional=2/3, outside mass=5/8, generated ABSTAIN
+synthetic scorer calibration only; no native outcome, learned host, or real recording

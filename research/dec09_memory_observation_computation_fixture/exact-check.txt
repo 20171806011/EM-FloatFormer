@@ -1,0 +1,5 @@
+arbitrary-axis lower witness construction on 800 rational unit axes, exact Q(√2) collision
+diagonal midpoint and signed hybrid: 20081 disk points; fixed power: 800 unit-circle points
+arbitrary four-label old encoders on three signs: 65536 ; affine corner controls: 9261
+bounded noise rational controls: 6381 ; explicit tolerance 1/8 and per-read radius 1/16
+one common synthetic target, no physical capture, host behavior or Stage10 qualification

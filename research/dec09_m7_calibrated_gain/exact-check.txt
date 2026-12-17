@@ -1,0 +1,5 @@
+bounded two-read noise: 43200 exact full-frame active and fixed checks
+finite menu optimum: 101088 rounded upper instances; 699 active worst-hole common-report guards
+fresh independent uniform reference: 2646 exact shifted-density/selector interval controls
+static success fibers: 5500 exact rational interval controls
+synthetic/model arithmetic only; no signal, receiver, hardware or performance run

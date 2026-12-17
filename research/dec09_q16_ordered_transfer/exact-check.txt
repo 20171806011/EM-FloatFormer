@@ -1,0 +1,3 @@
+PASS 6400 matched absolute linear powers, 19683 complex accessible-cell controls
+PASS quarter-wave/rotation holdout: typed circular power 0 versus 1 at equal total power
+PASS 870 arbitrary canonical four-ray panels, 83520 normalized analyzer matches; a fifth detects the hidden fit

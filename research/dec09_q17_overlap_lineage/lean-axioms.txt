@@ -1,0 +1,10 @@
+'OverlapLineage.ramp_envelope_center' depends on axioms: [propext, Quot.sound]
+'OverlapLineage.ramp_envelope_spread' depends on axioms: [propext, Quot.sound]
+'OverlapLineage.mirror_keeps_ordered_relative' depends on axioms: [propext, Quot.sound]
+'OverlapLineage.mirror_keeps_aggregate' does not depend on any axioms
+'OverlapLineage.same_high_report_keeps_low' depends on axioms: [propext, Quot.sound]
+'OverlapLineage.closed_line_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapLineage.signed_contact_common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverlapLineage.exact_numeric_halfwidths' does not depend on any axioms
+'OverlapLineage.equality_of_full_component_reports' does not depend on any axioms
+'OverlapLineage.strictly_better_full_phase_guard' depends on axioms: [propext, Classical.choice, Quot.sound]

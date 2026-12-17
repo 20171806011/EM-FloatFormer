@@ -1,0 +1,10 @@
+fixed fixture (cap, signed grid nodes, unrestricted colors, connected positive colors):
+  D=1: 514, 3, 6
+  D=1/2: 1026, 3, 11
+  D=1/4: 2050, 3, 21
+D=1: exact rational induced C7; sampled full graph clique number 2 and odd girth 7
+signed h=3, D=4: exact palette and clique certify 2 labels on grid
+signed h=7/2, D=4: exact palette and clique certify 3 labels on grid
+signed h=9/2, D=4: exact palette and clique certify 4 labels on grid
+role thresholds: 200 independent exact rational signed graphs and matching finite cliques
+scope: deterministic abstract calibration, no actual physical or host result

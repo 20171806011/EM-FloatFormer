@@ -1,0 +1,13 @@
+'MeterCarry.abbaAffineAlias' depends on axioms: [propext, Quot.sound]
+'MeterCarry.abbaContrastChanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterCarry.abbaAverageInvariant' depends on axioms: [propext, Quot.sound]
+'MeterCarry.sixContrastA' depends on axioms: [propext, Quot.sound]
+'MeterCarry.sixContrastBLeft' depends on axioms: [propext, Quot.sound]
+'MeterCarry.sixContrastBRight' depends on axioms: [propext, Quot.sound]
+'MeterCarry.sixContrastSustained' depends on axioms: [propext, Quot.sound]
+'MeterCarry.stencilExact' does not depend on any axioms
+'MeterCarry.chooseBreakpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterCarry.driftGaugeCompatibleLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterCarry.driftGaugeCompatibleRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeterCarry.normalizedLowerCornerLeft' depends on axioms: [propext, Quot.sound]
+'MeterCarry.normalizedLowerCornerRight' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+498 site placements, 11173 masks, 2241224 complete signed reconstructions
+site-gap lower witnesses: 2800 exact pairs; decoder case counts [3344, 3363, 2406, 2060]
+164 no-anchor full-read enumerations, triangle: 8 states form one confusability clique
+balanced installations checked n=3..24; n=8 budget 4 no anchor, 3 fixed, 2 balanced two sites, 1 every node
+scope: synthetic coherent BPSK topology and exact information, no actual captures

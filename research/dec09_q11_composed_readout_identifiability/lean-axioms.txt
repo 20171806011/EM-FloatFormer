@@ -1,0 +1,11 @@
+'ComposedReadout.ordered' depends on axioms: [propext]
+'ComposedReadout.persists' depends on axioms: [propext]
+'ComposedReadout.transitive' depends on axioms: [propext]
+'ComposedReadout.conflict_disjoint' does not depend on any axioms
+'ComposedReadout.same_feature_same_word' does not depend on any axioms
+'ComposedReadout.no_bool_feature_three' does not depend on any axioms
+'ComposedReadout.hybrid_numerator' depends on axioms: [propext, Quot.sound]
+'ComposedReadout.balanced_power_difference' depends on axioms: [propext, Quot.sound]
+'ComposedReadout.five_pairwise' does not depend on any axioms
+'ComposedReadout.five_rejects_one_bit' depends on axioms: [propext]
+'ComposedReadout.exact_five_fixture' depends on axioms: [propext]

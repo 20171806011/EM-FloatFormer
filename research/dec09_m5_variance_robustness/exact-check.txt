@@ -1,0 +1,6 @@
+l in [982335739/5000000000,49116787/250000000]; m in [-15745419/500000000,-7872709/250000000]
+full exact minimax risk enclosure [421545,421546]/10^6
+equal-variance opposing pair risk [420740,420741]/10^6
+unequal-variance pair feasible cut errors [421478,421479]/10^6 and [421501,421502]/10^6
+all pairs pass 0.42152, all-three fail; two exact implicit roots and seven mixture sign checks
+scope: rationally certified synthetic Gaussian integrals, no recordings or host.

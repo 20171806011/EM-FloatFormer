@@ -1,0 +1,11 @@
+'OrderedTransfer.crossed_orders_phase_times_conjugate' depends on axioms: [propext]
+'OrderedTransfer.all_linear_crossed_powers_match' depends on axioms: [propext]
+'OrderedTransfer.opposite_handed_numerators' depends on axioms: [propext]
+'OrderedTransfer.balanced_line_makes_pure_opposites' does not depend on any axioms
+'OrderedTransfer.quad_diff' depends on axioms: [propext, Quot.sound]
+'OrderedTransfer.quadratic_three_distinct_roots' depends on axioms: [propext, Quot.sound]
+'OrderedTransfer.fourth_ray_mixed_matching_polynomial' depends on axioms: [propext, Quot.sound]
+'OrderedTransfer.involutive_cross_ratio_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderedTransfer.stokes_reflection_discrete' depends on axioms: [propext, Quot.sound]
+'OrderedTransfer.stokes_sphere_integer' depends on axioms: [propext, Quot.sound]
+'OrderedTransfer.normalized_loss_sign_requires_strict_separation' depends on axioms: [propext, Quot.sound]
