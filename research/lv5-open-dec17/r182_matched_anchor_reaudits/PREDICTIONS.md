@@ -1,0 +1,2 @@
+# Locked exact audit witness
+p_minus=99/1000, p_plus=101/1000, π=17/50, q=1/10, Huber η=1/40. Contamination-coin z_minus=139/1000 and z_plus=61/1000. Both full production and all unlabelled anchor datasets have identical distribution and exact one-bit risks on opposite sides of ε=1/5 by at least Δ=1/5000. Matched discrepancies average p−q=±1/1000 and have variance <η. Independent unpaired clean/noisy bits lose this variance benefit. Exhaustively count joint cells and verify feasible stratified audit lower factors via rational chi-square arithmetic.
