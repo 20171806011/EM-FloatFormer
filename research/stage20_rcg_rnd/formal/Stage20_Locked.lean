@@ -955,7 +955,8 @@ theorem comp_fiber_and_interventions :
         countStates4 (fun φ => compX1 φ 0 == z4Sub x1 δ1 && compX2 φ 0 == z4Sub x2 δ2) := by
       unfold countStates4
       refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by dsimp only; rw [hrew]
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+          congrArg (fun b : Bool => if b = true then (1 : ℕ) else 0) (hrew _)
     rw [hcnt, countStates4_shift_invariant]
     · rw [count3_joint_x1_x2]
     · intro s q1 q2 q3
@@ -972,7 +973,8 @@ theorem comp_fiber_and_interventions :
         countStates4 (fun φ => edgeZ4 φ u v == c && compX1 φ 0 == z4Sub x1 δ1) := by
       unfold countStates4
       refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by dsimp only; rw [hrew]
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+          congrArg (fun b : Bool => if b = true then (1 : ℕ) else 0) (hrew _)
     rw [hcnt, countStates4_shift_invariant]
     · rw [count3_edge_x1 u v huv c (z4Sub x1 δ1)]
     · intro s q1 q2 q3
@@ -989,7 +991,8 @@ theorem comp_fiber_and_interventions :
         countStates4 (fun φ => edgeZ4 φ u v == c && compX2 φ 0 == z4Sub x2 δ2) := by
       unfold countStates4
       refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by dsimp only; rw [hrew]
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+          congrArg (fun b : Bool => if b = true then (1 : ℕ) else 0) (hrew _)
     rw [hcnt, countStates4_shift_invariant]
     · rw [count3_edge_x2 u v huv c (z4Sub x2 δ2)]
       by_cases h03 : (u = 0 ∧ v = 3) ∨ (u = 3 ∧ v = 0)
