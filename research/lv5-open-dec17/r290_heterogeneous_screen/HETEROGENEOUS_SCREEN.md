@@ -1,0 +1,9 @@
+# R290 — A passed screen can be worth skipping under hard budget
+
+There is one fixed hidden binary hypothesis. The current root has already been screened weak; two reads remain on each path. A weak root costs two to complete and yields an independent symmetric accuracy-7/10 ticket. A proper subset of its two parity slots is fair and uninformative. Alternatively spend one read to screen the only remaining root: with probability 1/2 it is strong with completion cost 1 and accuracy 4/5, otherwise it is ineligible. The screen is hypothesis-independent. No overdraft, overlapping slots, or auxiliary evidence. The best terminal guess is MAP.
+
+Let z≥1/2 be the probability of the more likely hypothesis. One symmetric ticket of accuracy a gives expected correct rate max(z,a): in the two outcomes, posterior decisions either both use the prior mode or follow the ticket. Completing weak gives max(z,7/10); skipping to screen next gives (max(z,4/5)+z)/2. Other orders are no better: partial weak observation gives no likelihood change, then leaves no budget to both screen and complete strong; opening the new root first precludes finishing weak. Stopping is always available.
+
+For z=1/2 the optimal action completes the weak root (7/10 vs 13/20). For z=25/34 the optimal action skips it (261/340 vs 25/34). These states arise after the same paid history length: two independent symmetric accuracy-5/8 tickets from a fair prior, agreeing or disagreeing, followed by the same weak screen. The decision threshold is z=3/5 with indifference there; for z≥4/5 no ticket helps. This is not external forecast economics: a root class supplies neither payload nor task information; it prices which new likelihood experiment fits the hard remainder. Homogeneous immediate completion in R289 does not generalize to this contract.
+
+Python enumerates both ticket outcomes and decisions using exact rationals; Lean checks the numerical action switch. No real device, signal or host.
