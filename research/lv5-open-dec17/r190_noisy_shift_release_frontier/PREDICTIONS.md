@@ -1,0 +1,2 @@
+# Locked synthetic numeric witness
+p0=1/4,p1=3/4, two matched ticks, stable release requirement 9/16, expected stable pair cap 7/4. Fixed pre-randomized sample counts lower 7/80 unsafe-release, equality via weights [1/20,3/20,4/5] on retain, one observation then release on zero, two then release on 00. Adaptive stop on first 1 reaches 1/16, exactly full-tape optimum, with same stable cap. No-coverage old-word risk multiplies by γ, e.g. γ=7/8. Each individual physical channel flag marginal remains fair. No real raw observations.
