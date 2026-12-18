@@ -1,0 +1,2 @@
+Lean 4.37.0; run: lean Finite.lean
+'localAll' depends on axioms: [propext, Classical.choice]
