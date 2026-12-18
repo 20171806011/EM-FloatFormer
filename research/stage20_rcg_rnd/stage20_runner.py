@@ -1745,8 +1745,8 @@ def cmd_preflight_public(
             tok_dir = snapshot_download(
                 repo_id=S20_HOST_REPO,
                 revision=S20_HOST_REV,
-                allow_patterns=["*.json", "*.jinja", "vocab.json", "merges.txt"],
-                local_files_only=True,
+                allow_patterns=["tokenizer.json", "tokenizer_config.json", "chat_template.jinja", "config.json"],
+                local_files_only=bool(mock),
             )
             jinja_ok = (Path(tok_dir) / "chat_template.jinja").is_file()
             if not jinja_ok:
