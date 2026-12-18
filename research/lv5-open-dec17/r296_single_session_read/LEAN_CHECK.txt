@@ -1,0 +1,4 @@
+Lean 4.37.0; run: lean Finite.lean
+'twoReadBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'threeReadBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'smallDenominators' does not depend on any axioms
