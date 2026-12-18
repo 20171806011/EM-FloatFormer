@@ -1,0 +1,234 @@
+{
+  "panels": {
+    "raw_no_coverage": {
+      "code": "RAW_NO_COVERAGE",
+      "passed_by_arm": {
+        "raw": 64,
+        "evidence": 64,
+        "native": 64
+      },
+      "raw_ci": [
+        0.384063720703125,
+        0.615936279296875
+      ],
+      "re_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "en_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "paired_discordances": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "equality_diagnostic": [
+        "1",
+        "1"
+      ]
+    },
+    "reader_gap": {
+      "code": "ARM_GAP",
+      "passed_by_arm": {
+        "raw": 128,
+        "evidence": 80,
+        "native": 80
+      },
+      "raw_ci": [
+        0.959442138671875,
+        1.0
+      ],
+      "re_ci": [
+        0.2267913818359375,
+        0.4922027587890625
+      ],
+      "en_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "paired_discordances": [
+        [
+          48,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "equality_diagnostic": [
+        "1/281474976710656",
+        "1"
+      ]
+    },
+    "underuse": {
+      "code": "NATIVE_UNDERUSE_ON_PANEL",
+      "passed_by_arm": {
+        "raw": 128,
+        "evidence": 128,
+        "native": 80
+      },
+      "raw_ci": [
+        0.959442138671875,
+        1.0
+      ],
+      "re_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "en_ci": [
+        0.2267913818359375,
+        0.4922027587890625
+      ],
+      "paired_discordances": [
+        [
+          0,
+          0
+        ],
+        [
+          48,
+          0
+        ]
+      ],
+      "equality_diagnostic": [
+        "1",
+        "1/281474976710656"
+      ]
+    },
+    "equal_arms": {
+      "code": "INSUFFICIENT",
+      "passed_by_arm": {
+        "raw": 128,
+        "evidence": 128,
+        "native": 128
+      },
+      "raw_ci": [
+        0.959442138671875,
+        1.0
+      ],
+      "re_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "en_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "paired_discordances": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "equality_diagnostic": [
+        "1",
+        "1"
+      ]
+    },
+    "same_marginal_aligned": {
+      "code": "NATIVE_UNDERUSE_ON_PANEL",
+      "passed_by_arm": {
+        "raw": 120,
+        "evidence": 120,
+        "native": 68
+      },
+      "raw_ci": [
+        0.86077880859375,
+        0.9795684814453125
+      ],
+      "re_ci": [
+        -0.040557861328125,
+        0.040557861328125
+      ],
+      "en_ci": [
+        0.2552947998046875,
+        0.5238037109375
+      ],
+      "paired_discordances": [
+        [
+          0,
+          0
+        ],
+        [
+          52,
+          0
+        ]
+      ],
+      "equality_diagnostic": [
+        "1",
+        "1/4503599627370496"
+      ]
+    },
+    "same_marginal_discordant": {
+      "code": "INSUFFICIENT",
+      "passed_by_arm": {
+        "raw": 120,
+        "evidence": 120,
+        "native": 68
+      },
+      "raw_ci": [
+        0.86077880859375,
+        0.9795684814453125
+      ],
+      "re_ci": [
+        -0.1187896728515625,
+        0.1187896728515625
+      ],
+      "en_ci": [
+        0.2552947998046875,
+        0.5238037109375
+      ],
+      "paired_discordances": [
+        [
+          8,
+          8
+        ],
+        [
+          52,
+          0
+        ]
+      ],
+      "equality_diagnostic": [
+        "39203/65536",
+        "1/4503599627370496"
+      ]
+    },
+    "missing_reference": {
+      "code": "INVALID_PANEL"
+    },
+    "reused_block": {
+      "code": "INVALID_PANEL"
+    },
+    "over_budget": {
+      "code": "INVALID_PANEL"
+    },
+    "missing_arm": {
+      "code": "INVALID_PANEL"
+    },
+    "reused_root": {
+      "code": "INVALID_PANEL"
+    },
+    "negative_cost": {
+      "code": "INVALID_PANEL"
+    }
+  },
+  "independent_synthetic_roots_per_panel": 128,
+  "confidence_family": 0.95,
+  "paid_caps_per_root": {
+    "raw": 2,
+    "evidence": 4,
+    "native": 4
+  },
+  "actual_native_or_physical_operations": 0
+}
