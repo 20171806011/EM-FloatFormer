@@ -763,7 +763,6 @@ private lemma countQuot4_true_eq : countQuot4 (fun _ => true) = 64 := by
 private lemma sum_fin4_four_ones :
     (∑ _ : Fin 4, ∑ _ : Fin 4, ∑ _ : Fin 4, ∑ _ : Fin 4, (1 : ℕ)) = 256 := by
   simp_rw [sum_fin4_const_nat]
-  rfl
 
 private lemma countStates4_edge {a b : Fin 4} (hab : a ≠ b) (c : Fin 4) :
     countStates4 (fun p => edgeZ4 p a b == c) = 64 := by
@@ -1273,6 +1272,7 @@ private lemma correctCount_le_add_disagree {Ω Q T Y : Type*} [DecidableEq T] [D
   unfold correctCount disagreeCount
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_le_sum fun ω _ => ?_
+  dsimp only
   by_cases hT : T1 ω = T2 ω
   · exact le_of_eq (by rw [hT, ite_eq_right (not_not_intro rfl), Nat.add_zero])
   · rw [ite_eq_left hT]
@@ -1316,7 +1316,8 @@ private lemma empAcc_sub_abs_le_empDisagree {Ω Q T Y : Type*} [DecidableEq T] [
     unfold empAcc
     rw [div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv]
     ring
-  rw [hdiff, abs_div, abs_of_nonneg (Nat.cast_nonneg s.card)]
+  have hcard_abs : |(s.card : ℝ)| = (s.card : ℝ) := abs_of_nonneg (Nat.cast_nonneg s.card)
+  rw [hdiff, abs_div, hcard_abs]
   unfold empDisagree
   exact real_div_le_div_of_nonneg_right habs (Nat.cast_nonneg s.card)
 
