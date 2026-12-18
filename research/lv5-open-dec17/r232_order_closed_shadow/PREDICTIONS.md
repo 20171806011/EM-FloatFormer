@@ -1,0 +1,1 @@
+Both binary states have the same balanced empty row and six vanishing proper-subset rows over three named bits. Only the true parity archive has a nonzero third row [16,-16]. After multiplying by a fresh sign, the same distinction appears in degree four. Direct and matrix-updated rows agree; the extended MAP succeeds on 16/32 or 32/32.
