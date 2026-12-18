@@ -1,0 +1,34 @@
+{
+  "exhaustive_one_bit_maps": 256,
+  "max_exact_coordinates_one_bit": 1,
+  "synthetic_variance_lists": [
+    [
+      16,
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        10,
+        1,
+        9,
+        8
+      ]
+    ],
+    [
+      96,
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        1,
+        3,
+        11,
+        7
+      ]
+    ]
+  ]
+}
