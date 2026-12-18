@@ -1,0 +1,267 @@
+{
+  "a_d0r_schedule": {
+    "pairs_per_step": 8,
+    "pool_sizes": {
+      "B1": 96,
+      "B2-comp": 64,
+      "B2-jump": 64,
+      "B_ABST": 96
+    },
+    "roots_per_panel": 16,
+    "total_steps": 256
+  },
+  "a_s1_schedule": {
+    "coverage": {
+      "all_directed_have_both_dirs": true,
+      "all_tasks_have_s0_to_s3_support": true,
+      "passed": true,
+      "tasks": {
+        "AXIS": {
+          "active_slot_counts": {
+            "S0": 128,
+            "S1": 128,
+            "S2": 128,
+            "S3": 96
+          },
+          "n_roots": 128,
+          "non_monotonic_alias_fraction": 0.9141,
+          "queried_slot_counts": {
+            "S0": 70,
+            "S1": 70,
+            "S2": 68,
+            "S3": 48
+          },
+          "s4_alias_perms_covered": 24,
+          "u_gt_v": 64,
+          "u_lt_v": 64,
+          "unique_option_maps": 6
+        },
+        "JUMP": {
+          "active_slot_counts": {
+            "S0": 128,
+            "S1": 128,
+            "S2": 128,
+            "S3": 128
+          },
+          "n_roots": 128,
+          "non_monotonic_alias_fraction": 0.9609,
+          "queried_slot_counts": {
+            "S0": 32,
+            "S1": 32,
+            "S2": 32,
+            "S3": 32
+          },
+          "s4_alias_perms_covered": 24,
+          "u_gt_v": 0,
+          "u_lt_v": 0,
+          "unique_option_maps": 97
+        },
+        "PHASE": {
+          "active_slot_counts": {
+            "S0": 128,
+            "S1": 128,
+            "S2": 128,
+            "S3": 128
+          },
+          "n_roots": 128,
+          "non_monotonic_alias_fraction": 0.9688,
+          "queried_slot_counts": {
+            "S0": 64,
+            "S1": 64,
+            "S2": 64,
+            "S3": 64
+          },
+          "s4_alias_perms_covered": 24,
+          "u_gt_v": 64,
+          "u_lt_v": 64,
+          "unique_option_maps": 0
+        },
+        "SEL": {
+          "active_slot_counts": {
+            "S0": 128,
+            "S1": 128,
+            "S2": 128,
+            "S3": 128
+          },
+          "n_roots": 128,
+          "non_monotonic_alias_fraction": 0.9531,
+          "queried_slot_counts": {
+            "S0": 66,
+            "S1": 66,
+            "S2": 62,
+            "S3": 62
+          },
+          "s4_alias_perms_covered": 24,
+          "u_gt_v": 64,
+          "u_lt_v": 64,
+          "unique_option_maps": 8
+        },
+        "SIGN": {
+          "active_slot_counts": {
+            "S0": 128,
+            "S1": 128,
+            "S2": 128,
+            "S3": 96
+          },
+          "n_roots": 128,
+          "non_monotonic_alias_fraction": 0.9375,
+          "queried_slot_counts": {
+            "S0": 70,
+            "S1": 70,
+            "S2": 68,
+            "S3": 48
+          },
+          "s4_alias_perms_covered": 24,
+          "u_gt_v": 64,
+          "u_lt_v": 64,
+          "unique_option_maps": 2
+        }
+      }
+    },
+    "pairs_per_step": 8,
+    "roots_per_task": 128,
+    "total_steps": 160
+  },
+  "a_s2_schedule": {
+    "balance": {
+      "b2_comp_combo_max_count": 8,
+      "b2_comp_combo_min_count": 8,
+      "b2_comp_combos_present": 32,
+      "b2_comp_exact_32_balanced": true,
+      "b2_comp_op_counts": {
+        "T1": 128,
+        "T2": 128
+      },
+      "b2_comp_structural_classes": {
+        "four_distinct": 128,
+        "shared_node": 128
+      },
+      "flow_counts": {
+        "B1": 256,
+        "B2-comp": 256,
+        "B2-jump": 256,
+        "B_ABST": 256
+      },
+      "passed": true
+    },
+    "pairs_per_step": 8,
+    "roots_per_flow": 256,
+    "total_steps": 256
+  },
+  "b2_nondeg64_audit": {
+    "all_4_distinct_physical_slots": true,
+    "all_64_canonical_states_exhausted": true,
+    "all_queries_four_distinct_case_d": true,
+    "n_queries": 128,
+    "n_roots": 64,
+    "p0_all_zero": true,
+    "passed": true,
+    "q1_exact_32_combo_balanced_2x": true,
+    "q2_exact_32_combo_balanced_2x": true,
+    "unique_canonical_states": 64,
+    "unique_option_maps": 24,
+    "unique_s4_edge_perms": 24,
+    "zero_composite_result_fields_in_signal_table": true
+  },
+  "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+  "eng_8_metadata": {
+    "is_unseen_blind": false,
+    "n_roots_checked": 8,
+    "panel_role": "REGRESSION_STRESS_SET_NOT_UNSEEN_BLIND"
+  },
+  "env": {
+    "allow_tf32_cudnn": false,
+    "allow_tf32_matmul": false,
+    "device": "cpu",
+    "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+    "dtype": "float32",
+    "gpu_name": null,
+    "host_repo": "Qwen/Qwen3.5-4B",
+    "host_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "is_mock": false,
+    "numpy_version": "1.26.4",
+    "python_version": "3.12.7",
+    "spec_id": "EMFF-S22A-BSTRUCT-TF-v1",
+    "torch_version": "2.12.1+cpu",
+    "transformers_version": "5.27.1",
+    "vram_total_gb": 0.0
+  },
+  "is_mock": false,
+  "isolation_audit": {
+    "collisions": [],
+    "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+    "passed": true,
+    "total_roots": 1808,
+    "total_unique_pages": 3912
+  },
+  "locked_train_config": {
+    "enable_thinking": false,
+    "lr_end": 2e-05,
+    "lr_peak": 0.0002,
+    "margin_loss": false,
+    "max_grad_norm": 1.0,
+    "scheduled_sampling": false,
+    "self_roll_in": false,
+    "teacher_forcing": true,
+    "warmup_steps": 16,
+    "weight_decay": 0.01
+  },
+  "round1_signal_table_token_len": 352,
+  "spacing_audit_passed": true,
+  "spec_id": "EMFF-S22A-BSTRUCT-TF-v1",
+  "stage": "preflight",
+  "status": "PASS",
+  "tokenizer_audits": {
+    "mock_tokenizer": {
+      "pair_row_token_len_with_nl": 38,
+      "passed": true,
+      "power_0_9999_cell_token_len": 9,
+      "power_0_9999_exhaustive_checked": true,
+      "primary_eos_id": 6,
+      "signal_table_token_len": 498,
+      "slot_row_token_len_with_nl": 28,
+      "splice_verified_all_modes": true,
+      "sum_1024_bad_count": 0,
+      "sum_content_len": 9,
+      "sum_total_with_eos": 10,
+      "symbol_token_ids": {
+        "0": 64,
+        "1": 65,
+        "2": 66,
+        "3": 67,
+        "A": 81,
+        "B": 82,
+        "C": 83,
+        "D": 84,
+        "E": 85,
+        "|": 140
+      }
+    },
+    "qwen35_4b_tokenizer": {
+      "pair_row_token_len_with_nl": 31,
+      "passed": true,
+      "power_0_9999_cell_token_len": 7,
+      "power_0_9999_exhaustive_checked": true,
+      "primary_eos_id": 248046,
+      "signal_table_token_len": 352,
+      "slot_row_token_len_with_nl": 23,
+      "splice_verified_all_modes": true,
+      "sum_1024_bad_count": 0,
+      "sum_content_len": 9,
+      "sum_total_with_eos": 10,
+      "symbol_token_ids": {
+        "0": 15,
+        "1": 16,
+        "2": 17,
+        "3": 18,
+        "A": 32,
+        "B": 33,
+        "C": 34,
+        "D": 35,
+        "E": 36,
+        "|": 91
+      }
+    }
+  },
+  "wall_seconds": 33.812
+}

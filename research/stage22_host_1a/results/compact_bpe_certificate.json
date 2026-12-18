@@ -1,0 +1,331 @@
+{
+  "all_verified_candidates": [
+    {
+      "baseline_352_token_len": 352,
+      "boundary_merge_failures": 0,
+      "compression_ratio": 5.587302,
+      "counterfactual_length_mismatches": 0,
+      "counterfactual_pairs_verified": 144,
+      "description": "10-row space-prefixed pure-ASCII alpha bijection exploiting Qwen3.5 pre-tokenizer isolation (63 tokens)",
+      "field_token_width": {
+        "im_h0": 1,
+        "im_h1": 1,
+        "p0": 2,
+        "p1": 2,
+        "re_h0": 1,
+        "re_h1": 1,
+        "sb": 1,
+        "v_pair": 1,
+        "v_slot": 1
+      },
+      "field_value_count": {
+        "im_h0": 255,
+        "im_h1": 255,
+        "p0": 10000,
+        "p1": 10000,
+        "re_h0": 255,
+        "re_h1": 255,
+        "sb": 65,
+        "v_pair": 2,
+        "v_slot": 2
+      },
+      "name": "space_alpha_bijective_63",
+      "observed_field_token_widths": {
+        "im_h0": [
+          1
+        ],
+        "im_h1": [
+          1
+        ],
+        "p0": [
+          2
+        ],
+        "p1": [
+          2
+        ],
+        "re_h0": [
+          1
+        ],
+        "re_h1": [
+          1
+        ],
+        "sb": [
+          1
+        ],
+        "v_pair": [
+          1
+        ],
+        "v_slot": [
+          1
+        ]
+      },
+      "passed": true,
+      "question_boundary_mismatches": 0,
+      "roundtrip_exact": true,
+      "signal_token_count_max": 63,
+      "signal_token_count_min": 63,
+      "states_verified": 299
+    },
+    {
+      "baseline_352_token_len": 352,
+      "boundary_merge_failures": 0,
+      "compression_ratio": 2.687023,
+      "counterfactual_length_mismatches": 0,
+      "counterfactual_pairs_verified": 144,
+      "description": "10-row pure-ASCII decimal digits exploiting Qwen3.5 \\p{N} single-digit isolation (131 tokens)",
+      "field_token_width": {
+        "im_h0": 3,
+        "im_h1": 3,
+        "p0": 4,
+        "p1": 4,
+        "re_h0": 3,
+        "re_h1": 3,
+        "sb": 2,
+        "v_pair": 1,
+        "v_slot": 1
+      },
+      "field_value_count": {
+        "im_h0": 255,
+        "im_h1": 255,
+        "p0": 10000,
+        "p1": 10000,
+        "re_h0": 255,
+        "re_h1": 255,
+        "sb": 65,
+        "v_pair": 2,
+        "v_slot": 2
+      },
+      "name": "dense_offset_digit_131",
+      "observed_field_token_widths": {
+        "im_h0": [
+          3
+        ],
+        "im_h1": [
+          3
+        ],
+        "p0": [
+          4
+        ],
+        "p1": [
+          4
+        ],
+        "re_h0": [
+          3
+        ],
+        "re_h1": [
+          3
+        ],
+        "sb": [
+          2
+        ],
+        "v_pair": [
+          1
+        ],
+        "v_slot": [
+          1
+        ]
+      },
+      "passed": true,
+      "question_boundary_mismatches": 0,
+      "roundtrip_exact": true,
+      "signal_token_count_max": 131,
+      "signal_token_count_min": 131,
+      "states_verified": 299
+    },
+    {
+      "baseline_352_token_len": 352,
+      "boundary_merge_failures": 0,
+      "compression_ratio": 2.107784,
+      "counterfactual_length_mismatches": 0,
+      "counterfactual_pairs_verified": 144,
+      "description": "10-row piped pure-ASCII offset-decimal codec exploiting \\p{N} isolation (167 tokens)",
+      "field_token_width": {
+        "im_h0": 3,
+        "im_h1": 3,
+        "p0": 4,
+        "p1": 4,
+        "re_h0": 3,
+        "re_h1": 3,
+        "sb": 2,
+        "v_pair": 1,
+        "v_slot": 1
+      },
+      "field_value_count": {
+        "im_h0": 255,
+        "im_h1": 255,
+        "p0": 10000,
+        "p1": 10000,
+        "re_h0": 255,
+        "re_h1": 255,
+        "sb": 65,
+        "v_pair": 2,
+        "v_slot": 2
+      },
+      "name": "piped_offset_digit_167",
+      "observed_field_token_widths": {
+        "im_h0": [
+          3
+        ],
+        "im_h1": [
+          3
+        ],
+        "p0": [
+          4
+        ],
+        "p1": [
+          4
+        ],
+        "re_h0": [
+          3
+        ],
+        "re_h1": [
+          3
+        ],
+        "sb": [
+          2
+        ],
+        "v_pair": [
+          1
+        ],
+        "v_slot": [
+          1
+        ]
+      },
+      "passed": true,
+      "question_boundary_mismatches": 0,
+      "roundtrip_exact": true,
+      "signal_token_count_max": 167,
+      "signal_token_count_min": 167,
+      "states_verified": 299
+    },
+    {
+      "baseline_352_token_len": 352,
+      "boundary_merge_failures": 0,
+      "compression_ratio": 1.842932,
+      "counterfactual_length_mismatches": 31,
+      "counterfactual_pairs_verified": 144,
+      "description": "10-row piped explicit-sign (+/-) fixed-width decimal codec (186 tokens)",
+      "field_token_width": {
+        "im_h0": 4,
+        "im_h1": 4,
+        "p0": 4,
+        "p1": 4,
+        "re_h0": 4,
+        "re_h1": 4,
+        "sb": 2,
+        "v_pair": 1,
+        "v_slot": 1
+      },
+      "field_value_count": {
+        "im_h0": 255,
+        "im_h1": 255,
+        "p0": 10000,
+        "p1": 10000,
+        "re_h0": 255,
+        "re_h1": 255,
+        "sb": 65,
+        "v_pair": 2,
+        "v_slot": 2
+      },
+      "name": "piped_signed_decimal_186",
+      "observed_field_token_widths": {
+        "im_h0": [
+          4
+        ],
+        "im_h1": [
+          4
+        ],
+        "p0": [
+          4
+        ],
+        "p1": [
+          4
+        ],
+        "re_h0": [
+          4
+        ],
+        "re_h1": [
+          4
+        ],
+        "sb": [
+          2
+        ],
+        "v_pair": [
+          1
+        ],
+        "v_slot": [
+          1
+        ]
+      },
+      "passed": false,
+      "question_boundary_mismatches": 0,
+      "roundtrip_exact": true,
+      "signal_token_count_max": 191,
+      "signal_token_count_min": 175,
+      "states_verified": 299
+    }
+  ],
+  "baseline_352_token_len": 352,
+  "boundary_merge_failures": 0,
+  "certified_future_ablation_only": true,
+  "chat_template_hash": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "compression_ratio": 5.587302,
+  "counterfactual_length_mismatches": 0,
+  "elapsed_seconds": 10.468,
+  "field_token_width": {
+    "im_h0": 1,
+    "im_h1": 1,
+    "p0": 2,
+    "p1": 2,
+    "re_h0": 1,
+    "re_h1": 1,
+    "sb": 1,
+    "v_pair": 1,
+    "v_slot": 1
+  },
+  "field_value_count": {
+    "im_h0": 255,
+    "im_h1": 255,
+    "p0": 10000,
+    "p1": 10000,
+    "re_h0": 255,
+    "re_h1": 255,
+    "sb": 65,
+    "v_pair": 2,
+    "v_slot": 2
+  },
+  "question_boundary_mismatches": 0,
+  "repo_id": "Qwen/Qwen3.5-4B",
+  "round1_gpu_locked_table_tokens": 352,
+  "roundtrip_exact": true,
+  "schema": "stage22a_compact_bpe_certificate_v1",
+  "selected_description": "10-row space-prefixed pure-ASCII alpha bijection exploiting Qwen3.5 pre-tokenizer isolation (63 tokens)",
+  "selected_scheme": "space_alpha_bijective_63",
+  "signal_token_count_max": 63,
+  "signal_token_count_min": 63,
+  "space_alpha_255_sample_first_16": [
+    " t",
+    " a",
+    " th",
+    " c",
+    " s",
+    " the",
+    " p",
+    " f",
+    " w",
+    " b",
+    " d",
+    " m",
+    " o",
+    " in",
+    " h",
+    " n"
+  ],
+  "space_alpha_255_token_ids_sha256": "e41f50c3b3c4cd9a56fbd76c418b1806c8cc0484b62e496b79e6699b6a809fcd",
+  "spec_id": "EMFF-S22A-BSTRUCT-TF-v1",
+  "status": "PASS",
+  "tokenizer_class": "Qwen3_5Tokenizer",
+  "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "tokenizer_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "tokenizer_vocab_size": 248044
+}
