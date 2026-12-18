@@ -1,0 +1,57 @@
+{
+  "greedy": [
+    {
+      "m": 2,
+      "labels": 3,
+      "sealed_bits": 2,
+      "installed_logical_bits": 30,
+      "local_rank_bits": 4,
+      "input_ticks": 18,
+      "rank_updates": 18,
+      "forward_lookups": 9,
+      "committed_writes": 18,
+      "cold_bits_read": 36,
+      "action_table_bits_read": 36
+    },
+    {
+      "m": 3,
+      "labels": 6,
+      "sealed_bits": 3,
+      "installed_logical_bits": 117,
+      "local_rank_bits": 5,
+      "input_ticks": 81,
+      "rank_updates": 81,
+      "forward_lookups": 27,
+      "committed_writes": 81,
+      "cold_bits_read": 243,
+      "action_table_bits_read": 162
+    },
+    {
+      "m": 4,
+      "labels": 9,
+      "sealed_bits": 4,
+      "installed_logical_bits": 396,
+      "local_rank_bits": 7,
+      "input_ticks": 324,
+      "rank_updates": 324,
+      "forward_lookups": 81,
+      "committed_writes": 324,
+      "cold_bits_read": 1296,
+      "action_table_bits_read": 648
+    }
+  ],
+  "explicit_six": {
+    "m": 6,
+    "labels": 27,
+    "sealed_bits": 5,
+    "installed_logical_bits": 3969,
+    "local_rank_bits": 10,
+    "input_ticks": 4374,
+    "rank_updates": 4374,
+    "forward_lookups": 729,
+    "committed_writes": 3645,
+    "cold_bits_read": 21870,
+    "action_table_bits_read": 8748
+  },
+  "conservative_local_register_bits": 23
+}
