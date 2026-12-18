@@ -1,0 +1,1 @@
+Exact rational replay of two-state arbitrary randomized matrices: direct terminal distributions match the squared spectral formula for odd and even reads; validate stipulated constant floor on a finite grid, deterministic alternation, and rare escape. Not a numerical proof, not a three-state classification.
