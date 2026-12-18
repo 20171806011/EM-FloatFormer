@@ -88,10 +88,21 @@
   "cloud_ci_runs": [
     {
       "conclusion": "success",
+      "head_sha": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+      "job_id": 155202368183,
+      "run_id": 50314913121,
+      "scope": "VERIFIED_IN_CLOUD_CI: Stage22_CFO_NonDeg.lean (5 public theorems + 57 private lemmas, 1,486 LOC), -DwarningAsError=true, strict 3-axiom whitelist",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
+      "workflow_file": ".github/workflows/stage22-cfo-nondeg-lean.yml",
+      "workflow_name": "Stage 22B CFO Non-Identifiability & B2_NONDEG64 Lean 4.36.0 Verification"
+    },
+    {
+      "conclusion": "success",
       "created_at_utc": "2026-12-18T09:25:34Z",
       "head_sha": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
       "run_id": 50266044723,
-      "scope": "Stage 20A/B L4 BF16 archival closure + repo hygiene + Stage 9A immutability",
+      "scope": "VERIFIED_IN_CLOUD_CI: Stage10TheoremSuite.lean (7 public theorems + 21 private lemmas) + ObservationOperator.lean (3 public theorems) via scripts/ci/stage10_audit.py, plus Stage 20A/B archival hygiene & Stage 9A immutability",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
       "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
       "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
     },
@@ -100,7 +111,8 @@
       "created_at_utc": "2026-12-18T06:05:56Z",
       "head_sha": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
       "run_id": 50237236911,
-      "scope": "FORMAL_OK: 12 headline theorems (Stage20_Locked 7 + Stage21_LV5 5), strict 3-axiom whitelist, -DwarningAsError=true",
+      "scope": "VERIFIED_IN_CLOUD_CI: 12 public theorems (Stage20_Locked 7 + Stage21_LV5 5) + 109 private lemmas, strict 3-axiom whitelist, -DwarningAsError=true",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
       "workflow_file": ".github/workflows/stage20-21-lean.yml",
       "workflow_name": "Stage 20-21 Locked & LV5 Lean 4.36.0 Verification"
     },
@@ -110,6 +122,7 @@
       "head_sha": "6c3d28ac6c1e12f3262a1b20c03d7fba410482fb",
       "run_id": 50232253697,
       "scope": "Stage 20C 3,456-root CPU physical operator pre-audit (C_READY) hygiene & CI gate",
+      "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
       "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
       "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
     },
@@ -119,6 +132,7 @@
       "head_sha": "00ef62a40e66543fa687d73da653cc1c2b531a19",
       "run_id": 50232398323,
       "scope": "Stage 21-O historical offline PlutoSDR/CTTC USRP X310 archive audit hygiene & CI gate",
+      "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
       "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
       "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
     },
@@ -128,6 +142,7 @@
       "head_sha": "65d31e4b7e9071fab8dfb942f483ac53508186f6",
       "run_id": 50158766356,
       "scope": "Stage 19 Route C (19A) & pure continuous B-Cont (19B) L4 BF16 closure hygiene & CI gate",
+      "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
       "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
       "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
     },
@@ -136,7 +151,8 @@
       "created_at_utc": "2026-12-17T14:19:26Z",
       "head_sha": "b46171b4c2f72254ff0e89d78a652817f17ccca6",
       "run_id": 50074071574,
-      "scope": "FORMAL_OK: Stage19_20_EMTheorems.lean (7 headline theorems + 9 lemmas)",
+      "scope": "CI_RUN_RECORDED_NO_INREPO_CERT: Stage19_20_EMTheorems.lean (7 public theorems + 9 private lemmas); Run ID recorded without committed in-repo JSON certificate (harmonized with Paper A)",
+      "verification_tier": "CI_RUN_RECORDED_NO_INREPO_CERT",
       "workflow_file": ".github/workflows/stage19-em-lean.yml",
       "workflow_name": "Stage 19-20 EM Theorems Lean 4.36.0 Verification"
     },
@@ -145,7 +161,8 @@
       "created_at_utc": "2026-12-04T21:44:48Z",
       "head_sha": "f4a5ed8ccd600c6291027b78af9cf9ae9eb8e63a",
       "run_id": 47431585826,
-      "scope": "FORMAL_OK: Stage 12 C1-C5 Lean 4.36.0 theorem suite",
+      "scope": "VERIFIED_IN_CLOUD_CI: Stage 12 C1-C5 Lean 4.36.0 theorem suite (139 public theorems + 158 private lemmas) with committed JSON certs in docs/ci_certs/stage12_math/",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
       "workflow_file": ".github/workflows/stage12-math-lean.yml",
       "workflow_name": "Stage 12 Math Conjectures (C1-C5) Lean 4.36.0 Verification"
     },
@@ -154,7 +171,18 @@
       "created_at_utc": "2026-12-01T23:16:58Z",
       "head_sha": "9a5e05c5da2464c98fa47371024408b27bb398bc",
       "run_id": 46768239682,
-      "scope": "FORMAL_OK: Stage 8/9A Lean packages & Stage 9A immutability anchor",
+      "scope": "CI_RUN_RECORDED_NO_INREPO_CERT: 11 Stage 8/9A Lean modules (no committed in-repo JSON cert; harmonized with Paper A)",
+      "verification_tier": "CI_RUN_RECORDED_NO_INREPO_CERT",
+      "workflow_file": ".github/workflows/lean-and-audit.yml",
+      "workflow_name": "Lean 4.36.0 & Audit CI"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "9512732ed8295527c3e488d8ea098aee81f64f90",
+      "job_id": 141919101950,
+      "run_id": 46439135970,
+      "scope": "VERIFIED_IN_CLOUD_CI: research/prefix_routing_dynamics/Routing.lean (11 public theorems) backed by in-repo LEAN_CHECK.txt",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
       "workflow_file": ".github/workflows/lean-and-audit.yml",
       "workflow_name": "Lean 4.36.0 & Audit CI"
     }
@@ -186,11 +214,13 @@
     "tf32_enabled": false
   },
   "git_baseline": {
-    "base_commit_full": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
-    "base_commit_short": "dad4d52c",
+    "base_commit_full": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+    "base_commit_short": "ea054e42",
+    "historical_anchor_commit_full": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
+    "historical_anchor_commit_short": "dad4d52c",
     "source_branch": "research/stage10-obs-to-operator-v2",
     "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
-    "worktree_branch": "stage22/ledger"
+    "worktree_branch": "stage22/fix-evidence"
   },
   "schema_version": "stage22_baseline_manifest_v1",
   "sdr_archive_corpus_lock": {

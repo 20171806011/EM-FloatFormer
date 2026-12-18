@@ -104,9 +104,9 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         )
 
     def test_schema_and_observed_sha256_integrity(self) -> None:
-        self.assertGreaterEqual(len(self.records), 90)
+        self.assertEqual(len(self.records), 101)
         seen: set[str] = set()
-        observed_count = 0
+        status_counts: dict[str, int] = {}
         for rec in self.records:
             self.assertEqual(tuple(rec.keys()), REQUIRED_RECORD_FIELDS)
             cid = rec["claim_id"]
@@ -115,10 +115,14 @@ class TestStage22EvidenceLedger(unittest.TestCase):
             self.assertIn(rec["status"], VALID_STATUSES)
             self.assertEqual(rec["base_commit"], BASE_COMMIT)
             _check_finite_strict(rec, cid)
+            status_counts[rec["status"]] = status_counts.get(rec["status"], 0) + 1
 
-            if rec["status"] in {"OBSERVED", "DERIVED", "FORMALLY_PROVED"}:
-                if rec["status"] == "OBSERVED":
-                    observed_count += 1
+            if rec["status"] in {
+                "OBSERVED",
+                "DERIVED",
+                "FORMALLY_PROVED",
+                "CI_RUN_RECORDED_NO_INREPO_CERT",
+            }:
                 rel = rec["source_artifact"]
                 self.assertIsInstance(rel, str)
                 self.assertNotIn("\\", rel)
@@ -128,7 +132,17 @@ class TestStage22EvidenceLedger(unittest.TestCase):
                 self.assertEqual(rec["source_sha256"], actual_sha, f"SHA mismatch for {cid}")
                 self.assertIsNotNone(rec["value"], f"Null value on non-PENDING claim {cid}")
 
-        self.assertGreaterEqual(observed_count, 75)
+        self.assertEqual(status_counts.get("OBSERVED"), 81)
+        self.assertEqual(status_counts.get("DERIVED"), 6)
+        self.assertEqual(status_counts.get("FORMALLY_PROVED"), 3)
+        self.assertEqual(status_counts.get("CI_RUN_RECORDED_NO_INREPO_CERT"), 1)
+        self.assertEqual(status_counts.get("PENDING"), 10)
+        self.assertEqual(self.by_id["FORMAL_STAGE22_CFO_NONDEG_THEOREMS"]["status"], "FORMALLY_PROVED")
+        self.assertEqual(self.by_id["FORMAL_STAGE22_CFO_NONDEG_THEOREMS"]["value"], 5)
+        self.assertEqual(
+            self.by_id["FORMAL_STAGE19_20_EM_THEOREMS"]["status"],
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
+        )
 
     def test_pending_slots_strictly_isolated_zero_false_observed(self) -> None:
         for cid in STAGE22_PENDING_CLAIM_IDS:
@@ -180,6 +194,17 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         s9a_bytes = self.by_id["S9A_SDR_CORPUS_EXACT_BYTES"]
         self.assertEqual(s9a_bytes["value"], 4019724575)
 
+        # 6. Stage 17A exact 13:11 two-sided sign test & CLAIM_LEDGER.md precision (R2-M07, R2-m05)
+        s17a_sign = self.by_id["S17_RA_A1_DECOMP_13_11_40"]
+        self.assertAlmostEqual(s17a_sign["value"], 3518265 / 4194304, places=15)
+        claim_ledger_text = (EVIDENCE_DIR / "CLAIM_LEDGER.md").read_text(encoding="utf-8")
+        self.assertIn("0.8388197422", claim_ledger_text)
+        self.assertIn("3518265/4194304", claim_ledger_text)
+        self.assertNotIn("0.8388202190", claim_ledger_text)
+        self.assertIn("1669/450", claim_ledger_text)
+        self.assertNotIn("3338/900", claim_ledger_text)
+        self.assertIn("R2-M08", claim_ledger_text)
+
     def test_baseline_split_and_formal_manifests(self) -> None:
         baseline = json.loads(
             (EVIDENCE_DIR / "BASELINE_MANIFEST.json").read_text(encoding="utf-8"),
@@ -189,7 +214,16 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertEqual(baseline["frozen_host"]["repo_id"], FROZEN_HOST_REPO)
         self.assertEqual(baseline["frozen_host"]["revision"], FROZEN_HOST_REV)
         run_ids = {r["run_id"] for r in baseline["cloud_ci_runs"]}
-        for required_rid in (50266044723, 50237236911, 50232253697, 50232398323, 50158766356):
+        for required_rid in (
+            50314913121,
+            50266044723,
+            50237236911,
+            50232253697,
+            50232398323,
+            50158766356,
+            47431585826,
+            46439135970,
+        ):
             self.assertIn(required_rid, run_ids)
         for root_entry in baseline["archived_package_sha256_roots"]:
             p = REPO_ROOT / root_entry["path"]
@@ -222,10 +256,70 @@ class TestStage22EvidenceLedger(unittest.TestCase):
             (EVIDENCE_DIR / "FORMAL_THEOREM_MAP.json").read_text(encoding="utf-8"),
             object_pairs_hook=_unique_object_hook,
         )
-        self.assertEqual(formal["totals"]["static_sorry_hits"], 0)
-        self.assertGreater(formal["totals"]["total_loc"], formal["totals"]["theorem_count"])
+        raw_t = formal["totals"]
+        uniq_t = formal["unique_totals"]
+        self.assertEqual(raw_t["static_sorry_hits"], 0)
+        self.assertEqual(raw_t["banned_token_hits"], 0)
+        self.assertEqual(raw_t["lean_file_count"], 29)
+        self.assertEqual(uniq_t["lean_file_count"], 28)
+        self.assertEqual(raw_t["duplicate_file_count"], 1)
+        self.assertEqual(raw_t["total_loc"], 29991)
+        self.assertEqual(uniq_t["total_loc"], 29647)
+        self.assertEqual(raw_t["non_empty_code_loc"], 25872)
+        self.assertEqual(uniq_t["non_empty_code_loc"], 25590)
+        self.assertEqual(raw_t["public_theorem_count"], 509)
+        self.assertEqual(uniq_t["public_theorem_count"], 485)
+        self.assertEqual(raw_t["public_lemma_count"], 10)
+        self.assertEqual(raw_t["public_declarations_count"], 519)
+        self.assertEqual(uniq_t["public_declarations_count"], 495)
+        self.assertEqual(raw_t["private_theorem_count"], 8)
+        self.assertEqual(raw_t["private_lemma_count"], 375)
+        self.assertEqual(raw_t["private_declarations_count"], 383)
+        self.assertEqual(raw_t["theorem_count"], 517)
+        self.assertEqual(uniq_t["theorem_count"], 493)
+        self.assertEqual(raw_t["lemma_count"], 385)
+        self.assertEqual(raw_t["total_declarations"], 902)
+        self.assertEqual(uniq_t["total_declarations"], 878)
+
+        by_file = {f["file_path"]: f for f in formal["files"]}
+        obs_op = by_file["research/observation_to_operator/formal/ObservationOperator.lean"]
+        self.assertEqual(obs_op["ci_workflow"], ".github/workflows/stage10-lean-and-audit.yml")
+        self.assertEqual(obs_op["verified_cloud_ci_run_id"], 50266044723)
+        self.assertEqual(obs_op["ci_status"], "VERIFIED_IN_CLOUD_CI")
+
+        s22_cfo = by_file["research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean"]
+        self.assertEqual(s22_cfo["ci_workflow"], ".github/workflows/stage22-cfo-nondeg-lean.yml")
+        self.assertEqual(s22_cfo["verified_cloud_ci_run_id"], 50314913121)
+        self.assertEqual(s22_cfo["verified_cloud_ci_job_id"], 155202368183)
+        self.assertEqual(s22_cfo["ci_status"], "VERIFIED_IN_CLOUD_CI")
+        self.assertEqual(s22_cfo["public_theorem_count"], 5)
+        self.assertEqual(s22_cfo["private_lemma_count"], 57)
+
+        routing = by_file["research/prefix_routing_dynamics/Routing.lean"]
+        self.assertEqual(routing["verified_cloud_ci_run_id"], 46439135970)
+        self.assertEqual(routing["ci_status"], "VERIFIED_IN_CLOUD_CI")
+
+        s19_em = by_file["research/stage19_routec_bcont/formal/Stage19_20_EMTheorems.lean"]
+        self.assertEqual(s19_em["ci_status"], "CI_RUN_RECORDED_NO_INREPO_CERT")
+        self.assertIsNone(s19_em["verified_cloud_ci_run_id"])
+        self.assertEqual(s19_em["recorded_cloud_ci_run_id"], 50074071574)
+
+        dup_fork = by_file["research/stage14_open_signal/v2j_c_fork_lean_tight/ForkCert.lean"]
+        self.assertEqual(
+            dup_fork["is_duplicate_of"],
+            "research/stage14_open_signal/v2j_c_fork_lean/ForkCert.lean",
+        )
+
+        by_status = {s["ci_status"]: s for s in formal["by_ci_status"]}
+        self.assertEqual(by_status["VERIFIED_IN_CLOUD_CI"]["file_count"], 11)
+        self.assertEqual(by_status["VERIFIED_IN_CLOUD_CI"]["public_theorem_count"], 177)
+        self.assertEqual(by_status["CI_RUN_RECORDED_NO_INREPO_CERT"]["file_count"], 12)
+        self.assertEqual(by_status["CI_RUN_RECORDED_NO_INREPO_CERT"]["public_declarations_count"], 191)
+        self.assertEqual(by_status["ARCHIVED_STANDALONE_LEAN_PACKAGE"]["file_count"], 6)
+        self.assertEqual(by_status["ARCHIVED_STANDALONE_LEAN_PACKAGE"]["unique_file_count"], 5)
+
         s20_21 = [g for g in formal["by_stage_group"] if g["stage_group"] == "stage20_21_locked_lv5"][0]
-        self.assertEqual(s20_21["theorem_count"], 12)
+        self.assertEqual(s20_21["public_theorem_count"], 12)
         self.assertEqual(s20_21["verified_cloud_ci_run_id"], 50237236911)
 
     def test_paper_skeleton_tables_in_sync_and_stage22_pending(self) -> None:
@@ -236,8 +330,42 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         extracted = text.split(PAPER_BEGIN_MARKER, 1)[1].split(PAPER_END_MARKER, 1)[0].strip()
         expected = render_historical_evidence_markdown_tables(self.records).strip()
         self.assertEqual(extracted, expected)
+        abstract_m = re.search(r"## Abstract\s+(.*?)\n---", text, re.S)
+        self.assertIsNotNone(abstract_m)
+        abstract_text = abstract_m.group(1) if abstract_m else ""
         for cid in STAGE22_PENDING_CLAIM_IDS:
             self.assertIn(f"`{cid}`", text)
+            self.assertIn(cid, abstract_text, f"Abstract missing PENDING ID {cid}")
+        self.assertIn("S18_POSTHOC_TESTY_BCONT32L_DEV16", extracted)
+        self.assertIn("Canonical / Displayed Value", extracted)
+        self.assertIn("5.72 CU", extracted)
+        self.assertIn("0.01502383", extracted)
+        self.assertIn("1.502383 pp", extracted)
+        self.assertIn("## References", text)
+
+        omnibus_text = (OMNIBUS_DIR / "OMNIBUS_INDEX.md").read_text(encoding="utf-8")
+        for req_ref in (
+            "stage22_paper_a_theory",
+            "stage22_paper_b_hardware",
+            "stage22_review",
+            "stage22_host_1a_compact",
+            "Stage22_CFO_NonDeg.lean",
+            "50314913121",
+            "5.72 CU",
+            "1.502383 pp",
+        ):
+            self.assertIn(req_ref, omnibus_text)
+
+        progress_text = PROGRESS_DOC.read_text(encoding="utf-8")
+        self.assertNotIn("GO_TO_4B_DIAGNOSTIC_RECOMMENDED", progress_text)
+        self.assertNotIn("五个 Lean 4 定理", progress_text)
+        self.assertNotIn("4/6 问超", progress_text)
+        self.assertNotIn("600 倍", progress_text)
+        self.assertNotIn("核心闭环路径", progress_text)
+        self.assertIsNone(re.search(r"确实产生了.*真实因果响应", progress_text))
+        self.assertIn("UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE", progress_text)
+        self.assertIn("5/7 触达 1,536 token", progress_text)
+        self.assertIn("50314913121", progress_text)
 
     def test_hygiene_lf_bom_links_and_sha256sums(self) -> None:
         scoped_files = sorted(
@@ -289,25 +417,30 @@ class TestStage22EvidenceLedger(unittest.TestCase):
                     linked = (path.parent / target_path).resolve()
                     self.assertTrue(linked.exists(), f"Broken relative link `{target}` in {rel}")
 
-        # Verify SHA256SUMS covers every file in research/stage22_evidence/
-        manifest_path = EVIDENCE_DIR / "SHA256SUMS"
-        self.assertTrue(manifest_path.is_file())
-        expected_map: dict[str, str] = {}
-        for ln in manifest_path.read_text(encoding="utf-8").splitlines():
-            if not ln.strip():
-                continue
-            digest, rel_name = ln.split("  ", 1)
-            expected_map[rel_name] = digest
+        # Verify SHA256SUMS covers every file in both research/stage22_evidence/ and publication/stage22_omnibus/
+        for target_dir in (EVIDENCE_DIR, OMNIBUS_DIR):
+            manifest_path = target_dir / "SHA256SUMS"
+            self.assertTrue(manifest_path.is_file(), f"Missing SHA256SUMS in {target_dir}")
+            raw_lines = [
+                ln for ln in manifest_path.read_text(encoding="utf-8").splitlines() if ln.strip()
+            ]
+            rel_names: list[str] = []
+            expected_map: dict[str, str] = {}
+            for ln in raw_lines:
+                digest, rel_name = ln.split("  ", 1)
+                rel_names.append(rel_name)
+                expected_map[rel_name] = digest
+            self.assertEqual(rel_names, sorted(rel_names), f"SHA256SUMS not POSIX-sorted in {target_dir}")
 
-        actual_rels = {
-            p.relative_to(EVIDENCE_DIR).as_posix()
-            for p in EVIDENCE_DIR.rglob("*")
-            if p.is_file() and p.name != "SHA256SUMS"
-        }
-        self.assertEqual(actual_rels, set(expected_map.keys()))
-        for rel_name, exp_sha in expected_map.items():
-            got_sha = hashlib.sha256((EVIDENCE_DIR / rel_name).read_bytes()).hexdigest()
-            self.assertEqual(got_sha, exp_sha, f"SHA256SUMS mismatch for {rel_name}")
+            actual_rels = {
+                p.relative_to(target_dir).as_posix()
+                for p in target_dir.rglob("*")
+                if p.is_file() and p.name != "SHA256SUMS"
+            }
+            self.assertEqual(actual_rels, set(expected_map.keys()))
+            for rel_name, exp_sha in expected_map.items():
+                got_sha = hashlib.sha256((target_dir / rel_name).read_bytes()).hexdigest()
+                self.assertEqual(got_sha, exp_sha, f"SHA256SUMS mismatch for {target_dir.name}/{rel_name}")
 
 
 if __name__ == "__main__":

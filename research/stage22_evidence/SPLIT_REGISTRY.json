@@ -1,5 +1,5 @@
 {
-  "base_commit": "dad4d52c",
+  "base_commit": "ea054e42",
   "governance_rules": [
     "Stage 19 blind64 and dir64 are permanently retired untouched and never reused in Stage 22.",
     "ENG-8 is permanently classified as a regression-only stress set, never an inferential primary endpoint.",
