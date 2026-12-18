@@ -1,0 +1,1 @@
+For λ=μ=1, scalar objective strictly rises at p=0,1/4,1/2; threshold at price midway between the two extreme values is interior. Wrong-root fixture has four equally weighted pairs for both tested p. Use eight equally weighted flipped-or-not marks for p=1/4 and p=1/2.
