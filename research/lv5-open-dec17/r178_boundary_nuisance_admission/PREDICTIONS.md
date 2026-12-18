@@ -1,0 +1,2 @@
+# Frozen boundary grid
+Set epsilon=397/2000, Delta=1/2000, s0=1/5. Local truth p=9/50 versus p=4/25 should yield the exact same pi=8/25, but r=319/1600 versus r=84/425, on opposite sides of both margin thresholds (epsilon±Delta). A production-axis pair with common p=17/100 and s=199/1000 versus 201/1000 should also straddle both margins; nuisance data identical on that pair. At p=s<=epsilon, the boundary envelope universally admits one bit without buying p. Verify using exact rational arithmetic only.

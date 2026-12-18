@@ -1,0 +1,21 @@
+{
+  "nuisance_axis_observed_pair": "8/25",
+  "truth_ps": [
+    "9/50",
+    "4/25"
+  ],
+  "risk_same_pair": [
+    "319/1600",
+    "84/425"
+  ],
+  "production_axis_same_truth": "17/100",
+  "production_disagreements": [
+    "159399/500000",
+    "160599/500000"
+  ],
+  "risk_fixed_truth": [
+    "130499/660000",
+    "131699/660000"
+  ],
+  "one_sided_max": "397/2000"
+}
