@@ -1,36 +1,49 @@
 # EM-FloatFormer Paper A: Formal Verification & Axiom Provenance Map
 
-> **Verification Discipline**: Generated purely by static read-only inspection via [`build_theorem_map.py`](build_theorem_map.py) (zero local `lean`/`lake`/`elan` execution). All counts below strictly separate **total Lean LOC** from **exact independent `theorem`, `lemma`, and `def` declarations**, and explicitly flag duplicate files and uncertified workflows.
+> **Verification Discipline**: Generated purely by static read-only inspection via [`build_theorem_map.py`](build_theorem_map.py) (zero local `lean`/`lake`/`elan` execution). All counts below strictly separate **total Lean LOC** from **exact independent `theorem`, `lemma`, and `def` declarations**, report the exact **2×2 visibility × keyword breakdown** (raw and deduplicated-unique), and explicitly flag duplicate files and uncertified workflows.
 
-## 1. Repository-Wide Accounting Summary (`HEAD @ dad4d52c`)
+## 1. Repository-Wide Accounting Summary (`HEAD @ ea054e42`)
 
 | Metric | Exact Count | Scope & Hygiene Note |
 |---|---:|---|
-| Total `.lean` files scanned under `research/` | **28** (27 unique) | `v2j_c_fork_lean_tight/ForkCert.lean` is a byte-identical dependency copy of `v2j_c_fork_lean/ForkCert.lean`. |
-| Total Lean LOC (all 28 files) | **28,505** (28,161 unique) | Physical line count; **never** equated with theorem count. |
-| Non-empty comment-stripped code LOC | **24,657** | Excludes blank lines and `--` / `/- -/` comments. |
-| Public `theorem` declarations | **504** | Non-`private` `theorem` keywords across all 28 files. |
-| Public `lemma` declarations | **10** | All 10 reside in `Stage8Math/Prelude.lean` as helper lemmas. |
-| Total public `theorem` + `lemma` declarations | **514** (**490** unique) | Deduplicated count excludes the 24 duplicated `ForkCert.lean` declarations. |
-| Declarations with explicit `#print axioms` | **492** (**468** unique) | Matches all public declarations 1:1 in 27/28 files (`Stage8Math/Prelude.lean` prints 27 root theorems; 22 public helpers are transitively checked). |
-| `private` helper `theorem` / `lemma` declarations | **326** | Internal proof helpers excluded from public theorem counts. |
-| Definitions (`def`/`abbrev`/`structure`/`inductive`/`class`) | **404** (383 public, 21 private) | Strictly separated from proved theorems. |
-| Prohibited tokens (`sorry`/`admit`/`native_decide`/`bv_decide`/`axiom`/`unsafe`) | **0** | Clean across all 28 `.lean` files (0 UTF-8 BOMs). |
-| **`VERIFIED_IN_CLOUD_CI`** (archived Run ID / SHA-256 cert) | **172** theorems (10 files) | Strict `Classical.choice, Quot.sound, propext` whitelist on Lean `4.36.0` (`mathlib4 @ fc4f59e5`). |
+| Total `.lean` files scanned under `research/` | **29** (28 unique) | `v2j_c_fork_lean_tight/ForkCert.lean` is a byte-identical dependency copy of `v2j_c_fork_lean/ForkCert.lean`. |
+| Total Lean LOC (all 29 files) | **29,991** (29,647 unique) | Physical line count; **never** equated with theorem count. |
+| Non-empty comment-stripped code LOC | **25,872** (25,590 unique) | Excludes blank lines and `--` / `/- -/` comments. |
+| Public `theorem` declarations | **509** (485 unique) | Non-`private` `theorem` keywords across all 29 files. |
+| Public `lemma` declarations | **10** (10 unique) | All 10 reside in `Stage8Math/Prelude.lean` as helper lemmas. |
+| Total public `theorem` + `lemma` declarations | **519** (**495** unique) | Deduplicated count excludes the 24 duplicated `ForkCert.lean` declarations. |
+| `private` `theorem` declarations | **8** (8 unique) | Internal helpers in `CacheRouting` (3), `OneBit` (3), `SharedRouting` (2). |
+| `private` `lemma` declarations | **375** (375 unique) | Internal proof helpers (including `57` in `Stage22_CFO_NonDeg.lean`). |
+| Total `private` `theorem` + `lemma` declarations | **383** (383 unique) | Internal proof helpers excluded from public theorem counts. |
+| Grand total `theorem` + `lemma` declarations | **902** (**878** unique) | Equivalently `517` (`493` unique) `theorem` + `385` `lemma` by keyword. |
+| Declarations with explicit `#print axioms` | **497** (**473** unique) | Matches all public declarations 1:1 in 28/29 files (`Stage8Math/Prelude.lean` prints 27 root theorems; 22 public helpers are transitively checked). |
+| Definitions (`def`/`abbrev`/`structure`/`inductive`/`class`) | **438** (424 unique; 415 public, 23 private raw) | Strictly separated from proved theorems. |
+| Prohibited tokens (`sorry`/`admit`/`native_decide`/`bv_decide`/`axiom`/`unsafe`) | **0** | Clean across all 29 `.lean` files (0 UTF-8 BOMs). |
+| **`VERIFIED_IN_CLOUD_CI`** (archived Run ID / SHA-256 cert) | **177** theorems (11 files) | Strict `Classical.choice, Quot.sound, propext` whitelist on Lean `4.36.0` (`mathlib4 @ fc4f59e5`). |
 | **`STATIC_ONLY_NEEDS_CI_CHECK`** (wired w/o archived Run ID, or local-log-only) | **342** raw (**318** unique, 18 files) | Includes Stage 19 (`7`), Stage 8–9A (`184` incl. 22 unprinted `Prelude` helpers), and Stage 14 `v2j_c_*` (`151` raw / `127` unique, not in `.github/workflows/`). |
+
+### 1.1 Exact 2×2 Visibility × Keyword Breakdown (Unified Fleet-T / Fleet-E Taxonomy)
+
+| Visibility \ Lean Keyword | `theorem` (Raw / Unique) | `lemma` (Raw / Unique) | **Row Total (Visibility Axis)** |
+|---|---:|---:|---:|
+| **Public** (exported) | **509** / **485** | **10** / **10** | **519** / **495** |
+| **`private`** (internal helper) | **8** / **8** | **375** / **375** | **383** / **383** |
+| **`protected`** | **0** / **0** | **0** / **0** | **0** / **0** |
+| **Column Total (Keyword Axis)** | **517** / **493** | **385** / **385** | **902** / **878** |
 
 ## 2. Cloud Lean 4.36.0 CI Verification Ledger
 
 | Run ID | Workflow | Verified Commit | Files Covered | Theorems | In-Repo Evidence |
 |---:|---|---|---|---:|---|
+| `50314913121` (Job `155202368183`) | `.github/workflows/stage22-cfo-nondeg-lean.yml` | `ea054e42` | `Stage22_CFO_NonDeg.lean` | 5 | `research/stage22_phys_1b/formal/README.md` |
 | `50237236911` | `.github/workflows/stage20-21-lean.yml` | `109ed661` | `Stage20_Locked.lean`, `Stage21_LV5.lean` | 12 | `research/stage20_rcg_rnd/locks/s20_lock_manifest.json` |
 | `47431585826` | `.github/workflows/stage12-math-lean.yml` | `f4a5ed8c` | `C1_RMSNormSaturation.lean`, `C2_NumeralManifold.lean`, `C3_SimplexSaddleSoftmax.lean`, `C4_WriteCollisionWindow.lean`, `C5_PhaseBlindCoherentLift.lean` | 139 | `docs/ci_certs/stage12_math/stage12_math_C1..C5.json` |
 | `50266044723` | `.github/workflows/stage10-lean-and-audit.yml` | `dad4d52c` | `Stage10TheoremSuite.lean`, `ObservationOperator.lean` | 10 | `research/stage10/formal/LEAN_LOCAL_PRECHECK.txt` |
 | `46439135970` | `.github/workflows/lean-and-audit.yml` | `9512732e` | `Routing.lean` | 11 | `research/prefix_routing_dynamics/LEAN_CHECK.txt` |
 
-> **CRLF/LF Digest Note**: Root `.gitattributes` sets `* text=auto eol=crlf` for `research/` (overridden to LF in `research/stage10/.gitattributes`), while git stores all 28 `.lean` blobs in pure LF. `THEOREM_TO_AXIOM_MAP.json` therefore records **both** `file_sha256_lf` (matching git blobs and Stage 10/20/21 `SHA256SUMS`) and `file_sha256_crlf` (matching Ubuntu `eol=crlf` checkout certificates in `docs/ci_certs/stage12_math/stage12_math_C1..C5.json`).
+> **CRLF/LF Digest Note**: Root `.gitattributes` sets `* text=auto eol=crlf` for `research/` (overridden to LF in `research/stage10/.gitattributes`), while git stores all 29 `.lean` blobs in pure LF. `THEOREM_TO_AXIOM_MAP.json` therefore records **both** `file_sha256_lf` (matching git blobs and Stage 10/20/21/22 `SHA256SUMS`) and `file_sha256_crlf` (matching Ubuntu `eol=crlf` checkout certificates in `docs/ci_certs/stage12_math/stage12_math_C1..C5.json`).
 
-## 3. Per-File Inventory (All 28 `.lean` Files on `HEAD`)
+## 3. Per-File Inventory (All 29 `.lean` Files on `HEAD @ ea054e42`)
 
 | Stage | File | LOC | Pub Thm | Pub Lem | `#print` | Priv | Defs | SHA-256 (LF, 12) | Workflow / Run ID | Status |
 |---|---|---:|---:|---:|---:|---:|---:|---|---|---|
@@ -54,6 +67,7 @@
 | Stage 19-20 | [`research/stage19_routec_bcont/formal/Stage19_20_EMTheorems.lean`](../../research/stage19_routec_bcont/formal/Stage19_20_EMTheorems.lean) | 544 | 7 | 0 | 7 | 9 | 10 | `637b0a418493` | `stage19-em-lean.yml` | `STATIC_ONLY_NEEDS_CI_CHECK` (WORKFLOW_WIRED_NO_ARCHIVED_RUN_ID) |
 | Stage 20 | [`research/stage20_rcg_rnd/formal/Stage20_Locked.lean`](../../research/stage20_rcg_rnd/formal/Stage20_Locked.lean) | 2548 | 7 | 0 | 7 | 96 | 72 | `fed79968705a` | `stage20-21-lean.yml` (Run `50237236911`) | `VERIFIED_IN_CLOUD_CI` |
 | Stage 21 (LV5) | [`research/stage20_rcg_rnd/formal/Stage21_LV5.lean`](../../research/stage20_rcg_rnd/formal/Stage21_LV5.lean) | 963 | 5 | 0 | 5 | 13 | 28 | `1884c1b796b2` | `stage20-21-lean.yml` (Run `50237236911`) | `VERIFIED_IN_CLOUD_CI` |
+| Stage 22B | [`research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean`](../../research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean) | 1486 | 5 | 0 | 5 | 57 | 34 | `a2924313147a` | `stage22-cfo-nondeg-lean.yml` (Run `50314913121`, Job `155202368183`) | `VERIFIED_IN_CLOUD_CI` |
 | Stage 8 (M1-M4) | [`research/stage8_math_optimal/lean4/Stage8Math/M1M4Frontier.lean`](../../research/stage8_math_optimal/lean4/Stage8Math/M1M4Frontier.lean) | 1413 | 21 | 0 | 21 | 7 | 2 | `a2851385c8ef` | `lean-and-audit.yml` | `STATIC_ONLY_NEEDS_CI_CHECK` (WORKFLOW_WIRED_NO_ARCHIVED_RUN_ID) |
 | Stage 8 (M6-M7) | [`research/stage8_math_optimal/lean4/Stage8Math/M6M7HostFrontier.lean`](../../research/stage8_math_optimal/lean4/Stage8Math/M6M7HostFrontier.lean) | 1359 | 22 | 0 | 22 | 6 | 9 | `d0ff9c29cb36` | `lean-and-audit.yml` | `STATIC_ONLY_NEEDS_CI_CHECK` (WORKFLOW_WIRED_NO_ARCHIVED_RUN_ID) |
 | Stage 8 (M8) | [`research/stage8_math_optimal/lean4/Stage8Math/M8MemoryTradeoff.lean`](../../research/stage8_math_optimal/lean4/Stage8Math/M8MemoryTradeoff.lean) | 1627 | 27 | 0 | 27 | 4 | 14 | `1830b4932b74` | `lean-and-audit.yml` | `STATIC_ONLY_NEEDS_CI_CHECK` (WORKFLOW_WIRED_NO_ARCHIVED_RUN_ID) |
@@ -65,7 +79,7 @@
 
 ## 4. Paper A Core Theorems: Hypothesis -> Conclusion -> Scope & Axiom Provenance
 
-The table below covers the primary Paper A formal backbone across **Stage 20 (`20-E..20-K`)**, **Stage 21 LV5 (`21-A..21-E`)**, **Stage 19–20 (`S19-A..C, S20-A..D`)**, and **Stage 10 (`S10-T1..T5`)** (all 26 flagship theorems). Every one of the 514 repository-wide public declarations (including all 139 Stage 12 C1–C5 theorems, all Stage 8–9A theorems, and all Stage 14 finite-state witnesses) is indexed with exact line numbers, verbatim signatures, and SHA-256 digests in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json).
+The table below covers the primary Paper A formal backbone across **Stage 22B (`22B-1..22B-5`)**, **Stage 20 (`20-E..20-K`)**, **Stage 21 LV5 (`21-A..21-E`)**, **Stage 19–20 (`S19-A..C, S20-A..D`)**, and **Stage 10 (`S10-T1..T5`)** (all 31 flagship theorems). Every one of the 519 repository-wide public declarations (including all 139 Stage 12 C1–C5 theorems, all Stage 8–9A theorems, and all Stage 14 finite-state witnesses) is indexed with exact line numbers, verbatim signatures, and SHA-256 digests in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json).
 
 | ID | Qualified Theorem | File & Line | Hypothesis -> Conclusion | CI Run / Axioms | Status |
 |---|---|---|---|---|---|
@@ -95,6 +109,11 @@ The table below covers the primary Paper A formal backbone across **Stage 20 (`2
 | `21-C` | `Stage21_LV5.frechet_paired_error` | [`Stage21_LV5.lean:L378`](../../research/stage20_rcg_rnd/formal/Stage21_LV5.lean#L378) | **Hyp**: Any nonnegative 4-cell paired error law (p00, p01, p10, p11) summing to 1 with error marginals a, b'. **Conc**: Exact Frechet overlap bounds max(0, a+b'-1) <= t <= min(a, b'), sharp disagreement interval \|a - b'\| <= q_d <= min(a+b', 2-a-b'), exact signed-difference variance Var(Y) = q_d - \|a-b'\|^2, and constructive coupling witnesses attaining both endpoints. | Run `50237236911`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
 | `21-D` | `Stage21_LV5.receipt_charge_and_budget` | [`Stage21_LV5.lean:L705`](../../research/stage20_rcg_rnd/formal/Stage21_LV5.lean#L705) | **Hyp**: Any finite LedgerTrace starting from initLedger (quota Kread = 16) under pre-charge and no-refund transition rules. **Conc**: Every REQUEST pre-charges 1 unit without refund on fail/reject; paid = requestCount, paid + remaining = 16, validReceipts.length <= paid, every valid receipt satisfies tCommit < tStart with unique nonces, all prefixes satisfy paid <= 16, and 16 requests block further requests. | Run `50237236911`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
 | `21-E` | `Stage21_LV5.same_target_majority_and_transport` | [`Stage21_LV5.lean:L894`](../../research/stage20_rcg_rnd/formal/Stage21_LV5.lean#L894) | **Hyp**: 2b+1 binary reports on target bit y, plus paired-arm finite couplings or TV distances <= eps_E, eps_L with [0,1]-bounded losses. **Conc**: At most b errors guarantees strictMajority = y while >= b+1 errors inverts it; under either coupling disagreement bounds or finite-space TV bounds <= eps_E, eps_L, the two-arm expected 0-1 loss gap shifts by at most eps_E + eps_L. | Run `50237236911`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
+| `22B-1` | `Stage22_CFO_NonDeg.edge_only_cfo_gauge_nonidentifiability` | [`Stage22_CFO_NonDeg.lean:L119`](../../research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean#L119) | **Hyp**: Slot centroids tau, node potentials phi : Fin n -> R, CFO slope g, gauge shift delta : R, edge amplitudes rho, optional defects alpha, and deterministic edge-only operator F. **Conc**: Shifting phi'_i = phi_i - delta*tau_i and g' = g + delta leaves every directed edge phase, triangle holonomy sum, complex edgeObs/unitEdge/triangleHolonomy (via Complex.exp), and F(edgeObs) identically invariant (plus per-slot single-half coboundary invariance), while delta != 0 separates g + delta != g and phi' != phi whenever tau is non-constant. | Run `50314913121`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
+| `22B-2` | `Stage22_CFO_NonDeg.intraburst_two_half_breaks_gauge` | [`Stage22_CFO_NonDeg.lean:L333`](../../research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean#L333) | **Hyp**: Intra-burst two-half-window observations at centered offset +/- Delta_tau != 0, plus even centered burst grid tau[t] = t - H + 1/2. **Conc**: Half-window difference theta^(+) - theta^(-) = 2*g*Delta_tau (and complex cross-product conj(U^(-))*U^(+) = exp(i*2*g*Delta_tau)) cancels phi_j - phi_i and g*(tau_j - tau_i), uniquely recovers g and phi_j - phi_i, breaks CFO-node-gauge shifts for every delta != 0, and certifies exact centered-grid Nyquist pi-inversion exp(i*2*pi*(t - H + 1/2)) = -1. | Run `50314913121`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
+| `22B-3` | `Stage22_CFO_NonDeg.b2_nondeg64_zero_single_edge_mi` | [`Stage22_CFO_NonDeg.lean:L947`](../../research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean#L947) | **Hyp**: Uniform 4-node Z4^4 potential space (256 states) and canonical quotient Z4^4/Z4 (64 states), any four-distinct-node directed edge pair (u->v, w->z), and any non-self-loop edge a->b. **Conc**: Exact uniform edge/target marginals (64/256, 16/64) and joint fiber (16/256, 4/64), identically zero single-edge mutual information (singleEdgeMI = singleEdgeMIQuot = 0), and exact 1/4 Bayes accuracy ceiling (64/256, 16/64) across every deterministic single-edge predictor f. | Run `50314913121`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
+| `22B-4` | `Stage22_CFO_NonDeg.b2_collapsible_edge_pairs_exact_count` | [`Stage22_CFO_NonDeg.lean:L1109`](../../research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean#L1109) | **Hyp**: All 144 ordered pairs of non-self-loop directed edges E12 x E12 on Fin 4. **Conc**: Exact partition: 72/144 (50%) collapsible (12 reverse + 12 duplicate + 48 telescoping), 48/144 (1/3) shared-node non-telescoping, and 24/144 (1/6) four-distinct-node non-degenerate; exact equivalence with FourDistinct; and an explicit <=1-edge algebraic collapse function for every collapsible pair. | Run `50314913121`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
+| `22B-5` | `Stage22_CFO_NonDeg.deterministic_frontend_host_bound` | [`Stage22_CFO_NonDeg.lean:L1362`](../../research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean#L1362) | **Hyp**: Any finite sample s : Finset Omega, deterministic host H (pure or paired-query q), frontends T_E and T_star, labels y, and non-negative sample weights w >= 0. **Conc**: \|Acc(H o T_E) - Acc(H o T_*)\| <= Pr(T_E != T_*) in exact N/Z counting, uniform empirical R (empAcc/empDisagree), and weighted paired-query forms, together with exact zero-disagreement equality and a universal Bool sharpness witness attaining equality. | Run `50314913121`; subset of {propext, Classical.choice, Quot.sound} | `VERIFIED_IN_CLOUD_CI` |
 
 ## 5. Stage 12 C1–C5 Certified Theorem Summary (139 Theorems, Run `47431585826`)
 
@@ -108,9 +127,9 @@ All 139 public theorems across `C1_RMSNormSaturation.lean` through `C5_PhaseBlin
 | `C4_WriteCollisionWindow.lean` | 37 | [`stage12_math_C4.json`](../../docs/ci_certs/stage12_math/stage12_math_C4.json) | `CRLF_CHECKOUT_EXACT` | Final pre-RMSNorm affine logit order invariance and cross-primitive knife-edge grammar conditions, two-window Schur selective-readout bound (1 - rho^2) and Gram optimality iff rho=0 and equal norms, and L2-regularized asymmetric field-weight desynchronization bands. |
 | `C5_PhaseBlindCoherentLift.lean` | 17 | [`stage12_math_C5.json`](../../docs/ci_certs/stage12_math/stage12_math_C5.json) | `CRLF_CHECKOUT_EXACT` | Diagonal complex operator Gram invariance under U(1)^d, row-support <= 1 boundary for general matrices, exact O(2) conjugation-blindness of self/real probes, mixed complex-probe polarization recovery, sharp 3d-2 fixed-intensity chart lower bound, and dual-simplex projected fibers. |
 
-## 6. Complete Index of All 514 Public Declarations by File
+## 6. Complete Index of All 519 Public Declarations by File
 
-Every public `theorem` and `lemma` on `HEAD` is enumerated below with its 1-based line number, `#print axioms` audit flag, and verification status (full signatures and axiom lists live in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json)):
+Every public `theorem` and `lemma` on `HEAD @ ea054e42` is enumerated below with its 1-based line number, `#print axioms` audit flag, and verification status (full signatures and axiom lists live in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json)):
 
 ### `research/m2_m3_exact_frontier/M2M3Exact.lean` (12 public, 214 LOC, `STATIC_ONLY_NEEDS_CI_CHECK`)
 
@@ -562,6 +581,16 @@ Every public `theorem` and `lemma` on `HEAD` is enumerated below with its 1-base
 | 378 | `theorem` | `Stage21_LV5.frechet_paired_error` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
 | 705 | `theorem` | `Stage21_LV5.receipt_charge_and_budget` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
 | 894 | `theorem` | `Stage21_LV5.same_target_majority_and_transport` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
+
+### `research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean` (5 public, 1486 LOC, `VERIFIED_IN_CLOUD_CI`)
+
+| Line | Kind | Qualified Name | `#print axioms` | Axioms / Bound | Status |
+|---:|---|---|---|---|---|
+| 119 | `theorem` | `Stage22_CFO_NonDeg.edge_only_cfo_gauge_nonidentifiability` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
+| 333 | `theorem` | `Stage22_CFO_NonDeg.intraburst_two_half_breaks_gauge` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
+| 947 | `theorem` | `Stage22_CFO_NonDeg.b2_nondeg64_zero_single_edge_mi` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
+| 1109 | `theorem` | `Stage22_CFO_NonDeg.b2_collapsible_edge_pairs_exact_count` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
+| 1362 | `theorem` | `Stage22_CFO_NonDeg.deterministic_frontend_host_bound` | `true` | whitelist `{propext, Classical.choice, Quot.sound}` | `VERIFIED_IN_CLOUD_CI` |
 
 ### `research/stage8_math_optimal/lean4/Stage8Math/M1M4Frontier.lean` (21 public, 1413 LOC, `STATIC_ONLY_NEEDS_CI_CHECK`)
 

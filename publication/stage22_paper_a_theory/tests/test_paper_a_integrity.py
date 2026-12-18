@@ -28,6 +28,7 @@ MAP_JSON_PATH = PKG_DIR / "THEOREM_TO_AXIOM_MAP.json"
 MAP_MD_PATH = PKG_DIR / "THEOREM_TO_AXIOM_MAP.md"
 PAPER_MD_PATH = PKG_DIR / "PAPER_A_MANUSCRIPT.md"
 PAPER_TEX_PATH = PKG_DIR / "PAPER_A_MANUSCRIPT.tex"
+OVERLAP_MD_PATH = PKG_DIR / "ZENODO_5PAPER_OVERLAP_MATRIX.md"
 README_PATH = PKG_DIR / "README.md"
 SHA256SUMS_PATH = PKG_DIR / "SHA256SUMS"
 
@@ -55,6 +56,7 @@ class TestPaperAIntegrity(unittest.TestCase):
         )
         cls.paper_md = PAPER_MD_PATH.read_text(encoding="utf-8")
         cls.paper_tex = PAPER_TEX_PATH.read_text(encoding="utf-8")
+        cls.overlap_md = OVERLAP_MD_PATH.read_text(encoding="utf-8")
 
     def test_build_theorem_map_has_no_local_lean_or_subprocess_calls(self) -> None:
         src = (PKG_DIR / "build_theorem_map.py").read_text(encoding="utf-8")
@@ -108,23 +110,65 @@ class TestPaperAIntegrity(unittest.TestCase):
         self.assertEqual(
             summary["analysis_mode"], "STATIC_READ_ONLY_NO_LOCAL_LEAN_EXECUTION"
         )
-        self.assertEqual(summary["total_lean_files"], 28)
-        self.assertEqual(summary["unique_lean_files"], 27)
-        self.assertEqual(summary["total_lean_loc"], 28505)
-        self.assertEqual(summary["unique_lean_loc"], 28161)
+        self.assertEqual(summary["total_lean_files"], 29)
+        self.assertEqual(summary["unique_lean_files"], 28)
+        self.assertEqual(summary["total_lean_loc"], 29991)
+        self.assertEqual(summary["unique_lean_loc"], 29647)
         self.assertNotEqual(
             summary["total_lean_loc"], summary["total_public_theorems_and_lemmas"]
         )
-        self.assertEqual(summary["total_public_theorems"], 504)
+        self.assertEqual(summary["total_public_theorems"], 509)
+        self.assertEqual(summary["unique_public_theorems"], 485)
         self.assertEqual(summary["total_public_lemmas"], 10)
-        self.assertEqual(summary["total_public_theorems_and_lemmas"], 514)
-        self.assertEqual(summary["unique_public_theorems_and_lemmas"], 490)
-        self.assertEqual(summary["total_audited_print_axioms"], 492)
-        self.assertEqual(summary["unique_audited_print_axioms"], 468)
-        self.assertEqual(summary["total_private_theorems_and_lemmas"], 326)
-        self.assertEqual(summary["total_definitions"], 404)
-        self.assertEqual(summary["verified_in_cloud_ci_files"], 10)
-        self.assertEqual(summary["verified_in_cloud_ci_theorems"], 172)
+        self.assertEqual(summary["unique_public_lemmas"], 10)
+        self.assertEqual(summary["total_public_theorems_and_lemmas"], 519)
+        self.assertEqual(summary["unique_public_theorems_and_lemmas"], 495)
+        self.assertEqual(summary["total_private_theorems"], 8)
+        self.assertEqual(summary["total_private_lemmas"], 375)
+        self.assertEqual(summary["total_private_theorems_and_lemmas"], 383)
+        self.assertEqual(summary["total_keyword_theorems_raw"], 517)
+        self.assertEqual(summary["total_keyword_theorems_unique"], 493)
+        self.assertEqual(summary["total_keyword_lemmas_raw"], 385)
+        self.assertEqual(summary["total_keyword_lemmas_unique"], 385)
+        self.assertEqual(summary["total_declarations_raw"], 902)
+        self.assertEqual(summary["total_declarations_unique"], 878)
+        self.assertEqual(
+            summary["visibility_keyword_breakdown_2x2"],
+            {
+                "raw": {
+                    "public_theorem": 509,
+                    "public_lemma": 10,
+                    "private_theorem": 8,
+                    "private_lemma": 375,
+                    "protected_theorem": 0,
+                    "protected_lemma": 0,
+                    "public_total": 519,
+                    "private_total": 383,
+                    "keyword_theorem_total": 517,
+                    "keyword_lemma_total": 385,
+                    "grand_total": 902,
+                },
+                "unique": {
+                    "public_theorem": 485,
+                    "public_lemma": 10,
+                    "private_theorem": 8,
+                    "private_lemma": 375,
+                    "protected_theorem": 0,
+                    "protected_lemma": 0,
+                    "public_total": 495,
+                    "private_total": 383,
+                    "keyword_theorem_total": 493,
+                    "keyword_lemma_total": 385,
+                    "grand_total": 878,
+                },
+            },
+        )
+        self.assertEqual(summary["total_audited_print_axioms"], 497)
+        self.assertEqual(summary["unique_audited_print_axioms"], 473)
+        self.assertEqual(summary["total_definitions"], 438)
+        self.assertEqual(summary["unique_definitions"], 424)
+        self.assertEqual(summary["verified_in_cloud_ci_files"], 11)
+        self.assertEqual(summary["verified_in_cloud_ci_theorems"], 177)
         self.assertEqual(summary["static_only_needs_ci_check_files"], 18)
         self.assertEqual(summary["static_only_needs_ci_check_theorems_raw"], 342)
         self.assertEqual(summary["static_only_needs_ci_check_theorems_unique"], 318)
@@ -135,8 +179,8 @@ class TestPaperAIntegrity(unittest.TestCase):
         )
         self.assertEqual(summary["files_with_banned_tokens"], [])
         self.assertEqual(summary["files_with_utf8_bom"], [])
-        self.assertEqual(len(self.map_data["files"]), 28)
-        self.assertEqual(len(self.map_data["theorems"]), 514)
+        self.assertEqual(len(self.map_data["files"]), 29)
+        self.assertEqual(len(self.map_data["theorems"]), 519)
 
         allowed = set(ALLOWED_AXIOMS)
         for thm in self.map_data["theorems"]:
@@ -245,6 +289,11 @@ class TestPaperAIntegrity(unittest.TestCase):
 
         # Flagship fully qualified theorem names must exist verbatim in JSON & both manuscripts.
         flagship_full = [
+            "Stage22_CFO_NonDeg.edge_only_cfo_gauge_nonidentifiability",
+            "Stage22_CFO_NonDeg.intraburst_two_half_breaks_gauge",
+            "Stage22_CFO_NonDeg.b2_nondeg64_zero_single_edge_mi",
+            "Stage22_CFO_NonDeg.b2_collapsible_edge_pairs_exact_count",
+            "Stage22_CFO_NonDeg.deterministic_frontend_host_bound",
             "Stage21_LV5.two_witness_equal_law",
             "Stage21_LV5.three_view_inverse",
             "Stage21_LV5.frechet_paired_error",
@@ -304,17 +353,24 @@ class TestPaperAIntegrity(unittest.TestCase):
 
         # Core Run IDs, exact counts, and mandatory non-overclaim guard tokens.
         required_tokens = [
+            "50314913121",
+            "155202368183",
             "50237236911",
             "47431585826",
             "50266044723",
             "46439135970",
-            "28,505",
-            "28,161",
-            "514",
-            "490",
-            "172",
+            "29,991",
+            "29,647",
+            "519",
+            "495",
+            "177",
             "342",
             "318",
+            "0.006637",
+            "1669/450",
+            "10.6377x",
+            "10.6195x",
+            "not sufficient causal attribution",
             "FRESH_SHIELDED_OTA_8_4_8_PENDING",
             "ZERO_FABRICATED_JOULES = true",
             "ARCHIVE_REPLAY",
@@ -323,6 +379,104 @@ class TestPaperAIntegrity(unittest.TestCase):
         for tok in required_tokens:
             self.assertIn(tok, self.paper_md, f"Missing token in MD: {tok}")
             self.assertIn(tok, self.paper_tex, f"Missing token in TEX: {tok}")
+
+    def test_stage22_cfo_nondeg_inclusion_and_metadata(self) -> None:
+        target = "research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean"
+        matches = [f for f in self.map_data["files"] if f["file"] == target]
+        self.assertEqual(len(matches), 1, f"Expected exact entry for {target}")
+        rec = matches[0]
+        self.assertEqual(rec["verification_status"], "VERIFIED_IN_CLOUD_CI")
+        self.assertEqual(
+            rec["ci_workflow"], ".github/workflows/stage22-cfo-nondeg-lean.yml"
+        )
+        self.assertEqual(rec["ci_run_id"], 50314913121)
+        self.assertEqual(rec["ci_job_id"], 155202368183)
+        self.assertTrue(rec["ci_verified_commit"].startswith("ea054e42"))
+        self.assertTrue(rec["warning_as_error"])
+        self.assertEqual(rec["public_theorem_count"], 5)
+        self.assertEqual(rec["public_lemma_count"], 0)
+        self.assertEqual(rec["private_theorem_count"], 0)
+        self.assertEqual(rec["private_lemma_count"], 57)
+        self.assertEqual(rec["audited_print_axioms_count"], 5)
+        self.assertTrue(rec["print_axioms_matches_all_public"])
+
+    def test_latex_zero_uncited_bibitems_and_zero_unreferenced_labels(self) -> None:
+        tex = self.paper_tex
+        bs = re.escape(chr(92))
+        bibitems = re.findall(bs + r"bibitem\{([^}]+)\}", tex)
+        self.assertEqual(len(bibitems), len(set(bibitems)), "Duplicate bibitem keys")
+        self.assertEqual(len(bibitems), 14, f"Expected 14 bibitem entries, got {len(bibitems)}")
+        self.assertIn("stage22cfo", bibitems)
+
+        cites_raw = re.findall(bs + r"cite(?:\[[^\]]*\])?\{([^}]+)\}", tex)
+        cited: set[str] = set()
+        for grp in cites_raw:
+            cited.update(x.strip() for x in grp.split(",") if x.strip())
+
+        uncited = [b for b in bibitems if b not in cited]
+        undefined_cites = sorted(c for c in cited if c not in set(bibitems))
+        self.assertEqual(uncited, [], f"Uncited bibitem entries in Paper A .tex: {uncited}")
+        self.assertEqual(
+            undefined_cites,
+            [],
+            f"Undefined cite keys in Paper A .tex: {undefined_cites}",
+        )
+
+        labels = re.findall(bs + r"label\{([^}]+)\}", tex)
+        self.assertEqual(len(labels), len(set(labels)), "Duplicate label anchors")
+        refs = set(re.findall(bs + r"(?:eq|page|auto|c)?ref\{([^}]+)\}", tex))
+        unreferenced = [lb for lb in labels if lb not in refs]
+        undefined_refs = sorted(r for r in refs if r not in set(labels))
+        self.assertEqual(
+            unreferenced,
+            [],
+            f"Unreferenced label anchors in Paper A .tex: {unreferenced}",
+        )
+        self.assertEqual(
+            undefined_refs,
+            [],
+            f"Undefined ref keys in Paper A .tex: {undefined_refs}",
+        )
+
+        # Mirror check for Markdown inline numeric citations [1]..[14]
+        md_refs_section = self.paper_md.split("## References", 1)[1]
+        md_ref_nums = [int(x) for x in re.findall(r"(?m)^(\d+)\.\s+", md_refs_section)]
+        self.assertEqual(md_ref_nums, list(range(1, len(bibitems) + 1)))
+        md_body = self.paper_md.split("## References", 1)[0]
+        md_cited = {int(x) for x in re.findall(r"\[(\d+)\]", md_body)}
+        missing_md_cites = sorted(set(md_ref_nums) - md_cited)
+        self.assertEqual(
+            missing_md_cites,
+            [],
+            f"Uncited reference numbers in Paper A .md: {missing_md_cites}",
+        )
+
+    def test_referee_remediation_guards(self) -> None:
+        # R2-M02: no uncontextualized 6x / 6.25x chance multiples
+        bs = re.escape(chr(92))
+        chance_re = re.compile(r"6(?:\.25)?(?:" + bs + r"times|x)[`$]*\s*chance")
+        self.assertIsNone(chance_re.search(self.paper_md), "R2-M02 regression in MD")
+        self.assertIsNone(chance_re.search(self.paper_tex), "R2-M02 regression in TEX")
+
+        # R2-M05: Section 3.3 must say Three theorems, not Four theorems
+        self.assertNotIn("Four theorems in `Stage20_Locked.lean`", self.paper_md)
+        self.assertNotIn(
+            "Four theorems in " + chr(92) + "code{Stage20_Locked.lean}", self.paper_tex
+        )
+        self.assertIn("Three theorems in `Stage20_Locked.lean`", self.paper_md)
+        self.assertIn(
+            "Three theorems in " + chr(92) + "code{Stage20_Locked.lean}", self.paper_tex
+        )
+
+        # R2-m05: precise Stage 9 grouping & Stage 22B non-overlap in overlap matrix
+        self.assertNotIn("Stage 9A (`33` theorems)", self.overlap_md)
+        self.assertNotIn("Stage 9A (33 theorems)", self.overlap_md)
+        self.assertIn(
+            "Stage 9 Q1/Q1-U1 & 9A (33 public theorems across 5 files; 9 in SharedRouting.lean)",
+            self.overlap_md,
+        )
+        self.assertIn("Stage22_CFO_NonDeg.lean", self.overlap_md)
+        self.assertIn("50314913121", self.overlap_md)
 
     def test_zero_claims_of_local_lean_execution(self) -> None:
         forbidden_claim_patterns = [

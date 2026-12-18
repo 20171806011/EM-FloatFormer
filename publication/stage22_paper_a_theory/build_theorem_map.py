@@ -48,6 +48,29 @@ PRINT_AXIOMS_RE = re.compile(r"^#print\s+axioms\s+([A-Za-z0-9_.']+)")
 # are computed dynamically from disk; this registry supplies domain scope annotations
 # and verified CI provenance anchors checked against actual repo files.
 MODULE_META: dict[str, dict[str, Any]] = {
+    "research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean": {
+        "stage": "Stage 22B",
+        "track": "CFO-Node-Gauge Non-Identifiability, Intra-Burst Gauge Breaking, B2_NONDEG64 Zero Single-Edge MI & Deterministic Frontend-Host Bound (22B-1..22B-5)",
+        "paper_a_section": "Section 3.5 (Stage 22B: CFO Gauge Breaking, B2_NONDEG64 Zero MI & Frontend-Host Bound)",
+        "physical_system_scope": (
+            "Continuous edge-only CFO-node-gauge degeneracy (phi'_i = phi_i - delta*tau_i, g' = g + delta), "
+            "intra-burst two-half-window gauge breaking and centered-grid Nyquist pi-inversion, "
+            "exact 4-node Z4^4 / Z4^3 four-distinct-node zero single-edge mutual information and 1/4 Bayes ceiling, "
+            "exact 144-pair E12xE12 collapsible vs non-degenerate census (72/48/24), and finite-sample "
+            "deterministic frontend-host accuracy bound |Acc(H o T_E) - Acc(H o T_*)| <= Pr(T_E != T_*)."
+        ),
+        "ci_workflow": ".github/workflows/stage22-cfo-nondeg-lean.yml",
+        "ci_verifier_script": "scripts/ci/stage12_math_lean_audit.py",
+        "ci_run_id": 50314913121,
+        "ci_job_id": 155202368183,
+        "ci_verified_commit": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+        "ci_evidence_in_repo": "research/stage22_phys_1b/formal/README.md",
+        "ci_cert_path": None,
+        "axiom_log_path": None,
+        "warning_as_error": True,
+        "verification_status": "VERIFIED_IN_CLOUD_CI",
+        "verification_substatus": "CLOUD_CI_RUN_50314913121_JOB_155202368183_FORMAL_OK",
+    },
     "research/stage20_rcg_rnd/formal/Stage20_Locked.lean": {
         "stage": "Stage 20",
         "track": "Locked Gauge-Invariant Observation, B2 Fiber & Exact Integer Gates (20-E..20-K)",
@@ -594,6 +617,54 @@ MODULE_META: dict[str, dict[str, Any]] = {
 
 # Explicit high-precision hypothesis -> conclusion annotations for flagship Paper A theorems.
 CORE_THEOREM_ANNOTATIONS: dict[str, dict[str, str]] = {
+    # Stage 22B CFO & B2_NONDEG64 (22B-1 .. 22B-5)
+    "Stage22_CFO_NonDeg.edge_only_cfo_gauge_nonidentifiability": {
+        "contract_id": "22B-1",
+        "hypothesis": "Slot centroids tau, node potentials phi : Fin n -> R, CFO slope g, gauge shift delta : R, edge amplitudes rho, optional defects alpha, and deterministic edge-only operator F.",
+        "conclusion": (
+            "Shifting phi'_i = phi_i - delta*tau_i and g' = g + delta leaves every directed edge phase, "
+            "triangle holonomy sum, complex edgeObs/unitEdge/triangleHolonomy (via Complex.exp), and F(edgeObs) "
+            "identically invariant (plus per-slot single-half coboundary invariance), while delta != 0 separates "
+            "g + delta != g and phi' != phi whenever tau is non-constant."
+        ),
+    },
+    "Stage22_CFO_NonDeg.intraburst_two_half_breaks_gauge": {
+        "contract_id": "22B-2",
+        "hypothesis": "Intra-burst two-half-window observations at centered offset +/- Delta_tau != 0, plus even centered burst grid tau[t] = t - H + 1/2.",
+        "conclusion": (
+            "Half-window difference theta^(+) - theta^(-) = 2*g*Delta_tau (and complex cross-product "
+            "conj(U^(-))*U^(+) = exp(i*2*g*Delta_tau)) cancels phi_j - phi_i and g*(tau_j - tau_i), uniquely "
+            "recovers g and phi_j - phi_i, breaks CFO-node-gauge shifts for every delta != 0, and certifies "
+            "exact centered-grid Nyquist pi-inversion exp(i*2*pi*(t - H + 1/2)) = -1."
+        ),
+    },
+    "Stage22_CFO_NonDeg.b2_nondeg64_zero_single_edge_mi": {
+        "contract_id": "22B-3",
+        "hypothesis": "Uniform 4-node Z4^4 potential space (256 states) and canonical quotient Z4^4/Z4 (64 states), any four-distinct-node directed edge pair (u->v, w->z), and any non-self-loop edge a->b.",
+        "conclusion": (
+            "Exact uniform edge/target marginals (64/256, 16/64) and joint fiber (16/256, 4/64), "
+            "identically zero single-edge mutual information (singleEdgeMI = singleEdgeMIQuot = 0), "
+            "and exact 1/4 Bayes accuracy ceiling (64/256, 16/64) across every deterministic single-edge predictor f."
+        ),
+    },
+    "Stage22_CFO_NonDeg.b2_collapsible_edge_pairs_exact_count": {
+        "contract_id": "22B-4",
+        "hypothesis": "All 144 ordered pairs of non-self-loop directed edges E12 x E12 on Fin 4.",
+        "conclusion": (
+            "Exact partition: 72/144 (50%) collapsible (12 reverse + 12 duplicate + 48 telescoping), "
+            "48/144 (1/3) shared-node non-telescoping, and 24/144 (1/6) four-distinct-node non-degenerate; "
+            "exact equivalence with FourDistinct; and an explicit <=1-edge algebraic collapse function for every collapsible pair."
+        ),
+    },
+    "Stage22_CFO_NonDeg.deterministic_frontend_host_bound": {
+        "contract_id": "22B-5",
+        "hypothesis": "Any finite sample s : Finset Omega, deterministic host H (pure or paired-query q), frontends T_E and T_star, labels y, and non-negative sample weights w >= 0.",
+        "conclusion": (
+            "|Acc(H o T_E) - Acc(H o T_*)| <= Pr(T_E != T_*) in exact N/Z counting, uniform empirical R "
+            "(empAcc/empDisagree), and weighted paired-query forms, together with exact zero-disagreement equality "
+            "and a universal Bool sharpness witness attaining equality."
+        ),
+    },
     # Stage 20 Locked (20-E .. 20-K)
     "Stage20_Locked.c4_exact_power": {
         "contract_id": "20-E",
@@ -1078,7 +1149,10 @@ def scan_lean_file(
         return f"{ns}.{ident}"
 
     public_decls: list[dict[str, Any]] = []
-    private_thm_count = 0
+    private_thm_only = 0
+    private_lem_only = 0
+    protected_thm_only = 0
+    protected_lem_only = 0
     public_def_count = 0
     private_def_count = 0
     printed_targets: list[str] = []
@@ -1112,8 +1186,16 @@ def scan_lean_file(
         if m_thm:
             vis, kind, ident = m_thm.group(1), m_thm.group(2), m_thm.group(3)
             if vis == "private":
-                private_thm_count += 1
+                if kind == "theorem":
+                    private_thm_only += 1
+                else:
+                    private_lem_only += 1
             else:
+                if vis == "protected":
+                    if kind == "theorem":
+                        protected_thm_only += 1
+                    else:
+                        protected_lem_only += 1
                 qname = qualify(ident)
                 sig, sig_end = extract_signature(clean_lines, line_no)
                 doc = extract_preceding_docstring(raw_lines, line_no)
@@ -1122,6 +1204,7 @@ def scan_lean_file(
                         "qualified_name": qname,
                         "short_name": ident,
                         "namespace": current_namespace(),
+                        "visibility": vis or "public",
                         "kind": kind,
                         "line": line_no,
                         "sig_end_line": sig_end,
@@ -1233,6 +1316,7 @@ def scan_lean_file(
                 "ci_workflow": meta["ci_workflow"],
                 "ci_verifier_script": meta["ci_verifier_script"],
                 "ci_run_id": meta["ci_run_id"],
+                "ci_job_id": meta.get("ci_job_id"),
                 "ci_verified_commit": meta["ci_verified_commit"],
                 "ci_cert_path": meta["ci_cert_path"],
                 "axioms_reported": reported_ax,
@@ -1248,7 +1332,9 @@ def scan_lean_file(
 
     pub_thm_only = sum(1 for d in enriched_decls if d["kind"] == "theorem")
     pub_lem_only = sum(1 for d in enriched_decls if d["kind"] == "lemma")
+    private_thm_count = private_thm_only + private_lem_only
     nonempty_code_loc = sum(1 for ln in clean_lines if ln.strip())
+    nonempty_raw_loc = sum(1 for ln in raw_lines if ln.strip())
 
     return {
         "file": rel_path,
@@ -1260,6 +1346,7 @@ def scan_lean_file(
         "file_sha256_crlf": sha256_crlf,
         "utf8_bom": has_bom,
         "loc_total": len(raw_lines),
+        "loc_nonempty_raw": nonempty_raw_loc,
         "loc_nonempty_code": nonempty_code_loc,
         "public_theorem_count": pub_thm_only,
         "public_lemma_count": pub_lem_only,
@@ -1267,7 +1354,14 @@ def scan_lean_file(
         "audited_print_axioms_count": len(printed_targets),
         "print_axioms_matches_all_public": set(printed_targets)
         == {d["qualified_name"] for d in enriched_decls},
+        "private_theorem_count": private_thm_only,
+        "private_lemma_count": private_lem_only,
+        "protected_theorem_count": protected_thm_only,
+        "protected_lemma_count": protected_lem_only,
         "private_theorem_or_lemma_count": private_thm_count,
+        "total_keyword_theorem_count": pub_thm_only + private_thm_only,
+        "total_keyword_lemma_count": pub_lem_only + private_lem_only,
+        "total_theorem_or_lemma_count": len(enriched_decls) + private_thm_count,
         "public_definition_count": public_def_count,
         "private_definition_count": private_def_count,
         "definition_count": public_def_count + private_def_count,
@@ -1279,6 +1373,7 @@ def scan_lean_file(
         "detected_workflows": detected_workflows,
         "ci_verifier_script": meta["ci_verifier_script"],
         "ci_run_id": meta["ci_run_id"],
+        "ci_job_id": meta.get("ci_job_id"),
         "ci_verified_commit": meta["ci_verified_commit"],
         "ci_evidence_in_repo": meta["ci_evidence_in_repo"],
         "ci_cert_path": meta["ci_cert_path"],
@@ -1333,46 +1428,96 @@ def build_theorem_map(repo_root: Path) -> dict[str, Any]:
         d for d in unique_decls if d["verification_status"] != "VERIFIED_IN_CLOUD_CI"
     ]
 
+    unique_records = [r for r in file_records if r["duplicate_of"] is None]
+    raw_2x2 = {
+        "public_theorem": sum(r["public_theorem_count"] for r in file_records),
+        "public_lemma": sum(r["public_lemma_count"] for r in file_records),
+        "private_theorem": sum(r["private_theorem_count"] for r in file_records),
+        "private_lemma": sum(r["private_lemma_count"] for r in file_records),
+        "protected_theorem": sum(r["protected_theorem_count"] for r in file_records),
+        "protected_lemma": sum(r["protected_lemma_count"] for r in file_records),
+    }
+    raw_2x2["public_total"] = raw_2x2["public_theorem"] + raw_2x2["public_lemma"]
+    raw_2x2["private_total"] = raw_2x2["private_theorem"] + raw_2x2["private_lemma"]
+    raw_2x2["keyword_theorem_total"] = raw_2x2["public_theorem"] + raw_2x2["private_theorem"]
+    raw_2x2["keyword_lemma_total"] = raw_2x2["public_lemma"] + raw_2x2["private_lemma"]
+    raw_2x2["grand_total"] = raw_2x2["public_total"] + raw_2x2["private_total"]
+
+    unique_2x2 = {
+        "public_theorem": sum(r["public_theorem_count"] for r in unique_records),
+        "public_lemma": sum(r["public_lemma_count"] for r in unique_records),
+        "private_theorem": sum(r["private_theorem_count"] for r in unique_records),
+        "private_lemma": sum(r["private_lemma_count"] for r in unique_records),
+        "protected_theorem": sum(r["protected_theorem_count"] for r in unique_records),
+        "protected_lemma": sum(r["protected_lemma_count"] for r in unique_records),
+    }
+    unique_2x2["public_total"] = unique_2x2["public_theorem"] + unique_2x2["public_lemma"]
+    unique_2x2["private_total"] = unique_2x2["private_theorem"] + unique_2x2["private_lemma"]
+    unique_2x2["keyword_theorem_total"] = unique_2x2["public_theorem"] + unique_2x2["private_theorem"]
+    unique_2x2["keyword_lemma_total"] = unique_2x2["public_lemma"] + unique_2x2["private_lemma"]
+    unique_2x2["grand_total"] = unique_2x2["public_total"] + unique_2x2["private_total"]
+
     summary = {
-        "schema_version": "stage22.paper_a.theorem_to_axiom_map.v1",
+        "schema_version": "stage22.paper_a.theorem_to_axiom_map.v2",
         "analysis_mode": "STATIC_READ_ONLY_NO_LOCAL_LEAN_EXECUTION",
         "lean_toolchain_target": f"leanprover/lean4:v{EXPECTED_LEAN_VERSION}",
         "expected_lean_version": EXPECTED_LEAN_VERSION,
         "expected_mathlib4_rev": EXPECTED_MATHLIB4_REV,
         "allowed_axioms_whitelist": list(ALLOWED_AXIOMS),
         "total_lean_files": len(file_records),
-        "unique_lean_files": sum(1 for r in file_records if r["duplicate_of"] is None),
+        "unique_lean_files": len(unique_records),
         "duplicate_lean_files": [
             {"file": r["file"], "duplicate_of": r["duplicate_of"], "sha256_lf": r["file_sha256_lf"]}
             for r in file_records
             if r["duplicate_of"] is not None
         ],
         "total_lean_loc": sum(r["loc_total"] for r in file_records),
-        "unique_lean_loc": sum(
-            r["loc_total"] for r in file_records if r["duplicate_of"] is None
-        ),
+        "unique_lean_loc": sum(r["loc_total"] for r in unique_records),
+        "total_nonempty_raw_loc": sum(r["loc_nonempty_raw"] for r in file_records),
+        "unique_nonempty_raw_loc": sum(r["loc_nonempty_raw"] for r in unique_records),
         "total_nonempty_code_loc": sum(r["loc_nonempty_code"] for r in file_records),
-        "total_public_theorems": sum(r["public_theorem_count"] for r in file_records),
-        "total_public_lemmas": sum(r["public_lemma_count"] for r in file_records),
+        "unique_nonempty_code_loc": sum(r["loc_nonempty_code"] for r in unique_records),
+        "total_public_theorems": raw_2x2["public_theorem"],
+        "unique_public_theorems": unique_2x2["public_theorem"],
+        "total_public_lemmas": raw_2x2["public_lemma"],
+        "unique_public_lemmas": unique_2x2["public_lemma"],
         "total_public_theorems_and_lemmas": len(all_decls),
         "unique_public_theorems_and_lemmas": len(unique_decls),
+        "total_private_theorems": raw_2x2["private_theorem"],
+        "unique_private_theorems": unique_2x2["private_theorem"],
+        "total_private_lemmas": raw_2x2["private_lemma"],
+        "unique_private_lemmas": unique_2x2["private_lemma"],
+        "total_private_theorems_and_lemmas": raw_2x2["private_total"],
+        "unique_private_theorems_and_lemmas": unique_2x2["private_total"],
+        "total_keyword_theorems_raw": raw_2x2["keyword_theorem_total"],
+        "total_keyword_theorems_unique": unique_2x2["keyword_theorem_total"],
+        "total_keyword_lemmas_raw": raw_2x2["keyword_lemma_total"],
+        "total_keyword_lemmas_unique": unique_2x2["keyword_lemma_total"],
+        "total_declarations_raw": raw_2x2["grand_total"],
+        "total_declarations_unique": unique_2x2["grand_total"],
+        "visibility_keyword_breakdown_2x2": {
+            "raw": raw_2x2,
+            "unique": unique_2x2,
+        },
         "total_audited_print_axioms": sum(
             r["audited_print_axioms_count"] for r in file_records
         ),
         "unique_audited_print_axioms": sum(
-            r["audited_print_axioms_count"]
-            for r in file_records
-            if r["duplicate_of"] is None
-        ),
-        "total_private_theorems_and_lemmas": sum(
-            r["private_theorem_or_lemma_count"] for r in file_records
+            r["audited_print_axioms_count"] for r in unique_records
         ),
         "total_definitions": sum(r["definition_count"] for r in file_records),
+        "unique_definitions": sum(r["definition_count"] for r in unique_records),
         "total_public_definitions": sum(
             r["public_definition_count"] for r in file_records
         ),
+        "unique_public_definitions": sum(
+            r["public_definition_count"] for r in unique_records
+        ),
         "total_private_definitions": sum(
             r["private_definition_count"] for r in file_records
+        ),
+        "unique_private_definitions": sum(
+            r["private_definition_count"] for r in unique_records
         ),
         "files_with_banned_tokens": [
             r["file"] for r in file_records if r["banned_tokens"]
@@ -1392,6 +1537,19 @@ def build_theorem_map(repo_root: Path) -> dict[str, Any]:
             1 for r in file_records if r["ci_workflow"] is None
         ),
         "cloud_ci_runs_indexed": [
+            {
+                "run_id": 50314913121,
+                "job_id": 155202368183,
+                "workflow": ".github/workflows/stage22-cfo-nondeg-lean.yml",
+                "verified_commit": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+                "files": [
+                    "research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean",
+                ],
+                "theorems": 5,
+                "private_lemmas": 57,
+                "warning_as_error": True,
+                "evidence_in_repo": "research/stage22_phys_1b/formal/README.md",
+            },
             {
                 "run_id": 50237236911,
                 "workflow": ".github/workflows/stage20-21-lean.yml",
@@ -1449,27 +1607,41 @@ def build_theorem_map(repo_root: Path) -> dict[str, Any]:
 def render_markdown(data: dict[str, Any]) -> str:
     """Render deterministic publication-grade Markdown provenance table."""
     s = data["summary"]
+    b_raw = s["visibility_keyword_breakdown_2x2"]["raw"]
+    b_uniq = s["visibility_keyword_breakdown_2x2"]["unique"]
     lines: list[str] = [
         "# EM-FloatFormer Paper A: Formal Verification & Axiom Provenance Map",
         "",
-        "> **Verification Discipline**: Generated purely by static read-only inspection via [`build_theorem_map.py`](build_theorem_map.py) (zero local `lean`/`lake`/`elan` execution). All counts below strictly separate **total Lean LOC** from **exact independent `theorem`, `lemma`, and `def` declarations**, and explicitly flag duplicate files and uncertified workflows.",
+        "> **Verification Discipline**: Generated purely by static read-only inspection via [`build_theorem_map.py`](build_theorem_map.py) (zero local `lean`/`lake`/`elan` execution). All counts below strictly separate **total Lean LOC** from **exact independent `theorem`, `lemma`, and `def` declarations**, report the exact **2×2 visibility × keyword breakdown** (raw and deduplicated-unique), and explicitly flag duplicate files and uncertified workflows.",
         "",
-        "## 1. Repository-Wide Accounting Summary (`HEAD @ dad4d52c`)",
+        "## 1. Repository-Wide Accounting Summary (`HEAD @ ea054e42`)",
         "",
         "| Metric | Exact Count | Scope & Hygiene Note |",
         "|---|---:|---|",
         f"| Total `.lean` files scanned under `research/` | **{s['total_lean_files']}** ({s['unique_lean_files']} unique) | `v2j_c_fork_lean_tight/ForkCert.lean` is a byte-identical dependency copy of `v2j_c_fork_lean/ForkCert.lean`. |",
-        f"| Total Lean LOC (all 28 files) | **{s['total_lean_loc']:,}** ({s['unique_lean_loc']:,} unique) | Physical line count; **never** equated with theorem count. |",
-        f"| Non-empty comment-stripped code LOC | **{s['total_nonempty_code_loc']:,}** | Excludes blank lines and `--` / `/- -/` comments. |",
-        f"| Public `theorem` declarations | **{s['total_public_theorems']}** | Non-`private` `theorem` keywords across all 28 files. |",
-        f"| Public `lemma` declarations | **{s['total_public_lemmas']}** | All 10 reside in `Stage8Math/Prelude.lean` as helper lemmas. |",
+        f"| Total Lean LOC (all {s['total_lean_files']} files) | **{s['total_lean_loc']:,}** ({s['unique_lean_loc']:,} unique) | Physical line count; **never** equated with theorem count. |",
+        f"| Non-empty comment-stripped code LOC | **{s['total_nonempty_code_loc']:,}** ({s['unique_nonempty_code_loc']:,} unique) | Excludes blank lines and `--` / `/- -/` comments. |",
+        f"| Public `theorem` declarations | **{s['total_public_theorems']}** ({s['unique_public_theorems']} unique) | Non-`private` `theorem` keywords across all {s['total_lean_files']} files. |",
+        f"| Public `lemma` declarations | **{s['total_public_lemmas']}** ({s['unique_public_lemmas']} unique) | All 10 reside in `Stage8Math/Prelude.lean` as helper lemmas. |",
         f"| Total public `theorem` + `lemma` declarations | **{s['total_public_theorems_and_lemmas']}** (**{s['unique_public_theorems_and_lemmas']}** unique) | Deduplicated count excludes the 24 duplicated `ForkCert.lean` declarations. |",
-        f"| Declarations with explicit `#print axioms` | **{s['total_audited_print_axioms']}** (**{s['unique_audited_print_axioms']}** unique) | Matches all public declarations 1:1 in 27/28 files (`Stage8Math/Prelude.lean` prints 27 root theorems; 22 public helpers are transitively checked). |",
-        f"| `private` helper `theorem` / `lemma` declarations | **{s['total_private_theorems_and_lemmas']}** | Internal proof helpers excluded from public theorem counts. |",
-        f"| Definitions (`def`/`abbrev`/`structure`/`inductive`/`class`) | **{s['total_definitions']}** ({s['total_public_definitions']} public, {s['total_private_definitions']} private) | Strictly separated from proved theorems. |",
-        f"| Prohibited tokens (`sorry`/`admit`/`native_decide`/`bv_decide`/`axiom`/`unsafe`) | **{len(s['files_with_banned_tokens'])}** | Clean across all 28 `.lean` files (0 UTF-8 BOMs). |",
+        f"| `private` `theorem` declarations | **{s['total_private_theorems']}** ({s['unique_private_theorems']} unique) | Internal helpers in `CacheRouting` (3), `OneBit` (3), `SharedRouting` (2). |",
+        f"| `private` `lemma` declarations | **{s['total_private_lemmas']}** ({s['unique_private_lemmas']} unique) | Internal proof helpers (including `57` in `Stage22_CFO_NonDeg.lean`). |",
+        f"| Total `private` `theorem` + `lemma` declarations | **{s['total_private_theorems_and_lemmas']}** ({s['unique_private_theorems_and_lemmas']} unique) | Internal proof helpers excluded from public theorem counts. |",
+        f"| Grand total `theorem` + `lemma` declarations | **{s['total_declarations_raw']}** (**{s['total_declarations_unique']}** unique) | Equivalently `{s['total_keyword_theorems_raw']}` (`{s['total_keyword_theorems_unique']}` unique) `theorem` + `{s['total_keyword_lemmas_raw']}` `lemma` by keyword. |",
+        f"| Declarations with explicit `#print axioms` | **{s['total_audited_print_axioms']}** (**{s['unique_audited_print_axioms']}** unique) | Matches all public declarations 1:1 in {s['total_lean_files'] - 1}/{s['total_lean_files']} files (`Stage8Math/Prelude.lean` prints 27 root theorems; 22 public helpers are transitively checked). |",
+        f"| Definitions (`def`/`abbrev`/`structure`/`inductive`/`class`) | **{s['total_definitions']}** ({s['unique_definitions']} unique; {s['total_public_definitions']} public, {s['total_private_definitions']} private raw) | Strictly separated from proved theorems. |",
+        f"| Prohibited tokens (`sorry`/`admit`/`native_decide`/`bv_decide`/`axiom`/`unsafe`) | **{len(s['files_with_banned_tokens'])}** | Clean across all {s['total_lean_files']} `.lean` files (0 UTF-8 BOMs). |",
         f"| **`VERIFIED_IN_CLOUD_CI`** (archived Run ID / SHA-256 cert) | **{s['verified_in_cloud_ci_theorems']}** theorems ({s['verified_in_cloud_ci_files']} files) | Strict `{', '.join(ALLOWED_AXIOMS)}` whitelist on Lean `{EXPECTED_LEAN_VERSION}` (`mathlib4 @ {EXPECTED_MATHLIB4_REV[:8]}`). |",
         f"| **`STATIC_ONLY_NEEDS_CI_CHECK`** (wired w/o archived Run ID, or local-log-only) | **{s['static_only_needs_ci_check_theorems_raw']}** raw (**{s['static_only_needs_ci_check_theorems_unique']}** unique, {s['static_only_needs_ci_check_files']} files) | Includes Stage 19 (`7`), Stage 8–9A (`184` incl. 22 unprinted `Prelude` helpers), and Stage 14 `v2j_c_*` (`151` raw / `127` unique, not in `.github/workflows/`). |",
+        "",
+        "### 1.1 Exact 2×2 Visibility × Keyword Breakdown (Unified Fleet-T / Fleet-E Taxonomy)",
+        "",
+        "| Visibility \\ Lean Keyword | `theorem` (Raw / Unique) | `lemma` (Raw / Unique) | **Row Total (Visibility Axis)** |",
+        "|---|---:|---:|---:|",
+        f"| **Public** (exported) | **{b_raw['public_theorem']}** / **{b_uniq['public_theorem']}** | **{b_raw['public_lemma']}** / **{b_uniq['public_lemma']}** | **{b_raw['public_total']}** / **{b_uniq['public_total']}** |",
+        f"| **`private`** (internal helper) | **{b_raw['private_theorem']}** / **{b_uniq['private_theorem']}** | **{b_raw['private_lemma']}** / **{b_uniq['private_lemma']}** | **{b_raw['private_total']}** / **{b_uniq['private_total']}** |",
+        f"| **`protected`** | **{b_raw['protected_theorem']}** / **{b_uniq['protected_theorem']}** | **{b_raw['protected_lemma']}** / **{b_uniq['protected_lemma']}** | **0** / **0** |",
+        f"| **Column Total (Keyword Axis)** | **{b_raw['keyword_theorem_total']}** / **{b_uniq['keyword_theorem_total']}** | **{b_raw['keyword_lemma_total']}** / **{b_uniq['keyword_lemma_total']}** | **{b_raw['grand_total']}** / **{b_uniq['grand_total']}** |",
         "",
         "## 2. Cloud Lean 4.36.0 CI Verification Ledger",
         "",
@@ -1478,16 +1650,17 @@ def render_markdown(data: dict[str, Any]) -> str:
     ]
     for run in s["cloud_ci_runs_indexed"]:
         fnames = ", ".join(f"`{Path(f).name}`" for f in run["files"])
+        run_cell = f"`{run['run_id']}` (Job `{run['job_id']}`)" if run.get("job_id") else f"`{run['run_id']}`"
         lines.append(
-            f"| `{run['run_id']}` | `{run['workflow']}` | `{run['verified_commit'][:8]}` | {fnames} | {run['theorems']} | `{run['evidence_in_repo']}` |"
+            f"| {run_cell} | `{run['workflow']}` | `{run['verified_commit'][:8]}` | {fnames} | {run['theorems']} | `{run['evidence_in_repo']}` |"
         )
 
     lines.extend(
         [
             "",
-            "> **CRLF/LF Digest Note**: Root `.gitattributes` sets `* text=auto eol=crlf` for `research/` (overridden to LF in `research/stage10/.gitattributes`), while git stores all 28 `.lean` blobs in pure LF. `THEOREM_TO_AXIOM_MAP.json` therefore records **both** `file_sha256_lf` (matching git blobs and Stage 10/20/21 `SHA256SUMS`) and `file_sha256_crlf` (matching Ubuntu `eol=crlf` checkout certificates in `docs/ci_certs/stage12_math/stage12_math_C1..C5.json`).",
+            f"> **CRLF/LF Digest Note**: Root `.gitattributes` sets `* text=auto eol=crlf` for `research/` (overridden to LF in `research/stage10/.gitattributes`), while git stores all {s['total_lean_files']} `.lean` blobs in pure LF. `THEOREM_TO_AXIOM_MAP.json` therefore records **both** `file_sha256_lf` (matching git blobs and Stage 10/20/21/22 `SHA256SUMS`) and `file_sha256_crlf` (matching Ubuntu `eol=crlf` checkout certificates in `docs/ci_certs/stage12_math/stage12_math_C1..C5.json`).",
             "",
-            "## 3. Per-File Inventory (All 28 `.lean` Files on `HEAD`)",
+            f"## 3. Per-File Inventory (All {s['total_lean_files']} `.lean` Files on `HEAD @ ea054e42`)",
             "",
             "| Stage | File | LOC | Pub Thm | Pub Lem | `#print` | Priv | Defs | SHA-256 (LF, 12) | Workflow / Run ID | Status |",
             "|---|---|---:|---:|---:|---:|---:|---:|---|---|---|",
@@ -1501,7 +1674,10 @@ def render_markdown(data: dict[str, Any]) -> str:
             else "*none*"
         )
         if rec["ci_run_id"] is not None:
-            wf_cell += f" (Run `{rec['ci_run_id']}`)"
+            if rec.get("ci_job_id") is not None:
+                wf_cell += f" (Run `{rec['ci_run_id']}`, Job `{rec['ci_job_id']}`)"
+            else:
+                wf_cell += f" (Run `{rec['ci_run_id']}`)"
         dup_tag = " *(dup)*" if rec["duplicate_of"] else ""
         status_cell = f"`{rec['verification_status']}`"
         if rec["verification_status"] != "VERIFIED_IN_CLOUD_CI":
@@ -1518,7 +1694,7 @@ def render_markdown(data: dict[str, Any]) -> str:
             "",
             "## 4. Paper A Core Theorems: Hypothesis -> Conclusion -> Scope & Axiom Provenance",
             "",
-            "The table below covers the primary Paper A formal backbone across **Stage 20 (`20-E..20-K`)**, **Stage 21 LV5 (`21-A..21-E`)**, **Stage 19–20 (`S19-A..C, S20-A..D`)**, and **Stage 10 (`S10-T1..T5`)** (all 26 flagship theorems). Every one of the 514 repository-wide public declarations (including all 139 Stage 12 C1–C5 theorems, all Stage 8–9A theorems, and all Stage 14 finite-state witnesses) is indexed with exact line numbers, verbatim signatures, and SHA-256 digests in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json).",
+            f"The table below covers the primary Paper A formal backbone across **Stage 22B (`22B-1..22B-5`)**, **Stage 20 (`20-E..20-K`)**, **Stage 21 LV5 (`21-A..21-E`)**, **Stage 19–20 (`S19-A..C, S20-A..D`)**, and **Stage 10 (`S10-T1..T5`)** (all 31 flagship theorems). Every one of the {s['total_public_theorems_and_lemmas']} repository-wide public declarations (including all 139 Stage 12 C1–C5 theorems, all Stage 8–9A theorems, and all Stage 14 finite-state witnesses) is indexed with exact line numbers, verbatim signatures, and SHA-256 digests in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json).",
             "",
             "| ID | Qualified Theorem | File & Line | Hypothesis -> Conclusion | CI Run / Axioms | Status |",
             "|---|---|---|---|---|---|",
@@ -1526,6 +1702,7 @@ def render_markdown(data: dict[str, Any]) -> str:
     )
 
     core_files = {
+        "research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean",
         "research/stage20_rcg_rnd/formal/Stage20_Locked.lean",
         "research/stage20_rcg_rnd/formal/Stage21_LV5.lean",
         "research/stage19_routec_bcont/formal/Stage19_20_EMTheorems.lean",
@@ -1571,9 +1748,9 @@ def render_markdown(data: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## 6. Complete Index of All 514 Public Declarations by File",
+            f"## 6. Complete Index of All {s['total_public_theorems_and_lemmas']} Public Declarations by File",
             "",
-            "Every public `theorem` and `lemma` on `HEAD` is enumerated below with its 1-based line number, `#print axioms` audit flag, and verification status (full signatures and axiom lists live in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json)):",
+            "Every public `theorem` and `lemma` on `HEAD @ ea054e42` is enumerated below with its 1-based line number, `#print axioms` audit flag, and verification status (full signatures and axiom lists live in [`THEOREM_TO_AXIOM_MAP.json`](THEOREM_TO_AXIOM_MAP.json)):",
             "",
         ]
     )
