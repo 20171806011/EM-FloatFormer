@@ -328,6 +328,19 @@ def verify_domain1_real_hardware(
     assert len(cttc_saturated_100pct_folds) == 6
     assert len(cttc_saturated_0pct_folds) == 3
 
+    o_repro_caveats = [
+        (
+            f"{c[:-1]} (M2 original reported k=297; Stage 21-O O-reproduction triggers k=294 vs nominal random k=292)."
+            if "k=297" in c and c.endswith(".")
+            else (
+                f"{c} (M2 original reported k=297; Stage 21-O O-reproduction triggers k=294 vs nominal random k=292)"
+                if "k=297" in c
+                else c
+            )
+        )
+        for c in o_repro["historical_replay_caveats"]
+    ]
+
     cttc_summary = {
         "o_reproduction_m2": {
             "n_test_packets": int(o_repro["cttc_m2_replay"]["n_test_packets"]),
@@ -343,7 +356,7 @@ def verify_domain1_real_hardware(
             "powr_b4_unit_control_fer": float(o_repro["cttc_m2_replay"]["fer_auroc_powr_b4_unit_control"]),
             "nominal_20pct_actual_k": int(o_repro["cttc_m2_replay"]["nominal_20pct_m2_replay_ledger"]["actual_k_triggered"]),
             "nominal_20pct_random_k": int(o_repro["cttc_m2_replay"]["nominal_20pct_m2_replay_ledger"]["m2_random_nominal_k"]),
-            "caveats": o_repro["historical_replay_caveats"],
+            "caveats": o_repro_caveats,
         },
         "o_corrected_9fold_loco": {
             "n_test_pairs": n_test_sum,

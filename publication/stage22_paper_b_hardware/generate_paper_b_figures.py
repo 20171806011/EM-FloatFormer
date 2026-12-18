@@ -387,7 +387,7 @@ def make_fig2_hardware_replay(data: dict[str, Any], out_dir: Path) -> dict[str, 
         axC.text(xi, 12.45, f"FER:\n{fp:.1f}%", ha="center", va="bottom", fontsize=6.3, color="#FFFFFF" if xi in (0, 3, 4) else "#222222", fontweight="bold")
 
     axC.annotate(
-        "-1.50 pp SER vs WOR\n(z=-13.16, Cantelli p<=0.0057;\n10/10 archived batches)\nFER triage: +3.02 pp vs WOR",
+        "-1.50 pp SER vs WOR\n(z=-13.16, Cantelli p<=0.00574;\n10/10 archived batches)\nFER triage: +3.02 pp vs WOR",
         xy=(3.0, ser_pcts[3]),
         xytext=(2.55, 21.8),
         ha="center",
@@ -555,10 +555,22 @@ def make_fig4_stage20c_synthetic(data: dict[str, Any], out_dir: Path) -> dict[st
         ("B0_phys (ref)\n(0 dB & g=4)", _mat_c2("B0_phys")),
     ]
 
-    fig = plt.figure(figsize=(12.6, 6.8))
-    gs = gridspec.GridSpec(2, 1, height_ratios=[1.15, 1.0], hspace=0.40)
+    fig = plt.figure(figsize=(12.6, 7.2))
+    gs = gridspec.GridSpec(2, 1, height_ratios=[1.15, 1.0], hspace=0.42, top=0.85)
     gs_top = gridspec.GridSpecFromSubplotSpec(1, 5, subplot_spec=gs[0], wspace=0.22)
     gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1], width_ratios=[1.12, 1.0], wspace=0.28)
+
+    # Row-level panel A header above the five C2 heatmaps
+    ax_top_hdr = fig.add_subplot(gs[0], frameon=False)
+    ax_top_hdr.set_xticks([])
+    ax_top_hdr.set_yticks([])
+    ax_top_hdr.grid(False)
+    ax_top_hdr.set_title(
+        "A. C2 Strict Joint Pass Heatmaps (/ 64 Roots) Across 18 (g, SNR) Cells",
+        fontsize=9.5,
+        fontweight="bold",
+        pad=33,
+    )
 
     for idx_p, (title, mat) in enumerate(panels_spec):
         ax = fig.add_subplot(gs_top[0, idx_p])
@@ -574,7 +586,7 @@ def make_fig4_stage20c_synthetic(data: dict[str, Any], out_dir: Path) -> dict[st
         else:
             ax.set_yticks(range(len(g_vals)))
             ax.set_yticklabels([])
-        ax.set_title(title, fontsize=8.3)
+        ax.set_title(title, fontsize=8.1, pad=5)
         for gi in range(len(g_vals)):
             for si in range(len(snr_vals)):
                 v = int(round(mat[gi, si]))
