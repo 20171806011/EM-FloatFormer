@@ -83,6 +83,30 @@
       "entry_count": 9,
       "path": "research/stage21_realrf_archive/SHA256SUMS",
       "sha256": "c2d49e1db03a583afa33ec501a918745982e7cd65e8cb649187e4fc5c5b94a89"
+    },
+    {
+      "bytes": 1609,
+      "entry_count": 17,
+      "path": "research/stage22_host_1a/SHA256SUMS",
+      "sha256": "f07046747f3f96017267b3996f8da55903f3f4b7754187aa1086667c34f66172"
+    },
+    {
+      "bytes": 627,
+      "entry_count": 7,
+      "path": "research/stage22_host_1a_compact/SHA256SUMS",
+      "sha256": "1f898ef37b7f5c6132af8edbe033851b7a2151ada1ebab60f6a056952fb1e292"
+    },
+    {
+      "bytes": 1766,
+      "entry_count": 19,
+      "path": "research/stage22_phys_1b/SHA256SUMS",
+      "sha256": "4652d527489978e26f09e8f92b10db4b6276b5b6ee5e9de759b9bafa3735de50"
+    },
+    {
+      "bytes": 2734,
+      "entry_count": 27,
+      "path": "research/stage22_bcont_1c/SHA256SUMS",
+      "sha256": "6b616644991820e738b1701fe164c8f1ebb173fc179235f340f06fd54d706aa2"
     }
   ],
   "cloud_ci_runs": [
@@ -214,15 +238,17 @@
     "tf32_enabled": false
   },
   "git_baseline": {
-    "base_commit_full": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
-    "base_commit_short": "ea054e42",
+    "base_commit_full": "d0978363f3a9755cc5289c4159c57b900a7d14cf",
+    "base_commit_short": "d0978363",
     "historical_anchor_commit_full": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
     "historical_anchor_commit_short": "dad4d52c",
+    "lean_stage22_commit_full": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+    "lean_stage22_commit_short": "ea054e42",
     "source_branch": "research/stage10-obs-to-operator-v2",
     "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
-    "worktree_branch": "stage22/fix-evidence"
+    "worktree_branch": "stage22/wave4-closure"
   },
-  "schema_version": "stage22_baseline_manifest_v1",
+  "schema_version": "stage22_baseline_manifest_v2",
   "sdr_archive_corpus_lock": {
     "complex_entries_combined": 449680104,
     "complex_entries_cttc_complex64": 396034344,
@@ -240,5 +266,44 @@
       "pluto": "https://doi.org/10.17632/k72b4pnc5g.1"
     }
   },
-  "spec_id": "EMFF-S22-FLEET-E-LEDGER-V1"
+  "spec_id": "EMFF-S22-FLEET-E-LEDGER-V1",
+  "stage22_phase1_live_l4_receipts": {
+    "blind64_status_all_tracks": {
+      "stage22_bcont_1c": "SEALED_UNTOUCHED",
+      "stage22_host_1a": "SEALED_UNTOUCHED",
+      "stage22_phys_1b": "SEALED_UNTOUCHED"
+    },
+    "execution_commit": "bfcb035bbaa1aebb98a77f743728316d561a2fd8",
+    "gpu_release": {
+      "active_assignments_after_stop": 0,
+      "cu_balance_after_stop": 2430.99,
+      "stage22_phase1_total_cu_from_s20_baseline_2453_11": 22.12,
+      "stop_rc": 0
+    },
+    "hardware": {
+      "cuda": "13.0",
+      "dtype": "bfloat16",
+      "gpu_name": "NVIDIA L4",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "vram_gb": 22.034
+    },
+    "receipt_sha256_lf": {
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C1/c1_receipt.json": "a58771b2db19af414be6995daf943cc3df4e29cc5333e2322a7e0927e68aa5ba",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C2/c2_receipt.json": "bda11dc0ba8afa25d21301ba6e7053b380ccdcd932011bfd5b80465d2d7aaf62",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C3/c3_receipt.json": "0e45fb3262d82664753b40f8966052693bf2a8557366587adb26da3710c62fc2",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C4/c4_receipt.json": "45d39ae8e9573973f481b5acca737ef7e188536dd774a00d24544ddd17fcfe29",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C5/c5_receipt.json": "47908e54f63407b2bc1d00986c255c3ffc53eedc5edd7c96068617cdfb579e49",
+      "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json": "c4aac071338e1f56dd9cf8f087985a32c74d22514fc8ed1b044719cca7e19e53",
+      "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_bal.json": "389d76f1ae605c5959e8ca96db5ae526834010b1920257920894490a787dee23",
+      "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_raw.json": "3cb148178885bbf9a00ad07d58ed48a7a10eb3fb82a02bb140ff7d3bd2b4768e",
+      "research/stage22_bcont_1c/results/colab_bf16/gpu_release_receipt.json": "cfa62fd7b4241953d041022116bb0961b19d8cc23daf8ff33d56c0f34af53fa2",
+      "research/stage22_host_1a/results/colab_bf16/a_d0r_receipt.json": "6219e86e11089d60fee01559709674ae9f4b2f3135adc0cebb479d9deb917201",
+      "research/stage22_host_1a/results/colab_bf16/a_s1_receipt.json": "295ff0110e24686ed91d88067b12b11c3746d840878990d487d724cbfbc082dc",
+      "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json": "6ec00ca47ff3d45d162d3b1aa6b2603b0d5052de09787f66585dda0630fa708d",
+      "research/stage22_host_1a/results/colab_bf16/gpu_release_receipt.json": "cfa62fd7b4241953d041022116bb0961b19d8cc23daf8ff33d56c0f34af53fa2",
+      "research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json": "a4cde6c8dbd06f70620d4f76fd0c088c66ad5a0947348693676d0d65d3637534",
+      "research/stage22_phys_1b/results/colab_bf16/eval_1bt_s1_g4_snr0.json": "95bd99e5f2a275c5bace303cdaca308dbb4888f58c68ec05cb39b9f946eb66b1"
+    }
+  }
 }

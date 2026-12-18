@@ -1,7 +1,8 @@
 """Deterministic generator for the Stage 22 canonical evidence ledger and audit manifests.
 
-Reads archived repository JSONs (Stages 9A, 15, 16, 17, 18, 19, 20A/B, 20C, 21-O) and
-statically parses all repository ``.lean`` files (strictly without invoking ``lean``,
+Reads archived repository JSONs (Stages 9A, 15, 16, 17, 18, 19, 20A/B, 20C, 21-O, and
+Stage 22 Phase-1 live Colab L4 BF16 receipts under stage22_{host_1a,phys_1b,bcont_1c})
+and statically parses all repository ``.lean`` files (strictly without invoking ``lean``,
 ``lake``, or ``elan``) to emit:
   - ``research/stage22_evidence/evidence.jsonl``
   - ``research/stage22_evidence/BASELINE_MANIFEST.json``
@@ -32,6 +33,8 @@ try:
         FROZEN_HOST_REV_SHORT,
         HISTORICAL_ANCHOR_COMMIT,
         HISTORICAL_ANCHOR_COMMIT_FULL,
+        LEAN_STAGE22_COMMIT,
+        LEAN_STAGE22_COMMIT_FULL,
         REQUIRED_RECORD_FIELDS,
         SPEC_ID,
         VALID_STATUSES,
@@ -48,6 +51,8 @@ except ImportError:  # pragma: no cover - direct script execution fallback
         FROZEN_HOST_REV_SHORT,
         HISTORICAL_ANCHOR_COMMIT,
         HISTORICAL_ANCHOR_COMMIT_FULL,
+        LEAN_STAGE22_COMMIT,
+        LEAN_STAGE22_COMMIT_FULL,
         REQUIRED_RECORD_FIELDS,
         SPEC_ID,
         VALID_STATUSES,
@@ -247,9 +252,9 @@ def scan_formal_lean_files(repo_root: Path) -> dict[str, Any]:
             "scripts/ci/stage12_math_lean_audit.py",
             50314913121,
             155202368183,
-            BASE_COMMIT_FULL,
+            LEAN_STAGE22_COMMIT_FULL,
             50314913121,
-            BASE_COMMIT_FULL,
+            LEAN_STAGE22_COMMIT_FULL,
             ".github/workflows/stage22-cfo-nondeg-lean.yml",
             True,
             "VERIFIED_IN_CLOUD_CI",
@@ -781,6 +786,10 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
         "research/stage20_rcg_rnd/SHA256SUMS",
         "research/stage20_pairformer_cpu/SHA256SUMS",
         "research/stage21_realrf_archive/SHA256SUMS",
+        "research/stage22_host_1a/SHA256SUMS",
+        "research/stage22_host_1a_compact/SHA256SUMS",
+        "research/stage22_phys_1b/SHA256SUMS",
+        "research/stage22_bcont_1c/SHA256SUMS",
     ]
 
     pkg_roots: list[dict[str, Any]] = []
@@ -808,18 +817,52 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
     s19_b = loader.load_json("research/stage19_routec_bcont/results/colab_bf16/s19_track19b_diag.json")
     s20_sum = loader.load_json("research/stage20_rcg_rnd/results/colab_bf16/stage20_summary.json")
     s21 = loader.load_json("research/stage21_realrf_archive/results/stage21_o_results.json")
+    s22a_sum = loader.load_json("research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json")
+    s22b_sum = loader.load_json("research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json")
+    s22c_sum = loader.load_json("research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json")
+
+    stage22_live_receipts = [
+        "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json",
+        "research/stage22_host_1a/results/colab_bf16/a_s1_receipt.json",
+        "research/stage22_host_1a/results/colab_bf16/a_d0r_receipt.json",
+        "research/stage22_host_1a/results/colab_bf16/gpu_release_receipt.json",
+        "research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json",
+        "research/stage22_phys_1b/results/colab_bf16/eval_1bt_s1_g4_snr0.json",
+        "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json",
+        "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_raw.json",
+        "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_bal.json",
+        "research/stage22_bcont_1c/results/colab_bf16/arm_C1/c1_receipt.json",
+        "research/stage22_bcont_1c/results/colab_bf16/arm_C2/c2_receipt.json",
+        "research/stage22_bcont_1c/results/colab_bf16/arm_C3/c3_receipt.json",
+        "research/stage22_bcont_1c/results/colab_bf16/arm_C4/c4_receipt.json",
+        "research/stage22_bcont_1c/results/colab_bf16/arm_C5/c5_receipt.json",
+        "research/stage22_bcont_1c/results/colab_bf16/gpu_release_receipt.json",
+    ]
 
     return {
-        "schema_version": "stage22_baseline_manifest_v1",
+        "schema_version": "stage22_baseline_manifest_v2",
         "spec_id": SPEC_ID,
         "git_baseline": {
             "base_commit_short": BASE_COMMIT,
             "base_commit_full": BASE_COMMIT_FULL,
+            "lean_stage22_commit_short": LEAN_STAGE22_COMMIT,
+            "lean_stage22_commit_full": LEAN_STAGE22_COMMIT_FULL,
             "historical_anchor_commit_short": HISTORICAL_ANCHOR_COMMIT,
             "historical_anchor_commit_full": HISTORICAL_ANCHOR_COMMIT_FULL,
             "source_branch": "research/stage10-obs-to-operator-v2",
-            "worktree_branch": "stage22/fix-evidence",
+            "worktree_branch": "stage22/wave4-closure",
             "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+        },
+        "stage22_phase1_live_l4_receipts": {
+            "execution_commit": s22a_sum["execution_commit"],
+            "hardware": s22a_sum["hardware"],
+            "blind64_status_all_tracks": {
+                "stage22_host_1a": s22a_sum["blind64_status"],
+                "stage22_phys_1b": s22b_sum["blind64_status"],
+                "stage22_bcont_1c": s22c_sum["blind64_status"],
+            },
+            "gpu_release": s22a_sum["gpu_release"],
+            "receipt_sha256_lf": {rel: loader.sha256(rel) for rel in stage22_live_receipts},
         },
         "frozen_host": {
             "repo_id": FROZEN_HOST_REPO,
@@ -864,7 +907,7 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "job_id": 155202368183,
                 "workflow_name": "Stage 22B CFO Non-Identifiability & B2_NONDEG64 Lean 4.36.0 Verification",
                 "workflow_file": ".github/workflows/stage22-cfo-nondeg-lean.yml",
-                "head_sha": BASE_COMMIT_FULL,
+                "head_sha": LEAN_STAGE22_COMMIT_FULL,
                 "conclusion": "success",
                 "verification_tier": "VERIFIED_IN_CLOUD_CI",
                 "scope": "VERIFIED_IN_CLOUD_CI: Stage22_CFO_NonDeg.lean (5 public theorems + 57 private lemmas, 1,486 LOC), -DwarningAsError=true, strict 3-axiom whitelist",
@@ -1261,10 +1304,70 @@ def build_split_registry() -> dict[str, Any]:
             "reusable_in_stage22_confirmatory": True,
             "notes": "FRESH_SHIELDED_OTA_8_4_8_PENDING; BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS.",
         },
-        # Stage 22 NEW splits
+        # Stage 22 Phase-1 Live Colab L4 BF16 Splits & Round-2 PENDING Splits
+        {
+            "split_id": "stage22_a_s1_val40",
+            "stage": "Stage 22A Phase-1",
+            "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+            "role": "PHASE1_ATOMIC_WARMUP_VAL",
+            "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+            "n_units": 40,
+            "unit": "paired_atomic_probes_5x8",
+            "is_blind": False,
+            "reusable_in_stage22_confirmatory": False,
+            "notes": "Phase-1 live L4 BF16 A-S1 atomic warmup evaluation (3/40 strict pairs, SIGN 3/8, POWER_68=0/40, NULL_68=0/40, bypass=0.0, 1,012.6s).",
+        },
+        {
+            "split_id": "stage22_d0r_fit16",
+            "stage": "Stage 22A Phase-1",
+            "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+            "role": "PHASE1_REPAIRED_CAPACITY_GATE",
+            "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+            "n_units": 16,
+            "unit": "roots_x_3_panels",
+            "is_blind": False,
+            "reusable_in_stage22_confirmatory": False,
+            "notes": "Phase-1 live L4 BF16 A-D0R gate stopped with STOP_ADDRESS at step 256 (B1=16/16, B_ABST=16/16, B2-jump=14/16, B2-comp=9/16, FREE_10ID_exact=25/32, B/S/L|gold_A=32/32, ERR_A=7/32, bypass=0.0, 1,789.6s).",
+        },
+        {
+            "split_id": "stage22_1bt_s1_g4_snr0",
+            "stage": "Stage 22B Phase-1",
+            "domain_prefix": "EMFF_STAGE22_PHYS_1B_V1",
+            "role": "PHASE1_WEAK_HOST_PAIRED_EVAL",
+            "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+            "n_units": 1920,
+            "unit": "paired_queries_192_roots_x_2_conditions",
+            "is_blind": False,
+            "reusable_in_stage22_confirmatory": False,
+            "notes": "Phase-1 live L4 BF16 1B-T paired evaluation on frozen weak a_s1_final.pt host (pr_tables_differ_root=1.0, degraded pooled delta=-0.002083, p=0.917, POWER_68=0/4, NULL_68=0/4); empirically confirms Lean Theorem 5 in weak-host regime.",
+        },
+        {
+            "split_id": "stage22_bcont_early_probes",
+            "stage": "Stage 22C Phase-1",
+            "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+            "role": "PHASE1_FROZEN_EARLY_LAYER_PROBES",
+            "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+            "n_units": 1280,
+            "unit": "probe_rows_h0_to_h3",
+            "is_blind": False,
+            "reusable_in_stage22_confirmatory": False,
+            "notes": "Frozen Qwen3.5-4B h0..h3 linear probes comparing rnd_raw vs rnd_bal_strong (h3 can_sign=100%, z4_4way=90.1%-91.0%, phase_R2=0.861-0.879, cf_cosD 0.6544 -> 0.8822, row_identity_10way 0.9984 -> 0.9594).",
+        },
+        {
+            "split_id": "stage22_dev_gate64",
+            "stage": "Stage 22A/B Round-2",
+            "domain_prefix": "EMFF_STAGE22_V1",
+            "role": "ROUND2_DEV_GATE",
+            "lifecycle_status": "PENDING",
+            "n_units": 64,
+            "unit": "independent_dev_roots",
+            "is_blind": False,
+            "reusable_in_stage22_confirmatory": False,
+            "notes": "Round-2 A-S2 2-hop dev64 gate and 2-hop 1B-T frozen-host comparison (unexecuted; strictly PENDING).",
+        },
         {
             "split_id": "stage22_b2_nondeg64",
-            "stage": "Stage 22A",
+            "stage": "Stage 22A/C Round-2",
             "domain_prefix": "EMFF_STAGE22_V1",
             "role": "NEW_NONDEG_DIAGNOSTIC_GATE",
             "lifecycle_status": "PENDING",
@@ -1272,11 +1375,11 @@ def build_split_registry() -> dict[str, Any]:
             "unit": "independent_nondeg_roots",
             "is_blind": False,
             "reusable_in_stage22_confirmatory": False,
-            "notes": "New Stage 22 B2_NONDEG64 split eliminating single-edge parity shortcut; disjoint from Stages 15-20.",
+            "notes": "New Stage 22 B2_NONDEG64 split eliminating single-edge parity shortcut; disjoint from Stages 15-20; untouched Round-2 PENDING.",
         },
         {
             "split_id": "stage22_cf64",
-            "stage": "Stage 22A",
+            "stage": "Stage 22A Round-2",
             "domain_prefix": "EMFF_STAGE22_V1",
             "role": "NEW_COUNTERFACTUAL_GATE",
             "lifecycle_status": "PENDING",
@@ -1284,11 +1387,11 @@ def build_split_registry() -> dict[str, Any]:
             "unit": "independent_cf_roots",
             "is_blind": False,
             "reusable_in_stage22_confirmatory": False,
-            "notes": "New Stage 22 counterfactual intervention split paired with B2/nondeg evaluation.",
+            "notes": "New Stage 22 counterfactual intervention split paired with B2/nondeg evaluation; untouched Round-2 PENDING.",
         },
         {
             "split_id": "stage22_eng8_regression",
-            "stage": "Stage 22A",
+            "stage": "Stage 22A Round-2",
             "domain_prefix": "EMFF_STAGE22_V1",
             "role": "REGRESSION_ONLY_STRESS_SET",
             "lifecycle_status": "PENDING",
@@ -1296,35 +1399,35 @@ def build_split_registry() -> dict[str, Any]:
             "unit": "orthogonal_2x2_selective_roots",
             "is_blind": False,
             "reusable_in_stage22_confirmatory": False,
-            "notes": "ENG-8 selective invariance stress set explicitly designated regression-only (never standalone confirmatory power claim).",
+            "notes": "ENG-8 selective invariance stress set explicitly designated regression-only (never standalone confirmatory power claim); untouched Round-2 PENDING.",
         },
         {
             "split_id": "stage22_atomic_dev32",
-            "stage": "Stage 22C",
-            "domain_prefix": "EMFF_STAGE22_V1",
-            "role": "NEW_DEV_SPLIT",
-            "lifecycle_status": "PENDING",
+            "stage": "Stage 22C Phase-1",
+            "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+            "role": "PHASE1_DEV_SPLIT",
+            "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
             "n_units": 32,
             "unit": "paired_atomic_roots_4x8",
             "is_blind": False,
             "reusable_in_stage22_confirmatory": False,
-            "notes": "Fresh Stage 22C continuous-interface atomic development split; strictly disjoint from frozen stage20_atomic_val32 and stage22_atomic_confirm32.",
+            "notes": "Fresh Stage 22C continuous-interface atomic dev32 evaluated across Phase-1 Arms C1-C5 (5/32, 10/32, 12/32, 6/32, 5/32; dev_gate_passed=false across all 5 arms; strictly disjoint from stage20_atomic_val32).",
         },
         {
             "split_id": "stage22_atomic_confirm32",
-            "stage": "Stage 22C",
-            "domain_prefix": "EMFF_STAGE22_V1",
-            "role": "NEW_CONFIRMATORY_ATOMIC",
-            "lifecycle_status": "PENDING",
+            "stage": "Stage 22C Phase-1",
+            "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+            "role": "PHASE1_SUBTHRESHOLD_CONFIRM_EVAL",
+            "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
             "n_units": 32,
             "unit": "paired_atomic_roots_4x8",
-            "is_blind": True,
-            "reusable_in_stage22_confirmatory": True,
-            "notes": "Fresh one-shot confirmatory atomic split for Stage 22C; zero overlap with stage20_atomic_val32 or stage22_atomic_dev32.",
+            "is_blind": False,
+            "reusable_in_stage22_confirmatory": False,
+            "notes": "Evaluated in Phase-1 Arm C5 (10/32 strict paired: AXIS 5/8, PHASE 3/8, JUMP 1/8, SIGN 1/8; shuffle 6/32; POWER_68=0/32; NULL_68=0/32; dev_gate_passed=false). Now spent; any Round-2 continuous confirmatory test requires a newly minted disjoint split.",
         },
         {
             "split_id": "stage22_blind64",
-            "stage": "Stage 22A/B/C",
+            "stage": "Stage 22A/B/C Round-2",
             "domain_prefix": "EMFF_STAGE22_V1",
             "role": "SEALED_CONFIRMATORY_BLIND",
             "lifecycle_status": "SEALED_PENDING",
@@ -1332,7 +1435,7 @@ def build_split_registry() -> dict[str, Any]:
             "unit": "independent_sealed_roots",
             "is_blind": True,
             "reusable_in_stage22_confirmatory": True,
-            "notes": "Freshly minted Stage 22 HMAC-escrowed sealed blind64 split; strictly one-shot, zero overlap with Stages 15-20.",
+            "notes": "Freshly minted Stage 22 HMAC-escrowed sealed blind64 split; verified SEALED_UNTOUCHED in all 3 Phase-1 live L4 summaries; strictly one-shot, zero overlap with Stages 15-20.",
         },
     ]
 
@@ -2500,35 +2603,303 @@ def build_evidence_records(
     )
 
     # ------------------------------------------------------------------
-    # 10. Explicit PENDING Placeholders for All 10 Stage 22 Endpoints
+    # 10. Stage 22 Phase-1 Live Colab L4 BF16 Observed Endpoints (10 OBSERVED)
+    # ------------------------------------------------------------------
+    p_s22a_sum = "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json"
+    p_s22a_s1 = "research/stage22_host_1a/results/colab_bf16/a_s1_receipt.json"
+    p_s22a_d0r = "research/stage22_host_1a/results/colab_bf16/a_d0r_receipt.json"
+    p_s22a_gpu = "research/stage22_host_1a/results/colab_bf16/gpu_release_receipt.json"
+    p_s22b_sum = "research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json"
+    p_s22b_eval = "research/stage22_phys_1b/results/colab_bf16/eval_1bt_s1_g4_snr0.json"
+    p_s22c_sum = "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json"
+    p_s22c_pr_raw = "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_raw.json"
+    p_s22c_pr_bal = "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_bal.json"
+    p_s22c_gpu = "research/stage22_bcont_1c/results/colab_bf16/gpu_release_receipt.json"
+
+    s22a_sum = loader.load_json(p_s22a_sum)
+    s22a_s1 = loader.load_json(p_s22a_s1)
+    s22a_d0r = loader.load_json(p_s22a_d0r)
+    s22a_gpu = loader.load_json(p_s22a_gpu)
+    s22b_sum = loader.load_json(p_s22b_sum)
+    s22b_eval = loader.load_json(p_s22b_eval)
+    s22c_sum = loader.load_json(p_s22c_sum)
+    s22c_pr_raw = loader.load_json(p_s22c_pr_raw)
+    s22c_pr_bal = loader.load_json(p_s22c_pr_bal)
+    s22c_gpu = loader.load_json(p_s22c_gpu)
+
+    # Cryptographically verify archived_file_sha256 and blind64 seal across all 3 summaries
+    for base_dir_rel, summary_obj in (
+        ("research/stage22_host_1a/results/colab_bf16", s22a_sum),
+        ("research/stage22_phys_1b/results/colab_bf16", s22b_sum),
+        ("research/stage22_bcont_1c/results/colab_bf16", s22c_sum),
+    ):
+        if summary_obj.get("blind64_status") != "SEALED_UNTOUCHED":
+            raise ValueError(f"Expected blind64_status=SEALED_UNTOUCHED in {base_dir_rel}")
+        for child_rel, exp_sha in summary_obj["archived_file_sha256"].items():
+            full_rel = f"{base_dir_rel}/{child_rel}"
+            got_sha = loader.sha256(full_rel)
+            if got_sha != exp_sha:
+                raise ValueError(
+                    f"LF SHA-256 mismatch for {full_rel}: summary={exp_sha}, disk={got_sha}"
+                )
+
+    # 10.1 Stage22A_AS1
+    as1_audit = s22a_s1["val_anti_shortcut_audit"]
+    as1_full = as1_audit["full_pair_metrics"]
+    as1_sign = as1_full["by_flow"]["SIGN"]
+    add(
+        "Stage22A_AS1",
+        "OBSERVED",
+        p_s22a_s1,
+        "stage22_a_s1_val40",
+        "strict_pairs",
+        as1_full["strict_pair_count"],
+        as1_full["n_pairs"],
+        as1_full["strict_pair_acc"],
+        "strict_pair_pass_rate",
+        "Stage 22A Phase-1 live Colab L4 BF16 A-S1 atomic warmup (160 steps, 5 flows x 8 pairs)",
+        (
+            f"strict_pair={as1_full['strict_pair_count']}/{as1_full['n_pairs']} "
+            f"({as1_full['strict_pair_acc'] * 100.0:.1f}%, SIGN {as1_sign['strict_pair']}/{as1_sign['n']}, "
+            f"AXIS/JUMP/PHASE/SEL 0/8), POWER_68={as1_audit['POWER_68']['strict_pair_count']}/{as1_full['n_pairs']}, "
+            f"NULL_68={as1_audit['NULL_68']['strict_pair_count']}/{as1_full['n_pairs']}, "
+            f"bypass={as1_audit['deceptive_text_bypass']['max_abs_diff']:.1f}, "
+            f"wall={s22a_s1['wall_seconds']:.1f}s (status={s22a_s1['status']})."
+        ),
+    )
+
+    # 10.2 Stage22A_AD0R
+    d0r_256 = s22a_d0r["checks"]["256"]
+    d0r_fd = d0r_256["b2_comp_field_diagnostics_only"]
+    d0r_cnt = d0r_fd["counts"]
+    d0r_cls = d0r_fd["by_structural_class"]
+    d0r_err = d0r_fd["free_run_first_error_codes"]
+    err_bsl = sum(v for k, v in d0r_err.items() if k not in {"OK", "ERR_A"})
+    add(
+        "Stage22A_AD0R",
+        "OBSERVED",
+        p_s22a_d0r,
+        "stage22_d0r_fit16",
+        "strict_roots",
+        d0r_256["B2"]["comp_strict_roots"],
+        d0r_256["B2"]["n_roots"],
+        d0r_256["B2"]["comp_strict_roots"] / d0r_256["B2"]["n_roots"],
+        "b2_comp_strict_root_pass_rate",
+        "Stage 22A Phase-1 live Colab L4 BF16 A-D0R repaired capacity gate (256 steps, status=STOP_ADDRESS)",
+        (
+            f"status={s22a_d0r['status']}; B1={d0r_256['B1']['strict_roots']}/16 (100%), "
+            f"B_ABST={d0r_256['B_ABST']['strict_roots']}/16 (100%), "
+            f"B2-jump={d0r_256['B2']['jump_strict_roots']}/16 (87.5%), "
+            f"B2-comp={d0r_256['B2']['comp_strict_roots']}/16 (56.25% strict paired roots), "
+            f"FREE_10ID_exact={d0r_cnt['FREE_10ID_exact']}/32 ({d0r_fd['FREE_10ID_exact'] * 100.0:.3f}%), "
+            f"four_distinct={d0r_cls['four_distinct']['free_exact']}/{d0r_cls['four_distinct']['n']} (75%), "
+            f"shared_node={d0r_cls['shared_node']['free_exact']}/{d0r_cls['shared_node']['n']} (81.25%), "
+            f"B/S/L|gold_A={d0r_cnt['B_exact_given_gold_A']}/32 (100%), "
+            f"ERR_A={d0r_err.get('ERR_A', 0)}/32, ERR_B/S/L={err_bsl}, "
+            f"bypass={s22a_d0r['deceptive_text_bypass']['max_abs_diff']:.1f}, "
+            f"wall={s22a_d0r['wall_seconds']:.1f}s."
+        ),
+    )
+
+    # 10.3 Stage22B_1BT_S1_WEAK_HOST
+    e1b_clean_q = s22b_eval["clean"]["pooled"]["frontends"]["T_B0_PHYS"]["n_queries_pooled"]
+    e1b_deg_q = s22b_eval["degraded"]["pooled"]["frontends"]["T_B0_PHYS"]["n_queries_pooled"]
+    e1b_total_q = e1b_clean_q + e1b_deg_q
+    e1b_deg_paired = s22b_eval["degraded"]["pooled"]["paired"]["EM2_vs_B0_PHYS"]
+    e1b_deg_p = e1b_deg_paired["exact_mcnemar_query_strict"]["exact_mcnemar_p"]
+    e1b_ctrl_max_pow = max(
+        s22b_eval[cond]["controls"][pnl]["power_68"][fe]["strict_pass"]
+        for cond in ("clean", "degraded")
+        for pnl in ("AB", "B1", "B2_JUMP")
+        for fe in ("T_B0_PHYS", "T_EM2")
+    )
+    e1b_ctrl_max_null = max(
+        s22b_eval[cond]["controls"][pnl]["null_68"][fe]["strict_pass"]
+        for cond in ("clean", "degraded")
+        for pnl in ("AB", "B1", "B2_JUMP")
+        for fe in ("T_B0_PHYS", "T_EM2")
+    )
+    add(
+        "Stage22B_1BT_S1_WEAK_HOST",
+        "OBSERVED",
+        p_s22b_eval,
+        "stage22_1bt_s1_g4_snr0",
+        "paired_queries",
+        None,
+        e1b_total_q,
+        e1b_deg_paired["delta_phys_query_strict"],
+        "pooled_delta_phys_degraded_query",
+        "Stage 22B Phase-1 live Colab L4 BF16 1B-T paired eval on weak a_s1_final.pt host (g=4.0, SNR=0 dB)",
+        (
+            f"{e1b_total_q:,} paired queries ({e1b_clean_q} clean + {e1b_deg_q} degraded across 192 roots), "
+            f"wall={s22b_eval['wall_seconds']:.1f}s, "
+            f"pr_tables_differ_root={e1b_deg_paired['pr_tables_differ_root']:.1f}, "
+            f"pooled_delta_phys_degraded_query={e1b_deg_paired['delta_phys_query_strict']:.6f} "
+            f"(381/960 vs 383/960, exact McNemar p={e1b_deg_p:.3f} [{e1b_deg_p:.6f}]), "
+            f"POWER_68={e1b_ctrl_max_pow}/4, NULL_68={e1b_ctrl_max_null}/4; "
+            "weak-host empirical confirmation of Lean Theorem 5 (deterministic_frontend_host_bound); "
+            "full 2-hop 1B-T awaits Round-2 A-S2 host."
+        ),
+    )
+
+    # 10.4 Stage22C_FROZEN_EARLY_PROBES
+    pr_raw_h3 = s22c_pr_raw["probes"]["layers"]["h3"]
+    pr_bal_h3 = s22c_pr_bal["probes"]["layers"]["h3"]
+    z4_h1_h3 = [
+        pr_obj["probes"]["layers"][ln]["phase_class"]["pair_row_z4_4way"]["test_acc"]
+        for pr_obj in (s22c_pr_raw, s22c_pr_bal)
+        for ln in ("h1", "h2", "h3")
+    ]
+    r2_h1_h3 = [
+        pr_obj["probes"]["layers"][ln]["atomic_physical_state"]["continuous_phase_4d_reg"]["test_r2"]
+        for pr_obj in (s22c_pr_raw, s22c_pr_bal)
+        for ln in ("h1", "h2", "h3")
+    ]
+    raw_cosd = pr_raw_h3["counterfactual_flip"]["test_cf_target_cos_dist_mean"]
+    bal_cosd = pr_bal_h3["counterfactual_flip"]["test_cf_target_cos_dist_mean"]
+    raw_row10 = pr_raw_h3["slot"]["row_identity_10way"]["test_acc"]
+    bal_row10 = pr_bal_h3["slot"]["row_identity_10way"]["test_acc"]
+    add(
+        "Stage22C_FROZEN_EARLY_PROBES",
+        "OBSERVED",
+        p_s22c_sum,
+        "stage22_bcont_early_probes",
+        "cosine_distance",
+        None,
+        pr_bal_h3["slot"]["row_identity_10way"]["n_test"],
+        bal_cosd,
+        "h3_rnd_bal_strong_cf_target_cos_dist_mean",
+        "Stage 22C Phase-1 frozen Qwen3.5-4B early-layer (h0-h3) probes: rnd_raw vs rnd_bal_strong",
+        (
+            f"h3 can_sign={pr_bal_h3['directed_edge']['canonical_pair_sign_2way']['test_acc'] * 100.0:.0f}% "
+            f"(32/32 both variants), z4_4way={min(z4_h1_h3) * 100.0:.1f}-{max(z4_h1_h3) * 100.0:.1f}% "
+            f"(h3 raw {pr_raw_h3['phase_class']['pair_row_z4_4way']['test_acc'] * 100.0:.1f}%, "
+            f"bal {pr_bal_h3['phase_class']['pair_row_z4_4way']['test_acc'] * 100.0:.1f}%), "
+            f"phase_R2={min(r2_h1_h3):.3f}-{max(r2_h1_h3):.3f} "
+            f"(h3 raw {pr_raw_h3['atomic_physical_state']['continuous_phase_4d_reg']['test_r2']:.4f} -> "
+            f"bal {pr_bal_h3['atomic_physical_state']['continuous_phase_4d_reg']['test_r2']:.4f}), "
+            f"h3 cf_cosD {raw_cosd:.4f} -> {bal_cosd:.4f}, "
+            f"h3 row_identity_10way {raw_row10:.4f} -> {bal_row10:.4f}."
+        ),
+    )
+
+    # 10.5 - 10.9 Stage22C_C1 .. Stage22C_C5
+    c_arm_specs = [
+        ("Stage22C_C1", "C1", "research/stage22_bcont_1c/results/colab_bf16/arm_C1/c1_receipt.json", "rnd_raw 256x2"),
+        ("Stage22C_C2", "C2", "research/stage22_bcont_1c/results/colab_bf16/arm_C2/c2_receipt.json", "rnd_bal_strong 256x2"),
+        ("Stage22C_C3", "C3", "research/stage22_bcont_1c/results/colab_bf16/arm_C3/c3_receipt.json", "rnd_bal_strong train_256 512 steps"),
+        ("Stage22C_C4", "C4", "research/stage22_bcont_1c/results/colab_bf16/arm_C4/c4_receipt.json", "rnd_bal_strong train_512 512 steps"),
+        ("Stage22C_C5", "C5", "research/stage22_bcont_1c/results/colab_bf16/arm_C5/c5_receipt.json", "960-param 3a-residual-orthogonal 256x2"),
+    ]
+    for cid, arm_key, p_arm, arm_label in c_arm_specs:
+        rc = loader.load_json(p_arm)
+        dev = rc["atomic_dev32_suite"]
+        full = dev["full"]
+        shuf = dev["matched_signal_shuffle"]
+        alias = dev["alias_equivariance"]
+        s20b_h = rc["s20b_historical_atomic_val32"]
+        cls_p = full["per_class_pass"]
+        ld_full = full["gold_logit_delta"]
+        ld_shuf = shuf["gold_logit_delta"]
+        ld_cls = full["gold_logit_delta_by_class"]
+        w_norm = rc["train_summary"]["final_step_record"].get("frontend_w_frobenius_norm", 0.0)
+
+        extra = ""
+        if arm_key == "C2":
+            drop_ratio = ld_full / ld_shuf
+            extra = f" (logit_delta {ld_full:+.3f} -> {ld_shuf:+.3f}, {drop_ratio:.1f}x drop)"
+        elif arm_key == "C3":
+            extra = (
+                f", logit_delta={ld_full:+.3f} "
+                f"(AXIS {ld_cls['AXIS']:+.2f}, JUMP {ld_cls['JUMP']:+.2f}, "
+                f"PHASE {ld_cls['PHASE']:+.3f}, SIGN {ld_cls['SIGN']:+.3f})"
+            )
+        elif arm_key == "C4":
+            extra = f", logit_delta={ld_full:+.3f} (shuffle {ld_shuf:+.3f})"
+        elif arm_key == "C5":
+            c32 = rc["atomic_confirm32_suite"]
+            c32_cls = c32["full"]["per_class_pass"]
+            alias_phase_ld = alias["gold_logit_delta_by_class"]["PHASE"]
+            extra = (
+                f", ||W||_F={w_norm:.4f}, PHASE logit_delta={ld_cls['PHASE']:+.3f} "
+                f"(alias {alias_phase_ld:+.3f}), "
+                f"confirm32={c32['full']['strict_pass']}/32 "
+                f"(AXIS {c32_cls['AXIS']}/8, PHASE {c32_cls['PHASE']}/8, "
+                f"JUMP {c32_cls['JUMP']}/8, SIGN {c32_cls['SIGN']}/8, "
+                f"shuffle {c32['matched_signal_shuffle']['strict_pass']}/32)"
+            )
+        else:
+            extra = f", logit_delta={ld_full:+.3f} (shuffle {ld_shuf:+.3f})"
+
+        add(
+            cid,
+            "OBSERVED",
+            p_arm,
+            "stage22_atomic_dev32",
+            "strict_paired_roots",
+            full["strict_pass"],
+            full["n_roots"],
+            full["strict_pair_acc"],
+            "dev32_strict_paired_pass_rate",
+            f"Stage 22C Phase-1 live Colab L4 BF16 Arm {arm_key} ({arm_label})",
+            (
+                f"dev32={full['strict_pass']}/32 (AXIS {cls_p['AXIS']}/8, JUMP {cls_p['JUMP']}/8, "
+                f"PHASE {cls_p['PHASE']}/8, SIGN {cls_p['SIGN']}/8), "
+                f"shuffle={shuf['strict_pass']}/32, alias={alias['strict_pass']}/32, "
+                f"s20b={s20b_h['strict_pass']}/32{extra}, "
+                f"POWER_68={dev['power_68']['strict_pass']}/32, "
+                f"NULL_68={dev['null_68']['strict_pass']}/32, "
+                f"bypass={dev['bypass']['max_abs_diff']:.1f}, "
+                f"dev_gate_passed={str(rc['dev_gate_passed']).lower()}, wall={rc['wall_seconds']:.1f}s."
+            ),
+        )
+
+    # 10.10 Stage22_PHASE1_COLAB_L4_CU
+    if s22a_gpu != s22c_gpu:
+        raise ValueError("Host-1A and BCont-1C gpu_release_receipt.json diverged")
+    gpu_rel = s22a_sum["gpu_release"]
+    add(
+        "Stage22_PHASE1_COLAB_L4_CU",
+        "OBSERVED",
+        p_s22a_sum,
+        "stage22_phase1_session_accounting",
+        "compute_units",
+        None,
+        None,
+        gpu_rel["stage22_phase1_total_cu_from_s20_baseline_2453_11"],
+        "stage22_phase1_total_cu_spent",
+        "Stage 22 Phase-1 live Colab L4 BF16 CU ledger (2453.11 -> 2430.99 CU, verified stop)",
+        (
+            f"Colab L4 CU balance 2453.11 (Stage 20 end) -> {gpu_rel['cu_balance_after_stop']:.2f} CU "
+            f"= {gpu_rel['stage22_phase1_total_cu_from_s20_baseline_2453_11']:.2f} CU total Phase-1 "
+            f"(14.34 CU v3 total; final session receipt cu_start={s22a_gpu['cu_start']:.2f} -> "
+            f"cu_end={s22a_gpu['cu_end']:.2f}, cu_delta={s22a_gpu['cu_delta']:.2f} CU, "
+            f"stop_rc={gpu_rel['stop_rc']}, Active assignments: {gpu_rel['active_assignments_after_stop']}, "
+            "Usage rate: 0.00/hr)."
+        ),
+    )
+
+    # ------------------------------------------------------------------
+    # 11. Strict PENDING Placeholders for All 7 Unexecuted Stage 22 Round-2 & Sealed Endpoints
     # ------------------------------------------------------------------
     pending_specs = [
         (
-            "Stage22A_D0R",
-            "stage22_d0r_fit16",
-            "strict_roots",
-            16,
-            "d0r_repaired_capacity_gate_strict_pass_rate",
-            "Stage 22A Fleet-A repaired D0-R capacity gate (B-Struct staged S1->S2 / teacher-forced SUM)",
-            "PENDING execution on Stage 22A GPU track; zero observed data.",
-        ),
-        (
-            "Stage22A_B2_COMP",
+            "Stage22A_AS2_DEV64",
             "stage22_dev_gate64",
             "strict_roots",
             64,
-            "b2_comp_2hop_strict_pass_rate",
-            "Stage 22A Fleet-A 2-hop modular phase composition gate (B2-comp)",
-            "PENDING execution; supersedes Stage 19A 3/64 (Attn) and 4/64 (AttnMLP) bottleneck.",
+            "as2_dev64_2hop_strict_pass_rate",
+            "Stage 22A Round-2 A-S2 2-hop dev64 gate (post-STOP_ADDRESS addressing fix / compact63)",
+            "PENDING Round-2 GPU execution; Phase-1 A-D0R halted with STOP_ADDRESS at 9/16 strict roots (25/32 FREE_10ID_exact, ERR_A=7/32).",
         ),
         (
-            "Stage22A_NONDEG64",
+            "Stage22A_B2_NONDEG64",
             "stage22_b2_nondeg64",
             "strict_roots",
             64,
             "b2_nondeg64_strict_pass_rate",
-            "Stage 22A Fleet-A new non-degenerate 4-slot composition split (zero edge 0->3 parity leak)",
-            "PENDING execution; fresh Stage 22 split disjoint from Stages 15-20.",
+            "Stage 22A Round-2 non-degenerate 4-slot composition split (zero edge 0->3 parity leak)",
+            "PENDING Round-2 GPU execution; fresh Stage 22 split disjoint from Stages 15-20.",
         ),
         (
             "Stage22A_CF64",
@@ -2536,8 +2907,8 @@ def build_evidence_records(
             "strict_roots",
             64,
             "cf64_counterfactual_strict_pass_rate",
-            "Stage 22A Fleet-A counterfactual intervention gate (CF64)",
-            "PENDING execution; paired counterfactual intervention veto.",
+            "Stage 22A Round-2 paired counterfactual intervention veto gate (CF64)",
+            "PENDING Round-2 GPU execution; untouched in Phase-1.",
         ),
         (
             "Stage22A_ENG8",
@@ -2545,44 +2916,17 @@ def build_evidence_records(
             "strict_roots",
             8,
             "eng8_regression_stress_strict_rate",
-            "Stage 22A Fleet-A ENG-8 selective 2x2 invariance regression-only stress set",
-            "PENDING execution; explicitly classified regression-only stress set (not standalone inferential primary).",
+            "Stage 22A Round-2 ENG-8 selective 2x2 invariance regression-only stress set",
+            "PENDING Round-2 GPU execution; explicitly classified regression-only stress set (never standalone inferential primary).",
         ),
         (
-            "Stage22A_BLIND64",
-            "stage22_blind64",
+            "Stage22B_1BT_2HOP_FROZEN_HOST",
+            "stage22_dev_gate64",
             "strict_roots",
             64,
-            "sealed_blind64_strict_pass_rate",
-            "Stage 22A Fleet-A one-shot sealed blind64 confirmatory evaluation",
-            "PENDING execution; sealed HMAC keys strictly withheld until all pre-gates pass.",
-        ),
-        (
-            "Stage22B_PHYS_HOST",
-            "stage22_blind64",
-            "strict_roots",
-            64,
-            "em2_physical_operator_to_host_strict_pass_rate",
-            "Stage 22B Fleet-B Stage 20C EM2/MF physical operator coupled to frozen/adapted Qwen3.5-4B host",
-            "PENDING execution; bridges C_READY CPU physical operator to end-to-end host inference.",
-        ),
-        (
-            "Stage22C_C1_C2",
-            "stage22_atomic_dev32",
-            "strict_paired_roots",
-            32,
-            "continuous_c1_c2_atomic_dev32_pass_rate",
-            "Stage 22C Fleet-C continuous interface C1/C2 development gate on fresh atomic_dev32",
-            "PENDING execution; strictly disjoint from frozen historical stage20_atomic_val32.",
-        ),
-        (
-            "Stage22C_ATOMIC_CONFIRM",
-            "stage22_atomic_confirm32",
-            "strict_paired_roots",
-            32,
-            "continuous_atomic_confirm32_pass_rate",
-            "Stage 22C Fleet-C one-shot confirmatory atomic decoding on fresh atomic_confirm32",
-            "PENDING execution; zero overlap with stage20_atomic_val32 or stage22_atomic_dev32.",
+            "em2_vs_b0_2hop_frozen_host_strict_pass_rate",
+            "Stage 22B Round-2 1B-T 2-hop EM2/MF vs B0_phys comparison on converged Round-2 A-S2 host",
+            "PENDING Round-2 GPU execution; Phase-1 evaluated only weak a_s1_final.pt host (0/192 strict roots, confirming Lean Theorem 5).",
         ),
         (
             "Stage22C_COMPOSITION",
@@ -2590,8 +2934,17 @@ def build_evidence_records(
             "strict_roots",
             64,
             "continuous_interface_composition_pass_rate",
-            "Stage 22C Fleet-C continuous interface multi-hop composition evaluation",
-            "PENDING execution; gated behind Stage22C_ATOMIC_CONFIRM.",
+            "Stage 22C Round-2 continuous-interface multi-hop composition evaluation",
+            "PENDING Round-2 GPU execution; gated behind continuous atomic decoding surpassing threshold (Phase-1 C1-C5 all dev_gate_passed=false).",
+        ),
+        (
+            "Stage22_BLIND64",
+            "stage22_blind64",
+            "strict_roots",
+            64,
+            "sealed_blind64_strict_pass_rate",
+            "Stage 22 Round-2 one-shot HMAC-escrowed sealed blind64 confirmatory evaluation",
+            "PENDING Round-2 GPU execution; verified SEALED_UNTOUCHED in all 3 Phase-1 live L4 summaries.",
         ),
     ]
     for cid, split, unit, denom, metric, scope, notes in pending_specs:
@@ -2717,6 +3070,89 @@ def render_historical_evidence_markdown_tables(records: list[dict[str, Any]]) ->
 
 PAPER_BEGIN_MARKER = "<!-- BEGIN AUTO-GENERATED EVIDENCE TABLES -->"
 PAPER_END_MARKER = "<!-- END AUTO-GENERATED EVIDENCE TABLES -->"
+STAGE22_P1_BEGIN_MARKER = "<!-- BEGIN AUTO-GENERATED STAGE22 PHASE1 TABLE -->"
+STAGE22_P1_END_MARKER = "<!-- END AUTO-GENERATED STAGE22 PHASE1 TABLE -->"
+
+
+def render_stage22_phase1_markdown_table(records: list[dict[str, Any]]) -> str:
+    """Auto-generate Stage 22 Phase-1 Live Colab L4 BF16 table strictly from evidence.jsonl."""
+    by_id = {r["claim_id"]: r for r in records}
+
+    def _row(cid: str, arm: str, summary_val: str, controls: str) -> str:
+        r = by_id[cid]
+        sha12 = (r["source_sha256"] or "null")[:12]
+        return (
+            f"| `{cid}` | {arm} | `{r['split']}` | {summary_val} | {controls} "
+            f"| `{r['status']}` | `{sha12}` |"
+        )
+
+    lines = [
+        "### Table S22-P1 — Stage 22 Phase-1 Live Colab L4 BF16 Outcomes (Auto-Generated from `evidence.jsonl`)",
+        "",
+        "| Claim ID | Track / Arm | Split | Verified Live L4 BF16 Outcome | Negative Controls / Bypass | Status | Source SHA-256 (12) |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        _row(
+            "Stage22A_AS1",
+            "22A · A-S1 atomic warmup (`160` steps)",
+            "`3/40` strict pairs (`7.5%`; `SIGN 3/8`, others `0/8`), `1,012.6s`",
+            "`POWER_68 = 0/40`, `NULL_68 = 0/40`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22A_AD0R",
+            "22A · A-D0R repaired capacity (`256` steps, `STOP_ADDRESS`)",
+            "`B1 16/16`, `B_ABST 16/16`, `B2-jump 14/16`, `B2-comp 9/16` (`56.25%`), `FREE_10ID 25/32` (`78.125%`: `4-dist 12/16`, `shared 13/16`), `B/S/L|gold_A = 32/32`, `ERR_A = 7/32`, `1,789.6s`",
+            "`ERR_B/S/L = 0`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22B_1BT_S1_WEAK_HOST",
+            "22B · 1B-T weak `a_s1` host (`g=4, SNR=0 dB`)",
+            "`1,920` paired queries (`2,747.4s`), `pr_tables_differ_root = 1.0`, `pooled_delta_phys_degraded_query = -0.002083` (`p = 0.917`), `0/192` strict roots (confirms Lean Thm 5 in weak-host regime)",
+            "`POWER_68 = 0/4`, `NULL_68 = 0/4`",
+        ),
+        _row(
+            "Stage22C_FROZEN_EARLY_PROBES",
+            "22C · Frozen early-layer probes (`h0`–`h3`)",
+            "`h3 can_sign = 100%`, `z4_4way = 90.1–91.0%`, `phase_R2 = 0.861–0.879`, `cf_cosD 0.6544 -> 0.8822`, `row_identity_10way 0.9984 -> 0.9594`",
+            "Frozen host (`0` trainable params)",
+        ),
+        _row(
+            "Stage22C_C1",
+            "22C · Arm C1 (`rnd_raw 256x2`)",
+            "`dev32 = 5/32`, `shuffle = 4/32`, `alias = 6/32`, `s20b = 6/32`, `logit_delta = +2.598`",
+            "`POWER_68 = 0/32`, `NULL_68 = 0/32`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22C_C2",
+            "22C · Arm C2 (`rnd_bal_strong 256x2`)",
+            "`dev32 = 10/32` (`AXIS 3, JUMP 3, PHASE 3, SIGN 1`), `shuffle = 4/32` (`logit_delta +2.674 -> +0.164`, `16.3x` drop), `alias = 10/32`, `s20b = 6/32`",
+            "`POWER_68 = 0/32`, `NULL_68 = 0/32`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22C_C3",
+            "22C · Arm C3 (`rnd_bal_strong train_256 512` steps)",
+            "`dev32 = 12/32` (`AXIS 5/8, JUMP 4/8, SIGN 3/8, PHASE 0/8`), `shuffle = 5/32`, `alias = 10/32`, `s20b = 8/32`, `logit_delta = +5.251` (`AXIS +11.13, JUMP +9.32, PHASE +0.539`)",
+            "`POWER_68 = 0/32`, `NULL_68 = 0/32`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22C_C4",
+            "22C · Arm C4 (`rnd_bal_strong train_512 512` steps)",
+            "`dev32 = 6/32`, `shuffle = 6/32`, `alias = 8/32`, `s20b = 4/32`, `logit_delta = +3.383` (shuffle `+0.602`)",
+            "`POWER_68 = 0/32`, `NULL_68 = 0/32`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22C_C5",
+            "22C · Arm C5 (`960`-param `3a-orth 256x2`, `||W||_F = 0.0273`)",
+            "`dev32 = 5/32` (`shuffle = 1/32`, `PHASE logit_delta = +0.383`, alias `+0.453`), `confirm32 = 10/32` (`AXIS 5/8, PHASE 3/8`, shuffle `6/32`), `s20b = 4/32`",
+            "`POWER_68 = 0/32`, `NULL_68 = 0/32`, `bypass = 0.0`",
+        ),
+        _row(
+            "Stage22_PHASE1_COLAB_L4_CU",
+            "Phase-1 Total Colab L4 CU Ledger",
+            "`2453.11 -> 2430.99 CU` (`22.12 CU` total Phase-1; `14.34 CU` v3; final stop receipt `10.01 CU`)",
+            "`Active assignments: 0`, `0.00/hr`, `blind64 = SEALED_UNTOUCHED`",
+        ),
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def sync_paper_skeleton_tables(repo_root: Path, records: list[dict[str, Any]]) -> Path:
@@ -2728,6 +3164,14 @@ def sync_paper_skeleton_tables(repo_root: Path, records: list[dict[str, Any]]) -
     _, after = rest.split(PAPER_END_MARKER, 1)
     tables_md = render_historical_evidence_markdown_tables(records).rstrip("\n")
     updated = f"{before}{PAPER_BEGIN_MARKER}\n{tables_md}\n{PAPER_END_MARKER}{after}"
+
+    if STAGE22_P1_BEGIN_MARKER not in updated or STAGE22_P1_END_MARKER not in updated:
+        raise ValueError(f"Auto-generated Stage 22 Phase-1 markers missing in {paper_path}")
+    p1_before, p1_rest = updated.split(STAGE22_P1_BEGIN_MARKER, 1)
+    _, p1_after = p1_rest.split(STAGE22_P1_END_MARKER, 1)
+    p1_md = render_stage22_phase1_markdown_table(records).rstrip("\n")
+    updated = f"{p1_before}{STAGE22_P1_BEGIN_MARKER}\n{p1_md}\n{STAGE22_P1_END_MARKER}{p1_after}"
+
     write_lf_utf8(paper_path, updated)
     return paper_path
 
@@ -2768,6 +3212,14 @@ def generate_all(
         expected_tables = render_historical_evidence_markdown_tables(records).strip()
         if extracted != expected_tables:
             raise RuntimeError("EM_FLOATFORMER_MAIN_PAPER_SKELETON.md auto-generated tables are out of sync")
+        p1_extracted = (
+            paper_text.split(STAGE22_P1_BEGIN_MARKER, 1)[1]
+            .split(STAGE22_P1_END_MARKER, 1)[0]
+            .strip()
+        )
+        expected_p1 = render_stage22_phase1_markdown_table(records).strip()
+        if p1_extracted != expected_p1:
+            raise RuntimeError("EM_FLOATFORMER_MAIN_PAPER_SKELETON.md Stage 22 Phase-1 table is out of sync")
     else:
         for path, text in expected_outputs.items():
             write_lf_utf8(path, text)

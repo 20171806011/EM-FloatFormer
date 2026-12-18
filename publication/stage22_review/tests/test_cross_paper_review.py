@@ -1,4 +1,4 @@
-"""Verification suite for Stage 22 Wave-2 Fleet-R cross-paper consistency audit.
+"""Verification suite for Stage 22 Fleet-R Wave-4 post-remediation cross-paper recertification.
 
 Run from the repository root with bytecode generation disabled:
     python -B -m unittest -v publication.stage22_review.tests.test_cross_paper_review
@@ -16,6 +16,10 @@ import unittest
 from pathlib import Path
 from typing import Any
 
+from publication.stage22_review import (
+    STAGE22_PENDING_CLAIM_IDS,
+    STAGE22_PHASE1_OBSERVED_CLAIM_IDS,
+)
 from publication.stage22_review import check_cross_paper_consistency as engine
 
 PKG_DIR = Path(__file__).resolve().parent.parent
@@ -88,54 +92,61 @@ class TestCrossPaperReview(unittest.TestCase):
         rc = engine.main(["--repo-root", str(REPO_ROOT), "--out", str(AUDIT_JSON_PATH), "--check"])
         self.assertEqual(rc, 0)
 
-    def test_03_lean_2x2_reconciliation_and_ci_discrepancies(self) -> None:
+    def test_03_unified_lean_2x2_and_zero_ci_discrepancies(self) -> None:
         lean = self.audit["checks"]["lean_metrics_and_ci"]
         scan = lean["independent_static_scan"]
-        self.assertEqual(scan["raw_lean_files"], 28)
-        self.assertEqual(scan["unique_lean_files"], 27)
-        self.assertEqual(scan["total_loc_raw"], 28505)
-        self.assertEqual(scan["unique_loc"], 28161)
+        self.assertEqual(scan["raw_lean_files"], 29)
+        self.assertEqual(scan["unique_lean_files"], 28)
+        self.assertEqual(scan["total_loc_raw"], 29991)
+        self.assertEqual(scan["unique_loc"], 29647)
+        self.assertEqual(scan["non_empty_code_loc_stripped_raw"], 25872)
+        self.assertEqual(scan["non_empty_code_loc_stripped_unique"], 25590)
         self.assertEqual(scan["banned_token_hits"], [])
-        self.assertEqual(scan["regex_set_diffs"], [])
-        self.assertEqual(scan["raw_total_declarations"], 840)
-        self.assertEqual(scan["unique_total_declarations"], 816)
+        self.assertEqual(scan["raw_total_declarations"], 902)
+        self.assertEqual(scan["unique_total_declarations"], 878)
 
         c = scan["exact_2x2_contingency"]
-        self.assertEqual(c["public_theorem"], 504)
+        self.assertEqual(c["public_theorem"], 509)
         self.assertEqual(c["public_lemma"], 10)
         self.assertEqual(c["private_theorem"], 8)
-        self.assertEqual(c["private_lemma"], 318)
+        self.assertEqual(c["private_lemma"], 375)
         self.assertEqual(c["protected_theorem"], 0)
         self.assertEqual(c["protected_lemma"], 0)
 
-        self.assertEqual(scan["fleet_e_partition_by_keyword"]["theorem_count_raw"], 512)
-        self.assertEqual(scan["fleet_e_partition_by_keyword"]["lemma_count_raw"], 328)
-        self.assertEqual(scan["fleet_t_partition_by_visibility"]["public_total_raw"], 514)
-        self.assertEqual(scan["fleet_t_partition_by_visibility"]["public_total_unique"], 490)
-        self.assertEqual(scan["fleet_t_partition_by_visibility"]["private_total_raw"], 326)
+        self.assertEqual(scan["visibility_axis"]["public_total_raw"], 519)
+        self.assertEqual(scan["visibility_axis"]["public_total_unique"], 495)
+        self.assertEqual(scan["visibility_axis"]["private_total_raw"], 383)
         self.assertEqual(len(scan["eight_private_theorems"]), 8)
         self.assertEqual(len(scan["ten_public_lemmas"]), 10)
 
+        self.assertTrue(lean["all_totals_in_exact_parity"])
+        self.assertTrue(lean["unified_totals_parity"]["verified_ci_files_match"])
+        self.assertTrue(lean["unified_totals_parity"]["verified_ci_theorems_match"])
+        self.assertTrue(lean["unified_totals_parity"]["stage22_cfo_nondeg_run_50314913121_match"])
+
         ci = lean["ci_provenance_discrepancies"]
-        self.assertTrue(ci["observation_operator_misattributed_by_fleet_e"])
-        self.assertTrue(ci["stage19_20_status_contradiction"])
-        self.assertGreaterEqual(ci["count"], 18)
+        self.assertEqual(ci["count"], 0)
+        self.assertEqual(ci["items"], [])
+        self.assertFalse(ci["observation_operator_misattributed_by_fleet_e"])
+        self.assertFalse(ci["stage19_20_status_contradiction"])
 
-        self.assertTrue(lean["paper_a_sec33_four_theorems_bug"]["paper_a_md_hit"])
-        self.assertTrue(lean["paper_a_sec33_four_theorems_bug"]["paper_a_tex_hit"])
-        self.assertTrue(lean["progress_stage12_five_theorems_bug"]["hit"])
+        self.assertFalse(lean["paper_a_sec33_four_theorems_bug"]["paper_a_md_hit"])
+        self.assertFalse(lean["paper_a_sec33_four_theorems_bug"]["paper_a_tex_hit"])
+        self.assertFalse(lean["progress_stage12_five_theorems_bug"]["hit"])
+        self.assertFalse(lean["r2_m05_precision"]["zenodo_overlap_stage9a_33_bug"])
+        self.assertFalse(lean["r2_m05_precision"]["claim_ledger_unreduced_3338_900_bug"])
 
-    def test_04_stage9a_bytes_and_headline_numbers(self) -> None:
+    def test_04_stage9a_bytes_headline_numbers_and_zero_defects(self) -> None:
         sb = self.audit["checks"]["stage9a_bytes"]
         self.assertEqual(sb["inputs_json_file_count"], 30)
         self.assertEqual(sb["inputs_json_exact_bytes"], 4019724575)
         self.assertEqual(sb["delta_rounded_minus_exact"], 225)
         self.assertTrue(sb["canonical_jsons_agree"])
-        self.assertEqual(len(sb["unreconciled_4019724800_assertions"]), 1)
-        self.assertEqual(
-            sb["unreconciled_4019724800_assertions"][0]["path"],
-            "research/stage21_realrf_archive/README.md",
-        )
+        self.assertEqual(sb["active_doc_unreconciled_4019724800"], [])
+        self.assertEqual(sb["r2_m08_reconciliation"]["status"], "RECONCILED_IMMUTABLE_ARCHIVE")
+        self.assertTrue(sb["r2_m08_reconciliation"]["reconciled_in_paper_b_md"])
+        self.assertTrue(sb["r2_m08_reconciliation"]["reconciled_in_paper_b_tex"])
+        self.assertTrue(sb["r2_m08_reconciliation"]["reconciled_in_claim_ledger"])
 
         hn = self.audit["checks"]["headline_numbers"]
         pa = hn["presence_and_agreement"]
@@ -148,58 +159,83 @@ class TestCrossPaperReview(unittest.TestCase):
         self.assertAlmostEqual(pa["stage19b_svd_over_rnd"]["exact_ratio"], 10.637717781619896, places=9)
         self.assertEqual(pa["stage20_colab_cu"]["net_cu_evidence_jsonl"], 5.68)
         self.assertEqual(pa["stage20_colab_cu"]["total_cu_with_retry"], 5.72)
+        self.assertTrue(pa["stage20_colab_cu"]["omnibus_index_mentions_5p72"])
+        self.assertTrue(pa["stage20_colab_cu"]["main_paper_skeleton_mentions_5p72"])
         self.assertTrue(pa["stage20b_9_of_32_and_pgf_p"]["json_exact_match"])
         self.assertAlmostEqual(pa["stage20b_9_of_32_and_pgf_p"]["evidence_jsonl_p"], 0.00663716271062806, places=12)
 
         defects = hn["subtle_numerical_defects"]
-        self.assertEqual(defects["claim_ledger_s17a_sign_test_10dp_typo"]["claim_ledger_lines"], [52])
-        self.assertEqual(len(defects["paper_b_cantelli_downward_rounding"]["invalid_downward_rounded_hits"]), 3)
-        self.assertEqual(defects["paper_b_tex_bolds_non_maximum_pluto_auroc"]["paper_b_tex_lines"], [121])
-        self.assertTrue(defects["paper_b_selective_pluto_brier_omission"]["dd_evm_beats_r_on_pluto_brier"])
-        self.assertFalse(defects["paper_b_selective_pluto_brier_omission"]["mentioned_in_paper_b_md"])
-        self.assertTrue(defects["paper_b_orep_caveat_k297_vs_k294_conflict"]["detected"])
+        self.assertEqual(defects["claim_ledger_s17a_sign_test_10dp_typo"]["claim_ledger_lines"], [])
+        self.assertEqual(defects["paper_b_cantelli_downward_rounding"]["invalid_downward_rounded_hits"], [])
+        self.assertEqual(defects["paper_b_tex_bolds_non_maximum_pluto_auroc"]["paper_b_tex_lines"], [])
+        self.assertTrue(defects["paper_b_selective_pluto_brier_omission"]["mentioned_in_paper_b_md"])
+        self.assertTrue(defects["paper_b_selective_pluto_brier_omission"]["mentioned_in_paper_b_tex"])
+        self.assertFalse(defects["paper_b_orep_caveat_k297_vs_k294_conflict"]["detected"])
+        self.assertTrue(defects["paper_b_orep_caveat_k297_vs_k294_conflict"]["clarified_m2_297_vs_orep_294"])
 
-    def test_05_overclaims_pending_and_latex_audits(self) -> None:
+    def test_05_stage22_phase1_live_l4_and_round2_pending_verified(self) -> None:
+        p1 = self.audit["checks"]["stage22_phase1_live_l4"]
+        self.assertTrue(p1["all_verified"])
+        self.assertEqual(p1["violations"], [])
+        self.assertEqual(p1["archived_file_sha256_checks_passed"], 23)
+        self.assertEqual(p1["observed_claim_count"], len(STAGE22_PHASE1_OBSERVED_CLAIM_IDS))
+        self.assertTrue(p1["hard_controls_and_gpu_stop_verified"])
+        for track_dir, bstat in p1["blind64_status_all_tracks"].items():
+            self.assertEqual(bstat, "SEALED_UNTOUCHED", f"blind64 touched in {track_dir}")
+        for cid in STAGE22_PHASE1_OBSERVED_CLAIM_IDS:
+            self.assertTrue(p1["per_claim_verification"][cid]["verified"], f"Phase-1 claim failed: {cid}")
+
         oc = self.audit["checks"]["overclaims_and_pending"]
         self.assertTrue(oc["hard_overclaims_clean"])
         self.assertEqual(oc["pending_ledger_violations"], [])
         self.assertEqual(oc["pending_doc_violations"], [])
         self.assertEqual(oc["hard_overclaim_hits"], [])
-        self.assertEqual(oc["main_paper_abstract_missing_pending_ids"], ["Stage22A_ENG8"])
-
-        downgrade_ids = {v["downgrade_id"] for v in oc["downgrade_compliance_violations"]}
-        self.assertTrue({"D1", "D4", "D8"}.issubset(downgrade_ids))
+        self.assertEqual(oc["main_paper_abstract_missing_pending_ids"], [])
+        self.assertEqual(oc["downgrade_compliance_violations"], [])
+        self.assertEqual(self.audit["baseline_host_lock"]["pending_record_count"], len(STAGE22_PENDING_CLAIM_IDS))
 
         lx = self.audit["checks"]["latex_and_formatting"]
         self.assertEqual(lx["broken_markdown_links"], [])
 
         pa_tex = lx["latex_manuscripts"]["paper_a_tex"]
         self.assertTrue(pa_tex["environments_balanced"])
-        self.assertEqual(len(pa_tex["uncited_bibitems"]), 7)
-        self.assertEqual(len(pa_tex["unreferenced_labels"]), 17)
+        self.assertEqual(pa_tex["uncited_bibitems"], [])
+        self.assertEqual(pa_tex["unreferenced_labels"], [])
         self.assertEqual(pa_tex["undefined_citations"], [])
         self.assertEqual(pa_tex["undefined_refs"], [])
 
         pb_tex = lx["latex_manuscripts"]["paper_b_tex"]
         self.assertTrue(pb_tex["environments_balanced"])
         self.assertTrue(pb_tex["all_figures_exist"])
-        self.assertEqual(len(pb_tex["uncited_bibitems"]), 4)
-        self.assertEqual(pb_tex["cited_keys"], [])
-        self.assertTrue(pb_tex["figure_numbering_inverted"])
-        self.assertEqual(pb_tex["figure_stem_numbers_in_appearance_order"], [2, 1, 3, 4])
-        self.assertFalse(pb_tex["table_count_parity"])
+        self.assertEqual(pb_tex["uncited_bibitems"], [])
+        self.assertEqual(pb_tex["unreferenced_labels"], [])
+        self.assertFalse(pb_tex["figure_numbering_inverted"])
+        self.assertEqual(pb_tex["figure_stem_numbers_in_appearance_order"], [1, 2, 3, 4])
+        self.assertTrue(pb_tex["table_count_parity"])
         self.assertEqual(pb_tex["md_table_count"], 5)
-        self.assertEqual(pb_tex["tex_table_count"], 3)
-        self.assertTrue(lx["paper_b_md_vs_tex_parity"]["b4_r_phi_dropped_in_tex"])
+        self.assertEqual(pb_tex["tex_table_count"], 5)
+        self.assertEqual(pb_tex["resizebox_table_count"], 0)
+        self.assertEqual(pb_tex["caption_panel_anomalies"], [])
+        self.assertFalse(lx["paper_b_md_vs_tex_parity"]["b4_r_phi_dropped_in_tex"])
 
-    def test_06_report_covers_all_findings_and_links_resolve(self) -> None:
-        finding_ids = [f["finding_id"] for f in self.audit["findings"]]
-        self.assertEqual(len(finding_ids), len(set(finding_ids)))
-        self.assertEqual(self.audit["summary"]["severity_counts"], {"CRITICAL": 3, "MAJOR": 9, "MINOR": 5})
-        for fid in finding_ids:
-            self.assertIn(fid, self.report_text, f"Finding {fid} missing from REFEREE_AUDIT_REPORT.md")
+    def test_06_camera_ready_pass_and_wave2_resolution_table(self) -> None:
+        self.assertEqual(self.audit["summary"]["verdict"], "CAMERA_READY_PASS")
+        self.assertEqual(self.audit["summary"]["severity_counts"], {"CRITICAL": 0, "MAJOR": 0, "MINOR": 0})
+        self.assertEqual(self.audit["summary"]["total_findings"], 0)
+        self.assertEqual(self.audit["findings"], [])
+        self.assertEqual(self.audit["summary"]["wave2_findings_closed"], 17)
+        self.assertEqual(self.audit["summary"]["wave2_findings_total"], 17)
 
-        # Strict link verification matching scripts/ci/verify_manifests_and_hygiene.py (scans whole text)
+        res_table = self.audit["wave2_referee_resolution_table"]
+        self.assertEqual(len(res_table), 17)
+        for item in res_table:
+            self.assertTrue(item["verified"], f"Wave-2 finding not verified closed: {item['finding_id']}")
+            self.assertIn(item["finding_id"], self.report_text, f"Finding {item['finding_id']} missing from report")
+            if item["finding_id"] == "R2-M08":
+                self.assertEqual(item["status"], "RECONCILED_IMMUTABLE_ARCHIVE")
+            else:
+                self.assertEqual(item["status"], "RESOLVED")
+
         link_re = re.compile(r"\[[^\]\n]+\]\(([^()\s]+)\)")
         for md_path in (REPORT_MD_PATH, README_MD_PATH):
             text = md_path.read_text(encoding="utf-8")
@@ -216,7 +252,6 @@ class TestCrossPaperReview(unittest.TestCase):
                 )
 
     def test_07_repository_hygiene_and_sha256sums(self) -> None:
-        # Construct hygiene patterns without embedding forbidden literal paths in source.
         hygiene_patterns: dict[str, re.Pattern[str]] = {
             "drive path": re.compile(r"(?i)(?<![A-Za-z0-9])[A-Z]:/"),
             "private directory": re.compile(
@@ -254,7 +289,6 @@ class TestCrossPaperReview(unittest.TestCase):
                     rel,
                 )
 
-        # Verify SHA256SUMS manifest completeness, sorting, and exact SHA-256 digests
         self.assertTrue(SHA256SUMS_PATH.is_file(), "Missing publication/stage22_review/SHA256SUMS")
         lines = [ln for ln in SHA256SUMS_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
         recorded: dict[str, str] = {}

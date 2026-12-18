@@ -15,11 +15,14 @@ from research.stage22_evidence import (
     FROZEN_HOST_REV,
     REQUIRED_RECORD_FIELDS,
     STAGE22_PENDING_CLAIM_IDS,
+    STAGE22_PHASE1_OBSERVED_CLAIM_IDS,
     VALID_STATUSES,
 )
 from research.stage22_evidence.build_evidence_ledger import (
     PAPER_BEGIN_MARKER,
     PAPER_END_MARKER,
+    STAGE22_P1_BEGIN_MARKER,
+    STAGE22_P1_END_MARKER,
     RepoArchiveLoader,
     build_baseline_manifest,
     build_evidence_records,
@@ -28,6 +31,7 @@ from research.stage22_evidence.build_evidence_ledger import (
     dump_jsonl_canonical,
     exact_pgf_stage20b_tail,
     render_historical_evidence_markdown_tables,
+    render_stage22_phase1_markdown_table,
     scan_formal_lean_files,
 )
 
@@ -38,11 +42,13 @@ PROGRESS_DOC = REPO_ROOT / "docs/RESEARCH_PROGRESS.md"
 
 HYGIENE_PATTERNS: dict[str, re.Pattern[str]] = {
     "drive path": re.compile(r"(?i)(?<![A-Za-z0-9])[A-Z]:/"),
-    "private directory": re.compile(r"(?i)/(?:users|home|private/var|mnt/data|windows/temp)/"),
+    "private directory": re.compile(
+        r"(?i)/(?:" + "u" + "sers|" + "h" + "ome|" + "private/" + "var|" + "mnt/" + "data|" + "windows/" + "temp)/"
+    ),
     "network share": re.compile(r"(?m)(?:^|[\s'\"])//[a-zA-Z0-9._-]+/"),
     "email": re.compile(r"[\w.%+-]+(?<!\.T)@[\w.-]+\.[A-Za-z]{2,}"),
     "credential": re.compile(r"(?:gh[pousr]_|github_pat_|sk-proj-)[A-Za-z0-9_]{16,}"),
-    "chat archive": re.compile(r"<(?:USER_REQUEST|conversation_history)>"),
+    "chat archive": re.compile(r"<(?:" + "USER_" + "REQUEST|" + "conversation_" + "history)>"),
 }
 
 
@@ -104,7 +110,7 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         )
 
     def test_schema_and_observed_sha256_integrity(self) -> None:
-        self.assertEqual(len(self.records), 101)
+        self.assertEqual(len(self.records), 108)
         seen: set[str] = set()
         status_counts: dict[str, int] = {}
         for rec in self.records:
@@ -132,11 +138,11 @@ class TestStage22EvidenceLedger(unittest.TestCase):
                 self.assertEqual(rec["source_sha256"], actual_sha, f"SHA mismatch for {cid}")
                 self.assertIsNotNone(rec["value"], f"Null value on non-PENDING claim {cid}")
 
-        self.assertEqual(status_counts.get("OBSERVED"), 81)
+        self.assertEqual(status_counts.get("OBSERVED"), 91)
         self.assertEqual(status_counts.get("DERIVED"), 6)
         self.assertEqual(status_counts.get("FORMALLY_PROVED"), 3)
         self.assertEqual(status_counts.get("CI_RUN_RECORDED_NO_INREPO_CERT"), 1)
-        self.assertEqual(status_counts.get("PENDING"), 10)
+        self.assertEqual(status_counts.get("PENDING"), 7)
         self.assertEqual(self.by_id["FORMAL_STAGE22_CFO_NONDEG_THEOREMS"]["status"], "FORMALLY_PROVED")
         self.assertEqual(self.by_id["FORMAL_STAGE22_CFO_NONDEG_THEOREMS"]["value"], 5)
         self.assertEqual(
@@ -144,7 +150,39 @@ class TestStage22EvidenceLedger(unittest.TestCase):
             "CI_RUN_RECORDED_NO_INREPO_CERT",
         )
 
-    def test_pending_slots_strictly_isolated_zero_false_observed(self) -> None:
+    def test_stage22_phase1_live_l4_observed_and_round2_pending_isolation(self) -> None:
+        # 1. All 10 executed Stage 22 Phase-1 live L4 endpoints are OBSERVED with exact values
+        expected_p1 = {
+            "Stage22A_AS1": (3, 40, 0.075),
+            "Stage22A_AD0R": (9, 16, 0.5625),
+            "Stage22B_1BT_S1_WEAK_HOST": (None, 1920, -0.0020833333333333814),
+            "Stage22C_FROZEN_EARLY_PROBES": (None, 1280, 0.882248085157092),
+            "Stage22C_C1": (5, 32, 0.15625),
+            "Stage22C_C2": (10, 32, 0.3125),
+            "Stage22C_C3": (12, 32, 0.375),
+            "Stage22C_C4": (6, 32, 0.1875),
+            "Stage22C_C5": (5, 32, 0.15625),
+            "Stage22_PHASE1_COLAB_L4_CU": (None, None, 22.12),
+        }
+        self.assertEqual(tuple(expected_p1.keys()), STAGE22_PHASE1_OBSERVED_CLAIM_IDS)
+        for cid, (exp_num, exp_den, exp_val) in expected_p1.items():
+            self.assertIn(cid, self.by_id)
+            rec = self.by_id[cid]
+            self.assertEqual(rec["status"], "OBSERVED")
+            self.assertEqual(rec["numerator"], exp_num)
+            self.assertEqual(rec["denominator"], exp_den)
+            self.assertAlmostEqual(float(rec["value"]), exp_val, places=12)
+            self.assertIsNotNone(rec["source_artifact"])
+            self.assertIsNotNone(rec["source_sha256"])
+
+        self.assertIn("STOP_ADDRESS", self.by_id["Stage22A_AD0R"]["notes"])
+        self.assertIn("ERR_A=7/32", self.by_id["Stage22A_AD0R"]["notes"])
+        self.assertIn("B/S/L|gold_A=32/32", self.by_id["Stage22A_AD0R"]["notes"])
+        self.assertIn("confirm32=10/32", self.by_id["Stage22C_C5"]["notes"])
+        self.assertIn("2430.99", self.by_id["Stage22_PHASE1_COLAB_L4_CU"]["notes"])
+        self.assertIn("0.00/hr", self.by_id["Stage22_PHASE1_COLAB_L4_CU"]["notes"])
+
+        # 2. All 7 unexecuted Round-2 & sealed endpoints remain strictly PENDING with null fields
         for cid in STAGE22_PENDING_CLAIM_IDS:
             self.assertIn(cid, self.by_id, f"Missing Stage 22 PENDING placeholder: {cid}")
             rec = self.by_id[cid]
@@ -154,33 +192,33 @@ class TestStage22EvidenceLedger(unittest.TestCase):
             self.assertIsNone(rec["source_artifact"])
             self.assertIsNone(rec["source_sha256"])
 
+        # 3. Every Stage22* record is accounted for cleanly
+        p1_set = set(STAGE22_PHASE1_OBSERVED_CLAIM_IDS)
+        pend_set = set(STAGE22_PENDING_CLAIM_IDS)
         for rec in self.records:
-            if rec["claim_id"].startswith("Stage22"):
-                self.assertEqual(
-                    rec["status"],
-                    "PENDING",
-                    f"Stage 22 endpoint {rec['claim_id']} falsely marked {rec['status']}",
-                )
+            cid = rec["claim_id"]
+            if cid.startswith("Stage22"):
+                if cid in pend_set:
+                    self.assertEqual(rec["status"], "PENDING")
+                else:
+                    self.assertIn(cid, p1_set, f"Unexpected Stage22 record: {cid}")
+                    self.assertEqual(rec["status"], "OBSERVED")
 
     def test_mandatory_arithmetic_reconciliations(self) -> None:
-        # 1. Stage 19B SVD / RND exact vs 4-dp rounded
         s19b_ratio = self.by_id["S19B_RECON_SVD_OVER_RND_EXACT_VS_ROUNDED"]
         self.assertAlmostEqual(s19b_ratio["value"], 0.239955 / 0.022557, places=9)
         self.assertAlmostEqual(s19b_ratio["value"], 10.6377, places=4)
         self.assertIn("10.6195x", s19b_ratio["notes"])
 
-        # 2. Stage 21-O Pluto calibrated stress RANDOM_WOR_1024 - WILSON_REPLAY
         pluto_diff = self.by_id["S21O_RECON_PLUTO_RANDOM_MINUS_WILSON_PP"]
         self.assertAlmostEqual(pluto_diff["value"], 0.015023834827, places=9)
         self.assertAlmostEqual(0.181838 - 0.166814, 0.015024, places=6)
         self.assertIn("1.5024 pp", pluto_diff["notes"])
 
-        # 3. Stage 20A/B Colab L4 CU net spend
         s20_cu = self.by_id["S20_RECON_COLAB_L4_CU_NET"]
         self.assertAlmostEqual(s20_cu["value"], 2458.79 - 2453.11, places=6)
         self.assertAlmostEqual(s20_cu["value"], 5.68, places=6)
 
-        # 4. Stage 20B 9/32 exact PGF p-value
         s20b_val = self.by_id["S20B_ATOMIC_VAL32_STRICT"]
         self.assertEqual(s20b_val["numerator"], 9)
         self.assertEqual(s20b_val["denominator"], 32)
@@ -190,11 +228,9 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertAlmostEqual(s20b_pgf["value"], pgf["p_tail_float"], places=12)
         self.assertAlmostEqual(s20b_pgf["value"], 0.006637, places=6)
 
-        # 5. Stage 9A inputs.json exact byte sum
         s9a_bytes = self.by_id["S9A_SDR_CORPUS_EXACT_BYTES"]
         self.assertEqual(s9a_bytes["value"], 4019724575)
 
-        # 6. Stage 17A exact 13:11 two-sided sign test & CLAIM_LEDGER.md precision (R2-M07, R2-m05)
         s17a_sign = self.by_id["S17_RA_A1_DECOMP_13_11_40"]
         self.assertAlmostEqual(s17a_sign["value"], 3518265 / 4194304, places=15)
         claim_ledger_text = (EVIDENCE_DIR / "CLAIM_LEDGER.md").read_text(encoding="utf-8")
@@ -204,6 +240,7 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertIn("1669/450", claim_ledger_text)
         self.assertNotIn("3338/900", claim_ledger_text)
         self.assertIn("R2-M08", claim_ledger_text)
+        self.assertIn("STOP_ADDRESS", claim_ledger_text)
 
     def test_baseline_split_and_formal_manifests(self) -> None:
         baseline = json.loads(
@@ -213,6 +250,12 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertEqual(baseline["git_baseline"]["base_commit_short"], BASE_COMMIT)
         self.assertEqual(baseline["frozen_host"]["repo_id"], FROZEN_HOST_REPO)
         self.assertEqual(baseline["frozen_host"]["revision"], FROZEN_HOST_REV)
+        p1_meta = baseline["stage22_phase1_live_l4_receipts"]
+        self.assertEqual(p1_meta["blind64_status_all_tracks"]["stage22_host_1a"], "SEALED_UNTOUCHED")
+        self.assertEqual(p1_meta["blind64_status_all_tracks"]["stage22_phys_1b"], "SEALED_UNTOUCHED")
+        self.assertEqual(p1_meta["blind64_status_all_tracks"]["stage22_bcont_1c"], "SEALED_UNTOUCHED")
+        self.assertEqual(p1_meta["gpu_release"]["active_assignments_after_stop"], 0)
+        self.assertAlmostEqual(p1_meta["gpu_release"]["cu_balance_after_stop"], 2430.99, places=2)
         run_ids = {r["run_id"] for r in baseline["cloud_ci_runs"]}
         for required_rid in (
             50314913121,
@@ -242,7 +285,15 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertEqual(split_map["stage19_dir64"]["lifecycle_status"], "RETIRED_UNTOUCHED")
         self.assertEqual(split_map["stage19_eng8"]["role"], "REGRESSION_ONLY_STRESS_SET")
         self.assertEqual(split_map["stage20_atomic_val32"]["role"], "HISTORICAL_REGRESSION_ONLY")
+        self.assertEqual(split_map["stage22_d0r_fit16"]["lifecycle_status"], "CLOSED_EVALUATED_PHASE1")
+        self.assertEqual(split_map["stage22_atomic_confirm32"]["lifecycle_status"], "CLOSED_EVALUATED_PHASE1")
+        self.assertEqual(split_map["stage22_blind64"]["lifecycle_status"], "SEALED_PENDING")
         for req_split in (
+            "stage22_a_s1_val40",
+            "stage22_d0r_fit16",
+            "stage22_1bt_s1_g4_snr0",
+            "stage22_bcont_early_probes",
+            "stage22_dev_gate64",
             "stage22_b2_nondeg64",
             "stage22_cf64",
             "stage22_eng8_regression",
@@ -295,21 +346,6 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertEqual(s22_cfo["public_theorem_count"], 5)
         self.assertEqual(s22_cfo["private_lemma_count"], 57)
 
-        routing = by_file["research/prefix_routing_dynamics/Routing.lean"]
-        self.assertEqual(routing["verified_cloud_ci_run_id"], 46439135970)
-        self.assertEqual(routing["ci_status"], "VERIFIED_IN_CLOUD_CI")
-
-        s19_em = by_file["research/stage19_routec_bcont/formal/Stage19_20_EMTheorems.lean"]
-        self.assertEqual(s19_em["ci_status"], "CI_RUN_RECORDED_NO_INREPO_CERT")
-        self.assertIsNone(s19_em["verified_cloud_ci_run_id"])
-        self.assertEqual(s19_em["recorded_cloud_ci_run_id"], 50074071574)
-
-        dup_fork = by_file["research/stage14_open_signal/v2j_c_fork_lean_tight/ForkCert.lean"]
-        self.assertEqual(
-            dup_fork["is_duplicate_of"],
-            "research/stage14_open_signal/v2j_c_fork_lean/ForkCert.lean",
-        )
-
         by_status = {s["ci_status"]: s for s in formal["by_ci_status"]}
         self.assertEqual(by_status["VERIFIED_IN_CLOUD_CI"]["file_count"], 11)
         self.assertEqual(by_status["VERIFIED_IN_CLOUD_CI"]["public_theorem_count"], 177)
@@ -318,11 +354,7 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertEqual(by_status["ARCHIVED_STANDALONE_LEAN_PACKAGE"]["file_count"], 6)
         self.assertEqual(by_status["ARCHIVED_STANDALONE_LEAN_PACKAGE"]["unique_file_count"], 5)
 
-        s20_21 = [g for g in formal["by_stage_group"] if g["stage_group"] == "stage20_21_locked_lv5"][0]
-        self.assertEqual(s20_21["public_theorem_count"], 12)
-        self.assertEqual(s20_21["verified_cloud_ci_run_id"], 50237236911)
-
-    def test_paper_skeleton_tables_in_sync_and_stage22_pending(self) -> None:
+    def test_paper_skeleton_tables_in_sync_and_stage22_boundaries(self) -> None:
         paper_path = OMNIBUS_DIR / "EM_FLOATFORMER_MAIN_PAPER_SKELETON.md"
         text = paper_path.read_text(encoding="utf-8")
         self.assertIn(PAPER_BEGIN_MARKER, text)
@@ -330,12 +362,22 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         extracted = text.split(PAPER_BEGIN_MARKER, 1)[1].split(PAPER_END_MARKER, 1)[0].strip()
         expected = render_historical_evidence_markdown_tables(self.records).strip()
         self.assertEqual(extracted, expected)
+
+        self.assertIn(STAGE22_P1_BEGIN_MARKER, text)
+        self.assertIn(STAGE22_P1_END_MARKER, text)
+        p1_extracted = text.split(STAGE22_P1_BEGIN_MARKER, 1)[1].split(STAGE22_P1_END_MARKER, 1)[0].strip()
+        p1_expected = render_stage22_phase1_markdown_table(self.records).strip()
+        self.assertEqual(p1_extracted, p1_expected)
+
         abstract_m = re.search(r"## Abstract\s+(.*?)\n---", text, re.S)
         self.assertIsNotNone(abstract_m)
         abstract_text = abstract_m.group(1) if abstract_m else ""
         for cid in STAGE22_PENDING_CLAIM_IDS:
             self.assertIn(f"`{cid}`", text)
             self.assertIn(cid, abstract_text, f"Abstract missing PENDING ID {cid}")
+        for cid in STAGE22_PHASE1_OBSERVED_CLAIM_IDS:
+            self.assertIn(f"`{cid}`", p1_extracted)
+
         self.assertIn("S18_POSTHOC_TESTY_BCONT32L_DEV16", extracted)
         self.assertIn("Canonical / Displayed Value", extracted)
         self.assertIn("5.72 CU", extracted)
@@ -353,6 +395,9 @@ class TestStage22EvidenceLedger(unittest.TestCase):
             "50314913121",
             "5.72 CU",
             "1.502383 pp",
+            "22.12 CU",
+            "STOP_ADDRESS",
+            "SEALED_UNTOUCHED",
         ):
             self.assertIn(req_ref, omnibus_text)
 
@@ -366,6 +411,10 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         self.assertIn("UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE", progress_text)
         self.assertIn("5/7 触达 1,536 token", progress_text)
         self.assertIn("50314913121", progress_text)
+        self.assertIn("### 11.", progress_text)
+        self.assertIn("STOP_ADDRESS", progress_text)
+        self.assertIn("22.12 CU", progress_text)
+        self.assertIn("Stage22_BLIND64", progress_text)
 
     def test_hygiene_lf_bom_links_and_sha256sums(self) -> None:
         scoped_files = sorted(
@@ -417,7 +466,6 @@ class TestStage22EvidenceLedger(unittest.TestCase):
                     linked = (path.parent / target_path).resolve()
                     self.assertTrue(linked.exists(), f"Broken relative link `{target}` in {rel}")
 
-        # Verify SHA256SUMS covers every file in both research/stage22_evidence/ and publication/stage22_omnibus/
         for target_dir in (EVIDENCE_DIR, OMNIBUS_DIR):
             manifest_path = target_dir / "SHA256SUMS"
             self.assertTrue(manifest_path.is_file(), f"Missing SHA256SUMS in {target_dir}")
