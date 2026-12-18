@@ -948,12 +948,14 @@ theorem comp_fiber_and_interventions :
         (compX1 φ 0 == z4Sub x1 δ1 && compX2 φ 0 == z4Sub x2 δ2) := by
       intro φ
       unfold compX1 compX2
-      rw [z4Add_zero, z4Add_zero, z4Add_eq_iff, z4Add_eq_iff]
+      rw [z4Add_zero, z4Add_zero,
+        z4Add_eq_iff (z4Add (edgeZ4 φ 0 1) (edgeZ4 φ 2 3)) δ1 x1,
+        z4Add_eq_iff (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) δ2 x2]
     have hcnt : countStates4 (fun φ => compX1 φ δ1 == x1 && compX2 φ δ2 == x2) =
         countStates4 (fun φ => compX1 φ 0 == z4Sub x1 δ1 && compX2 φ 0 == z4Sub x2 δ2) := by
       unfold countStates4
       refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by rw [hrew]
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by dsimp only; rw [hrew]
     rw [hcnt, countStates4_shift_invariant]
     · rw [count3_joint_x1_x2]
     · intro s q1 q2 q3
@@ -970,7 +972,7 @@ theorem comp_fiber_and_interventions :
         countStates4 (fun φ => edgeZ4 φ u v == c && compX1 φ 0 == z4Sub x1 δ1) := by
       unfold countStates4
       refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by rw [hrew]
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by dsimp only; rw [hrew]
     rw [hcnt, countStates4_shift_invariant]
     · rw [count3_edge_x1 u v huv c (z4Sub x1 δ1)]
     · intro s q1 q2 q3
@@ -987,7 +989,7 @@ theorem comp_fiber_and_interventions :
         countStates4 (fun φ => edgeZ4 φ u v == c && compX2 φ 0 == z4Sub x2 δ2) := by
       unfold countStates4
       refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by rw [hrew]
+        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by dsimp only; rw [hrew]
     rw [hcnt, countStates4_shift_invariant]
     · rw [count3_edge_x2 u v huv c (z4Sub x2 δ2)]
       by_cases h03 : (u = 0 ∧ v = 3) ∨ (u = 3 ∧ v = 0)
