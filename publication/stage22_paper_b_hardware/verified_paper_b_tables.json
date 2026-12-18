@@ -406,7 +406,7 @@
         "caveats": [
           "Reproduces M2 historical slices/thresholds/MRC replay only; NOT a prospective trigger.",
           "MRC uses continuous Phase-1 payload and channel weights (NOT 1-bit sealed memory).",
-          "Adjacent loop L+1 can be reused as next pair's P1; nominal 0.20 random k=292 != actual k=297.",
+          "Adjacent loop L+1 can be reused as next pair's P1; nominal 0.20 random k=292 != actual k=297 (M2 original reported k=297; Stage 21-O O-reproduction triggers k=294 vs nominal random k=292).",
           "Do NOT claim exact equal-budget win, optimal upper bound, 2b+1, or 79.6% energy saving."
         ],
         "f708_snr10_fer_dd_evm": 0.5251198665832812,

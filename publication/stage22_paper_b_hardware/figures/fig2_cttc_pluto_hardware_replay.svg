@@ -1044,20 +1044,20 @@ L 673.062648 203.662379
    </g>
    <g id="text_74">
     <g id="patch_43">
-     <path d="M 597.572703 116.309941 
-L 712.985047 116.309941 
-Q 714.833047 116.309941 714.833047 114.461941 
-L 714.833047 85.90271 
-Q 714.833047 84.05471 712.985047 84.05471 
-L 597.572703 84.05471 
-Q 595.724703 84.05471 595.724703 85.90271 
-L 595.724703 114.461941 
-Q 595.724703 116.309941 597.572703 116.309941 
+     <path d="M 595.276625 116.309941 
+L 715.281125 116.309941 
+Q 717.129125 116.309941 717.129125 114.461941 
+L 717.129125 85.90271 
+Q 717.129125 84.05471 715.281125 84.05471 
+L 595.276625 84.05471 
+Q 593.428625 84.05471 593.428625 85.90271 
+L 593.428625 114.461941 
+Q 593.428625 116.309941 595.276625 116.309941 
 z
 " style="fill: #f0f6fb; stroke: #0072b2; stroke-width: 0.8; stroke-linejoin: miter"/>
     </g>
     <text style="fill: #0072b2; font: 700 6.6px 'DejaVu Sans'" transform="translate(616.174907 90.866116)">-1.50 pp SER vs WOR</text>
-    <text style="fill: #0072b2; font: 700 6.6px 'DejaVu Sans'" transform="translate(597.572703 98.256672)">(z=-13.16, Cantelli p&lt;=0.0057;</text>
+    <text style="fill: #0072b2; font: 700 6.6px 'DejaVu Sans'" transform="translate(595.276625 98.256672)">(z=-13.16, Cantelli p&lt;=0.00574;</text>
     <text style="fill: #0072b2; font: 700 6.6px 'DejaVu Sans'" transform="translate(610.366391 105.647228)">10/10 archived batches)</text>
     <text style="fill: #0072b2; font: 700 6.6px 'DejaVu Sans'" transform="translate(601.269735 113.037785)">FER triage: +3.02 pp vs WOR</text>
    </g>

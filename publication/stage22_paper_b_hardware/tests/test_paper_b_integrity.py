@@ -122,6 +122,16 @@ class TestPaperBIntegrity(unittest.TestCase):
         self.assertAlmostEqual(lv5["r27_matched_2w_vs_3w"]["three_witness_chi2_p"], 0.011517007, places=6)
         self.assertTrue(d1["usrp_lv5_verification"]["r27_exact_theory"]["common_fault_rejected_despite_100pct_agreement"])
 
+        # Verify R2-m01 caveat clarification in o_reproduction_m2
+        orep_caveats = d1["cttc_x310_loco_and_reproduction"]["o_reproduction_m2"]["caveats"]
+        self.assertTrue(
+            any(
+                "(M2 original reported k=297; Stage 21-O O-reproduction triggers k=294 vs nominal random k=292)" in c
+                for c in orep_caveats
+            ),
+            "Missing M2 k=297 vs Stage 21-O k=294 clarifying parenthetical in caveats",
+        )
+
         # Domain 2 synthetic grid
         d2 = data["domain2_synthetic_stage20c_operator"]["aggregate_verification"]
         self.assertEqual(d2["total_roots_evaluated"], 3456)
@@ -153,6 +163,12 @@ class TestPaperBIntegrity(unittest.TestCase):
             self.assertIn(rel_png, tex_text, f"{rel_png} not referenced in PAPER_B_MANUSCRIPT.tex")
             self.assertIn(rel_png, readme_text, f"{rel_png} not referenced in README.md")
 
+        # Strict Fig 1 -> Fig 2 -> Fig 3 -> Fig 4 appearance order in BOTH .md and .tex
+        md_figs = re.findall(r"!\[[^\]]*\]\((figures/fig(\d+)_[^)]+\.png)\)", md_text)
+        tex_figs = re.findall(r"\x5cincludegraphics(?:\[[^\]]*\])?\{(figures/fig(\d+)_[^}]+\.png)\}", tex_text)
+        self.assertEqual([int(n) for _, n in md_figs], [1, 2, 3, 4], "Inverted figure order in PAPER_B_MANUSCRIPT.md")
+        self.assertEqual([int(n) for _, n in tex_figs], [1, 2, 3, 4], "Inverted figure order in PAPER_B_MANUSCRIPT.tex")
+
     def test_04_markdown_relative_links_resolve(self) -> None:
         link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
         for doc in (MANUSCRIPT_MD, README_MD):
@@ -164,6 +180,15 @@ class TestPaperBIntegrity(unittest.TestCase):
                 self.assertTrue(target_path.exists(), f"Broken relative link {target!r} in {doc.name}")
 
     def test_05_scientific_honesty_and_domain_separation_guardrails(self) -> None:
+        fig_gen_src = (PKG_DIR / "generate_paper_b_figures.py").read_text(encoding="utf-8")
+        # Enforce valid Cantelli ceiling (reject downward-rounded <= 0.0057 or = 0.005738 / <= 0.005738)
+        invalid_cantelli_re = re.compile(r"(?:<=|\\le)\s*0\.0057(?![4-9]|39|3845)|\b0\.005738(?!45)")
+        self.assertIsNone(
+            invalid_cantelli_re.search(fig_gen_src),
+            "Downward-rounded Cantelli bound detected in generate_paper_b_figures.py",
+        )
+        self.assertIn("Cantelli p<=0.00574", fig_gen_src)
+
         for doc_path in (MANUSCRIPT_MD, MANUSCRIPT_TEX):
             txt = doc_path.read_text(encoding="utf-8")
             # Required provenance & honesty markers
@@ -175,6 +200,20 @@ class TestPaperBIntegrity(unittest.TestCase):
             self.assertIn("4,019,724,575", txt.replace("{,}", ","))
             self.assertIn("MODEL_UNKNOWN", txt.replace("\\_", "_"))
             self.assertIn("SealedMemoryChannel", txt)
+            # Valid Cantelli ceiling (<= 0.00574 / <= 0.005739) and zero downward rounding
+            self.assertIsNone(
+                invalid_cantelli_re.search(txt),
+                f"Downward-rounded Cantelli bound detected in {doc_path.name}",
+            )
+            self.assertTrue(
+                ("0.00574" in txt) and ("0.005739" in txt),
+                f"Missing valid Cantelli ceiling (0.005739 / 0.00574) in {doc_path.name}",
+            )
+            # Honest Pluto Stress Brier disclosure & non-maximum bolding guard
+            self.assertIn("0.069093", txt, f"Missing Pluto Stress dd_evm Brier in {doc_path.name}")
+            self.assertIn("0.087135", txt, f"Missing Pluto Stress r Brier in {doc_path.name}")
+            self.assertNotIn(r"\textbf{0.973132}", txt, f"Non-maximum 0.973132 bolded in {doc_path.name}")
+            self.assertNotIn("**`0.973132`**", txt, f"Non-maximum 0.973132 bolded in {doc_path.name}")
             # Forbidden overclaims
             lower = txt.lower()
             self.assertNotIn("79.6% energy", lower)
@@ -184,6 +223,66 @@ class TestPaperBIntegrity(unittest.TestCase):
             self.assertNotIn("beats edge", lower)
             self.assertNotIn("hardware em-pairformer validated", lower)
             self.assertNotIn("fresh shielded ota pass", lower)
+
+    def test_05b_latex_citations_labels_tables_and_md_parity(self) -> None:
+        tex_text = MANUSCRIPT_TEX.read_text(encoding="utf-8")
+        md_text = MANUSCRIPT_MD.read_text(encoding="utf-8")
+
+        # 1. 0 uncited \bibitem entries & 0 undefined citations in .tex
+        bibitems = re.findall(r"\x5cbibitem\{([^}]+)\}", tex_text)
+        self.assertGreaterEqual(len(bibitems), 10, "Expected at least 10 bibliography entries (including peer-reviewed refs)")
+        cite_groups = re.findall(r"\x5ccite(?:\[[^\]]*\])?\{([^}]+)\}", tex_text)
+        cited_keys = {k.strip() for grp in cite_groups for k in grp.split(",") if k.strip()}
+        uncited = [b for b in bibitems if b not in cited_keys]
+        undefined_cites = sorted(cited_keys - set(bibitems))
+        self.assertEqual(uncited, [], f"Uncited \\bibitem entries in PAPER_B_MANUSCRIPT.tex: {uncited}")
+        self.assertEqual(undefined_cites, [], f"Undefined \\cite keys in PAPER_B_MANUSCRIPT.tex: {undefined_cites}")
+
+        # 2. Matching inline citations [1]..[N] in PAPER_B_MANUSCRIPT.md
+        md_refs_section = md_text.split("## References", 1)[1]
+        md_ref_nums = [int(n) for n in re.findall(r"^(\d+)\.\s+", md_refs_section, re.M)]
+        self.assertEqual(md_ref_nums, list(range(1, len(bibitems) + 1)), "MD reference list mismatch vs .tex bibitems")
+        md_body = md_text.split("## References", 1)[0]
+        md_cited_nums: set[int] = set()
+        for grp in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", md_body):
+            for num_s in grp.split(","):
+                md_cited_nums.add(int(num_s.strip()))
+        missing_md_cites = sorted(set(md_ref_nums) - md_cited_nums)
+        self.assertEqual(missing_md_cites, [], f"Uncited references in PAPER_B_MANUSCRIPT.md: {missing_md_cites}")
+
+        # 3. 0 orphaned \label anchors & 0 undefined \ref/\eqref calls in .tex
+        labels = re.findall(r"\x5clabel\{([^}]+)\}", tex_text)
+        self.assertGreaterEqual(len(labels), 9)
+        refs = set(re.findall(r"\x5c(?:eq|page|auto|c)?ref\{([^}]+)\}", tex_text))
+        orphaned_labels = [lb for lb in labels if lb not in refs]
+        undefined_refs = sorted(refs - set(labels))
+        self.assertEqual(orphaned_labels, [], f"Orphaned \\label entries in PAPER_B_MANUSCRIPT.tex: {orphaned_labels}")
+        self.assertEqual(undefined_refs, [], f"Undefined \\ref entries in PAPER_B_MANUSCRIPT.tex: {undefined_refs}")
+
+        # 4. All 5 tables present in BOTH .md and .tex, zero \resizebox, b4_r_phi present, Fig 4 (A)/(B)/(C)
+        md_table_count = len(re.findall(r"^\| :---|^\|---", md_text, re.M))
+        tex_table_count = len(re.findall(r"\x5cbegin\{table\}", tex_text))
+        self.assertEqual(md_table_count, 5, f"Expected 5 Markdown tables, found {md_table_count}")
+        self.assertEqual(tex_table_count, 5, f"Expected 5 LaTeX tables, found {tex_table_count}")
+        self.assertNotIn(r"\resizebox{", tex_text, "Replace \\resizebox table wrappers with uniform typography")
+        self.assertIn("b4\\_r\\_phi", tex_text, "Missing restored b4_r_phi row in PAPER_B_MANUSCRIPT.tex")
+        self.assertIn("`b4_r_phi`", md_text, "Missing b4_r_phi row in PAPER_B_MANUSCRIPT.md")
+        self.assertIn(r"\textbf{0.973135}", tex_text, "Expected r_mag 0.973135 bolded in PAPER_B_MANUSCRIPT.tex")
+        self.assertIn("**`0.973135`**", md_text, "Expected r_mag 0.973135 bolded in PAPER_B_MANUSCRIPT.md")
+        self.assertNotIn("(Top)", tex_text, "Figure 4 caption must use (A)/(B)/(C), not (Top)")
+        self.assertIn("(A)", tex_text)
+
+        # 5. Balanced LaTeX environments
+        env_stack: list[str] = []
+        for m in re.finditer(r"\x5c(begin|end)\{([A-Za-z0-9_*]+)\}", tex_text):
+            kind, name = m.group(1), m.group(2)
+            if kind == "begin":
+                env_stack.append(name)
+            else:
+                self.assertTrue(env_stack, f"Unmatched \\end{{{name}}}")
+                top = env_stack.pop()
+                self.assertEqual(top, name, f"Mismatched environment: \\begin{{{top}}} closed by \\end{{{name}}}")
+        self.assertEqual(env_stack, [], f"Unclosed LaTeX environments: {env_stack}")
 
     def test_06_repository_hygiene_lf_utf8_no_bom_no_host_paths_no_pyc(self) -> None:
         drive_re = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]")
