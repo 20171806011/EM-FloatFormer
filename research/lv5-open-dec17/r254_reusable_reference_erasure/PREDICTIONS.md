@@ -1,0 +1,1 @@
+T=4,p=1/4: enumerate all 16 tapes and exact joint innovation/reference table each tick. Zero carry 4, reusable and terminal reset 3.433834, intermediate block boundary 3.622556, and temporary-copy-clearing policy 6.433834 ideal entropy bits. Entropies printed to six places.
