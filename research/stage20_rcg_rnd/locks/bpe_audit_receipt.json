@@ -1,7 +1,7 @@
 {
   "all_checks_passed": true,
-  "elapsed_seconds": 13.886,
-  "generated_utc": "2026-12-18T05:03:25Z",
+  "elapsed_seconds": 10.849,
+  "generated_utc": "2026-12-18T06:17:34Z",
   "grammar_and_boundary_audit": {
     "atomic_failures": [],
     "atomic_symbol_ids": {
@@ -65,6 +65,8 @@
     "total_prompt_target_boundary_checks": 13728,
     "total_prompt_target_boundary_merges": 0
   },
+  "is_mock": false,
+  "mock": false,
   "schema": "stage20_bpe_audit_receipt_v1",
   "signal_table_constant_length_audit": {
     "derived_total_tokens": 352,

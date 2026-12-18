@@ -12,7 +12,7 @@
     "stage20_impl_commit": "PENDING_WAVE2_INTEGRATION_COMMIT"
   },
   "container_digest": "PENDING_COLAB_L4_BOOTSTRAP_ENV_MANIFEST",
-  "created_utc": "2026-12-18T05:04:40Z",
+  "created_utc": "2026-12-18T06:17:35Z",
   "domain_prefix": "EMFF_STAGE20_RCG_RND_V1",
   "independent_custodian": {
     "custodian_role": "stage20_escrow_custodian_v1",
@@ -29,7 +29,7 @@
     }
   },
   "model_tokenizer_digest": {
-    "bpe_audit_receipt_sha256": "b4859f7db34152cf68435a4cb28afaf26dec7a81eebf931d18d2fd5012b05470",
+    "bpe_audit_receipt_sha256": "3b6256f9d2fdc9fc7f6d92404b0ba8a81099f8e9b7bc0deccdbcb1c14c3b4321",
     "bpe_audit_status": "PASS",
     "model_repo": "Qwen/Qwen3.5-4B",
     "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
@@ -67,7 +67,7 @@
   "release_status": "PRE_FREEZE_PENDING_RUNTIME_DIGESTS_AND_CI",
   "review_approval": {
     "approved": true,
-    "approved_utc": "2026-12-18T05:04:40Z",
+    "approved_utc": "2026-12-18T06:17:35Z",
     "contract_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
     "note": "Locked against Astra 6.3 pre-registration contract EMFF-S20-21-A63-v1 (SHA-256 158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06).",
     "reviewer_role": "preregistration_contract_reviewer_astra63"
@@ -86,7 +86,7 @@
   },
   "user_approval": {
     "approved": true,
-    "approved_utc": "2026-12-18T05:04:40Z",
+    "approved_utc": "2026-12-18T06:17:35Z",
     "note": "Operator explicitly authorized independent Stage 20A/B successor experiment under EMFF-S20-21-A63-v1, superseding legacy PREP_INDEX.md G2/G3 without altering Stage 19 early-stop verdict.",
     "operator_role": "principal_investigator_operator"
   }
