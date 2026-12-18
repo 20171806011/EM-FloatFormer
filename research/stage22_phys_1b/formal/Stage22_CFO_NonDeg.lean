@@ -1274,7 +1274,7 @@ private lemma correctCount_le_add_disagree {Ω Q T Y : Type*} [DecidableEq T] [D
   refine Finset.sum_le_sum fun ω _ => ?_
   dsimp only
   by_cases hT : T1 ω = T2 ω
-  · exact le_of_eq (by rw [hT, ite_eq_right (not_not_intro rfl), Nat.add_zero])
+  · simp [hT]
   · rw [ite_eq_left hT]
     by_cases h1 : H (q ω) (T1 ω) = y ω
     · rw [ite_eq_left h1]
