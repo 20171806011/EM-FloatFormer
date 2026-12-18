@@ -264,7 +264,7 @@ theorem c4_exact_power :
       rfl
     · rw [hc4_comp, z4Add_neg_cancel]
       rfl
-    · have h4 : z4Add k (z4Add k (z4Add k k)) = 0 := by fin_cases k <;> decide
+    · have h4 : z4Add (z4Add (z4Add k k) k) k = 0 := by fin_cases k <;> decide
       rw [hc4_comp, hc4_comp, hc4_comp, h4]
       rfl
   · intro k I Q
@@ -824,14 +824,18 @@ private lemma count3_edge_x2 (u v : Fin 4) (huv : u ≠ v) (c x2 : Fin 4) :
       (by simp_rw [sum_z4Sub_right_one]; rw [sum_fin4_const_nat, mul_one])
   · exact absurd rfl huv
   · rw [ite_eq_right (by decide : ¬ (((2 : Fin 4) = 0 ∧ (3 : Fin 4) = 3) ∨ ((2 : Fin 4) = 3 ∧ (3 : Fin 4) = 0)))]
+    have h23_t :
+        (∑ q2 : Fin 4, ∑ q3 : Fin 4,
+          if (z4Sub q3 q2 == c && z4Sub (z4Add q2 q2) q3 == x2) = true then (1 : ℕ) else 0) = 1 := by
+      fin_cases c <;> fin_cases x2 <;> decide
     have hrw : ∀ q1 q2 q3 : Fin 4,
         (edgeZ4 (mkState4 0 q1 q2 q3) 2 3 == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2) =
-        ((if true then z4Sub q3 q2 else z4Sub q2 q3) == c && z4Sub (z4Add q2 q2) q3 == x2) := by
+        (z4Sub q3 q2 == c && z4Sub (z4Add q2 q2) q3 == x2) := by
       intro q1 q2 q3
       rw [compX2_0_mk0]
       rfl
     simp_rw [hrw]
-    rw [sum_fin4_const_nat, h23_sum true, mul_one]
+    rw [sum_fin4_const_nat, h23_t, mul_one]
   · rw [ite_eq_left (Or.inr ⟨rfl, rfl⟩ : ((3 : Fin 4) = 0 ∧ (0 : Fin 4) = 3) ∨ ((3 : Fin 4) = 3 ∧ (0 : Fin 4) = 0))]
     have hq30 : ∀ q1 q2 q3 : Fin 4,
         (edgeZ4 (mkState4 0 q1 q2 q3) 3 0 == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2) =
@@ -910,7 +914,7 @@ theorem comp_fiber_and_interventions :
       (edgeZ4 (c1T2 t φ) 0 1 = edgeZ4 φ 0 1 ∧
         edgeZ4 (c1T2 t φ) 2 3 = z4Add (edgeZ4 φ 2 3) t ∧
         compX1 (c1T2 t φ) δ1 = z4Add (compX1 φ δ1) t) ∧
-      (let φ1 := c1T1 1 (c1T2 (z4Neg 1) φ)
+      (let φ1 := c1T1 1 (c1T2 (z4Neg 1) φ);
         edgeZ4 φ1 0 1 = z4Add (edgeZ4 φ 0 1) 1 ∧ edgeZ4 φ1 0 1 ≠ edgeZ4 φ 0 1 ∧
         edgeZ4 φ1 2 3 = z4Sub (edgeZ4 φ 2 3) 1 ∧ edgeZ4 φ1 2 3 ≠ edgeZ4 φ 2 3 ∧
         compX1 φ1 δ1 = compX1 φ δ1) ∧
@@ -920,7 +924,7 @@ theorem comp_fiber_and_interventions :
       (edgeZ4 (c2T2 t φ) 0 2 = edgeZ4 φ 0 2 ∧
         edgeZ4 (c2T2 t φ) 3 2 = z4Add (edgeZ4 φ 3 2) t ∧
         compX2 (c2T2 t φ) δ2 = z4Add (compX2 φ δ2) t) ∧
-      (let φ2 := c2T1 1 (c2T2 (z4Neg 1) φ)
+      (let φ2 := c2T1 1 (c2T2 (z4Neg 1) φ);
         edgeZ4 φ2 0 2 = z4Add (edgeZ4 φ 0 2) 1 ∧ edgeZ4 φ2 0 2 ≠ edgeZ4 φ 0 2 ∧
         edgeZ4 φ2 3 2 = z4Sub (edgeZ4 φ 3 2) 1 ∧ edgeZ4 φ2 3 2 ≠ edgeZ4 φ 3 2 ∧
         compX2 φ2 δ2 = compX2 φ δ2) ∧
@@ -1164,6 +1168,7 @@ private lemma evalUpperHerm_permUpper4 (σ : FinPerm 4) (U : Fin 4 → Fin 4 →
   unfold evalUpperHerm permUpper4
   by_cases h : a.val ≤ b.val
   · rw [ite_eq_left h]
+    rfl
   · rw [ite_eq_right h]
     exact (evalUpperHerm_herm U hDiag (σ.toFun b) (σ.toFun a)).symm
 
@@ -1369,7 +1374,9 @@ theorem canonical_relabel_conjugate :
       have heq02 : (0 : Fin 4) = 0 ∧ (2 : Fin 4) = 2 := ⟨rfl, rfl⟩
       have h1 : evalUpperHerm (permUpper4 swap01 nonDistinctOp) 0 2 = -Complex.I := by
         unfold evalUpperHerm permUpper4
-        rw [ite_eq_left h02, hs0, hs2, ite_eq_left h12]
+        rw [ite_eq_left h02, hs0, hs2]
+        unfold evalUpperHerm
+        rw [ite_eq_left h12]
         unfold nonDistinctOp
         rw [ite_eq_right hne10, ite_eq_left heq12]
       have h2 : evalUpperHerm nonDistinctOp 0 2 = Complex.I := by
@@ -2062,7 +2069,7 @@ private lemma sumRange_congr {f g : ℕ → ℕ} :
 
 private lemma sumRange_succ_shift (f : ℕ → ℕ) :
     ∀ m : ℕ, sumRange f (m + 1) = f 0 + sumRange (fun i => f (i + 1)) m
-  | 0 => by unfold sumRange; omega
+  | 0 => by change (0 + f 0) = f 0 + 0; omega
   | m + 1 => by
     have ih := sumRange_succ_shift f m
     change sumRange f (m + 1) + f (m + 1) = f 0 + (sumRange (fun i => f (i + 1)) m + f (m + 1))
@@ -2141,6 +2148,7 @@ private lemma length_addAdjacent : ∀ r : List ℕ, (addAdjacent r).length = r.
     unfold addAdjacent
     simp only [List.length_cons]
     rw [length_addAdjacent (y :: rest)]
+    rfl
 
 private lemma length_pascalRow : ∀ n : ℕ, (pascalRow n).length = n + 1
   | 0 => rfl
@@ -2216,9 +2224,10 @@ private lemma upperBinom64_eq_walkPow4 (k : ℕ) (hk : k ≤ 64) :
   rw [hsplit]
   have hlo0 : sumRange
       (fun t => if k ≤ 0 + t ∧ 0 + t ≤ 64 then listGet0 (pascalRow 64) t * 4 ^ (0 + t) else 0) k = 0 := by
-    rw [← sumRange_zero k]
-    refine sumRange_congr k fun t ht => ?_
-    rw [ite_eq_right (by omega : ¬ (k ≤ 0 + t ∧ 0 + t ≤ 64))]
+    exact Eq.trans
+      (sumRange_congr k fun t ht => by
+        rw [ite_eq_right (by omega : ¬ (k ≤ 0 + t ∧ 0 + t ≤ 64))])
+      (sumRange_zero k)
   rw [hlo0, Nat.zero_add]
   unfold upperBinom64
   rw [← sumRange_eq_fin_sum (fun j => binom 64 (k + j) * 4 ^ (k + j))]
@@ -2241,9 +2250,10 @@ private lemma lowerBinom64_eq_walkPow4 (k : ℕ) (hk : k ≤ 64) :
   have hhi0 : sumRange
       (fun t => if 0 ≤ 0 + (k + 1 + t) ∧ 0 + (k + 1 + t) ≤ k then
         listGet0 (pascalRow 64) (k + 1 + t) * 4 ^ (0 + (k + 1 + t)) else 0) (64 - k) = 0 := by
-    rw [← sumRange_zero (64 - k)]
-    refine sumRange_congr (64 - k) fun t _ => ?_
-    rw [ite_eq_right (by omega : ¬ (0 ≤ 0 + (k + 1 + t) ∧ 0 + (k + 1 + t) ≤ k))]
+    exact Eq.trans
+      (sumRange_congr (64 - k) fun t _ => by
+        rw [ite_eq_right (by omega : ¬ (0 ≤ 0 + (k + 1 + t) ∧ 0 + (k + 1 + t) ≤ k))])
+      (sumRange_zero (64 - k))
   rw [hhi0, Nat.add_zero]
   unfold lowerBinom64
   rw [← sumRange_eq_fin_sum (fun j => binom 64 j * 4 ^ j)]
@@ -2302,7 +2312,7 @@ private lemma checkMcNemarWalk_sound (n : ℕ) :
       rw [hacc, hc]
       rfl
     by_cases hll' : l' = l
-    · subst hll'
+    · rw [hll']
       have hbeq : decide (l + 8 ≤ n - l ∧ 1200 * (acc + c) ≤ 2 ^ n) =
           decide (mcnemarThreshNat l ≤ n - l) := bool_eq_of_beq hsplit.1
       rw [hacc_next] at hbeq
@@ -2452,7 +2462,8 @@ theorem integer_gate_certificates :
     have hcond : 48 ≤ 48 + k.val ∧ (48 + k.val) - 48 < 17 := by
       have := k.isLt; omega
     rw [dite_eq_left hcond] at hdir
-    have hidx : (⟨(48 + k.val) - 48, hcond.2⟩ : Fin 17) = k := Fin.ext (by omega)
+    have hidx : (⟨(48 + k.val) - 48, hcond.2⟩ : Fin 17) = k :=
+      Fin.ext (show (48 + k.val) - 48 = k.val by omega)
     rw [hidx] at hdir
     have hsound := checkDirWalk_sound (48 + k.val) (dirThresh k) (pascalRow (48 + k.val)) 0 0
       (fun j _ => by rw [Nat.zero_add, listGet0_pascalRow])
