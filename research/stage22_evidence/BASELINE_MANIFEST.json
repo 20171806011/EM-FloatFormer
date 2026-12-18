@@ -1,16 +1,16 @@
 {
   "archived_package_sha256_roots": [
     {
-      "bytes": 2426,
+      "bytes": 2401,
       "entry_count": 25,
       "path": "research/stage8_math_optimal/MANIFEST.sha256",
-      "sha256": "6f1ac500bd53c2f8f7e2e032994a7564beb62e0c3229ab7651f5368a309ca742"
+      "sha256": "22fb2372a10a77df7b2977e6acb4e6304362f660c6e6a461e2744cd1987fafe1"
     },
     {
-      "bytes": 1737,
+      "bytes": 1719,
       "entry_count": 18,
       "path": "research/stage8_experiments/MANIFEST.sha256",
-      "sha256": "dd677721a8668a8c2d1db01e1c4fb5a3d32b639f68959d38934c86ecdc72805d"
+      "sha256": "2ccd93fd878577249fe0efd354417d17db7bb4025b517d592abed791737b1c28"
     },
     {
       "bytes": 4179,
@@ -37,52 +37,52 @@
       "sha256": "100b5ee93677bbeb02d99b76e40f4cd11ca35a720b98459ed27c6547ff674f8a"
     },
     {
-      "bytes": 2556,
+      "bytes": 2529,
       "entry_count": 27,
       "path": "research/stage15_track_ca/SHA256SUMS",
-      "sha256": "eef79d295551a166f775ccae71720c43326bb4554af505dd2607b8e5fb576a77"
+      "sha256": "a39637738f83f6ec601b93e88d02d198a9edd4fb490ee9489131e5bc2abf90df"
     },
     {
-      "bytes": 4430,
+      "bytes": 4387,
       "entry_count": 43,
       "path": "research/stage16_three_tracks/SHA256SUMS",
-      "sha256": "0f519816b39a2a373025fed2b1123b8545af1798554f9f8e37b6adae5a704bd9"
+      "sha256": "6f9033ea3566e7f4fa5c265ce9798d755638e8d3df1b80904845ec33949f7d1c"
     },
     {
-      "bytes": 1388,
+      "bytes": 1373,
       "entry_count": 15,
       "path": "research/stage17_route_ab/SHA256SUMS",
-      "sha256": "fa286569d51a90a0604a58ffe93896fc31782cd218e55b168718197a04811636"
+      "sha256": "5469bec5eb0f0e66e51cbd1d38ad6eb0092a21fb283cc5df87ae16c2b9857690"
     },
     {
-      "bytes": 1488,
+      "bytes": 1473,
       "entry_count": 15,
       "path": "research/stage18_operator_host/SHA256SUMS",
-      "sha256": "49740ae5cad60020550e874b01d399766abba07594bbcf30bcfd29fe00886b81"
+      "sha256": "1aad4b16aa2e5689bb5aeaff26ee60c32d9e6cb3716da7ac5a60d96392f6b19d"
     },
     {
-      "bytes": 1668,
+      "bytes": 1650,
       "entry_count": 18,
       "path": "research/stage19_routec_bcont/SHA256SUMS",
-      "sha256": "f99719844174e913f831ed5f1251cb247c1b88235cb13bbd3fe24f451d9eea05"
+      "sha256": "99ddde6a01370c0d555596b5e02a8bf893d59268982063b859142efbc31e21d0"
     },
     {
-      "bytes": 3305,
+      "bytes": 3271,
       "entry_count": 34,
       "path": "research/stage20_rcg_rnd/SHA256SUMS",
-      "sha256": "26d23bad5c8f2789ede68804e9ecf22754b11d9e383ddd2915c1d660321b6605"
+      "sha256": "a54e34c2f13cc03ac018980b56bb51236151f714355e287788ba6a7e4517456a"
     },
     {
-      "bytes": 776,
+      "bytes": 767,
       "entry_count": 9,
       "path": "research/stage20_pairformer_cpu/SHA256SUMS",
-      "sha256": "ddcc3f38a6236eef8f84ae123dcde2696af1e0d234d22000222318c3f5bdf0d6"
+      "sha256": "135ed098be2646ddc8755859c0219b02c4a76f3c945329d500c543052929f32c"
     },
     {
-      "bytes": 800,
+      "bytes": 791,
       "entry_count": 9,
       "path": "research/stage21_realrf_archive/SHA256SUMS",
-      "sha256": "a992f2fdcc6d42506d0a8074cc5e2a901b42359ffceaee74982b8ea3c6caca06"
+      "sha256": "c2d49e1db03a583afa33ec501a918745982e7cd65e8cb649187e4fc5c5b94a89"
     }
   ],
   "cloud_ci_runs": [

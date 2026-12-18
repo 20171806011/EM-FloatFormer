@@ -2776,11 +2776,11 @@
   "source_artifacts_repo_relative": {
     "stage20c_results_json": {
       "path": "research/stage20_pairformer_cpu/results/stage20c_results.json",
-      "sha256": "1139b405e0b884dcf74961ecf5def22985ce4d178221e0413e812ac348a53362"
+      "sha256": "3e3f590c29928f05124b3736fc72334efd8926f0b846bf9a80275dee58937f54"
     },
     "stage21_o_results_json": {
       "path": "research/stage21_realrf_archive/results/stage21_o_results.json",
-      "sha256": "3efd9767b2467f8473e095b6e106529da433bbf2f80db95f21dbb9b0bbfad3f9"
+      "sha256": "d7e2bd5349cfb20c49ccd146def4d9ebfc3ab2d463c1cf19f0e9890c4b593c10"
     },
     "stage9a_inputs_json": {
       "path": "research/stage9a/inputs.json",

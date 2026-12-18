@@ -67,11 +67,10 @@ def resolve_repo_root(repo_root: Path | str | None = None) -> Path:
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    raw = path.read_bytes()
+    if path.suffix.lower() not in {".png", ".npz", ".npy", ".pt", ".pth", ".pdf", ".gz"}:
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def _phi_cdf(x: float) -> float:

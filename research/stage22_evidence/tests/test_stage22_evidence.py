@@ -124,7 +124,7 @@ class TestStage22EvidenceLedger(unittest.TestCase):
                 self.assertNotIn("\\", rel)
                 src_path = REPO_ROOT / rel
                 self.assertTrue(src_path.is_file(), f"Missing source_artifact: {rel}")
-                actual_sha = hashlib.sha256(src_path.read_bytes()).hexdigest()
+                actual_sha = hashlib.sha256(src_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
                 self.assertEqual(rec["source_sha256"], actual_sha, f"SHA mismatch for {cid}")
                 self.assertIsNotNone(rec["value"], f"Null value on non-PENDING claim {cid}")
 
@@ -194,7 +194,10 @@ class TestStage22EvidenceLedger(unittest.TestCase):
         for root_entry in baseline["archived_package_sha256_roots"]:
             p = REPO_ROOT / root_entry["path"]
             self.assertTrue(p.is_file())
-            self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), root_entry["sha256"])
+            self.assertEqual(
+                hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+                root_entry["sha256"],
+            )
 
         splits = json.loads(
             (EVIDENCE_DIR / "SPLIT_REGISTRY.json").read_text(encoding="utf-8"),

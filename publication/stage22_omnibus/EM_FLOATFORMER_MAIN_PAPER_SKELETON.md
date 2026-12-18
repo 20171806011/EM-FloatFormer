@@ -51,48 +51,48 @@ All numbers below are deterministically materialized from [`research/stage22_evi
 
 | Claim ID | Stage / Arm | Split | Metric | Exact Observed Value | Status | Source SHA-256 (12) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `S15_C5_0P5B_GATE0A_TEXT_DIRECT` | Stage 15 · Frozen 0.5B Gate 0a (Text Direct) | `stage15_c5_blind32` | `strict_root_pass_rate` | `32/32` (100.00%) | `OBSERVED` | `4b739fdf975e` |
-| `S15_C5_0P5B_GATE0B_TEXT_NUMERIC` | Stage 15 · Frozen 0.5B Gate 0b (Text Im) | `stage15_c5_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `OBSERVED` | `4b739fdf975e` |
-| `S15_C5_0P5B_GATE3_ZEROSHOT` | Stage 15 · Frozen 0.5B Zero-Shot I/Q | `stage15_c5_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `OBSERVED` | `4b739fdf975e` |
-| `S16_T1_4B_GATE0B_NUMERIC` | Stage 16 T1 · Frozen Qwen3.5-4B Gate 0b | `stage16_track1_3col_blind32` | `strict_root_pass_rate` | `32/32` (100.00%) | `OBSERVED` | `a326536c26b4` |
-| `S16_T1_4B_ZEROSHOT_BLIND` | Stage 16 T1 · Frozen Qwen3.5-4B Zero-Shot I/Q | `stage16_track1_3col_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `OBSERVED` | `a326536c26b4` |
-| `S16_T2_4B_BRIDGE_BLIND64` | Stage 16 T2 · Frozen 4B + 307D Per-Token Bridge | `stage16_track2_stage3b_blind64` | `strict_root_pass_rate` | `0/64` (0.00%) | `OBSERVED` | `e5cf88451fa2` |
-| `S17_RB_BSTRUCT_FROZEN_B1` | Stage 17 RB · B0 B-Struct + Frozen 4B (B1) | `stage17_route_b_blind64` | `strict_root_pass_rate` | `2/64` (3.125%) | `OBSERVED` | `a0b7b5119b9b` |
-| `S17_RA_A1_STRICT64` | Stage 17 RA · Raw IQ + 3.15M 8L LoRA (A1) | `stage17_route_a_a1_blind64` | `strict_root_pass_rate` | `13/64` (20.312%) | `OBSERVED` | `3f415e69cbd9` |
-| `S18_RB_BDIAG1_STRICT16` | Stage 18 RB · B-Cont + 3.15M 8L LoRA (B-Diag-1) | `stage18_bdiag1_fit16` | `strict_root_pass_rate` | `3/16` (18.75%) | `OBSERVED` | `8b817acce596` |
-| `S18_POSTHOC_TESTX_BSTRUCT_DEV16` | Stage 18 Post-Hoc Test X · B-Struct + 3.15M 8L LoRA | `stage18_posthoc_dev16` | `strict_root_pass_rate` | `16/16` (100.00%) | `OBSERVED` | `b73a995868d4` |
-| `S19A_ATTN_DEV64_B1` | Stage 19A · B-Struct Attn 3.15M (B1) | `stage19_dev_gate64` | `strict_root_pass_rate` | `64/64` (100.00%) | `OBSERVED` | `caf0905d20d1` |
-| `S19A_ATTN_DEV64_B_ABST` | Stage 19A · B-Struct Attn 3.15M (B_ABST) | `stage19_dev_gate64` | `strict_root_pass_rate` | `64/64` (100.00%) | `OBSERVED` | `caf0905d20d1` |
-| `S19A_ATTN_DEV64_B2_JUMP` | Stage 19A · B-Struct Attn 3.15M (B2-jump) | `stage19_dev_gate64` | `strict_root_pass_rate` | `63/64` (98.438%) | `OBSERVED` | `caf0905d20d1` |
-| `S19A_ATTN_DEV64_B2_COMP` | Stage 19A · B-Struct Attn 3.15M (B2-comp) | `stage19_dev_gate64` | `strict_root_pass_rate` | `3/64` (4.688%) | `OBSERVED` | `caf0905d20d1` |
-| `S19A_ATTNMLP_DEV64_B2_COMP` | Stage 19A · B-Struct AttnMLP 7.67M (B2-comp) | `stage19_dev_gate64` | `strict_root_pass_rate` | `4/64` (6.25%) | `OBSERVED` | `caf0905d20d1` |
-| `S19A_ATTN_ENG8_STRICT` | Stage 19A · B-Struct Attn ENG-8 (Regression Stress) | `stage19_eng8` | `strict_2x2_selective_rate` | `4/8` (50.00%) | `OBSERVED` | `caf0905d20d1` |
-| `S19B_RND_STAGE1_LOSS` | Stage 19B · Pure Continuous RND Stage-1 Loss | `stage19_atomic_fit_diag` | `stage1_mean_final_loss` | `0.022557` | `OBSERVED` | `22b22c213ef3` |
-| `S19B_SVD_STAGE1_LOSS` | Stage 19B · Pure Continuous SVD Stage-1 Loss | `stage19_atomic_fit_diag` | `stage1_mean_final_loss` | `0.239955` | `OBSERVED` | `22b22c213ef3` |
-| `S20A_D0_STEP256_AB` | Stage 20A · 10-ID SUM D0 step 256 (AB) | `stage20_d0_fit16` | `strict_root_pass_rate` | `16/16` (100.00%) | `OBSERVED` | `d24d0b5a5ccc` |
-| `S20A_D0_STEP256_B1` | Stage 20A · 10-ID SUM D0 step 256 (B1) | `stage20_d0_fit16` | `strict_root_pass_rate` | `7/16` (43.75%) | `OBSERVED` | `d24d0b5a5ccc` |
-| `S20A_D0_STEP256_B2` | Stage 20A · 10-ID SUM D0 step 256 (B2) | `stage20_d0_fit16` | `strict_root_pass_rate` | `0/16` (0.00%) | `OBSERVED` | `d24d0b5a5ccc` |
-| `S20B_ATOMIC_VAL32_STRICT` | Stage 20B · Frozen RND atomic_val32 (4x8) | `stage20_atomic_val32` | `strict_paired_pass_rate` | `9/32` (28.125%) | `OBSERVED` | `6815f88e5f35` |
+| `S15_C5_0P5B_GATE0A_TEXT_DIRECT` | Stage 15 · Frozen 0.5B Gate 0a (Text Direct) | `stage15_c5_blind32` | `strict_root_pass_rate` | `32/32` (100.00%) | `OBSERVED` | `6c5d9631b5f5` |
+| `S15_C5_0P5B_GATE0B_TEXT_NUMERIC` | Stage 15 · Frozen 0.5B Gate 0b (Text Im) | `stage15_c5_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `OBSERVED` | `6c5d9631b5f5` |
+| `S15_C5_0P5B_GATE3_ZEROSHOT` | Stage 15 · Frozen 0.5B Zero-Shot I/Q | `stage15_c5_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `OBSERVED` | `6c5d9631b5f5` |
+| `S16_T1_4B_GATE0B_NUMERIC` | Stage 16 T1 · Frozen Qwen3.5-4B Gate 0b | `stage16_track1_3col_blind32` | `strict_root_pass_rate` | `32/32` (100.00%) | `OBSERVED` | `d0f84985b1da` |
+| `S16_T1_4B_ZEROSHOT_BLIND` | Stage 16 T1 · Frozen Qwen3.5-4B Zero-Shot I/Q | `stage16_track1_3col_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `OBSERVED` | `d0f84985b1da` |
+| `S16_T2_4B_BRIDGE_BLIND64` | Stage 16 T2 · Frozen 4B + 307D Per-Token Bridge | `stage16_track2_stage3b_blind64` | `strict_root_pass_rate` | `0/64` (0.00%) | `OBSERVED` | `0587edfeb6ce` |
+| `S17_RB_BSTRUCT_FROZEN_B1` | Stage 17 RB · B0 B-Struct + Frozen 4B (B1) | `stage17_route_b_blind64` | `strict_root_pass_rate` | `2/64` (3.125%) | `OBSERVED` | `2628f6e9470d` |
+| `S17_RA_A1_STRICT64` | Stage 17 RA · Raw IQ + 3.15M 8L LoRA (A1) | `stage17_route_a_a1_blind64` | `strict_root_pass_rate` | `13/64` (20.312%) | `OBSERVED` | `3cd39c06f21e` |
+| `S18_RB_BDIAG1_STRICT16` | Stage 18 RB · B-Cont + 3.15M 8L LoRA (B-Diag-1) | `stage18_bdiag1_fit16` | `strict_root_pass_rate` | `3/16` (18.75%) | `OBSERVED` | `572980826d5d` |
+| `S18_POSTHOC_TESTX_BSTRUCT_DEV16` | Stage 18 Post-Hoc Test X · B-Struct + 3.15M 8L LoRA | `stage18_posthoc_dev16` | `strict_root_pass_rate` | `16/16` (100.00%) | `OBSERVED` | `68ade3fe11de` |
+| `S19A_ATTN_DEV64_B1` | Stage 19A · B-Struct Attn 3.15M (B1) | `stage19_dev_gate64` | `strict_root_pass_rate` | `64/64` (100.00%) | `OBSERVED` | `8ba9831ce038` |
+| `S19A_ATTN_DEV64_B_ABST` | Stage 19A · B-Struct Attn 3.15M (B_ABST) | `stage19_dev_gate64` | `strict_root_pass_rate` | `64/64` (100.00%) | `OBSERVED` | `8ba9831ce038` |
+| `S19A_ATTN_DEV64_B2_JUMP` | Stage 19A · B-Struct Attn 3.15M (B2-jump) | `stage19_dev_gate64` | `strict_root_pass_rate` | `63/64` (98.438%) | `OBSERVED` | `8ba9831ce038` |
+| `S19A_ATTN_DEV64_B2_COMP` | Stage 19A · B-Struct Attn 3.15M (B2-comp) | `stage19_dev_gate64` | `strict_root_pass_rate` | `3/64` (4.688%) | `OBSERVED` | `8ba9831ce038` |
+| `S19A_ATTNMLP_DEV64_B2_COMP` | Stage 19A · B-Struct AttnMLP 7.67M (B2-comp) | `stage19_dev_gate64` | `strict_root_pass_rate` | `4/64` (6.25%) | `OBSERVED` | `8ba9831ce038` |
+| `S19A_ATTN_ENG8_STRICT` | Stage 19A · B-Struct Attn ENG-8 (Regression Stress) | `stage19_eng8` | `strict_2x2_selective_rate` | `4/8` (50.00%) | `OBSERVED` | `8ba9831ce038` |
+| `S19B_RND_STAGE1_LOSS` | Stage 19B · Pure Continuous RND Stage-1 Loss | `stage19_atomic_fit_diag` | `stage1_mean_final_loss` | `0.022557` | `OBSERVED` | `3b2c16597664` |
+| `S19B_SVD_STAGE1_LOSS` | Stage 19B · Pure Continuous SVD Stage-1 Loss | `stage19_atomic_fit_diag` | `stage1_mean_final_loss` | `0.239955` | `OBSERVED` | `3b2c16597664` |
+| `S20A_D0_STEP256_AB` | Stage 20A · 10-ID SUM D0 step 256 (AB) | `stage20_d0_fit16` | `strict_root_pass_rate` | `16/16` (100.00%) | `OBSERVED` | `65f4c73fcb2b` |
+| `S20A_D0_STEP256_B1` | Stage 20A · 10-ID SUM D0 step 256 (B1) | `stage20_d0_fit16` | `strict_root_pass_rate` | `7/16` (43.75%) | `OBSERVED` | `65f4c73fcb2b` |
+| `S20A_D0_STEP256_B2` | Stage 20A · 10-ID SUM D0 step 256 (B2) | `stage20_d0_fit16` | `strict_root_pass_rate` | `0/16` (0.00%) | `OBSERVED` | `65f4c73fcb2b` |
+| `S20B_ATOMIC_VAL32_STRICT` | Stage 20B · Frozen RND atomic_val32 (4x8) | `stage20_atomic_val32` | `strict_paired_pass_rate` | `9/32` (28.125%) | `OBSERVED` | `ca8e23117a02` |
 
 ### Table H2 — Physical Operator CPU Pre-Audit, Offline RF Archive & Exact Reconciliations (Stages 20C–21O, Auto-Generated from `evidence.jsonl`)
 
 | Claim ID | Domain / Audit | Split | Exact Value | Status | Source SHA-256 (12) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `S20C_EM2_MIN_JOINT_STRICT` | Stage 20C · F/MF/EM2 min joint strict (54 cells; 54/54 tie w/ SINGER & EDGE) | `stage20c_grid_18x3x64` | `64/64` (100.00%) | `OBSERVED` | `1139b405e0b8` |
-| `S20C_MF_VS_RAW_C2_G4_20DB_MCNEMAR_P` | Stage 20C · F/MF/EM2 vs F/RAW/EM2 at g=4.0 C2 (exact McNemar p) | `stage20c_grid_18x3x64` | `1.0842e-19` | `OBSERVED` | `1139b405e0b8` |
-| `S20C_F_MF_EM2_LATENCY_P50_MS` | Stage 20C · F/MF/EM2 CPU single-thread p50 latency (ms/page) | `stage20c_grid_18x3x64` | `35.21` | `OBSERVED` | `1139b405e0b8` |
-| `S21O_COMPLEX_ENTRIES_COMBINED` | Stage 21-O · Verified Pluto + CTTC archive complex entries (non-i.i.d.) | `stage21_o_archive_intake` | `449,680,104` | `OBSERVED` | `3efd9767b246` |
-| `S21O_CTTC_POOLED_R_AUROC_SER05` | Stage 21-O · CTTC USRP X310 9-fold LOCO r AUROC (SER>=0.05) | `stage21_o_cttc_9fold_cyclic_loco` | `0.999171` | `OBSERVED` | `3efd9767b246` |
-| `S21O_CTTC_F708_SNR10_FER_AUROC` | Stage 21-O · CTTC f708_snr10 within-capture beat-spur FER AUROC | `stage21_o_cttc_9fold_cyclic_loco` | `0.915398` | `OBSERVED` | `3efd9767b246` |
-| `S21O_PLUTO_STRESS_R_AUROC_SER05` | Stage 21-O · PlutoSDR calibrated stress r AUROC (SER>=0.05) | `stage21_o_pluto_stress_2040` | `0.973132` | `OBSERVED` | `3efd9767b246` |
-| `S21O_PLUTO_STRESS_WILSON_REPLAY_SER` | Stage 21-O · PlutoSDR calibrated stress WILSON_REPLAY SER | `stage21_o_pluto_stress_2040` | `0.166814` | `OBSERVED` | `3efd9767b246` |
-| `S21O_PLUTO_STRESS_RANDOM_WOR_SER` | Stage 21-O · PlutoSDR calibrated stress RANDOM_WOR_1024 SER | `stage21_o_pluto_stress_2040` | `0.181838` | `OBSERVED` | `3efd9767b246` |
-| `S21O_RECON_PLUTO_RANDOM_MINUS_WILSON_PP` | Reconciliation · Pluto RANDOM - WILSON (exact vs 6dp 1.5024 pp) | `stage21_o_pluto_stress_2040` | `0.015024` (`1.5024 pp`) | `DERIVED` | `3efd9767b246` |
-| `S19B_RECON_SVD_OVER_RND_EXACT_VS_ROUNDED` | Reconciliation · Stage 19B SVD/RND exact vs rounded (10.6377x vs 10.6195x) | `stage19_atomic_fit_diag` | `10.6377x` | `DERIVED` | `22b22c213ef3` |
-| `S20B_RECON_ATOMIC_VAL32_EXACT_PGF_P` | Reconciliation · Stage 20B 9/32 exact PGF p-value | `stage20_atomic_val32` | `0.006637` | `DERIVED` | `6815f88e5f35` |
-| `S20_RECON_COLAB_L4_CU_NET` | Reconciliation · Stage 20A/B Colab L4 net CU (2458.79 - 2453.11) | `stage20_session_accounting` | `5.68 CU` | `DERIVED` | `a8b0c9c1735f` |
-| `FORMAL_STAGE20_LOCKED_THEOREMS` | Cloud Lean 4.36.0 Run 50237236911 · Stage20_Locked.lean | `cloud_ci_run_50237236911` | `7/7` theorems (`FORMAL_OK`) | `FORMALLY_PROVED` | `07d931135be4` |
-| `FORMAL_STAGE21_LV5_THEOREMS` | Cloud Lean 4.36.0 Run 50237236911 · Stage21_LV5.lean | `cloud_ci_run_50237236911` | `5/5` theorems (`FORMAL_OK`) | `FORMALLY_PROVED` | `f0a54ba0e575` |
+| `S20C_EM2_MIN_JOINT_STRICT` | Stage 20C · F/MF/EM2 min joint strict (54 cells; 54/54 tie w/ SINGER & EDGE) | `stage20c_grid_18x3x64` | `64/64` (100.00%) | `OBSERVED` | `3e3f590c2992` |
+| `S20C_MF_VS_RAW_C2_G4_20DB_MCNEMAR_P` | Stage 20C · F/MF/EM2 vs F/RAW/EM2 at g=4.0 C2 (exact McNemar p) | `stage20c_grid_18x3x64` | `1.0842e-19` | `OBSERVED` | `3e3f590c2992` |
+| `S20C_F_MF_EM2_LATENCY_P50_MS` | Stage 20C · F/MF/EM2 CPU single-thread p50 latency (ms/page) | `stage20c_grid_18x3x64` | `35.21` | `OBSERVED` | `3e3f590c2992` |
+| `S21O_COMPLEX_ENTRIES_COMBINED` | Stage 21-O · Verified Pluto + CTTC archive complex entries (non-i.i.d.) | `stage21_o_archive_intake` | `449,680,104` | `OBSERVED` | `d7e2bd5349cf` |
+| `S21O_CTTC_POOLED_R_AUROC_SER05` | Stage 21-O · CTTC USRP X310 9-fold LOCO r AUROC (SER>=0.05) | `stage21_o_cttc_9fold_cyclic_loco` | `0.999171` | `OBSERVED` | `d7e2bd5349cf` |
+| `S21O_CTTC_F708_SNR10_FER_AUROC` | Stage 21-O · CTTC f708_snr10 within-capture beat-spur FER AUROC | `stage21_o_cttc_9fold_cyclic_loco` | `0.915398` | `OBSERVED` | `d7e2bd5349cf` |
+| `S21O_PLUTO_STRESS_R_AUROC_SER05` | Stage 21-O · PlutoSDR calibrated stress r AUROC (SER>=0.05) | `stage21_o_pluto_stress_2040` | `0.973132` | `OBSERVED` | `d7e2bd5349cf` |
+| `S21O_PLUTO_STRESS_WILSON_REPLAY_SER` | Stage 21-O · PlutoSDR calibrated stress WILSON_REPLAY SER | `stage21_o_pluto_stress_2040` | `0.166814` | `OBSERVED` | `d7e2bd5349cf` |
+| `S21O_PLUTO_STRESS_RANDOM_WOR_SER` | Stage 21-O · PlutoSDR calibrated stress RANDOM_WOR_1024 SER | `stage21_o_pluto_stress_2040` | `0.181838` | `OBSERVED` | `d7e2bd5349cf` |
+| `S21O_RECON_PLUTO_RANDOM_MINUS_WILSON_PP` | Reconciliation · Pluto RANDOM - WILSON (exact vs 6dp 1.5024 pp) | `stage21_o_pluto_stress_2040` | `0.015024` (`1.5024 pp`) | `DERIVED` | `d7e2bd5349cf` |
+| `S19B_RECON_SVD_OVER_RND_EXACT_VS_ROUNDED` | Reconciliation · Stage 19B SVD/RND exact vs rounded (10.6377x vs 10.6195x) | `stage19_atomic_fit_diag` | `10.6377x` | `DERIVED` | `3b2c16597664` |
+| `S20B_RECON_ATOMIC_VAL32_EXACT_PGF_P` | Reconciliation · Stage 20B 9/32 exact PGF p-value | `stage20_atomic_val32` | `0.006637` | `DERIVED` | `ca8e23117a02` |
+| `S20_RECON_COLAB_L4_CU_NET` | Reconciliation · Stage 20A/B Colab L4 net CU (2458.79 - 2453.11) | `stage20_session_accounting` | `5.68 CU` | `DERIVED` | `8bf45b3063da` |
+| `FORMAL_STAGE20_LOCKED_THEOREMS` | Cloud Lean 4.36.0 Run 50237236911 · Stage20_Locked.lean | `cloud_ci_run_50237236911` | `7/7` theorems (`FORMAL_OK`) | `FORMALLY_PROVED` | `fed79968705a` |
+| `FORMAL_STAGE21_LV5_THEOREMS` | Cloud Lean 4.36.0 Run 50237236911 · Stage21_LV5.lean | `cloud_ci_run_50237236911` | `5/5` theorems (`FORMAL_OK`) | `FORMALLY_PROVED` | `1884c1b796b2` |
 <!-- END AUTO-GENERATED EVIDENCE TABLES -->
 
 ---

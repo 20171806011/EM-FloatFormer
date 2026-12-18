@@ -51,7 +51,10 @@ except ImportError:  # pragma: no cover - direct script execution fallback
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    raw = path.read_bytes()
+    if path.suffix.lower() not in {".png", ".npz", ".npy", ".pt", ".pth", ".pdf", ".gz"}:
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def check_finite(obj: Any, context: str = "json") -> None:
@@ -161,7 +164,7 @@ class RepoArchiveLoader:
     def load_json(self, rel_path: str) -> Any:
         if rel_path not in self._json_cache:
             path = self.repo_root / rel_path
-            raw = path.read_bytes()
+            raw = path.read_bytes().replace(b"\r\n", b"\n")
             self._sha_cache[rel_path] = hashlib.sha256(raw).hexdigest()
             self._json_cache[rel_path] = json.loads(raw.decode("utf-8"))
         return self._json_cache[rel_path]
@@ -284,7 +287,7 @@ def scan_formal_lean_files(repo_root: Path) -> dict[str, Any]:
 
     for path in lean_paths:
         rel = path.relative_to(repo_root).as_posix()
-        raw = path.read_bytes()
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
         text = raw.decode("utf-8")
         lines = text.splitlines()
         total_loc = len(lines)
@@ -414,7 +417,7 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
     pkg_roots: list[dict[str, Any]] = []
     for rel in package_manifests:
         p = repo_root / rel
-        raw = p.read_bytes()
+        raw = p.read_bytes().replace(b"\r\n", b"\n")
         entry_count = (
             len(json.loads(raw.decode("utf-8")).get("files", []))
             if rel.endswith(".json")
