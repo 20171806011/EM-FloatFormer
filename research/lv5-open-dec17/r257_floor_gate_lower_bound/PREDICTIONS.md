@@ -1,0 +1,1 @@
+On eight inputs there are 128 even truth tables, of which 72 are constant or balanced. A single point flip leaves none constant or balanced. The R256 corrected affine charge at k=3 rounds to 3.406866.
