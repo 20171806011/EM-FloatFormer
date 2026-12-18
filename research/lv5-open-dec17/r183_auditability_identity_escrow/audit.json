@@ -1,0 +1,12 @@
+{
+  "nonlinear_encoders": 256,
+  "independent_coverage": "1/3",
+  "shared_coverage": "1",
+  "same_prices_independent_cost": 6,
+  "same_prices_shared_cost": 2,
+  "exact_retry": {
+    "1": 96,
+    "2": 96
+  },
+  "randomized_scan_expected": "14/3"
+}
