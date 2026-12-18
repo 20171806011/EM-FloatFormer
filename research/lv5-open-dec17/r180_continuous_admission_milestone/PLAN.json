@@ -1,0 +1,10 @@
+{
+  "ceiling":"9/40","observed_disagreement":"19/50","independently_safe_raw_p_cap":"1/5",
+  "qualified_models":{"safe":["1/50","71/192"],"unsafe":["1/5","1/6"]},
+  "seeds":{"pair_train":17321,"anchor_train":817,"heldout_pairs":1337,"heldout_truth":2027,"heldout_task":31013},
+  "pair_prefixes":[1024,4096,16384,65536],"anchor_prefixes":[256,1024,4096,16384,65536],
+  "pair_price":2,"anchor_price":9,"delta":0.01,"heldout_roots":32768,
+  "expected_routes":{"safe_matched":"PROJECTED","unsafe_matched":"RAW_FORMAT","visible_remote":"NO_COVERAGE","missing_with_reserve":"RAW_SAFE_FALLBACK","forged_remote_negative":"PROJECTED","budget_capped":"NO_COVERAGE"},
+  "negative_declared":"forged remote metadata is an intentionally unsupported pairing; acceptance is a failure control, not a calibrated event",
+  "scoring":"Every admitted format is frozen before held-out scoring. No reserve means no guessing through an unresolved branch."
+}
