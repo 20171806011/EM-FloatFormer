@@ -1,0 +1,11 @@
+# Old behavior equivalence does not preserve bounded-write adaptation
+
+Store n mutable binary cells and use a fixed installed coordinate decoder exact on every old logical state. Give one trusted update specifying a logical coordinate toggle. Before an independent late query, permit at most w single-cell overwrites. Reads and transient computation are unrestricted; decoder cannot see the update, scratch, write trace or persistent unbilled tag. Decoder change and an explicit patch are different resource contracts. This is a write-count model, not hardware energy.
+
+For any bijective representation c and any logical update f, exact correctness on all late coordinates at input x is possible iff d_H(c(x),c(f(x)))≤w. The fixed decoder determines the unique desired physical codeword. Changing at most w cells cannot reach farther, and writing only the differing cells attains this distance. For an invertible binary linear map A and an additive update v the exact cost is wt(Av), independent of x. Equality of these costs over all offered v characterizes equivalence under these exact digital write-budget tests, not under lossy or differently addressed tests.
+
+For even n≥4 compare identity with A=I+J over F₂, J all ones. J²=nJ=0, so A²=I. Both codes perform every old task exactly in n cells. A single coordinate toggle e_i needs one write under identity but n−1 writes under A. With hard w<n−1 every wrong final physical state in the dense representation decodes to a wrong logical vector, so mean error for a uniform independent late index is at least 1/n. Keeping the old word has exactly that error; at w≥n−1 the dense code can reach zero. The bound holds pathwise before query, despite update randomness. A separately persisted toggle index of ceil(log₂ n) bits and decoder that uses it would avoid overwriting existing contents, illustrating why patch authority must be declared.
+
+This simple Hamming argument specializes behavioral adaptation to physical write constraints. A prospective test uses matched old states, identical trusted updates, no extra tags, and queries only after the write cap commits. It predicts a digital feasibility threshold, not RF behavior, inference, Qwen or actual energy.
+
+Run python3 audit.py | cmp - audit.json.
