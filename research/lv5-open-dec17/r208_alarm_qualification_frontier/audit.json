@@ -1,0 +1,26 @@
+{
+  "counterfactual_persistent_latency_lower": [
+    "268/9",
+    "548/27"
+  ],
+  "exact_gates": [
+    [
+      "191/8192",
+      "131/512"
+    ],
+    [
+      "509/16384",
+      "135/1024"
+    ]
+  ],
+  "fallback": "524/9",
+  "finite_latency_good_boundary": [
+    "8.281594572",
+    "14.818107197"
+  ],
+  "good_acceptance": 0.9959434851070925,
+  "max_f_boundary_admission": 0.008605557269313516,
+  "max_v_boundary_admission": 0.001170125953778958,
+  "stable_risk_cap": "35/908",
+  "wrong_root_marginal": "17/64"
+}
