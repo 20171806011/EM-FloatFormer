@@ -1,0 +1,1371 @@
+{
+  "actual_stage_generator_audit": {
+    "stage19_routec_bcont": {
+      "combined": {
+        "class_breakdown": {
+          "four_distinct_nodes": 64,
+          "shared_node_non_telescoping": 64
+        },
+        "fully_collapsible_count": 0,
+        "fully_collapsible_fraction": 0.0,
+        "parity_leak_fraction": 0.5,
+        "strict_4node_nondeg_fraction": 0.5,
+        "total_comp_queries": 128
+      },
+      "comp1": {
+        "class_breakdown": {
+          "four_distinct_nodes": 64
+        },
+        "collapsible_count": 0,
+        "collapsible_fraction": 0.0,
+        "count": 64,
+        "max_1edge_bayes_ceiling": 0.25,
+        "max_1edge_mi_bits": 0.0
+      },
+      "comp2": {
+        "class_breakdown": {
+          "shared_node_non_telescoping": 64
+        },
+        "collapsible_count": 0,
+        "collapsible_fraction": 0.0,
+        "count": 64,
+        "max_1edge_bayes_ceiling": 0.5,
+        "max_1edge_mi_bits": 1.0,
+        "parity_leak_edge_note": "shared head pi[2] leaks r mod 2 via cross-edge pi[0]->pi[3] (1 bit, ceiling 0.50)"
+      },
+      "n_roots_audited": 64,
+      "stage": "stage19_routec_bcont"
+    },
+    "stage20_pairformer_cpu": {
+      "combined": {
+        "class_breakdown": {
+          "four_distinct_nodes": 64,
+          "shared_node_non_telescoping": 64
+        },
+        "fully_collapsible_count": 0,
+        "fully_collapsible_fraction": 0.0,
+        "parity_leak_fraction": 0.5,
+        "strict_4node_nondeg_fraction": 0.5,
+        "total_comp_queries": 128
+      },
+      "comp1": {
+        "class_breakdown": {
+          "four_distinct_nodes": 64
+        },
+        "collapsible_count": 0,
+        "collapsible_fraction": 0.0,
+        "count": 64,
+        "max_1edge_bayes_ceiling": 0.25,
+        "max_1edge_mi_bits": 0.0
+      },
+      "comp2": {
+        "class_breakdown": {
+          "shared_node_non_telescoping": 64
+        },
+        "collapsible_count": 0,
+        "collapsible_fraction": 0.0,
+        "count": 64,
+        "max_1edge_bayes_ceiling": 0.5,
+        "max_1edge_mi_bits": 1.0,
+        "parity_leak_edge_note": "shared head pi[2] leaks r mod 2 via cross-edge pi[0]->pi[3] (1 bit, ceiling 0.50)"
+      },
+      "n_roots_audited": 64,
+      "stage": "stage20_pairformer_cpu"
+    },
+    "stage20_rcg_rnd": {
+      "combined": {
+        "class_breakdown": {
+          "four_distinct_nodes": 64,
+          "shared_node_non_telescoping": 64
+        },
+        "fully_collapsible_count": 0,
+        "fully_collapsible_fraction": 0.0,
+        "parity_leak_fraction": 0.5,
+        "strict_4node_nondeg_fraction": 0.5,
+        "total_comp_queries": 128
+      },
+      "comp1": {
+        "class_breakdown": {
+          "four_distinct_nodes": 64
+        },
+        "collapsible_count": 0,
+        "collapsible_fraction": 0.0,
+        "count": 64,
+        "max_1edge_bayes_ceiling": 0.25,
+        "max_1edge_mi_bits": 0.0
+      },
+      "comp2": {
+        "class_breakdown": {
+          "shared_node_non_telescoping": 64
+        },
+        "collapsible_count": 0,
+        "collapsible_fraction": 0.0,
+        "count": 64,
+        "max_1edge_bayes_ceiling": 0.5,
+        "max_1edge_mi_bits": 1.0,
+        "parity_leak_edge_note": "shared head pi[2] leaks r mod 2 via cross-edge pi[0]->pi[3] (1 bit, ceiling 0.50)"
+      },
+      "n_roots_audited": 64,
+      "stage": "stage20_rcg_rnd"
+    }
+  },
+  "b2_nondeg64_certification": {
+    "cross_query_parity_always_coupled_on_same_4node_page": true,
+    "exact_uniform_1edge_fibers_4_each": true,
+    "exact_uniform_marginals_16_each": true,
+    "max_1edge_bayes_ceiling": 0.25,
+    "max_1edge_mi_bits": 0.0,
+    "min_1edge_bayes_ceiling": 0.25,
+    "no_single_edge_determines_r": true,
+    "no_single_edge_parity_leak": true,
+    "num_canonical_states": 64,
+    "num_deltas_checked": 4,
+    "num_directed_edges_checked_per_config": 12,
+    "num_s4_permutations_checked": 24,
+    "passed": true,
+    "quotient_space": "Z_4^4 / Z_4 ~= Z_4^3",
+    "recommended_queries_per_root": 1,
+    "spec_name": "B2_NONDEG64",
+    "total_edge_fiber_checks": 1152
+  },
+  "domain_prefix": "EMFF_STAGE22_PHYS_1B_V1",
+  "edge_pair_space_census": {
+    "E12_no_self_loop": {
+      "breakdown_by_class": {
+        "duplicate": {
+          "collapsible_to_le_1_edge": true,
+          "count": 12,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          ],
+          "fraction": 0.08333333333333333,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 1.0,
+          "percent": 8.333333,
+          "z4_support_size": 2
+        },
+        "four_distinct_nodes": {
+          "collapsible_to_le_1_edge": false,
+          "count": 24,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ],
+          "fraction": 0.16666666666666666,
+          "max_1edge_bayes_ceiling": 0.25,
+          "max_1edge_mi_bits": 0.0,
+          "percent": 16.666667,
+          "z4_support_size": 4
+        },
+        "reverse": {
+          "collapsible_to_le_1_edge": true,
+          "count": 12,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          ],
+          "fraction": 0.08333333333333333,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 0.0,
+          "percent": 8.333333,
+          "z4_support_size": 0
+        },
+        "shared_node_non_telescoping": {
+          "collapsible_to_le_1_edge": false,
+          "count": 48,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          ],
+          "fraction": 0.3333333333333333,
+          "max_1edge_bayes_ceiling": 0.5,
+          "max_1edge_mi_bits": 1.0,
+          "percent": 33.333333,
+          "z4_support_size": 3
+        },
+        "telescoping": {
+          "collapsible_to_le_1_edge": true,
+          "count": 48,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          ],
+          "fraction": 0.3333333333333333,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 2.0,
+          "percent": 33.333333,
+          "z4_support_size": 2
+        }
+      },
+      "collapsible_count": 72,
+      "collapsible_fraction": 0.5,
+      "collapsible_percent": 50.0,
+      "num_edges": 12,
+      "parity_leak_only_count": 48,
+      "parity_leak_only_fraction": 0.3333333333333333,
+      "space_name": "E12_no_self_loop",
+      "strict_nondegenerate_4node_count": 24,
+      "strict_nondegenerate_4node_fraction": 0.16666666666666666,
+      "total_ordered_edge_pairs": 144
+    },
+    "E16_with_self_loop": {
+      "breakdown_by_class": {
+        "both_self_loop": {
+          "collapsible_to_le_1_edge": true,
+          "count": 16,
+          "examples": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          ],
+          "fraction": 0.0625,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 0.0,
+          "percent": 6.25,
+          "z4_support_size": 0
+        },
+        "duplicate": {
+          "collapsible_to_le_1_edge": true,
+          "count": 12,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          ],
+          "fraction": 0.046875,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 1.0,
+          "percent": 4.6875,
+          "z4_support_size": 2
+        },
+        "four_distinct_nodes": {
+          "collapsible_to_le_1_edge": false,
+          "count": 24,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ]
+          ],
+          "fraction": 0.09375,
+          "max_1edge_bayes_ceiling": 0.25,
+          "max_1edge_mi_bits": 0.0,
+          "percent": 9.375,
+          "z4_support_size": 4
+        },
+        "one_self_loop": {
+          "collapsible_to_le_1_edge": true,
+          "count": 96,
+          "examples": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          ],
+          "fraction": 0.375,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 2.0,
+          "percent": 37.5,
+          "z4_support_size": 2
+        },
+        "reverse": {
+          "collapsible_to_le_1_edge": true,
+          "count": 12,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          ],
+          "fraction": 0.046875,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 0.0,
+          "percent": 4.6875,
+          "z4_support_size": 0
+        },
+        "shared_node_non_telescoping": {
+          "collapsible_to_le_1_edge": false,
+          "count": 48,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          ],
+          "fraction": 0.1875,
+          "max_1edge_bayes_ceiling": 0.5,
+          "max_1edge_mi_bits": 1.0,
+          "percent": 18.75,
+          "z4_support_size": 3
+        },
+        "telescoping": {
+          "collapsible_to_le_1_edge": true,
+          "count": 48,
+          "examples": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                3
+              ]
+            ]
+          ],
+          "fraction": 0.1875,
+          "max_1edge_bayes_ceiling": 1.0,
+          "max_1edge_mi_bits": 2.0,
+          "percent": 18.75,
+          "z4_support_size": 2
+        }
+      },
+      "collapsible_count": 184,
+      "collapsible_fraction": 0.71875,
+      "collapsible_percent": 71.875,
+      "num_edges": 16,
+      "parity_leak_only_count": 48,
+      "parity_leak_only_fraction": 0.1875,
+      "space_name": "E16_with_self_loop",
+      "strict_nondegenerate_4node_count": 24,
+      "strict_nondegenerate_4node_fraction": 0.09375,
+      "total_ordered_edge_pairs": 256
+    },
+    "exact_analytical_identities_verified": true
+  },
+  "empirical_discrete_potential_identity": {
+    "cells": [
+      {
+        "g_rad": 0.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 0,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 0,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 0.0,
+            "identity_holds_unconditional_rate": 0.0,
+            "roots_all24_identity_holds": 0,
+            "roots_all24_truth_exact": 0,
+            "roots_loc_exact": 0,
+            "triples_total": 1536,
+            "triples_valid": 0,
+            "truth_exact_triple_rate": 0.0,
+            "valid_triple_rate": 0.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 0.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 0.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 5.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 0.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 10.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 0.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 20.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 2.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 0,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 0,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 0.0,
+            "identity_holds_unconditional_rate": 0.0,
+            "roots_all24_identity_holds": 0,
+            "roots_all24_truth_exact": 0,
+            "roots_loc_exact": 0,
+            "triples_total": 1536,
+            "triples_valid": 0,
+            "truth_exact_triple_rate": 0.0,
+            "valid_triple_rate": 0.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 0.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 2.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 5.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 2.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 10.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 2.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 20.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 4.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 0,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 0,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 0.0,
+            "identity_holds_unconditional_rate": 0.0,
+            "roots_all24_identity_holds": 0,
+            "roots_all24_truth_exact": 0,
+            "roots_loc_exact": 0,
+            "triples_total": 1536,
+            "triples_valid": 0,
+            "truth_exact_triple_rate": 0.0,
+            "valid_triple_rate": 0.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 0.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 4.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 0,
+            "gauge_shifted_coboundary_rate": 1.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 1536,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 0,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 0.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 5.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 4.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 0,
+            "gauge_shifted_coboundary_rate": 1.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 1536,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 0,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 0.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 10.0,
+        "triples_per_root": 24
+      },
+      {
+        "g_rad": 4.0,
+        "methods": {
+          "B0_phys": {
+            "all_3_edges_truth_exact": 0,
+            "gauge_shifted_coboundary_rate": 1.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 1536,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 0,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 0.0,
+            "valid_triple_rate": 1.0
+          },
+          "EDGE": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "EM2": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          },
+          "SINGER": {
+            "all_3_edges_truth_exact": 1536,
+            "gauge_shifted_coboundary_rate": 0.0,
+            "identity_holds": 1536,
+            "identity_holds_but_truth_wrong": 0,
+            "identity_holds_given_valid_rate": 1.0,
+            "identity_holds_unconditional_rate": 1.0,
+            "roots_all24_identity_holds": 64,
+            "roots_all24_truth_exact": 64,
+            "roots_loc_exact": 64,
+            "triples_total": 1536,
+            "triples_valid": 1536,
+            "truth_exact_triple_rate": 1.0,
+            "valid_triple_rate": 1.0
+          }
+        },
+        "n_roots": 64,
+        "snr_db": 20.0,
+        "triples_per_root": 24
+      }
+    ],
+    "g_grid_rad": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "mechanistic_note": "At g=4.0 rad and SNR=10/20 dB, B0_phys experiences a +/-g/4 = +/-1.0 rad half-window CFO phase shift (omega_j - omega_i)*tau_h0 that is itself a node-potential coboundary, so B0_phys can satisfy the discrete cocycle k(u->v)+k(v->z)==k(u->z) mod 4 even while corrupting ground-truth edge labels (`gauge_shifted_coboundary_rate` > 0 and `truth_exact_triple_rate` collapsing), whereas at SNR=0 dB B0_phys fails localization completely (`valid_triple_rate = 0.0`). Meanwhile F/MF/{EM2,SINGER,EDGE} hold both discrete potential identity AND exact ground-truth edges across all 12 (g, SNR) cells.",
+    "n_roots_per_cell": 64,
+    "snr_grid_db": [
+      0.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "triples_per_root": 24
+  },
+  "passed": true,
+  "schema": "stage22_b2_shortcut_census_v1"
+}
