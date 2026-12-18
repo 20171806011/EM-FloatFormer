@@ -1,0 +1,1 @@
+Exact rational near-sticky and near-periodic three-state cases remain bounded uniformly without a gap-dependent constant. Verify induced average matrices, stationarity and detailed balance, then check per-coordinate score by direct biased derivative insertion. No unrestricted cold-start assertion.

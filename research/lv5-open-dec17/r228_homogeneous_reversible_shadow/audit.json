@@ -1,0 +1,15 @@
+{
+  "case_families": [
+    {
+      "case": "sticky_nonuniform",
+      "peak": 0.1344140625,
+      "warm": "10"
+    },
+    {
+      "case": "periodic_uniform",
+      "peak": 0.1209988064236111,
+      "warm": "3"
+    }
+  ],
+  "tested_horizons": 33
+}
