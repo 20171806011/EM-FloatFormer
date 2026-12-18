@@ -1,0 +1,17 @@
+{
+  "scalars": 44544,
+  "resets": {
+    "1": 44544,
+    "4": 11136,
+    "16": 2816,
+    "64": 832
+  },
+  "compiled_list": [
+    49,
+    3,
+    18,
+    45
+  ],
+  "adaptive_leverage_moment": "3/4",
+  "adaptive_mixed_moment": "5/8"
+}
