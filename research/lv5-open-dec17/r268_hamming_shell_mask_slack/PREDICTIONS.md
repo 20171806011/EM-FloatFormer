@@ -1,0 +1,1 @@
+Use α=3/4,q=1/4 and n=16,32,64,128. Hamming shell entropy follows binomial coefficients, average projection deficit remains bounded, and centered residual F−(α/2) log2 n remains bounded. Include α=1 zero-slack control analytically.
