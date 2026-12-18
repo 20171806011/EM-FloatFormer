@@ -1,0 +1,10 @@
+{
+  "explore": 120000,
+  "explored_angle": 0.02629006981329629,
+  "negative_only": 6000,
+  "negative_power": 0.9999840424343397,
+  "refine": 24000,
+  "refined_angle": 0.012413621838443835,
+  "validate": 6000,
+  "validation_power": 2.0419521639007323
+}
