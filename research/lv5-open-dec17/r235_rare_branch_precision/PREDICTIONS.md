@@ -1,0 +1,1 @@
+At m=4 the natural tail mass is 15/128, chance on its members gives pooled error 15/256; null mass 113/128. Rarest branch reversal gives joint TV 1/128, conditional TV 1. All 120 unequal input pairs are separable by a selectable coordinate, ruling out deterministic three-bit pointwise coding.
