@@ -1,0 +1,1 @@
+Check both scalar bounds for k3–32. A uniform eight-tape fixture with one projection paired has minority 1/8 and conditional entropy 1/4. In k3 the proved gap is 1/8 and affine excess rounds to 0.406866.
