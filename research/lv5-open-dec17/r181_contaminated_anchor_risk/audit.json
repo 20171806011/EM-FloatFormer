@@ -1,0 +1,30 @@
+{
+  "huber_p": [
+    "17/195",
+    "22/195"
+  ],
+  "replacement_p": [
+    "17/200",
+    "27/200"
+  ],
+  "huber_risks": [
+    "24701/125580",
+    "23921/117780"
+  ],
+  "replacement_risks": [
+    "6511/33200",
+    "6071/29200"
+  ],
+  "common_report": "11/100",
+  "iso_world_risks": [
+    "1619/8200",
+    "1579/7800"
+  ],
+  "positive_eta": [
+    "TWO_CONSERVATIVE",
+    "ONE",
+    "NO_COVERAGE"
+  ],
+  "uncontaminated": "TWO_REQUIRED",
+  "finite_coupling_tv_upper_decimal": 0.190462531599
+}
