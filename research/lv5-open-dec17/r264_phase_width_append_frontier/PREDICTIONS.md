@@ -1,0 +1,1 @@
+At width 3 with four disjoint two-bit ANDs, verify every Boolean word of length 8, exact total signed singleton mass 27/16. Width 4 two-level OR of two two-bit groups inside two-block AND: verify both finite-width state machine and direct formula on each length-8 word, and total mass 21/16. These do not prove the asymptotic upper.
