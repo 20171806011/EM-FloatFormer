@@ -1,0 +1,1 @@
+Enumerate three payload pairs and each independent fair selector pattern. Two majority bits produce error 0.25 and conditional joint reset entropy 0.744486 per pair, violating L+2e≥4/3 for the separate per-pair contract.
