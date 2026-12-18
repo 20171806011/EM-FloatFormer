@@ -1,0 +1,6 @@
+{
+  "exact_checks": 2457,
+  "stationary_floor": "1/(1+sqrt(101))",
+  "terminal_FN": 0.049040894071285854,
+  "terminal_FP": 0.02955592221575208
+}
