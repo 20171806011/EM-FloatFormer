@@ -1,0 +1,45 @@
+{
+  "results": {
+    "matched": "STRUCTURE_ONLY_PASS",
+    "mirrored_labels": "NO_SIGN_CHANGE",
+    "repeated_root": "DUP_ROOT",
+    "reused_block": "DUP_BLOCK",
+    "repeated_child_same_parent": "PARENT_REUSE",
+    "qualification_parent_leak": "PARENT_SPLIT_OVERLAP",
+    "wrong_root_equal_marginal": "REF_EVENT_MISMATCH",
+    "wrong_context": "CONTEXT_MISMATCH",
+    "wrong_preset": "PRESET_MISMATCH",
+    "missing_truth": "MISSING_TRUTH",
+    "mismatched_archive": "ARCHIVE_LINEAGE_MISMATCH",
+    "after_cut_evidence": "POST_CUT_EVIDENCE",
+    "after_cut_enrollment": "POST_CUT_ENROLLMENT",
+    "early_request": "REQUEST_BEFORE_CUT",
+    "native_label_field": "LABEL_IN_NATIVE_INPUT",
+    "truth_redirect": "TRUTH_RECIPIENT",
+    "duplicate_json_key": "DUP_JSON_KEY"
+  },
+  "sanitized_native_ticket_preview": [
+    {
+      "query_handle": 210,
+      "archive_handle": 984,
+      "ref_handle": 210
+    },
+    {
+      "query_handle": 211,
+      "archive_handle": 984,
+      "ref_handle": 211
+    },
+    {
+      "query_handle": 220,
+      "archive_handle": 985,
+      "ref_handle": 220
+    },
+    {
+      "query_handle": 221,
+      "archive_handle": 985,
+      "ref_handle": 221
+    }
+  ],
+  "wrong_root_full_reference_multiset_unchanged": true,
+  "actual_authenticated_acquisitions": 0
+}
