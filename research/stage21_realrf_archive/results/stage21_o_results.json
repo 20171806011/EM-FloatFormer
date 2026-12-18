@@ -1,0 +1,3041 @@
+{
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "package": "research/stage21_realrf_archive",
+  "output_artifact_relpath": "results/stage21_o_results.json",
+  "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+  "EVAL_MODE": "ARCHIVE_REPLAY",
+  "FRESH_BENCH_STATUS": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+  "STAGE21_GATE_STATUS": "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS",
+  "ZERO_FABRICATED_JOULES": true,
+  "timestamp_utc": "2026-12-18T05:23:46Z",
+  "total_wall_sec": 333.84456270000373,
+  "runtime_versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1"
+  },
+  "part1_archive_intake_sec7": {
+    "status": "INTAKE_PASSED",
+    "spec_id": "EMFF-S20-21-A63-v1",
+    "provenance": "HISTORICAL_OFFLINE_ARCHIVE",
+    "eval_mode": "ARCHIVE_REPLAY",
+    "fresh_bench_status": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+    "stage21_gate_status": "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS",
+    "manifest_sha256_verification": {
+      "status": "INTAKE_VERIFIED",
+      "spec_id": "EMFF-S20-21-A63-v1",
+      "provenance": "HISTORICAL_OFFLINE_ARCHIVE",
+      "eval_mode": "ARCHIVE_REPLAY",
+      "manifest_ref": "research/stage9a/inputs.json",
+      "anchors_ref": "research/stage9a/routing_anchors.json",
+      "sources": {
+        "pluto": "https://doi.org/10.17632/k72b4pnc5g.1",
+        "cttc": "https://doi.org/10.5281/zenodo.4895133",
+        "ofdm": "https://github.com/rikluost/sdr_ofdm_dataset_v1/tree/6f9821d6390d212884fea3d6621267ebe70c7246"
+      },
+      "verified_file_count": 30,
+      "expected_file_count": 30,
+      "all_30_files_verified": true,
+      "total_verified_bytes": 4019724575,
+      "ofdm_manifest_entries_excluded_from_qpsk": [
+        "ofdm/ofdm_valset_4_8_sdr.pth"
+      ],
+      "pluto_manifest_entries": [
+        "pluto/QPSKlink.mat"
+      ],
+      "cttc_iq_file_count": 18,
+      "cttc_file1_and_file2_complex_entries": 396034344,
+      "files": [
+        {
+          "relative_path": "cttc/work/data/f2450_snr0_QPSK/config.txt",
+          "bytes": 287,
+          "sha256": "111e8a12b35d5529e8e49c781de80d2ad05172e73ef2e65f747229ad0f63bf07",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr0_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "14cdb93e54351c5d9b2ac254a4f670863dd4a83bfa7ed48695186d64bf2460d2",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr0_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "7c390cdf2a55f800c2a1ad46e0cdf732630cc9cc3a48ab763d6f39184c3ff615",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr10_QPSK/config.txt",
+          "bytes": 287,
+          "sha256": "b9dde9083a6b228929913b577f2bfc2e2e9e50a61638a0dbe68bc7fccf6cd221",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr10_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "3d56b0f14b97755ecdfae2011f011165a6837c2caa363a9cbfaedc0dfcd53d0c",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr10_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "b91aba4447771e7dfd149515067ee64e1303ae44c6669d65504f17899070f331",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr20_QPSK/config.txt",
+          "bytes": 287,
+          "sha256": "7e9e6ff2af0f10f2cf0a47679394a6443a1fb8051c6e0c61acacd29c55a5389e",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr20_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "c6596f98fd9705c475b8b07340facb6ad7dbc4906e6f196ac2f207a275544ab1",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f2450_snr20_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "20c521344958acda0cd30dcd0449a41ab16d472e6942bee0d5e539c788c7a4db",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr0_QPSK/config.txt",
+          "bytes": 285,
+          "sha256": "8f9b54ba0153ae3f9e53a6ba6e231708934c7a1b42957120ee122ebe5ec9aeca",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr0_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "84f47c34c7daac92412742af7133ac984b2e713408b8b6e57665708c07a64e43",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr0_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "98d19a36fbc990d9fd7214eb7855482703f76650b5fca7ef1d513730e9541d54",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr10_QPSK/config.txt",
+          "bytes": 285,
+          "sha256": "a68edb1cd13814063a1c2036722cc57209f60868a4517dfe884eefd31cf51c42",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr10_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "d635beed43c87efd7cbf6988157296d8259c556c34c6c3594d345eec539bf085",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr10_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "103d64391bd4dd85ac249bc6f75a5503c92a365e99e7d43bbe4a7d8774786b00",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr20_QPSK/config.txt",
+          "bytes": 285,
+          "sha256": "8c9a105246bcb27949fd1717029edaa1079264868316248fbab8825fa1087ab2",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr20_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "058e3fa662941648faac9512e2b0695a81fd5d9cdcab62bfb6c245d394c4a01c",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f433_snr20_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "379753c9b2f1d151d3228b7d8661a9d79e2ac182116ceb22f5b26275483b3e17",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr0_QPSK/config.txt",
+          "bytes": 285,
+          "sha256": "4312bb95378d0d9c4fe67f57267a256de9834459a59e6d636e58edcd8ab52a6d",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr0_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "6f67ca836a315aafa5e00328a54fae5a0e350dac96d4e9070012205fb24062dd",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr0_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "1b7815e226e3ececc50f9a9027a5e15f3fbd09514bb86889b912ba51596c4b85",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr10_QPSK/config.txt",
+          "bytes": 285,
+          "sha256": "e9133b9cf31bcee6c36eb5f10e4da78cf60129f2fce22de1f0d9e4cd3917b0c3",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr10_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "962c8e5a41d8d4b6827dc8c6ef09bb7a931d1ae4c19c89203794bf1b482cb21e",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr10_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "6a7cd6c531d9125a2baa66c391de06d83d1079deebb4cf240a6bf2755051c1d9",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr20_QPSK/config.txt",
+          "bytes": 285,
+          "sha256": "a4569e6bce65a47dc227470f36b7d1607db32a1049011bda3440d296cc1b21e5",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr20_QPSK/file_1.dat",
+          "bytes": 176015264,
+          "sha256": "1f2b2b22c2345df8b2e67f0a7a44e525a65615723cf878eb63f231dc302e2436",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/data/f708_snr20_QPSK/file_2.dat",
+          "bytes": 176015264,
+          "sha256": "8d05494ec48bae4456f4f96cbfb3a648fc81c9bf161388432e82d05f89b8a361",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "cttc/work/sources/source_QPSK.dat",
+          "bytes": 1000000,
+          "sha256": "6dc9635b72b34f2d792f7ec6522a0450181397fb616262b629ee593e35f3f1cb",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "ofdm/ofdm_valset_4_8_sdr.pth",
+          "bytes": 27684430,
+          "sha256": "e760079a888f37d8c33b21f327646930b4f2cb4511e8a309bcde22c6b1332058",
+          "sha256_verified": true,
+          "manifest_match": true
+        },
+        {
+          "relative_path": "pluto/QPSKlink.mat",
+          "bytes": 822762822,
+          "sha256": "c029532908f9702fea4be3ce37d0e1de9138019e12dd06e228abb1b83525f2b7",
+          "sha256_verified": true,
+          "manifest_match": true
+        }
+      ]
+    },
+    "fixture_checks": {
+      "all_passed": true,
+      "synthetic_fixtures": {
+        "all_passed": true,
+        "endianness_le_exact": true,
+        "endianness_be_differs": true,
+        "gray_qpsk_adjacent_hamming_1_opposite_2": true,
+        "barker13_sidelobe_le_1": true,
+        "barker13_peak": 13.0,
+        "barker13_max_sidelobe": 1.0,
+        "odd_bit_offset_self_corr": 0.9999999999999999,
+        "odd_bit_offset_wrong_corr": 0.48437499999999994,
+        "odd_bit_offset_fixture_ok": true,
+        "transpose_axis_fixture_ok": true
+      },
+      "pluto_archive_fixture": {
+        "rx_shape": [
+          7560,
+          7096
+        ],
+        "tx_shape": [
+          126,
+          7096
+        ],
+        "rx_dtype": "complex128",
+        "rx_not_assumed_raw_adc": true,
+        "complex_entries": 53645760,
+        "axis0_periodic_lag2520_corr_min": 0.998643685718569,
+        "barker26_tx_max_err": 0.0,
+        "payload_qpsk_constellation_max_dist": 0.00015101140222176587,
+        "fixture_16col_min_barker_corr": 0.9896636514405596,
+        "fixture_16col_max_payload_ser": 0.0,
+        "fixture_ok": true
+      },
+      "cttc_archive_fixtures": [
+        {
+          "capture_id": "f433_snr0_QPSK",
+          "ordered_index": 0,
+          "freq_mhz": 433,
+          "nominal_snr_db": 0,
+          "bit_alignment": 1,
+          "is_odd_alignment": true,
+          "base_rx_pos": 3056622.963863366,
+          "sps_eff": 4.000001454072232,
+          "n_loops": 9,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.0001052302541271076,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.8642983895697238,
+          "flipped_align_cfo_inv_match": 0.4343586729249859,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f433_snr10_QPSK",
+          "ordered_index": 1,
+          "freq_mhz": 433,
+          "nominal_snr_db": 10,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4028843.226838164,
+          "sps_eff": 4.000002020701151,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.00022466947478058717,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.9625035868116777,
+          "flipped_align_cfo_inv_match": 0.48039265776489226,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f433_snr20_QPSK",
+          "ordered_index": 2,
+          "freq_mhz": 433,
+          "nominal_snr_db": 20,
+          "bit_alignment": 1,
+          "is_odd_alignment": true,
+          "base_rx_pos": 3057441.9893655125,
+          "sps_eff": 4.000001561883662,
+          "n_loops": 9,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.0007619812784339554,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.9137587471047682,
+          "flipped_align_cfo_inv_match": 0.46345888568410865,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f708_snr0_QPSK",
+          "ordered_index": 3,
+          "freq_mhz": 708,
+          "nominal_snr_db": 0,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4028916.976008741,
+          "sps_eff": 4.00000209393422,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 6.461188704151826e-05,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.6138820767382919,
+          "flipped_align_cfo_inv_match": 0.322340275163162,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f708_snr10_QPSK",
+          "ordered_index": 4,
+          "freq_mhz": 708,
+          "nominal_snr_db": 10,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4026344.469861939,
+          "sps_eff": 4.0000021036173665,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.00022356909294149533,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.9681332720488939,
+          "flipped_align_cfo_inv_match": 0.4767834909842983,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f708_snr20_QPSK",
+          "ordered_index": 5,
+          "freq_mhz": 708,
+          "nominal_snr_db": 20,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4025597.7539681057,
+          "sps_eff": 4.000002218034584,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.0008282272651090217,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.991703141382841,
+          "flipped_align_cfo_inv_match": 0.4896410100871318,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f2450_snr0_QPSK",
+          "ordered_index": 6,
+          "freq_mhz": 2450,
+          "nominal_snr_db": 0,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4024949.4947479917,
+          "sps_eff": 4.000002092946086,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 8.981025010844773e-05,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.8354120220470336,
+          "flipped_align_cfo_inv_match": 0.4139472266239325,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f2450_snr10_QPSK",
+          "ordered_index": 7,
+          "freq_mhz": 2450,
+          "nominal_snr_db": 10,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4028519.2876998787,
+          "sps_eff": 4.000001923272496,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.00019553483976773276,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.9025796992261909,
+          "flipped_align_cfo_inv_match": 0.4545086488526661,
+          "fixture_ok": true
+        },
+        {
+          "capture_id": "f2450_snr20_QPSK",
+          "ordered_index": 8,
+          "freq_mhz": 2450,
+          "nominal_snr_db": 20,
+          "bit_alignment": 0,
+          "is_odd_alignment": false,
+          "base_rx_pos": 4028432.73216859,
+          "sps_eff": 4.000002029292535,
+          "n_loops": 8,
+          "non_reused_loop_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "le_c8_rms": 0.0007452435433252665,
+          "be_c8_rejected": true,
+          "declared_align_cfo_inv_match": 0.996662524473695,
+          "flipped_align_cfo_inv_match": 0.49485920099480957,
+          "fixture_ok": true
+        }
+      ],
+      "zero_ofdm_contamination": true,
+      "qpsk_stream_files_touched": [
+        "pluto/QPSKlink.mat",
+        "cttc/work/sources/source_QPSK.dat",
+        "cttc/work/data/f433_snr0_QPSK/file_2.dat",
+        "cttc/work/data/f433_snr10_QPSK/file_2.dat",
+        "cttc/work/data/f433_snr20_QPSK/file_2.dat",
+        "cttc/work/data/f708_snr0_QPSK/file_2.dat",
+        "cttc/work/data/f708_snr10_QPSK/file_2.dat",
+        "cttc/work/data/f708_snr20_QPSK/file_2.dat",
+        "cttc/work/data/f2450_snr0_QPSK/file_2.dat",
+        "cttc/work/data/f2450_snr10_QPSK/file_2.dat",
+        "cttc/work/data/f2450_snr20_QPSK/file_2.dat"
+      ],
+      "exact_complex_entry_counts": {
+        "pluto_complex128_entries": 53645760,
+        "cttc_file1_complex64_entries": 198017172,
+        "cttc_file2_complex64_entries": 198017172,
+        "cttc_total_complex64_entries": 396034344,
+        "combined_total_complex_entries": 449680104,
+        "independent_sample_caveat": "449,680,104 complex entries are raw oversampled/filtered archive entries (20 sps x 3 cycles on Pluto; pre-RRC file_1 + post-RRC file_2 at 4 sps on CTTC), NOT 449,680,104 independent samples."
+      }
+    }
+  },
+  "part2_o_tables_and_antishortcut_sec7_sec82": {
+    "spec_id": "EMFF-S20-21-A63-v1",
+    "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+    "EVAL_MODE": "ARCHIVE_REPLAY",
+    "FRESH_BENCH_STATUS": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+    "STAGE21_GATE_STATUS": "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS",
+    "o_reproduction_m2_ledger": {
+      "spec_id": "EMFF-S20-21-A63-v1",
+      "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+      "EVAL_MODE": "ARCHIVE_REPLAY",
+      "TABLE_ROLE": "O_REPRODUCTION_M2_HISTORICAL_REPLAY",
+      "IS_BLIND": false,
+      "elapsed_sec": 30.686226799996803,
+      "historical_replay_caveats": [
+        "Reproduces M2 historical slices/thresholds/MRC replay only; NOT a prospective trigger.",
+        "MRC uses continuous Phase-1 payload and channel weights (NOT 1-bit sealed memory).",
+        "Adjacent loop L+1 can be reused as next pair's P1; nominal 0.20 random k=292 != actual k=297.",
+        "Do NOT claim exact equal-budget win, optimal upper bound, 2b+1, or 79.6% energy saving."
+      ],
+      "cttc_m2_replay": {
+        "n_train_packets": 1458,
+        "n_test_packets": 1458,
+        "pooled_ser_p1": 0.18150720164609052,
+        "pooled_ser_all_mrc": 0.1713877457704618,
+        "pooled_fer_p1": 0.4499314128943759,
+        "ser_ge_5pct_auroc_dd_unit": 0.9997638724911452,
+        "ser_ge_5pct_auroc_b4_unit": 0.9977546803845505,
+        "ser_ge_5pct_auroc_b4_phase": 0.9948916343396863,
+        "ser_ge_5pct_auroc_dd_evm": 0.9816389779052117,
+        "ser_ge_5pct_platt_cal_dd_unit": {
+          "ece_10bin": 0.007692513668231944,
+          "brier": 0.0042169067483855665
+        },
+        "fer_auroc_dd_unit": 0.9834293838574296,
+        "fer_auroc_pow0_b4_amp_shortcut": 0.9753151420229913,
+        "fer_auroc_pow0_b4_unit_control": 0.5,
+        "fer_auroc_powr_b4_unit_control": 0.5002565993552703,
+        "f708_snr10_within_capture_fer_auroc_dd_unit": 0.890556597873671,
+        "f708_snr10_within_capture_fer_auroc_dd_evm": 0.5251198665832812,
+        "nominal_20pct_m2_replay_ledger": {
+          "train_q80_threshold": 0.425834053598794,
+          "actual_k_triggered": 294,
+          "actual_trigger_rate": 0.20164609053497942,
+          "m2_random_nominal_k": 292,
+          "wilson_replay_ser": 0.1715963648834019,
+          "wilson_replay_fer": 0.4499314128943759,
+          "m2_random_nominal_ser": 0.179498056698674,
+          "m2_random_nominal_fer": 0.4307133058984911,
+          "m2_initial_ser_sorted_oracle_ser": 0.17140203475080018,
+          "frozen_replay_equals_p1_ser": 0.18150720164609052
+        }
+      },
+      "pluto_m2_natural_unmodified": {
+        "n_test_frames": 560,
+        "observed_ser": 0.0,
+        "fer_discrimination_auroc": "NA",
+        "top25pct_evm_auroc_dd_unit": 0.8008163265306123,
+        "note": "Observed natural Pluto SER is 0.00%; FER discrimination is strictly NA."
+      }
+    },
+    "o_corrected_sec7": {
+      "cttc_x310_9fold_cyclic_loco": {
+        "spec_id": "EMFF-S20-21-A63-v1",
+        "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+        "EVAL_MODE": "ARCHIVE_REPLAY",
+        "TABLE_ROLE": "O_CORRECTED_ASTRA63_SEC7_CTTC",
+        "IS_BLIND": false,
+        "reference_symbol_assumption": "16 reference symbols sliced from source_QPSK.dat represent an OFFLINE_KNOWN_REFERENCE_ASSUMPTION, NOT a prospective field pilot.",
+        "elapsed_sec": 55.01728119999461,
+        "protocol_geometry": {
+          "ordered_captures_0_to_8": [
+            "f433_snr0_QPSK",
+            "f433_snr10_QPSK",
+            "f433_snr20_QPSK",
+            "f708_snr0_QPSK",
+            "f708_snr10_QPSK",
+            "f708_snr20_QPSK",
+            "f2450_snr0_QPSK",
+            "f2450_snr10_QPSK",
+            "f2450_snr20_QPSK"
+          ],
+          "cyclic_loco_rule": "test=c, calib=(c+1)%9, fit=remaining 7 captures",
+          "tx_slices_disjoint": {
+            "fit": [
+              0,
+              200000
+            ],
+            "calib": [
+              210000,
+              310000
+            ],
+            "test": [
+              334096,
+              455000
+            ]
+          },
+          "starts_rule": "lo + 128 + 2048*j with start + 256 <= hi",
+          "non_reused_loop_pairs_rule": "(0,1), (2,3), ... with base >= 2,900,000",
+          "n_test_packets_total": 2124,
+          "effective_coverage_p1": 0.8634651600753296,
+          "wilson_identity_max_err": 6.661338147750939e-16
+        },
+        "pooled_and_per_freq_metrics": {
+          "r": {
+            "overall_auroc_ser_ge_0p05": 0.9991708551221706,
+            "overall_auroc_fer": 0.9871883555044874,
+            "overall_ece_10bin_ser_ge_0p05": 0.017781205412856996,
+            "overall_brier_ser_ge_0p05": 0.015908678151473055,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.9986595294858531,
+                "auroc_fer": 0.9874949677938808
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9976359338061466,
+                "auroc_fer": 0.9945412555112324
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 1.0,
+                "auroc_fer": 0.9861434861434861
+              }
+            }
+          },
+          "r_mag": {
+            "overall_auroc_ser_ge_0p05": 0.9991708551221706,
+            "overall_auroc_fer": 0.9871856915917145,
+            "overall_ece_10bin_ser_ge_0p05": 0.017781205412856996,
+            "overall_brier_ser_ge_0p05": 0.015908678151473055,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.9986595294858531,
+                "auroc_fer": 0.9874949677938808
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9976359338061466,
+                "auroc_fer": 0.9945412555112324
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 1.0,
+                "auroc_fer": 0.9861434861434861
+              }
+            }
+          },
+          "r_phi": {
+            "overall_auroc_ser_ge_0p05": 0.9875754042927839,
+            "overall_auroc_fer": 0.9763400147225579,
+            "overall_ece_10bin_ser_ge_0p05": 0.23861272874519754,
+            "overall_brier_ser_ge_0p05": 0.19302364450934315,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.9872340425531915,
+                "auroc_fer": 0.9754260601180891
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9898861252622115,
+                "auroc_fer": 0.9881251312198195
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 0.992436974789916,
+                "auroc_fer": 0.9709757834757835
+              }
+            }
+          },
+          "b4_r": {
+            "overall_auroc_ser_ge_0p05": 0.9938351094964663,
+            "overall_auroc_fer": 0.9804380005381104,
+            "overall_ece_10bin_ser_ge_0p05": 0.16697409367879357,
+            "overall_brier_ser_ge_0p05": 0.12585260691719422,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.9969861904547703,
+                "auroc_fer": 0.9859265968867418
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9854826357673226,
+                "auroc_fer": 0.9896871719504514
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 0.998426604684427,
+                "auroc_fer": 0.9849537037037037
+              }
+            }
+          },
+          "b4_r_phi": {
+            "overall_auroc_ser_ge_0p05": 0.9903859829043291,
+            "overall_auroc_fer": 0.975382782066184,
+            "overall_ece_10bin_ser_ge_0p05": 0.024604940096158136,
+            "overall_brier_ser_ge_0p05": 0.03690952577120098,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.9958076559758895,
+                "auroc_fer": 0.981682769726248
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9828188992108681,
+                "auroc_fer": 0.983682553012807
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 0.993920972644377,
+                "auroc_fer": 0.979522792022792
+              }
+            }
+          },
+          "pilot_r": {
+            "overall_auroc_ser_ge_0p05": 0.9823335058702877,
+            "overall_auroc_fer": 0.9369975749514058,
+            "overall_ece_10bin_ser_ge_0p05": 0.04863179710941088,
+            "overall_brier_ser_ge_0p05": 0.046418204966806625,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.98612747964554,
+                "auroc_fer": 0.9606313741277509
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9705240901674824,
+                "auroc_fer": 0.9668948141927357
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 0.9976488467727517,
+                "auroc_fer": 0.9470344470344471
+              }
+            }
+          },
+          "dd_evm": {
+            "overall_auroc_ser_ge_0p05": 0.9862712184172717,
+            "overall_auroc_fer": 0.9839108548229697,
+            "overall_ece_10bin_ser_ge_0p05": 0.10305801599188663,
+            "overall_brier_ser_ge_0p05": 0.05916721097415324,
+            "per_frequency_auroc": {
+              "433MHz": {
+                "auroc_ser_ge_0p05": 0.9992263056092844,
+                "auroc_fer": 0.9836621041331186
+              },
+              "708MHz": {
+                "auroc_ser_ge_0p05": 0.9835431025871542,
+                "auroc_fer": 0.9729750157463783
+              },
+              "2450MHz": {
+                "auroc_ser_ge_0p05": 1.0,
+                "auroc_fer": 0.9841038591038591
+              }
+            }
+          }
+        },
+        "per_fold_9capture_loco": [
+          {
+            "fold_index": 0,
+            "test_capture_id": "f433_snr0_QPSK",
+            "calib_capture_id": "f433_snr10_QPSK",
+            "fit_capture_ids": [
+              "f433_snr20_QPSK",
+              "f708_snr0_QPSK",
+              "f708_snr10_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr0_QPSK",
+              "f2450_snr10_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.16427494439131637,
+            "test_actual_k_triggered": 236,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.1336334745762712,
+            "test_fer_p1": 1.0,
+            "test_y_ser_ge_0p05_rate": 0.9915254237288136,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": 0.7884615384615384,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.015548560802433468,
+                "brier_ser_ge_0p05": 0.004488630487159039
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": 0.7884615384615384,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.015548560802433468,
+                "brier_ser_ge_0p05": 0.004488630487159039
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": 0.5277777777777778,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.8272838011538577,
+                "brier_ser_ge_0p05": 0.6928012454797856
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": 0.8632478632478633,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.5201296411926848,
+                "brier_ser_ge_0p05": 0.37967170817180335
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": 0.8952991452991453,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.1830727112951103,
+                "brier_ser_ge_0p05": 0.07470631880923434
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": 0.5256410256410257,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.18561434229993004,
+                "brier_ser_ge_0p05": 0.13501293686569965
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": 0.9700854700854701,
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.3708272900872907,
+                "brier_ser_ge_0p05": 0.15247317466102606
+              }
+            }
+          },
+          {
+            "fold_index": 1,
+            "test_capture_id": "f433_snr10_QPSK",
+            "calib_capture_id": "f433_snr20_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f708_snr0_QPSK",
+              "f708_snr10_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr0_QPSK",
+              "f2450_snr10_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.03169933107144569,
+            "test_actual_k_triggered": 236,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.0017478813559322036,
+            "test_fer_p1": 0.1694915254237288,
+            "test_y_ser_ge_0p05_rate": 0.00423728813559322,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": 0.9829787234042553,
+                "auroc_fer": 0.8098214285714286,
+                "ece_10bin_ser_ge_0p05": 0.02918688467731568,
+                "brier_ser_ge_0p05": 0.014152877487614365
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": 0.9829787234042553,
+                "auroc_fer": 0.8098214285714286,
+                "ece_10bin_ser_ge_0p05": 0.02918688467731568,
+                "brier_ser_ge_0p05": 0.014152877487614365
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": 0.948936170212766,
+                "auroc_fer": 0.7295918367346939,
+                "ece_10bin_ser_ge_0p05": 0.3313761275749098,
+                "brier_ser_ge_0p05": 0.11402947145139211
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": 0.9872340425531915,
+                "auroc_fer": 0.7863520408163265,
+                "ece_10bin_ser_ge_0p05": 0.4108386645618698,
+                "brier_ser_ge_0p05": 0.17647851807572024
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": 0.9957446808510638,
+                "auroc_fer": 0.7323979591836735,
+                "ece_10bin_ser_ge_0p05": 0.059721742853484916,
+                "brier_ser_ge_0p05": 0.019695694980605097
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": 0.14893617021276595,
+                "auroc_fer": 0.5565051020408164,
+                "ece_10bin_ser_ge_0p05": 0.14664277711143914,
+                "brier_ser_ge_0p05": 0.043421866643398324
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": 0.9829787234042553,
+                "auroc_fer": 0.7515306122448979,
+                "ece_10bin_ser_ge_0p05": 0.018242510839574302,
+                "brier_ser_ge_0p05": 0.013889457826493484
+              }
+            }
+          },
+          {
+            "fold_index": 2,
+            "test_capture_id": "f433_snr20_QPSK",
+            "calib_capture_id": "f708_snr0_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f433_snr10_QPSK",
+              "f708_snr10_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr0_QPSK",
+              "f2450_snr10_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 2.0,
+            "test_actual_k_triggered": 0,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.0,
+            "test_fer_p1": 0.0,
+            "test_y_ser_ge_0p05_rate": 0.0,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0006406449132212924,
+                "brier_ser_ge_0p05": 4.110591482163854e-07
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0006406449132212924,
+                "brier_ser_ge_0p05": 4.110591482163854e-07
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.2840694601736503,
+                "brier_ser_ge_0p05": 0.08069545820334921
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.024203098582777548,
+                "brier_ser_ge_0p05": 0.0006664762154618728
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0018859206878419567,
+                "brier_ser_ge_0p05": 5.275781241989827e-06
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.024390933523485172,
+                "brier_ser_ge_0p05": 0.0006793464769195969
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.001453488372093023,
+                "brier_ser_ge_0p05": 2.1126284478096257e-06
+              }
+            }
+          },
+          {
+            "fold_index": 3,
+            "test_capture_id": "f708_snr0_QPSK",
+            "calib_capture_id": "f708_snr10_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f433_snr10_QPSK",
+              "f433_snr20_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr0_QPSK",
+              "f2450_snr10_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.24464814672281301,
+            "test_actual_k_triggered": 236,
+            "test_effective_coverage_p1": 0.0,
+            "test_ser_p1": 1.0,
+            "test_fer_p1": 1.0,
+            "test_y_ser_ge_0p05_rate": 1.0,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.005154639175257825,
+                "brier_ser_ge_0p05": 2.6570305027101523e-05
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.005154639175257825,
+                "brier_ser_ge_0p05": 2.6570305027101523e-05
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.005154639175257825,
+                "brier_ser_ge_0p05": 2.6570305027101523e-05
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.005154639175257825,
+                "brier_ser_ge_0p05": 2.6570305027101523e-05
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.002702702702702675,
+                "brier_ser_ge_0p05": 7.304601899196346e-06
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.005154639175257825,
+                "brier_ser_ge_0p05": 2.6570305027101523e-05
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0014534883720928038,
+                "brier_ser_ge_0p05": 2.112628447809634e-06
+              }
+            }
+          },
+          {
+            "fold_index": 4,
+            "test_capture_id": "f708_snr10_QPSK",
+            "calib_capture_id": "f708_snr20_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f433_snr10_QPSK",
+              "f433_snr20_QPSK",
+              "f708_snr0_QPSK",
+              "f2450_snr0_QPSK",
+              "f2450_snr10_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.013936692184595683,
+            "test_actual_k_triggered": 236,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.03156779661016949,
+            "test_fer_p1": 0.8347457627118644,
+            "test_y_ser_ge_0p05_rate": 0.19491525423728814,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": 0.9675057208237986,
+                "auroc_fer": 0.9153976311336718,
+                "ece_10bin_ser_ge_0p05": 0.10553625442079659,
+                "brier_ser_ge_0p05": 0.11456458048904801
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": 0.9675057208237986,
+                "auroc_fer": 0.9153976311336718,
+                "ece_10bin_ser_ge_0p05": 0.10553625442079659,
+                "brier_ser_ge_0p05": 0.11456458048904801
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": 0.8609839816933639,
+                "auroc_fer": 0.8159573083430951,
+                "ece_10bin_ser_ge_0p05": 0.11333717294717785,
+                "brier_ser_ge_0p05": 0.16976861267455992
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": 0.8004576659038901,
+                "auroc_fer": 0.8401666015879213,
+                "ece_10bin_ser_ge_0p05": 0.1860889339568272,
+                "brier_ser_ge_0p05": 0.17813745127374447
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": 0.7638443935926773,
+                "auroc_fer": 0.7471039958349603,
+                "ece_10bin_ser_ge_0p05": 0.1444313568773032,
+                "brier_ser_ge_0p05": 0.16588619487201908
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": 0.5948512585812357,
+                "auroc_fer": 0.4918651568397761,
+                "ece_10bin_ser_ge_0p05": 0.11709279596575425,
+                "brier_ser_ge_0p05": 0.17300540035952697
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": 0.7737986270022883,
+                "auroc_fer": 0.5811531953663933,
+                "ece_10bin_ser_ge_0p05": 0.384196610749148,
+                "brier_ser_ge_0p05": 0.31470455740784825
+              }
+            }
+          },
+          {
+            "fold_index": 5,
+            "test_capture_id": "f708_snr20_QPSK",
+            "calib_capture_id": "f2450_snr0_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f433_snr10_QPSK",
+              "f433_snr20_QPSK",
+              "f708_snr0_QPSK",
+              "f708_snr10_QPSK",
+              "f2450_snr10_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 2.0,
+            "test_actual_k_triggered": 0,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.0,
+            "test_fer_p1": 0.0,
+            "test_y_ser_ge_0p05_rate": 0.0,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0006418485237483954,
+                "brier_ser_ge_0p05": 4.1196952743799447e-07
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0006418485237483954,
+                "brier_ser_ge_0p05": 4.1196952743799447e-07
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.19639830508474573,
+                "brier_ser_ge_0p05": 0.038572294240160857
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0027580112254991843,
+                "brier_ser_ge_0p05": 9.229307012625484e-06
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0017647058823529417,
+                "brier_ser_ge_0p05": 3.114186851211074e-06
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.023791540785498493,
+                "brier_ser_ge_0p05": 0.0005660374129480381
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.001453488372093023,
+                "brier_ser_ge_0p05": 2.1126284478096257e-06
+              }
+            }
+          },
+          {
+            "fold_index": 6,
+            "test_capture_id": "f2450_snr0_QPSK",
+            "calib_capture_id": "f2450_snr10_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f433_snr10_QPSK",
+              "f433_snr20_QPSK",
+              "f708_snr0_QPSK",
+              "f708_snr10_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr20_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.17733760039607388,
+            "test_actual_k_triggered": 236,
+            "test_effective_coverage_p1": 0.771186440677966,
+            "test_ser_p1": 0.3961511299435029,
+            "test_fer_p1": 1.0,
+            "test_y_ser_ge_0p05_rate": 1.0,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0075455065823515355,
+                "brier_ser_ge_0p05": 0.0001388606336389169
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0075455065823515355,
+                "brier_ser_ge_0p05": 0.0001388606336389169
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.6206766692764423,
+                "brier_ser_ge_0p05": 0.49906477334414007
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.3281555336375699,
+                "brier_ser_ge_0p05": 0.22422565119545343
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.09654469237950558,
+                "brier_ser_ge_0p05": 0.03185989189119061
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.052270005489849974,
+                "brier_ser_ge_0p05": 0.024900275100588842
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.17361460554164898,
+                "brier_ser_ge_0p05": 0.041061731190534516
+              }
+            }
+          },
+          {
+            "fold_index": 7,
+            "test_capture_id": "f2450_snr10_QPSK",
+            "calib_capture_id": "f2450_snr20_QPSK",
+            "fit_capture_ids": [
+              "f433_snr0_QPSK",
+              "f433_snr10_QPSK",
+              "f433_snr20_QPSK",
+              "f708_snr0_QPSK",
+              "f708_snr10_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr0_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.01582675744292082,
+            "test_actual_k_triggered": 236,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.0027365819209039543,
+            "test_fer_p1": 0.3220338983050847,
+            "test_y_ser_ge_0p05_rate": 0.00847457627118644,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": 1.0,
+                "auroc_fer": 0.8592105263157894,
+                "ece_10bin_ser_ge_0p05": 0.05243172382424888,
+                "brier_ser_ge_0p05": 0.009805348962566974
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": 1.0,
+                "auroc_fer": 0.8592105263157894,
+                "ece_10bin_ser_ge_0p05": 0.05243172382424888,
+                "brier_ser_ge_0p05": 0.009805348962566974
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": 0.9636752136752137,
+                "auroc_fer": 0.7271381578947368,
+                "ece_10bin_ser_ge_0p05": 0.3266975331727676,
+                "brier_ser_ge_0p05": 0.11513403600938188
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": 0.9871794871794872,
+                "auroc_fer": 0.8471217105263158,
+                "ece_10bin_ser_ge_0p05": 0.40311567188080505,
+                "brier_ser_ge_0p05": 0.17345402260500942
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": 0.9786324786324786,
+                "auroc_fer": 0.7972861842105263,
+                "ece_10bin_ser_ge_0p05": 0.09337491463541822,
+                "brier_ser_ge_0p05": 0.04001882263091602
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": 0.7735042735042735,
+                "auroc_fer": 0.4709703947368421,
+                "ece_10bin_ser_ge_0p05": 0.13612675207264177,
+                "brier_ser_ge_0p05": 0.039653466828611095
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": 1.0,
+                "auroc_fer": 0.8384868421052631,
+                "ece_10bin_ser_ge_0p05": 0.02793653921955065,
+                "brier_ser_ge_0p05": 0.010367527167685697
+              }
+            }
+          },
+          {
+            "fold_index": 8,
+            "test_capture_id": "f2450_snr20_QPSK",
+            "calib_capture_id": "f433_snr0_QPSK",
+            "fit_capture_ids": [
+              "f433_snr10_QPSK",
+              "f433_snr20_QPSK",
+              "f708_snr0_QPSK",
+              "f708_snr10_QPSK",
+              "f708_snr20_QPSK",
+              "f2450_snr0_QPSK",
+              "f2450_snr10_QPSK"
+            ],
+            "n_fit": 2744,
+            "n_calib": 196,
+            "n_test": 236,
+            "calib_q80_threshold_r": 0.41541136894305836,
+            "test_actual_k_triggered": 0,
+            "test_effective_coverage_p1": 1.0,
+            "test_ser_p1": 0.0,
+            "test_fer_p1": 0.0,
+            "test_y_ser_ge_0p05_rate": 0.0,
+            "scores": {
+              "r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0006418485237483954,
+                "brier_ser_ge_0p05": 4.1196952743799447e-07
+              },
+              "r_mag": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0006418485237483954,
+                "brier_ser_ge_0p05": 4.1196952743799447e-07
+              },
+              "r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.16468253968253974,
+                "brier_ser_ge_0p05": 0.027120338876291256
+              },
+              "b4_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0019038578435334012,
+                "brier_ser_ge_0p05": 3.835105515479933e-06
+              },
+              "b4_r_phi": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.0017647058823529417,
+                "brier_ser_ge_0p05": 3.114186851211074e-06
+              },
+              "pilot_r": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.02231467473524962,
+                "brier_ser_ge_0p05": 0.000497944708539988
+              },
+              "dd_evm": {
+                "auroc_ser_ge_0p05": "NA",
+                "auroc_fer": "NA",
+                "ece_10bin_ser_ge_0p05": 0.001453488372093023,
+                "brier_ser_ge_0p05": 2.1126284478096257e-06
+              }
+            }
+          }
+        ],
+        "matched_k_billing_controls": {
+          "eval_mode": "ARCHIVE_REPLAY",
+          "exact_k_matched_across_all_controls": true,
+          "n_groups": 9,
+          "n_total_items": 2124,
+          "total_billed_reads_k": 1416,
+          "overall_trigger_rate": 0.6666666666666666,
+          "arms": {
+            "NO_READ": {
+              "arm": "NO_READ",
+              "eval_mode": "ARCHIVE_REPLAY",
+              "total_billed_reads": 0,
+              "trigger_rate": 0.0,
+              "ser": 0.17398187382297553,
+              "fer": 0.4806967984934087,
+              "y_ser_ge_0p05": 0.3554613935969868
+            },
+            "WILSON_REPLAY": {
+              "arm": "WILSON_REPLAY",
+              "eval_mode": "ARCHIVE_REPLAY",
+              "total_billed_reads": 1416,
+              "trigger_rate": 0.6666666666666666,
+              "ser": 0.1342121782799749,
+              "fer": 0.3662900188323917,
+              "y_ser_ge_0p05": 0.24811676082862524
+            },
+            "FIXED_FIRST_K": {
+              "arm": "FIXED_FIRST_K",
+              "eval_mode": "ARCHIVE_REPLAY",
+              "total_billed_reads": 1416,
+              "trigger_rate": 0.6666666666666666,
+              "ser": 0.1342121782799749,
+              "fer": 0.3662900188323917,
+              "y_ser_ge_0p05": 0.24811676082862524
+            },
+            "RANDOM_WOR_1024": {
+              "arm": "RANDOM_WOR_1024",
+              "eval_mode": "ARCHIVE_REPLAY",
+              "n_draws": 1024,
+              "total_billed_reads": 1416,
+              "trigger_rate": 0.6666666666666666,
+              "ser_mean": 0.13421217827997484,
+              "ser_std": 2.7755575615628914e-17,
+              "ser_q025_q975": [
+                0.13421217827997486,
+                0.13421217827997486
+              ],
+              "fer_mean": 0.3662900188323918,
+              "fer_q025_q975": [
+                0.3662900188323917,
+                0.3662900188323917
+              ],
+              "y_ser_ge_0p05_mean": 0.24811676082862533,
+              "y_ser_ge_0p05_q025_q975": [
+                0.24811676082862524,
+                0.24811676082862524
+              ]
+            },
+            "HINDSIGHT_TRUE_GAIN_UPPER_BOUND": {
+              "arm": "HINDSIGHT_TRUE_GAIN_UPPER_BOUND",
+              "eval_mode": "ARCHIVE_REPLAY",
+              "role": "OFFLINE_HINDSIGHT_UPPER_BOUND_ONLY",
+              "total_billed_reads": 1416,
+              "trigger_rate": 0.6666666666666666,
+              "ser_upper_bound": 0.1342121782799749,
+              "fer_upper_bound": 0.3662900188323917,
+              "y_ser_ge_0p05_upper_bound": 0.24811676082862524
+            }
+          },
+          "per_group_matched_k_ledger": [
+            {
+              "group_id": "f433_snr0_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 236,
+              "actual_trigger_rate": 1.0,
+              "no_read_ser": 0.1336334745762712,
+              "wilson_replay_ser": 0.0392478813559322,
+              "fixed_first_k_ser": 0.0392478813559322,
+              "random_wor_1024_ser_mean": 0.0392478813559322,
+              "hindsight_true_gain_ser": 0.0392478813559322,
+              "no_read_y_ser05": 0.9915254237288136,
+              "wilson_replay_y_ser05": 0.2796610169491525,
+              "fixed_first_k_y_ser05": 0.2796610169491525,
+              "random_wor_1024_y_ser05_mean": 0.2796610169491526,
+              "hindsight_true_gain_y_ser05": 0.2796610169491525
+            },
+            {
+              "group_id": "f433_snr10_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 236,
+              "actual_trigger_rate": 1.0,
+              "no_read_ser": 0.0017478813559322036,
+              "wilson_replay_ser": 1.765536723163842e-05,
+              "fixed_first_k_ser": 1.765536723163842e-05,
+              "random_wor_1024_ser_mean": 1.7655367231638422e-05,
+              "hindsight_true_gain_ser": 1.765536723163842e-05,
+              "no_read_y_ser05": 0.00423728813559322,
+              "wilson_replay_y_ser05": 0.0,
+              "fixed_first_k_y_ser05": 0.0,
+              "random_wor_1024_y_ser05_mean": 0.0,
+              "hindsight_true_gain_y_ser05": 0.0
+            },
+            {
+              "group_id": "f433_snr20_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 0,
+              "actual_trigger_rate": 0.0,
+              "no_read_ser": 0.0,
+              "wilson_replay_ser": 0.0,
+              "fixed_first_k_ser": 0.0,
+              "random_wor_1024_ser_mean": 0.0,
+              "hindsight_true_gain_ser": 0.0,
+              "no_read_y_ser05": 0.0,
+              "wilson_replay_y_ser05": 0.0,
+              "fixed_first_k_y_ser05": 0.0,
+              "random_wor_1024_y_ser05_mean": 0.0,
+              "hindsight_true_gain_y_ser05": 0.0
+            },
+            {
+              "group_id": "f708_snr0_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 236,
+              "actual_trigger_rate": 1.0,
+              "no_read_ser": 1.0,
+              "wilson_replay_ser": 0.9499117231638419,
+              "fixed_first_k_ser": 0.9499117231638419,
+              "random_wor_1024_ser_mean": 0.9499117231638419,
+              "hindsight_true_gain_ser": 0.9499117231638419,
+              "no_read_y_ser05": 1.0,
+              "wilson_replay_y_ser05": 1.0,
+              "fixed_first_k_y_ser05": 1.0,
+              "random_wor_1024_y_ser05_mean": 1.0,
+              "hindsight_true_gain_y_ser05": 1.0
+            },
+            {
+              "group_id": "f708_snr10_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 236,
+              "actual_trigger_rate": 1.0,
+              "no_read_ser": 0.03156779661016949,
+              "wilson_replay_ser": 0.012764830508474576,
+              "fixed_first_k_ser": 0.012764830508474576,
+              "random_wor_1024_ser_mean": 0.012764830508474575,
+              "hindsight_true_gain_ser": 0.012764830508474576,
+              "no_read_y_ser05": 0.19491525423728814,
+              "wilson_replay_y_ser05": 0.0423728813559322,
+              "fixed_first_k_y_ser05": 0.0423728813559322,
+              "random_wor_1024_y_ser05_mean": 0.0423728813559322,
+              "hindsight_true_gain_y_ser05": 0.0423728813559322
+            },
+            {
+              "group_id": "f708_snr20_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 0,
+              "actual_trigger_rate": 0.0,
+              "no_read_ser": 0.0,
+              "wilson_replay_ser": 0.0,
+              "fixed_first_k_ser": 0.0,
+              "random_wor_1024_ser_mean": 0.0,
+              "hindsight_true_gain_ser": 0.0,
+              "no_read_y_ser05": 0.0,
+              "wilson_replay_y_ser05": 0.0,
+              "fixed_first_k_y_ser05": 0.0,
+              "random_wor_1024_y_ser05_mean": 0.0,
+              "hindsight_true_gain_y_ser05": 0.0
+            },
+            {
+              "group_id": "f2450_snr0_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 236,
+              "actual_trigger_rate": 1.0,
+              "no_read_ser": 0.3961511299435029,
+              "wilson_replay_ser": 0.2058968926553672,
+              "fixed_first_k_ser": 0.2058968926553672,
+              "random_wor_1024_ser_mean": 0.20589689265536715,
+              "hindsight_true_gain_ser": 0.2058968926553672,
+              "no_read_y_ser05": 1.0,
+              "wilson_replay_y_ser05": 0.9110169491525424,
+              "fixed_first_k_y_ser05": 0.9110169491525424,
+              "random_wor_1024_y_ser05_mean": 0.9110169491525428,
+              "hindsight_true_gain_y_ser05": 0.9110169491525424
+            },
+            {
+              "group_id": "f2450_snr10_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 236,
+              "actual_trigger_rate": 1.0,
+              "no_read_ser": 0.0027365819209039543,
+              "wilson_replay_ser": 7.062146892655367e-05,
+              "fixed_first_k_ser": 7.062146892655367e-05,
+              "random_wor_1024_ser_mean": 7.062146892655369e-05,
+              "hindsight_true_gain_ser": 7.062146892655367e-05,
+              "no_read_y_ser05": 0.00847457627118644,
+              "wilson_replay_y_ser05": 0.0,
+              "fixed_first_k_y_ser05": 0.0,
+              "random_wor_1024_y_ser05_mean": 0.0,
+              "hindsight_true_gain_y_ser05": 0.0
+            },
+            {
+              "group_id": "f2450_snr20_QPSK",
+              "n_items": 236,
+              "actual_k_billed": 0,
+              "actual_trigger_rate": 0.0,
+              "no_read_ser": 0.0,
+              "wilson_replay_ser": 0.0,
+              "fixed_first_k_ser": 0.0,
+              "random_wor_1024_ser_mean": 0.0,
+              "hindsight_true_gain_ser": 0.0,
+              "no_read_y_ser05": 0.0,
+              "wilson_replay_y_ser05": 0.0,
+              "fixed_first_k_y_ser05": 0.0,
+              "random_wor_1024_y_ser05_mean": 0.0,
+              "hindsight_true_gain_y_ser05": 0.0
+            }
+          ]
+        }
+      },
+      "pluto_850_20col_clustered": {
+        "spec_id": "EMFF-S20-21-A63-v1",
+        "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+        "EVAL_MODE": "ARCHIVE_REPLAY",
+        "elapsed_sec": 170.08412299999327,
+        "natural_unmodified_table": {
+          "TABLE_ROLE": "O_CORRECTED_ASTRA63_SEC7_PLUTO_NATURAL",
+          "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+          "EVAL_MODE": "ARCHIVE_REPLAY",
+          "IS_BLIND": false,
+          "splits_0based_20col_batches": {
+            "fit": [
+              0,
+              4000,
+              200
+            ],
+            "calib": [
+              4020,
+              5020,
+              50
+            ],
+            "test": [
+              5040,
+              7080,
+              102
+            ]
+          },
+          "n_fit": 4000,
+          "n_calib": 1000,
+          "n_test": 2040,
+          "test_effective_coverage_p1": 1.0,
+          "test_ser_p1": 0.0,
+          "test_fer_p1": 0.0,
+          "test_auroc_ser_ge_0p05": "NA",
+          "test_auroc_fer": "NA",
+          "test_top25pct_evm_diagnostic_auroc": 0.7254889145200564,
+          "note": "Natural Pluto SER=0% => SER>=0.05 and FER AUROC are strictly 'NA' per sec. 7; high-EVM diagnostic is listed separately and never conflated with FER discrimination."
+        },
+        "calibrated_stress_table": {
+          "TABLE_ROLE": "O_CORRECTED_ASTRA63_SEC7_PLUTO_STRESS",
+          "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+          "EVAL_MODE": "ARCHIVE_REPLAY",
+          "IS_BLIND": false,
+          "strictly_separated_from_natural": true,
+          "n_fit": 4000,
+          "n_calib": 1000,
+          "n_test": 2040,
+          "n_test_20col_batches": 102,
+          "calib_q80_threshold_r": 0.41771867280849134,
+          "test_effective_coverage_p1": 1.0,
+          "test_ser_p1": 0.20069607843137252,
+          "test_fer_p1": 0.7583333333333333,
+          "test_y_ser_ge_0p05_rate": 0.6328431372549019,
+          "scores": {
+            "r": {
+              "auroc_ser_ge_0p05": 0.9731322631052609,
+              "auroc_fer": 0.9881154521412248,
+              "ece_10bin_ser_ge_0p05": 0.0024833181367628103,
+              "brier_ser_ge_0p05": 0.08713489154780546
+            },
+            "r_mag": {
+              "auroc_ser_ge_0p05": 0.973135365615295,
+              "auroc_fer": 0.9881102074157796,
+              "ece_10bin_ser_ge_0p05": 0.0027142790393376135,
+              "brier_ser_ge_0p05": 0.08713637612216035
+            },
+            "r_phi": {
+              "auroc_ser_ge_0p05": 0.9262905666114075,
+              "auroc_fer": 0.9703948360433267,
+              "ece_10bin_ser_ge_0p05": 0.010001005656202766,
+              "brier_ser_ge_0p05": 0.23245272099841063
+            },
+            "b4_r": {
+              "auroc_ser_ge_0p05": 0.9268697018177606,
+              "auroc_fer": 0.9834882931172156,
+              "ece_10bin_ser_ge_0p05": 0.009065019440434223,
+              "brier_ser_ge_0p05": 0.15351856228665564
+            },
+            "pilot_r": {
+              "auroc_ser_ge_0p05": 0.941044035993253,
+              "auroc_fer": 0.975815259790919,
+              "ece_10bin_ser_ge_0p05": 0.01042775919833281,
+              "brier_ser_ge_0p05": 0.08996155022107782
+            },
+            "dd_evm": {
+              "auroc_ser_ge_0p05": 0.9637264868520795,
+              "auroc_fer": 0.9838108437320942,
+              "ece_10bin_ser_ge_0p05": 0.012603224922703622,
+              "brier_ser_ge_0p05": 0.06909306118692911
+            }
+          },
+          "matched_k_billing_controls": {
+            "eval_mode": "ARCHIVE_REPLAY",
+            "exact_k_matched_across_all_controls": true,
+            "n_groups": 102,
+            "n_total_items": 2040,
+            "total_billed_reads_k": 474,
+            "overall_trigger_rate": 0.2323529411764706,
+            "arms": {
+              "NO_READ": {
+                "arm": "NO_READ",
+                "eval_mode": "ARCHIVE_REPLAY",
+                "total_billed_reads": 0,
+                "trigger_rate": 0.0,
+                "ser": 0.20069607843137252,
+                "fer": 0.7583333333333333,
+                "y_ser_ge_0p05": 0.6328431372549019
+              },
+              "WILSON_REPLAY": {
+                "arm": "WILSON_REPLAY",
+                "eval_mode": "ARCHIVE_REPLAY",
+                "total_billed_reads": 474,
+                "trigger_rate": 0.2323529411764706,
+                "ser": 0.16681372549019607,
+                "fer": 0.7578431372549019,
+                "y_ser_ge_0p05": 0.6294117647058823
+              },
+              "FIXED_FIRST_K": {
+                "arm": "FIXED_FIRST_K",
+                "eval_mode": "ARCHIVE_REPLAY",
+                "total_billed_reads": 474,
+                "trigger_rate": 0.2323529411764706,
+                "ser": 0.18679901960784315,
+                "fer": 0.7264705882352941,
+                "y_ser_ge_0p05": 0.596078431372549
+              },
+              "RANDOM_WOR_1024": {
+                "arm": "RANDOM_WOR_1024",
+                "eval_mode": "ARCHIVE_REPLAY",
+                "n_draws": 1024,
+                "total_billed_reads": 474,
+                "trigger_rate": 0.2323529411764706,
+                "ser_mean": 0.18183756031709558,
+                "ser_std": 0.001141373934836788,
+                "ser_q025_q975": [
+                  0.17953296568627447,
+                  0.1841582107843137
+                ],
+                "fer_mean": 0.7276175704656862,
+                "fer_q025_q975": [
+                  0.721078431372549,
+                  0.7338235294117647
+                ],
+                "y_ser_ge_0p05_mean": 0.5957749310661764,
+                "y_ser_ge_0p05_q025_q975": [
+                  0.5887254901960784,
+                  0.6024509803921568
+                ]
+              },
+              "HINDSIGHT_TRUE_GAIN_UPPER_BOUND": {
+                "arm": "HINDSIGHT_TRUE_GAIN_UPPER_BOUND",
+                "eval_mode": "ARCHIVE_REPLAY",
+                "role": "OFFLINE_HINDSIGHT_UPPER_BOUND_ONLY",
+                "total_billed_reads": 474,
+                "trigger_rate": 0.2323529411764706,
+                "ser_upper_bound": 0.14415686274509806,
+                "fer_upper_bound": 0.6294117647058823,
+                "y_ser_ge_0p05_upper_bound": 0.47843137254901963
+              }
+            },
+            "per_group_matched_k_ledger_count": 102,
+            "per_group_matched_k_ledger_sample": [
+              {
+                "group_id": "batch_5040_5060",
+                "n_items": 20,
+                "actual_k_billed": 6,
+                "actual_trigger_rate": 0.3,
+                "no_read_ser": 0.22749999999999998,
+                "wilson_replay_ser": 0.15950000000000003,
+                "fixed_first_k_ser": 0.2205,
+                "random_wor_1024_ser_mean": 0.197220703125,
+                "hindsight_true_gain_ser": 0.14500000000000002,
+                "no_read_y_ser05": 0.65,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.6,
+                "random_wor_1024_y_ser05_mean": 0.604931640625,
+                "hindsight_true_gain_y_ser05": 0.5
+              },
+              {
+                "group_id": "batch_5060_5080",
+                "n_items": 20,
+                "actual_k_billed": 5,
+                "actual_trigger_rate": 0.25,
+                "no_read_ser": 0.20950000000000002,
+                "wilson_replay_ser": 0.16699999999999998,
+                "fixed_first_k_ser": 0.2085,
+                "random_wor_1024_ser_mean": 0.19111621093750003,
+                "hindsight_true_gain_ser": 0.14100000000000001,
+                "no_read_y_ser05": 0.55,
+                "wilson_replay_y_ser05": 0.55,
+                "fixed_first_k_y_ser05": 0.55,
+                "random_wor_1024_y_ser05_mean": 0.5375,
+                "hindsight_true_gain_y_ser05": 0.5
+              },
+              {
+                "group_id": "batch_5080_5100",
+                "n_items": 20,
+                "actual_k_billed": 6,
+                "actual_trigger_rate": 0.3,
+                "no_read_ser": 0.17850000000000002,
+                "wilson_replay_ser": 0.1345,
+                "fixed_first_k_ser": 0.16,
+                "random_wor_1024_ser_mean": 0.1561357421875,
+                "hindsight_true_gain_ser": 0.10950000000000001,
+                "no_read_y_ser05": 0.65,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.6,
+                "random_wor_1024_y_ser05_mean": 0.5921386718749999,
+                "hindsight_true_gain_y_ser05": 0.45
+              },
+              {
+                "group_id": "batch_5100_5120",
+                "n_items": 20,
+                "actual_k_billed": 3,
+                "actual_trigger_rate": 0.15,
+                "no_read_ser": 0.23649999999999993,
+                "wilson_replay_ser": 0.21849999999999997,
+                "fixed_first_k_ser": 0.23349999999999996,
+                "random_wor_1024_ser_mean": 0.22060546874999992,
+                "hindsight_true_gain_ser": 0.1805,
+                "no_read_y_ser05": 0.7,
+                "wilson_replay_y_ser05": 0.7,
+                "fixed_first_k_y_ser05": 0.65,
+                "random_wor_1024_y_ser05_mean": 0.6708984375,
+                "hindsight_true_gain_y_ser05": 0.55
+              },
+              {
+                "group_id": "batch_5120_5140",
+                "n_items": 20,
+                "actual_k_billed": 4,
+                "actual_trigger_rate": 0.2,
+                "no_read_ser": 0.20600000000000002,
+                "wilson_replay_ser": 0.178,
+                "fixed_first_k_ser": 0.197,
+                "random_wor_1024_ser_mean": 0.19495556640625,
+                "hindsight_true_gain_ser": 0.158,
+                "no_read_y_ser05": 0.65,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.6,
+                "random_wor_1024_y_ser05_mean": 0.63134765625,
+                "hindsight_true_gain_y_ser05": 0.5
+              },
+              {
+                "group_id": "batch_6980_7000",
+                "n_items": 20,
+                "actual_k_billed": 4,
+                "actual_trigger_rate": 0.2,
+                "no_read_ser": 0.21550000000000002,
+                "wilson_replay_ser": 0.17649999999999996,
+                "fixed_first_k_ser": 0.2085,
+                "random_wor_1024_ser_mean": 0.19512109375000003,
+                "hindsight_true_gain_ser": 0.15899999999999997,
+                "no_read_y_ser05": 0.6,
+                "wilson_replay_y_ser05": 0.6,
+                "fixed_first_k_y_ser05": 0.55,
+                "random_wor_1024_y_ser05_mean": 0.5690429687499999,
+                "hindsight_true_gain_y_ser05": 0.45
+              },
+              {
+                "group_id": "batch_7000_7020",
+                "n_items": 20,
+                "actual_k_billed": 4,
+                "actual_trigger_rate": 0.2,
+                "no_read_ser": 0.169,
+                "wilson_replay_ser": 0.146,
+                "fixed_first_k_ser": 0.15650000000000003,
+                "random_wor_1024_ser_mean": 0.15149267578125003,
+                "hindsight_true_gain_ser": 0.121,
+                "no_read_y_ser05": 0.65,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.6,
+                "random_wor_1024_y_ser05_mean": 0.6020019531249999,
+                "hindsight_true_gain_y_ser05": 0.45
+              },
+              {
+                "group_id": "batch_7020_7040",
+                "n_items": 20,
+                "actual_k_billed": 4,
+                "actual_trigger_rate": 0.2,
+                "no_read_ser": 0.184,
+                "wilson_replay_ser": 0.151,
+                "fixed_first_k_ser": 0.17750000000000002,
+                "random_wor_1024_ser_mean": 0.16533154296875002,
+                "hindsight_true_gain_ser": 0.1345,
+                "no_read_y_ser05": 0.65,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.65,
+                "random_wor_1024_y_ser05_mean": 0.600634765625,
+                "hindsight_true_gain_y_ser05": 0.45
+              },
+              {
+                "group_id": "batch_7040_7060",
+                "n_items": 20,
+                "actual_k_billed": 5,
+                "actual_trigger_rate": 0.25,
+                "no_read_ser": 0.18000000000000002,
+                "wilson_replay_ser": 0.16099999999999998,
+                "fixed_first_k_ser": 0.16299999999999998,
+                "random_wor_1024_ser_mean": 0.16723632812500003,
+                "hindsight_true_gain_ser": 0.1265,
+                "no_read_y_ser05": 0.7,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.65,
+                "random_wor_1024_y_ser05_mean": 0.651318359375,
+                "hindsight_true_gain_y_ser05": 0.5
+              },
+              {
+                "group_id": "batch_7060_7080",
+                "n_items": 20,
+                "actual_k_billed": 3,
+                "actual_trigger_rate": 0.15,
+                "no_read_ser": 0.159,
+                "wilson_replay_ser": 0.14150000000000001,
+                "fixed_first_k_ser": 0.1565,
+                "random_wor_1024_ser_mean": 0.15436279296875002,
+                "hindsight_true_gain_ser": 0.12349999999999998,
+                "no_read_y_ser05": 0.65,
+                "wilson_replay_y_ser05": 0.65,
+                "fixed_first_k_y_ser05": 0.6,
+                "random_wor_1024_y_ser05_mean": 0.6256347656250001,
+                "hindsight_true_gain_y_ser05": 0.5
+              }
+            ]
+          }
+        }
+      }
+    },
+    "two_level_anti_shortcut_audit_sec82": {
+      "cttc_x310": {
+        "corpus": "CTTC_X310",
+        "cluster_unit": "capture_id (9 clusters)",
+        "n_test_packets": 2124,
+        "ser_ge_0p05": {
+          "target": "SER05",
+          "level1_fixed_window_operator_entry": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 755,
+              "n_neg": 1369,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "zero_phase_b4_unit_auroc": 0.5,
+            "zero_phase_amp_shortcut_positive_check_auroc": 0.9955011392276472,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.491479738195328,
+              "ci95_lo": 0.4725965328270642,
+              "ci95_hi": 0.5098281597103334,
+              "covers_0p5": true,
+              "n_pos": 755,
+              "n_neg": 1369,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 1,
+              "missing_class_resample_frac": 0.0001
+            },
+            "rand_phase_b4_unit_auroc": 0.5080316758498251,
+            "level1_pass": true
+          },
+          "level2_raw_iq_full_sec82_receiver": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5024434135227047,
+              "ci95_lo": 0.433767042898508,
+              "ci95_hi": 0.5437425561982162,
+              "covers_0p5": true,
+              "n_pos": 755,
+              "n_neg": 1369,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 1,
+              "missing_class_resample_frac": 0.0001
+            },
+            "zero_phase_b4_unit_auroc": 0.510721801092304,
+            "zero_phase_effective_coverage": 0.60969868173258,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 755,
+              "n_neg": 1369,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 2,
+              "missing_class_resample_frac": 0.0002
+            },
+            "rand_phase_b4_unit_auroc": 0.5,
+            "rand_phase_effective_coverage": 0.0,
+            "level2_pass": false,
+            "fail_closed_root_cause_note": "Exact sec. 8.2 literal receiver fits complex LS y = h*p + dc and applies a demeaned header correlation gate (<0.35) on raw ZERO_PHASE = sqrt(P)+0i. Subtracting complex dc0 from real sqrt(P) injects amplitude-dependent synthetic phase and SNR-dependent erasure rates, which Level 2 catches fail-closed as designed by EMFF-S20-21-A63-v1 sec. 8.2."
+          },
+          "level2_diagnostic_phase_pure_receiver": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 755,
+              "n_neg": 1369,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 2,
+              "missing_class_resample_frac": 0.0002
+            },
+            "zero_phase_b4_unit_auroc": 0.5,
+            "zero_phase_effective_coverage": 1.0,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 755,
+              "n_neg": 1369,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 1,
+              "missing_class_resample_frac": 0.0001
+            },
+            "rand_phase_effective_coverage": 0.0,
+            "diagnostic_phase_pure_pass": true
+          },
+          "two_level_literal_sec82_certified": false,
+          "two_level_phase_pure_certified": true
+        },
+        "fer": {
+          "target": "FER",
+          "level1_fixed_window_operator_entry": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1021,
+              "n_neg": 1103,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 2,
+              "missing_class_resample_frac": 0.0002
+            },
+            "zero_phase_b4_unit_auroc": 0.5,
+            "zero_phase_amp_shortcut_positive_check_auroc": 0.9800570610115943,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5060786049621592,
+              "ci95_lo": 0.485877789409021,
+              "ci95_hi": 0.5269225251204677,
+              "covers_0p5": true,
+              "n_pos": 1021,
+              "n_neg": 1103,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "rand_phase_b4_unit_auroc": 0.49812504939338265,
+            "level1_pass": true
+          },
+          "level2_raw_iq_full_sec82_receiver": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.4662380135024859,
+              "ci95_lo": 0.4094124099367622,
+              "ci95_hi": 0.5145675999697514,
+              "covers_0p5": true,
+              "n_pos": 1021,
+              "n_neg": 1103,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 1,
+              "missing_class_resample_frac": 0.0001
+            },
+            "zero_phase_b4_unit_auroc": 0.4669133153904009,
+            "zero_phase_effective_coverage": 0.60969868173258,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1021,
+              "n_neg": 1103,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "rand_phase_b4_unit_auroc": 0.5,
+            "rand_phase_effective_coverage": 0.0,
+            "level2_pass": false,
+            "fail_closed_root_cause_note": "Exact sec. 8.2 literal receiver fits complex LS y = h*p + dc and applies a demeaned header correlation gate (<0.35) on raw ZERO_PHASE = sqrt(P)+0i. Subtracting complex dc0 from real sqrt(P) injects amplitude-dependent synthetic phase and SNR-dependent erasure rates, which Level 2 catches fail-closed as designed by EMFF-S20-21-A63-v1 sec. 8.2."
+          },
+          "level2_diagnostic_phase_pure_receiver": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1021,
+              "n_neg": 1103,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 1,
+              "missing_class_resample_frac": 0.0001
+            },
+            "zero_phase_b4_unit_auroc": 0.5,
+            "zero_phase_effective_coverage": 1.0,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1021,
+              "n_neg": 1103,
+              "n_clusters": 9,
+              "n_boot": 10000,
+              "missing_class_resample_count": 1,
+              "missing_class_resample_frac": 0.0001
+            },
+            "rand_phase_effective_coverage": 0.0,
+            "diagnostic_phase_pure_pass": true
+          },
+          "two_level_literal_sec82_certified": false,
+          "two_level_phase_pure_certified": true
+        }
+      },
+      "pluto_850_stress": {
+        "corpus": "PLUTO_850_STRESS",
+        "cluster_unit": "20-column batch (102 clusters)",
+        "n_test_columns": 2040,
+        "ser_ge_0p05": {
+          "target": "SER05",
+          "level1_fixed_window_operator_entry": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1291,
+              "n_neg": 749,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "zero_phase_b4_unit_auroc": 0.5,
+            "zero_phase_amp_shortcut_positive_check_auroc": 0.9631732058960101,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.501551772102023,
+              "ci95_lo": 0.4771336737131564,
+              "ci95_hi": 0.5264427224277728,
+              "covers_0p5": true,
+              "n_pos": 1291,
+              "n_neg": 749,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "level1_pass": true
+          },
+          "level2_raw_iq_full_sec82_receiver": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.4650104089211642,
+              "ci95_lo": 0.4391739576509174,
+              "ci95_hi": 0.49190384382844254,
+              "covers_0p5": false,
+              "n_pos": 1291,
+              "n_neg": 749,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "zero_phase_effective_coverage": 1.0,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1291,
+              "n_neg": 749,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "rand_phase_effective_coverage": 0.0,
+            "level2_pass": false,
+            "fail_closed_root_cause_note": "Raw 20-sps Pluto Barker-26 envelope transitions + complex DC LS fit create a physical amplitude-to-timing/phase side-channel in Level 2 on ZERO_PHASE, exposed honestly."
+          },
+          "two_level_literal_sec82_certified": false
+        },
+        "fer": {
+          "target": "FER",
+          "level1_fixed_window_operator_entry": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1547,
+              "n_neg": 493,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "zero_phase_b4_unit_auroc": 0.5,
+            "zero_phase_amp_shortcut_positive_check_auroc": 0.9838449344474879,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.49995214188031273,
+              "ci95_lo": 0.47461207220940543,
+              "ci95_hi": 0.5246429751163364,
+              "covers_0p5": true,
+              "n_pos": 1547,
+              "n_neg": 493,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "level1_pass": true
+          },
+          "level2_raw_iq_full_sec82_receiver": {
+            "zero_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.46564180360863333,
+              "ci95_lo": 0.4340304988482072,
+              "ci95_hi": 0.49723128769733477,
+              "covers_0p5": false,
+              "n_pos": 1547,
+              "n_neg": 493,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "zero_phase_effective_coverage": 1.0,
+            "rand_phase_dd_unit": {
+              "status": "ESTIMATED",
+              "auroc": 0.5,
+              "ci95_lo": 0.5,
+              "ci95_hi": 0.5,
+              "covers_0p5": true,
+              "n_pos": 1547,
+              "n_neg": 493,
+              "n_clusters": 102,
+              "n_boot": 10000,
+              "missing_class_resample_count": 0,
+              "missing_class_resample_frac": 0.0
+            },
+            "rand_phase_effective_coverage": 0.0,
+            "level2_pass": false,
+            "fail_closed_root_cause_note": "Raw 20-sps Pluto Barker-26 envelope transitions + complex DC LS fit create a physical amplitude-to-timing/phase side-channel in Level 2 on ZERO_PHASE, exposed honestly."
+          },
+          "two_level_literal_sec82_certified": false
+        }
+      },
+      "digital_c4_twins_and_5page_stars": {
+        "cttc_f2450_snr20_c4_twins_and_stars": {
+          "n_twins": 59,
+          "n_5page_stars": 29,
+          "full_b1_strict_count": 59,
+          "full_abst_strict_count": 59,
+          "full_b2_jump_strict_count": 29,
+          "full_dir_auroc": 1.0,
+          "zero_phase_twin_byte_identical_count": 59,
+          "zero_phase_b1_strict_count": 0,
+          "zero_phase_abst_strict_count": 0,
+          "zero_phase_b2_jump_strict_count": 0,
+          "zero_phase_dir_auroc": 0.5,
+          "rand_phase_canonical_p_twin_byte_identical_count": 59,
+          "rand_phase_canonical_p_b1_strict_count": 0,
+          "rand_phase_canonical_p_abst_strict_count": 0,
+          "rand_phase_canonical_p_b2_jump_strict_count": 0,
+          "rand_phase_canonical_p_dir_auroc": 0.5,
+          "all_digital_c4_gates_passed": true
+        },
+        "pluto_copy1_copy2_c4_twins_and_stars": {
+          "n_twins": 64,
+          "n_5page_stars": 32,
+          "full_b1_strict_count": 64,
+          "full_abst_strict_count": 64,
+          "full_b2_jump_strict_count": 32,
+          "full_dir_auroc": 1.0,
+          "zero_phase_twin_byte_identical_count": 64,
+          "zero_phase_b1_strict_count": 0,
+          "zero_phase_abst_strict_count": 0,
+          "zero_phase_b2_jump_strict_count": 0,
+          "zero_phase_dir_auroc": 0.5,
+          "rand_phase_canonical_p_twin_byte_identical_count": 64,
+          "rand_phase_canonical_p_b1_strict_count": 0,
+          "rand_phase_canonical_p_abst_strict_count": 0,
+          "rand_phase_canonical_p_b2_jump_strict_count": 0,
+          "rand_phase_canonical_p_dir_auroc": 0.5,
+          "all_digital_c4_gates_passed": true
+        }
+      }
+    }
+  },
+  "part3_lv5_identifiability_and_frechet_sec91_sec92": {
+    "spec_id": "EMFF-S20-21-A63-v1",
+    "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+    "EVAL_MODE": "ARCHIVE_REPLAY",
+    "FRESH_BENCH_STATUS": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+    "STAGE21_GATE_STATUS": "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS",
+    "ZERO_FABRICATED_JOULES": true,
+    "sec_9_1_r22_r26_exact": {
+      "spec_section": "sec_9_1_R22_R26_Frechet",
+      "r22_operating_points": {
+        "A0p8_d0p15": {
+          "A": 0.8,
+          "d": 0.15,
+          "p": 0.21185539858339675,
+          "q": 0.0006871379379158604,
+          "e": 0.21225138875787472,
+          "b": 0.0013733315587402743,
+          "g": 0.5754972224842505,
+          "a_early_risk": 0.14997465184462627,
+          "b_late_risk": 0.21225138875787472,
+          "delta": 0.06227673691324845,
+          "Q_frechet_max": 0.36222604060250096,
+          "d_star_crossing": 0.3664275846351378
+        },
+        "A0p8_d0p50": {
+          "A": 0.8,
+          "d": 0.5,
+          "p": 0.21185539858339675,
+          "q": 0.0006871379379158604,
+          "e": 0.21225138875787472,
+          "b": 0.0013733315587402743,
+          "g": 0.5754972224842505,
+          "a_early_risk": 0.25068666577937015,
+          "b_late_risk": 0.21225138875787472,
+          "delta": 0.038435277021495434,
+          "Q_frechet_max": 0.4629380545372449,
+          "d_star_crossing": 0.3664275846351378
+        },
+        "A1p0_d0p04_reference": {
+          "A": 1.0,
+          "d": 0.04,
+          "p": 0.15865525393145713,
+          "q": 3.167124183311998e-05,
+          "e": 0.15867687555545953,
+          "b": 6.334047753112146e-05,
+          "g": 0.682646248889081,
+          "a_early_risk": 0.09302303299427694,
+          "b_late_risk": 0.15867687555545953,
+          "delta": 0.06565384256118259,
+          "Q_frechet_max": 0.25169990854973645,
+          "d_star_crossing": 0.23235099487626507
+        }
+      },
+      "r22_protective_genie_reference": {
+        "NOT_USED_FOR_FIXED_STRATEGY_POWER": true,
+        "d_0p15_early_upper": 0.15018009641106264,
+        "d_0p15_late_genie_lower_ref": 0.16447,
+        "d_0p15_genie_gap": 0.014289903588937364,
+        "d_0p15_tv_sum_budget_0p147_0p153": 0.008,
+        "d_0p50_late_upper": 0.2125425365213126,
+        "d_0p50_early_lower_ref": 0.25,
+        "d_0p50_genie_gap": 0.03745746347868739,
+        "d_0p50_tv_sum_budget_0p48_0p50": 0.017
+      },
+      "r26_frechet_and_bh_certificates": {
+        "alpha_0p025": {
+          "alpha_exact": "1/40",
+          "d_0p15": {
+            "contract_N": 2703,
+            "min_N_bh_continuous_mstar": 2702,
+            "min_N_bh_ceil_mstar": 2703,
+            "bh_cert_at_contract_N_continuous": {
+              "N": 2703,
+              "ceil_mstar": false,
+              "m_star": 1042.726636244432,
+              "lhs": 87.74842548967182,
+              "rhs": 87.70966725167096,
+              "margin": 0.03875823800085243,
+              "certified_sufficient": true
+            },
+            "bh_cert_at_contract_N_ceil": {
+              "N": 2703,
+              "ceil_mstar": true,
+              "m_star": 1043.0,
+              "lhs": 87.74842548967182,
+              "rhs": 87.72116358827938,
+              "margin": 0.02726190139243556,
+              "certified_sufficient": true
+            },
+            "exact_frechet_infimum_power_at_contract_N": {
+              "N": 2703,
+              "alpha": "1/40",
+              "delta": 0.06227673691324845,
+              "q_indep": 0.2985613843374996,
+              "Q_frechet_max": 0.36222604060250096,
+              "power_at_delta": 0.9999999999826654,
+              "power_at_q_indep": 0.9999641302399538,
+              "power_at_Q_max": 0.999679505904862,
+              "infimum_power_over_frechet_interval": 0.999679505904862,
+              "q_d_at_infimum": 0.36222604060250096,
+              "infimum_achieved_at_Q": true
+            },
+            "min_N_exact_frechet_mcnemar_90pct": 1005
+          },
+          "d_0p50": {
+            "contract_N": 8689,
+            "min_N_bh_continuous_mstar": 8688,
+            "min_N_bh_ceil_mstar": 8689,
+            "bh_cert_at_contract_N_continuous": {
+              "N": 8689,
+              "ceil_mstar": false,
+              "m_star": 4136.551878475387,
+              "lhs": 174.72652281629482,
+              "rhs": 174.69539911162093,
+              "margin": 0.031123704673888142,
+              "certified_sufficient": true
+            },
+            "bh_cert_at_contract_N_ceil": {
+              "N": 8689,
+              "ceil_mstar": true,
+              "m_star": 4137.0,
+              "lhs": 174.72652281629482,
+              "rhs": 174.704861418733,
+              "margin": 0.02166139756181451,
+              "certified_sufficient": true
+            },
+            "exact_frechet_infimum_power_at_contract_N": {
+              "N": 8689,
+              "alpha": "1/40",
+              "delta": 0.038435277021495434,
+              "q_indep": 0.3565208686277399,
+              "Q_frechet_max": 0.4629380545372449,
+              "power_at_delta": 0.9999999999894016,
+              "power_at_q_indep": 0.9999725233232124,
+              "power_at_Q_max": 0.9995097995511621,
+              "infimum_power_over_frechet_interval": 0.9995097995511621,
+              "q_d_at_infimum": 0.4629380545372449,
+              "infimum_achieved_at_Q": true
+            },
+            "min_N_exact_frechet_mcnemar_90pct": 3339
+          }
+        },
+        "alpha_1_over_600": {
+          "alpha_exact": "1/600",
+          "d_0p15": {
+            "contract_N": 3630,
+            "min_N_bh_continuous_mstar": 3630,
+            "min_N_bh_ceil_mstar": 3630,
+            "bh_cert_at_contract_N_continuous": {
+              "N": 3630,
+              "ceil_mstar": false,
+              "m_star": 1388.61826586949,
+              "lhs": 133.31180872041986,
+              "rhs": 133.28835931704884,
+              "margin": 0.023449403371017752,
+              "certified_sufficient": true
+            },
+            "bh_cert_at_contract_N_ceil": {
+              "N": 3630,
+              "ceil_mstar": true,
+              "m_star": 1389.0,
+              "lhs": 133.31180872041986,
+              "rhs": 133.30667868561744,
+              "margin": 0.005130034802419914,
+              "certified_sufficient": true
+            },
+            "exact_frechet_infimum_power_at_contract_N": {
+              "N": 3630,
+              "alpha": "1/600",
+              "delta": 0.06227673691324845,
+              "q_indep": 0.2985613843374996,
+              "Q_frechet_max": 0.36222604060250096,
+              "power_at_delta": 0.9999999999826921,
+              "power_at_q_indep": 0.9999603209642018,
+              "power_at_Q_max": 0.9995171264878892,
+              "infimum_power_over_frechet_interval": 0.9995171264878892,
+              "q_d_at_infimum": 0.36222604060250096,
+              "infimum_achieved_at_Q": true
+            },
+            "min_N_exact_frechet_mcnemar_90pct": 1681
+          },
+          "d_0p50": {
+            "contract_N": 11746,
+            "min_N_bh_continuous_mstar": 11746,
+            "min_N_bh_ceil_mstar": 11747,
+            "bh_cert_at_contract_N_continuous": {
+              "N": 11746,
+              "ceil_mstar": false,
+              "m_star": 5570.312522332529,
+              "lhs": 266.968228852997,
+              "rhs": 266.9565408935724,
+              "margin": 0.011687959424591554,
+              "certified_sufficient": true
+            },
+            "bh_cert_at_contract_N_ceil": {
+              "N": 11746,
+              "ceil_mstar": true,
+              "m_star": 5571.0,
+              "lhs": 266.968228852997,
+              "rhs": 266.97301402654597,
+              "margin": -0.004785173548953026,
+              "certified_sufficient": false
+            },
+            "exact_frechet_infimum_power_at_contract_N": {
+              "N": 11746,
+              "alpha": "1/600",
+              "delta": 0.038435277021495434,
+              "q_indep": 0.3565208686277399,
+              "Q_frechet_max": 0.4629380545372449,
+              "power_at_delta": 0.9999999999920044,
+              "power_at_q_indep": 0.9999730877546706,
+              "power_at_Q_max": 0.9992640833070989,
+              "infimum_power_over_frechet_interval": 0.9992640833070989,
+              "q_d_at_infimum": 0.4629380545372449,
+              "infimum_achieved_at_Q": true
+            },
+            "min_N_exact_frechet_mcnemar_90pct": 5614
+          }
+        }
+      },
+      "eight_blind_sessions_64_roots_512_sufficient_for_r22": false
+    },
+    "sec_9_2_r27_and_falsification_exact": {
+      "spec_section": "sec_9_2_R27_Identifiability_and_Falsification",
+      "two_witness_nonidentifiability": {
+        "m_exact": "2/5",
+        "C_exact": "51/1600",
+        "common_2w_law_1600_num": [
+          307,
+          333,
+          333,
+          627
+        ],
+        "world_L": {
+          "d": 0.15,
+          "a_false_pos": 0.325,
+          "k_slope": 0.5,
+          "false_neg": 0.175,
+          "both_errors_lt_0p5": true,
+          "law_11_10_01_00": [
+            0.191875,
+            0.208125,
+            0.208125,
+            0.391875
+          ],
+          "stable_state_calibrated_d": 0.15
+        },
+        "world_H": {
+          "d": 0.5,
+          "a_false_pos": 0.22146428928642875,
+          "k_slope": 0.35707142142714254,
+          "false_neg": 0.42146428928642876,
+          "both_errors_lt_0p5": true,
+          "law_11_10_01_00": [
+            0.19187500000000005,
+            0.20812499999999998,
+            0.20812499999999998,
+            0.391875
+          ],
+          "stable_state_calibrated_d": 0.5
+        },
+        "max_2w_law_diff": 5.551115123125783e-17
+      },
+      "three_witness_z_inversion": {
+        "world_L_B_exact_frac": "357/32000",
+        "world_L_B": 0.01115625,
+        "world_L_recovered_d": 0.15000000000000002,
+        "world_H_B": 0.0,
+        "world_H_recovered_d": 0.5
+      },
+      "f_w1_w2_postprocessing_invariance": {
+        "all_16_boolean_functions_checked": true,
+        "max_tv_distance_world_L_vs_H": 5.551115123125783e-17,
+        "strictly_invariant": true
+      },
+      "wilson_loop_algebraic_witnesses": {
+        "non_collinear_z1_z2_z3_unnorm_loop_real": 1.0,
+        "non_collinear_z1_z2_z3_unnorm_loop_imag": 1.0,
+        "non_collinear_equals_1_plus_1i": true,
+        "non_collinear_normalized_wp_real": 0.7071067811865476,
+        "non_collinear_normalized_wp_imag": 0.7071067811865476,
+        "non_collinear_abs_1_minus_wp": 0.7653668647301797,
+        "non_collinear_local_u1_gauge_max_err": 6.280369834735101e-16,
+        "four_seg_local_c4_gauge_max_r_err": 0.0,
+        "four_seg_local_c4_gauge_max_rphi_err": 0.0,
+        "rank1_collinear_r_phi": 1.2490009027033009e-16,
+        "rank1_collinear_wp_equals_1": true,
+        "tree_01_12_23_triangle_count": 0,
+        "tree_status": "NO_CYCLE"
+      },
+      "common_fault_3copy_falsification": {
+        "true_reset_rate_d": 0.5,
+        "faulty_reference_rate": 0.15,
+        "three_copy_agreement_rate": 1.0,
+        "sec925_cp_box_D0_all_intersect": false,
+        "sec925_cp_box_D1_all_intersect": false,
+        "verdict_fail_closed": {
+          "status": "MODEL_UNKNOWN",
+          "rejected": true,
+          "rejection_reasons": [
+            "MISSING_EXTERNAL_FAILURE_CHAIN_INDEPENDENCE_CERTIFICATION",
+            "CONDITIONAL_INDEPENDENCE_BOX_TEST_FAILED"
+          ],
+          "d_hat": "MODEL_UNKNOWN",
+          "naive_unadmitted_d_hat_diagnostic": 0.14849999999999997,
+          "agreement_3way": 1.0,
+          "m1": 0.1485,
+          "m2": 0.1485,
+          "m3": 0.1485,
+          "c12": 0.12644775000000003,
+          "c13": 0.12644775000000003,
+          "c23": 0.12644775000000003,
+          "B_third_moment": 0.08889276825000003
+        },
+        "verdict_even_if_external_cert_falsely_claimed": {
+          "status": "MODEL_UNKNOWN",
+          "rejected": true,
+          "rejection_reasons": [
+            "CONDITIONAL_INDEPENDENCE_BOX_TEST_FAILED"
+          ],
+          "d_hat": "MODEL_UNKNOWN",
+          "naive_unadmitted_d_hat_diagnostic": 0.14849999999999997,
+          "agreement_3way": 1.0,
+          "m1": 0.1485,
+          "m2": 0.1485,
+          "m3": 0.1485,
+          "c12": 0.12644775000000003,
+          "c13": 0.12644775000000003,
+          "c23": 0.12644775000000003,
+          "B_third_moment": 0.08889276825000003
+        },
+        "rejected_despite_100pct_agreement": true
+      },
+      "independent_3chain_admissibility_positive_control": {
+        "true_reset_rate_d": 0.15,
+        "sec925_cp_box_D0_all_intersect": true,
+        "sec925_cp_box_D1_all_intersect": true,
+        "verdict": {
+          "status": "IDENTIFIED",
+          "rejected": false,
+          "rejection_reasons": [],
+          "d_hat": 0.13539043291816494,
+          "z_stat": 2.1313464445846777,
+          "agreement_3way": 0.379,
+          "m1": 0.4025,
+          "m2": 0.39375,
+          "m3": 0.3965,
+          "c12": 0.029765625000000007,
+          "c13": 0.028908750000000004,
+          "c23": 0.038878124999999986,
+          "B_third_moment": 0.012327609374999994
+        }
+      }
+    },
+    "real_usrp_x310_lv5_verification": {
+      "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+      "EVAL_MODE": "ARCHIVE_REPLAY",
+      "ZERO_FABRICATED_JOULES": true,
+      "elapsed_sec": 12.398393499999656,
+      "r27_real_usrp_matched_2w_vs_3w": {
+        "clean_capture_D0": "f2450_snr20_QPSK",
+        "spur_capture_D1": "f708_snr10_QPSK",
+        "world_L_d15": {
+          "d_true": 0.15,
+          "counts_2w": [
+            490,
+            495,
+            489,
+            926
+          ],
+          "counts_3w": [
+            595,
+            331,
+            295,
+            194,
+            307,
+            188,
+            227,
+            263
+          ],
+          "inversion": {
+            "status": "IDENTIFIED",
+            "rejected": false,
+            "rejection_reasons": [],
+            "d_hat": 0.1636119614429467,
+            "z_stat": 1.81869179726972,
+            "agreement_3way": 0.3575,
+            "m1": 0.41041666666666665,
+            "m2": 0.40791666666666665,
+            "m3": 0.4066666666666667,
+            "c12": 0.03675086805555555,
+            "c13": 0.021013888888888898,
+            "c23": 0.024530555555555545,
+            "B_third_moment": 0.007915891203703703
+          }
+        },
+        "world_H_d50": {
+          "d_true": 0.5,
+          "counts_2w": [
+            465,
+            529,
+            499,
+            907
+          ],
+          "counts_3w": [
+            639,
+            268,
+            302,
+            197,
+            287,
+            242,
+            235,
+            230
+          ],
+          "inversion": {
+            "status": "IDENTIFIED",
+            "rejected": false,
+            "rejection_reasons": [],
+            "d_hat": 0.6386186632792258,
+            "z_stat": -0.5770959666769994,
+            "agreement_3way": 0.3620833333333333,
+            "m1": 0.4141666666666667,
+            "m2": 0.40166666666666667,
+            "m3": 0.3904166666666667,
+            "c12": 0.02739305555555557,
+            "c13": 0.03496909722222222,
+            "c23": 0.02109930555555555,
+            "B_third_moment": -0.0025944456018518513
+          }
+        },
+        "two_witness_chi2_p": 0.5556612470438556,
+        "two_witness_fisher_p11": 0.3855517426184293,
+        "three_witness_chi2_p": 0.011517006788575429
+      },
+      "r27_real_usrp_weak_signal_matched_snr_honest_check": {
+        "clean_capture": "f2450_snr10_QPSK",
+        "spur_capture": "f708_snr10_QPSK",
+        "verdict": {
+          "status": "MODEL_UNKNOWN",
+          "rejected": true,
+          "rejection_reasons": [
+            "NON_POSITIVE_OR_NEAR_DEGENERATE_COVARIANCE"
+          ],
+          "d_hat": "MODEL_UNKNOWN",
+          "naive_unadmitted_d_hat_diagnostic": "NA",
+          "agreement_3way": 0.2765,
+          "m1": 0.3385,
+          "m2": 0.3625,
+          "m3": 0.561,
+          "c12": 0.021793749999999997,
+          "c13": -0.004898500000000012,
+          "c23": 0.005637499999999996,
+          "B_third_moment": 0.0018029124999999974
+        }
+      },
+      "r26_real_usrp_paired_error_frechet_audit": {
+        "pooled_9captures": {
+          "n_pairs": 900,
+          "marginal_a": 0.44555555555555554,
+          "marginal_b": 0.43222222222222223,
+          "delta": 0.013333333333333308,
+          "q_emp": 0.08444444444444445,
+          "Q_frechet_max": 0.8777777777777778,
+          "frechet_bounds_satisfied": true,
+          "rho_pair": 0.8288845471388258
+        },
+        "unit_modulus_zero_phase_auroc": 0.5,
+        "per_capture": [
+          {
+            "capture_id": "f433_snr0_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 1.0,
+            "marginal_b": 1.0,
+            "delta": 0.0,
+            "q_emp": 0.0,
+            "Q_frechet_max": 0.0,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.0
+          },
+          {
+            "capture_id": "f433_snr10_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 0.12,
+            "marginal_b": 0.04,
+            "delta": 0.07999999999999999,
+            "q_emp": 0.16,
+            "Q_frechet_max": 0.16,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": -0.07537783614444091
+          },
+          {
+            "capture_id": "f433_snr20_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 0.0,
+            "marginal_b": 0.0,
+            "delta": 0.0,
+            "q_emp": 0.0,
+            "Q_frechet_max": 0.0,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.0
+          },
+          {
+            "capture_id": "f708_snr0_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 1.0,
+            "marginal_b": 1.0,
+            "delta": 0.0,
+            "q_emp": 0.0,
+            "Q_frechet_max": 0.0,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.0
+          },
+          {
+            "capture_id": "f708_snr10_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 0.78,
+            "marginal_b": 0.7,
+            "delta": 0.08000000000000007,
+            "q_emp": 0.36,
+            "Q_frechet_max": 0.52,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.07374961314478562
+          },
+          {
+            "capture_id": "f708_snr20_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 0.0,
+            "marginal_b": 0.0,
+            "delta": 0.0,
+            "q_emp": 0.0,
+            "Q_frechet_max": 0.0,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.0
+          },
+          {
+            "capture_id": "f2450_snr0_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 1.0,
+            "marginal_b": 1.0,
+            "delta": 0.0,
+            "q_emp": 0.0,
+            "Q_frechet_max": 0.0,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.0
+          },
+          {
+            "capture_id": "f2450_snr10_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 0.11,
+            "marginal_b": 0.15,
+            "delta": 0.039999999999999994,
+            "q_emp": 0.24,
+            "Q_frechet_max": 0.26,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": -0.058179089242817096
+          },
+          {
+            "capture_id": "f2450_snr20_QPSK",
+            "n_pairs": 100,
+            "marginal_a": 0.0,
+            "marginal_b": 0.0,
+            "delta": 0.0,
+            "q_emp": 0.0,
+            "Q_frechet_max": 0.0,
+            "frechet_bounds_satisfied": true,
+            "rho_pair": 0.0
+          }
+        ]
+      },
+      "r22_real_usrp_within_coherence_early_late_reversal": [
+        {
+          "operating_point": "f433_snr0_coherent_d0p00",
+          "reset_prob_d": 0.0,
+          "n_episodes": 160,
+          "sealed_bits_2bit_channel": 35840,
+          "zero_stale_soft_sample_reuse": true,
+          "early_arm_ser": 0.06520647321428572,
+          "late_arm_ser": 0.10998883928571428,
+          "late_minus_early_pp": 4.478236607142856,
+          "winner": "EARLY_PILOT"
+        },
+        {
+          "operating_point": "f433_snr0_coherent_d0p15",
+          "reset_prob_d": 0.15,
+          "n_episodes": 160,
+          "sealed_bits_2bit_channel": 35840,
+          "zero_stale_soft_sample_reuse": true,
+          "early_arm_ser": 0.12580915178571428,
+          "late_arm_ser": 0.10998883928571428,
+          "late_minus_early_pp": -1.5820312500000002,
+          "winner": "LATE_PILOT"
+        },
+        {
+          "operating_point": "f433_snr0_coherent_d0p50",
+          "reset_prob_d": 0.5,
+          "n_episodes": 160,
+          "sealed_bits_2bit_channel": 35840,
+          "zero_stale_soft_sample_reuse": true,
+          "early_arm_ser": 0.2693359375,
+          "late_arm_ser": 0.10998883928571428,
+          "late_minus_early_pp": -15.934709821428573,
+          "winner": "LATE_PILOT"
+        },
+        {
+          "operating_point": "f708_snr10_spur_d0p00",
+          "reset_prob_d": 0.0,
+          "n_episodes": 160,
+          "sealed_bits_2bit_channel": 35840,
+          "zero_stale_soft_sample_reuse": true,
+          "early_arm_ser": 0.006166294642857143,
+          "late_arm_ser": 0.007310267857142857,
+          "late_minus_early_pp": 0.11439732142857145,
+          "winner": "EARLY_PILOT"
+        },
+        {
+          "operating_point": "f708_snr10_spur_d0p50",
+          "reset_prob_d": 0.5,
+          "n_episodes": 160,
+          "sealed_bits_2bit_channel": 35840,
+          "zero_stale_soft_sample_reuse": true,
+          "early_arm_ser": 0.25998883928571426,
+          "late_arm_ser": 0.007310267857142857,
+          "late_minus_early_pp": -25.267857142857142,
+          "winner": "LATE_PILOT"
+        }
+      ]
+    }
+  }
+}
