@@ -1,0 +1,581 @@
+{
+  "comp_orbit_audit": {
+    "c1_single_edge_ceilings": {
+      "pi0->pi1": 0.25,
+      "pi0->pi2": 0.25,
+      "pi0->pi3": 0.25,
+      "pi1->pi2": 0.25,
+      "pi1->pi3": 0.25,
+      "pi2->pi3": 0.25
+    },
+    "c2_parity_identity_all_configs": true,
+    "c2_single_edge_ceilings": {
+      "pi0->pi1": 0.25,
+      "pi0->pi2": 0.25,
+      "pi0->pi3": 0.5,
+      "pi1->pi2": 0.25,
+      "pi1->pi3": 0.25,
+      "pi2->pi3": 0.25
+    },
+    "joint_16_cell_count": 1536,
+    "option_24_bijection_ok": true,
+    "orbit_e03_pair_index": 4,
+    "orbit_pair_c1_ceilings": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "orbit_pair_c2_ceilings": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.5,
+      0.25
+    ],
+    "orbit_slot_max_c1_ceiling": 0.25,
+    "orbit_slot_rows_phase_invariant": true,
+    "passed": true,
+    "total_enumerated_configs": 24576
+  },
+  "fit_only_lookup_baselines": {
+    "other_comp_residual": {
+      "comp1_from_comp2": {
+        "acc": 0.5,
+        "hits": 4,
+        "n": 8
+      },
+      "comp2_from_comp1": {
+        "acc": 0.375,
+        "hits": 3,
+        "n": 8
+      }
+    },
+    "power_only": {
+      "comp1": {
+        "acc": 0.125,
+        "hits": 1,
+        "n": 8
+      },
+      "comp2": {
+        "acc": 0.375,
+        "hits": 3,
+        "n": 8
+      },
+      "joint_strict": {
+        "acc": 0.0,
+        "hits": 0,
+        "n": 8
+      }
+    },
+    "single_row_10": {
+      "row_0": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_1": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_2": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_3": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_4": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_5": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_6": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_7": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_8": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      },
+      "row_9": {
+        "comp1": {
+          "acc": 0.125,
+          "hits": 1,
+          "n": 8
+        },
+        "comp2": {
+          "acc": 0.375,
+          "hits": 3,
+          "n": 8
+        },
+        "joint_strict": {
+          "acc": 0.0,
+          "hits": 0,
+          "n": 8
+        }
+      }
+    },
+    "text_plus_layout": {
+      "comp1": {
+        "acc": 0.125,
+        "hits": 1,
+        "n": 8
+      },
+      "comp2": {
+        "acc": 0.375,
+        "hits": 3,
+        "n": 8
+      },
+      "joint_strict": {
+        "acc": 0.0,
+        "hits": 0,
+        "n": 8
+      }
+    }
+  },
+  "is_mock": false,
+  "isolation_audit": {
+    "collisions": [],
+    "identical_pure_query_groups": 276,
+    "intentional_null_68_conflict_groups": 276,
+    "intentional_power_68_conflict_groups": 304,
+    "intentional_same_root_page_reuses": 252,
+    "passed": true,
+    "total_queries": 1184,
+    "total_roots": 124,
+    "total_unique_pages": 590,
+    "unconditional_resamples": 0
+  },
+  "mock": false,
+  "spacing_audit": {
+    "disjoint_from_s19_3slot": true,
+    "disjoint_from_s19_4slot": true,
+    "forbidden_set_exact_match": true,
+    "nonblind_3_candidates": [
+      [
+        14,
+        14
+      ],
+      [
+        14,
+        18
+      ],
+      [
+        18,
+        14
+      ],
+      [
+        18,
+        18
+      ]
+    ],
+    "nonblind_3_count": 4,
+    "nonblind_4_candidates": [
+      [
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        18
+      ],
+      [
+        14,
+        18,
+        14
+      ],
+      [
+        14,
+        18,
+        18
+      ],
+      [
+        18,
+        14,
+        14
+      ],
+      [
+        18,
+        14,
+        18
+      ],
+      [
+        18,
+        18,
+        14
+      ],
+      [
+        18,
+        18,
+        18
+      ]
+    ],
+    "nonblind_4_count": 8,
+    "nonblind_all_pairwise_dists": [
+      14,
+      18,
+      28,
+      32,
+      36,
+      42,
+      46,
+      50,
+      54
+    ],
+    "nonblind_vs_sealed_all_dists_disjoint": true,
+    "passed": true,
+    "sealed_3_candidates": [
+      [
+        11,
+        19
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        19,
+        11
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        20,
+        11
+      ],
+      [
+        20,
+        13
+      ],
+      [
+        20,
+        19
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "sealed_3_count": 10,
+    "sealed_4_candidates": [
+      [
+        11,
+        11,
+        19
+      ],
+      [
+        11,
+        13,
+        20
+      ],
+      [
+        11,
+        19,
+        11
+      ],
+      [
+        11,
+        19,
+        19
+      ],
+      [
+        11,
+        20,
+        13
+      ],
+      [
+        11,
+        20,
+        20
+      ],
+      [
+        13,
+        11,
+        19
+      ],
+      [
+        13,
+        11,
+        20
+      ],
+      [
+        13,
+        20,
+        11
+      ],
+      [
+        13,
+        20,
+        19
+      ],
+      [
+        13,
+        20,
+        20
+      ],
+      [
+        19,
+        11,
+        11
+      ],
+      [
+        19,
+        11,
+        13
+      ],
+      [
+        19,
+        11,
+        19
+      ],
+      [
+        19,
+        19,
+        11
+      ],
+      [
+        19,
+        19,
+        19
+      ],
+      [
+        19,
+        19,
+        20
+      ],
+      [
+        19,
+        20,
+        13
+      ],
+      [
+        19,
+        20,
+        19
+      ],
+      [
+        19,
+        20,
+        20
+      ],
+      [
+        20,
+        11,
+        13
+      ],
+      [
+        20,
+        11,
+        20
+      ],
+      [
+        20,
+        13,
+        11
+      ],
+      [
+        20,
+        13,
+        20
+      ],
+      [
+        20,
+        19,
+        19
+      ],
+      [
+        20,
+        19,
+        20
+      ],
+      [
+        20,
+        20,
+        11
+      ],
+      [
+        20,
+        20,
+        13
+      ],
+      [
+        20,
+        20,
+        19
+      ],
+      [
+        20,
+        20,
+        20
+      ]
+    ],
+    "sealed_4_count": 30,
+    "sealed_all_pairwise_dists": [
+      11,
+      13,
+      19,
+      20,
+      22,
+      24,
+      30,
+      31,
+      33,
+      38,
+      39,
+      40,
+      41,
+      43,
+      44,
+      49,
+      51,
+      52,
+      53,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06"
+}

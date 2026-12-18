@@ -1,0 +1,54 @@
+{
+  "arm_outcomes": {
+    "20A": "STOP_D0",
+    "20B": "STOP_ATOMIC_ID"
+  },
+  "bootstrap_env_manifest_sha256": "d6a3556fda1c01c6c0d5e0083536bd4409d4315e6d996322ed4453d802f6576a",
+  "dry_run": false,
+  "escrow_barrier_passed": false,
+  "escrow_blocking_reasons": [
+    "Cloud Lean 4.36.0 CI is not FORMAL_OK (got 'PENDING_GITHUB_CI_LEAN_4_36_0')"
+  ],
+  "finished_utc": "2026-12-18T09:23:49Z",
+  "gpu_release_verified": true,
+  "gpu_tier": "L4",
+  "is_mock": false,
+  "mock": false,
+  "phases": {
+    "d0_20A": {
+      "elapsed_seconds": 5761.825,
+      "receipt_relpath": "arm_A/d0_receipt.json",
+      "receipt_sha256": "65f4c73fcb2bd0517e13152a7fbdf4ac7d7ec757d868fe7b6c8614cfe66b4a3a",
+      "status": "STOP_D0"
+    },
+    "diag_20B": {
+      "elapsed_seconds": 1388.487,
+      "receipt_relpath": "arm_B/diag_receipt.json",
+      "receipt_sha256": "ca8e23117a020661279635a37d956e194714a6da6773ca82cf3c45793745f6d5",
+      "status": "STOP_ATOMIC_ID"
+    },
+    "preflight_public": {
+      "elapsed_seconds": 31.371,
+      "receipt_relpath": "cpu_receipt.json",
+      "receipt_sha256": "7d053393971fc301306328eef7ce88b44877fc0d923a68409b0737015de01dea",
+      "status": "PASS"
+    },
+    "smoke_l4": {
+      "elapsed_seconds": 439.319,
+      "receipt_relpath": "smoke_l4_receipt.json",
+      "receipt_sha256": "93cc0de70ae8b79d7c5039d001b7560fd69db9d72022f1cd8d96d115be196be0",
+      "status": "PASS"
+    }
+  },
+  "pipeline_error": null,
+  "proxy_url": "http://127.0.0.1:10808",
+  "remote_run_dir": "/content/stage20_out/run",
+  "schema": "stage20_colab_driver_summary_v1",
+  "session_name": "stage20_l4",
+  "shutdown_error": null,
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "started_utc": "2026-12-18T07:14:27Z",
+  "status": "PASS",
+  "total_cli_commands": 17
+}

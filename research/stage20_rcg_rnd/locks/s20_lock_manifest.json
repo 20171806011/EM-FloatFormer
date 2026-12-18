@@ -1,10 +1,21 @@
 {
+  "cloud_lean_ci": {
+    "commit": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
+    "jobs_passed": [
+      "Lean 4.36.0 (Stage20_Locked)",
+      "Lean 4.36.0 (Stage21_LV5)"
+    ],
+    "run_id": 50237236911,
+    "status": "FORMAL_OK",
+    "theorems_verified": 12,
+    "workflow": "Stage 20-21 Locked & LV5 Lean 4.36.0 Verification"
+  },
   "cloud_receipts": {
-    "lean_ci_run_id": null,
-    "lean_ci_status": "PENDING_GITHUB_CI_LEAN_4_36_0",
-    "lean_toolchain": "4.36.0",
-    "local_lean_invoked": false,
-    "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    "lean_ci_commit": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
+    "lean_ci_run_id": 50237236911,
+    "lean_ci_status": "FORMAL_OK",
+    "stage20c_commit": "6c3d28ac",
+    "stage21o_commit": "00ef62a4"
   },
   "code_commit": {
     "baseline_branch": "research/stage10-obs-to-operator-v2",

@@ -30,3 +30,20 @@ python -B -m unittest -v research.stage20_rcg_rnd.tests.test_stage20_rcg_rnd
 # Standalone package workspace:
 python -B -m unittest -v stage20_rcg_rnd.tests.test_stage20_rcg_rnd
 ```
+## Live Colab NVIDIA L4 BF16 Outcomes (`EMFF-S20-21-A63-v1`, Net `5.68 CU`, Zero Blind Leakage)
+
+Executed cleanly on real `NVIDIA L4` (`22.034 GiB`, `torch 2.14.1+cu130`, `transformers 5.24.1`, `flash-linear-attention 0.6.1`, `Qwen/Qwen3.5-4B @ 851bf6e8`, `TF32=False`), followed by verified GPU release (`Active assignments: 0`, `Usage rate: 0.00/hr`, balance `2,458.79 -> 2,453.11 CU`; `+0.04 CU` prior bootstrap retry = `5.72 CU` total):
+
+1. **Formal Cloud Lean 4.36.0 Verification (`FORMAL_OK`)**: GitHub Actions Run `50237236911` (`109ed661`) passed both `Stage20_Locked.lean` (`20-E..20-K`, 7 theorems) and `Stage21_LV5.lean` (`21-A..21-E`, 5 theorems) under `-DwarningAsError=true` and strict `{propext, Classical.choice, Quot.sound}` whitelist (zero local Lean execution).
+2. **Public Preflight & Live L4 BF16 Smoke (`PASS`)**:
+   - [`results/colab_bf16/cpu_receipt.json`](results/colab_bf16/cpu_receipt.json) (`8.2s`): PASS (`0` cross-domain overlaps, lossless `24->307`, dual-oracle `100%`, exact `352`-token signal table, `1,024/1,024` `a|b|s|r|L` = exact `10` IDs).
+   - [`results/colab_bf16/smoke_l4_receipt.json`](results/colab_bf16/smoke_l4_receipt.json) (`405.3s`): PASS (`RND` blind-anchor BF16 recovery max error `0.000374 <= 0.05`, `min_counterfactual_max_abs_diff = 0.0346`, frozen & post-2-step fork parity PASS across all 5 frames on both interfaces, deceptive pure-text bypass `max_abs_diff = 0.0` with `prefix_latched_empty_mask_passed = true`).
+3. **Arm 20A (`B-Struct` + 10-ID `a|b|s|r|L` Detached Self Roll-In — `D0` Capacity Gate)**: [`results/colab_bf16/arm_A/d0_receipt.json`](results/colab_bf16/arm_A/d0_receipt.json) (`5,736.5s`) -> **`STOP_D0`** (`blind` untouched):
+   - `step=128`: `AB = 2/16`, `B1 = 0/16`, `B2 = 0/16` (`loss = 0.6146`);
+   - `step=256`: **`AB = 16/16`**, **`B1 = 7/16`**, **`B2 = 0/16`** (`loss = 0.2807`, `ce = 0.2116`, `grad_norm = 7.40`, threshold `>= 15/16` per panel).
+   - Diagnostic takeaway: Unlike Stage 19 `Diag1` (`16/16 x3` in 256 steps), Stage 20 `D0` skipped `S1` atomic warmup, mixed 6 pools simultaneously (`8` epochs vs `16`), used 352-token zero-padded tables, and applied detached self roll-in on `10`-ID `SUM` where early inconsistent prefixes (`a_hat, b_hat`) caused strong gradient oscillation (`grad 5.0–9.2`) before cosine LR decayed to `2e-5`.
+4. **Arm 20B (Zero-Teacher Pure Continuous `RND` — `diag S1` Held-Out `atomic_val n=32`)**: [`results/colab_bf16/arm_B/diag_receipt.json`](results/colab_bf16/arm_B/diag_receipt.json) (`1,369.3s`) -> **`STOP_ATOMIC_ID`** (`blind` untouched):
+   - After `192` steps (`8` exact epochs on balanced 4-class `AT`), training converged to `mean_last_16_total_loss = 0.3339` (`ce = 0.2679`, `step=184 loss = 0.2634`, `first_id_flip_rate = 0.75`).
+   - On strictly held-out, in-distribution `atomic_val (n=32)` (same renderer & templates, zero cross-template mismatch): **`9 / 32` (`28.1%`)** strict paired passes (`SIGN = 3/8`, **`PHASE = 3/8` [`6x` paired 4-way chance `6.25%`]**, **`JUMP = 2/8` [`6.25x` paired 5-way chance `4.0%`]**, `AXIS = 1/8`; required `>= 29/32`), while hard negative controls held strictly at **`POWER_68 = 0/32`**, **`NULL_68 = 0/32`**, `cache_intact_all = true`, and **`bypass_s1 = 0.0`**.
+   - Diagnostic takeaway: Proves for the first time on real `Qwen3.5-4B` BF16 that frozen-projection `RND` continuous vectors do carry genuine above-chance phase/jump signal (`6x` chance on `PHASE`/`JUMP`, zero power shortcut), yet without an adapter before frozen Layers `0–2` (and with `83.4%` unscaled structural norm), frozen 10-vector continuous injection does not cross atomic generalization (`9/32 < 29/32`).
+5. **30-Slot Exact Integer Bonferroni Closure**: [`results/colab_bf16/slot_table.json`](results/colab_bf16/slot_table.json) & [`results/colab_bf16/stage20_summary.json`](results/colab_bf16/stage20_summary.json) — `blind_instantiated = false`, `sealed_keys_released = false`, all 30 slots `NOT_RUN (p = 1.0)`, zero post-hoc rescue.

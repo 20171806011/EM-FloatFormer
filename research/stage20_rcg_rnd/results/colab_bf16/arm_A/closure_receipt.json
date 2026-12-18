@@ -1,0 +1,16 @@
+{
+  "arm": "A",
+  "arm_id": "20A",
+  "blind_status": "NOT_RUN",
+  "checkpoint_sha256": null,
+  "elapsed_s": 5736.474,
+  "is_mock": false,
+  "mock": false,
+  "reason": "Arm A failed D0 capacity check",
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "stage": "arm_closure",
+  "status": "STOP_D0",
+  "trigger_stage": "d0",
+  "wall_seconds": 5736.474
+}

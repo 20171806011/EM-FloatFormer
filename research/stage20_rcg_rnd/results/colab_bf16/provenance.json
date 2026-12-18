@@ -1,0 +1,15 @@
+{
+  "fixture_root_counts": {
+    "AB": 16,
+    "AT": 32,
+    "B1": 16,
+    "B2": 16,
+    "DIR": 16,
+    "ENG": 8,
+    "SEL": 8
+  },
+  "is_mock": false,
+  "mock": false,
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06"
+}

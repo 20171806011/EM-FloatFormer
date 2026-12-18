@@ -1,0 +1,1833 @@
+{
+  "cache_telemetry": {
+    "b_cont": {
+      "cache_class": "DynamicCache",
+      "cache_sha256": "855666595edaa6ee738266cd3ac259716067a3a2b49adb12450b5bc231881407",
+      "cumulative_length_linear": [],
+      "full_attention_layers_count": 8,
+      "gate_latched": true,
+      "gate_mode": "prefix_latched",
+      "layer_classes": [
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer"
+      ],
+      "layer_types": [
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention"
+      ],
+      "linear_attention_layers_count": 24,
+      "n_signal_tokens": 10,
+      "n_tensors": 64,
+      "parent_id": "parent_ded6428b9280",
+      "parent_seq_len": 197,
+      "seq_length": 197,
+      "tensor_specs": [
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            197,
+            256
+          ],
+          "torch.bfloat16"
+        ]
+      ]
+    },
+    "b_struct": {
+      "cache_class": "DynamicCache",
+      "cache_sha256": "110629d07ebee6261076646b3bc0e00f2fd163d9bb5e1084bd42a2405fa7008d",
+      "cumulative_length_linear": [],
+      "full_attention_layers_count": 8,
+      "gate_latched": true,
+      "gate_mode": "prefix_latched",
+      "layer_classes": [
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "LinearAttentionLayer",
+        "DynamicLayer"
+      ],
+      "layer_types": [
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention",
+        "full_attention"
+      ],
+      "linear_attention_layers_count": 24,
+      "n_signal_tokens": 352,
+      "n_tensors": 64,
+      "parent_id": "parent_62fd228581c8",
+      "parent_seq_len": 539,
+      "seq_length": 539,
+      "tensor_specs": [
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            8192,
+            4
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            32,
+            128,
+            128
+          ],
+          "torch.float32"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ],
+        [
+          [
+            1,
+            4,
+            539,
+            256
+          ],
+          "torch.bfloat16"
+        ]
+      ]
+    }
+  },
+  "is_mock": false,
+  "mock": false,
+  "parity_after_2steps": {
+    "b_cont": [
+      {
+        "interface": "b_cont",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            33,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SIGN",
+          "uncached_ids": [
+            33,
+            248046
+          ]
+        },
+        "task_type": "SIGN"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            34,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "AXIS",
+          "uncached_ids": [
+            34,
+            248046
+          ]
+        },
+        "task_type": "AXIS"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            33,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "JUMP",
+          "uncached_ids": [
+            33,
+            248046
+          ]
+        },
+        "task_type": "JUMP"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            15,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "PHASE",
+          "uncached_ids": [
+            15,
+            248046
+          ]
+        },
+        "task_type": "PHASE"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": false,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": false,
+          "fork_ids": [
+            32,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0625,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.125,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SUM",
+          "uncached_ids": [
+            34,
+            248046
+          ]
+        },
+        "task_type": "SUM"
+      }
+    ],
+    "b_struct": [
+      {
+        "interface": "b_struct",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            33,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SIGN",
+          "uncached_ids": [
+            33,
+            248046
+          ]
+        },
+        "task_type": "SIGN"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            34,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "AXIS",
+          "uncached_ids": [
+            34,
+            248046
+          ]
+        },
+        "task_type": "AXIS"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            33,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "JUMP",
+          "uncached_ids": [
+            33,
+            248046
+          ]
+        },
+        "task_type": "JUMP"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": false,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": false,
+          "fork_ids": [
+            15,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "PHASE",
+          "uncached_ids": [
+            18,
+            248046
+          ]
+        },
+        "task_type": "PHASE"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "after_2steps",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            34,
+            248046
+          ],
+          "gate_mode": "prefix_latched",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0625,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SUM",
+          "uncached_ids": [
+            34,
+            248046
+          ]
+        },
+        "task_type": "SUM"
+      }
+    ]
+  },
+  "parity_frozen": {
+    "b_cont": [
+      {
+        "interface": "b_cont",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            32,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SIGN",
+          "uncached_ids": [
+            32,
+            248046
+          ]
+        },
+        "task_type": "SIGN"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            28596,
+            62
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "AXIS",
+          "uncached_ids": [
+            28596,
+            62
+          ]
+        },
+        "task_type": "AXIS"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            33,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "JUMP",
+          "uncached_ids": [
+            33,
+            248046
+          ]
+        },
+        "task_type": "JUMP"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            15,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "PHASE",
+          "uncached_ids": [
+            15,
+            248046
+          ]
+        },
+        "task_type": "PHASE"
+      },
+      {
+        "interface": "b_cont",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            32,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0625,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SUM",
+          "uncached_ids": [
+            32,
+            248046
+          ]
+        },
+        "task_type": "SUM"
+      }
+    ],
+    "b_struct": [
+      {
+        "interface": "b_struct",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            16939,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SIGN",
+          "uncached_ids": [
+            16939,
+            248046
+          ]
+        },
+        "task_type": "SIGN"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            34,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "AXIS",
+          "uncached_ids": [
+            34,
+            248046
+          ]
+        },
+        "task_type": "AXIS"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            33,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.0,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "JUMP",
+          "uncached_ids": [
+            33,
+            248046
+          ]
+        },
+        "task_type": "JUMP"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            15,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.125,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "PHASE",
+          "uncached_ids": [
+            15,
+            248046
+          ]
+        },
+        "task_type": "PHASE"
+      },
+      {
+        "interface": "b_struct",
+        "phase": "frozen",
+        "result": {
+          "continuation_ids_match": true,
+          "first_choice_argmax_match": true,
+          "first_full_vocab_argmax_match": true,
+          "fork_ids": [
+            34,
+            248046
+          ],
+          "gate_mode": "frozen",
+          "margin_aware_ids_ok": true,
+          "max_choice_logit_diff": 0.0625,
+          "max_continuation_logit_diff": 0.125,
+          "max_continuation_top1_gap": 0.0,
+          "max_logit_tol": 0.25,
+          "parent_cache_intact": true,
+          "passed": true,
+          "task_type": "SUM",
+          "uncached_ids": [
+            34,
+            248046
+          ]
+        },
+        "task_type": "SUM"
+      }
+    ]
+  },
+  "signal_blinding_ok": true,
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06"
+}

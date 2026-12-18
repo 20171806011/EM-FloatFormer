@@ -1,0 +1,50 @@
+{
+  "bf16_supported": true,
+  "cpu_threads": 6,
+  "cuda_version": "13.0",
+  "flash_linear_attention_importable": true,
+  "flash_linear_attention_version": "0.6.1",
+  "fresh_subprocess_verified": true,
+  "git_branch": "research/stage10-obs-to-operator-v2",
+  "git_head": "65d31e4b7e9071fab8dfb942f483ac53508186f6",
+  "gpu_name": "NVIDIA L4",
+  "gpu_vram_gb": 22.034,
+  "is_mock": false,
+  "mock": false,
+  "model_repo": "Qwen/Qwen3.5-4B",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "numpy_version": "2.4.6",
+  "overlay_members_extracted": 16,
+  "python_version": "3.13.18",
+  "schema": "stage20_env_manifest_v1",
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "status": "PASS",
+  "tf32_cudnn_allowed": false,
+  "tf32_matmul_allowed": false,
+  "tokenizer_bundle_sha256": "3e831ceedcb44781dc01170993aa1a880757dd36a14aedc74dbf97bb1e381c90",
+  "tokenizer_files": {
+    "chat_template.jinja": {
+      "bytes": 7756,
+      "present": true,
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    },
+    "config.json": {
+      "bytes": 3161,
+      "present": true,
+      "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+    },
+    "tokenizer.json": {
+      "bytes": 12807982,
+      "present": true,
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    "tokenizer_config.json": {
+      "bytes": 16710,
+      "present": true,
+      "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1"
+}
