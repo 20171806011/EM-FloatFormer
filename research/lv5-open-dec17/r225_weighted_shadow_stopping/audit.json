@@ -1,0 +1,13 @@
+{
+  "dual_intercept_R224": "1/4",
+  "literal_error": "1/3",
+  "nonlinear_online_error": "7/24",
+  "tested_monotonic_grid": 256,
+  "weighted_five_step_gains": [
+    7,
+    7,
+    7,
+    5,
+    4
+  ]
+}
