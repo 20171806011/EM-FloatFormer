@@ -1,0 +1,1 @@
+Exact replay must compare prescribed width-three and width-four state machines against their corresponding Boolean formula on all small input tapes, including a leftover suffix, and independently integrate singleton correlations. Balance is analytic, not obtained by tuning synthetic outputs. No lower without a public phase is inferred.
