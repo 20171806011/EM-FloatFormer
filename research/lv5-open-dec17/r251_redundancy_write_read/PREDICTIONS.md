@@ -1,0 +1,1 @@
+At n15,d4, two three-bit Hamming blocks each hold two active bits and one inactive center bit. Nine inactive bits remain uncoded. Enumerate 24 local transitions, worst two writes per block, four across blocks and three reads per query. Width two would require eight reads even with extra cells.
