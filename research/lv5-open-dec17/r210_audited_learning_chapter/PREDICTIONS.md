@@ -1,0 +1,7 @@
+# Frozen R210 chapter replay, not an experiment
+Use the R208–209 consistent four-state model p=1/4, s=1/32, W=256, scored episode length 288, authenticated independent start in old negative endpoint. Baseline η=s; certified gate λ=s/4 and opportunity cap 1/2, true f=s, v=1/2.
+- Stable baseline orientation error 35/908; qualified stable error stays lower, not just before the flip. Worst old endpoint on a genuine shift: baseline mean 524/9, certified finite-window mean about 8.282; stale mark fails to benefit and is still priced.
+- Qualification count 4096 independent stable roots and 128 independent verified-shift roots. Good pass ≈.995943 and true boundary release ≤.008606 stable / .001171 shift.
+- Charge every scored error, per-tick offer, actual mark attempt, false gate acceptance, two-bit controller escrow and authenticated reset. With h=.5, conditional good qualified episode gain ≈10.0309. Package Q=40: four episodes strictly do not pay back even though naive rounding almost makes them look break-even; five do. Unknown horizon same-package online rule waits four, buys only if five arrives.
+- Independently verify clocked threshold-state counts and homogeneous clipped count outputs in a finite vote-tape fixture, without re-proving an unrestricted automaton lower by enumeration.
+- R207 live scope remains zero archive, CSV and I/Q bytes. Fully synthetic; no extension theorem execution beyond the replay.

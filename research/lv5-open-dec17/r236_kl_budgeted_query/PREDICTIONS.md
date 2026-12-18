@@ -1,0 +1,1 @@
+At n=3, p=1/4 and ρ=ln(4/3)/2, the non-null cap is 1/2 and the single index point-mass cost ln(12) is out of budget. All 256 offline binary policies have total correlation ≤3/2; majority attains equal correlations 1/2. Robust risks: no archive 1/4, offline 1/8, no-index overwrite 1/6. Audit-only latent selection probabilities are all 1/3; exact causal optimum not asserted.

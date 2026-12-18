@@ -1,0 +1,1 @@
+Check output variation for several explicitly different directions with no shared data-dependent registration. Then test a finite lattice cap on a synthetic Gaussian replay (non-authoritative about minimax risk). Also build two close source directions whose separating query has opposite signs despite arbitrarily small angular gap.

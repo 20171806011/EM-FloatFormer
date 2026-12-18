@@ -1,0 +1,1 @@
+With R1,p1/4 and u0,v1, reset-port ledger is 1/4, first deterministic stored-column buffer ledger 1, late error 3/8. Any report of a 1/4 total silently drops the first clear. Verify the posterior entropy of a four-record literal storage case.

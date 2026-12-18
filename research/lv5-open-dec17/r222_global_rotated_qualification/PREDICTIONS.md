@@ -1,0 +1,1 @@
+Fixed d=3 synthetic explore/validate/refine consumes disjoint root blocks. Estimate without original raw access; separately reject an orthogonal deliberately wrong direction. Exact rational squared-sphere moment check in d=3; seeded fixture illustrates the pipeline, not calibrated confidence.

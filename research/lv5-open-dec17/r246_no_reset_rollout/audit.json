@@ -1,0 +1,1 @@
+{"full":{"cost":"129/64","first_lengths":[2]},"partial_one":{"cost":"1/64","first_lengths":[5]},"partial_four":{"cost":"49/64","first_lengths":[2,3]},"balanced_full":"153/64","restart_unbalanced_four":"21/8"}

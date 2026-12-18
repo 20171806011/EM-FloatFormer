@@ -1,0 +1,45 @@
+{
+  "cold_fixtures": [
+    {
+      "case": "two_scale",
+      "old_warm_factor": "8",
+      "terminal_mass": 0.1678672095673343
+    },
+    {
+      "case": "two_scale",
+      "old_warm_factor": "64",
+      "terminal_mass": 0.03063133722901261
+    },
+    {
+      "case": "two_scale",
+      "old_warm_factor": "256",
+      "terminal_mass": 0.007779039033007
+    },
+    {
+      "case": "two_scale",
+      "old_warm_factor": "1024",
+      "terminal_mass": 0.0019511638708196966
+    },
+    {
+      "case": "near_periodic",
+      "old_warm_factor": "8",
+      "terminal_mass": 0.14333205140081312
+    },
+    {
+      "case": "near_periodic",
+      "old_warm_factor": "64",
+      "terminal_mass": 0.30103152261723704
+    },
+    {
+      "case": "near_periodic",
+      "old_warm_factor": "256",
+      "terminal_mass": 0.1076537153209773
+    },
+    {
+      "case": "near_periodic",
+      "old_warm_factor": "1024",
+      "terminal_mass": 0.029398534954835884
+    }
+  ],
+  "projector_identity": "exact"
+}

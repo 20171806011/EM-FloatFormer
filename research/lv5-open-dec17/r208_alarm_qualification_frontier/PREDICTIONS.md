@@ -1,0 +1,5 @@
+# R208 fixtures locked before replay
+- Use four sticky states, vote noise 1/4, stable gate allowance s=1/32, purchase cap 1/2, mean deadline 18 from the old wrong endpoint, verified emission window W=256. Good true rates (s,1/2), boundary qualification (3s/2,1/4), stable alternative (8s,1/2), shifted alternative (s,1/8).
+- Released policy uses unguided s/4 and bids with probability 1/2 when otherwise blocked. Certificate f≤3s/2, v≥1/4 suffices; boundary true policy has finite mean below 18 and safe baseline. Bad alternatives cannot attain mean≤18 even granting a persistent transient within the declared architecture.
+- Trusted f arm n=4096, pass at ≤160; trusted v arm n=128, pass at ≥48. Exact rational tails should certify good acceptance ≥19/20 and admission ≤1/20 if either side's true certification condition fails, with the endpoint directions verified by monotonicity.
+- An unregistered half/half mixture with (s,1/2) and (8s,1/2−7s) has exactly equal mark marginals, different contractual safe decisions; wrong-root adjudication leaves this equality. Shared-cluster repeats have identical-law transcript information to one draw.

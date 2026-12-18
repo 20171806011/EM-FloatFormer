@@ -1,0 +1,17 @@
+{
+  "clipped_count": 0,
+  "error_counts": [
+    196,
+    132,
+    127,
+    209
+  ],
+  "samples": 8192,
+  "simple_box_upper_bits": 53,
+  "small_angle_separators": [
+    8,
+    80,
+    800
+  ],
+  "tested_directions": 4
+}

@@ -1,0 +1,1 @@
+{"A":{"mass_counts":[4,4,4,4],"current_numerator":32,"histogram":{"0":6,"16":8,"32":2},"action":"shrink","transition_check":true},"B":{"mass_counts":[4,4,4,4],"current_numerator":32,"histogram":{"0":4,"16":12},"action":"upgrade","transition_check":true}}

@@ -1,0 +1,1 @@
+k=3, B=1 deterministic exhaustive maps: expected best worst unsigned advantage 1/8. Squared sum certificate ≤1 before dividing by two. For a=3/4, η=1/8 factor 9/16, so the finite pilot example achieves worst signed 9/128.

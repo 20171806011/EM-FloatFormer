@@ -1,0 +1,18 @@
+{
+  "delivery": "3/4",
+  "final_archive_bits": 1,
+  "flip": "1/8",
+  "matched_advantages": [
+    "1/32",
+    "27/512"
+  ],
+  "matched_multiplier": "9/16",
+  "unsigned_advantages": [
+    "1/18",
+    "3/32"
+  ],
+  "wrong_root_advantages": [
+    "0",
+    "0"
+  ]
+}

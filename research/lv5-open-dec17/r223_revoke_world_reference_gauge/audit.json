@@ -1,0 +1,43 @@
+{
+  "attempts_per_route": 8192,
+  "co_reflected_control": "INDISTINGUISHABLE_PARITY_ONLY",
+  "exact_tilt_variances": [
+    "2211/1250",
+    "1539/1250"
+  ],
+  "missing_anchor": "HOLD_NO_COVERAGE",
+  "tested": [
+    {
+      "cheap": 0.458740234375,
+      "physical_frame": 0.4493408203125,
+      "world": [
+        0,
+        0
+      ]
+    },
+    {
+      "cheap": 0.36767578125,
+      "physical_frame": 0.4388427734375,
+      "world": [
+        0,
+        1
+      ]
+    },
+    {
+      "cheap": 0.3751220703125,
+      "physical_frame": 0.3695068359375,
+      "world": [
+        1,
+        0
+      ]
+    },
+    {
+      "cheap": 0.453125,
+      "physical_frame": 0.3670654296875,
+      "world": [
+        1,
+        1
+      ]
+    }
+  ]
+}

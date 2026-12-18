@@ -1,0 +1,1 @@
+Exact geometric resolvent matches the terminal report law; chained phases match the negative-binomial stop, and no classical static floor holds uniformly for all integer deadlines 300–600 in the supplied two-state example. Replay rational tail budgets for a concentrated external clock; no deterministic-deadline state lower inferred.

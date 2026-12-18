@@ -1,0 +1,2 @@
+# R233 exact fixture
+128 tapes combine (X,H,U), four delivery marks and four flip marks. Both pairwise marginal tables have four cells of 32. The signed X row is [32,-32,-32,32] for coupled and all zeros for control. Expected MAP counts are 64 without reference, 88 coupled/64 control with matched reference, and 64 for both with equal-marginal wrong-root reference. At cost 16/128 only coupled buys. Direct signed enumeration and linear propagation agree.

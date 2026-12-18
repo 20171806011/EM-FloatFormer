@@ -1,0 +1,11 @@
+{
+  "samples": 16384,
+  "linear_errors": 2045,
+  "wider_seal_errors": 138,
+  "truncation_flags": 0,
+  "exact_projection_floor": "1/8",
+  "common_threshold_interval": [
+    "-2",
+    "-5/4"
+  ]
+}

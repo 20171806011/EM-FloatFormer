@@ -1,0 +1,1 @@
+Diameter-two example has origin plus seven supports {0,j}. Three constructed radius-one centers [0,1,2] cover the eight words. A separate balanced valid-center assignment forces four read addresses [4,5,6,7]. General proof does not depend on finite counting.

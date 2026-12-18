@@ -1,0 +1,1 @@
+For T=6, K=1, h=1/2 under restarted accounting, (3,3) ordered weights [1/2,1/2,3/4,3/4,7/8,7/8]; minimum costs at service 4: 5/2 for (3,3), 21/8 for (1,5), true best service 4 at cap 5/2. Full restarted charge 17/4. Without resets, (3,3) costs 153/64 and (2,4) 129/64, the latter optimal at full planned service in this fixture.

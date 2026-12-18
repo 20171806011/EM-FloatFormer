@@ -1,0 +1,7 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'fusion_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'certified_fusion' does not depend on any axioms
+'shielding' does not depend on any axioms
+'routed_read' does not depend on any axioms
+'fewer_seeds_than_worlds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'three_worlds_four_fair_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]

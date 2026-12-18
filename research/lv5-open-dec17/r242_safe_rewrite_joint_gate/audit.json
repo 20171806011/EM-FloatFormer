@@ -1,0 +1,1 @@
+{"aligned":{"conditional_losses":["1/8","3/8"],"strict_cap_actions":["keep","keep"],"preview_gain_loose_cap":"1/16","paired_equality_probability":"1"},"anti_aligned":{"conditional_losses":["0","0"],"strict_cap_actions":["rewrite","rewrite"],"preview_gain_loose_cap":"0","paired_equality_probability":"0"}}

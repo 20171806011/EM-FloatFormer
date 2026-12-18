@@ -1,0 +1,1 @@
+For π=1/8, Δ=1/8, η=1/4, matched target means 3/8 and 5/8, wrong-root same-Y means both 1/2. Conditional single margins remain 1/2. Recruited/natural KL ratio is 8; price ratio 8 ties information per cost. Missing coverage must not approve.

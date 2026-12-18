@@ -1,0 +1,1 @@
+Enumerate all eight fair P-resend masks with p=1/4, 64 pairs of columns, and binary literal/majority seals. Literal (L,e)=(0.75,11/24); majority L≈0.780216, e=7/16. Validate actual mask averages, not singleton conditional entropies alone.

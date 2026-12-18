@@ -1,0 +1,1 @@
+Replay counts the same scalar prefixes for k=1,4,16,64 and strictly fewer independent roots for larger k. Thresholded cumulative screen retains planted axes in the frozen synthetic seed. Exact half-space choice of second orthogonal vector verifies projected-coordinate martingale moments, not a numerical KL proof.

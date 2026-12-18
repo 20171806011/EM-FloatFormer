@@ -1,0 +1,9 @@
+{
+  "factor_two_window_worst_errors": [
+    0.05823829189348058,
+    0.049040894071285854
+  ],
+  "geometric_bayes": 0.1398292556325273,
+  "geometric_inside_0_7": "255/256",
+  "phase_regressions": 6
+}

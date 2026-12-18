@@ -1,0 +1,1 @@
+Two posterior values 0 and 4/7 with probabilities 1/8 and 7/8 reproduce fair G. Rare tag probability conditioned on G=0 is exactly 1/4, on G=1 zero. Mutual information calculated directly from joint likelihood matches 1−E h₂(Z).

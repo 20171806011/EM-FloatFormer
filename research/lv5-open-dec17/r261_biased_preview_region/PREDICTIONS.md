@@ -1,0 +1,1 @@
+p=1/4,R=1. Reset-minimal point has L=1/4, e=3/8. Error at u=v=1/2 rounds to .110028, reaches <1/8 even before moving u to .55. Audit checks inverse values and strict inequalities, not a coded-device simulation.

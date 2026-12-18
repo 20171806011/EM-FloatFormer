@@ -1,0 +1,1 @@
+Finite covering example m=16, D=1/4, η=1/8: calculate exact Hamming volume numerator, then find integer b with exponent failure below eta. Verify at R=0.01 that the symmetric R261 block advantage strictly exceeds 2R.

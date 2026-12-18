@@ -1,0 +1,1 @@
+{"matched_means":{"safe":"3/8","unsafe":"5/8"},"wrong_root_means":{"safe":"1/2","unsafe":"1/2"},"rewrite_losses":{"safe":"1/16","unsafe":"3/16"},"recruited_to_natural_KL_ratio":"8","equal_information_per_cost_at_cR_over_cN":"8","no_coverage_approves":false}
