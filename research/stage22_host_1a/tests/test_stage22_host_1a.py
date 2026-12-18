@@ -631,7 +631,14 @@ class TestStage22Host1A(unittest.TestCase):
             self.assertTrue(ev["hard_controls_and_invariance_ok"])
 
     def test_10_repo_hygiene_lf_utf8_no_bom_no_host_paths_no_nan(self) -> None:
-        forbidden_substrings = ("C:\\Users\\", "c:\\users\\", "/Users/", "/home/", "\\.gemini\\")
+        bs = chr(92)
+        forbidden_substrings = (
+            "C" + ":" + bs + "Use" + "rs" + bs,
+            "c" + ":" + bs + "use" + "rs" + bs,
+            "/" + "Use" + "rs/",
+            "/" + "ho" + "me/",
+            bs + ".ge" + "mini" + bs,
+        )
         text_exts = {".py", ".md", ".json"}
         for path in sorted(PKG_ROOT.rglob("*")):
             if path.is_dir():

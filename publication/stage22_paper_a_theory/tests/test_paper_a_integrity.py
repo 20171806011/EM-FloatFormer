@@ -364,7 +364,8 @@ class TestPaperAIntegrity(unittest.TestCase):
         self.assertEqual(stack, [], f"Unclosed LaTeX environments: {stack}")
 
         # Ensure no raw unescaped '#' inside \code{...}
-        for match in re.finditer(r"\\code\{([^{}]*)\}", tex):
+        code_macro_re = re.compile(re.escape(chr(92) + "code{") + r"([^{}]*)" + r"\}")
+        for match in code_macro_re.finditer(tex):
             self.assertNotIn(
                 "#",
                 match.group(1),
@@ -395,8 +396,9 @@ class TestPaperAIntegrity(unittest.TestCase):
             self.assertNotIn(p.suffix, {".pyc", ".pyo"}, f"Unexpected bytecode file: {p}")
 
         drive_path_re = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:(?:\\|/(?!/))")
+        bs = chr(92)
         host_dir_re = re.compile(
-            r"(?:/" + "u" + "sers/|/" + "h" + "ome/|\\\\" + "u" + "sers\\\\)",
+            r"(?:/" + "u" + "sers/|/" + "h" + "ome/|" + bs + bs + "u" + "sers" + bs + bs + ")",
             re.IGNORECASE,
         )
         email_re = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")

@@ -85,7 +85,7 @@ def _extract_lora_state_dict(raw_obj: Any) -> dict[str, torch.Tensor]:
     """Accept either a flat LoRA snapshot dict or a Stage 20/22A checkpoint wrapper dict."""
     if not isinstance(raw_obj, dict):
         raise ValueError(f"Unsupported LoRA checkpoint object type: {type(raw_obj).__name__}")
-    for key in ("lora_weights", "lora_state_dict", "state_dict", "weights"):
+    for key in ("lora_state", "lora_weights", "lora_state_dict", "state_dict", "weights"):
         cand = raw_obj.get(key)
         if isinstance(cand, dict) and cand and all(torch.is_tensor(v) for v in cand.values()):
             return dict(cand)
