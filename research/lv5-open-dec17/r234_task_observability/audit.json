@@ -1,0 +1,1 @@
+{"ranks":{"2":{"full":[2,4],"cells":[2,4]},"3":{"full":[3,6],"cells":[2,4]},"5":{"full":[5,10],"cells":[2,4]}},"decisions":{"coupled":{"receipts":[8,8],"prior":8,"paid":12,"buy":true},"uncoupled":{"receipts":[8,8],"prior":8,"paid":8,"buy":false}}}
