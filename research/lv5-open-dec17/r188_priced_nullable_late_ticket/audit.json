@@ -1,0 +1,36 @@
+{
+  "no_side_q1": "1/9",
+  "with_side_q1": "1/18",
+  "wrong_root_q1": "1/9",
+  "paid_q0": "1/6",
+  "no_side_B3_q1": "1/18",
+  "B2_q2_no_side": "1/12",
+  "q2_candidates": 82160,
+  "q2_action_vectors": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "single_read_explicit_total": 36
+}
