@@ -1,0 +1,134 @@
+{
+  "common": {
+    "law_all_early_w1": {
+      "by_law": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "pooled": "1/8",
+      "worst": "1/8"
+    },
+    "law_no_early_fixed_w3": {
+      "by_law": [
+        "13/32",
+        "13/32",
+        "13/32",
+        "13/32",
+        "13/32",
+        "13/32",
+        "13/32",
+        "13/32"
+      ],
+      "pooled": "13/32",
+      "worst": "13/32"
+    },
+    "law_no_early_routed_w3": {
+      "by_law": [
+        "5/16",
+        "5/16",
+        "5/16",
+        "5/16",
+        "5/16",
+        "5/16",
+        "5/16",
+        "5/16"
+      ],
+      "pooled": "5/16",
+      "worst": "5/16"
+    },
+    "law_no_early_routed_w4": {
+      "by_law": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "pooled": "1/8",
+      "worst": "1/8"
+    },
+    "law_no_early_routed_wrong_ref_w4": {
+      "by_law": [
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "pooled": "1/2",
+      "worst": "1/2"
+    },
+    "law_no_early_wrong_w3": {
+      "by_law": [
+        "29/64",
+        "29/64",
+        "29/64",
+        "29/64",
+        "29/64",
+        "29/64",
+        "29/64",
+        "29/64"
+      ],
+      "pooled": "29/64",
+      "worst": "29/64"
+    },
+    "law_one_early_no_late_w1": {
+      "by_law": [
+        "1/8",
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      "pooled": "13/32",
+      "worst": "1/2"
+    },
+    "law_one_early_two_late_w1": {
+      "by_law": [
+        "5/16",
+        "5/16",
+        "5/16",
+        "5/16"
+      ],
+      "pooled": "5/16",
+      "worst": "5/16"
+    },
+    "law_one_early_two_late_w3": {
+      "by_law": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "pooled": "1/8",
+      "worst": "1/8"
+    }
+  },
+  "drift": {
+    "blind": "4",
+    "eligible_paths": 464,
+    "relaxed_escrow_peak": 6,
+    "worst": "9"
+  },
+  "partition": {
+    "mean_width_endpoint": "3/16",
+    "nonlinear": "1/8",
+    "wrong": "1/2"
+  },
+  "signed": {
+    "best_affine": "5/16",
+    "nonlinear": "1/8",
+    "optimized_equal_marginal_wrong": "1/4"
+  }
+}
