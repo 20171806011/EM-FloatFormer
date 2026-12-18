@@ -1,0 +1,1 @@
+Local opposite-tilt mark pairs recover signed tangent coordinates; pure coordinate variances cannot distinguish independent tangent sign reversals. Reverse-KL comparison cancels the unhelpful radial change against an auxiliary null, not a candidate law. Exact variance identities plus a seeded synthetic recovery; no measured confidence.
