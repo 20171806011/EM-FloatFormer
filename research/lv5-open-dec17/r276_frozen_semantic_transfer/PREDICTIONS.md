@@ -1,0 +1,1 @@
+All 16 deterministic maps should split as 4 chance both, 8 at 3/4 both, 2 A exact/B chance and 2 B exact/A chance. Known old encoding, dual AND encoding, raw read, omitted and wrong-root matched-marginal controls tested separately.
