@@ -1,0 +1,9 @@
+# R285 — Unequal hard costs make adaptive cold reads strictly better
+
+In the R284 fair independent payload model use raw posterior weights (2,2,4,3,3), normalized by 14, and per-cell costs (1,1,4,2,2). Take a hard pathwise budget of 6. The Bayes accuracy after routing is 1/2 + E|S|/28, where S is the signed sum of observed raw weights.
+
+A policy reads both cheap weight-two cells. On cancellation it reads the weight-four cell, giving absolute sum 4. On reinforcement it reads both weight-three cells; from magnitude 4 the expected final magnitude is (10+4+4+2)/4=5. Thus its score is E|S|=9/2; both branches cost exactly six. The best fixed score is only 4: the maximal subsets consist of the weight-four cell and both cheap cells, the weight-four cell and one weight-three cell, or both weight-three cells and both cheap cells. Their scores are each 4, and deleting a fair sign cannot improve expected absolute sum. Independently randomized fixed subsets cannot improve the maximum under the same hard budget. Hence the adaptive policy attains 37/56 vs the fixed optimum 9/14, a strict 1/56 gain. Exhaustive finite dynamic programming also gives 9/2 as the exact hard-budget adaptive optimum. No minimality across models is claimed.
+
+If one restricts *expected cost only*, a fixed mixture can already attain 9/2 here: with probability 1/2 read the weight-four cell alone (cost 4, score 4), otherwise read it and both weight-three cells (cost 8, score 5). This is illegal under a hard budget of 6. It is not a claim that the expected-budget adaptive optimum equals 9/2. An additional exact fixture with weights (5,8,9,5,7), costs (1,3,4,1,2), hard budget 7 yields fixed 21/2 vs adaptive 43/4.
+
+The main hard-budget fixture, including both optima, is checked using Lean kernel reduction on a finite recursion and independently using exact Python. These are synthetic logical bounds, not physical receiver or model evidence.
