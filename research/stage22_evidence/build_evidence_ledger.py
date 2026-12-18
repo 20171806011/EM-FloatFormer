@@ -30,6 +30,8 @@ try:
         FROZEN_HOST_REPO,
         FROZEN_HOST_REV,
         FROZEN_HOST_REV_SHORT,
+        HISTORICAL_ANCHOR_COMMIT,
+        HISTORICAL_ANCHOR_COMMIT_FULL,
         REQUIRED_RECORD_FIELDS,
         SPEC_ID,
         VALID_STATUSES,
@@ -44,6 +46,8 @@ except ImportError:  # pragma: no cover - direct script execution fallback
         FROZEN_HOST_REPO,
         FROZEN_HOST_REV,
         FROZEN_HOST_REV_SHORT,
+        HISTORICAL_ANCHOR_COMMIT,
+        HISTORICAL_ANCHOR_COMMIT_FULL,
         REQUIRED_RECORD_FIELDS,
         SPEC_ID,
         VALID_STATUSES,
@@ -170,53 +174,180 @@ class RepoArchiveLoader:
         return self._json_cache[rel_path]
 
 
-def scan_formal_lean_files(repo_root: Path) -> dict[str, Any]:
-    """Statically parse every `.lean` file in the repository (zero Lean invocation).
+def _strip_nested_lean_comments(text: str) -> str:
+    """Strip Lean ``--`` line comments and nested ``/- ... -/`` block comments preserving lines."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    depth = 0
+    in_str = False
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if depth > 0:
+            if ch == "/" and nxt == "-":
+                depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        elif in_str:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(nxt)
+                i += 2
+            elif ch == '"':
+                in_str = False
+                i += 1
+            else:
+                i += 1
+        else:
+            if ch == "/" and nxt == "-":
+                depth = 1
+                i += 2
+            elif ch == "-" and nxt == "-":
+                while i < n and text[i] != "\n":
+                    i += 1
+            elif ch == '"':
+                in_str = True
+                out.append(ch)
+                i += 1
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
 
-    Strips nested/flat block comments ``/- ... -/`` and line comments ``-- ...`` before
-    counting top-level ``theorem`` and ``lemma`` declarations and checking for ``sorry``.
+
+def scan_formal_lean_files(repo_root: Path) -> dict[str, Any]:
+    """Statically parse every ``.lean`` file in the repository (zero Lean invocation).
+
+    Strips nested block comments ``/- ... -/`` and line comments ``-- ...`` before
+    recording the exact 2x2 visibility (``public`` / ``private`` / ``protected``) x
+    keyword (``theorem`` / ``lemma``) breakdown, byte-identical file deduplication,
+    comment-stripped code LOC, and banned-token checks.
     """
     lean_paths = sorted(
         p for p in repo_root.rglob("*.lean") if p.is_file() and ".git" not in p.parts
     )
 
-    workflow_map = [
+    # Tuple layout:
+    # (prefix, stage_group, ci_workflow, ci_verifier_script,
+    #  verified_run_id, verified_job_id, verified_commit,
+    #  recorded_run_id, recorded_commit, ci_evidence_in_repo,
+    #  warning_as_error, ci_status)
+    workflow_map: list[tuple[Any, ...]] = [
+        (
+            "research/stage22_phys_1b/formal/",
+            "stage22_cfo_nondeg",
+            ".github/workflows/stage22-cfo-nondeg-lean.yml",
+            "scripts/ci/stage12_math_lean_audit.py",
+            50314913121,
+            155202368183,
+            BASE_COMMIT_FULL,
+            50314913121,
+            BASE_COMMIT_FULL,
+            ".github/workflows/stage22-cfo-nondeg-lean.yml",
+            True,
+            "VERIFIED_IN_CLOUD_CI",
+        ),
         (
             "research/stage20_rcg_rnd/formal/",
             "stage20_21_locked_lv5",
             ".github/workflows/stage20-21-lean.yml",
+            "scripts/ci/stage12_math_lean_audit.py",
+            50237236911,
+            None,
+            "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
             50237236911,
             "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
-            "FORMAL_OK",
+            "research/stage20_rcg_rnd/locks/s20_lock_manifest.json",
+            True,
+            "VERIFIED_IN_CLOUD_CI",
         ),
         (
             "research/stage19_routec_bcont/formal/",
             "stage19_20_em",
             ".github/workflows/stage19-em-lean.yml",
+            "scripts/ci/stage12_math_lean_audit.py",
+            None,
+            None,
+            None,
             50074071574,
             "b46171b4c2f72254ff0e89d78a652817f17ccca6",
-            "FORMAL_OK",
+            None,
+            True,
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
         ),
         (
             "research/stage12_math/formal/",
             "stage12_math_c1_c5",
             ".github/workflows/stage12-math-lean.yml",
+            "scripts/ci/stage12_math_lean_audit.py",
+            47431585826,
+            None,
+            "f4a5ed8ccd600c6291027b78af9cf9ae9eb8e63a",
             47431585826,
             "f4a5ed8ccd600c6291027b78af9cf9ae9eb8e63a",
-            "FORMAL_OK",
+            "docs/ci_certs/stage12_math/",
+            True,
+            "VERIFIED_IN_CLOUD_CI",
         ),
         (
             "research/stage10/formal/",
             "stage10_operator",
             ".github/workflows/stage10-lean-and-audit.yml",
+            "scripts/ci/stage10_audit.py",
             50266044723,
-            BASE_COMMIT_FULL,
-            "FORMAL_OK",
+            None,
+            HISTORICAL_ANCHOR_COMMIT_FULL,
+            50266044723,
+            HISTORICAL_ANCHOR_COMMIT_FULL,
+            "research/stage10/formal/LEAN_LOCAL_PRECHECK.txt",
+            True,
+            "VERIFIED_IN_CLOUD_CI",
+        ),
+        (
+            "research/observation_to_operator/",
+            "stage10_operator_baseline",
+            ".github/workflows/stage10-lean-and-audit.yml",
+            "scripts/ci/stage10_audit.py",
+            50266044723,
+            None,
+            HISTORICAL_ANCHOR_COMMIT_FULL,
+            50266044723,
+            HISTORICAL_ANCHOR_COMMIT_FULL,
+            "research/observation_to_operator/README.md",
+            False,
+            "VERIFIED_IN_CLOUD_CI",
+        ),
+        (
+            "research/prefix_routing_dynamics/",
+            "stage9_q3_prefix_routing",
+            ".github/workflows/lean-and-audit.yml",
+            "scripts/ci/verify_lean.py",
+            46439135970,
+            141919101950,
+            "9512732ed8295527c3e488d8ea098aee81f64f90",
+            46439135970,
+            "9512732ed8295527c3e488d8ea098aee81f64f90",
+            "research/prefix_routing_dynamics/LEAN_CHECK.txt",
+            False,
+            "VERIFIED_IN_CLOUD_CI",
         ),
         (
             "research/stage14_open_signal/",
             "stage14_v2j_c_auxiliary",
-            "historical_v2j_c_lean_packages",
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
             None,
             None,
             "ARCHIVED_STANDALONE_LEAN_PACKAGE",
@@ -225,120 +356,241 @@ def scan_formal_lean_files(repo_root: Path) -> dict[str, Any]:
             "research/stage8_math_optimal/",
             "stage8_math_optimal",
             ".github/workflows/lean-and-audit.yml",
+            "scripts/ci/verify_lean.py",
+            None,
+            None,
+            None,
             46768239682,
             "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
+            "research/stage8_math_optimal/REPORT.md",
+            True,
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
         ),
         (
             "research/stage9a/",
             "stage9a_shared_routing",
             ".github/workflows/lean-and-audit.yml",
+            "scripts/ci/verify_lean.py",
+            None,
+            None,
+            None,
             46768239682,
             "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
-        ),
-        (
-            "research/observation_to_operator/",
-            "stage9_obs_to_operator",
-            ".github/workflows/lean-and-audit.yml",
-            46768239682,
-            "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
+            "research/stage9a/results/lean.json",
+            True,
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
         ),
         (
             "research/m2_m3_exact_frontier/",
-            "stage8_q1_q3_core",
+            "stage8_q1_q2_core",
             ".github/workflows/lean-and-audit.yml",
+            "scripts/ci/verify_lean.py",
+            None,
+            None,
+            None,
             46768239682,
             "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
+            "research/m2_m3_exact_frontier/lean_verify.log",
+            True,
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
         ),
         (
             "research/one_bit_evidence_routing/",
-            "stage8_q1_q3_core",
+            "stage8_q1_q2_core",
             ".github/workflows/lean-and-audit.yml",
+            "scripts/ci/verify_lean.py",
+            None,
+            None,
+            None,
             46768239682,
             "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
-        ),
-        (
-            "research/prefix_routing_dynamics/",
-            "stage8_q1_q3_core",
-            ".github/workflows/lean-and-audit.yml",
-            46768239682,
-            "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
+            "research/one_bit_evidence_routing/README.md",
+            True,
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
         ),
         (
             "research/u1_shared_evidence/",
-            "stage8_q1_q3_core",
+            "stage8_q1_q2_core",
             ".github/workflows/lean-and-audit.yml",
+            "scripts/ci/verify_lean.py",
+            None,
+            None,
+            None,
             46768239682,
             "9a5e05c5da2464c98fa47371024408b27bb398bc",
-            "FORMAL_OK",
+            "research/u1_shared_evidence/lean-axioms.txt",
+            True,
+            "CI_RUN_RECORDED_NO_INREPO_CERT",
         ),
     ]
 
-    decl_re = re.compile(r"^\s*(?:private\s+|protected\s+)?(theorem|lemma)\s+([A-Za-z0-9_'\.]+)")
+    decl_re = re.compile(
+        r"^(?:@\[[^\]]+\]\s+)*(?:(private|protected)\s+)?"
+        r"(?:noncomputable\s+)?(theorem|lemma)\s+([A-Za-z0-9_.']+)"
+    )
     sorry_re = re.compile(r"\bsorry\b")
+    banned_re = re.compile(
+        r"\b(sorry|admit|native_decide|implemented_by|unsafe|axiom|bv_decide)\b"
+    )
 
     files_out: list[dict[str, Any]] = []
     stage_agg: dict[str, dict[str, Any]] = {}
+    status_agg: dict[str, dict[str, Any]] = {}
+    seen_sha: dict[str, str] = {}
+    duplicates: list[dict[str, Any]] = []
 
     for path in lean_paths:
         rel = path.relative_to(repo_root).as_posix()
         raw = path.read_bytes().replace(b"\r\n", b"\n")
+        digest = hashlib.sha256(raw).hexdigest()
         text = raw.decode("utf-8")
         lines = text.splitlines()
         total_loc = len(lines)
         non_empty_loc = sum(1 for ln in lines if ln.strip())
 
-        # Strip block comments (non-greedy) and line comments cleanly for declaration scanning.
-        no_block = re.sub(r"/-.*?-/", "", text, flags=re.S)
-        clean_lines = [re.sub(r"--.*$", "", ln) for ln in no_block.splitlines()]
+        is_dup_of = seen_sha.get(digest)
+        if is_dup_of is None:
+            seen_sha[digest] = rel
 
+        clean_text = _strip_nested_lean_comments(text)
+        clean_lines = clean_text.splitlines()
+        non_empty_code_loc = sum(1 for ln in clean_lines if ln.strip())
+
+        pub_theorems: list[str] = []
+        pub_lemmas: list[str] = []
+        priv_theorems: list[str] = []
+        priv_lemmas: list[str] = []
+        prot_theorems: list[str] = []
+        prot_lemmas: list[str] = []
         theorems: list[str] = []
         lemmas: list[str] = []
         sorry_hits = 0
+        banned_hits = 0
         for cl in clean_lines:
-            m = decl_re.match(cl)
+            m = decl_re.match(cl.strip())
             if m:
-                if m.group(1) == "theorem":
-                    theorems.append(m.group(2))
+                vis = m.group(1) or "public"
+                kind = m.group(2)
+                name = m.group(3)
+                if kind == "theorem":
+                    theorems.append(name)
+                    if vis == "public":
+                        pub_theorems.append(name)
+                    elif vis == "private":
+                        priv_theorems.append(name)
+                    else:
+                        prot_theorems.append(name)
                 else:
-                    lemmas.append(m.group(2))
+                    lemmas.append(name)
+                    if vis == "public":
+                        pub_lemmas.append(name)
+                    elif vis == "private":
+                        priv_lemmas.append(name)
+                    else:
+                        prot_lemmas.append(name)
             if sorry_re.search(cl):
                 sorry_hits += 1
+            if banned_re.search(cl):
+                banned_hits += 1
 
         stage_group = "unmapped"
         ci_workflow = None
-        ci_run_id = None
-        ci_commit = None
+        ci_verifier_script = None
+        verified_run_id = None
+        verified_job_id = None
+        verified_commit = None
+        recorded_run_id = None
+        recorded_commit = None
+        ci_evidence_in_repo = None
+        warning_as_error = None
         ci_status = "UNMAPPED"
-        for prefix, sg, wf, rid, csha, st in workflow_map:
+        for (
+            prefix,
+            sg,
+            wf,
+            vscript,
+            vrid,
+            vjid,
+            vcsha,
+            rrid,
+            rcsha,
+            ev_path,
+            wae,
+            st,
+        ) in workflow_map:
             if rel.startswith(prefix):
                 stage_group = sg
                 ci_workflow = wf
-                ci_run_id = rid
-                ci_commit = csha
+                ci_verifier_script = vscript
+                verified_run_id = vrid
+                verified_job_id = vjid
+                verified_commit = vcsha
+                recorded_run_id = rrid
+                recorded_commit = rcsha
+                ci_evidence_in_repo = ev_path
+                warning_as_error = wae
                 ci_status = st
                 break
 
+        pub_decl_count = len(pub_theorems) + len(pub_lemmas)
+        priv_decl_count = len(priv_theorems) + len(priv_lemmas)
+        prot_decl_count = len(prot_theorems) + len(prot_lemmas)
+        total_decls = len(theorems) + len(lemmas)
+
+        if is_dup_of is not None:
+            duplicates.append(
+                {
+                    "file_path": rel,
+                    "duplicate_of": is_dup_of,
+                    "sha256": digest,
+                    "total_loc": total_loc,
+                    "non_empty_loc": non_empty_loc,
+                    "non_empty_code_loc": non_empty_code_loc,
+                    "public_theorem_count": len(pub_theorems),
+                    "public_lemma_count": len(pub_lemmas),
+                    "public_declarations_count": pub_decl_count,
+                    "private_declarations_count": priv_decl_count,
+                    "total_declarations": total_decls,
+                }
+            )
+
         entry = {
             "file_path": rel,
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "sha256": digest,
+            "is_duplicate_of": is_dup_of,
             "total_loc": total_loc,
             "non_empty_loc": non_empty_loc,
+            "non_empty_code_loc": non_empty_code_loc,
+            "public_theorem_count": len(pub_theorems),
+            "public_lemma_count": len(pub_lemmas),
+            "public_declarations_count": pub_decl_count,
+            "private_theorem_count": len(priv_theorems),
+            "private_lemma_count": len(priv_lemmas),
+            "private_declarations_count": priv_decl_count,
+            "protected_theorem_count": len(prot_theorems),
+            "protected_lemma_count": len(prot_lemmas),
+            "protected_declarations_count": prot_decl_count,
             "theorem_count": len(theorems),
             "lemma_count": len(lemmas),
-            "total_declarations": len(theorems) + len(lemmas),
+            "total_declarations": total_decls,
+            "public_theorem_names": pub_theorems,
+            "public_lemma_names": pub_lemmas,
+            "private_theorem_names": priv_theorems,
+            "private_lemma_names": priv_lemmas,
             "theorem_names": theorems,
             "lemma_names": lemmas,
             "static_sorry_hits": sorry_hits,
+            "banned_token_hits": banned_hits,
             "stage_group": stage_group,
             "ci_workflow": ci_workflow,
-            "verified_cloud_ci_run_id": ci_run_id,
-            "verified_commit": ci_commit,
+            "ci_verifier_script": ci_verifier_script,
+            "verified_cloud_ci_run_id": verified_run_id,
+            "verified_cloud_ci_job_id": verified_job_id,
+            "verified_commit": verified_commit,
+            "recorded_cloud_ci_run_id": recorded_run_id,
+            "recorded_commit": recorded_commit,
+            "ci_evidence_in_repo": ci_evidence_in_repo,
+            "warning_as_error": warning_as_error,
             "ci_status": ci_status,
         }
         files_out.append(entry)
@@ -348,49 +600,166 @@ def scan_formal_lean_files(repo_root: Path) -> dict[str, Any]:
             {
                 "stage_group": stage_group,
                 "ci_workflow": ci_workflow,
-                "verified_cloud_ci_run_id": ci_run_id,
-                "verified_commit": ci_commit,
+                "ci_verifier_script": ci_verifier_script,
+                "verified_cloud_ci_run_id": verified_run_id,
+                "verified_cloud_ci_job_id": verified_job_id,
+                "verified_commit": verified_commit,
+                "recorded_cloud_ci_run_id": recorded_run_id,
+                "recorded_commit": recorded_commit,
                 "ci_status": ci_status,
                 "file_count": 0,
+                "unique_file_count": 0,
                 "total_loc": 0,
+                "unique_total_loc": 0,
                 "non_empty_loc": 0,
+                "non_empty_code_loc": 0,
+                "public_theorem_count": 0,
+                "unique_public_theorem_count": 0,
+                "public_lemma_count": 0,
+                "public_declarations_count": 0,
+                "unique_public_declarations_count": 0,
+                "private_theorem_count": 0,
+                "private_lemma_count": 0,
+                "private_declarations_count": 0,
                 "theorem_count": 0,
                 "lemma_count": 0,
                 "total_declarations": 0,
+                "unique_total_declarations": 0,
                 "static_sorry_hits": 0,
+                "banned_token_hits": 0,
                 "files": [],
             },
         )
         grp["file_count"] += 1
         grp["total_loc"] += total_loc
         grp["non_empty_loc"] += non_empty_loc
+        grp["non_empty_code_loc"] += non_empty_code_loc
+        grp["public_theorem_count"] += len(pub_theorems)
+        grp["public_lemma_count"] += len(pub_lemmas)
+        grp["public_declarations_count"] += pub_decl_count
+        grp["private_theorem_count"] += len(priv_theorems)
+        grp["private_lemma_count"] += len(priv_lemmas)
+        grp["private_declarations_count"] += priv_decl_count
         grp["theorem_count"] += len(theorems)
         grp["lemma_count"] += len(lemmas)
-        grp["total_declarations"] += len(theorems) + len(lemmas)
+        grp["total_declarations"] += total_decls
         grp["static_sorry_hits"] += sorry_hits
+        grp["banned_token_hits"] += banned_hits
         grp["files"].append(rel)
+        if is_dup_of is None:
+            grp["unique_file_count"] += 1
+            grp["unique_total_loc"] += total_loc
+            grp["unique_public_theorem_count"] += len(pub_theorems)
+            grp["unique_public_declarations_count"] += pub_decl_count
+            grp["unique_total_declarations"] += total_decls
+
+        st_grp = status_agg.setdefault(
+            ci_status,
+            {
+                "ci_status": ci_status,
+                "file_count": 0,
+                "unique_file_count": 0,
+                "total_loc": 0,
+                "unique_total_loc": 0,
+                "non_empty_code_loc": 0,
+                "unique_non_empty_code_loc": 0,
+                "public_theorem_count": 0,
+                "unique_public_theorem_count": 0,
+                "public_lemma_count": 0,
+                "public_declarations_count": 0,
+                "unique_public_declarations_count": 0,
+                "private_theorem_count": 0,
+                "private_lemma_count": 0,
+                "private_declarations_count": 0,
+                "theorem_count": 0,
+                "lemma_count": 0,
+                "total_declarations": 0,
+                "unique_total_declarations": 0,
+                "static_sorry_hits": 0,
+                "banned_token_hits": 0,
+                "files": [],
+            },
+        )
+        st_grp["file_count"] += 1
+        st_grp["total_loc"] += total_loc
+        st_grp["non_empty_code_loc"] += non_empty_code_loc
+        st_grp["public_theorem_count"] += len(pub_theorems)
+        st_grp["public_lemma_count"] += len(pub_lemmas)
+        st_grp["public_declarations_count"] += pub_decl_count
+        st_grp["private_theorem_count"] += len(priv_theorems)
+        st_grp["private_lemma_count"] += len(priv_lemmas)
+        st_grp["private_declarations_count"] += priv_decl_count
+        st_grp["theorem_count"] += len(theorems)
+        st_grp["lemma_count"] += len(lemmas)
+        st_grp["total_declarations"] += total_decls
+        st_grp["static_sorry_hits"] += sorry_hits
+        st_grp["banned_token_hits"] += banned_hits
+        st_grp["files"].append(rel)
+        if is_dup_of is None:
+            st_grp["unique_file_count"] += 1
+            st_grp["unique_total_loc"] += total_loc
+            st_grp["unique_non_empty_code_loc"] += non_empty_code_loc
+            st_grp["unique_public_theorem_count"] += len(pub_theorems)
+            st_grp["unique_public_declarations_count"] += pub_decl_count
+            st_grp["unique_total_declarations"] += total_decls
+
+    unique_files = [x for x in files_out if x["is_duplicate_of"] is None]
+
+    def _sum_totals(subset: list[dict[str, Any]]) -> dict[str, int]:
+        return {
+            "lean_file_count": len(subset),
+            "total_loc": sum(x["total_loc"] for x in subset),
+            "non_empty_loc": sum(x["non_empty_loc"] for x in subset),
+            "non_empty_code_loc": sum(x["non_empty_code_loc"] for x in subset),
+            "public_theorem_count": sum(x["public_theorem_count"] for x in subset),
+            "public_lemma_count": sum(x["public_lemma_count"] for x in subset),
+            "public_declarations_count": sum(x["public_declarations_count"] for x in subset),
+            "private_theorem_count": sum(x["private_theorem_count"] for x in subset),
+            "private_lemma_count": sum(x["private_lemma_count"] for x in subset),
+            "private_declarations_count": sum(x["private_declarations_count"] for x in subset),
+            "protected_theorem_count": sum(x["protected_theorem_count"] for x in subset),
+            "protected_lemma_count": sum(x["protected_lemma_count"] for x in subset),
+            "protected_declarations_count": sum(x["protected_declarations_count"] for x in subset),
+            "theorem_count": sum(x["theorem_count"] for x in subset),
+            "lemma_count": sum(x["lemma_count"] for x in subset),
+            "total_declarations": sum(x["total_declarations"] for x in subset),
+            "static_sorry_hits": sum(x["static_sorry_hits"] for x in subset),
+            "banned_token_hits": sum(x["banned_token_hits"] for x in subset),
+        }
+
+    raw_totals = _sum_totals(files_out)
+    raw_totals["unique_lean_file_count"] = len(unique_files)
+    raw_totals["duplicate_file_count"] = len(duplicates)
 
     return {
-        "schema_version": "stage22_formal_theorem_map_v1",
+        "schema_version": "stage22_formal_theorem_map_v2",
         "base_commit": BASE_COMMIT,
         "base_commit_full": BASE_COMMIT_FULL,
+        "historical_anchor_commit": HISTORICAL_ANCHOR_COMMIT,
         "scan_method": "static_text_parse_zero_local_lean_execution",
         "lean_toolchain_cloud": "leanprover/lean4:v4.36.0",
         "mathlib4_pinned_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
         "axiom_whitelist": ["propext", "Classical.choice", "Quot.sound"],
+        "banned_tokens_checked": [
+            "sorry",
+            "admit",
+            "native_decide",
+            "implemented_by",
+            "unsafe",
+            "axiom",
+            "bv_decide",
+        ],
         "accounting_rule": (
-            "Total lines of code (total_loc), helper lemma counts (lemma_count), and "
-            "headline theorem counts (theorem_count) are strictly separated and never conflated."
+            "Physical LOC (total_loc), comment-stripped code LOC (non_empty_code_loc), "
+            "2x2 visibility x keyword counts (public/private/protected x theorem/lemma), "
+            "raw vs byte-deduplicated totals, and Cloud CI provenance tiers "
+            "(VERIFIED_IN_CLOUD_CI vs CI_RUN_RECORDED_NO_INREPO_CERT vs "
+            "ARCHIVED_STANDALONE_LEAN_PACKAGE) are strictly separated and never conflated."
         ),
-        "totals": {
-            "lean_file_count": len(files_out),
-            "total_loc": sum(x["total_loc"] for x in files_out),
-            "non_empty_loc": sum(x["non_empty_loc"] for x in files_out),
-            "theorem_count": sum(x["theorem_count"] for x in files_out),
-            "lemma_count": sum(x["lemma_count"] for x in files_out),
-            "total_declarations": sum(x["total_declarations"] for x in files_out),
-            "static_sorry_hits": sum(x["static_sorry_hits"] for x in files_out),
-        },
+        "totals": raw_totals,
+        "unique_totals": _sum_totals(unique_files),
+        "duplicates": duplicates,
+        "by_ci_status": [status_agg[k] for k in sorted(status_agg)],
         "by_stage_group": [stage_agg[k] for k in sorted(stage_agg)],
         "files": files_out,
     }
@@ -446,8 +815,10 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
         "git_baseline": {
             "base_commit_short": BASE_COMMIT,
             "base_commit_full": BASE_COMMIT_FULL,
+            "historical_anchor_commit_short": HISTORICAL_ANCHOR_COMMIT,
+            "historical_anchor_commit_full": HISTORICAL_ANCHOR_COMMIT_FULL,
             "source_branch": "research/stage10-obs-to-operator-v2",
-            "worktree_branch": "stage22/ledger",
+            "worktree_branch": "stage22/fix-evidence",
             "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
         },
         "frozen_host": {
@@ -489,13 +860,24 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
         "archived_package_sha256_roots": pkg_roots,
         "cloud_ci_runs": [
             {
+                "run_id": 50314913121,
+                "job_id": 155202368183,
+                "workflow_name": "Stage 22B CFO Non-Identifiability & B2_NONDEG64 Lean 4.36.0 Verification",
+                "workflow_file": ".github/workflows/stage22-cfo-nondeg-lean.yml",
+                "head_sha": BASE_COMMIT_FULL,
+                "conclusion": "success",
+                "verification_tier": "VERIFIED_IN_CLOUD_CI",
+                "scope": "VERIFIED_IN_CLOUD_CI: Stage22_CFO_NonDeg.lean (5 public theorems + 57 private lemmas, 1,486 LOC), -DwarningAsError=true, strict 3-axiom whitelist",
+            },
+            {
                 "run_id": 50266044723,
                 "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI",
                 "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
-                "head_sha": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
+                "head_sha": HISTORICAL_ANCHOR_COMMIT_FULL,
                 "conclusion": "success",
                 "created_at_utc": "2026-12-18T09:25:34Z",
-                "scope": "Stage 20A/B L4 BF16 archival closure + repo hygiene + Stage 9A immutability",
+                "verification_tier": "VERIFIED_IN_CLOUD_CI",
+                "scope": "VERIFIED_IN_CLOUD_CI: Stage10TheoremSuite.lean (7 public theorems + 21 private lemmas) + ObservationOperator.lean (3 public theorems) via scripts/ci/stage10_audit.py, plus Stage 20A/B archival hygiene & Stage 9A immutability",
             },
             {
                 "run_id": 50237236911,
@@ -504,7 +886,8 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-18T06:05:56Z",
-                "scope": "FORMAL_OK: 12 headline theorems (Stage20_Locked 7 + Stage21_LV5 5), strict 3-axiom whitelist, -DwarningAsError=true",
+                "verification_tier": "VERIFIED_IN_CLOUD_CI",
+                "scope": "VERIFIED_IN_CLOUD_CI: 12 public theorems (Stage20_Locked 7 + Stage21_LV5 5) + 109 private lemmas, strict 3-axiom whitelist, -DwarningAsError=true",
             },
             {
                 "run_id": 50232253697,
@@ -513,6 +896,7 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "6c3d28ac6c1e12f3262a1b20c03d7fba410482fb",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-18T05:26:30Z",
+                "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
                 "scope": "Stage 20C 3,456-root CPU physical operator pre-audit (C_READY) hygiene & CI gate",
             },
             {
@@ -522,6 +906,7 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "00ef62a40e66543fa687d73da653cc1c2b531a19",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-18T05:27:42Z",
+                "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
                 "scope": "Stage 21-O historical offline PlutoSDR/CTTC USRP X310 archive audit hygiene & CI gate",
             },
             {
@@ -531,6 +916,7 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "65d31e4b7e9071fab8dfb942f483ac53508186f6",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-17T21:12:07Z",
+                "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
                 "scope": "Stage 19 Route C (19A) & pure continuous B-Cont (19B) L4 BF16 closure hygiene & CI gate",
             },
             {
@@ -540,7 +926,8 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "b46171b4c2f72254ff0e89d78a652817f17ccca6",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-17T14:19:26Z",
-                "scope": "FORMAL_OK: Stage19_20_EMTheorems.lean (7 headline theorems + 9 lemmas)",
+                "verification_tier": "CI_RUN_RECORDED_NO_INREPO_CERT",
+                "scope": "CI_RUN_RECORDED_NO_INREPO_CERT: Stage19_20_EMTheorems.lean (7 public theorems + 9 private lemmas); Run ID recorded without committed in-repo JSON certificate (harmonized with Paper A)",
             },
             {
                 "run_id": 47431585826,
@@ -549,7 +936,8 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "f4a5ed8ccd600c6291027b78af9cf9ae9eb8e63a",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-04T21:44:48Z",
-                "scope": "FORMAL_OK: Stage 12 C1-C5 Lean 4.36.0 theorem suite",
+                "verification_tier": "VERIFIED_IN_CLOUD_CI",
+                "scope": "VERIFIED_IN_CLOUD_CI: Stage 12 C1-C5 Lean 4.36.0 theorem suite (139 public theorems + 158 private lemmas) with committed JSON certs in docs/ci_certs/stage12_math/",
             },
             {
                 "run_id": 46768239682,
@@ -558,7 +946,18 @@ def build_baseline_manifest(repo_root: Path, loader: RepoArchiveLoader) -> dict[
                 "head_sha": "9a5e05c5da2464c98fa47371024408b27bb398bc",
                 "conclusion": "success",
                 "created_at_utc": "2026-12-01T23:16:58Z",
-                "scope": "FORMAL_OK: Stage 8/9A Lean packages & Stage 9A immutability anchor",
+                "verification_tier": "CI_RUN_RECORDED_NO_INREPO_CERT",
+                "scope": "CI_RUN_RECORDED_NO_INREPO_CERT: 11 Stage 8/9A Lean modules (no committed in-repo JSON cert; harmonized with Paper A)",
+            },
+            {
+                "run_id": 46439135970,
+                "job_id": 141919101950,
+                "workflow_name": "Lean 4.36.0 & Audit CI",
+                "workflow_file": ".github/workflows/lean-and-audit.yml",
+                "head_sha": "9512732ed8295527c3e488d8ea098aee81f64f90",
+                "conclusion": "success",
+                "verification_tier": "VERIFIED_IN_CLOUD_CI",
+                "scope": "VERIFIED_IN_CLOUD_CI: research/prefix_routing_dynamics/Routing.lean (11 public theorems) backed by in-repo LEAN_CHECK.txt",
             },
         ],
     }
@@ -1277,7 +1676,8 @@ def build_evidence_records(
     )
     a1_n0 = a1_n2 - (a1_qok - a1_n)
     a1_n1 = a1_n - a1_n2 - a1_n0
-    a1_sign_p = float(exact_two_sided_sign_test(a1_n2, a1_n0))
+    a1_sign_frac = exact_two_sided_sign_test(a1_n2, a1_n0)
+    a1_sign_p = float(a1_sign_frac)
     add(
         "S17_RA_A1_STRICT64",
         "OBSERVED",
@@ -1308,7 +1708,8 @@ def build_evidence_records(
         "Exact algebraic twin decomposition of Stage 17A A1 (N2:N0:N1 = 13:11:40)",
         (
             f"Exact identity N2 - N0 = q_ok - N gives N2={a1_n2}, N0={a1_n0}, N1={a1_n1}; "
-            f"exact two-sided sign test on {a1_n2}:{a1_n0} is p={a1_sign_p:.6f}. "
+            f"exact two-sided sign test on {a1_n2}:{a1_n0} is p={a1_sign_p:.10f} "
+            f"(exact {a1_sign_frac.numerator}/{a1_sign_frac.denominator}; 6-dp: {a1_sign_p:.6f}). "
             "Mandatory Astra 6.3 sec 2.3 downgrade: compatible with first-order linear sign-flip response "
             "(v -> -v) without learned cross-burst bilinear phase comparison; NOT unique circuit identification."
         ),
@@ -2042,6 +2443,7 @@ def build_evidence_records(
     # ------------------------------------------------------------------
     s20_lean = [f for f in formal_map["files"] if f["file_path"] == "research/stage20_rcg_rnd/formal/Stage20_Locked.lean"][0]
     s21_lean = [f for f in formal_map["files"] if f["file_path"] == "research/stage20_rcg_rnd/formal/Stage21_LV5.lean"][0]
+    s22_lean = [f for f in formal_map["files"] if f["file_path"] == "research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean"][0]
     s19_lean = [f for f in formal_map["files"] if f["file_path"] == "research/stage19_routec_bcont/formal/Stage19_20_EMTheorems.lean"][0]
 
     add(
@@ -2049,39 +2451,52 @@ def build_evidence_records(
         "FORMALLY_PROVED",
         s20_lean["file_path"],
         "cloud_ci_run_50237236911",
-        "theorems",
-        s20_lean["theorem_count"],
-        s20_lean["theorem_count"],
-        s20_lean["theorem_count"],
-        "headline_theorem_count",
+        "public_theorems",
+        s20_lean["public_theorem_count"],
+        s20_lean["public_theorem_count"],
+        s20_lean["public_theorem_count"],
+        "verified_public_theorem_count",
         "Cloud Lean 4.36.0 Run 50237236911 (109ed661) Stage20_Locked.lean",
-        f"7 headline theorems + {s20_lean['lemma_count']} helper lemmas ({s20_lean['total_loc']} LOC), 0 sorry, strict 3-axiom whitelist.",
+        f"7 public theorems + {s20_lean['private_lemma_count']} private lemmas ({s20_lean['total_loc']} LOC), 0 banned tokens, -DwarningAsError=true, strict 3-axiom whitelist (VERIFIED_IN_CLOUD_CI).",
     )
     add(
         "FORMAL_STAGE21_LV5_THEOREMS",
         "FORMALLY_PROVED",
         s21_lean["file_path"],
         "cloud_ci_run_50237236911",
-        "theorems",
-        s21_lean["theorem_count"],
-        s21_lean["theorem_count"],
-        s21_lean["theorem_count"],
-        "headline_theorem_count",
+        "public_theorems",
+        s21_lean["public_theorem_count"],
+        s21_lean["public_theorem_count"],
+        s21_lean["public_theorem_count"],
+        "verified_public_theorem_count",
         "Cloud Lean 4.36.0 Run 50237236911 (109ed661) Stage21_LV5.lean",
-        f"5 headline theorems + {s21_lean['lemma_count']} helper lemmas ({s21_lean['total_loc']} LOC), 0 sorry, strict 3-axiom whitelist; combined with Stage20_Locked = 12 FORMAL_OK theorems.",
+        f"5 public theorems + {s21_lean['private_lemma_count']} private lemmas ({s21_lean['total_loc']} LOC), 0 banned tokens, -DwarningAsError=true, strict 3-axiom whitelist; combined with Stage20_Locked = 12 VERIFIED_IN_CLOUD_CI public theorems.",
+    )
+    add(
+        "FORMAL_STAGE22_CFO_NONDEG_THEOREMS",
+        "FORMALLY_PROVED",
+        s22_lean["file_path"],
+        "cloud_ci_run_50314913121",
+        "public_theorems",
+        s22_lean["public_theorem_count"],
+        s22_lean["public_theorem_count"],
+        s22_lean["public_theorem_count"],
+        "verified_public_theorem_count",
+        "Cloud Lean 4.36.0 Run 50314913121 (Job 155202368183, commit ea054e42) Stage22_CFO_NonDeg.lean",
+        f"5 public theorems + {s22_lean['private_lemma_count']} private lemmas ({s22_lean['total_loc']} LOC), 0 banned tokens, -DwarningAsError=true, strict 3-axiom whitelist (VERIFIED_IN_CLOUD_CI under .github/workflows/stage22-cfo-nondeg-lean.yml).",
     )
     add(
         "FORMAL_STAGE19_20_EM_THEOREMS",
-        "FORMALLY_PROVED",
+        "CI_RUN_RECORDED_NO_INREPO_CERT",
         s19_lean["file_path"],
-        "cloud_ci_run_50074071574",
-        "theorems",
-        s19_lean["theorem_count"],
-        s19_lean["theorem_count"],
-        s19_lean["theorem_count"],
-        "headline_theorem_count",
-        "Cloud Lean 4.36.0 Run 50074071574 (b46171b4) Stage19_20_EMTheorems.lean",
-        f"7 headline theorems + {s19_lean['lemma_count']} helper lemmas ({s19_lean['total_loc']} LOC), 0 sorry, strict 3-axiom whitelist.",
+        "ci_run_50074071574_no_inrepo_cert",
+        "public_theorems",
+        s19_lean["public_theorem_count"],
+        s19_lean["public_theorem_count"],
+        s19_lean["public_theorem_count"],
+        "static_public_theorem_count",
+        "Stage19_20_EMTheorems.lean (Run 50074071574 recorded without committed in-repo JSON certificate)",
+        f"7 public theorems + {s19_lean['private_lemma_count']} private lemmas ({s19_lean['total_loc']} LOC), 0 banned tokens; harmonized with Paper A conservative classification (CI_RUN_RECORDED_NO_INREPO_CERT pending committed JSON cert).",
     )
 
     # ------------------------------------------------------------------
@@ -2185,21 +2600,21 @@ def build_evidence_records(
     return records
 
 
-def write_sha256sums(evidence_dir: Path) -> Path:
-    manifest_path = evidence_dir / "SHA256SUMS"
+def write_sha256sums(target_dir: Path) -> Path:
+    manifest_path = target_dir / "SHA256SUMS"
     files = sorted(
         (
             p
-            for p in evidence_dir.rglob("*")
+            for p in target_dir.rglob("*")
             if p.is_file()
             and p.name != "SHA256SUMS"
             and "__pycache__" not in p.parts
             and p.suffix != ".pyc"
         ),
-        key=lambda p: p.relative_to(evidence_dir).as_posix(),
+        key=lambda p: p.relative_to(target_dir).as_posix(),
     )
     lines = [
-        f"{sha256_file(p)}  {p.relative_to(evidence_dir).as_posix()}"
+        f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(target_dir).as_posix()}"
         for p in files
     ]
     write_lf_utf8(manifest_path, "\n".join(lines) + "\n")
@@ -2220,7 +2635,7 @@ def render_historical_evidence_markdown_tables(records: list[dict[str, Any]]) ->
 
     def fmt_thm_count(cid: str) -> str:
         r = by_id[cid]
-        return f"`{int(r['numerator'])}/{int(r['denominator'])}` theorems (`FORMAL_OK`)"
+        return f"`{int(r['numerator'])}/{int(r['denominator'])}` public theorems (`VERIFIED_IN_CLOUD_CI`)"
 
     def fmt_num(cid: str, digits: int = 6) -> str:
         r = by_id[cid]
@@ -2229,7 +2644,7 @@ def render_historical_evidence_markdown_tables(records: list[dict[str, Any]]) ->
     lines = [
         "### Table H1 — Host & Continuous-Interface Empirical Progression (Stages 15–20B, Auto-Generated from `evidence.jsonl`)",
         "",
-        "| Claim ID | Stage / Arm | Split | Metric | Exact Observed Value | Status | Source SHA-256 (12) |",
+        "| Claim ID | Stage / Arm | Split | Metric | Canonical / Displayed Value | Status | Source SHA-256 (12) |",
         "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     h1_rows = [
@@ -2242,7 +2657,8 @@ def render_historical_evidence_markdown_tables(records: list[dict[str, Any]]) ->
         ("S17_RB_BSTRUCT_FROZEN_B1", "Stage 17 RB · B0 B-Struct + Frozen 4B (B1)", fmt_frac),
         ("S17_RA_A1_STRICT64", "Stage 17 RA · Raw IQ + 3.15M 8L LoRA (A1)", fmt_frac),
         ("S18_RB_BDIAG1_STRICT16", "Stage 18 RB · B-Cont + 3.15M 8L LoRA (B-Diag-1)", fmt_frac),
-        ("S18_POSTHOC_TESTX_BSTRUCT_DEV16", "Stage 18 Post-Hoc Test X · B-Struct + 3.15M 8L LoRA", fmt_frac),
+        ("S18_POSTHOC_TESTX_BSTRUCT_DEV16", "Stage 18 Post-Hoc Test X · B-Struct + 3.15M 8L LoRA (Exploratory)", fmt_frac),
+        ("S18_POSTHOC_TESTY_BCONT32L_DEV16", "Stage 18 Post-Hoc Test Y · B-Cont 10.5x + 30.47M 32L LoRA (Exploratory Contrast)", fmt_frac),
         ("S19A_ATTN_DEV64_B1", "Stage 19A · B-Struct Attn 3.15M (B1)", fmt_frac),
         ("S19A_ATTN_DEV64_B_ABST", "Stage 19A · B-Struct Attn 3.15M (B_ABST)", fmt_frac),
         ("S19A_ATTN_DEV64_B2_JUMP", "Stage 19A · B-Struct Attn 3.15M (B2-jump)", fmt_frac),
@@ -2266,9 +2682,9 @@ def render_historical_evidence_markdown_tables(records: list[dict[str, Any]]) ->
     lines.extend(
         [
             "",
-            "### Table H2 — Physical Operator CPU Pre-Audit, Offline RF Archive & Exact Reconciliations (Stages 20C–21O, Auto-Generated from `evidence.jsonl`)",
+            "### Table H2 — Physical Operator CPU Pre-Audit, Offline RF Archive, Exact Reconciliations & Cloud-CI Formal Proofs (Stages 20C–22, Auto-Generated from `evidence.jsonl`)",
             "",
-            "| Claim ID | Domain / Audit | Split | Exact Value | Status | Source SHA-256 (12) |",
+            "| Claim ID | Domain / Audit | Split | Canonical / Displayed Value | Status | Source SHA-256 (12) |",
             "| :--- | :--- | :--- | :--- | :--- | :--- |",
         ]
     )
@@ -2282,12 +2698,13 @@ def render_historical_evidence_markdown_tables(records: list[dict[str, Any]]) ->
         ("S21O_PLUTO_STRESS_R_AUROC_SER05", "Stage 21-O · PlutoSDR calibrated stress r AUROC (SER>=0.05)", lambda c: fmt_num(c, 6)),
         ("S21O_PLUTO_STRESS_WILSON_REPLAY_SER", "Stage 21-O · PlutoSDR calibrated stress WILSON_REPLAY SER", lambda c: fmt_num(c, 6)),
         ("S21O_PLUTO_STRESS_RANDOM_WOR_SER", "Stage 21-O · PlutoSDR calibrated stress RANDOM_WOR_1024 SER", lambda c: fmt_num(c, 6)),
-        ("S21O_RECON_PLUTO_RANDOM_MINUS_WILSON_PP", "Reconciliation · Pluto RANDOM - WILSON (exact vs 6dp 1.5024 pp)", lambda c: f"`{float(by_id[c]['value']):.6f}` (`{float(by_id[c]['value']) * 100.0:.4f} pp`)"),
-        ("S19B_RECON_SVD_OVER_RND_EXACT_VS_ROUNDED", "Reconciliation · Stage 19B SVD/RND exact vs rounded (10.6377x vs 10.6195x)", lambda c: f"`{float(by_id[c]['value']):.4f}x`"),
-        ("S20B_RECON_ATOMIC_VAL32_EXACT_PGF_P", "Reconciliation · Stage 20B 9/32 exact PGF p-value", lambda c: fmt_num(c, 6)),
-        ("S20_RECON_COLAB_L4_CU_NET", "Reconciliation · Stage 20A/B Colab L4 net CU (2458.79 - 2453.11)", lambda c: f"`{float(by_id[c]['value']):.2f} CU`"),
+        ("S21O_RECON_PLUTO_RANDOM_MINUS_WILSON_PP", "Reconciliation · Pluto RANDOM - WILSON (exact vs 6-dp display)", lambda c: f"`{float(by_id[c]['value']):.8f}` (`{float(by_id[c]['value']) * 100.0:.6f} pp` exact; 6-dp: `{float(by_id[c]['value']) * 100.0:.4f} pp`)"),
+        ("S19B_RECON_SVD_OVER_RND_EXACT_VS_ROUNDED", "Reconciliation · Stage 19B SVD/RND exact vs 4-dp rounded (10.6377x vs 10.6195x)", lambda c: f"`{float(by_id[c]['value']):.4f}x` (4-dp: `10.6195x`)"),
+        ("S20B_RECON_ATOMIC_VAL32_EXACT_PGF_P", "Reconciliation · Stage 20B 9/32 exact PGF p-value (E[X]=1669/450)", lambda c: fmt_num(c, 6)),
+        ("S20_RECON_COLAB_L4_CU_NET", "Reconciliation · Stage 20A/B Colab L4 CU spend (2458.79 - 2453.11)", lambda c: f"`{float(by_id[c]['value']):.2f} CU` (`+ 0.04 CU` bootstrap retry = `5.72 CU` total)"),
         ("FORMAL_STAGE20_LOCKED_THEOREMS", "Cloud Lean 4.36.0 Run 50237236911 · Stage20_Locked.lean", fmt_thm_count),
         ("FORMAL_STAGE21_LV5_THEOREMS", "Cloud Lean 4.36.0 Run 50237236911 · Stage21_LV5.lean", fmt_thm_count),
+        ("FORMAL_STAGE22_CFO_NONDEG_THEOREMS", "Cloud Lean 4.36.0 Run 50314913121 · Stage22_CFO_NonDeg.lean", fmt_thm_count),
     ]
     for cid, label, fn in h2_rows:
         r = by_id[cid]
@@ -2320,9 +2737,11 @@ def generate_all(
     *,
     write_sums: bool = False,
     sync_paper: bool = False,
+    check_only: bool = False,
 ) -> dict[str, Any]:
     repo_root = repo_root.resolve()
     out_dir = repo_root / "research/stage22_evidence"
+    omnibus_dir = repo_root / "publication/stage22_omnibus"
     loader = RepoArchiveLoader(repo_root)
 
     formal_map = scan_formal_lean_files(repo_root)
@@ -2330,26 +2749,54 @@ def generate_all(
     split_registry = build_split_registry()
     records = build_evidence_records(repo_root, loader, formal_map)
 
-    write_lf_utf8(out_dir / "evidence.jsonl", dump_jsonl_canonical(records))
-    write_lf_utf8(out_dir / "BASELINE_MANIFEST.json", dump_json_canonical(baseline_manifest))
-    write_lf_utf8(out_dir / "SPLIT_REGISTRY.json", dump_json_canonical(split_registry))
-    write_lf_utf8(out_dir / "FORMAL_THEOREM_MAP.json", dump_json_canonical(formal_map))
+    expected_outputs = {
+        out_dir / "evidence.jsonl": dump_jsonl_canonical(records),
+        out_dir / "BASELINE_MANIFEST.json": dump_json_canonical(baseline_manifest),
+        out_dir / "SPLIT_REGISTRY.json": dump_json_canonical(split_registry),
+        out_dir / "FORMAL_THEOREM_MAP.json": dump_json_canonical(formal_map),
+    }
 
-    if sync_paper:
-        sync_paper_skeleton_tables(repo_root, records)
-    if write_sums:
-        write_sha256sums(out_dir)
+    if check_only:
+        for path, exp_text in expected_outputs.items():
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing generated file: {path}")
+            if path.read_bytes() != exp_text.encode("utf-8"):
+                raise RuntimeError(f"Deterministic mismatch in {path.relative_to(repo_root).as_posix()}")
+        paper_path = omnibus_dir / "EM_FLOATFORMER_MAIN_PAPER_SKELETON.md"
+        paper_text = paper_path.read_bytes().decode("utf-8")
+        extracted = paper_text.split(PAPER_BEGIN_MARKER, 1)[1].split(PAPER_END_MARKER, 1)[0].strip()
+        expected_tables = render_historical_evidence_markdown_tables(records).strip()
+        if extracted != expected_tables:
+            raise RuntimeError("EM_FLOATFORMER_MAIN_PAPER_SKELETON.md auto-generated tables are out of sync")
+    else:
+        for path, text in expected_outputs.items():
+            write_lf_utf8(path, text)
+        if sync_paper:
+            sync_paper_skeleton_tables(repo_root, records)
+        if write_sums:
+            write_sha256sums(out_dir)
+            write_sha256sums(omnibus_dir)
 
     return {
         "evidence_records": len(records),
         "observed_records": sum(1 for r in records if r["status"] == "OBSERVED"),
         "derived_records": sum(1 for r in records if r["status"] == "DERIVED"),
         "formally_proved_records": sum(1 for r in records if r["status"] == "FORMALLY_PROVED"),
+        "ci_recorded_no_cert_records": sum(
+            1 for r in records if r["status"] == "CI_RUN_RECORDED_NO_INREPO_CERT"
+        ),
         "pending_records": sum(1 for r in records if r["status"] == "PENDING"),
-        "lean_files_scanned": formal_map["totals"]["lean_file_count"],
-        "lean_theorems_total": formal_map["totals"]["theorem_count"],
-        "lean_lemmas_total": formal_map["totals"]["lemma_count"],
-        "lean_loc_total": formal_map["totals"]["total_loc"],
+        "lean_files_raw": formal_map["totals"]["lean_file_count"],
+        "lean_files_unique": formal_map["unique_totals"]["lean_file_count"],
+        "lean_public_theorems_raw": formal_map["totals"]["public_theorem_count"],
+        "lean_public_theorems_unique": formal_map["unique_totals"]["public_theorem_count"],
+        "lean_public_lemmas": formal_map["totals"]["public_lemma_count"],
+        "lean_private_theorems": formal_map["totals"]["private_theorem_count"],
+        "lean_private_lemmas": formal_map["totals"]["private_lemma_count"],
+        "lean_loc_raw": formal_map["totals"]["total_loc"],
+        "lean_loc_unique": formal_map["unique_totals"]["total_loc"],
+        "lean_code_loc_unique": formal_map["unique_totals"]["non_empty_code_loc"],
+        "lean_banned_token_hits": formal_map["totals"]["banned_token_hits"],
     }
 
 
@@ -2363,18 +2810,24 @@ def main() -> int:
     parser.add_argument(
         "--write-sha256sums",
         action="store_true",
-        help="Regenerate research/stage22_evidence/SHA256SUMS after writing artifacts.",
+        help="Regenerate SHA256SUMS in research/stage22_evidence/ and publication/stage22_omnibus/.",
     )
     parser.add_argument(
         "--sync-paper",
         action="store_true",
         help="Synchronize auto-generated Historical Evidence Tables in EM_FLOATFORMER_MAIN_PAPER_SKELETON.md.",
     )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify deterministic regeneration matches existing files byte-for-byte without writing.",
+    )
     args = parser.parse_args()
     summary = generate_all(
         args.repo_root,
         write_sums=args.write_sha256sums,
         sync_paper=args.sync_paper,
+        check_only=args.check,
     )
     print(json.dumps(summary, indent=2, sort_keys=True))
     return 0
