@@ -1,0 +1,1 @@
+Six-bit sparse versus dense reversible updates change 1 versus 5 cells, respectively, and have one-point fibers. Reset with c=0,2,6 accessible reader bits has entropy ledgers 6,4,0 bits, fiber sizes 64,16,1, and mean actual transitions 3 in all cases. This verifies entropy bookkeeping, not heat.

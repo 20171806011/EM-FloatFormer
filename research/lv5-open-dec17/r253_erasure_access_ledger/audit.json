@@ -1,0 +1,1 @@
+{"updates":{"identity":{"writes":1,"erased_bits":0},"dense":{"writes":5,"erased_bits":0}},"resets":{"0":{"fiber_size":64,"erased_bits":6,"mean_transitions":"3"},"2":{"fiber_size":16,"erased_bits":4,"mean_transitions":"3"},"6":{"fiber_size":1,"erased_bits":0,"mean_transitions":"3"}}}
