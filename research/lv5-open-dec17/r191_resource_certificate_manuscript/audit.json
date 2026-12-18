@@ -1,0 +1,16 @@
+{
+  "full_one_lane": "1/8",
+  "erased_one_lane": "7/24",
+  "six_lane_accesses": 4374,
+  "archived_labels": 27,
+  "cold_bits": 5,
+  "auxiliary_bad_action": [
+    "1/9",
+    "1/18",
+    "2/9"
+  ],
+  "stable_release": "9/16",
+  "stable_expected_checks": "7/4",
+  "unsafe_fixed": "7/80",
+  "unsafe_adaptive": "1/16"
+}
