@@ -1,0 +1,2 @@
+# Locked finite checks
+R184 ternary histories: exact cover label counts 2,3,5 for block lengths 1,2,3. Witness n=3 excluded words 000,110,101,011,222. Three repetitions of two-lane matching use 27 labels for six histories, fitting 5 bits. At n=3 averaged per-lane allowed excess 1/6, a 3-label code can guarantee one or fewer matches; directly enumerate all minimum radius-cover sizes including positive excess. The rate theorem is analytic, not fitted from finite cases.
