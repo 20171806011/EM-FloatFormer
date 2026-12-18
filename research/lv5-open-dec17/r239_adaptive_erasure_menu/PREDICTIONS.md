@@ -1,0 +1,1 @@
+At n4,k2,p1/3, enumerate 24 destructive mask/patterns and 16 nondestructive patterns, then every two-label choice. Expect optimal charged risk 5/48 and at most 8 zero-loss words out of 16. Every D profile has sublevel sizes 4,12,16 at 0,1/4,1/2. The forbidden payload-aware actuator reaches 3/32 with an empty archive.
