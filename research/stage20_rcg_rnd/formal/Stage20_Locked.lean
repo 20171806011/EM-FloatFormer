@@ -149,6 +149,41 @@ def z4Neg (a : Fin 4) : Fin 4 :=
 def z4Sub (a b : Fin 4) : Fin 4 :=
   z4Add a (z4Neg b)
 
+private lemma fin4_elim {P : Fin 4 → Prop}
+    (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (k : Fin 4) : P k := by
+  fin_cases k
+  · exact h0
+  · exact h1
+  · exact h2
+  · exact h3
+
+private lemma z4Add_comm (a b : Fin 4) : z4Add a b = z4Add b a := by
+  fin_cases a <;> fin_cases b <;> decide
+
+private lemma z4Add_assoc (a b c : Fin 4) : z4Add (z4Add a b) c = z4Add a (z4Add b c) := by
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
+
+private lemma z4Add_zero (a : Fin 4) : z4Add a 0 = a := by
+  fin_cases a <;> decide
+
+private lemma z4Add_neg_cancel (a : Fin 4) : z4Add a (z4Neg a) = 0 := by
+  fin_cases a <;> decide
+
+private lemma z4Add_right_comm (a b c : Fin 4) :
+    z4Add (z4Add a b) c = z4Add (z4Add a c) b := by
+  rw [z4Add_assoc, z4Add_comm b c, ← z4Add_assoc]
+
+private lemma z4Add_add_add_comm (a b c d : Fin 4) :
+    z4Add (z4Add a b) (z4Add c d) = z4Add (z4Add a c) (z4Add b d) := by
+  rw [z4Add_assoc a b (z4Add c d), ← z4Add_assoc b c d, z4Add_comm b c,
+    z4Add_assoc c b d, ← z4Add_assoc a c (z4Add b d)]
+
+private lemma z4Sub_zero_right (a : Fin 4) : z4Sub a 0 = a := by
+  fin_cases a <;> decide
+
+private lemma z4Sub_zero_left (a : Fin 4) : z4Sub 0 a = z4Neg a := by
+  fin_cases a <;> decide
+
 /-- Exact integer `C4` quarter-turn action on `(I, Q) ∈ ℤ × ℤ`. -/
 def c4Act (k : Fin 4) (p : ℤ × ℤ) : ℤ × ℤ :=
   match k.val with
@@ -193,59 +228,83 @@ theorem c4_exact_power :
     (inInt16 (-32768, 0) ∧ ¬ inInt16 (c4Act 2 (-32768, 0)) ∧
       ¬ inInt16 (c4Act 3 (-32768, 0)) ∧
       inInt16 (0, -32768) ∧ ¬ inInt16 (c4Act 1 (0, -32768))) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  have hc4_step : ∀ (m : Fin 4) (I Q : ℤ),
+      c4Act 1 (c4Act m (I, Q)) = c4Act (z4Add m 1) (I, Q) := by
+    intro m I Q
+    revert m
+    refine fin4_elim ?_ ?_ ?_ ?_
+    · rfl
+    · rfl
+    · exact Prod.ext (by change -(-Q) = Q; ring) rfl
+    · exact Prod.ext (by change -(-I) = I; ring) rfl
+  have hc4_comp : ∀ (k m : Fin 4) (I Q : ℤ),
+      c4Act k (c4Act m (I, Q)) = c4Act (z4Add k m) (I, Q) := by
+    intro k m I Q
+    revert k
+    refine fin4_elim ?_ ?_ ?_ ?_
+    · have h0m : z4Add 0 m = m := by fin_cases m <;> decide
+      rw [h0m]
+      rfl
+    · rw [hc4_step m I Q, z4Add_comm m 1]
+    · have h2step : c4Act 2 (c4Act m (I, Q)) = c4Act 1 (c4Act 1 (c4Act m (I, Q))) := rfl
+      have h2m : z4Add (z4Add m 1) 1 = z4Add 2 m := by fin_cases m <;> decide
+      rw [h2step, hc4_step m I Q, hc4_step (z4Add m 1) I Q, h2m]
+    · have h3step : ∀ p : ℤ × ℤ, c4Act 3 p = c4Act 1 (c4Act 2 p) := fun p =>
+        Prod.ext (by change p.2 = -(-p.2); ring) rfl
+      have h2step : c4Act 2 (c4Act m (I, Q)) = c4Act 1 (c4Act 1 (c4Act m (I, Q))) := rfl
+      have h3m : z4Add (z4Add (z4Add m 1) 1) 1 = z4Add 3 m := by fin_cases m <;> decide
+      rw [h3step, h2step, hc4_step m I Q, hc4_step (z4Add m 1) I Q,
+        hc4_step (z4Add (z4Add m 1) 1) I Q, h3m]
+  refine ⟨?_, hc4_comp, ?_, ?_, ?_, ?_⟩
   · intro _ _
     rfl
-  · intro k m I Q
-    fin_cases k <;> fin_cases m <;> exact Prod.ext (by dsimp only [c4Act, z4Add]; ring)
-      (by dsimp only [c4Act, z4Add]; ring)
   · intro k I Q
     refine ⟨?_, ?_, ?_⟩
-    · fin_cases k <;> exact Prod.ext (by dsimp only [c4Act, z4Neg]; ring)
-        (by dsimp only [c4Act, z4Neg]; ring)
-    · fin_cases k <;> exact Prod.ext (by dsimp only [c4Act, z4Neg]; ring)
-        (by dsimp only [c4Act, z4Neg]; ring)
-    · fin_cases k <;> exact Prod.ext (by dsimp only [c4Act]; ring)
-        (by dsimp only [c4Act]; ring)
+    · rw [hc4_comp, z4Add_comm, z4Add_neg_cancel]
+      rfl
+    · rw [hc4_comp, z4Add_neg_cancel]
+      rfl
+    · have h4 : z4Add k (z4Add k (z4Add k k)) = 0 := by fin_cases k <;> decide
+      rw [hc4_comp, hc4_comp, hc4_comp, h4]
+      rfl
   · intro k I Q
     refine ⟨?_, ?_, ?_⟩
-    · fin_cases k <;> (dsimp only [c4Act, intPower]; ring)
-    · fin_cases k
+    · revert k
+      refine fin4_elim ?_ ?_ ?_ ?_
       · rfl
-      · dsimp only [c4Act]
-        rw [neg_sq, min_comm]
-      · dsimp only [c4Act]
-        rw [neg_sq, neg_sq]
-      · dsimp only [c4Act]
-        rw [neg_sq, min_comm]
-    · fin_cases k
+      · change (-Q) * (-Q) + I * I = I * I + Q * Q; ring
+      · change (-I) * (-I) + (-Q) * (-Q) = I * I + Q * Q; ring
+      · change Q * Q + (-I) * (-I) = I * I + Q * Q; ring
+    · revert k
+      refine fin4_elim ?_ ?_ ?_ ?_
       · rfl
-      · dsimp only [c4Act]
-        rw [neg_sq, max_comm]
-      · dsimp only [c4Act]
-        rw [neg_sq, neg_sq]
-      · dsimp only [c4Act]
-        rw [neg_sq, max_comm]
-  · intro k I Q h
-    rcases h with ⟨h1, h2, h3, h4⟩
-    fin_cases k
+      · change min ((-Q) ^ 2) (I ^ 2) = min (I ^ 2) (Q ^ 2); rw [neg_sq, min_comm]
+      · change min ((-I) ^ 2) ((-Q) ^ 2) = min (I ^ 2) (Q ^ 2); rw [neg_sq, neg_sq]
+      · change min (Q ^ 2) ((-I) ^ 2) = min (I ^ 2) (Q ^ 2); rw [neg_sq, min_comm]
+    · revert k
+      refine fin4_elim ?_ ?_ ?_ ?_
+      · rfl
+      · change max ((-Q) ^ 2) (I ^ 2) = max (I ^ 2) (Q ^ 2); rw [neg_sq, max_comm]
+      · change max ((-I) ^ 2) ((-Q) ^ 2) = max (I ^ 2) (Q ^ 2); rw [neg_sq, neg_sq]
+      · change max (Q ^ 2) ((-I) ^ 2) = max (I ^ 2) (Q ^ 2); rw [neg_sq, max_comm]
+  · intro k I Q ⟨h1, h2, h3, h4⟩
+    revert k
+    refine fin4_elim ?_ ?_ ?_ ?_
     · exact ⟨h1, h2, h3, h4⟩
-    · exact ⟨by dsimp only [c4Act]; omega, by dsimp only [c4Act]; omega, h1, h2⟩
-    · exact ⟨by dsimp only [c4Act]; omega, by dsimp only [c4Act]; omega,
-        by dsimp only [c4Act]; omega, by dsimp only [c4Act]; omega⟩
-    · exact ⟨h3, h4, by dsimp only [c4Act]; omega, by dsimp only [c4Act]; omega⟩
-  · refine ⟨by decide, ?_, ?_, by decide, ?_⟩
+    · exact ⟨by change -32767 ≤ -Q; omega, by change -Q ≤ 32767; omega, h1, h2⟩
+    · exact ⟨by change -32767 ≤ -I; omega, by change -I ≤ 32767; omega,
+        by change -32767 ≤ -Q; omega, by change -Q ≤ 32767; omega⟩
+    · exact ⟨h3, h4, by change -32767 ≤ -I; omega, by change -I ≤ 32767; omega⟩
+  · refine ⟨⟨by decide, by decide, by decide, by decide⟩, ?_, ?_,
+      ⟨by decide, by decide, by decide, by decide⟩, ?_⟩
     · intro h
-      rcases h with ⟨_, h2, _, _⟩
-      dsimp only [c4Act] at h2
+      have h2 : -(-32768 : ℤ) ≤ 32767 := h.2.1
       omega
     · intro h
-      rcases h with ⟨_, _, _, h4⟩
-      dsimp only [c4Act] at h4
+      have h4 : -(-32768 : ℤ) ≤ 32767 := h.2.2.2
       omega
     · intro h
-      rcases h with ⟨_, h2, _, _⟩
-      dsimp only [c4Act] at h2
+      have h2 : -(-32768 : ℤ) ≤ 32767 := h.2.1
       omega
 
 /-! ## Section 2: Theorem `20-F` (`comp_fiber_and_interventions`) -/
@@ -295,22 +354,15 @@ def c2T2 (t : Fin 4) (φ : Fin 4 → Fin 4) : Fin 4 → Fin 4 :=
 def c2SharedPlus1 (φ : Fin 4 → Fin 4) : Fin 4 → Fin 4 :=
   fun i => if i = 2 then z4Add (φ 2) 1 else φ i
 
+private lemma mkState4_0 (p0 p1 p2 p3 : Fin 4) : mkState4 p0 p1 p2 p3 0 = p0 := rfl
+private lemma mkState4_1 (p0 p1 p2 p3 : Fin 4) : mkState4 p0 p1 p2 p3 1 = p1 := rfl
+private lemma mkState4_2 (p0 p1 p2 p3 : Fin 4) : mkState4 p0 p1 p2 p3 2 = p2 := rfl
+private lemma mkState4_3 (p0 p1 p2 p3 : Fin 4) : mkState4 p0 p1 p2 p3 3 = p3 := rfl
+
 private lemma mkState4_eta (φ : Fin 4 → Fin 4) :
     mkState4 (φ 0) (φ 1) (φ 2) (φ 3) = φ := by
   funext i
   fin_cases i <;> rfl
-
-private lemma z4Add_comm (a b : Fin 4) : z4Add a b = z4Add b a := by
-  fin_cases a <;> fin_cases b <;> decide
-
-private lemma z4Add_assoc (a b c : Fin 4) : z4Add (z4Add a b) c = z4Add a (z4Add b c) := by
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
-
-private lemma z4Add_zero (a : Fin 4) : z4Add a 0 = a := by
-  fin_cases a <;> decide
-
-private lemma z4Add_neg_cancel (a : Fin 4) : z4Add a (z4Neg a) = 0 := by
-  fin_cases a <;> decide
 
 private lemma z4Sub_add_cancel (a b : Fin 4) : z4Add (z4Sub a b) b = a := by
   fin_cases a <;> fin_cases b <;> decide
@@ -460,15 +512,12 @@ private lemma sum_if_const_nat {α : Type*} (s : Finset α) (b : Bool) (f : α �
 private lemma compX1_0_mk0 (q1 q2 q3 : Fin 4) :
     compX1 (mkState4 0 q1 q2 q3) 0 = z4Add q1 (z4Sub q3 q2) := by
   unfold compX1 edgeZ4
-  dsimp only [mkState4]
-  rw [z4Add_zero]
-  have hq1 : z4Sub q1 0 = q1 := by fin_cases q1 <;> decide
-  rw [hq1]
+  rw [mkState4_0, mkState4_1, mkState4_2, mkState4_3, z4Add_zero, z4Sub_zero_right]
 
 private lemma compX2_0_mk0 (q1 q2 q3 : Fin 4) :
     compX2 (mkState4 0 q1 q2 q3) 0 = z4Sub (z4Add q2 q2) q3 := by
   unfold compX2 edgeZ4
-  dsimp only [mkState4]
+  rw [mkState4_0, mkState4_2, mkState4_3]
   fin_cases q2 <;> fin_cases q3 <;> decide
 
 private lemma sum_q1_compX1 (q2 q3 x1 : Fin 4) :
@@ -530,28 +579,34 @@ private lemma count3_joint_x1_x2 (x1 x2 : Fin 4) :
       if compX1 (mkState4 0 q1 q2 q3) 0 == x1 && compX2 (mkState4 0 q1 q2 q3) 0 == x2
       then (1 : ℕ) else 0) = 4 := by
   rw [Finset.sum_comm]
-  refine Eq.trans (Finset.sum_congr rfl fun q2 _ => ?_) (by rw [sum_fin4_const_nat])
-  rw [Finset.sum_comm]
-  have hstep : ∀ q3 : Fin 4,
-      (∑ q1 : Fin 4,
+  have houter : ∀ q2 : Fin 4,
+      (∑ q1 : Fin 4, ∑ q3 : Fin 4,
         if compX1 (mkState4 0 q1 q2 q3) 0 == x1 && compX2 (mkState4 0 q1 q2 q3) 0 == x2
-        then (1 : ℕ) else 0) =
-      if z4Sub (z4Add q2 q2) q3 == x2 then 1 else 0 := by
-    intro q3
-    have hrw : ∀ q1 : Fin 4,
-        (if compX1 (mkState4 0 q1 q2 q3) 0 == x1 && compX2 (mkState4 0 q1 q2 q3) 0 == x2
-         then (1 : ℕ) else 0) =
-        if z4Sub (z4Add q2 q2) q3 == x2 then
-          (if compX1 (mkState4 0 q1 q2 q3) 0 == x1 then 1 else 0)
-        else 0 := by
-      intro q1
-      rw [compX2_0_mk0]
-      cases (compX1 (mkState4 0 q1 q2 q3) 0 == x1) <;>
-        cases (z4Sub (z4Add q2 q2) q3 == x2) <;> rfl
-    simp_rw [hrw]
-    rw [sum_if_const_nat, sum_q1_compX1]
-  simp_rw [hstep]
-  exact sum_z4Sub_right_one (z4Add q2 q2) x2
+        then (1 : ℕ) else 0) = 1 := by
+    intro q2
+    rw [Finset.sum_comm]
+    have hstep : ∀ q3 : Fin 4,
+        (∑ q1 : Fin 4,
+          if compX1 (mkState4 0 q1 q2 q3) 0 == x1 && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+          then (1 : ℕ) else 0) =
+        if z4Sub (z4Add q2 q2) q3 == x2 then 1 else 0 := by
+      intro q3
+      have hrw : ∀ q1 : Fin 4,
+          (if compX1 (mkState4 0 q1 q2 q3) 0 == x1 && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+           then (1 : ℕ) else 0) =
+          if z4Sub (z4Add q2 q2) q3 == x2 then
+            (if compX1 (mkState4 0 q1 q2 q3) 0 == x1 then 1 else 0)
+          else 0 := by
+        intro q1
+        rw [compX2_0_mk0]
+        cases (compX1 (mkState4 0 q1 q2 q3) 0 == x1) <;>
+          cases (z4Sub (z4Add q2 q2) q3 == x2) <;> rfl
+      simp_rw [hrw]
+      rw [sum_if_const_nat, sum_q1_compX1]
+    simp_rw [hstep]
+    exact sum_z4Sub_right_one (z4Add q2 q2) x2
+  simp_rw [houter]
+  rw [sum_fin4_const_nat, mul_one]
 
 private lemma count3_edge_x1 (u v : Fin 4) (huv : u ≠ v) (c x1 : Fin 4) :
     (∑ q1 : Fin 4, ∑ q2 : Fin 4, ∑ q3 : Fin 4,
@@ -628,27 +683,27 @@ private lemma count3_edge_x1 (u v : Fin 4) (huv : u ≠ v) (c x1 : Fin 4) :
     exact hsum
   fin_cases u <;> fin_cases v
   · exact absurd rfl huv
-  · exact hfree_q3 (fun q1 _ => q1) (fun q1 _ _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q1 <;> decide)
+  · exact hfree_q3 (fun q1 _ => q1) (fun q1 _ _ => z4Sub_zero_right q1)
       (by simp_rw [sum_fin4_const_nat]; rw [← Finset.mul_sum, sum_eq_one_fin4, mul_one])
-  · exact hfree_q3 (fun _ q2 => q2) (fun _ q2 _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q2 <;> decide)
+  · exact hfree_q3 (fun _ q2 => q2) (fun _ q2 _ => z4Sub_zero_right q2)
       (by simp_rw [sum_eq_one_fin4]; rw [sum_fin4_const_nat, mul_one])
-  · exact hfree_q1 (fun _ q3 => q3) (fun _ _ q3 => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q3 <;> decide)
+  · exact hfree_q1 (fun _ q3 => q3) (fun _ _ q3 => z4Sub_zero_right q3)
       (by simp_rw [sum_eq_one_fin4]; rw [sum_fin4_const_nat, mul_one])
-  · exact hfree_q3 (fun q1 _ => z4Neg q1) (fun q1 _ _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q1 <;> decide)
+  · exact hfree_q3 (fun q1 _ => z4Neg q1) (fun q1 _ _ => z4Sub_zero_left q1)
       (by simp_rw [sum_fin4_const_nat]; rw [← Finset.mul_sum, sum_z4Neg_eq_one, mul_one])
   · exact absurd rfl huv
   · exact hfree_q3 (fun q1 q2 => z4Sub q2 q1) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_left_one]; rw [sum_fin4_const_nat, mul_one])
   · exact hfree_q2 (fun q1 q3 => z4Sub q3 q1) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_left_one]; rw [sum_fin4_const_nat, mul_one])
-  · exact hfree_q3 (fun _ q2 => z4Neg q2) (fun _ q2 _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q2 <;> decide)
+  · exact hfree_q3 (fun _ q2 => z4Neg q2) (fun _ q2 _ => z4Sub_zero_left q2)
       (by simp_rw [sum_z4Neg_eq_one]; rw [sum_fin4_const_nat, mul_one])
   · exact hfree_q3 (fun q1 q2 => z4Sub q1 q2) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_right_one]; rw [sum_fin4_const_nat, mul_one])
   · exact absurd rfl huv
   · exact hfree_q1 (fun q2 q3 => z4Sub q3 q2) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_left_one]; rw [sum_fin4_const_nat, mul_one])
-  · exact hfree_q1 (fun _ q3 => z4Neg q3) (fun _ _ q3 => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q3 <;> decide)
+  · exact hfree_q1 (fun _ q3 => z4Neg q3) (fun _ _ q3 => z4Sub_zero_left q3)
       (by simp_rw [sum_z4Neg_eq_one]; rw [sum_fin4_const_nat, mul_one])
   · exact hfree_q2 (fun q1 q3 => z4Sub q1 q3) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_right_one]; rw [sum_fin4_const_nat, mul_one])
@@ -663,48 +718,54 @@ private lemma count3_edge_x2 (u v : Fin 4) (huv : u ≠ v) (c x2 : Fin 4) :
     if (u = 0 ∧ v = 3) ∨ (u = 3 ∧ v = 0) then
       (if x2.val % 2 = c.val % 2 then 8 else 0)
     else 4 := by
-  have hfree_q3 : ∀ (e : Fin 4 → Fin 4 → Fin 4),
-      (∀ q1 q2 q3, edgeZ4 (mkState4 0 q1 q2 q3) u v = e q1 q2) →
+  have hfree_q3 : ∀ (a b : Fin 4) (e : Fin 4 → Fin 4 → Fin 4),
+      (∀ q1 q2 q3, edgeZ4 (mkState4 0 q1 q2 q3) a b = e q1 q2) →
       (∑ q1 : Fin 4, ∑ q2 : Fin 4, if e q1 q2 == c then (1 : ℕ) else 0) = 4 →
       (∑ q1 : Fin 4, ∑ q2 : Fin 4, ∑ q3 : Fin 4,
-        if edgeZ4 (mkState4 0 q1 q2 q3) u v == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+        if edgeZ4 (mkState4 0 q1 q2 q3) a b == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
         then (1 : ℕ) else 0) = 4 := by
-    intro e he hsum
+    intro a b e he hsum
     have hstep : ∀ q1 q2 : Fin 4,
         (∑ q3 : Fin 4,
-          if edgeZ4 (mkState4 0 q1 q2 q3) u v == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+          if edgeZ4 (mkState4 0 q1 q2 q3) a b == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
           then (1 : ℕ) else 0) = if e q1 q2 == c then 1 else 0 := by
       intro q1 q2
       simp_rw [he q1 q2]
       rw [count3_bool_and_eq, sum_if_const_nat, sum_q3_compX2]
     simp_rw [hstep]
     exact hsum
-  have hedge_13 : ∀ (e : Fin 4 → Fin 4 → Fin 4),
-      (∀ q1 q2 q3, edgeZ4 (mkState4 0 q1 q2 q3) u v = e q1 q3) →
+  have hedge_13 : ∀ (a b : Fin 4) (e : Fin 4 → Fin 4 → Fin 4),
+      (∀ q1 q2 q3, edgeZ4 (mkState4 0 q1 q2 q3) a b = e q1 q3) →
       (∀ q3, (∑ q1 : Fin 4, if e q1 q3 == c then (1 : ℕ) else 0) = 1) →
       (∑ q1 : Fin 4, ∑ q2 : Fin 4, ∑ q3 : Fin 4,
-        if edgeZ4 (mkState4 0 q1 q2 q3) u v == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+        if edgeZ4 (mkState4 0 q1 q2 q3) a b == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
         then (1 : ℕ) else 0) = 4 := by
-    intro e he hq1
+    intro a b e he hq1
     rw [Finset.sum_comm]
-    refine Eq.trans (Finset.sum_congr rfl fun q2 _ => ?_) (by rw [sum_fin4_const_nat])
-    rw [Finset.sum_comm]
-    have hstep : ∀ q3 : Fin 4,
-        (∑ q1 : Fin 4,
-          if edgeZ4 (mkState4 0 q1 q2 q3) u v == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
-          then (1 : ℕ) else 0) = if z4Sub (z4Add q2 q2) q3 == x2 then 1 else 0 := by
-      intro q3
-      have hrw : ∀ q1 : Fin 4,
-          (if edgeZ4 (mkState4 0 q1 q2 q3) u v == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
-           then (1 : ℕ) else 0) =
-          if z4Sub (z4Add q2 q2) q3 == x2 then (if e q1 q3 == c then 1 else 0) else 0 := by
-        intro q1
-        rw [he q1 q2 q3, compX2_0_mk0]
-        cases (e q1 q3 == c) <;> cases (z4Sub (z4Add q2 q2) q3 == x2) <;> rfl
-      simp_rw [hrw]
-      rw [sum_if_const_nat, hq1 q3]
-    simp_rw [hstep]
-    exact sum_z4Sub_right_one (z4Add q2 q2) x2
+    have houter : ∀ q2 : Fin 4,
+        (∑ q1 : Fin 4, ∑ q3 : Fin 4,
+          if edgeZ4 (mkState4 0 q1 q2 q3) a b == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+          then (1 : ℕ) else 0) = 1 := by
+      intro q2
+      rw [Finset.sum_comm]
+      have hstep : ∀ q3 : Fin 4,
+          (∑ q1 : Fin 4,
+            if edgeZ4 (mkState4 0 q1 q2 q3) a b == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+            then (1 : ℕ) else 0) = if z4Sub (z4Add q2 q2) q3 == x2 then 1 else 0 := by
+        intro q3
+        have hrw : ∀ q1 : Fin 4,
+            (if edgeZ4 (mkState4 0 q1 q2 q3) a b == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2
+             then (1 : ℕ) else 0) =
+            if z4Sub (z4Add q2 q2) q3 == x2 then (if e q1 q3 == c then 1 else 0) else 0 := by
+          intro q1
+          rw [he q1 q2 q3, compX2_0_mk0]
+          cases (e q1 q3 == c) <;> cases (z4Sub (z4Add q2 q2) q3 == x2) <;> rfl
+        simp_rw [hrw]
+        rw [sum_if_const_nat, hq1 q3]
+      simp_rw [hstep]
+      exact sum_z4Sub_right_one (z4Add q2 q2) x2
+    simp_rw [houter]
+    rw [sum_fin4_const_nat, mul_one]
   have h23_sum : ∀ (sgn : Bool),
       (∑ q2 : Fin 4, ∑ q3 : Fin 4,
         if (if sgn then z4Sub q3 q2 else z4Sub q2 q3) == c && z4Sub (z4Add q2 q2) q3 == x2
@@ -712,22 +773,23 @@ private lemma count3_edge_x2 (u v : Fin 4) (huv : u ≠ v) (c x2 : Fin 4) :
     intro sgn
     simp_rw [Fin.sum_univ_four]
     cases sgn <;> fin_cases c <;> fin_cases x2 <;> decide
-  fin_cases u <;> fin_cases v
+  revert huv
+  revert u v
+  refine fin4_elim ?_ ?_ ?_ ?_ <;> refine fin4_elim ?_ ?_ ?_ ?_ <;> intro huv
   · exact absurd rfl huv
-  · rw [ite_eq_right (by decide)]
-    exact hfree_q3 (fun q1 _ => q1) (fun q1 _ _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q1 <;> decide)
+  · rw [ite_eq_right (by decide : ¬ (((0 : Fin 4) = 0 ∧ (1 : Fin 4) = 3) ∨ ((0 : Fin 4) = 3 ∧ (1 : Fin 4) = 0)))]
+    exact hfree_q3 0 1 (fun q1 _ => q1) (fun q1 _ _ => z4Sub_zero_right q1)
       (by simp_rw [sum_fin4_const_nat]; rw [← Finset.mul_sum, sum_eq_one_fin4, mul_one])
-  · rw [ite_eq_right (by decide)]
-    exact hfree_q3 (fun _ q2 => q2) (fun _ q2 _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q2 <;> decide)
+  · rw [ite_eq_right (by decide : ¬ (((0 : Fin 4) = 0 ∧ (2 : Fin 4) = 3) ∨ ((0 : Fin 4) = 3 ∧ (2 : Fin 4) = 0)))]
+    exact hfree_q3 0 2 (fun _ q2 => q2) (fun _ q2 _ => z4Sub_zero_right q2)
       (by simp_rw [sum_eq_one_fin4]; rw [sum_fin4_const_nat, mul_one])
-  · rw [ite_eq_left (Or.inl ⟨rfl, rfl⟩)]
+  · rw [ite_eq_left (Or.inl ⟨rfl, rfl⟩ : ((0 : Fin 4) = 0 ∧ (3 : Fin 4) = 3) ∨ ((0 : Fin 4) = 3 ∧ (3 : Fin 4) = 0))]
     have hq03 : ∀ q1 q2 q3 : Fin 4,
         (edgeZ4 (mkState4 0 q1 q2 q3) 0 3 == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2) =
         (q3 == c && z4Sub (z4Add q2 q2) q3 == x2) := by
       intro q1 q2 q3
       rw [compX2_0_mk0]
-      have he : edgeZ4 (mkState4 0 q1 q2 q3) 0 3 = q3 := by
-        unfold edgeZ4; dsimp only [mkState4]; fin_cases q3 <;> decide
+      have he : edgeZ4 (mkState4 0 q1 q2 q3) 0 3 = q3 := z4Sub_zero_right q3
       rw [he]
     simp_rw [hq03]
     rw [sum_fin4_const_nat]
@@ -745,23 +807,23 @@ private lemma count3_edge_x2 (u v : Fin 4) (huv : u ≠ v) (c x2 : Fin 4) :
     simp_rw [hq3_pick]
     rw [sum_q2_twoMul_sub]
     split_ifs <;> omega
-  · rw [ite_eq_right (by decide)]
-    exact hfree_q3 (fun q1 _ => z4Neg q1) (fun q1 _ _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q1 <;> decide)
+  · rw [ite_eq_right (by decide : ¬ (((1 : Fin 4) = 0 ∧ (0 : Fin 4) = 3) ∨ ((1 : Fin 4) = 3 ∧ (0 : Fin 4) = 0)))]
+    exact hfree_q3 1 0 (fun q1 _ => z4Neg q1) (fun q1 _ _ => z4Sub_zero_left q1)
       (by simp_rw [sum_fin4_const_nat]; rw [← Finset.mul_sum, sum_z4Neg_eq_one, mul_one])
   · exact absurd rfl huv
-  · rw [ite_eq_right (by decide)]
-    exact hfree_q3 (fun q1 q2 => z4Sub q2 q1) (fun _ _ _ => rfl)
+  · rw [ite_eq_right (by decide : ¬ (((1 : Fin 4) = 0 ∧ (2 : Fin 4) = 3) ∨ ((1 : Fin 4) = 3 ∧ (2 : Fin 4) = 0)))]
+    exact hfree_q3 1 2 (fun q1 q2 => z4Sub q2 q1) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_left_one]; rw [sum_fin4_const_nat, mul_one])
-  · rw [ite_eq_right (by decide)]
-    exact hedge_13 (fun q1 q3 => z4Sub q3 q1) (fun _ _ _ => rfl) (fun q3 => sum_z4Sub_right_one q3 c)
-  · rw [ite_eq_right (by decide)]
-    exact hfree_q3 (fun _ q2 => z4Neg q2) (fun _ q2 _ => by unfold edgeZ4; dsimp only [mkState4]; fin_cases q2 <;> decide)
+  · rw [ite_eq_right (by decide : ¬ (((1 : Fin 4) = 0 ∧ (3 : Fin 4) = 3) ∨ ((1 : Fin 4) = 3 ∧ (3 : Fin 4) = 0)))]
+    exact hedge_13 1 3 (fun q1 q3 => z4Sub q3 q1) (fun _ _ _ => rfl) (fun q3 => sum_z4Sub_right_one q3 c)
+  · rw [ite_eq_right (by decide : ¬ (((2 : Fin 4) = 0 ∧ (0 : Fin 4) = 3) ∨ ((2 : Fin 4) = 3 ∧ (0 : Fin 4) = 0)))]
+    exact hfree_q3 2 0 (fun _ q2 => z4Neg q2) (fun _ q2 _ => z4Sub_zero_left q2)
       (by simp_rw [sum_z4Neg_eq_one]; rw [sum_fin4_const_nat, mul_one])
-  · rw [ite_eq_right (by decide)]
-    exact hfree_q3 (fun q1 q2 => z4Sub q1 q2) (fun _ _ _ => rfl)
+  · rw [ite_eq_right (by decide : ¬ (((2 : Fin 4) = 0 ∧ (1 : Fin 4) = 3) ∨ ((2 : Fin 4) = 3 ∧ (1 : Fin 4) = 0)))]
+    exact hfree_q3 2 1 (fun q1 q2 => z4Sub q1 q2) (fun _ _ _ => rfl)
       (by simp_rw [sum_z4Sub_right_one]; rw [sum_fin4_const_nat, mul_one])
   · exact absurd rfl huv
-  · rw [ite_eq_right (by decide)]
+  · rw [ite_eq_right (by decide : ¬ (((2 : Fin 4) = 0 ∧ (3 : Fin 4) = 3) ∨ ((2 : Fin 4) = 3 ∧ (3 : Fin 4) = 0)))]
     have hrw : ∀ q1 q2 q3 : Fin 4,
         (edgeZ4 (mkState4 0 q1 q2 q3) 2 3 == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2) =
         ((if true then z4Sub q3 q2 else z4Sub q2 q3) == c && z4Sub (z4Add q2 q2) q3 == x2) := by
@@ -770,14 +832,13 @@ private lemma count3_edge_x2 (u v : Fin 4) (huv : u ≠ v) (c x2 : Fin 4) :
       rfl
     simp_rw [hrw]
     rw [sum_fin4_const_nat, h23_sum true, mul_one]
-  · rw [ite_eq_left (Or.inr ⟨rfl, rfl⟩)]
+  · rw [ite_eq_left (Or.inr ⟨rfl, rfl⟩ : ((3 : Fin 4) = 0 ∧ (0 : Fin 4) = 3) ∨ ((3 : Fin 4) = 3 ∧ (0 : Fin 4) = 0))]
     have hq30 : ∀ q1 q2 q3 : Fin 4,
         (edgeZ4 (mkState4 0 q1 q2 q3) 3 0 == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2) =
         (z4Neg q3 == c && z4Sub (z4Add q2 q2) q3 == x2) := by
       intro q1 q2 q3
       rw [compX2_0_mk0]
-      have he : edgeZ4 (mkState4 0 q1 q2 q3) 3 0 = z4Neg q3 := by
-        unfold edgeZ4; dsimp only [mkState4]; fin_cases q3 <;> decide
+      have he : edgeZ4 (mkState4 0 q1 q2 q3) 3 0 = z4Neg q3 := z4Sub_zero_left q3
       rw [he]
     simp_rw [hq30]
     rw [sum_fin4_const_nat]
@@ -803,9 +864,9 @@ private lemma count3_edge_x2 (u v : Fin 4) (huv : u ≠ v) (c x2 : Fin 4) :
     simp_rw [hq3_pick]
     rw [sum_q2_twoMul_sub_neg]
     split_ifs <;> omega
-  · rw [ite_eq_right (by decide)]
-    exact hedge_13 (fun q1 q3 => z4Sub q1 q3) (fun _ _ _ => rfl) (fun q3 => sum_z4Sub_left_one q3 c)
-  · rw [ite_eq_right (by decide)]
+  · rw [ite_eq_right (by decide : ¬ (((3 : Fin 4) = 0 ∧ (1 : Fin 4) = 3) ∨ ((3 : Fin 4) = 3 ∧ (1 : Fin 4) = 0)))]
+    exact hedge_13 3 1 (fun q1 q3 => z4Sub q1 q3) (fun _ _ _ => rfl) (fun q3 => sum_z4Sub_left_one q3 c)
+  · rw [ite_eq_right (by decide : ¬ (((3 : Fin 4) = 0 ∧ (2 : Fin 4) = 3) ∨ ((3 : Fin 4) = 3 ∧ (2 : Fin 4) = 0)))]
     have hrw : ∀ q1 q2 q3 : Fin 4,
         (edgeZ4 (mkState4 0 q1 q2 q3) 3 2 == c && compX2 (mkState4 0 q1 q2 q3) 0 == x2) =
         ((if false then z4Sub q3 q2 else z4Sub q2 q3) == c && z4Sub (z4Add q2 q2) q3 == x2) := by
@@ -952,12 +1013,8 @@ theorem comp_fiber_and_interventions :
         unfold edgeZ4; rw [ev.2.2.1, ev.2.2.2]
       refine ⟨he1, he2, ?_⟩
       unfold compX1
-      rw [he1, he2]
-      calc z4Add (z4Add (z4Add (edgeZ4 φ 0 1) t) (edgeZ4 φ 2 3)) δ1
-          = z4Add (z4Add (edgeZ4 φ 0 1) (z4Add (edgeZ4 φ 2 3) t)) δ1 := by
-            rw [z4Add_assoc, z4Add_comm t (edgeZ4 φ 2 3)]
-        _ = z4Add (z4Add (z4Add (edgeZ4 φ 0 1) (edgeZ4 φ 2 3)) δ1) t := by
-            rw [← z4Add_assoc, z4Add_assoc, z4Add_comm t δ1, ← z4Add_assoc]
+      rw [he1, he2, z4Add_right_comm (edgeZ4 φ 0 1) t (edgeZ4 φ 2 3),
+        z4Add_right_comm (z4Add (edgeZ4 φ 0 1) (edgeZ4 φ 2 3)) t δ1]
     have hc1T2 : edgeZ4 (c1T2 t φ) 0 1 = edgeZ4 φ 0 1 ∧
         edgeZ4 (c1T2 t φ) 2 3 = z4Add (edgeZ4 φ 2 3) t ∧
         compX1 (c1T2 t φ) δ1 = z4Add (compX1 φ δ1) t := by
@@ -968,8 +1025,8 @@ theorem comp_fiber_and_interventions :
         unfold edgeZ4; rw [ev.2.2.1, ev.2.2.2]; exact hsub_add_l (φ 3) (φ 2) t
       refine ⟨he1, he2, ?_⟩
       unfold compX1
-      rw [he1, he2]
-      rw [← z4Add_assoc, z4Add_assoc, z4Add_comm t δ1, ← z4Add_assoc]
+      rw [he1, he2, ← z4Add_assoc (edgeZ4 φ 0 1) (edgeZ4 φ 2 3) t,
+        z4Add_right_comm (z4Add (edgeZ4 φ 0 1) (edgeZ4 φ 2 3)) t δ1]
     have hc2T1 : edgeZ4 (c2T1 t φ) 0 2 = z4Add (edgeZ4 φ 0 2) t ∧
         edgeZ4 (c2T1 t φ) 3 2 = edgeZ4 φ 3 2 ∧
         compX2 (c2T1 t φ) δ2 = z4Add (compX2 φ δ2) t := by
@@ -980,12 +1037,8 @@ theorem comp_fiber_and_interventions :
         unfold edgeZ4; rw [ev.2.2.1, ev.2.2.2]
       refine ⟨he1, he2, ?_⟩
       unfold compX2
-      rw [he1, he2]
-      calc z4Add (z4Add (z4Add (edgeZ4 φ 0 2) t) (edgeZ4 φ 3 2)) δ2
-          = z4Add (z4Add (edgeZ4 φ 0 2) (z4Add (edgeZ4 φ 3 2) t)) δ2 := by
-            rw [z4Add_assoc, z4Add_comm t (edgeZ4 φ 3 2)]
-        _ = z4Add (z4Add (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) δ2) t := by
-            rw [← z4Add_assoc, z4Add_assoc, z4Add_comm t δ2, ← z4Add_assoc]
+      rw [he1, he2, z4Add_right_comm (edgeZ4 φ 0 2) t (edgeZ4 φ 3 2),
+        z4Add_right_comm (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) t δ2]
     have hc2T2 : edgeZ4 (c2T2 t φ) 0 2 = edgeZ4 φ 0 2 ∧
         edgeZ4 (c2T2 t φ) 3 2 = z4Add (edgeZ4 φ 3 2) t ∧
         compX2 (c2T2 t φ) δ2 = z4Add (compX2 φ δ2) t := by
@@ -996,8 +1049,8 @@ theorem comp_fiber_and_interventions :
         unfold edgeZ4; rw [ev.2.2.1, ev.2.2.2]; exact hsub_sub_r (φ 2) (φ 3) t
       refine ⟨he1, he2, ?_⟩
       unfold compX2
-      rw [he1, he2]
-      rw [← z4Add_assoc, z4Add_assoc, z4Add_comm t δ2, ← z4Add_assoc]
+      rw [he1, he2, ← z4Add_assoc (edgeZ4 φ 0 2) (edgeZ4 φ 3 2) t,
+        z4Add_right_comm (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) t δ2]
     refine ⟨hc1T1, hc1T2, ?_, hc2T1, hc2T2, ?_, ?_⟩
     · dsimp only
       have ev1 := c1T1_eval 1 (c1T2 (z4Neg 1) φ)
@@ -1011,11 +1064,8 @@ theorem comp_fiber_and_interventions :
       unfold compX1
       rw [h1, h2]
       unfold z4Sub
-      calc z4Add (z4Add (z4Add (edgeZ4 φ 0 1) 1) (z4Add (edgeZ4 φ 2 3) (z4Neg 1))) δ1
-          = z4Add (z4Add (z4Add (edgeZ4 φ 0 1) (edgeZ4 φ 2 3)) (z4Add 1 (z4Neg 1))) δ1 := by
-            rw [z4Add_assoc, z4Add_comm (1 : Fin 4), z4Add_assoc, ← z4Add_assoc (edgeZ4 φ 0 1)]
-        _ = z4Add (z4Add (edgeZ4 φ 0 1) (edgeZ4 φ 2 3)) δ1 := by
-            rw [z4Add_neg_cancel, z4Add_zero]
+      rw [z4Add_add_add_comm (edgeZ4 φ 0 1) 1 (edgeZ4 φ 2 3) (z4Neg 1),
+        z4Add_neg_cancel, z4Add_zero]
     · dsimp only
       have ev1 := c2T1_eval 1 (c2T2 (z4Neg 1) φ)
       have ev2 := c2T2_eval (z4Neg 1) φ
@@ -1028,11 +1078,8 @@ theorem comp_fiber_and_interventions :
       unfold compX2
       rw [h1, h2]
       unfold z4Sub
-      calc z4Add (z4Add (z4Add (edgeZ4 φ 0 2) 1) (z4Add (edgeZ4 φ 3 2) (z4Neg 1))) δ2
-          = z4Add (z4Add (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) (z4Add 1 (z4Neg 1))) δ2 := by
-            rw [z4Add_assoc, z4Add_comm (1 : Fin 4), z4Add_assoc, ← z4Add_assoc (edgeZ4 φ 0 2)]
-        _ = z4Add (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) δ2 := by
-            rw [z4Add_neg_cancel, z4Add_zero]
+      rw [z4Add_add_add_comm (edgeZ4 φ 0 2) 1 (edgeZ4 φ 3 2) (z4Neg 1),
+        z4Add_neg_cancel, z4Add_zero]
     · have ev := c2Shared_eval φ
       have h02 : edgeZ4 (c2SharedPlus1 φ) 0 2 = z4Add (edgeZ4 φ 0 2) 1 := by
         unfold edgeZ4; rw [ev.1, ev.2.2.1]; exact hsub_add_l (φ 2) (φ 0) 1
@@ -1044,11 +1091,8 @@ theorem comp_fiber_and_interventions :
       unfold compX2
       rw [h02, h32]
       have h11 : z4Add (1 : Fin 4) 1 = 2 := by decide
-      calc z4Add (z4Add (z4Add (edgeZ4 φ 0 2) 1) (z4Add (edgeZ4 φ 3 2) 1)) δ2
-          = z4Add (z4Add (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) (z4Add 1 1)) δ2 := by
-            rw [z4Add_assoc, z4Add_comm (1 : Fin 4), z4Add_assoc, ← z4Add_assoc (edgeZ4 φ 0 2)]
-        _ = z4Add (z4Add (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) δ2) 2 := by
-            rw [h11, z4Add_assoc, z4Add_comm (2 : Fin 4) δ2, ← z4Add_assoc]
+      rw [z4Add_add_add_comm (edgeZ4 φ 0 2) 1 (edgeZ4 φ 3 2) 1, h11,
+        z4Add_right_comm (z4Add (edgeZ4 φ 0 2) (edgeZ4 φ 3 2)) 2 δ2]
   · intro opt r
     refine ⟨opt.right_inv r, ?_, ?_, z4Sub_one_ne _⟩
     · intro L
@@ -1075,7 +1119,8 @@ def rankNat4 (s : Fin 4 → ℤ) (i : Fin 4) : ℕ :=
 private lemma rankNat4_lt (s : Fin 4 → ℤ) (i : Fin 4) : rankNat4 s i < 4 := by
   unfold rankNat4
   rw [Fin.sum_univ_four]
-  fin_cases i
+  revert i
+  refine fin4_elim ?_ ?_ ?_ ?_
   · rw [ite_eq_right (lt_irrefl (s 0))]; split_ifs <;> omega
   · rw [ite_eq_right (lt_irrefl (s 1))]; split_ifs <;> omega
   · rw [ite_eq_right (lt_irrefl (s 2))]; split_ifs <;> omega
@@ -1135,13 +1180,7 @@ private lemma rankNat4_strictMono {s : Fin 4 → ℤ} {a b : Fin 4} (hab : s a <
   have hlt_a : (if s a < s a then (1 : ℕ) else 0) < (if s a < s b then 1 else 0) := by
     rw [ite_eq_right (lt_irrefl _), ite_eq_left hab]
     decide
-  unfold rankNat4
-  rw [Fin.sum_univ_four, Fin.sum_univ_four]
-  have h0 := hle 0
-  have h1 := hle 1
-  have h2 := hle 2
-  have h3 := hle 3
-  fin_cases a <;> omega
+  exact Finset.sum_lt_sum (fun j _ => hle j) ⟨a, Finset.mem_univ a, hlt_a⟩
 
 private lemma rankFin4_injective {s : Fin 4 → ℤ}
     (hdist : ∀ i j : Fin 4, s i = s j → i = j) {a b : Fin 4}
@@ -1169,7 +1208,8 @@ private lemma fin4_surj_of_inj (f : Fin 4 → Fin 4)
     (hinj : ∀ i j : Fin 4, f i = f j → i = j) (k : Fin 4) :
     ∃ i : Fin 4, f i = k := by
   by_contra hnone
-  have hne : ∀ i : Fin 4, (f i).val ≠ k.val := fun i hv => hnone ⟨i, Fin.ext hv⟩
+  rcases k with ⟨kv, hkv⟩
+  have hne : ∀ i : Fin 4, (f i).val ≠ kv := fun i hv => hnone ⟨i, Fin.ext hv⟩
   have h01 : (f 0).val ≠ (f 1).val := fun hv => by have := hinj 0 1 (Fin.ext hv); exact absurd this (by decide)
   have h02 : (f 0).val ≠ (f 2).val := fun hv => by have := hinj 0 2 (Fin.ext hv); exact absurd this (by decide)
   have h03 : (f 0).val ≠ (f 3).val := fun hv => by have := hinj 0 3 (Fin.ext hv); exact absurd this (by decide)
@@ -1184,7 +1224,8 @@ private lemma fin4_surj_of_inj (f : Fin 4 → Fin 4)
   have hk1 := hne 1
   have hk2 := hne 2
   have hk3 := hne 3
-  fin_cases k
+  have hcases : kv = 0 ∨ kv = 1 ∨ kv = 2 ∨ kv = 3 := by omega
+  rcases hcases with rfl | rfl | rfl | rfl
   · exact no_four_distinct_in_three (u := 1) (v := 2) (w := 3)
       (by omega) (by omega) (by omega) (by omega) h01 h02 h03 h12 h13 h23
   · exact no_four_distinct_in_three (u := 0) (v := 2) (w := 3)
@@ -1208,11 +1249,12 @@ private lemma rankFin4_canonOrder4 {s : Fin 4 → ℤ}
       by_cases h2 : rankFin4 s 2 = k
       · rw [ite_eq_left h2]; exact h2
       · rw [ite_eq_right h2]
-        fin_cases i
-        · exact absurd hi h0
-        · exact absurd hi h1
-        · exact absurd hi h2
-        · exact hi
+        revert i hi
+        refine fin4_elim ?_ ?_ ?_ ?_
+        · intro hi; exact absurd hi h0
+        · intro hi; exact absurd hi h1
+        · intro hi; exact absurd hi h2
+        · intro hi; exact hi
 
 private lemma rankFin4_perm (s : Fin 4 → ℤ) (σ : FinPerm 4) (k : Fin 4) :
     rankFin4 (fun j => s (σ.toFun j)) k = rankFin4 s (σ.toFun k) := by
@@ -1269,16 +1311,15 @@ theorem canonical_relabel_conjugate :
   refine ⟨?_, ?_⟩
   · intro σ s U hdist hDiag
     dsimp only
-    let s' : Fin 4 → ℤ := fun j => s (σ.toFun j)
-    let U' : Fin 4 → Fin 4 → ℂ := permUpper4 σ U
-    have hdist' : ∀ i j : Fin 4, s' i = s' j → i = j := by
+    have hdist' : ∀ i j : Fin 4, s (σ.toFun i) = s (σ.toFun j) → i = j := by
       intro i j hij
       exact finPerm_injective σ (hdist (σ.toFun i) (σ.toFun j) hij)
-    have hord_perm : ∀ k : Fin 4, σ.toFun (canonOrder4 s' k) = canonOrder4 s k := by
+    have hord_perm : ∀ k : Fin 4,
+        σ.toFun (canonOrder4 (fun j => s (σ.toFun j)) k) = canonOrder4 s k := by
       intro k
       apply rankFin4_injective hdist
-      rw [← rankFin4_perm s σ (canonOrder4 s' k), rankFin4_canonOrder4 hdist',
-        rankFin4_canonOrder4 hdist]
+      rw [← rankFin4_perm s σ (canonOrder4 (fun j => s (σ.toFun j)) k),
+        rankFin4_canonOrder4 (s := fun j => s (σ.toFun j)) hdist', rankFin4_canonOrder4 hdist]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · intro a b hab
       rcases lt_trichotomy (s (canonOrder4 s a)) (s (canonOrder4 s b)) with hlt | heq | hgt
@@ -1296,11 +1337,11 @@ theorem canonical_relabel_conjugate :
     · intro a b
       exact evalUpperHerm_herm U hDiag (canonOrder4 s a) (canonOrder4 s b)
     · intro k
-      change s (σ.toFun (canonOrder4 s' k)) = s (canonOrder4 s k)
       rw [hord_perm k]
     · intro a b
       unfold canonMat4
-      rw [evalUpperHerm_permUpper4 σ U hDiag (canonOrder4 s' a) (canonOrder4 s' b),
+      rw [evalUpperHerm_permUpper4 σ U hDiag
+          (canonOrder4 (fun j => s (σ.toFun j)) a) (canonOrder4 (fun j => s (σ.toFun j)) b),
         hord_perm a, hord_perm b]
     · intro u v
       apply Prod.ext
@@ -1308,25 +1349,32 @@ theorem canonical_relabel_conjugate :
       · rw [rankFin4_perm s σ (σ.invFun v), σ.right_inv v]
   · refine ⟨?_, ?_, ?_⟩
     · intro i
+      have h0 : ¬ (i = 0 ∧ i = 2) := by
+        rintro ⟨rfl, h⟩
+        exact absurd h (by decide)
+      have h1 : ¬ (i = 1 ∧ i = 2) := by
+        rintro ⟨rfl, h⟩
+        exact absurd h (by decide)
       unfold nonDistinctOp
-      fin_cases i
-      · rw [ite_eq_right (by decide), ite_eq_right (by decide), map_zero]
-      · rw [ite_eq_right (by decide), ite_eq_right (by decide), map_zero]
-      · rw [ite_eq_right (by decide), ite_eq_right (by decide), map_zero]
-      · rw [ite_eq_right (by decide), ite_eq_right (by decide), map_zero]
+      rw [ite_eq_right h0, ite_eq_right h1, map_zero]
     · intro i
       fin_cases i <;> decide
     · intro heq
       have hs0 : swap01.toFun 0 = 1 := rfl
       have hs2 : swap01.toFun 2 = 2 := rfl
+      have h02 : (0 : Fin 4).val ≤ (2 : Fin 4).val := by decide
+      have h12 : (1 : Fin 4).val ≤ (2 : Fin 4).val := by decide
+      have hne10 : ¬ ((1 : Fin 4) = 0 ∧ (2 : Fin 4) = 2) := by decide
+      have heq12 : (1 : Fin 4) = 1 ∧ (2 : Fin 4) = 2 := ⟨rfl, rfl⟩
+      have heq02 : (0 : Fin 4) = 0 ∧ (2 : Fin 4) = 2 := ⟨rfl, rfl⟩
       have h1 : evalUpperHerm (permUpper4 swap01 nonDistinctOp) 0 2 = -Complex.I := by
         unfold evalUpperHerm permUpper4
-        rw [ite_eq_left (by decide), hs0, hs2, ite_eq_left (by decide)]
+        rw [ite_eq_left h02, hs0, hs2, ite_eq_left h12]
         unfold nonDistinctOp
-        rw [ite_eq_right (by decide), ite_eq_left ⟨rfl, rfl⟩]
+        rw [ite_eq_right hne10, ite_eq_left heq12]
       have h2 : evalUpperHerm nonDistinctOp 0 2 = Complex.I := by
         unfold evalUpperHerm nonDistinctOp
-        rw [ite_eq_left (by decide), ite_eq_left ⟨rfl, rfl⟩]
+        rw [ite_eq_left h02, ite_eq_left heq02]
       rw [h1, h2] at heq
       have him := congrArg Complex.im heq
       rw [Complex.neg_im, Complex.I_im] at him
@@ -1415,7 +1463,7 @@ private lemma rootPathProd_step {n : ℕ} (T : RootedTree n) (U : Fin n → Fin 
   cases hd : T.depth v with
   | zero => omega
   | succ k =>
-    unfold rootPathProdAux
+    change (if v = T.root then 1 else rootPathProdAux T U k (T.parent v) * U (T.parent v) v) = _
     rw [ite_eq_right hv]
     have hle : T.depth (T.parent v) ≤ k := by omega
     rw [rootPathProdAux_eq_of_ge T U k (T.depth (T.parent v)) (T.parent v) hle le_rfl]
@@ -1622,18 +1670,19 @@ theorem tree_gauge_and_cycle :
         ((Complex.normSq c₁ * Complex.normSq c₂ * Complex.normSq c₃ * (P * P * P) : ℝ) : ℂ) ≠ 0 :=
       Complex.ofReal_ne_zero.mpr (ne_of_gt hpos_val)
     rw [div_mul_div_comm, div_mul_div_comm, hnum_eq, hden_eq, div_self hne_val]
-  · have h12 : cInner nonColZ1 nonColZ2 = 1 := by
+  · have h10 : (1 : Fin 2) ≠ 0 := by decide
+    have h12 : cInner nonColZ1 nonColZ2 = 1 := by
       unfold cInner nonColZ1 nonColZ2
-      rw [Fin.sum_univ_two, ite_eq_left rfl, ite_eq_right (by decide), map_one, map_zero]
+      rw [Fin.sum_univ_two, ite_eq_left rfl, ite_eq_right h10, map_one, map_zero]
       ring
     have h23 : cInner nonColZ2 nonColZ3 = 1 + Complex.I := by
       unfold cInner nonColZ2 nonColZ3
-      rw [Fin.sum_univ_two, ite_eq_left rfl, ite_eq_right (by decide), map_one]
+      rw [Fin.sum_univ_two, ite_eq_left rfl, ite_eq_right h10, map_one]
       ring
     have h31 : cInner nonColZ3 nonColZ1 = 1 := by
       unfold cInner nonColZ3 nonColZ1
       rw [Fin.sum_univ_two, ite_eq_left rfl, ite_eq_left rfl,
-        ite_eq_right (by decide), ite_eq_right (by decide), map_one]
+        ite_eq_right h10, ite_eq_right h10, map_one]
       ring
     have hraw : rawWilsonLoop nonColZ1 nonColZ2 nonColZ3 = 1 + Complex.I := by
       unfold rawWilsonLoop
@@ -1912,13 +1961,11 @@ theorem triangle_covariance :
   · have hd_flip : ∀ k : Fin 3, Complex.normSq (loopWitnessFlip k) = 1 := by
       intro k
       unfold loopWitnessFlip
-      fin_cases k
-      · rw [ite_eq_right (by decide)]
-        exact Complex.normSq_one
-      · rw [ite_eq_left rfl, Complex.normSq_apply, Complex.neg_re, Complex.neg_im,
+      by_cases hk : k = 1
+      · rw [ite_eq_left hk, Complex.normSq_apply, Complex.neg_re, Complex.neg_im,
           Complex.one_re, Complex.one_im]
         norm_num
-      · rw [ite_eq_right (by decide)]
+      · rw [ite_eq_right hk]
         exact Complex.normSq_one
     have hGpos_h : ∀ i j : Fin 3,
         loopWitnessGPos j i = starRingEnd ℂ (loopWitnessGPos i j) := by
@@ -1931,12 +1978,13 @@ theorem triangle_covariance :
       unfold loopWitnessGNeg matGauge
       rw [map_mul, map_mul, conj_conj, ← hGpos_h i j]
       ring
+    have h01 : (0 : Fin 3) ≠ 1 := by decide
     have hpos01 : loopWitnessGPos 0 1 = Complex.I := by
       unfold loopWitnessGPos loopWitnessZPos
-      rw [ite_eq_right (by decide), ite_eq_left rfl, map_one, one_mul]
+      rw [ite_eq_right h01, ite_eq_left rfl, map_one, one_mul]
     have hneg01 : loopWitnessGNeg 0 1 = -Complex.I := by
       unfold loopWitnessGNeg matGauge loopWitnessFlip
-      rw [hpos01, ite_eq_right (by decide), ite_eq_left rfl, map_one]
+      rw [hpos01, ite_eq_right h01, ite_eq_left rfl, map_one]
       ring
     have hpos_im : (loopWitnessGPos 0 1).im = 1 := by rw [hpos01, Complex.I_im]
     have hneg_im : (loopWitnessGNeg 0 1).im = -1 := by rw [hneg01, Complex.neg_im, Complex.I_im]
@@ -2030,12 +2078,13 @@ private lemma sumRange_add (f g : ℕ → ℕ) :
 
 private lemma sumRange_split (f : ℕ → ℕ) (a : ℕ) :
     ∀ b : ℕ, sumRange f (a + b) = sumRange f a + sumRange (fun i => f (a + i)) b
-  | 0 => by unfold sumRange; omega
+  | 0 => by change sumRange f a = sumRange f a + 0; omega
   | b + 1 => by
     have ih := sumRange_split f a b
     have hadd : a + (b + 1) = (a + b) + 1 := by omega
     rw [hadd]
-    unfold sumRange
+    change sumRange f (a + b) + f (a + b) =
+      sumRange f a + (sumRange (fun i => f (a + i)) b + f (a + b))
     omega
 
 private lemma binom_eq_zero_of_lt : ∀ (n k : ℕ), n < k → binom n k = 0
@@ -2058,11 +2107,12 @@ private lemma sumRange_binom : ∀ n : ℕ, sumRange (binom n) (n + 1) = 2 ^ n
       rw [sumRange_congr (n + 1) (fun k _ => h1 k), sumRange_add]
     have htail : sumRange (fun k => binom n (k + 1)) (n + 1) =
         sumRange (fun k => binom n (k + 1)) n := by
-      unfold sumRange
+      change sumRange (fun k => binom n (k + 1)) n + binom n (n + 1) =
+        sumRange (fun k => binom n (k + 1)) n
       rw [binom_eq_zero_of_lt n (n + 1) (Nat.lt_succ_self n), Nat.add_zero]
     have hshift : 1 + sumRange (fun k => binom n (k + 1)) n = sumRange (binom n) (n + 1) := by
-      rw [sumRange_succ_shift]
-      rfl
+      have hbn0 : binom n 0 = 1 := by cases n <;> rfl
+      rw [sumRange_succ_shift, hbn0]
     have ih := sumRange_binom n
     have hpow : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by rw [pow_succ]; omega
     omega
@@ -2103,7 +2153,7 @@ private lemma listGet0_addAdjacent :
     ∀ (r : List ℕ) (k : ℕ), listGet0 (addAdjacent r) k = listGet0 r k + listGet0 r (k + 1)
   | [], 0 => rfl
   | [], _ + 1 => rfl
-  | [x], 0 => by unfold addAdjacent listGet0; omega
+  | [_], 0 => rfl
   | [_], _ + 1 => rfl
   | _ :: _ :: _, 0 => rfl
   | _ :: y :: rest, k + 1 => listGet0_addAdjacent (y :: rest) k
@@ -2168,13 +2218,13 @@ private lemma upperBinom64_eq_walkPow4 (k : ℕ) (hk : k ≤ 64) :
       (fun t => if k ≤ 0 + t ∧ 0 + t ≤ 64 then listGet0 (pascalRow 64) t * 4 ^ (0 + t) else 0) k = 0 := by
     rw [← sumRange_zero k]
     refine sumRange_congr k fun t ht => ?_
-    rw [ite_eq_right (by omega)]
+    rw [ite_eq_right (by omega : ¬ (k ≤ 0 + t ∧ 0 + t ≤ 64))]
   rw [hlo0, Nat.zero_add]
   unfold upperBinom64
-  rw [← sumRange_eq_fin_sum]
+  rw [← sumRange_eq_fin_sum (fun j => binom 64 (k + j) * 4 ^ (k + j))]
   refine sumRange_congr (65 - k) fun t ht => ?_
   have h0t : 0 + (k + t) = k + t := by omega
-  rw [h0t, ite_eq_left (by omega), listGet0_pascalRow]
+  rw [h0t, ite_eq_left (by omega : k ≤ k + t ∧ k + t ≤ 64), listGet0_pascalRow]
 
 private lemma lowerBinom64_eq_walkPow4 (k : ℕ) (hk : k ≤ 64) :
     lowerBinom64 k = walkPow4 0 k 0 1 (pascalRow 64) := by
@@ -2193,13 +2243,13 @@ private lemma lowerBinom64_eq_walkPow4 (k : ℕ) (hk : k ≤ 64) :
         listGet0 (pascalRow 64) (k + 1 + t) * 4 ^ (0 + (k + 1 + t)) else 0) (64 - k) = 0 := by
     rw [← sumRange_zero (64 - k)]
     refine sumRange_congr (64 - k) fun t _ => ?_
-    rw [ite_eq_right (by omega)]
+    rw [ite_eq_right (by omega : ¬ (0 ≤ 0 + (k + 1 + t) ∧ 0 + (k + 1 + t) ≤ k))]
   rw [hhi0, Nat.add_zero]
   unfold lowerBinom64
-  rw [← sumRange_eq_fin_sum]
+  rw [← sumRange_eq_fin_sum (fun j => binom 64 j * 4 ^ j)]
   refine sumRange_congr (k + 1) fun t ht => ?_
   have h0t : 0 + t = t := by omega
-  rw [h0t, ite_eq_left (by omega), listGet0_pascalRow]
+  rw [h0t, ite_eq_left (by omega : 0 ≤ t ∧ t ≤ k), listGet0_pascalRow]
 
 private def mcnemarThreshNat (l : ℕ) : ℕ :=
   if h : l < 20 then mcnemarThresh ⟨l, h⟩ else 65
@@ -2242,8 +2292,7 @@ private lemma checkMcNemarWalk_sound (n : ℕ) :
           mcnemarThreshNat l' ≤ n - l')
   | [], _, _, _, _, _, _, hge, hlt, _ => by simp only [List.length_nil] at hlt; omega
   | c :: cs, l, acc, hr, hacc, hchk, l', hge, hlt, h2l => by
-    unfold prefixSumsAux at hchk
-    dsimp only at hchk
+    change checkMcNemarWalk n (2 ^ n) l ((acc + c) :: prefixSumsAux (acc + c) cs) = true at hchk
     unfold checkMcNemarWalk at hchk
     have h2l0 : 2 * l ≤ n := by omega
     rw [ite_eq_left h2l0] at hchk
@@ -2287,8 +2336,7 @@ private lemma checkDirWalk_sound (f t : ℕ) :
           t ≤ y)
   | [], _, _, _, _, _, _, hge, hlt, _ => by simp only [List.length_nil] at hlt; omega
   | c :: cs, y2, acc, hr, hacc, hchk, y, hge, hlt, hyf => by
-    unfold prefixSumsAux at hchk
-    dsimp only at hchk
+    change checkDirWalk f (2 ^ f) t y2 acc ((acc + c) :: prefixSumsAux (acc + c) cs) = true at hchk
     unfold checkDirWalk at hchk
     have hsplit := Bool.and_eq_true_iff.mp hchk
     have hc : c = binom f y2 := hr 0 (Nat.zero_lt_succ cs.length)
@@ -2387,7 +2435,7 @@ theorem integer_gate_certificates :
     have hsub : (w + l) - l = w := by omega
     rw [hsub] at hsound
     unfold mcnemarPass
-    rw [← sumRange_eq_fin_sum]
+    rw [← sumRange_eq_fin_sum (binom (w + l))]
     constructor
     · rintro ⟨_, _, h8, htail⟩
       exact hsound.mp ⟨h8, htail⟩
@@ -2411,7 +2459,7 @@ theorem integer_gate_certificates :
       rfl hdir y2 (Nat.zero_le y2)
       (by rw [Nat.zero_add, length_pascalRow]; omega) hy
     unfold dirPass
-    rw [← sumRange_eq_fin_sum]
+    rw [← sumRange_eq_fin_sum (fun i => binom (48 + k.val) (y2 + i))]
     constructor
     · rintro ⟨_, _, _, h16, htail⟩
       exact hsound.mp ⟨h16, htail⟩
@@ -2444,16 +2492,17 @@ theorem integer_gate_certificates :
     · intro l
       have hfeas : l.val ≤ mcnemarThresh l ∧ mcnemarThresh l + l.val ≤ 64 ∧ 0 < mcnemarThresh l := by
         fin_cases l <;> decide
+      have hl_eta : (⟨l.val, l.isLt⟩ : Fin 20) = l := Fin.ext rfl
       have hpass : mcnemarPass (mcnemarThresh l) l.val := by
         have h := hmc_all (mcnemarThresh l) l.val hfeas.1 hfeas.2.1
         unfold mcnemarThreshNat at h
-        rw [dite_eq_left l.isLt] at h
+        rw [dite_eq_left l.isLt, hl_eta] at h
         exact h.mpr le_rfl
       have hfail : ¬ mcnemarPass (mcnemarThresh l - 1) l.val := by
         by_cases hle : l.val ≤ mcnemarThresh l - 1
         · have h := hmc_all (mcnemarThresh l - 1) l.val hle (by omega)
           unfold mcnemarThreshNat at h
-          rw [dite_eq_left l.isLt] at h
+          rw [dite_eq_left l.isLt, hl_eta] at h
           rw [h]
           omega
         · intro hp

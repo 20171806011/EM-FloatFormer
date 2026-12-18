@@ -86,12 +86,12 @@ def pushforwardMass {β : Type*} [DecidableEq β] (p : Bool × Bool → ℝ)
   (if F (false, false) = y then p (false, false) else 0)
 
 /-- §9.2 Low-reset world `L`: `d = 3/20, a = 13/40, k = 1/2`. -/
-def r27_dL : ℝ := 3 / 20
-def r27_aL : ℝ := 13 / 40
-def r27_kL : ℝ := 1 / 2
+noncomputable def r27_dL : ℝ := 3 / 20
+noncomputable def r27_aL : ℝ := 13 / 40
+noncomputable def r27_kL : ℝ := 1 / 2
 
 /-- §9.2 High-reset world `H`: `d = 1/2, a = 2/5 - √51/40, k = √51/20`. -/
-def r27_dH : ℝ := 1 / 2
+noncomputable def r27_dH : ℝ := 1 / 2
 noncomputable def r27_aH : ℝ := 2 / 5 - Real.sqrt 51 / 40
 noncomputable def r27_kH : ℝ := Real.sqrt 51 / 20
 
@@ -296,6 +296,10 @@ theorem three_view_inverse :
     set B := expect3 p (fun w => (indReal w.1 - m1) * (indReal w.2.1 - m2) * (indReal w.2.2 - m3))
     set z := B / Real.sqrt (C12 * C13 * C23)
     obtain ⟨hsum, hm1, hm2, hm3, hC12, hC13, hC23, hB⟩ := hmoments d a1 k1 a2 k2 a3 k3
+    change C12 = v * k1 * k2 at hC12
+    change C13 = v * k1 * k3 at hC13
+    change C23 = v * k2 * k3 at hC23
+    change B = v * (1 - 2 * d) * k1 * k2 * k3 at hB
     have hv : 0 < v := mul_pos hd0 (by linarith)
     have hsv : 0 < Real.sqrt v := Real.sqrt_pos.mpr hv
     have hvk_pos : 0 < v * k1 * k2 * k3 := mul_pos (mul_pos (mul_pos hv hk1) hk2) hk3
@@ -318,7 +322,8 @@ theorem three_view_inverse :
     have hsqrt4z : Real.sqrt (4 + z ^ 2) = 1 / Real.sqrt v := by
       rw [h4z, Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one]
     have hratio : z / Real.sqrt (4 + z ^ 2) = 1 - 2 * d := by
-      rw [hz_eq, hsqrt4z, div_eq_iff (div_ne_zero one_ne_zero hsv.ne')]
+      rw [hsqrt4z, hz_eq, div_eq_iff (div_ne_zero one_ne_zero hsv.ne'), div_eq_mul_inv,
+        div_eq_mul_inv]
       ring
     have hinv : (1 - z / Real.sqrt (4 + z ^ 2)) / 2 = d := by
       rw [hratio]
@@ -410,7 +415,6 @@ theorem frechet_paired_error :
     refine ⟨by linarith, by linarith, by linarith, by linarith, by ring,
       max_le h11 (by linarith), le_min (by linarith) (by linarith), hΔ, hQ, ?_⟩
     intro s hs2
-    dsimp only
     rw [sq_abs]
     have hexp :
         p00 * (0 - s * (p10 - p01)) ^ 2 + p11 * (0 - s * (p10 - p01)) ^ 2 +
@@ -577,11 +581,13 @@ private lemma ledgerInv_step {s1 s2 : LedgerState} {e : LedgerEvent}
     (hinv : LedgerInv s1) (hstep : LedgerStep s1 e s2) : LedgerInv s2 := by
   rcases hinv with ⟨hbud, hlen, hndU, hsubP, hndP, hsubV, hndV, hdisj, htime, hcnt⟩
   cases hstep with
-  | request s nonce tCommit hrem hfresh =>
-    have hnotP : nonce ∉ s.pending.map Prod.fst := fun hm => hfresh (hsubP nonce hm)
-    have hnotV : nonce ∉ s.validReceipts.map Prod.fst := fun hm => hfresh (hsubV nonce hm)
-    refine ⟨by omega, by simp only [List.length_cons]; omega, ⟨hfresh, hndU⟩, ?_,
-      ⟨hnotP, hndP⟩, ?_, hndV, ?_, htime, by simp only [List.length_cons]; omega⟩
+  | request nonce _ hrem hfresh =>
+    have hnotP : nonce ∉ s1.pending.map Prod.fst := fun hm => hfresh (hsubP nonce hm)
+    have hnotV : nonce ∉ s1.validReceipts.map Prod.fst := fun hm => hfresh (hsubV nonce hm)
+    refine ⟨by change s1.paid + 1 + (s1.remaining - 1) = 16; omega,
+      by change s1.paid + 1 = (nonce :: s1.usedNonces).length; simp only [List.length_cons]; omega,
+      ⟨hfresh, hndU⟩, ?_, ⟨hnotP, hndP⟩, ?_, hndV, ?_, htime,
+      by simp only [List.length_cons]; omega⟩
     · intro x hx
       rcases List.mem_cons.mp hx with rfl | htail
       · exact List.mem_cons_self
@@ -592,18 +598,19 @@ private lemma ledgerInv_step {s1 s2 : LedgerState} {e : LedgerEvent}
       rcases List.mem_cons.mp hx with rfl | htail
       · exact hnotV
       · exact hdisj x htail
-  | validRead s p1 p2 nonce tCommit tAck tTrigger tStart _ _ hpend ht1 ht2 ht3 _ _ =>
+  | validRead p1 p2 nonce tCommit _ _ _ _ _ hpend ht1 ht2 ht3 _ _ =>
     rw [hpend, List.map_append, List.map_cons] at hndP
     obtain ⟨hnotP', hndP'⟩ := noDupNat_remove hndP
-    have hnonceP : nonce ∈ s.pending.map Prod.fst := by
+    have hnonceP : nonce ∈ s1.pending.map Prod.fst := by
       rw [hpend, List.map_append, List.map_cons]
       exact List.mem_append.mpr (Or.inr List.mem_cons_self)
-    have hnonceU : nonce ∈ s.usedNonces := hsubP nonce hnonceP
-    have hnonceNotV : nonce ∉ s.validReceipts.map Prod.fst := hdisj nonce hnonceP
-    have hlenP : s.pending.length = p1.length + p2.length + 1 := by
+    have hnonceU : nonce ∈ s1.usedNonces := hsubP nonce hnonceP
+    have hnonceNotV : nonce ∉ s1.validReceipts.map Prod.fst := hdisj nonce hnonceP
+    have hlenP : s1.pending.length = p1.length + p2.length + 1 := by
       rw [hpend, List.length_append, List.length_cons]
       omega
-    refine ⟨hbud, hlen, hndU, ?_, by rw [List.map_append]; exact hndP', ?_,
+    refine ⟨hbud, hlen, hndU, ?_,
+      by change NoDupNat ((p1 ++ p2).map Prod.fst); rw [List.map_append]; exact hndP', ?_,
       ⟨hnonceNotV, hndV⟩, ?_, ?_, ?_⟩
     · intro x hx
       apply hsubP x
@@ -614,27 +621,29 @@ private lemma ledgerInv_step {s1 s2 : LedgerState} {e : LedgerEvent}
       · exact hnonceU
       · exact hsubV x htail
     · intro x hx hmemV
+      change x ∈ (p1 ++ p2).map Prod.fst at hx
       rcases List.mem_cons.mp hmemV with rfl | htailV
       · rw [List.map_append] at hx
         exact hnotP' hx
-      · have hxP : x ∈ s.pending.map Prod.fst := by
+      · have hxP : x ∈ s1.pending.map Prod.fst := by
           rw [hpend]
           exact mem_map_insert_of_mem_append Prod.fst p1 p2 (nonce, tCommit) hx
         exact hdisj x hxP htailV
     · intro r hr
       rcases List.mem_cons.mp hr with rfl | htail
-      · dsimp only
-        omega
+      · exact lt_of_lt_of_le (lt_of_lt_of_le ht1 ht2) ht3
       · exact htime r htail
     · simp only [List.length_cons, List.length_append]
       omega
-  | failPending s p1 p2 nonce tCommit hpend =>
+  | failPending p1 p2 nonce tCommit hpend =>
     rw [hpend, List.map_append, List.map_cons] at hndP
     obtain ⟨_, hndP'⟩ := noDupNat_remove hndP
-    have hlenP : s.pending.length = p1.length + p2.length + 1 := by
+    have hlenP : s1.pending.length = p1.length + p2.length + 1 := by
       rw [hpend, List.length_append, List.length_cons]
       omega
-    refine ⟨hbud, hlen, hndU, ?_, by rw [List.map_append]; exact hndP', hsubV, hndV, ?_, htime, ?_⟩
+    refine ⟨hbud, hlen, hndU, ?_,
+      by change NoDupNat ((p1 ++ p2).map Prod.fst); rw [List.map_append]; exact hndP',
+      hsubV, hndV, ?_, htime, ?_⟩
     · intro x hx
       apply hsubP x
       rw [hpend]
@@ -645,9 +654,9 @@ private lemma ledgerInv_step {s1 s2 : LedgerState} {e : LedgerEvent}
       exact mem_map_insert_of_mem_append Prod.fst p1 p2 (nonce, tCommit) hx
     · simp only [List.length_append]
       omega
-  | failUnmatched _ _ =>
+  | failUnmatched _ =>
     exact ⟨hbud, hlen, hndU, hsubP, hndP, hsubV, hndV, hdisj, htime, hcnt⟩
-  | noRead _ =>
+  | noRead =>
     exact ⟨hbud, hlen, hndU, hsubP, hndP, hsubV, hndV, hdisj, htime, hcnt⟩
 
 private lemma ledgerInv_trace {s1 s2 : LedgerState} {evs : List LedgerEvent}
@@ -662,11 +671,11 @@ private lemma ledgerTrace_paid_eq {s1 s2 : LedgerState} {evs : List LedgerEvent}
   | nil _ => rfl
   | cons hs _ ih =>
     cases hs with
-    | request _ _ _ _ _ => unfold requestCount; dsimp only at ih; omega
-    | validRead _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => unfold requestCount; dsimp only at ih; omega
-    | failPending _ _ _ _ _ _ => unfold requestCount; dsimp only at ih; omega
-    | failUnmatched _ _ => unfold requestCount; omega
-    | noRead _ => unfold requestCount; omega
+    | request _ _ _ _ => rw [ih]; simp only [requestCount]; omega
+    | validRead _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => exact ih
+    | failPending _ _ _ _ _ => exact ih
+    | failUnmatched _ => exact ih
+    | noRead => exact ih
 
 private lemma ledgerTrace_append_split :
     ∀ (p q : List LedgerEvent) (s1 s3 : LedgerState),
@@ -719,14 +728,14 @@ theorem receipt_charge_and_budget :
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro s1 s2 nonce tCommit h
     cases h with
-    | request _ _ _ hrem _ => exact ⟨rfl, by dsimp only; omega⟩
+    | request _ _ hrem _ => exact ⟨rfl, by change s1.remaining - 1 + 1 = s1.remaining; omega⟩
   · intro s1 s2 nonce h
     cases h with
-    | failPending _ _ _ _ _ _ => exact ⟨rfl, rfl⟩
-    | failUnmatched _ _ => exact ⟨rfl, rfl⟩
+    | failPending _ _ _ _ _ => exact ⟨rfl, rfl⟩
+    | failUnmatched _ => exact ⟨rfl, rfl⟩
   · intro s1 s2 nonce tAck tTrigger tStart tEnd tDeadline h
     cases h with
-    | validRead _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => exact ⟨rfl, rfl⟩
+    | validRead _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => exact ⟨rfl, rfl⟩
   · intro evs s htr
     have hinv := ledgerInv_trace ledgerInv_init htr
     rcases hinv with ⟨hbud, _, _, _, _, _, hndV, _, htime, hcnt⟩
@@ -747,7 +756,7 @@ theorem receipt_charge_and_budget :
       refine ⟨hp16, hr0, ?_⟩
       intro nonce tCommit s' hstep
       cases hstep with
-      | request _ _ _ hrem _ => omega
+      | request _ _ hrem _ => omega
 
 /-! ## Section 5: Theorem `21-E` (`same_target_majority_and_transport`) -/
 
@@ -778,8 +787,13 @@ def expLoss {N : ℕ} (P ℓ : Fin N → ℝ) : ℝ :=
   ∑ i : Fin N, P i * ℓ i
 
 /-- Finite-space total variation distance `TV(P, Q) = (1/2) ∑ i, |P i - Q i|`. -/
-def tvDist {N : ℕ} (P Q : Fin N → ℝ) : ℝ :=
+noncomputable def tvDist {N : ℕ} (P Q : Fin N → ℝ) : ℝ :=
   (1 / 2 : ℝ) * ∑ i : Fin N, |P i - Q i|
+
+private lemma sum_one_fin_nat : ∀ m : ℕ, (∑ _ : Fin m, (1 : ℕ)) = m
+  | 0 => rfl
+  | m + 1 => by
+    rw [Fin.sum_univ_castSucc, sum_one_fin_nat m]
 
 private lemma countBool_add_error {m : ℕ} (y : Bool) (r : Fin m → Bool) :
     countBool r y + errorCount y r = m := by
@@ -791,8 +805,7 @@ private lemma countBool_add_error {m : ℕ} (y : Bool) (r : Fin m → Bool) :
     by_cases h : r i = y
     · rw [ite_eq_left h, ite_eq_right (not_not_intro h)]
     · rw [ite_eq_right h, ite_eq_left h]
-  rw [Finset.sum_congr rfl fun i _ => h1 i, Finset.sum_const, Finset.card_univ,
-    Fintype.card_fin, nsmul_eq_mul, mul_one]
+  rw [Finset.sum_congr rfl fun i _ => h1 i, sum_one_fin_nat]
 
 private lemma errorCount_eq_countBool_not {m : ℕ} (y : Bool) (r : Fin m → Bool) :
     errorCount y r = countBool r (!y) := by
