@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Real-Hardware Offline Replay, Two-Level Anti-Shortcut Auditing, and Physical State Robustness for Phase-Coherent RF Telemetry}}
+\author{EM-FloatFormer Stage 22 Verification Archive (\texttt{EMFF-S22-PAPER-B-v1})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small\raggedright
+\textbf{Provenance \& Scope Guardrails (\texttt{EMFF-S20-21-A63-v1}):}\\
+\textbf{Domain 1 (Real Hardware):} \texttt{HISTORICAL\_OFFLINE\_ARCHIVE} $\mid$ \texttt{EVAL\_MODE = ARCHIVE\_REPLAY} $\mid$ \texttt{IS\_BLIND = false} $\mid$ \texttt{FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING} $\mid$ \texttt{BLOCKED\_NOT\_AUTHORIZED\_FOR\_FRESH\_OTA\_CLAIMS}.\\
+\textbf{Domain 2 (Synthetic):} \texttt{EMFF\_STAGE20\_PAIR\_CPU\_V1} (CPU/FP64 physical operator grid, $3{,}456$ roots, $0.0$ GPU CU; \textbf{strictly separated from Domain 1}).\\
+\textbf{Resource Accounting:} \texttt{ZERO\_FABRICATED\_JOULES = true} (wall time, exact billed read counts $k$, and programmatic sealed bit widths only).
+}}
+
+\begin{abstract}
+Evaluating phase-coherent physical-layer telemetry on real software-defined radio (SDR) corpora is vulnerable to four silent methodological failures: counting oversampled archive entries as independent samples, overlooking receiver-level amplitude-to-phase shortcuts, conflating cross-SNR pooled ranking with calibrated within-session utility, and accepting common-fault multi-witness estimates without conditional-independence verification. We present an audit-first benchmark partitioned into two strictly separated domains.
+
+In \textbf{Domain 1 (Real-Hardware Offline Archive Replay)}, we verify $30/30$ SHA-256-pinned public SDR files totaling $4{,}019{,}724{,}575$ bytes ($449{,}680{,}104$ oversampled/filtered complex entries across ADALM-PLUTO 850~MHz and CTTC Ettus USRP X310 433/708/2450~MHz QPSK archives, strictly excluding OFDM with zero fresh shielded over-the-air claims). We establish exact effective statistical units ($9$ USRP capture clusters / $2{,}124$ test pairs; $102$ Pluto 20-column batches / $2{,}040$ test columns) and introduce a \textbf{Two-Level Anti-Shortcut Audit} with $10{,}000$ whole-cluster bootstraps. Although unit-modulus four-segment Wilson-loop holonomy $r$ passes Level-1 fixed-window operator-entry invariance identically ($0.500000/0.500000$ on \texttt{ZERO\_PHASE}, 95\% \texttt{RAND\_PHASE} CIs covering $0.50$, versus $0.9632\text{--}0.9955$ unstripped amplitude positive controls), \textbf{literal Level-2 full-receiver auditing catches genuine receiver-level amplitude-to-phase leakage fail-closed}: complex least-squares DC estimation injects nonzero $\operatorname{Im}(\widehat{\mathrm{dc}}_0)$ onto real $\sqrt{P}+0i$, demeaned header-correlation gating ($<0.35$) produces $39.03\%$ SNR-dependent erasures on CTTC ($60.97\%$ coverage, FER AUROC $0.4662$), and 20-sps RRC envelope dips at Barker-26 transitions create a timing/DC side-channel on Pluto ($\text{SER}\ge 0.05$ AUROC $0.4650\;[0.4392, 0.4919]$, FER $0.4656\;[0.4340, 0.4972]$, both strictly excluding $0.50$). Removing complex DC subtraction and amplitude-sensitive gating restores CTTC Level-2 \texttt{ZERO\_PHASE} to exact $0.500000/0.500000$ ($100.0\%$ coverage).
+
+Under strict 9-fold cyclic leave-one-capture-out (LOCO) replay on USRP X310, $r$ attains pooled $\text{SER}\ge 0.05$ AUROC $0.999171$, FER AUROC $0.987188$, $5.80\times$ lower 10-bin ECE than decision-directed EVM ($0.017781$ vs.\ $0.103058$), and $+33.42$~pp within-capture FER AUROC gain on the real \texttt{f708\_snr10} beat spur ($0.9154$ vs.\ $0.5812$), while exposing single-SNR cross-capture threshold saturation ($66.67\%$ trigger rate). On PlutoSDR calibrated stress ($102$ batches / $2{,}040$ columns), $r$ yields $5.08\times$ lower ECE ($0.002483$ vs.\ $0.012603$) and reduces exact matched-$k$ ($k=474/2{,}040$) pooled SER to $16.6814\%$ vs.\ $18.1838\%\;[17.95, 18.42]\%$ for \texttt{RANDOM\_WOR\_1024} ($-1.5024$~pp, $z=-13.163$, distribution-free Cantelli one-sided $p\le 0.00574$; $10/10$ archived boundary batches, exact Wilcoxon $p=0.001953$), while transparently reporting an SER-vs-FER triage trade-off ($+3.02$~pp binary FER vs.\ random WOR) and compact-archive test boundaries. Real USRP X310 LV5 verification confirms R26 Fr\'echet bounds on $9/9$ captures (pooled $\rho_{\mathrm{pair}}=+0.8289$), R27 2-witness indistinguishability ($\chi^2\,p=0.5557$) vs.\ 3-witness separation ($p=0.0115$), common-fault 3-copy rejection (\texttt{MODEL\_UNKNOWN} even at $100\%$ agreement), and within-coherence-time ($0.256$~ms) R22 Early/Late reversal under a strict 2-bit \texttt{SealedMemoryChannel}.
+
+In \textbf{Domain 2 (Strictly Separated Synthetic Physical Operator Grid, Stage 20C)}, across $18$ $(g, \mathrm{SNR})$ cells $\times$ $3$ panels ($3{,}456$ roots, $0.0$ GPU CU), \texttt{F/MF/EM2} reaches $64/64$ on all $54/54$ cells and $18/18$ \texttt{C2 CF} cells with $0/64$ across $1{,}080$ \texttt{POWER0/POWERR/NULL} checks---an honest $54/54$ exact \texttt{ceiling\_tie} vs.\ \texttt{SINGER} and \texttt{EDGE} (zero superiority claimed)---while cleanly separating from \texttt{RAW} ($g=4.0$~rad, $0/64$, exact McNemar $p=1.084\times 10^{-19}$), \texttt{LAG1}, \texttt{Q4} ($0$~dB), and \texttt{B0\_phys}, alongside explicit fading and multiscale non-overlap limits.
+\end{abstract}
+
+\section{Introduction}
+Evaluating phase-coherent physical-layer operators on real software-defined radio (SDR) archives is prone to four recurring methodological failures:
+\begin{enumerate}
+  \item \textbf{Sample-size inflation from oversampled archive inventories:} Reporting hundreds of millions of oversampled, filter-duplicated complex numbers as independent statistical samples $N$ corrupts confidence intervals and significance tests whose true degrees of freedom are hardware captures or coherent acquisition batches.
+  \item \textbf{Unobserved receiver-level amplitude-to-phase shortcuts:} Even when a downstream operator strips amplitude via unit-modulus projection, upstream receiver blocks (complex least-squares DC estimation, demeaned header correlation gates, oversampled pulse-shaping envelope transitions) can convert pure signal power $P_t = |y_t|^2$ into synthetic phase perturbations or SNR-dependent erasures.
+  \item \textbf{Conflation of cross-SNR ranking with calibrated utility:} Pooling heterogeneous SNR captures inflates AUROC while obscuring single-SNR threshold saturation and triage trade-offs between continuous symbol-error recovery and binary frame-error threshold crossings.
+  \item \textbf{Uncertified witness independence and ignored error correlation:} Paired policy tests and multi-witness state estimators can overstate statistical power or emit severely biased state estimates under correlated errors or common-mode sensor faults even when inter-witness agreement reaches $100\%$.
+\end{enumerate}
+
+This work establishes a self-contained, cryptographically re-verified publication package (\texttt{EMFF-S22-PAPER-B-v1}) derived strictly from archived repository artifacts (\texttt{research/stage9a/inputs.json}, \texttt{research/stage21\_realrf\_archive/results/stage21\_o\_results.json}, and \texttt{research/stage20\_pairformer\_cpu/results/stage20c\_results.json}). Domain~1 (real-hardware offline archive replay) and Domain~2 (synthetic Stage~20C CPU/FP64 physical operator grid) are maintained under strict epistemic separation throughout.
+
+\section{Hardware Corpus Provenance and Strict Offline Scope (Domain 1)}
+All Domain~1 evaluations operate under \texttt{PROVENANCE = HISTORICAL\_OFFLINE\_ARCHIVE}, \texttt{EVAL\_MODE = ARCHIVE\_REPLAY}, \texttt{IS\_BLIND = false}, \texttt{FRESH\_BENCH\_STATUS = FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING}, \texttt{STAGE21\_GATE\_STATUS = BLOCKED\_NOT\_AUTHORIZED\_FOR\_FRESH\_OTA\_CLAIMS}, and \texttt{ZERO\_FABRICATED\_JOULES = true}. No fresh shielded over-the-air (OTA) bench capture is claimed.
+
+All $30/30$ files in \texttt{research/stage9a/inputs.json} passed fail-closed byte-length and SHA-256 verification. Re-summing all 30 manifest files yields exactly $4{,}019{,}724{,}575$ bytes (reconciling an informal summary rounding of $4{,}019{,}724{,}800$ bytes, $+225$~bytes; all 30 SHA-256 digests match identically). The OFDM manifest entry (\texttt{ofdm/ofdm\_valset\_4\_8\_sdr.pth}, $27{,}684{,}430$ bytes) is verified and strictly excluded from all QPSK time-domain streams (\texttt{zero\_ofdm\_contamination = true}).
+
+\begin{table}[t]
+\centering
+\caption{Domain 1 cryptographic manifest inventory vs.\ effective statistical units. The combined $449{,}680{,}104$ complex entries are oversampled/filtered archive entries and \emph{not} independent statistical samples.}
+\label{tab:corpus}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccp{4.3cm}@{}}
+\toprule
+Archive Component & Hardware / DOI & Files & Exact Bytes & Complex Entries & Effective Test Units \\
+\midrule
+CTTC USRP X310 & Ettus X310, 433/708/2450~MHz (\texttt{10.5281/zenodo.4895133}) & 28 & 3,169,277,323 & 396,034,344 ($2\times 198.02$M \texttt{<c8}) & \textbf{9 capture clusters} (2,124 pairs = 236/cap; 4 non-reused loop pairs $\times$ 59 disjoint TX windows) \\
+ADALM-PLUTO & AD9363, 850~MHz (\texttt{10.17632/k72b4pnc5g.1}) & 1 & 822,762,822 & 53,645,760 ($[7560,7096]$ \texttt{c128}) & \textbf{102 batches} (20-col hardware batches; 2,040 test columns in $[5040, 7080)$) \\
+OFDM (excluded) & SDR OFDM v1 (\texttt{6f9821d6}) & 1 & 27,684,430 & 0 (excluded) & Strictly excluded \\
+\midrule
+\textbf{Total Verified} & --- & \textbf{30/30} & \textbf{4,019,724,575} & \textbf{449,680,104} & \textbf{9 CTTC clusters / 102 Pluto batches} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Why $449{,}680{,}104$ complex entries are not independent samples.}
+First, CTTC stores both pre-RRC (\texttt{file\_1.dat}) and post-RRC (\texttt{file\_2.dat}) streams at $4$~sps ($F_s=2.0$~MHz, $F_{\mathrm{sym}}=500$~kHz) sharing a single carrier and oscillator environment within each of the 9 captures; non-blind fixtures confirm little-endian \texttt{<c8} rejection of \texttt{>c8} on $9/9$ captures and verify odd bit-alignment (\texttt{bit\_alignment = 1}) on \texttt{f433\_snr0\_QPSK} and \texttt{f433\_snr20\_QPSK} (declared-to-flipped match ratios in $[1.904, 2.031]$). Second, Pluto \texttt{QPSKlink.mat} stores pre-filtered \texttt{complex128} entries (not raw ADC integers) at $20$~sps across $3$ periodic repetitions of a 126-symbol frame (lag-2520 correlation $\ge 0.998644$; 16-column fixture Barker correlation $\ge 0.989664$ with $0.0\%$ payload SER) organized in coherent 20-column AD9363 batches. All CTTC 16-symbol reference slices from \texttt{source\_QPSK.dat} carry an explicit \texttt{OFFLINE\_KNOWN\_REFERENCE\_ASSUMPTION} label.
+
+\section{Methodology}
+
+\subsection{Unit-Modulus Four-Segment Wilson-Loop Holonomy}
+Let $\operatorname{unit}(z) = \exp(i\,\operatorname{atan2}(\operatorname{Im}z, \operatorname{Re}z))$ for $|z|>10^{-12}$ (and $0$ otherwise), stripping amplitude without mantissa ULP leakage. From equalized payload symbols $y_{\mathrm{pay}}$ and QPSK hard decisions $\hat{s}_{\mathrm{pay}}$, we form decision-directed unit residuals $v_{\mathrm{dd}} = \operatorname{unit}(y_{\mathrm{pay}})\hat{s}_{\mathrm{pay}}^*$ and blind fourth-power unit vectors $v_{b4}=\exp(i\,4\arg y_{\mathrm{pay}})$. Splitting a vector into four equal segments $(z_0,z_1,z_2,z_3)$ and computing normalized pairwise coherences $g_{jk} = \langle z_j, z_k\rangle / (\|z_j\|_2\|z_k\|_2)$ across the four triangles $\mathcal{T} = \{(0,1,2),(0,1,3),(0,2,3),(1,2,3)\}$ defines $W_c = g_{ij}g_{jk}g_{ki}$ and bounded holonomy risk $r_c = |1-W_c| \in [0,2]$. Every non-degenerate triangle satisfies the exact decomposition (verified to maximum error $6.66\times 10^{-16}$ across all $2{,}124$ CTTC test packets):
+\begin{equation}
+  |1 - W_c|^2 = (1 - |W_c|)^2 + 2|W_c|(1 - \cos\Phi_c), \qquad \Phi_c = \arg W_c,
+\end{equation}
+partitioning radial decoherence $r_{\mathrm{mag}} = 1-|W_c|$ from angular holonomy $r_\phi = |1 - W_c/|W_c||$.
+
+\subsection{\texttt{O-reproduction} vs.\ \texttt{O-corrected} and Matched-\texorpdfstring{$k$}{k} Controls}
+\texttt{O-reproduction} replicates M2's historical $1{,}458$-packet CTTC and $560$-frame natural Pluto ledgers while logging all caveats (continuous soft-weight MRC, adjacent loop reuse, actual $k=294$ vs.\ nominal $k=292$). \texttt{O-corrected} enforces exact Section~7 protocol hygiene:
+\begin{itemize}
+  \item \textbf{CTTC 9-fold cyclic LOCO:} Captures ordered by $(\mathrm{freq\_asc}, \mathrm{snr\_asc})$ ($0\ldots 8$); fold $c$ tests on $c$, calibrates the 80th linear quantile $\tau_c$ on $(c+1)\bmod 9$, and fits an 8-bin Jeffreys $\mathrm{Beta}(\tfrac{1}{2},\tfrac{1}{2})$ posterior calibrator on the remaining 7 captures over strictly disjoint TX slices (\texttt{fit} $[0,200\text{k})$, \texttt{calib} $[210\text{k},310\text{k})$, \texttt{test} $[334096,455\text{k})$) and non-reused loop pairs $(0,1),(2,3),(4,5),(6,7)$.
+  \item \textbf{Pluto 20-column clustered split:} Disjoint 20-column batch splits (\texttt{fit} $[0,4000)$, \texttt{calib} $[4020,5020)$, \texttt{test} $[5040,7080)$ = $102$ batches / $2{,}040$ columns), with \textbf{Natural Unmodified} strictly separated from \textbf{Calibrated Physical Stress} (deterministic 7-condition cycle per batch: \texttt{raw\_original}, RRC-bandlimited AWGN at $10, 6, 2, -2$~dB, $0.020$~rad/sym CFO at $6$~dB, and Copy-1 mid-frame $\pi/2$ phase jump at $6$~dB).
+  \item \textbf{Exact matched-$k$ billing controls:} Within every capture/batch group $g$ triggering $k_g$ reads, five arms are evaluated at identical billed count $k_g$: \texttt{NO\_READ} ($k=0$), \texttt{WILSON\_REPLAY}, \texttt{FIXED\_FIRST\_K}, \texttt{RANDOM\_WOR\_1024} ($1{,}024$ deterministic without-replacement draws), and \texttt{HINDSIGHT\_TRUE\_GAIN\_UPPER\_BOUND} (offline upper bound only).
+\end{itemize}
+
+\subsection{Two-Level Anti-Shortcut Auditing}
+Define canonical pointwise power $P_t = \min(x_{r,t}^2, x_{i,t}^2) + \max(x_{r,t}^2, x_{i,t}^2)$ ($-0.0\mapsto +0.0$), which is bitwise invariant under $C_4$ rotations $x\mapsto i^k x$. We construct $\mathrm{ZERO\_PHASE}(x) = \sqrt{P} + 0i$ and $\mathrm{RAND\_PHASE}(x) = \sqrt{P}\exp(i\psi_t)$ with $\psi_t \sim \mathrm{Unif}(-\pi,\pi)$ cryptographically seeded from canonical $P$ bytes, and evaluate tie-aware AUROC (ties $=0.5$) with $10{,}000$ whole-cluster bootstraps at two levels: \textbf{Level~1} (fixed common payload window at operator entry) and \textbf{Level~2} (raw received IQ passed through the full Section~8.2 receiver chain including timing search, header correlation gating $<0.35$, complex least-squares DC removal $y=hp+\mathrm{dc}_0$, RMS normalization, CFO/PMR estimation, and erasure handling). Any deviation from exact $0.500000$ on Level-2 \texttt{ZERO\_PHASE} fails closed.
+
+\section{Real-Hardware Offline Archive Results (Domain 1)}
+
+\subsection{CTTC USRP X310: LOCO Calibration, Beat Spur, and Saturation}
+Under \texttt{O-corrected} 9-fold cyclic LOCO ($2{,}124$ test pairs, $86.35\%$ effective coverage with \texttt{f708\_snr0} failing closed at $0.0\%$ coverage under the $\mathrm{PMR}\ge 12$ gate), primary Wilson holonomy $r$ achieves pooled $\text{SER}\ge 0.05$ AUROC $0.999171$ ($433$~MHz: $0.998660$, $708$~MHz: $0.997636$, $2450$~MHz: $1.000000$), FER AUROC $0.987188$, $5.80\times$ lower 10-bin ECE than \texttt{dd\_evm} ($0.017781$ vs.\ $0.103058$), and $3.72\times$ lower Brier score ($0.015909$ vs.\ $0.059167$). On the real within-capture \texttt{f708\_snr10} beat spur (fold~4, $n=236$), $r$ outperforms \texttt{dd\_evm} by $\mathbf{+33.42}$~\textbf{pp} on FER AUROC ($0.915398$ vs.\ $0.581153$) and $\mathbf{+19.37}$~\textbf{pp} on $\text{SER}\ge 0.05$ ($0.967506$ vs.\ $0.773799$), whereas 16-symbol \texttt{pilot\_r} sits at chance ($0.4919$ FER).
+
+\paragraph{Honest single-SNR calibration saturation finding.}
+Under cyclic single-capture calibration $\mathrm{calib}=(c+1)\bmod 9$, all 6 \texttt{snr0}/\texttt{snr10} captures trigger $236/236$ ($100\%$) while all 3 \texttt{snr20} captures trigger $0/236$ ($0\%$), saturating total reads at $k=1{,}416/2{,}124$ ($66.67\%$). All four matched-$k$ arms therefore coincide identically at pooled $\mathrm{SER}=0.134212$, $\mathrm{FER}=0.366290$ (vs.\ \texttt{NO\_READ} $\mathrm{SER}=0.173982$, $\mathrm{FER}=0.480697$), demonstrating why cross-SNR ranking must never be conflated with within-session calibrated trigger utility.
+
+\begin{table}[t]
+\centering
+\caption{Domain 1 \texttt{O-corrected} CTTC 9-fold cyclic LOCO ($2{,}124$ pairs) and Pluto Calibrated Stress ($2{,}040$ cols) summary.}
+\label{tab:cttc_pluto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Score & CTTC $\text{SER}\ge 0.05$ & CTTC FER & CTTC ECE & \texttt{f708\_snr10} FER & Pluto Stress $\text{SER}\ge 0.05$ & Pluto Stress ECE \\
+\midrule
+\textbf{\texttt{r} (\texttt{dd\_unit})} & \textbf{0.999171} & \textbf{0.987188} & \textbf{0.017781} & \textbf{0.915398} & \textbf{0.973132} & \textbf{0.002483} \\
+\texttt{r\_mag} & 0.999171 & 0.987186 & 0.017781 & 0.915398 & 0.973135 & 0.002714 \\
+\texttt{r\_phi} & 0.987575 & 0.976340 & 0.238613 & 0.815957 & 0.926291 & 0.010001 \\
+\texttt{b4\_r} & 0.993835 & 0.980438 & 0.166974 & 0.840167 & 0.926870 & 0.009065 \\
+\texttt{pilot\_r} & 0.982334 & 0.936998 & 0.048632 & 0.491865 & 0.941044 & 0.010428 \\
+\texttt{dd\_evm} (baseline) & 0.986271 & 0.983911 & 0.103058 & 0.581153 & 0.963726 & 0.012603 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{PlutoSDR Natural vs.\ Calibrated Stress and Matched-\texorpdfstring{$k$}{k} Significance Audit}
+Natural unmodified Pluto ($102$ batches / $2{,}040$ columns) has $0.00\%$ SER/FER, making $\text{SER}\ge 0.05$ and FER AUROCs strictly \texttt{NA} (separate top-25\% EVM diagnostic $=0.725489$). On Calibrated Stress ($102$ batches / $2{,}040$ columns, $100\%$ coverage, $\tau_{q80}=0.417719$), $r$ yields $\text{SER}\ge 0.05$ AUROC $0.973132$, FER AUROC $0.988115$, and $5.08\times$ lower ECE than \texttt{dd\_evm} ($0.002483$ vs.\ $0.012603$).
+
+Under exact per-batch matched-$k$ replay ($k=474/2{,}040=23.24\%$), \texttt{WILSON\_REPLAY} lowers pooled SER to $0.166814$ vs.\ \texttt{RANDOM\_WOR\_1024} $0.181838\;[0.179533, 0.184158]$ ($-1.5024$~pp, $\mathrm{std}=0.001141$), \texttt{FIXED\_FIRST\_K} $0.186799$ ($-1.9985$~pp), \texttt{NO\_READ} $0.200696$ ($-3.3882$~pp), and \texttt{HINDSIGHT} $0.144157$---capturing $59.93\%$ of hindsight SER gain (vs.\ $33.35\%$ for random WOR). Directly from archived WOR moments, $z=-13.163$ ($11.14\sigma$ below $q_{0.025}$), giving a distribution-free one-sided Cantelli bound $P(\mathrm{SER}_{\mathrm{WOR}}\le \mathrm{SER}_{\mathrm{WILSON}})\le (1+z^2)^{-1}=0.005738$ (parametric CLT $p=1.43\times 10^{-39}$; 1,024-draw MC floor $1/1025=9.76\times 10^{-4}$). Across the $10$ archived boundary 20-column batches (\texttt{5040..5140} and \texttt{6980..7080}), \texttt{WILSON\_REPLAY} outperforms \texttt{RANDOM\_WOR\_1024} in $10/10$ batches (mean $+1.601$~pp, 95\% CI $[+0.851,+2.351]$~pp; exact two-sided sign and Wilcoxon $p=0.001953$, paired $t_9=4.830, p=0.000934$) and \texttt{FIXED\_FIRST\_K} in $10/10$ batches ($+2.480$~pp, Wilcoxon $p=0.001953$).
+
+\paragraph{Honest SER-vs-FER triage trade-off and archive boundaries.}
+On the same $k=474$ reads, \texttt{WILSON\_REPLAY} exhibits higher binary FER ($0.757843$ vs.\ \texttt{RANDOM\_WOR\_1024} $0.727618$, $+3.02$~pp) and $y(\text{SER}\ge 0.05)$ ($0.629412$ vs.\ $0.595775$, $+3.36$~pp): top-risk tail triggering targets heavy $-2$~dB frames (maximizing symbol recovery while remaining above binary threshold after 2-copy MRC), whereas binary FER requires expected marginal-uplift targeting. Furthermore, because \texttt{stage21\_o\_results.json} serializes compact WOR moments and $10$ boundary batch rows rather than the full 1,024-draw vector and all 102 batch rows, exact raw-draw empirical rank counting and a full 102-cluster paired Wilcoxon test require local SDR re-execution or expanded archive serialization.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_cttc_pluto_hardware_replay.png}
+\caption{Domain 1 real-hardware offline replay: (A)~CTTC \texttt{f708\_snr10} beat-spur AUROC ($+33.42$~pp FER over \texttt{dd\_evm}); (B)~10-bin calibration ECE ($5.8\times$/$5.1\times$ lower than EVM); (C)~Pluto Stress matched-$k$ SER reduction ($-1.50$~pp vs.\ \texttt{RANDOM\_WOR\_1024}) alongside the transparent binary FER triage contrast.}
+\label{fig:replay}
+\end{figure}
+
+\subsection{Headline Contribution: Two-Level Anti-Shortcut Audit}
+Table~\ref{tab:antishortcut} and Figure~\ref{fig:antishortcut} show why Level-1 operator-entry testing alone is insufficient. Across all four corpus $\times$ target pairs, Level~1 passes identically ($0.500000/0.500000$ on \texttt{ZERO\_PHASE}, 95\% \texttt{RAND\_PHASE} CIs covering $0.50$, positive amplitude check $0.9632\text{--}0.9955$). However, passing raw $\sqrt{P}+0i$ through the full Section~8.2 receiver (Level~2) exposes two real receiver-level side-channels fail-closed: (i)~on CTTC, complex least-squares $y=hp+\mathrm{dc}_0$ fits nonzero $\operatorname{Im}(\widehat{\mathrm{dc}}_0)$ onto real $\sqrt{P}+0i$ and demeaned header correlation gating ($<0.35$) causes $39.03\%$ SNR-dependent erasures ($60.97\%$ coverage, FER AUROC $0.4662$); (ii)~on Pluto, 20-sps RRC envelope dips at Barker-26 reversals plus complex DC fitting shift \texttt{ZERO\_PHASE} strictly below $0.50$ ($0.4650\;[0.4392, 0.4919]$ for $\text{SER}\ge 0.05$; $0.4656\;[0.4340, 0.4972]$ for FER). Removing complex DC subtraction, amplitude-sensitive header gating, and non-unit CFO estimation restores CTTC Level-2 \texttt{ZERO\_PHASE} to exact $0.500000/0.500000$ at $100.0\%$ coverage. Digital $C_4$ equal-power twins ($59/59$ CTTC, $64/64$ Pluto) and 5-page jump stars ($29/29$, $32/32$) likewise pass all anti-shortcut gates ($100\%$ byte-identical twins, $0/N$ strict, exact $0.500000$ directional AUROC).
+
+\begin{table}[t]
+\centering
+\caption{Two-Level Anti-Shortcut Audit ($10{,}000$ whole-cluster bootstraps, tie-aware AUROC). Level~2 exposes genuine receiver-level amplitude-to-phase leakage fail-closed; phase-pure stripping restores CTTC to exact $0.500000$ ($100\%$ cov.).}
+\label{tab:antishortcut}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Corpus \& Target & L1 \texttt{ZERO\_PHASE} & L1 \texttt{RAND\_PHASE} (95\% CI) & L1 Amp Check & L2 Literal sec.\ 8.2 (95\% CI, Cov.) & L2 Phase-Pure \\
+\midrule
+CTTC $\text{SER}\ge 0.05$ (9 cl.) & 0.5000 / 0.5000 (PASS) & 0.4915 [0.4726, 0.5098] & 0.9955 & 0.5024 [0.4338, 0.5437], 61.0\% (FAIL) & \textbf{0.5000 / 0.5000} (100\%) \\
+CTTC FER (9 cl.) & 0.5000 / 0.5000 (PASS) & 0.5061 [0.4859, 0.5269] & 0.9801 & 0.4662 [0.4094, 0.5146], 61.0\% (FAIL) & \textbf{0.5000 / 0.5000} (100\%) \\
+Pluto $\text{SER}\ge 0.05$ (102 b.) & 0.5000 / 0.5000 (PASS) & 0.5016 [0.4771, 0.5264] & 0.9632 & 0.4650 [0.4392, 0.4919], 100\% (FAIL) & \emph{20-sps RRC envelope} \\
+Pluto FER (102 b.) & 0.5000 / 0.5000 (PASS) & 0.5000 [0.4746, 0.5246] & 0.9838 & 0.4656 [0.4340, 0.4972], 100\% (FAIL) & \emph{20-sps RRC envelope} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_level2_antishortcut_audit.png}
+\caption{Two-Level Anti-Shortcut Audit on Domain~1 real-hardware archives. Level~1 passes identically at $0.500$, whereas Level~2 catches receiver-level complex DC, header-gate erasure, and 20-sps RRC envelope side-channels fail-closed; phase-pure stripping restores CTTC to exact $0.500$ ($100\%$ coverage).}
+\label{fig:antishortcut}
+\end{figure}
+
+\subsection{Real USRP X310 LV5 Verification (R26, R27, R22)}
+Re-verifying Section~9.1--9.2 certificates and real USRP X310 tests (Figure~\ref{fig:lv5}):
+\begin{itemize}
+  \item \textbf{R26 Fr\'echet Bounds:} Bernstein--Hoeffding certificates ($N=2{,}703/8{,}689$ at $\alpha=1/40$, exact Fr\'echet McNemar minimums $1{,}005/3{,}339$; $N=3{,}630/11{,}746$ at $\alpha=1/600$, minimums $1{,}681/5{,}614$; infimum power $\ge 0.99926$) confirm $512$ roots is insufficient for R22. On real USRP X310 ($900$ pairs across $9$ captures), all $9/9$ captures satisfy $\Delta\le q_{\mathrm{emp}}\le Q_{\max}$ with pooled $\rho_{\mathrm{pair}}=+0.8289$ ($q_{\mathrm{emp}}=0.0844\in[0.0133, 0.8778]$, \texttt{ZERO\_PHASE} AUROC $=0.500000$).
+  \item \textbf{R27 Witness Identifiability \& Common-Fault Rejection:} Exact rational verification confirms $(307,333,333,627)/1600$ 2-witness non-identifiability (invariant over all 16 Boolean $F(W_1,W_2)$, $\max\mathrm{TV}=5.55\times 10^{-17}$) vs.\ 3-witness recovery ($B_L=357/32000\mapsto d=0.15$, $B_H=0\mapsto 0.50$), non-collinear Wilson loop $=1+1i$, and fail-closed rejection (\texttt{MODEL\_UNKNOWN}) of a 3-copy common-fault witness even at $100\%$ agreement (naive $\hat{d}=0.1485$ for true $d=0.50$). On real USRP X310 (\texttt{f2450\_snr20} vs.\ \texttt{f708\_snr10}, $n=2{,}400$/world), 2-witness tables are indistinguishable ($\chi^2=2.082, p=0.5557$; Fisher $p_{11}=0.3856$), whereas 3-witness tables separate cleanly ($\chi^2=18.102, p=0.0115$; $\hat{d}_L=0.1636$ vs.\ $\hat{d}_H=0.6386$). Weak-signal matched-SNR (\texttt{f2450\_snr10} vs.\ \texttt{f708\_snr10}) fails closed as \texttt{MODEL\_UNKNOWN}.
+  \item \textbf{R22 Within-Coherence-Time ($0.256$~ms) Sealed Reversal:} Under strict 2-bit \texttt{SealedMemoryChannel} ($160$ episodes, $35{,}840$ sealed bits, zero stale soft-sample reuse), real USRP X310 exhibits clean policy reversal: \texttt{f433\_snr0} reverses from \texttt{EARLY\_PILOT} at $d=0.00$ ($6.52\%$ vs.\ $11.00\%$, $+4.48$~pp) to \texttt{LATE\_PILOT} at $d=0.15$ ($12.58\%$ vs.\ $11.00\%$, $-1.58$~pp) and $d=0.50$ ($26.93\%$ vs.\ $11.00\%$, $-15.93$~pp); \texttt{f708\_snr10} reverses from \texttt{EARLY\_PILOT} at $d=0.00$ ($0.62\%$ vs.\ $0.73\%$, $+0.11$~pp) to \texttt{LATE\_PILOT} at $d=0.50$ ($26.00\%$ vs.\ $0.73\%$, $-25.27$~pp).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_usrp_lv5_early_late_and_r27.png}
+\caption{Domain 1 real Ettus USRP X310 LV5 verification: (A)~R22 within-coherence-time ($0.256$~ms) sealed-memory Early/Late reversal; (B)~R27 2-witness indistinguishability ($p=0.556$) vs.\ 3-witness separation ($p=0.0115$) and 100\%-agreement common-fault rejection; (C)~R26 Fr\'echet bounds satisfied on $9/9$ real captures ($\rho_{\mathrm{pair}}=+0.829$).}
+\label{fig:lv5}
+\end{figure}
+
+\section{Strictly Separated Synthetic Physical Operator Domain (Domain 2: Stage 20C)}
+Domain~2 (\texttt{EMFF\_STAGE20\_PAIR\_CPU\_V1}, $3{,}456$ roots, $0.0$ GPU CU, CPU FP64/complex128, $680.65$~s total wall time, single-thread latency $p_{50}=35.21$~ms/page, $p_{95}=40.28$~ms/page, $32.21$~MiB peak memory, verdict \texttt{C\_READY}) evaluates the standalone physical operator on a controlled synthetic $6\times 3$ $(g,\mathrm{SNR})$ grid ($g\in\{0,0.25,0.5,1,2,4\}$~rad, $\mathrm{SNR}\in\{0,10,20\}$~dB) across three panels (\texttt{C1}, \texttt{CAB}, \texttt{C2}; $54$ cell$\times$panel combinations, $64$ roots each). \textbf{Domain~2 is never conflated with Domain~1 hardware replay and does not constitute end-to-end hardware EM-Pairformer or LLM validation.}
+
+\begin{itemize}
+  \item \textbf{Honest $54/54$ exact \texttt{ceiling\_tie} vs.\ \texttt{SINGER} and \texttt{EDGE}:} \texttt{F/MF/EM2}, \texttt{F/MF/SINGER}, \texttt{F/MF/EDGE}, and known-window \texttt{K/MF/EM2} all attain $64/64$ on all $54/54$ cells and all $18/18$ \texttt{C2 CF} cells ($[0,0,0,64]$, McNemar $p=1.0$, \texttt{net\_diff = 0}). Zero superiority over \texttt{SINGER} or \texttt{EDGE} is claimed.
+  \item \textbf{Zero-leakage end-to-end controls:} \texttt{POWER0}, \texttt{POWERR}, and \texttt{NULL} yield strict $0/64$ across all $1{,}080$ checks ($64/64$ bit-identical twins everywhere); \texttt{F/MF/LOOP\_ONLY} formally abstains ($0/64$).
+  \item \textbf{Sharp cross-derotator and \texttt{B0\_phys} separation:} \texttt{RAW} collapses on \texttt{C2} at $g=4.0$~rad ($0/64$ at $0/10/20$~dB, exact two-sided McNemar $p=2^{-63}=1.084\times 10^{-19}$) due to linear $\pm g/4 = \pm 1.00\text{ rad} > \pi/4$ half-window phase bias, whereas \texttt{MF} holds mean \texttt{h0} phase error flat ($0.0038\text{--}0.0482$~rad). \texttt{LAG1} fails on all $36/36$ \texttt{C1}/\texttt{C2} cells ($0/64$), \texttt{Q4} collapses on all $12/12$ \texttt{C1}/\texttt{C2} $0$~dB cells ($0/64$, recovering $64/64$ at $10/20$~dB), and \texttt{B0\_phys} collapses on all $18/18$ $0$~dB cells and all $3/3$ \texttt{C2}, $g=4.0$~rad cells ($p=1.084\times 10^{-19}$).
+  \item \textbf{Mandatory negatives (Suites 1--4) and honest stress boundaries (Suite 5):} Suites 1--4, FP64/FP32 global-$U(1)$ invariance ($0$ branch flips, $Z_{\mathrm{f64}}$ diff $1.08\times 10^{-8}$), fixed-branch autograd ($64/64$ finite/nonzero), and the frozen 12-row BF16 host adapter ($0$ trainable parameters, \texttt{qop\_ortho} $=5.36\times 10^{-7}$, BF16 recovery error $1.18\times 10^{-3}$) all pass. Suite~5 honestly maps operating limits with no pass gate: \texttt{gap = 0,1} passes $64/64$ (vs.\ \texttt{B0\_phys} $0/64$), \texttt{single\_slot\_fading} ($\mathrm{amp}\in[0.25,0.60]$) yields \texttt{F/MF/EM2} $=0/64$ with $0$ false accepts (vs.\ \texttt{K/MF/EM2} $=64/64$), and the multiscale bank ($W\in\{256,384,512,768\}$) degrades from $42/49/36/58$ per $64$ (\texttt{half\_overlap}) to $20/20/15/20$ per $64$ (\texttt{nonoverlap}) while maintaining $0$ pair-$(2,3)$ false accepts throughout.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_stage20c_synthetic_phase_diagram.png}
+\caption{Domain 2 strictly separated synthetic physical operator domain (Stage 20C, $3{,}456$ roots, $0.0$ GPU CU): (Top)~\texttt{C2} strict joint pass heatmaps ($/64$) contrasting $54/54$ exact \texttt{ceiling\_tie} against \texttt{RAW}, \texttt{Q4}, \texttt{LAG1}, and \texttt{B0\_phys} collapses; (B)~linear $g/4$ \texttt{RAW} phase bias vs.\ flat \texttt{MF} error; (C)~Suite~5 honest stress limits with zero false accepts.}
+\label{fig:stage20c}
+\end{figure}
+
+\section{Discussion, Threat Model, and Explicit Non-Claims}
+Four methodological lessons govern physical-layer RF auditing: (1)~Level-2 raw-IQ anti-shortcut testing is mandatory whenever preprocessing sits upstream of phase operators; (2)~cluster-level resampling and within-capture calibration must accompany pooled ROC statistics; (3)~budgeted telemetry must match scoring objectives (monotone risk tail for continuous SER vs.\ marginal uplift for binary FER); and (4)~multi-witness state estimators require both independent failure-chain certification and conditional-independence testing to defeat $100\%$-agreement common-mode faults.
+
+\paragraph{Explicit Non-Claims.}
+Paper~B makes \emph{no} fresh shielded OTA bench claim, \emph{no} hardware end-to-end EM-Pairformer or LLM validation claim, \emph{no} superiority claim over \texttt{SINGER} or \texttt{EDGE}, \emph{no} fabricated energy or Joule claims (\texttt{ZERO\_FABRICATED\_JOULES = true}), and \emph{no} claim of a full 102-cluster paired test beyond the compact 10-batch boundary ledger and aggregate WOR moments archived in \texttt{stage21\_o\_results.json}.
+
+\begin{thebibliography}{4}
+\bibitem{cttc} CTTC Ettus USRP X310 QPSK Real-Hardware Capture Archive (433/708/2450~MHz). Zenodo Record 4895133, DOI: \texttt{10.5281/zenodo.4895133}.
+\bibitem{pluto} ADALM-PLUTO 850~MHz QPSK Hardware Link Archive (\texttt{QPSKlink.mat}). Mendeley Data, DOI: \texttt{10.17632/k72b4pnc5g.1}.
+\bibitem{ofdm} SDR OFDM Dataset v1 (manifest-verified, excluded from time-domain QPSK streams), commit \texttt{6f9821d6390d212884fea3d6621267ebe70c7246}.
+\bibitem{repo} Archived Verification Artifacts: \texttt{research/stage9a/inputs.json}, \texttt{research/stage21\_realrf\_archive/results/stage21\_o\_results.json}, and \texttt{research/stage20\_pairformer\_cpu/results/stage20c\_results.json}.
+\end{thebibliography}
+
+\end{document}
