@@ -1,0 +1,1 @@
+At T=2 there are 32 paths and eight uniform marginal raw triples. Nonlinear port resets exactly four independent fair bits and retains U. Among 128 possible affine output functions the best one-bit MAP error is 1/4. Among their 16,384 ordered pairs none exactly separates the latent bit. A retained full first triple does separate.
