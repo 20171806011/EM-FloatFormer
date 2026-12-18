@@ -1,0 +1,1 @@
+All 16 Boolean encoders fall in counts 2 constant, 4 coordinates, 2 parity and 8 signed point indicators. At p=1/4 the Pareto endpoints are (1/4,3/8) and (3/4,1/8); indicators have e=1/4 and resend entropy above 1/2.
