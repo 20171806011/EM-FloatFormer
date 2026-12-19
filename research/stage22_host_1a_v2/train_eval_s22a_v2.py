@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, OrderedDict, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import gc
 import hashlib
 import json
@@ -105,6 +105,10 @@ from research.stage22_host_1a.train_eval_s22a import (
 )
 
 from . import (
+    S22A_V2_1_CURRICULUM_MODES,
+    S22A_V2_1_DEFAULT_CURRICULUM,
+    S22A_V2_1_DOMAIN_PREFIX,
+    S22A_V2_1_OFF_AXIS_MAX_DEG,
     S22A_V2_ADAM_BETAS,
     S22A_V2_ADAM_EPS,
     S22A_V2_D0R_DIAG_STEP,
@@ -150,12 +154,16 @@ from . import (
     S22A_V2_WSD_TOTAL_STEPS,
 )
 from .data_s22a_v2 import (
+    DeltaDomain,
     S22AV2SumEvalItem,
     audit_b2_nondeg64_invariants,
     audit_s22a_s1_coverage,
     audit_s22a_v2_isolation,
     audit_s22a_v2_s2_balance,
     build_4view_sum_items_from_b2_roots,
+    build_a_s2_v2_1_dev_manifest,
+    build_s22a_v2_1_multisnr_offaxis_pools,
+    build_s22a_v2_1_val64_stress,
     build_s22a_v2_b2_nondeg64_panel,
     build_s22a_v2_d0r_manifest,
     build_s22a_v2_dev_gate64,
@@ -167,6 +175,15 @@ from .data_s22a_v2 import (
 )
 
 StageV2Name = Literal["a_s1", "a_d0r", "a_s2"]
+QGateMode = Literal["p0_act_compact", "c_qgate_unmasked", "legacy_masked", "no_gate_pure_attn"]
+CurriculumMode = Literal["v2_1_multisnr_offaxis", "v2_fixed10"]
+
+Q_GATE_MODE_FLAGS: dict[str, tuple[bool, bool]] = {
+    "p0_act_compact": (True, True),
+    "legacy_masked": (False, True),
+    "c_qgate_unmasked": (False, False),
+    "no_gate_pure_attn": (False, False),
+}
 
 FORBIDDEN_SUBTREE_TOKENS_V2: tuple[str, ...] = (
     "visual",
@@ -216,13 +233,66 @@ def rslora_scaling_v2(rank: int, *, alpha_base: float = S22A_V2_RSLORA_ALPHA_BAS
     return math.sqrt(ab) / math.sqrt(float(r))
 
 
-def validate_q_gate_flags(*, p0_act_active_q_only: bool, isolate_q_gate: bool) -> None:
-    """Enforce mutual exclusivity: `p0_act_active_q_only=True` cannot coexist with `isolate_q_gate=False`."""
-    if bool(p0_act_active_q_only) and (not bool(isolate_q_gate)):
+def resolve_q_gate_mode(
+    *,
+    q_gate_mode: QGateMode | None = None,
+    p0_act_active_q_only: bool | None = None,
+    isolate_q_gate: bool | None = None,
+) -> tuple[QGateMode, bool, bool]:
+    """Reconcile legacy `(p0_act_active_q_only, isolate_q_gate)` booleans with canonical 4-way `QGateMode`.
+
+    Canonical mapping (eliminating contradictory inverted boolean interpretations):
+      - `p0_act_compact`:     `p0_act_active_q_only=True,  isolate_q_gate=True`  (gate rows omitted from lora_B)
+      - `legacy_masked`:      `p0_act_active_q_only=False, isolate_q_gate=True`  (full lora_B with output mask)
+      - `c_qgate_unmasked`:   `p0_act_active_q_only=False, isolate_q_gate=False` (full q+gate LoRA unmasked)
+      - `no_gate_pure_attn`:  `p0_act_active_q_only=False, isolate_q_gate=False` (non-gated pure attention)
+    """
+    if q_gate_mode is not None:
+        if q_gate_mode not in Q_GATE_MODE_FLAGS:
+            raise ValueError(
+                f"Unknown q_gate_mode={q_gate_mode!r}; expected one of {tuple(Q_GATE_MODE_FLAGS.keys())}"
+            )
+        exp_p0, exp_iso = Q_GATE_MODE_FLAGS[q_gate_mode]
+        if p0_act_active_q_only is not None and bool(p0_act_active_q_only) != exp_p0:
+            raise ValueError(
+                f"Contradictory q_gate_mode={q_gate_mode!r} (expects p0_act_active_q_only={exp_p0}) "
+                f"vs explicit p0_act_active_q_only={p0_act_active_q_only}"
+            )
+        if isolate_q_gate is not None and bool(isolate_q_gate) != exp_iso:
+            raise ValueError(
+                f"Contradictory q_gate_mode={q_gate_mode!r} (expects isolate_q_gate={exp_iso}) "
+                f"vs explicit isolate_q_gate={isolate_q_gate}"
+            )
+        return q_gate_mode, exp_p0, exp_iso
+
+    eff_p0 = True if p0_act_active_q_only is None else bool(p0_act_active_q_only)
+    eff_iso = True if isolate_q_gate is None else bool(isolate_q_gate)
+    if eff_p0 and (not eff_iso):
         raise ValueError(
             "Mutually exclusive flags violated: p0_act_active_q_only=True requires isolate_q_gate=True "
-            "(P0_act omits the gate rows from lora_B_q, so it cannot coexist with isolate_q_gate=False)"
+            "(canonical q_gate_mode='p0_act_compact' omits gate rows from lora_B_q, so it cannot coexist "
+            "with isolate_q_gate=False; use q_gate_mode='c_qgate_unmasked' for unmasked full q+gate LoRA)"
         )
+    if eff_p0 and eff_iso:
+        return "p0_act_compact", True, True
+    if (not eff_p0) and eff_iso:
+        return "legacy_masked", False, True
+    return "c_qgate_unmasked", False, False
+
+
+def validate_q_gate_flags(
+    *,
+    p0_act_active_q_only: bool,
+    isolate_q_gate: bool,
+    q_gate_mode: QGateMode | None = None,
+) -> QGateMode:
+    """Validate `(p0_act_active_q_only, isolate_q_gate)` and return canonical `QGateMode`."""
+    resolved_mode, _, _ = resolve_q_gate_mode(
+        q_gate_mode=q_gate_mode,
+        p0_act_active_q_only=p0_act_active_q_only,
+        isolate_q_gate=isolate_q_gate,
+    )
+    return resolved_mode
 
 
 class P0ActLoRALinear(nn.Module):
@@ -370,12 +440,19 @@ def inject_s22a_v2_lora(
     rank: int = S22A_V2_LORA_RANK,
     alpha_base: float = S22A_V2_RSLORA_ALPHA_BASE,
     use_rslora: bool = True,
-    p0_act_active_q_only: bool = True,
-    isolate_q_gate: bool = True,
+    p0_act_active_q_only: bool | None = None,
+    isolate_q_gate: bool | None = None,
+    q_gate_mode: QGateMode | None = None,
     allowed_layer_indices: Sequence[int] | None = None,
 ) -> dict[str, Any]:
-    """Inject Stack v2 FP32 LoRA (`P0_act` active-only `lora_B_q` or full `q_gate=False`) with fixed rsLoRA."""
-    validate_q_gate_flags(p0_act_active_q_only=p0_act_active_q_only, isolate_q_gate=isolate_q_gate)
+    """Inject Stack v2 FP32 LoRA (`p0_act_compact`, `legacy_masked`, `c_qgate_unmasked`, or `no_gate_pure_attn`)."""
+    resolved_q_mode, eff_p0_act, eff_iso_q = resolve_q_gate_mode(
+        q_gate_mode=q_gate_mode,
+        p0_act_active_q_only=p0_act_active_q_only,
+        isolate_q_gate=isolate_q_gate,
+    )
+    p0_act_active_q_only = eff_p0_act
+    isolate_q_gate = eff_iso_q
     eff_scaling = rslora_scaling_v2(rank, alpha_base=alpha_base) if use_rslora else (float(alpha_base) / float(rank))
 
     for p in model.parameters():
@@ -483,7 +560,7 @@ def inject_s22a_v2_lora(
             )
             mod_counter += 1
 
-    return audit_s22a_v2_lora_whitelist(
+    res = audit_s22a_v2_lora_whitelist(
         model,
         allowed_layer_indices=layer_whitelist,
         injected_records=injected_records,
@@ -494,6 +571,8 @@ def inject_s22a_v2_lora(
         expected_scaling=eff_scaling,
         is_qwen35_4b=(n_layers == 32),
     )
+    res["q_gate_mode"] = resolved_q_mode
+    return res
 
 
 def audit_s22a_v2_lora_whitelist(
@@ -598,11 +677,16 @@ class S22AV2TrainConfig:
     rslora_alpha_base: float = S22A_V2_RSLORA_ALPHA_BASE
     p0_act_active_q_only: bool = True
     isolate_q_gate: bool = True
+    q_gate_mode: QGateMode | None = None
     micro_batch_size: int = 4
     ckpt_every: int = 32
     cos_ab_every: int = 16
     layer_grad_every: int = 8
     fused_adamw: bool | None = None
+    curriculum_mode: CurriculumMode = S22A_V2_1_DEFAULT_CURRICULUM
+    delta_domain: DeltaDomain = "fin4"
+    off_axis_max_deg: float = S22A_V2_1_OFF_AXIS_MAX_DEG
+    suffix_version: str | None = None
 
     def __post_init__(self) -> None:
         if self.teacher_forcing is not True:
@@ -617,10 +701,21 @@ class S22AV2TrainConfig:
             raise ValueError("Stack v2 LOCKED RULE violation: enable_thinking MUST be False")
         if self.d0r_weights_migrated is not False:
             raise ValueError("Stack v2 ISOLATION violation: A-D0R weights MUST NEVER migrate to A-S2")
-        validate_q_gate_flags(
+        resolved_mode = validate_q_gate_flags(
             p0_act_active_q_only=self.p0_act_active_q_only,
             isolate_q_gate=self.isolate_q_gate,
+            q_gate_mode=self.q_gate_mode,
         )
+        if self.q_gate_mode is None:
+            object.__setattr__(self, "q_gate_mode", resolved_mode)
+        if self.curriculum_mode not in S22A_V2_1_CURRICULUM_MODES:
+            raise ValueError(
+                f"Unknown curriculum_mode={self.curriculum_mode!r}; expected one of {S22A_V2_1_CURRICULUM_MODES}"
+            )
+        if self.delta_domain not in ("fin4", "binary"):
+            raise ValueError(f"Unknown delta_domain={self.delta_domain!r}; expected 'fin4' or 'binary'")
+        if not (0.0 <= float(self.off_axis_max_deg) <= 38.0):
+            raise ValueError(f"off_axis_max_deg must be in [0, 38], got {self.off_axis_max_deg}")
         get_w2_for_stage(self.stage_name)
         if float(self.tau_flow) <= 0.0:
             raise ValueError(f"tau_flow must be > 0, got {self.tau_flow}")
@@ -672,10 +767,15 @@ class S22AV2TrainConfig:
             "rslora_alpha_base": self.rslora_alpha_base,
             "p0_act_active_q_only": self.p0_act_active_q_only,
             "isolate_q_gate": self.isolate_q_gate,
+            "q_gate_mode": self.q_gate_mode,
             "micro_batch_size": self.micro_batch_size,
             "ckpt_every": self.ckpt_every,
             "cos_ab_every": self.cos_ab_every,
             "layer_grad_every": self.layer_grad_every,
+            "curriculum_mode": self.curriculum_mode,
+            "delta_domain": self.delta_domain,
+            "off_axis_max_deg": self.off_axis_max_deg,
+            "suffix_version": self.suffix_version,
         }
 
 
@@ -1078,12 +1178,56 @@ def cap_and_sum_flow_grads(
 # 4. Right-Padded `B=4` Micro-Batched TF Forward, Loss & `cos(g_a, g_b)`
 # ---------------------------------------------------------------------------
 
+def _resolve_codec_and_suffix_v2(
+    codec_name: str = "base352",
+    suffix_version: str | None = None,
+) -> tuple[str, str]:
+    """Canonicalize `(codec_name, suffix_version)` (`SUFFIX-V1` for `base352`, `CANON-v1` for V2 compact codecs)."""
+    from research.stage22_codecs_v2.codecs_signed_s22r2 import (
+        default_suffix_for_codec,
+        resolve_canonical_codec_name,
+        resolve_canonical_suffix_id,
+    )
+
+    cname = resolve_canonical_codec_name(codec_name or "base352", domain="runtime")
+    if suffix_version is None or not str(suffix_version).strip():
+        suf = default_suffix_for_codec(cname, domain="runtime")
+    else:
+        suf = resolve_canonical_suffix_id(suffix_version, domain="runtime")
+    return cname, suf
+
+
+def _with_suffix_version(query: S20QuerySpec, suffix_version: str) -> S20QuerySpec:
+    """Return `query` rendered with canonical `suffix_version` (`V1` immutable or `CANON-v1` zero-splice)."""
+    from research.stage22_codecs_v2 import S22V2_SUFFIX_CANON_SPEC_ID, S22V2_SUFFIX_V1_SPEC_ID
+    from research.stage22_codecs_v2.codecs_signed_s22r2 import (
+        format_s22a_user_suffix_canon_v1,
+        resolve_canonical_suffix_id,
+    )
+
+    eff_suf = resolve_canonical_suffix_id(suffix_version, domain="runtime")
+    if eff_suf == S22V2_SUFFIX_V1_SPEC_ID:
+        return query
+    assert eff_suf == S22V2_SUFFIX_CANON_SPEC_ID
+    is_sealed = query.user_suffix.startswith("\n</iq_signal>\nRegistry:")
+    canon_suf = format_s22a_user_suffix_canon_v1(
+        is_sealed=is_sealed,
+        alias_to_slot=dict(query.alias_to_slot),
+        expr=query.expr,
+        opts_line=query.opts_line,
+        spec_id=S22V2_SUFFIX_CANON_SPEC_ID,
+    )
+    if canon_suf == query.user_suffix:
+        return query
+    return replace(query, user_suffix=canon_suf)
+
+
 def _render_signal_table_for_codec_v2(
     state: QuantizedOperatorState,
     codec_name: str = "base352",
 ) -> str:
     """Render canonical state using validated signed-decimal codec (`base352` default)."""
-    cname = str(codec_name or "base352").strip()
+    cname, _ = _resolve_codec_and_suffix_v2(codec_name)
     if cname == "base352":
         return render_s20_struct_table(state)
     from research.stage22_codecs_v2.codecs_signed_s22r2 import get_signed_codec
@@ -1095,8 +1239,15 @@ def _render_signal_table_for_codec_v2(
 class _S22AV2CodecParentLRU:
     """Codec-aware bounded parent LRU verifying bit-exact immutability on eviction & clear."""
 
-    def __init__(self, max_entries: int = 8, *, codec_name: str = "base352") -> None:
-        self._codec_name = str(codec_name or "base352").strip()
+    def __init__(
+        self,
+        max_entries: int = 8,
+        *,
+        codec_name: str = "base352",
+        use_prefix_cache: bool = True,
+    ) -> None:
+        self._codec_name, _ = _resolve_codec_and_suffix_v2(codec_name)
+        self._use_prefix_cache = bool(use_prefix_cache)
         self._max = max(1, int(max_entries))
         self._cache: OrderedDict[tuple[str, str, str], PrefilledParentRecord] = OrderedDict()
         self.prefills: int = 0
@@ -1112,12 +1263,12 @@ class _S22AV2CodecParentLRU:
         page_hash: str,
     ) -> PrefilledParentRecord:
         key = (state.state_sha256, str(gate_mode), self._codec_name)
-        if key in self._cache:
+        if self._use_prefix_cache and key in self._cache:
             self._cache.move_to_end(key)
             self.hits += 1
             return self._cache[key]
         verify_lossless_24_to_307(state)
-        placeholder_suf = "\n</iq_signal>\nBindings: Cedar=S0\nTask: JUMP\nA=CLEAN\nReply:"
+        placeholder_suf = "\n</iq_signal>\nBindings: Cedar = S0\nTask: JUMP\nA=CLEAN\nReply:"
         tbl = _render_signal_table_for_codec_v2(state, self._codec_name)
         p_ids, sig_ids, _ = render_s20_chat_segments(
             bundle.tokenizer, user_suffix=placeholder_suf, signal_text=tbl
@@ -1134,10 +1285,11 @@ class _S22AV2CodecParentLRU:
             gate_mode=gate_mode,
         )
         self.prefills += 1
-        self._cache[key] = parent
-        while len(self._cache) > self._max:
-            _, evicted = self._cache.popitem(last=False)
-            self.all_intact = self.all_intact and verify_parent_intact(evicted)
+        if self._use_prefix_cache:
+            self._cache[key] = parent
+            while len(self._cache) > self._max:
+                _, evicted = self._cache.popitem(last=False)
+                self.all_intact = self.all_intact and verify_parent_intact(evicted)
         return parent
 
     def verify_and_clear(self) -> bool:
@@ -1161,11 +1313,15 @@ def build_s22a_v2_tf_view(
     mode: S20Mode = "full",
     state_cache: dict[tuple[int, str], tuple[QuantizedOperatorState, str]] | None = None,
     codec_name: str = "base352",
+    suffix_version: str | None = None,
 ) -> S22ATFViewSpec:
-    cname = str(codec_name or "base352").strip()
-    if cname == "base352":
+    from research.stage22_codecs_v2 import S22V2_SUFFIX_V1_SPEC_ID
+
+    cname, eff_suf = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    eff_query = _with_suffix_version(query, eff_suf)
+    if cname == "base352" and eff_suf == S22V2_SUFFIX_V1_SPEC_ID:
         base_v = build_s22a_tf_view(
-            tokenizer, page=page, query=query, flow_name=flow_name,
+            tokenizer, page=page, query=eff_query, flow_name=flow_name,
             eos_id=eos_id, mode=mode, state_cache=state_cache,
         )
     else:
@@ -1181,10 +1337,10 @@ def build_s22a_v2_tf_view(
             if state_cache is not None:
                 state_cache[ckey] = (st, tbl)
         p_ids, sig_ids, s_ids = render_s20_chat_segments(
-            tokenizer, user_suffix=query.user_suffix, signal_text=tbl
+            tokenizer, user_suffix=eff_query.user_suffix, signal_text=tbl
         )
         assert sig_ids is not None
-        target_ids, base_w = encode_s22a_gold_target(tokenizer, query, eos_id=eos_id)
+        target_ids, base_w = encode_s22a_gold_target(tokenizer, eff_query, eos_id=eos_id)
         base_v = S22ATFViewSpec(
             p_ids=tuple(p_ids),
             sig_ids=tuple(sig_ids),
@@ -1192,12 +1348,12 @@ def build_s22a_v2_tf_view(
             target_ids=target_ids,
             gold_prefix_ids=target_ids[:-1],
             weights=base_w,
-            task_type=query.task_type,
+            task_type=eff_query.task_type,
             flow_name=str(flow_name),
-            query_id=query.query_id,
+            query_id=eff_query.query_id,
             state_sha256=st.state_sha256,
         )
-    eff_w = tuple(float(x) for x in w10_weights) if query.task_type == "SUM" else get_w2_for_stage(stage_name)
+    eff_w = tuple(float(x) for x in w10_weights) if eff_query.task_type == "SUM" else get_w2_for_stage(stage_name)
     return S22ATFViewSpec(
         p_ids=base_v.p_ids,
         sig_ids=base_v.sig_ids,
@@ -1393,12 +1549,16 @@ def run_s22a_v2_tf_train_step(
     view_cache: dict[str, tuple[S22ATFViewSpec, S22ATFViewSpec]] | None = None,
     fail_on_nonfinite: bool = True,
     codec_name: str = "base352",
+    suffix_version: str | None = None,
 ) -> dict[str, Any]:
     """Execute ONE Stack v2 Pure-TF optimizer step with per-task L2 cap, dynamic EMA W_10^addr,
     WSD-512/PlatCos, `B=4` right-padded micro-batching, `per_view_ce`, and `cos(g_a, g_b)` telemetry.
     """
     if not pair_batch:
         raise ValueError("pair_batch must be non-empty")
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(
+        codec_name, suffix_version if suffix_version is not None else cfg.suffix_version
+    )
     lr = wsd.lr_at(step_1based, weighter=weighter)
     for pg in optimizer.param_groups:
         pg["lr"] = lr
@@ -1438,12 +1598,12 @@ def run_s22a_v2_tf_train_step(
                 va = build_s22a_v2_tf_view(
                     bundle.tokenizer, page=pr.page_a, query=pr.query_a, flow_name=pr.flow_name,
                     eos_id=eos_id, stage_name=cfg.stage_name, w10_weights=w10_now, mode="full",
-                    state_cache=st_local_cache, codec_name=codec_name,
+                    state_cache=st_local_cache, codec_name=eff_codec, suffix_version=eff_suffix,
                 )
                 vb = build_s22a_v2_tf_view(
                     bundle.tokenizer, page=pr.page_b, query=pr.query_b, flow_name=pr.flow_name,
                     eos_id=eos_id, stage_name=cfg.stage_name, w10_weights=w10_now, mode="full",
-                    state_cache=st_local_cache, codec_name=codec_name,
+                    state_cache=st_local_cache, codec_name=eff_codec, suffix_version=eff_suffix,
                 )
                 if view_cache is not None:
                     view_cache[pr.root_id] = (va, vb)
@@ -1787,18 +1947,25 @@ def evaluate_s22a_v2_5replay_clamp(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     mode: S20Mode = "full",
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     """Run exact 5-replay diagnostic clamp on SUM queries:
     `(1) all_free`, `(2) clamp_A`, `(3) free_A_clamp_B`, `(4) clamp_AB`,
     `(5) legal_wrong_A` (with recomputed `truth_cf = a_cf|b_gold|s_cf|r_cf|L_cf`!).
     """
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
     sym_map = resolve_single_token_map(bundle.tokenizer, ["0", "1", "2", "3", "|", "A", "B", "C", "D"])
     digit_ids = [sym_map[d] for d in "0123"]
     id_to_digit = {sym_map[d]: int(d) for d in "0123"}
     pipe_id = sym_map["|"]
 
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     st_cache: dict[tuple[int, str], tuple[QuantizedOperatorState, str]] = {}
     n = len(sum_items)
 
@@ -1811,9 +1978,10 @@ def evaluate_s22a_v2_5replay_clamp(
     records: list[dict[str, Any]] = []
 
     try:
-        for pg, q in sum_items:
-            if q.task_type != "SUM":
-                raise ValueError(f"5-replay clamp expects SUM queries, got {q.task_type}")
+        for pg, q_raw in sum_items:
+            if q_raw.task_type != "SUM":
+                raise ValueError(f"5-replay clamp expects SUM queries, got {q_raw.task_type}")
+            q = _with_suffix_version(q_raw, eff_suffix)
             st = extract_s20_operator_state(pg, mode=mode)
             st_c, _, _ = canonicalize_state_and_aliases(st)
             parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(pg))
@@ -1869,6 +2037,7 @@ def evaluate_s22a_v2_5replay_clamp(
             tf_v = build_s22a_v2_tf_view(
                 bundle.tokenizer, page=pg, query=q, flow_name="diag5", eos_id=eos_id,
                 stage_name="a_s2", w10_weights=W_10_SUM_FRAME, mode=mode, state_cache=st_cache,
+                codec_name=eff_codec, suffix_version=eff_suffix,
             )
             tf_logits = forward_s22a_v2_tf_logits_batched(bundle, [tf_v], gate_mode=gate_mode, micro_batch_size=1)[0]
             nll_a_list.append(_nll_legal_decomp(tf_logits[0], gold_id=gold_ids[0], legal_ids=digit_ids))
@@ -1975,15 +2144,17 @@ def evaluate_s22a_v2_per_view_ce(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     micro_batch_size: int = 4,
     codec_name: str = "base352",
+    suffix_version: str | None = None,
 ) -> dict[str, Any]:
     """Compute per-view TF CE, exact accuracy, and raw per-root x view 0/1 records across `{CLEAN, T1, T2, T12}`."""
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
     st_cache: dict[tuple[int, str], tuple[QuantizedOperatorState, str]] = {}
     views = [
         build_s22a_v2_tf_view(
             bundle.tokenizer, page=it.page, query=it.query, flow_name=f"view_{it.view_op}",
             eos_id=eos_id, stage_name="a_s2", w10_weights=W_10_SUM_FRAME, mode="full",
-            state_cache=st_cache, codec_name=codec_name,
+            state_cache=st_cache, codec_name=eff_codec, suffix_version=eff_suffix,
         )
         for it in items
     ]
@@ -2492,14 +2663,21 @@ def save_verified_v2_checkpoint(
     history: Sequence[dict[str, Any]] = (),
     source_checkpoint_sha256: str | None = None,
     codec_name: str = "base352",
+    suffix_version: str | None = None,
 ) -> str:
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(
+        codec_name, suffix_version if suffix_version is not None else cfg.suffix_version
+    )
     snap = snapshot_s22a_v2_lora_weights(model)
     sha = hash_lora_snapshot(snap)
     payload: dict[str, Any] = {
         "spec_id": S22A_V2_SPEC_ID,
         "domain_prefix": S22A_V2_DOMAIN_PREFIX,
         "stage": str(stage),
-        "codec_name": str(codec_name),
+        "codec_name": eff_codec,
+        "suffix_version": eff_suffix,
+        "curriculum_mode": str(cfg.curriculum_mode),
+        "q_gate_mode": str(cfg.q_gate_mode),
         "step": int(step),
         "total_steps": int(total_steps),
         "is_mock": bool(is_mock),
@@ -2544,16 +2722,19 @@ def load_verified_v2_checkpoint(
     if bool(ckpt.get("is_mock")) != bool(expect_mock):
         raise RuntimeError(f"Checkpoint mock/real mismatch in {path.name}")
     if expected_codec_name is not None:
+        exp_codec, _ = _resolve_codec_and_suffix_v2(expected_codec_name)
         actual_codec = ckpt.get("codec_name")
         if actual_codec is None:
-            if not expect_mock or str(expected_codec_name) != "base352":
+            if not expect_mock or exp_codec != "base352":
                 raise RuntimeError(
-                    f"Checkpoint missing codec_name metadata in {path.name} (expected {expected_codec_name!r})"
+                    f"Checkpoint missing codec_name metadata in {path.name} (expected {exp_codec!r})"
                 )
-        elif str(actual_codec) != str(expected_codec_name):
-            raise RuntimeError(
-                f"Checkpoint codec_name mismatch in {path.name}: expected {expected_codec_name!r}, got {actual_codec!r}"
-            )
+        else:
+            norm_actual, _ = _resolve_codec_and_suffix_v2(str(actual_codec))
+            if norm_actual != exp_codec:
+                raise RuntimeError(
+                    f"Checkpoint codec_name mismatch in {path.name}: expected {exp_codec!r}, got {norm_actual!r}"
+                )
     if expected_config_fingerprint is not None and str(ckpt.get("config_fingerprint")) != str(expected_config_fingerprint):
         raise RuntimeError(f"Resume config fingerprint mismatch in {path.name}")
     lora_state = ckpt.get("lora_state")
@@ -2584,17 +2765,25 @@ def evaluate_s22a_v2_sum_field_diagnostics(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     mode: S20Mode = "full",
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     """Evaluate free-run `FREE_10ID_exact` + separated gold-prefix conditional field diagnostics and `u>v` `ERR_A`."""
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     st_cache: dict[tuple[int, str], tuple[QuantizedOperatorState, str]] = {}
     n = len(sum_items)
     free_exact = fmt_exact = a_ex = b_ex = s_ex = r_ex = l_ex = p_ex = e_ex = 0
     u_gt_v_a_ok: list[int] = []
     records: list[dict[str, Any]] = []
     try:
-        for pg, q in sum_items:
+        for pg, q_raw in sum_items:
+            q = _with_suffix_version(q_raw, eff_suffix)
             st_c, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(pg, mode=mode))
             parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(pg))
             fr = _eval_free_run_query(bundle, parent, q)
@@ -2605,7 +2794,7 @@ def evaluate_s22a_v2_sum_field_diagnostics(
             tf_v = build_s22a_v2_tf_view(
                 bundle.tokenizer, page=pg, query=q, flow_name="diag_sum", eos_id=eos_id,
                 stage_name="a_s2", w10_weights=W_10_SUM_FRAME, mode=mode, state_cache=st_cache,
-                codec_name=codec_name,
+                codec_name=eff_codec, suffix_version=eff_suffix,
             )
             tf_lg = forward_s22a_v2_tf_logits_batched(bundle, [tf_v], gate_mode=gate_mode, micro_batch_size=1)[0]
             preds = [int(x) for x in torch.argmax(tf_lg, dim=-1).tolist()]
@@ -2669,9 +2858,16 @@ def evaluate_s22a_v2_main_panels(
     mode: S20Mode = "full",
     include_cf64: bool = True,
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     """Evaluate `B1, B_ABST, B2` (`B2-jump`, `B2_comp_strict_roots`), `CF64`, and field diagnostics."""
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     ctrl_ok = True
 
     def _run(pages_d: dict[str, np.ndarray], queries_d: dict[str, Sequence[S20QuerySpec]]) -> tuple[bool, dict[str, list[dict[str, Any]]], dict[str, PrefilledParentRecord]]:
@@ -2688,7 +2884,8 @@ def evaluate_s22a_v2_main_panels(
             parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(pg))
             parents[ptag] = parent
             rlist = []
-            for q in qs:
+            for q_raw in qs:
+                q = _with_suffix_version(q_raw, eff_suffix)
                 res = _eval_free_run_query(bundle, parent, q)
                 if not res["strict_correct"]:
                     all_ok = False
@@ -2752,13 +2949,14 @@ def evaluate_s22a_v2_main_panels(
                     pg = r.pages_by_tag["CLEAN"] if cfq.page_tag == "CLEAN" else r.cf_pages_by_tag[cfq.page_tag]
                     st_cf, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(pg, mode=mode))
                     p_cf = lru.get_or_prefill(bundle, st_cf, gate_mode=gate_mode, page_hash=page_sha256(pg))
-                    cf_r_ok = cf_r_ok and bool(_eval_free_run_query(bundle, p_cf, cfq)["strict_correct"])
+                    cf_r_ok = cf_r_ok and bool(_eval_free_run_query(bundle, p_cf, _with_suffix_version(cfq, eff_suffix))["strict_correct"])
                 cf_ok_l.append(cf_r_ok)
     finally:
         cache_intact = lru.verify_and_clear()
 
     field_diag = evaluate_s22a_v2_sum_field_diagnostics(
-        bundle, b2_sum_items, gate_mode=gate_mode, mode=mode, codec_name=codec_name
+        bundle, b2_sum_items, gate_mode=gate_mode, mode=mode,
+        codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache,
     )
     return {
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
@@ -2791,8 +2989,11 @@ def evaluate_s22a_v2_independent_t12(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     mode: S20Mode = "full",
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     """Build and free-run evaluate an independent `T12` set from `B2` roots (never aliases `CF64`)."""
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
     eval_4view, _ = build_4view_sum_items_from_b2_roots(b2_roots, split=split, verify_oracles=True)
     t12_all = [it for it in eval_4view if it.view_op == "T12" and not it.is_forced_b2_stratum]
     if one_per_root:
@@ -2810,7 +3011,11 @@ def evaluate_s22a_v2_independent_t12(
     else:
         t12_items = t12_all[: max(0, int(max_items))]
 
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     records: list[dict[str, Any]] = []
     strict_cnt = 0
     cf64_shift_match_count = 0
@@ -2818,7 +3023,7 @@ def evaluate_s22a_v2_independent_t12(
         for it in t12_items:
             st_c, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(it.page, mode=mode))
             parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(it.page))
-            res = _eval_free_run_query(bundle, parent, it.query)
+            res = _eval_free_run_query(bundle, parent, _with_suffix_version(it.query, eff_suffix))
             ok_strict = int(bool(res["strict_correct"]))
             strict_cnt += ok_strict
             sf = res.get("sum_fields") or {}
@@ -2883,6 +3088,63 @@ def _summarize_control_panel_hits(ev: dict[str, Any], *, count_key: str) -> dict
 
 
 @torch.no_grad()
+def evaluate_s22a_v2_1_val64_stress(
+    bundle: S20HostBundle,
+    val64_stress: dict[str, Any],
+    *,
+    gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
+    mode: S20Mode = "full",
+    codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
+) -> dict[str, Any]:
+    """Evaluate `a_s2_val64_stress` (0/5/10-offaxis/20 dB) reporting overall & per-slice `B2_comp_strict_roots`."""
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
+    slice_map: dict[str, str] = dict(val64_stress.get("slice_by_root_id", {}))
+    per_slice: dict[str, dict[str, int]] = defaultdict(lambda: {"n_roots": 0, "comp_strict_roots": 0})
+    total_roots = 0
+    total_comp_strict = 0
+    try:
+        for r in val64_stress["B2"]:
+            pg = r.pages_by_tag["CLEAN"]
+            st_c, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(pg, mode=mode))
+            parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(pg))
+            q_c1 = _with_suffix_version(r.queries_by_page["CLEAN"][1], eff_suffix)
+            q_c2 = _with_suffix_version(r.queries_by_page["CLEAN"][2], eff_suffix)
+            r1 = _eval_free_run_query(bundle, parent, q_c1)
+            r2 = _eval_free_run_query(bundle, parent, q_c2)
+            ok = int(bool(r1["strict_correct"]) and bool(r2["strict_correct"]))
+            sname = slice_map.get(r.root_id, "unknown")
+            per_slice[sname]["n_roots"] += 1
+            per_slice[sname]["comp_strict_roots"] += ok
+            total_roots += 1
+            total_comp_strict += ok
+    finally:
+        cache_intact = lru.verify_and_clear()
+    hol_smoke = per_slice.get("hol_a_10db_33p54deg_hetero", {"n_roots": 0, "comp_strict_roots": 0})
+    gate_min_total = int(math.ceil(0.90625 * total_roots)) if total_roots >= 64 else total_roots
+    gate_min_hol = int(math.ceil(0.875 * hol_smoke["n_roots"])) if hol_smoke["n_roots"] >= 16 else hol_smoke["n_roots"]
+    return {
+        "panel": "A_S2_VAL64_STRESS",
+        "split": str(val64_stress.get("split", "a_s2_val64_stress")),
+        "n_roots": total_roots,
+        "comp_strict_roots": total_comp_strict,
+        S22A_V2_OFFICIAL_ROOT_GATE_METRIC: total_comp_strict,
+        "per_slice": {k: dict(v) for k, v in sorted(per_slice.items())},
+        "gate_thresholds": {"total_min": gate_min_total, "hol_a_smoke_min": gate_min_hol},
+        "passed_stress_gate": bool(
+            total_comp_strict >= gate_min_total and hol_smoke["comp_strict_roots"] >= gate_min_hol
+        ),
+        "cache_intact_all": cache_intact,
+    }
+
+
+@torch.no_grad()
 def evaluate_s22a_v2_b2_nondeg64(
     bundle: S20HostBundle,
     roots: Sequence[S22AB2NonDegRoot],
@@ -2890,15 +3152,22 @@ def evaluate_s22a_v2_b2_nondeg64(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     mode: S20Mode = "full",
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     root_strict = 0
     try:
         for r in roots:
             st_c, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(r.page, mode=mode))
             parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(r.page))
-            r1 = _eval_free_run_query(bundle, parent, r.queries[0])
-            r2 = _eval_free_run_query(bundle, parent, r.queries[1])
+            r1 = _eval_free_run_query(bundle, parent, _with_suffix_version(r.queries[0], eff_suffix))
+            r2 = _eval_free_run_query(bundle, parent, _with_suffix_version(r.queries[1], eff_suffix))
             root_strict += int(bool(r1["strict_correct"]) and bool(r2["strict_correct"]))
     finally:
         cache_intact = lru.verify_and_clear()
@@ -2918,13 +3187,22 @@ def _evaluate_s22a_v2_pair_metrics(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     mode: S20Mode = "full",
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     """Codec-aware paired anti-shortcut evaluator matching `evaluate_s22a_pair_metrics`."""
-    if str(codec_name or "base352").strip() == "base352":
+    from research.stage22_codecs_v2 import S22V2_SUFFIX_V1_SPEC_ID
+
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    if eff_codec == "base352" and eff_suffix == S22V2_SUFFIX_V1_SPEC_ID and use_prefix_cache:
         from research.stage22_host_1a.train_eval_s22a import evaluate_s22a_pair_metrics
 
         return evaluate_s22a_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode=mode)
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     n = len(pair_roots)
     strict_pair = side0_ok = side1_ok = 0
     n_diff = diff_flips = 0
@@ -2938,8 +3216,10 @@ def _evaluate_s22a_v2_pair_metrics(
             stb, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(pr.page_b, mode=mode))
             pa = lru.get_or_prefill(bundle, sta, gate_mode=gate_mode, page_hash=page_sha256(pr.page_a))
             pb = lru.get_or_prefill(bundle, stb, gate_mode=gate_mode, page_hash=page_sha256(pr.page_b))
-            ra = _eval_free_run_query(bundle, pa, pr.query_a)
-            rb = _eval_free_run_query(bundle, pb, pr.query_b)
+            qa = _with_suffix_version(pr.query_a, eff_suffix)
+            qb = _with_suffix_version(pr.query_b, eff_suffix)
+            ra = _eval_free_run_query(bundle, pa, qa)
+            rb = _eval_free_run_query(bundle, pb, qb)
             orig_preds.append((pr, ra))
             if mode in ("power_68", "null_68", "text_struct"):
                 if pa.cache_sha256 != pb.cache_sha256 or ra["raw_gen_ids"] != rb["raw_gen_ids"]:
@@ -2996,16 +3276,23 @@ def run_s22a_v2_anti_shortcut_audit(
     tail16_single_ans: float,
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     codec_name: str = "base352",
+    suffix_version: str | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     """Run paired anti-shortcut audit + POWER_68 + NULL_68 + bypass == 0.0 for `A-S1 v2`."""
-    full_m = _evaluate_s22a_v2_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode="full", codec_name=codec_name)
-    pow_m = _evaluate_s22a_v2_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode="power_68", codec_name=codec_name)
-    null_m = _evaluate_s22a_v2_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode="null_68", codec_name=codec_name)
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    full_m = _evaluate_s22a_v2_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode="full", codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    pow_m = _evaluate_s22a_v2_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode="power_68", codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    null_m = _evaluate_s22a_v2_pair_metrics(bundle, pair_roots, gate_mode=gate_mode, mode="null_68", codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
     side0_records = full_m.pop("_side0_records")
     pow_m.pop("_side0_records", None)
     null_m.pop("_side0_records", None)
 
-    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    lru = _S22AV2CodecParentLRU(
+        max_entries=(8 if bundle.device.type == "cuda" else 16),
+        codec_name=eff_codec,
+        use_prefix_cache=use_prefix_cache,
+    )
     buckets: dict[tuple[str, int, float], list[tuple[S22APairRoot, dict[str, Any], QuantizedOperatorState]]] = defaultdict(list)
     for pr, res0 in side0_records:
         st0, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(pr.page_a, mode="full"))
@@ -3021,7 +3308,7 @@ def run_s22a_v2_anti_shortcut_audit(
                 pr_i, res_i, _ = items[i]
                 pr_j, _, st_j = items[(i + 1) % m]
                 p_sw = lru.get_or_prefill(bundle, st_j, gate_mode=gate_mode, page_hash=page_sha256(pr_j.page_a))
-                res_sw = _eval_free_run_query(bundle, p_sw, pr_i.query_a)
+                res_sw = _eval_free_run_query(bundle, p_sw, _with_suffix_version(pr_i.query_a, eff_suffix))
                 shuf_checked += 1
                 shuf_orig_ok += int(bool(res_i["strict_correct"]))
                 shuf_acc_ok += int(bool(res_sw["strict_correct"]))
@@ -3086,7 +3373,11 @@ def _train_loop_with_ckpt(
     source_ckpt_sha: str | None = None,
     s_end_override: int | None = None,
     codec_name: str = "base352",
+    suffix_version: str | None = None,
 ) -> tuple[list[dict[str, Any]], DynamicEMAFieldWeighter, WSDController, torch.optim.AdamW, str]:
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(
+        codec_name, suffix_version if suffix_version is not None else cfg.suffix_version
+    )
     total_steps = len(batches)
     opt = create_s22a_v2_optimizer(bundle.model, cfg, device_type=bundle.device.type)
     weighter = DynamicEMAFieldWeighter(
@@ -3098,7 +3389,8 @@ def _train_loop_with_ckpt(
 
     if resume_path is not None:
         ck = load_verified_v2_checkpoint(
-            resume_path, expected_stage=stage, expect_mock=mock, expected_config_fingerprint=cfg.fingerprint()
+            resume_path, expected_stage=stage, expect_mock=mock,
+            expected_config_fingerprint=cfg.fingerprint(), expected_codec_name=eff_codec,
         )
         load_s22a_v2_lora_weights(bundle.model, ck["lora_state"])
         if ck.get("optimizer_state") is not None:
@@ -3118,7 +3410,7 @@ def _train_loop_with_ckpt(
         rec = run_s22a_v2_tf_train_step(
             bundle, batches[step_idx - 1], optimizer=opt, cfg=cfg,
             weighter=weighter, wsd=wsd, step_1based=step_idx, eos_id=eos_id,
-            view_cache=view_cache, codec_name=codec_name,
+            view_cache=view_cache, codec_name=eff_codec, suffix_version=eff_suffix,
         )
         history.append(rec)
         if step_idx % cfg.ckpt_every == 0 or step_idx == total_steps:
@@ -3128,7 +3420,7 @@ def _train_loop_with_ckpt(
                 model=bundle.model, stage=stage, step=step_idx, total_steps=total_steps,
                 is_mock=mock, init_seed=init_seed, cfg=cfg,
                 optimizer=opt, weighter=weighter, wsd=wsd, history=history,
-                source_checkpoint_sha256=source_ckpt_sha, codec_name=codec_name,
+                source_checkpoint_sha256=source_ckpt_sha, codec_name=eff_codec, suffix_version=eff_suffix,
             )
 
     final_path = out_dir / "checkpoints" / f"{stage}_final.pt"
@@ -3137,7 +3429,7 @@ def _train_loop_with_ckpt(
         model=bundle.model, stage=stage, step=total_steps, total_steps=total_steps,
         is_mock=mock, init_seed=init_seed, cfg=cfg,
         optimizer=opt, weighter=weighter, wsd=wsd, history=history,
-        source_checkpoint_sha256=source_ckpt_sha, codec_name=codec_name,
+        source_checkpoint_sha256=source_ckpt_sha, codec_name=eff_codec, suffix_version=eff_suffix,
     )
     return history, weighter, wsd, opt, final_sha
 
@@ -3147,7 +3439,7 @@ def cmd_preflight_v2(*, out_dir: Path, mock: bool = False) -> dict[str, Any]:
     torch.manual_seed(S22A_V2_GLOBAL_TORCH_SEED)
     s1_n = 4 if mock else S22A_V2_S1_ROOTS_PER_TASK
     d0r_n = 2 if mock else S22A_V2_D0R_ROOTS_PER_PANEL
-    s2_n = 96 if not mock else 6
+    s2_n = 192 if not mock else 6
     val_n = 4 if mock else 64
     dev_n = 4 if mock else 64
     nd_n = 4 if mock else 64
@@ -3155,33 +3447,41 @@ def cmd_preflight_v2(*, out_dir: Path, mock: bool = False) -> dict[str, Any]:
     s1_pools = build_s22a_v2_s1_pools("a_s1_fit", n_per_task=s1_n, verify_oracles=True)
     d0r_man = build_s22a_v2_d0r_manifest("a_d0r_fit", n_roots=d0r_n, random_z4_page_a=True, verify_oracles=True)
     s2_pools = build_s22a_v2_s2_pools("a_s2_fit", n_per_flow=s2_n, random_z4_page_a=True, verify_oracles=True)
+    s2_v21_pools = build_s22a_v2_1_multisnr_offaxis_pools(
+        codec_name="base352", split="a_s2_v2_1_fit", n_per_flow=s2_n, random_z4_page_a=True, verify_oracles=True
+    )
     val64 = build_s22a_v2_s2_val64("a_s2_val64", n_roots=val_n, verify_oracles=True)
+    val64_stress = build_s22a_v2_1_val64_stress("a_s2_val64_stress", n_roots=val_n, verify_oracles=True)
     dev64 = build_s22a_v2_dev_gate64("dev_gate64", n_roots=dev_n, verify_oracles=True)
     nd64 = build_s22a_v2_b2_nondeg64_panel("b2_nondeg64", n_roots=nd_n, verify_oracles=True)
 
     s1_cov = audit_s22a_s1_coverage(s1_pools)
     s2_bal = audit_s22a_v2_s2_balance(s2_pools)
+    s2_v21_bal = audit_s22a_v2_s2_balance(s2_v21_pools)
     nd_aud = audit_b2_nondeg64_invariants(nd64)
     iso = audit_s22a_v2_isolation({
         **{f"s1_{k}": v for k, v in s1_pools.items()},
         **{f"s2_{k}": v for k, v in s2_pools.items()},
+        **{f"s2_v21_{k}": v for k, v in s2_v21_pools.items()},
         "d0r_B1": d0r_man["eval_panels"]["B1"],
         "d0r_AB": d0r_man["eval_panels"]["B_ABST"],
         "d0r_B2": d0r_man["eval_panels"]["B2"],
         "val64_B1": val64["B1"], "val64_AB": val64["B_ABST"], "val64_B2": val64["B2"],
+        "val64_stress_B2": val64_stress["B2"],
         "dev64_B1": dev64["B1"], "dev64_AB": dev64["B_ABST"], "dev64_B2": dev64["B2"],
         "b2_nondeg64": nd64,
     })
     passed = bool(
         (mock or s1_cov["passed"])
         and d0r_man["b2_comp_entropy_audit"]["passed"]
-        and (mock or s2_bal["passed"])
+        and (mock or (s2_bal["passed"] and s2_v21_bal["passed"]))
         and nd_aud["passed"]
         and iso["passed"]
     )
     receipt = {
         "spec_id": S22A_V2_SPEC_ID,
         "domain_prefix": S22A_V2_DOMAIN_PREFIX,
+        "v2_1_domain_prefix": S22A_V2_1_DOMAIN_PREFIX,
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
         "stage": "preflight",
         "status": "PASS" if passed else "FAIL",
@@ -3189,6 +3489,7 @@ def cmd_preflight_v2(*, out_dir: Path, mock: bool = False) -> dict[str, Any]:
         "wall_seconds": round(time.monotonic() - t0, 3),
         "d0r_b2_comp_entropy": d0r_man["b2_comp_entropy_audit"],
         "s2_balance": s2_bal,
+        "s2_v2_1_balance": s2_v21_bal,
         "b2_nondeg64_audit": nd_aud,
         "isolation_audit": iso,
         "wsd_vs_cosine256_lr_mass": compare_wsd_vs_cosine256_lr_mass(),
@@ -3202,18 +3503,25 @@ def cmd_preflight_v2(*, out_dir: Path, mock: bool = False) -> dict[str, Any]:
 def cmd_run_a_s1_v2(
     *, out_dir: Path, device: str = "cpu", dtype_str: str = "float32", mock: bool = True,
     ckpt_every: int | None = None, resume: Path | None = None,
-    run_seed: int | None = None, codec_name: str = "base352", micro_batch_size: int | None = None,
+    run_seed: int | None = None, codec_name: str = "base352",
+    suffix_version: str | None = None, micro_batch_size: int | None = None,
+    q_gate_mode: QGateMode | None = None, use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     if mock and device.startswith("cuda"):
         raise RuntimeError("--mock is strictly CPU-only and forbidden with CUDA")
     t0 = time.monotonic()
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    resolved_q_mode, eff_p0_act, eff_iso_q = resolve_q_gate_mode(q_gate_mode=q_gate_mode)
     eff_seed = int(run_seed) if run_seed is not None else S22A_V2_INIT_SEEDS["a_s1"]
     eff_mb = int(micro_batch_size) if micro_batch_size is not None else 4
     torch.manual_seed(eff_seed)
     bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     ref_bypass = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device)
     frozen_before = _base_frozen_weights_sha256_v2(bundle.model)
-    lora_aud = inject_s22a_v2_lora(bundle.model, init_seed=eff_seed, p0_act_active_q_only=True, isolate_q_gate=True)
+    lora_aud = inject_s22a_v2_lora(
+        bundle.model, init_seed=eff_seed, p0_act_active_q_only=eff_p0_act,
+        isolate_q_gate=eff_iso_q, q_gate_mode=resolved_q_mode,
+    )
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
 
     n_per_task = 4 if mock else S22A_V2_S1_ROOTS_PER_TASK
@@ -3222,11 +3530,18 @@ def cmd_run_a_s1_v2(
     s1_pools = build_s22a_v2_s1_pools("a_s1_fit", n_per_task=n_per_task, verify_oracles=True)
     batches = build_s22a_v2_s1_step_batches(s1_pools, split="a_s1_fit", epochs=epochs, pairs_per_step=S22A_V2_S1_PAIRS_PER_STEP)
     eff_ckpt = int(ckpt_every) if ckpt_every is not None else (2 if mock else 32)
-    cfg = S22AV2TrainConfig(stage_name="a_s1", warmup_steps=(2 if mock else S22A_V2_WARMUP_STEPS), wsd_total_steps=len(batches), wsd_s_end=max(2, int(round(len(batches) * 0.8))), ckpt_every=eff_ckpt, cos_ab_every=(2 if mock else 16), micro_batch_size=eff_mb)
+    cfg = S22AV2TrainConfig(
+        stage_name="a_s1", warmup_steps=(2 if mock else S22A_V2_WARMUP_STEPS),
+        wsd_total_steps=len(batches), wsd_s_end=max(2, int(round(len(batches) * 0.8))),
+        ckpt_every=eff_ckpt, cos_ab_every=(2 if mock else 16), micro_batch_size=eff_mb,
+        p0_act_active_q_only=eff_p0_act, isolate_q_gate=eff_iso_q, q_gate_mode=resolved_q_mode,
+        suffix_version=eff_suffix,
+    )
 
     history, _, _, _, final_sha = _train_loop_with_ckpt(
         bundle=bundle, batches=batches, cfg=cfg, stage="a_s1", out_dir=out_dir,
-        mock=mock, init_seed=eff_seed, eos_id=eos_id, resume_path=resume, codec_name=codec_name,
+        mock=mock, init_seed=eff_seed, eos_id=eos_id, resume_path=resume,
+        codec_name=eff_codec, suffix_version=eff_suffix,
     )
     tail = history[-min(16, len(history)) :]
     s_ans_vals = [float(r["loss_by_output_field"]["single_ans"]) for r in tail if r["loss_by_output_field"].get("single_ans") is not None]
@@ -3234,7 +3549,10 @@ def cmd_run_a_s1_v2(
 
     s1_val = build_s22a_v2_s1_pools("a_s1_val", n_per_task=val_n, verify_oracles=True)
     val_flat = [r for k in sorted(s1_val.keys()) for r in s1_val[k]]
-    audit = run_s22a_v2_anti_shortcut_audit(bundle, val_flat, ref_bypass_snapshots=ref_bypass["snapshots"], tail16_single_ans=tail16_s_ans, codec_name=codec_name)
+    audit = run_s22a_v2_anti_shortcut_audit(
+        bundle, val_flat, ref_bypass_snapshots=ref_bypass["snapshots"], tail16_single_ans=tail16_s_ans,
+        codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache,
+    )
     frozen_after = _base_frozen_weights_sha256_v2(bundle.model)
     if frozen_before != frozen_after:
         raise RuntimeError("Base frozen weights mutated during A-S1 v2!")
@@ -3242,7 +3560,8 @@ def cmd_run_a_s1_v2(
     receipt = {
         "spec_id": S22A_V2_SPEC_ID, "domain_prefix": S22A_V2_DOMAIN_PREFIX,
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
-        "stage": "run_a_s1", "codec_name": str(codec_name), "run_seed": eff_seed,
+        "stage": "run_a_s1", "codec_name": eff_codec, "suffix_version": eff_suffix,
+        "q_gate_mode": resolved_q_mode, "run_seed": eff_seed,
         "status": audit["gate_verdict"]["status"],
         "equivariance_status": audit["gate_verdict"]["equivariance_status"],
         "is_mock": bool(mock), "wall_seconds": round(time.monotonic() - t0, 3),
@@ -3258,23 +3577,30 @@ def cmd_run_a_s1_v2(
 def cmd_run_a_d0r_v2(
     *, out_dir: Path, device: str = "cpu", dtype_str: str = "float32", mock: bool = True,
     ckpt_every: int | None = None, resume: Path | None = None,
-    run_seed: int | None = None, codec_name: str = "base352", micro_batch_size: int | None = None,
+    run_seed: int | None = None, codec_name: str = "base352",
+    suffix_version: str | None = None, micro_batch_size: int | None = None,
+    q_gate_mode: QGateMode | None = None, use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     if mock and device.startswith("cuda"):
         raise RuntimeError("--mock is strictly CPU-only and forbidden with CUDA")
     t0 = time.monotonic()
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    resolved_q_mode, eff_p0_act, eff_iso_q = resolve_q_gate_mode(q_gate_mode=q_gate_mode)
     eff_seed = int(run_seed) if run_seed is not None else S22A_V2_INIT_SEEDS["a_d0r"]
     eff_mb = int(micro_batch_size) if micro_batch_size is not None else 4
     stage_tag = f"D0R_s{eff_seed}" if run_seed is not None else "D0R"
     torch.manual_seed(eff_seed)
     s1_ckpt_path = out_dir / "checkpoints" / "a_s1_final.pt"
     s1_ckpt = load_verified_v2_checkpoint(
-        s1_ckpt_path, expected_stage="a_s1", expect_mock=mock, expected_codec_name=codec_name
+        s1_ckpt_path, expected_stage="a_s1", expect_mock=mock, expected_codec_name=eff_codec
     )
 
     bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     ref_bypass = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device)
-    inject_s22a_v2_lora(bundle.model, init_seed=eff_seed, p0_act_active_q_only=True, isolate_q_gate=True)
+    inject_s22a_v2_lora(
+        bundle.model, init_seed=eff_seed, p0_act_active_q_only=eff_p0_act,
+        isolate_q_gate=eff_iso_q, q_gate_mode=resolved_q_mode,
+    )
     load_s22a_v2_lora_weights(bundle.model, s1_ckpt["lora_state"])
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
 
@@ -3286,19 +3612,26 @@ def cmd_run_a_d0r_v2(
         resample_page_a_z4_per_epoch=True,
     )
     eff_ckpt = int(ckpt_every) if ckpt_every is not None else (2 if mock else 32)
-    cfg = S22AV2TrainConfig(stage_name="a_d0r", warmup_steps=(2 if mock else S22A_V2_WARMUP_STEPS), wsd_total_steps=total_steps, wsd_s_end=max(2, int(round(total_steps * 0.8))), ckpt_every=eff_ckpt, cos_ab_every=(2 if mock else 16), micro_batch_size=eff_mb)
+    cfg = S22AV2TrainConfig(
+        stage_name="a_d0r", warmup_steps=(2 if mock else S22A_V2_WARMUP_STEPS),
+        wsd_total_steps=total_steps, wsd_s_end=max(2, int(round(total_steps * 0.8))),
+        ckpt_every=eff_ckpt, cos_ab_every=(2 if mock else 16), micro_batch_size=eff_mb,
+        p0_act_active_q_only=eff_p0_act, isolate_q_gate=eff_iso_q, q_gate_mode=resolved_q_mode,
+        suffix_version=eff_suffix,
+    )
 
     history, _, _, _, final_sha = _train_loop_with_ckpt(
         bundle=bundle, batches=batches, cfg=cfg, stage="a_d0r", out_dir=out_dir,
         mock=mock, init_seed=eff_seed, eos_id=eos_id,
-        resume_path=resume, source_ckpt_sha=s1_ckpt["lora_sha256"], codec_name=codec_name,
+        resume_path=resume, source_ckpt_sha=s1_ckpt["lora_sha256"],
+        codec_name=eff_codec, suffix_version=eff_suffix,
     )
-    ev_full = evaluate_s22a_v2_main_panels(bundle, b1_roots=man["eval_panels"]["B1"], ab_roots=man["eval_panels"]["B_ABST"], b2_roots=man["eval_panels"]["B2"], include_cf64=False, codec_name=codec_name)
-    ev_p68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=man["eval_panels"]["B1"], ab_roots=man["eval_panels"]["B_ABST"], b2_roots=man["eval_panels"]["B2"], mode="power_68", include_cf64=False, codec_name=codec_name)
-    ev_n68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=man["eval_panels"]["B1"], ab_roots=man["eval_panels"]["B_ABST"], b2_roots=man["eval_panels"]["B2"], mode="null_68", include_cf64=False, codec_name=codec_name)
-    pv_diag = evaluate_s22a_v2_per_view_ce(bundle, man["eval_4view_sum_items"] + man["forced_b2_sum_items"], micro_batch_size=eff_mb, codec_name=codec_name)
+    ev_full = evaluate_s22a_v2_main_panels(bundle, b1_roots=man["eval_panels"]["B1"], ab_roots=man["eval_panels"]["B_ABST"], b2_roots=man["eval_panels"]["B2"], include_cf64=False, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    ev_p68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=man["eval_panels"]["B1"], ab_roots=man["eval_panels"]["B_ABST"], b2_roots=man["eval_panels"]["B2"], mode="power_68", include_cf64=False, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    ev_n68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=man["eval_panels"]["B1"], ab_roots=man["eval_panels"]["B_ABST"], b2_roots=man["eval_panels"]["B2"], mode="null_68", include_cf64=False, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    pv_diag = evaluate_s22a_v2_per_view_ce(bundle, man["eval_4view_sum_items"] + man["forced_b2_sum_items"], micro_batch_size=eff_mb, codec_name=eff_codec, suffix_version=eff_suffix)
     sum_items = [(r.pages_by_tag["CLEAN"], r.queries_by_page["CLEAN"][1]) for r in man["eval_panels"]["B2"]]
-    clamp_5 = evaluate_s22a_v2_5replay_clamp(bundle, sum_items, codec_name=codec_name)
+    clamp_5 = evaluate_s22a_v2_5replay_clamp(bundle, sum_items, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
     bypass_after = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device, ref_snapshots=ref_bypass["snapshots"])
 
     verdict = classify_a_d0r_stop_status_v2(
@@ -3323,7 +3656,8 @@ def cmd_run_a_d0r_v2(
     receipt = {
         "spec_id": S22A_V2_SPEC_ID, "domain_prefix": S22A_V2_DOMAIN_PREFIX,
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
-        "stage": "run_a_d0r", "codec_name": str(codec_name), "run_seed": eff_seed, "stage_tag": stage_tag,
+        "stage": "run_a_d0r", "codec_name": eff_codec, "suffix_version": eff_suffix,
+        "q_gate_mode": resolved_q_mode, "run_seed": eff_seed, "stage_tag": stage_tag,
         "status": verdict["status"], "is_mock": bool(mock),
         "wall_seconds": round(time.monotonic() - t0, 3),
         "resumed_from_checkpoint": "checkpoints/a_s1_final.pt",
@@ -3343,11 +3677,25 @@ def cmd_run_a_d0r_v2(
 def cmd_run_a_s2_v2(
     *, out_dir: Path, device: str = "cpu", dtype_str: str = "float32", mock: bool = True,
     source_ckpt: Path | None = None, ckpt_every: int | None = None, resume: Path | None = None,
-    run_seed: int | None = None, codec_name: str = "base352", micro_batch_size: int | None = None,
+    run_seed: int | None = None, codec_name: str = "base352",
+    suffix_version: str | None = None, micro_batch_size: int | None = None,
+    curriculum_mode: CurriculumMode = S22A_V2_1_DEFAULT_CURRICULUM,
+    delta_domain: DeltaDomain = "fin4",
+    snr_range_db: tuple[float, float] = (0.0, 20.0),
+    amp_range: tuple[float, float] = (0.7, 2.2),
+    off_axis_max_deg: float = S22A_V2_1_OFF_AXIS_MAX_DEG,
+    q_gate_mode: QGateMode | None = None,
+    use_prefix_cache: bool = True,
 ) -> dict[str, Any]:
     if mock and device.startswith("cuda"):
         raise RuntimeError("--mock is strictly CPU-only and forbidden with CUDA")
+    if curriculum_mode not in S22A_V2_1_CURRICULUM_MODES:
+        raise ValueError(
+            f"Unknown curriculum_mode={curriculum_mode!r}; expected one of {S22A_V2_1_CURRICULUM_MODES}"
+        )
     t0 = time.monotonic()
+    eff_codec, eff_suffix = _resolve_codec_and_suffix_v2(codec_name, suffix_version)
+    resolved_q_mode, eff_p0_act, eff_iso_q = resolve_q_gate_mode(q_gate_mode=q_gate_mode)
     eff_seed = int(run_seed) if run_seed is not None else S22A_V2_INIT_SEEDS["a_s2"]
     eff_mb = int(micro_batch_size) if micro_batch_size is not None else 4
     stage_tag = f"S2_s{eff_seed}" if run_seed is not None else "S2"
@@ -3359,20 +3707,73 @@ def cmd_run_a_s2_v2(
         expected_stage="a_s1",
         expect_mock=mock,
         forbid_stage="a_d0r",
-        expected_codec_name=codec_name,
+        expected_codec_name=eff_codec,
     )
 
     bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     ref_bypass = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device)
-    inject_s22a_v2_lora(bundle.model, init_seed=eff_seed, p0_act_active_q_only=True, isolate_q_gate=True)
+    inject_s22a_v2_lora(
+        bundle.model, init_seed=eff_seed, p0_act_active_q_only=eff_p0_act,
+        isolate_q_gate=eff_iso_q, q_gate_mode=resolved_q_mode,
+    )
     load_s22a_v2_lora_weights(bundle.model, s1_ckpt["lora_state"])
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
 
     n_per_flow = 6 if mock else S22A_V2_S2_ROOTS_PER_FLOW
     total_steps = 4 if mock else S22A_V2_WSD_TOTAL_STEPS
-    s2_pools = build_s22a_v2_s2_pools("a_s2_fit", n_per_flow=n_per_flow, random_z4_page_a=True, verify_oracles=True)
+    val_n = 2 if mock else 64
+    val64 = build_s22a_v2_s2_val64("a_s2_val64", n_roots=val_n, verify_oracles=True)
+
+    val64_stress: dict[str, Any] | None = None
+    dev_manifest: dict[str, Any] | None = None
+    dev_manifest_relpath: str | None = None
+    if curriculum_mode == "v2_1_multisnr_offaxis":
+        train_split = "a_s2_v2_1_fit"
+        s2_pools = build_s22a_v2_1_multisnr_offaxis_pools(
+            codec_name=eff_codec,
+            split=train_split,
+            domain_prefix=S22A_V2_1_DOMAIN_PREFIX,
+            n_per_flow=n_per_flow,
+            snr_range_db=snr_range_db,
+            amp_range=amp_range,
+            off_axis_max_deg=off_axis_max_deg,
+            delta_domain=delta_domain,
+            random_z4_page_a=True,
+            verify_oracles=True,
+        )
+        val64_stress = build_s22a_v2_1_val64_stress(
+            split="a_s2_val64_stress",
+            n_roots=(4 if mock else 64),
+            domain_prefix=S22A_V2_1_DOMAIN_PREFIX,
+            delta_domain=delta_domain,
+            verify_oracles=True,
+        )
+        iso_check = audit_s22a_v2_isolation({
+            **{f"train_{k}": v for k, v in s2_pools.items()},
+            "val64_B1": val64["B1"], "val64_AB": val64["B_ABST"], "val64_B2": val64["B2"],
+            "val64_stress_B2": val64_stress["B2"],
+        })
+        if not iso_check["passed"]:
+            raise RuntimeError(f"A-S2-v2.1 train/val split isolation violation: {iso_check}")
+        dev_manifest = build_a_s2_v2_1_dev_manifest(
+            s2_pools,
+            split=train_split,
+            domain_prefix=S22A_V2_1_DOMAIN_PREFIX,
+            codec_name=eff_codec,
+            suffix_version=eff_suffix,
+            val64_stress=val64_stress,
+        )
+        dev_manifest_relpath = "a_s2_v2_1_dev_manifest.json"
+        write_json_lf_v2(out_dir / dev_manifest_relpath, dev_manifest)
+    else:
+        train_split = "a_s2_fit"
+        s2_pools = build_s22a_v2_s2_pools(
+            train_split, n_per_flow=n_per_flow, delta_domain=delta_domain,
+            random_z4_page_a=True, verify_oracles=True,
+        )
+
     batches = build_s22a_v2_four_flow_step_batches(
-        s2_pools, split="a_s2_fit", stage_tag=stage_tag, total_steps=total_steps,
+        s2_pools, split=train_split, stage_tag=stage_tag, total_steps=total_steps,
         resample_page_a_z4_per_epoch=True,
     )
     eff_ckpt = int(ckpt_every) if ckpt_every is not None else (2 if mock else 32)
@@ -3384,26 +3785,41 @@ def cmd_run_a_s2_v2(
         ckpt_every=eff_ckpt,
         cos_ab_every=(2 if mock else 16),
         micro_batch_size=eff_mb,
+        p0_act_active_q_only=eff_p0_act,
+        isolate_q_gate=eff_iso_q,
+        q_gate_mode=resolved_q_mode,
+        curriculum_mode=curriculum_mode,
+        delta_domain=delta_domain,
+        off_axis_max_deg=off_axis_max_deg,
+        suffix_version=eff_suffix,
     )
 
     history, _, _, _, final_sha = _train_loop_with_ckpt(
         bundle=bundle, batches=batches, cfg=cfg, stage="a_s2", out_dir=out_dir,
         mock=mock, init_seed=eff_seed, eos_id=eos_id,
-        resume_path=resume, source_ckpt_sha=s1_ckpt["lora_sha256"], codec_name=codec_name,
+        resume_path=resume, source_ckpt_sha=s1_ckpt["lora_sha256"],
+        codec_name=eff_codec, suffix_version=eff_suffix,
     )
-    val_n = 2 if mock else 64
-    val64 = build_s22a_v2_s2_val64("a_s2_val64", n_roots=val_n, verify_oracles=True)
-    val_ev = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], include_cf64=True, codec_name=codec_name)
+    val_ev = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], include_cf64=True, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    val_stress_ev = (
+        evaluate_s22a_v2_1_val64_stress(
+            bundle, val64_stress, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache
+        )
+        if val64_stress is not None
+        else None
+    )
     t12_ev = evaluate_s22a_v2_independent_t12(
         bundle,
         val64["B2"],
         split="a_s2_val64",
         max_items=(4 if mock else 16),
         one_per_root=(not mock),
-        codec_name=codec_name,
+        codec_name=eff_codec,
+        suffix_version=eff_suffix,
+        use_prefix_cache=use_prefix_cache,
     )
-    ev_p68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], mode="power_68", include_cf64=False, codec_name=codec_name)
-    ev_n68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], mode="null_68", include_cf64=False, codec_name=codec_name)
+    ev_p68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], mode="power_68", include_cf64=False, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
+    ev_n68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], mode="null_68", include_cf64=False, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
     p68_eval = _summarize_control_panel_hits(ev_p68, count_key="power_68_count")
     n68_eval = _summarize_control_panel_hits(ev_n68, count_key="null_68_count")
     p68_count = int(p68_eval["power_68_count"])
@@ -3415,7 +3831,7 @@ def cmd_run_a_s2_v2(
     u_gt_v_err_a_val = field_diag["u_gt_v_err_a"]
 
     nd64 = build_s22a_v2_b2_nondeg64_panel("b2_nondeg64", n_roots=(4 if mock else 64), verify_oracles=True)
-    nd_ev = evaluate_s22a_v2_b2_nondeg64(bundle, nd64, codec_name=codec_name)
+    nd_ev = evaluate_s22a_v2_b2_nondeg64(bundle, nd64, codec_name=eff_codec, suffix_version=eff_suffix, use_prefix_cache=use_prefix_cache)
     a_s2_gate = evaluate_a_s2_gate_v2(
         b2_comp_strict=int(val_ev["B2"]["comp_strict_roots"]),
         cf64_strict=int(val_ev["CF64"]["strict_roots"]),
@@ -3431,6 +3847,7 @@ def cmd_run_a_s2_v2(
     integrity_ok = bool(
         bypass_after["passed"]
         and val_ev["cache_intact_all"]
+        and (val_stress_ev is None or val_stress_ev["cache_intact_all"])
         and nd_ev["cache_intact_all"]
         and t12_ev["cache_intact_all"]
         and p68_eval["cache_intact_all"]
@@ -3446,8 +3863,12 @@ def cmd_run_a_s2_v2(
         status = str(a_s2_gate["status"])
     receipt = {
         "spec_id": S22A_V2_SPEC_ID, "domain_prefix": S22A_V2_DOMAIN_PREFIX,
+        "train_domain_prefix": (S22A_V2_1_DOMAIN_PREFIX if curriculum_mode == "v2_1_multisnr_offaxis" else S22A_V2_DOMAIN_PREFIX),
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
-        "stage": "run_a_s2", "codec_name": str(codec_name), "run_seed": eff_seed, "stage_tag": stage_tag,
+        "stage": "run_a_s2", "codec_name": eff_codec, "suffix_version": eff_suffix,
+        "curriculum_mode": curriculum_mode, "delta_domain": delta_domain,
+        "q_gate_mode": resolved_q_mode, "use_prefix_cache": bool(use_prefix_cache),
+        "run_seed": eff_seed, "stage_tag": stage_tag,
         "status": status,
         "is_mock": bool(mock), "wall_seconds": round(time.monotonic() - t0, 3),
         "resumed_from_checkpoint": s1_ckpt_path.name,
@@ -3455,12 +3876,16 @@ def cmd_run_a_s2_v2(
         "d0r_weights_migrated": False,
         "checkpoint_relpath": "checkpoints/a_s2_final.pt",
         "checkpoint_lora_sha256": final_sha,
+        "dev_manifest_relpath": dev_manifest_relpath,
+        "dev_manifest_sha256": (dev_manifest["manifest_sha256"] if dev_manifest is not None else None),
         "a_exact": a_exact_val,
         "u_gt_v_n": u_gt_v_n_val,
         "u_gt_v_err_a": u_gt_v_err_a_val,
         "power_68_count": p68_count,
         "null_68_count": n68_count,
-        "a_s2_val64_eval": val_ev, "b2_nondeg64_eval": nd_ev,
+        "a_s2_val64_eval": val_ev,
+        "a_s2_val64_stress_eval": val_stress_ev,
+        "b2_nondeg64_eval": nd_ev,
         "t12_independent_eval": t12_ev,
         "power_68_eval": p68_eval,
         "null_68_eval": n68_eval,
@@ -3484,23 +3909,54 @@ def main(argv: Sequence[str] | None = None) -> int:
         if name != "preflight":
             p.add_argument("--ckpt-every", type=int, default=32)
             p.add_argument("--resume", type=Path, default=None)
+            p.add_argument("--codec-name", type=str, default="base352")
+            p.add_argument("--suffix-version", type=str, default=None)
+            p.add_argument("--micro-batch-size", type=int, default=None)
+            p.add_argument("--run-seed", type=int, default=None)
+            p.add_argument("--q-gate-mode", type=str, default=None, choices=tuple(Q_GATE_MODE_FLAGS.keys()))
+            p.add_argument("--no-prefix-cache", action="store_true")
         if name == "run_a_s2":
             p.add_argument("--source-ckpt", type=Path, default=None)
+            p.add_argument("--curriculum", type=str, default=S22A_V2_1_DEFAULT_CURRICULUM, choices=S22A_V2_1_CURRICULUM_MODES)
+            p.add_argument("--delta-domain", type=str, default="fin4", choices=("fin4", "binary"))
+            p.add_argument("--off-axis-max-deg", type=float, default=S22A_V2_1_OFF_AXIS_MAX_DEG)
     args = parser.parse_args(argv)
     if args.cmd == "preflight":
         cmd_preflight_v2(out_dir=args.out_dir, mock=args.mock)
     elif args.cmd == "run_a_s1":
-        cmd_run_a_s1_v2(out_dir=args.out_dir, device=args.device, dtype_str=args.dtype, mock=args.mock, ckpt_every=args.ckpt_every, resume=args.resume)
+        cmd_run_a_s1_v2(
+            out_dir=args.out_dir, device=args.device, dtype_str=args.dtype, mock=args.mock,
+            ckpt_every=args.ckpt_every, resume=args.resume, run_seed=args.run_seed,
+            codec_name=args.codec_name, suffix_version=args.suffix_version,
+            micro_batch_size=args.micro_batch_size, q_gate_mode=args.q_gate_mode,
+            use_prefix_cache=(not args.no_prefix_cache),
+        )
     elif args.cmd == "run_a_d0r":
-        cmd_run_a_d0r_v2(out_dir=args.out_dir, device=args.device, dtype_str=args.dtype, mock=args.mock, ckpt_every=args.ckpt_every, resume=args.resume)
+        cmd_run_a_d0r_v2(
+            out_dir=args.out_dir, device=args.device, dtype_str=args.dtype, mock=args.mock,
+            ckpt_every=args.ckpt_every, resume=args.resume, run_seed=args.run_seed,
+            codec_name=args.codec_name, suffix_version=args.suffix_version,
+            micro_batch_size=args.micro_batch_size, q_gate_mode=args.q_gate_mode,
+            use_prefix_cache=(not args.no_prefix_cache),
+        )
     elif args.cmd == "run_a_s2":
-        cmd_run_a_s2_v2(out_dir=args.out_dir, device=args.device, dtype_str=args.dtype, mock=args.mock, source_ckpt=args.source_ckpt, ckpt_every=args.ckpt_every, resume=args.resume)
+        cmd_run_a_s2_v2(
+            out_dir=args.out_dir, device=args.device, dtype_str=args.dtype, mock=args.mock,
+            source_ckpt=args.source_ckpt, ckpt_every=args.ckpt_every, resume=args.resume,
+            run_seed=args.run_seed, codec_name=args.codec_name, suffix_version=args.suffix_version,
+            micro_batch_size=args.micro_batch_size, curriculum_mode=args.curriculum,
+            delta_domain=args.delta_domain, off_axis_max_deg=args.off_axis_max_deg,
+            q_gate_mode=args.q_gate_mode, use_prefix_cache=(not args.no_prefix_cache),
+        )
     return 0
 
 
 __all__ = [
+    "CurriculumMode",
     "DynamicEMAFieldWeighter",
     "P0ActLoRALinear",
+    "QGateMode",
+    "Q_GATE_MODE_FLAGS",
     "S22AV2TrainConfig",
     "WSDController",
     "audit_s22a_v2_lora_whitelist",
@@ -3518,6 +3974,7 @@ __all__ = [
     "evaluate_a_d0r_3seed_gate",
     "evaluate_a_s1_gate_v2",
     "evaluate_a_s2_gate_v2",
+    "evaluate_s22a_v2_1_val64_stress",
     "evaluate_s22a_v2_5replay_clamp",
     "evaluate_s22a_v2_b2_nondeg64",
     "evaluate_s22a_v2_independent_t12",
@@ -3534,6 +3991,7 @@ __all__ = [
     "normalized_w10_addr_weights",
     "platcos_lr_schedule",
     "reset_s22a_v2_lora_weights",
+    "resolve_q_gate_mode",
     "rslora_scaling_v2",
     "run_s22a_v2_anti_shortcut_audit",
     "run_s22a_v2_tf_train_step",

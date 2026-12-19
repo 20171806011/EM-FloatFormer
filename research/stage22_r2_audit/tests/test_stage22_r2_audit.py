@@ -436,6 +436,25 @@ class TestPackageHygieneAndManifest(unittest.TestCase):
 
         self.assertEqual(manifest_bytes.decode("utf-8"), "".join(expected_lines))
 
+    def test_v2_1_roots_disjoint_from_split_registry_v2_and_blind128_unminted(self) -> None:
+        from research.stage22_host_1a_v2.data_s22a_v2 import (
+            build_s22a_v2_1_multisnr_offaxis_pools,
+            build_s22a_v2_1_val64_stress,
+        )
+        from ..verify_splits_v2 import verify_external_roots_disjoint_from_registry_v2
+
+        p4 = build_s22a_v2_1_multisnr_offaxis_pools(
+            codec_name="base352", n_per_flow=4, verify_oracles=True
+        )
+        stress4 = build_s22a_v2_1_val64_stress(n_roots=4, verify_oracles=True)
+        rep = verify_external_roots_disjoint_from_registry_v2({
+            "a_s2_v2_1_fit": [r.root_id for fl in p4.values() for r in fl],
+            "a_s2_val64_stress": [r.root_id for r in stress4["B2"]],
+        })
+        self.assertTrue(rep["passed"])
+        self.assertTrue(rep["registry_verified"])
+        self.assertFalse(rep["blind128_v2_minted"])
+
 
 def _assert_finite(obj: object, ctx: str) -> None:
     if isinstance(obj, dict):

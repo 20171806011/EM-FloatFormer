@@ -8,6 +8,10 @@ from __future__ import annotations
 
 S22A_V2_SPEC_ID: str = "EMFF-S22A-STACKV2-TF-v2"
 S22A_V2_DOMAIN_PREFIX: str = "EMFF_STAGE22_HOST_1A_V2"
+S22A_V2_1_DOMAIN_PREFIX: str = "EMFF_STAGE22_HOST_1A_V2_1_DEV"
+S22A_V2_1_CURRICULUM_MODES: tuple[str, ...] = ("v2_1_multisnr_offaxis", "v2_fixed10")
+S22A_V2_1_DEFAULT_CURRICULUM: str = "v2_1_multisnr_offaxis"
+S22A_V2_1_OFF_AXIS_MAX_DEG: float = 35.0
 
 # Frozen host specification (inherited identically from Stage 20 / Stage 22A)
 S22A_V2_HOST_REPO: str = "Qwen/Qwen3.5-4B"
@@ -46,15 +50,19 @@ S22A_V2_EVAL_VIEWS: tuple[str, ...] = ("CLEAN", "T1", "T2", "T12")
 S22A_V2_SIGNED_DECIMAL_CODECS: frozenset[str] = frozenset({
     "table_352",
     "base352",
+    "base_352",
+    "legacy_352",
     "dense_signed_no_delim_155",
     "arrow_colon_209",
-    "arrow_signed_aligned_209",
+    "leadspace_canon_219",
     "bang_signed_decimal_191",
 })
 S22A_V2_BANNED_MULTISNR_CODECS: frozenset[str] = frozenset({
     "space_alpha_bijective_63",
+    "space_alpha_bijective_63_archived_negctrl",
     "alpha63",
     "compact63",
+    "arrow_signed_aligned_209",
 })
 
 # Stack v2 optimization constants
@@ -83,7 +91,7 @@ S22A_V2_W10_ADDR_RAW: tuple[float, ...] = (1.0, 0.02, 1.0, 0.02, 0.05, 0.02, 0.0
 S22A_V2_W2_S2: tuple[float, float] = (0.5, 0.5)
 S22A_V2_W2_S1: tuple[float, float] = (0.95, 0.05)
 
-# Default V2 dataset sizes (288 = 32 * 9 = 96 * 3 -> exact 32-combo AND exact 1:1:1 {T1,T2,T12}!)
+# Default V2 dataset sizes (384 = 64 * 6 = 128 * 3 = 16 * 24 -> exact 64-combo Fin-4 + exact 1:1:1 {T1,T2,T12}!)
 S22A_V2_S1_ROOTS_PER_TASK: int = 128
 S22A_V2_S1_EPOCHS: int = 2
 S22A_V2_S1_PAIRS_PER_STEP: int = 8
@@ -92,7 +100,7 @@ S22A_V2_D0R_ROOTS_PER_PANEL: int = 16
 S22A_V2_D0R_DIAG_STEP: int = 128
 S22A_V2_D0R_TOTAL_STEPS: int = 256
 S22A_V2_D0R_PASS_THRESH: int = 15
-S22A_V2_S2_ROOTS_PER_FLOW: int = 288
+S22A_V2_S2_ROOTS_PER_FLOW: int = 384
 S22A_V2_S2_PAIRS_PER_STEP: int = 8
 
 # Strict fail-closed A-S1 / A-D0R / A-S2 status codes
@@ -106,7 +114,7 @@ S22A_V2_STRUCTURED_STOP_CODES: tuple[str, ...] = (
     "STOP_MEMORIZER_TRAP",
 )
 
-# Public splits ONLY (a_s2_val64 strictly disjoint from dev_gate64 & sealed blind64)
+# Public splits ONLY (a_s2_val64 / a_s2_val64_stress strictly disjoint from dev_gate64 & sealed blind64)
 S22A_V2_PUBLIC_SPLITS: tuple[str, ...] = (
     "preflight",
     "smoke",
@@ -114,13 +122,19 @@ S22A_V2_PUBLIC_SPLITS: tuple[str, ...] = (
     "a_s1_val",
     "a_d0r_fit",
     "a_s2_fit",
+    "a_s2_v2_1_fit",
     "a_s2_val64",
+    "a_s2_val64_stress",
     "dev_gate64",
     "b2_nondeg64",
     "eng_8_reg",
 )
 
 __all__ = [
+    "S22A_V2_1_CURRICULUM_MODES",
+    "S22A_V2_1_DEFAULT_CURRICULUM",
+    "S22A_V2_1_DOMAIN_PREFIX",
+    "S22A_V2_1_OFF_AXIS_MAX_DEG",
     "S22A_V2_ADAM_BETAS",
     "S22A_V2_ADAM_EPS",
     "S22A_V2_BANNED_MULTISNR_CODECS",
