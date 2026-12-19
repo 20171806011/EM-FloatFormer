@@ -2093,6 +2093,38 @@ class ColabWaveBDriver:
             )
         return None
 
+    def _salvage_failed_stage_receipts(self, stage: str, remote_tar: str) -> dict[str, Any] | None:
+        """Best-effort bounded download & extraction of `<stage>_receipts.tar.gz` on non-zero exec rc.
+
+        Under `google-colab-cli >= 0.8.1`, remote stage exceptions return `rc=1` even after the
+        remote stage runner has already packaged `<stage>_receipts.tar.gz` (including nested
+        sub-stage receipts such as `q3/a_s1/a_s1_v2_receipt.json`, `q3/q3_receipt.json`,
+        `<stage>_vram_child.json`, `<stage>_telemetry.json`, and `<stage>.log`). Salvaging the
+        tarball BEFORE `finally: colab stop` preserves full diagnostic evidence without delaying
+        GPU release or masking the stage failure.
+        """
+        try:
+            tar_path = self._download_receipt_tar(stage, remote_tar, is_terminal=True)
+            extracted = safe_extract_receipt_tar(tar_path, self.receipts_dir)
+            abort_info = classify_stage_abort(self.receipts_dir / stage, stage=stage)
+            self._record_event(
+                "STAGE_FAILURE_RECEIPTS_SALVAGED",
+                stage=stage,
+                tar_sha256=sha256_file(tar_path),
+                tar_bytes=int(tar_path.stat().st_size),
+                extracted_file_count=len(extracted),
+                abort_class=abort_info.get("abort_class"),
+                aborted=bool(abort_info.get("aborted")),
+            )
+            return abort_info if abort_info.get("aborted") else None
+        except Exception as exc:
+            self._record_event(
+                "STAGE_FAILURE_RECEIPT_SALVAGE_FAILED",
+                stage=stage,
+                error=f"{type(exc).__name__}: {exc}"[:300],
+            )
+            return None
+
     def _run_stage_with_recovery(
         self, stage: str, script_path: Path, remote_tar: str, *, is_terminal: bool = False
     ) -> Path:
@@ -2176,8 +2208,17 @@ class ColabWaveBDriver:
                     )
                 continue
 
+            abort_info = self._salvage_failed_stage_receipts(stage, remote_tar)
+            if abort_info is not None and abort_info.get("abort_class") == "CUDA_OOM_ABORT":
+                raise StageChildOOMError(
+                    f"CUDA_OOM_ABORT in stage {stage!r} "
+                    f"(exit_code={abort_info.get('exit_code')!r}, source={abort_info.get('error_source')!r}): "
+                    f"{abort_info.get('error_message')}",
+                    abort_classification=abort_info,
+                )
             raise StageExecutionError(
-                f"Stage {stage!r} failed with rc={proc.returncode}: {(proc.stderr or proc.stdout or '')[-400:]}"
+                f"Stage {stage!r} failed with rc={proc.returncode}: {(proc.stderr or proc.stdout or '')[-400:]}",
+                abort_classification=abort_info,
             )
 
     def _stop_and_verify_release(self, *, reason: str, start_monotonic: float) -> dict[str, Any]:

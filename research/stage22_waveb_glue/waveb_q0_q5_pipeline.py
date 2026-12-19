@@ -2324,6 +2324,20 @@ def run_stage_q3(
 
     # Fail-closed: FORMAT_INIT_ONLY issues NO downstream ticket and launches neither A-D0R nor A-S2!
     if (not mock) and (not as1_strict["downstream_ticket_issued"]):
+        w01_gv = as1_strict.get("w01_gate_verdict", {})
+        val_aud = s1_receipt.get("val_audit", {})
+        full_pm = val_aud.get("full_pair_metrics", {})
+        hist_s1 = s1_receipt.get("history", [])
+        s1_diag_summary = {
+            "failed_clauses": list(w01_gv.get("failed_clauses", [])),
+            "checks": dict(w01_gv.get("checks", {})),
+            "metrics_summary": dict(w01_gv.get("metrics_summary", {})),
+            "by_flow": dict(full_pm.get("by_flow", {})),
+            "steps_run": len(hist_s1),
+            "loss_first": float(hist_s1[0]["loss"]) if hist_s1 else None,
+            "loss_last": float(hist_s1[-1]["loss"]) if hist_s1 else None,
+            "checkpoint_lora_sha256": s1_ckpt_sha,
+        }
         receipt_blocked = {
             "schema_version": WAVEB_GLUE_SCHEMA_VERSION,
             "spec_id": WAVEB_GLUE_SPEC_ID,
@@ -2333,6 +2347,7 @@ def run_stage_q3(
             "backend_tuple_sha256": bt.digest_sha256(),
             "backend_lock_check": lock_info,
             "a_s1_strict_gate": as1_strict,
+            "a_s1_diagnostic_summary": s1_diag_summary,
             "a_s2_launched": False,
             "downstream_ticket_issued": False,
             "verdict": "BLOCKED_AS1_FORMAT_INIT_ONLY",
@@ -2340,7 +2355,17 @@ def run_stage_q3(
             "wall_seconds": round(time.monotonic() - t0, 3),
         }
         write_finite_json_lf(q3_dir / "q3_receipt.json", receipt_blocked)
-        raise RuntimeError("Q3 blocked: A-S1 v2 returned FORMAT_INIT_ONLY (no downstream ticket issued)")
+        sys.stderr.write(
+            "[q3][blocked_as1] "
+            + json.dumps(s1_diag_summary, sort_keys=True, ensure_ascii=True, allow_nan=False)
+            + "\n"
+        )
+        sys.stderr.flush()
+        failed_str = ",".join(str(x) for x in s1_diag_summary["failed_clauses"])
+        raise RuntimeError(
+            "Q3 blocked: A-S1 v2 returned FORMAT_INIT_ONLY (no downstream ticket issued)"
+            + (f" [failed_clauses={failed_str}]" if failed_str else "")
+        )
 
     # 2. 3-seed A-D0R (seeds 22100, 22101, 22102) strictly from A-S1
     d0r_seed_receipts: list[dict[str, Any]] = []

@@ -2683,6 +2683,252 @@ class TestColabWaveBDriver(unittest.TestCase):
             with self.assertRaises(TemplateValidationError):
                 validate_extra_args(["--q2-steps=2"], stage="q2", allow_preflight_step_override=False)
 
+    def test_colab_cli_081_nonzero_exec_salvages_failed_stage_receipts_before_stop(self) -> None:
+        """Under colab-cli >= 0.8.1, remote RuntimeError returns rc=1; driver MUST salvage receipt tar before stop."""
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+
+            # Build a realistic Q3 FORMAT_INIT_ONLY failed-stage tarball with nested a_s1_v2_receipt.json.
+            q3_fail_tar = td_p / "q3_blocked_receipts.tar.gz"
+            q3_files = {
+                "q3/q3_vram_child.json": (
+                    json.dumps(
+                        {
+                            "cuda_available": True,
+                            "cuda_device_name": "NVIDIA L4",
+                            "peak_cuda_allocated_gib": 9.12,
+                            "peak_cuda_reserved_gib": 10.45,
+                            "child_exit_code": 1,
+                            "error": "RuntimeError: Q3 blocked: A-S1 v2 returned FORMAT_INIT_ONLY (no downstream ticket issued)",
+                        },
+                        indent=2,
+                        sort_keys=True,
+                    )
+                    + "\n"
+                ).encode("utf-8"),
+                "q3/q3.rc": b"1\n",
+                "q3/q3.log": b"[q3][blocked_as1] {\"failed_clauses\": [\"phase_ge_5_of_8\"]}\n",
+                "q3/q3_receipt.json": (
+                    json.dumps(
+                        {
+                            "stage": "q3",
+                            "passed": False,
+                            "verdict": "BLOCKED_AS1_FORMAT_INIT_ONLY",
+                            "a_s1_diagnostic_summary": {"failed_clauses": ["phase_ge_5_of_8"]},
+                        },
+                        indent=2,
+                        sort_keys=True,
+                    )
+                    + "\n"
+                ).encode("utf-8"),
+                "q3/a_s1/a_s1_v2_receipt.json": (
+                    json.dumps(
+                        {
+                            "stage": "run_a_s1",
+                            "status": "FORMAT_INIT_ONLY",
+                            "val_audit": {"gate_verdict": {"failed_clauses": ["phase_ge_5_of_8"]}},
+                        },
+                        indent=2,
+                        sort_keys=True,
+                    )
+                    + "\n"
+                ).encode("utf-8"),
+            }
+            q3_digests = {k: hashlib.sha256(v).hexdigest() for k, v in sorted(q3_files.items())}
+            q3_files["q3/q3_telemetry.json"] = (
+                json.dumps(
+                    {
+                        "stage": "q3",
+                        "exit_code": 1,
+                        "error": "RuntimeError: Q3 blocked: A-S1 v2 returned FORMAT_INIT_ONLY (no downstream ticket issued)",
+                        "wall_seconds": 3072.1,
+                        "peak_cuda_allocated_gib": 9.12,
+                        "peak_cuda_reserved_gib": 10.45,
+                        "receipt_files_sha256": q3_digests,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n"
+            ).encode("utf-8")
+            with tarfile.open(q3_fail_tar, "w:gz") as tf:
+                for name, data in sorted(q3_files.items()):
+                    info = tarfile.TarInfo(name=name)
+                    info.size = len(data)
+                    tf.addfile(info, io.BytesIO(data))
+
+            # Subtest 1: colab exec returns rc=1 for q3 -> downloads & extracts tar BEFORE colab stop!
+            trace: list[str] = []
+            stopped = False
+
+            def fake_run_q3_rc1(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal stopped
+                sub = argv[3]
+                if sub == "usage":
+                    return _completed(
+                        argv,
+                        0,
+                        USAGE_RELEASED_FMT.format(bal=2420.0) if stopped else USAGE_ACTIVE_FMT.format(bal=2423.0),
+                    )
+                if sub == "new":
+                    trace.append("new")
+                    return _completed(argv, 0, "ok")
+                if sub == "stop":
+                    stopped = True
+                    trace.append("stop")
+                    return _completed(argv, 0, "stopped")
+                if sub == "exec":
+                    st = _stage_from_script_path(argv[argv.index("-f") + 1])
+                    trace.append(f"exec:{st}")
+                    if st == "q3":
+                        return _completed(argv, 1, "", "RuntimeError: Q3 blocked: A-S1 v2 returned FORMAT_INIT_ONLY")
+                    return _completed(argv, 0, "ok\n")
+                if sub == "download":
+                    st = Path(argv[6]).parent.name
+                    trace.append(f"download:{st}")
+                    self.assertFalse(stopped, "Receipt salvage download MUST run before colab stop!")
+                    if st == "q3":
+                        Path(argv[7]).write_bytes(q3_fail_tar.read_bytes())
+                    else:
+                        _make_receipt_tar(Path(argv[7]), st)
+                    return _completed(argv, 0, "downloaded")
+                raise AssertionError(f"Unexpected argv: {argv}")
+
+            out1 = td_p / "salvage_q3_rc1"
+            cfg1 = DriverConfig(
+                local_out_dir=out1,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-salvage-q3",
+                stages=("q3",),
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv1 = ColabWaveBDriver(cfg1, command_runner=fake_run_q3_rc1, sleep_fn=lambda _s: None)
+            with self.assertRaises(StageExecutionError) as exc1:
+                drv1.run()
+            self.assertNotIsInstance(exc1.exception, StageChildOOMError)
+            self.assertTrue(stopped)
+            self.assertLess(trace.index("download:q3"), trace.index("stop"))
+            self.assertTrue((out1 / "receipts" / "q3" / "q3_receipt.json").is_file())
+            self.assertTrue((out1 / "receipts" / "q3" / "a_s1" / "a_s1_v2_receipt.json").is_file())
+            sum1 = read_json_strict(out1 / "driver_summary.json")
+            self.assertFalse(sum1["passed"])
+            self.assertEqual(sum1["abort_classification"]["abort_class"], "STAGE_NONZERO_EXIT")
+            self.assertTrue(sum1["release_receipt"]["verified_released"])
+            self.assertTrue(any(ev["event"] == "STAGE_FAILURE_RECEIPTS_SALVAGED" for ev in sum1["events"]))
+
+            # Subtest 2: colab exec returns rc=1 with remote CUDA OOM tarball -> raises StageChildOOMError!
+            oom_tar = td_p / "q3_oom_rc1.tar.gz"
+            oom_files = {
+                "q3/q3_vram_child.json": (
+                    json.dumps(
+                        {
+                            "child_exit_code": 1,
+                            "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB.",
+                            "peak_cuda_allocated_gib": 21.1,
+                            "peak_cuda_reserved_gib": 21.8,
+                        },
+                        indent=2,
+                        sort_keys=True,
+                    )
+                    + "\n"
+                ).encode("utf-8"),
+                "q3/q3_telemetry.json": (
+                    json.dumps(
+                        {"stage": "q3", "exit_code": 1, "error": None, "wall_seconds": 42.0},
+                        indent=2,
+                        sort_keys=True,
+                    )
+                    + "\n"
+                ).encode("utf-8"),
+                "q3/q3.log": b"torch.OutOfMemoryError: CUDA out of memory.\n",
+            }
+            with tarfile.open(oom_tar, "w:gz") as tf:
+                for name, data in sorted(oom_files.items()):
+                    info = tarfile.TarInfo(name=name)
+                    info.size = len(data)
+                    tf.addfile(info, io.BytesIO(data))
+
+            stopped2 = False
+
+            def fake_run_oom_rc1(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal stopped2
+                sub = argv[3]
+                if sub == "usage":
+                    return _completed(
+                        argv,
+                        0,
+                        USAGE_RELEASED_FMT.format(bal=2420.0) if stopped2 else USAGE_ACTIVE_FMT.format(bal=2421.0),
+                    )
+                if sub == "new":
+                    return _completed(argv, 0, "ok")
+                if sub == "stop":
+                    stopped2 = True
+                    return _completed(argv, 0, "stopped")
+                if sub == "exec":
+                    return _completed(argv, 1, "", "RuntimeError: Wave-B stage q3 failed rc=1")
+                if sub == "download":
+                    Path(argv[7]).write_bytes(oom_tar.read_bytes())
+                    return _completed(argv, 0, "downloaded")
+                raise AssertionError(f"Unexpected argv: {argv}")
+
+            out2 = td_p / "salvage_oom_rc1"
+            cfg2 = DriverConfig(
+                local_out_dir=out2,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-salvage-oom",
+                stages=("q3",),
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv2 = ColabWaveBDriver(cfg2, command_runner=fake_run_oom_rc1, sleep_fn=lambda _s: None)
+            with self.assertRaises(StageChildOOMError):
+                drv2.run()
+            self.assertTrue(stopped2)
+            sum2 = read_json_strict(out2 / "driver_summary.json")
+            self.assertEqual(sum2["abort_classification"]["abort_class"], "CUDA_OOM_ABORT")
+            self.assertTrue(sum2["release_receipt"]["verified_released"])
+
+            # Subtest 3: colab exec returns rc=1 and remote tar is missing -> still raises StageExecutionError & stops!
+            stopped3 = False
+
+            def fake_run_missing_tar(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal stopped3
+                sub = argv[3]
+                if sub == "usage":
+                    return _completed(
+                        argv,
+                        0,
+                        USAGE_RELEASED_FMT.format(bal=2420.0) if stopped3 else USAGE_ACTIVE_FMT.format(bal=2421.0),
+                    )
+                if sub == "new":
+                    return _completed(argv, 0, "ok")
+                if sub == "stop":
+                    stopped3 = True
+                    return _completed(argv, 0, "stopped")
+                if sub == "exec":
+                    return _completed(argv, 1, "", "RuntimeError: early crash before tar")
+                if sub == "download":
+                    return _completed(argv, 1, "", "File not found on remote runtime")
+                raise AssertionError(f"Unexpected argv: {argv}")
+
+            out3 = td_p / "salvage_missing_tar"
+            cfg3 = DriverConfig(
+                local_out_dir=out3,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-salvage-miss",
+                stages=("q3",),
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv3 = ColabWaveBDriver(cfg3, command_runner=fake_run_missing_tar, sleep_fn=lambda _s: None)
+            with self.assertRaises(StageExecutionError):
+                drv3.run()
+            self.assertTrue(stopped3)
+            sum3 = read_json_strict(out3 / "driver_summary.json")
+            self.assertTrue(sum3["release_receipt"]["verified_released"])
+            self.assertTrue(any(ev["event"] == "STAGE_FAILURE_RECEIPT_SALVAGE_FAILED" for ev in sum3["events"]))
+
 
 if __name__ == "__main__":
     unittest.main()
