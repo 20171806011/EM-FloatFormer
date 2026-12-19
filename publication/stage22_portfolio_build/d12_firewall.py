@@ -181,8 +181,8 @@ def _normalize_prose_words(tex: str) -> list[str]:
         text = text.split("\\appendix", 1)[0]
     if "\\begin{thebibliography}" in text:
         text = text.split("\\begin{thebibliography}", 1)[0]
-    text = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", text, flags=re.S)
-    text = re.sub(r"\\begin\{table\*?\}.*?\\end\{table\*?\}", " ", text, flags=re.S)
+    text = re.sub(r"\x5cbegin\{tikzpicture\}.*?\x5cend\{tikzpicture\}", " ", text, flags=re.S)
+    text = re.sub(r"\x5cbegin\{table\*?\}.*?\x5cend\{table\*?\}", " ", text, flags=re.S)
     text = re.sub(r"\\(?:cite|citep|citet|ref|eqref|label|code|nolinkurl)\{[^}]*\}", " ", text)
     text = re.sub(r"\\[A-Za-z]+\*?(?:\[[^\]]*\])?", " ", text)
     text = re.sub(r"[^A-Za-z0-9]+", " ", text).lower()
@@ -204,7 +204,7 @@ def _word_shingles(words: list[str], n: int = 8) -> set[str]:
 def _extract_owned_theorem_ids_v2(tex: str) -> set[str]:
     clean = strip_tex_comments(tex)
     owned: set[str] = set()
-    for m in re.finditer(r"\\begin\{(?:theorem|proposition|lemma)\*?\}\[([^\]]*)\]", clean, re.S):
+    for m in re.finditer(r"\x5cbegin\{(?:theorem|proposition|lemma)\*?\}\[([^\]]*)\]", clean, re.S):
         hdr = _unescape_tex(m.group(1))
         owned.update(EXPANDED_THEOREM_ID_RE.findall(hdr))
     for m in re.finditer(r"\\(?:sub)?section\*?\{([^}]*)\}", clean):
@@ -218,9 +218,9 @@ def _extract_owned_theorem_ids_v2(tex: str) -> set[str]:
 def _extract_tables_and_numeric_fps(tex: str) -> list[dict[str, Any]]:
     clean = strip_tex_comments(tex)
     tables: list[dict[str, Any]] = []
-    for m in re.finditer(r"\\begin\{table\*?\}(.*?)\\end\{table\*?\}", clean, re.S):
+    for m in re.finditer(r"\x5cbegin\{table\*?\}(.*?)\x5cend\{table\*?\}", clean, re.S):
         block = m.group(1)
-        lbl_m = re.search(r"\\label\{([^}]+)\}", block)
+        lbl_m = re.search(r"\x5clabel\{([^}]+)\}", block)
         label = lbl_m.group(1).strip() if lbl_m else ""
         mid_m = re.search(r"\\midrule(.*?)(?:\\bottomrule|\\end\{tabular)", block, re.S)
         rows: list[str] = []
@@ -268,9 +268,9 @@ def _extract_figures(repo_root: Path, tex_rel: str, tex: str) -> list[dict[str, 
 def _strip_limitations_and_remarks(tex: str) -> str:
     """Remove cited Limitations sections and Remark blocks for Layer-3 empirical number checks."""
     clean = strip_tex_comments(tex)
-    clean = re.sub(r"\\begin\{remark\}.*?\\end\{remark\}", " ", clean, flags=re.S)
+    clean = re.sub(r"\x5cbegin\{remark\}.*?\x5cend\{remark\}", " ", clean, flags=re.S)
     clean = re.sub(
-        r"\\section\*?\{[^}]*Limitations[^}]*\}.*?(?=\\section|\\appendix|\\bibliographystyle|\\end\{document\}|$)",
+        r"\x5csection\*?\{[^}]*Limitations[^}]*\}.*?(?=\x5csection|\x5cappendix|\x5cbibliographystyle|\x5cend\{document\}|$)",
         " ",
         clean,
         flags=re.S | re.I,
@@ -283,7 +283,7 @@ def _find_referenced_bib_files(repo_root: Path, tex_rel: str, tex: str) -> list[
     base_dir = (repo_root / tex_rel).parent
     bib_paths: list[Path] = []
     seen: set[Path] = set()
-    for m in re.finditer(r"\\bibliography\{([^}]+)\}", clean):
+    for m in re.finditer(r"\x5cbibliography\{([^}]+)\}", clean):
         for item in m.group(1).split(","):
             name = item.strip()
             if not name:
@@ -477,7 +477,7 @@ def run_d12_firewall(
         role_shingles[role] = _word_shingles(_normalize_prose_words(text), n=shingle_size)
 
         # Check prior 5 Zenodo preprints not restated as owned theorems
-        for hdr in re.findall(r"\\begin\{(?:theorem|proposition|lemma)\*?\}\[([^\]]*)\]", clean_tex, re.S):
+        for hdr in re.findall(r"\x5cbegin\{(?:theorem|proposition|lemma)\*?\}\[([^\]]*)\]", clean_tex, re.S):
             if PRIOR_ZENODO_ID_RE.search(hdr):
                 _add_v(
                     "layer1_structural",

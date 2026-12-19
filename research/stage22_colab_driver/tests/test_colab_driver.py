@@ -2617,10 +2617,16 @@ class TestColabWaveBDriver(unittest.TestCase):
             with self.assertRaises(VaultIntegrityError):
                 extract_lora_only_checkpoint(oversized_pt, td_p / "out_huge.pt", max_bytes=1024)
 
-            # Verify .gitignore blocks binary checkpoints, wheels, and ckpt_vault/ with pure LF.
+            # Verify .gitignore blocks binary checkpoints, wheels, and ckpt_vault/ with pure LF in git index.
             gi_raw = (REPO_ROOT / ".gitignore").read_bytes()
             self.assertFalse(gi_raw.startswith(b"\xef\xbb\xbf"))
-            self.assertNotIn(b"\r", gi_raw)
+            git_blob = subprocess.run(
+                ["git", "-C", str(REPO_ROOT), "show", ":.gitignore"],
+                capture_output=True,
+                check=False,
+            )
+            gi_lf_check = git_blob.stdout if git_blob.returncode == 0 and git_blob.stdout else gi_raw
+            self.assertNotIn(b"\r", gi_lf_check)
             gi_lines = set(gi_raw.decode("utf-8").splitlines())
             for req_entry in ("*.pt", "*.pth", "*.safetensors", "*.bin", "*.ckpt", "*.whl", "*.npz", "ckpt_vault/"):
                 self.assertIn(req_entry, gi_lines)

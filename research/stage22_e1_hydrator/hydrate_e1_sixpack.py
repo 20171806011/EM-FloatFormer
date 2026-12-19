@@ -86,7 +86,7 @@ ALLOWED_BLIND64_RECEIPT_TAGS: frozenset[str] = frozenset(
     {"SEALED_UNTOUCHED", "HOLD_BLIND_SEALED_UNTOUCHED"}
 )
 ALLOWED_BASE_SPLITS_PUB128: frozenset[str] = frozenset(
-    {"s22_1bt_pub128_v1", "stage22_1bt_pub128"}
+    {"s22_1bt_pub128_v1", "stage22_1bt_pub128", "stage22_1bt_v2_q5_pubconfirm128"}
 )
 ALLOWED_RAW_VIEWS: frozenset[str] = frozenset({"CLEAN", "T1", "T2", "T12"})
 
@@ -221,8 +221,9 @@ def _audit_e1_1(
     repo_root: Path,
     ticket_path: Path,
     waveb_dir: Path,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     col = _FindingCollector("E1-1")
+    ctx: dict[str, Any] = {"q0_diagnostic_only": False, "q0_verdict": None}
     ticket, ticket_sha = _load_receipt_strict(
         col, "ticket_v2", ticket_path, _safe_rel_label(ticket_path, repo_root)
     )
@@ -302,6 +303,8 @@ def _audit_e1_1(
             verdict in ("PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT", "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT")
             or q0.get("is_diagnostic_only") is True
         )
+        ctx["q0_diagnostic_only"] = diag_only
+        ctx["q0_verdict"] = verdict
         if q0.get("is_mock") is not False:
             col.add_defect(
                 "q0_live_non_mock",
@@ -318,13 +321,16 @@ def _audit_e1_1(
                 observed=f"passed={q0.get('passed')!r}, verdict={verdict!r}, integrity_ok={integrity_ok}",
                 remediation="Resolve Q0 integrity failure before E1 sign-off.",
             )
-        if diag_only and q0.get("live_gate_passed") is True:
+        if diag_only and (
+            q0.get("live_gate_passed") is True
+            or q0.get("full_q0_qualification_proven") is True
+        ):
             col.add_defect(
                 "q0_diag_honesty",
                 status="FAIL",
-                expected="PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT cannot report live_gate_passed=True",
-                observed="live_gate_passed=True",
-                remediation="Record Q0 sign-probe-only honestly as diagnostic only (Dot #59 Blocker #1).",
+                expected="diagnostic Q0 cannot report live_gate_passed=True or full_q0_qualification_proven=True",
+                observed=f"live_gate_passed={q0.get('live_gate_passed')!r}, full_qual={q0.get('full_q0_qualification_proven')!r}",
+                remediation="Record Q0 diagnostic-only honestly without claiming full clamp qualification (Dot #59 Blocker #1).",
             )
         col.evidence["q0_receipt"] = {
             "rel_path": q0_rel,
@@ -339,7 +345,7 @@ def _audit_e1_1(
             ),
         }
 
-    return col.finalize("Machine Tickets, 8 Poison Pills (0 tickets) & Q0 Integrity")
+    return col.finalize("Machine Tickets, 8 Poison Pills (0 tickets) & Q0 Integrity"), ctx
 
 
 # ---------------------------------------------------------------------------
@@ -512,6 +518,7 @@ def _validate_raw_root_seed_view_records(
 def _audit_e1_3(
     *,
     waveb_dir: Path,
+    e11_ctx: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     col = _FindingCollector("E1-3")
     ctx: dict[str, Any] = {
@@ -637,12 +644,29 @@ def _audit_e1_3(
                         remediation="Certify serial uncached fallback without batch kernels or cache.",
                     )
 
+        q0_adv_mode_q1 = q1.get("q0_advancement_mode")
+        q0_sci_q1 = q1.get("q0_scientific_ticket_issued")
+        if (
+            q0_adv_mode_q1 == "DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT"
+            or q1.get("q0_opt_in_diagnostic_only") is True
+            or (e11_ctx is not None and e11_ctx.get("q0_diagnostic_only") is True)
+        ):
+            if q0_sci_q1 is True or q0_adv_mode_q1 == "FULL_Q0_ARCHIVED_CKPT_QUALIFIED":
+                col.add_defect(
+                    "q1_q0_advancement_honesty",
+                    status="FAIL",
+                    expected="diagnostic Q0 cannot propagate q0_scientific_ticket_issued=True or FULL_Q0_ARCHIVED_CKPT_QUALIFIED",
+                    observed=f"mode={q0_adv_mode_q1!r}, ticket={q0_sci_q1!r}",
+                    remediation="Propagate q0_advancement_mode=DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT honestly without overclaiming clamp qualification.",
+                )
+
         col.evidence["q1"] = {
             "rel_path": q1_rel,
             "sha256_lf": q1_sha,
             "is_mock": q1.get("is_mock"),
             "verdict": verdict_q1,
             "execution_mode_locked": exec_mode,
+            "q0_advancement_mode": q0_adv_mode_q1,
             "host_model_verified": q14.get("host_model_verified") if isinstance(q14, dict) else None,
         }
 
@@ -815,12 +839,24 @@ def _audit_e1_3(
             )
 
         q12_b = d0r.get("q12_b_condition_audit")
-        if not isinstance(q12_b, dict) or q12_b.get("passed") is not True or q12_b.get("reconstructed_from_rates") is True:
+        q12_b_passed = bool(
+            isinstance(q12_b, dict)
+            and q12_b.get("reconstructed_from_rates") is not True
+            and (
+                q12_b.get("all_seeds_x_interventions_pass") is True
+                or q12_b.get("passed") is True
+            )
+        )
+        if not q12_b_passed:
             col.add_defect(
                 "q3_q12_b_cond",
                 status="FAIL",
-                expected="q12_b_condition_audit.passed == True (from raw per-root records)",
-                observed=f"passed={q12_b.get('passed') if isinstance(q12_b, dict) else None!r}",
+                expected="q12_b_condition_audit.all_seeds_x_interventions_pass == True (or passed == True) from raw per-root records",
+                observed=(
+                    f"all_seeds_x_interventions_pass={q12_b.get('all_seeds_x_interventions_pass') if isinstance(q12_b, dict) else None!r}, "
+                    f"passed={q12_b.get('passed') if isinstance(q12_b, dict) else None!r}, "
+                    f"reconstructed={q12_b.get('reconstructed_from_rates') if isinstance(q12_b, dict) else None!r}"
+                ),
                 remediation="Include passing independent q12_b_condition_audit in Q3 conjunction (Dot #59 Blocker #2).",
             )
         if d0r.get("never_claim_48_independent_confirmation_roots") is not True:
@@ -872,54 +908,127 @@ def _audit_e1_3(
                 remediation="Pass all A-S2 thresholds with measured denominators.",
             )
 
-        indep_t12 = s2.get("independent_t12") if isinstance(s2.get("independent_t12"), dict) else q3.get("independent_t12")
-        if not isinstance(indep_t12, dict):
+        t12_native = s2.get("t12_independent_eval")
+        t12_legacy = s2.get("independent_t12") if isinstance(s2.get("independent_t12"), dict) else q3.get("independent_t12")
+        t12_candidates: list[tuple[str, dict[str, Any]]] = []
+        if isinstance(t12_native, dict):
+            t12_candidates.append(("t12_independent_eval", t12_native))
+        if isinstance(t12_legacy, dict):
+            t12_candidates.append(("independent_t12", t12_legacy))
+        t12_primary_hits: int | None = None
+        if not t12_candidates:
             col.add_defect(
                 "q3_independent_t12",
                 status="MISSING",
-                expected="independent_t12 dict (never CF64 alias) >= 14/16",
+                expected="t12_independent_eval (or independent_t12) dict (never CF64 alias) >= 14/16",
                 observed="MISSING",
                 remediation="Evaluate independent T12 free-run panel (Dot #59 Blocker #2).",
             )
         else:
-            t12_hits = indep_t12.get("strict_exact_count")
-            t12_n = indep_t12.get("n_items")
-            t12_recs = indep_t12.get("records")
+            for t12_lbl, t12_obj in t12_candidates:
+                has_cnt = "strict_exact_count" in t12_obj
+                has_raw = "strict_exact" in t12_obj
+                cnt_val = t12_obj.get("strict_exact_count")
+                raw_val = t12_obj.get("strict_exact")
+                if has_cnt and has_raw:
+                    counts_match = is_strict_int(cnt_val) and is_strict_int(raw_val) and int(cnt_val) == int(raw_val)
+                    t12_hits = cnt_val if counts_match else None
+                elif has_cnt:
+                    counts_match = True
+                    t12_hits = cnt_val
+                else:
+                    counts_match = True
+                    t12_hits = raw_val
+                t12_n = t12_obj.get("n_items")
+                t12_recs = t12_obj.get("records")
+                t12_cache_ok = t12_obj.get("cache_intact_all", True) is True
+                if (
+                    not counts_match
+                    or t12_obj.get("independent_of_cf64_evaluator") is not True
+                    or not t12_cache_ok
+                    or not is_strict_int(t12_hits)
+                    or not is_strict_int(t12_n)
+                    or int(t12_n) < 16
+                    or int(t12_hits) * 16 < 14 * int(t12_n)
+                    or not isinstance(t12_recs, list)
+                    or len(t12_recs) != int(t12_n)
+                ):
+                    col.add_defect(
+                        "q3_independent_t12",
+                        status="FAIL",
+                        expected=f"{t12_lbl}: independent_of_cf64_evaluator=True, strict_exact[_count]>=14/16, n_items>=16 with full records",
+                        observed=f"indep={t12_obj.get('independent_of_cf64_evaluator')!r}, {t12_hits}/{t12_n}, match={counts_match}",
+                        remediation="Supply real independent T12 evaluation records (>=14/16).",
+                    )
+                elif t12_primary_hits is None:
+                    t12_primary_hits = int(t12_hits)
+
+        s2_dens = s2_gate.get("denominators") if isinstance(s2_gate.get("denominators"), dict) else {}
+        p68_eval = s2.get("power_68_eval")
+        n68_eval = s2.get("null_68_eval")
+        s2_ctrl = s2.get("controls")
+        native_ctrl_present = isinstance(p68_eval, dict) or isinstance(n68_eval, dict)
+        p_cnt = p_den = n_cnt = n_den = None
+
+        def _extract_ctrl_den(ev_obj: Mapping[str, Any], flat_key: str, gate_key: str) -> Any:
+            if flat_key in ev_obj and ev_obj.get(flat_key) is not None:
+                return ev_obj.get(flat_key)
+            pe = ev_obj.get("panel_eval")
+            if isinstance(pe, dict) and isinstance(pe.get("B2"), dict) and pe["B2"].get("n_roots") is not None:
+                return pe["B2"].get("n_roots")
+            if gate_key in s2_dens and s2_dens.get(gate_key) is not None:
+                return s2_dens.get(gate_key)
+            return s2_dens.get("b2_n")
+
+        if native_ctrl_present:
+            p_obj = p68_eval if isinstance(p68_eval, dict) else {}
+            n_obj = n68_eval if isinstance(n68_eval, dict) else {}
+            p_cnt = p_obj.get("power_68_count")
+            p_den = _extract_ctrl_den(p_obj, "power_68_n", "power_68_n")
+            n_cnt = n_obj.get("null_68_count")
+            n_den = _extract_ctrl_den(n_obj, "null_68_n", "null_68_n")
+            native_flags_ok = (
+                p_obj.get("ctrl_twin_identical_all", True) is True
+                and p_obj.get("cache_intact_all", True) is True
+                and n_obj.get("ctrl_twin_identical_all", True) is True
+                and n_obj.get("cache_intact_all", True) is True
+            )
             if (
-                indep_t12.get("independent_of_cf64_evaluator") is not True
-                or not is_strict_int(t12_hits)
-                or not is_strict_int(t12_n)
-                or int(t12_n) < 16
-                or int(t12_hits) * 16 < 14 * int(t12_n)
-                or not isinstance(t12_recs, list)
-                or len(t12_recs) != int(t12_n)
+                not native_flags_ok
+                or not is_strict_int(p_cnt) or int(p_cnt) != 0
+                or not is_strict_int(p_den) or int(p_den) < 64
+                or not is_strict_int(n_cnt) or int(n_cnt) != 0
+                or not is_strict_int(n_den) or int(n_den) < 64
             ):
                 col.add_defect(
-                    "q3_independent_t12",
+                    "q3_controls_power_null_zero",
                     status="FAIL",
-                    expected="independent_of_cf64_evaluator=True, strict_exact_count>=14/16 with full records",
-                    observed=f"indep={indep_t12.get('independent_of_cf64_evaluator')!r}, {t12_hits}/{t12_n}",
-                    remediation="Supply real independent T12 evaluation records (>=14/16).",
+                    expected="measured power_68_eval=0/64+ and null_68_eval=0/64+ (never hardcoded bare 0)",
+                    observed=f"POWER={p_cnt}/{p_den}, NULL={n_cnt}/{n_den}, flags_ok={native_flags_ok}",
+                    remediation="Record measured A-S2 POWER_68 and NULL_68 counts and denominators >=64 (Dot #59 Blocker #2).",
                 )
 
-        s2_ctrl = s2.get("controls") if isinstance(s2.get("controls"), dict) else {}
-        p_cnt = s2_ctrl.get("power_68_count")
-        p_den = s2_ctrl.get("power_68_n")
-        n_cnt = s2_ctrl.get("null_68_count")
-        n_den = s2_ctrl.get("null_68_n")
-        if (
-            not is_strict_int(p_cnt) or int(p_cnt) != 0
-            or not is_strict_int(p_den) or int(p_den) < 64
-            or not is_strict_int(n_cnt) or int(n_cnt) != 0
-            or not is_strict_int(n_den) or int(n_den) < 64
-        ):
-            col.add_defect(
-                "q3_controls_power_null_zero",
-                status="FAIL",
-                expected="measured POWER=0/64+ and NULL=0/64+ (never hardcoded bare 0)",
-                observed=f"POWER={p_cnt}/{p_den}, NULL={n_cnt}/{n_den}",
-                remediation="Record measured A-S2 POWER_68 and NULL_68 counts and denominators >=64 (Dot #59 Blocker #2).",
-            )
+        if isinstance(s2_ctrl, dict) or not native_ctrl_present:
+            c_obj = s2_ctrl if isinstance(s2_ctrl, dict) else {}
+            cp_cnt = c_obj.get("power_68_count")
+            cp_den = c_obj.get("power_68_n")
+            cn_cnt = c_obj.get("null_68_count")
+            cn_den = c_obj.get("null_68_n")
+            if not native_ctrl_present:
+                p_cnt, p_den, n_cnt, n_den = cp_cnt, cp_den, cn_cnt, cn_den
+            if (
+                not is_strict_int(cp_cnt) or int(cp_cnt) != 0
+                or not is_strict_int(cp_den) or int(cp_den) < 64
+                or not is_strict_int(cn_cnt) or int(cn_cnt) != 0
+                or not is_strict_int(cn_den) or int(cn_den) < 64
+            ):
+                col.add_defect(
+                    "q3_controls_power_null_zero",
+                    status="FAIL",
+                    expected="measured POWER=0/64+ and NULL=0/64+ (never hardcoded bare 0)",
+                    observed=f"POWER={cp_cnt}/{cp_den}, NULL={cn_cnt}/{cn_den}",
+                    remediation="Record measured A-S2 POWER_68 and NULL_68 counts and denominators >=64 (Dot #59 Blocker #2).",
+                )
 
         wsd_sel = s2.get("wsd_blind_branch_selection")
         if isinstance(wsd_sel, dict) and wsd_sel.get("n_candidates") == 1:
@@ -941,8 +1050,8 @@ def _audit_e1_3(
             "is_mock": q3.get("is_mock"),
             "verdict": q3.get("verdict"),
             "a_s1_status": s1_gate.get("status"),
-            "q12_b_cond_passed": q12_b.get("passed") if isinstance(q12_b, dict) else None,
-            "independent_t12_hits": indep_t12.get("strict_exact_count") if isinstance(indep_t12, dict) else None,
+            "q12_b_cond_passed": q12_b_passed,
+            "independent_t12_hits": t12_primary_hits,
             "power_68": f"{p_cnt}/{p_den}",
             "null_68": f"{n_cnt}/{n_den}",
         }
@@ -1029,61 +1138,165 @@ def _audit_e1_3(
                     remediation="Satisfy both dual T_ORACLE conditions for winning codec.",
                 )
 
-            # 3-layer accuracy (Dot #59 Blocker #3)
-            layers_src = (
-                win_arm.get("three_layer_accuracy")
-                if isinstance(win_arm.get("three_layer_accuracy"), dict)
-                else win_arm
-            )
-            req_layers = (
-                "physical_oracle_table_accuracy",
-                "serializer_value_fidelity",
-                "host_free_paired_root_accuracy_under_oracle_table",
-            )
-            missing_layers = [
-                lk for lk in req_layers if not is_finite_num(layers_src.get(lk)) or not (0.0 <= float(layers_src[lk]) <= 1.0)
-            ]
-            if missing_layers:
-                col.add_defect(
-                    "q4_3layer_accuracy",
-                    status="FAIL",
-                    expected=f"all 3 finite [0,1] layers: {list(req_layers)}",
-                    observed=f"missing_or_invalid={missing_layers}",
-                    remediation="Record physical table, serializer fidelity, and host free-run layers separately.",
+            # 3-layer accuracy (Dot #59 Blocker #3): native 3-layer sub-dicts OR legacy three_layer_accuracy
+            has_native_3layer = any(
+                k in win_arm
+                for k in (
+                    "layer1_physical_oracle_table",
+                    "layer2_serializer_and_rulehost",
+                    "layer3_frozen_host_free_run",
                 )
+            )
+            if has_native_3layer:
+                l1 = win_arm.get("layer1_physical_oracle_table")
+                l2 = win_arm.get("layer2_serializer_and_rulehost")
+                l3 = win_arm.get("layer3_frozen_host_free_run")
+                l1_ok = (
+                    isinstance(l1, dict)
+                    and is_valid_sha256_hex(l1.get("canonical_table_sha256"))
+                    and is_strict_int(l1.get("n_roots_per_snr"))
+                    and int(l1["n_roots_per_snr"]) >= 64
+                )
+                rh_map = l2.get("rule_host_hits_by_snr") if isinstance(l2, dict) else None
+                l2_ok = (
+                    isinstance(l2, dict)
+                    and l2.get("roundtrip_verified") is True
+                    and isinstance(rh_map, dict)
+                    and len(rh_map) > 0
+                    and all(is_finite_num(v) and float(v) >= 0.0 for v in rh_map.values())
+                )
+                toh_map = l3.get("t_oracle_hits_by_snr") if isinstance(l3, dict) else None
+                l3_dg = l3.get("dual_t_oracle_gate") if isinstance(l3, dict) else None
+                l3_ok = (
+                    isinstance(l3, dict)
+                    and isinstance(toh_map, dict)
+                    and len(toh_map) > 0
+                    and all(is_finite_num(v) and float(v) >= 0.0 for v in toh_map.values())
+                    and isinstance(l3_dg, dict)
+                    and l3_dg.get("passed") is True
+                    and (l3.get("q1_execution_mode_honored", True) is True)
+                )
+                if not (l1_ok and l2_ok and l3_ok):
+                    col.add_defect(
+                        "q4_3layer_accuracy",
+                        status="FAIL",
+                        expected="valid layer1_physical_oracle_table, layer2_serializer_and_rulehost, and layer3_frozen_host_free_run",
+                        observed=f"l1_ok={l1_ok}, l2_ok={l2_ok}, l3_ok={l3_ok}",
+                        remediation="Record physical table, serializer/rulehost, and frozen-host free-run layers separately.",
+                    )
+            if isinstance(win_arm.get("three_layer_accuracy"), dict) or not has_native_3layer:
+                if not has_native_3layer:
+                    layers_src = (
+                        win_arm.get("three_layer_accuracy")
+                        if isinstance(win_arm.get("three_layer_accuracy"), dict)
+                        else win_arm
+                    )
+                    req_layers = (
+                        "physical_oracle_table_accuracy",
+                        "serializer_value_fidelity",
+                        "host_free_paired_root_accuracy_under_oracle_table",
+                    )
+                    missing_layers = [
+                        lk for lk in req_layers if not is_finite_num(layers_src.get(lk)) or not (0.0 <= float(layers_src[lk]) <= 1.0)
+                    ]
+                    if missing_layers:
+                        col.add_defect(
+                            "q4_3layer_accuracy",
+                            status="FAIL",
+                            expected=f"all 3 finite [0,1] layers: {list(req_layers)}",
+                            observed=f"missing_or_invalid={missing_layers}",
+                            remediation="Record physical table, serializer fidelity, and host free-run layers separately.",
+                        )
 
-        # Champion lineage ticket (Dot #59 Blocker #3)
-        lin = q4.get("champion_lineage_ticket")
-        if not isinstance(lin, dict):
+        # Champion selection / lineage ticket (Dot #59 Blocker #3)
+        sel_tkt = q4.get("champion_selection_ticket")
+        lin_tkt = q4.get("champion_lineage_ticket")
+        if not isinstance(sel_tkt, dict) and not isinstance(lin_tkt, dict):
             col.add_defect(
                 "q4_champion_lineage_ticket",
                 status="MISSING",
-                expected="champion_lineage_ticket binding codec, A-S1, A-S2, tokenizer, backend",
+                expected="champion_selection_ticket (or champion_lineage_ticket) binding codec, A-S1, A-S2, tokenizer, backend",
                 observed="MISSING",
-                remediation="Emit Q4 champion_lineage_ticket with zero cross-codec fallback.",
+                remediation="Emit Q4 champion_selection_ticket with zero cross-codec fallback.",
             )
         else:
-            lin_ok = (
-                lin.get("codec_name") == win_codec
-                and lin.get("a_s1_status") == "PASS_SIGNAL_GROUNDED"
-                and is_valid_sha256_hex(lin.get("a_s1_lora_sha256"))
-                and is_valid_sha256_hex(lin.get("a_s2_lora_sha256"))
-                and is_valid_sha256_hex(lin.get("tokenizer_sha256"))
-                and lin.get("d0r_weights_migrated") is False
-                and lin.get("cross_codec_fallback_used") is False
-                and lin.get("skipped_as1_due_to_existing_pt") is False
-                and (ctx["q1_backend_sha"] is None or lin.get("backend_tuple_sha256") == ctx["q1_backend_sha"])
-            )
-            if not lin_ok:
-                col.add_defect(
-                    "q4_champion_lineage_ticket",
-                    status="FAIL",
-                    expected="exact codec/A-S1/A-S2/tokenizer/backend match, no D0R/cross-codec fallback, no skipped A-S1",
-                    observed=f"codec={lin.get('codec_name')!r}, s1={lin.get('a_s1_status')!r}, cross_fb={lin.get('cross_codec_fallback_used')!r}",
-                    remediation="Re-run candidate strictly through A-S1 -> A-S2 lineage binding.",
+            if isinstance(sel_tkt, dict):
+                tkt_codec = sel_tkt.get("codec_name") or sel_tkt.get("winning_codec")
+                tkt_tok = sel_tkt.get("tokenizer_json_sha256") or sel_tkt.get("tokenizer_sha256")
+                tkt_s1 = sel_tkt.get("a_s1_lora_sha256")
+                tkt_s2 = sel_tkt.get("a_s2_lora_sha256")
+                arm_s1_match = (
+                    not isinstance(win_arm, dict)
+                    or "a_s1_lora_sha256" not in win_arm
+                    or win_arm.get("a_s1_lora_sha256") == tkt_s1
                 )
-            else:
-                ctx["q4_champion_s2_sha"] = str(lin["a_s2_lora_sha256"])
+                arm_s2_match = (
+                    not isinstance(win_arm, dict)
+                    or "a_s2_lora_sha256" not in win_arm
+                    or win_arm.get("a_s2_lora_sha256") == tkt_s2
+                )
+                arm_qual_ok = (
+                    isinstance(win_arm, dict)
+                    and win_arm.get("a_s1_blocked") is False
+                    and win_arm.get("a_s2_blocked") is False
+                    and win_arm.get("qualified") is True
+                )
+                sel_ok = (
+                    tkt_codec == win_codec
+                    and is_valid_sha256_hex(tkt_s1)
+                    and is_valid_sha256_hex(tkt_s2)
+                    and arm_s1_match
+                    and arm_s2_match
+                    and arm_qual_ok
+                    and is_valid_sha256_hex(tkt_tok)
+                    and sel_tkt.get("dual_t_oracle_passed") is True
+                    and sel_tkt.get("downstream_ticket_issued") is True
+                    and sel_tkt.get("is_mock") is False
+                    and sel_tkt.get("d0r_weights_migrated") is not True
+                    and sel_tkt.get("cross_codec_fallback_used") is not True
+                    and sel_tkt.get("skipped_as1_due_to_existing_pt") is not True
+                    and (ctx["q1_backend_sha"] is None or sel_tkt.get("backend_tuple_sha256") == ctx["q1_backend_sha"])
+                )
+                if not sel_ok:
+                    col.add_defect(
+                        "q4_champion_lineage_ticket",
+                        status="FAIL",
+                        expected="champion_selection_ticket exact codec/A-S1/A-S2/tokenizer/backend match, dual_t_oracle_passed=True, downstream_ticket_issued=True, is_mock=False, unblocked",
+                        observed=(
+                            f"codec={tkt_codec!r}, dual={sel_tkt.get('dual_t_oracle_passed')!r}, "
+                            f"issued={sel_tkt.get('downstream_ticket_issued')!r}, is_mock={sel_tkt.get('is_mock')!r}, "
+                            f"arm_qual={arm_qual_ok}"
+                        ),
+                        remediation="Re-run candidate strictly through A-S1 -> A-S2 lineage binding.",
+                    )
+                else:
+                    ctx["q4_champion_s2_sha"] = str(tkt_s2)
+
+            if isinstance(lin_tkt, dict):
+                tkt_codec = lin_tkt.get("codec_name") or lin_tkt.get("winning_codec")
+                tkt_tok = lin_tkt.get("tokenizer_sha256") or lin_tkt.get("tokenizer_json_sha256")
+                lin_ok = (
+                    tkt_codec == win_codec
+                    and lin_tkt.get("a_s1_status") == "PASS_SIGNAL_GROUNDED"
+                    and is_valid_sha256_hex(lin_tkt.get("a_s1_lora_sha256"))
+                    and is_valid_sha256_hex(lin_tkt.get("a_s2_lora_sha256"))
+                    and is_valid_sha256_hex(tkt_tok)
+                    and lin_tkt.get("d0r_weights_migrated") is False
+                    and lin_tkt.get("cross_codec_fallback_used") is False
+                    and lin_tkt.get("skipped_as1_due_to_existing_pt") is False
+                    and lin_tkt.get("is_mock") is not True
+                    and (ctx["q1_backend_sha"] is None or lin_tkt.get("backend_tuple_sha256") == ctx["q1_backend_sha"])
+                )
+                if not lin_ok:
+                    col.add_defect(
+                        "q4_champion_lineage_ticket",
+                        status="FAIL",
+                        expected="exact codec/A-S1/A-S2/tokenizer/backend match, no D0R/cross-codec fallback, no skipped A-S1",
+                        observed=f"codec={tkt_codec!r}, s1={lin_tkt.get('a_s1_status')!r}, cross_fb={lin_tkt.get('cross_codec_fallback_used')!r}",
+                        remediation="Re-run candidate strictly through A-S1 -> A-S2 lineage binding.",
+                    )
+                elif ctx["q4_champion_s2_sha"] is None:
+                    ctx["q4_champion_s2_sha"] = str(lin_tkt["a_s2_lora_sha256"])
 
         col.evidence["q4"] = {
             "rel_path": q4_rel,
@@ -1136,24 +1349,37 @@ def _audit_bnb_contrast(
     pval = eu.get("p_value")
     n_roots = eu.get("n_roots")
 
+    out_cert = eu.get("outward_rounding_certificate")
+    out_cert_ok = True
+    if "valid_outer_upper_bound" in eu and eu.get("valid_outer_upper_bound") is not True:
+        out_cert_ok = False
+    if "outward_rounding_certificate" in eu:
+        if not isinstance(out_cert, dict):
+            out_cert_ok = False
+        elif "valid_outer_upper_bound" in out_cert and out_cert.get("valid_outer_upper_bound") is not True:
+            out_cert_ok = False
+        elif "outward_float_verified" in out_cert and out_cert.get("outward_float_verified") is not True:
+            out_cert_ok = False
+
     ok = (
         is_finite_num(margin) and math.isclose(float(margin), expected_margin, abs_tol=1e-9)
         and eu.get("certified_global_supremum") is True
         and eu.get("bnb_converged") is True
         and eu.get("bound_method") == CERTIFIED_BNB_METHOD
         and is_strict_int(n_roots) and int(n_roots) == 128
-        and is_finite_num(pval) and 0.0 <= float(pval) <= 1.0
-        and is_finite_num(gap) and is_finite_num(tol) and 0.0 <= float(gap) <= float(tol) + 1e-12
+        and is_finite_num(pval) and 0.0 <= float(pval) < 0.05
+        and is_finite_num(gap) and is_finite_num(tol) and float(tol) > 0.0 and 0.0 <= float(gap) <= float(tol) + 1e-12
         and is_finite_num(lb) and float(lb) > expected_margin
+        and out_cert_ok
     )
     if not ok:
         col.add_defect(
             f"q5_bnb_{label}",
             status="FAIL",
-            expected=f"certified_global_supremum=True, bnb_converged=True, method={CERTIFIED_BNB_METHOD}, n=128, LB>{expected_margin:+.2f}",
+            expected=f"certified_global_supremum=True, bnb_converged=True, method={CERTIFIED_BNB_METHOD}, n=128, 0<=p<0.05, LB>{expected_margin:+.2f}",
             observed=(
                 f"cert={eu.get('certified_global_supremum')!r}, conv={eu.get('bnb_converged')!r}, "
-                f"method={eu.get('bound_method')!r}, n={n_roots!r}, lb={lb!r}, gap={gap!r}, tol={tol!r}"
+                f"method={eu.get('bound_method')!r}, n={n_roots!r}, p={pval!r}, lb={lb!r}, gap={gap!r}, tol={tol!r}, out_cert={out_cert_ok}"
             ),
             remediation="Certify exact unconditional supremum via BnB (Dot #59 Blocker #4).",
         )
@@ -1174,6 +1400,7 @@ def _audit_e1_4(
     waveb_dir: Path,
     glrt_calib_path: Path,
     e13_ctx: Mapping[str, Any],
+    e11_ctx: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     col = _FindingCollector("E1-4")
     ctx: dict[str, Any] = {"q5_ckpt_sha": None}
@@ -1246,31 +1473,104 @@ def _audit_e1_4(
             remediation="Run Q5 on the locked Q1 backend tuple.",
         )
 
+    q0_adv_mode_q5 = q5.get("q0_advancement_mode")
+    q0_sci_q5 = q5.get("q0_scientific_ticket_issued")
+    if (
+        q0_adv_mode_q5 == "DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT"
+        or q5.get("q0_opt_in_diagnostic_only") is True
+        or (e11_ctx is not None and e11_ctx.get("q0_diagnostic_only") is True)
+    ):
+        if q0_sci_q5 is True or q0_adv_mode_q5 == "FULL_Q0_ARCHIVED_CKPT_QUALIFIED":
+            col.add_defect(
+                "q5_q0_advancement_honesty",
+                status="FAIL",
+                expected="diagnostic Q0 cannot propagate q0_scientific_ticket_issued=True or FULL_Q0_ARCHIVED_CKPT_QUALIFIED",
+                observed=f"mode={q0_adv_mode_q5!r}, ticket={q0_sci_q5!r}",
+                remediation="Propagate q0_advancement_mode=DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT honestly without overclaiming clamp qualification.",
+            )
+
     codec_q5 = q5.get("codec_name")
-    if _is_banned_codec(codec_q5) or (
-        e13_ctx.get("q4_winning_codec") is not None and codec_q5 != e13_ctx["q4_winning_codec"]
+    q5_q4_tkt = q5.get("q4_champion_selection_ticket") if isinstance(q5.get("q4_champion_selection_ticket"), dict) else None
+    tkt_codec_mismatch = (
+        q5_q4_tkt is not None
+        and q5_q4_tkt.get("winning_codec") != codec_q5
+    )
+    if (
+        _is_banned_codec(codec_q5)
+        or (e13_ctx.get("q4_winning_codec") is not None and codec_q5 != e13_ctx["q4_winning_codec"])
+        or tkt_codec_mismatch
     ):
         col.add_defect(
             "q5_codec_binding",
             status="FAIL",
             expected=f"codec_name == q4.winning_codec ({e13_ctx.get('q4_winning_codec')!r}), non-banned",
-            observed=repr(codec_q5),
+            observed=f"codec_name={codec_q5!r}, q4_ticket_codec={q5_q4_tkt.get('winning_codec') if q5_q4_tkt else None!r}",
             remediation="Bind Q5 strictly to Q4 champion codec with zero cross-codec fallback.",
         )
 
     ckpt_q5 = q5.get("strong_host_lora_sha256")
-    if not is_valid_sha256_hex(ckpt_q5) or (
-        e13_ctx.get("q4_champion_s2_sha") is not None and ckpt_q5 != e13_ctx["q4_champion_s2_sha"]
+    q5_tkt_sha_mismatch = (
+        q5_q4_tkt is not None
+        and q5_q4_tkt.get("a_s2_lora_sha256") != ckpt_q5
+    )
+    if (
+        not is_valid_sha256_hex(ckpt_q5)
+        or (e13_ctx.get("q4_champion_s2_sha") is not None and ckpt_q5 != e13_ctx["q4_champion_s2_sha"])
+        or q5_tkt_sha_mismatch
     ):
         col.add_defect(
             "q5_champion_ckpt_binding",
             status="FAIL",
-            expected="valid strong_host_lora_sha256 matching Q4 champion_lineage_ticket.a_s2_lora_sha256",
-            observed=repr(ckpt_q5),
+            expected="valid strong_host_lora_sha256 matching Q4 champion ticket a_s2_lora_sha256",
+            observed=f"q5={ckpt_q5!r}, q4={e13_ctx.get('q4_champion_s2_sha')!r}",
             remediation="Use exact Q4 winning A-S2 checkpoint in Q5 (Dot #59 Blocker #3).",
         )
     else:
         ctx["q5_ckpt_sha"] = str(ckpt_q5)
+
+    # Invariant 3: Q4/Q5 physical-root disjointness & formal pub128 support
+    disjoint_aud = q5.get("q4_q5_root_disjoint_audit")
+    if not isinstance(disjoint_aud, dict):
+        col.add_defect(
+            "q5_root_disjoint_audit",
+            status="MISSING",
+            expected="q4_q5_root_disjoint_audit with disjoint_verified=True, ticket_root_id_overlap_count=0, blind_split_violation=False",
+            observed="MISSING",
+            remediation="Run verify_disjoint_physical_root_splits and emit q4_q5_root_disjoint_audit on Q5 receipt.",
+        )
+    else:
+        ov_cnt = disjoint_aud.get("ticket_root_id_overlap_count")
+        if (
+            disjoint_aud.get("disjoint_verified") is not True
+            or not is_strict_int(ov_cnt) or int(ov_cnt) != 0
+            or disjoint_aud.get("blind_split_violation") is not False
+        ):
+            col.add_defect(
+                "q5_root_disjoint_audit",
+                status="FAIL",
+                expected="disjoint_verified=True, ticket_root_id_overlap_count==0, blind_split_violation=False",
+                observed=(
+                    f"disjoint={disjoint_aud.get('disjoint_verified')!r}, "
+                    f"overlap={ov_cnt!r}, blind={disjoint_aud.get('blind_split_violation')!r}"
+                ),
+                remediation="Use strictly disjoint Q4 calibration and Q5 confirm physical roots with zero blind overlap.",
+            )
+
+    ev_sum_pre = q5.get("eval_1bt_pub128_summary") if isinstance(q5.get("eval_1bt_pub128_summary"), dict) else {}
+    if q5.get("formal_pub128_support_verified") is not True or (
+        "formal_pub128_support_verified" in ev_sum_pre
+        and ev_sum_pre.get("formal_pub128_support_verified") is not True
+    ):
+        col.add_defect(
+            "q5_formal_pub128_support",
+            status="FAIL",
+            expected="q5.formal_pub128_support_verified == True (and on eval_1bt_pub128_summary if present)",
+            observed=(
+                f"q5={q5.get('formal_pub128_support_verified')!r}, "
+                f"summary={ev_sum_pre.get('formal_pub128_support_verified')!r}"
+            ),
+            remediation="Execute Q5 with full pre-registered live pub128 support (n_roots=128, ctrl_n=128).",
+        )
 
     if q5.get("blind64_status") not in ALLOWED_BLIND64_RECEIPT_TAGS or q5.get("blind64_auto_unseal_allowed") is not False:
         col.add_defect(
@@ -1292,24 +1592,86 @@ def _audit_e1_4(
             observed=f"is_mock={ev_full.get('is_mock')!r}, is_mock_host={ev_full.get('is_mock_host')!r}",
             remediation="Run Q5 pub128 evaluation on the real frozen Qwen3.5-4B host.",
         )
+    c3_aud = ev_sum.get("c3_triangle_cut_audit")
+    hk2_sum = ev_sum.get("holm_k2_summary")
+    hk2_tests = hk2_sum.get("tests") if isinstance(hk2_sum, dict) else None
+    hk2_tests_ok = (
+        "tests" not in hk2_sum
+        if isinstance(hk2_sum, dict)
+        else False
+    ) or (
+        isinstance(hk2_tests, dict)
+        and all(
+            isinstance(hk2_tests.get(p), dict)
+            and hk2_tests[p].get("passed_gate") is True
+            and hk2_tests[p].get("holm_rejected") is True
+            for p in ("B2_NONDEG64", "B2_COMP")
+        )
+    )
     if (
-        ev_sum.get("base_split") not in ALLOWED_BASE_SPLITS_PUB128
-        or ev_sum.get("n_roots_per_panel") != 128
+        ev_sum.get("verdict") != "PASS"
+        or ev_sum.get("base_split") not in ALLOWED_BASE_SPLITS_PUB128
+        or not is_strict_int(ev_sum.get("n_roots_per_panel")) or int(ev_sum["n_roots_per_panel"]) != 128
         or not is_strict_int(ev_sum.get("ctrl_n_requested")) or int(ev_sum["ctrl_n_requested"]) < 128
         or ev_sum.get("controls_passed") is not True
         or ev_sum.get("integrity_passed") is not True
         or ev_sum.get("passed") is not True
+        or not isinstance(c3_aud, dict) or c3_aud.get("passed") is not True
+        or not isinstance(hk2_sum, dict) or hk2_sum.get("clean_ni_passed") is not True
+        or not hk2_tests_ok
     ):
         col.add_defect(
             "q5_pub128_summary",
             status="FAIL",
-            expected="pub128 n_roots=128, ctrl_n>=128, controls_passed=True, integrity_passed=True, passed=True",
+            expected="pub128 verdict=PASS, n_roots=128, ctrl_n>=128, controls/integrity/passed/c3/holm_k2_summary all True",
             observed=(
-                f"split={ev_sum.get('base_split')!r}, n={ev_sum.get('n_roots_per_panel')!r}, "
-                f"ctrl_n={ev_sum.get('ctrl_n_requested')!r}, ctrl_ok={ev_sum.get('controls_passed')!r}"
+                f"verdict={ev_sum.get('verdict')!r}, split={ev_sum.get('base_split')!r}, n={ev_sum.get('n_roots_per_panel')!r}, "
+                f"ctrl_n={ev_sum.get('ctrl_n_requested')!r}, ctrl_ok={ev_sum.get('controls_passed')!r}, "
+                f"c3={c3_aud.get('passed') if isinstance(c3_aud, dict) else None!r}, "
+                f"clean_ni={hk2_sum.get('clean_ni_passed') if isinstance(hk2_sum, dict) else None!r}, hk2_tests_ok={hk2_tests_ok}"
             ),
-            remediation="Run live pub128 with ctrl_n=128 and zero control failures.",
+            remediation="Run live pub128 with ctrl_n=128, verdict=PASS, C3 pass, Holm K=2 + clean NI pass, and zero control failures.",
         )
+
+    # Invariant 2: independent_control_event_audit (required unconditionally)
+    ctrl_aud = q5.get("independent_control_event_audit")
+    if not isinstance(ctrl_aud, dict):
+        col.add_defect(
+            "q5_indep_control_audit",
+            status="MISSING",
+            expected="independent_control_event_audit with formal_control_gate_eligible=True, n>=128, k==0",
+            observed="MISSING",
+            remediation="Emit raw-ledger independent_control_event_audit on Q5 receipt.",
+        )
+    else:
+        ca_n = ctrl_aud.get("n_independent_roots")
+        ca_k = ctrl_aud.get("k_any_false_admission_or_leak_events")
+        ca_cp = ctrl_aud.get("clopper_pearson_1s95")
+        ca_cp_ok = True
+        if ca_cp is not None:
+            if not isinstance(ca_cp, dict) or not is_finite_num(ca_cp.get("one_sided_upper")) or not is_strict_int(ca_n) or int(ca_n) <= 0:
+                ca_cp_ok = False
+            else:
+                exp_ca_ub = 1.0 - (0.05 ** (1.0 / float(ca_n)))
+                ca_cp_ok = abs(float(ca_cp["one_sided_upper"]) - exp_ca_ub) <= 1e-4
+                if "k" in ca_cp and (not is_strict_int(ca_cp["k"]) or int(ca_cp["k"]) != 0):
+                    ca_cp_ok = False
+                if "n" in ca_cp and (not is_strict_int(ca_cp["n"]) or int(ca_cp["n"]) != int(ca_n)):
+                    ca_cp_ok = False
+        if (
+            ctrl_aud.get("formal_control_gate_eligible") is not True
+            or ("controls_ok" in ctrl_aud and ctrl_aud.get("controls_ok") is not True)
+            or not is_strict_int(ca_n) or int(ca_n) < 128
+            or not is_strict_int(ca_k) or int(ca_k) != 0
+            or not ca_cp_ok
+        ):
+            col.add_defect(
+                "q5_indep_control_audit",
+                status="FAIL",
+                expected="formal_control_gate_eligible=True, controls_ok=True, n_independent_roots>=128, k==0, exact CP 1s95 UB",
+                observed=f"eligible={ctrl_aud.get('formal_control_gate_eligible')!r}, n={ca_n!r}, k={ca_k!r}, cp_ok={ca_cp_ok}",
+                remediation="Ensure complete raw negative-control ledger across >=128 roots with 0 events.",
+            )
 
     indep_ctrl = (
         ev_full.get("independent_control_event_summary")
@@ -1349,77 +1711,119 @@ def _audit_e1_4(
                     remediation="Ensure zero false-admission/leak events across >=128 independent control roots.",
                 )
         by_fam = indep_ctrl.get("by_family")
-        if isinstance(by_fam, dict):
-            for fam_name, fam_obj in by_fam.items():
+        if not isinstance(by_fam, dict) or not by_fam:
+            col.add_defect(
+                "q5_ctrl_by_family",
+                status="MISSING" if by_fam is None else "FAIL",
+                expected="non-empty by_family dict including POWER_68 and NULL_68 with strict int n>0 and k==0",
+                observed=repr(by_fam),
+                remediation="Populate independent_control_event_summary.by_family across all control families.",
+            )
+        else:
+            missing_req_fams = [
+                rf for rf in ("POWER_68", "NULL_68") if not isinstance(by_fam.get(rf), dict)
+            ]
+            for req_fam in missing_req_fams:
+                col.add_defect(
+                    f"q5_ctrl_family_{req_fam}",
+                    status="FAIL",
+                    expected=f"{req_fam} present in by_family with strict int n_independent_roots > 0 and k == 0",
+                    observed=repr(by_fam.get(req_fam)),
+                    remediation=f"Include measured {req_fam} negative-control family ledger.",
+                )
+            for fam_name, fam_obj in sorted(by_fam.items(), key=lambda kv: str(kv[0])):
                 if not isinstance(fam_obj, dict):
+                    if fam_name not in missing_req_fams:
+                        col.add_defect(
+                            f"q5_ctrl_family_{fam_name}",
+                            status="FAIL",
+                            expected=f"{fam_name} dict with strict int n_independent_roots > 0 and k == 0",
+                            observed=repr(fam_obj),
+                            remediation=f"Emit valid dict for negative-control family {fam_name}.",
+                        )
                     continue
                 fn = fam_obj.get("n_independent_roots")
                 fk = fam_obj.get("k_any_false_admission_or_leak_events")
-                if is_strict_int(fn) and int(fn) > 0 and (not is_strict_int(fk) or int(fk) != 0):
+                if not is_strict_int(fn) or int(fn) <= 0 or not is_strict_int(fk) or int(fk) != 0:
                     col.add_defect(
                         f"q5_ctrl_family_{fam_name}",
                         status="FAIL",
-                        expected=f"{fam_name} k_any_false_admission_or_leak_events == 0",
+                        expected=f"{fam_name} strict int n_independent_roots > 0 and k_any_false_admission_or_leak_events == 0",
                         observed=f"k={fk!r}/{fn!r}",
-                        remediation=f"Investigate nonzero negative-control events in family {fam_name}.",
+                        remediation=f"Ensure strict integer n_independent_roots > 0 and zero events in family {fam_name}.",
                     )
 
     cp_zero = q5.get("control_zero_event_clopper_pearson_1s95")
+    cp_zero_n = cp_zero.get("n") if isinstance(cp_zero, dict) else None
+    cp_zero_ub = cp_zero.get("one_sided_upper") if isinstance(cp_zero, dict) else None
+    cp_zero_ub_ok = (
+        is_strict_int(cp_zero_n) and int(cp_zero_n) >= 128
+        and is_finite_num(cp_zero_ub)
+        and abs(float(cp_zero_ub) - (1.0 - (0.05 ** (1.0 / float(cp_zero_n))))) <= 1e-4
+    )
     if (
         not isinstance(cp_zero, dict)
-        or cp_zero.get("k") != 0
-        or not is_strict_int(cp_zero.get("n")) or int(cp_zero["n"]) < 128
+        or not is_strict_int(cp_zero.get("k")) or int(cp_zero["k"]) != 0
+        or not cp_zero_ub_ok
         or cp_zero.get("hardcoded_zero_used") is True
     ):
         col.add_defect(
             "q5_control_cp_bound",
             status="FAIL",
-            expected="k==0, n>=128, hardcoded_zero_used!=True",
-            observed=f"k={cp_zero.get('k') if isinstance(cp_zero, dict) else None!r}, n={cp_zero.get('n') if isinstance(cp_zero, dict) else None!r}",
+            expected="k==0, n>=128, exact one_sided_upper == 1-0.05**(1/n) within 1e-4, hardcoded_zero_used!=True",
+            observed=f"k={cp_zero.get('k') if isinstance(cp_zero, dict) else None!r}, n={cp_zero_n!r}, ub={cp_zero_ub!r}",
             remediation="Compute Clopper-Pearson bound from observed events and independent root count.",
         )
 
-    # Frozen-host 1B-T-HOL A-D
-    hol = q5.get("hol_1bt_suite_a_to_d")
+    # Invariant 5: Real Frozen-Host 1B-T-HOL A-D (NEVER fall back to hol_1bt_suite_a_to_d!)
+    hol = q5.get("hol_frozen_host_eval")
     if not isinstance(hol, dict):
         col.add_defect(
             "q5_hol_present",
             status="MISSING",
-            expected="hol_1bt_suite_a_to_d with host_evaluated=True",
+            expected="hol_frozen_host_eval with host_evaluated=True (never synthetic hol_1bt_suite_a_to_d fallback)",
             observed="MISSING",
             remediation="Run frozen-host 1B-T-HOL A-D evaluation (Dot #59 Blocker #4).",
         )
     else:
-        if hol.get("host_evaluated") is not True:
+        if hol.get("is_host_evidence") is False or hol.get("host_evaluated") is not True:
             col.add_defect(
                 "q5_hol_host_evaluated",
                 status="FAIL",
-                expected="hol_1bt_suite_a_to_d.host_evaluated == True",
-                observed=repr(hol.get("host_evaluated")),
+                expected="hol_frozen_host_eval.host_evaluated == True and is_host_evidence != False",
+                observed=f"host_evaluated={hol.get('host_evaluated')!r}, is_host_evidence={hol.get('is_host_evidence')!r}",
                 remediation="Do not substitute synthetic frontend fixture for frozen-host HOL evaluation.",
             )
         if hol.get("is_mock_host") is not False:
             col.add_defect(
                 "q5_hol_non_mock_host",
                 status="FAIL",
-                expected="hol_1bt_suite_a_to_d.is_mock_host == False",
+                expected="hol_frozen_host_eval.is_mock_host == False",
                 observed=repr(hol.get("is_mock_host")),
                 remediation="Evaluate HOL on real frozen L4 host checkpoint.",
             )
-        if hol.get("passed") is not True or hol.get("integrity_passed") is not True:
+        if (
+            hol.get("full_suite_passed") is not True
+            or hol.get("full_coverage_verified") is not True
+            or hol.get("passed") is not True
+            or hol.get("integrity_passed") is not True
+        ):
             col.add_defect(
                 "q5_hol_passed",
                 status="FAIL",
-                expected="hol.passed=True and hol.integrity_passed=True",
-                observed=f"passed={hol.get('passed')!r}, integrity={hol.get('integrity_passed')!r}",
-                remediation="Pass frozen-host 1B-T-HOL evaluation with intact seals and caches.",
+                expected="full_suite_passed=True, full_coverage_verified=True, passed=True, integrity_passed=True",
+                observed=(
+                    f"full_suite={hol.get('full_suite_passed')!r}, full_cov={hol.get('full_coverage_verified')!r}, "
+                    f"passed={hol.get('passed')!r}, integrity={hol.get('integrity_passed')!r}"
+                ),
+                remediation="Pass full-coverage frozen-host 1B-T-HOL evaluation with intact seals and caches.",
             )
         for sp in ("subpanel_a", "subpanel_b", "subpanel_c", "subpanel_d"):
             if not isinstance(hol.get(sp), dict):
                 col.add_defect(
                     f"q5_hol_{sp}",
                     status="MISSING",
-                    expected=f"hol_1bt_suite_a_to_d.{sp} dict",
+                    expected=f"hol_frozen_host_eval.{sp} dict",
                     observed="MISSING",
                     remediation=f"Include {sp} in frozen-host HOL receipt.",
                 )
@@ -1434,6 +1838,17 @@ def _audit_e1_4(
             )
 
     hol_fam = q5.get("q12_hol_mechanism_family")
+    hol_fam_adj = hol_fam.get("adjustment") if isinstance(hol_fam, dict) else None
+    hol_holm_all_rej = bool(
+        isinstance(hol_fam, dict)
+        and (
+            hol_fam.get("all_rejected") is True
+            or (isinstance(hol_fam_adj, dict) and hol_fam_adj.get("all_rejected") is True)
+        )
+    )
+    hol_tkt = q5.get("hol_preregistered_ticket")
+    if isinstance(hol_tkt, dict) and hol_tkt.get("holm_all_rejected") is not True:
+        hol_holm_all_rej = False
     if (
         not isinstance(hol_fam, dict)
         or hol_fam.get("bool_to_p_conversion_used") is not False
@@ -1449,8 +1864,41 @@ def _audit_e1_4(
             ),
             remediation="Compute HOL Holm p-values from paired root-level 0/1 vectors, never bool->0/1 (Dot #59 Blocker #4).",
         )
+    if not hol_holm_all_rej:
+        col.add_defect(
+            "q5_hol_holm_rejected",
+            status="FAIL",
+            expected="q12_hol_mechanism_family all_rejected == True (and hol_preregistered_ticket.holm_all_rejected == True if present)",
+            observed=(
+                f"all_rejected={hol_fam.get('all_rejected') if isinstance(hol_fam, dict) else None!r}, "
+                f"adj={hol_fam_adj.get('all_rejected') if isinstance(hol_fam_adj, dict) else None!r}, "
+                f"tkt={hol_tkt.get('holm_all_rejected') if isinstance(hol_tkt, dict) else None!r}"
+            ),
+            remediation="Reject all Holm-adjusted HOL mechanism contrasts on frozen host.",
+        )
 
-    # Certified BnB exact_unconditional (+0.20 / -0.05)
+    # Invariant 1: Certified BnB exact_unconditional (+0.20 / -0.05) + global supremum + outward rounding
+    if q5.get("q12_bnb_global_supremum_certified") is not True:
+        col.add_defect(
+            "q5_bnb_global_supremum_certified",
+            status="FAIL",
+            expected="q5.q12_bnb_global_supremum_certified == True",
+            observed=repr(q5.get("q12_bnb_global_supremum_certified")),
+            remediation="Certify global supremum on all Q12 K=2 BnB contrasts.",
+        )
+    if "outward_rounding_certificate" in q5:
+        q5_ocert = q5.get("outward_rounding_certificate")
+        if not isinstance(q5_ocert, dict) or (
+            "valid_outer_upper_bound" in q5_ocert and q5_ocert.get("valid_outer_upper_bound") is not True
+        ):
+            col.add_defect(
+                "q5_outward_rounding_cert",
+                status="FAIL",
+                expected="outward_rounding_certificate.valid_outer_upper_bound == True",
+                observed=repr(q5_ocert),
+                remediation="Supply valid outward-rounding Decimal certificate.",
+            )
+
     k2 = q5.get("q12_nonzero_margin_k2_inference") if isinstance(q5.get("q12_nonzero_margin_k2_inference"), dict) else {}
     if k2.get("zero_diff_mcnemar_used") is not False or k2.get("primary_inference_method") != "exact_unconditional":
         col.add_defect(
@@ -1474,11 +1922,8 @@ def _audit_e1_4(
     deg_bnb = _audit_bnb_contrast(deg_c, label="degraded_p020", expected_margin=0.20, col=col)
     cln_bnb = _audit_bnb_contrast(cln_c, label="clean_ni_m005", expected_margin=-0.05, col=col)
 
-    iut = (
-        k2.get("decision_frameworks", {}).get("iut_simultaneous", {})
-        if isinstance(k2.get("decision_frameworks"), dict)
-        else {}
-    )
+    df_map = k2.get("decision_frameworks") if isinstance(k2.get("decision_frameworks"), dict) else {}
+    iut = df_map.get("iut_simultaneous") if isinstance(df_map.get("iut_simultaneous"), dict) else {}
     if iut.get("all_components_pass") is not True:
         col.add_defect(
             "q5_iut_pass",
@@ -1486,6 +1931,29 @@ def _audit_e1_4(
             expected="iut_simultaneous.all_components_pass == True",
             observed=repr(iut.get("all_components_pass")),
             remediation="Pass both +0.20 degraded superiority and -0.05 clean NI simultaneously.",
+        )
+
+    hs2 = df_map.get("holm_stepdown_k2")
+    if not isinstance(hs2, dict):
+        hs2_ok = False
+    elif "all_rejected" in hs2 or "results" in hs2:
+        hs2_res = hs2.get("results")
+        hs2_ok = (
+            hs2.get("all_rejected") is True
+            and isinstance(hs2_res, dict)
+            and len(hs2_res) >= 2
+            and all(isinstance(v, dict) and v.get("rejected") is True for v in hs2_res.values())
+        )
+    else:
+        hs2_rej = hs2.get("rejected")
+        hs2_ok = isinstance(hs2_rej, dict) and len(hs2_rej) > 0 and all(v is True for v in hs2_rej.values())
+    if not hs2_ok:
+        col.add_defect(
+            "q5_holm_stepdown_k2",
+            status="FAIL",
+            expected="holm_stepdown_k2.all_rejected == True and all results[hyp].rejected == True",
+            observed=repr(hs2),
+            remediation="Reject both primary K=2 contrasts under Holm step-down.",
         )
 
     # Row-0 RuleHost table check
@@ -1515,11 +1983,11 @@ def _audit_e1_4(
             first = grp[0]
             acc = first.get("root_strict_acc")
             if (
-                first.get("row_index") != 0
+                not is_strict_int(first.get("row_index")) or int(first["row_index"]) != 0
                 or first.get("arm") != "solve_sealed_table_rule_host"
                 or first.get("role") != "ROW0_CLOSED_DSL_CEILING_COMPARATOR"
                 or not is_finite_num(acc) or not (0.0 <= float(acc) <= 1.0)
-                or first.get("n_roots") != 128
+                or not is_strict_int(first.get("n_roots")) or int(first["n_roots"]) != 128
             ):
                 col.add_defect(
                     f"q5_row0_{cond_k}_{panel_k}",
@@ -1542,7 +2010,8 @@ def _audit_e1_4(
             rel_rec.get("verified_released") is True
             and rel_rec.get("active_assignments_zero_verified") is True
             and rel_rec.get("zero_burn_rate_verified") is True
-            and rel_rec.get("parsed_active_assignments") == 0
+            and is_strict_int(rel_rec.get("parsed_active_assignments"))
+            and int(rel_rec["parsed_active_assignments"]) == 0
             and is_finite_num(rel_rec.get("parsed_burn_rate_cu_per_hr"))
             and float(rel_rec["parsed_burn_rate_cu_per_hr"]) == 0.0
             and rel_rec.get("cleanup_failure_alert") is not True
@@ -1575,6 +2044,7 @@ def _audit_e1_4(
         "codec_name": codec_q5,
         "strong_host_lora_sha256": ctx["q5_ckpt_sha"],
         "blind64_status": q5.get("blind64_status"),
+        "q0_advancement_mode": q0_adv_mode_q5,
         "degraded_bnb": deg_bnb,
         "clean_ni_bnb": cln_bnb,
         "row0_group_count": len(rows) if isinstance(rows, list) else 0,
@@ -1940,14 +2410,15 @@ def hydrate_e1_sixpack(
     eff_v31 = eff_root / DEFAULT_VERIFIER_V31_REL if verifier_v31_path is None else Path(verifier_v31_path)
     eff_pbv2 = eff_root / DEFAULT_PBV2_AUDIT_REL if pb_v2_audit_path is None else Path(pb_v2_audit_path)
 
-    p1 = _audit_e1_1(repo_root=eff_root, ticket_path=eff_ticket, waveb_dir=eff_waveb)
+    p1, e11_ctx = _audit_e1_1(repo_root=eff_root, ticket_path=eff_ticket, waveb_dir=eff_waveb)
     p2 = _audit_e1_2(repo_root=eff_root, split_registry_path=eff_split)
-    p3, e13_ctx = _audit_e1_3(waveb_dir=eff_waveb)
+    p3, e13_ctx = _audit_e1_3(waveb_dir=eff_waveb, e11_ctx=e11_ctx)
     p4, e14_ctx = _audit_e1_4(
         repo_root=eff_root,
         waveb_dir=eff_waveb,
         glrt_calib_path=eff_glrt,
         e13_ctx=e13_ctx,
+        e11_ctx=e11_ctx,
     )
     p5 = _audit_e1_5(
         repo_root=eff_root,

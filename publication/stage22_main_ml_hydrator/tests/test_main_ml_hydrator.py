@@ -703,6 +703,141 @@ class TestMainMLHydrator(unittest.TestCase):
             self.assertEqual(rc_ok, 0)
             self.assertEqual(len(hashlib.sha256((root / "o2.tex").read_bytes()).hexdigest()), 64)
 
+    def test_13_q0_diagnostic_only_no_archived_ckpt_and_hol_frozen_host_eval_nested(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            recs = _make_receipts(is_mock=False)
+            recs["q0"]["verdict"] = "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT"
+            recs["q0"]["is_diagnostic_only"] = True
+            recs["q0"]["live_gate_passed"] = False
+            # Replace legacy hol_1bt_suite_a_to_d with nested hol_frozen_host_eval + quarantined fixture tag
+            recs["q5"].pop("hol_1bt_suite_a_to_d")
+            recs["q5"]["hol_frozen_host_eval"] = {
+                "host_evaluated": True,
+                "is_mock_host": False,
+                "passed": True,
+                "subpanel_a": {
+                    "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+                    "frozen_host_free_run_eval": {
+                        "evaluated_on_host": True,
+                        "n_roots_evaluated": 64,
+                        "em2_host_strict_pass": 62,
+                        "b0_host_strict_pass": 18,
+                        "edge_host_strict_pass": 10,
+                        "em2_host_strict_acc": 62.0 / 64.0,
+                        "edge_host_strict_acc": 10.0 / 64.0,
+                    },
+                    "frontend_synthetic_fixture_audit": {"n_roots": 64, "passed": True},
+                },
+                "subpanel_b": {
+                    "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+                    "frozen_host_free_run_eval": {
+                        "evaluated_on_host": True,
+                        "per_angle": {
+                            "ang_1.570796": {"evaluated_n_roots": 64, "em2_host_strict_pass": 62},
+                            "ang_2.094395": {"evaluated_n_roots": 64, "em2_host_strict_pass": 61},
+                        },
+                    },
+                    "frontend_synthetic_fixture_audit": {"passed": True},
+                },
+                "subpanel_c": {
+                    "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+                    "frozen_host_free_run_eval": {"evaluated_on_host": False, "is_host_evidence": False},
+                    "frontend_synthetic_fixture_audit": {
+                        "n_roots": 64,
+                        "exact_curved_pos_neg_max_tri_radial_diff": 0.0,
+                        "q127_noiseless_curved_pos_phi012_rad": 0.92,
+                        "q127_noiseless_curved_neg_phi012_rad": -0.92,
+                        "is_host_evidence": False,
+                        "passed": True,
+                    },
+                },
+                "subpanel_d": {
+                    "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+                    "frozen_host_free_run_eval": {
+                        "evaluated_on_host": True,
+                        "nyquist_1p15pi_host_check": {
+                            "n_roots_evaluated": 32,
+                            "glrt_edge01_rejected_count": 32,
+                            "frozen_host_false_admission_count": 0,
+                        },
+                    },
+                    "frontend_synthetic_fixture_audit": {
+                        "n_roots_per_attack": 32,
+                        "nyquist_1p15pi": {"rejected_by_glrt_gate": 32},
+                        "witness_h_period128": {"rejected_with_template": 32},
+                        "witness_c_interferer_20dB": {"rejected_by_glrt_sec_peak": 32},
+                        "is_host_evidence": False,
+                        "passed": True,
+                    },
+                },
+            }
+            _write_receipt_bundle(root / "wb", recs, include_post_q5=False)
+            out_tex = root / "out" / "main_hydrated.tex"
+            report_path = root / "out" / "report.json"
+            macros_path = root / "out" / "waveb_results_macros.tex"
+            rep = hydrate_main_ml(
+                main_tex_path=MAIN_TEX_PATH,
+                waveb_dir=root / "wb",
+                out_tex_path=out_tex,
+                report_json_path=report_path,
+                macros_out_path=macros_path,
+                require_stages=("formal", "q1", "q2", "q3", "q4", "q5"),
+            )
+            self.assertTrue(rep["passed"])
+            self.assertEqual(
+                rep["qualification_notes"]["q0"],
+                "diagnostic_sign_probe_only_not_full_qualification",
+            )
+            tex_out = out_tex.read_text(encoding="utf-8")
+            self.assertIn("EM2 62/64, B0 18/64, EDGE 10/64", tex_out)
+            self.assertIn("2 angles checked", tex_out)
+            self.assertIn("Nyq 32/32, Wit-H 32/32, Wit-C 32/32 [host-nyq, synth-witness]", tex_out)
+            for fp in (out_tex, macros_path, report_path):
+                self.assertNotIn(b"\r", fp.read_bytes())
+                scan_file_hygiene(root, fp.relative_to(root).as_posix())
+
+    def test_14_q5_hol_frozen_host_eval_is_mock_host_caught(self) -> None:
+        for field_name in ("hol_frozen_host_eval", "eval_1bt_pub128_full"):
+            with self.subTest(field=field_name):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    recs = _make_receipts(is_mock=False)
+                    recs["q5"]["is_mock"] = False
+                    if field_name == "hol_frozen_host_eval":
+                        recs["q5"]["hol_frozen_host_eval"] = {
+                            "host_evaluated": True,
+                            "is_mock_host": True,
+                            "passed": True,
+                        }
+                    else:
+                        recs["q5"]["eval_1bt_pub128_full"]["is_mock"] = False
+                        recs["q5"]["eval_1bt_pub128_full"]["is_mock_host"] = True
+                    _write_receipt_bundle(root / "wb", recs, include_post_q5=False)
+
+                    with self.assertRaises(HydrationRefusalError):
+                        hydrate_main_ml(
+                            main_tex_path=MAIN_TEX_PATH,
+                            waveb_dir=root / "wb",
+                            out_tex_path=root / "refused.tex",
+                            report_json_path=root / "refused.json",
+                            allow_synthetic_preview=False,
+                        )
+
+                    out_prev = root / "preview.tex"
+                    rep_prev = root / "preview.json"
+                    rep = hydrate_main_ml(
+                        main_tex_path=MAIN_TEX_PATH,
+                        waveb_dir=root / "wb",
+                        out_tex_path=out_prev,
+                        report_json_path=rep_prev,
+                        allow_synthetic_preview=True,
+                    )
+                    self.assertTrue(rep["synthetic_preview"])
+                    self.assertIn("q5", rep["synthetic_stages"])
+                    self.assertEqual(rep["watermark"], SYNTHETIC_WATERMARK)
+                    self.assertIn(SYNTHETIC_WATERMARK, out_prev.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

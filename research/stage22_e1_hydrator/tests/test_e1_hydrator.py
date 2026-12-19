@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,7 @@ from research.stage22_e1_hydrator import (
     Q3_PREREG_SEEDS,
     VERDICT_HOLD,
     VERDICT_READY,
+    is_valid_sha256_hex,
     sha256_bytes,
     write_json_lf_atomic,
 )
@@ -36,6 +38,7 @@ from research.stage22_e1_hydrator.one_shot_blind_dryrun import (
     run_oneshot_blind_dryrun,
     score_mock_blind_once,
 )
+from research.stage22_waveb_glue.waveb_q0_q5_pipeline import run_waveb_pipeline
 from scripts.ci.verify_manifests_and_hygiene import scan_file_hygiene
 
 _BT_SHA = sha256_bytes(b"locked-l4-backend-tuple-tf32-false")
@@ -214,6 +217,7 @@ def _make_valid_waveb_dir(root: Path) -> Path:
         "passed": True,
     }
     cp_ub_128 = 1.0 - (0.05 ** (1.0 / 128.0))
+    cp_ub_256 = 1.0 - (0.05 ** (1.0 / 256.0))
     q5 = {
         "stage": "q5",
         "is_mock": False,
@@ -222,12 +226,30 @@ def _make_valid_waveb_dir(root: Path) -> Path:
         "strong_host_lora_sha256": _S2_SHA,
         "blind64_status": "HOLD_BLIND_SEALED_UNTOUCHED",
         "blind64_auto_unseal_allowed": False,
+        "formal_pub128_support_verified": True,
+        "q4_q5_root_disjoint_audit": {
+            "disjoint_verified": True,
+            "ticket_root_id_overlap_count": 0,
+            "blind_split_violation": False,
+        },
+        "q12_bnb_global_supremum_certified": True,
+        "outward_rounding_certificate": {"valid_outer_upper_bound": True},
         "eval_1bt_pub128_summary": {
             "base_split": "s22_1bt_pub128_v1",
             "n_roots_per_panel": 128,
             "ctrl_n_requested": 128,
+            "formal_pub128_support_verified": True,
             "controls_passed": True,
             "integrity_passed": True,
+            "c3_triangle_cut_audit": {"passed": True},
+            "holm_k2_summary": {
+                "clean_ni_passed": True,
+                "tests": {
+                    "B2_NONDEG64": {"passed_gate": True, "holm_rejected": True},
+                    "B2_COMP": {"passed_gate": True, "holm_rejected": True},
+                },
+            },
+            "verdict": "PASS",
             "passed": True,
         },
         "eval_1bt_pub128_full": {
@@ -243,6 +265,17 @@ def _make_valid_waveb_dir(root: Path) -> Path:
                 },
             }
         },
+        "independent_control_event_audit": {
+            "formal_control_gate_eligible": True,
+            "controls_ok": True,
+            "n_independent_roots": 256,
+            "k_any_false_admission_or_leak_events": 0,
+            "clopper_pearson_1s95": {
+                "k": 0,
+                "n": 256,
+                "one_sided_upper": cp_ub_256,
+            },
+        },
         "control_zero_event_clopper_pearson_1s95": {
             "k": 0,
             "n": 128,
@@ -250,8 +283,18 @@ def _make_valid_waveb_dir(root: Path) -> Path:
             "hardcoded_zero_used": False,
         },
         "hol_1bt_suite_a_to_d": {
+            "is_host_evidence": False,
+            "passed": True,
+            "subpanel_a": {"passed": True},
+            "subpanel_b": {"passed": True},
+            "subpanel_c": {"passed": True},
+            "subpanel_d": {"passed": True},
+        },
+        "hol_frozen_host_eval": {
             "host_evaluated": True,
             "is_mock_host": False,
+            "full_suite_passed": True,
+            "full_coverage_verified": True,
             "passed": True,
             "integrity_passed": True,
             "subpanel_scopes": {
@@ -260,14 +303,16 @@ def _make_valid_waveb_dir(root: Path) -> Path:
                 "subpanel_c": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
                 "subpanel_d": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
             },
-            "subpanel_a": {"passed": True},
-            "subpanel_b": {"passed": True},
-            "subpanel_c": {"passed": True},
-            "subpanel_d": {"passed": True},
+            "subpanel_a": {"evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE", "passed": True},
+            "subpanel_b": {"evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE", "passed": True},
+            "subpanel_c": {"evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE", "passed": True},
+            "subpanel_d": {"evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE", "passed": True},
         },
         "q12_hol_mechanism_family": {
             "bool_to_p_conversion_used": False,
             "input_mode": "ROOT_LEVEL_PAIRED_BINARY_VECTORS",
+            "all_rejected": True,
+            "adjustment": {"all_rejected": True},
         },
         "q12_nonzero_margin_k2_inference": {
             "zero_diff_mcnemar_used": False,
@@ -306,7 +351,13 @@ def _make_valid_waveb_dir(root: Path) -> Path:
             },
             "decision_frameworks": {
                 "iut_simultaneous": {"all_components_pass": True},
-                "holm_stepdown_k2": {"rejected": {"degraded": True, "clean_ni": True}},
+                "holm_stepdown_k2": {
+                    "all_rejected": True,
+                    "results": {
+                        "degraded": {"rejected": True},
+                        "clean_ni": {"rejected": True},
+                    },
+                },
             },
         },
         "results_table_with_row0_rulehost": [
@@ -497,11 +548,38 @@ class TestE1Hydrator(unittest.TestCase):
             wb = _make_valid_waveb_dir(root)
             _mutate_json(
                 wb / "q5" / "q5_receipt.json",
-                lambda d: d["hol_1bt_suite_a_to_d"].__setitem__("host_evaluated", False),
+                lambda d: d["hol_frozen_host_eval"].__setitem__("host_evaluated", False),
             )
             man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o1", repo_root=REPO_ROOT)["manifest"]
             self.assertEqual(man["verdict"], VERDICT_HOLD)
             self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+            # Missing hol_frozen_host_eval MUST fail closed even when hol_1bt_suite_a_to_d passes!
+            wb_miss = _make_valid_waveb_dir(root / "miss_hol")
+            def _pop_hol_and_pass_legacy(d: dict[str, Any]) -> None:
+                d.pop("hol_frozen_host_eval", None)
+                d["hol_1bt_suite_a_to_d"] = {
+                    "host_evaluated": True,
+                    "is_mock_host": False,
+                    "full_suite_passed": True,
+                    "full_coverage_verified": True,
+                    "passed": True,
+                    "integrity_passed": True,
+                    "subpanel_scopes": {
+                        "subpanel_a": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+                        "subpanel_b": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+                        "subpanel_c": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+                        "subpanel_d": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+                    },
+                    "subpanel_a": {"passed": True},
+                    "subpanel_b": {"passed": True},
+                    "subpanel_c": {"passed": True},
+                    "subpanel_d": {"passed": True},
+                }
+            _mutate_json(wb_miss / "q5" / "q5_receipt.json", _pop_hol_and_pass_legacy)
+            man_miss = hydrate_e1_sixpack(waveb_dir=wb_miss, out_dir=root / "o_miss", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man_miss["verdict"], VERDICT_HOLD)
+            self.assertFalse(man_miss["packages"]["E1-4"]["passed"])
 
             wb2 = _make_valid_waveb_dir(root / "c2")
             _mutate_json(
@@ -706,6 +784,682 @@ class TestE1Hydrator(unittest.TestCase):
             man2 = hydrate_e1_sixpack(waveb_dir=wb2, out_dir=root / "o2", repo_root=REPO_ROOT)["manifest"]
             self.assertEqual(man2["verdict"], VERDICT_HOLD)
             self.assertFalse(man2["packages"]["E1-4"]["passed"])
+
+    def test_15_native_waveb_schemas_and_legacy_holm_alias_pass(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wb = _make_valid_waveb_dir(root / "native")
+            _mutate_json(
+                wb / "q0" / "q0_receipt.json",
+                lambda d: d.update({"verdict": "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT", "is_diagnostic_only": True}),
+            )
+            _mutate_json(
+                wb / "q1" / "q1_receipt.json",
+                lambda d: d.update(
+                    {
+                        "q0_advancement_mode": "DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT",
+                        "q0_scientific_ticket_issued": False,
+                        "q0_opt_in_diagnostic_only": True,
+                    }
+                ),
+            )
+            def _migrate_q3_native(d: dict[str, Any]) -> None:
+                d["a_d0r_3seed"]["q12_b_condition_audit"] = {
+                    "all_seeds_x_interventions_pass": True,
+                    "reconstructed_from_rates": False,
+                }
+                s2 = d["a_s2_wsd512"]
+                s2.pop("independent_t12", None)
+                s2["t12_independent_eval"] = {
+                    "independent_of_cf64_evaluator": True,
+                    "cache_intact_all": True,
+                    "n_items": 16,
+                    "strict_exact": 15,
+                    "records": [{"root_id": f"t12_{i:02d}", "strict_exact": int(i < 15)} for i in range(16)],
+                }
+                s2.pop("controls", None)
+                s2["power_68_eval"] = {
+                    "power_68_count": 0,
+                    "ctrl_twin_identical_all": True,
+                    "cache_intact_all": True,
+                    "panel_eval": {"B2": {"n_roots": 64}},
+                }
+                s2["null_68_eval"] = {
+                    "null_68_count": 0,
+                    "ctrl_twin_identical_all": True,
+                    "cache_intact_all": True,
+                    "panel_eval": {"B2": {"n_roots": 64}},
+                }
+            _mutate_json(wb / "q3" / "q3_receipt.json", _migrate_q3_native)
+
+            def _migrate_q4_native(d: dict[str, Any]) -> None:
+                arm = d["arm_metrics"]["dense_signed_no_delim_155"]
+                arm.pop("three_layer_accuracy", None)
+                arm.update(
+                    {
+                        "a_s1_blocked": False,
+                        "a_s2_blocked": False,
+                        "qualified": True,
+                        "a_s1_lora_sha256": _S1_SHA,
+                        "a_s2_lora_sha256": _S2_SHA,
+                        "layer1_physical_oracle_table": {
+                            "canonical_table_sha256": sha256_bytes(b"canon-table"),
+                            "snr_grid_db": [0.0, 5.0, 10.0, 20.0],
+                            "n_roots_per_snr": 64,
+                        },
+                        "layer2_serializer_and_rulehost": {
+                            "roundtrip_verified": True,
+                            "rule_host_hits_by_snr": {"0dB": 64, "5dB": 64, "10dB": 64, "20dB": 64},
+                        },
+                        "layer3_frozen_host_free_run": {
+                            "t_oracle_hits_by_snr": {"0dB": 61, "5dB": 62, "10dB": 63, "20dB": 64},
+                            "dual_t_oracle_gate": dict(arm["dual_t_oracle_gate"]),
+                            "q1_execution_mode_honored": True,
+                        },
+                    }
+                )
+                d.pop("champion_lineage_ticket", None)
+                d["champion_selection_ticket"] = {
+                    "winning_codec": "dense_signed_no_delim_155",
+                    "winning_ckpt_relpath": "q4/arms/dense_signed_no_delim_155/a_s2/checkpoints/a_s2_final.pt",
+                    "a_s1_lora_sha256": _S1_SHA,
+                    "a_s2_lora_sha256": _S2_SHA,
+                    "tokenizer_json_sha256": _TOK_SHA,
+                    "tokenizer_vocab_size": 248320,
+                    "tokenizer_eos_token_id": 248046,
+                    "codec_splice_sha256": sha256_bytes(b"splice"),
+                    "backend_tuple_sha256": _BT_SHA,
+                    "dual_t_oracle_passed": True,
+                    "is_mock": False,
+                    "downstream_ticket_issued": True,
+                }
+            _mutate_json(wb / "q4" / "q4_receipt.json", _migrate_q4_native)
+
+            _mutate_json(
+                wb / "q5" / "q5_receipt.json",
+                lambda d: (
+                    d["eval_1bt_pub128_summary"].__setitem__("base_split", "stage22_1bt_v2_q5_pubconfirm128"),
+                    d.__setitem__("q0_advancement_mode", "DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT"),
+                    d.__setitem__("q0_scientific_ticket_issued", False),
+                    d.__setitem__("q0_opt_in_diagnostic_only", True),
+                    d.__setitem__(
+                        "q4_champion_selection_ticket",
+                        {"winning_codec": "dense_signed_no_delim_155", "a_s2_lora_sha256": _S2_SHA},
+                    ),
+                ),
+            )
+            man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o_nat", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man["verdict"], VERDICT_READY, man["defects"])
+            self.assertEqual(man["packages_passed"], 6)
+
+            # Verify legacy holm_stepdown_k2.rejected shape still passes when all_rejected & results are absent
+            wb_leg = _make_valid_waveb_dir(root / "legacy_holm")
+            _mutate_json(
+                wb_leg / "q5" / "q5_receipt.json",
+                lambda d: d["q12_nonzero_margin_k2_inference"]["decision_frameworks"].__setitem__(
+                    "holm_stepdown_k2", {"rejected": {"degraded": True, "clean_ni": True}}
+                ),
+            )
+            man_leg = hydrate_e1_sixpack(waveb_dir=wb_leg, out_dir=root / "o_leg", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man_leg["verdict"], VERDICT_READY, man_leg["defects"])
+
+    def test_16_invariant1_q12_directed_rounding_iut_regressions(self) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("zero_diff_mcnemar", lambda d: d["q12_nonzero_margin_k2_inference"].__setitem__("zero_diff_mcnemar_used", True)),
+            ("primary_method_tango", lambda d: d["q12_nonzero_margin_k2_inference"].__setitem__("primary_inference_method", "tango_score")),
+            ("n_roots_not_128", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["clean_ni"]["methods"]["exact_unconditional"].__setitem__("n_roots", 64)),
+            ("certified_global_supremum_false", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["degraded"]["methods"]["exact_unconditional"].__setitem__("certified_global_supremum", False)),
+            ("bnb_converged_false", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["clean_ni"]["methods"]["exact_unconditional"].__setitem__("bnb_converged", False)),
+            ("q12_bnb_global_supremum_certified_false", lambda d: d.__setitem__("q12_bnb_global_supremum_certified", False)),
+            ("q12_bnb_global_supremum_certified_missing", lambda d: d.pop("q12_bnb_global_supremum_certified", None)),
+            ("certification_gap_gt_tol", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["degraded"]["methods"]["exact_unconditional"].__setitem__("certification_gap", 2e-4)),
+            ("lb_le_margin_deg", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["degraded"]["methods"]["exact_unconditional"].__setitem__("one_sided_lower", 0.20)),
+            ("lb_le_margin_clean", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["clean_ni"]["methods"]["exact_unconditional"].__setitem__("one_sided_lower", -0.05)),
+            ("p_value_ge_0p05", lambda d: d["q12_nonzero_margin_k2_inference"]["contrasts"]["clean_ni"]["methods"]["exact_unconditional"].__setitem__("p_value", 0.05)),
+            ("iut_all_components_false", lambda d: d["q12_nonzero_margin_k2_inference"]["decision_frameworks"]["iut_simultaneous"].__setitem__("all_components_pass", False)),
+            ("outward_rounding_invalid", lambda d: d["outward_rounding_certificate"].__setitem__("valid_outer_upper_bound", False)),
+        ]
+        for label, mut in cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(wb / "q5" / "q5_receipt.json", mut)
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+    def test_17_invariant2_controls_clopper_pearson_regressions(self) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("audit_missing", lambda d: d.pop("independent_control_event_audit", None)),
+            ("audit_not_eligible", lambda d: d["independent_control_event_audit"].__setitem__("formal_control_gate_eligible", False)),
+            ("audit_controls_ok_false", lambda d: d["independent_control_event_audit"].__setitem__("controls_ok", False)),
+            ("audit_k_gt_0", lambda d: d["independent_control_event_audit"].__setitem__("k_any_false_admission_or_leak_events", 1)),
+            ("audit_n_lt_128", lambda d: d["independent_control_event_audit"].__setitem__("n_independent_roots", 64)),
+            ("audit_cp_tampered", lambda d: d["independent_control_event_audit"]["clopper_pearson_1s95"].__setitem__("one_sided_upper", 0.05)),
+            ("summary_k_gt_0", lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["overall_unique_root_union"].__setitem__("k_any_false_admission_or_leak_events", 1)),
+            ("summary_n_lt_128", lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["overall_unique_root_union"].__setitem__("n_independent_roots", 64)),
+            ("summary_cp_tampered", lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["overall_unique_root_union"].__setitem__("clopper_pearson_1s95_upper", 0.10)),
+            ("family_power_k_gt_0", lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["by_family"]["POWER_68"].__setitem__("k_any_false_admission_or_leak_events", 1)),
+            ("family_null_k_gt_0", lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["by_family"]["NULL_68"].__setitem__("k_any_false_admission_or_leak_events", 1)),
+            ("cp_zero_k_gt_0", lambda d: d["control_zero_event_clopper_pearson_1s95"].__setitem__("k", 1)),
+            ("cp_zero_n_lt_128", lambda d: d["control_zero_event_clopper_pearson_1s95"].__setitem__("n", 64)),
+            ("cp_zero_hardcoded", lambda d: d["control_zero_event_clopper_pearson_1s95"].__setitem__("hardcoded_zero_used", True)),
+            ("cp_zero_ub_tampered", lambda d: d["control_zero_event_clopper_pearson_1s95"].__setitem__("one_sided_upper", 0.001)),
+        ]
+        for label, mut in cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(wb / "q5" / "q5_receipt.json", mut)
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+    def test_18_invariant3_disjointness_and_support_regressions(self) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("disjoint_audit_missing", lambda d: d.pop("q4_q5_root_disjoint_audit", None)),
+            ("disjoint_verified_false", lambda d: d["q4_q5_root_disjoint_audit"].__setitem__("disjoint_verified", False)),
+            ("ticket_root_overlap_gt_0", lambda d: d["q4_q5_root_disjoint_audit"].__setitem__("ticket_root_id_overlap_count", 1)),
+            ("blind_split_violation_true", lambda d: d["q4_q5_root_disjoint_audit"].__setitem__("blind_split_violation", True)),
+            ("formal_pub128_support_false", lambda d: d.__setitem__("formal_pub128_support_verified", False)),
+            ("summary_pub128_support_false", lambda d: d["eval_1bt_pub128_summary"].__setitem__("formal_pub128_support_verified", False)),
+        ]
+        for label, mut in cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(wb / "q5" / "q5_receipt.json", mut)
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+    def test_19_invariant4_public_gate_and_holm_k2_regressions(self) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("summary_verdict_not_pass", lambda d: d["eval_1bt_pub128_summary"].__setitem__("verdict", "FAIL_CONTROLS")),
+            ("c3_cut_audit_false", lambda d: d["eval_1bt_pub128_summary"]["c3_triangle_cut_audit"].__setitem__("passed", False)),
+            ("clean_ni_passed_false", lambda d: d["eval_1bt_pub128_summary"]["holm_k2_summary"].__setitem__("clean_ni_passed", False)),
+            ("panel_passed_gate_false", lambda d: d["eval_1bt_pub128_summary"]["holm_k2_summary"]["tests"]["B2_COMP"].__setitem__("passed_gate", False)),
+            ("panel_holm_rejected_false", lambda d: d["eval_1bt_pub128_summary"]["holm_k2_summary"]["tests"]["B2_NONDEG64"].__setitem__("holm_rejected", False)),
+            ("holm_stepdown_all_rejected_false", lambda d: d["q12_nonzero_margin_k2_inference"]["decision_frameworks"]["holm_stepdown_k2"].__setitem__("all_rejected", False)),
+            ("holm_stepdown_hyp_rejected_false", lambda d: d["q12_nonzero_margin_k2_inference"]["decision_frameworks"]["holm_stepdown_k2"]["results"]["clean_ni"].__setitem__("rejected", False)),
+            ("holm_stepdown_legacy_rejected_false", lambda d: d["q12_nonzero_margin_k2_inference"]["decision_frameworks"].__setitem__("holm_stepdown_k2", {"rejected": {"degraded": True, "clean_ni": False}})),
+        ]
+        for label, mut in cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(wb / "q5" / "q5_receipt.json", mut)
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+    def test_20_invariant5_frozen_host_hol_regressions(self) -> None:
+        cases: list[tuple[str, Any]] = [
+            ("host_evaluated_false", lambda d: d["hol_frozen_host_eval"].__setitem__("host_evaluated", False)),
+            ("is_mock_host_true", lambda d: d["hol_frozen_host_eval"].__setitem__("is_mock_host", True)),
+            ("full_suite_passed_false", lambda d: d["hol_frozen_host_eval"].__setitem__("full_suite_passed", False)),
+            ("full_coverage_verified_false", lambda d: d["hol_frozen_host_eval"].__setitem__("full_coverage_verified", False)),
+            ("bool_to_p_true", lambda d: d["q12_hol_mechanism_family"].__setitem__("bool_to_p_conversion_used", True)),
+            ("input_mode_bad", lambda d: d["q12_hol_mechanism_family"].__setitem__("input_mode", "BOOL_SUMMARY")),
+            ("hol_holm_all_rejected_false", lambda d: (d["q12_hol_mechanism_family"].__setitem__("all_rejected", False), d["q12_hol_mechanism_family"]["adjustment"].__setitem__("all_rejected", False))),
+            ("hol_ticket_holm_all_rejected_false", lambda d: d.__setitem__("hol_preregistered_ticket", {"holm_all_rejected": False})),
+        ]
+        for label, mut in cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(wb / "q5" / "q5_receipt.json", mut)
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+    def test_21_invariant6_lineage_and_blind_seal_regressions(self) -> None:
+        other_sha = sha256_bytes(b"different-lora-ckpt-sha")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            # 1. Q4 vs Q5 strong_host_lora_sha256 mismatch
+            wb1 = _make_valid_waveb_dir(root / "q4_q5_mismatch")
+            _mutate_json(wb1 / "q5" / "q5_receipt.json", lambda d: d.__setitem__("strong_host_lora_sha256", other_sha))
+            man1 = hydrate_e1_sixpack(waveb_dir=wb1, out_dir=root / "o1", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man1["verdict"], VERDICT_HOLD)
+            self.assertFalse(man1["packages"]["E1-4"]["passed"])
+
+            # 2. Q5 vs E1-6 oneshot_dryrun_receipt mismatch
+            wb2 = _make_valid_waveb_dir(root / "q5_e16_mismatch")
+            _mutate_json(
+                wb2 / "e1_dryrun" / "oneshot_dryrun_receipt.json",
+                lambda d: d.__setitem__("frozen_checkpoint_sha256", other_sha),
+            )
+            man2 = hydrate_e1_sixpack(waveb_dir=wb2, out_dir=root / "o2", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man2["verdict"], VERDICT_HOLD)
+            self.assertFalse(man2["packages"]["E1-6"]["passed"])
+
+            # 3. blind64 != SEALED_UNTOUCHED
+            wb3 = _make_valid_waveb_dir(root / "blind64_unsealed")
+            bad_reg = copy.deepcopy(
+                json.loads((REPO_ROOT / DEFAULT_SPLIT_REL).read_text(encoding="utf-8"))
+            )
+            for item in bad_reg["legacy_splits"]:
+                if item["split_id"] == "stage22_blind64":
+                    item["canonical_state"] = "OPENED"
+            bad_reg_path = root / "SPLIT_BAD_B64.json"
+            write_json_lf_atomic(bad_reg_path, bad_reg)
+            man3 = hydrate_e1_sixpack(
+                waveb_dir=wb3, out_dir=root / "o3", repo_root=REPO_ROOT, split_registry_path=bad_reg_path
+            )["manifest"]
+            self.assertEqual(man3["verdict"], VERDICT_HOLD)
+            self.assertFalse(man3["packages"]["E1-2"]["passed"])
+
+    def test_22_e2e_mock_pipeline_parity_and_promoted_live_clone(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wb_mock = root / "waveb_mock"
+            run_waveb_pipeline(
+                stage="all",
+                out_dir=wb_mock,
+                device="cpu",
+                dtype_str="float32",
+                mock=True,
+            )
+            write_json_lf_atomic(
+                wb_mock / "gpu_release_receipt.json",
+                {
+                    "session_name": "waveb-l4-mock-e2e",
+                    "verified_released": True,
+                    "active_assignments_zero_verified": True,
+                    "zero_burn_rate_verified": True,
+                    "parsed_active_assignments": 0,
+                    "parsed_burn_rate_cu_per_hr": 0.0,
+                    "cleanup_failure_alert": False,
+                },
+            )
+
+            # Part A: Untouched --mock output has HOLD_E1 with zero schema-missing / unknown-key defects
+            out_a = root / "out_part_a"
+            man_a = hydrate_e1_sixpack(
+                waveb_dir=wb_mock,
+                out_dir=out_a,
+                repo_root=REPO_ROOT,
+                run_dryrun_if_missing=True,
+            )["manifest"]
+            self.assertEqual(man_a["verdict"], VERDICT_HOLD)
+            missing_defects = [d for d in man_a["defects"] if d["status"] == "MISSING"]
+            self.assertEqual(missing_defects, [], msg=str(missing_defects))
+            expected_mock_defect_ids = {
+                "q0_live_non_mock",
+                "q1_live_non_mock",
+                "q1_not_mock_host",
+                "q2_live_non_mock",
+                "q3_live_non_mock",
+                "q3_live_verdict",
+                "q3_a_s1_6cond",
+                "q3_ad0r_seed_0_strict",
+                "q3_ad0r_seed_1_strict",
+                "q3_ad0r_seed_2_strict",
+                "q3_ad0r_sum44",
+                "q3_ad0r_gate_passed",
+                "q3_q12_b_cond",
+                "q3_as2_gate",
+                "q3_independent_t12",
+                "q3_controls_power_null_zero",
+                "q4_live_non_mock",
+                "q4_passed",
+                "q4_dual_t_oracle",
+                "q4_3layer_accuracy",
+                "q4_champion_lineage_ticket",
+                "q5_live_non_mock",
+                "q5_passed",
+                "q5_champion_ckpt_binding",
+                "q5_formal_pub128_support",
+                "q5_pub128_non_mock_host",
+                "q5_pub128_summary",
+                "q5_indep_control_audit",
+                "q5_indep_control_events",
+                "q5_control_cp_bound",
+                "q5_hol_non_mock_host",
+                "q5_hol_passed",
+                "q5_hol_holm_rejected",
+                "q5_bnb_degraded_p020",
+                "q5_bnb_clean_ni_m005",
+                "q5_iut_pass",
+                "q5_holm_stepdown_k2",
+                "q5_row0_clean_B2_COMP",
+                "q5_row0_clean_B2_NONDEG64",
+                "q5_row0_degraded_B2_COMP",
+                "q5_row0_degraded_B2_NONDEG64",
+            }
+            observed_ids = {d["check_id"] for d in man_a["defects"]}
+            self.assertTrue(
+                observed_ids.issubset(expected_mock_defect_ids),
+                msg=f"Unexpected defect IDs: {sorted(observed_ids - expected_mock_defect_ids)}",
+            )
+
+            # Part B: Promoted live-scale clone of --mock output yields READY_FOR_E1_SIGNOFF (PASS_E1)
+            wb_live = root / "waveb_live_promoted"
+            shutil.copytree(wb_mock, wb_live)
+            _mutate_json(
+                wb_live / "q0" / "q0_receipt.json",
+                lambda d: d.update(
+                    {
+                        "is_mock": False,
+                        "verdict": "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT",
+                        "is_diagnostic_only": True,
+                        "live_gate_passed": False,
+                    }
+                ),
+            )
+            _mutate_json(
+                wb_live / "q1" / "q1_receipt.json",
+                lambda d: (
+                    d.update(
+                        {
+                            "is_mock": False,
+                            "verdict": "PASS",
+                            "q0_advancement_mode": "DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT",
+                            "q0_scientific_ticket_issued": False,
+                            "q0_opt_in_diagnostic_only": True,
+                        }
+                    ),
+                    d["q14_strict_6criterion_cert"].update({"is_mock_host": False, "host_model_verified": True}),
+                ),
+            )
+            _mutate_json(
+                wb_live / "q2" / "q2_receipt.json",
+                lambda d: d.update({"is_mock": False, "verdict": "PASS"}),
+            )
+
+            def _promote_q3(d: dict[str, Any]) -> None:
+                d.update(
+                    {
+                        "is_mock": False,
+                        "verdict": "PASS",
+                        "passed": True,
+                        "live_gate_passed": True,
+                        "integrity_passed": True,
+                        "downstream_ticket_issued": True,
+                    }
+                )
+                s1 = d["a_s1_v2_receipt_summary"]["strict_6_intersection"]
+                s1.update({"passed": True, "status": "PASS_SIGNAL_GROUNDED", "downstream_ticket_issued": True})
+                s1["intersection_6_conditions"] = {k: True for k in s1["intersection_6_conditions"]}
+                for sr in d["a_d0r_3seed"]["seed_records"]:
+                    sr["b2_comp_strict_roots"] = 15
+                    sr["abs_flip_minus_clean_ce"] = 0.10
+                d["a_d0r_3seed"]["gate"]["passed"] = True
+                d["a_d0r_3seed"]["q12_b_condition_audit"]["all_seeds_x_interventions_pass"] = True
+                s2 = d["a_s2_wsd512"]
+                s2["a_s2_gate"]["passed"] = True
+                s2["a_s2_gate"]["checks"] = {k: True for k in s2["a_s2_gate"]["checks"]}
+                s2["a_s2_gate"]["denominators"] = {
+                    "b2_n": 64,
+                    "cf64_n": 64,
+                    "nondeg64_n": 64,
+                    "t12_n": 16,
+                    "power_68_n": 64,
+                    "null_68_n": 64,
+                }
+                s2["t12_independent_eval"] = {
+                    "independent_of_cf64_evaluator": True,
+                    "cache_intact_all": True,
+                    "n_items": 16,
+                    "strict_exact": 15,
+                    "strict_exact_count": 15,
+                    "records": [{"root_id": f"t12_{i:02d}", "strict_exact": int(i < 15)} for i in range(16)],
+                }
+                s2["power_68_eval"] = {
+                    "power_68_count": 0,
+                    "ctrl_twin_identical_all": True,
+                    "cache_intact_all": True,
+                    "panel_eval": {"B2": {"n_roots": 64}},
+                }
+                s2["null_68_eval"] = {
+                    "null_68_count": 0,
+                    "ctrl_twin_identical_all": True,
+                    "cache_intact_all": True,
+                    "panel_eval": {"B2": {"n_roots": 64}},
+                }
+
+            _mutate_json(wb_live / "q3" / "q3_receipt.json", _promote_q3)
+
+            def _promote_q4(d: dict[str, Any]) -> None:
+                d.update(
+                    {
+                        "is_mock": False,
+                        "verdict": "PASS",
+                        "passed": True,
+                        "is_real_qwen_tokenizer": True,
+                        "downstream_ticket_issued": True,
+                    }
+                )
+                win_c = d["winning_codec"]
+                arm = d["arm_metrics"][win_c]
+                dual = {
+                    "passed": True,
+                    "n_roots": 64,
+                    "hits_0db": 61,
+                    "hits_5db": 62,
+                    "hits_10db": 63,
+                }
+                arm.update(
+                    {
+                        "a_s1_blocked": False,
+                        "a_s2_blocked": False,
+                        "qualified": True,
+                        "a_s1_lora_sha256": _S1_SHA,
+                        "a_s2_lora_sha256": _S2_SHA,
+                        "dual_t_oracle_gate": dual,
+                    }
+                )
+                arm["layer1_physical_oracle_table"]["n_roots_per_snr"] = 64
+                arm["layer3_frozen_host_free_run"]["dual_t_oracle_gate"] = dict(dual)
+                tkt = d["champion_selection_ticket"]
+                tkt.update(
+                    {
+                        "a_s1_lora_sha256": _S1_SHA,
+                        "a_s2_lora_sha256": _S2_SHA,
+                        "dual_t_oracle_passed": True,
+                        "is_mock": False,
+                        "downstream_ticket_issued": True,
+                    }
+                )
+                if not is_valid_sha256_hex(tkt.get("tokenizer_json_sha256")):
+                    tkt["tokenizer_json_sha256"] = _TOK_SHA
+
+            _mutate_json(wb_live / "q4" / "q4_receipt.json", _promote_q4)
+
+            cp_ub_128 = 1.0 - (0.05 ** (1.0 / 128.0))
+
+            def _promote_q5(d: dict[str, Any]) -> None:
+                d.update(
+                    {
+                        "is_mock": False,
+                        "verdict": "PASS",
+                        "passed": True,
+                        "is_diagnostic_only": False,
+                        "formal_pub128_support_verified": True,
+                        "strong_host_lora_sha256": _S2_SHA,
+                        "q0_advancement_mode": "DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT",
+                        "q0_scientific_ticket_issued": False,
+                        "q0_opt_in_diagnostic_only": True,
+                        "q12_bnb_global_supremum_certified": True,
+                    }
+                )
+                d["q4_champion_selection_ticket"].update(
+                    {
+                        "a_s1_lora_sha256": _S1_SHA,
+                        "a_s2_lora_sha256": _S2_SHA,
+                        "is_mock": False,
+                        "downstream_ticket_issued": True,
+                    }
+                )
+                d["eval_1bt_pub128_full"].update({"is_mock": False, "is_mock_host": False})
+                d["eval_1bt_pub128_summary"].update(
+                    {
+                        "verdict": "PASS",
+                        "passed": True,
+                        "controls_passed": True,
+                        "integrity_passed": True,
+                        "n_roots_per_panel": 128,
+                        "ctrl_n_requested": 128,
+                        "formal_pub128_support_verified": True,
+                        "c3_triangle_cut_audit": {"passed": True},
+                        "holm_k2_summary": {
+                            "clean_ni_passed": True,
+                            "tests": {
+                                "B2_NONDEG64": {"passed_gate": True, "holm_rejected": True},
+                                "B2_COMP": {"passed_gate": True, "holm_rejected": True},
+                            },
+                        },
+                    }
+                )
+                d["independent_control_event_audit"].update(
+                    {
+                        "formal_control_gate_eligible": True,
+                        "controls_ok": True,
+                        "n_independent_roots": 128,
+                        "k_any_false_admission_or_leak_events": 0,
+                        "clopper_pearson_1s95": {"k": 0, "n": 128, "one_sided_upper": cp_ub_128},
+                    }
+                )
+                ctrl_sum = d["eval_1bt_pub128_full"]["independent_control_event_summary"]
+                ctrl_sum["overall_unique_root_union"].update(
+                    {
+                        "n_independent_roots": 128,
+                        "k_any_false_admission_or_leak_events": 0,
+                        "clopper_pearson_1s95_upper": cp_ub_128,
+                    }
+                )
+                for fam in ("POWER_68", "NULL_68"):
+                    ctrl_sum["by_family"][fam].update(
+                        {"n_independent_roots": 128, "k_any_false_admission_or_leak_events": 0}
+                    )
+                d["control_zero_event_clopper_pearson_1s95"] = {
+                    "k": 0,
+                    "n": 128,
+                    "one_sided_upper": cp_ub_128,
+                    "hardcoded_zero_used": False,
+                }
+                d["hol_frozen_host_eval"].update(
+                    {
+                        "host_evaluated": True,
+                        "is_mock_host": False,
+                        "full_suite_passed": True,
+                        "full_coverage_verified": True,
+                        "passed": True,
+                        "integrity_passed": True,
+                    }
+                )
+                d["q12_hol_mechanism_family"]["all_rejected"] = True
+                if isinstance(d["q12_hol_mechanism_family"].get("adjustment"), dict):
+                    d["q12_hol_mechanism_family"]["adjustment"]["all_rejected"] = True
+                d["hol_preregistered_ticket"]["holm_all_rejected"] = True
+                k2 = d["q12_nonzero_margin_k2_inference"]
+                for cobj in k2["contrasts"].values():
+                    eu = cobj["methods"]["exact_unconditional"]
+                    eu.update(
+                        {
+                            "n_roots": 128,
+                            "p_value": 0.001,
+                            "one_sided_lower": (0.35 if float(cobj["margin"]) > 0.0 else -0.01),
+                            "certified_global_supremum": True,
+                            "bnb_converged": True,
+                            "certification_gap": 5e-5,
+                            "bnb_tol": 1e-4,
+                        }
+                    )
+                k2["decision_frameworks"]["iut_simultaneous"]["all_components_pass"] = True
+                hs2 = k2["decision_frameworks"]["holm_stepdown_k2"]
+                hs2["all_rejected"] = True
+                for res_obj in hs2["results"].values():
+                    res_obj["rejected"] = True
+                for row in d["results_table_with_row0_rulehost"]:
+                    row["n_roots"] = 128
+
+            _mutate_json(wb_live / "q5" / "q5_receipt.json", _promote_q5)
+            run_oneshot_blind_dryrun(
+                wb_live / "e1_dryrun",
+                frozen_ckpt_sha256=_S2_SHA,
+                binding_mode="BOUND_TO_Q5",
+            )
+
+            out_b = root / "out_part_b"
+            man_b = hydrate_e1_sixpack(
+                waveb_dir=wb_live,
+                out_dir=out_b,
+                repo_root=REPO_ROOT,
+            )["manifest"]
+            self.assertEqual(man_b["verdict"], VERDICT_READY, man_b["defects"])
+            self.assertEqual(man_b["defect_count"], 0)
+            self.assertEqual(man_b["packages_passed"], 6)
+
+    def test_23_gate2_by_family_and_strict_int_regressions(self) -> None:
+        q5_cases: list[tuple[str, Any]] = [
+            (
+                "extra_fam_n0_k1",
+                lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["by_family"].__setitem__(
+                    "EXTRA_FAM", {"n_independent_roots": 0, "k_any_false_admission_or_leak_events": 1}
+                ),
+            ),
+            (
+                "extra_fam_float_n_k1",
+                lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["by_family"].__setitem__(
+                    "EXTRA_FAM", {"n_independent_roots": 128.0, "k_any_false_admission_or_leak_events": 1}
+                ),
+            ),
+            (
+                "extra_fam_float_n_k0",
+                lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"]["by_family"].__setitem__(
+                    "EXTRA_FAM", {"n_independent_roots": 128.0, "k_any_false_admission_or_leak_events": 0}
+                ),
+            ),
+            (
+                "by_family_missing",
+                lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"].pop("by_family", None),
+            ),
+            (
+                "by_family_empty",
+                lambda d: d["eval_1bt_pub128_full"]["independent_control_event_summary"].__setitem__("by_family", {}),
+            ),
+            (
+                "row0_index_false",
+                lambda d: d["results_table_with_row0_rulehost"][0].__setitem__("row_index", False),
+            ),
+            (
+                "row0_index_float",
+                lambda d: d["results_table_with_row0_rulehost"][0].__setitem__("row_index", 0.0),
+            ),
+            (
+                "row0_n_roots_float",
+                lambda d: d["results_table_with_row0_rulehost"][0].__setitem__("n_roots", 128.0),
+            ),
+        ]
+        for label, mut in q5_cases:
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(wb / "q5" / "q5_receipt.json", mut)
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+        for label, bad_val in (("active_assignments_false", False), ("active_assignments_float", 0.0)):
+            with self.subTest(case=label):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    wb = _make_valid_waveb_dir(root)
+                    _mutate_json(
+                        wb / "gpu_release_receipt.json",
+                        lambda d, v=bad_val: d.__setitem__("parsed_active_assignments", v),
+                    )
+                    man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o", repo_root=REPO_ROOT)["manifest"]
+                    self.assertEqual(man["verdict"], VERDICT_HOLD)
+                    self.assertFalse(man["packages"]["E1-4"]["passed"])
 
 
 if __name__ == "__main__":

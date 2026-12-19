@@ -23,7 +23,7 @@ Statuses use honest evidentiary grading (`YES_ARCHIVE_ONLY`, `PARTIAL`, `PENDING
 | **2** | **Limitations** — Open discussion of assumptions, failure modes, RuleHost ceiling | `YES_ARCHIVE_ONLY` | Closed-DSL `solve_sealed_table_rule_host` (`<0.1 ms`, `0` params) disclosed as Row-0 baseline; `r == r_mag` (`0/1,033,595` discordant pairs), Pluto `dd_evm` Brier (`-20.71%` lower / `r +26.11%` higher), Pluto FER `+3.02 pp`, `L1014` 3-loop `+4.77 dB`, `EM2` `0.351293` contraction, `Q4 omega=pi->0`, `pi/128` wrapping gap, and `FRESH_SHIELDED_OTA_8_4_8_PENDING` documented openly. |
 | **3** | **Theory Assumptions & Proofs** — Complete statements, hypotheses, machine-checked proofs | `YES_ARCHIVE_ONLY` | `193 (177 frozen + 16 Unwrap cert-verified)` public Lean `4.36.0` declarations (`12` files, `454` private lemmas; `190` theorem, `1` lemma, `2` demoted propositions; `6` HW assumptions excluded) verified in Cloud CI (`Stage22_CFO_NonDeg.lean` Run `50314913121` / `50444329234`, `Stage22_CFO_Unwrap.lean` Run `50444329180` cert verified). `CRT(256,255)` noiseless uniqueness split from `HIGH_SNR_ONLY_GE_30DB` empirical AWGN hypothesis. |
 | **4** | **Experimental Result Reproducibility** — Exact steps, seeds, splits, hashes | `PARTIAL` | Deterministic ledger (`build_repro_manifest.py --check`), `SPLIT_REGISTRY_V2.json` (`40` splits, `0/780` overlaps), `SHA256SUMS` (`33/33` dirs PASS), locked `backend_tuple`, and `8/8` poison-pill checks verified. Live Wave-B multi-seed receipts and `Q11` GLRT calibration table remain `PENDING_WAVE_B`. |
-| **5** | **Open Access to Data & Code** — Scripts, configs, manifests, blinded seals | `PARTIAL` | Code, unit tests (`246` static unittest methods across `24/24` Wave-0/Q modules), Stage 9A corpus hash lock (`30` files, `4,019,724,575 B`), and sanitized `c63` archive are in-tree. Raw SDR archive (`EMFF_DATA_CACHE`) requires external host for `PB-v2`; `blind64` remains sealed. |
+| **5** | **Open Access to Data & Code** — Scripts, configs, manifests, blinded seals | `PARTIAL` | Code, unit tests (`273` static unittest methods across `24/24` Wave-0/Q modules), Stage 9A corpus hash lock (`30` files, `4,019,724,575 B`), and sanitized `c63` archive are in-tree. Raw SDR archive (`EMFF_DATA_CACHE`) requires external host for `PB-v2`; `blind64` remains sealed. |
 | **6** | **Experimental Setting / Details** — Hyperparameters, codecs, prompts, tolerances | `PARTIAL` | Phase-1 `locked_train_config` (`lr_peak=2e-4`, `lr_end=2e-5`, `warmup=16`, `wd=0.01`, `clip=1.0`, `TF32=False`, `enable_thinking=False`, `BF16`) archived in `a_s1_receipt.json` / `a_d0r_receipt.json` / `c1..c5_receipt.json`. Wave-B `Stack v2` (`tau_flow=0.50`, `WSD-512`, `beta2=0.98`, `rsLoRA 4/sqrt(r)`, `BD-Orth-ConstNorm`, `FP32-SwiGLU`) code-verified in `W01`/`W05`/`Q14`, unexecuted. |
 | **7** | **Experiment Statistical Significance** — Error bars, paired tests, multiplicity, seeds | `PENDING_WAVE_B` | Code-verified in `Q12` (`research/stage22_stats_v2`): Tango/exact unconditional/bootstrap-t/shifted sign-flip non-zero margin CIs, exact Beta-Binomial shared-root calibration, `IUT` vs Holm `K=2` vs Bonferroni, reproducible `confirm128` power sim, split-locked `K=16` `net=0` derangements, and `Re`-signed `Im`-blind PGF null. Query-level p-values banned (`DEFF=2.50x-4.00x`). Live multi-seed runs pending Wave-B. |
 | **8** | **Experiments Compute Resources** — GPU type, memory, software, runtime, CU budget | `PARTIAL` | Live L4 anchor recorded verbatim: `NVIDIA L4` (`22.034 GiB`, SM `8.9`, `2.73 CU/hr`), `torch 2.14.1+cu130`, `transformers 5.24.1`, `flash_linear_attention 0.6.2`, `causal_conv1d=null`, `numpy 2.4.6`, `python 3.13.18`. Phase-1 CU spend `22.12 CU` (`2453.11 -> 2430.99 CU`, verified stop `Active assignments: 0`, `0.00/hr`). Note: `Q30` models post-`c63` balance `2,428.76 CU` (Delta `2.23 CU` reflects `c63` live session; re-verify live billing pre-Wave-B). Wave-B actuals `PENDING_WAVE_B`. |
@@ -123,46 +123,46 @@ Inventoried **`33`** finite, BOM-free JSON receipts across `research/stage22_{ho
 
 ## Part V. Merged Wave-0, Dot #58 & Q-Series Modules + `SHA256SUMS` Coverage
 
-- **Wave-0 / Q-Series Modules Present:** `24/24` (`246` static unittest methods)
+- **Wave-0 / Q-Series Modules Present:** `24/24` (`273` static unittest methods)
 - **Audited Package `SHA256SUMS` Coverage:** **`33/33`** passed (LF-normalized where `.gitattributes` checks out CRLF on Windows; zero missing, zero mismatched, zero unexpected uncovered files)
 
 | Slot | Path | Files | Unit Tests | `SHA256SUMS` Mode | Pass | Role |
 | :--- | :--- | ---: | ---: | :--- | :-: | :--- |
-| `W01` | `research/stage22_host_1a_v2` | 7 | 10 | `LF_NORMALIZED` | `PASS` | Track 1A Stack v2 pure-TF harness |
-| `W02` | `research/stage22_codecs_v2` | 6 | 11 | `LF_NORMALIZED` | `PASS` | Signed-decimal codecs v2 & SUFFIX-CANON-v1 |
-| `W03` | `research/stage22_phys_1b_v2` | 8 | 25 | `LF_NORMALIZED` | `PASS` | Hardened 1B-T v2 frontend, GLRT & HOL |
+| `W01` | `research/stage22_host_1a_v2` | 7 | 12 | `RAW_EXACT` | `PASS` | Track 1A Stack v2 pure-TF harness |
+| `W02` | `research/stage22_codecs_v2` | 6 | 11 | `RAW_EXACT` | `PASS` | Signed-decimal codecs v2 & SUFFIX-CANON-v1 |
+| `W03` | `research/stage22_phys_1b_v2` | 8 | 30 | `RAW_EXACT` | `PASS` | Hardened 1B-T v2 frontend, GLRT & HOL |
 | `W04` | `research/stage22_phys_1b/formal` | 4 | 0 | `PARENT_FROZEN_PLUS_ADDITIVE_TRACKED_IN_FORMAL_SYNC` | `PASS` | Additive Stage22_CFO_Unwrap Lean module (pending Cloud CI) |
-| `W05` | `research/stage22_bcont_1c_v2` | 8 | 7 | `LF_NORMALIZED` | `PASS` | Track 1C-Conjugation v2 (BD-Orth-ConstNorm, I1-I6, confirm128) |
-| `W06` | `research/stage21_realrf_v2` | 8 | 8 | `LF_NORMALIZED` | `PASS` | Real-RF PB-v2 replay & LV5-ANG-v1 coax protocol spec |
-| `W07a` | `research/stage22_crossarch` | 7 | 8 | `LF_NORMALIZED` | `PASS` | S5 pure-attention Qwen2.5-3B cross-arch control |
-| `W07b` | `research/stage22_track1d` | 8 | 5 | `LF_NORMALIZED` | `PASS` | Track 1D open-spec NL+RF pilot & RuleHost Row-0 baseline |
-| `W08` | `research/stage22_l4_engine` | 8 | 13 | `RAW_EXACT` | `PASS` | M14 parity-gated L4 engine & Wave-B Q0-Q7 planner |
-| `W09` | `publication/stage22_review_v31` | 10 | 9 | `RAW_EXACT` | `PASS` | Fail-closed cross-paper verifier v3.1 & baseline audit |
-| `W10` | `research/stage22_r2_audit` | 12 | 21 | `LF_NORMALIZED` | `PASS` | SPLIT_REGISTRY_V2, 8-fixture poison pills & c63 archive |
-| `Q12` | `research/stage22_stats_v2` | 10 | 22 | `LF_NORMALIZED` | `PASS` | Non-zero-margin inference, Beta-Binomial & confirm128 power sim |
-| `Q14` | `research/stage22_parity_strict` | 8 | 17 | `LF_NORMALIZED` | `PASS` | Strict batch-grad, clip-order, EMA & SwiGLU dtype-exit suite |
-| `Q15` | `research/stage22_c63_forensics` | 7 | 8 | `LF_NORMALIZED` | `PASS` | c63 frequency/prompt-prior forensics & matched-root fixture |
-| `Q16` | `publication/stage22_paper_a_v2` | 5 | 0 | `RAW_EXACT` | `PASS` | Paper A v2 formal manuscript (Cloud-CI-only Lean) |
+| `W05` | `research/stage22_bcont_1c_v2` | 8 | 8 | `RAW_EXACT` | `PASS` | Track 1C-Conjugation v2 (BD-Orth-ConstNorm, I1-I6, confirm128) |
+| `W06` | `research/stage21_realrf_v2` | 9 | 8 | `LF_NORMALIZED` | `PASS` | Real-RF PB-v2 replay & LV5-ANG-v1 coax protocol spec |
+| `W07a` | `research/stage22_crossarch` | 7 | 8 | `RAW_EXACT` | `PASS` | S5 pure-attention Qwen2.5-3B cross-arch control |
+| `W07b` | `research/stage22_track1d` | 8 | 5 | `RAW_EXACT` | `PASS` | Track 1D open-spec NL+RF pilot & RuleHost Row-0 baseline |
+| `W08` | `research/stage22_l4_engine` | 8 | 16 | `RAW_EXACT` | `PASS` | M14 parity-gated L4 engine & Wave-B Q0-Q7 planner |
+| `W09` | `publication/stage22_review_v31` | 11 | 9 | `RAW_EXACT` | `PASS` | Fail-closed cross-paper verifier v3.1 & baseline audit |
+| `W10` | `research/stage22_r2_audit` | 12 | 22 | `RAW_EXACT` | `PASS` | SPLIT_REGISTRY_V2, 8-fixture poison pills & c63 archive |
+| `Q12` | `research/stage22_stats_v2` | 10 | 23 | `RAW_EXACT` | `PASS` | Non-zero-margin inference, Beta-Binomial & confirm128 power sim |
+| `Q14` | `research/stage22_parity_strict` | 8 | 19 | `RAW_EXACT` | `PASS` | Strict batch-grad, clip-order, EMA & SwiGLU dtype-exit suite |
+| `Q15` | `research/stage22_c63_forensics` | 7 | 8 | `RAW_EXACT` | `PASS` | c63 frequency/prompt-prior forensics & matched-root fixture |
+| `Q16` | `publication/stage22_paper_a_v2` | 6 | 0 | `RAW_EXACT` | `PASS` | Paper A v2 formal manuscript (Cloud-CI-only Lean) |
 | `Q17` | `publication/stage22_paper_b_v2` | 19 | 6 | `RAW_EXACT` | `PASS` | Paper B v2 real-RF audit manuscript & LV5-ANG-v1 spec |
 | `Q18` | `publication/stage22_companion_note` | 9 | 7 | `RAW_EXACT` | `PASS` | Decoupled Stage12Math.C1..C5 companion theory note |
 | `Q19` | `publication/stage22_main_ml_v2` | 7 | 8 | `RAW_EXACT` | `PASS` | Main ML Paper v2 skeleton & provenance ledger |
 | `Q20` | `research/stage23_nextgen_proto` | 7 | 11 | `LF_NORMALIZED` | `PASS` | Stage 23 BiPrefix-GDN-v1 & Track 1C-Raw Karatsuba prototype |
-| `Q21` | `research/stage22_waveb_runner` | 7 | 7 | `LF_NORMALIZED` | `PASS` | Fail-closed Wave-B L4 orchestrator & E1 six-package bundler |
-| `Q25` | `research/stage22_dot59_packet` | 8 | 12 | `LF_NORMALIZED` | `PASS` | Dot #59 Wave-B GPU pre-flight packet generator |
-| `Q27` | `publication/stage22_portfolio_build` | 8 | 11 | `RAW_EXACT` | `PASS` | Zero-overlap 4-manuscript LaTeX compile & audit harness |
-| `Q29` | `research/stage22_formal_sync` | 7 | 7 | `LF_NORMALIZED` | `PASS` | Static Lean 4.36.0 theorem map synchronizer & CI gate |
-| `Q30` | `research/stage22_cu_governor` | 7 | 13 | `LF_NORMALIZED` | `PASS` | L4 VRAM/Roofline/CU governor & Colab watchdog |
+| `Q21` | `research/stage22_waveb_runner` | 7 | 7 | `RAW_EXACT` | `PASS` | Fail-closed Wave-B L4 orchestrator & E1 six-package bundler |
+| `Q25` | `research/stage22_dot59_packet` | 8 | 12 | `RAW_EXACT` | `PASS` | Dot #59 Wave-B GPU pre-flight packet generator |
+| `Q27` | `publication/stage22_portfolio_build` | 12 | 17 | `RAW_EXACT` | `PASS` | Zero-overlap 4-manuscript LaTeX compile & audit harness |
+| `Q29` | `research/stage22_formal_sync` | 12 | 13 | `RAW_EXACT` | `PASS` | Static Lean 4.36.0 theorem map synchronizer & CI gate |
+| `Q30` | `research/stage22_cu_governor` | 7 | 13 | `RAW_EXACT` | `PASS` | L4 VRAM/Roofline/CU governor & Colab watchdog |
 
 **Frozen Historical Stage 22 / Publication Packages (`SHA256SUMS` Read-Only Check):**
 
 | Frozen Package | Entries | Raw Exact | LF Norm | Missing / Mismatch / Uncovered | Pass | Note |
 | :--- | ---: | ---: | ---: | :---: | :-: | :--- |
-| `research/stage22_evidence` | 10 | 1 | 9 | `0/0/0` | `PASS` |  |
-| `research/stage22_host_1a` | 17 | 6 | 11 | `0/0/0` | `PASS` |  |
-| `research/stage22_host_1a_compact` | 7 | 0 | 7 | `0/0/0` | `PASS` |  |
-| `research/stage22_phys_1b` | 19 | 5 | 14 | `0/0/0` | `PASS` | Additive W04 files tracked in `FORMAL_THEOREM_MAP_V2.json`: `formal/Stage22_CFO_Unwrap.lean`, `formal/UNWRAP_THEOREM_INDEX.md` |
-| `research/stage22_bcont_1c` | 27 | 17 | 10 | `0/0/0` | `PASS` |  |
-| `research/stage22_r2` | 10 | 0 | 10 | `0/0/0` | `PASS` |  |
+| `research/stage22_evidence` | 10 | 9 | 1 | `0/0/0` | `PASS` |  |
+| `research/stage22_host_1a` | 17 | 17 | 0 | `0/0/0` | `PASS` |  |
+| `research/stage22_host_1a_compact` | 7 | 7 | 0 | `0/0/0` | `PASS` |  |
+| `research/stage22_phys_1b` | 19 | 19 | 0 | `0/0/0` | `PASS` | Additive W04 files tracked in `FORMAL_THEOREM_MAP_V2.json`: `formal/Stage22_CFO_Unwrap.lean`, `formal/UNWRAP_THEOREM_INDEX.md` |
+| `research/stage22_bcont_1c` | 27 | 27 | 0 | `0/0/0` | `PASS` |  |
+| `research/stage22_r2` | 10 | 10 | 0 | `0/0/0` | `PASS` |  |
 | `publication/stage22_paper_a_theory` | 11 | 11 | 0 | `0/0/0` | `PASS` |  |
 | `publication/stage22_paper_b_hardware` | 17 | 17 | 0 | `0/0/0` | `PASS` |  |
 | `publication/stage22_omnibus` | 2 | 2 | 0 | `0/0/0` | `PASS` |  |

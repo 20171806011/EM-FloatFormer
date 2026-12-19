@@ -1498,7 +1498,12 @@ def _is_mock_receipt(stage: str, data: Mapping[str, Any]) -> bool:
             return True
     if stage == "q5":
         eval_full = data.get("eval_1bt_pub128_full")
-        if isinstance(eval_full, Mapping) and eval_full.get("is_mock") is True:
+        if isinstance(eval_full, Mapping) and (
+            eval_full.get("is_mock") is True or eval_full.get("is_mock_host") is True
+        ):
+            return True
+        hol_host = data.get("hol_frozen_host_eval")
+        if isinstance(hol_host, Mapping) and hol_host.get("is_mock_host") is True:
             return True
     return False
 
@@ -1528,7 +1533,7 @@ def _validate_stage_receipt(
 
     if stage == "q0":
         verdict = _require_str(data.get("verdict"), "q0.verdict")
-        if verdict == "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT":
+        if verdict in ("PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT", "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT"):
             qualification_notes["q0"] = "diagnostic_sign_probe_only_not_full_qualification"
         elif verdict == "FAIL_INTEGRITY" or verdict == "FAIL_Q0_GATE":
             raise HydrationRefusalError(f"Q0 receipt failed closed: verdict={verdict}")
@@ -2111,7 +2116,40 @@ def _fmt_q5_ctrl_stress(rec: Mapping[str, Mapping[str, Any]]) -> str:
 
 
 def _fmt_q5_hol_a(rec: Mapping[str, Mapping[str, Any]]) -> str:
-    a = _require_mapping(_get_nested(rec["q5"], "hol_1bt_suite_a_to_d.subpanel_a"), "q5.hol_a")
+    q5 = rec["q5"]
+    hol_fh = q5.get("hol_frozen_host_eval")
+    if isinstance(hol_fh, Mapping) and isinstance(hol_fh.get("subpanel_a"), Mapping):
+        a_wrap = hol_fh["subpanel_a"]
+        host = a_wrap.get("frozen_host_free_run_eval")
+        fix = a_wrap.get("frontend_synthetic_fixture_audit")
+        if isinstance(host, Mapping) and host.get("evaluated_on_host") is True:
+            n_val = host.get("n_roots_evaluated") if "n_roots_evaluated" in host else host.get("evaluated_n_roots")
+            n = _require_int(n_val, "q5.hol_a.frozen_host.n_roots_evaluated", min_value=1)
+            em2 = _require_int(host.get("em2_host_strict_pass"), "q5.hol_a.em2_host_strict_pass", min_value=0)
+            b0 = _require_int(host.get("b0_host_strict_pass"), "q5.hol_a.b0_host_strict_pass", min_value=0)
+            edge = _require_int(host.get("edge_host_strict_pass"), "q5.hol_a.edge_host_strict_pass", min_value=0)
+            if "em2_host_strict_acc" in host and "edge_host_strict_acc" in host:
+                delta = _require_float(host.get("em2_host_strict_acc"), "q5.hol_a.em2_host_strict_acc") - _require_float(
+                    host.get("edge_host_strict_acc"), "q5.hol_a.edge_host_strict_acc"
+                )
+            else:
+                delta = float(em2 - edge) / float(n)
+            return (
+                f"EM2 {fmt_ratio(em2, n, 'hol_a.em2')}, "
+                f"B0 {fmt_ratio(b0, n, 'hol_a.b0')}, "
+                f"EDGE {fmt_ratio(edge, n, 'hol_a.edge')}, "
+                f"delta {fmt_signed(delta, 'hol_a.delta')}"
+            )
+        if isinstance(fix, Mapping):
+            n = _require_int(fix.get("n_roots"), "q5.hol_a.n_roots", min_value=1)
+            return (
+                f"EM2 {fmt_ratio(fix.get('t_em2_z4_correct'), n, 'hol_a.em2')}, "
+                f"SINGER {fmt_ratio(fix.get('t_singer_z4_correct'), n, 'hol_a.singer')}, "
+                f"EDGE {fmt_ratio(fix.get('t_edge_z4_correct'), n, 'hol_a.edge')}, "
+                f"delta {fmt_signed(fix.get('delta_em2_minus_edge_acc'), 'hol_a.delta')} [synth-fixture]"
+            )
+        raise HydrationRefusalError("q5.hol_frozen_host_eval.subpanel_a missing frozen_host_free_run_eval")
+    a = _require_mapping(_get_nested(q5, "hol_1bt_suite_a_to_d.subpanel_a"), "q5.hol_a")
     n = _require_int(a.get("n_roots"), "q5.hol_a.n_roots", min_value=1)
     tag = " [synth-fixture]" if a.get("evaluation_kind") == "synthetic_fixture" else ""
     return (
@@ -2123,7 +2161,29 @@ def _fmt_q5_hol_a(rec: Mapping[str, Mapping[str, Any]]) -> str:
 
 
 def _fmt_q5_hol_b(rec: Mapping[str, Mapping[str, Any]]) -> str:
-    b = _require_mapping(_get_nested(rec["q5"], "hol_1bt_suite_a_to_d.subpanel_b"), "q5.hol_b")
+    q5 = rec["q5"]
+    hol_fh = q5.get("hol_frozen_host_eval")
+    if isinstance(hol_fh, Mapping) and isinstance(hol_fh.get("subpanel_b"), Mapping):
+        b_wrap = hol_fh["subpanel_b"]
+        host = b_wrap.get("frozen_host_free_run_eval")
+        fix = b_wrap.get("frontend_synthetic_fixture_audit")
+        if isinstance(host, Mapping) and host.get("evaluated_on_host") is True:
+            pa = host.get("per_angle")
+            n_ang = len(pa) if isinstance(pa, (list, dict)) else 0
+            if n_ang == 0:
+                raise HydrationRefusalError("q5.hol_b.per_angle must be non-empty")
+            passed_raw = host["passed"] if "passed" in host else (fix.get("passed") if isinstance(fix, Mapping) else hol_fh.get("passed"))
+            st = _tex_code("PASS" if passed_raw is True else "FAIL", "q5.hol_b.status")
+            return f"{n_ang} angles checked ({st})"
+        if isinstance(fix, Mapping):
+            pa = fix.get("per_angle")
+            n_ang = len(pa) if isinstance(pa, (list, dict)) else 0
+            if n_ang == 0:
+                raise HydrationRefusalError("q5.hol_b.per_angle must be non-empty")
+            st = _tex_code("PASS" if fix.get("passed") else "FAIL", "q5.hol_b.status")
+            return f"{n_ang} angles checked ({st}) [synth-fixture]"
+        raise HydrationRefusalError("q5.hol_frozen_host_eval.subpanel_b missing frozen_host_free_run_eval")
+    b = _require_mapping(_get_nested(q5, "hol_1bt_suite_a_to_d.subpanel_b"), "q5.hol_b")
     pa = b.get("per_angle")
     n_ang = len(pa) if isinstance(pa, (list, dict)) else 0
     if n_ang == 0:
@@ -2134,7 +2194,23 @@ def _fmt_q5_hol_b(rec: Mapping[str, Mapping[str, Any]]) -> str:
 
 
 def _fmt_q5_hol_c(rec: Mapping[str, Mapping[str, Any]]) -> str:
-    c = _require_mapping(_get_nested(rec["q5"], "hol_1bt_suite_a_to_d.subpanel_c"), "q5.hol_c")
+    q5 = rec["q5"]
+    hol_fh = q5.get("hol_frozen_host_eval")
+    if isinstance(hol_fh, Mapping) and isinstance(hol_fh.get("subpanel_c"), Mapping):
+        c_wrap = hol_fh["subpanel_c"]
+        c = c_wrap.get("frontend_synthetic_fixture_audit") if isinstance(c_wrap.get("frontend_synthetic_fixture_audit"), Mapping) else c_wrap
+        n = _require_int(c.get("n_roots"), "q5.hol_c.n_roots", min_value=1)
+        rd = fmt_float(c.get("exact_curved_pos_neg_max_tri_radial_diff"), "hol_c.radial_diff")
+        p_pos = fmt_signed(c.get("q127_noiseless_curved_pos_phi012_rad"), "hol_c.phi_pos")
+        p_neg = fmt_signed(c.get("q127_noiseless_curved_neg_phi012_rad"), "hol_c.phi_neg")
+        is_synth = (
+            c.get("evaluation_kind") == "synthetic_fixture"
+            or c.get("is_host_evidence") is False
+            or c_wrap.get("evaluation_scope") == "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE"
+        )
+        tag = " [synth-fixture]" if is_synth else ""
+        return f"n={n}, rad diff {rd}, phi {p_pos}/{p_neg} rad{tag}"
+    c = _require_mapping(_get_nested(q5, "hol_1bt_suite_a_to_d.subpanel_c"), "q5.hol_c")
     n = _require_int(c.get("n_roots"), "q5.hol_c.n_roots", min_value=1)
     rd = fmt_float(c.get("exact_curved_pos_neg_max_tri_radial_diff"), "hol_c.radial_diff")
     p_pos = fmt_signed(c.get("q127_noiseless_curved_pos_phi012_rad"), "hol_c.phi_pos")
@@ -2144,7 +2220,26 @@ def _fmt_q5_hol_c(rec: Mapping[str, Mapping[str, Any]]) -> str:
 
 
 def _fmt_q5_hol_d(rec: Mapping[str, Mapping[str, Any]]) -> str:
-    d = _require_mapping(_get_nested(rec["q5"], "hol_1bt_suite_a_to_d.subpanel_d"), "q5.hol_d")
+    q5 = rec["q5"]
+    hol_fh = q5.get("hol_frozen_host_eval")
+    if isinstance(hol_fh, Mapping) and isinstance(hol_fh.get("subpanel_d"), Mapping):
+        d_wrap = hol_fh["subpanel_d"]
+        host = d_wrap.get("frozen_host_free_run_eval")
+        fix = d_wrap.get("frontend_synthetic_fixture_audit") if isinstance(d_wrap.get("frontend_synthetic_fixture_audit"), Mapping) else d_wrap
+        n = _require_int(fix.get("n_roots_per_attack"), "q5.hol_d.n_roots_per_attack", min_value=1)
+        nyq_host = host.get("nyquist_1p15pi_host_check") if isinstance(host, Mapping) else None
+        if isinstance(nyq_host, Mapping) and host.get("evaluated_on_host") is True:
+            n_nyq = _require_int(nyq_host.get("n_roots_evaluated"), "q5.hol_d.nyq_host.n_roots_evaluated", min_value=1)
+            nyq = fmt_ratio(nyq_host.get("glrt_edge01_rejected_count"), n_nyq, "hol_d.nyq_host")
+            tag = " [host-nyq, synth-witness]"
+        else:
+            nyq = fmt_ratio(_get_nested(fix, "nyquist_1p15pi.rejected_by_glrt_gate"), n, "hol_d.nyq")
+            is_synth = fix.get("evaluation_kind") == "synthetic_fixture" or fix.get("is_host_evidence") is False
+            tag = " [synth-fixture]" if is_synth else ""
+        wh = fmt_ratio(_get_nested(fix, "witness_h_period128.rejected_with_template"), n, "hol_d.wh")
+        wc = fmt_ratio(_get_nested(fix, "witness_c_interferer_20dB.rejected_by_glrt_sec_peak"), n, "hol_d.wc")
+        return f"Nyq {nyq}, Wit-H {wh}, Wit-C {wc}{tag}"
+    d = _require_mapping(_get_nested(q5, "hol_1bt_suite_a_to_d.subpanel_d"), "q5.hol_d")
     n = _require_int(d.get("n_roots_per_attack"), "q5.hol_d.n_roots_per_attack", min_value=1)
     nyq = fmt_ratio(_get_nested(d, "nyquist_1p15pi.rejected_by_glrt_gate"), n, "hol_d.nyq")
     wh = fmt_ratio(_get_nested(d, "witness_h_period128.rejected_with_template"), n, "hol_d.wh")
