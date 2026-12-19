@@ -679,7 +679,8 @@ def evaluate_s22a_sum_field_diagnostics(
 
     den = float(max(1, n))
     return {
-        "official_gate_metric": "FREE_10ID_exact",
+        "official_root_gate_metric": "comp_strict_roots",
+        "official_free_field_metric": "FREE_10ID_exact",
         "field_diagnostics_are_diagnostic_only": True,
         "n_queries": n,
         "FREE_10ID_exact": free_exact / den,
