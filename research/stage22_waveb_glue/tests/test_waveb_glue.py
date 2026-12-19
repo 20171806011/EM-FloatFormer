@@ -1140,6 +1140,127 @@ class TestDot61WaveBGlueCounterexamples(unittest.TestCase):
                     self.assertTrue(v_hol["separate_from_q12_nonzero_iut"])
                     self.assertTrue(v_hol["frontend_fixtures_quarantined_non_host"])
 
+    def test_dot62_ce01_q4_serial_no_cache_honored_zero_cached_prefill(self) -> None:
+        from research.stage20_rcg_rnd.lora_cache_s20 import load_s20_host_bundle
+        from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import _serial_no_cache_generate_s20_strict
+        from research.stage22_waveb_glue.waveb_q0_q5_pipeline import run_stage_q4
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            bt = lock_backend_tuple("cpu")
+            bt_sha = bt.digest_sha256()
+            _write_live_q1(out_dir, bt.to_dict(), bt_sha, exec_mode="SERIAL_B1_UNCACHED")
+            tok_obj, tok_meta = _make_tok()
+
+            s1_ckpt = out_dir / "q3" / "a_s1" / "checkpoints" / "a_s1_final.pt"
+            s2_ckpt = out_dir / "q3" / "a_s2" / "checkpoints" / "a_s2_final.pt"
+            s1_sha = _write_ckpt(s1_ckpt, stage="a_s1", codec_name="base352", source_sha=None, val=0.2)
+            s2_sha = _write_ckpt(s2_ckpt, stage="a_s2", codec_name="base352", source_sha=s1_sha, val=0.3)
+
+            write_finite_json_lf(
+                out_dir / "q3" / "a_s1" / "a_s1_v2_receipt.json",
+                {
+                    "is_mock": False,
+                    "codec_name": "base352",
+                    "checkpoint_lora_sha256": s1_sha,
+                    "val_audit": {
+                        "SIGN": {"n": 64, "strict_correct": 64},
+                        "JUMP": {"n": 64, "strict_correct": 64},
+                        "PHASE": {"n": 64, "strict_correct": 64},
+                        "CONJ": {"n": 64, "strict_correct": 64},
+                        "POWER_68": {"n": 64, "false_admission": 0},
+                        "NULL_68": {"n": 64, "false_admission": 0},
+                        "bypass_max_abs_diff": 0.0,
+                    },
+                },
+            )
+            write_finite_json_lf(
+                out_dir / "q3" / "a_s2" / "a_s2_v2_receipt.json",
+                {
+                    "is_mock": False,
+                    "codec_name": "base352",
+                    "d0r_weights_migrated": False,
+                    "source_a_s1_lora_sha256": s1_sha,
+                    "checkpoint_lora_sha256": s2_sha,
+                    "a_s2_gate": {"passed": True},
+                    "field_metrics": {"a_exact": 0.95, "u_gt_v_n": 32, "u_gt_v_err_a": 0.0},
+                },
+            )
+            write_finite_json_lf(
+                out_dir / "q3" / "q3_receipt.json",
+                {
+                    "stage": "q3",
+                    "is_mock": False,
+                    "passed": True,
+                    "verdict": "PASS",
+                    "downstream_ticket_issued": True,
+                    "backend_tuple_sha256": bt_sha,
+                    "a_d0r_3seed": {
+                        "seeds": [22100, 22101, 22102],
+                        "seed_records": [
+                            {"seed": s, "b2_n_roots": 16, "power_68_count": 0, "null_68_count": 0}
+                            for s in (22100, 22101, 22102)
+                        ],
+                    },
+                    "a_s2_wsd512": {
+                        "d0r_weights_migrated": False,
+                        "t12_independent_eval": {"n_items": 16, "strict_correct": 16},
+                        "power_68_eval": {"power_68_count": 0, "panel_eval": {"B2": {"n_roots": 64}}},
+                        "null_68_eval": {"null_68_count": 0, "panel_eval": {"B2": {"n_roots": 64}}},
+                        "a_s2_gate": {"passed": True, "b2_n": 64, "cf64_n": 64, "nondeg64_n": 64},
+                    },
+                },
+            )
+
+            bundle = load_s20_host_bundle(device="cpu", dtype_str="float32", mock=True)
+            real_build = build_shared_panels_for_cell_v2
+
+            def _tiny_panels(g_rad, snr_db, **kwargs):
+                kwargs["n_roots"] = 1
+                return real_build(g_rad, snr_db, **kwargs)
+
+            serial_calls = 0
+
+            def _wrapped_serial(*args, **kwargs):
+                nonlocal serial_calls
+                serial_calls += 1
+                return _serial_no_cache_generate_s20_strict(*args, **kwargs)
+
+            with (
+                umock.patch(f"{_MOD}.try_load_local_qwen35_tokenizer", return_value=(tok_obj, tok_meta)),
+                umock.patch(f"{_MOD}.build_shared_panels_for_cell_v2", side_effect=_tiny_panels),
+                umock.patch(
+                    f"{_MOD}.evaluate_as1_strict_6_intersection",
+                    return_value={"passed": True, "downstream_ticket_issued": True},
+                ),
+                umock.patch(f"{_MOD}._load_frozen_host_for_eval", return_value=(bundle, {})),
+                umock.patch(f"{_EVAL_MOD}._serial_no_cache_generate_s20_strict", side_effect=_wrapped_serial),
+                umock.patch(f"{_EVAL_MOD}._prefill_sealed_v2") as spy_prefill,
+                umock.patch(f"{_EVAL_MOD}.batched_fork_and_generate_s20_strict") as spy_batched,
+            ):
+                # Mock host fails dual T_ORACLE accuracy threshold (expected), while exercising live Q4 serial path!
+                with self.assertRaises(RuntimeError):
+                    run_stage_q4(
+                        out_dir=out_dir,
+                        device="cpu",
+                        dtype_str="float32",
+                        mock=False,
+                        codecs=("base352",),
+                    )
+                self.assertGreater(serial_calls, 0)
+                self.assertEqual(spy_prefill.call_count, 0)
+                self.assertEqual(spy_batched.call_count, 0)
+
+            rec = read_json(out_dir / "q4" / "q4_receipt.json")
+            self.assertEqual(rec["q4_t_oracle_execution_mode_executed"], "SERIAL_NO_CACHE")
+            self.assertFalse(rec["q4_t_oracle_used_cached_batched_path"])
+            self.assertTrue(rec["q4_t_oracle_used_serial_no_cache_path"])
+            self.assertTrue(rec["q1_execution_mode_honored"])
+            l3 = rec["arm_metrics"]["base352"]["layer3_frozen_host_free_run"]
+            self.assertEqual(l3["execution_mode_executed"], "SERIAL_NO_CACHE")
+            self.assertFalse(l3["used_cached_batched_path"])
+            self.assertTrue(l3["q1_execution_mode_honored"])
+
 
 if __name__ == "__main__":
     unittest.main()

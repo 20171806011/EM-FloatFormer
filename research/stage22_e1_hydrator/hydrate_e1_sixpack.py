@@ -1529,6 +1529,44 @@ def _audit_e1_4(
                     remediation="Place Row-0 RuleHost comparator first for every (condition, panel).",
                 )
 
+    # Verified GPU release receipt check (Dot #62: require verified 0.00/hr & 0 active separately for E1 admission!)
+    rel_candidates = (
+        waveb_dir / "gpu_release_receipt.json",
+        waveb_dir.parent / "gpu_release_receipt.json",
+    )
+    rel_path = next((p for p in rel_candidates if p.is_file()), None)
+    rel_label = _safe_rel_label(rel_path, waveb_dir) if rel_path is not None else "gpu_release_receipt.json"
+    rel_rec, rel_sha = _load_receipt_strict(col, "gpu_release", rel_path, rel_label)
+    if rel_rec is not None:
+        rel_ok = bool(
+            rel_rec.get("verified_released") is True
+            and rel_rec.get("active_assignments_zero_verified") is True
+            and rel_rec.get("zero_burn_rate_verified") is True
+            and rel_rec.get("parsed_active_assignments") == 0
+            and is_finite_num(rel_rec.get("parsed_burn_rate_cu_per_hr"))
+            and float(rel_rec["parsed_burn_rate_cu_per_hr"]) == 0.0
+            and rel_rec.get("cleanup_failure_alert") is not True
+        )
+        if not rel_ok:
+            col.add_defect(
+                "gpu_release_verified",
+                status="FAIL",
+                expected="verified_released=True, 0 active assignments, 0.00/hr burn rate, cleanup_failure_alert!=True",
+                observed=(
+                    f"verified={rel_rec.get('verified_released')!r}, "
+                    f"active={rel_rec.get('parsed_active_assignments')!r}, "
+                    f"rate={rel_rec.get('parsed_burn_rate_cu_per_hr')!r}"
+                ),
+                remediation="Stop L4 and verify 0.00/hr and Active assignments: 0 in gpu_release_receipt.json before E1 admission.",
+            )
+        col.evidence["gpu_release"] = {
+            "rel_path": rel_label,
+            "sha256_lf": rel_sha,
+            "verified_released": rel_rec.get("verified_released"),
+            "parsed_active_assignments": rel_rec.get("parsed_active_assignments"),
+            "parsed_burn_rate_cu_per_hr": rel_rec.get("parsed_burn_rate_cu_per_hr"),
+        }
+
     col.evidence["q5"] = {
         "rel_path": q5_rel,
         "sha256_lf": q5_sha,
@@ -1541,7 +1579,7 @@ def _audit_e1_4(
         "clean_ni_bnb": cln_bnb,
         "row0_group_count": len(rows) if isinstance(rows, list) else 0,
     }
-    return col.finalize("Live 1B-T pub128, Frozen-Host HOL, Certified BnB & Row-0 RuleHost"), ctx
+    return col.finalize("Live 1B-T pub128, Frozen-Host HOL, Certified BnB, Row-0 RuleHost & GPU Release"), ctx
 
 
 # ---------------------------------------------------------------------------

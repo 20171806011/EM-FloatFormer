@@ -1611,6 +1611,117 @@ class TestColabWaveBDriver(unittest.TestCase):
             self.assertTrue(rel["durable_stop_receipt_required"])
             self.assertEqual(rel["budget_control_semantics"], BUDGET_CONTROL_SEMANTICS)
 
+    def test_dot62_q5_terminal_stops_before_after_q5_usage_and_extract(self) -> None:
+        cli_trace: list[str] = []
+        stopped = False
+
+        def fake_run(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+            nonlocal stopped
+            sub = argv[3]
+            if sub == "usage":
+                cli_trace.append("usage_post_stop" if stopped else "usage_active")
+                return _completed(
+                    argv,
+                    0,
+                    USAGE_RELEASED_FMT.format(bal=2410.0) if stopped else USAGE_ACTIVE_FMT.format(bal=2410.0),
+                )
+            if sub == "new":
+                cli_trace.append("new")
+                return _completed(argv, 0, "ok")
+            if sub == "stop":
+                stopped = True
+                cli_trace.append("stop")
+                return _completed(argv, 0, "stopped")
+            if sub == "exec":
+                st_label = Path(argv[7]).stem
+                cli_trace.append(f"exec:{st_label}")
+                return _completed(argv, 0, "ok\n")
+            if sub == "download":
+                stage = Path(argv[6]).parent.name
+                cli_trace.append(f"download:{stage}")
+                _make_receipt_tar(Path(argv[7]), stage)
+                return _completed(argv, 0, "ok")
+            raise AssertionError(f"Unexpected argv: {argv}")
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "dot62_q5_terminal_stop"
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-q5-term",
+                stages=("q4", "q5"),
+                dry_run=False,
+                terminal_download_timeout_s=45.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run, sleep_fn=lambda _s: None)
+            summary = drv.run()
+
+            self.assertTrue(summary["passed"])
+            self.assertTrue(summary["terminal_stop_before_offline_verify"])
+            # After download:q5, the VERY NEXT Colab CLI call MUST be stop (NO after_q5 usage poll before stop!)
+            dl_q5_idx = cli_trace.index("download:q5")
+            self.assertEqual(cli_trace[dl_q5_idx + 1], "stop", f"Unexpected trace after q5 download: {cli_trace}")
+            self.assertEqual(cli_trace[dl_q5_idx + 2], "usage_post_stop")
+            self.assertEqual(cli_trace.count("stop"), 1)
+            self.assertNotIn("after_q5", [u["label"] for u in summary["usage_polls"]])
+            # Confirm offline extraction & receipt verification still ran and succeeded after stop!
+            self.assertIn("q5", summary["stages_completed"])
+            self.assertTrue((out_dir / "receipts" / "q5" / "q5_receipt.json").is_file())
+            self.assertTrue(summary["release_receipt"]["verified_released"])
+
+    def test_dot62_q5_terminal_download_timeout_triggers_immediate_stop(self) -> None:
+        cli_trace: list[str] = []
+        stopped = False
+
+        def fake_run(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+            nonlocal stopped
+            sub = argv[3]
+            if sub == "usage":
+                cli_trace.append("usage_post_stop" if stopped else "usage_active")
+                return _completed(
+                    argv,
+                    0,
+                    USAGE_RELEASED_FMT.format(bal=2410.0) if stopped else USAGE_ACTIVE_FMT.format(bal=2410.0),
+                )
+            if sub == "new":
+                cli_trace.append("new")
+                return _completed(argv, 0, "ok")
+            if sub == "stop":
+                stopped = True
+                cli_trace.append("stop")
+                return _completed(argv, 0, "stopped")
+            if sub == "exec":
+                cli_trace.append("exec")
+                return _completed(argv, 0, "ok\n")
+            if sub == "download":
+                cli_trace.append(f"download_timeout:{kwargs.get('timeout')}")
+                raise subprocess.TimeoutExpired(argv, float(kwargs.get("timeout", 1.0)))
+            raise AssertionError(f"Unexpected argv: {argv}")
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "dot62_q5_dl_timeout"
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-q5-dlto",
+                stages=("q5",),
+                dry_run=False,
+                cli_timeout_s=120.0,
+                terminal_download_timeout_s=12.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run, sleep_fn=lambda _s: None)
+            with self.assertRaises(ReceiptVerificationError):
+                drv.run()
+
+            self.assertIn("stop", cli_trace)
+            dl_entries = [x for x in cli_trace if x.startswith("download_timeout:")]
+            self.assertEqual(len(dl_entries), 1)
+            self.assertLessEqual(float(dl_entries[0].split(":", 1)[1]), 12.0)
+            rel = read_json_strict(out_dir / "gpu_release_receipt.json")
+            self.assertTrue(rel["verified_released"])
+            self.assertEqual(rel["parsed_active_assignments"], 0)
+            self.assertEqual(rel["parsed_burn_rate_cu_per_hr"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

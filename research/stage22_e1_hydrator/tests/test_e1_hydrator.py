@@ -335,6 +335,18 @@ def _make_valid_waveb_dir(root: Path) -> Path:
 
     for sid, obj in (("q0", q0), ("q1", q1), ("q2", q2), ("q3", q3), ("q4", q4), ("q5", q5)):
         write_json_lf_atomic(wb / sid / f"{sid}_receipt.json", obj)
+    write_json_lf_atomic(
+        wb / "gpu_release_receipt.json",
+        {
+            "session_name": "waveb-l4-test",
+            "verified_released": True,
+            "active_assignments_zero_verified": True,
+            "zero_burn_rate_verified": True,
+            "parsed_active_assignments": 0,
+            "parsed_burn_rate_cu_per_hr": 0.0,
+            "cleanup_failure_alert": False,
+        },
+    )
     run_oneshot_blind_dryrun(
         wb / "e1_dryrun",
         frozen_ckpt_sha256=_S2_SHA,
@@ -676,6 +688,24 @@ class TestE1Hydrator(unittest.TestCase):
             man2 = hydrate_e1_sixpack(waveb_dir=wb2, out_dir=root / "o2", repo_root=REPO_ROOT)["manifest"]
             self.assertEqual(man2["verdict"], VERDICT_HOLD)
             self.assertFalse(man2["packages"]["E1-1"]["passed"])
+
+    def test_14_missing_or_unverified_gpu_release_receipt_fails_e1_4_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wb = _make_valid_waveb_dir(root / "missing")
+            (wb / "gpu_release_receipt.json").unlink()
+            man = hydrate_e1_sixpack(waveb_dir=wb, out_dir=root / "o1", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man["verdict"], VERDICT_HOLD)
+            self.assertFalse(man["packages"]["E1-4"]["passed"])
+
+            wb2 = _make_valid_waveb_dir(root / "still_active")
+            _mutate_json(
+                wb2 / "gpu_release_receipt.json",
+                lambda d: (d.__setitem__("verified_released", False), d.__setitem__("parsed_active_assignments", 1)),
+            )
+            man2 = hydrate_e1_sixpack(waveb_dir=wb2, out_dir=root / "o2", repo_root=REPO_ROOT)["manifest"]
+            self.assertEqual(man2["verdict"], VERDICT_HOLD)
+            self.assertFalse(man2["packages"]["E1-4"]["passed"])
 
 
 if __name__ == "__main__":

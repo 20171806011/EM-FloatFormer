@@ -698,6 +698,7 @@ class DriverConfig:
     max_inflight_polls: int = 120
     inflight_poll_sleep_s: float = 15.0
     max_download_retries: int = 3
+    terminal_download_timeout_s: float = 90.0
     max_stop_retries: int = 3
     stop_retry_sleep_s: float = 3.0
     allow_q0_sign_probe_only: bool = False
@@ -743,6 +744,10 @@ class DriverConfig:
             )
         if self.max_probe_retries < 1 or self.max_stop_retries < 1 or self.max_download_retries < 1:
             raise ChoiceAViolationError("Retry counts must be >= 1")
+        if not math.isfinite(self.terminal_download_timeout_s) or self.terminal_download_timeout_s <= 0.0:
+            raise ChoiceAViolationError(
+                f"terminal_download_timeout_s must be finite and > 0, got {self.terminal_download_timeout_s!r}"
+            )
         if self.max_stage_retries < 0 or self.max_inflight_polls < 1:
             raise ChoiceAViolationError("Invalid stage retry or inflight poll bound")
         for st_key, s_args in self.stage_extra_args.items():
@@ -1233,6 +1238,8 @@ class ColabWaveBDriver:
             "provision_cmd": f"{prefix_display} new -s {self.session_name} --gpu {LOCKED_GPU_VARIANT}",
             "usage_cmd": f"{prefix_display} usage",
             "stop_cmd": f"{prefix_display} stop -s {self.session_name}",
+            "terminal_stop_before_offline_verify": True,
+            "terminal_download_timeout_s": float(self.config.terminal_download_timeout_s),
             "probe_script_relpath": scripts_meta["probe_kernel"]["path"],
             "probe_script_sha256": scripts_meta["probe_kernel"]["sha256"],
             "steps": stage_steps,
@@ -1336,15 +1343,26 @@ class ColabWaveBDriver:
             f"_kernel_probe exhausted {self.config.max_probe_retries} attempts for stage={stage!r}: {last_err}"
         )
 
-    def _download_receipt_tar(self, stage: str, remote_tar: str) -> Path:
+    def _download_receipt_tar(self, stage: str, remote_tar: str, *, is_terminal: bool = False) -> Path:
         self.downloads_dir.mkdir(parents=True, exist_ok=True)
         local_tar = self.downloads_dir / f"{stage}_receipts.tar.gz"
         last_err = "download not attempted"
-        for attempt in range(1, self.config.max_download_retries + 1):
+        t_dl_start = float(self._clock())
+        max_attempts = min(2, int(self.config.max_download_retries)) if is_terminal else int(self.config.max_download_retries)
+        for attempt in range(1, max_attempts + 1):
+            if is_terminal:
+                elapsed_dl = max(0.0, float(self._clock()) - t_dl_start)
+                rem_dl = float(self.config.terminal_download_timeout_s) - elapsed_dl
+                if rem_dl <= 0.0:
+                    last_err = f"terminal download budget ({self.config.terminal_download_timeout_s}s) exhausted"
+                    break
+                dl_timeout = min(float(self.config.cli_timeout_s), rem_dl)
+            else:
+                dl_timeout = float(self.config.cli_timeout_s)
             try:
                 proc = self._exec_colab(
                     ["download", "-s", self.session_name, remote_tar, str(local_tar)],
-                    timeout_s=self.config.cli_timeout_s,
+                    timeout_s=dl_timeout,
                 )
                 if proc.returncode == 0 and local_tar.is_file() and local_tar.stat().st_size > 0:
                     return local_tar
@@ -1353,10 +1371,15 @@ class ColabWaveBDriver:
                     break
             except Exception as exc:
                 last_err = f"{type(exc).__name__}: {exc}"
-                if not is_disconnect_error(exc):
+                if is_terminal or not is_disconnect_error(exc):
                     break
-            if attempt < self.config.max_download_retries:
-                self._sleep(min(self.config.probe_cap_backoff_s, self.config.probe_base_backoff_s * attempt))
+            if attempt < max_attempts:
+                sleep_s = min(self.config.probe_cap_backoff_s, self.config.probe_base_backoff_s * attempt)
+                if is_terminal:
+                    rem_after = float(self.config.terminal_download_timeout_s) - max(0.0, float(self._clock()) - t_dl_start)
+                    if rem_after <= sleep_s:
+                        break
+                self._sleep(sleep_s)
         raise ReceiptVerificationError(f"Failed to download {remote_tar}: {last_err}")
 
     def _wait_for_inflight_stage(self, stage: str) -> dict[str, Any]:
@@ -1385,7 +1408,9 @@ class ColabWaveBDriver:
             f"In-flight remote stage {stage!r} did not finish within {self.config.max_inflight_polls} probes"
         )
 
-    def _run_stage_with_recovery(self, stage: str, script_path: Path, remote_tar: str) -> Path:
+    def _run_stage_with_recovery(
+        self, stage: str, script_path: Path, remote_tar: str, *, is_terminal: bool = False
+    ) -> Path:
         """Execute one stage with disconnect detection, `_kernel_probe`, and no double-launch."""
         attempt = 0
         base_timeout_s = float(self.config.stage_process_timeout_s or 14400.0) + 180.0
@@ -1417,7 +1442,7 @@ class ColabWaveBDriver:
                     rc_val = probe.get("rc_value")
                     if rc_val == 0 and probe.get("tar_exists"):
                         self._record_event("STAGE_RECOVERED_ALREADY_COMPLETE", stage=stage, attempt=attempt)
-                        return self._download_receipt_tar(stage, remote_tar)
+                        return self._download_receipt_tar(stage, remote_tar, is_terminal=is_terminal)
                     raise StageExecutionError(
                         f"Remote stage {stage!r} exited rc={rc_val} after reconnect recovery"
                     )
@@ -1428,7 +1453,7 @@ class ColabWaveBDriver:
                 continue
 
             if proc.returncode == 0:
-                return self._download_receipt_tar(stage, remote_tar)
+                return self._download_receipt_tar(stage, remote_tar, is_terminal=is_terminal)
 
             err_blob = f"{proc.stdout or ''}\n{proc.stderr or ''}"
             if is_disconnect_error(err_blob):
@@ -1446,7 +1471,7 @@ class ColabWaveBDriver:
                     rc_val = probe.get("rc_value")
                     if rc_val == 0 and probe.get("tar_exists"):
                         self._record_event("STAGE_RECOVERED_ALREADY_COMPLETE", stage=stage, attempt=attempt)
-                        return self._download_receipt_tar(stage, remote_tar)
+                        return self._download_receipt_tar(stage, remote_tar, is_terminal=is_terminal)
                     raise StageExecutionError(
                         f"Remote stage {stage!r} exited rc={rc_val} after disconnect"
                     )
@@ -1712,6 +1737,7 @@ class ColabWaveBDriver:
         t_start = float(self._clock())
         stage_reports: dict[str, dict[str, Any]] = {}
         allocation_attempted = False
+        released_at_terminal = False
         release_receipt: dict[str, Any] | None = None
         stop_reason = "CHOICE_A_Q5_COMPLETE"
         fatal_error: str | None = None
@@ -1759,10 +1785,33 @@ class ColabWaveBDriver:
             self._write_allocation_ledger("PROVISIONED", provision_rc=0)
             self._record_event("PROVISION_L4_OK", gpu=LOCKED_GPU_VARIANT)
 
+            terminal_stage = self.config.stages[-1]
             for st in self.config.stages:
+                is_terminal = (st == terminal_stage)
                 meta = scripts_meta[st]
                 script_path = self.config.local_out_dir / str(meta["path"])
-                tar_path = self._run_stage_with_recovery(st, script_path, str(meta["remote_tar_path"]))
+                tar_path = self._run_stage_with_recovery(
+                    st, script_path, str(meta["remote_tar_path"]), is_terminal=is_terminal
+                )
+                if is_terminal:
+                    # Terminal boundary (Q5): release L4 IMMEDIATELY after bounded tar copy,
+                    # BEFORE offline tar extraction, receipt parsing, or optional account telemetry!
+                    self._record_event("TERMINAL_STOP_BEFORE_OFFLINE_VERIFY", stage=st)
+                    release_receipt = self._stop_and_verify_release(reason=stop_reason, start_monotonic=t_start)
+                    released_at_terminal = True
+                    ledger_status = (
+                        "RELEASED_VERIFIED" if release_receipt.get("verified_released") else "RELEASE_FAILED_ALERT"
+                    )
+                    self._write_allocation_ledger(
+                        ledger_status,
+                        release_reason=stop_reason,
+                        verified_released=bool(release_receipt.get("verified_released")),
+                        cleanup_failure_alert=bool(release_receipt.get("cleanup_failure_alert")),
+                        stop_attempts=release_receipt.get("stop_attempts"),
+                        last_stop_rc=release_receipt.get("last_stop_rc"),
+                        parsed_active_assignments=release_receipt.get("parsed_active_assignments"),
+                        parsed_burn_rate_cu_per_hr=release_receipt.get("parsed_burn_rate_cu_per_hr"),
+                    )
                 extracted_files = safe_extract_receipt_tar(tar_path, self.receipts_dir)
                 ver = verify_stage_receipt(
                     st,
@@ -1793,19 +1842,31 @@ class ColabWaveBDriver:
                         q0_ran_in_diagnostic_opt_in = True
                 elif st == "q4":
                     q4_winning_codec = ver["winning_codec"]
-                usage_after = self._poll_usage(f"after_{st}")
-                eff_cu = self._check_cu_budget(
-                    start_monotonic=t_start,
-                    pre_balance=pre_balance,
-                    latest_usage=usage_after,
-                )
+                if is_terminal:
+                    assert release_receipt is not None
+                    rem_after = release_receipt.get("parsed_remaining_cu")
+                    est_cu = float(release_receipt.get("estimated_cu_burn", 0.0))
+                    obs_delta = (
+                        max(0.0, float(pre_balance) - float(rem_after))
+                        if (pre_balance is not None and isinstance(rem_after, (int, float)) and not isinstance(rem_after, bool))
+                        else 0.0
+                    )
+                    eff_cu = max(est_cu, obs_delta)
+                else:
+                    usage_after = self._poll_usage(f"after_{st}")
+                    eff_cu = self._check_cu_budget(
+                        start_monotonic=t_start,
+                        pre_balance=pre_balance,
+                        latest_usage=usage_after,
+                    )
+                    rem_after = usage_after.get("remaining_cu")
                 stage_reports[st] = {
                     **ver,
                     "tar_sha256": sha256_file(tar_path),
                     "tar_bytes": int(tar_path.stat().st_size),
                     "extracted_file_count": len(extracted_files),
                     "effective_cu_so_far": round(eff_cu, 4),
-                    "remaining_cu_after": usage_after.get("remaining_cu"),
+                    "remaining_cu_after": rem_after,
                 }
                 self._record_event(
                     "STAGE_VERIFIED",
@@ -1825,7 +1886,7 @@ class ColabWaveBDriver:
                     signal.signal(signal.SIGTERM, prev_sigterm)
                 except ValueError:
                     pass
-            if allocation_attempted:
+            if allocation_attempted and not released_at_terminal:
                 release_receipt = self._stop_and_verify_release(reason=stop_reason, start_monotonic=t_start)
                 ledger_status = (
                     "RELEASED_VERIFIED" if release_receipt.get("verified_released") else "RELEASE_FAILED_ALERT"
@@ -1877,6 +1938,8 @@ class ColabWaveBDriver:
                 "q0_advancement_mode": summary_q0_adv_mode,
                 "allocation_attempted": allocation_attempted,
                 "allocation_ledger_file": self.allocation_ledger_path.name if allocation_attempted else None,
+                "terminal_stop_before_offline_verify": True,
+                "terminal_download_timeout_s": float(self.config.terminal_download_timeout_s),
                 "cleanup_failure_alert": bool(release_receipt.get("cleanup_failure_alert")) if release_receipt else False,
                 "stages_completed": list(stage_reports.keys()),
                 "stage_reports": stage_reports,

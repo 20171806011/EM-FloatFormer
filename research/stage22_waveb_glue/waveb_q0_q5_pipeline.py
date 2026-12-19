@@ -2604,6 +2604,7 @@ def run_stage_q4(
 
     # 2. Run dual T_ORACLE (0, 5, 10, 20 dB) across all 3 signed-decimal arms with verified hosts
     exec_mode = str(lock_info["execution_mode_locked"])
+    q4_eval_mode = _map_q1_mode_to_hol_mode(exec_mode)
     micro_bs = int(lock_info["execution_mode_params"]["micro_batch_size"])
     n_or = 4 if mock else 64
     base_ckpt_use = a_s2_ckpt
@@ -2845,8 +2846,22 @@ def run_stage_q4(
                     if mock:
                         # Fast deterministic mock scoring: physical oracle fidelity recorded separately
                         r_ok_cnt += int(rh_ok)
+                    elif q4_eval_mode == "SERIAL_NO_CACHE":
+                        # Live Q1 serial-no-cache lock: MUST NOT invoke cached prefill or batched fork!
+                        from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
+                            _serial_no_cache_generate_s20_strict,
+                        )
+
+                        assert bundle is not None
+                        res_s = _serial_no_cache_generate_s20_strict(
+                            bundle,
+                            sealed,
+                            q,
+                            gate_mode="prefix_latched",
+                        )
+                        r_ok_cnt += int(bool(res_s["strict_correct"]))
                     else:
-                        # Live host decode through exact sealed table bytes (no monkeypatching)
+                        # Live batched/cached host decode through exact sealed table bytes (no monkeypatching)
                         from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
                             _prefill_sealed_v2,
                             batched_fork_and_generate_s20_strict,
@@ -2911,6 +2926,10 @@ def run_stage_q4(
                 "a_exact": a_exact_val,
                 "u_gt_v_n": u_gt_v_n_val,
                 "u_gt_v_err_a": u_gt_v_err_a_val,
+                "execution_mode_executed": q4_eval_mode,
+                "used_cached_batched_path": (q4_eval_mode == "BATCHED_CACHED"),
+                "used_serial_no_cache_path": (q4_eval_mode == "SERIAL_NO_CACHE"),
+                "q1_execution_mode_honored": True,
             },
             "t_oracle_hits_by_snr": hits_by_snr,
             "rule_host_hits_by_snr": rule_hits_by_snr,
@@ -2977,6 +2996,10 @@ def run_stage_q4(
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "backend_lock_check": lock_info,
+        "q4_t_oracle_execution_mode_executed": q4_eval_mode,
+        "q4_t_oracle_used_cached_batched_path": (q4_eval_mode == "BATCHED_CACHED"),
+        "q4_t_oracle_used_serial_no_cache_path": (q4_eval_mode == "SERIAL_NO_CACHE"),
+        "q1_execution_mode_honored": True,
         "validated_codecs": list(validated_codecs),
         "banned_alpha63_verified_disqualified": bool(alpha63_tag == S22V2_DISQUALIFICATION_TAG_ALPHA63),
         "canonical_table_sha256_invariant": canon_ref_sha,
@@ -3775,6 +3798,17 @@ def run_stage_q5(
         "q1_execution_mode_honored_all_branches": bool(primary_mode_ok and hol_q1_mode_honored),
         "primary_execution_mode_executed": eval_res.get("execution_mode_executed"),
         "primary_runtime_tokenizer_binding_audit": eval_res.get("runtime_tokenizer_binding_audit"),
+        "primary_tokenizer_sha256_binding_source": (
+            eval_res.get("runtime_tokenizer_binding_audit", {}).get("tokenizer_json_sha256_source")
+            if isinstance(eval_res.get("runtime_tokenizer_binding_audit"), Mapping)
+            else None
+        ),
+        "hol_tokenizer_sha256_binding_source": (
+            hol_frozen_host_eval.get("runtime_tokenizer_binding_audit", {}).get("tokenizer_json_sha256_source")
+            if isinstance(hol_frozen_host_eval, Mapping)
+            and isinstance(hol_frozen_host_eval.get("runtime_tokenizer_binding_audit"), Mapping)
+            else None
+        ),
         "hol_runtime_tokenizer_binding_audit": (
             hol_frozen_host_eval.get("runtime_tokenizer_binding_audit")
             if isinstance(hol_frozen_host_eval, Mapping)
